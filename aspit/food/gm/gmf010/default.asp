@@ -72,10 +72,8 @@ Sub asMain()
 	
 	'セッションチェック
 	if not cfSessionChk then exit sub
-'2006/06/21 Ver 6.6.26 by T.Yoshimura----BEGIN
 	'使用可能ユーザであるかどうかチェック
 	Call csCheckUseFunction(SESSION("PROCID"))
-'2006/06/21 Ver 6.6.26 by T.Yoshimura----END
 	%>
 	<frameset cols="270px,*" frameborder="YES" border="1" framespacing="1" rows="*"> 
 		<frameset rows="*,50px" frameborder="YES" border="1" framespacing="1" cols="*">

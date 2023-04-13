@@ -167,7 +167,6 @@ Const INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO = "T"
 	Dim aglngSyuSyoyoubi		'週初曜日
 	Dim aglngShiireKbn			'仕入ﾃﾞｰﾀ作成区分
 	Dim aglngSyokuzaiKbn		'使用食材設定区分
-'2006/06/23 Ver 6.6.26 by T.Yoshimura----BEGIN
 	Dim agintKanriPattern		'管理パターン
 	Dim agintShiireCstKbn		'仕入抽出区分
 	Dim agintShokuzaiKeishiki		'食材抽出形式
@@ -219,12 +218,8 @@ Const INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO = "T"
 	
 	Dim agblnFolda
 	
-'2006/06/23 Ver 6.6.26 by T.Yoshimura----END
-	
-'■Rev9.10.22	add-sta■
 	Dim agstrFoodInfo			'食の安心情報サービス使用区分
 	Dim agstrFDBJoin			'FDB加入区分
-'■by Seike		add-end■
 	Dim agstrEndTenpoPeriod	    '終了店舗表示期間
     Dim agstrGyotaiToriatsukai  '業態取扱終了設定 
     Dim agblnGyotaiToriatsukaiflg '業態別食材取扱終了日設定存在フラグ
@@ -361,7 +356,6 @@ sub asMain()
 	aglngSyuSyoyoubi = Request("selSyuSyoyoubiList")		'週初曜日
 	aglngShiireKbn = Request("selShiireKbn")				'仕入ﾃﾞｰﾀ作成区分（FTP管理区分）
 	aglngSyokuzaiKbn = Request("selSyokuzaiKbn")			'使用食材設定区分
-'2006/06/23 Ver 6.6.26 by T.Yoshimura----BEGIN
 	agintKanriPattern = afRequestToInt("hidKanriPattern", 9)				'管理パターン
 	agintShiireCstKbn = afRequestToInt("hidShiireCstKbn", 0)				'仕入抽出区分
 	agintShokuzaiKeishiki = afRequestToInt("hidShokuzaiKeishiki", 0)		'食材抽出形式
@@ -393,11 +387,8 @@ sub asMain()
 	agstrDefTenpo = request("hidDefTenpo")									'FTP設定対象店舗
 	agstrDefTenpoFtpPath = request("hidDefTenpoFtpPath")					'FTP設定対象店舗FTP出力先パス
 	agstrJyokenFtpOutPath=""
-'2006/06/23 Ver 6.6.26 by T.Yoshimura----END
-'■Rev9.10.22	add-sta■
 	agstrFoodInfo = request("selFoodInfo")									'食の安心情報サービス使用区分
 	agstrFDBJoin = request("selFDBJoin")									'FDB加入区分
-'■by seike		add-end■
 	agstrEndTenpoPeriod = request("txtEndTenpoPeriod")						'終了店舗表示期間
     agstrGyotaiToriatsukai          = request("radGyotaiToriatsukai")          '業態取扱終了設定
 	agintDensiChoboRiyouSettei      = request("radDensiChoboRiyouSettei")		           '電子帳簿利用設定
@@ -599,7 +590,6 @@ on error resume next
 		if isNull(aglngSyokuzaiKbn) or aglngSyokuzaiKbn = "" then
 			aglngSyokuzaiKbn = 0
 		end if
-		'■Rev9.10.22	add-sta■
 		agstrFoodInfo = objRS("食の安心情報サービス使用区分")
 		'M_企業修正がない場合
 		if isNull(agstrFoodInfo) or agstrFoodInfo = "" then
@@ -610,7 +600,6 @@ on error resume next
 		if isNull(agstrFDBJoin) or agstrFDBJoin = "" then
 		agstrFDBJoin = 0
 		end if
-		'■by seike 	add-end■
 	    agstrEndTenpoPeriod = objRS("終了店舗表示期間")
         agstrGyotaiToriatsukai = objRS("業態取扱終了設定使用区分")
         agintDensiChoboRiyouSettei   = objRS("電子帳簿利用区分")
@@ -630,7 +619,6 @@ on error resume next
 	
 	objRS.close
 	
-'2006/06/23 Ver 6.6.26 by T.Yoshimura----BEGIN
 	'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
 	'☆  M_FTP抽出条件管理からのデータ取得   ☆
 	'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
@@ -716,7 +704,6 @@ on error resume next
 			exit sub
 		end if
 		if objRS.EOF then
-'2006/06/27 Ver 6.6.26 by T.Yoshimura----BEGIN
 '			call asDisplayMsg(2)
 '			call cfCloseDatabase
 '			exit sub
@@ -731,7 +718,6 @@ alert('設定していた取引銀行は、他のユーザによりデータが削除されています\n'
 <%
 			aglngGinkoCd = "0"
 			aglngGinkoshitenCd = "0"
-'2006/06/27 Ver 6.6.26 by T.Yoshimura----END
 		end if
 		objRS.close
 		
@@ -747,7 +733,6 @@ alert('設定していた取引銀行は、他のユーザによりデータが削除されています\n'
 				exit sub
 			end if
 			if objRS.EOF then
-'2006/06/27 Ver 6.6.26 by T.Yoshimura----BEGIN
 '				call asDisplayMsg(3)
 '				call cfCloseDatabase
 '				exit sub
@@ -761,7 +746,6 @@ alert('設定していた取引銀行支店は、他のユーザによりデータが削除されています\n'
 </script>
 <%
 				aglngGinkoshitenCd = "0"
-'2006/06/27 Ver 6.6.26 by T.Yoshimura----END
 			end if
 		end if
 	end if
@@ -1622,12 +1606,10 @@ function afSendMeisyou()
 	document.frmKakunin.hidShiireKbnNm.value = document.frmKakunin.selShiireKbn[document.frmKakunin.selShiireKbn.selectedIndex].text;
 	//使用食材設定区分の取得
 	document.frmKakunin.hidSyokuzaiKbnNm.value = document.frmKakunin.selSyokuzaiKbn[document.frmKakunin.selSyokuzaiKbn.selectedIndex].text;
-	//■Rev9.10.22	add-sta■
 	//食の情報安心サービス使用区分取得
 	document.frmKakunin.hidFoodInfoNm.value = document.frmKakunin.selFoodInfo[document.frmKakunin.selFoodInfo.selectedIndex].text;
 	//FDB加入区分の取得
 	document.frmKakunin.hidFDBJoinNm.value = document.frmKakunin.selFDBJoin[document.frmKakunin.selFDBJoin.selectedIndex].text;
-    //■by Seike	add-end■
 
 
     //利用中・・・登録用に2000/01の形に整形
@@ -1673,7 +1655,6 @@ function afAllChgNumeric(apstrKingaku1,apstrKingaku2)
 	document.frmKakunin.txtShihon.value=cfChgStrToNum(apstrKingaku1);
 	document.frmKakunin.txtNensyo.value=cfChgStrToNum(apstrKingaku2);
 }
-<% '2006/06/23 Ver 6.6.26 by T.Yoshimura----BEGIN %>
 function asResetFunction(apGinkoshitenCd) {
     
     //反映更新初期化処理
@@ -1811,7 +1792,6 @@ function asWindowClose()
 		subWin.close();
 	}
 }
-<% '2006/06/23 Ver 6.6.26 by T.Yoshimura----END %>
 function asHaneiFunction(apGinkoshitenCd) {
     if (confirm("反映更新処理を行いますか？")) {
         document.frmKakunin.txtKigyoNm.value = document.frmKakunin.hidKigyoNmSin.value;
@@ -2501,7 +2481,7 @@ apstrSelected(aglngZeiHasuusyori)="selected"
 				</select>
 				<input type="hidden" name="hidSyuSyoyoubiList_Nm"></td></tr>
 		<tr height="27px">
-<% '2006/06/20 Ver 6.6.26 by T.Yoshimura----MODIFY
+<%
 ' 仕入ﾃﾞｰﾀ(FTP)作成区分 => FTP管理区分
 ' 不要 => しない
 ' 作成 => する
@@ -2520,7 +2500,7 @@ apstrSelected(aglngZeiHasuusyori)="selected"
 						</select>
 					</td>
 					<td>
-<% '2006/06/23 Ver 6.6.26 by T.Yoshimura----BEGIN
+<%
 	Dim apintFtpPhase
 	if agintPhase=2 or agintPhase=3 or agintPhase=4 then
 		' 新規登録時
@@ -2554,14 +2534,11 @@ apstrSelected(aglngZeiHasuusyori)="selected"
 							,hidTsySelTenpoKbn.value
 							,hidTsyTenpoFtpPath.value
 							,hidHyojiKbn.value);" disabled>
-<% '2006/06/23 Ver 6.6.26 by T.Yoshimura----END
-%>					</td>
+                    </td>
 				</tr>
 				</table>
+
 				<input type="hidden" name="hidShiireKbnNm">
-<% '2006/06/23 Ver 6.6.26 by T.Yoshimura----BEGIN
-				
-%>	
 				<input type="hidden" name="hidKanriPattern" value="<% =agintKanriPattern %>">
 				<input type="hidden" name="hidShiireCstKbn" value="<% =agintShiireCstKbn %>">
 				<input type="hidden" name="hidShokuzaiKeishiki" value="<% =agintShokuzaiKeishiki %>">
@@ -2607,9 +2584,6 @@ apstrSelected(aglngZeiHasuusyori)="selected"
 				<input type="hidden" name="hidKigyoCdSin" value="<% = agstrKigyoCdSin %>">
 				<input type="hidden" name="hidBackflg" value="<% = agintBackflg %>">
 				
-<% '2006/06/23 Ver 6.6.26 by T.Yoshimura----END
-                
-%>					</td>
 			</td>
 		</tr>
 		<tr height="27px">
@@ -2626,7 +2600,6 @@ apstrSelected(aglngZeiHasuusyori)="selected"
 				<input type="hidden" name="hidSyokuzaiKbnNm">
 			</td>
 		</tr>
-<%'■Rev9.10.22	add-sta■%>
 		<tr height="27px">
 			<td nowrap>
 				<font color="white">食の安心情報サービス使用区分</font>
@@ -2657,7 +2630,6 @@ apstrSelected(aglngZeiHasuusyori)="selected"
 				<input type="hidden" name="hidFDBJoinNm">
 			</td>
 		</tr>
-<%'■by Seike	add-end■%>
 		<tr height="27px">
 			<td nowrap><font color="white">終了店舗表示期間</font></td>
 			<td nowrap>
@@ -2972,9 +2944,7 @@ on error resume next
 		exit sub
 	end if
 	
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
 	objConn.BeginTrans
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----END
 	
 	'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
 	'☆  M_企業からの削除              ☆
@@ -2990,16 +2960,13 @@ on error resume next
 		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		'ﾒｯｾｰｼﾞ表示
 		call asDisplayMsg(99)
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
 		objConn.RollbackTrans
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----END
 		call cfCloseDatabase
 		exit sub
 	else
 		CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 	end if
 	
-'2006/06/22 Ver 6.6.26 by T.Yoshimura----BEGIN
 	'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
 	'☆  D_請求からの削除              ☆
 	'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
@@ -3009,9 +2976,7 @@ on error resume next
 		call csOutputLogTxt(Err.Number, "asDelHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
 		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		call asDisplayMsg(99)
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
 		objConn.RollbackTrans
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----END
 		call cfCloseDatabase
 		exit sub
 	else
@@ -3027,9 +2992,7 @@ on error resume next
 		call csOutputLogTxt(Err.Number, "asDelHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
 		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		call asDisplayMsg(99)
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
 		objConn.RollbackTrans
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----END
 		call cfCloseDatabase
 		exit sub
 	else
@@ -3045,9 +3008,7 @@ on error resume next
 		call csOutputLogTxt(Err.Number, "asDelHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
 		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		call asDisplayMsg(99)
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
 		objConn.RollbackTrans
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----END
 		call cfCloseDatabase
 		exit sub
 	else
@@ -3063,9 +3024,7 @@ on error resume next
 		call csOutputLogTxt(Err.Number, "asDelHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
 		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		call asDisplayMsg(99)
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
 		objConn.RollbackTrans
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----END
 		call cfCloseDatabase
 		exit sub
 	else
@@ -3081,9 +3040,7 @@ on error resume next
 		call csOutputLogTxt(Err.Number, "asDelHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
 		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		call asDisplayMsg(99)
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
 		objConn.RollbackTrans
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----END
 		call cfCloseDatabase
 		exit sub
 	else
@@ -3099,9 +3056,7 @@ on error resume next
 		call csOutputLogTxt(Err.Number, "asDelHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
 		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		call asDisplayMsg(99)
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
 		objConn.RollbackTrans
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----END
 		call cfCloseDatabase
 		exit sub
 	else
@@ -3117,9 +3072,7 @@ on error resume next
 		call csOutputLogTxt(Err.Number, "asDelHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
 		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		call asDisplayMsg(99)
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
 		objConn.RollbackTrans
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----END
 		call cfCloseDatabase
 		exit sub
 	else
@@ -3161,11 +3114,8 @@ on error resume next
 		
 	'削除終了メッセージ表示
 	call asDisplayMsg(5)
-'2006/06/22 Ver 6.6.26 by T.Yoshimura----END
 	
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
     objConn.CommitTrans
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----END
 	
 	'データベース接続解除
 	call cfCloseDatabase
@@ -3192,10 +3142,8 @@ Sub asTourokuHTML()
 Dim agstrTemp	'検索結果格納変数
 Dim apintRecCont	'更新レコード件数
 Dim apstrSysDate	'更新日付用
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
 Dim apstrJusinSVPath		'受信サーバパス
 Dim apstrSousinSVPath		'送信サーバパス
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----END
 Dim xIdx
 
 on error resume next
@@ -3261,7 +3209,6 @@ on error resume next
 	
 	objRS.Close
 	
-'2006/06/23 Ver 6.6.26 by T.Yoshimura----BEGIN
 	if CInt(aglngShiireKbn) = 1 then
 		if CInt(agintKanriPattern) = 0 or CInt(agintKanriPattern) = 1 then
 			'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
@@ -3284,11 +3231,8 @@ on error resume next
 			end if
 		end if
 	end if
-'2006/06/23 Ver 6.6.26 by T.Yoshimura----END
-	
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
+
 	objConn.BeginTrans
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----END
 	
 	'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
 	'☆  M_企業への登録                ☆
@@ -3369,9 +3313,7 @@ on error resume next
 		call csOutputLogTxt(Err.Number, "asTourokuHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
 		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		call asDisplayMsg(99)
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
 		objConn.RollbackTrans
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----END
 		call cfCloseDatabase
 		exit sub
 	else
@@ -3398,9 +3340,7 @@ on error resume next
 		call csOutputLogTxt(Err.Number, "asTourokuHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
 		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		call asDisplayMsg(99)
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
 		objConn.RollbackTrans
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----END
 		call cfCloseDatabase
 		exit sub
 	else
@@ -3413,13 +3353,10 @@ on error resume next
 	if (afUpdateKigyoS <> true) then
 		call csOutputLogTxt(Err.Number, "asTourokuHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
 		call asDisplayMsg(99)
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
 		objConn.RollbackTrans
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----END
 		call cfCloseDatabase
 		exit sub
 	end if
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
 	if CInt(aglngShiireKbn) = 1 and CInt(agintKanriPattern) = 0 then
 		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
 		'☆  M_FTP抽出条件管理への登録     ☆
@@ -3588,11 +3525,8 @@ on error resume next
 			call asDisplayMsg(4)
 		end if
 	end if
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----END
-	
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
+
     objConn.CommitTrans
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----END
 	
 	'データベース接続解除
 	call cfCloseDatabase
@@ -3617,10 +3551,8 @@ Sub asKoushinHTML()
 Dim agstrTemp	'検索結果格納変数
 Dim apintRecCont	'更新レコード件数
 Dim apstrSysDate	'更新日付用
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
 Dim apstrJusinSVPath		'受信サーバパス
 Dim apstrSousinSVPath		'送信サーバパス
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----END
 Dim xIdx
 Dim xstrKigyomeishou
 
@@ -3690,7 +3622,6 @@ on error resume next
 	
 	objRS.Close
 	
-'2006/06/23 Ver 6.6.26 by T.Yoshimura----BEGIN
 	if CInt(aglngShiireKbn) = 1 then
 		if CInt(agintKanriPattern) = 0 or CInt(agintKanriPattern) = 1 then
 			'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
@@ -3713,11 +3644,8 @@ on error resume next
 			end if
 		end if
 	end if
-'2006/06/23 Ver 6.6.26 by T.Yoshimura----END
-	
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
+
 	objConn.BeginTrans
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----END
 	
 	'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
 	'☆  M_企業の更新                  ☆
@@ -3789,9 +3717,7 @@ on error resume next
 		call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
 		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		call asDisplayMsg(99)
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
 		objConn.RollbackTrans
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----END
 		call cfCloseDatabase
 		exit sub
 	else
@@ -3816,9 +3742,7 @@ on error resume next
 		call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
 		CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		call asDisplayMsg(99)
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
 		objConn.RollbackTrans
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----END
 		call cfCloseDatabase
 		exit sub
 	else
@@ -3831,13 +3755,10 @@ on error resume next
 	if (afUpdateKigyoS <> true) then
 		call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
 		call asDisplayMsg(99)
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
 		objConn.RollbackTrans
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----END
 		call cfCloseDatabase
 		exit sub
 	end if
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
 	if CInt(aglngShiireKbn) = 1 and CInt(agintKanriPattern) = 0 then
 		'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
 		'☆  M_FTP抽出条件管理の更新       ☆
@@ -4131,46 +4052,6 @@ on error resume next
 					CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 				end if
 			
-			
-			
-				xStr ="delete from M_FTP企業管理 where 企業CD = " & aglngKigyoCd
-				objConn.execute xStr,apintRecCont
-				if err<>0 then
-					call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
-					CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-					call asDisplayMsg(99)
-					objConn.RollbackTrans
-					call cfCloseDatabase
-					exit sub
-				else
-					CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-				end if
-
-                xStr ="delete from M_FTP企業管理_新 where 企業CD = " & aglngKigyoCd
-				objConn.execute xStr,apintRecCont
-				if err<>0 then
-					call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
-					CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-					call asDisplayMsg(99)
-					objConn.RollbackTrans
-					call cfCloseDatabase
-					exit sub
-				else
-					CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-				end if
-			
-				xStr ="delete from M_FTP抽出企業管理 where 企業CD = " & aglngKigyoCd
-				objConn.execute xStr,apintRecCont
-				if err<>0 then
-					call csOutputLogTxt(Err.Number, "asKoushinHTML(meisai.asp):" & Err.Description & "【SQL】" & xStr, "Error", "gmf010")
-					CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-					call asDisplayMsg(99)
-					objConn.RollbackTrans
-					call cfCloseDatabase
-					exit sub
-				else
-					CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-				end if
 			end if
 			
 		end if
@@ -4606,7 +4487,6 @@ on error resume next
         xStr =  xStr &  " WHERE 企業CD = " & aglngKigyoCd
         
     end if
-	'■by Seike		add-end■
 	objConn.EXECUTE xStr,apintRecCont
 	
 	if err<>0 then
@@ -4664,7 +4544,6 @@ End function
 
 
 <%
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
 function asDriveChk(apstrJusinSVPath, apstrSousinSVPath, apstrSubFolder)
 '************************************************************************
 '*  関数名      : asDriveChk()
@@ -4871,7 +4750,6 @@ Dim xDrive(20)
 	Next
 	Set FS = Nothing
 End Function
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----END
 %>
 
 
@@ -4924,7 +4802,6 @@ Dim apstrMsg
 		apstrMsg = "銀行マスタが登録されていません"
 	case 9
 		apstrMsg = "銀行支店マスタが登録されていません"
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----BEGIN
 	case 10
 		apstrMsg = "サーバーに指定ドライブ『" & apMsgInfo & "』が用意されていません<br>システム管理者にご連絡下さい。"
 	case 11
@@ -4943,7 +4820,6 @@ Dim apstrMsg
 		apstrMsg = "登録が終了しました<br>FTP管理の詳細設定が未設定です"
 	case 36
 		apstrMsg = "更新が終了しました<br>FTP管理の詳細設定が未設定です"
-'2006/06/26 Ver 6.6.26 by T.Yoshimura----END
 	case 99
 		apstrMsg = "データベースエラー(管理者に問い合わせてください)"
 	end select
@@ -5020,9 +4896,7 @@ Dim apstrMsg
 					<input type="hidden" name="selSyusyonichiList" value="<% = agstrSyuSyonichi %>">
 					<input type="hidden" name="selSyuSyoyoubiList" value="<% = aglngSyuSyoyoubi %>">
 					<input type="hidden" name="selShiireKbn" value="<% = aglngShiireKbn %>">
-					<input type="hidden" name="selSyokuzaiKbn" value="<% = aglngSyokuzaiKbn %>">
-<% '2006/06/23 Ver 6.6.26 by T.Yoshimura----BEGIN
-%>					
+					<input type="hidden" name="selSyokuzaiKbn" value="<% = aglngSyokuzaiKbn %>">				
 					<input type="hidden" name="hidKanriPattern" value="<% =agintKanriPattern %>">
 					<input type="hidden" name="hidShiireCstKbn" value="<% =agintShiireCstKbn %>">
 					<input type="hidden" name="hidShokuzaiKeishiki" value="<% =agintShokuzaiKeishiki %>">
@@ -5059,16 +4933,11 @@ Dim apstrMsg
 					<input type="hidden" name="hidchkPathK" value="<% =request("hidchkPathK")%>">
 					<input type="hidden" name="hidchkPathTK" value="<% =request("hidchkPathTK")%>">
 					<input type="hidden" name="hidchkPathTT" value="<% =request("hidchkPathTT")%>">				
-					<input type="hidden" name="hidHyojiKbn" value="<%=agintHyojiKbn%>">
-					
-<% '2006/06/23 Ver 6.6.26 by T.Yoshimura----END
-%>			
+					<input type="hidden" name="hidHyojiKbn" value="<%=agintHyojiKbn%>">		
     				<input type="hidden" name="hidDensiChoboStartYM" value="<% = agstrDensiChoboRiyouNenGetsu %>">
     				<input type="hidden" name="hidKaikakejimeYMD" value="<% = agstrKaikakejimeYMD %>">          		
-<%'■Rev9.10.22	add-sta■%>
 					<input type="hidden" name="selFoodInfo" value="<% = agstrFoodInfo %>">
 					<input type="hidden" name="selFDBJoin" value="<% = agstrFDBJoin %>">
-<%'■by Seike■	add-end%>
 					<input type="hidden" name="txtEndTenpoPeriod" value="<% = agstrEndTenpoPeriod %>">
     				<input type="hidden" name="radGyotaiToriatsukai" value="<% = agstrGyotaiToriatsukai %>">
     				<input type="hidden" name="radDensiChoboRiyouSettei" value="<% = agintDensiChoboRiyouSettei %>">
@@ -5093,7 +4962,6 @@ Dim apstrMsg
 <%
 End sub
 
-'2006/06/23 Ver 6.6.26 by T.Yoshimura----BEGIN
 Function afRequestToInt(apstrRequest, apintDefault)
 '************************************************************************
 '*  関数名      : Function afRequestToInt()
@@ -5115,7 +4983,6 @@ On Error Resume Next
 		afRequestToInt = CInt(xTemp)
 	end if
 End Function
-'2006/06/23 Ver 6.6.26 by T.Yoshimura----END
 
 Function afRequestToStr(apstrRequest, apstrDefault)
 '************************************************************************
