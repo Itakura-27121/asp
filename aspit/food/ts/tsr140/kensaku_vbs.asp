@@ -83,9 +83,11 @@ Sub asInitialize_Kensaku()
     End If   
     'TODO:参照日取得処理（このコメントは削除します）
     '参照日を取得
+        If Trim(Session("ComType")) <> CON_ASPIT Then
+            '管理者以外ログインの場合
     If Not afGetLimitDate() Then
-        aplngErrorCode = P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
         Exit Sub
+    End If
     End If
 
 End Sub
