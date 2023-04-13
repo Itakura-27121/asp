@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : includeされるファイルを一括で呼び出す（default.asp用）
 '*  備考        : default.asp以外からの利用を禁止！！！
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
+'*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '************************************************************************
 '★★★INCLUDEは最小限になるように調整してください★★★
 '
@@ -36,6 +37,7 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/shiiresaki/ShiiresakiSelect_js.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/shiiresaki/ShiiresakiSearch.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/shiiresaki/ShiiresakiSearch_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/vbs_ReferLimitDate.asp"-->
 <%'個別機能INCLUDE'%>
 <!--#INCLUDE FILE="../defaultConnection.asp"-->
 <!--#INCLUDE FILE="../tsr140/default_const.asp"-->

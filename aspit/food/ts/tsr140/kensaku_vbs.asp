@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 検索画面のVBScript
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
+'*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '************************************************************************
 
 Sub asInitialize_Kensaku()
@@ -16,6 +17,7 @@ Sub asInitialize_Kensaku()
 '*  備考        :
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '************************************************************************
     
     Call csCollectOperationLog("初期表示")
@@ -58,6 +60,7 @@ Sub asInitialize_Kensaku()
     '月度開始日を取得
     Call csGetGetudo(cfSetDatetime, aplngKessanDay, aplngGatsudoFlg, apstrGatsudo)
     Call csGetGetudoDate(apstrGatsudo, aplngKessanDay, aplngGatsudoFlg, apstrKitenDay, apstrEndDay)
+
     
     
     '--------------------------------------------------
@@ -78,5 +81,12 @@ Sub asInitialize_Kensaku()
         aplngErrorCode = P_CON_RESULT_CODE_SHIIRESAKI_MASTER_NONE
         Exit Sub
     End If   
+    'TODO:参照日取得処理（このコメントは削除します）
+    '参照日を取得
+    If Not afGetLimitDate() Then
+        aplngErrorCode = P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
+        Exit Sub
+    End If
+
 End Sub
 %>

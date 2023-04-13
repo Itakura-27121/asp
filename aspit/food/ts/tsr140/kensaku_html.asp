@@ -11,6 +11,7 @@ Sub asCreateHtml_Kensaku()
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
+'*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '************************************************************************
     Dim xIdx
 
@@ -69,7 +70,9 @@ Sub asCreateHtml_Kensaku()
                 <input type="text" id="dateSeisanShiireFrom_Y" name="selYear" class="txtNum4" value="<%=cfYear(apdateSeisanShiireFrom)%>" maxlength="4" onchange="afGetYoubi();" style="vertical-align: middle;">
 			<%Else %>
                 <select id="dateSeisanShiireFrom_Y" aspitdate="true">
-                    <% Call csMakeNumberList(P_CON_MIN_YEAR, P_CON_MAX_YEAR, 4, cfYear(apdateSeisanShiireFrom), NULL) %>
+                    <% 'TODO:コメントアウトした処理は最終的に削除。（このコメントは削除します） %>
+                    <% 'Call csMakeNumberList(P_CON_MIN_YEAR, P_CON_MAX_YEAR, 4, cfYear(apdateSeisanShiireFrom), NULL) %>
+                    <% Call csMakeNumberList(aplngLimitMinYear, P_CON_MAX_YEAR, 4, cfYear(apdateSeisanShiireFrom), NULL) %>
                 </select>年
 			<%End If %>
             <select id="dateSeisanShiireFrom_M" aspitdate="true">
@@ -86,7 +89,9 @@ Sub asCreateHtml_Kensaku()
                 <input type="text" id="dateSeisanShiireTo_Y" name="selYear" class="txtNum4" value="<%=cfYear(apdateSeisanShiireTo)%>" maxlength="4" onchange="afGetYoubi();" style="vertical-align: middle;">
 			<%Else %>
             <select id="dateSeisanShiireTo_Y" aspitdate="true">
-                <% Call csMakeNumberList(P_CON_MIN_YEAR, P_CON_MAX_YEAR, 4, cfYear(apdateSeisanShiireTo), NULL) %>
+                <% 'TODO:コメントアウトした処理は最終的に削除。（このコメントは削除します） %>
+                <% 'Call csMakeNumberList(P_CON_MIN_YEAR, P_CON_MAX_YEAR, 4, cfYear(apdateSeisanShiireTo), NULL) %>
+                <% Call csMakeNumberList(aplngLimitMinYear, P_CON_MAX_YEAR, 4, cfYear(apdateSeisanShiireFrom), NULL) %>
             </select>年
 			<%End If %>
             <select id="dateSeisanShiireTo_M" aspitdate="true">
@@ -339,6 +344,14 @@ Sub asCreateHtml_Kensaku()
 	<table width="100%">
 	<tr>
 		<td>
+            <%'TODO:管理者以外ログオン時に参照可能期間のメッセージを表示する処理【6行追加】（このコメントは削除します） %>
+            <%'TODO:フォントや色、文字の大きさを調整すること！（cssファイル？）（このコメントは削除します） %>
+             <%If Trim(Session("ComType")) <> CON_ASPIT Then%>
+                    <!-- 参照期間メッセージ -->
+                    <div id="divSanshou">
+                    <%=apstrLimitDateMessage%>
+                    </div>
+                <%End If%>
             <img src="<% cwStr(G_CON_IMG_BTN_SUB_RESET) %>" name="imgReset" class="img_button right" style="margin-top: 10px;" alt="入力リセット" title="入力リセット" />
 		</td>
 	</tr>

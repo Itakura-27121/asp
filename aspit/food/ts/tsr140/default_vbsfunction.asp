@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.10.4 企業食材名称を M_企業食材 から取得するように修正 by 松尾
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
+'*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '************************************************************************
 
 Function afGetMessage(ByVal vErrorCode)
@@ -19,6 +20,7 @@ Function afGetMessage(ByVal vErrorCode)
 '*  戻り値      : エラーメッセージ
 '*  備考        :
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
+'*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '************************************************************************
     Dim xMessage
     
@@ -37,6 +39,9 @@ Function afGetMessage(ByVal vErrorCode)
     Case G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
         '"現在アクセスが集中しているか、処理に時間がかかっている可能性があります。<br>大変申し訳ありませんが、 しばらく時間をあけてから再度実行してください。<br>※検索条件がある場合は項目を絞り込んでから再度実行してください。"
         xMessage = MSG_ERR001
+    'TODO: 2023/04/11 以下2行追加（このコメントは削除します）。【処理内容：エラーメッセージを設定】
+	Case P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
+		xMessage = "参照期間外です。<br>{0}/{1}/{2}以降のデータが参照可能です。"
     Case Else
         '"内部的なエラーが発生しているため<br>データベースサーバーに接続できません。<br>大変申し訳ありませんが、しばらく時間をあけて頂くか<br>ヘルプデスク（0120-453-016）までご連絡ください。"
         xMessage = MSG_ERR057
@@ -3534,5 +3539,37 @@ Sub asSetShiirebiSearchMode(ByVal vTargetTable)
         End If
     End If
 End Sub
+
+'TODO:参照日取得の関数追加（このコメントは削除します）
+function afGetLimitDate()
+'************************************************************************
+'*  関数名      : Sub afGetLimitDate
+'*  機能概要    : 参照期間の取得処理
+'*  引数        : 
+'*  備考        : 
+'*  更新履歴　  : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
+'************************************************************************
+    Dim xResultCode
+    Dim xReferLimitDate
+    afGetLimitDate = False
+    xResultCode = cfGetReferLimitDateByKey_ForKigyoUser("SAMPLE", xReferLimitDate)
+    Select Case xResultCode
+    Case SQL_SUCCESS, SQL_DATA_NONE
+        'OK
+        '参照期間の開始年度を取得（yyyy）
+        aplngLimitMinYear = xReferLimitDate.LimitNendo
+        '参照期間メッセージを取得
+        apstrLimitDateMessage = xReferLimitDate.LimitDateText
+    Case Else
+        'SQL_NG
+        If cfSystemRetryPossible(xResultCode) Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Exit function
+    End Select
+    afGetLimitDate = True
+End function
 
 %>
