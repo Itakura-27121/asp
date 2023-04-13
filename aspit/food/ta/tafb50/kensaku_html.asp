@@ -1,6 +1,12 @@
 <!-- kensaku_html.asp -->
 <%
 Response.Charset = "Shift_JIS"
+'************************************************************************
+'*  ファイル名  : kensaku_html.asp
+'*  機能概要    : 「取消レシート照会」・明細検索・表示画面のHTMLを出力する
+'*  備考        : 
+'*  更新履歴    : Rev 23.4.11  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
+'************************************************************************
 
 'ﾄﾞﾘﾙﾀﾞｳﾝ用項目
 Dim apstrCookieCount
@@ -316,7 +322,7 @@ Sub asCreateHtml_Kensaku_Tenpo(ByVal vWidth1,ByVal vWidth2)
 
         
     <tr>
-        <td class="cell_field"  width="<%cwStr(vWidth2)%>" colspan="<% cwStr(xColSpan) %>">
+        <td class="cell_field"  width="<%cwStr(vWidth2)%>" colspan="<% cwStr(xColSpan) %>" style="white-space:nowrap">
             <select id="dateUpdateDateFrom_Y" aspitdate="true" onchange="afGetYoubi_From()">
                 <% Call csMakeNumberList(P_CON_MIN_YEAR, P_CON_MAX_YEAR, 4, cfYear(apdateUpdateDateFrom), NULL) %>
             </select>年

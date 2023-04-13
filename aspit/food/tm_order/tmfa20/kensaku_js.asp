@@ -12,6 +12,7 @@ Sub asCreateJavascriptHtml_Kensaku()
 '*  更新履歴    : Rev 13.10.15 新規作成 by 原田
 '*              : Rev 14.8.27  店舗別食材取扱終了設定の画面遷移追加 by 吉村
 '*              : Rev 16.2.22  No.15_015 食材ステータス管理 画面遷移制御追加 by 末永
+'*              : Rev 23.4.12  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 
 	'--------------------------------------------------
@@ -347,7 +348,7 @@ function asFoodClear2(vValue) {
 '************************************************************************
 %>
 function asFoodClear3(vValue) {
-    if(xValue == vValue){
+    if(xValue != vValue){
        $("#hidSelectFoodCD").val("");
         $("#hidSelectFoodNM").val("");
         $("#idFoodName").html("");    
