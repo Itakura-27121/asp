@@ -721,11 +721,11 @@ dim xIdx
 		else{
 			//Œ´‰¿ŒvŽZ
 			if (frmKakunin.txtGenkaRateOld.value!="" && (Number(frmKakunin.txtGenkaOld.value)==0 || frmKakunin.txtGenkaOld.value=="")){
-			    apNumber=frmKakunin.txtBaikaOld.value*frmKakunin.txtGenkaRateOld.value/100;
-			    frmKakunin.txtGenkaOld.value=csRoundNumber(apNumber,1,1);
+			apNumber=frmKakunin.txtBaikaOld.value*frmKakunin.txtGenkaRateOld.value;
+			    frmKakunin.txtGenkaOld.value=csRoundNumber(apNumber,1,1)/100;
 			    if (frmKakunin.txtGenkaOld.value=="NaN"){
-			        frmKakunin.txtGenkaOld.value=0;}}}
-    }
+					frmKakunin.txtGenkaOld.value=0;}}}
+}
 	
 	function afKeisanNew(apIdx)
 	{
@@ -743,8 +743,8 @@ dim xIdx
 			    apNumber=frmKakunin.txtBaikaNew.value*frmKakunin.txtGenkaRateNew.value/100;
 			    frmKakunin.txtGenkaNew.value=csRoundNumber(apNumber,1,1);
 			    if (frmKakunin.txtGenkaNew.value=="NaN"){
-			        frmKakunin.txtGenkaNew.value=0;}}}
-    }
+					frmKakunin.txtGenkaNew.value=0;}}}
+}
 	
 	function afRecipeKeisan()
 	{

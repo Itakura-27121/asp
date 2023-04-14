@@ -579,9 +579,9 @@ function afKeisan(apIdx,apZeiKbn)
 	if (apIdx==1){
 		//Œ´‰¿—¦ŒvŽZ
 		if (frmKakunin.txtGenkaOld.value!="" && frmKakunin.txtBaikaOld.value!="" && Number(frmKakunin.txtBaikaOld.value)!=0 && (Number(frmKakunin.txtGenkaRateOld.value)==0 || frmKakunin.txtGenkaRateOld.value=="")){
-		    apNumber=apBaika*frmKakunin.txtGenkaRateOld.value/100;
-		    frmKakunin.txtGenkaOld.value=csRoundNumber(apNumber,1,1);
-			if (frmKakunin.txtGenkaRateOld.value=="NaN"){
+		    apNumber=frmKakunin.txtGenkaOld.value/apBaika*100*100;
+		    frmKakunin.txtGenkaRateOld.value=csRoundNumber(apNumber,1,1)/100;
+		    if (frmKakunin.txtGenkaRateOld.value=="NaN"){
 				frmKakunin.txtGenkaRateOld.value=0;}}
 		if (frmKakunin.hidRecipe.value!="" && frmKakunin.txtBaikaOld.value!=""){
 			apNumber=frmKakunin.hidRecipe.value/apBaika*100*100;
@@ -592,8 +592,8 @@ function afKeisan(apIdx,apZeiKbn)
 	else{
 		//Œ´‰¿ŒvŽZ
 		if (frmKakunin.txtGenkaRateOld.value!="" && (Number(frmKakunin.txtGenkaOld.value)==0 || frmKakunin.txtGenkaOld.value=="")){
-		    apNumber=apBaika*frmKakunin.txtGenkaRateOld.value;
-		    frmKakunin.txtGenkaOld.value=csRoundNumber(apNumber,1,1)/100;
+		    apNumber=apBaika*frmKakunin.txtGenkaRateOld.value/100;
+		    frmKakunin.txtGenkaOld.value=csRoundNumber(apNumber,1,1);
 		    if (frmKakunin.txtGenkaOld.value=="NaN"){
 		        frmKakunin.txtGenkaOld.value=0;}}}
 }
