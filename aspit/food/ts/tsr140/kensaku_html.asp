@@ -349,7 +349,8 @@ Sub asCreateHtml_Kensaku()
              <%If Trim(Session("ComType")) <> CON_ASPIT Then%>
                     <!-- 参照期間メッセージ -->
                     <div id="divSanshou">
-                    <%=apstrLimitDateMessage%>
+                    <%'=apstrLimitDateMessage%>
+                    <%Call asCreateHtml_ReferLimitDate()%>
                     </div>
                 <%End If%>
             <img src="<% cwStr(G_CON_IMG_BTN_SUB_RESET) %>" name="imgReset" class="img_button right" style="margin-top: 10px;" alt="入力リセット" title="入力リセット" />

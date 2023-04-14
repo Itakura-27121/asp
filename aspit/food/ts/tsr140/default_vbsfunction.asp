@@ -3563,7 +3563,7 @@ Function afGetLimitDate()
         'TODO:参照区分で場合分けするのは困難だと判断したため、yyyy/MM/ddを取得し、yyyy部分のみ抽出してリストボックスに表示するよう修正。（このコメントは削除します）
         'TODO:ex))「2023/04/02以降の参照が可能です」の場合、参照区分が１もしくは２だと、「年」のリストボックスには「2024」しか表示されず2023年を選択できない。（このコメントは削除します）
         'aplngLimitMinYear = xReferLimitDate.LimitNendo
-        aplngLimitMinYear = Mid(apstrLimitDate, 1, 4) 
+        aplngLimitMinYear = left(apstrLimitDate, 4) 
         '参照期間メッセージを取得
         apstrLimitDateMessage = xReferLimitDate.LimitDateText
     Case Else
@@ -3577,6 +3577,22 @@ Function afGetLimitDate()
     End Select
     afGetLimitDate = True
 End Function
+    
+'TODO:参照期間メッセージのHTML（このコメントは削除します）
+Sub asCreateHtml_ReferLimitDate()
+'************************************************************************************
+'*  関数名      : Sub asCreateHtml_ReferLimitDate()
+'*  機能概要    : 参照期間のHTMLを出力する
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴　  : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
+'************************************************************************************
+
+%>
+    <span class="forMessage"><%cwStr(apstrLimitDateMessage)%></span>
+    <input type="hidden" id="hidReferLimitDateResult" value="0" />
+<%
+End Sub
 
 'TODO:以下今後使わなければ最終的に削除（このコメントは削除します）
 'Function afGetLimitDateExcluded()
