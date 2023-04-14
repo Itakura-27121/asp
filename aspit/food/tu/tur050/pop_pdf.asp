@@ -16,6 +16,7 @@
 '*              : hidTitleBrowser  … ブラウザタイトル
 '*              : hidDirectionType … 用紙の向き(0:縦向き 1:横向き)
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
+'*              : Rev 23.3.9  V2A9-419 iOS16・Android12対応(s-1161)ランクAB_No.74 Androidでdocs.google.comを使用していたが廃止  by 川上
 '************************************************************************
     Dim xPdfFileName    'PDFファイル名
     Dim xTitleBrowser   'ブラウザタイトル
@@ -57,43 +58,10 @@ Dim xUrl
 	xHeaderHeight = 80
 	xUrl = G_CON_ALIAS_FILE_BACKUP & "/temprdf/" & vFileName
 
-	If cfEqDeviceType(G_CON_DEVICE_IOS) Then
-		'iPad/iPhone
+	If cfEqDeviceType(G_CON_DEVICE_IOS) Or cfEqDeviceType(G_CON_DEVICE_ANDROID) Then
+		'iPad/iPhone/Android
         Response.Redirect xUrl
 		'2ページ目が欠落するため廃止・Call csMakePdf_iPad(xHeaderPath, xHeaderHeight, vFileName, vType, vSize, vTitle)
-	ElseIf cfEqDeviceType(G_CON_DEVICE_ANDROID) Then
-		'Android
-		''Response.Redirect xUrl
-		'→docs.google.comを利用するページへ移動
-%>
-<html>
-<head>
-<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
-<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
-<title><% Response.Write vTitle %></title>
-<script language="JavaScript">
-<!--
-    function initLogic() {
-        var a = document.getElementById("pdf");
-        var g = 'http://docs.google.com/';
-        var r = new RegExp('^' + g);
-        var h = a.href;
-        if (h.match(/.*(pdf|ppt)$/) && h.match(r) == null) {
-            frmPdf.hidUrl.value = g + "gview?url=" + h;
-            frmPdf.submit();
-        }
-    }
-</script>
-</head>
-<body onload="initLogic()">
-<div style="display:none"><a id="pdf" href="<% Response.Write xUrl %>"><% Response.Write xUrl %></a></div>
-<form name="frmPdf" action="../../../food/common_t/vbs_pdfForAndroid.asp">
-	<input type="hidden" name="hidUrl" />
-</form>
-</body>
-</html>
-<%
-
 	Else
 		'PC
 %>
