@@ -1,4 +1,4 @@
-<!-- Rev 15.10.8 vbs_multidevice -->
+<!-- Rev 23.3.9 vbs_multidevice -->
 <%
 '************************************************************************
 '*	モジュール名	: マルチデバイス対応用モジュール
@@ -12,6 +12,7 @@
 '*  				: Rev 12.10.19 iOS6対応 by 田坂
 '*  				: Rev 13.1.24  No.12_043 虎コーポレーション "A3"に対応 by 吉村
 '*  				: Rev 15.10.8  No.15_058 iOS9対応 2ページ目が欠落するため閉じるボタン廃止 by 吉村
+'*  				: Rev 23.3.9  V2A9-419 iOS16・Android12対応(s-1161)ランクAB_No.74 Androidでdocs.google.comを使用していたが廃止  by 川上
 '************************************************************************
 	'const.aspのマルチデバイス対応フラグを立てる
 	agstrMultiDeviceFlag = "1"
@@ -39,6 +40,7 @@ Sub csShowPdf(ByVal vFileName, ByVal vTitle, ByVal vType, ByVal vSize)
 '*	更新履歴		: Rev 11.6.27  新規作成 by 吉村
 '*  				: Rev 13.1.24  No.12_043 虎コーポレーション "A3"に対応 by 吉村
 '*  				: Rev 15.10.8  No.15_058 iOS9対応 2ページ目が欠落するため閉じるボタン廃止 by 吉村
+'*  				: Rev 23.3.9  V2A9-419 iOS16・Android12対応(s-1161)ランクAB_No.74 Androidでdocs.google.comを使用していたが廃止  by 川上
 '************************************************************************
 Dim xHeaderPath
 Dim xHeaderHeight
@@ -47,43 +49,10 @@ Dim xUrl
 	xHeaderHeight = 80
 	xUrl = "/temprdf/" & vFileName
 	
-	If cfEqDeviceType(G_CON_DEVICE_IOS) Then
-		'iPad/iPhone
+	If cfEqDeviceType(G_CON_DEVICE_IOS) Or cfEqDeviceType(G_CON_DEVICE_ANDROID) Then
+		'iPad/iPhone/Android
         Response.Redirect xUrl
 		'2ページ目が欠落するため廃止・Call csMakePdf_iPad(xHeaderPath, xHeaderHeight, vFileName, vType, vSize, vTitle)
-	ElseIf cfEqDeviceType(G_CON_DEVICE_ANDROID) Then
-		'Android
-		''Response.Redirect xUrl
-		'→docs.google.comを利用するページへ移動
-%>
-<html>
-<head>
-<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
-<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
-<title><% = vTitle %></title>
-<script language="JavaScript">
-<!--
-function initLogic() {
-    var a=document.getElementById("pdf");
-    var g='http://docs.google.com/';
-    var r=new RegExp('^'+g);
-    var h=a.href;
-    if(h.match(/.*(pdf|ppt)$/)&&h.match(r)==null){
-        frmPdf.hidUrl.value=g+"gview?url="+h;
-        frmPdf.submit();
-    }
-}
-</script>
-</head>
-<body onload="initLogic()">
-<div style="display:none"><a id="pdf" href="<% = xUrl %>"><% = xUrl %></a></div>
-<form name="frmPdf" action="../../../food/common_t/vbs_pdfForAndroid.asp">
-	<input type="hidden" name="hidUrl" />
-</form>
-</body>
-</html>
-<%
-
 	Else
 		'PC
 %>
