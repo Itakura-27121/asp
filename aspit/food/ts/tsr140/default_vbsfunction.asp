@@ -3561,7 +3561,7 @@ Function afGetLimitDate()
         '参照期間の開始年を取得（yyyy）
         'TODO:LimitNendoを使用すると、参照区分が１や２の場合、参照期間の開始年を取得しないため、xReferLimitDate.LimitNendo - 1の処理が必要になる。（このコメントは削除します）
         'TODO:参照区分で場合分けするのは困難だと判断したため、yyyy/MM/ddを取得し、yyyy部分のみ抽出してリストボックスに表示するよう修正。（このコメントは削除します）
-        'TODO:ex))「2023/04/02以降の参照が可能です」の場合、参照区分が１もしくは２の場合、「年」のリストボックスには「2024」しか表示されず2023年を選択できない。（このコメントは削除します）
+        'TODO:ex))「2023/04/02以降の参照が可能です」の場合、参照区分が１もしくは２だと、「年」のリストボックスには「2024」しか表示されず2023年を選択できない。（このコメントは削除します）
         'aplngLimitMinYear = xReferLimitDate.LimitNendo
         aplngLimitMinYear = Mid(apstrLimitDate, 1, 4) 
         '参照期間メッセージを取得
