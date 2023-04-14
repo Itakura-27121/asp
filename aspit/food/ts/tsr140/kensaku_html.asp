@@ -374,6 +374,9 @@ Sub asCreateHtml_Kensaku()
         <input type="hidden" id="hid1DenpyoHyoji" value=""   />
         <%'TODO：プログラム識別キーを変数で保持するための処理（このコメントは削除します） %>
         <input type="hidden" id="strProgramKey"          value="<% cwStr(apstrProgramKey) %>" />
+        <%'TODO：参照期間を変数で保持するための処理。参照期間を保持しないと空文字判定で空文字だと認識されてしまうため。あくまで空文字の判定のみに使用（このコメントは削除します） %>
+        <%'参照期間の空文字判定用hidden項目 %>
+        <input type="hidden" id="strLimitDate"          value="<% cwStr(apstrLimitDate) %>" />
 	    <%'画面表示時取得値用hidden項目 %>
 	    <input type="hidden" id="hidReducedTaxStartDate"		        name="hidReducedTaxStartDate"			value="<%cwStr(apstrReducedTaxStartDate) %>"> <%'[M_ｺﾝﾄﾛｰﾙ].[軽減税率開始日] %>            
 </form>

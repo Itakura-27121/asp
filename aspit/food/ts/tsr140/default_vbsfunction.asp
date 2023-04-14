@@ -3555,17 +3555,20 @@ Function afGetLimitDate()
     xResultCode = cfGetReferLimitDateByKey_ForKigyoUser(apstrProgramKey, xReferLimitDate)
     Select Case xResultCode
     Case SQL_SUCCESS, SQL_DATA_NONE
-        'OK
-        '参照期間の開始日付を取得(yyyy/MM/dd)
-        apstrLimitDate = xReferLimitDate.LimitDate
-        '参照期間の開始年を取得（yyyy）
-        'TODO:LimitNendoを使用すると、参照区分が１や２の場合、参照期間の開始年を取得しないため、xReferLimitDate.LimitNendo - 1の処理が必要になる。（このコメントは削除します）
-        'TODO:参照区分で場合分けするのは困難だと判断したため、yyyy/MM/ddを取得し、yyyy部分のみ抽出してリストボックスに表示するよう修正。（このコメントは削除します）
-        'TODO:ex))「2023/04/02以降の参照が可能です」の場合、参照区分が１もしくは２だと、「年」のリストボックスには「2024」しか表示されず2023年を選択できない。（このコメントは削除します）
-        'aplngLimitMinYear = xReferLimitDate.LimitNendo
-        aplngLimitMinYear = left(apstrLimitDate, 4) 
-        '参照期間メッセージを取得
-        apstrLimitDateMessage = xReferLimitDate.LimitDateText
+        'SQL_OK
+        'TODO:★空の場合にエラーが発生しないようIF分岐（このコメントは削除します）
+        If apstrLimitDate = "初期表示" Or apstrLimitDate<>"" Then
+           '初期表示の場合、または参照期間の開始日付が空でない場合
+           '参照期間の開始日付を取得(yyyy/MM/dd)
+            apstrLimitDate = xReferLimitDate.LimitDate
+            If apstrLimitDate <> "" Then
+                '参照期間の開始日付が空でない場合
+                '参照期間の開始年を取得（yyyy）
+                aplngLimitMinYear = left(apstrLimitDate, 4) 
+                '参照期間メッセージを取得
+                apstrLimitDateMessage = xReferLimitDate.LimitDateText
+            End If
+        End If
     Case Else
         'SQL_NG
         If cfSystemRetryPossible(xResultCode) Then
