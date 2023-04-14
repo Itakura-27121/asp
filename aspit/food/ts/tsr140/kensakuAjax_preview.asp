@@ -19,6 +19,7 @@ Response.Clear()
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
+'*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '************************************************************************
     
     '--------------------------------------------------------
@@ -66,6 +67,8 @@ Response.Clear()
     aplngAhead                       = apRequestDataMap.GetLng("Ahead", P_CON_AHEAD_EVERY)
     aplngOutputTarget_Report         = apRequestDataMap.GetLng("OutputTarget_" & P_CON_OUTPUT_TARGET_REPORT, True)
     aplngOutputTarget_Ahead          = apRequestDataMap.GetLng("OutputTarget_" & P_CON_OUTPUT_TARGET_AHEAD, True)
+    'TODO:プログラム識別キーを変数で保持するための処理（このコメントは削除します）
+    apstrProgramKey                  = apRequestDataMap.GetStr("strProgramKey")
     Call csCollectOperationLog("帳票出力")
     Call csWriteDebugLog("(kensakuAjax_preview.asp)", "apstrPdfType＝【" & apstrPdfType & "】")
     
@@ -126,6 +129,7 @@ Sub asAjaxMain()
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
+'*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '************************************************************************
     Dim xSql(2)
     Dim xDBResult
@@ -134,6 +138,20 @@ Sub asAjaxMain()
     Dim xParameterList
     
     Set xParameterList = New ParameterList
+
+    'TODO:参照日取得処理（このコメントは削除します）
+    If Trim(Session("ComType")) <> CON_ASPIT Then
+        '管理者以外ログインの場合
+        If Not afGetLimitDate() Then
+            '参照日取得
+            Exit Sub
+        End If
+        If DateDiff("d", apstrLimitDate, apdateSeisanShiireFrom) < 0 Then
+            '参照期間外の判定
+            aplngResultCode = P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
+            Exit Sub
+        End If
+    End If
         
     '情報のセット(ループ数など)
     Call asSetShiireSearchInfo()
@@ -455,6 +473,9 @@ Sub asCreateJSON_Preview()
     Case G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
         '"処理がタイムアウトになりました。<br>時間をおいて再度実行してください。"
         xMessage = MSG_ERR001
+    Case P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
+        '"参照期間外です。yyyy/mm/dd 以降のデータが参照可能です。"
+        xMessage = "参照期間外です。<br>" & apstrLimitDate & "以降のデータが参照可能です。"
     Case Else
         '"サーバーエラーです。"
         xMessage = MSG_ERR057

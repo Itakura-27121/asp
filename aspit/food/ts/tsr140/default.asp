@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 19.7.18 default.asp -->
+<!-- Rev 23.4.12 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -12,6 +12,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.7.11 No.18_015 軽減税率対応(s-57) - ②受発注：入力機能 PHP機能からへの遷移に対応 by 鈴木
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
+'*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tsr140/include_default.asp"-->
@@ -22,6 +23,8 @@ If agblnDebugMode Then
     agstrLogName = SESSION("PROCID") & "_DebugMode"
 Else
     agstrLogName = SESSION("PROCID")
+    'TODO:プログラム識別キーを変数で保持するための処理（このコメントは削除します）
+    apstrProgramKey = SESSION("PROCID")
 End If
 aplngFcMode = G_CON_FC_MODE_NORMAL
 

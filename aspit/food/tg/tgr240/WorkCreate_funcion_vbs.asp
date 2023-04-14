@@ -2688,7 +2688,12 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
 	        xTankaSql = xTankaSql & "           END"
 	        xTankaSql = xTankaSql & "   END "
 
-            xSql = xSql & "                       CASE WHEN M_在庫ｺﾝﾄﾛｰﾙ.[税込食材単価金額表示区分] = 2 "
+            'xTankaSqlで使用するパラメータ
+            Call rParameterList.AddVarchar(vstrTanaoroshiDate, 10)    '棚卸日
+            Call rParameterList.AddVarchar(vstrTanaoroshiDate, 10)    '棚卸日
+            Call rParameterList.AddVarchar(vstrTanaoroshiDate, 10)    '棚卸日
+
+            xSql = xSql & "                       CASE WHEN M_在庫ｺﾝﾄﾛｰﾙ_ﾏｽﾀ単価.[税込食材単価金額表示区分] = 2 "
             xSql = xSql & "                       AND ( CASE WHEN ? >= ISNULL(WK_食材マスタ単価.[新消費税区分開始日], '9999/99/99') "
             xSql = xSql & "                             THEN ISNULL(WK_食材マスタ単価.[新消費税区分], 0) "
             xSql = xSql & "                             ELSE ISNULL(WK_食材マスタ単価.[消費税区分], 0) END "
@@ -2699,13 +2704,13 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
             xSql = xSql & "                                         THEN M_ｺﾝﾄﾛｰﾙ.[新消費税率] "
             xSql = xSql & "                                         ELSE M_ｺﾝﾄﾛｰﾙ.[旧消費税率] "
             xSql = xSql & "                                         END ) "
-            xSql = xSql & "                               ), 3, M_企業仕入先.[消費税端数処理区分] ) "
+            xSql = xSql & "                               ), 3, M_企業仕入先_ﾏｽﾀ単価.[消費税端数処理区分] ) "
             xSql = xSql & "                           ELSE dbo.fn_金額計算_小数端数処理( (" & xTankaSql & " * 100) / "
             xSql = xSql & "                               ( 100 + ( CASE WHEN ? >= [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] "
             xSql = xSql & "                                         THEN M_ｺﾝﾄﾛｰﾙ.[新軽減税率] "
             xSql = xSql & "                                         ELSE M_ｺﾝﾄﾛｰﾙ.[旧軽減税率] "
             xSql = xSql & "                                         END ) "
-            xSql = xSql & "                               ), 3, M_企業仕入先.[消費税端数処理区分] ) "
+            xSql = xSql & "                               ), 3, M_企業仕入先_ﾏｽﾀ単価.[消費税端数処理区分] ) "
             xSql = xSql & "                           END "
             xSql = xSql & "                       ELSE " & xTankaSql
             xSql = xSql & "                       END "
@@ -2796,8 +2801,6 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
         xSql = xSql & " LEFT JOIN [M_企業仕入先] WITH (NOLOCK) "
         xSql = xSql & " ON [G_棚卸F].[企業CD] = [M_企業仕入先].[企業CD] "
         xSql = xSql & " AND 店舗使用食材.[仕入先CD] = [M_企業仕入先].[仕入先CD] "
-        xSql = xSql & " LEFT JOIN [M_ｺﾝﾄﾛｰﾙ] WITH (NOLOCK) "
-        xSql = xSql & " ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
     End If
 	
 	'==*在庫履歴情報のJoin【TEMP_在庫履歴】[VG_在庫DL_G_在庫履歴F]を参考に実装 ==
@@ -2876,16 +2879,17 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
         	
 	    Set xObjArgument = Nothing
 
-        xSql = xSql & " LEFT JOIN [M_在庫ｺﾝﾄﾛｰﾙ] WITH (NOLOCK) "
-        xSql = xSql & "     ON [TEMP_在庫].[企業CD] = [M_在庫ｺﾝﾄﾛｰﾙ].[企業CD] "
-        xSql = xSql & " LEFT JOIN [M_企業仕入先] WITH (NOLOCK) "
-        xSql = xSql & "     ON [TEMP_在庫].[企業CD] = [M_企業仕入先].[企業CD] "
-        xSql = xSql & "     AND [WK_食材マスタ単価].[仕入先CD] = [M_企業仕入先].[仕入先CD] "
-        xSql = xSql & " LEFT JOIN [M_ｺﾝﾄﾛｰﾙ] WITH (NOLOCK) "
-        xSql = xSql & "     ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
+        xSql = xSql & " LEFT JOIN [M_在庫ｺﾝﾄﾛｰﾙ] AS [M_在庫ｺﾝﾄﾛｰﾙ_ﾏｽﾀ単価] WITH (NOLOCK) "
+        xSql = xSql & "     ON [TEMP_在庫].[企業CD] = [M_在庫ｺﾝﾄﾛｰﾙ_ﾏｽﾀ単価].[企業CD] "
+        xSql = xSql & " LEFT JOIN [M_企業仕入先] AS [M_企業仕入先_ﾏｽﾀ単価] WITH (NOLOCK) "
+        xSql = xSql & "     ON [TEMP_在庫].[企業CD] = [M_企業仕入先_ﾏｽﾀ単価].[企業CD] "
+        xSql = xSql & "     AND [WK_食材マスタ単価].[仕入先CD] = [M_企業仕入先_ﾏｽﾀ単価].[仕入先CD] "
 
 	    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreate_TanaoroshiInfoSubQuery12")
 	End If	
+
+    xSql = xSql & " LEFT JOIN [M_ｺﾝﾄﾛｰﾙ] WITH (NOLOCK) "
+    xSql = xSql & "     ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
     
     '==*WHERE句==
     xSql = xSql & " WHERE TEMP_在庫.[企業CD] = ?"

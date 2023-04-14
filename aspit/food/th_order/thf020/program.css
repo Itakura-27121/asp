@@ -359,7 +359,7 @@ DIV.divMain
 }
 .HATCHUSHIMEZUMIRYO_Width /*発注締済量*/
 {
-    width:70px;
+    width:75px;
 }
 .HATCHUSHIMEZUMIRYO_Width_Tablet  /*発注締済量(タブレット)*/
 {
@@ -367,7 +367,7 @@ DIV.divMain
 }
 .GOKEIHATCHURYO_Width     /*合計発注量*/
 {
-    width:70px;
+    width:75px;
 }
 .HATCHUTANICD_Width       /*発注単位CD*/
 {

@@ -17,6 +17,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.9.10 No.19_018  月末棚卸を行う際の未来日チェックに関する改修の件(s-958) by 田中(瑞)
 '*              : Rev 19.11.19 No.19_035  ios12,android9対応(s-978) by 川浪
 '*              : Rev 20.3.10  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 23.4.06  V2A9-419 iOS16・Android12対応（s-1161）ランクAB_No.6 by 川上
 '************************************************************************
 
 
@@ -1506,13 +1507,13 @@ function afValidateInput_MeisaiSearch(vRowNumber, vRowNumber2) {
 %>
 function asOnClickTanaAmountButton(vRowNumber, vRowNumber2, vDiff) {
     var xValue = $("#txtTanaAmount_" + vRowNumber + "_" + vRowNumber2).val() - 0;
-    xValue += vDiff;
+    xValue = (new Decimal(xValue)).add(vDiff).toNumber();
     $("#lblTanaAmount_" + vRowNumber + "_" + vRowNumber2).text(xValue).removeClass("numberAreaCurrent");
     $("#txtTanaAmount_" + vRowNumber + "_" + vRowNumber2).val(xValue);
     if (afValidateInput_MeisaiSearch(vRowNumber, vRowNumber2)) {
         asOnchangeTanaAmount(vRowNumber, vRowNumber2);
     } else {
-        xValue -= vDiff;
+        xValue = (new Decimal(xValue)).sub(vDiff).toNumber();
         $("#lblTanaAmount_" + vRowNumber + "_" + vRowNumber2).text(xValue);
         $("#txtTanaAmount_" + vRowNumber + "_" + vRowNumber2).val(xValue);
     }

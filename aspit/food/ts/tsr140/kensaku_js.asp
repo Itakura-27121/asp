@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
+'*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '************************************************************************
 
 
@@ -20,6 +21,7 @@ Sub asCreateJavascriptHtml_Kensaku()
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
+'*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '************************************************************************
     
     '-----------------------------------------------------------------------------------
@@ -83,11 +85,11 @@ $(function(){
     apKensakuParameter.addCookieDef("OutputTarget_<% cwStr(P_CON_OUTPUT_TARGET_AHEAD) %>");
     apMeisaiParameter = cfCreateParameterObj();
     <%'DateObj取得'%>
-    apUpdateDateFrom = cfCreateDateObj("dateSeisanShiireFrom", "精算仕入日(From)");
-    apUpdateDateFrom.minYear = "<% cwStr(P_CON_MIN_YEAR) %>";
+    apUpdateDateFrom = cfCreateDateObj("dateSeisanShiireFrom", "精算仕入日(From)");   
+    apUpdateDateFrom.minYear = "<% cwStr(aplngLimitMinYear) %>";
     apUpdateDateFrom.maxYear = "<% cwStr(P_CON_MAX_YEAR) %>";
     apUpdateDateTo = cfCreateDateObj("dateSeisanShiireTo", "精算仕入日(To)");
-    apUpdateDateTo.minYear = "<% cwStr(P_CON_MIN_YEAR) %>";
+    apUpdateDateTo.minYear = "<% cwStr(aplngLimitMinYear) %>";
     apUpdateDateTo.maxYear = "<% cwStr(P_CON_MAX_YEAR) %>";
 
 
@@ -499,6 +501,7 @@ function asChangeCodeShiteiMethod() {
 '*  備考        : 無し
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '************************************************************************
 %>
 function asMeisaiSearch() {
@@ -560,6 +563,11 @@ function asMeisaiSearch_success(responseText, textStatus, jqXHR) {
     case <% cwStr(G_CON_RESULT_CODE_NG_RETRY_POSSIBLE) %>:
         <%' エラー（リトライ可能） '%>
         asShowMessage("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG_RETRY_POSSIBLE) %>");
+        break;
+        <%'TODO:参照期間外のエラーの場合、アラートを表示する処理（検索と発行）【以下４行追加】（このコメントは削除します）%>
+    case <% cwStr(P_CON_RESULT_CODE_SANSHOUKIKAN_GAI) %>:
+        <%' 参照期間外 '%>
+        asShowMessage("<% Response.Write afGetMessage(P_CON_RESULT_CODE_SANSHOUKIKAN_GAI) %>");
         break;
     default:
         <%' エラー '%>
