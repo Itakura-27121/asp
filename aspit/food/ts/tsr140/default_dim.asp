@@ -102,6 +102,7 @@ Dim aplngIsSelectAll                '1:全選択, 0:全選択解除
 Dim aplngLimitMinYear               '参照期間年度(yyyy)
 Dim apstrLimitDate                  '参照期間の開始日付(yyyy/MM/dd)
 Dim apstrLimitDateMessage           '参照期間メッセージ
+Dim apstrProgramKey                 'プログラム識別キー
 
 '【帳票出力用】
 Dim bHeaderAdded                   'SendHTMLHeader内で使用するグローバル変数（※変数名固定）
