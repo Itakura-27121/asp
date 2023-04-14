@@ -4570,6 +4570,8 @@ Function afUpdateWork_OutputPrice()
     xSql = xSql & "             , WG_中間棚卸2015.[AspitID] "
     xSql = xSql & "             , WG_中間棚卸2015.[企業CD] "
     xSql = xSql & "             , WG_中間棚卸2015.[企業食材CD] "  
+    xSql = xSql & "             , WG_中間棚卸2015.[変換倍率] "
+    xSql = xSql & "             , WG_中間棚卸2015.[単位CD] "
     xSql = xSql & "             , CASE "
     xSql = xSql & "                 WHEN M_在庫ｺﾝﾄﾛｰﾙ.[税込食材単価金額表示区分] = 2 AND "
     xSql = xSql & "                 ( CASE WHEN ? >= 店舗使用食材.[新消費税区分開始日] "
@@ -4643,6 +4645,8 @@ Function afUpdateWork_OutputPrice()
     xSql = xSql & "     AND WG_中間棚卸2015.[AspitID] = TMP.[AspitID] "
     xSql = xSql & "     AND WG_中間棚卸2015.[企業CD] = TMP.[企業CD] "
     xSql = xSql & "     AND WG_中間棚卸2015.[企業食材CD] = TMP.[企業食材CD] "
+    xSql = xSql & "     AND WG_中間棚卸2015.[変換倍率] = TMP.[変換倍率] "
+    xSql = xSql & "     AND WG_中間棚卸2015.[単位CD] = TMP.[単位CD] "
 
     xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
     'UPDATE実行

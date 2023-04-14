@@ -3543,7 +3543,7 @@ End Sub
 'TODO:参照日取得の関数追加（このコメントは削除します）
 Function afGetLimitDate()
 '************************************************************************
-'*  関数名      : Sub afGetLimitDate
+'*  関数名      : Function afGetLimitDate
 '*  機能概要    : 参照期間の取得処理
 '*  引数        : 
 '*  備考        : 
@@ -3552,14 +3552,18 @@ Function afGetLimitDate()
     Dim xResultCode
     Dim xReferLimitDate
     afGetLimitDate = False
-    xResultCode = cfGetReferLimitDateByKey_ForKigyoUser("SAMPLE", xReferLimitDate)
+    xResultCode = cfGetReferLimitDateByKey_ForKigyoUser(apstrProgramKey, xReferLimitDate)
     Select Case xResultCode
     Case SQL_SUCCESS, SQL_DATA_NONE
         'OK
-        '参照期間の開始年度を取得（yyyy）
-        aplngLimitMinYear = xReferLimitDate.LimitNendo
         '参照期間の開始日付を取得(yyyy/MM/dd)
         apstrLimitDate = xReferLimitDate.LimitDate
+        '参照期間の開始年を取得（yyyy）
+        'TODO:LimitNendoを使用すると、参照区分が１や２の場合、参照期間の開始年を取得しないため、xReferLimitDate.LimitNendo - 1の処理が必要になる。（このコメントは削除します）
+        'TODO:参照区分で場合分けするのは困難だと判断したため、yyyy/MM/ddを取得し、yyyy部分のみ抽出してリストボックスに表示するよう修正。（このコメントは削除します）
+        'TODO:ex))「2023/04/02以降の参照が可能です」の場合、参照区分が１もしくは２だと、「年」のリストボックスには「2024」しか表示されず2023年を選択できない。（このコメントは削除します）
+        'aplngLimitMinYear = xReferLimitDate.LimitNendo
+        aplngLimitMinYear = Mid(apstrLimitDate, 1, 4) 
         '参照期間メッセージを取得
         apstrLimitDateMessage = xReferLimitDate.LimitDateText
     Case Else
@@ -3569,29 +3573,29 @@ Function afGetLimitDate()
         Else
             aplngResultCode = G_CON_RESULT_CODE_NG
         End If
-        Exit function
+        Exit Function
     End Select
     afGetLimitDate = True
 End Function
 
-'TODO:参照期間外判定の関数追加（このコメントは削除します）
-Function afGetLimitDateExcluded()
+'TODO:以下今後使わなければ最終的に削除（このコメントは削除します）
+'Function afGetLimitDateExcluded()
 '************************************************************************
-'*  関数名      : Sub afGetLimitDateExcluded
+'*  関数名      : Function afGetLimitDateExcluded
 '*  機能概要    : 参照期間外の判定処理
 '*  引数        : 
 '*  備考        : 
 '*  更新履歴　  : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '************************************************************************
-    afGetLimitDateExcluded = False
+'    afGetLimitDateExcluded = False
     '参照日付と精算仕入日(from)の大小比較
-    If DateDiff("d", apstrLimitDate, apdateSeisanShiireFrom) < 0 Then
+'    If DateDiff("d", apstrLimitDate, apdateSeisanShiireFrom) < 0 Then
         '参照期間外エラー    
-        Exit Function            
-    Else
+'       Exit Function            
+'    Else
         'OK 
-    End If
-    afGetLimitDateExcluded = True
-End Function
+'    End If
+'    afGetLimitDateExcluded = True
+'End Function
 
 %>
