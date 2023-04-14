@@ -69,6 +69,8 @@ Response.Clear()
     aplngOutputTarget_Ahead          = apRequestDataMap.GetLng("OutputTarget_" & P_CON_OUTPUT_TARGET_AHEAD, True)
     'TODO:プログラム識別キーを変数で保持するための処理（このコメントは削除します）
     apstrProgramKey                  = apRequestDataMap.GetStr("strProgramKey")
+    'TODO:参照期間を変数で保持するための処理（このコメントは削除します）
+    apstrLimitDate                  = apRequestDataMap.GetStr("strLimitDate")
     Call csCollectOperationLog("帳票出力")
     Call csWriteDebugLog("(kensakuAjax_preview.asp)", "apstrPdfType＝【" & apstrPdfType & "】")
     
@@ -146,10 +148,15 @@ Sub asAjaxMain()
             '参照日取得
             Exit Sub
         End If
-        If DateDiff("d", apstrLimitDate, apdateSeisanShiireFrom) < 0 Then
-            '参照期間外の判定
-            aplngResultCode = P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
-            Exit Sub
+    
+        'TODO:★参照日付が空の場合にアラート表示されないようIF分岐（このコメントは削除します）
+        If apstrLimitDate<>"" Then
+            '参照期間が0の場合は処理を行わない
+            If DateDiff("d", apstrLimitDate, apdateSeisanShiireFrom) < 0 Then
+                '参照期間外の判定
+                aplngResultCode = P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
+                Exit Sub
+            End If
         End If
     End If
         
