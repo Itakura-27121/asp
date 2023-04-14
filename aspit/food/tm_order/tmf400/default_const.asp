@@ -15,6 +15,7 @@ Response.Charset = "Shift_JIS"
 '*        　　　: Rev 18.11.21 No.18_041 食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 藤本
 '*        　　　: Rev 19.3.27 No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
+'*              : Rev 23.4.14 V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '************************************************************************
 
 '【ポータルシステムID】
@@ -202,6 +203,7 @@ Const P_CON_COL_INVOICE_REGISTRATION_NUMBER    = 78  '適格請求書発行事業者登録番
 Const P_CON_COL_KIGYO_INVOICE_SHIIRESAKI_TOUROKU_NUMBER = 86     '企業発行適格請求書_仕入先登録番号
 Const P_CON_COL_KIGYO_INVOICE_MESSAGE                   = 87     '企業発行適格請求書_確認メッセージ
 Const P_CON_COL_ZENGIN_FORMAT_TESURYO_KUBUN             = 97     '全銀フォーマット手数料区分
+Const P_CON_TENPO_TANKA_USE_KUBUN           = 98             '店舗毎単価使用区分
 
 '〇割戻設定タブ
 Const P_CON_COL_REBATE_SETTINGS_USE_KUBUN    = 58           '割戻設定使用区分
@@ -438,6 +440,10 @@ Const P_CON_SHOKUZAI_KENSAKU_CENTER_FEE_HIKAZEI = 3
 '全銀フォーマット手数料区分
 Const P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_TOHO = 1    '当方負担
 Const P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_SENPOU = 2  '先方負担
+
+'店舗毎単価使用区分
+Const P_CON_TENPO_TANKA_USE_KUBUN_NG = 0    '使用しない
+Const P_CON_TENPO_TANKA_USE_KUBUN_OK = 1  '使用する
 
 '【結果コード】
 Const P_CON_RESULT_CODE_MISHIME_HACCHU_DATA_EXIST = 101     '見締め発注データが存在する

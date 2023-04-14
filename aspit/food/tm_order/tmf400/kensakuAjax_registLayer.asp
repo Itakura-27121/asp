@@ -22,6 +22,7 @@ Response.Clear()
 '*        　　　: Rev 18.11.21 No.18_041 食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 藤本
 '*        　　　: Rev 19.3.27 No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
+'*              : Rev 23.4.14 V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '************************************************************************
     
     '--------------------------------------------------------
@@ -280,6 +281,7 @@ Function afGetKigyoShiiresakiInfoList()
     xSql = xSql & " , WK_食材.軽減税率食材存在フラグ "    '95
     xSql = xSql & " , WK_食材.非課税食材存在フラグ "      '96
     xSql = xSql & " , ISNULL([M_企業仕入先].[全銀フォーマット手数料区分],1) AS 全銀フォーマット手数料区分 " '97
+    xSql = xSql & " , ISNULL([M_企業仕入先].[店舗毎単価使用区分],0) AS 店舗毎単価使用区分 " '98
 
     xSql = xSql & " FROM [M_仕入先] WITH(NOLOCK)"
     xSql = xSql & " INNER JOIN [M_企業選択] WITH(NOLOCK) "
@@ -1139,6 +1141,21 @@ Dim xintShokuchiToriatukaiKubun
         </tr>
         <tr>
             <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TenpoTankaUseKubun')">
+                店舗毎単価使用区分
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <input type="radio" id="rdoTenpoTankaUseKubun_<% cwStr(P_CON_TENPO_TANKA_USE_KUBUN_NG) %>" name="rdoTenpoTankaUseKubun" 
+                value="<% cwStr(P_CON_TENPO_TANKA_USE_KUBUN_NG) %>" <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_TENPO_TANKA_USE_KUBUN,0), P_CON_TENPO_TANKA_USE_KUBUN_NG)) %> />
+                <label for="rdoTenpoTankaUseKubun_<% cwStr(P_CON_TENPO_TANKA_USE_KUBUN_NG) %>">使用しない</label>
+                <input type="radio" id="rdoTenpoTankaUseKubun_<% cwStr(P_CON_TENPO_TANKA_USE_KUBUN_OK) %>" name="rdoTenpoTankaUseKubun"
+                value="<% cwStr(P_CON_TENPO_TANKA_USE_KUBUN_OK) %>" <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_TENPO_TANKA_USE_KUBUN,0), P_CON_TENPO_TANKA_USE_KUBUN_OK)) %> />
+                <label for="rdoTenpoTankaUseKubun_<% cwStr(P_CON_TENPO_TANKA_USE_KUBUN_OK) %>">使用する</label>                
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
                 <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_OBmaintKubun')">
                     OBメンテ区分
                 </span>
@@ -1366,6 +1383,7 @@ Dim xintShokuchiToriatukaiKubun
                 <label for="rdoZenginFormatTesuryoKubun_<% cwStr(P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_SENPOU) %>">先方負担</label>                
             </td>
         </tr>
+        
     </table>
         
     <%'--------- 割戻設定タブ ---------- '%>

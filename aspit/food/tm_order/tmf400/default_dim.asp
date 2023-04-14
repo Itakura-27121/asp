@@ -13,6 +13,7 @@ Response.Charset = "Shift_JIS"
 '*        　　　: Rev 18.11.21 No.18_041 食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 藤本
 '*        　　　: Rev 19.3.27  No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
+'*              : Rev 23.4.14 V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '************************************************************************
 
 '【デバッグモードフラグ】
@@ -133,6 +134,7 @@ Dim apstrInvoice_ShiiresakiRegistrationNumber   '企業発行適格請求書 仕入先登録番
 Dim apblnDisplay_Invoice_ShiiresakiRegistrationNumber   '企業発行適格請求書 仕入先登録番号 テキストボックス表示フラグ(非表示項目であれば更新しない)
 Dim apstrInvoice_Message                   '企業発行適格請求書 確認メッセージ
 Dim aplngZenginFormatTesuryoKubun	       '全銀フォーマット手数料区分
+Dim aplngTenpoTankaUseKubunKubun	       '店舗毎単価使用区分
 Dim aplngRebateSettingsUseKubun	            '割戻設定使用区分
 Dim aplngRebateKingakuTaxRateKubun          '割戻金額税率区分
 Dim aplngRebateDenpyoCreateKubun            '割戻伝票作成区分
