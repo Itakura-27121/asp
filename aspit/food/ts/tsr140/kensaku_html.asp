@@ -371,6 +371,8 @@ Sub asCreateHtml_Kensaku()
         <input type="hidden" id="idSelect_Common_Func_EscapeSJIS"   aspitignore="true" value="afAjaxSearch_EscapeSJIS" />
         <input type="hidden" id="hidSenniProgramID" value="<% cwStr(Request("hidSenniProgramID"))%>"   />
         <input type="hidden" id="hid1DenpyoHyoji" value=""   />
+        <%'TODO：プログラム識別キーを変数で保持するための処理（このコメントは削除します） %>
+        <input type="hidden" id="strProgramKey"          value="<% cwStr(apstrProgramKey) %>" />
 	    <%'画面表示時取得値用hidden項目 %>
 	    <input type="hidden" id="hidReducedTaxStartDate"		        name="hidReducedTaxStartDate"			value="<%cwStr(apstrReducedTaxStartDate) %>"> <%'[M_ｺﾝﾄﾛｰﾙ].[軽減税率開始日] %>            
 </form>
