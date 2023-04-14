@@ -12,6 +12,7 @@ Sub asCreateHtml_Meisai()
 '*  更新履歴    : Rev 13.7.4   新規作成 by 佐藤
 '*              : Rev 14.7.2   No.13_023 アメイズ発注支援再構築・対応  by 吉村
 '*              : Rev 21.12.27 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*              : Rev 23.4.13  V2A9-419 iOS16-Android12対応(s-1161) by メーダーヴィ
 '************************************************************************
 Dim xTenpoRowspan
 Dim xTenpoSelectSize
@@ -48,8 +49,14 @@ Dim xKigyoNm
 	<colgroup>
 		<col width="90px">
 		<col width="430px">
-		<col width="80px">
-		<col width="250px">
+        <%		
+	    If (apintTenpoKbn = "1") Then		
+	    %>		
+	        <col width="80px">
+		    <col width="250px">
+	    <%		
+	    End If		
+	    %>	
 	</colgroup>
 	<tr>
 		<td class="cell_header" rowspan="3">

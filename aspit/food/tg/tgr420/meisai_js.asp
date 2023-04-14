@@ -11,6 +11,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*  備考        :
 '*  更新履歴    : Rev 13.7.4   新規作成 by 佐藤
 '*              : Rev 14.7.2   No.13_023 アメイズ発注支援再構築・対応  by 吉村
+'*              : Rev 23.4.13  V2A9-419 iOS16-Android12対応(s-1161) by メーダーヴィ
 '************************************************************************
 
 	'--------------------------------------------------
@@ -356,6 +357,9 @@ var xShokuzaiF = '';		// 食材CD
 		, intFcMode				: $("#idSelect_Common_Mode").val()
 		, hidTenpoKbn			: frmKensaku.hidTenpoKbn.value
 		, hidKitenDay			: frmKensaku.hidKitenDay.value
+        , hidPage               : frmKensaku.hidPage.value
+        , hidDate               : frmKensaku.hidDate.value
+        , hidTime               : frmKensaku.hidTime.value
 	   };
 	asDebugShowMap(xDataMap, "asMeisaiSearch")
 	<%' Ajax実行 '%>
@@ -829,7 +833,7 @@ function asjOutPDFOnClick(jBumonMode){
 		frmMeisai.hidselMeisaiBumon.value = frmMeisai.selBumonMeisai.value;
 	}
 
-	
+	asjSetCookie();
 	// Ajax起動処理呼び出し(PDF出力、Wk作成無、店舗CDを条件に含む)
 	asMeisaiSearch(2, 0, 1, jBumonMode);
 
@@ -845,7 +849,7 @@ function asjOutPDFOnClick(jBumonMode){
 '************************************************************************
 %>
 function asjOutPDFAllOnClick(){
-	
+    asjSetCookie();
 	// Ajax起動処理呼び出し(PDF出力、Wk作成無、店舗CDを条件に含まない)
 	asMeisaiSearch(2, 0, 0, 0);
 }
