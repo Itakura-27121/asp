@@ -721,11 +721,11 @@ dim xIdx
 		else{
 			//Œ´‰¿ŒvŽZ
 			if (frmKakunin.txtGenkaRateOld.value!="" && (Number(frmKakunin.txtGenkaOld.value)==0 || frmKakunin.txtGenkaOld.value=="")){
-			apNumber=frmKakunin.txtBaikaOld.value*frmKakunin.txtGenkaRateOld.value;
-			    frmKakunin.txtGenkaOld.value=csRoundNumber(apNumber,1,1)/100;
+			    apNumber=frmKakunin.txtBaikaOld.value*frmKakunin.txtGenkaRateOld.value/100;
+			    frmKakunin.txtGenkaOld.value=csRoundNumber(apNumber,1,1);
 			    if (frmKakunin.txtGenkaOld.value=="NaN"){
-					frmKakunin.txtGenkaOld.value=0;}}}
-}
+			        frmKakunin.txtGenkaOld.value=0;}}}
+    }
 	
 	function afKeisanNew(apIdx)
 	{
@@ -740,11 +740,11 @@ dim xIdx
 		else{
 			//Œ´‰¿ŒvŽZ
 			if (frmKakunin.txtGenkaRateNew.value!="" && (Number(frmKakunin.txtGenkaNew.value)==0 || frmKakunin.txtGenkaNew.value=="")){
-					apNumber=frmKakunin.txtBaikaNew.value*frmKakunin.txtGenkaRateNew.value;
-				frmKakunin.txtGenkaNew.value=csRoundNumber(apNumber,1,1)/100;
-				if (frmKakunin.txtGenkaNew.value=="NaN"){
-					frmKakunin.txtGenkaNew.value=0;}}}
-}
+			    apNumber=frmKakunin.txtBaikaNew.value*frmKakunin.txtGenkaRateNew.value/100;
+			    frmKakunin.txtGenkaNew.value=csRoundNumber(apNumber,1,1);
+			    if (frmKakunin.txtGenkaNew.value=="NaN"){
+			        frmKakunin.txtGenkaNew.value=0;}}}
+    }
 	
 	function afRecipeKeisan()
 	{
