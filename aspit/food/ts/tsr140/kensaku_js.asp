@@ -173,10 +173,10 @@ $(function(){
             
 			    <%'クッキー値保存 '%>
                 apKensakuParameter.saveCookie();
-			    
+
 			    $("#hid1DenpyoHyoji").val(1);
 			    
-                <%'プレビュー実行'%>
+                <%'プレビュー実行'%>                       
                 asPreview("imgCmdDenpyo");
                 break;
         }
@@ -564,7 +564,7 @@ function asMeisaiSearch_success(responseText, textStatus, jqXHR) {
         <%' エラー（リトライ可能） '%>
         asShowMessage("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG_RETRY_POSSIBLE) %>");
         break;
-        <%'TODO:参照期間外のエラーの場合、アラートを表示する処理（検索と発行）【以下４行追加】（このコメントは削除します）%>
+        <%'TODO:参照期間外のエラーの場合、アラートを表示する処理（検索）【以下４行追加】（このコメントは削除します）%>
     case <% cwStr(P_CON_RESULT_CODE_SANSHOUKIKAN_GAI) %>:
         <%' 参照期間外 '%>
         asShowMessage("<% Response.Write afGetMessage(P_CON_RESULT_CODE_SANSHOUKIKAN_GAI) %>");
@@ -863,6 +863,14 @@ function asPreview(vObjId) {
                 default:
                     <%' エラー '%>
                     if(vObjId == "imgCmdDenpyo"){
+                        <%'TODO:参照期間外の場合は明細部にアラート表示(このコメントは削除します)'%>
+                        <%'参照期間外の場合、エラー内容を明細部に表示'%>
+                        if (json.lngResultCode == <% cwStr(P_CON_RESULT_CODE_SANSHOUKIKAN_GAI) %>){
+                            asShowMessage(json.strResultMessage);
+                            <%' 検索条件入力部非表示化 '%>
+                            asToggleDivKensaku(false);
+                            break;
+                        }
                         alert("対象伝票がありません。再度検索してください。");
                         $("#strDenpyoBangouFrom").focus();
                     }else{
