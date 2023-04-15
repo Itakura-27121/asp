@@ -4,7 +4,7 @@
 '*  モジュール名    : vbScript汎用関数(gm用)
 '*  機能概要        :
 '*  備考            :
-'*  更新履歴        : Rev 22.7.15  新規作成 by 白水
+'*  更新履歴        : Rev 22.7.15 No.293 販売チャネル別利益管理機能の作成について（s-1135） 新規作成 by 白水
 '************************************************************************
 
 Function cfGetHanbaichData(xKigyoCd,ByRef xHanbaichTotalData,ByRef xHanbaichData)
@@ -17,7 +17,7 @@ Function cfGetHanbaichData(xKigyoCd,ByRef xHanbaichTotalData,ByRef xHanbaichData
 '*      　　　: xHanbaichData       (OUT)検索データ総数
 '*  戻り値　　: 無し
 '*  備考　　　: True:成功 、False:失敗
-'*  更新履歴　: Rev 22.7.14 版数を001とする  by 白水
+'*  更新履歴　: Rev 22.7.14 No.293 販売チャネル別利益管理機能の作成について（s-1135） 版数を001とする  by 白水
 '************************************************************************
 
 	cfGetHanbaichData = False

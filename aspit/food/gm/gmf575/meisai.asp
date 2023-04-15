@@ -733,16 +733,16 @@ dim xIdx
 		if (apIdx==1){
 			//Œ´‰¿—¦ŒvŽZ
 			if (frmKakunin.txtGenkaNew.value!="" && frmKakunin.txtBaikaNew.value!="" && Number(frmKakunin.txtBaikaNew.value)!=0 && (Number(frmKakunin.txtGenkaRateNew.value)==0 || frmKakunin.txtGenkaRateNew.value=="")){
-			    apNumber=frmKakunin.txtBaikaNew.value*frmKakunin.txtGenkaRateNew.value/100;
-			    frmKakunin.txtGenkaNew.value=csRoundNumber(apNumber,1,1);
+			    apNumber=frmKakunin.txtGenkaNew.value/frmKakunin.txtBaikaNew.value*100*100;
+			    frmKakunin.txtGenkaRateNew.value=csRoundNumber(apNumber,1,1)/100;
 			    if (frmKakunin.txtGenkaRateNew.value=="NaN"){
 					frmKakunin.txtGenkaRateNew.value=0;}}}
 		else{
 			//Œ´‰¿ŒvŽZ
 			if (frmKakunin.txtGenkaRateNew.value!="" && (Number(frmKakunin.txtGenkaNew.value)==0 || frmKakunin.txtGenkaNew.value=="")){
-					apNumber=frmKakunin.txtBaikaNew.value*frmKakunin.txtGenkaRateNew.value;
-				frmKakunin.txtGenkaNew.value=csRoundNumber(apNumber,1,1)/100;
-				if (frmKakunin.txtGenkaNew.value=="NaN"){
+			    apNumber=frmKakunin.txtBaikaNew.value*frmKakunin.txtGenkaRateNew.value/100;
+			    frmKakunin.txtGenkaNew.value=csRoundNumber(apNumber,1,1);
+			    if (frmKakunin.txtGenkaNew.value=="NaN"){
 					frmKakunin.txtGenkaNew.value=0;}}}
 }
 	
