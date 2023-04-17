@@ -39,7 +39,6 @@ Function afGetMessage(ByVal vErrorCode)
     Case G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
         '"現在アクセスが集中しているか、処理に時間がかかっている可能性があります。<br>大変申し訳ありませんが、 しばらく時間をあけてから再度実行してください。<br>※検索条件がある場合は項目を絞り込んでから再度実行してください。"
         xMessage = MSG_ERR001
-    'TODO: 2023/04/11 以下2行追加（このコメントは削除します）。【処理内容：エラーメッセージを設定】
 	Case P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
         xMessage = "参照期間外です。<br>" & apstrLimitDate & "以降のデータが参照可能です。"    
     Case Else
@@ -3540,7 +3539,6 @@ Sub asSetShiirebiSearchMode(ByVal vTargetTable)
     End If
 End Sub
 
-'TODO:参照日取得の関数追加（このコメントは削除します）
 Function afGetLimitDate()
 '************************************************************************
 '*  関数名      : Function afGetLimitDate
@@ -3556,18 +3554,14 @@ Function afGetLimitDate()
     Select Case xResultCode
     Case SQL_SUCCESS, SQL_DATA_NONE
         'SQL_OK
-        'TODO:★空の場合にエラーが発生しないようIF分岐（このコメントは削除します）
-        If apstrLimitDate = "初期表示" Or apstrLimitDate<>"" Then
-           '初期表示の場合、または参照期間の開始日付が空でない場合
-           '参照期間の開始日付を取得(yyyy/MM/dd)
+        If xReferLimitDate.LimitDate <> "" Then
+            '参照期間の開始日付が空でない場合
+            '参照期間の開始日付を設定(yyyy/MM/dd)
             apstrLimitDate = xReferLimitDate.LimitDate
-            If apstrLimitDate <> "" Then
-                '参照期間の開始日付が空でない場合
-                '参照期間の開始年を取得（yyyy）
-                aplngLimitMinYear = left(apstrLimitDate, 4) 
-                '参照期間メッセージを取得
-                apstrLimitDateMessage = xReferLimitDate.LimitDateText
-            End If
+            '参照期間の開始年を抽出（yyyy）
+            aplngLimitMinYear = left(apstrLimitDate, 4) 
+            '参照期間メッセージを設定
+            apstrLimitDateMessage = xReferLimitDate.LimitDateText
         End If
     Case Else
         'SQL_NG
@@ -3580,41 +3574,5 @@ Function afGetLimitDate()
     End Select
     afGetLimitDate = True
 End Function
-    
-'TODO:参照期間メッセージのHTML（このコメントは削除します）
-Sub asCreateHtml_ReferLimitDate()
-'************************************************************************************
-'*  関数名      : Sub asCreateHtml_ReferLimitDate()
-'*  機能概要    : 参照期間のHTMLを出力する
-'*  引数        : 無し
-'*  備考        : 
-'*  更新履歴　  : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
-'************************************************************************************
-
-%>
-    <span class="forMessage"><%cwStr(apstrLimitDateMessage)%></span>
-    <input type="hidden" id="hidReferLimitDateResult" value="0" />
-<%
-End Sub
-
-'TODO:以下今後使わなければ最終的に削除（このコメントは削除します）
-'Function afGetLimitDateExcluded()
-'************************************************************************
-'*  関数名      : Function afGetLimitDateExcluded
-'*  機能概要    : 参照期間外の判定処理
-'*  引数        : 
-'*  備考        : 
-'*  更新履歴　  : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
-'************************************************************************
-'    afGetLimitDateExcluded = False
-    '参照日付と精算仕入日(from)の大小比較
-'    If DateDiff("d", apstrLimitDate, apdateSeisanShiireFrom) < 0 Then
-        '参照期間外エラー    
-'       Exit Function            
-'    Else
-        'OK 
-'    End If
-'    afGetLimitDateExcluded = True
-'End Function
 
 %>
