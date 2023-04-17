@@ -109,12 +109,8 @@ Const P_CON_DENPYO_RANGE  = 2	'範囲指定
 Const P_CON_MAX_CODE_MULTIPLE = 200
 '表示件数初期値
 Const P_CON_MAX_COUNT_DEFAULT = 10
-'年最小値・最大値
-'TODO:コメントアウトした処理は最終的に削除します（このコメントは削除します）
-'Dim P_CON_MIN_YEAR
+'年最大値
 Dim P_CON_MAX_YEAR
-'TODO:コメントアウトした処理は最終的に削除します（このコメントは削除します）
-'P_CON_MIN_YEAR = (Year(Now)-1)
 P_CON_MAX_YEAR = (Year(Now)+1)
 
 '【表示件数リスト】

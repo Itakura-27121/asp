@@ -564,7 +564,6 @@ function asMeisaiSearch_success(responseText, textStatus, jqXHR) {
         <%' エラー（リトライ可能） '%>
         asShowMessage("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG_RETRY_POSSIBLE) %>");
         break;
-        <%'TODO:参照期間外のエラーの場合、アラートを表示する処理（検索）【以下４行追加】（このコメントは削除します）%>
     case <% cwStr(P_CON_RESULT_CODE_SANSHOUKIKAN_GAI) %>:
         <%' 参照期間外 '%>
         asShowMessage("<% Response.Write afGetMessage(P_CON_RESULT_CODE_SANSHOUKIKAN_GAI) %>");
