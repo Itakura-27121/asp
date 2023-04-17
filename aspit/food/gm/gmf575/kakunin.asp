@@ -694,14 +694,14 @@ Sub asEditHTML()
 			<input type="hidden" name="txtBaikaNew" value="<% = Request("txtBaikaNew") %>"></td></tr>
 	<tr>
 		<td noWrap bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">Œ´‰¿</font></td>
-		<td width="100px" height="26px" bgcolor="<% = MASTER_TABLE_FIELD %>"colspan="2">&nbsp;<label><% = formatnumber(Request("txtGenkaOld"),2,-1,0,-1) %></label>
+		<td width="100px" height="26px" bgcolor="<% = MASTER_TABLE_FIELD %>"colspan="2">&nbsp;<label><% = formatnumber(Request("txtGenkaOld"),0,-1,0,-1) %></label>
 			<input type="hidden" name="txtGenkaOld" value="<% = Request("txtGenkaOld") %>"><!--</td>			
 			
 		<td width="100px" noWrap bgcolor="<% = MASTER_TABLE_FIELD %>" style="text-align:right"><label <%=agstrVisible%>><%=formatnumber(apLngRecipePrice,0,-1,0,-1)%></label>-->
 			<input type="hidden" name="hidRecipePrice" value="<% = apLngRecipePrice %>"></td>
 		<td width="100px" height="26px" bgcolor="<% = MASTER_TABLE_FIELD %>">&nbsp;
 		<%if Request("txtGenkaNew") <> "" then%>
-			<label><% = formatnumber(Request("txtGenkaNew"),2,-1,0,-1) %></label>
+			<label><% = formatnumber(Request("txtGenkaNew"),0,-1,0,-1) %></label>
 		<%end if%>	
 			<input type="hidden" name="txtGenkaNew" value="<% = Request("txtGenkaNew") %>"><!--</td>
 		<td width="100px" noWrap bgcolor="<% = MASTER_TABLE_FIELD %>" style="text-align:right"><label <%=agstrVisible%>><%=formatnumber(apLngRecipePriceNew,0,-1,0,-1)%></label>-->
