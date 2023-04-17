@@ -579,9 +579,9 @@ function afKeisan(apIdx,apZeiKbn)
 	if (apIdx==1){
 		//Œ´‰¿—¦ŒvŽZ
 		if (frmKakunin.txtGenkaOld.value!="" && frmKakunin.txtBaikaOld.value!="" && Number(frmKakunin.txtBaikaOld.value)!=0 && (Number(frmKakunin.txtGenkaRateOld.value)==0 || frmKakunin.txtGenkaRateOld.value=="")){
-			apNumber=frmKakunin.txtGenkaOld.value/apBaika*100*100;
-			frmKakunin.txtGenkaRateOld.value=csRoundNumber(apNumber,1,1)/100;
-			if (frmKakunin.txtGenkaRateOld.value=="NaN"){
+		    apNumber=frmKakunin.txtGenkaOld.value/apBaika*100*100;
+		    frmKakunin.txtGenkaRateOld.value=csRoundNumber(apNumber,1,1)/100;
+		    if (frmKakunin.txtGenkaRateOld.value=="NaN"){
 				frmKakunin.txtGenkaRateOld.value=0;}}
 		if (frmKakunin.hidRecipe.value!="" && frmKakunin.txtBaikaOld.value!=""){
 			apNumber=frmKakunin.hidRecipe.value/apBaika*100*100;

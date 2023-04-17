@@ -77,7 +77,6 @@ Response.Clear()
     aplngOutputTarget_Ahead          = apRequestDataMap.GetLng("OutputTarget_" & P_CON_OUTPUT_TARGET_AHEAD, True)
     aplngPushSelectAll               = apRequestDataMap.GetLng("lngPushSelectAll", 0)
     aplngIsSelectAll                 = apRequestDataMap.GetLng("lngIsSelectAll", 0)
-    'TODO:プログラム識別キーを変数で保持するための処理（このコメントは削除します）
     apstrProgramKey                  = apRequestDataMap.GetStr("strProgramKey")
     
     '仕入日設定
@@ -147,17 +146,20 @@ Sub asAjaxMain()
         Exit Sub
     End If
 
-    'TODO:参照日取得処理（このコメントは削除します）
     If Trim(Session("ComType")) <> CON_ASPIT Then
         '管理者以外ログインの場合
         If Not afGetLimitDate() Then
             '参照日取得
             Exit Sub
         End If
-        If DateDiff("d", apstrLimitDate, apdateSeisanShiireFrom) < 0 Then
-            '参照期間外の判定
-            aplngResultCode = P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
-            Exit Sub
+
+        If apstrLimitDate<>"" Then
+            '参照日付が空の場合は処理を行わない
+            If DateDiff("d", apstrLimitDate, apdateSeisanShiireFrom) < 0 Then
+                '参照期間外の判定
+                aplngResultCode = P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
+                Exit Sub
+            End If
         End If
     End If
 

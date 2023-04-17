@@ -77,7 +77,6 @@ Const P_CON_COL_KIGYO_DENPYO_NO   = 2    '-- 企業伝票番号
 Const P_CON_RESULT_CODE_KIGYO_MASTER_NONE           = 101       '企業マスタが登録されていません。
 Const P_CON_RESULT_CODE_TENPO_MASTER_NONE           = 102       '店舗マスタが登録されていません。
 Const P_CON_RESULT_CODE_SHIIRESAKI_MASTER_NONE      = 103       '仕入先マスタが登録されていません。
-'TODO: 2023/04/11 以下1行追加（このコメントは削除します）　【処理内容：結果コードの設定】
 Const P_CON_RESULT_CODE_SANSHOUKIKAN_GAI            = 104       '参照期間外です。<br>yyyy/mm/dd以降のデータが参照可能です。
 
 '【区分値】
@@ -110,12 +109,8 @@ Const P_CON_DENPYO_RANGE  = 2	'範囲指定
 Const P_CON_MAX_CODE_MULTIPLE = 200
 '表示件数初期値
 Const P_CON_MAX_COUNT_DEFAULT = 10
-'年最小値・最大値
-'TODO:コメントアウトした処理は最終的に削除します（このコメントは削除します）
-'Dim P_CON_MIN_YEAR
+'年最大値
 Dim P_CON_MAX_YEAR
-'TODO:コメントアウトした処理は最終的に削除します（このコメントは削除します）
-'P_CON_MIN_YEAR = (Year(Now)-1)
 P_CON_MAX_YEAR = (Year(Now)+1)
 
 '【表示件数リスト】

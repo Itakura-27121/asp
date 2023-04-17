@@ -67,7 +67,6 @@ Response.Clear()
     aplngAhead                       = apRequestDataMap.GetLng("Ahead", P_CON_AHEAD_EVERY)
     aplngOutputTarget_Report         = apRequestDataMap.GetLng("OutputTarget_" & P_CON_OUTPUT_TARGET_REPORT, True)
     aplngOutputTarget_Ahead          = apRequestDataMap.GetLng("OutputTarget_" & P_CON_OUTPUT_TARGET_AHEAD, True)
-    'TODO:プログラム識別キーを変数で保持するための処理（このコメントは削除します）
     apstrProgramKey                  = apRequestDataMap.GetStr("strProgramKey")
     Call csCollectOperationLog("帳票出力")
     Call csWriteDebugLog("(kensakuAjax_preview.asp)", "apstrPdfType＝【" & apstrPdfType & "】")
@@ -139,17 +138,20 @@ Sub asAjaxMain()
     
     Set xParameterList = New ParameterList
 
-    'TODO:参照日取得処理（このコメントは削除します）
     If Trim(Session("ComType")) <> CON_ASPIT Then
         '管理者以外ログインの場合
         If Not afGetLimitDate() Then
             '参照日取得
             Exit Sub
         End If
-        If DateDiff("d", apstrLimitDate, apdateSeisanShiireFrom) < 0 Then
-            '参照期間外の判定
-            aplngResultCode = P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
-            Exit Sub
+    
+        If apstrLimitDate<>"" Then
+            '参照日付が空の場合は処理を行わない
+            If DateDiff("d", apstrLimitDate, apdateSeisanShiireFrom) < 0 Then
+                '参照期間外の判定
+                aplngResultCode = P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
+                Exit Sub
+            End If
         End If
     End If
         

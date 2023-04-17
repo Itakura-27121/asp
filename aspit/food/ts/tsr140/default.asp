@@ -23,7 +23,6 @@ If agblnDebugMode Then
     agstrLogName = SESSION("PROCID") & "_DebugMode"
 Else
     agstrLogName = SESSION("PROCID")
-    'TODO:プログラム識別キーを変数で保持するための処理（このコメントは削除します）
     apstrProgramKey = SESSION("PROCID")
 End If
 aplngFcMode = G_CON_FC_MODE_NORMAL

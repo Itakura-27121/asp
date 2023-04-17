@@ -89,8 +89,6 @@ Sub asCreateHtml_Kensaku()
                 <input type="text" id="dateSeisanShiireTo_Y" name="selYear" class="txtNum4" value="<%=cfYear(apdateSeisanShiireTo)%>" maxlength="4" onchange="afGetYoubi();" style="vertical-align: middle;">
 			<%Else %>
             <select id="dateSeisanShiireTo_Y" aspitdate="true">
-                <% 'TODO:コメントアウトした処理は最終的に削除。（このコメントは削除します） %>
-                <% 'Call csMakeNumberList(P_CON_MIN_YEAR, P_CON_MAX_YEAR, 4, cfYear(apdateSeisanShiireTo), NULL) %>
                 <% Call csMakeNumberList(aplngLimitMinYear, P_CON_MAX_YEAR, 4, cfYear(apdateSeisanShiireFrom), NULL) %>
             </select>年
 			<%End If %>
@@ -344,14 +342,10 @@ Sub asCreateHtml_Kensaku()
 	<table width="100%">
 	<tr>
 		<td>
-            <%'TODO:管理者以外ログオン時に参照可能期間のメッセージを表示する処理【6行追加】（このコメントは削除します） %>
-            <%'TODO:フォントや色、文字の大きさを調整すること！（このコメントは削除します） %>
-             <%If Trim(Session("ComType")) <> CON_ASPIT Then%>
-                    <!-- 参照期間メッセージ -->
-                    <div id="divSanshou">
-                    <%=apstrLimitDateMessage%>
-                    </div>
-                <%End If%>
+            <%If Trim(Session("ComType")) <> CON_ASPIT and apstrLimitDateMessage <> "" Then%>
+                <!-- 参照期間メッセージ -->
+                <span class="forMessage"><%cwStr(apstrLimitDateMessage)%></span>
+            <%End If%>
             <img src="<% cwStr(G_CON_IMG_BTN_SUB_RESET) %>" name="imgReset" class="img_button right" style="margin-top: 10px;" alt="入力リセット" title="入力リセット" />
 		</td>
 	</tr>
@@ -371,7 +365,6 @@ Sub asCreateHtml_Kensaku()
         <input type="hidden" id="idSelect_Common_Func_EscapeSJIS"   aspitignore="true" value="afAjaxSearch_EscapeSJIS" />
         <input type="hidden" id="hidSenniProgramID" value="<% cwStr(Request("hidSenniProgramID"))%>"   />
         <input type="hidden" id="hid1DenpyoHyoji" value=""   />
-        <%'TODO：プログラム識別キーを変数で保持するための処理（このコメントは削除します） %>
         <input type="hidden" id="strProgramKey"          value="<% cwStr(apstrProgramKey) %>" />
 	    <%'画面表示時取得値用hidden項目 %>
 	    <input type="hidden" id="hidReducedTaxStartDate"		        name="hidReducedTaxStartDate"			value="<%cwStr(apstrReducedTaxStartDate) %>"> <%'[M_ｺﾝﾄﾛｰﾙ].[軽減税率開始日] %>            
