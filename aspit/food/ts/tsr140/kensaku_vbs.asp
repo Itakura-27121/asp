@@ -85,9 +85,6 @@ Sub asInitialize_Kensaku()
     '参照日を取得
     If Trim(Session("ComType")) <> CON_ASPIT Then
         '管理者以外ログインの場合
-        'TODO:初期表示の場合、apstrLimitDateが空なので関数内での空分岐に引っかかってしまう。そのため、ここで値を設定。（このコメントは削除します）
-        '初期表示の場合、afGetLimitDate関数内の空文字判定で空判定とならないよう値を設定
-        apstrLimitDate = "初期表示"
         If Not afGetLimitDate() Then
             Exit Sub
         End If

@@ -3556,18 +3556,15 @@ Function afGetLimitDate()
     Select Case xResultCode
     Case SQL_SUCCESS, SQL_DATA_NONE
         'SQL_OK
-        'TODO:★空の場合にエラーが発生しないようIF分岐（このコメントは削除します）
-        If apstrLimitDate = "初期表示" Or apstrLimitDate<>"" Then
-           '初期表示の場合、または参照期間の開始日付が空でない場合
-           '参照期間の開始日付を取得(yyyy/MM/dd)
+        'TODO:空の場合にエラーが発生しないようIF分岐（このコメントは削除します）
+        If xReferLimitDate.LimitDate <> "" Then
+            '参照期間の開始日付が空でない場合
+            '参照期間の開始日付を取得(yyyy/MM/dd)
             apstrLimitDate = xReferLimitDate.LimitDate
-            If apstrLimitDate <> "" Then
-                '参照期間の開始日付が空でない場合
-                '参照期間の開始年を取得（yyyy）
-                aplngLimitMinYear = left(apstrLimitDate, 4) 
-                '参照期間メッセージを取得
-                apstrLimitDateMessage = xReferLimitDate.LimitDateText
-            End If
+            '参照期間の開始年を取得（yyyy）
+            aplngLimitMinYear = left(apstrLimitDate, 4) 
+            '参照期間メッセージを取得
+            apstrLimitDateMessage = xReferLimitDate.LimitDateText
         End If
     Case Else
         'SQL_NG
@@ -3581,22 +3578,6 @@ Function afGetLimitDate()
     afGetLimitDate = True
 End Function
     
-'TODO:参照期間メッセージのHTML（このコメントは削除します）
-Sub asCreateHtml_ReferLimitDate()
-'************************************************************************************
-'*  関数名      : Sub asCreateHtml_ReferLimitDate()
-'*  機能概要    : 参照期間のHTMLを出力する
-'*  引数        : 無し
-'*  備考        : 
-'*  更新履歴　  : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
-'************************************************************************************
-
-%>
-    <span class="forMessage"><%cwStr(apstrLimitDateMessage)%></span>
-    <input type="hidden" id="hidReferLimitDateResult" value="0" />
-<%
-End Sub
-
 'TODO:以下今後使わなければ最終的に削除（このコメントは削除します）
 'Function afGetLimitDateExcluded()
 '************************************************************************

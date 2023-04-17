@@ -346,13 +346,10 @@ Sub asCreateHtml_Kensaku()
 		<td>
             <%'TODO:管理者以外ログオン時に参照可能期間のメッセージを表示する処理【6行追加】（このコメントは削除します） %>
             <%'TODO:フォントや色、文字の大きさを調整すること！（このコメントは削除します） %>
-             <%If Trim(Session("ComType")) <> CON_ASPIT Then%>
-                    <!-- 参照期間メッセージ -->
-                    <div id="divSanshou">
-                    <%'=apstrLimitDateMessage%>
-                    <%Call asCreateHtml_ReferLimitDate()%>
-                    </div>
-                <%End If%>
+            <%If Trim(Session("ComType")) <> CON_ASPIT and apstrLimitDateMessage <> "" Then%>
+                <!-- 参照期間メッセージ -->
+                <span class="forMessage"><%cwStr(apstrLimitDateMessage)%></span>
+            <%End If%>
             <img src="<% cwStr(G_CON_IMG_BTN_SUB_RESET) %>" name="imgReset" class="img_button right" style="margin-top: 10px;" alt="入力リセット" title="入力リセット" />
 		</td>
 	</tr>
@@ -374,9 +371,6 @@ Sub asCreateHtml_Kensaku()
         <input type="hidden" id="hid1DenpyoHyoji" value=""   />
         <%'TODO：プログラム識別キーを変数で保持するための処理（このコメントは削除します） %>
         <input type="hidden" id="strProgramKey"          value="<% cwStr(apstrProgramKey) %>" />
-        <%'TODO：参照期間を変数で保持するための処理。参照期間を保持しないと空文字判定で空文字だと認識されてしまうため。あくまで空文字の判定のみに使用（このコメントは削除します） %>
-        <%'参照期間の空文字判定用hidden項目 %>
-        <input type="hidden" id="strLimitDate"          value="<% cwStr(apstrLimitDate) %>" />
 	    <%'画面表示時取得値用hidden項目 %>
 	    <input type="hidden" id="hidReducedTaxStartDate"		        name="hidReducedTaxStartDate"			value="<%cwStr(apstrReducedTaxStartDate) %>"> <%'[M_ｺﾝﾄﾛｰﾙ].[軽減税率開始日] %>            
 </form>

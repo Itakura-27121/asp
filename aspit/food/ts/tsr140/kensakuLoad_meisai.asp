@@ -79,8 +79,6 @@ Response.Clear()
     aplngIsSelectAll                 = apRequestDataMap.GetLng("lngIsSelectAll", 0)
     'TODO:プログラム識別キーを変数で保持するための処理（このコメントは削除します）
     apstrProgramKey                  = apRequestDataMap.GetStr("strProgramKey")
-    'TODO:参照期間を変数で保持するための処理（このコメントは削除します）
-    apstrLimitDate                  = apRequestDataMap.GetStr("strLimitDate")
     
     '仕入日設定
     If apstrSourceId = "" Then
@@ -156,9 +154,9 @@ Sub asAjaxMain()
             '参照日取得
             Exit Sub
         End If
-        'TODO:★参照日付が空の場合にアラート表示されないようIF分岐（このコメントは削除します）
+        'TODO:参照日付が空の場合にアラート表示されないようIF分岐（このコメントは削除します）
         If apstrLimitDate<>"" Then
-            '参照期間が0の場合は処理を行わない
+            '参照日付が空の場合は処理を行わない
             If DateDiff("d", apstrLimitDate, apdateSeisanShiireFrom) < 0 Then
                 '参照期間外の判定
                 aplngResultCode = P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
