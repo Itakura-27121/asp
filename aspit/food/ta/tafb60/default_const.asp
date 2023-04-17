@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 定数および、実質的に定数であるモジュールグローバル変数の宣言
 '*  備考        : 
 '*  更新履歴    : Rev 16.10.7 新規作成 by 吉村み
+'*              : Rev 23.3.9  V2A9-419 iOS16・Android12対応(s-1161)ランクAB_No.30 by 川上
 '************************************************************************
 
 '【ポータルシステムID】
@@ -35,10 +36,12 @@ Dim apstrComType
 Dim apstrWkComType
 Dim apblnIsAspit    'Aspit管理者の場合True（年のテキスト表示判定など）
 Dim apblnIsTenpo    '店舗ユーザログインの場合True
+Dim apblnIsSV       'SVRユーザログインの場合True
 apstrComType    = Trim(Session("ComType"))
 apstrWkComType  = Trim(Session("wk_ComType"))
 apblnIsAspit    = (apstrComType = CON_ASPIT)
 apblnIsTenpo    = (apstrWkComType = CON_TENPO)
+apblnIsSV       = (apstrWkComType = CON_SV)
 
 '【ログオン企業CD】
 Dim aplngLogonKigyoCd
