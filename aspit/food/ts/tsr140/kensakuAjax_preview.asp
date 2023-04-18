@@ -145,16 +145,19 @@ Sub asAjaxMain()
             Exit Sub
         End If
     
-        If apstrLimitDate<>"" Then
-            '参照日付が空の場合は処理を行わない
-            If DateDiff("d", apstrLimitDate, apdateSeisanShiireFrom) < 0 Then
-                '参照期間外の判定
-                aplngResultCode = P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
-                Exit Sub
+        If apRequestDataMap.GetStr("hid1DenpyoHyoji") = "" Then
+            '「１伝票を表示する」押下以外の場合
+            If apstrLimitDate <> "" Then
+                '参照日付が空の場合、処理を行わない
+                If DateDiff("d", apstrLimitDate, apdateSeisanShiireFrom) < 0 Then
+                    '参照期間外の判定
+                    aplngResultCode = P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
+                    Exit Sub
+                End If
             End If
         End If
     End If
-        
+
     '情報のセット(ループ数など)
     Call asSetShiireSearchInfo()
 

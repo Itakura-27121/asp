@@ -215,6 +215,7 @@ Function afInsertWork_MeisaiSearch()
 '*  XV—š—ğ    : Rev 16.8.25 V‹Kì¬ by ‹g‘º‚İ
 '*              : Rev 17.10.4 Šé‹ÆHŞ–¼Ì‚ğ M_Šé‹ÆHŞ ‚©‚çæ“¾‚·‚é‚æ‚¤‚ÉC³ by ¼”ö
 '*              : Rev 19.7.18  No.18_015 ŒyŒ¸Å—¦‘Î‰(s-57) - ‡Bó”­’Fo—Í‹@”\ by —Í‹v
+'*              : Rev 23.4.12  V2A9-453 ”[•i–¾×‘‚Ì•ÛŠúŠÔ‚Ì‰„’·‘Î‰is-1207j by ‹g“c
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -507,12 +508,18 @@ Function afInsertWork_MeisaiSearch()
             xSql = xSql & " AND [d“ü“`•[].[Šé‹Æ“`•[”Ô†] = ?"
             Call xParameterList.AddNumeric(Request("hidDenpyoNum"), 8, 0)    '“`•[”Ô†From, numeric(8, 0)
     
-        '1“`•[•\¦‚·‚éƒ{ƒ^ƒ“‚È‚ç‚ÎA“`•[”Ô†‚ÌğŒ‚Ì‚İg‚¤
+        '1“`•[•\¦‚·‚éƒ{ƒ^ƒ“‚È‚ç‚ÎA“`•[”Ô†‚Æ¸Zd“ü“ú‚ÌğŒ‚ğg‚¤
         ElseIf apRequestDataMap.GetStr("hid1DenpyoHyoji") <> "" Then
             xSql = xSql & " AND [d“ü“`•[].[Šé‹Æ“`•[”Ô†] = ?"
             xSql = xSql & " AND [d“ü“`•[].[“`•[‹æ•ª] <> 2"
-            Call xParameterList.AddNumeric(apstrDenpyoBangouFrom, 8, 0)      '“`•[”Ô†From, numeric(8, 0)
-    
+            Call xParameterList.AddNumeric(apstrDenpyoBangouFrom, 8, 0)      '“`•[”Ô†From, numeric(8, 0)  
+            If apstrLimitDate <> "" Then
+                'QÆ“ú•t‚ª‹ó‚Å‚È‚¢ê‡
+                '¸Zd“ü“ú‚ªQÆŠúŠÔ“à‚Ì“`•[‚Å‚ ‚é‚©ƒ`ƒFƒbƒN
+                xSql = xSql & " AND [d“ü“`•[].¸Zd“ü“ú >= ?"
+                Call xParameterList.AddVarchar(apstrLimitDate, 10)  'QÆ“ú•t(yyyy/MM/dd), varchar(10)
+            End If
+              
         '‚»‚¤‚Å‚È‚¯‚ê‚ÎAˆÈ‰º‚ÌğŒg‚¤
         Else 
             'd“üæCDi
