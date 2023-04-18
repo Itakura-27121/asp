@@ -22,7 +22,7 @@ Response.Clear()
 '*        　　　: Rev 18.11.21 No.18_041 食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 藤本
 '*        　　　: Rev 19.3.27 No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
-'*              : Rev 23.4.14 V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
+'*              : Rev 23.4.17 V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '************************************************************************
     
     '--------------------------------------------------------
@@ -119,6 +119,17 @@ Sub asMain_registLayer()
         Exit Sub
     End If
 
+    '--------------------------------------------------------
+    ' 'M_FTP企業管理_新の存在チェック(店舗毎単価使用区分 表示用)
+    '--------------------------------------------------------
+    apblnTenpogotoTankaUseKubunFlg = afIsExistFTPKigyoKanriNew()
+
+    '--------------------------------------------------------
+    ' '取引設定マスタでのＮ価取得(店舗毎単価使用区分 非活性用)
+    '--------------------------------------------------------
+    apblnTorihikiSetteiNkaUseKubunFlg = afIsExistTorihikiSetteiNkaUseKubun()
+
+    '--------------------------------------------------------
     apintResultCode = G_CON_RESULT_CODE_SUCCESSFUL
 
 End Sub
@@ -1139,21 +1150,26 @@ Dim xintShokuchiToriatukaiKubun
                 </select>
             </td>
         </tr>
+        <%
+        '管理者ログインかつFTP管理表示パターンが「トーホー新」の場合
+        if apstrComType = 1 and apblnTenpogotoTankaUseKubunFlg = True then %>
         <tr>
             <td class="cell_header">
-                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TenpoTankaUseKubun')">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TenpogotoTankaUseKubun')">
                 店舗毎単価使用区分
                 </span>
             </td>
             <td class="cell_field" nowrap>
-                <input type="radio" id="rdoTenpoTankaUseKubun_<% cwStr(P_CON_TENPO_TANKA_USE_KUBUN_NG) %>" name="rdoTenpoTankaUseKubun" 
-                value="<% cwStr(P_CON_TENPO_TANKA_USE_KUBUN_NG) %>" <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_TENPO_TANKA_USE_KUBUN,0), P_CON_TENPO_TANKA_USE_KUBUN_NG)) %> />
-                <label for="rdoTenpoTankaUseKubun_<% cwStr(P_CON_TENPO_TANKA_USE_KUBUN_NG) %>">使用しない</label>
-                <input type="radio" id="rdoTenpoTankaUseKubun_<% cwStr(P_CON_TENPO_TANKA_USE_KUBUN_OK) %>" name="rdoTenpoTankaUseKubun"
-                value="<% cwStr(P_CON_TENPO_TANKA_USE_KUBUN_OK) %>" <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_TENPO_TANKA_USE_KUBUN,0), P_CON_TENPO_TANKA_USE_KUBUN_OK)) %> />
-                <label for="rdoTenpoTankaUseKubun_<% cwStr(P_CON_TENPO_TANKA_USE_KUBUN_OK) %>">使用する</label>                
+                <input type="radio" id="rdoTenpogotoTankaUseKubun_<% cwStr(P_CON_TENPOGOTO_TANKA_USE_KUBUN_NG) %>" name="rdoTenpogotoTankaUseKubun" 
+                value="<% cwStr(P_CON_TENPOGOTO_TANKA_USE_KUBUN_NG) %>" <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_TENPOGOTO_TANKA_USE_KUBUN,0), P_CON_TENPOGOTO_TANKA_USE_KUBUN_NG)) %> />
+                <label for="rdoTenpogotoTankaUseKubun_<% cwStr(P_CON_TENPOGOTO_TANKA_USE_KUBUN_NG) %>">使用しない</label>
+                <input type="radio" id="rdoTenpogotoTankaUseKubun_<% cwStr(P_CON_TENPOGOTO_TANKA_USE_KUBUN_OK) %>" name="rdoTenpogotoTankaUseKubun"
+                value="<% cwStr(P_CON_TENPOGOTO_TANKA_USE_KUBUN_OK) %>" <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_TENPOGOTO_TANKA_USE_KUBUN,0), P_CON_TENPOGOTO_TANKA_USE_KUBUN_OK)) %> />
+                <label for="rdoTenpogotoTankaUseKubun_<% cwStr(P_CON_TENPOGOTO_TANKA_USE_KUBUN_OK) %>">使用する</label>                
             </td>
         </tr>
+        <% end if %>
+        <input type="hidden" id="apblnTorihikiSetteiNkaUseKubun" value="<% cwStr(cfIIf(apblnTorihikiSetteiNkaUseKubunFlg,1,0)) %>" />
         <tr>
             <td class="cell_header">
                 <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_OBmaintKubun')">
