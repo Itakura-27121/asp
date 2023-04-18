@@ -235,7 +235,7 @@ function afValidateInput(){
         <%'マルチセレクトの未選択チェック（業態・店舗）'%>
         <%If Not apblnIsSV Then %>
             $xObj = $("#idGyotaiSelector");
-            if ($("#idGyotaiSelector").val() == null) {
+            if ($xObj.find(":selected").length === 0) {
                 alert("業態を一つ以上選択してください。");
                 csFocus($xObj);
                 return false;
@@ -243,7 +243,7 @@ function afValidateInput(){
         <%End If%>
 
         $xObj = $("#idTenpoSelector");
-        if ($("#idTenpoSelector").val() == null) {
+        if ($xObj.find(":selected").length === 0) {
             alert("店舗を一つ以上選択してください。");
             csFocus($xObj);
             return false;
