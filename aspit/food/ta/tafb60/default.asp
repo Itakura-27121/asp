@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 17.8.4 default.asp -->
+<!-- Rev 23.3.9 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 16.10.7 新規作成 by 吉村み
 '*              : Rev 17.5.10 No.16_099 売上速報対応（ASPIT標準）(s-597) by 吉村み
 '*              : Rev 17.8.4  店舗ログイン時かつ速報データ存在しない場合も明細が表示されるよう修正 by 森川
+'*              : Rev 23.3.9  V2A9-419 iOS16・Android12対応(s-1161)ランクAB_No.30 by 川上
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tafb60/include_default.asp"-->

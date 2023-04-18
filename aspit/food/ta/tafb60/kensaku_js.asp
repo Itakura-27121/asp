@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 検索画面のJavaScript
 '*  備考        : 
 '*  更新履歴    : Rev 16.10.7 新規作成 by 吉村み
+'*              : Rev 23.3.9  V2A9-419 iOS16・Android12対応(s-1161)ランクAB_No.30 by 川上
 '************************************************************************
 
 
@@ -229,6 +230,25 @@ function asInitialize(vResetFlg) {
 '************************************************************************
 %>
 function afValidateInput(){
+
+    <%If Not apblnIsTenpo Then %>
+        <%'マルチセレクトの未選択チェック（業態・店舗）'%>
+        <%If Not apblnIsSV Then %>
+            $xObj = $("#idGyotaiSelector");
+            if ($xObj.find(":selected").length === 0) {
+                alert("業態を一つ以上選択してください。");
+                csFocus($xObj);
+                return false;
+            }
+        <%End If%>
+
+        $xObj = $("#idTenpoSelector");
+        if ($xObj.find(":selected").length === 0) {
+            alert("店舗を一つ以上選択してください。");
+            csFocus($xObj);
+            return false;
+        }
+    <%End If%>
 
     <%'伝票番号：伝票番号チェック・半角文字数チェック(8)・大小比較チェック '%>
     var $xObj;
