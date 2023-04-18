@@ -21,7 +21,6 @@ Sub asCreateJavascriptHtml_Kensaku()
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
-'*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '************************************************************************
     
     '-----------------------------------------------------------------------------------
@@ -759,7 +758,6 @@ function asReDisplay_MeisaiSearch(vObj) {
 '*  備考        : 無し
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
-'*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '************************************************************************
 %>
 function asPreview(vObjId) {
@@ -863,14 +861,6 @@ function asPreview(vObjId) {
                 default:
                     <%' エラー '%>
                     if(vObjId == "imgCmdDenpyo"){
-                        <%'TODO:参照期間外の場合は明細部にアラート表示(このコメントは削除します)'%>
-                        <%'参照期間外の場合、エラー内容を明細部に表示'%>
-                        if (json.lngResultCode == <% cwStr(P_CON_RESULT_CODE_SANSHOUKIKAN_GAI) %>){
-                            asShowMessage(json.strResultMessage);
-                            <%' 検索条件入力部非表示化 '%>
-                            asToggleDivKensaku(false);
-                            break;
-                        }
                         alert("対象伝票がありません。再度検索してください。");
                         $("#strDenpyoBangouFrom").focus();
                     }else{
