@@ -215,6 +215,7 @@ Function afInsertWork_MeisaiSearch()
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 17.10.4 企業食材名称を M_企業食材 から取得するように修正 by 松尾
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -507,12 +508,20 @@ Function afInsertWork_MeisaiSearch()
             xSql = xSql & " AND [仕入伝票].[企業伝票番号] = ?"
             Call xParameterList.AddNumeric(Request("hidDenpyoNum"), 8, 0)    '伝票番号From, numeric(8, 0)
     
-        '1伝票表示するボタンならば、伝票番号の条件のみ使う
+        '1伝票表示するボタンならば、伝票番号と精算仕入日の条件を使う
         ElseIf apRequestDataMap.GetStr("hid1DenpyoHyoji") <> "" Then
             xSql = xSql & " AND [仕入伝票].[企業伝票番号] = ?"
             xSql = xSql & " AND [仕入伝票].[伝票区分] <> 2"
-            Call xParameterList.AddNumeric(apstrDenpyoBangouFrom, 8, 0)      '伝票番号From, numeric(8, 0)
-    
+            Call xParameterList.AddNumeric(apstrDenpyoBangouFrom, 8, 0)      '伝票番号From, numeric(8, 0)    
+            'TODO: 精算仕入日の条件を追加(精算仕入日が参照日付より大きければOK)（このコメントは削除します）
+            'TODO: 参照日付が空の場合は参照期間外チェックは行わない（このコメントは削除します）
+            If apstrLimitDate <> "" Then
+                '参照日付が空でない場合
+                '精算仕入日が参照期間内の伝票であるかチェック
+                xSql = xSql & " AND [仕入伝票].精算仕入日 > ?"
+                Call xParameterList.AddVarchar(apstrLimitDate, 10)  '参照日付(yyyy/MM/dd), varchar(10)
+            End If
+              
         'そうでなければ、以下の条件使う
         Else 
             '仕入先CD絞込
