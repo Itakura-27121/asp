@@ -70,8 +70,6 @@ Sub asCreateHtml_Kensaku()
                 <input type="text" id="dateSeisanShiireFrom_Y" name="selYear" class="txtNum4" value="<%=cfYear(apdateSeisanShiireFrom)%>" maxlength="4" onchange="afGetYoubi();" style="vertical-align: middle;">
 			<%Else %>
                 <select id="dateSeisanShiireFrom_Y" aspitdate="true">
-                    <% 'TODO:コメントアウトした処理は最終的に削除。（このコメントは削除します） %>
-                    <% 'Call csMakeNumberList(P_CON_MIN_YEAR, P_CON_MAX_YEAR, 4, cfYear(apdateSeisanShiireFrom), NULL) %>
                     <% Call csMakeNumberList(aplngLimitMinYear, P_CON_MAX_YEAR, 4, cfYear(apdateSeisanShiireFrom), NULL) %>
                 </select>年
 			<%End If %>

@@ -512,13 +512,11 @@ Function afInsertWork_MeisaiSearch()
         ElseIf apRequestDataMap.GetStr("hid1DenpyoHyoji") <> "" Then
             xSql = xSql & " AND [仕入伝票].[企業伝票番号] = ?"
             xSql = xSql & " AND [仕入伝票].[伝票区分] <> 2"
-            Call xParameterList.AddNumeric(apstrDenpyoBangouFrom, 8, 0)      '伝票番号From, numeric(8, 0)    
-            'TODO: 精算仕入日の条件を追加(精算仕入日が参照日付より大きければOK)（このコメントは削除します）
-            'TODO: 参照日付が空の場合は参照期間外チェックは行わない（このコメントは削除します）
+            Call xParameterList.AddNumeric(apstrDenpyoBangouFrom, 8, 0)      '伝票番号From, numeric(8, 0)  
             If apstrLimitDate <> "" Then
                 '参照日付が空でない場合
                 '精算仕入日が参照期間内の伝票であるかチェック
-                xSql = xSql & " AND [仕入伝票].精算仕入日 > ?"
+                xSql = xSql & " AND [仕入伝票].精算仕入日 >= ?"
                 Call xParameterList.AddVarchar(apstrLimitDate, 10)  '参照日付(yyyy/MM/dd), varchar(10)
             End If
               
