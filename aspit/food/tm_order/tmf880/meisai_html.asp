@@ -11,7 +11,6 @@ Sub asCreateHtml_Meisai()
 '*  更新履歴    : Rev 13.12.18 新規作成 by minenaga
 '*              : Rev 20.12.17 【保守対応】No.217 臨時配送の設定文言追加対応 by tamura
 '*              : Rev 21.12.23 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応（s-1103） by 吉村
-'*  　　　　    : Rev 22.12.19  No.339 配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
 	Dim xIdx
 	
@@ -293,7 +292,6 @@ Call asCreateHtml_Common_Message
     </div>
     <div style="clear:both; float:left; width:400px; margin-top:-20px; margin-left:-5px;"><span class="Attention">※基本の締時間を使用する場合は、空白で設定してください。</span></div>
     <div style="clear:both; float:left; width:400px; margin-top:-6px; margin-left:-5px;"><span class="Attention">　　※締の対象納品日の最大日数は、4週間(28日)となっております。</span></div>
-
 </div><!-- idSet1 -->
 <%' 締時間設定 ##########################################################################################%>
 <div id="idSet2" class="PopupWrapperSecond" style="width:400px;">
@@ -417,8 +415,6 @@ Call asCreateHtml_Common_Message
 
 <input type="hidden" id="idhidUpDownJuchuDate" value="" />
 <input type="hidden" id="idhidUpdatedShimeTime" value="" />
-<input type="hidden" id="hidExistShimejikan" value="0" />
-
 <div class="nodisp">
     <img id="<%= afGetImgId(G_CON_IMG_ICON_TMF_KYUJITSU_GRAY) %>" src="<%=G_CON_IMG_ICON_TMF_KYUJITSU%>" />
     <img id="<%= afGetImgId(G_CON_IMG_ICON_TMF_KYUJITSU) %>" src="<%=G_CON_IMG_ICON_TMF_KYUJITSU_GRAY%>" />
