@@ -8,7 +8,6 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 13.10.23 新規作成 by 内田
 '*              : Rev 14.6.4   追加配送設定機能追加 by 内田
 '*              : Rev 14.9.29  追加配送設定機能を追加(文言修正) by 森川
-'*              : Rev 23.3.6  No.339 配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
 
 '【デバッグモードフラグ】
@@ -123,10 +122,6 @@ Const P_CON_MODIFY_FLG_DELETE           = 1     '個別設定削除処理
 Const P_CON_PICKING_SETTEI_NONE         = 0     'ピッキング設定無し
 Const P_CON_PICKING_SETTEI_EXIST        = 1     'ピッキング設定有り
 Const P_CON_PICKING_DATA_NONE           = 2     '配送データ無し（チェックは行わない）
-
-'更新ボタン押下時チェック＆個別設定削除ボタン押下時チェック用のインデックス
-Const P_CON_CHECK_DATA_SUNDAY       = 0     '-- 日曜日
-Const P_CON_CHECK_DATA_SATURDAY     = 6     '-- 土曜日
 
 '【列INDEX】
 '-- 明細結果一覧データ
