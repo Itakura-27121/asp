@@ -21,7 +21,6 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 14.05.09 新規作成 by 内田
 '*              : Rev 14.12.25 include変更、レイヤーの上部に更新ボタンを追加 by 森川
-'*  		    : Rev 22.12.19 No.339 配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
 	'■変数宣言
 	Dim xSeniKbn        '999以外→新規登録レイヤの検索実行から遷移
@@ -94,11 +93,6 @@ Response.Charset = "Shift_JIS"
 	Dim apintCurrentPage			'現在ページ
 	Dim apstrSourceId				'イベント起動元ID
 	Dim apRequestDataMap
-
-    Dim xYoubiNumber
-
-    Const P_CON_SHIMEJIKAN = 54     '締時間設定
-    Const P_CON_NOUHINBI = 55       '納品日設定
 	
 	'--------------------------------------------------------
 	' セッションチェック
@@ -336,8 +330,6 @@ Sub asMain_MeisaiSearchLayer()
     '--------------------------------------------------------
     ' 基本設定がある地区CDを取得
     '--------------------------------------------------------
-    xYoubiNumber = afCreateYoubiNumber(WeekDayName(WeekDay(apShiteibi), true))
-
     If Not afGetKihonChikuCD() Then
 	    Exit Sub
     End If
@@ -1551,198 +1543,12 @@ Function afGetKihonChikuCD()
 
     'WKテーブルからデータ取得
 	xSql = "SELECT * "
-
-    xSql = xSql & " , CASE "
-    xSql = xSql & "     WHEN 締時間_店舗設定.発注締時間 IS NOT NULL "
-    xSql = xSql & "         THEN CASE "
-    xSql = xSql & "         WHEN 締時間_店舗設定.発注締時間 BETWEEN '00:00' AND '04:00' "
-    xSql = xSql & "             THEN 1 "
-    xSql = xSql & "         ELSE 0 "
-    xSql = xSql & "         END "
-    xSql = xSql & "     ELSE CASE "
-    xSql = xSql & "         WHEN 締時間_地区設定.発注締時間 IS NOT NULL "
-    xSql = xSql & "             THEN CASE "
-    xSql = xSql & "             WHEN 締時間_地区設定.発注締時間 BETWEEN '00:00' AND '04:00' "
-    xSql = xSql & "                 THEN 1 "
-    xSql = xSql & "             ELSE 0 "
-    xSql = xSql & "             END "
-    xSql = xSql & "         ELSE CASE "
-    xSql = xSql & "             WHEN 締時間_基本設定.発注締時間 BETWEEN '00:00' AND '04:00' "
-    xSql = xSql & "                 THEN 1 "
-    xSql = xSql & "             ELSE 0 "
-    xSql = xSql & "             END "
-    xSql = xSql & "         END "
-    xSql = xSql & "     END AS 締時間設定 "
-    xSql = xSql & " , CASE "
-    xSql = xSql & "     WHEN 納品日_店舗設定.納品日 IS NOT NULL "
-    xSql = xSql & "         THEN CASE "
-    xSql = xSql & "         WHEN 納品日_店舗設定.納品日 = 0 "
-    xSql = xSql & "             THEN 1 "
-    xSql = xSql & "         ELSE 0 "
-    xSql = xSql & "         END "
-    xSql = xSql & "     ELSE CASE "
-    xSql = xSql & "         WHEN 納品日_地区設定.納品日 IS NOT NULL "
-    xSql = xSql & "             THEN CASE "
-    xSql = xSql & "             WHEN 納品日_地区設定.納品日 = 0 "
-    xSql = xSql & "                 THEN 1 "
-    xSql = xSql & "             ELSE 0 "
-    xSql = xSql & "             END "
-    xSql = xSql & "         ELSE CASE "
-    xSql = xSql & "             WHEN 納品日_基本設定.納品日 = 0 "
-    xSql = xSql & "                 THEN 1 "
-    xSql = xSql & "             ELSE 0 "
-    xSql = xSql & "             END "
-    xSql = xSql & "         END "
-    xSql = xSql & "     END AS 納品日設定 "
-
 	xSql = xSql & "FROM WM_配送ｶﾚﾝﾀﾞ "
-
-    xSql = xSql & "     LEFT JOIN ( "
-    xSql = xSql & "         SELECT "
-    xSql = xSql & "             発注締時間 "
-    xSql = xSql & "             , 企業CD "
-    xSql = xSql & "             , 店舗CD "
-    xSql = xSql & "             , 配送部門CD "
-    xSql = xSql & "             , 配送ﾊﾟﾀｰﾝCD "
-    xSql = xSql & "         FROM "
-    xSql = xSql & "             M_発注締時間配送 WITH (NOLOCK) "
-    xSql = xSql & "         WHERE "
-    xSql = xSql & "             地区CD = 0 "
-    xSql = xSql & "             AND 店舗CD <> 0 "
-    xSql = xSql & "             AND 発注曜日 = ? "
-    xSql = xSql & "             AND 企業CD = ? "
-    xSql = xSql & "             AND 配送部門CD = ? "
-    xSql = xSql & "             AND 配送ﾊﾟﾀｰﾝCD = ? "
-    Call xParameterList.AddNumeric(xYoubiNumber, 8, 0)          '発注曜日
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)		'企業CD:Numeric(8, 0)
-    Call xParameterList.AddNumeric(apIntHaisoBumonCD_Layer, 4, 0)	'配送部門CD:Numeric(4, 0)
-    Call xParameterList.AddNumeric(apIntHaisoPatternCD_Layer, 4, 0)	'配送ﾊﾟﾀｰﾝCD:Numeric(4, 0)
-    xSql = xSql & "     ) AS 締時間_店舗設定 "
-    xSql = xSql & "         ON 締時間_店舗設定.企業CD = WM_配送ｶﾚﾝﾀﾞ.企業CD "
-    xSql = xSql & "         AND 締時間_店舗設定.店舗CD = WM_配送ｶﾚﾝﾀﾞ.店舗CD "
-    xSql = xSql & "         AND 締時間_店舗設定.配送部門CD = WM_配送ｶﾚﾝﾀﾞ.配送部門CD "
-    xSql = xSql & "         AND 締時間_店舗設定.配送ﾊﾟﾀｰﾝCD = WM_配送ｶﾚﾝﾀﾞ.配送ﾊﾟﾀｰﾝCD "
-    xSql = xSql & "     LEFT JOIN ( "
-    xSql = xSql & "         SELECT "
-    xSql = xSql & "             発注締時間 "
-    xSql = xSql & "             , 企業CD "
-    xSql = xSql & "             , 地区CD "
-    xSql = xSql & "             , 配送部門CD "
-    xSql = xSql & "             , 配送ﾊﾟﾀｰﾝCD "
-    xSql = xSql & "         FROM "
-    xSql = xSql & "             M_発注締時間配送 WITH (NOLOCK) "
-    xSql = xSql & "         WHERE "
-    xSql = xSql & "             地区CD <> 0 "
-    xSql = xSql & "             AND 店舗CD = 0 "
-    xSql = xSql & "             AND 発注曜日 = ? "
-    xSql = xSql & "             AND 企業CD = ? "
-    xSql = xSql & "             AND 配送部門CD = ? "
-    xSql = xSql & "             AND 配送ﾊﾟﾀｰﾝCD = ? "
-    Call xParameterList.AddNumeric(xYoubiNumber, 8, 0)          '発注曜日
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)		'企業CD:Numeric(8, 0)
-    Call xParameterList.AddNumeric(apIntHaisoBumonCD_Layer, 4, 0)	'配送部門CD:Numeric(4, 0)
-    Call xParameterList.AddNumeric(apIntHaisoPatternCD_Layer, 4, 0)	'配送ﾊﾟﾀｰﾝCD:Numeric(4, 0)
-    xSql = xSql & "     ) AS 締時間_地区設定 "
-    xSql = xSql & "         ON 締時間_地区設定.企業CD = WM_配送ｶﾚﾝﾀﾞ.企業CD "
-    xSql = xSql & "         AND 締時間_地区設定.地区CD = WM_配送ｶﾚﾝﾀﾞ.地区CD "
-    xSql = xSql & "         AND 締時間_地区設定.配送部門CD = WM_配送ｶﾚﾝﾀﾞ.配送部門CD "
-    xSql = xSql & "         AND 締時間_地区設定.配送ﾊﾟﾀｰﾝCD = WM_配送ｶﾚﾝﾀﾞ.配送ﾊﾟﾀｰﾝCD "
-    xSql = xSql & "     LEFT JOIN ( "
-    xSql = xSql & "         SELECT "
-    xSql = xSql & "             発注締時間 "
-    xSql = xSql & "             , 企業CD "
-    xSql = xSql & "             , 配送部門CD "
-    xSql = xSql & "             , 配送ﾊﾟﾀｰﾝCD "
-    xSql = xSql & "         FROM "
-    xSql = xSql & "             M_発注締時間配送 WITH (NOLOCK) "
-    xSql = xSql & "         WHERE "
-    xSql = xSql & "             地区CD = 0 "
-    xSql = xSql & "             AND 店舗CD = 0 "
-    xSql = xSql & "             AND 発注曜日 = ? "
-    xSql = xSql & "             AND 企業CD = ? "
-    xSql = xSql & "             AND 配送部門CD = ? "
-    xSql = xSql & "             AND 配送ﾊﾟﾀｰﾝCD = ? "
-    Call xParameterList.AddNumeric(xYoubiNumber, 8, 0)          '発注曜日
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)		'企業CD:Numeric(8, 0)
-    Call xParameterList.AddNumeric(apIntHaisoBumonCD_Layer, 4, 0)	'配送部門CD:Numeric(4, 0)
-    Call xParameterList.AddNumeric(apIntHaisoPatternCD_Layer, 4, 0)	'配送ﾊﾟﾀｰﾝCD:Numeric(4, 0)
-    xSql = xSql & "     ) AS 締時間_基本設定 "
-    xSql = xSql & "         ON 締時間_基本設定.企業CD = WM_配送ｶﾚﾝﾀﾞ.企業CD "
-    xSql = xSql & "         AND 締時間_基本設定.配送部門CD = WM_配送ｶﾚﾝﾀﾞ.配送部門CD "
-    xSql = xSql & "         AND 締時間_基本設定.配送ﾊﾟﾀｰﾝCD = WM_配送ｶﾚﾝﾀﾞ.配送ﾊﾟﾀｰﾝCD "
-    xSql = xSql & "     LEFT JOIN ( "
-    xSql = xSql & "         SELECT "
-    xSql = xSql & "             納品日" & xYoubiNumber & " AS [納品日] "
-    xSql = xSql & "             , [企業CD] "
-    xSql = xSql & "             , 店舗CD "
-    xSql = xSql & "             , 配送部門CD "
-    xSql = xSql & "             , 配送ﾊﾟﾀｰﾝCD "
-    xSql = xSql & "         FROM "
-    xSql = xSql & "             M_配送部門用配送基本2014 WITH (NOLOCK) "
-    xSql = xSql & "         WHERE "
-    xSql = xSql & "             地区CD = 0 "
-    xSql = xSql & "             AND 店舗CD <> 0 "
-    xSql = xSql & "             AND 企業CD = ? "
-    xSql = xSql & "             AND 配送部門CD = ? "
-    xSql = xSql & "             AND 配送ﾊﾟﾀｰﾝCD = ? "
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)		'企業CD:Numeric(8, 0)
-    Call xParameterList.AddNumeric(apIntHaisoBumonCD_Layer, 4, 0)	'配送部門CD:Numeric(4, 0)
-    Call xParameterList.AddNumeric(apIntHaisoPatternCD_Layer, 4, 0)	'配送ﾊﾟﾀｰﾝCD:Numeric(4, 0)
-    xSql = xSql & "     ) AS 納品日_店舗設定 "
-    xSql = xSql & "         ON 納品日_店舗設定.企業CD = WM_配送ｶﾚﾝﾀﾞ.企業CD "
-    xSql = xSql & "         AND 納品日_店舗設定.店舗CD = WM_配送ｶﾚﾝﾀﾞ.店舗CD "
-    xSql = xSql & "         AND 納品日_店舗設定.配送部門CD = WM_配送ｶﾚﾝﾀﾞ.配送部門CD "
-    xSql = xSql & "         AND 納品日_店舗設定.配送ﾊﾟﾀｰﾝCD = WM_配送ｶﾚﾝﾀﾞ.配送ﾊﾟﾀｰﾝCD "
-    xSql = xSql & "     LEFT JOIN ( "
-    xSql = xSql & "         SELECT "
-    xSql = xSql & "             納品日" & xYoubiNumber & " AS 納品日 "
-    xSql = xSql & "             , 企業CD "
-    xSql = xSql & "             , 地区CD "
-    xSql = xSql & "             , 配送部門CD "
-    xSql = xSql & "             , 配送ﾊﾟﾀｰﾝCD "
-    xSql = xSql & "         FROM "
-    xSql = xSql & "             M_配送部門用配送基本2014 WITH (NOLOCK) "
-    xSql = xSql & "         WHERE "
-    xSql = xSql & "             地区CD <> 0 "
-    xSql = xSql & "             AND 店舗CD = 0 "
-    xSql = xSql & "             AND 企業CD = ? "
-    xSql = xSql & "             AND 配送部門CD = ? "
-    xSql = xSql & "             AND 配送ﾊﾟﾀｰﾝCD = ? "
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)		'企業CD:Numeric(8, 0)
-    Call xParameterList.AddNumeric(apIntHaisoBumonCD_Layer, 4, 0)	'配送部門CD:Numeric(4, 0)
-    Call xParameterList.AddNumeric(apIntHaisoPatternCD_Layer, 4, 0)	'配送ﾊﾟﾀｰﾝCD:Numeric(4, 0)
-    xSql = xSql & "     ) AS 納品日_地区設定 "
-    xSql = xSql & "         ON 納品日_地区設定.企業CD = WM_配送ｶﾚﾝﾀﾞ.企業CD "
-    xSql = xSql & "         AND 納品日_地区設定.地区CD = WM_配送ｶﾚﾝﾀﾞ.地区CD "
-    xSql = xSql & "         AND 納品日_地区設定.配送部門CD = WM_配送ｶﾚﾝﾀﾞ.配送部門CD "
-    xSql = xSql & "         AND 納品日_地区設定.配送ﾊﾟﾀｰﾝCD = WM_配送ｶﾚﾝﾀﾞ.配送ﾊﾟﾀｰﾝCD "
-    xSql = xSql & "     LEFT JOIN ( "
-    xSql = xSql & "         SELECT "
-    xSql = xSql & "             納品日" & xYoubiNumber & " AS 納品日 "
-    xSql = xSql & "             , 企業CD "
-    xSql = xSql & "             , 配送部門CD "
-    xSql = xSql & "             , 配送ﾊﾟﾀｰﾝCD "
-    xSql = xSql & "         FROM "
-    xSql = xSql & "             M_配送部門用配送基本2014 WITH (NOLOCK) "
-    xSql = xSql & "         WHERE "
-    xSql = xSql & "             地区CD = 0 "
-    xSql = xSql & "             AND 店舗CD = 0 "
-    xSql = xSql & "             AND 企業CD = ? "
-    xSql = xSql & "             AND 配送部門CD = ? "
-    xSql = xSql & "             AND 配送ﾊﾟﾀｰﾝCD = ? "
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)		'企業CD:Numeric(8, 0)
-    Call xParameterList.AddNumeric(apIntHaisoBumonCD_Layer, 4, 0)	'配送部門CD:Numeric(4, 0)
-    Call xParameterList.AddNumeric(apIntHaisoPatternCD_Layer, 4, 0)	'配送ﾊﾟﾀｰﾝCD:Numeric(4, 0)
-    xSql = xSql & "     ) AS 納品日_基本設定 "
-    xSql = xSql & "         ON 納品日_基本設定.企業CD = WM_配送ｶﾚﾝﾀﾞ.企業CD "
-    xSql = xSql & "         AND 納品日_基本設定.配送部門CD = WM_配送ｶﾚﾝﾀﾞ.配送部門CD "
-    xSql = xSql & "         AND 納品日_基本設定.配送ﾊﾟﾀｰﾝCD = WM_配送ｶﾚﾝﾀﾞ.配送ﾊﾟﾀｰﾝCD "
-
 	xSql = xSql & "WHERE SESSIONID = ? "
 	xSql = xSql & "  AND 作成日時 = ? "
 	Call xParameterList.AddVarchar(apstrSessionID, 20)          'SessionID
 	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     'ワーク作成日時
-	xSql = xSql & "ORDER BY WM_配送ｶﾚﾝﾀﾞ.地区CD, WM_配送ｶﾚﾝﾀﾞ.店舗CD "
+	xSql = xSql & "ORDER BY 地区CD, 店舗CD "
 	
 	Select Case cfMkArraySearchData_Param(xSql, xParameterList, apListCntLayer, apListTblLayer, "afGetKihonChikuCD(meisaiInsert_layer_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
 	Case SQL_NG
@@ -1759,42 +1565,6 @@ Function afGetKihonChikuCD()
 	Set xParameterList = Nothing
 	
 End Function
-
-'************************************************************************
-'*  関数名      : afCreateYoubiNumber
-'*  機能概要    : 曜日が持つ数字を返す
-'*  引数        : ByVal vNohinbiYoubi　: 納品日の曜日
-'*	備考        : 無し
-'*  更新履歴    : Rev 22.12.19  No.339 配送締時間設定へのアラート機能追加 新規作成 by 村山
-'************************************************************************
-Function afCreateYoubiNumber(vYoubi)
-
-    Dim xYoubi
-    afCreateYoubiNumber = "0"
-
-    Select Case vYoubi    
-    Case "日"
-        xYoubi = "1" 	
-    Case "月"
-    	xYoubi = "2"
-    Case "火"
-    	xYoubi = "3"
-    Case "水"
-    	xYoubi = "4"   
-    Case "木"
-    	xYoubi = "5"	
-    Case "金"
-    	xYoubi = "6"
-    Case "土"
-    	xYoubi = "7"
-    Case Else
-    	xYoubi = "0"
-    End Select
-
-    afCreateYoubiNumber = xYoubi
-
-End Function
-
 
 '************************************************************************
 '*  関数名      : afGetKeta
@@ -2081,7 +1851,7 @@ Response.Charset = "Shift_JIS"
     <div id="divMeisaiHeader" name="divMeisaiHeader" style="height:auto; width:1000px;">
 
 	    <div id="divMeisaiFrame" style="overflow:auto; height:300px;width: 1000px;">
-	    <table id="idSettingTable" class="tbl_radius tbl_shadow tbl_border" style="width: 980px;">
+	    <table class="tbl_radius tbl_shadow tbl_border" style="width: 980px;">
 	    <%If apintSettei = P_CON_SETTEI_HAISO Then%>
 <!--配送の場合-->
             <colgroup>
@@ -2295,11 +2065,11 @@ Response.Charset = "Shift_JIS"
 <%End If %>
 <!--表示区分が「全て」の場合のみ店舗データ表示-->
 <%If apintHyojiKbn = P_CON_HYOJI_ALL Then %>
-                        <td class="cell_field_no_color <%=xTenpoBGColor%> TENPO_NAME "><img src="<%=xImgSrcTenpoKyujitu%>" id="<%=xBtnId %>_2_0" alt="休日" title="休日" name="<%=xTenpoBtnNameKyujitu %>" style="display:<%=xBtnDisp_Tenpo%> cursor:pointer; vertical-align: middle;" onclick="asSetLayerDisplay(this);" /> <img src="<%=xImgSrcTenpoHaiso%>" id="<%=xBtnId %>_2_1" alt="追加配送" title="追加配送" name="<%=xTenpoBtnNameHaiso %>" style="display:<%=xBtnDisp_Tenpo%> cursor:pointer; vertical-align: middle;" onclick="asSetLayerDisplay(this);" />&nbsp;&nbsp;<%=apListTblLayer(P_CON_COL_L_TENPO_NM, xIdx) %></td>
+                        <td class="cell_field_no_color <%=xTenpoBGColor %>"><img src="<%=xImgSrcTenpoKyujitu%>" id="<%=xBtnId %>_2_0" alt="休日" title="休日" name="<%=xTenpoBtnNameKyujitu %>" style="display:<%=xBtnDisp_Tenpo%> cursor:pointer; vertical-align: middle;" onclick="asSetLayerDisplay(this);" /> <img src="<%=xImgSrcTenpoHaiso%>" id="<%=xBtnId %>_2_1" alt="追加配送" title="追加配送" name="<%=xTenpoBtnNameHaiso %>" style="display:<%=xBtnDisp_Tenpo%> cursor:pointer; vertical-align: middle;" onclick="asSetLayerDisplay(this);" />&nbsp;&nbsp;<%=apListTblLayer(P_CON_COL_L_TENPO_NM, xIdx) %></td>
 <%End If %>
                     <td class="cell_field_no_color cell_center <%=xMeisaiBGColor %>"><%=xDispKyujituKbn %></td>
-                    <td class="cell_field_no_color cell_center <%=xMeisaiBGColor%> HACCHU_DATE "><%=xDispHacchubi %></td>
-                    <td class="cell_field_no_color cell_center <%=xMeisaiBGColor%> SHIME_TIME <%If CStr(apListTblLayer(P_CON_SHIMEJIKAN, xIdx)) = 1 Then%> SHIMETIME_OVER <%End If%>"><%=xDispShimejikan %></td>
+                    <td class="cell_field_no_color cell_center <%=xMeisaiBGColor %>"><%=xDispHacchubi %></td>
+                    <td class="cell_field_no_color cell_center <%=xMeisaiBGColor %>"><%=xDispShimejikan %></td>
                 </tr>
 <%End If %>
                 <%End If %>
@@ -2465,9 +2235,9 @@ Response.Charset = "Shift_JIS"
 <%End If %>
 <!--表示区分が「全て」の場合のみ店舗データ表示-->
 <%If apintHyojiKbn = P_CON_HYOJI_ALL Then %>
-                            <td class="cell_field_no_color <%=xTenpoBGColor%> TENPO_NAME "> <img src="<%=xImgSrcTenpoShimejikan%>" id="<%=xBtnId %>_2_9" alt="締時間" title="締時間" name="<%=xTenpoBtnNameShimejikan %>" style="display:<%=xBtnDisp_Tenpo%> cursor:pointer; vertical-align: middle;" onclick="asSetLayerDisplay(this);" />&nbsp;&nbsp;<%=apListTblLayer(P_CON_COL_L_TENPO_NM, xIdx) %></td>
+                            <td class="cell_field_no_color <%=xTenpoBGColor %>"> <img src="<%=xImgSrcTenpoShimejikan%>" id="<%=xBtnId %>_2_9" alt="締時間" title="締時間" name="<%=xTenpoBtnNameShimejikan %>" style="display:<%=xBtnDisp_Tenpo%> cursor:pointer; vertical-align: middle;" onclick="asSetLayerDisplay(this);" />&nbsp;&nbsp;<%=apListTblLayer(P_CON_COL_L_TENPO_NM, xIdx) %></td>
 <%End If %>
-                        <td class="cell_field_no_color cell_center <%=xMeisaiBGColor%> SHIME_TIME <%If CStr(apListTblLayer(P_CON_NOUHINBI, xIdx)) = 1 Then%> SHIME_TOUJITSU <%End If%>"><%=xDispShimejikan %></td>
+                        <td class="cell_field_no_color cell_center <%=xMeisaiBGColor %>"><%=xDispShimejikan %></td>
                     </tr>
 <%End If %>
             <%End If %>
