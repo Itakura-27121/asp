@@ -277,6 +277,13 @@ Sub asMain()
 			<%'-------------------------------------------------------------------------end%>
 			
 			</tr>
+			<% 
+				if 1 = 1 then
+					'営業所名
+					call asEditHTML_eigyoshoM
+				end if
+			%>
+
 			<%	'企業名 
 					call asEditHTML_KigyoM
 
@@ -332,6 +339,32 @@ Sub asMain()
 	end if
 	end if
 	
+end sub
+%>
+<% 
+Sub asEditHTML_eigyoshoM()
+'************************************************************************
+'*  関数名　　: Sub asEditHTML_eigyoshoM() 
+'*  版数　　　: 001
+'*  機能概要　: 仕入先営業所マスタ表示HTML文作成
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2023/04/19 V2A9-488トーホー様買掛システム（1次フェーズ） by 中間
+'************************************************************************	
+%>
+	<tr>
+		<td NOWRAP WIDTH="60px" HEIGHT="20px" bgcolor="<% = SELLING_TABLE_TITLE %>" >
+			<font color="white">営業所名</font>
+		</td>
+		<td NOWRAP WIDTH="250px" HEIGHT="20px" bgcolor="<% = SELLING_TABLE_FIELD %>" colspan="2">
+			<select size="1" id="selEigyoshoList" name="selEigyoshoList" style="WIDTH:250px" OnChange="afSet_FromTo();">
+				<option value="全ての営業所" selected>全ての営業所</option>
+				<option value="0" selected>営業所設定無し</option>
+			</select>
+		</td>
+	</tr>
+<%
 end sub
 %>
 
