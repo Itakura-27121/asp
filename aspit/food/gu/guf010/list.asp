@@ -360,7 +360,7 @@ Sub asEditHTML_eigyoshoM()
 		<td NOWRAP WIDTH="250px" HEIGHT="20px" bgcolor="<% = SELLING_TABLE_FIELD %>" colspan="2">
 			<select size="1" id="selEigyoshoList" name="selEigyoshoList" style="WIDTH:250px" OnChange="afSet_FromTo();">
 				<option value="‘S‚Ä‚Ì‰c‹ÆŠ" selected>‘S‚Ä‚Ì‰c‹ÆŠ</option>
-				<option value="0" selected>‰c‹ÆŠÝ’è–³‚µ</option>
+				<option value="0">‰c‹ÆŠÝ’è–³‚µ</option>
 			</select>
 		</td>
 	</tr>
