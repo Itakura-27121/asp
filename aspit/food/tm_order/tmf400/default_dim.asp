@@ -13,6 +13,7 @@ Response.Charset = "Shift_JIS"
 '*        　　　: Rev 18.11.21 No.18_041 食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 藤本
 '*        　　　: Rev 19.3.27  No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
+'*              : Rev 23.4.17 V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '************************************************************************
 
 '【デバッグモードフラグ】
@@ -90,6 +91,11 @@ Dim apintSetUpKubun             '食材レイヤの起動元の種別
 Dim aplngShokuzaiCnt            '食材リスト件数
 Dim aparrShokuzaiTbl()          '食材リスト配列
 
+'【店舗毎単価使用区分 表示用】
+Dim apblnTenpogotoTankaUseKubunFlg
+'【店舗毎単価使用区分 非活性用】
+Dim apblnTorihikiSetteiNkaUseKubunFlg
+
 '【企業仕入先設定レイヤ登録用】
 Dim apstrShiiresakiRyakuName	            '仕入先略称
 Dim apstrJishaShiiresakCode	                '自社仕入先コード
@@ -117,6 +123,7 @@ Dim apintKaikakeshimeShoninKubun	        '買掛締承認区分
 Dim apintShokuzaiJidoShoninKubun	        '食材自動承認区分
 Dim apintMasterTankaJidoHaneiKubun	        'マスタ単価自動反映区分
 Dim apintMasterTenpoShiireTankaSetteiKubun	'マスタ店舗仕入単価設定区分
+Dim aplngTenpogotoTankaUseKubun	            '店舗毎単価使用区分
 Dim apintOBmaintKubun			            'OBﾒﾝﾃ区分
 Dim apintShoninNijukaUseFlg	                '承認２重化仕様ﾌﾗｸﾞ
 Dim apintChoseiDenpyoOutputTenpo	        '調整伝票出力店舗
@@ -124,7 +131,7 @@ Dim apintHacchuMishiyoKubun                 '発注未使用区分
 Dim apintTenpoTankaKyoseiKubun              '店舗単価強制自動反映区分
 Dim apintDenpyoTankaControlKubun	        '伝票単価制御区分
 Dim apintShokuzaiJidoKirikaeKubun	        '食材自動り替え区分
-Dim apintShokuchiToriatukaiKubun			        '諸口置換
+Dim apintShokuchiToriatukaiKubun			'諸口置換
 Dim apstrShokuzaiCode_Shokuchi              '諸口置換企業食材
 Dim aplngShiiresakiUseShokuzaiSettingKubun	'仕入先使用食材設定可否区分
 Dim aplngShokuzaiShoninRouteUseKubun        '食材承認ルート使用有無区分
