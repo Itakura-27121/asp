@@ -82,12 +82,10 @@ Sub asCreateHtml_Meisai_Search_Jyoken()
             <tr>
 	            <td class="cell_left"  width="<% = xIndexWidth %>%">ìXï‹</td>
 	            <td class="cell_right" width="<% = xCoronWidth %>%">ÅF</td>
-		        <td class="cell_right" width="<% = xCodeWidth %>%"><%=aplngTenpoCd %></td>
-		        <td class="cell_left"  width="<% = xNameWidth %>%"><%=xstrTenpoNm %></td>
+		        <td class="cell_left" width="<% = xCodeWidth + xNameWidth %>%" colspan="2"><%=aplngTenpoCd %>&nbsp;<%=xstrTenpoNm %></td>
 	            <td class="cell_left"  width="<% = xIndexWidth %>%">ïîñÂ</td>
 	            <td class="cell_right" width="<% = xCoronWidth %>%">ÅF</td>
-		        <td class="cell_right" width="<% = xCodeWidth %>%"><%= cfIIf(xintBumon = 0, "", xintBumon) %></td>
-		        <td class="cell_left"  width="<% = xNameWidth %>%"><%= xstrBumonNm %></td>
+		        <td class="cell_left" width="<% = xCodeWidth + xNameWidth %>%" colspan="2"><%= cfIIf(xintBumon = 0, "", xintBumon) %>&nbsp;<%= xstrBumonNm %></td>
             </tr>
             </table>
 
