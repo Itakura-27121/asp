@@ -253,48 +253,6 @@ Function afIsExistTorihikiSetteiNkaUseKubun()
 
 End Function
 
-Function afIsExistGinko()
-'************************************************************************
-'*  関数名      : Function afIsExistGinko
-'*  機能概要    : M_銀行とM_銀行支店の存在可否を判断
-'*  引数        : 無し
-'*  戻り値      : True:存在する False:存在しない
-'*  備考        :
-'*  更新履歴    : Rev 15.7.3   新規作成 by 安田
-'*              : Rev 15.11.10 No.15_055 伝票制御の区分追加 by 末永
-'************************************************************************
-    Dim xSql
-    Dim xParameterList
-    Dim xTempCnt
-    Dim xTempTbl()
-    Dim xResultCode
-    
-    afIsExistGinko = False
-    
-    Set xParameterList = New ParameterList
-    'SQL文
-    xSql = ""
-    xSql = xSql & "SELECT TOP 1 * "
-    xSql = xSql & " FROM [M_銀行] WITH(NOLOCK)"
-    xSql = xSql & " INNER JOIN [M_銀行支店] WITH(NOLOCK)"
-    xSql = xSql & " ON [M_銀行].[銀行CD] = [M_銀行支店].[銀行CD] "
-    
-    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afGetKessanDayGatsudoFlg(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
-    Select Case xResultCode
-    Case SQL_SUCCESS
-        afIsExistGinko = True
-    Case SQL_DATA_NONE
-        Call csOutputSqlLogError_Param("afGetKessanDayGatsudoFlg(default_vbsfunction.asp):SQL_DATA_NONE", xSql, xParameterList)
-        apintErrorCode = 104
-    Case Else
-        'SQL_NG
-        apintErrorCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
-    End Select
-
-    Set xParameterList = Nothing
-
-End Function
-
 Function afGetTenpoList()
 '************************************************************************
 '*  関数名      : Function afGetTenpoList

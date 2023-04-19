@@ -102,6 +102,7 @@ Response.Clear()
     aplngRebateKingakuCalculateTanni        = apRequestDataMap.GetLng("lngRebateKingakuCalculateTanni", 0)
     aplngRebateKingakuHasuShori             = apRequestDataMap.GetLng("lngRebateKingakuHasuShori", 0)
     aplngShiireDataUpLoadAutoSyukkaKubun    = apRequestDataMap.GetCur("intAutoSyukkaKubun",P_CON_SHIIREDATA_UL_AUTO_SYUKKA_SHINAI)
+    aplngTenpogotoTankaUseKubun             = apRequestDataMap.GetLng("rdoTenpogotoTankaUseKubun",P_CON_TENPOGOTO_TANKA_USE_KUBUN_NG)
     
     apintNewDenpyoInsertKubun               = apRequestDataMap.GetInt("rdoNewDenpyoInsertControlKubun",0)
 
@@ -700,6 +701,7 @@ Function afInsertTable_KigyoShiiresaki()
     xSql = xSql & ",[全銀フォーマット手数料区分]"
     xSql = xSql & ",[ﾕｰｻﾞID] "
     xSql = xSql & ",[更新日付] "
+    xSql = xSql & ",[店舗毎単価使用区分] "
     xSql = xSql & ") VALUES ( "
     xSql = xSql & "  ? "
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8,0)                  '企業CD           , numeric(8, 0)
@@ -803,6 +805,8 @@ Function afInsertTable_KigyoShiiresaki()
     Call xParameterList.AddVarchar(apstrLogonUserId,8)                      'ﾕｰｻﾞID           , varchar(8)
     xSql = xSql & " ,? "
     Call xParameterList.AddVarchar(apstrWorkCreateDate,19)                  '更新日時         , varchar(19)
+    xSql = xSql & ")  "
+    Call xParameterList.AddNumeric(aplngTenpogotoTankaUseKubun, 1, 0)                  '店舗毎単価使用区分         , numeric(1,0)
     xSql = xSql & ")  "
     
     'INSERT実行
@@ -1111,6 +1115,9 @@ Function afUpdateTable_KigyoShiiresaki()
     Call xParameterList.AddVarchar(apstrLogonUserId,8)                      'ﾕｰｻﾞID           , varchar(8)
     xSql = xSql & ",[更新日付] = ? "
     Call xParameterList.AddVarchar(apstrWorkCreateDate,19)                  '更新日時         , varchar(19)
+
+    xSql = xSql & ",[店舗毎単価使用区分] = ?  "
+    Call xParameterList.AddNumeric(aplngTenpogotoTankaUseKubun, 1, 0) '店舗毎単価使用区分 , numeric(1,0)
 
     xSql = xSql & " WHERE   [企業CD] = ? "
     xSql = xSql & "   AND [仕入先CD] = ? "

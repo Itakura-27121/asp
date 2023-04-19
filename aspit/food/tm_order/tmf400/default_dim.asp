@@ -123,6 +123,7 @@ Dim apintKaikakeshimeShoninKubun	        '買掛締承認区分
 Dim apintShokuzaiJidoShoninKubun	        '食材自動承認区分
 Dim apintMasterTankaJidoHaneiKubun	        'マスタ単価自動反映区分
 Dim apintMasterTenpoShiireTankaSetteiKubun	'マスタ店舗仕入単価設定区分
+Dim aplngTenpogotoTankaUseKubun	            '店舗毎単価使用区分
 Dim apintOBmaintKubun			            'OBﾒﾝﾃ区分
 Dim apintShoninNijukaUseFlg	                '承認２重化仕様ﾌﾗｸﾞ
 Dim apintChoseiDenpyoOutputTenpo	        '調整伝票出力店舗
@@ -130,16 +131,15 @@ Dim apintHacchuMishiyoKubun                 '発注未使用区分
 Dim apintTenpoTankaKyoseiKubun              '店舗単価強制自動反映区分
 Dim apintDenpyoTankaControlKubun	        '伝票単価制御区分
 Dim apintShokuzaiJidoKirikaeKubun	        '食材自動り替え区分
-Dim apintShokuchiToriatukaiKubun			        '諸口置換
+Dim apintShokuchiToriatukaiKubun			'諸口置換
 Dim apstrShokuzaiCode_Shokuchi              '諸口置換企業食材
-Dim aplngShiiresakiUseShokuzaiSettingKubun	'仕入先使用食材設定可否区分P_CON_COL_HACCHU_KUBUN
+Dim aplngShiiresakiUseShokuzaiSettingKubun	'仕入先使用食材設定可否区分
 Dim aplngShokuzaiShoninRouteUseKubun        '食材承認ルート使用有無区分
 Dim aplngInvoiceRegistrationNumberOutputKubun   '適格請求書発行事業者登録番号出力区分
 Dim apstrInvoice_ShiiresakiRegistrationNumber   '企業発行適格請求書 仕入先登録番号
 Dim apblnDisplay_Invoice_ShiiresakiRegistrationNumber   '企業発行適格請求書 仕入先登録番号 テキストボックス表示フラグ(非表示項目であれば更新しない)
 Dim apstrInvoice_Message                   '企業発行適格請求書 確認メッセージ
 Dim aplngZenginFormatTesuryoKubun	       '全銀フォーマット手数料区分
-Dim aplngTenpogotoTankaUseKubunKubun	    '店舗毎単価使用区分
 Dim aplngRebateSettingsUseKubun	            '割戻設定使用区分
 Dim aplngRebateKingakuTaxRateKubun          '割戻金額税率区分
 Dim aplngRebateDenpyoCreateKubun            '割戻伝票作成区分
