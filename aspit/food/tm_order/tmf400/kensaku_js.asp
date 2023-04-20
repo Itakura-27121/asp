@@ -1422,7 +1422,7 @@ function asShokuchiChikanKubunChange(){
 '*  引数        : 無し
 '*  戻り値      : 無し
 '*  備考        : 無し
-'*  更新履歴    : Rev 23.4.18   新規作成 by 徳永
+'*  更新履歴    : Rev 23.4.18   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '************************************************************************
 %>
 function asTenpogotoTankaUseKubunDisabled(){
