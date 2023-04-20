@@ -4,7 +4,7 @@
 	<div class="divTitleBox1 divTitleBox1_ta">
 		<div class="divTitleBox2 divTitleBox2_ta">
 			<div class="divTitleBox3">
-				「残高管理区分」の説明
+				「店舗毎単価使用区分」の説明
 			</div>
 		</div>
 	</div>

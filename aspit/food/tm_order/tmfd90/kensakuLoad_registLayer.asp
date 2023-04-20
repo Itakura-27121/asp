@@ -106,14 +106,17 @@ Sub asAjaxSearchMain()
     End If
 
     '--------------------------------------------------------
-    ' '店舗単価使用区分取得(Ｎ価使用区分 非活性用)
+    ' 店舗単価使用区分取得(Ｎ価使用区分 非活性用)
     '--------------------------------------------------------
-    apblnTenpogotoTankaUseKubunFlg = False
-
-    If Not afBlnTenpogotoTankaUseKubunFlg() Then
+    If Not afBlnTenpogotoTankaUseKubunFlg(apblnTenpogotoTankaUseKubunFlg) Then
         Exit Sub
-    Else
-        apblnTenpogotoTankaUseKubunFlg = True
+    End If
+
+    '--------------------------------------------------------
+    ' M_FTP企業管理_新の存在可否(店舗毎単価使用区分表示用)
+    '--------------------------------------------------------
+    If Not afBlnFTPKigyoKanriNewFlg(apblnFTPKigyoKanriNewFlg) Then
+        Exit Sub
     End If
     
 End Sub
@@ -420,6 +423,10 @@ Function afGetKigyoSettingData()
     xSql = xSql & "           WHEN M_企業仕入先.適格請求書発行事業者登録番号出力区分 = 3 THEN '納品明細書に出力' "
     xSql = xSql & "           ELSE '' "
     xSql = xSql & "     END AS 適格請求書発行事業者登録番号出力区分 "                                                                     '73
+    xSql = xSql & "     ,CASE WHEN M_企業仕入先.店舗毎単価使用区分 = 0 THEN '使用しない' "
+    xSql = xSql & "           WHEN M_企業仕入先.店舗毎単価使用区分 = 1 THEN '使用する' "
+    xSql = xSql & "           ELSE '使用しない' "
+    xSql = xSql & "     END AS 店舗毎単価使用区分 "                                                                     '74
     xSql = xSql & " FROM "
     xSql = xSql & "     M_企業 "
     xSql = xSql & " LEFT JOIN "
@@ -477,11 +484,11 @@ End Function
 %>
 
 <%
-Function afBlnTenpogotoTankaUseKubunFlg()
+Function afBlnTenpogotoTankaUseKubunFlg(ByRef vExistFlgResult)
 '************************************************************************
 '*  関数名      : Function afBlnTenpogotoTankaUseKubunFlg
 '*  機能概要    : M_企業仕入先.店舗毎単価使用区分=1の存在可否を判断
-'*  引数        : 無し
+'*  引数        : vExistFlgResult : 存在フラグ (ByRef)
 '*  戻り値      : True:存在する False:存在しない
 '*  備考        :
 '*  更新履歴    : Rev 23.4.20   新規作成 by 徳永
@@ -508,13 +515,62 @@ Function afBlnTenpogotoTankaUseKubunFlg()
     xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afBlnTenpogotoTankaUseKubunFlg(default_vbsfunction.asp)", SESSION("PROCID") & "_DebugMode", True)
     Select Case xResultCode
     Case SQL_SUCCESS
-        afBlnTenpogotoTankaUseKubunFlg = True
+        vExistFlgResult = True
     Case SQL_DATA_NONE
-        Call csOutputSqlLogError_Param("afBlnTenpogotoTankaUseKubunFlg(default_vbsfunction.asp):SQL_DATA_NONE", xSql, xParameterList)
+        vExistFlgResult = False
     Case Else
         'SQL_NG
         apintErrorCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
     End Select
+
+    afBlnTenpogotoTankaUseKubunFlg = True
+
+    Set xParameterList = Nothing
+
+End Function
+%>
+
+<%
+Function afBlnFTPKigyoKanriNewFlg(ByRef vExistFlgResult)
+'************************************************************************
+'*  関数名      : Function afBlnFTPKigyoKanriNewFlg
+'*  機能概要    : M_FTP企業管理_新の存在可否を判断
+'*  引数        : vExistFlgResult : 存在フラグ (ByRef)
+'*  戻り値      : True:存在する False:存在しない
+'*  備考        :
+'*  更新履歴    : Rev 23.4.20   新規作成 by 徳永
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xTempCnt
+    Dim xTempTbl()
+    Dim xResultCode
+    
+    afBlnFTPKigyoKanriNewFlg = False
+
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "SELECT TOP 1 * "
+    xSql = xSql & " FROM [M_企業仕入先] WITH(NOLOCK)"
+    xSql = xSql & " WHERE [M_企業仕入先].[企業CD] = ?"
+    xSql = xSql & " AND [M_企業仕入先].[仕入先CD] = ?"
+    xSql = xSql & " AND [M_企業仕入先].[店舗毎単価使用区分] = 1"
+    Call xParameterList.AddNumeric(aplngSelectedKigyoCode, 8,0) '企業CD, numeric(8, 0)
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0) '仕入先CD, numeric(8, 0)
+
+    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afBlnFTPKigyoKanriNewFlg(default_vbsfunction.asp)", SESSION("PROCID") & "_DebugMode", True)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        vExistFlgResult = True
+    Case SQL_DATA_NONE
+        vExistFlgResult = False
+    Case Else
+        'SQL_NG
+        apintErrorCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+    End Select
+
+    afBlnFTPKigyoKanriNewFlg = True
 
     Set xParameterList = Nothing
 
@@ -1219,6 +1275,7 @@ Sub asCreateHtml_KigyoSettingSearch()
                     <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO_OUTPUT_KUBUN,0)) %>
             </td>
         </tr>
+        <% if apblnFTPKigyoKanriNewFlg = True Then %>
         <tr>
             <td class="cell_header">
                 <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_TenpogotoTankaUseKubun')">
@@ -1226,9 +1283,10 @@ Sub asCreateHtml_KigyoSettingSearch()
                 </span>
             </td>
             <td class="cell_field" nowrap>
-                    <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO_OUTPUT_KUBUN,0)) %>
+                    <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TENPOGOTO_TANKA_USE_KUBUN,0)) %>
             </td>
         </tr>
+        <% End If %>
     </table>
 
     <%'--------- 請求先情報タブ ---------- '%>

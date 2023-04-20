@@ -150,4 +150,6 @@ Dim apstrPdfName                'PDFƒtƒ@ƒCƒ‹–¼
 
 'y“X•Ü’P‰¿Žg—p‹æ•ªŽæ“¾(‚m‰¿Žg—p‹æ•ª ”ñŠˆ«—p)z
 Dim apblnTenpogotoTankaUseKubunFlg
+'yM_FTPŠé‹ÆŠÇ—_V‚Ì‘¶Ý‰Â”Û(“X•Ü–ˆ’P‰¿Žg—p‹æ•ª•\Ž¦—p)z
+Dim apblnFTPKigyoKanriNewFlg
 %>
