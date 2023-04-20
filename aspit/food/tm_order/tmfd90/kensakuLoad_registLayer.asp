@@ -71,6 +71,7 @@ Sub asAjaxSearchMain()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 23.4.17   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '************************************************************************
     
     '--------------------------------------------------------
@@ -126,7 +127,7 @@ Function afGetNewJyuHacchuFlg()
 '*  関数名      : Function afGetNewJyuHacchuFlg
 '*  機能概要    : 選択企業が新受発注を利用しているか
 '*  引数        : 無し
-'*  戻り値      : True:正常時、False:異常時
+'*  戻り値      : True:正常時、False:異常時N
 '*  備考        :
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '************************************************************************
@@ -271,6 +272,7 @@ Function afGetKigyoSettingData()
 '*  備考        :
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) 代表消費税率区分,消費税計算方法切替月度,消費税計算方法区分,適格請求書発行事業者登録番号出力区分追加 by田原
+'*              : Rev 23.4.20   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -491,7 +493,7 @@ Function afBlnTenpogotoTankaUseKubunFlg(ByRef vExistFlgResult)
 '*  引数        : vExistFlgResult : 存在フラグ (ByRef)
 '*  戻り値      : True:存在する False:存在しない
 '*  備考        :
-'*  更新履歴    : Rev 23.4.20   新規作成 by 徳永
+'*  更新履歴    : Rev 23.4.20   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -512,7 +514,7 @@ Function afBlnTenpogotoTankaUseKubunFlg(ByRef vExistFlgResult)
     Call xParameterList.AddNumeric(aplngSelectedKigyoCode, 8,0) '企業CD, numeric(8, 0)
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0) '仕入先CD, numeric(8, 0)
 
-    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afBlnTenpogotoTankaUseKubunFlg(default_vbsfunction.asp)", SESSION("PROCID") & "_DebugMode", True)
+    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afBlnTenpogotoTankaUseKubunFlg(default_vbsfunction.asp)", agstrLogName, agblnDebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
         vExistFlgResult = True
@@ -538,7 +540,7 @@ Function afBlnFTPKigyoKanriNewFlg(ByRef vExistFlgResult)
 '*  引数        : vExistFlgResult : 存在フラグ (ByRef)
 '*  戻り値      : True:存在する False:存在しない
 '*  備考        :
-'*  更新履歴    : Rev 23.4.20   新規作成 by 徳永
+'*  更新履歴    : Rev 23.4.20   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -552,14 +554,11 @@ Function afBlnFTPKigyoKanriNewFlg(ByRef vExistFlgResult)
     'SQL文
     xSql = ""
     xSql = xSql & "SELECT TOP 1 * "
-    xSql = xSql & " FROM [M_企業仕入先] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [M_企業仕入先].[企業CD] = ?"
-    xSql = xSql & " AND [M_企業仕入先].[仕入先CD] = ?"
-    xSql = xSql & " AND [M_企業仕入先].[店舗毎単価使用区分] = 1"
+    xSql = xSql & " FROM [M_FTP企業管理_新] WITH(NOLOCK)"
+    xSql = xSql & " WHERE [M_FTP企業管理_新].[企業CD] = ?"
     Call xParameterList.AddNumeric(aplngSelectedKigyoCode, 8,0) '企業CD, numeric(8, 0)
-    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0) '仕入先CD, numeric(8, 0)
 
-    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afBlnFTPKigyoKanriNewFlg(default_vbsfunction.asp)", SESSION("PROCID") & "_DebugMode", True)
+    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afBlnFTPKigyoKanriNewFlg(default_vbsfunction.asp)", agstrLogName, agblnDebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
         vExistFlgResult = True
@@ -1278,7 +1277,7 @@ Sub asCreateHtml_KigyoSettingSearch()
         <% if apblnFTPKigyoKanriNewFlg = True Then %>
         <tr>
             <td class="cell_header">
-                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_TenpogotoTankaUseKubun')">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TenpogotoTankaUseKubun')">
                     店舗毎単価使用区分
                 </span>
             </td>
