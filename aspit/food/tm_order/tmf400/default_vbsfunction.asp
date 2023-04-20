@@ -168,14 +168,14 @@ Function afIsExistGinko()
 
 End Function
 
-Function afIsExistFTPKigyoKanriNew()
+Function afIsExistFTPKigyoKanriNew(ByRef vExistFlgResult)
 '************************************************************************
 '*  関数名      : Function afIsExistFTPKigyoKanriNew
 '*  機能概要    : M_FTP企業管理_新の存在可否を判断
-'*  引数        : 無し
+'*  引数        : vExistFlgResult : 存在フラグ (ByRef)
 '*  戻り値      : True:存在する False:存在しない
 '*  備考        :
-'*  更新履歴    : Rev 23.4.17   新規作成 by 徳永
+'*  更新履歴    : Rev 23.4.17   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -196,27 +196,28 @@ Function afIsExistFTPKigyoKanriNew()
     xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afIsExistFTPKigyoKanriNew(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
-        afIsExistFTPKigyoKanriNew = True
+        vExistFlgResult = True
     Case SQL_DATA_NONE
-        Call csOutputSqlLogError_Param("afIsExistFTPKigyoKanriNew(default_vbsfunction.asp):SQL_DATA_NONE", xSql, xParameterList)
-        apintErrorCode = 104
+        vExistFlgResult = False
     Case Else
         'SQL_NG
         apintErrorCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
     End Select
 
+    afIsExistFTPKigyoKanriNew = True
+
     Set xParameterList = Nothing
 
 End Function
 
-Function afIsExistTorihikiSetteiNkaUseKubun()
+Function afIsExistTorihikiSetteiNkaUseKubun(ByRef vExistFlgResult)
 '************************************************************************
 '*  関数名      : Function afIsExistTorihikiSetteiNka
 '*  機能概要    : M_取引設定.N値使用区分=1の存在可否を判断
-'*  引数        : 無し
+'*  引数        : vExistFlgResult : 存在フラグ (ByRef)
 '*  戻り値      : True:存在する False:存在しない
 '*  備考        :
-'*  更新履歴    : Rev 23.4.18   新規作成 by 徳永
+'*  更新履歴    : Rev 23.4.18   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -240,14 +241,15 @@ Function afIsExistTorihikiSetteiNkaUseKubun()
     xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afIsExistTorihikiSetteiNka(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
-        afIsExistTorihikiSetteiNkaUseKubun = True
+        vExistFlgResult = True
     Case SQL_DATA_NONE
-        Call csOutputSqlLogError_Param("afIsExistTorihikiSetteiNka(default_vbsfunction.asp):SQL_DATA_NONE", xSql, xParameterList)
-        apintErrorCode = 104
+        vExistFlgResult = False
     Case Else
         'SQL_NG
         apintErrorCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
     End Select
+
+    afIsExistTorihikiSetteiNkaUseKubun = True
 
     Set xParameterList = Nothing
 
