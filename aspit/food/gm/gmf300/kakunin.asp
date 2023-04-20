@@ -696,11 +696,11 @@ Dim xExecuteButtonDisable  'íœƒ{ƒ^ƒ“‚ÌŠˆ«/”ñŠˆ«
 		<tr HEIGHT="26px">
 			<td noWrap bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">Œ´‰¿</font></td>
 			<td noWrap bgcolor="<% = MASTER_TABLE_FIELD %>">&nbsp;
-				<label><% = formatnumber(Request("txtGenkaOld"),2,-1,0,-1) %></label>
+				<label><% = formatnumber(Request("txtGenkaOld"),0,-1,0,-1) %></label>
 			<input type="hidden" name="txtGenkaOld" value="<% = Request("txtGenkaOld") %>"></td>
 			<td noWrap bgcolor="<% = MASTER_TABLE_FIELD %>">&nbsp;
 			<%if Request("txtGenkaNew") <> "" then%>	
-				<label><% = formatnumber(Request("txtGenkaNew"),2,-1,0,-1) %></label>
+				<label><% = formatnumber(Request("txtGenkaNew"),0,-1,0,-1) %></label>
 			<%end if%>		
 			<input type="hidden" name="txtGenkaNew" value="<% = Request("txtGenkaNew") %>"></td></tr>
 		<tr HEIGHT="26px">
