@@ -15,6 +15,7 @@ Response.Clear()
 '*  備考        : 
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) by 田原
+'*              : Rev 23.4.17   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '************************************************************************
     Dim apBlnUseNewJyuhacchuFlg
     '--------------------------------------------------------
@@ -71,6 +72,7 @@ Sub asAjaxSearchMain()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 23.4.17   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '************************************************************************
     
     '--------------------------------------------------------
@@ -103,7 +105,21 @@ Sub asAjaxSearchMain()
     If apstrSourceId = "" And apMeisaiDBResult.RecordCnt = 0 Then
     
         aplngResultCode = G_CON_RESULT_CODE_NO_DATA
-    End If    
+    End If
+
+    '--------------------------------------------------------
+    ' 店舗単価使用区分取得(Ｎ価使用区分 非活性用)
+    '--------------------------------------------------------
+    If Not afBlnTenpogotoTankaUseKubunFlg(apblnTenpogotoTankaUseKubunFlg) Then
+        Exit Sub
+    End If
+
+    '--------------------------------------------------------
+    ' M_FTP企業管理_新の存在可否(店舗毎単価使用区分表示用)
+    '--------------------------------------------------------
+    If Not afBlnFTPKigyoKanriNewFlg(apblnFTPKigyoKanriNewFlg) Then
+        Exit Sub
+    End If
     
 End Sub
 
@@ -248,7 +264,6 @@ Function afDeleteTempSave_EigyoshoSetting()
     
 End Function
 
-
 Function afGetKigyoSettingData()
 '************************************************************************
 '*  関数名      : Function afGetKigyoSettingData
@@ -258,6 +273,7 @@ Function afGetKigyoSettingData()
 '*  備考        :
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) 代表消費税率区分,消費税計算方法切替月度,消費税計算方法区分,適格請求書発行事業者登録番号出力区分追加 by田原
+'*              : Rev 23.4.20   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -410,6 +426,10 @@ Function afGetKigyoSettingData()
     xSql = xSql & "           WHEN M_企業仕入先.適格請求書発行事業者登録番号出力区分 = 3 THEN '納品明細書に出力' "
     xSql = xSql & "           ELSE '' "
     xSql = xSql & "     END AS 適格請求書発行事業者登録番号出力区分 "                                                                     '73
+    xSql = xSql & "     ,CASE WHEN M_企業仕入先.店舗毎単価使用区分 = 0 THEN '使用しない' "
+    xSql = xSql & "           WHEN M_企業仕入先.店舗毎単価使用区分 = 1 THEN '使用する' "
+    xSql = xSql & "           ELSE '使用しない' "
+    xSql = xSql & "     END AS 店舗毎単価使用区分 "                                                                     '74
     xSql = xSql & " FROM "
     xSql = xSql & "     M_企業 "
     xSql = xSql & " LEFT JOIN "
@@ -463,6 +483,101 @@ Function afGetKigyoSettingData()
     
     afGetKigyoSettingData = True
     
+End Function
+%>
+
+<%
+Function afBlnTenpogotoTankaUseKubunFlg(ByRef vExistFlgResult)
+'************************************************************************
+'*  関数名      : Function afBlnTenpogotoTankaUseKubunFlg
+'*  機能概要    : M_企業仕入先.店舗毎単価使用区分=1の存在可否を判断
+'*  引数        : vExistFlgResult : 存在フラグ (ByRef)
+'*  戻り値      : True:存在する False:存在しない
+'*  備考        :
+'*  更新履歴    : Rev 23.4.20   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xTempCnt
+    Dim xTempTbl()
+    Dim xResultCode
+    
+    afBlnTenpogotoTankaUseKubunFlg = False
+
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "SELECT TOP 1 * "
+    xSql = xSql & " FROM [M_企業仕入先] WITH(NOLOCK)"
+    xSql = xSql & " WHERE [M_企業仕入先].[企業CD] = ?"
+    xSql = xSql & " AND [M_企業仕入先].[仕入先CD] = ?"
+    xSql = xSql & " AND [M_企業仕入先].[店舗毎単価使用区分] = 1"
+    Call xParameterList.AddNumeric(aplngSelectedKigyoCode, 8,0) '企業CD, numeric(8, 0)
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0) '仕入先CD, numeric(8, 0)
+
+    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afBlnTenpogotoTankaUseKubunFlg(default_vbsfunction.asp)", agstrLogName, agblnDebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        vExistFlgResult = True
+    Case SQL_DATA_NONE
+        vExistFlgResult = False
+    Case Else
+        'SQL_NG
+        apintErrorCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+
+    afBlnTenpogotoTankaUseKubunFlg = True
+
+    Set xParameterList = Nothing
+
+End Function
+%>
+
+<%
+Function afBlnFTPKigyoKanriNewFlg(ByRef vExistFlgResult)
+'************************************************************************
+'*  関数名      : Function afBlnFTPKigyoKanriNewFlg
+'*  機能概要    : M_FTP企業管理_新の存在可否を判断
+'*  引数        : vExistFlgResult : 存在フラグ (ByRef)
+'*  戻り値      : True:存在する False:存在しない
+'*  備考        :
+'*  更新履歴    : Rev 23.4.20   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xTempCnt
+    Dim xTempTbl()
+    Dim xResultCode
+    
+    afBlnFTPKigyoKanriNewFlg = False
+
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "SELECT TOP 1 * "
+    xSql = xSql & " FROM [M_FTP企業管理_新] WITH(NOLOCK)"
+    xSql = xSql & " WHERE [M_FTP企業管理_新].[企業CD] = ?"
+    Call xParameterList.AddNumeric(aplngSelectedKigyoCode, 8,0) '企業CD, numeric(8, 0)
+
+    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afBlnFTPKigyoKanriNewFlg(default_vbsfunction.asp)", agstrLogName, agblnDebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        vExistFlgResult = True
+    Case SQL_DATA_NONE
+        vExistFlgResult = False
+    Case Else
+        'SQL_NG
+        apintErrorCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+
+    afBlnFTPKigyoKanriNewFlg = True
+
+    Set xParameterList = Nothing
+
 End Function
 %>
 
@@ -927,7 +1042,7 @@ Sub asCreateHtml_KigyoSettingSearch()
                         id="idNKaUseKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
                         value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
                         <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_NKA_USE_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)) %>
-                        <% If apBlnUseNewJyuhacchuFlg = false Or apblnIsAspit = false Then%>
+                        <% If apblnTenpogotoTankaUseKubunFlg = True Or (apBlnUseNewJyuhacchuFlg = false Or apblnIsAspit = false) Then%>
                             disabled="true"
                         <% End If %>
                         />使用しない
@@ -937,7 +1052,7 @@ Sub asCreateHtml_KigyoSettingSearch()
                         id="idNKaUseKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
                         value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
                         <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_NKA_USE_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON)) %>
-                        <% If apBlnUseNewJyuhacchuFlg = false Or apblnIsAspit = false Then%>
+                        <% If apblnTenpogotoTankaUseKubunFlg = True Or (apBlnUseNewJyuhacchuFlg = false Or apblnIsAspit = false) Then%>
                             disabled="true"
                         <% End If %>
                         />使用する
@@ -1164,6 +1279,18 @@ Sub asCreateHtml_KigyoSettingSearch()
                     <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO_OUTPUT_KUBUN,0)) %>
             </td>
         </tr>
+        <% if apblnFTPKigyoKanriNewFlg = True Then %>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TenpogotoTankaUseKubun')">
+                    店舗毎単価使用区分
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                    <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TENPOGOTO_TANKA_USE_KUBUN,0)) %>
+            </td>
+        </tr>
+        <% End If %>
     </table>
 
     <%'--------- 請求先情報タブ ---------- '%>
