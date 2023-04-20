@@ -1879,53 +1879,64 @@ Function afInsertWork_InsertShokuzai_MeisaiSearch()
     
     'SQL暥
     xSql = ""
-    xSql = xSql & "UPDATE [WG_扞壍擖椡2015] SET"
-    xSql = xSql & " [扨埵柤徧] = TMP.[扨埵柤徧]"
-    xSql = xSql & ",[扞壍扨埵曄姺攞棪] = TMP.[扞壍扨埵曄姺攞棪]"
-    xSql = xSql & ",[慜夞扞壍悢] = TMP.[慜夞扞壍悢]"
-    xSql = xSql & ",[慜夞扞壍嬥妟] = TMP.[慜夞扞壍嬥妟]"
-    xSql = xSql & ",[捈嬤扞壍擔] = TMP.[捈嬤扞壍擔]"
-    xSql = xSql & ",[捈嬤扞壍悢] = TMP.[捈嬤扞壍悢]"
-    xSql = xSql & ",[慜夞扞壍嬥妟_弌椡梡] = TMP.[弌椡梡慜夞扞壍嬥妟]"
-    xSql = xSql & " FROM "
-    xSql = xSql & "(SELECT"
-    xSql = xSql & " [WG_扞壍擖椡2015].[嶌惉擔帪]"
-    xSql = xSql & ",[WG_扞壍擖椡2015].[AspitID]"
-    xSql = xSql & ",[WG_扞壍擖椡2015].[婇嬈CD]"
-    xSql = xSql & ",[WG_扞壍擖椡2015].[婇嬈怘嵽CD]"
-    xSql = xSql & ",[M_扨埵].[扨埵柤徧]"
+    xSql = xSql & "UPDATE [WG_扞壍擖椡2015] "
+    xSql = xSql & "   SET [扨埵柤徧] = TMP.[扨埵柤徧]"
+    xSql = xSql & "     , [扞壍扨埵曄姺攞棪] = TMP.[扞壍扨埵曄姺攞棪]"
+    xSql = xSql & "     , [慜夞扞壍悢] = TMP.[慜夞扞壍悢]"
+    xSql = xSql & "     , [慜夞扞壍嬥妟] = TMP.[慜夞扞壍嬥妟]"
+    xSql = xSql & "     , [捈嬤扞壍擔] = TMP.[捈嬤扞壍擔]"
+    xSql = xSql & "     , [捈嬤扞壍悢] = TMP.[捈嬤扞壍悢]"
+    xSql = xSql & "     , [慜夞扞壍嬥妟_弌椡梡] = TMP.[弌椡梡慜夞扞壍嬥妟]"
+    xSql = xSql & "     , [扞壍扨壙_寁嶼梡] = IsNull(TMP.寁嶼梡扞壍扨壙, WG_扞壍擖椡2015.[扞壍扨壙]) "
+    xSql = xSql & "  FROM (SELECT [WG_扞壍擖椡2015].[嶌惉擔帪]"
+    xSql = xSql & "             , [WG_扞壍擖椡2015].[AspitID]"
+    xSql = xSql & "             , [WG_扞壍擖椡2015].[婇嬈CD]"
+    xSql = xSql & "             , [WG_扞壍擖椡2015].[婇嬈怘嵽CD]"
+    xSql = xSql & "             , [M_扨埵].[扨埵柤徧]"
     If apobjZaikoCtl.intTankaTaniUseKubun = P_CON_TANKA_TANI_USE_KUBUN_TANA_PRIORITY Then
-        xSql = xSql & ",CONVERT(DECIMAL(23,15), ISNULL([M_扞壍扨埵曄姺].[曄姺攞棪], 1)) AS 扞壍扨埵曄姺攞棪"
+        xSql = xSql & "             , CONVERT(DECIMAL(23,15), ISNULL([M_扞壍扨埵曄姺].[曄姺攞棪], 1)) AS 扞壍扨埵曄姺攞棪"
     Else
-        xSql = xSql & ",1 AS 扞壍扨埵曄姺攞棪"
+        xSql = xSql & "             , 1 AS 扞壍扨埵曄姺攞棪"
     End If
-    xSql = xSql & ",慜夞扞壍.[扞壍悢] AS [慜夞扞壍悢]"
-    xSql = xSql & ",慜夞扞壍.[扞壍嬥妟] AS [慜夞扞壍嬥妟]"
-    xSql = xSql & ",ISNULL(捈嬤扞壍.[擭寧擔], [WG_扞壍擖椡2015].[捈嬤扞壍擔]) AS [捈嬤扞壍擔]"
-    xSql = xSql & ",ISNULL(捈嬤扞壍.[扞壍悢], [WG_扞壍擖椡2015].[捈嬤扞壍悢]) AS [捈嬤扞壍悢]"
-    xSql = xSql & ",CASE "
-    xSql = xSql & "   WHEN M_嵼屔狠嫩百.[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 AND "
-    xSql = xSql & "   ( CASE WHEN 慜夞扞壍.[擭寧擔] >= 揦曑巊梡怘嵽.[怴徚旓惻嬫暘奐巒擔]"
-    xSql = xSql & "     THEN ISNULL(揦曑巊梡怘嵽.[怴徚旓惻嬫暘], 0) "
-    xSql = xSql & "     ELSE ISNULL(揦曑巊梡怘嵽.[徚旓惻嬫暘], 0) "
-    xSql = xSql & "     END ) = 1 "
-    xSql = xSql & "   THEN ROUND( "
-    xSql = xSql & "       CASE WHEN 揦曑巊梡怘嵽.[徚旓惻棪嬫暘] = 1 "
-    xSql = xSql & "       THEN dbo.fn_嬥妟寁嶼_彫悢抂悢張棟( (慜夞扞壍.[扞壍扨壙] * 100) / ( 100 + ( CASE WHEN 慜夞扞壍.[擭寧擔] >= M_狠嫩百.[怴徚旓惻奐巒擔] THEN M_狠嫩百.[怴徚旓惻棪] ELSE M_狠嫩百.[媽徚旓惻棪] END ) ), 3, M_婇嬈巇擖愭.[徚旓惻抂悢張棟嬫暘] ) "
-    xSql = xSql & "       ELSE dbo.fn_嬥妟寁嶼_彫悢抂悢張棟( (慜夞扞壍.[扞壍扨壙] * 100) / ( 100 + ( CASE WHEN 慜夞扞壍.[擭寧擔] >= M_狠嫩百.[怴徚旓惻奐巒擔] THEN M_狠嫩百.[怴寉尭惻棪] ELSE M_狠嫩百.[媽寉尭惻棪] END ) ), 3, M_婇嬈巇擖愭.[徚旓惻抂悢張棟嬫暘] ) "
-    xSql = xSql & "       END * ISNULL(慜夞扞壍.[扞壍悢], 0), 0 ) "
-    xSql = xSql & "   ELSE 慜夞扞壍.[扞壍嬥妟] "
-    xSql = xSql & "   END AS 弌椡梡慜夞扞壍嬥妟 "
-    xSql = xSql & " FROM [WG_扞壍擖椡2015] WITH(NOLOCK)"
+    xSql = xSql & "             , 慜夞扞壍.[扞壍悢] AS [慜夞扞壍悢]"
+    xSql = xSql & "             , 慜夞扞壍.[扞壍嬥妟] AS [慜夞扞壍嬥妟]"
+    xSql = xSql & "             , ISNULL(捈嬤扞壍.[擭寧擔], [WG_扞壍擖椡2015].[捈嬤扞壍擔]) AS [捈嬤扞壍擔]"
+    xSql = xSql & "             , ISNULL(捈嬤扞壍.[扞壍悢], [WG_扞壍擖椡2015].[捈嬤扞壍悢]) AS [捈嬤扞壍悢]"
+    xSql = xSql & "             , CASE WHEN     M_嵼屔狠嫩百.[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 "
+    xSql = xSql & "                         AND (CASE WHEN 慜夞扞壍.[擭寧擔] >= 揦曑巊梡怘嵽.[怴徚旓惻嬫暘奐巒擔]"
+    xSql = xSql & "                                   THEN ISNULL(揦曑巊梡怘嵽.[怴徚旓惻嬫暘], 0) "
+    xSql = xSql & "                                   ELSE ISNULL(揦曑巊梡怘嵽.[徚旓惻嬫暘], 0) "
+    xSql = xSql & "                               END ) = 1 "
+    xSql = xSql & "                    THEN ROUND(CASE WHEN 揦曑巊梡怘嵽.[徚旓惻棪嬫暘] = 1 "
+    xSql = xSql & "                                    THEN dbo.fn_嬥妟寁嶼_彫悢抂悢張棟( (慜夞扞壍.[扞壍扨壙] * 100) / ( 100 + ( CASE WHEN 慜夞扞壍.[擭寧擔] >= M_狠嫩百.[怴徚旓惻奐巒擔] THEN M_狠嫩百.[怴徚旓惻棪] ELSE M_狠嫩百.[媽徚旓惻棪] END ) ), 3, M_婇嬈巇擖愭.[徚旓惻抂悢張棟嬫暘] ) "
+    xSql = xSql & "                                    ELSE dbo.fn_嬥妟寁嶼_彫悢抂悢張棟( (慜夞扞壍.[扞壍扨壙] * 100) / ( 100 + ( CASE WHEN 慜夞扞壍.[擭寧擔] >= M_狠嫩百.[怴徚旓惻奐巒擔] THEN M_狠嫩百.[怴寉尭惻棪] ELSE M_狠嫩百.[媽寉尭惻棪] END ) ), 3, M_婇嬈巇擖愭.[徚旓惻抂悢張棟嬫暘] ) "
+    xSql = xSql & "                                END * ISNULL(慜夞扞壍.[扞壍悢], 0), 0 ) "
+    xSql = xSql & "                    ELSE 慜夞扞壍.[扞壍嬥妟] "
+    xSql = xSql & "                END AS 弌椡梡慜夞扞壍嬥妟 "
+    xSql = xSql & "             , CASE WHEN     M_嵼屔狠嫩百.[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 "
+    xSql = xSql & "                         AND (CASE WHEN ? >= 揦曑巊梡怘嵽.[怴徚旓惻嬫暘奐巒擔] "
+    xSql = xSql & "                                   THEN ISNULL(揦曑巊梡怘嵽.[怴徚旓惻嬫暘], 0) "
+    xSql = xSql & "                                   ELSE ISNULL(揦曑巊梡怘嵽.[徚旓惻嬫暘], 0) "
+    xSql = xSql & "                               END ) = 1 "
+    xSql = xSql & "                    THEN CASE WHEN 揦曑巊梡怘嵽.[徚旓惻棪嬫暘] = 1 "
+    xSql = xSql & "                              THEN dbo.fn_嬥妟寁嶼_彫悢抂悢張棟( ( WG_扞壍擖椡2015.[扞壍扨壙] * 100 ) / ( 100 + ( CASE WHEN ? >= M_狠嫩百.[怴徚旓惻奐巒擔] THEN M_狠嫩百.[怴徚旓惻棪] ELSE M_狠嫩百.[媽徚旓惻棪] END ) ), 3, M_婇嬈巇擖愭.[徚旓惻抂悢張棟嬫暘] ) "
+    xSql = xSql & "                              ELSE dbo.fn_嬥妟寁嶼_彫悢抂悢張棟( ( WG_扞壍擖椡2015.[扞壍扨壙] * 100 ) / ( 100 + ( CASE WHEN ? >= M_狠嫩百.[怴徚旓惻奐巒擔] THEN M_狠嫩百.[怴寉尭惻棪] ELSE M_狠嫩百.[媽寉尭惻棪] END ) ), 3, M_婇嬈巇擖愭.[徚旓惻抂悢張棟嬫暘] ) "
+    xSql = xSql & "                          END "
+    xSql = xSql & "                    ELSE WG_扞壍擖椡2015.[扞壍扨壙] "
+    xSql = xSql & "                END AS 寁嶼梡扞壍扨壙 "
+    Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '擭寧擔:Varchar(10) 仸扞壍幚巤擔
+    Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '擭寧擔:Varchar(10) 仸扞壍幚巤擔
+    Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '擭寧擔:Varchar(10) 仸扞壍幚巤擔
+    xSql = xSql & "          FROM [WG_扞壍擖椡2015] WITH(NOLOCK)"
     If apobjZaikoCtl.intTankaTaniUseKubun = P_CON_TANKA_TANI_USE_KUBUN_TANA_PRIORITY Then
         'M_扞壍扨埵曄姺
-        xSql = xSql & " LEFT JOIN [M_扞壍扨埵曄姺] WITH(NOLOCK)"
-        xSql = xSql & " ON [M_扞壍扨埵曄姺].[婇嬈CD] = [WG_扞壍擖椡2015].[婇嬈CD]"
-        xSql = xSql & " AND [M_扞壍扨埵曄姺].[婇嬈怘嵽CD] = [WG_扞壍擖椡2015].[婇嬈怘嵽CD]"
-        xSql = xSql & " AND [M_扞壍扨埵曄姺].[巇擖愭CD] = [WG_扞壍擖椡2015].[巇擖愭CD]"
-        xSql = xSql & " AND [M_扞壍扨埵曄姺].[攝憲晹栧CD] = [WG_扞壍擖椡2015].[攝憲晹栧CD]"
-        xSql = xSql & " AND [M_扞壍扨埵曄姺].[嬈幰怘嵽CD] = [WG_扞壍擖椡2015].[嬈幰怘嵽CD]"
-        xSql = xSql & " AND [M_扞壍扨埵曄姺].[扨壙扨埵] = [WG_扞壍擖椡2015].[扨埵CD]"
+        xSql = xSql & "          LEFT JOIN [M_扞壍扨埵曄姺] WITH(NOLOCK)"
+        xSql = xSql & "            ON [M_扞壍扨埵曄姺].[婇嬈CD] = [WG_扞壍擖椡2015].[婇嬈CD]"
+        xSql = xSql & "           AND [M_扞壍扨埵曄姺].[婇嬈怘嵽CD] = [WG_扞壍擖椡2015].[婇嬈怘嵽CD]"
+        xSql = xSql & "           AND [M_扞壍扨埵曄姺].[巇擖愭CD] = [WG_扞壍擖椡2015].[巇擖愭CD]"
+        xSql = xSql & "           AND [M_扞壍扨埵曄姺].[攝憲晹栧CD] = [WG_扞壍擖椡2015].[攝憲晹栧CD]"
+        xSql = xSql & "           AND [M_扞壍扨埵曄姺].[嬈幰怘嵽CD] = [WG_扞壍擖椡2015].[嬈幰怘嵽CD]"
+        xSql = xSql & "           AND [M_扞壍扨埵曄姺].[扨壙扨埵] = [WG_扞壍擖椡2015].[扨埵CD]"
     End If
     'M_扨埵
     xSql = xSql & " LEFT JOIN [M_扨埵] WITH(NOLOCK)"
@@ -4562,8 +4573,8 @@ Function afUpdateWork_OutputPrice()
     'SQL暥
     xSql = ""
     xSql = xSql & " UPDATE WG_拞娫扞壍2015 "
-    xSql = xSql & " SET [扞壍扨壙_弌椡梡] = TMP.[弌椡梡扞壍扨壙] "
-    xSql = xSql & "    ,[扞壍嬥妟_弌椡梡] = TMP.[弌椡梡扞壍嬥妟] "
+    xSql = xSql & " SET [扞壍扨壙_弌椡梡] = IsNull(TMP.[弌椡梡扞壍扨壙], WG_拞娫扞壍2015.[扞壍扨壙]) "
+    xSql = xSql & "    ,[扞壍嬥妟_弌椡梡] = IsNull(TMP.[弌椡梡扞壍嬥妟], WG_拞娫扞壍2015.[扞壍嬥妟]) "
     xSql = xSql & " FROM ( "
     xSql = xSql & "         SELECT "
     xSql = xSql & "             WG_拞娫扞壍2015.[嶌惉擔帪] "
@@ -4647,7 +4658,7 @@ Function afUpdateWork_OutputPrice()
     xSql = xSql & "     AND WG_拞娫扞壍2015.[婇嬈怘嵽CD] = TMP.[婇嬈怘嵽CD] "
     xSql = xSql & "     AND WG_拞娫扞壍2015.[曄姺攞棪] = TMP.[曄姺攞棪] "
     xSql = xSql & "     AND WG_拞娫扞壍2015.[扨埵CD] = TMP.[扨埵CD] "
-
+    
     xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
     'UPDATE幚峴
     xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCount, "afUpdateWork_OutputPrice(kensakuLoad_meisai.asp)", apstrLogName, apblnConst_DebugMode)
@@ -5087,7 +5098,7 @@ Function afGetWorkDataList()
     If apblnIsReadOnly Then
         xSql = xSql & ",ISNULL([WG_扞壍擖椡2015].[専嶕帪扞壍嬥妟],0)"   '13
     Else
-        xSql = xSql & ",ISNULL([WG_扞壍擖椡2015].[寁嶼楍_扞壍嬥妟],0)"  '13
+        xSql = xSql & ",ISNULL([WG_扞壍擖椡2015].[寁嶼楍_扞壍嬥妟_弌椡梡],0)"  '13
     End If
     xSql = xSql & ",[WG_拞娫扞壍2015].[怘嵽暿峴斣崋]"       '14
     If apblnIsReadOnly Then
