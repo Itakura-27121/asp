@@ -103,7 +103,12 @@ Sub asAjaxSearchMain()
     If apstrSourceId = "" And apMeisaiDBResult.RecordCnt = 0 Then
     
         aplngResultCode = G_CON_RESULT_CODE_NO_DATA
-    End If    
+    End If
+
+    '--------------------------------------------------------
+    ' '店舗単価使用区分取得(Ｎ価使用区分 非活性用)
+    '--------------------------------------------------------
+    apblnTenpogotoTankaUseKubunFlg = afBlnTenpogotoTankaUseKubunFlg()
     
 End Sub
 
@@ -247,7 +252,6 @@ Function afDeleteTempSave_EigyoshoSetting()
     Set xParameterList = Nothing
     
 End Function
-
 
 Function afGetKigyoSettingData()
 '************************************************************************
@@ -463,6 +467,51 @@ Function afGetKigyoSettingData()
     
     afGetKigyoSettingData = True
     
+End Function
+%>
+
+<%
+Function afBlnTenpogotoTankaUseKubunFlg()
+'************************************************************************
+'*  関数名      : Function afBlnTenpogotoTankaUseKubunFlg
+'*  機能概要    : M_企業仕入先.店舗毎単価使用区分=1の存在可否を判断
+'*  引数        : 無し
+'*  戻り値      : True:存在する False:存在しない
+'*  備考        :
+'*  更新履歴    : Rev 23.4.20   新規作成 by 徳永
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xTempCnt
+    Dim xTempTbl()
+    Dim xResultCode
+    
+    afBlnTenpogotoTankaUseKubunFlg = False
+
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "SELECT TOP 1 * "
+    xSql = xSql & " FROM [M_企業仕入先] WITH(NOLOCK)"
+    xSql = xSql & " WHERE [M_企業仕入先].[企業CD] = ?"
+    xSql = xSql & " AND [M_企業仕入先].[仕入先CD] = ?"
+    xSql = xSql & " AND [M_企業仕入先].[店舗毎単価使用区分] = 1"
+    Call xParameterList.AddNumeric(aplngSelectedKigyoCode, 8,0) '企業CD, numeric(8, 0)
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0) '仕入先CD, numeric(8, 0)
+
+    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afBlnTenpogotoTankaUseKubunFlg(default_vbsfunction.asp)", SESSION("PROCID") & "_DebugMode", True)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        afBlnTenpogotoTankaUseKubunFlg = True
+    Case SQL_DATA_NONE
+        Call csOutputSqlLogError_Param("afBlnTenpogotoTankaUseKubunFlg(default_vbsfunction.asp):SQL_DATA_NONE", xSql, xParameterList)
+    Case Else
+        'SQL_NG
+        apintErrorCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+    End Select
+
+    Set xParameterList = Nothing
+
 End Function
 %>
 
@@ -927,8 +976,8 @@ Sub asCreateHtml_KigyoSettingSearch()
                         id="idNKaUseKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
                         value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
                         <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_NKA_USE_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)) %>
-                        <% If apBlnUseNewJyuhacchuFlg = false Or apblnIsAspit = false Then%>
-                            disabled="true"
+                        <% If apblnTenpogotoTankaUseKubunFlg = True Or (apBlnUseNewJyuhacchuFlg = false Or apblnIsAspit = false) Then%>
+                            disabled="true" checked
                         <% End If %>
                         />使用しない
                 </label>
@@ -937,7 +986,7 @@ Sub asCreateHtml_KigyoSettingSearch()
                         id="idNKaUseKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
                         value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
                         <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_NKA_USE_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON)) %>
-                        <% If apBlnUseNewJyuhacchuFlg = false Or apblnIsAspit = false Then%>
+                        <% If apblnTenpogotoTankaUseKubunFlg = True Or (apBlnUseNewJyuhacchuFlg = false Or apblnIsAspit = false) Then%>
                             disabled="true"
                         <% End If %>
                         />使用する
