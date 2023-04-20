@@ -44,6 +44,7 @@ Dim apTempShimeYM               '締年月
 Dim apTempKeihiCheckKubun       '経費科目在庫計上区分
 Dim apTempTheoreticalValueKubun '棚卸理論値使用区分
 Dim apTempTankaCalcKubun_Han    '単価計算区分_半製品
+Dim apTempZeikomiTankaDispKbn   '税込食材単価金額表示区分
 
 Dim OwnKigyoThisTanaoroshidate  '自企業今回棚卸日（SVRログイン時に使用）
 	
@@ -146,6 +147,7 @@ Function afMake_WorkData()
         apTempKeihiCheckKubun       = cfTryCInt(xKigyoData(6,xKigyoDataIdx),0)
         apTempTheoreticalValueKubun = cfTryCInt(xKigyoData(7,xKigyoDataIdx),0)
         apTempTankaCalcKubun_Han    = cfTryCInt(xKigyoData(8,xKigyoDataIdx),P_CON_TANKA_CALC_KUBUN_HAN_NORMAL)
+        apTempZeikomiTankaDispKbn   = cfTryCInt(xKigyoData(9,xKigyoDataIdx),0)
         
         If apTempShimeYM = "" Then
         '締年月が空の場合はエラーとする
@@ -239,6 +241,7 @@ Function afGet_KigyoZaikoData(ByRef rKigyoData())
 	xSql = xSql & ",[M_在庫ｺﾝﾄﾛｰﾙ].[経費科目在庫計上区分]"
 	xSql = xSql & ",[M_在庫ｺﾝﾄﾛｰﾙ].[棚卸理論値使用区分]"
 	xSql = xSql & ",[M_在庫ｺﾝﾄﾛｰﾙ].[単価計算区分_半製品]"
+	xSql = xSql & ",[M_在庫ｺﾝﾄﾛｰﾙ].[税込食材単価金額表示区分]"
 	xSql = xSql & " FROM [M_企業] WITH(NOLOCK)"
 	xSql = xSql & " INNER JOIN [M_在庫ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
 	xSql = xSql & " ON [M_在庫ｺﾝﾄﾛｰﾙ].[企業CD] = [M_企業].[企業CD]"
@@ -1106,7 +1109,11 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrRefColumn = xstrRefColumn & " SUM(TBL_今回棚卸.[棚卸金額]) AS 今回棚卸"
 	xstrRefColumn = xstrRefColumn & ",MAX(TBL_今回棚卸.[理論値ﾌﾗｸﾞ]) AS 理論値ﾌﾗｸﾞ"
 	xstrJoinOn = ""
-	xstrJoinOn = xstrJoinOn & " LEFT HASH JOIN ("
+	If apTempZeikomiTankaDispKbn = "2" Then
+		xstrJoinOn = xstrJoinOn & " LEFT HASH JOIN ("
+	Else
+		xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
+	End If
 	If (vintTankaCalcKubun <> P_CON_TANKA_CALC_MASTER) And (vintTankaCalcKubun_Han = P_CON_TANKA_CALC_KUBUN_HAN_MASTER) Then
 		'通常食材と半製品の単価計算区分は一致しない ⇒ 別々に取得してUNION
 		'①通常食材分
@@ -1148,7 +1155,11 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrRefColumn = xstrRefColumn & " SUM(TBL_前回棚卸.[棚卸金額]) AS 前回棚卸"
 	xstrRefColumn = xstrRefColumn & ",MAX(TBL_前回棚卸.[理論値ﾌﾗｸﾞ]) AS 理論値ﾌﾗｸﾞ"
 	xstrJoinOn = ""
-	xstrJoinOn = xstrJoinOn & " LEFT HASH JOIN ("
+	If apTempZeikomiTankaDispKbn = "2" Then
+		xstrJoinOn = xstrJoinOn & " LEFT HASH JOIN ("
+	Else
+		xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
+	End If
 	If (vintTankaCalcKubun <> P_CON_TANKA_CALC_MASTER) And (vintTankaCalcKubun_Han = P_CON_TANKA_CALC_KUBUN_HAN_MASTER) Then
 		'通常食材と半製品の単価計算区分は一致しない ⇒ 別々に取得してUNION
 		'①通常食材分
@@ -1191,8 +1202,11 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	    xstrRefColumn = xstrRefColumn & " SUM(TBL_前々回棚卸.[棚卸金額]) AS 前々回棚卸"
 	    xstrRefColumn = xstrRefColumn & ",MAX(TBL_前々回棚卸.[理論値ﾌﾗｸﾞ]) AS 理論値ﾌﾗｸﾞ"
 	    xstrJoinOn = ""
-	    xstrJoinOn = xstrJoinOn & " LEFT HASH JOIN ("
-	    
+	        If apTempZeikomiTankaDispKbn = "2" Then
+		    xstrJoinOn = xstrJoinOn & " LEFT HASH JOIN ("
+	    Else
+		    xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
+	    End If
 		If (vintTankaCalcKubun <> P_CON_TANKA_CALC_MASTER) And (vintTankaCalcKubun_Han = P_CON_TANKA_CALC_KUBUN_HAN_MASTER) Then
 			'通常食材と半製品の単価計算区分は一致しない ⇒ 別々に取得してUNION
 			'①通常食材分
@@ -2736,8 +2750,13 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
     xSql = xSql & "  FROM (" & cfGetSelectedTenpoSubQuery_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, vlngKigyoCd, apintTenpoIndex, rParameterList)
 	xSql = xSql & "       ) AS WK_選択店舗"
     xSql = xSql & " INNER JOIN"
-    xSql = xSql & "       [VG_在庫_棚卸集計表用] AS TEMP_在庫 WITH(NOLOCK)" '※Rev 23.3.2 [VG_在庫]→[VG_在庫_棚卸集計表用]に変更
-	xSql = xSql & "    ON WK_選択店舗.企業CD = [TEMP_在庫].[企業CD]"
+    If apTempZeikomiTankaDispKbn = "2" Then
+        '税込単価を税抜表示する場合
+        xSql = xSql & "       [VG_在庫_棚卸集計表用] AS TEMP_在庫 WITH(NOLOCK)"
+    Else
+        xSql = xSql & "       [VG_在庫] AS TEMP_在庫 WITH(NOLOCK)"
+    End If
+    xSql = xSql & "    ON WK_選択店舗.企業CD = [TEMP_在庫].[企業CD]"
 	xSql = xSql & "   AND WK_選択店舗.店舗CD = [TEMP_在庫].[店舗CD]"
 
     '==*企業食材情報【TEMP_企業食材】==
@@ -2759,13 +2778,23 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
         '(月別総平均単価計算用のG_在庫情報)
         If apTempTankaCalcKubun_2 = P_CON_TANKA_CALC_2_TENPO Then
 	        '単価計算区分2=1(店舗単位)の場合
-	        xSql = xSql & " LEFT JOIN [VG_在庫_店舗単位_棚卸集計表用] AS TEMP_在庫_単価 WITH(NOLOCK)" '※Rev 23.3.2 [VG_在庫_店舗単位]→[VG_在庫_店舗単位_棚卸集計表用]に変更
+	        If apTempZeikomiTankaDispKbn = "2" Then
+	            '税込単価を税抜表示する場合
+	            xSql = xSql & " LEFT JOIN [VG_在庫_店舗単位_棚卸集計表用] AS TEMP_在庫_単価 WITH(NOLOCK)" 
+	        Else
+	            xSql = xSql & " LEFT JOIN [VG_在庫_店舗単位] AS TEMP_在庫_単価 WITH(NOLOCK)" 
+	        End If
 	        xSql = xSql & " ON TEMP_在庫_単価.企業CD = TEMP_在庫.企業CD"
 	        xSql = xSql & " AND TEMP_在庫_単価.企業食材CD = TEMP_在庫.企業食材CD"
 	        xSql = xSql & " AND TEMP_在庫_単価.店舗CD = TEMP_在庫.店舗CD"
 	    Else
 	        '単価計算区分2=0(部門単位)の場合
-	        xSql = xSql & " LEFT JOIN [VG_在庫_棚卸集計表用] AS TEMP_在庫_単価 WITH(NOLOCK)" '※Rev 23.3.2 [VG_在庫_店舗単位]→[VG_在庫_棚卸集計表用]に変更
+	        If apTempZeikomiTankaDispKbn = "2" Then
+	            '税込単価を税抜表示する場合
+	            xSql = xSql & " LEFT JOIN [VG_在庫_棚卸集計表用] AS TEMP_在庫_単価 WITH(NOLOCK)" 
+	        Else
+	            xSql = xSql & " LEFT JOIN [VG_在庫] AS TEMP_在庫_単価 WITH(NOLOCK)" 
+	        End If
 	        xSql = xSql & " ON TEMP_在庫_単価.企業CD = TEMP_在庫.企業CD"
 	        xSql = xSql & " AND TEMP_在庫_単価.企業食材CD = TEMP_在庫.企業食材CD"
 	        xSql = xSql & " AND TEMP_在庫_単価.店舗CD = TEMP_在庫.店舗CD"
