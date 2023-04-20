@@ -4557,13 +4557,16 @@ Function afUpdateWork_OutputPrice()
     
     afUpdateWork_OutputPrice = False
     
+    '----------------------------------------
+    ' WG_拞娫扞壍2015偺峏怴
+    '----------------------------------------
     Set xParameterList = New ParameterList
     
     'SQL暥
     xSql = ""
     xSql = xSql & " UPDATE WG_拞娫扞壍2015 "
-    xSql = xSql & " SET [扞壍扨壙_弌椡梡] = TMP.[弌椡梡扞壍扨壙] "
-    xSql = xSql & "    ,[扞壍嬥妟_弌椡梡] = TMP.[弌椡梡扞壍嬥妟] "
+    xSql = xSql & " SET [扞壍扨壙_弌椡梡] = IsNull(TMP.[弌椡梡扞壍扨壙], WG_拞娫扞壍2015.[扞壍扨壙]) "
+    xSql = xSql & "    ,[扞壍嬥妟_弌椡梡] = IsNull(TMP.[弌椡梡扞壍嬥妟], WG_拞娫扞壍2015.[寁嶼楍_扞壍嬥妟]) "
     xSql = xSql & " FROM ( "
     xSql = xSql & "         SELECT "
     xSql = xSql & "             WG_拞娫扞壍2015.[嶌惉擔帪] "
@@ -4647,7 +4650,7 @@ Function afUpdateWork_OutputPrice()
     xSql = xSql & "     AND WG_拞娫扞壍2015.[婇嬈怘嵽CD] = TMP.[婇嬈怘嵽CD] "
     xSql = xSql & "     AND WG_拞娫扞壍2015.[曄姺攞棪] = TMP.[曄姺攞棪] "
     xSql = xSql & "     AND WG_拞娫扞壍2015.[扨埵CD] = TMP.[扨埵CD] "
-
+    
     xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
     'UPDATE幚峴
     xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCount, "afUpdateWork_OutputPrice(kensakuLoad_meisai.asp)", apstrLogName, apblnConst_DebugMode)
@@ -4664,6 +4667,87 @@ Function afUpdateWork_OutputPrice()
         Exit Function
     End Select
     Set xParameterList = Nothing
+    
+    
+    '----------------------------------------
+    ' WG_扞壍擖椡2015偺峏怴
+    '----------------------------------------
+    Set xParameterList = New ParameterList
+    
+    'SQL暥
+    xSql = ""
+    xSql = xSql & "UPDATE WG_扞壍擖椡2015 "
+    xSql = xSql & "   SET [扞壍扨壙_寁嶼梡] = IsNull(TMP.寁嶼梡扞壍扨壙, WG_扞壍擖椡2015.[扞壍扨壙]) "
+    xSql = xSql & "  FROM (SELECT [WG_扞壍擖椡2015].[嶌惉擔帪]"
+    xSql = xSql & "             , [WG_扞壍擖椡2015].[AspitID]"
+    xSql = xSql & "             , [WG_扞壍擖椡2015].[婇嬈CD]"
+    xSql = xSql & "             , [WG_扞壍擖椡2015].[婇嬈怘嵽CD]"
+    xSql = xSql & "             , [WG_扞壍擖椡2015].[揦曑CD]"
+    xSql = xSql & "             , [WG_扞壍擖椡2015].[晹栧CD]"
+    xSql = xSql & "             , [WG_扞壍擖椡2015].[擭寧擔]"
+    xSql = xSql & "             , CASE WHEN     M_嵼屔狠嫩百.[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 "
+    xSql = xSql & "                         AND (CASE WHEN ? >= 揦曑巊梡怘嵽.[怴徚旓惻嬫暘奐巒擔] "
+    xSql = xSql & "                                   THEN ISNULL(揦曑巊梡怘嵽.[怴徚旓惻嬫暘], 0) "
+    xSql = xSql & "                                   ELSE ISNULL(揦曑巊梡怘嵽.[徚旓惻嬫暘], 0) "
+    xSql = xSql & "                               END ) = 1 "
+    xSql = xSql & "                    THEN CASE WHEN 揦曑巊梡怘嵽.[徚旓惻棪嬫暘] = 1 "
+    xSql = xSql & "                              THEN dbo.fn_嬥妟寁嶼_彫悢抂悢張棟( ( WG_扞壍擖椡2015.[扞壍扨壙] * 100 ) / ( 100 + ( CASE WHEN ? >= M_狠嫩百.[怴徚旓惻奐巒擔] THEN M_狠嫩百.[怴徚旓惻棪] ELSE M_狠嫩百.[媽徚旓惻棪] END ) ), 3, M_婇嬈巇擖愭.[徚旓惻抂悢張棟嬫暘] ) "
+    xSql = xSql & "                              ELSE dbo.fn_嬥妟寁嶼_彫悢抂悢張棟( ( WG_扞壍擖椡2015.[扞壍扨壙] * 100 ) / ( 100 + ( CASE WHEN ? >= M_狠嫩百.[怴徚旓惻奐巒擔] THEN M_狠嫩百.[怴寉尭惻棪] ELSE M_狠嫩百.[媽寉尭惻棪] END ) ), 3, M_婇嬈巇擖愭.[徚旓惻抂悢張棟嬫暘] ) "
+    xSql = xSql & "                          END "
+    xSql = xSql & "                    ELSE WG_扞壍擖椡2015.[扞壍扨壙] "
+    xSql = xSql & "                END AS 寁嶼梡扞壍扨壙 "
+    Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '擭寧擔:Varchar(10) 仸扞壍幚巤擔
+    Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '擭寧擔:Varchar(10) 仸扞壍幚巤擔
+    Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '擭寧擔:Varchar(10) 仸扞壍幚巤擔
+    xSql = xSql & "          FROM [WG_扞壍擖椡2015] WITH(NOLOCK)"
+    Set xObjArgument = New Argument_TenpoShiyoShokuzai 
+    xObjArgument.Select_ShiiresakiItem = True
+    xSql = xSql & "          LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(aplngKigyo,apintTenpoCd,xObjArgument) & ") AS 揦曑巊梡怘嵽"
+    Set xObjArgument = Nothing
+    xSql = xSql & "            ON 揦曑巊梡怘嵽.[婇嬈CD] = [WG_扞壍擖椡2015].[婇嬈CD]"
+    xSql = xSql & "           AND 揦曑巊梡怘嵽.[揦曑CD] = [WG_扞壍擖椡2015].[揦曑CD]"
+    xSql = xSql & "           AND 揦曑巊梡怘嵽.[婇嬈怘嵽CD] = [WG_扞壍擖椡2015].[婇嬈怘嵽CD]"
+    xSql = xSql & "           AND 揦曑巊梡怘嵽.[奐巒擔] <= ? "
+    xSql = xSql & "           AND 揦曑巊梡怘嵽.[廔椆擔] > ? "
+    Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '擭寧擔:Varchar(10) 仸扞壍幚巤擔
+    Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '擭寧擔:Varchar(10) 仸扞壍幚巤擔
+    xSql = xSql & "          LEFT JOIN M_嵼屔狠嫩百 WITH (NOLOCK) "
+    xSql = xSql & "            ON WG_扞壍擖椡2015.[婇嬈CD] = M_嵼屔狠嫩百.[婇嬈CD] "
+    xSql = xSql & "          LEFT JOIN M_婇嬈巇擖愭 WITH (NOLOCK) "
+    xSql = xSql & "            ON WG_扞壍擖椡2015.[婇嬈CD] = M_婇嬈巇擖愭.[婇嬈CD] "
+    xSql = xSql & "           AND 揦曑巊梡怘嵽.[巇擖愭CD] = M_婇嬈巇擖愭.[巇擖愭CD] "
+    xSql = xSql & "          LEFT JOIN M_狠嫩百 WITH (NOLOCK) "
+    xSql = xSql & "            ON M_狠嫩百.[ID] = 1 "
+    xSql = xSql & "         WHERE WG_扞壍擖椡2015.[嶌惉擔帪] = ? "
+    xSql = xSql & "           AND WG_扞壍擖椡2015.[AspitID] = ? "
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '嶌惉擔帪:Varchar(19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
+    xSql = xSql & "     ) AS TMP "
+    xSql = xSql & " WHERE WG_扞壍擖椡2015.[嶌惉擔帪] = TMP.[嶌惉擔帪] "
+    xSql = xSql & "   AND WG_扞壍擖椡2015.[AspitID] = TMP.[AspitID] "
+    xSql = xSql & "   AND WG_扞壍擖椡2015.[婇嬈CD] = TMP.[婇嬈CD] "
+    xSql = xSql & "   AND WG_扞壍擖椡2015.[婇嬈怘嵽CD] = TMP.[婇嬈怘嵽CD] "
+    xSql = xSql & "   AND WG_扞壍擖椡2015.[揦曑CD] = TMP.[揦曑CD] "
+    xSql = xSql & "   AND WG_扞壍擖椡2015.[晹栧CD] = TMP.[晹栧CD] "
+    xSql = xSql & "   AND WG_扞壍擖椡2015.[擭寧擔] = TMP.[擭寧擔] "
+    
+    xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
+    'UPDATE幚峴
+    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCount, "afUpdateWork_OutputPrice(kensakuLoad_meisai.asp)", apstrLogName, apblnConst_DebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+    Case Else
+        'SQL_NG
+        If cfSystemRetryPossible(xResultCode) Then
+            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            apintResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+    
     
     afUpdateWork_OutputPrice = True
     
@@ -5087,7 +5171,7 @@ Function afGetWorkDataList()
     If apblnIsReadOnly Then
         xSql = xSql & ",ISNULL([WG_扞壍擖椡2015].[専嶕帪扞壍嬥妟],0)"   '13
     Else
-        xSql = xSql & ",ISNULL([WG_扞壍擖椡2015].[寁嶼楍_扞壍嬥妟],0)"  '13
+        xSql = xSql & ",ISNULL([WG_扞壍擖椡2015].[寁嶼楍_扞壍嬥妟_弌椡梡],0)"  '13
     End If
     xSql = xSql & ",[WG_拞娫扞壍2015].[怘嵽暿峴斣崋]"       '14
     If apblnIsReadOnly Then
