@@ -12,6 +12,7 @@
 '*				  : 2010/07/26 Ver 004 金額表示区分追加　by 樋野
 '*  　　　　　　　: 2011/09/16 Rev 11.9.16 金額非表示対応 by y.ikematsu
 '*  　　　　　　　: 2019/05/27 Rev 19.5.27 No.18_015 軽減税率対応(s-57) by 石川
+'*				 : 2023/04/19 V2A9-488トーホー様買掛システム（1次フェーズ） by 中間
 '************************************************************************
 %>
 <%
@@ -29,6 +30,7 @@
 	Dim agstrNouhinbiT				'納品日To
 	Dim aglngKigyoCd				'企業CD
 	Dim aglngSiiresakiCd			'仕入先CD
+	Dim aglngEigyoshoCd				'仕入先営業所CD
 	Dim aglngRuikei					'累計金額
 	Dim agstrCalc()					'計算済み項目格納用配列
 	Dim agintHyoujiList				'表示
@@ -150,6 +152,7 @@ Sub asDataSet()
 '*  備考　　　:
 '*  更新履歴　: 2001/01/25 Ver 001 版数を001とする  by 林田
 '*			  : 2010/07/26 Ver 002 金額表示区分追加　by 樋野
+'*			 : 2023/04/19 V2A9-488トーホー様買掛システム（1次フェーズ） by 中間
 '************************************************************************
 	'変数にセット
 	
@@ -190,6 +193,14 @@ Sub asDataSet()
 
 	'仕入先コード
 	aglngSiiresakiCd = Request("hidSiiresakiCd")
+
+	'仕入先営業所コード
+	if Request("selEigyoshoList") = ""  then
+		aglngEigyoshoCd = ""
+	else
+		aglngEigyoshoCd = Request("selEigyoshoList")
+	end if
+	Response.Write Request("selEigyoshoList")
 		
 	'検索方向
 	if Request("hidKensakuHoukou") = ""  then
@@ -288,6 +299,7 @@ Sub asMeisaiHTML()
 '*			  : 2001/04/12 Ver 002 自営業所のみ対象とするように修正 by 山村
 '*			  : 2010/07/26 Ver 003 金額表示区分追加　by 樋野
 '*  　　　　　: 2019/05/27 Rev 19.5.27 No.18_015 軽減税率対応(s-57) by 石川
+'*			 : 2023/04/19 V2A9-488トーホー様買掛システム（1次フェーズ） by 中間
 '************************************************************************
 	Dim agstrSql 
 	Dim apstrWhere
@@ -295,7 +307,11 @@ Sub asMeisaiHTML()
 	Dim aglngKigyoCdFrom
 	Dim aglngKigyoCdTo
 	
-	aglngSiiresakiEigyoCd=Session("wk_BrcCD")
+	if aglngEigyoshoCd <> "" then
+		aglngSiiresakiEigyoCd = aglngEigyoshoCd
+	else
+		aglngSiiresakiEigyoCd = Session("wk_BrcCD")
+	end if
 	'検索開始レコード位置設定
 	agintRcdNum = Request("hidRcdNumber")
 	
