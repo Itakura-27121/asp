@@ -577,7 +577,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_tablet(ByRef rIdx)
     </td>
     <% If xRow = 1 Then %>
     <td class="<% = xFieldClass %> cell_right" rowspan="<% cwStr(xRowSpan) %>">
-        <span id="idTanaKingaku_<% cwStr(xRowNumber) %>"><% awFormatKingaku(aparrRecordTbl(IDX_OUTPUT_TANA_KINGAKU, rIdx)) %></span>
+        <span id="idTanaKingaku_<% cwStr(xRowNumber) %>"><% awFormatKingaku(aparrRecordTbl(IDX_SHOKUZAI_KINGAKU, rIdx)) %></span>
         <input type="hidden" id="curZenTanaAmount_<% cwStr(xRowNumber) %>" value="<% cwStr(aparrRecordTbl(IDX_T_ZEN_TANA_AMOUNT, rIdx)) %>" />
         <input type="hidden" id="curNyukoAmount_<% cwStr(xRowNumber) %>" value="<% cwStr(aparrRecordTbl(IDX_T_NYUKO_AMOUNT, rIdx)) %>" />
         <input type="hidden" id="curShukkoAmount_<% cwStr(xRowNumber) %>" value="<% cwStr(aparrRecordTbl(IDX_T_SHUKKO_AMOUNT, rIdx)) %>" />
