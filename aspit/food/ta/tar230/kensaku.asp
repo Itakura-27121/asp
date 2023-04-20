@@ -9,6 +9,7 @@
 '*  　　　　　　: Rev 13.1.15 直営FC別売上表示機能追加 by 神田
 '*              : Rev 15.1.5  計出力内容の追加  by 内田
 '*              : Rev 21.1.19  No.223 売上モジュールにおける仕入価格表示の改修（s-1097） by 鈴木
+'*              : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
 '************************************************************************
 %>
 <%
@@ -69,6 +70,10 @@ Dim apstrCookieCount		'Cookieｶｳﾝﾄ
 Dim apstrDispCount			'画面遷移回数
 Dim apstrSeniMotoURL		'遷移元URL
 Dim apintKensakuFlg			'次画面検索ﾌﾗｸﾞ
+
+'TODO:参照期間用変数（このコメントは削除します）
+'参照期間用項目
+Dim apstrLimitMessage       '参照期間メッセージ
 %>
 
 <%
@@ -382,6 +387,40 @@ End Sub
 %>
 
 <%
+Function afGetLimitDate()
+'************************************************************************
+'*  関数名      : Function afGetLimitDate
+'*  機能概要    : 参照期間の取得処理
+'*  引数        : 
+'*  備考        : 
+'*  更新履歴　  : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
+'************************************************************************
+    Dim xResultCode
+    Dim xReferLimitDate
+    afGetLimitDate = False
+    xResultCode = cfGetReferLimitDateByKey_ForKigyoUser("SAMPLE", xReferLimitDate)
+    Select Case xResultCode
+    Case SQL_SUCCESS, SQL_DATA_NONE
+        'SQL_OK
+        If xReferLimitDate.LimitDate <> "" Then
+            '参照期間の開始日付が空でない場合
+            '参照期間メッセージを設定
+            apstrLimitMessage = xReferLimitDate.LimitText
+        End If
+    Case Else
+        'SQL_NG
+        If cfSystemRetryPossible(xResultCode) Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Exit Function
+    End Select
+    afGetLimitDate = True
+End Function
+%>
+
+<%
 Sub asMakeSearchHTML()
 '************************************************************************
 '*  関数名　　: Sub asMakeSearchHTML() 
@@ -389,6 +428,7 @@ Sub asMakeSearchHTML()
 '*  引数　　　: 無し
 '*  備考　　　:
 '*  更新履歴　: Rev 11.7.26 新規作成 by 池松
+'*            : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
 '************************************************************************
 Dim xKigyoTitle
 Dim xIdx
@@ -550,7 +590,11 @@ Dim xIdx
 	</table>
   </td></tr>
   <tr><td>
-
+      <%'TODO:参照期間メッセージ表示【以降4行追加】（このコメントは削除します） %>
+      <%If Trim(Session("ComType")) <> CON_ASPIT and apstrLimitMessage <> "" Then%>
+            <!-- 参照期間メッセージ -->
+            <span class="forMessage"><%cwStr(apstrLimitMessage)%></span>
+      <%End If%>
 <!-- ﾘｾｯﾄﾎﾞﾀﾝ -->
 	<table align="right">
 		<tr><td>
