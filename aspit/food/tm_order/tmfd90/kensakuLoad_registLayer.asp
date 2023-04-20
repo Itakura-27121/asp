@@ -15,6 +15,7 @@ Response.Clear()
 '*  備考        : 
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) by 田原
+'*              : Rev 23.4.17   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '************************************************************************
     Dim apBlnUseNewJyuhacchuFlg
     '--------------------------------------------------------
@@ -1038,7 +1039,7 @@ Sub asCreateHtml_KigyoSettingSearch()
                         value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
                         <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_NKA_USE_KBN,0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)) %>
                         <% If apblnTenpogotoTankaUseKubunFlg = True Or (apBlnUseNewJyuhacchuFlg = false Or apblnIsAspit = false) Then%>
-                            disabled="true" checked
+                            disabled="true"
                         <% End If %>
                         />使用しない
                 </label>
