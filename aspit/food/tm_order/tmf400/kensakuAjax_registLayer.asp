@@ -1159,7 +1159,7 @@ Dim xintShokuchiToriatukaiKubun
         if apstrComType = 1 and apblnTenpogotoTankaUseKubunFlg = True then %>
         <tr>
             <td class="cell_header">
-                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TenpogotoTankaUseKubun')">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TenpogotoTankaUseKubun')">
                 “X•Ü–ˆ’P‰¿Žg—p‹æ•ª
                 </span>
             </td>
