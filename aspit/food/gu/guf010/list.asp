@@ -10,6 +10,7 @@
 '*				  : 2001/05/01 Ver 002 入力ﾘｾｯﾄの位置変更　by 田中
 '*				  : 2010/07/26 Ver 003 金額表示区分追加　by 樋野
 '*  　　　　　　　: 2011/09/16 Rev 11.9.16 金額非表示対応、カレンダー追加 by y.ikematsu
+'*				 : 2023/04/19 V2A9-488トーホー様買掛システム（1次フェーズ） by 中間
 '************************************************************************
 
 '************************************************************************
@@ -22,6 +23,8 @@
 	Dim aglngTotalData			'検索データ総数
 	Dim agblnResultFlg			'検索結果フラグ
 	Dim aglngKHKbnFlg			'金額表示区分表示フラグ
+	Dim agEighosyoResultTbl()	'営業所リスト
+	Dim agEigyoshoRcdCount		'営業所リスト数
 
 %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
@@ -214,6 +217,8 @@ Sub asMain()
 	'セッションチェック
 	if not cfSessionChk then exit sub
 
+	'仕入先営業所マスタを検索し、データを配列に格納
+	if (afSelect_EigyoshoM = True) then
 
 	'企業マスタを検索し、データを配列に格納
 	'検索結果データ表示
@@ -338,6 +343,7 @@ Sub asMain()
 <%
 	end if
 	end if
+	end if
 	
 end sub
 %>
@@ -352,6 +358,7 @@ Sub asEditHTML_eigyoshoM()
 '*  備考　　　:
 '*  更新履歴　: 2023/04/19 V2A9-488トーホー様買掛システム（1次フェーズ） by 中間
 '************************************************************************	
+	Dim aplngIdx	'カウンタ
 %>
 	<tr>
 		<td NOWRAP WIDTH="60px" HEIGHT="20px" bgcolor="<% = SELLING_TABLE_TITLE %>" >
@@ -359,14 +366,15 @@ Sub asEditHTML_eigyoshoM()
 		</td>
 		<td NOWRAP WIDTH="250px" HEIGHT="20px" bgcolor="<% = SELLING_TABLE_FIELD %>" colspan="2">
 			<select size="1" id="selEigyoshoList" name="selEigyoshoList" style="WIDTH:250px" OnChange="afSet_FromTo();">
-				<option value="全ての営業所" selected>全ての営業所</option>
+				<option value="9999" selected>全ての営業所</option>
 				<option value="0">営業所設定無し</option>
+				<% for aplngIdx = 0 To agEigyoshoRcdCount -1 %>
+					<option value="<%= agEighosyoResultTbl(0,aplngIdx) %>"><%= agEighosyoResultTbl(1,aplngIdx) %></option>
+				<% Next %>
 			</select>
 		</td>
 	</tr>
-<%
-end sub
-%>
+<% end sub %>
 
 <%
 Sub asEditHTML_KigyoM()
@@ -555,6 +563,45 @@ Sub asSet_Taishokikan()
 	</tr>
 <%
 end sub
+%>
+
+<%
+function afSelect_EigyoshoM()
+'************************************************************************
+'*  関数名　　: function afSelect_EigyoshoM() 
+'*  版数　　　: 001
+'*  機能概要　: 検索条件部の営業所名データセット
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2023/04/19 V2A9-488トーホー様買掛システム（1次フェーズ） by 中間
+'************************************************************************
+	Dim xSql
+	Dim apEigyoshoResultFlg
+
+	afSelect_EigyoshoM = True
+
+	xSql = "SELECT "
+	xSql = xSql & "    M_仕入先営業所.営業所CD "
+	xSql = xSql & "    , M_仕入先営業所.営業所略称 "
+	xSql = xSql & "FROM "
+	xSql = xSql & "    M_仕入先営業所 "
+	xSql = xSql & "WHERE "
+	xSql = xSql & "    M_仕入先営業所.仕入先CD = " & Session ("wk_ComCD")
+	xSql = xSql & "ORDER BY "
+	xSql = xSql & "    M_仕入先営業所.営業所CD "
+
+	apEigyoshoResultFlg = cfMkArraySearchData(xSql,agEigyoshoRcdCount,agEighosyoResultTbl,True)
+	select case apEigyoshoResultFlg
+	case SQL_NG
+	'Dbエラー時処理
+		afSelect_EigyoshoM = False
+		call csOutputLogTxt(err.number, "afSelect_EigyoshoM(list.asp):" & err.Description, "Error", "guf010")
+		' call asErrorHTML_EigyoshoM()
+		exit function
+	end select
+
+end function
 %>
 
 <%
