@@ -122,23 +122,15 @@ Sub asMain_registLayer()
     '--------------------------------------------------------
     ' 'M_FTP企業管理_新の存在チェック(店舗毎単価使用区分 表示用)
     '--------------------------------------------------------
-    apblnTenpogotoTankaUseKubunFlg = False
-
-    If Not afIsExistFTPKigyoKanriNew() Then
+    If Not afIsExistFTPKigyoKanriNew(apblnTenpogotoTankaUseKubunFlg) Then
         Exit Sub
-    Else
-        apblnTenpogotoTankaUseKubunFlg = True
     End If
 
     '--------------------------------------------------------
     ' '取引設定マスタでのＮ価取得(店舗毎単価使用区分 非活性用)
     '--------------------------------------------------------
-    apblnTorihikiSetteiNkaUseKubunFlg = False
-
-    If Not afIsExistTorihikiSetteiNkaUseKubun() Then
+    If Not afIsExistTorihikiSetteiNkaUseKubun(apblnTorihikiSetteiNkaUseKubunFlg) Then
         Exit Sub
-    Else
-        apblnTorihikiSetteiNkaUseKubunFlg = True
     End If
 
     '--------------------------------------------------------
