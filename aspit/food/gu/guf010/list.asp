@@ -282,14 +282,14 @@ Sub asMain()
 			<%'-------------------------------------------------------------------------end%>
 			
 			</tr>
-			<% 
-				if 1 = 1 then
-					'営業所名
+
+			<%	
+				if Session ("wk_BrcCD") = "0" And afCheck_EigyoshoKbn = True then
+				'営業所名
 					call asEditHTML_eigyoshoM
 				end if
-			%>
 
-			<%	'企業名 
+				'企業名 
 					call asEditHTML_KigyoM
 
 				'対象期間From、対象期間To	
@@ -347,6 +347,7 @@ Sub asMain()
 	
 end sub
 %>
+
 <% 
 Sub asEditHTML_eigyoshoM()
 '************************************************************************
@@ -566,6 +567,50 @@ end sub
 %>
 
 <%
+function afCheck_EigyoshoKbn()
+'************************************************************************
+'*  関数名　　: function afCheck_EigyoshoKbn() 
+'*  版数　　　: 001
+'*  機能概要　: 営業所抽出対象区分の確認
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2023/04/19 V2A9-488トーホー様買掛システム（1次フェーズ） by 中間
+'************************************************************************
+	Dim xSql
+	Dim apEigyoshoResultFlg
+	Dim xRcdCount
+	Dim xResultTbl()
+
+	afCheck_EigyoshoKbn = True
+
+	xSql = "SELECT "
+	xSql = xSql & "    M_仕入先.仕入先CD "
+	xSql = xSql & "    , M_仕入先.営業所抽出対象区分 "
+	xSql = xSql & "FROM "
+	xSql = xSql & "    M_仕入先 "
+	xSql = xSql & "WHERE "
+	xSql = xSql & "    M_仕入先.仕入先CD = " & Session ("wk_ComCD")
+	xSql = xSql & "    AND M_仕入先.営業所抽出対象区分 = 1"
+
+	apEigyoshoResultFlg = cfMkArraySearchData(xSql,xRcdCount,xResultTbl,True)
+	select case apEigyoshoResultFlg
+	case SQL_DATA_NONE,SQL_DATA_DEL
+	'データ無し処理
+		afCheck_EigyoshoKbn = False
+		exit function
+	case SQL_NG
+	'Dbエラー時処理
+		afCheck_EigyoshoKbn = False
+		call csOutputLogTxt(err.number, "afCheck_EigyoshoKbn(list.asp):" & err.Description, "Error", "guf010")
+		call asErrorHTML_KigyoM()
+		exit function
+	end select
+
+end function
+%>
+
+<%
 function afSelect_EigyoshoM()
 '************************************************************************
 '*  関数名　　: function afSelect_EigyoshoM() 
@@ -597,7 +642,7 @@ function afSelect_EigyoshoM()
 	'Dbエラー時処理
 		afSelect_EigyoshoM = False
 		call csOutputLogTxt(err.number, "afSelect_EigyoshoM(list.asp):" & err.Description, "Error", "guf010")
-		' call asErrorHTML_EigyoshoM()
+		call asErrorHTML_KigyoM()
 		exit function
 	end select
 
