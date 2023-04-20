@@ -1106,7 +1106,7 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrRefColumn = xstrRefColumn & " SUM(TBL_今回棚卸.[棚卸金額]) AS 今回棚卸"
 	xstrRefColumn = xstrRefColumn & ",MAX(TBL_今回棚卸.[理論値ﾌﾗｸﾞ]) AS 理論値ﾌﾗｸﾞ"
 	xstrJoinOn = ""
-	xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
+	xstrJoinOn = xstrJoinOn & " LEFT HASH JOIN ("
 	If (vintTankaCalcKubun <> P_CON_TANKA_CALC_MASTER) And (vintTankaCalcKubun_Han = P_CON_TANKA_CALC_KUBUN_HAN_MASTER) Then
 		'通常食材と半製品の単価計算区分は一致しない ⇒ 別々に取得してUNION
 		'①通常食材分
@@ -1148,7 +1148,7 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrRefColumn = xstrRefColumn & " SUM(TBL_前回棚卸.[棚卸金額]) AS 前回棚卸"
 	xstrRefColumn = xstrRefColumn & ",MAX(TBL_前回棚卸.[理論値ﾌﾗｸﾞ]) AS 理論値ﾌﾗｸﾞ"
 	xstrJoinOn = ""
-	xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
+	xstrJoinOn = xstrJoinOn & " LEFT HASH JOIN ("
 	If (vintTankaCalcKubun <> P_CON_TANKA_CALC_MASTER) And (vintTankaCalcKubun_Han = P_CON_TANKA_CALC_KUBUN_HAN_MASTER) Then
 		'通常食材と半製品の単価計算区分は一致しない ⇒ 別々に取得してUNION
 		'①通常食材分
@@ -1191,7 +1191,7 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	    xstrRefColumn = xstrRefColumn & " SUM(TBL_前々回棚卸.[棚卸金額]) AS 前々回棚卸"
 	    xstrRefColumn = xstrRefColumn & ",MAX(TBL_前々回棚卸.[理論値ﾌﾗｸﾞ]) AS 理論値ﾌﾗｸﾞ"
 	    xstrJoinOn = ""
-	    xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
+	    xstrJoinOn = xstrJoinOn & " LEFT HASH JOIN ("
 	    
 		If (vintTankaCalcKubun <> P_CON_TANKA_CALC_MASTER) And (vintTankaCalcKubun_Han = P_CON_TANKA_CALC_KUBUN_HAN_MASTER) Then
 			'通常食材と半製品の単価計算区分は一致しない ⇒ 別々に取得してUNION
@@ -2814,15 +2814,15 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
     xSql = xSql & "           THEN dbo.fn_在庫ダウンロード_食材在庫税抜金額 "
     xSql = xSql & "            ( [G_在庫履歴F].[当月末棚卸金額] "
     xSql = xSql & "             ,dbo.fn_Get月度終了日([G_在庫履歴F].[年月],[M_企業].[決算日],[M_企業].[月度ﾌﾗｸﾞ]) "
-    xSql = xSql & "             ,[VM_企業店舗食材].[新仕入先開始日] "
-    xSql = xSql & "             ,[VM_企業店舗食材].[消費税新区分開始日] "
-    xSql = xSql & "             ,[VM_企業店舗食材].[新消費税新区分開始日] "
-    xSql = xSql & "             ,[VM_企業店舗食材].[消費税区分] "
-    xSql = xSql & "             ,[VM_企業店舗食材].[新消費税区分] "
-    xSql = xSql & "             ,[VM_企業店舗食材].[消費税新区分] "
-    xSql = xSql & "             ,[VM_企業店舗食材].[新消費税新区分] "
-    xSql = xSql & "             ,[VM_企業店舗食材].[消費税率区分] "
-    xSql = xSql & "             ,[VM_企業店舗食材].[新消費税率区分] "
+    xSql = xSql & "             ,[VM_店舗使用食材].[新仕入先開始日] "
+    xSql = xSql & "             ,[VM_店舗使用食材].[消費税新区分開始日] "
+    xSql = xSql & "             ,[VM_店舗使用食材].[新消費税新区分開始日] "
+    xSql = xSql & "             ,[VM_店舗使用食材].[消費税区分] "
+    xSql = xSql & "             ,[VM_店舗使用食材].[新消費税区分] "
+    xSql = xSql & "             ,[VM_店舗使用食材].[消費税新区分] "
+    xSql = xSql & "             ,[VM_店舗使用食材].[新消費税新区分] "
+    xSql = xSql & "             ,[VM_店舗使用食材].[消費税率区分] "
+    xSql = xSql & "             ,[VM_店舗使用食材].[新消費税率区分] "
     xSql = xSql & "             ,[M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] "
     xSql = xSql & "             ,[M_ｺﾝﾄﾛｰﾙ].[旧消費税率] "
     xSql = xSql & "             ,[M_ｺﾝﾄﾛｰﾙ].[新消費税率] "
@@ -2834,15 +2834,15 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
 	xSql = xSql & " FROM [G_在庫履歴F] WITH(NOLOCK)"
     xSql = xSql & "     LEFT JOIN M_企業 WITH (NOLOCK) "
     xSql = xSql & "         ON M_企業.企業CD = [G_在庫履歴F].[企業CD] "
-    xSql = xSql & "     LEFT JOIN [VM_企業店舗食材] "
-    xSql = xSql & "         ON [VM_企業店舗食材].[企業CD] = [G_在庫履歴F].[企業CD] "
-    xSql = xSql & "         AND [VM_企業店舗食材].[企業食材CD] = [G_在庫履歴F].[企業食材CD] "
-    xSql = xSql & "         AND [VM_企業店舗食材].[店舗CD] = [G_在庫履歴F].[店舗CD] "
+    xSql = xSql & "     LEFT JOIN [VM_店舗使用食材_単価無し] [VM_店舗使用食材] "
+    xSql = xSql & "         ON [VM_店舗使用食材].[企業CD] = [G_在庫履歴F].[企業CD] "
+    xSql = xSql & "         AND [VM_店舗使用食材].[企業食材CD] = [G_在庫履歴F].[企業食材CD] "
+    xSql = xSql & "         AND [VM_店舗使用食材].[店舗CD] = [G_在庫履歴F].[店舗CD] "
     xSql = xSql & "     LEFT JOIN [M_在庫ｺﾝﾄﾛｰﾙ] WITH (NOLOCK) "
     xSql = xSql & "         ON [M_在庫ｺﾝﾄﾛｰﾙ].[企業CD] = [G_在庫履歴F].[企業CD] "
     xSql = xSql & "     LEFT JOIN [M_企業仕入先] WITH (NOLOCK) "
     xSql = xSql & "         ON [M_企業仕入先].[企業CD] = [G_在庫履歴F].[企業CD] "
-    xSql = xSql & "         AND [M_企業仕入先].[仕入先CD] = [VM_企業店舗食材].[仕入先CD] "
+    xSql = xSql & "         AND [M_企業仕入先].[仕入先CD] = [VM_店舗使用食材].[仕入先CD] "
     xSql = xSql & "     LEFT JOIN [M_ｺﾝﾄﾛｰﾙ] WITH (NOLOCK) "
     xSql = xSql & "         ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
 	
