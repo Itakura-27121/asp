@@ -328,7 +328,7 @@ DIV.divMain
 }
 .SHOKUZAIMEI_Width_Tablet /*食材名【規格】(タブレット)*/
 {
-    width:250px;
+    width:200px;
 }
 .NOHIMBI_Width            /*納品日*/
 {
@@ -363,7 +363,7 @@ DIV.divMain
 }
 .HATCHUSHIMEZUMIRYO_Width_Tablet  /*発注締済量(タブレット)*/
 {
-    width:60px;
+    width:80px;
 }
 .GOKEIHATCHURYO_Width     /*合計発注量*/
 {
@@ -378,7 +378,7 @@ DIV.divMain
 }
 .HATCHUTANI_Width_Tablet  /*発注単位(タブレット)*/
 {
-    width:35px;
+    width:65px;
 }
 .HATCHUTANI_Width_Tablet_AllBumon  /*発注単位[全部門](タブレット)*/
 {
