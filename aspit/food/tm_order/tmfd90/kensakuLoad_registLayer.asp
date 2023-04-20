@@ -108,7 +108,13 @@ Sub asAjaxSearchMain()
     '--------------------------------------------------------
     ' '店舗単価使用区分取得(Ｎ価使用区分 非活性用)
     '--------------------------------------------------------
-    apblnTenpogotoTankaUseKubunFlg = afBlnTenpogotoTankaUseKubunFlg()
+    apblnTenpogotoTankaUseKubunFlg = False
+
+    If Not afBlnTenpogotoTankaUseKubunFlg() Then
+        Exit Sub
+    Else
+        apblnTenpogotoTankaUseKubunFlg = True
+    End If
     
 End Sub
 
@@ -1207,6 +1213,16 @@ Sub asCreateHtml_KigyoSettingSearch()
             <td class="cell_header">
                 <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_SeikyusyoHakkouZigyosyaNoOutputKubun')">
                     適格請求書発行事業者登録番号出力区分
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                    <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO_OUTPUT_KUBUN,0)) %>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_TenpogotoTankaUseKubun')">
+                    店舗毎単価使用区分
                 </span>
             </td>
             <td class="cell_field" nowrap>
