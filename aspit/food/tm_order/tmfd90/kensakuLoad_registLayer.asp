@@ -128,7 +128,7 @@ Function afGetNewJyuHacchuFlg()
 '*  関数名      : Function afGetNewJyuHacchuFlg
 '*  機能概要    : 選択企業が新受発注を利用しているか
 '*  引数        : 無し
-'*  戻り値      : True:正常時、False:異常時N
+'*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '************************************************************************
@@ -524,6 +524,8 @@ Function afBlnTenpogotoTankaUseKubunFlg(ByRef vExistFlgResult)
     Case Else
         'SQL_NG
         apintErrorCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = Nothing
+        Exit Function
     End Select
 
     afBlnTenpogotoTankaUseKubunFlg = True
@@ -568,6 +570,8 @@ Function afBlnFTPKigyoKanriNewFlg(ByRef vExistFlgResult)
     Case Else
         'SQL_NG
         apintErrorCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = Nothing
+        Exit Function
     End Select
 
     afBlnFTPKigyoKanriNewFlg = True
