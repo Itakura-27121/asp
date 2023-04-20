@@ -202,6 +202,8 @@ Function afIsExistFTPKigyoKanriNew(ByRef vExistFlgResult)
     Case Else
         'SQL_NG
         apintErrorCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = Nothing
+        Exit Function
     End Select
 
     afIsExistFTPKigyoKanriNew = True
@@ -247,6 +249,8 @@ Function afIsExistTorihikiSetteiNkaUseKubun(ByRef vExistFlgResult)
     Case Else
         'SQL_NG
         apintErrorCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = Nothing
+        Exit Function
     End Select
 
     afIsExistTorihikiSetteiNkaUseKubun = True
