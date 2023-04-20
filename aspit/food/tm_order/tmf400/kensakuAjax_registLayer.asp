@@ -1155,7 +1155,7 @@ Dim xintShokuchiToriatukaiKubun
             </td>
         </tr>
         <%
-        '管理者ログインかつFTP管理表示パターンが「トーホー新」の場合
+        '管理者ログインかつFTP管理表示パターンが「専用（トーホー発注）」の場合
         if apstrComType = 1 and apblnTenpogotoTankaUseKubunFlg = True then %>
         <tr>
             <td class="cell_header">
