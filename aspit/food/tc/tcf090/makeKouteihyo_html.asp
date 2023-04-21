@@ -1882,9 +1882,9 @@ Sub asCreateHtmlAllergenTable(ByVal vstrNaiyoId)
 '*  備考        :
 '*  更新履歴    : Rev 16.12.16 新規作成 by 八太
 '*              : Rev 19.1.25 No.18_058 食の安心の改善要件(s-902) ｱﾚﾙｹﾞﾝ情報に[*:後日登録]追加 by 酒匂
+'*              : Rev 23.4.11  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
     Const X_CON_NAIYO_ALLERGEN_7     = "R11_A001"
-    Const X_CON_NAIYO_ALLERGEN_28    = "R11_A002"
 
     Const X_CON_IDX_ALLERGEN_CHOHYO_KOUMOKUID      = 0
     Const X_CON_IDX_ALLERGEN_NUMBEROF_COLUMUN_BYTE = 1
@@ -1892,6 +1892,7 @@ Sub asCreateHtmlAllergenTable(ByVal vstrNaiyoId)
 
     Dim xstrTableWidth
     Dim xIdx
+    Dim xDisplayOrderIdx  '表示項目順用
     Dim xlngLoopMax
     Dim xstrId
     Dim xstrRadioValue
@@ -1903,7 +1904,7 @@ Sub asCreateHtmlAllergenTable(ByVal vstrNaiyoId)
     If vstrNaiyoId = X_CON_NAIYO_ALLERGEN_7 Then
         xlngLoopMax = 7
     Else
-        xlngLoopMax = 28
+        xlngLoopMax = P_CON_ALLERGEN_COUNT_MAX
     End If
 
     'タイトル取得
@@ -1937,17 +1938,21 @@ Sub asCreateHtmlAllergenTable(ByVal vstrNaiyoId)
         </tr>
         <% For xIdx = 1 to xlngLoopMax
             'ループは「1」から
-            xstrId = afNamingByNaiyoId(vstrNaiyoId, xIdx)
+
+            '表示項目順に変換
+            xDisplayOrderIdx = aparrDisplayOrder(xIdx)
+
+            xstrId = afNamingByNaiyoId(vstrNaiyoId, xDisplayOrderIdx)
 
             'FDB値の取得
             If apblnUseFDB Then
-                xstrRadioValue = apDicInitialValuesFDBAllergen.Item(aparrAllergenName(xIdx))
+                xstrRadioValue = apDicInitialValuesFDBAllergen.Item(aparrAllergenName(xDisplayOrderIdx))
             Else
                 xstrRadioValue = "0"
             End If
 
             'Valueは内容IDが特殊なので独自に取る
-            xstrRadioKey = "R11_A" & right("0" & CStr(xIdx), 2) & "_0"
+            xstrRadioKey = "R11_A" & right("0" & CStr(xDisplayOrderIdx), 2) & "_0"
             If apDicInitialValues.Exists(xstrRadioKey) Then
                 xstrRadioValue = apDicInitialValues.Item(xstrRadioKey)
             End If
@@ -1956,27 +1961,27 @@ Sub asCreateHtmlAllergenTable(ByVal vstrNaiyoId)
         %>
             <tr>
                 <td class="cell_header cell_center " style="width:120px">
-                    <span id="<% cwStr(xstrId) %>_SPAN"><% cwStr(aparrAllergenName(xIdx)) %></span>
+                    <span id="<% cwStr(xstrId) %>_SPAN"><% cwStr(aparrAllergenName(xDisplayOrderIdx)) %></span>
                 </td>
                 <td class="cell_field cell_center" >
                     <input type="radio" name="<% cwStr(xstrId) %>" id="<% cwStr(xstrId) %>_0" value="0" <% cwStr(cfCompareToChecked(xstrRadioValue, "0")) %>/><label for="<% cwStr(xstrId) %>_0">未入力</label>
                     <input type="radio" name="<% cwStr(xstrId) %>" id="<% cwStr(xstrId) %>_1" value="1" <% cwStr(cfCompareToChecked(xstrRadioValue, "1")) %>/><label for="<% cwStr(xstrId) %>_1">含む</label>
                     <input type="radio" name="<% cwStr(xstrId) %>" id="<% cwStr(xstrId) %>_2" value="2" <% cwStr(cfCompareToChecked(xstrRadioValue, "2")) %>/><label for="<% cwStr(xstrId) %>_2">含まない</label>
                     <% '魚介類の場合は「後日登録」不要 %>
-                    <% If aparrAllergenName(xIdx) <> "魚介類" Then %>
+                    <% If aparrAllergenName(xDisplayOrderIdx) <> "魚介類" Then %>
                     <input type="radio" name="<% cwStr(xstrId) %>" id="<% cwStr(xstrId) %>_*" value="*" <% cwStr(cfCompareToChecked(xstrRadioValue, "*")) %>/><label for="<% cwStr(xstrId) %>_*">後日登録</label>
                     <%
                     End If
                     Call asCreateHtmlHiddenValues(xstrId, _
-                            apDBResult_ChohyoKoumokuAllergen.RecordTbl(X_CON_IDX_ALLERGEN_NUMBEROF_COLUMUN_BYTE, xIdx - 1), _
-                            apDBResult_ChohyoKoumokuAllergen.RecordTbl(X_CON_IDX_ALLERGEN_NUMBEROF_ROW, xIdx - 1), _
+                            apDBResult_ChohyoKoumokuAllergen.RecordTbl(X_CON_IDX_ALLERGEN_NUMBEROF_COLUMUN_BYTE, xDisplayOrderIdx - 1), _
+                            apDBResult_ChohyoKoumokuAllergen.RecordTbl(X_CON_IDX_ALLERGEN_NUMBEROF_ROW, xDisplayOrderIdx - 1), _
                             99)
                      %>
                 </td>
                 <% If apblnUseFDB Then %>
                 <td class="cell_field cell_center ">
                     <% 
-                    xstrFDBAllergenValue = apDicInitialValuesFDBAllergen.Item(aparrAllergenName(xIdx))
+                    xstrFDBAllergenValue = apDicInitialValuesFDBAllergen.Item(aparrAllergenName(xDisplayOrderIdx))
                     xstrFDBAllergenDisp = ""
                     Select Case xstrFDBAllergenValue
                         Case "0" '未入力
@@ -2018,6 +2023,7 @@ Sub asCreateHtmlCaloryTable(ByVal vstrNaiyoId)
 '*  備考        :
 '*  更新履歴    : Rev 16.12.16 新規作成 by 八太
 '*              : Rev 19.8.6  No.19_020 調理工程表の栄養成分値表示不具合の対応 by tamura
+'*              : Rev 23.4.11  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
 
     Const X_CON_IDX_CALORY_CHOHYO_KOUMOKUID      = 0
@@ -2035,8 +2041,9 @@ Sub asCreateHtmlCaloryTable(ByVal vstrNaiyoId)
     Dim xstrFDBCaloryDisp
     Dim xstrTitle
 
-    Dim xarrCaloryTitle(6)
-    Dim xarrCaloryTani(6)
+    ReDim xarrCaloryTitle(P_CON_CALORY_COUNT_MAX)
+    ReDim xarrCaloryTani(P_CON_CALORY_COUNT_MAX)
+    ReDim xarrFDBCaloryTani(P_CON_CALORY_COUNT_MAX)
 
     xarrCaloryTitle(1) = "熱量"
     xarrCaloryTitle(2) = "たんぱく質"
@@ -2052,6 +2059,13 @@ Sub asCreateHtmlCaloryTable(ByVal vstrNaiyoId)
     xarrCaloryTani(5) = "mg"
     xarrCaloryTani(6) = "g）"
 
+    xarrFDBCaloryTani(1) = " kcal"
+    xarrFDBCaloryTani(2) = " g"
+    xarrFDBCaloryTani(3) = " g"
+    xarrFDBCaloryTani(4) = " g"
+    xarrFDBCaloryTani(5) = " mg"
+    xarrFDBCaloryTani(6) = " g"
+
     xstrTitle = "栄養成分表示(商品1個あたり)"
     For xIdx = 0 To apDBResult_LayoutDetailJoin.RecordCnt - 1
         If Mid(apDBResult_LayoutDetailJoin.RecordTbl(P_CON_IDX_LAYOUT_MIX_DTL_HYOJI_NAIYOID, xIdx), 1, 5) = "R11_N" Then
@@ -2064,7 +2078,8 @@ Sub asCreateHtmlCaloryTable(ByVal vstrNaiyoId)
             <td class="cell_header cell_center " style="width:270px" colspan="2">
                 <% cwStr(xstrTitle) %>
                 <input type="hidden" id="id_CalloryType" value="<% cwStr(vstrNaiyoId) %>" />
-            </td>
+                <input type="hidden" id="id_CalloryCount" value="<% cwStr(P_CON_CALORY_COUNT_MAX) %>" />
+           </td>
             <% If apblnUseFDB Then %>
             <td class="cell_header cell_center " style="width:150px">
                 食の安心情報設定内容
@@ -2072,15 +2087,15 @@ Sub asCreateHtmlCaloryTable(ByVal vstrNaiyoId)
             <% End If %>
         </tr>
         <% 
-        For xIdx = 1 To 6
+        For xIdx = 1 To P_CON_CALORY_COUNT_MAX
             xstrId = afNamingByNaiyoId(vstrNaiyoId, xIdx)
             'R11_NXXXの入力チェックはすべて「整数４、小数２」桁で行うため、サイズは小数点合わせて7桁
             xlngCol = 7
             xlngRow = apDBResult_ChohyoKoumokuCalory.RecordTbl(X_CON_IDX_CALORY_NUMBEROF_ROW, xIdx - 1)
 
             'FDB値の取得
-            If apblnUseFDB And xIdx = 1 Then
-                xcurFDBCaloryValue = apDicInitialValuesFDBAllergen.Item("カロリー")
+            If apblnUseFDB Then
+                xcurFDBCaloryValue = apDicInitialValuesFDBAllergen.Item(aparrNutritionName(xIdx))
                 If CStr(xcurFDBCaloryValue) = "-1" Then
                     xstrTextValue = ""
                 Else
@@ -2099,6 +2114,7 @@ Sub asCreateHtmlCaloryTable(ByVal vstrNaiyoId)
             <tr>
                 <td class="cell_header cell_center " style="width:120px">
                     <% cwStr(xarrCaloryTitle(xIdx)) %>
+                    <input type="hidden" id="<% cwStr(xstrId) %>_HIDDEN" value="<% cwStr(aparrNutritionName(xIdx)) %>" />
                 </td>
                 <td class="cell_field cell_left">
                     <input type="text" maxlength="<% cwStr(xlngCol) %>" class="txtNum<% cwStr(xlngCol) %>" id="<% cwStr(xstrId) %>" name="name_inputitem_textbox" value="<% cwStr(xstrTextValue) %>" onblur="afValidateInput_OnBlurTextbox()"/>
@@ -2109,15 +2125,15 @@ Sub asCreateHtmlCaloryTable(ByVal vstrNaiyoId)
                     Call asCreateHtmlHiddenValues(xstrId, xlngCol, xlngRow, P_CON_HYOJINAIYO_KUBUN_NUMBER)
                     %>
                 </td>
-                <% If apblnUseFDB And xIdx = 1 Then %>
+                <% If apblnUseFDB Then %>
                 <td class="cell_field cell_center">
                     <%
-                    xcurFDBCaloryValue = CCur(apDicInitialValuesFDBAllergen.Item("カロリー"))
+                    xcurFDBCaloryValue = CCur(apDicInitialValuesFDBAllergen.Item(aparrNutritionName(xIdx)))
                     If CStr(xcurFDBCaloryValue) = "-1" Then
                         xstrFDBCaloryDisp = "未入力あり"
                     Else
                         xcurFDBCaloryValue = cfCalculateHasuByDigit(xcurFDBCaloryValue, 2, G_CON_HASU_SHORI_METHOD_ROUND)
-                        xstrFDBCaloryDisp = CStr(xcurFDBCaloryValue) + "kcal"
+                        xstrFDBCaloryDisp = CStr(xcurFDBCaloryValue) + xarrFDBCaloryTani(xIdx)
                     End If
                     %>
                     <span id="<% cwStr(xstrId) %>_FDB_SPAN"><% cwStr(xstrFDBCaloryDisp) %></span>

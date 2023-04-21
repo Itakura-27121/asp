@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 調理工程表作成画面のJavaScript
 '*  備考        : 
 '*  更新履歴    : Rev 16.12.16 新規作成 by 八太
+'*              : Rev 23.4.11  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
 
 
@@ -551,6 +552,7 @@ function asRefreshAllergenTab_FDBInformation(){
 '*  備考        : 
 '*  更新履歴    : Rev 16.12.16 新規作成 by 八太
 '*              : Rev 19.1.25 No.18_058 食の安心の改善要件(s-902) ｱﾚﾙｹﾞﾝ情報に[*:後日登録]追加 by 酒匂
+'*              : Rev 23.4.11  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
 %>
 function afReSetAllergenTabFDBValues(vJson){
@@ -581,16 +583,23 @@ function afReSetAllergenTabFDBValues(vJson){
     }
 
     if ($("#id_CalloryType")[0]){
+        <% 'ループする回数を取得' %>
+        var xlngCalloryLoopMax = $("#id_CalloryCount").val() - 0;
         <% 'カロリー表示有りの場合' %>
-        var xCalloryValue = vJson["カロリー"] - 0;
-        if (xCalloryValue < 0){
-            $("#id_R11_N001_1_FDB").val("-1");
-            $("#id_R11_N001_1_FDB_MASTER").val("-1");
-            $("#id_R11_N001_1_FDB_SPAN").text("未入力あり");
-        }else{
-            $("#id_R11_N001_1_FDB").val(xCalloryValue);
-            $("#id_R11_N001_1_FDB_MASTER").val(xCalloryValue);
-            $("#id_R11_N001_1_FDB_SPAN").text($("#id_R11_N001_1_FDB").val() + "kcal");
+        <% '栄養成分の数だけループする' %>
+        for (var xIdx = 1; xIdx <= xlngCalloryLoopMax; xIdx++){
+            var xstrLabelName = $("#id_" + $("#id_CalloryType").val() + "_" + xIdx + "_HIDDEN").val();
+            var xCalloryValue = cfCalculateHasuByDigit(vJson[xstrLabelName], 2, G_CON_HASU_SHORI_METHOD_ROUND);
+
+            if (xCalloryValue < 0){
+                $("#id_" + $("#id_CalloryType").val() + "_" + xIdx + "_FDB").val("-1");
+                $("#id_" + $("#id_CalloryType").val() + "_" + xIdx + "_MASTER").val("-1");
+                $("#id_" + $("#id_CalloryType").val() + "_" + xIdx + "_FDB_SPAN").text("未入力あり");
+            }else{
+                $("#id_" + $("#id_CalloryType").val() + "_" + xIdx + "_FDB").val(xCalloryValue);
+                $("#id_" + $("#id_CalloryType").val() + "_" + xIdx + "_MASTER").val(xCalloryValue);
+                $("#id_" + $("#id_CalloryType").val() + "_" + xIdx + "_FDB_SPAN").text($("#id_" + $("#id_CalloryType").val() + "_" + xIdx + "_FDB").val() + "kcal");
+            }
         }
     }
 }
@@ -2177,6 +2186,7 @@ function asDefineUploaderKoutei(vIdx){
 '*  引数        : なし
 '*  備考        : 
 '*  更新履歴    : Rev 16.12.16 新規作成 by 八太
+'*              : Rev 23.4.11  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
 %>
 function asFeedbackSafetyFoodsInformation(){
@@ -2198,12 +2208,15 @@ function asFeedbackSafetyFoodsInformation(){
         }
     }
 
-    <% 'カロリーの反映' %>
+    <% '栄養成分表示の反映' %>
     if ($("#id_CalloryType")[0]) {
         var xstrCalloryType = $("#id_CalloryType").val() + "" ;
-        if ($("#id_" + xstrCalloryType + "_1_FDB")[0]) {
-            if ($("#id_" + xstrCalloryType + "_1_FDB").val() - 0 >= 0){
-                $("#id_" + xstrCalloryType + "_1").val($("#id_" + xstrCalloryType + "_1_FDB").val());
+        var xlngCalloryCount = $("#id_CalloryCount").val() - 0 ;
+        for (var xIdx = 1; xIdx <= xlngCalloryCount; xIdx++){
+            if ($("#id_" + xstrCalloryType + "_" + xIdx + "_FDB")[0]) {
+                if ($("#id_" + xstrCalloryType + "_" + xIdx + "_FDB").val() - 0 >= 0){
+                    $("#id_" + xstrCalloryType + "_" + xIdx).val($("#id_" + xstrCalloryType + "_" + xIdx + "_FDB").val());
+                }
             }
         }
     }

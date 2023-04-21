@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 17.1.12  No.16_059 レシピPJ(調理工程表) 新規作成 by 吉村
 '*              : Rev 19.1.25 No.18_058 食の安心の改善要件(s-902) ｱﾚﾙｹﾞﾝ情報に[*:後日登録]追加 by 酒匂
+'*              : Rev 23.4.12  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
 
 '【デバッグモードフラグ】※food/common/const.aspで定義
@@ -49,6 +50,9 @@ Dim apRequestDataMap
 
 Const P_CON_MAX_RETRY_COUNT = 3     'リトライ最大数
 Const P_CON_RESULT_CODE_RETRY = 100 'リトライ要求
+
+'**アレルゲン情報タブの項目数**
+Const P_CON_ALLERGEN_COUNT_MAX  = 29    'アレルゲン情報
 
 '【帳票出力用】
 Dim bHeaderAdded            'SendHTMLHeader内で使用するグローバル変数（※変数名固定）
