@@ -51,7 +51,7 @@
 '*                  : Rev 22.6.13 V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '*                  : Rev 23.2.7 V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
 '*                  : Rev 23.2.17 V2A9-104 食材マスタ自動削除プログラム構築(s-859) by 川上
-'*                  : Rev 23.4.12 V2A9-488 管理パターン（トーホー新）の追加 by 徳永
+'*                  : Rev 23.4.12 V2A9-488トーホー様買掛システム（1次フェーズ） by 徳永
 '************************************************************************
 %>
 <html>
@@ -664,7 +664,7 @@ on error resume next
 		exit sub
 	end if
 	if objRS.EOF = False then
-		agintKanriPattern = 1	'M_FTP企業管理にデータがあるとき、優先して1（トーホー）
+		agintKanriPattern = 1	'M_FTP企業管理にデータがあるとき、優先して1（「専用（トーホー日配品」）
 		agstrFtpPath = objRS("FTPﾊﾟｽ")
 		agstrMailAddr = objRS("ﾒｰﾙｱﾄﾞﾚｽ")
 	end if
@@ -685,7 +685,7 @@ on error resume next
 		exit sub
 	end if
 	if objRS.EOF = False then
-		agintKanriPattern = 2	'M_FTP企業管理_新にデータがあるとき、優先して2（トーホー新）
+		agintKanriPattern = 2	'M_FTP企業管理_新にデータがあるとき、優先して2（「専用（トーホー発注）」）
 		agstrFtpPath = objRS("FTPﾊﾟｽ")
 		agstrMailAddr = objRS("ﾒｰﾙｱﾄﾞﾚｽ")
 	end if
@@ -3431,7 +3431,7 @@ on error resume next
 
     if CInt(aglngShiireKbn) = 1 and (CInt(agintKanriPattern) = 1 Or CInt(agintKanriPattern) = 2) then
         
-        '管理パターン：トーホー
+        '管理パターン：専用（トーホー日配品）
         if CInt(agintKanriPattern) = 1 then
 
             'M_FTP企業管理の登録
@@ -3456,7 +3456,7 @@ on error resume next
 			    CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		    end if
         
-        '管理パターン：トーホー新
+        '管理パターン：専用（トーホー発注）
         elseif CInt(agintKanriPattern) = 2 then
             
             'M_FTP企業管理_新の登録
@@ -4129,10 +4129,10 @@ on error resume next
 	end if
 
 
-    '管理パターン：トーホー、トーホー新
+    '管理パターン：専用（トーホー日配品）、専用（トーホー発注）
     if CInt(aglngShiireKbn) = 1 and (CInt(agintKanriPattern) = 1 Or CInt(agintKanriPattern) = 2) then
         
-        '管理パターン：トーホー
+        '管理パターン：専用（トーホー日配品）
         if CInt(agintKanriPattern) = 1 then
 
             'M_FTP企業管理の挿入
@@ -4158,7 +4158,7 @@ on error resume next
 			    CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		    end if
         
-        '管理パターン：トーホー新
+        '管理パターン：専用（トーホー発注）
         elseif CInt(agintKanriPattern) = 2 then
 
             'M_FTP企業管理_新の挿入
