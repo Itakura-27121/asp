@@ -12,7 +12,7 @@
 '*				  : 2010/07/26 Ver 004 金額表示区分追加　by 樋野
 '*  　　　　　　　: 2011/09/16 Rev 11.9.16 金額非表示対応 by y.ikematsu
 '*  　　　　　　　: 2019/05/27 Rev 19.5.27 No.18_015 軽減税率対応(s-57) by 石川
-'*				 : 2023/04/19 V2A9-488トーホー様買掛システム（1次フェーズ） by 中間
+'*				 : 2023/04/19 Rev 23.4.19 V2A9-488トーホー様買掛システム（1次フェーズ） by 中間
 '************************************************************************
 %>
 <%
@@ -194,12 +194,12 @@ Sub asDataSet()
 	'仕入先コード
 	aglngSiiresakiCd = Request("hidSiiresakiCd")
 
+	'仕入先営業所コード
 	if Request("hidSiiresakiEigyoCd") = "" then
 		aglngEigyoshoCd = Request("selEigyoshoList")
 	else
 		aglngEigyoshoCd = Request("hidSiiresakiEigyoCd")
 	end if
-	Response.Write Request("selEigyoshoList")
 		
 	'検索方向
 	if Request("hidKensakuHoukou") = ""  then
