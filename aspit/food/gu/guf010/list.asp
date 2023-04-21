@@ -284,7 +284,7 @@ Sub asMain()
 			</tr>
 
 			<%	
-				if Session ("wk_BrcCD") = "0" And afCheck_EigyoshoKbn = True then
+				if Session ("wk_BrcCD") = "0" And afCheck_EigyoshoFlg = True then
 				'営業所名
 					call asEditHTML_eigyoshoM
 				end if
@@ -567,11 +567,11 @@ end sub
 %>
 
 <%
-function afCheck_EigyoshoKbn()
+function afCheck_EigyoshoFlg()
 '************************************************************************
-'*  関数名　　: function afCheck_EigyoshoKbn() 
+'*  関数名　　: function afCheck_EigyoshoFlg() 
 '*  版数　　　: 001
-'*  機能概要　: 営業所抽出対象区分の確認
+'*  機能概要　: 営業所無しユーザ全営業所操作フラグの確認
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
@@ -582,27 +582,27 @@ function afCheck_EigyoshoKbn()
 	Dim xRcdCount
 	Dim xResultTbl()
 
-	afCheck_EigyoshoKbn = True
+	afCheck_EigyoshoFlg = True
 
 	xSql = "SELECT "
 	xSql = xSql & "    M_仕入先.仕入先CD "
-	xSql = xSql & "    , M_仕入先.営業所抽出対象区分 "
+	xSql = xSql & "    , M_仕入先.営業所無しユーザ全営業所操作フラグ "
 	xSql = xSql & "FROM "
 	xSql = xSql & "    M_仕入先 "
 	xSql = xSql & "WHERE "
 	xSql = xSql & "    M_仕入先.仕入先CD = " & Session ("wk_ComCD")
-	xSql = xSql & "    AND M_仕入先.営業所抽出対象区分 = 1"
+	xSql = xSql & "    AND M_仕入先.営業所無しユーザ全営業所操作フラグ = 1"
 
 	apEigyoshoResultFlg = cfMkArraySearchData(xSql,xRcdCount,xResultTbl,True)
 	select case apEigyoshoResultFlg
 	case SQL_DATA_NONE,SQL_DATA_DEL
 	'データ無し処理
-		afCheck_EigyoshoKbn = False
+		afCheck_EigyoshoFlg = False
 		exit function
 	case SQL_NG
 	'Dbエラー時処理
-		afCheck_EigyoshoKbn = False
-		call csOutputLogTxt(err.number, "afCheck_EigyoshoKbn(list.asp):" & err.Description, "Error", "guf010")
+		afCheck_EigyoshoFlg = False
+		call csOutputLogTxt(err.number, "afCheck_EigyoshoFlg(list.asp):" & err.Description, "Error", "guf010")
 		call asErrorHTML_KigyoM()
 		exit function
 	end select
