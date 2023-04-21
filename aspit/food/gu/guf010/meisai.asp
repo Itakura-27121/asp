@@ -30,7 +30,6 @@
 	Dim agstrNouhinbiT				'納品日To
 	Dim aglngKigyoCd				'企業CD
 	Dim aglngSiiresakiCd			'仕入先CD
-	Dim aglngEigyoshoCd				'仕入先営業所CD
 	Dim aglngRuikei					'累計金額
 	Dim agstrCalc()					'計算済み項目格納用配列
 	Dim agintHyoujiList				'表示
@@ -193,14 +192,6 @@ Sub asDataSet()
 
 	'仕入先コード
 	aglngSiiresakiCd = Request("hidSiiresakiCd")
-
-	'仕入先営業所コード
-	if Request("selEigyoshoList") = ""  then
-		aglngEigyoshoCd = ""
-	else
-		aglngEigyoshoCd = Request("selEigyoshoList")
-	end if
-	Response.Write Request("selEigyoshoList")
 		
 	'検索方向
 	if Request("hidKensakuHoukou") = ""  then
@@ -307,8 +298,8 @@ Sub asMeisaiHTML()
 	Dim aglngKigyoCdFrom
 	Dim aglngKigyoCdTo
 	
-	if aglngEigyoshoCd <> "" then
-		aglngSiiresakiEigyoCd = aglngEigyoshoCd
+	if Request("selEigyoshoList") <> "" then
+		aglngSiiresakiEigyoCd = Request("selEigyoshoList")
 	else
 		aglngSiiresakiEigyoCd = Session("wk_BrcCD")
 	end if

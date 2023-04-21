@@ -366,7 +366,7 @@ Sub asEditHTML_eigyoshoM()
 			<font color="white">‰c‹ÆŠ–¼</font>
 		</td>
 		<td NOWRAP WIDTH="250px" HEIGHT="20px" bgcolor="<% = SELLING_TABLE_FIELD %>" colspan="2">
-			<select size="1" id="selEigyoshoList" name="selEigyoshoList" style="WIDTH:250px" OnChange="afSet_FromTo();">
+			<select size="1" id="selEigyoshoList" name="selEigyoshoList" style="WIDTH:250px">
 				<option value="9999" selected>‘S‚Ä‚Ì‰c‹ÆŠ</option>
 				<option value="0">‰c‹ÆŠÝ’è–³‚µ</option>
 				<% for aplngIdx = 0 To agEigyoshoRcdCount -1 %>
