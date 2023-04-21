@@ -72,8 +72,14 @@ Dim apstrSeniMotoURL		'遷移元URL
 Dim apintKensakuFlg			'次画面検索ﾌﾗｸﾞ
 
 'TODO:参照期間用変数（このコメントは削除します）
+'TODO:使わなくなった変数は削除すること！！（このコメントは削除します）
 '参照期間用項目
 Dim apstrLimitMessage       '参照期間メッセージ
+Dim aplngLimitNendo         '下限年度(yyyy)
+Dim aplngLimitGatsudo       '下限月度(yyyy/MM)
+Dim aplngLimitDate          '下限日付(yyyy/MM/dd)
+Dim aplngLimitGatsudoY      '年（月度）(yyyy)
+Dim aplngLimitDateY         '年（日付）(yyyy)
 %>
 
 <%
@@ -398,17 +404,29 @@ Function afGetLimitDate()
     Dim xResultCode
     Dim xReferLimitDate
     afGetLimitDate = False
-    xResultCode = cfGetReferLimitDateByKey_ForKigyoUser("SAMPLE", xReferLimitDate)
+    xResultCode = cfGetReferLimitDateByKey_ForKigyoUser("tar230", xReferLimitDate)
     Select Case xResultCode
     Case SQL_SUCCESS, SQL_DATA_NONE
         'SQL_OK
         If xReferLimitDate.LimitDate <> "" Then
             '参照期間の開始日付が空でない場合
+            'TODO:必要なくなった処理は削除すること！！！
             '参照期間メッセージを設定
             apstrLimitMessage = xReferLimitDate.LimitText
+            '下限年度を設定(yyyy)
+            aplngLimitNendo = xReferLimitDate.LimitNendo
+            '下限月度を設定(yyyy/MM)
+            aplngLimitGatsudo = xReferLimitDate.LimitGatsudo
+            '下限日付を設定(yyyy/MM/dd)
+            aplngLimitDate = xReferLimitDate.LimitDate
+            '年（月度）を設定(yyyy)
+            aplngLimitGatsudoY = Left(aplngLimitGatsudo, 4)
+            '年（日付）を設定(yyyy)
+            aplngLimitDateY = Left(aplngLimitDate, 4)
         End If
     Case Else
         'SQL_NG
+    'TODO:ここの処理の変数等も宣言しておく（このコメントは削除します）
         If cfSystemRetryPossible(xResultCode) Then
             aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
         Else
@@ -530,17 +548,27 @@ Dim xIdx
 	<!-- 対象期間(FROM) -->
 	  <tr>
 	    <td class="cell_field">
+            <%'TODO:対象期間「年」のカレンダー表示（このコメントは削除します） %>
+            <%'TODO:コメントアウトした処理は最終的に処理事削除すること！！（このコメントは削除します） %>
+		    <%'Call csDateFromHtml(apstrFromNenY, apstrFromGetuY, apstrFromGetuM, _
+								  'apstrFromYear, apstrFromMonth, apstrFromDay, _
+								  'CInt(Left(apstrSysDate,4)), CInt(Left(apstrSysDate,4)) - URIAGE_YEARRANGE_PREV, 10, 100, "対象From")%>
 		    <%Call csDateFromHtml(apstrFromNenY, apstrFromGetuY, apstrFromGetuM, _
 								  apstrFromYear, apstrFromMonth, apstrFromDay, _
-								  CInt(Left(apstrSysDate,4)), CInt(Left(apstrSysDate,4)) - URIAGE_YEARRANGE_PREV, 10, 100, "対象From")%>
+								  CInt(Left(apstrSysDate,4)), aplngLimitDateY, 10, 100, "対象From")%>
 		</td>
 	  </tr>
 	<!-- 対象期間(TO) -->
 	  <tr>
 	    <td class="cell_field">
+            <%'TODO:対象期間「年」のカレンダー表示（このコメントは削除します） %>
+            <%'TODO:コメントアウトした処理は最終的に処理事削除すること！！（このコメントは削除します） %>
+		    <%'Call csDateToHtml(apstrToNenY, apstrToGetuY, apstrToGetuM, _
+								  'apstrToYear, apstrToMonth, apstrToDay, _
+								  'CInt(Left(apstrSysDate,4)), CInt(Left(apstrSysDate,4)) - URIAGE_YEARRANGE_PREV, 10, 100, "対象To")%>
 		    <%Call csDateToHtml(apstrToNenY, apstrToGetuY, apstrToGetuM, _
 								  apstrToYear, apstrToMonth, apstrToDay, _
-								  CInt(Left(apstrSysDate,4)), CInt(Left(apstrSysDate,4)) - URIAGE_YEARRANGE_PREV, 10, 100, "対象To")%>
+								  CInt(Left(apstrSysDate,4)), aplngLimitDateY, 10, 100, "対象To")%>
 		</td>
 	  </tr>
 	<!-- 出力種類 -->
@@ -667,19 +695,35 @@ Sub asMakeCommonHiddenHTML()
 
 <!-- 対象期間ｾﾚｸﾄﾎﾞｯｸｽ初期値用 -->
 	<!-- FROM初期値 -->
+    <%'TODO:以下URIAGE_YEARRANGE_PREVに関するコメントアウトおよび処理の追加は「年」リスト表示のための処理（このコメントは削除します） %>
+    <%'TODO:コメントアウトした処理は最終的に処理ごと削除すること！！！（このコメントは削除します） %>
 	<input type="hidden" id="idTaCommon_MaxYear_Nendo_From"   value="<%=CInt(apstrSysNendo)%>">
-	<input type="hidden" id="idTaCommon_MinYear_Nendo_From"   value="<%=CInt(apstrSysNendo) - URIAGE_YEARRANGE_PREV%>">
+	<%'<input type="hidden" id="idTaCommon_MinYear_Nendo_From"   value="<%=CInt(apstrSysNendo) - URIAGE_YEARRANGE_PREV%><%'">%>
+    <%'TODO:以下1行追加（このコメントは削除します） %>
+	<input type="hidden" id="idTaCommon_MinYear_Nendo_From"   value="<%=CInt(aplngLimitNendo)%>">
 	<input type="hidden" id="idTaCommon_MaxYear_Gatsudo_From" value="<%=Left(apstrSysGatsudo, 4)%>">
-	<input type="hidden" id="idTaCommon_MinYear_Gatsudo_From" value="<%=CInt(Left(apstrSysGatsudo, 4)) - URIAGE_YEARRANGE_PREV%>">
+	<%'<input type="hidden" id="idTaCommon_MinYear_Gatsudo_From" value="<%=CInt(Left(apstrSysGatsudo, 4)) - URIAGE_YEARRANGE_PREV%><%'">%>
+    <%'TODO:以下1行追加（このコメントは削除します） %>
+	<input type="hidden" id="idTaCommon_MinYear_Gatsudo_From" value="<%=CInt(aplngLimitGatsudoY)%>">
 	<input type="hidden" id="idTaCommon_MaxYear_Day_From"     value="<%=Left(apstrSysDate, 4)%>">
-	<input type="hidden" id="idTaCommon_MinYear_Day_From"     value="<%=CInt(Left(apstrSysDate, 4)) - URIAGE_YEARRANGE_PREV%>">
+	<%'<input type="hidden" id="idTaCommon_MinYear_Day_From"     value="<%=CInt(Left(apstrSysDate, 4)) - URIAGE_YEARRANGE_PREV%><%'">%>
+    <%'TODO:以下1行追加（このコメントは削除します） %>
+	<input type="hidden" id="idTaCommon_MinYear_Day_From"     value="<%=CInt(aplngLimitDateY)%>">
 	<!-- TO初期値 -->
+    <%'TODO:以下URIAGE_YEARRANGE_PREVに関するコメントアウトおよび処理の追加は「年」リスト表示のための処理（このコメントは削除します） %>
+    <%'TODO:コメントアウトした処理は最終的に処理ごと削除すること！！！（このコメントは削除します） %>
 	<input type="hidden" id="idTaCommon_MaxYear_Nendo_To"     value="<%=CInt(apstrSysNendo)%>">
-	<input type="hidden" id="idTaCommon_MinYear_Nendo_To"     value="<%=CInt(apstrSysNendo) - URIAGE_YEARRANGE_PREV%>">
+	<%'<input type="hidden" id="idTaCommon_MinYear_Nendo_To"     value="<%=CInt(apstrSysNendo) - URIAGE_YEARRANGE_PREV%><%'">%>
+    <%'TODO:以下1行追加（このコメントは削除します） %>
+	<input type="hidden" id="idTaCommon_MinYear_Nendo_To"     value="<%=CInt(aplngLimitNendo)%>">
 	<input type="hidden" id="idTaCommon_MaxYear_Gatsudo_To"   value="<%=Left(apstrSysGatsudo, 4)%>">
-	<input type="hidden" id="idTaCommon_MinYear_Gatsudo_To"   value="<%=CInt(Left(apstrSysGatsudo, 4)) - URIAGE_YEARRANGE_PREV%>">
+	<%'<input type="hidden" id="idTaCommon_MinYear_Gatsudo_To"   value="<%=CInt(Left(apstrSysGatsudo, 4)) - URIAGE_YEARRANGE_PREV%><%'">%>
+    <%'TODO:以下1行追加（このコメントは削除します） %>
+	<input type="hidden" id="idTaCommon_MinYear_Gatsudo_To"   value="<%=CInt(aplngLimitGatsudoY)%>">
 	<input type="hidden" id="idTaCommon_MaxYear_Day_To"       value="<%=Left(apstrSysDate, 4)%>">
-	<input type="hidden" id="idTaCommon_MinYear_Day_To"       value="<%=CInt(Left(apstrSysDate, 4)) - URIAGE_YEARRANGE_PREV%>">
+	<%'<input type="hidden" id="idTaCommon_MinYear_Day_To"       value="<%=CInt(Left(apstrSysDate, 4)) - URIAGE_YEARRANGE_PREV%><%'">%>
+    <%'TODO:以下1行追加（このコメントは削除します） %>
+	<input type="hidden" id="idTaCommon_MinYear_Day_To"       value="<%=CInt(aplngLimitDateY)%>">
 	
 <!-- PDF帳票設定用 -->
 	<input type="hidden" name="hidPage">
