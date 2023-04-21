@@ -4566,7 +4566,6 @@ Function afUpdateWork_OutputPrice()
     xSql = ""
     xSql = xSql & " UPDATE WG_拞娫扞壍2015 "
     xSql = xSql & " SET [扞壍扨壙_弌椡梡] = IsNull(TMP.[弌椡梡扞壍扨壙], WG_拞娫扞壍2015.[扞壍扨壙]) "
-    xSql = xSql & "    ,[扞壍嬥妟_弌椡梡] = IsNull(TMP.[弌椡梡扞壍嬥妟], WG_拞娫扞壍2015.[寁嶼楍_扞壍嬥妟]) "
     xSql = xSql & " FROM ( "
     xSql = xSql & "         SELECT "
     xSql = xSql & "             WG_拞娫扞壍2015.[嶌惉擔帪] "
@@ -4590,24 +4589,6 @@ Function afUpdateWork_OutputPrice()
     xSql = xSql & "                      END "
     xSql = xSql & "                 ELSE WG_拞娫扞壍2015.[扞壍扨壙] "
     xSql = xSql & "                 END AS 弌椡梡扞壍扨壙 "
-    Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '擭寧擔:Varchar(10) 仸扞壍幚巤擔
-    Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '擭寧擔:Varchar(10) 仸扞壍幚巤擔
-    Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '擭寧擔:Varchar(10) 仸扞壍幚巤擔
-    xSql = xSql & "             , CASE "
-    xSql = xSql & "                 WHEN M_嵼屔狠嫩百.[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 AND "
-    xSql = xSql & "                 ( CASE WHEN ? >= 揦曑巊梡怘嵽.[怴徚旓惻嬫暘奐巒擔]"
-    xSql = xSql & "                   THEN ISNULL(揦曑巊梡怘嵽.[怴徚旓惻嬫暘], 0) "
-    xSql = xSql & "                   ELSE ISNULL(揦曑巊梡怘嵽.[徚旓惻嬫暘], 0) "
-    xSql = xSql & "                   END ) = 1 "
-    xSql = xSql & "                 THEN ROUND( "
-    xSql = xSql & "                     CASE WHEN 揦曑巊梡怘嵽.[徚旓惻棪嬫暘] = 1 "
-    xSql = xSql & "                     THEN dbo.fn_嬥妟寁嶼_彫悢抂悢張棟( (WG_拞娫扞壍2015.[扞壍扨壙] * 100 ) / "
-    xSql = xSql & "                         ( 100 + ( CASE WHEN ? >= M_狠嫩百.[怴徚旓惻奐巒擔] THEN M_狠嫩百.[怴徚旓惻棪] ELSE M_狠嫩百.[媽徚旓惻棪] END ) ), 3, M_婇嬈巇擖愭.[徚旓惻抂悢張棟嬫暘] ) "
-    xSql = xSql & "                     ELSE dbo.fn_嬥妟寁嶼_彫悢抂悢張棟( (WG_拞娫扞壍2015.[扞壍扨壙] * 100 ) / "
-    xSql = xSql & "                         ( 100 + ( CASE WHEN ? >= M_狠嫩百.[怴徚旓惻奐巒擔] THEN M_狠嫩百.[怴寉尭惻棪] ELSE M_狠嫩百.[媽寉尭惻棪] END ) ), 3, M_婇嬈巇擖愭.[徚旓惻抂悢張棟嬫暘] ) "
-    xSql = xSql & "                     END * ISNULL(WG_拞娫扞壍2015.[扞壍悢], 0), 0 ) "
-    xSql = xSql & "                 ELSE WG_拞娫扞壍2015.[寁嶼楍_扞壍嬥妟] "
-    xSql = xSql & "                 END AS 弌椡梡扞壍嬥妟 "
     Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '擭寧擔:Varchar(10) 仸扞壍幚巤擔
     Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '擭寧擔:Varchar(10) 仸扞壍幚巤擔
     Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '擭寧擔:Varchar(10) 仸扞壍幚巤擔
@@ -5050,7 +5031,7 @@ Function afGetWorkDataList()
     xSql = xSql & ",SUM(ROUND(ISNULL([WG_扞壍擖椡2015].[慜夞扞壍嬥妟],0),0)) AS 慜夞扞壍嬥妟"
     xSql = xSql & ",SUM(ROUND(ISNULL(崱夞昞帵懳徾.[寁嶼楍_扞壍嬥妟],0),0)) AS 尰嵼儁乕僕昞帵嬥妟"
     xSql = xSql & ",SUM(CASE WHEN [WG_扞壍擖椡2015].[擭寧擔] > [WG_扞壍擖椡2015].[嵼屔庢埖廔椆擔] THEN 1 ELSE 0 END) AS 庢埖廔椆審悢"
-    xSql = xSql & ",SUM(ROUND(ISNULL([WG_拞娫扞壍2015].[扞壍嬥妟_弌椡梡], 0), 0)) AS 崱夞扞壍嬥妟_弌椡梡 "
+    xSql = xSql & ",SUM(ROUND(ISNULL([WG_拞娫扞壍2015].[寁嶼楍_扞壍嬥妟_弌椡梡], 0), 0)) AS 崱夞扞壍嬥妟_弌椡梡 "
     xSql = xSql & ",SUM(ROUND(ISNULL([WG_扞壍擖椡2015].[慜夞扞壍嬥妟_弌椡梡],0),0)) AS 慜夞扞壍嬥妟_弌椡梡"
     xSql = xSql & " FROM [WG_扞壍擖椡2015] WITH(NOLOCK)"
     xSql = xSql & " LEFT JOIN [WG_扞壍擖椡2015] AS 崱夞昞帵懳徾 WITH(NOLOCK)"
@@ -5196,7 +5177,7 @@ Function afGetWorkDataList()
     xSql = xSql & ",[WG_拞娫扞壍2015].[擺昳擔]"             '30
     xSql = xSql & ",[WG_拞娫扞壍2015].[徿枴婜尷]"           '31
     xSql = xSql & ",[WG_拞娫扞壍2015].[扞壍扨壙_弌椡梡]"    '32
-    xSql = xSql & ",ISNULL([WG_拞娫扞壍2015].[扞壍嬥妟_弌椡梡], 0) AS 扞壍嬥妟_弌椡梡"    '33
+    xSql = xSql & ",ISNULL([WG_拞娫扞壍2015].[寁嶼楍_扞壍嬥妟_弌椡梡], 0) AS 扞壍嬥妟_弌椡梡"    '33
     xSql = xSql & " FROM [WG_扞壍擖椡2015] WITH(NOLOCK)"
     xSql = xSql & " LEFT JOIN [WG_拞娫扞壍2015] WITH(NOLOCK)"
     xSql = xSql & " ON [WG_拞娫扞壍2015].[嶌惉擔帪] = [WG_扞壍擖椡2015].[嶌惉擔帪]"
