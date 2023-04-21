@@ -12,7 +12,7 @@
 '*                  : Rev 12.7.12 FTP食材マスタのCSVフォーマット対応 by tamura
 '*              　　: Rev 17.1.18 新規登録・複写登録時、更新ボタンが押せないバグ修正 by 酒匂
 '*                  : Rev 22.6.14 V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
-'*                  : Rev 23.4.12 V2A9-488 管理パターン（トーホー新）の追加 by 徳永
+'*                  : Rev 23.4.12 V2A9-488トーホー様買掛システム（1次フェーズ） by 徳永
 '************************************************************************
 %>
 <%
@@ -41,8 +41,8 @@ Dim agintNewFlg             '新規フラグ
 Dim agintKanriPattern		'管理パターン
 Dim agstrKanriPattern(2)
 agstrKanriPattern(0) = "通常"
-agstrKanriPattern(1) = "専用（トーホー）"
-agstrKanriPattern(2) = "専用（トーホー新）"
+agstrKanriPattern(1) = "専用（トーホー日配品）"
+agstrKanriPattern(2) = "専用（トーホー発注）"
 Dim agintShiireCstKbn		'仕入抽出区分
 Dim agstrShiireCstKbn(4)
 agstrShiireCstKbn(0) = "抽出なし"
@@ -297,14 +297,14 @@ function asChgKanriPattern(intPatern)
 		rowNormal14.style.display="none"
 		rowNormal14.style.visibility="collapse"
 
-        // トーホー用：表示
+        // 専用（トーホー日配品）：表示
 	    if (intPatern == 1) {
 	        rowToho1.style.display=""
 	        rowToho1.style.visibility="visible"
 	        rowTohoNew1.style.display="none"
 	        rowTohoNew1.style.visibility="collapse"
 
-	    // トーホー新用：表示
+	    // 専用（トーホー発注）：表示
 	    }else{
 	        rowToho1.style.display="none"
 	        rowToho1.style.visibility="collapse"
@@ -732,7 +732,7 @@ function afUpdateFtp()
 			}
 		<%end if%>
 	}
-	//トーホー、トーホー新時
+    //専用（トーホー日配品）、専用（トーホー発注）時
 	if (afGetRadioSelectedValue(frmFtpKanri.rdoKanriPattern, 0) == 1 || afGetRadioSelectedValue(frmFtpKanri.rdoKanriPattern, 0) == 2) {
 		//桁数チェック
 		<% if apintFtpPhase = 1 then	%>	//更新時
@@ -1087,9 +1087,9 @@ function asChgKosinDisabled(apBool){
 			</td>
 			<td noWrap>
 				<table width="100%" style="border-collapse: collapse;">
-				<colgroup width="25%"></colgroup>
-				<colgroup width="35%"></colgroup>
-                <colgroup width="45%"></colgroup>
+				<colgroup width="19%"></colgroup>
+				<colgroup width="42%"></colgroup>
+                <colgroup width="39%"></colgroup>
 				<tr>
 					<td>
 						<label for="rdoKanriPattern1">
@@ -1495,12 +1495,12 @@ function asChgKosinDisabled(apBool){
 		</tr>
 		<tr height="27px" id="rowToho1">
 			<td colspan="2">
-				<font color="white">管理パターン（トーホー）</font>
+				<font color="white">管理パターン：専用（トーホー日配品）</font>
 			</td>
 		</tr>
         <tr height="27px" id="rowTohoNew1">
 			<td colspan="2">
-				<font color="white">管理パターン（トーホー新）</font>
+				<font color="white">管理パターン：専用（トーホー発注）</font>
 			</td>
 		</tr>
 		<tr height="27px" id="rowToho2">
@@ -1785,7 +1785,7 @@ function afSendFtpData()
 		</tr>
 		
 <%
-	elseif agintKanriPattern = 1 or agintKanriPattern = 2 then	'管理パターン：トーホー、トーホー新
+	elseif agintKanriPattern = 1 or agintKanriPattern = 2 then	'管理パターン：専用（トーホー日配品）、専用（トーホー発注）
 %>		<tr height="27px">
 			<td>
 				<font color="white">FTPパス</font>

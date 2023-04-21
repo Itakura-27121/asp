@@ -20,7 +20,7 @@
 '*                  : Rev 18.10.29 No.18_041 食材マスタ関連機能改修 by松尾み
 '*                  : Rev 19.3.13 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号追加 by田原
 '*                  : Rev 23.2.17 V2A9-104 食材マスタ自動削除プログラム構築(s-859) by 川上
-'*                  : Rev 23.4.12 V2A9-488 管理パターン（トーホー新）の追加 by 徳永
+'*                  : Rev 23.4.12 V2A9-488トーホー様買掛システム（1次フェーズ） by 徳永
 '************************************************************************
 %>
 <%
@@ -118,6 +118,7 @@ Sub asEditHTML()
 '*				: 2011/05/17 Rev 11.5.17 項目[終了店舗表示期間]追加 by T.Yamamura
 '*				: Rev 17.12.12 項目[電子帳簿利用設定][電子帳簿利用開始年月][買掛残高管理]追加 by 矢俣
 '*              : Rev 19.3.13 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号追加 by田原
+'*              : Rev 23.4.21 V2A9-488トーホー様買掛システム（1次フェーズ） by 徳永
 '************************************************************************
 Dim apstrShihon				'資本金
 Dim apstrNensyo				'年商
@@ -126,8 +127,8 @@ Dim aplngShiireKbn			'仕入ﾃﾞｰﾀ作成区分（FTP管理区分）
 Dim apintKanriPattern		'管理パターン
 Dim apstrKanriPattern(9)
 apstrKanriPattern(0) = "通常"
-apstrKanriPattern(1) = "専用（トーホー）"
-apstrKanriPattern(2) = "専用（トーホー新）"
+apstrKanriPattern(1) = "専用（トーホー日配品）"
+apstrKanriPattern(2) = "専用（トーホー発注）"
 apstrKanriPattern(9) = "未設定"
 Dim apselSetteiTsyKigyo
 Dim apintShiireCstKbn		'仕入抽出区分
@@ -838,7 +839,7 @@ Const INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO = "T"
 	
 <%
 	end if
-	' 管理パターンが「専用（トーホー）」「専用（トーホー新）」の場合のみ表示
+	' 管理パターンが「専用（トーホー日配品）」「専用（トーホー発注）」の場合のみ表示
 	if CInt(aplngShiireKbn) = 1 and (CInt(apintKanriPattern) = 1 or CInt(apintKanriPattern) = 2) then
 %>	<tr height="27px">
 		<td nowrap><font color="white">FTPパス</font></td>
