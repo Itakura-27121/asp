@@ -492,6 +492,7 @@ Function afBlnTenpogotoTankaUseKubunFlg(ByRef vExistFlgResult)
 '*  関数名      : Function afBlnTenpogotoTankaUseKubunFlg
 '*  機能概要    : M_企業仕入先.店舗毎単価使用区分=1の存在可否を判断
 '*  引数        : vExistFlgResult : 存在フラグ (ByRef)
+'*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 23.4.20   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '************************************************************************
@@ -540,6 +541,7 @@ Function afBlnFTPKigyoKanriNewFlg(ByRef vExistFlgResult)
 '*  関数名      : Function afBlnFTPKigyoKanriNewFlg
 '*  機能概要    : M_FTP企業管理_新の存在可否を判断
 '*  引数        : vExistFlgResult : 存在フラグ (ByRef)
+'*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 23.4.20   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '************************************************************************
