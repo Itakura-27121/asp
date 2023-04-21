@@ -30,6 +30,7 @@
 	Dim agstrNouhinbiT				'納品日To
 	Dim aglngKigyoCd				'企業CD
 	Dim aglngSiiresakiCd			'仕入先CD
+	Dim aglngEigyoshoCd				'仕入先営業所CD
 	Dim aglngRuikei					'累計金額
 	Dim agstrCalc()					'計算済み項目格納用配列
 	Dim agintHyoujiList				'表示
@@ -192,6 +193,13 @@ Sub asDataSet()
 
 	'仕入先コード
 	aglngSiiresakiCd = Request("hidSiiresakiCd")
+
+	if Request("hidSiiresakiEigyoCd") = "" then
+		aglngEigyoshoCd = Request("selEigyoshoList")
+	else
+		aglngEigyoshoCd = Request("hidSiiresakiEigyoCd")
+	end if
+	Response.Write Request("selEigyoshoList")
 		
 	'検索方向
 	if Request("hidKensakuHoukou") = ""  then
@@ -298,8 +306,8 @@ Sub asMeisaiHTML()
 	Dim aglngKigyoCdFrom
 	Dim aglngKigyoCdTo
 	
-	if Request("selEigyoshoList") <> "" then
-		aglngSiiresakiEigyoCd = Request("selEigyoshoList")
+	if aglngEigyoshoCd  <> "" then
+		aglngSiiresakiEigyoCd = aglngEigyoshoCd 
 	else
 		aglngSiiresakiEigyoCd = Session("wk_BrcCD")
 	end if
@@ -482,6 +490,7 @@ Sub asEditHTML()
 			<INPUT type="hidden" name="hidSiiresakiCd" value=<% = aglngSiiresakiCd %>>
 			<INPUT type="hidden" name="hidHyoujiList" value=<% = agintHyoujiList %>>
 			<INPUT type="hidden" name="radKingakuHyojiKubn" value="<%=Request("radKingakuHyojiKubn")%>">
+			<INPUT type="hidden" name="hidSiiresakiEigyoCd" value=<% = aglngEigyoshoCd %>>
 		</FORM>
 		
 
