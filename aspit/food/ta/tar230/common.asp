@@ -11,6 +11,7 @@
 <!--#INCLUDE FILE="../../../food/common_t/selectbox/tenpo/TenpoSelect_js.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox/tenpo/TenpoSearch.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox/tenpo/TenpoSearch_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/vbs_ReferLimitDate.asp"-->
 <!--#INCLUDE FILE="../../ta/common/include.asp"-->
 <!--#INCLUDE FILE="../../../drillDown.asp"-->
 <!--#INCLUDE FILE="kensaku.asp"-->
@@ -53,6 +54,7 @@ Sub asMainInit()
 '*  引数		: 
 '*  備考		:
 '*  更新履歴　　: Rev 11.7.26 新規作成 by 池松
+'*              : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
 '************************************************************************
 
 	'変数の初期化
@@ -106,6 +108,17 @@ Sub asMainInit()
 
 	'FC店舗存在チェック
 	If Not afCheckFcTenpo() Then Exit Sub
+
+    'TODO:初期表示用の参照期間取得（このコメントは削除します）
+    '参照日を取得
+    If Trim(Session("ComType")) <> CON_ASPIT Then
+        '管理者以外ログインの場合
+        If Not afGetLimitDate() Then
+            aplngErrorCode = MSG_ERR057
+            Exit Sub
+        End If
+    End If
+
 
 	'DB接続解除
 	Call cfCloseDatabase()
