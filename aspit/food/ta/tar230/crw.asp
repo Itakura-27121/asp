@@ -10,6 +10,8 @@
 <!--#INCLUDE FILE="../../../food/common/svfAccessor.asp"-->		
 <!--#INCLUDE FILE="../../../food/common_t/selectbox/common.asp"-->
 <!--#INCLUDE FILE="../../../food/common/multidevice.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/vbs_ReferLimitDate.asp"-->
+<!--#INCLUDE FILE="default_vbsfunction.asp"-->
 <% Response.Buffer = TRUE
 
 '************************************************************************
@@ -155,6 +157,10 @@ Const P_CON_99999_SUM = "99999"   '合計レコード
 Const P_CON_PAGE_TITLE_TAR180 = "予算実績表(日別)"
 Const P_CON_PAGE_TITLE_TAR210 = "予算実績表(月別)"
 
+'TODO:参照期間外の結果（このコメントは削除します）
+'結果コード
+Const P_CON_RESULT_CODE_SANSHOUKIKAN_GAI = 101  '参照期間外です。<br>年度：yyyy、月度：yyyy/MM、日：yyyy/MM/dd 以降のデータが参照可能です。
+
 Dim apstrLinkTar18x
 Dim apstrLinkTar21x
 
@@ -271,8 +277,30 @@ Dim xIdx
 	'操作監視履歴(検索開始)
 	If PG_KANSHI = "ON" Then
 		Call cfSrchWriteLog(False, apstrSakuseiDate)
-	End If
-	
+	End If	
+    
+    'TODO:参照期間の再取得と参照期間外のチェック（このコメントは削除します）
+	'----------------------------------------------
+	'　参照期間外チェック処理実行
+	'----------------------------------------------
+    If Trim(Session("ComType")) <> CON_ASPIT Then
+        '管理者以外ログインの場合
+        If Not afGetLimitDate() Then
+            '参照日取得
+            Exit Sub
+        End If
+
+        If apstrLimitDate<>"" Then
+            '参照日付が空の場合は処理を行わない
+            'TODO:画面上から日付を取得すること（このコメントは削除します）
+            If DateDiff("d", apstrLimitDate, "2013/01/01") < 0 Then
+                '参照期間外の判定
+                Call asErrorHTML(P_CON_RESULT_CODE_SANSHOUKIKAN_GAI)
+                Exit Sub
+            End If
+        End If
+    End If
+
 	'----------------------------------------------
 	'　企業毎ループでワーク登録処理実行
 	'----------------------------------------------
@@ -4263,6 +4291,10 @@ Sub asErrorHTML(xErrCd)
 	Case 3
 		'「対象期間の設定が異なりますので合計は表示できません<br>同一条件になるように条件を絞って検索してください」
 		xMsg = MSG_ERR018
+    'TODO:参照期間外のエラーメッセージ（このコメントは削除します）
+	Case P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
+		'「参照期間外です。<br>年度：yyyy、月度：yyyy/MM、日：yyyy/MM/dd 以降のデータが参照可能です。」
+		xMsg = "参照期間外です。<br>" & apstrLimitMessage
 	Case Else
 		'「処理がタイムアウトになりました<br>時間をおいて再度実行してください」
 		xMsg = MSG_ERR001

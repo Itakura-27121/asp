@@ -17,6 +17,7 @@
 <!--#INCLUDE FILE="kensaku.asp"-->
 <!--#INCLUDE FILE="kensaku_js.asp"-->
 <!--#INCLUDE FILE="crw_js.asp"-->
+<!--#INCLUDE FILE="default_vbsfunction.asp"-->
 <%
 '************************************************************************
 '*  ファイル名　　: common.asp
@@ -62,6 +63,8 @@ Sub asMainInit()
 	aplngKigyoCd = Session("wk_ComCD")
 	aplngTenpoCd = Session("wk_BrcCD")
 	apstrPGID = SESSION("PROCID")
+    'TODO:プログラム識別キーの保持（このコメントは削除します）
+    apstrProgramKey = SESSION("PROCID")
 	apintFcKbn = CInt(Right(Session("PROCID"),1))
 	apstrLogonId = Session("LOGONID")
 	apstrBackURL = "../" & LCase(apstrPGID) & "/default.asp"

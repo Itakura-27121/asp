@@ -386,7 +386,7 @@ function asjLoadCookie(){
 // ==========================================
 // 機能概要: コマンドボタン押下
 // ==========================================
- function asjPrepareExecute(jBtnMode){
+function asjPrepareExecute(jBtnMode){
 	// 新規の検索時は抽出対象店舗CDをｸﾘｱする
 	frmKensaku.hidSelKigyoCd.value = "";
 	

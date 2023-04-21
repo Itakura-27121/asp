@@ -70,16 +70,6 @@ Dim apstrCookieCount		'Cookieｶｳﾝﾄ
 Dim apstrDispCount			'画面遷移回数
 Dim apstrSeniMotoURL		'遷移元URL
 Dim apintKensakuFlg			'次画面検索ﾌﾗｸﾞ
-
-'TODO:参照期間用変数（このコメントは削除します）
-'TODO:使わなくなった変数は削除すること！！（このコメントは削除します）
-'参照期間用項目
-Dim apstrLimitMessage       '参照期間メッセージ
-Dim aplngLimitNendo         '下限年度(yyyy)
-Dim aplngLimitGatsudo       '下限月度(yyyy/MM)
-Dim aplngLimitDate          '下限日付(yyyy/MM/dd)
-Dim aplngLimitGatsudoY      '年（月度）(yyyy)
-Dim aplngLimitDateY         '年（日付）(yyyy)
 %>
 
 <%
@@ -390,52 +380,6 @@ Dim xBackURL
 	Call csSetBackURL("",xBackFlg,xBackURL,apstrBackURL,apstrSeniMotoURL)
 		 
 End Sub
-%>
-
-<%
-Function afGetLimitDate()
-'************************************************************************
-'*  関数名      : Function afGetLimitDate
-'*  機能概要    : 参照期間の取得処理
-'*  引数        : 
-'*  備考        : 
-'*  更新履歴　  : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
-'************************************************************************
-    Dim xResultCode
-    Dim xReferLimitDate
-    afGetLimitDate = False
-    xResultCode = cfGetReferLimitDateByKey_ForKigyoUser("tar230", xReferLimitDate)
-    Select Case xResultCode
-    Case SQL_SUCCESS, SQL_DATA_NONE
-        'SQL_OK
-        If xReferLimitDate.LimitDate <> "" Then
-            '参照期間の開始日付が空でない場合
-            'TODO:必要なくなった処理は削除すること！！！
-            '参照期間メッセージを設定
-            apstrLimitMessage = xReferLimitDate.LimitText
-            '下限年度を設定(yyyy)
-            aplngLimitNendo = xReferLimitDate.LimitNendo
-            '下限月度を設定(yyyy/MM)
-            aplngLimitGatsudo = xReferLimitDate.LimitGatsudo
-            '下限日付を設定(yyyy/MM/dd)
-            aplngLimitDate = xReferLimitDate.LimitDate
-            '年（月度）を設定(yyyy)
-            aplngLimitGatsudoY = Left(aplngLimitGatsudo, 4)
-            '年（日付）を設定(yyyy)
-            aplngLimitDateY = Left(aplngLimitDate, 4)
-        End If
-    Case Else
-        'SQL_NG
-    'TODO:ここの処理の変数等も宣言しておく（このコメントは削除します）
-        If cfSystemRetryPossible(xResultCode) Then
-            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-        Else
-            aplngResultCode = G_CON_RESULT_CODE_NG
-        End If
-        Exit Function
-    End Select
-    afGetLimitDate = True
-End Function
 %>
 
 <%
