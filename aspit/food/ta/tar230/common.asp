@@ -17,6 +17,7 @@
 <!--#INCLUDE FILE="kensaku.asp"-->
 <!--#INCLUDE FILE="kensaku_js.asp"-->
 <!--#INCLUDE FILE="crw_js.asp"-->
+<!--#INCLUDE FILE="default_vbsfunction.asp"-->
 <%
 '************************************************************************
 '*  ファイル名　　: common.asp
@@ -27,6 +28,7 @@
 '*  　　　　　　　: Rev 13.1.15 直営FC別売上表示機能追加 by 神田
 '*                : Rev 14.10.21 includeファイルの変更  by 末永
 '*                : Rev 15.1.5  計出力内容の追加  by 内田
+'*                : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
 '************************************************************************
 
 '************************************************************************
@@ -114,7 +116,7 @@ Sub asMainInit()
     If Trim(Session("ComType")) <> CON_ASPIT Then
         '管理者以外ログインの場合
         If Not afGetLimitDate() Then
-            aplngErrorCode = MSG_ERR057
+            apintErrorCd = MSG_ERR057
             Exit Sub
         End If
     End If

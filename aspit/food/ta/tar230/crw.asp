@@ -10,6 +10,8 @@
 <!--#INCLUDE FILE="../../../food/common/svfAccessor.asp"-->		
 <!--#INCLUDE FILE="../../../food/common_t/selectbox/common.asp"-->
 <!--#INCLUDE FILE="../../../food/common/multidevice.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/vbs_ReferLimitDate.asp"-->
+<!--#INCLUDE FILE="default_vbsfunction.asp"-->
 <% Response.Buffer = TRUE
 
 '************************************************************************
@@ -22,6 +24,7 @@
 '*  　　　　　　　: Rev 13.1.15 直営FC別売上表示機能追加 by 神田
 '*                : Rev 14.10.21 includeファイルの変更  by 末永
 '*                : Rev 15.1.5  計出力内容の追加  by 内田
+'*                : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
 '************************************************************************
 
 '************************************************************************
@@ -154,7 +157,7 @@ Const P_CON_99999_SUM = "99999"   '合計レコード
 'リンク先の定義
 Const P_CON_PAGE_TITLE_TAR180 = "予算実績表(日別)"
 Const P_CON_PAGE_TITLE_TAR210 = "予算実績表(月別)"
-
+    
 Dim apstrLinkTar18x
 Dim apstrLinkTar21x
 
@@ -176,6 +179,7 @@ Sub asMain
 '*  備考　　　:
 '*  更新履歴　: Rev 11.7.26 新規作成 by 池松
 '*            : Rev 15.1.5  計出力内容の追加  by 内田
+'*            : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
 '************************************************************************
 Dim xIdx
 
@@ -271,8 +275,29 @@ Dim xIdx
 	'操作監視履歴(検索開始)
 	If PG_KANSHI = "ON" Then
 		Call cfSrchWriteLog(False, apstrSakuseiDate)
-	End If
-	
+	End If	
+    
+    'TODO:参照期間の再取得と参照期間外のチェック（このコメントは削除します）
+	'----------------------------------------------
+	'　参照期間外チェック処理実行
+	'----------------------------------------------
+    If Trim(Session("ComType")) <> CON_ASPIT Then
+        '管理者以外ログインの場合
+        If Not afGetLimitDate() Then
+            '参照日取得
+            Exit Sub
+        End If
+
+        If apstrLimitDate<>"" Then
+            '参照日付が空の場合は処理を行わない
+            If DateDiff("d", apstrLimitDate, Request("selFromYear") & "/" & right("00" & Request("selFromMonth"),2) & "/" & right("00" & Request("selFromDay"),2)) < 0 Then
+                '参照期間外の判定
+                Call asErrorHTML(P_CON_RESULT_CODE_SANSHOUKIKAN_GAI)
+                Exit Sub
+            End If
+        End If
+    End If
+
 	'----------------------------------------------
 	'　企業毎ループでワーク登録処理実行
 	'----------------------------------------------
@@ -4252,6 +4277,7 @@ Sub asErrorHTML(xErrCd)
 '*  引数　　　: xErrCd: エラーコード
 '*  備考　　　:
 '*  更新履歴　: Rev 11.7.26 新規作成 by 池松
+'*            : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
 '************************************************************************
 	Dim xMsg  'エラーメッセージ
 	
@@ -4263,6 +4289,14 @@ Sub asErrorHTML(xErrCd)
 	Case 3
 		'「対象期間の設定が異なりますので合計は表示できません<br>同一条件になるように条件を絞って検索してください」
 		xMsg = MSG_ERR018
+    'TODO:参照期間外のエラーメッセージ（このコメントは削除します）
+	Case P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
+		'「参照期間外です。<br>年度：yyyy、月度：yyyy/MM、日：yyyy/MM/dd 以降のデータが参照可能です。」
+		xMsg = "参照期間外です。<br>" & apstrLimitMessage
+    'TODO:SQLのエラーメッセージ（このコメントは削除します）
+	Case G_CON_RESULT_CODE_NG
+		'「現在アクセスが集中しているか、処理に時間がかかっている可能性があります。<br>大変申し訳ありませんが、 しばらく時間をあけてから再度実行してください。<br>※検索条件がある場合は項目を絞り込んでから再度実行してください。」
+        xMsg = MSG_ERR001
 	Case Else
 		'「処理がタイムアウトになりました<br>時間をおいて再度実行してください」
 		xMsg = MSG_ERR001

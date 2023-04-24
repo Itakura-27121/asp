@@ -197,7 +197,7 @@ function asjSethidItemsForSearch(){
 	frmKensaku.hidRdoJyoken.value = $("input[name=rdoDateJyoken]:checked").val();		    // 対象期間(年/月/日)
 	frmKensaku.hidRdoKikan.value  = $("input[name=rdoDateKikan]:checked").val();		    // 対象期間(単日/範囲)
 	frmKensaku.hidRdoWeekDay.value = $("input[name=rdoWeekDayJyoken]:checked").val();       // 対象期間(同日/同曜日)
-	
+    
 	if(frmKensaku.selFromYear){frmKensaku.hidSelYF.value   = frmKensaku.selFromYear.value;} // 対象年（FROM)
     if(frmKensaku.selFromMonth){frmKensaku.hidSelMF.value = frmKensaku.selFromMonth.value;} // 対象月（FROM)
     if(frmKensaku.selFromDay){frmKensaku.hidSelDF.value = frmKensaku.selFromDay.value;}     // 対象日（FROM)
