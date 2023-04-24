@@ -63,8 +63,6 @@ Sub asMainInit()
 	aplngKigyoCd = Session("wk_ComCD")
 	aplngTenpoCd = Session("wk_BrcCD")
 	apstrPGID = SESSION("PROCID")
-    'TODO:プログラム識別キーの保持（このコメントは削除します）
-    apstrProgramKey = SESSION("PROCID")
 	apintFcKbn = CInt(Right(Session("PROCID"),1))
 	apstrLogonId = Session("LOGONID")
 	apstrBackURL = "../" & LCase(apstrPGID) & "/default.asp"
@@ -117,7 +115,7 @@ Sub asMainInit()
     If Trim(Session("ComType")) <> CON_ASPIT Then
         '管理者以外ログインの場合
         If Not afGetLimitDate() Then
-            aplngErrorCode = MSG_ERR057
+            apintErrorCd = MSG_ERR057
             Exit Sub
         End If
     End If

@@ -156,11 +156,7 @@ Const P_CON_99999_SUM = "99999"   '合計レコード
 'リンク先の定義
 Const P_CON_PAGE_TITLE_TAR180 = "予算実績表(日別)"
 Const P_CON_PAGE_TITLE_TAR210 = "予算実績表(月別)"
-
-'TODO:参照期間外の結果（このコメントは削除します）
-'結果コード
-Const P_CON_RESULT_CODE_SANSHOUKIKAN_GAI = 101  '参照期間外です。<br>年度：yyyy、月度：yyyy/MM、日：yyyy/MM/dd 以降のデータが参照可能です。
-
+    
 Dim apstrLinkTar18x
 Dim apstrLinkTar21x
 
@@ -292,8 +288,7 @@ Dim xIdx
 
         If apstrLimitDate<>"" Then
             '参照日付が空の場合は処理を行わない
-            'TODO:画面上から日付を取得すること（このコメントは削除します）
-            If DateDiff("d", apstrLimitDate, "2013/01/01") < 0 Then
+            If DateDiff("d", apstrLimitDate, Request("selFromYear") & "/" & right("00" & Request("selFromMonth"),2) & "/" & right("00" & Request("selFromDay"),2)) < 0 Then
                 '参照期間外の判定
                 Call asErrorHTML(P_CON_RESULT_CODE_SANSHOUKIKAN_GAI)
                 Exit Sub
@@ -4295,6 +4290,10 @@ Sub asErrorHTML(xErrCd)
 	Case P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
 		'「参照期間外です。<br>年度：yyyy、月度：yyyy/MM、日：yyyy/MM/dd 以降のデータが参照可能です。」
 		xMsg = "参照期間外です。<br>" & apstrLimitMessage
+    'TODO:SQLのエラーメッセージ（このコメントは削除します）
+	Case G_CON_RESULT_CODE_NG
+		'「現在アクセスが集中しているか、処理に時間がかかっている可能性があります。<br>大変申し訳ありませんが、 しばらく時間をあけてから再度実行してください。<br>※検索条件がある場合は項目を絞り込んでから再度実行してください。」
+        xMsg = MSG_ERR001
 	Case Else
 		'「処理がタイムアウトになりました<br>時間をおいて再度実行してください」
 		xMsg = MSG_ERR001

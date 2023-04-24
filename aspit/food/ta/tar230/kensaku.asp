@@ -493,7 +493,7 @@ Dim xIdx
 	  <tr>
 	    <td class="cell_field">
             <%'TODO:対象期間「年」のカレンダー表示（このコメントは削除します） %>
-            <%'TODO:コメントアウトした処理は最終的に処理事削除すること！！（このコメントは削除します） %>
+            <%'TODO:コメントアウトした処理は最終的に処理ごと削除すること！！（このコメントは削除します） %>
 		    <%'Call csDateFromHtml(apstrFromNenY, apstrFromGetuY, apstrFromGetuM, _
 								  'apstrFromYear, apstrFromMonth, apstrFromDay, _
 								  'CInt(Left(apstrSysDate,4)), CInt(Left(apstrSysDate,4)) - URIAGE_YEARRANGE_PREV, 10, 100, "対象From")%>
@@ -636,7 +636,6 @@ Sub asMakeCommonHiddenHTML()
 	<input type="hidden" id="idSelect_Common_FormId"       name="Select_Common_FormId"       value="idFrmKensaku">
 <%' カレンダーレイヤー用hidden項目%>
 	<input type="hidden" id="idCalender_HideIdName" value="divKensakuMeisai">
-
 <!-- 対象期間ｾﾚｸﾄﾎﾞｯｸｽ初期値用 -->
 	<!-- FROM初期値 -->
     <%'TODO:以下URIAGE_YEARRANGE_PREVに関するコメントアウトおよび処理の追加は「年」リスト表示のための処理（このコメントは削除します） %>
