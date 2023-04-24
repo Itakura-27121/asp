@@ -10,6 +10,7 @@
 '*				  : 2001/05/01 Ver 002 入力ﾘｾｯﾄの位置変更　by 田中
 '*				  : 2010/07/26 Ver 003 金額表示区分追加　by 樋野
 '*  　　　　　　　: 2011/09/16 Rev 11.9.16 金額非表示対応、カレンダー追加 by y.ikematsu
+'*				 : Rev 23.4.19 V2A9-488トーホー様買掛システム（1次フェーズ） by 中間
 '************************************************************************
 
 '************************************************************************
@@ -22,6 +23,9 @@
 	Dim aglngTotalData			'検索データ総数
 	Dim agblnResultFlg			'検索結果フラグ
 	Dim aglngKHKbnFlg			'金額表示区分表示フラグ
+	Dim agEighosyoResultTbl()	'営業所リスト
+	Dim agEigyoshoRcdCount		'営業所リスト数
+	Dim apEigyoshoResultFlg		'営業所無しユーザ全営業所操作フラグの確認結果s
 
 %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
@@ -174,28 +178,33 @@ function asSetRadio()
 	}
 }
 
-// --- add sta Rev 11.9.16 ---
+// --- add sta Rev 23.4.19 ---
 //ｶﾚﾝﾀﾞｰ表示時ﾌﾚｰﾑ枠ｾｯﾄ
 function asSetFrameSize(vFlg){
-	var vMoneyFlg = document.frmSearch.hidKHKbnFlg.value;
-
-	if(vFlg == 0) {
-		parent.document.getElementById("fraParent").rows = "195px,*";
-	} else {
-		// 金額表示区分の表示状態によって高さを変える
-		if (vMoneyFlg == '1'){
-			parent.document.getElementById("fraParent").rows = "180px,*";
-		} else {
-			parent.document.getElementById("fraParent").rows = "160px,*";
-		}
-	}
+    var vMoneyFlg = document.frmSearch.hidKHKbnFlg.value;
+    var xFraParentRows;
+    if(vFlg == 0) {
+        xFraParentRows = 195;
+    } else {
+        // 金額表示区分の表示状態によって高さを変える
+        if (vMoneyFlg == '1'){
+            xFraParentRows = 180;
+        } else {
+            xFraParentRows = 160;
+        }
+        // 営業所セレクトボックスが表示されている場合、20px高さを増やす
+        if(document.getElementById("selEigyoshoList")) {
+            xFraParentRows += 20;
+        }
+    }
+    parent.document.getElementById("fraParent").rows = xFraParentRows + "px,*";
 }
 
 //ｶﾚﾝﾀﾞｰ非表示時関数
 function asCloseCalenderFnc(){
 	asSetFrameSize(1);
 }
-// --- add end Rev 11.9.16 ---
+// --- add end Rev 23.4.19 ---
 
 -->
 </script>
@@ -214,6 +223,8 @@ Sub asMain()
 	'セッションチェック
 	if not cfSessionChk then exit sub
 
+	'仕入先営業所マスタを検索し、データを配列に格納
+	if (afSelect_EigyoshoM = True) then
 
 	'企業マスタを検索し、データを配列に格納
 	'検索結果データ表示
@@ -277,7 +288,15 @@ Sub asMain()
 			<%'-------------------------------------------------------------------------end%>
 			
 			</tr>
-			<%	'企業名 
+
+			<%
+				call afCheck_EigyoshoFlg(apEigyoshoResultFlg)
+				if Session ("wk_BrcCD") = "0" And apEigyoshoResultFlg = True then
+				'営業所名
+					call asEditHTML_eigyoshoM
+				end if
+
+				'企業名 
 					call asEditHTML_KigyoM
 
 				'対象期間From、対象期間To	
@@ -331,9 +350,39 @@ Sub asMain()
 <%
 	end if
 	end if
+	end if
 	
 end sub
 %>
+
+<% 
+Sub asEditHTML_eigyoshoM()
+'************************************************************************
+'*  関数名　　: Sub asEditHTML_eigyoshoM() 
+'*  版数　　　: 001
+'*  機能概要　: 仕入先営業所マスタ表示HTML文作成
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: Rev 23.4.19 V2A9-488トーホー様買掛システム（1次フェーズ） by 中間
+'************************************************************************	
+	Dim aplngIdx	'カウンタ
+%>
+	<tr>
+		<td NOWRAP WIDTH="60px" HEIGHT="20px" bgcolor="<% = SELLING_TABLE_TITLE %>" >
+			<font color="white">営業所名</font>
+		</td>
+		<td NOWRAP WIDTH="250px" HEIGHT="20px" bgcolor="<% = SELLING_TABLE_FIELD %>" colspan="2">
+			<select size="1" id="selEigyoshoList" name="selEigyoshoList" style="WIDTH:250px">
+				<option value="9999" selected>全ての営業所</option>
+				<option value="0">営業所設定無し</option>
+				<% for aplngIdx = 0 To agEigyoshoRcdCount -1 %>
+					<option value="<%= agEighosyoResultTbl(0,aplngIdx) %>"><%= agEighosyoResultTbl(1,aplngIdx) %></option>
+				<% Next %>
+			</select>
+		</td>
+	</tr>
+<% end sub %>
 
 <%
 Sub asEditHTML_KigyoM()
@@ -522,6 +571,91 @@ Sub asSet_Taishokikan()
 	</tr>
 <%
 end sub
+%>
+
+<%
+function afCheck_EigyoshoFlg(ByRef apEigyoshoResultFlg)
+'************************************************************************
+'*  関数名　　: function afCheck_EigyoshoFlg() 
+'*  版数　　　: 001
+'*  機能概要　: 営業所無しユーザ全営業所操作フラグの確認
+'*  引数　　　: apEigyoshoResultFlg 営業所無しユーザ全営業所操作フラグの確認結果
+'*  戻り値　　: 処理が成功した場合はTrue、失敗した場合はFalse
+'*  備考　　　:
+'*  更新履歴　: V2A9-488トーホー様買掛システム（1次フェーズ） by 中間
+'************************************************************************
+	Dim xSql
+	Dim xRcdCount
+	Dim xResultTbl()
+
+	apEigyoshoResultFlg = False
+	afCheck_EigyoshoFlg = True
+
+	xSql = "SELECT "
+	xSql = xSql & "    M_仕入先.仕入先CD "
+	xSql = xSql & "    , M_仕入先.営業所無しユーザ全営業所操作フラグ "
+	xSql = xSql & "FROM "
+	xSql = xSql & "    M_仕入先 "
+	xSql = xSql & "WHERE "
+	xSql = xSql & "    M_仕入先.仕入先CD = " & Session ("wk_ComCD")
+	xSql = xSql & "    AND M_仕入先.営業所無しユーザ全営業所操作フラグ = 1"
+
+	apEigyoshoResultFlg = cfMkArraySearchData(xSql,xRcdCount,xResultTbl,True)
+	select case apEigyoshoResultFlg
+	case SQL_DATA_NONE,SQL_DATA_DEL
+	'データ無し処理
+		apEigyoshoResultFlg = False
+		exit function
+	case SQL_NG
+	'Dbエラー時処理
+		afCheck_EigyoshoFlg = False
+		call csOutputLogTxt(err.number, "afCheck_EigyoshoFlg(list.asp):" & err.Description, "Error", "guf010")
+		call asErrorHTML_KigyoM()
+		exit function
+	case else
+		apEigyoshoResultFlg = True
+	end select
+
+end function
+%>
+
+<%
+function afSelect_EigyoshoM()
+'************************************************************************
+'*  関数名　　: function afSelect_EigyoshoM() 
+'*  版数　　　: 001
+'*  機能概要　: 検索条件部の営業所名データセット
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: Rev 23.4.19 V2A9-488トーホー様買掛システム（1次フェーズ） by 中間
+'************************************************************************
+	Dim xSql
+	Dim apEigyoshoResultFlg
+
+	afSelect_EigyoshoM = True
+
+	xSql = "SELECT "
+	xSql = xSql & "    M_仕入先営業所.営業所CD "
+	xSql = xSql & "    , M_仕入先営業所.営業所略称 "
+	xSql = xSql & "FROM "
+	xSql = xSql & "    M_仕入先営業所 "
+	xSql = xSql & "WHERE "
+	xSql = xSql & "    M_仕入先営業所.仕入先CD = " & Session ("wk_ComCD")
+	xSql = xSql & "ORDER BY "
+	xSql = xSql & "    M_仕入先営業所.営業所CD "
+
+	apEigyoshoResultFlg = cfMkArraySearchData(xSql,agEigyoshoRcdCount,agEighosyoResultTbl,True)
+	select case apEigyoshoResultFlg
+	case SQL_NG
+	'Dbエラー時処理
+		afSelect_EigyoshoM = False
+		call csOutputLogTxt(err.number, "afSelect_EigyoshoM(list.asp):" & err.Description, "Error", "guf010")
+		call asErrorHTML_KigyoM()
+		exit function
+	end select
+
+end function
 %>
 
 <%
