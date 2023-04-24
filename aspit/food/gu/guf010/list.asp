@@ -191,10 +191,10 @@ function asSetFrameSize(vFlg){
 		} else {
 			parent.document.getElementById("fraParent").rows = "160px,*";
 		}
-	}
-	// 営業所セレクトボックスが表示されている場合、20px高さを増やす
-	if(document.getElementById("selEigyoshoList")) {
-		parent.document.getElementById("fraParent").rows = (parseInt(parent.document.getElementById("fraParent").rows.split(',')[0].slice(0, -2), 10) + 20) + "px,*";
+		// 営業所セレクトボックスが表示されている場合、20px高さを増やす
+		if(document.getElementById("selEigyoshoList")) {
+			parent.document.getElementById("fraParent").rows = (parseInt(parent.document.getElementById("fraParent").rows.split(',')[0].slice(0, -2), 10) + 20) + "px,*";
+		}
 	}
 }
 
