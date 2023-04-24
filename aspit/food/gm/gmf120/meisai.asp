@@ -1529,7 +1529,6 @@ function afProcedureSeikyuKaiso2()
 '************************************************************************
 	Dim xSql
 	Dim apstrDetail
-	Dim apstrMessage
 
     afProcedureSeikyuKaiso2 = false
 
@@ -1548,7 +1547,6 @@ function afProcedureSeikyuKaiso2()
 
     'DBエラー発生時処理
 	If err<>0 Then
-		apstrMessage = MSG_ERR001
 		apstrDetail = "afProcedureSeikyuKaiso2(meisai.asp):" & err.Description & "【SQL】" & xSql
 		Call csOutputLogTxt(err.number, apstrDetail, "Error", Session("PROCID"))
         Call csInsErrLog(2, "請求システムマスタ連携_異常終了。[PM_請求システム連携_請求階層2]の再実行が必要です。【SQL】："& xSql)
