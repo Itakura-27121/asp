@@ -204,7 +204,7 @@ function asSetFrameSize(vFlg){
 function asCloseCalenderFnc(){
 	asSetFrameSize(1);
 }
-// --- add end Rev 11.9.16 ---
+// --- add end Rev 23.4.19 ---
 
 -->
 </script>
