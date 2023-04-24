@@ -23,7 +23,7 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 
 <html>
-<!-- Rev 19.5.27 -->
+<!-- Rev 23.4.19 -->
 <head>
 	<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 	<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
