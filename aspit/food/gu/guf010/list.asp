@@ -25,6 +25,7 @@
 	Dim aglngKHKbnFlg			'金額表示区分表示フラグ
 	Dim agEighosyoResultTbl()	'営業所リスト
 	Dim agEigyoshoRcdCount		'営業所リスト数
+	Dim apEigyoshoResultFlg		'営業所無しユーザ全営業所操作フラグの確認結果s
 
 %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
@@ -181,19 +182,20 @@ function asSetRadio()
 //ｶﾚﾝﾀﾞｰ表示時ﾌﾚｰﾑ枠ｾｯﾄ
 function asSetFrameSize(vFlg){
 	var vMoneyFlg = document.frmSearch.hidKHKbnFlg.value;
+	var xFraParent = parent.document.getElementById("fraParent"); 
 
 	if(vFlg == 0) {
-		parent.document.getElementById("fraParent").rows = "195px,*";
+		xFraParent.rows = "195px,*";
 	} else {
 		// 金額表示区分の表示状態によって高さを変える
 		if (vMoneyFlg == '1'){
-			parent.document.getElementById("fraParent").rows = "180px,*";
+			xFraParent.rows = "180px,*";
 		} else {
-			parent.document.getElementById("fraParent").rows = "160px,*";
+			xFraParent.rows = "160px,*";
 		}
 		// 営業所セレクトボックスが表示されている場合、20px高さを増やす
 		if(document.getElementById("selEigyoshoList")) {
-			parent.document.getElementById("fraParent").rows = (parseInt(parent.document.getElementById("fraParent").rows.split(',')[0].slice(0, -2), 10) + 20) + "px,*";
+			xFraParent.rows = (parseInt(xFraParent.rows.split(',')[0].slice(0, -2), 10) + 20) + "px,*";
 		}
 	}
 }
@@ -287,8 +289,9 @@ Sub asMain()
 			
 			</tr>
 
-			<%	
-				if Session ("wk_BrcCD") = "0" And afCheck_EigyoshoFlg = True then
+			<%
+				call afCheck_EigyoshoFlg(apEigyoshoResultFlg)
+				if Session ("wk_BrcCD") = "0" And apEigyoshoResultFlg = True then
 				'営業所名
 					call asEditHTML_eigyoshoM
 				end if
@@ -571,21 +574,21 @@ end sub
 %>
 
 <%
-function afCheck_EigyoshoFlg()
+function afCheck_EigyoshoFlg(ByRef apEigyoshoResultFlg)
 '************************************************************************
 '*  関数名　　: function afCheck_EigyoshoFlg() 
 '*  版数　　　: 001
 '*  機能概要　: 営業所無しユーザ全営業所操作フラグの確認
-'*  引数　　　: 無し
-'*  戻り値　　: 無し
+'*  引数　　　: apEigyoshoResultFlg 営業所無しユーザ全営業所操作フラグの確認結果
+'*  戻り値　　: 処理が成功した場合はTrue、失敗した場合はFalse
 '*  備考　　　:
 '*  更新履歴　: 2023/04/19 Rev 23.4.19 V2A9-488トーホー様買掛システム（1次フェーズ） by 中間
 '************************************************************************
 	Dim xSql
-	Dim apEigyoshoResultFlg
 	Dim xRcdCount
 	Dim xResultTbl()
 
+	apEigyoshoResultFlg = False
 	afCheck_EigyoshoFlg = True
 
 	xSql = "SELECT "
@@ -601,7 +604,7 @@ function afCheck_EigyoshoFlg()
 	select case apEigyoshoResultFlg
 	case SQL_DATA_NONE,SQL_DATA_DEL
 	'データ無し処理
-		afCheck_EigyoshoFlg = False
+		apEigyoshoResultFlg = False
 		exit function
 	case SQL_NG
 	'Dbエラー時処理
@@ -609,6 +612,8 @@ function afCheck_EigyoshoFlg()
 		call csOutputLogTxt(err.number, "afCheck_EigyoshoFlg(list.asp):" & err.Description, "Error", "guf010")
 		call asErrorHTML_KigyoM()
 		exit function
+	case else
+		apEigyoshoResultFlg = True
 	end select
 
 end function
