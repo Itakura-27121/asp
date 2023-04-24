@@ -178,26 +178,26 @@ function asSetRadio()
 	}
 }
 
-// --- add sta Rev 11.9.16 ---
+// --- add sta Rev 23.4.19 ---
 //ｶﾚﾝﾀﾞｰ表示時ﾌﾚｰﾑ枠ｾｯﾄ
 function asSetFrameSize(vFlg){
-	var vMoneyFlg = document.frmSearch.hidKHKbnFlg.value;
-	var xFraParent = parent.document.getElementById("fraParent"); 
-
-	if(vFlg == 0) {
-		xFraParent.rows = "195px,*";
-	} else {
-		// 金額表示区分の表示状態によって高さを変える
-		if (vMoneyFlg == '1'){
-			xFraParent.rows = "180px,*";
-		} else {
-			xFraParent.rows = "160px,*";
-		}
-		// 営業所セレクトボックスが表示されている場合、20px高さを増やす
-		if(document.getElementById("selEigyoshoList")) {
-			xFraParent.rows = (parseInt(xFraParent.rows.split(',')[0].slice(0, -2), 10) + 20) + "px,*";
-		}
-	}
+    var vMoneyFlg = document.frmSearch.hidKHKbnFlg.value;
+    var xFraParentRows;
+    if(vFlg == 0) {
+        xFraParentRows = 195;
+    } else {
+        // 金額表示区分の表示状態によって高さを変える
+        if (vMoneyFlg == '1'){
+            xFraParentRows = 180;
+        } else {
+            xFraParentRows = 160;
+        }
+        // 営業所セレクトボックスが表示されている場合、20px高さを増やす
+        if(document.getElementById("selEigyoshoList")) {
+            xFraParentRows += 20;
+        }
+    }
+    parent.document.getElementById("fraParent").rows = xFraParentRows + "px,*";
 }
 
 //ｶﾚﾝﾀﾞｰ非表示時関数
