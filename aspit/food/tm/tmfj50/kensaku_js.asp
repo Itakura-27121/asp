@@ -1181,6 +1181,7 @@ function asOpenPopupMailConfigLayer(vMode,vIdx) {
 					$("#divSendTime").show();
 					$("#divSendTimeMessage_Juchu").show();
                     //企業名変更時の処理（送信時刻）
+                    //「即時」項目の初期化
                     if(!$("#selSendingSokuji").length){
                         $(this).remove();
                         $("#selSendingTime > option").eq(0).after("<option id='selSendingSokuji'value='99:99' class='nodisp'>即時</option>");
@@ -1350,6 +1351,7 @@ function asChange_KigyoSelect() {
  
     $("#lngKigyo_Config").change(function() {
 
+        //企業セレクトボックスを変更した場合、受注のお知らせレイヤであれば処理
         if($("#intGyomuNaiyo").val() == 0){
             var xDataFtpNew = $("option:selected",this).data("ftpnew");
             //選択された企業のFTP管理パターンが「トーホー（発注）」の場合
@@ -1505,7 +1507,6 @@ function asInsert_Config(vMode) {
 	asConsoleLog("パラメータ取得");
 	var xDataMap = apInsertParameter.getDataMap();
 	xDataMap["intMailConfigUpdateKbn"] = vMode;
-	//xDataMap["strSendingTime"] = afAjaxSearch_EscapeSJIS($("*[name=selSendingTime] [value= '"+ $("#selSendingTime").val() +"']").text());
 	xDataMap["strSendingTime"] = afAjaxSearch_EscapeSJIS($("#selSendingTime").val());
 	asConsoleLog("パラメータ取得完了");
 	asDebugShowMap(xDataMap, "asInsert_Config");
