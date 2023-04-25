@@ -1014,51 +1014,52 @@ function asShowDupliMessage_Insert(vMessage) {
 '*  更新履歴    : Rev 15.5.21 新規作成 by 末永
 '*              : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
 '*              : Rev 17.4.17  掲示板メール修正対応 by 力久
+'*              : Rev 23.4.24  V2A9-488トーホー様買掛システム（1次フェーズ) by 徳永
 '************************************************************************
 %>
 var apResultMailConfigLayer;
 function asOpenPopupMailConfigLayer(vMode,vIdx) {
-	var xConfigMode;
+    var xConfigMode;
 	
     <%'登録モード && 対象が「売上報告メール」 && 売上基本設定がある && 売上報告ﾒｰﾙを設定していない'%>
 	if(vMode == 0 && $("#selGyomuNaiyo_" + vIdx).val() == "<% cwStr(P_CON_KBN_GYOMU_URIAGE_MAIL) %>" 
         &&  $("#hidblnExist_UriageKihon").val() == 'True' && $("#hidblnUriageMailDisp").val() == 'False'){
 
-        alert("売上報告送信設定がありません。\n画面左上の「売上報告送信設定」で設定を行った後、\n再度このボタンを押してください");
-        return false;
+            alert("売上報告送信設定がありません。\n画面左上の「売上報告送信設定」で設定を行った後、\n再度このボタンを押してください");
+            return false;
 
-	}
+        }
 
-	if (vMode == 0) {
-	    if ($("#selGyomuNaiyo_" + vIdx).val() == "<% cwStr(P_CON_KBN_GYOMU_URIAGE_MAIL) %>") {
-	        if (!confirm("売上報告メール設定を登録します。\nよろしいですか？")) {
+    if (vMode == 0) {
+        if ($("#selGyomuNaiyo_" + vIdx).val() == "<% cwStr(P_CON_KBN_GYOMU_URIAGE_MAIL) %>") {
+            if (!confirm("売上報告メール設定を登録します。\nよろしいですか？")) {
 
-	            return false;
-	        }
+                return false;
+            }
 
-	        //登録処理
-	        asInsert_UriageMailConfig(vMode,vIdx);
-	        return;
-	    }
+            //登録処理
+            asInsert_UriageMailConfig(vMode,vIdx);
+            return;
+        }
 
-	}else{
-	    if ($("#intGyomuNaiyo_Meisai_" + vIdx).val() == "<% cwStr(P_CON_KBN_GYOMU_URIAGE_MAIL) %>") {
-	        if (!confirm("売上報告メール設定を削除します。\n設定を削除すると、このメールアドレスには\nメールが送信されなくなりますがよろしいですか？")) {
-	            return false;
-	        }
+    }else{
+        if ($("#intGyomuNaiyo_Meisai_" + vIdx).val() == "<% cwStr(P_CON_KBN_GYOMU_URIAGE_MAIL) %>") {
+            if (!confirm("売上報告メール設定を削除します。\n設定を削除すると、このメールアドレスには\nメールが送信されなくなりますがよろしいですか？")) {
+                return false;
+            }
 
-	        //削除処理
-	        asInsert_UriageMailConfig(<% cwStr(P_CON_KBN_MASTER_DELETE) %>,vIdx);
-	        return;
-	    }
+            //削除処理
+            asInsert_UriageMailConfig(<% cwStr(P_CON_KBN_MASTER_DELETE) %>,vIdx);
+            return;
+        }
     }
 
-	if (vMode == 0 && $("#selGyomuNaiyo_" + vIdx).val() == -1 ) {
-		<%'入力チェック'%>
+    if (vMode == 0 && $("#selGyomuNaiyo_" + vIdx).val() == -1 ) {
+        <%'入力チェック'%>
 		csFocus($("#selGyomuNaiyo_" + vIdx));
-		alert("受信内容を設定して下さい");
-		return false;
-	}
+        alert("受信内容を設定して下さい");
+        return false;
+    }
 	
     <%'明細Div・レイヤ明細Div・コマンドボタンを非表示'%>
     $("#divMain_Config").hide();
@@ -1070,30 +1071,30 @@ function asOpenPopupMailConfigLayer(vMode,vIdx) {
     var xDataMap = apKensakuParameter.getDataMap();
     xDataMap["intInsertMode"] = vMode;
     if (vMode == 0) {
-		<%'新規登録時'%>
+        <%'新規登録時'%>
 		xDataMap["strMailAddress_Config"] = $("#strMailAddress_" + vIdx).val();
-		xDataMap["strJushinConfigName_Config"] = afAjaxSearch_EscapeSJIS($("#strJushinConfigName_" + vIdx).val());
-		xDataMap["lngMailAddressID_Config"] = $("#strMailAddressId_" + vIdx).val();
-		xConfigMode = $("#selGyomuNaiyo_" + vIdx).val();
+        xDataMap["strJushinConfigName_Config"] = afAjaxSearch_EscapeSJIS($("#strJushinConfigName_" + vIdx).val());
+        xDataMap["lngMailAddressID_Config"] = $("#strMailAddressId_" + vIdx).val();
+        xConfigMode = $("#selGyomuNaiyo_" + vIdx).val();
 		
     } else {
-    	<%'修正時'%>
+        <%'修正時'%>
 		xDataMap["strMailAddress_Config"] = $("#strMailAddress_Meisai_" + vIdx).val();
-		xDataMap["lngMailAddressID_Config"] = $("#strMailAddressId_Meisai_" + vIdx).val();
-		xDataMap["lngShiiresakiCd_Config"] = $("#lngShiiresakiCd_Meisai_" + vIdx).val();
-		xDataMap["strShiiresakiName_Config"] = afAjaxSearch_EscapeSJIS($("#strSelShiiresakiName").val());
-		xDataMap["intEigyoshoCd_Config"] = $("#intEigyoshoCd_Meisai_" + vIdx).val();
-		xDataMap["strEigyoshoName_Config"] = afAjaxSearch_EscapeSJIS($("#strEigyoshoName_Meisai_" + vIdx).val());
-		xDataMap["lngKigyoCd_Config"] = $("#lngKigyoCd_Meisai_" + vIdx).val();
-		xDataMap["strKigyoName_Config"] = afAjaxSearch_EscapeSJIS($("#strKigyoName_Meisai_" + vIdx).val());
-		xDataMap["intTenpoCd_Config"] = $("#intTenpoCd_Meisai_" + vIdx).val();
-		xDataMap["strTenpoName_Config"] = afAjaxSearch_EscapeSJIS($("#strTenpoName_Meisai_" + vIdx).val());
-		xDataMap["intShokuzaiMeisaiDispKbn_Config"] = $("#intShokuzaiMeisaiDispKbn_Meisai_" + vIdx).val();
-		xDataMap["intJuchuMeisaiDispKbn_Config"] = $("#intJuchuMeisaiDispKbn_Meisai_" + vIdx).val();
-		xDataMap["intSendingKbn_Config"] = $("#intSendingKbn_Meisai_" + vIdx).val();
-		xDataMap["strSendingTime_Config"] = afAjaxSearch_EscapeSJIS($("#strSendingTime_Meisai_" + vIdx).val());
-		xDataMap["strSendingTimeKbn_Config"] = $("#strSendingTimeKbnCSV_Meisai_" + vIdx).val();
-		xConfigMode = $("#intGyomuNaiyo_Meisai_" + vIdx).val();
+        xDataMap["lngMailAddressID_Config"] = $("#strMailAddressId_Meisai_" + vIdx).val();
+        xDataMap["lngShiiresakiCd_Config"] = $("#lngShiiresakiCd_Meisai_" + vIdx).val();
+        xDataMap["strShiiresakiName_Config"] = afAjaxSearch_EscapeSJIS($("#strSelShiiresakiName").val());
+        xDataMap["intEigyoshoCd_Config"] = $("#intEigyoshoCd_Meisai_" + vIdx).val();
+        xDataMap["strEigyoshoName_Config"] = afAjaxSearch_EscapeSJIS($("#strEigyoshoName_Meisai_" + vIdx).val());
+        xDataMap["lngKigyoCd_Config"] = $("#lngKigyoCd_Meisai_" + vIdx).val();
+        xDataMap["strKigyoName_Config"] = afAjaxSearch_EscapeSJIS($("#strKigyoName_Meisai_" + vIdx).val());
+        xDataMap["intTenpoCd_Config"] = $("#intTenpoCd_Meisai_" + vIdx).val();
+        xDataMap["strTenpoName_Config"] = afAjaxSearch_EscapeSJIS($("#strTenpoName_Meisai_" + vIdx).val());
+        xDataMap["intShokuzaiMeisaiDispKbn_Config"] = $("#intShokuzaiMeisaiDispKbn_Meisai_" + vIdx).val();
+        xDataMap["intJuchuMeisaiDispKbn_Config"] = $("#intJuchuMeisaiDispKbn_Meisai_" + vIdx).val();
+        xDataMap["intSendingKbn_Config"] = $("#intSendingKbn_Meisai_" + vIdx).val();
+        xDataMap["strSendingTime_Config"] = afAjaxSearch_EscapeSJIS($("#strSendingTime_Meisai_" + vIdx).val());
+        xDataMap["strSendingTimeKbn_Config"] = $("#strSendingTimeKbnCSV_Meisai_" + vIdx).val();
+        xConfigMode = $("#intGyomuNaiyo_Meisai_" + vIdx).val();
     }
     xDataMap["intGyomuNaiyo"] = xConfigMode;
     asDebugShowMap(xDataMap, "asOpenPopupMailConfigLayer")
@@ -1111,63 +1112,63 @@ function asOpenPopupMailConfigLayer(vMode,vIdx) {
                 apResultMailConfigLayer = $.parseJSON(text);
                 if (apResultMailConfigLayer.intResultCode == <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>) {
                     asInitialize_Config(false);
-                } else {
+            } else {
                     asShowMessage_Config("<% Response.Write MSG_ERR001 %>");
-                }
+        }
                 asShowLayer("divConfigLayer");
-                if (vMode == 0) {
-					<%'新規登録時'%>
-	                $("#divInsertMode_Config").html("新規登録");
-					$(".clsInsert_Config").show();
-					$(".clsUpdate_Config").hide();
-					$("#tdSelKigyo").removeClass("cell_header");
-					$("#tdSelEigyosho").removeClass("cell_header");
-					$("#tdSelTenpo").removeClass("cell_header");
-					$("#tdSelShiiresaki").removeClass("cell_header");
-					<% If apstrWkComType = CON_SIIRE Then %>
-					$("#tdSelKigyo").addClass("cell_header_search KigyoSearchAreaOpenerSecond_Shiiresaki");
-					$("#tdSelEigyosho").addClass("cell_header_search EigyoshoSearchAreaOpenerSecond_Shiiresaki");
-					$("#tdSelTenpo").addClass("cell_header_search TenpoSearchAreaOpenerSecond_Shiiresaki");	
-					<% Else %>
-					$("#tdSelShiiresaki").addClass("cell_header_search ShiiresakiSearchAreaOpenerSecond");
-					$("#tdSelEigyosho").addClass("cell_header_search EigyoshoSearchAreaOpenerSecond");
-					$("#tdSelTenpo").addClass("cell_header_search TenpoSearchAreaOpenerSecond");	
-					<% End If %>
-                } else {
-					<%'修正時'%>
-					$("#divInsertMode_Config").html("更新");
-					$(".clsInsert_Config").hide();
-					$(".clsUpdate_Config").show();
-					<% If apstrWkComType = CON_SIIRE Then %>	
-					$("#tdSelKigyo").removeClass("cell_header_search KigyoSearchAreaOpenerSecond_Shiiresaki");
-					$("#tdSelEigyosho").removeClass("cell_header_search EigyoshoSearchAreaOpenerSecond_Shiiresaki");
-					$("#tdSelTenpo").removeClass("cell_header_search TenpoSearchAreaOpenerSecond_Shiiresaki");
-                	<% Else %>
-					$("#tdSelShiiresaki").removeClass("cell_header_search ShiiresakiSearchAreaOpenerSecond");
-                	$("#tdSelEigyosho").removeClass("cell_header_search EigyoshoSearchAreaOpenerSecond");
-                	$("#tdSelTenpo").removeClass("cell_header_search TenpoSearchAreaOpenerSecond");	
-                	<% End If %>
-                	$("#tdSelKigyo").addClass("cell_header");
-					$("#tdSelEigyosho").addClass("cell_header");
-					$("#tdSelTenpo").addClass("cell_header");
-					$("#tdSelShiiresaki").addClass("cell_header");
-                }
-                $("#trSelectKbn").hide();
-                $("#trSelShiiresaki").hide();
-                $("#trSelEigyosho").hide();
-                $("#trSelKigyo").hide();
-                $("#trSelTenpo").hide();
-                $("#trSending").hide();
-                $("#trMailMeisaiDispFlg").hide();
-                $("#trTsuChiTime").hide();
-                $("#divJuchuOshirase").hide();
-                $("#divHacchuOshirase").hide();
-                $("#divSendTime").hide();
-                $("#divSendTimeMessage_Juchu").hide();
-                $("#divSendTimeMessage_Hacchu").hide();
-				<%'受信設定レイヤのモードに応じて、表示する項目を制御' %>
-				switch (xConfigMode) {
-				case "<% cwStr(P_CON_KBN_GYOMU_JUCHU_OSHIRASE) %>":
+    if (vMode == 0) {
+        <%'新規登録時'%>
+        $("#divInsertMode_Config").html("新規登録");
+        $(".clsInsert_Config").show();
+        $(".clsUpdate_Config").hide();
+        $("#tdSelKigyo").removeClass("cell_header");
+        $("#tdSelEigyosho").removeClass("cell_header");
+        $("#tdSelTenpo").removeClass("cell_header");
+        $("#tdSelShiiresaki").removeClass("cell_header");
+        <% If apstrWkComType = CON_SIIRE Then %>
+        $("#tdSelKigyo").addClass("cell_header_search KigyoSearchAreaOpenerSecond_Shiiresaki");
+        $("#tdSelEigyosho").addClass("cell_header_search EigyoshoSearchAreaOpenerSecond_Shiiresaki");
+        $("#tdSelTenpo").addClass("cell_header_search TenpoSearchAreaOpenerSecond_Shiiresaki");	
+        <% Else %>
+        $("#tdSelShiiresaki").addClass("cell_header_search ShiiresakiSearchAreaOpenerSecond");
+        $("#tdSelEigyosho").addClass("cell_header_search EigyoshoSearchAreaOpenerSecond");
+        $("#tdSelTenpo").addClass("cell_header_search TenpoSearchAreaOpenerSecond");	
+        <% End If %>
+        } else {
+        <%'修正時'%>
+        $("#divInsertMode_Config").html("更新");
+        $(".clsInsert_Config").hide();
+        $(".clsUpdate_Config").show();
+        <% If apstrWkComType = CON_SIIRE Then %>	
+        $("#tdSelKigyo").removeClass("cell_header_search KigyoSearchAreaOpenerSecond_Shiiresaki");
+        $("#tdSelEigyosho").removeClass("cell_header_search EigyoshoSearchAreaOpenerSecond_Shiiresaki");
+        $("#tdSelTenpo").removeClass("cell_header_search TenpoSearchAreaOpenerSecond_Shiiresaki");
+        <% Else %>
+        $("#tdSelShiiresaki").removeClass("cell_header_search ShiiresakiSearchAreaOpenerSecond");
+        $("#tdSelEigyosho").removeClass("cell_header_search EigyoshoSearchAreaOpenerSecond");
+        $("#tdSelTenpo").removeClass("cell_header_search TenpoSearchAreaOpenerSecond");	
+        <% End If %>
+        $("#tdSelKigyo").addClass("cell_header");
+        $("#tdSelEigyosho").addClass("cell_header");
+        $("#tdSelTenpo").addClass("cell_header");
+        $("#tdSelShiiresaki").addClass("cell_header");
+    }
+    $("#trSelectKbn").hide();
+    $("#trSelShiiresaki").hide();
+    $("#trSelEigyosho").hide();
+    $("#trSelKigyo").hide();
+    $("#trSelTenpo").hide();
+    $("#trSending").hide();
+    $("#trMailMeisaiDispFlg").hide();
+    $("#trTsuChiTime").hide();
+    $("#divJuchuOshirase").hide();
+    $("#divHacchuOshirase").hide();
+    $("#divSendTime").hide();
+    $("#divSendTimeMessage_Juchu").hide();
+    $("#divSendTimeMessage_Hacchu").hide();
+    <%'受信設定レイヤのモードに応じて、表示する項目を制御' %>
+    switch (xConfigMode) {
+    case "<% cwStr(P_CON_KBN_GYOMU_JUCHU_OSHIRASE) %>":
 					ag_lngKigyo_Config_FlagNoSelect = 1;
 					afLoadSelect_lngKigyo_Config();
 				    $("#divTitle_Config").html("メール受信設定(受注のお知らせ)");
@@ -1178,7 +1179,13 @@ function asOpenPopupMailConfigLayer(vMode,vIdx) {
 				    $("#trSending").show();
 					$("#divJuchuOshirase").show();
 					$("#divSendTime").show();
-					$("#divSendTimeMessage_Juchu").show();				
+					$("#divSendTimeMessage_Juchu").show();
+                    //企業名変更時の処理（送信時刻）
+                    if(!$("#selSendingSokuji").length){
+                        $(this).remove();
+                        $("#selSendingTime > option").eq(0).after("<option id='selSendingSokuji'value='99:99' class='nodisp'>即時</option>");
+                    }
+                    asChange_KigyoSelect();
 				    break;
 				case "<% cwStr(P_CON_KBN_GYOMU_KEIJIBAN) %>":
 					<% If apstrWkComType = CON_SIIRE Then %>
@@ -1330,6 +1337,37 @@ function asInsert_UriageMailConfig(vMode,vIdx) {
 
 <%'
 '************************************************************************
+'*  JS関数名    : asChange_KigyoSelect
+'*  機能概要    : メール受信設定（受注のお知らせ）レイヤの企業名変更時処理
+'*  引数        : なし
+'*  備考        : なし
+'*  更新履歴    : Rev 23.4.24  V2A9-488トーホー様買掛システム（1次フェーズ) by 徳永
+'************************************************************************
+%>
+
+function asChange_KigyoSelect() {
+
+    $("#lngKigyo_Config").change(function() {
+        var xDataFtpNew = $("option:selected",this).data("ftpnew");
+        //選択された企業のFTP管理パターンが「トーホー（発注）」の場合
+        if(xDataFtpNew == 1){
+            $("#selSendingTime > option").eq(1).removeClass("nodisp");
+            $('#selSendingTime').val("");
+            $("#divSendTimeMessage_Juchu").css("display","none");
+            $("#divSendTimeMessage_TohoHacchu").removeClass("nodisp");
+        }else{
+            $("#selSendingTime > option").eq(1).addClass("nodisp");
+            $('#selSendingTime').val("");
+            $("#divSendTimeMessage_Juchu").css("display","block");
+            $("#divSendTimeMessage_TohoHacchu").addClass("nodisp");
+        }
+
+    });
+
+}
+
+<%'
+'************************************************************************
 '*  JS関数名    : asInitialize_Config
 '*  機能概要    : メール受信設定レイヤの表示初期化処理
 '*  引数        : vResetFlg : リセットフラグ
@@ -1452,6 +1490,7 @@ function afValidateInput_ConfigInsert() {
 '*  備考        : 無し
 '*  更新履歴    : Rev 15.5.21 新規作成 by 末永
 '*              : Rev 17.4.17  掲示板メール修正対応 by 力久
+'*              : Rev 23.4.24  V2A9-488トーホー様買掛システム（1次フェーズ) by 徳永
 '************************************************************************
 %>
 function asInsert_Config(vMode) {
@@ -1462,7 +1501,8 @@ function asInsert_Config(vMode) {
 	asConsoleLog("パラメータ取得");
 	var xDataMap = apInsertParameter.getDataMap();
 	xDataMap["intMailConfigUpdateKbn"] = vMode;
-	xDataMap["strSendingTime"] = afAjaxSearch_EscapeSJIS($("*[name=selSendingTime] [value= '"+ $("#selSendingTime").val() +"']").text());
+	//xDataMap["strSendingTime"] = afAjaxSearch_EscapeSJIS($("*[name=selSendingTime] [value= '"+ $("#selSendingTime").val() +"']").text());
+	xDataMap["strSendingTime"] = afAjaxSearch_EscapeSJIS($("#selSendingTime").val());
 	asConsoleLog("パラメータ取得完了");
 	asDebugShowMap(xDataMap, "asInsert_Config");
 	asConsoleLog("Ajax実行");
