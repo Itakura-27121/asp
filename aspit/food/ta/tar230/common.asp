@@ -18,6 +18,7 @@
 <!--#INCLUDE FILE="kensaku_js.asp"-->
 <!--#INCLUDE FILE="crw_js.asp"-->
 <!--#INCLUDE FILE="default_vbsfunction.asp"-->
+
 <%
 '************************************************************************
 '*  ファイル名　　: common.asp
@@ -115,9 +116,20 @@ Sub asMainInit()
     '参照日を取得
     If Trim(Session("ComType")) <> CON_ASPIT Then
         '管理者以外ログインの場合
-        If Not afGetLimitDate() Then
-            apintErrorCd = MSG_ERR057
-            Exit Sub
+        'TODO：tar230以外の画面を開いた場合、企業選択がデフォルトで選択無しなので、複数企業が対象の場合を考慮して最短の参照期間を取得する。（このコメントは削除します）
+        'TODO：参照期間を取得する共通関数にFCとSVR用のものを用いる（このコメントは削除します）
+        If apstrPGID = "TAR230" Then
+            '企業ユーザー用の共通関数で参照期間を取得
+            If Not afGetLimitDateForKigyoUser() Then
+                apintErrorCd = 4
+                Exit Sub
+            End If
+        Else
+            'FCジー/ザー・SVR用の共通関数で参照期間を取得
+            If Not afGetLimitDate() Then
+                apintErrorCd = 4
+                Exit Sub
+            End If
         End If
     End If
 

@@ -1,4 +1,6 @@
 <!-- default_vbsfunction.asp -->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/common.asp"-->
+
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -7,7 +9,10 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
 '************************************************************************
-
+    
+'************************************************************************
+' ■変数定義 
+'************************************************************************
 'TODO:参照期間用変数（このコメントは削除します）
 '参照期間用項目
 Dim apstrLimitMessage       '参照期間メッセージ
@@ -16,18 +21,25 @@ Dim apstrLimitGatsudo       '下限月度(yyyy/MM)
 Dim apstrLimitDate          '下限日付(yyyy/MM/dd)
 Dim aplngLimitGatsudoY      '年（月度）(yyyy)
 Dim aplngLimitDateY         '年（日付）(yyyy)
+Dim apintFcMode             '処理モード
+Dim errorMessageCd          'エラーメッセージCD
+    
+'************************************************************************
+' ■定数定義 
+'************************************************************************
+Const P_CON_TENPO_KUBUN	 = 0        '店舗区分「0：店舗」
 
-Function afGetLimitDate()
+Function afGetLimitDateForKigyoUser()
 '************************************************************************
 '*  関数名      : Function afGetLimitDate
-'*  機能概要    : 参照期間の取得処理
+'*  機能概要    : 参照期間の取得処理（企業ユーザー用）
 '*  引数        : 
 '*  備考        : 
 '*  更新履歴　  : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
 '************************************************************************
     Dim xResultCode
     Dim xReferLimitDate
-    afGetLimitDate = False
+    afGetLimitDateForKigyoUser = False
     xResultCode = cfGetReferLimitDateByKey_ForKigyoUser(apstrPGID, xReferLimitDate)
     Select Case xResultCode
     Case SQL_SUCCESS, SQL_DATA_NONE
@@ -51,13 +63,72 @@ Function afGetLimitDate()
     Case Else
         'SQL_NG
         If cfSystemRetryPossible(xResultCode) Then
-            Call asErrorHTML(SQL_NG)
+            errorMessageCd = SQL_NG
         Else
-            Call asErrorHTML(G_CON_RESULT_CODE_NG)
+            errorMessageCd = G_CON_RESULT_CODE_NG
+        End If
+        Exit Function
+    End Select
+    afGetLimitDateForKigyoUser = True
+End Function
+
+Function afGetLimitDate()
+'************************************************************************
+'*  関数名      : Function afGetLimitDate
+'*  機能概要    : 参照期間の取得処理（FCジー／ザー・SVRユーザー用）
+'*  引数        : 
+'*  備考        : 
+'*  更新履歴　  : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
+'************************************************************************
+    Dim xResultCodeDateWorkTable
+    Dim xResultCode
+    Dim xReferLimitDate
+    afGetLimitDate = False
+    '処理モード（プログラムID右1桁）
+    apintFcMode = CInt(Right(Session("PROCID"),1))
+
+    'ワークテーブルの初期化
+    xResultCodeDateWorkTable = cfInitializeReferLimitDateWorkTableByKey(apstrPGID, apstrSysDate, apintFcMode, P_CON_TENPO_KUBUN, apstrKiten, "")
+    Select Case xResultCodeDateWorkTable
+    Case SQL_SUCCESS, SQL_DATA_NONE
+        'SQL_OK
+        '参照日付の取得
+        xResultCode = cfGetReferLimitDateByKey_ByWorkTable(apstrPGID, aplngKigyoCd, apstrSysDate, xReferLimitDate)    
+        Select Case xResultCodeDateWorkTable
+        Case SQL_SUCCESS, SQL_DATA_NONE
+            If xReferLimitDate.LimitDate <> "" Then
+                '参照期間の開始日付が空でない場合
+                '参照期間メッセージを設定
+                apstrLimitMessage = xReferLimitDate.LimitText
+                '下限年度を設定(yyyy)
+                aplngLimitNendo = xReferLimitDate.LimitNendo
+                '下限月度を設定(yyyy/MM)
+                apstrLimitGatsudo = xReferLimitDate.LimitGatsudo
+                '下限日付を設定(yyyy/MM/dd)
+                apstrLimitDate = xReferLimitDate.LimitDate
+                '年（月度）を設定(yyyy)
+                aplngLimitGatsudoY = Left(apstrLimitGatsudo, 4)
+                '年（日付）を設定(yyyy)
+                aplngLimitDateY = Left(apstrLimitDate, 4)           
+            End If
+        Case Else
+            'SQL_NG
+            If cfSystemRetryPossible(xResultCode) Then
+                errorMessageCd = SQL_NG
+            Else
+                errorMessageCd = G_CON_RESULT_CODE_NG
+            End If
+            Exit Function
+        End Select
+    Case Else
+        'SQL_NG
+        If cfSystemRetryPossible(xResultCode) Then
+            errorMessageCd = SQL_NG
+        Else
+            errorMessageCd = G_CON_RESULT_CODE_NG
         End If
         Exit Function
     End Select
     afGetLimitDate = True
 End Function
-
 %>

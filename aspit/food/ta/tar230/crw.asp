@@ -12,6 +12,7 @@
 <!--#INCLUDE FILE="../../../food/common/multidevice.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/vbs_ReferLimitDate.asp"-->
 <!--#INCLUDE FILE="default_vbsfunction.asp"-->
+
 <% Response.Buffer = TRUE
 
 '************************************************************************
@@ -283,9 +284,30 @@ Dim xIdx
 	'----------------------------------------------
     If Trim(Session("ComType")) <> CON_ASPIT Then
         '管理者以外ログインの場合
-        If Not afGetLimitDate() Then
-            '参照日取得
-            Exit Sub
+        If apstrPGID = "TAR230" Then
+            '企業ユーザー用の共通関数で参照期間を取得
+            If Not afGetLimitDateForKigyoUser() Then
+                '参照日取得
+                Select Case  errorMessageCd
+                Case SQL_NG
+                    Call asErrorHTML(SQL_NG)
+                Case G_CON_RESULT_CODE_NG
+                    Call asErrorHTML(G_CON_RESULT_CODE_NG)
+                End Select
+                Exit Sub
+            End If    
+        Else
+            'FCジー/ザー・SVR用の共通関数で参照期間を取得
+            If Not afGetLimitDate() Then
+                '参照日取得
+                Select Case  errorMessageCd
+                Case SQL_NG
+                    Call asErrorHTML(SQL_NG)
+                Case G_CON_RESULT_CODE_NG
+                    Call asErrorHTML(G_CON_RESULT_CODE_NG)
+                End Select
+                Exit Sub
+            End If
         End If
 
         If apstrLimitDate<>"" Then

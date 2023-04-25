@@ -12,6 +12,7 @@
 '*              : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
 '************************************************************************
 %>
+
 <%
 '************************************************************************
 ' INCLUDE 
@@ -640,32 +641,20 @@ Sub asMakeCommonHiddenHTML()
 	<!-- FROM初期値 -->
     <%'TODO:以下URIAGE_YEARRANGE_PREVに関するコメントアウトおよび処理の追加は「年」リスト表示のための処理（このコメントは削除します） %>
     <%'TODO:コメントアウトした処理は最終的に処理ごと削除すること！！！（このコメントは削除します） %>
-	<input type="hidden" id="idTaCommon_MaxYear_Nendo_From"   value="<%=CInt(apstrSysNendo)%>">
-	<%'<input type="hidden" id="idTaCommon_MinYear_Nendo_From"   value="<%=CInt(apstrSysNendo) - URIAGE_YEARRANGE_PREV%><%'">%>
-    <%'TODO:以下1行追加（このコメントは削除します） %>
 	<input type="hidden" id="idTaCommon_MinYear_Nendo_From"   value="<%=CInt(aplngLimitNendo)%>">
-	<input type="hidden" id="idTaCommon_MaxYear_Gatsudo_From" value="<%=Left(apstrSysGatsudo, 4)%>">
-	<%'<input type="hidden" id="idTaCommon_MinYear_Gatsudo_From" value="<%=CInt(Left(apstrSysGatsudo, 4)) - URIAGE_YEARRANGE_PREV%><%'">%>
-    <%'TODO:以下1行追加（このコメントは削除します） %>
+	<input type="hidden" id="idTaCommon_MaxYear_Nendo_From"   value="<%=CInt(apstrSysNendo)%>">
 	<input type="hidden" id="idTaCommon_MinYear_Gatsudo_From" value="<%=CInt(aplngLimitGatsudoY)%>">
-	<input type="hidden" id="idTaCommon_MaxYear_Day_From"     value="<%=Left(apstrSysDate, 4)%>">
-	<%'<input type="hidden" id="idTaCommon_MinYear_Day_From"     value="<%=CInt(Left(apstrSysDate, 4)) - URIAGE_YEARRANGE_PREV%><%'">%>
-    <%'TODO:以下1行追加（このコメントは削除します） %>
+	<input type="hidden" id="idTaCommon_MaxYear_Gatsudo_From" value="<%=Left(apstrSysGatsudo, 4)%>">
 	<input type="hidden" id="idTaCommon_MinYear_Day_From"     value="<%=CInt(aplngLimitDateY)%>">
+	<input type="hidden" id="idTaCommon_MaxYear_Day_From"     value="<%=Left(apstrSysDate, 4)%>">
 	<!-- TO初期値 -->
     <%'TODO:以下URIAGE_YEARRANGE_PREVに関するコメントアウトおよび処理の追加は「年」リスト表示のための処理（このコメントは削除します） %>
     <%'TODO:コメントアウトした処理は最終的に処理ごと削除すること！！！（このコメントは削除します） %>
 	<input type="hidden" id="idTaCommon_MaxYear_Nendo_To"     value="<%=CInt(apstrSysNendo)%>">
-	<%'<input type="hidden" id="idTaCommon_MinYear_Nendo_To"     value="<%=CInt(apstrSysNendo) - URIAGE_YEARRANGE_PREV%><%'">%>
-    <%'TODO:以下1行追加（このコメントは削除します） %>
 	<input type="hidden" id="idTaCommon_MinYear_Nendo_To"     value="<%=CInt(aplngLimitNendo)%>">
 	<input type="hidden" id="idTaCommon_MaxYear_Gatsudo_To"   value="<%=Left(apstrSysGatsudo, 4)%>">
-	<%'<input type="hidden" id="idTaCommon_MinYear_Gatsudo_To"   value="<%=CInt(Left(apstrSysGatsudo, 4)) - URIAGE_YEARRANGE_PREV%><%'">%>
-    <%'TODO:以下1行追加（このコメントは削除します） %>
 	<input type="hidden" id="idTaCommon_MinYear_Gatsudo_To"   value="<%=CInt(aplngLimitGatsudoY)%>">
 	<input type="hidden" id="idTaCommon_MaxYear_Day_To"       value="<%=Left(apstrSysDate, 4)%>">
-	<%'<input type="hidden" id="idTaCommon_MinYear_Day_To"       value="<%=CInt(Left(apstrSysDate, 4)) - URIAGE_YEARRANGE_PREV%><%'">%>
-    <%'TODO:以下1行追加（このコメントは削除します） %>
 	<input type="hidden" id="idTaCommon_MinYear_Day_To"       value="<%=CInt(aplngLimitDateY)%>">
 	
 <!-- PDF帳票設定用 -->
@@ -702,6 +691,9 @@ Sub asEditError(xErrCd)
 	case 3
 		'「出力可能な店舗が登録されていません」
 		xMsg = MSG_INF005_1
+	case 4
+		'「データの取得に失敗しました。<br>再度実行してください。<br>問題が解決しない場合は、お手数ですがアスピットまでお問い合わせください。」
+		xMsg = MSG_ERR057
 	case else
 		'「処理がタイムアウトになりました<br>時間をおいて再度実行してください」
 		xMsg = MSG_ERR001
