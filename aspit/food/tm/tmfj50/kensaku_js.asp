@@ -1185,7 +1185,6 @@ function asOpenPopupMailConfigLayer(vMode,vIdx) {
                         $(this).remove();
                         $("#selSendingTime > option").eq(0).after("<option id='selSendingSokuji'value='99:99' class='nodisp'>即時</option>");
                     }
-                    asChange_KigyoSelect();
 				    break;
 				case "<% cwStr(P_CON_KBN_GYOMU_KEIJIBAN) %>":
 					<% If apstrWkComType = CON_SIIRE Then %>
@@ -1220,10 +1219,12 @@ function asOpenPopupMailConfigLayer(vMode,vIdx) {
 				    $("#divHacchuOshirase").show();	
 					$("#divSendTime").show();
 					$("#divSendTimeMessage_Hacchu").show();
-
-					
 					break;
-				}
+                }
+
+                <%'「受信のお知らせ」の場合のみ、企業選択時、送信時刻「即時」の表示切替制御' %>
+                asChange_KigyoSelect();
+
             } catch (e) {
                 asShowMessage("<% Response.Write MSG_ERR001 %>");
                 <%If apblnConst_DebugMode Then%>
@@ -1346,20 +1347,23 @@ function asInsert_UriageMailConfig(vMode,vIdx) {
 %>
 
 function asChange_KigyoSelect() {
-
+ 
     $("#lngKigyo_Config").change(function() {
-        var xDataFtpNew = $("option:selected",this).data("ftpnew");
-        //選択された企業のFTP管理パターンが「トーホー（発注）」の場合
-        if(xDataFtpNew == 1){
-            $("#selSendingTime > option").eq(1).removeClass("nodisp");
-            $('#selSendingTime').val("");
-            $("#divSendTimeMessage_Juchu").css("display","none");
-            $("#divSendTimeMessage_TohoHacchu").removeClass("nodisp");
-        }else{
-            $("#selSendingTime > option").eq(1).addClass("nodisp");
-            $('#selSendingTime').val("");
-            $("#divSendTimeMessage_Juchu").css("display","block");
-            $("#divSendTimeMessage_TohoHacchu").addClass("nodisp");
+
+        if($("#intGyomuNaiyo").val() == 0){
+            var xDataFtpNew = $("option:selected",this).data("ftpnew");
+            //選択された企業のFTP管理パターンが「トーホー（発注）」の場合
+            if(xDataFtpNew == 1){
+                $("#selSendingTime > option").eq(1).removeClass("nodisp");
+                $('#selSendingTime').val("");
+                $("#divSendTimeMessage_Juchu").css("display","none");
+                $("#divSendTimeMessage_TohoHacchu").removeClass("nodisp");
+            }else{
+                $("#selSendingTime > option").eq(1).addClass("nodisp");
+                $('#selSendingTime').val("");
+                $("#divSendTimeMessage_Juchu").css("display","block");
+                $("#divSendTimeMessage_TohoHacchu").addClass("nodisp");
+            }
         }
 
     });
