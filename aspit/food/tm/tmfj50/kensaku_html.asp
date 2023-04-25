@@ -332,6 +332,7 @@ Sub asCreateHtml_MailConfigLayer()
 '*  更新履歴    : Rev 15.5.21 新規作成 by 末永
 '*              : Rev 17.4.17  掲示板メール修正対応 by 力久
 '*              : Rev 18.10.18 文言の改善・売上ポータルから利用できるよう修正等 by 末永
+'*              : Rev 23.4.24  V2A9-488トーホー様買掛システム（1次フェーズ) by 徳永
 '************************************************************************
 Dim xTsuchiTimeTbl(1,23)
 Dim xShoshinTimeTbl(1,45)
@@ -653,7 +654,7 @@ Dim xIdx
 					</td>
 					<td class="cell_field" nowrap>
 						<select id="selSendingTime" name="selSendingTime">
-						<% Call csMakeTblList2(xShoshinTimeTbl,44,0,1,"","") %>
+						<% Call csMakeTblList2(xShoshinTimeTbl,44,1,1,"","") %>
 						</select>
 					</td>
 				</tr>
@@ -666,6 +667,11 @@ Dim xIdx
 		<div id="divSendTimeMessage_Hacchu">
 			<span style="color:red;">※送信時刻が未設定の場合、締時刻の都度発注コメントメールが送信されます。送信時刻を設定した場合、<br />
 									 　設定した時刻に１日１回送信が行われます。設定する場合は、締時刻後３０分以上の時刻を設定してください。</span>				
+		</div>
+        <div id="divSendTimeMessage_TohoHacchu" class="nodisp">
+			<span style="color:red;">※送信時刻が未設定の場合、締時刻の都度受注メールが送信されます。<br />
+            ※送信時刻が"即時"の場合、企業からアスピットに発注データが連携されたタイミングでメールが送信されます<br />
+            ※送信時刻に時刻を設定した場合、設定した時刻に１日１回送信が行われます。設定する場合は、締時刻後３０分以上の時刻を設定してください。</span>				
 		</div>
 
         <%'重複エラー用メッセージ領域'%>

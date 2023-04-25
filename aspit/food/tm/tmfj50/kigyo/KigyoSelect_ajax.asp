@@ -15,6 +15,7 @@
 '*  機能概要        : 企業セレクトボックス(仕入先ログイン用)の中身を変更する
 '*  備考            : 
 '*  更新履歴        : Rev 13.9.25  仕入先ログイン用追加 新規作成 by 吉村
+'*                  : Rev 23.4.24  V2A9-488トーホー様買掛システム（1次フェーズ) by 徳永
 '************************************************************************
 	'■変数宣言
 	'・引継パラメータ
@@ -38,6 +39,7 @@
 	Dim xText
 	Dim xOptionId
 	Dim xIdx
+    Dim xFtpNew			    '企業マスタの管理パターンが「専用（トーホー発注）」か否か（M_FTP企業管理_新の企業CDの有無で判別）
 	
 	'--------------------------------------------------------
 	' 引継値取得
@@ -68,6 +70,10 @@
 	xSql = "SELECT DISTINCT"
 	xSql = xSql & " [M_企業].[企業CD]"
 	xSql = xSql & ",[M_企業].[企業略称]"
+    xSql = xSql & ",CASE WHEN EXISTS"
+    xSql = xSql & " (SELECT [M_FTP企業管理_新].[企業CD] FROM [M_FTP企業管理_新]"
+    xSql = xSql & " WHERE [M_FTP企業管理_新].[企業CD] = [M_企業].[企業CD]"
+    xSql = xSql & ") THEN 1 ELSE 0 END AS FTP企業管理_新"
 	xSql = xSql & " FROM [M_企業] WITH(NOLOCK)"
 	xSql = xSql & " WHERE EXISTS "
 	xSql = xSql & "(SELECT * FROM ("
@@ -101,12 +107,12 @@
 			xValue = "-1"
 			xText  = cfGetNoSelectLabelName(G_CON_NOSELECT_LABEL_TYPE_EVERY_KIGYO)
 			xOptionId = "idOption00_" & xstrSelectId
-		%><option class="opt_<% = xstrSelectId %>" id="<% = xOptionId %>" value="<% = xValue %>"><% = xText %></option><%
+		%><option class="opt_<% = xstrSelectId %>" id="<% = xOptionId %>" value="<% = xValue %>" data-ftpnew ="0"><% = xText %></option><%
 		Else
 			xValue = "0"
 			xText  = cfGetNoSelectLabelName(G_CON_NOSELECT_LABEL_TYPE_EVERY_KIGYO)
 			xOptionId = "idOption0_" & xstrSelectId
-		%><option class="opt_<% = xstrSelectId %>" id="<% = xOptionId %>" value="<% = xValue %>"><% = xText %></option><%
+		%><option class="opt_<% = xstrSelectId %>" id="<% = xOptionId %>" value="<% = xValue %>" data-ftpnew ="0"><% = xText %></option><%
 		End If
 	End If
 	'DB取得項目から<option>を作成
@@ -116,10 +122,11 @@
 			Case G_CON_S_KIGYO_SELECT_VALUE_TYPE_CODE, G_CON_KIGYO_SELECT_VALUE_TYPE_CODE
 				xValue = xDataListTbl(0, xIdx)
 				xText  = xDataListTbl(1, xIdx)
+                xFtpNew  = xDataListTbl(2, xIdx)
 				xOptionId = "idOption_" & xstrSelectId & "_" & xValue
 			End Select
 			'※xOptionIdはValueTypeが一意性を持ち、日本語を含まない場合のみxIdxでなくxValue
-			%><option class="opt_<% = xstrSelectId %>" id="<% = xOptionId %>" value="<% = xValue %>"><% = cfHtmlEncode(xText) %></option><%
+			%><option class="opt_<% = xstrSelectId %>" id="<% = xOptionId %>" value="<% = xValue %>" data-ftpnew = "<% = xFtpNew %>"><% = cfHtmlEncode(xText) %></option><%
 		Next
 	End If
 %>
