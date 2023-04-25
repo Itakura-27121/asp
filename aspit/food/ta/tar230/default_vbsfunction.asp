@@ -13,7 +13,6 @@ Response.Charset = "Shift_JIS"
 '************************************************************************
 ' ■変数定義 
 '************************************************************************
-'TODO:参照期間用変数（このコメントは削除します）
 '参照期間用項目
 Dim apstrLimitMessage       '参照期間メッセージ
 Dim aplngLimitNendo         '下限年度(yyyy)
@@ -72,7 +71,7 @@ Function afGetLimitDateForKigyoUser()
     afGetLimitDateForKigyoUser = True
 End Function
 
-Function afGetLimitDate()
+Function afGetLimitDate(Byval apstrSelKigyo)
 '************************************************************************
 '*  関数名      : Function afGetLimitDate
 '*  機能概要    : 参照期間の取得処理（FCジー／ザー・SVRユーザー用）
@@ -93,7 +92,13 @@ Function afGetLimitDate()
     Case SQL_SUCCESS, SQL_DATA_NONE
         'SQL_OK
         '参照日付の取得
-        xResultCode = cfGetReferLimitDateByKey_ByWorkTable(apstrPGID, aplngKigyoCd, apstrSysDate, xReferLimitDate)    
+        If apstrSelKigyo <> 0 Then
+            xResultCode = cfGetReferLimitDateByKey_ByWorkTable(apstrPGID, apstrSelKigyo, apstrSysDate, xReferLimitDate)   
+        Else
+            '選択無し、またはSVRユーザの場合
+            xResultCode = cfGetReferLimitDateByKey_ByWorkTable(apstrPGID, "", apstrSysDate, xReferLimitDate) 
+        End If
+           
         Select Case xResultCodeDateWorkTable
         Case SQL_SUCCESS, SQL_DATA_NONE
             If xReferLimitDate.LimitDate <> "" Then
@@ -131,4 +136,5 @@ Function afGetLimitDate()
     End Select
     afGetLimitDate = True
 End Function
+
 %>
