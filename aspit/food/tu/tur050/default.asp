@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 23.3.9 default.asp -->
+<!-- Rev 23.2.28 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -19,7 +19,6 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 20.2.28  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031）help-4424修正分を元に戻す by 川村
 '*              : Rev 21.10.26 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
-'*              : Rev 23.3.9  V2A9-419 iOS16・Android12対応(s-1161)ランクAB_No.74 Androidでdocs.google.comを使用していたが廃止  by 川上
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tur050/include_default.asp"-->
