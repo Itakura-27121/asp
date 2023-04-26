@@ -8,7 +8,8 @@ Response.Charset = "Shift_JIS"
 '*  XV—š—ð    : Rev 15.1.6 V‹Kì¬  by “¡–{
 '*              : Rev 18.4.17 No.18_011  ’I‰µ”‚ÌŒ´‰¿‚Ö‚Ì”½‰f‚ÆHÞŠÇ—ƒ}ƒXƒ^‚Ì‰üC(s-833)  by –î–“
 '*              : Rev 19.6.10 No.19_007  ƒC[ƒgƒAƒ“ƒhVŽó”­’‘Î‰ž_”­’Žx‰‡is-898jby ”’…
-'*              :  Rev 22.8.16 V2A9-352 HÞŠÇ—Ý’èƒ}ƒXƒ^‚Ö‚ÌDL/UL‹@”\‚Ì’Ç‰Á by ‘åŒG
+'*              : Rev 22.8.16  V2A9-352 HÞŠÇ—Ý’èƒ}ƒXƒ^‚Ö‚ÌDL/UL‹@”\‚Ì’Ç‰Á by ‘åŒG
+'*              : Rev 23.4.26  V2A9-694 ƒXƒNƒŠƒvƒgƒ^ƒCƒ€ƒAƒEƒgŽžŠÔ‰„’·(help-9415) by tamura
 '************************************************************************
 
 'yƒfƒoƒbƒOƒ‚[ƒhƒtƒ‰ƒOz
@@ -172,7 +173,7 @@ Const P_CON_RESULT_CODE_NO_DATA_MEISAISHIBORIKOMI       = 12    '–¾×iž‚Ýƒf[ƒ
 
 'y”’lÝ’èz
 'Ajaxƒ^ƒCƒ€ƒAƒEƒg(msec)
-Const P_CON_AJAX_TIMEOUT = 150000
+Const P_CON_AJAX_TIMEOUT = 300000
 'ƒR[ƒh“ü—ÍÅ‘å’l
 Const P_CON_MAX_CODE_MULTIPLE = 200
 '•\Ž¦Œ”‰Šú’l
