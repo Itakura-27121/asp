@@ -8,6 +8,7 @@
 '*  　　　　　　　: Rev 12.1.23 出力レイアウト追加 by 神田
 '*                : Rev 15.1.5  計出力内容の追加  by 内田
 '*                : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*                : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
 '************************************************************************
 %>
 
@@ -20,11 +21,13 @@ Sub asCreateJavascriptForSearch()
 '*  更新履歴　: Rev 11.7.26 新規作成  by 池松
 '*            : Rev 15.1.5  計出力内容の追加  by 内田
 '*            : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*                : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
 '************************************************************************
 %>
 <script Language="JavaScript">
 <!--
-
+    var xSelId;
+    
 /*
 // ==========================================
 // 機能概要: title部出力条件指定ボタン押下
@@ -84,6 +87,17 @@ $(function () {
     $("input[name=rdoOutputPattern]").click(function () {
         asjChangeOutputPattern();
     });
+
+    //TODO:企業セレクト参照期間更新（このコメントは削除します）
+    //------------------------------------------------
+    // 参照期間再表示
+    //------------------------------------------------
+    <%' 管理者ログイン以外 ' %>
+    <% If Trim(Session("ComType")) <> CON_ASPIT Then %>
+            $("#idKigyoSelector").change(function(){
+            asDispSanshoDate("");
+        })
+    <% End If %>
 })
 
 // ==========================================
@@ -656,6 +670,128 @@ function asjSearchExecute() {
 	if(frmKensaku.nextSearchExecuteFlg.value == 1){
 		asjPrepareExecuteForPageMove();
 	}
+}
+
+<%'
+'************************************************************************
+'*  JS関数名    : asDispSanshoDate
+'*  機能概要    : 参照日付取得処理(ajax)
+'*  　　        : vintOutKbn  : 選択セレクトボックス(0:企業/1:地区/2:業態/3:店舗)
+'*  備考        : FCｼﾞｰ、ｻﾞｰ、SVRのときのみ(管理者を除く)
+'*  更新履歴     Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
+'************************************************************************
+%>
+function asDispSanshoDate(vintOutKbn) {
+    var xDataMap;
+    var xSelData;
+    var xValue;
+    var vstrSysDateTime;
+    var vlngSelKigyoCd;
+
+    <%' ajaxWait画像を表示 '%>
+	$("#Ajax_divWait").show();
+
+    <%' 参照日付表示エリアをクリア '%>
+    $("#idSanshoArea").html("");
+
+    <%' 企業名セレクトボックス ' %>
+    xSelId = "idKigyoSelector";
+
+    xValue = $("#" + xSelId).val();
+
+    <%' システム日時を設定 '%>
+    vstrSysDateTime = $('input:hidden[name="hidSysDateTime"]').val()
+
+    <%' 選択企業CDを設定 '%>
+    vlngSelKigyoCd = $('input:hidden[name="selKigyoList"]').val()
+
+    <%' セレクトボックスにて選択していた値を隠し項目に入れておく(複数起動チェック用) '%>
+    <%' (同じ値が入っていた場合は処理を行わないようにするため。) '%>
+    $("#idSanshoSel").val(xValue);
+    
+    <%' 指定IDがマルチセレクトボックスかどうかを判別 '%>
+    if (cfIsMultchSelectBox(xSelId)) {
+        xSelData = xValue.join();
+    } else {
+        xSelData = xValue;
+    }
+
+
+var xDataMap = {
+        strPGID          : '<%=apstrPGID%>'         //プログラム識別キー
+        , lngSelKigyoCd   : vlngSelKigyoCd        //企業CD
+        , strSysDateTime  : vstrSysDateTime   //ワーク作成日時
+    }
+
+    <%' Ajax実行 '%>
+/*
+$("#idSanshoArea").load
+        ("../tar160/sanshoAjax_disp.asp"
+        , xDataMap
+        , function(text, status) {
+            asExecute_CallBack(text, status);
+        })
+*/
+    csAspitAjaxJSON({
+        name       : "asDispSanshoDate"
+        ,url        : "../tar230/referLimitAjax.asp"
+        ,data       : xDataMap
+        ,procid     : "<%=SESSION("PROCID")%>"
+        ,success    : function(json, textStatus, jqXHR) { // 正常系処理
+            window.console.log("正常系処理");
+            asExecute_CallBack(json, textStatus);
+            //window.console.log(json.strLimitMessage);
+            //window.console.log(json.strErrorMessageCd);
+            //window.console.log(json);
+            //window.console.log(textStatus);
+            //window.console.log(jqXHR);
+            //alert("ajaxsuccess");
+        }
+        ,error      : function(jqXHR, textStatus, errorThrown) { // Ajaxエラー時処理
+            window.console.log("Ajaxエラー時処理");
+            window.console.log(jqXHR);
+            window.console.log(textStatus);
+            window.console.log(errorThrown);
+        }
+        ,complete   : function(jqXHR, textStatus) { // 共通後処理
+            window.console.log("共通後処理");
+    }
+});
+}
+
+//Ajax終了処理
+    function asExecute_CallBack(jsonStr, textStatus) {
+
+        
+    //Ajax用ｾｯｼｮﾝﾁｪｯｸ関数  ★ここが動かない！
+ //       if (!csSessionCheck_Ajax(jsonStr)) {
+ //       return false;
+ //   }
+
+    // Wait画像非表示
+    $("#Ajax_divWait").hide();
+        
+    alert("Wait画像非表示");
+    if (textStatus == "success") {
+
+        // 通信成功 ★この書き方したら動かない！
+//        var xResult = $.parseJSON(json);
+//       $("#idSanshoArea").html(xResult.strLimitMessage);
+              
+        $("#idSanshoArea").html(json.strLimitMessage);
+        // ★むりくりこう書いたけど、画面に出ない
+
+        return true;
+    } else if (status == "timeout") {
+        // ﾀｲﾑｱｳﾄ
+        asjSetTimeOutHtml();
+        return false;
+    } else {
+        // 通信失敗
+       // alert(MSG_ERR010);
+        //alert(text.substring(text.length - 1000));
+        return false;
+    }
 }
 -->
 </script>

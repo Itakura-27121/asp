@@ -124,8 +124,9 @@ Sub asMainInit()
                 Exit Sub
             End If
         Else    
-            'FCジー/ザー・SVR用の共通関数で参照期間を取得
-            If Not afGetLimitDate(0) Then
+            'FCジー/ザー・SVR用の共通関数で参照期間のワークテーブルを作成
+            '参照期間は企業名セレクトボックスのonchangeイベントで取得するためここでは不要
+            If Not afGetLimitDateWorkTable() Then
                 apintErrorCd = 4
                 Exit Sub
             End If
