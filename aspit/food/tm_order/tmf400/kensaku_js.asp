@@ -940,6 +940,8 @@ function asInitialize_Setting(vResetFlg) {
     asRebateSettingsUseKubunChange();
     <%'割戻伝票出力区分ラジオボタンのchange処理を実行'%>
     asRebateDenpyoOutputKubunChange();
+    <%'店舗毎単価使用区分ラジオボタンのdisabled処理を実行'%>
+    asTenpogotoTankaUseKubunDisabled();
     <%'表示制御'%>
     $("#divMain_Setting").show();
 }
@@ -1411,6 +1413,30 @@ function asShokuchiChikanKubunChange(){
             $("#strShokuzaiName_Shokuchi").addClass("nodisp");
             break;
     }
+}
+
+<%
+'************************************************************************
+'*  JS関数名    : asTenpogotoTankaUseKubunDisabled()
+'*  機能概要    : 店舗毎単価使用区分のラジオボタン非活性処理
+'*  引数        : 無し
+'*  戻り値      : 無し
+'*  備考        : 無し
+'*  更新履歴    : Rev 23.4.18   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
+'************************************************************************
+%>
+function asTenpogotoTankaUseKubunDisabled(){
+
+    //取引設定マスタでＮ価を利用する場合のみ
+    //「店舗毎単価使用区分」"使用しない"選択、非活性
+    if($("#apblnTorihikiSetteiNkaUseKubun").val() - 0 == 1){
+        $("#rdoTenpogotoTankaUseKubun_<% cwStr(P_CON_TENPOGOTO_TANKA_USE_KUBUN_NG) %>").prop({'checked':true,'disabled':true});
+        $("#rdoTenpogotoTankaUseKubun_<% cwStr(P_CON_TENPOGOTO_TANKA_USE_KUBUN_OK) %>").prop('disabled', true);
+    }else{
+        $("#rdoTenpogotoTankaUseKubun_<% cwStr(P_CON_TENPOGOTO_TANKA_USE_KUBUN_NG) %>").prop('disabled', false);
+        $("#rdoTenpogotoTankaUseKubun_<% cwStr(P_CON_TENPOGOTO_TANKA_USE_KUBUN_OK) %>").prop('disabled', false);
+    }
+
 }
 
 

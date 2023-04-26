@@ -570,10 +570,10 @@ Sub asCreateHtml_BaseLayout1()
             óéâ‘ê∂
         </td>
         <td class="borderN1 borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-            Ç†ÇÌÇ—
+            ±∞”›ƒﬁ
         </td>
         <td class="borderN1 borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-            Ç¢Ç©
+            Ç†ÇÌÇ—
         </td>
         <td class="borderN1 borderE1 borderS0 borderW1 Head LayoutLink">
             36
@@ -634,6 +634,9 @@ Sub asCreateHtml_BaseLayout1()
     </tr>
     <tr>
         <td class="borderN1dot borderE1dot borderS1dot borderW1 td_allergen" style="width: 11mm;">
+            Ç¢Ç©
+        </td>
+        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
             Ç¢Ç≠ÇÁ
         </td>
         <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
@@ -657,33 +660,33 @@ Sub asCreateHtml_BaseLayout1()
         <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
             Ç≥ÇØ
         </td>
+    </tr>
+    <tr>
+        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
+        </td>
+        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
+        </td>
+        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
+            &nbsp;
+        </td>
+        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
+        </td>
+        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
+        </td>
+        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
+        </td>
+        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
+        </td>
+        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
+        </td>
+        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
+            &nbsp;
+        </td>
+    </tr>
+    <tr>
         <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
             Ç≥ÇŒ
-       </td>
-    </tr>
-    <tr>
-        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
         </td>
-        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-        </td>
-        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-            &nbsp;
-        </td>
-        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-        </td>
-        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-        </td>
-        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-        </td>
-        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-        </td>
-        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-        </td>
-        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-            &nbsp;
-        </td>
-    </tr>
-    <tr>
         <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
             ëÂì§
         </td>
@@ -708,9 +711,6 @@ Sub asCreateHtml_BaseLayout1()
         <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
             ÇËÇÒÇ≤
         </td>
-        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-            É[ÉâÉ`Éì
-        </td>
     </tr>
     <tr>
         <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
@@ -735,9 +735,10 @@ Sub asCreateHtml_BaseLayout1()
     </tr>
     <tr>
         <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-            ãõâÓóﬁ
+            É[ÉâÉ`Éì
         </td>
-        <td class="borderN1dot borderE0 borderS0 borderW0 td_allergen" style="width: 11mm;">
+        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
+            ãõâÓóﬁ
         </td>
         <td class="borderN1dot borderE0 borderS0 borderW0 td_allergen" style="width: 11mm;">
         </td>
@@ -760,7 +761,7 @@ Sub asCreateHtml_BaseLayout1()
     <tr>
         <td class="borderN1dot borderE1dot borderS1 borderW1dot td_allergen" style="width: 11mm;">
         </td>
-        <td class="borderN0 borderE0 borderS1 borderW0 td_allergen" style="width: 11mm;">
+        <td class="borderN1dot borderE1dot borderS1 borderW1dot td_allergen" style="width: 11mm;">
         </td>
         <td class="borderN0 borderE0 borderS1 borderW0 td_allergen" style="width: 11mm;">
         </td>
@@ -1063,10 +1064,10 @@ Sub asCreateHtml_BaseLayout2()
             óéâ‘ê∂
         </td>
         <td class="borderN1 borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-            Ç†ÇÌÇ—
+            ±∞”›ƒﬁ
         </td>
         <td class="borderN1 borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-            Ç¢Ç©
+            Ç†ÇÌÇ—
         </td>
         <td class="borderN1 borderE1 borderS0 borderW1 Head LayoutLink">
             35
@@ -1127,6 +1128,9 @@ Sub asCreateHtml_BaseLayout2()
     </tr>
     <tr>
         <td class="borderN1dot borderE1dot borderS1dot borderW1 td_allergen" style="width: 11mm;">
+            Ç¢Ç©
+        </td>
+        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
             Ç¢Ç≠ÇÁ
         </td>
         <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
@@ -1150,33 +1154,33 @@ Sub asCreateHtml_BaseLayout2()
         <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
             Ç≥ÇØ
         </td>
+    </tr>
+    <tr>
+        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
+        </td>
+        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
+        </td>
+        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
+            &nbsp;
+        </td>
+        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
+        </td>
+        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
+        </td>
+        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
+        </td>
+        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
+        </td>
+        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
+        </td>
+        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
+            &nbsp;
+        </td>
+    </tr>
+    <tr>
         <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
             Ç≥ÇŒ
        </td>
-    </tr>
-    <tr>
-        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-        </td>
-        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-        </td>
-        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-            &nbsp;
-        </td>
-        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-        </td>
-        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-        </td>
-        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-        </td>
-        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-        </td>
-        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-        </td>
-        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-            &nbsp;
-        </td>
-    </tr>
-    <tr>
         <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
             ëÂì§
         </td>
@@ -1201,9 +1205,6 @@ Sub asCreateHtml_BaseLayout2()
         <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
             ÇËÇÒÇ≤
         </td>
-        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-            É[ÉâÉ`Éì
-        </td>
     </tr>
     <tr>
         <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
@@ -1228,9 +1229,10 @@ Sub asCreateHtml_BaseLayout2()
     </tr>
     <tr>
         <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-            ãõâÓóﬁ
+            É[ÉâÉ`Éì
         </td>
-        <td class="borderN1dot borderE0 borderS0 borderW0 td_allergen" style="width: 11mm;">
+        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
+            ãõâÓóﬁ
         </td>
         <td class="borderN1dot borderE0 borderS0 borderW0 td_allergen" style="width: 11mm;">
         </td>
@@ -1253,7 +1255,7 @@ Sub asCreateHtml_BaseLayout2()
     <tr>
         <td class="borderN1dot borderE1dot borderS0 borderW1dot td_allergen" style="width: 11mm;">
         </td>
-        <td class="borderN0 borderE0 borderS0 borderW0 td_allergen" style="width: 11mm;">
+        <td class="borderN1dot borderE1dot borderS0 borderW1dot td_allergen" style="width: 11mm;">
         </td>
         <td class="borderN0 borderE0 borderS0 borderW0 td_allergen" style="width: 11mm;">
         </td>

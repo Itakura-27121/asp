@@ -24,6 +24,7 @@ Response.Clear()
 '*        　　　: Rev 19.3.27 No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '*              : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
+'*              : Rev 23.4.16　V2A9-488トーホー様買掛システム（1次フェーズ）by 徳永
 '************************************************************************
     
     '--------------------------------------------------------
@@ -102,6 +103,7 @@ Response.Clear()
     aplngRebateKingakuCalculateTanni        = apRequestDataMap.GetLng("lngRebateKingakuCalculateTanni", 0)
     aplngRebateKingakuHasuShori             = apRequestDataMap.GetLng("lngRebateKingakuHasuShori", 0)
     aplngShiireDataUpLoadAutoSyukkaKubun    = apRequestDataMap.GetCur("intAutoSyukkaKubun",P_CON_SHIIREDATA_UL_AUTO_SYUKKA_SHINAI)
+    aplngTenpogotoTankaUseKubun             = apRequestDataMap.GetLng("rdoTenpogotoTankaUseKubun",P_CON_TENPOGOTO_TANKA_USE_KUBUN_NG)
     
     apintNewDenpyoInsertKubun               = apRequestDataMap.GetInt("rdoNewDenpyoInsertControlKubun",0)
 
@@ -700,6 +702,7 @@ Function afInsertTable_KigyoShiiresaki()
     xSql = xSql & ",[全銀フォーマット手数料区分]"
     xSql = xSql & ",[ﾕｰｻﾞID] "
     xSql = xSql & ",[更新日付] "
+    xSql = xSql & ",[店舗毎単価使用区分] "
     xSql = xSql & ") VALUES ( "
     xSql = xSql & "  ? "
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8,0)                  '企業CD           , numeric(8, 0)
@@ -803,6 +806,8 @@ Function afInsertTable_KigyoShiiresaki()
     Call xParameterList.AddVarchar(apstrLogonUserId,8)                      'ﾕｰｻﾞID           , varchar(8)
     xSql = xSql & " ,? "
     Call xParameterList.AddVarchar(apstrWorkCreateDate,19)                  '更新日時         , varchar(19)
+    xSql = xSql & ")  "
+    Call xParameterList.AddNumeric(aplngTenpogotoTankaUseKubun, 1, 0)                  '店舗毎単価使用区分         , numeric(1,0)
     xSql = xSql & ")  "
     
     'INSERT実行
@@ -1111,6 +1116,9 @@ Function afUpdateTable_KigyoShiiresaki()
     Call xParameterList.AddVarchar(apstrLogonUserId,8)                      'ﾕｰｻﾞID           , varchar(8)
     xSql = xSql & ",[更新日付] = ? "
     Call xParameterList.AddVarchar(apstrWorkCreateDate,19)                  '更新日時         , varchar(19)
+
+    xSql = xSql & ",[店舗毎単価使用区分] = ?  "
+    Call xParameterList.AddNumeric(aplngTenpogotoTankaUseKubun, 1, 0) '店舗毎単価使用区分 , numeric(1,0)
 
     xSql = xSql & " WHERE   [企業CD] = ? "
     xSql = xSql & "   AND [仕入先CD] = ? "

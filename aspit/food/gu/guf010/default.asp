@@ -12,6 +12,7 @@
 '*				  : 2010/07/26 Ver 004 金額表示区分追加　by 樋野
 '*  　　　　　　　: 2011/09/16 Rev 11.9.16 金額非表示対応 by y.ikematsu
 '*  　　　　　　　: 2019/05/27 Rev 19.5.27 No.18_015 軽減税率対応(s-57) by 石川
+'*				 : Rev 23.4.19 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 %>
 <%
@@ -22,7 +23,7 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 
 <html>
-<!-- Rev 19.5.27 -->
+<!-- Rev 23.4.19 -->
 <head>
 	<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 	<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

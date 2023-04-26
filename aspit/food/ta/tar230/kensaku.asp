@@ -9,8 +9,10 @@
 '*  　　　　　　: Rev 13.1.15 直営FC別売上表示機能追加 by 神田
 '*              : Rev 15.1.5  計出力内容の追加  by 内田
 '*              : Rev 21.1.19  No.223 売上モジュールにおける仕入価格表示の改修（s-1097） by 鈴木
+'*              : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
 '************************************************************************
 %>
+
 <%
 '************************************************************************
 ' INCLUDE 
@@ -389,6 +391,7 @@ Sub asMakeSearchHTML()
 '*  引数　　　: 無し
 '*  備考　　　:
 '*  更新履歴　: Rev 11.7.26 新規作成 by 池松
+'*            : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
 '************************************************************************
 Dim xKigyoTitle
 Dim xIdx
@@ -490,17 +493,35 @@ Dim xIdx
 	<!-- 対象期間(FROM) -->
 	  <tr>
 	    <td class="cell_field">
-		    <%Call csDateFromHtml(apstrFromNenY, apstrFromGetuY, apstrFromGetuM, _
+            <%'TODO:対象期間「年」のカレンダー表示（このコメントは削除します） %>
+            <% If apstrLimitDate <> "" Then
+                '参照期間が空ではない場合 %>
+		        <% Call csDateFromHtml(apstrFromNenY, apstrFromGetuY, apstrFromGetuM, _
+								  apstrFromYear, apstrFromMonth, apstrFromDay, _
+								  CInt(Left(apstrSysDate,4)), aplngLimitDateY, 10, 100, "対象From")%>
+            <% Else
+                '参照期間が空の場合 %>
+		        <% Call csDateFromHtml(apstrFromNenY, apstrFromGetuY, apstrFromGetuM, _
 								  apstrFromYear, apstrFromMonth, apstrFromDay, _
 								  CInt(Left(apstrSysDate,4)), CInt(Left(apstrSysDate,4)) - URIAGE_YEARRANGE_PREV, 10, 100, "対象From")%>
+            <% End If %>
 		</td>
 	  </tr>
 	<!-- 対象期間(TO) -->
 	  <tr>
 	    <td class="cell_field">
-		    <%Call csDateToHtml(apstrToNenY, apstrToGetuY, apstrToGetuM, _
+            <%'TODO:対象期間「年」のカレンダー表示（このコメントは削除します） %>
+            <% If apstrLimitDate <> "" Then
+                '参照期間が空ではない場合 %>
+		        <% Call csDateToHtml(apstrToNenY, apstrToGetuY, apstrToGetuM, _
+								  apstrToYear, apstrToMonth, apstrToDay, _
+								  CInt(Left(apstrSysDate,4)), aplngLimitDateY, 10, 100, "対象To")%>
+            <% Else
+                '参照期間が空の場合 %>
+		        <% Call csDateToHtml(apstrToNenY, apstrToGetuY, apstrToGetuM, _
 								  apstrToYear, apstrToMonth, apstrToDay, _
 								  CInt(Left(apstrSysDate,4)), CInt(Left(apstrSysDate,4)) - URIAGE_YEARRANGE_PREV, 10, 100, "対象To")%>
+            <% End If %>
 		</td>
 	  </tr>
 	<!-- 出力種類 -->
@@ -550,7 +571,11 @@ Dim xIdx
 	</table>
   </td></tr>
   <tr><td>
-
+      <%'TODO:参照期間メッセージ表示【以降4行追加】（このコメントは削除します） %>
+      <%If Trim(Session("ComType")) <> CON_ASPIT and apstrLimitMessage <> "" Then%>
+            <!-- 参照期間メッセージ -->
+            <span class="forMessage"><%cwStr(apstrLimitMessage)%></span>
+      <%End If%>
 <!-- ﾘｾｯﾄﾎﾞﾀﾝ -->
 	<table align="right">
 		<tr><td>
@@ -620,22 +645,42 @@ Sub asMakeCommonHiddenHTML()
 	<input type="hidden" id="idSelect_Common_FormId"       name="Select_Common_FormId"       value="idFrmKensaku">
 <%' カレンダーレイヤー用hidden項目%>
 	<input type="hidden" id="idCalender_HideIdName" value="divKensakuMeisai">
-
 <!-- 対象期間ｾﾚｸﾄﾎﾞｯｸｽ初期値用 -->
 	<!-- FROM初期値 -->
+    <%'TODO:以下URIAGE_YEARRANGE_PREVに関するコメントアウトおよび処理の追加は「年」リスト表示のための処理（このコメントは削除します） %>
+    <%'TODO:コメントアウトした処理は最終的に処理ごと削除すること！！！（このコメントは削除します） %>
 	<input type="hidden" id="idTaCommon_MaxYear_Nendo_From"   value="<%=CInt(apstrSysNendo)%>">
-	<input type="hidden" id="idTaCommon_MinYear_Nendo_From"   value="<%=CInt(apstrSysNendo) - URIAGE_YEARRANGE_PREV%>">
 	<input type="hidden" id="idTaCommon_MaxYear_Gatsudo_From" value="<%=Left(apstrSysGatsudo, 4)%>">
-	<input type="hidden" id="idTaCommon_MinYear_Gatsudo_From" value="<%=CInt(Left(apstrSysGatsudo, 4)) - URIAGE_YEARRANGE_PREV%>">
 	<input type="hidden" id="idTaCommon_MaxYear_Day_From"     value="<%=Left(apstrSysDate, 4)%>">
-	<input type="hidden" id="idTaCommon_MinYear_Day_From"     value="<%=CInt(Left(apstrSysDate, 4)) - URIAGE_YEARRANGE_PREV%>">
+    <% If apstrLimitDate <> "" Then
+        '参照期間が空ではない場合 %>
+	    <input type="hidden" id="idTaCommon_MinYear_Nendo_From"   value="<%=CInt(aplngLimitNendo)%>">
+	    <input type="hidden" id="idTaCommon_MinYear_Gatsudo_From" value="<%=CInt(aplngLimitGatsudoY)%>">
+	    <input type="hidden" id="idTaCommon_MinYear_Day_From"     value="<%=CInt(aplngLimitDateY)%>">
+    <% Else
+        '参照期間が空の場合 %>
+	    <input type="hidden" id="idTaCommon_MinYear_Nendo_From"   value="<%=CInt(apstrSysNendo) - URIAGE_YEARRANGE_PREV%>">
+	    <input type="hidden" id="idTaCommon_MinYear_Gatsudo_From" value="<%=CInt(Left(apstrSysGatsudo, 4)) - URIAGE_YEARRANGE_PREV%>">
+	    <input type="hidden" id="idTaCommon_MinYear_Day_From"     value="<%=CInt(Left(apstrSysDate, 4)) - URIAGE_YEARRANGE_PREV%>">
+    <% End If %>
+
 	<!-- TO初期値 -->
+    <%'TODO:以下URIAGE_YEARRANGE_PREVに関するコメントアウトおよび処理の追加は「年」リスト表示のための処理（このコメントは削除します） %>
+    <%'TODO:コメントアウトした処理は最終的に処理ごと削除すること！！！（このコメントは削除します） %>
 	<input type="hidden" id="idTaCommon_MaxYear_Nendo_To"     value="<%=CInt(apstrSysNendo)%>">
-	<input type="hidden" id="idTaCommon_MinYear_Nendo_To"     value="<%=CInt(apstrSysNendo) - URIAGE_YEARRANGE_PREV%>">
 	<input type="hidden" id="idTaCommon_MaxYear_Gatsudo_To"   value="<%=Left(apstrSysGatsudo, 4)%>">
-	<input type="hidden" id="idTaCommon_MinYear_Gatsudo_To"   value="<%=CInt(Left(apstrSysGatsudo, 4)) - URIAGE_YEARRANGE_PREV%>">
 	<input type="hidden" id="idTaCommon_MaxYear_Day_To"       value="<%=Left(apstrSysDate, 4)%>">
-	<input type="hidden" id="idTaCommon_MinYear_Day_To"       value="<%=CInt(Left(apstrSysDate, 4)) - URIAGE_YEARRANGE_PREV%>">
+    <% If apstrLimitDate <> "" Then
+        '参照期間が空ではない場合 %>
+    	<input type="hidden" id="idTaCommon_MinYear_Nendo_To"     value="<%=CInt(aplngLimitNendo)%>">
+    	<input type="hidden" id="idTaCommon_MinYear_Gatsudo_To"   value="<%=CInt(aplngLimitGatsudoY)%>">
+    	<input type="hidden" id="idTaCommon_MinYear_Day_To"       value="<%=CInt(aplngLimitDateY)%>">
+    <% Else
+        '参照期間が空の場合 %>
+	    <input type="hidden" id="idTaCommon_MinYear_Nendo_To"     value="<%=CInt(apstrSysNendo) - URIAGE_YEARRANGE_PREV%>">
+    	<input type="hidden" id="idTaCommon_MinYear_Gatsudo_To"   value="<%=CInt(Left(apstrSysGatsudo, 4)) - URIAGE_YEARRANGE_PREV%>">
+    	<input type="hidden" id="idTaCommon_MinYear_Day_To"       value="<%=CInt(Left(apstrSysDate, 4)) - URIAGE_YEARRANGE_PREV%>">
+    <% End If %>
 	
 <!-- PDF帳票設定用 -->
 	<input type="hidden" name="hidPage">
@@ -671,6 +716,9 @@ Sub asEditError(xErrCd)
 	case 3
 		'「出力可能な店舗が登録されていません」
 		xMsg = MSG_INF005_1
+	case 4
+		'「データの取得に失敗しました。<br>再度実行してください。<br>問題が解決しない場合は、お手数ですがアスピットまでお問い合わせください。」
+		xMsg = MSG_ERR057
 	case else
 		'「処理がタイムアウトになりました<br>時間をおいて再度実行してください」
 		xMsg = MSG_ERR001

@@ -168,6 +168,96 @@ Function afIsExistGinko()
 
 End Function
 
+Function afIsExistFTPKigyoKanriNew(ByRef vExistFlgResult)
+'************************************************************************
+'*  関数名      : Function afIsExistFTPKigyoKanriNew
+'*  機能概要    : M_FTP企業管理_新の存在可否を判断
+'*  引数        : vExistFlgResult : 存在フラグ (ByRef)
+'*  戻り値      : True:存在する False:存在しない
+'*  備考        :
+'*  更新履歴    : Rev 23.4.17   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xTempCnt
+    Dim xTempTbl()
+    Dim xResultCode
+    
+    afIsExistFTPKigyoKanriNew = False
+
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "SELECT TOP 1 * "
+    xSql = xSql & " FROM [M_FTP企業管理_新] WITH(NOLOCK)"
+    xSql = xSql & " WHERE [M_FTP企業管理_新].[企業CD] = ?"
+    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8,0) '企業CD, numeric(8, 0)
+    
+    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afIsExistFTPKigyoKanriNew(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        vExistFlgResult = True
+    Case SQL_DATA_NONE
+        vExistFlgResult = False
+    Case Else
+        'SQL_NG
+        apintErrorCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+
+    afIsExistFTPKigyoKanriNew = True
+
+    Set xParameterList = Nothing
+
+End Function
+
+Function afIsExistTorihikiSetteiNkaUseKubun(ByRef vExistFlgResult)
+'************************************************************************
+'*  関数名      : Function afIsExistTorihikiSetteiNka
+'*  機能概要    : M_取引設定.N値使用区分=1の存在可否を判断
+'*  引数        : vExistFlgResult : 存在フラグ (ByRef)
+'*  戻り値      : True:存在する False:存在しない
+'*  備考        :
+'*  更新履歴    : Rev 23.4.18   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xTempCnt
+    Dim xTempTbl()
+    Dim xResultCode
+    
+    afIsExistTorihikiSetteiNkaUseKubun = False
+
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "SELECT TOP 1 * "
+    xSql = xSql & " FROM [M_取引設定] WITH(NOLOCK)"
+    xSql = xSql & " WHERE [M_取引設定].[企業CD] = ?"
+    xSql = xSql & " AND [M_取引設定].[仕入先CD] = ?"
+    xSql = xSql & " AND [M_取引設定].[N価使用区分] = 1"
+    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8,0) '企業CD, numeric(8, 0)
+    Call xParameterList.AddNumeric(aplngShiiresakiCode, 8,0) '仕入先CD, numeric(8, 0)
+
+    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afIsExistTorihikiSetteiNka(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        vExistFlgResult = True
+    Case SQL_DATA_NONE
+        vExistFlgResult = False
+    Case Else
+        'SQL_NG
+        apintErrorCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+
+    afIsExistTorihikiSetteiNkaUseKubun = True
+
+    Set xParameterList = Nothing
+
+End Function
 
 Function afGetTenpoList()
 '************************************************************************

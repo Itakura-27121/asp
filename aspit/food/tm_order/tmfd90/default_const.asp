@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) 基本設定、取引設定情報の項目追加 by田原
+'*              : Rev 23.4.20   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '************************************************************************
 
 '【画面別固有情報のSpecificInfoオブジェクト】
@@ -291,6 +292,8 @@ Const P_CON_KIGYO_SETTING_DATA_INDEX_DAIHYO_TAX_RATE_KUBUN = 70                 
 Const P_CON_KIGYO_SETTING_DATA_INDEX_TAX_KEISANHOUHOU_KIRIKAE_GETSUDO = 71          ' 消費税計算方法切替月度
 Const P_CON_KIGYO_SETTING_DATA_INDEX_TAX_KEISANHOUHOU_KUBUN = 72                    ' 消費税計算方法区分
 Const P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO_OUTPUT_KUBUN = 73 '適格請求書発行事業者登録番号出力区分
+'店舗毎単価使用区分
+Const P_CON_KIGYO_SETTING_DATA_INDEX_TENPOGOTO_TANKA_USE_KUBUN = 74 '店舗毎単価使用区分
 
 ' DBテーブル項目用定数
 ' 取引設定情報タブ

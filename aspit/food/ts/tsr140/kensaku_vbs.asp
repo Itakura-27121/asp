@@ -85,6 +85,7 @@ Sub asInitialize_Kensaku()
     If Trim(Session("ComType")) <> CON_ASPIT Then
         'ŠÇ—ÒˆÈŠOƒƒOƒCƒ“‚Ìê‡
         If Not afGetLimitDate() Then
+            aplngErrorCode = MSG_ERR057
             Exit Sub
         End If
     End If

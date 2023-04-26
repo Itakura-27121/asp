@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  ”õl        : ’è”‚Ídefault_const.asp
 '*  XV—š—ð    : Rev 17.3.23 No.16_074 ŽæˆøÝ’èƒ}ƒXƒ^‚Ì‰üC  V‹Kì¬ by ‰v“c
 '*              : Rev 19.3.15 No.18_015 ŒyŒ¸Å—¦‘Î‰ž(s-57) “KŠi¿‹‘”­sŽ–‹ÆŽÒ“o˜^”Ô†A‘ã•\Á”ïÅ—¦‹æ•ªAÁ”ïÅ—¦‹æ•ª’Ç‰Á by“cŒ´
+'*              : Rev 23.4.20   V2A9-488 ƒg[ƒz[—l”ƒŠ|ƒVƒXƒeƒ€i1ŽŸƒtƒF[ƒYjis-1190j by “¿‰i
 '************************************************************************
 
 'yƒfƒoƒbƒOƒ‚[ƒhƒtƒ‰ƒOz¦food/common/const.asp‚Å’è‹`
@@ -148,4 +149,8 @@ Dim bHeaderAdded                'SendHTMLHeader“à‚ÅŽg—p‚·‚éƒOƒ[ƒoƒ‹•Ï”i¦•Ï
 Dim apstrPdfType                '"sample_1":c‚Ì’ •[A"sample_2":‰¡‚Ì’ •[
 Dim apstrPdfName                'PDFƒtƒ@ƒCƒ‹–¼
 
+'y“X•Ü’P‰¿Žg—p‹æ•ªŽæ“¾(‚m‰¿Žg—p‹æ•ª ”ñŠˆ«—p)z
+Dim apblnTenpogotoTankaUseKubunFlg
+'yM_FTPŠé‹ÆŠÇ—_V‚Ì‘¶Ý‰Â”Û(“X•Ü–ˆ’P‰¿Žg—p‹æ•ª•\Ž¦—p)z
+Dim apblnFTPKigyoKanriNewFlg
 %>

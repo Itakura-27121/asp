@@ -401,6 +401,7 @@ Function afInsertWork_MeisaiSearch()
 '*              : Rev 20.1.30  No.34 店舗価格、本部価格の表示の改修（s-1014） by 松尾
 '*              : Rev 21.10.20 【保守対応】 No.296 受注予定照会で検索条件によって数量が異なる不具合(help-7137) by 松尾
 '*              : Rev 23.3.14  【保守対応】V2A9-533 受注予定照会 タイムアウトエラー対応(help-9155) by 末永
+'*              : Rev 23.4.24  【保守対応】V2A9-673 タイムアウトエラー（受注予定照会）対応(help-9386) by 末永
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -1031,7 +1032,7 @@ Function afInsertWork_MeisaiSearch()
 	xSql = xSql & " AND Wk_仕入先配送ﾊﾟﾀｰﾝ.[配送ﾊﾟﾀｰﾝCD] = WK_受注予定情報.[配送ﾊﾟﾀｰﾝCD]"
 	
 	'===食材情報のJOIN【Wk_企業店舗食材】================================================================
-	xSql = xSql & " LEFT JOIN ("
+	xSql = xSql & " LEFT LOOP JOIN ("
 	xSql = xSql & " SELECT"
 	xSql = xSql & "  [業者食材CD]"
 	xSql = xSql & " ,[新業者食材CD]"

@@ -30,7 +30,6 @@ Sub asCreateJavascriptHtml_Meisai()
 '*  更新履歴    : Rev 13.12.18 新規作成 by minenaga
 '*  更新履歴    : Rev 14.04.09 1or6週間ずらすボタン追加 by 佐藤
 '*              : Rev 21.12.23 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応（s-1103） by 吉村
-'*  　　　　    : Rev 22.12.19  No.339 配送締時間設定へのアラート機能追加 by 村山
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -116,13 +115,6 @@ $(function(){
                 //14.04.09 add
                 //警告確認用フラグ
 		        $("#hidSInputMeisaiModify").val('true');
-
-                //22.12.19 add
-		        //当日かつ締時間が24:00～28:00の場合はアラートを表示して戻る
-		        if (afCheckExistOverShimeTime() !== "") {
-		            alert(afCheckExistOverShimeTime());
-		            break;
-		        }
 		    
 		        var res = confirm("更新します。よろしいですか？");
 		        if(res == true){
@@ -308,7 +300,8 @@ $(function(){
 	            asSetJuchuDate();
 	            funcOriginalSecond();
 	        }
-	    }  
+
+	    }
         
 	});
 	$("#idKensakuShimeTimeSettingImg").live("click",function(){
@@ -2103,22 +2096,22 @@ function asAjaxJuchuDateCheck(){
     var xNouhinDay = xNouhinDateArray[2];   <%' (例) 09 %>
     
     // 日付妥当性チェック
-    if (!cfValidateIsDate_ById("idSelKensakuYearFrom_JuchuAjax","idSelKensakuMonthFrom_JuchuAjax","idSelKensakuDayFrom_JuchuAjax")){
-        return false;
-    }
+	if (!cfValidateIsDate_ById("idSelKensakuYearFrom_JuchuAjax","idSelKensakuMonthFrom_JuchuAjax","idSelKensakuDayFrom_JuchuAjax")){
+	    return false;
+	}
 	
-    <%'過去日チェック(日付>受注日→エラー) %>
-    if(!afCheckKakobiById("idSelKensakuYearFrom_JuchuAjax","idSelKensakuMonthFrom_JuchuAjax","idSelKensakuDayFrom_JuchuAjax")){
-        return false;
-    }
+	<%'過去日チェック(日付>受注日→エラー) %>
+	if(!afCheckKakobiById("idSelKensakuYearFrom_JuchuAjax","idSelKensakuMonthFrom_JuchuAjax","idSelKensakuDayFrom_JuchuAjax")){
+	    return false;
+	}
 	
-    <%'日付大小チェック(納品日<受注日→エラー) %>
-    if (!cfValidateDateCompare_ByVal($("#idSelKensakuYearFrom_JuchuAjax").val(), $("#idSelKensakuMonthFrom_JuchuAjax").val(), $("#idSelKensakuDayFrom_JuchuAjax").val(),xNouhinYear, xNouhinMonth, xNouhinDay)){
-        alert('納品日を過ぎています');
-        $("#idSelKensakuYearFrom_JuchuAjax").focus();
-        return false;
-    }
-
+	<%'日付大小チェック(納品日<受注日→エラー) %>
+	if (!cfValidateDateCompare_ByVal($("#idSelKensakuYearFrom_JuchuAjax").val(), $("#idSelKensakuMonthFrom_JuchuAjax").val(), $("#idSelKensakuDayFrom_JuchuAjax").val(),xNouhinYear, xNouhinMonth, xNouhinDay)){
+		alert('納品日を過ぎています');
+		$("#idSelKensakuYearFrom_JuchuAjax").focus();
+		return false;
+	}
+	
 	<%'締時間・変更チェック %>
 	if(asCheckExistShimeTime() == false){
 	    return false;
@@ -2136,6 +2129,7 @@ function asAjaxShimeTimeCheck(){
 	    $("#idKensakuShimeTime").focus();
 		return false;
 	}
+	
 	
 	return true;
 }
@@ -2491,135 +2485,6 @@ function asCheckUpdate(xIdArray, flag){
 
 <%
 '************************************************************************
-'*	JS関数名    : afCheckExistOverShimeTime
-'*	機能概要    : 当日かつ締時間が24:00～28:00であった場合はアラート用文章を返却
-'*	引数        : 無し
-'*　戻り値      : xStrAlert
-'*	備考        : xStrAlertに文章が入っている場合はアラート表示となる
-'*  更新履歴    : Rev 22.12.19 新規作成 by 村山
-'************************************************************************
-%>
-function afCheckExistOverShimeTime(){
-
-    var xIsAlert = false; //アラート表示フラグ
-    var xStrAlert = ""; //返却用
-
-    var xTenpoName = []; //店舗名
-    var xTenpoJuchubi = []; //受注日
-    var xHaisoTenpoShimeTime = []; //配送設定の締時間
-    var xShimeTenpoShimeTime = []; //締時間設定の締時間
-
-    var xErrorIdx = []; //店舗名記録用
-
-    //画面表示の納品日のフォーマットを作成
-    var xStrNohinbi = $("#idSendNohinBi").val();
-    var xListNohinbi = xStrNohinbi.split('/');
-    var xNohinbiFormat = "";
-    xNohinbiFormat += xListNohinbi[0];
-    xNohinbiFormat += "年";
-    xNohinbiFormat += xListNohinbi[1];
-    xNohinbiFormat += "月";
-    xNohinbiFormat += xListNohinbi[2];
-    xNohinbiFormat += "日";
-    xNohinbiFormat += "(" + $("#idSendNohinBiWeekDay").val() + ")";
-
-    //「24:00～28:00」の締時間照らし合わせ用
-    var xStrShimejikanList = [];  
-    xStrShimejikanList = ['24:00（00:00）','24:30（00:30）','25:00（01:00）','25:30（01:30）', '26:00（02:00）',
-        '26:30（02:30）','27:00（03:00）','27:30（03:30）','28:00（04:00）'];
-
-    //店舗名を取得
-    $("#idSettingTable .tenpoName").each(function(i, object){
-        xTenpoName.push($(object).text().trim());
-    });
-
-    //受注日を取得
-    $("#idSettingTable .tenpo_Juchubi").each(function(i, object){
-        xTenpoJuchubi.push($(object).text());
-    });
-
-    if ($("input[name='rdoSetting_Ajax']:checked").val() === "1") {
-        //【配送設定】締時間が空白 かつ 基本の締時間が24時以降の場合は1を入れておく
-        $("#idSettingTable .tenpo_ShimeTime").each(function(i, object){
-            //【配送設定】締時間が空白 かつ 基本の締時間が24時以降の場合は1を入れておく
-            if ($(object).text() === "" && $(object).hasClass("shimeTime_Over") && afCheckSelectedShimeTime(object)) {
-                xHaisoTenpoShimeTime.push("1");
-            } else {
-                xHaisoTenpoShimeTime.push($(object).text());
-            }
-        });
-
-        //アラート表示判断(配送設定)
-        xHaisoTenpoShimeTime.forEach(function(value, index) {
-            if ((xStrShimejikanList.indexOf(value) > -1 && xTenpoJuchubi[index] === xNohinbiFormat) || (value === "1" && xTenpoJuchubi[index] === xNohinbiFormat)) {
-                xIsAlert = true;
-                xErrorIdx.push(index); //アラート該当店舗
-            }
-        });
-
-
-    } else {
-        //【締時間設定】 締時間が24時以降 かつ リードタイムが当日の場合は2を入れておく
-        $("#idSettingTable .tenpo_ShimeTime").each(function(i, object){
-            if (xStrShimejikanList.indexOf($(object).text()) > -1 && $(object).hasClass("shime_TouJitsu") && afCheckSelectedShimeTime(object)) {
-                xShimeTenpoShimeTime.push("2");
-            } else {
-                xShimeTenpoShimeTime.push($(object).text());
-            }
-        });
-
-        //アラート表示判断(締時間設定)
-        xShimeTenpoShimeTime.forEach(function(value, index) {
-            if (value === "2") {
-                xIsAlert = true;
-                xErrorIdx.push(index); //アラート該当店舗
-            }
-        });
-    }
-
-    if (xIsAlert === true) {
-        //アラート用文章作成
-        xStrNohinbi = cfDateAdd("d",1,xStrNohinbi).replace(" 00:00:00", "");
-        var xListNohinbiAdd1Day = xStrNohinbi.split("/");
-        var xIdx = 0;
-        xTenpoName.forEach(function(value, index) {
-            if (xErrorIdx.indexOf(index) > -1 && xIdx < 8) {
-                xStrAlert += xTenpoName[index];
-                xStrAlert += "\n";
-                xIdx ++;
-            }
-        });
-        xStrAlert += "の締時間が日付を跨いでいるため、受注日が納品日の翌日("
-        xStrAlert += xListNohinbiAdd1Day[0];
-        xStrAlert += "年";
-        xStrAlert += xListNohinbiAdd1Day[1];
-        xStrAlert += "月";
-        xStrAlert += xListNohinbiAdd1Day[2];
-        xStrAlert += "日)となります。設定を見直してください。";
-    }
-    return xStrAlert;
-
-}
-
-<%
-'************************************************************************
-'*	JS関数名    : afCheckSelectedShimeTime
-'*	機能概要    : 明細上で締時間が選択済みのものであるかをチェックする
-'*	引数        : vObject : 明細上で締時間の列のオブジェクト
-'*	備考        : いずれかのクラスが付与されている状態であれば締時間が選択済みとなっている
-'*  更新履歴    : Rev 22.12.19 新規作成 by 村山
-'************************************************************************
-%>
-function afCheckSelectedShimeTime(vObject) {
-    if ($(vObject).hasClass("cell_field_ZEN") || $(vObject).hasClass("cell_field_KI") || $(vObject).hasClass("cell_field_EI") || $(vObject).hasClass("cell_field_TE")) {
-        return true;
-    }
-    return false;
-}
-
-
-<%
-'************************************************************************
 '*	JS関数名    : ascheckShimeTime
 '*	機能概要    : 既存データがある場合にselectboxに表示を行う
 '*	引数        : ID , flag(0:休日, 1:追加配送, 9:締時間)
@@ -2751,7 +2616,7 @@ function ascheckShimeTime(xIdArray, flag, xMessage){
             if( (xIdArray[5] == "2" || xIdArray[5] == "11") && $("#hidZEN").val() == "追加配送"){
                 xReturn = true;
                 _stopFlag = 1;
-            }           
+            }
             
             //上位・下位データ存在ﾁｪｯｸ
                  
@@ -3124,7 +2989,6 @@ function asGetShimeTime(){
         }else{
             $("#idhidUpdatedShimeTime").val("emptyData");
         }
-
         afAjaxWaitHide();
     }).error(function(data){
         afAjaxWaitHide();
@@ -3729,6 +3593,7 @@ function afKensakuUpdate(){
 	            yIdDateNum    = "idKensaku-" + yIdArray[1] + "-" + yIdArray[2] + "-" + yIdArray[3] + "-" + yIdArray[4] + "-DateNumTenpo";
 	        }
 	        
+	        
 	        if(xSendEigyoshoCD == -1){
 	            <%'営業所扱い%>
 	            xEigyoshoCD = xEigyoshoCD + "," + $("#"+baseUpdate_id+"-EigyoshoCD").val();
@@ -3831,7 +3696,7 @@ function afKensakuUpdate(){
     // Ajax実行
 	$.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
 	// ⇒ここで「afAjaxSearch_EscapeSJIS」でのエスケープが必要なのは日本語文字列です
-    // ⇒英数字のみの項目をエスケープするべきではありません
+	// ⇒英数字のみの項目をエスケープするべきではありません
 
 	var xDataMap = {
 		  strLogName    : "<% = apstrLogName %>"
@@ -3849,14 +3714,13 @@ function afKensakuUpdate(){
 		//, xSettingID    : xSettingID
 		, xNowtime      : "<% = apstrSysDateTime %>"
 	}
-
 	asDebugShowMap(xDataMap)
 	$("#idLayer3").load
-        (  "../tmf880/meisai_ajax_kensaku_crud.asp"
-            , xDataMap
-            , function(text, status) {
-                afKensakuUpdate_CallBack(text, status);}
-        );
+		(  "../tmf880/meisai_ajax_kensaku_crud.asp"
+		  , xDataMap
+		  , function(text, status) {
+		        afKensakuUpdate_CallBack(text, status);}
+		);
 }
 
 //設定ボタンから実行(asOpenPopupMeisaiTestLayerAndKensaku()内で実行)
