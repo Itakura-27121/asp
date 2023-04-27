@@ -8,6 +8,7 @@
 '*                  : Rev 14.3.20  VALUE_TYPE追加 by 吉村
 '*                  : Rev 14.4.15  新しいjQueryライブラリに対応 by 吉村
 '*                  : Rev 16.9.12 「EnableNoConfig」、「NoDataToNoConfig」オプションを追加 by 末永
+'*                  : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190）「(ID名)_9999AllAnd0None」を追加 by 吉村
 '************************************************************************
 
 Sub csIncludeEigyoshoSelectHeader_Shiiresaki(ByVal vstrSelectBoxId, ByVal vblnDebugMode)
@@ -23,6 +24,7 @@ Sub csIncludeEigyoshoSelectHeader_Shiiresaki(ByVal vstrSelectBoxId, ByVal vblnDe
 '*              : ・(ID名)_EnableNoConfig    : 未設定有効化フラグ(0:「営業所設定無し」を表示しない、1:「営業所設定無し」を表示する)
 '*              : ・(ID名)_NoDataToNoConfig  : データ無し時未設定フラグ(0:設定OFF、1:データ無し時「営業所設定無し」のみを表示する)
 '*              : ・(ID名)_ValueType         : 値の持ち方（100:営業所CD、101:営業所CD(テキスト部にもコード)、その他:エラー）
+'*              : ・(ID名)_9999AllAnd0None   : ほかの設定を無視して、値＝9999の"全ての営業所"と値＝0の"営業所設定無し"を表示する場合1
 '*              : セレクトボックスの中身について、以下の通り
 '*              : ・vintValueType＝100(G_CON_S_EIGYOSHO_SELECT_VALUE_TYPE_CODE)
 '*              :   Value : 営業所CD
@@ -32,6 +34,7 @@ Sub csIncludeEigyoshoSelectHeader_Shiiresaki(ByVal vstrSelectBoxId, ByVal vblnDe
 '*              :   Text  : (営業所CD)+営業所略称
 '*  更新履歴    : Rev 13.10.24 新規作成 by 吉村
 '*              : Rev 16.9.12 「EnableNoConfig」、「NoDataToNoConfig」オプションを追加 by 末永
+'*              : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190）「(ID名)_9999AllAnd0None」を追加 by 吉村
 '************************************************************************
 '■定数（Ajaxタイムアウト(msec)）
 Const X_CON_AJAX_TIMEOUT = 10000
@@ -50,12 +53,14 @@ Dim xId_NoSelectLabelType
 Dim xId_EnableNoConfig
 Dim xId_NoDataToNoConfig
 Dim xId_ValueType
+Dim xId_9999AllAnd0None
 	xId_InitValue			= xId_SelectBox & "_InitValue"
 	xId_FlagNoSelect		= xId_SelectBox & "_FlagNoSelect"
 	xId_NoSelectLabelType	= xId_SelectBox & "_NoSelectLabelType"
     xId_EnableNoConfig      = xId_SelectBox & "_EnableNoConfig"
     xId_NoDataToNoConfig    = xId_SelectBox & "_NoDataToNoConfig"
 	xId_ValueType			= xId_SelectBox & "_ValueType"
+	xId_9999AllAnd0None		= xId_SelectBox & "_9999AllAnd0None"
 
 '■変数（javaScript変数）
 Dim xAg_InitValue
@@ -64,6 +69,7 @@ Dim xAg_NoSelectLabelType
 Dim xAg_EnableNoConfig
 Dim xAg_NoDataToNoConfig
 Dim xAg_ValueType
+Dim xAg_9999AllAnd0None
 Dim xAg_SetValue			'設定値
 Dim xAg_IsValueUnique		'ValueTypeが一意性を持ち、日本語を含まない場合True(主キー・店舗INDEX等)
 Dim xAg_InitFlag			'初期表示フラグ
@@ -75,6 +81,7 @@ Dim xAg_LoadFlag			'ロード中フラグ
     xAg_EnableNoConfig      = "ag_" & xId_SelectBox & "_EnableNoConfig"
     xAg_NoDataToNoConfig    = "ag_" & xId_SelectBox & "_NoDataToNoConfig"
 	xAg_ValueType			= "ag_" & xId_SelectBox & "_ValueType"
+	xAg_9999AllAnd0None		= "ag_" & xId_SelectBox & "_9999AllAnd0None"
 	xAg_SetValue			= "ag_" & xId_SelectBox & "_SetValue"
 	xAg_IsValueUnique		= "ag_" & xId_SelectBox & "_IsValueUnique"
 	xAg_InitFlag			= "ag_" & xId_SelectBox & "_InitFlag"
@@ -91,6 +98,7 @@ var <% = xAg_NoSelectLabelType	%> = "<% = G_CON_NOSELECT_LABEL_TYPE_DEFAULT %>";
 var <% = xAg_EnableNoConfig     %> = "0";
 var <% = xAg_NoDataToNoConfig   %> = "0";
 var <% = xAg_ValueType			%> = "<% = G_CON_S_EIGYOSHO_SELECT_VALUE_TYPE_CODE %>";
+var <% = xAg_9999AllAnd0None		%> = "0";
 var <% = xAg_SetValue			%> = "0";
 var <% = xAg_IsValueUnique		%> = false;
 var <% = xAg_InitFlag			%> = true;
@@ -107,6 +115,7 @@ $(function(){
 		if ($("#<% = xId_EnableNoConfig     %>").size() != 0) {<% = xAg_EnableNoConfig      %> = $("#<% = xId_EnableNoConfig        %>").val();}
 		if ($("#<% = xId_NoDataToNoConfig   %>").size() != 0) {<% = xAg_NoDataToNoConfig    %> = $("#<% = xId_NoDataToNoConfig      %>").val();}
 		if ($("#<% = xId_ValueType			%>").size() != 0) {<% = xAg_ValueType			%> = $("#<% = xId_ValueType			%>").val();}
+		if ($("#<% = xId_9999AllAnd0None	%>").size() != 0) {<% = xAg_9999AllAnd0None		%> = $("#<% = xId_9999AllAnd0None	%>").val();}
 		switch (<% = xAg_ValueType %>) {
 		case "<% = G_CON_S_EIGYOSHO_SELECT_VALUE_TYPE_CODE %>":
 			<% = xAg_IsValueUnique %> = false;
@@ -207,6 +216,7 @@ function cfLoadSelect_<% = xId_SelectBox %>() {
             , lngEnableNoConfig         : <% = xAg_EnableNoConfig %>
             , lngNoDataToNoConfig       : <% = xAg_NoDataToNoConfig %>
 			, intValueType				: <% = xAg_ValueType %>
+			, int9999AllAnd0None		: <% = xAg_9999AllAnd0None %>
 			, blnDebugMode				: "<% = vblnDebugMode %>"
 			, intDefaultDBConnection	: "<% = agintDefaultDBConnection %>"
 			}

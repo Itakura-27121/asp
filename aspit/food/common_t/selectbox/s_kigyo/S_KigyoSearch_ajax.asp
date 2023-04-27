@@ -16,6 +16,7 @@
 '*  更新履歴　　　: Rev 11.11.16 新規作成 by 神田
 '*  更新履歴　　　: Rev 11.11.29 複数選択対応 by 田坂
 '*  更新履歴　　　: Rev 12.6.15  閉店店舗対応を追加 by 神田
+'*                : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 吉村
 '************************************************************************
 Dim objBASP
 Dim xIdx
@@ -24,7 +25,7 @@ Dim xSql
 Dim xMode			    '(0:M_企業仕入先から取得)
 Dim xblnFlagMultiple    'マルチ選択フラグ
 Dim xLogonShiireCd	    'ﾛｸﾞｵﾝ企業CD
-Dim xLogonEigyoCd	    'ﾛｸﾞｵﾝ営業所CD
+Dim xLogonEigyoCd	    'ﾛｸﾞｵﾝ営業所CDまたは、選択営業所CD
 Dim xCodeFrom		    '検索条件 - 企業CD From
 Dim xCodeTo			    '検索条件 - 企業CD To
 Dim xName			    '検索条件 - 企業名称
@@ -110,11 +111,13 @@ On Error Resume Next
 		If xName <> "" Then
 			xSql = xSql & "   AND 企業略称 LIKE '%" & xName & "%'"
 		End If
-		If Cstr(xLogonEigyoCd) = "0" Then
-			xSql = xSql & "   AND M_仕入先営業所設定.営業所CD IS NULL"
-		Else
-			xSql = xSql & "   AND M_仕入先営業所設定.営業所CD = " & xLogonEigyoCd
-		End If
+        If xLogonEigyoCd <> G_CON_S_ALL_EIGYOSHO Then
+    		If Cstr(xLogonEigyoCd) = "0" Then
+    			xSql = xSql & "   AND M_仕入先営業所設定.営業所CD IS NULL"
+    		Else
+    			xSql = xSql & "   AND M_仕入先営業所設定.営業所CD = " & xLogonEigyoCd
+    		End If
+        End If
 		xSql = xSql & " AND (CASE WHEN M_店舗詳細.ASPITﾃﾞｰﾀ終了日付 <> '9999/99/99' "
 		xSql = xSql & "           THEN CONVERT(VARCHAR,DATEADD(MONTH,M_企業修正.終了店舗表示期間,M_店舗詳細.ASPITデータ終了日付),111) "
 		xSql = xSql & "           ELSE '9999/99/99' "

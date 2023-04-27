@@ -32,6 +32,7 @@
     Dim xlngEnableNoConfig		'未設定有効化フラグ(0:「営業所設定無し」を表示しない 1:「営業所設定無し」を表示する)
     Dim xlngNoDataToNoConfig	'データ無し時未設定フラグ(0:設定OFF 1:データ無し時「営業所設定無し」のみを表示する)
 	Dim xintValueType			'値の持ち方（100:営業所CD、101:営業所CD(テキスト部にもコード)、その他:エラー）
+	Dim xint9999AllAnd0None		'ほかの設定を無視して、値＝9999の"全ての営業所"と値＝0の"営業所設定無し"を表示する場合1
 	Dim xblnDebugMode			'デバッグモードフラグ
 	'・その他
 	Dim xDataListCnt
@@ -58,6 +59,7 @@
     xlngEnableNoConfig			= cfRequestToCInt("lngEnableNoConfig", 0)
     xlngNoDataToNoConfig		= cfRequestToCInt("lngNoDataToNoConfig", 0)
 	xintValueType				= cfRequestToCInt("intValueType", G_CON_S_EIGYOSHO_SELECT_VALUE_TYPE_CODE)
+	xint9999AllAnd0None			= cfRequestToCInt("int9999AllAnd0None", 0)
 	xblnDebugMode				= (cfRequestToCStr("blnDebugMode") = "True")
 	agintDefaultDBConnection	= cfRequestToCInt("intDefaultDBConnection", G_CON_DBCONNECTION_STANDARD)
 	
@@ -99,7 +101,18 @@
 	Response.ContentType = "text/html"
 	Response.Charset = "Shift_JIS"
 	
-
+If xint9999AllAnd0None = 1 Then
+    '先頭の全ての営業所<option>を作成
+        xValue = "9999"
+        xText  = "全ての営業所"
+        xOptionId = "idOption0_" & xstrSelectId
+    %><option class="opt_<% = xstrSelectId %>" id="<% = xOptionId %>" value="<% = xValue %>"><% = xText %></option><%
+    '営業所設定無し<option>を作成
+        xValue = "0"
+        xText  = "営業所設定無し"
+        xOptionId = "idOption-1_" & xstrSelectId
+    %><option class="opt_<% = xstrSelectId %>" id="<% = xOptionId %>" value="<% = xValue %>"><% = xText %></option><%
+Else
     If xlngEnableNoConfig = 1 Then
         If xlngNoDataToNoConfig = 1 Then
             If xintFlgNoSelect = 1 And xDataListCnt > 0 Then
@@ -134,6 +147,7 @@
 		    %><option class="opt_<% = xstrSelectId %>" id="<% = xOptionId %>" value="<% = xValue %>"><% = xText %></option><%
 	    End If
     End If
+End If
 	'DB取得項目から<option>を作成
 	If xDataListCnt > 0 Then
 		For xIdx = 0 To UBound(xDataListTbl, 2)

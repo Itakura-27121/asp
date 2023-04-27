@@ -14,6 +14,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 11.11.16 新規作成 by 神田
 '*  　　　　　　　: Rev 12.6.15  閉店店舗対応を追加 by 神田
+'*                : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 吉村
 '************************************************************************
 Dim xIdx
 Dim xSql
@@ -21,7 +22,7 @@ Dim xTempCnt
 Dim xTempTbl()
 Dim xMode			'0:M_企業仕入先から取得 1:M_仕入先営業所設定から取得
 Dim xLogonShiireCd	'ﾛｸﾞｵﾝ仕入先CD
-Dim xLogonEigyoCd	'ﾛｸﾞｵﾝ営業所CD
+Dim xLogonEigyoCd	'ﾛｸﾞｵﾝ営業所CDまたは、選択営業所CD
 Dim xSelKigyoCd		'選択企業CD
 Dim xInitSelected	'初期選択値
 Dim xFlgNoSelect	'(「選択無し」を 0:非表示 / 1:表示)
@@ -94,11 +95,13 @@ Dim xOptionTbl()
 		xSql = xSql & "           ON M_店舗仕入先選択.企業CD = M_企業修正.企業CD "
 		'WHERE
 		xSql = xSql & "        WHERE M_店舗仕入先選択.仕入先CD = " & xLogonShiireCd
-		If Cstr(xLogonEigyoCd) = "0" Then
-			xSql = xSql & "          AND M_仕入先営業所設定.営業所CD IS NULL"
-		Else
-			xSql = xSql & "          AND M_仕入先営業所設定.営業所CD = " & xLogonEigyoCd
-		End If
+        If xLogonEigyoCd <> G_CON_S_ALL_EIGYOSHO Then
+    		If Cstr(xLogonEigyoCd) = "0" Then
+    			xSql = xSql & "          AND M_仕入先営業所設定.営業所CD IS NULL"
+    		Else
+    			xSql = xSql & "          AND M_仕入先営業所設定.営業所CD = " & xLogonEigyoCd
+    		End If
+        End If
 		xSql = xSql & "          AND (CASE WHEN M_店舗詳細.ASPITﾃﾞｰﾀ終了日付 <> '9999/99/99' "
 		xSql = xSql & "                    THEN CONVERT(VARCHAR,DATEADD(MONTH,M_企業修正.終了店舗表示期間,M_店舗詳細.ASPITデータ終了日付),111) "
 		xSql = xSql & "                    ELSE '9999/99/99' "

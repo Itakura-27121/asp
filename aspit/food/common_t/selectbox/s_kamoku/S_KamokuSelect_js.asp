@@ -1,4 +1,4 @@
-<!-- Rev 11.11.16 S_KamokuSelect_js.asp -->
+<!-- Rev 23.4.26 S_KamokuSelect_js.asp -->
 <%
 '************************************************************************
 '*  モジュール名　: S_KamokuSelect_js.asp
@@ -6,6 +6,7 @@
 '*  備考　　　　　: id="idSKigyoSelector"と連動
 '*  更新履歴　　　: Rev 11.11.16 新規作成 by 神田
 '*          　　　: Rev 11.11.25 企業セレクトmultipleに対応 by 田坂
+'*                : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 吉村
 '************************************************************************
 %>
 
@@ -18,6 +19,7 @@ Sub csIncludeSKamokuSelectHeader()
 '*  備考　　　: 
 '*  更新履歴　: Rev 11.11.16 新規作成 by 神田
 '*          　: Rev 11.11.25 企業セレクトmultipleに対応 by 田坂
+'*            : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 吉村
 '************************************************************************
 %>
 <script type="text/javascript">
@@ -35,6 +37,8 @@ var agSKamokuSelect_CoupledFlag   = false;	// 連動フラグ
 var agSKamokuSelect_InitFlag      = true;	// 初期表示フラグ
 var agSKamokuSelect_DisabledFlag  = false;	// 不活性フラグ
 var agSKamokuSelect_LoadFlag      = false;	// ロード中フラグ
+var agSKamokuSelect_ExistsEigyosho = false;	// 連動元営業所セレクト有無
+
 
 $(function(){
 
@@ -48,7 +52,10 @@ $(function(){
 		if ($("#idSelect_SKamoku_FlagNoSelect").size()!= 0) {agSKamokuSelect_FlagNoSelect  = $("#idSelect_SKamoku_FlagNoSelect").val();}
 		if ($("#idSelect_SKamoku_Mode").size()        != 0) {agSKamokuSelect_SKamokuMode   = $("#idSelect_SKamoku_Mode").val();}
     }
-
+    
+    //連動元営業所セレクト有無
+    agSKamokuSelect_ExistsEigyosho = cfIsSingleSelectBox("idEigyoshoSelector");
+    
     // 親セレクトボックスとの連動を設定
     if (cfIsSelectBox("idSKigyoSelector") == true) {
 		// 企業選択が存在する場合 ⇒ 企業選択に連動
@@ -57,8 +64,17 @@ $(function(){
 		    cfLoadSKamokuSelect();
 		})
 	} else {
-		// 親セレクトが存在しない場合 ⇒ 最初のみ再読込み
-		cfLoadSKamokuSelect();
+        if (agSKamokuSelect_ExistsEigyosho) {
+            //営業所連動あり
+            // 営業所セレクト変更時、読込処理
+            $("#idEigyoshoSelector").change(function(){
+                cfLoadSKamokuSelect();
+            });
+        } else {
+            //連動無し
+    		// 親セレクトが存在しない場合 ⇒ 最初のみ再読込み
+    		cfLoadSKamokuSelect();
+        }
 	}
 
 	// 所属フォームリセット時処理
@@ -70,7 +86,9 @@ $(function(){
 		} else {
 			$("#" + agSKamokuSelect_FormId).bind("reset", function() {
 				agSKamokuSelect_InitFlag = true
-				cfLoadSKamokuSelect();
+                if (!agSKamokuSelect_ExistsEigyosho) {
+    				cfLoadSKamokuSelect();
+                }
 			})
 		}
 	}
@@ -90,6 +108,12 @@ function cfLoadSKamokuSelect() {
 	// 科目セレクト無効化
 	agSKamokuSelect_DisabledFlag = $("#idSKamokuSelector").attr("disabled");
 	$("#idSKamokuSelector").attr("disabled", "disabled");
+
+    // 選択営業所CD取得
+    var xEigyoshoCode = agSKamokuSelect_LogonEigyoCd;
+    if (agSKigyoSelect_ExistsEigyosho) {
+        xEigyoshoCode = $("#idEigyoshoSelector").val();
+    }
 
 	// 選択企業CD取得
 	var xSelKigyoCd = "0";
@@ -113,7 +137,7 @@ function cfLoadSKamokuSelect() {
 		(  "../../common_t/selectbox/s_kamoku/S_KamokuSelect_ajax.asp"
 		 , {  hidMode          : agSKamokuSelect_Mode
 		    , hidLogonShiireCd : agSKamokuSelect_LogonShiireCd
-		    , hidLogonEigyoCd  : agSKamokuSelect_LogonEigyoCd
+		    , hidLogonEigyoCd  : xEigyoshoCode
 		    , hidSelKigyoCd    : String(xSelKigyoCd)
 		    , hidInitSelected  : xInitVal
 		    , hidFlagNoSelect  : agSKamokuSelect_FlagNoSelect
@@ -122,14 +146,14 @@ function cfLoadSKamokuSelect() {
          , function(text, status) {cfLoadSKamokuSelect_CallBack(text, status);}
         );
 }
-// 企業セレクトの再読込み(コールバック)
+// 科目セレクトの再読込み(コールバック)
 function cfLoadSKamokuSelect_CallBack(text, status) {
 	if (status == "success") {
-		// 企業セレクト無効化解除(ロード前に有効だった場合のみ)
-		if (agSKamokuSelect_DisabledFlag == false) {
+		// 科目セレクト無効化解除(ロード前に有効だった場合のみ)
+		if (!agSKamokuSelect_DisabledFlag) {
 			$("#idSKamokuSelector").removeAttr("disabled");
 		}
-		// 企業セレクト変更イベント
+		// 科目セレクト変更イベント
 		$("#idSKamokuSelector").trigger("change");
 		// 初期表示フラグを下ろす
 		agSKamokuSelect_InitFlag = false;

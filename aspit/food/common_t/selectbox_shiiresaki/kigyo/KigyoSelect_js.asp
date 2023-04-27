@@ -7,6 +7,7 @@
 '*  更新履歴        : Rev 13.9.25  仕入先ログイン用追加 新規作成 by 吉村
 '*                  : Rev 14.4.15  新しいjQueryライブラリに対応 by 吉村
 '*                  : Rev 17.9.25  No.17_040 タイムアウトを無効化 by 鈴木
+'*                  : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190）「(ID名)_IdEigyoshoSelect」を追加 by 吉村
 '************************************************************************
 
 Sub csIncludeKigyoSelectHeader_Shiiresaki(ByVal vstrSelectBoxId, ByVal vblnDebugMode)
@@ -20,12 +21,15 @@ Sub csIncludeKigyoSelectHeader_Shiiresaki(ByVal vstrSelectBoxId, ByVal vblnDebug
 '*              : ・(ID名)_FlagNoSelect      : 選択無し表示フラグ(0:表示しない 1:表示する)
 '*              : ・(ID名)_NoSelectLabelType : 選択なし項目のラベル区分(0:"選択無し"、3:"全企業")
 '*              : ・(ID名)_ValueType         : 値の持ち方（0:企業CD、その他:エラー）
+'*              : ・(ID名)_IdEigyoshoSelect  : 連動させる連動元セレクトボックスのID(例："idEigyoshoSelector"・省略時連動無し)
+'*              : ・(ID名)_FlagKeepSelected  : 連動時値保持フラグ(0:保持しない 1:保持する)
 '*              : セレクトボックスの中身について、以下の通り
 '*              : ・vintValueType＝100(G_CON_S_KIGYO_SELECT_VALUE_TYPE_CODE)
 '*              :   Value : 企業CD
 '*              :   Text  : 企業名称
 '*  更新履歴    : Rev 13.9.25  仕入先ログイン用追加 新規作成 by 吉村
 '*              : Rev 17.9.25  No.17_040 タイムアウトを無効化 by 鈴木
+'*              : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190）「(ID名)_IdEigyoshoSelect」を追加 by 吉村
 '************************************************************************
 '■定数（Ajaxタイムアウト(msec)）
 Const X_CON_AJAX_TIMEOUT = 0
@@ -42,16 +46,22 @@ Dim xId_InitValue
 Dim xId_FlagNoSelect
 Dim xId_NoSelectLabelType
 Dim xId_ValueType
+Dim xId_IdEigyoshoSelect
+Dim xId_FlagKeepSelected
 	xId_InitValue			= xId_SelectBox & "_InitValue"
 	xId_FlagNoSelect		= xId_SelectBox & "_FlagNoSelect"
 	xId_NoSelectLabelType	= xId_SelectBox & "_NoSelectLabelType"
 	xId_ValueType			= xId_SelectBox & "_ValueType"
+	xId_IdEigyoshoSelect	= xId_SelectBox & "_IdEigyoshoSelect"
+	xId_FlagKeepSelected	= xId_SelectBox & "_FlagKeepSelected"
 
 '■変数（javaScript変数）
 Dim xAg_InitValue
 Dim xAg_FlagNoSelect
 Dim xAg_NoSelectLabelType
 Dim xAg_ValueType
+Dim xAg_IdEigyoshoSelect
+Dim xAg_FlagKeepSelected
 Dim xAg_SetValue			'設定値
 Dim xAg_IsValueUnique		'ValueTypeが一意性を持ち、日本語を含まない場合True(主キー・店舗INDEX等)
 Dim xAg_InitFlag			'初期表示フラグ
@@ -61,6 +71,8 @@ Dim xAg_LoadFlag			'ロード中フラグ
 	xAg_FlagNoSelect		= "ag_" & xId_SelectBox & "_FlagNoSelect"
 	xAg_NoSelectLabelType	= "ag_" & xId_SelectBox & "_NoSelectLabelType"
 	xAg_ValueType			= "ag_" & xId_SelectBox & "_ValueType"
+	xAg_IdEigyoshoSelect	= "ag_" & xId_SelectBox & "_IdEigyoshoSelect"
+	xAg_FlagKeepSelected	= "ag_" & xId_SelectBox & "_FlagKeepSelected"
 	xAg_SetValue			= "ag_" & xId_SelectBox & "_SetValue"
 	xAg_IsValueUnique		= "ag_" & xId_SelectBox & "_IsValueUnique"
 	xAg_InitFlag			= "ag_" & xId_SelectBox & "_InitFlag"
@@ -75,6 +87,8 @@ var <% = xAg_InitValue			%> = "0";
 var <% = xAg_FlagNoSelect		%> = "1";
 var <% = xAg_NoSelectLabelType	%> = "<% = G_CON_NOSELECT_LABEL_TYPE_DEFAULT %>";
 var <% = xAg_ValueType			%> = "<% = G_CON_S_KIGYO_SELECT_VALUE_TYPE_CODE %>";
+var <% = xAg_IdEigyoshoSelect	%> = "";
+var <% = xAg_FlagKeepSelected	%> = "0";
 var <% = xAg_SetValue			%> = "0";
 var <% = xAg_IsValueUnique		%> = false;
 var <% = xAg_InitFlag			%> = true;
@@ -89,6 +103,8 @@ $(function(){
 		if ($("#<% = xId_FlagNoSelect		%>").size() != 0) {<% = xAg_FlagNoSelect		%> = $("#<% = xId_FlagNoSelect		%>").val();}
 		if ($("#<% = xId_NoSelectLabelType	%>").size() != 0) {<% = xAg_NoSelectLabelType	%> = $("#<% = xId_NoSelectLabelType	%>").val();}
 		if ($("#<% = xId_ValueType			%>").size() != 0) {<% = xAg_ValueType			%> = $("#<% = xId_ValueType			%>").val();}
+		if ($("#<% = xId_IdEigyoshoSelect	%>").size() != 0) {<% = xAg_IdEigyoshoSelect	%> = $("#<% = xId_IdEigyoshoSelect	%>").val();}
+		if ($("#<% = xId_FlagKeepSelected	%>").size() != 0) {<% = xAg_FlagKeepSelected	%> = $("#<% = xId_FlagKeepSelected	%>").val();}
 		switch (<% = xAg_ValueType %>) {
 		case "<% = G_CON_S_KIGYO_SELECT_VALUE_TYPE_CODE %>":
 		case "<% = G_CON_KIGYO_SELECT_VALUE_TYPE_CODE %>":
@@ -131,19 +147,36 @@ $(function(){
 			return false;
 		});
 	}
-	<%
-	' 所属フォームリセット時処理
-	' ・内容初期化処理呼出
-	%>
-	if (agSelect_Common_FormId != "") {
-		$("#" + agSelect_Common_FormId).bind("reset", function() {
-			<% = xAg_InitFlag %> = true;
-			<% = xAg_SetValue %> = <% = xAg_InitValue %>;
-			cfLoadSelect_<% = xId_SelectBox %>();
-		});
-	}
-	<% '初回の内容初期化処理呼出 %>
-	cfLoadSelect_<% = xId_SelectBox %>();
+    if (<% = xAg_IdEigyoshoSelect %> != "" && cfIsSingleSelectBox(<% = xAg_IdEigyoshoSelect %>)) {
+        //営業所連動あり
+        $("#" + <% = xAg_IdEigyoshoSelect %>).change(function(){
+            if (<% = xAg_FlagKeepSelected %> == "1" && !<% = xAg_InitFlag %>) {
+                <% = xAg_InitFlag %> = true;
+            }
+            cfLoadSelect_<% = xId_SelectBox %>();
+        });
+        if (agSelect_Common_FormId != "") {
+            $("#" + agSelect_Common_FormId).bind("reset", function() {
+                <% = xAg_SetValue %> = <% = xAg_InitValue %>;
+                <% = xAg_InitFlag %> = true;
+            });
+        }
+    } else {
+        //連動無し
+    	<%
+    	' 所属フォームリセット時処理
+    	' ・内容初期化処理呼出
+    	%>
+    	if (agSelect_Common_FormId != "") {
+    		$("#" + agSelect_Common_FormId).bind("reset", function() {
+    			<% = xAg_InitFlag %> = true;
+    			<% = xAg_SetValue %> = <% = xAg_InitValue %>;
+    			cfLoadSelect_<% = xId_SelectBox %>();
+    		});
+    	}
+    	<% '初回の内容初期化処理呼出 %>
+    	cfLoadSelect_<% = xId_SelectBox %>();
+    }
 })
 <%
 '************************************************************************
@@ -171,6 +204,12 @@ function cfLoadSelect_<% = xId_SelectBox %>() {
 	<% = xAg_DisabledFlag %> = $("#<% = xId_SelectBox %>").prop("disabled");
 	$("#<% = xId_SelectBox %>").prop("disabled", true);
 	
+    <%' 選択営業所CD取得 %>
+    var xEigyoshoCode = agSelect_Common_LogonEigyoshoCd;
+    if (cfIsSingleSelectBox(<% = xAg_IdEigyoshoSelect %>)) {
+        xEigyoshoCode = $("#" + <% = xAg_IdEigyoshoSelect %>).val();
+    }
+	
 	<%' Ajax処理実施 %>
 	$.ajaxSetup({timeout:<% = X_CON_AJAX_TIMEOUT %>, type:"POST"});
 	$("#<% = xId_SelectBox %>").load
@@ -179,7 +218,7 @@ function cfLoadSelect_<% = xId_SelectBox %>() {
 			, intMstReferType			: agSelect_Common_MstReferType
 			, intFlagMaintenanceOnly	: agSelect_Common_FlagMaintenanceOnly
 			, lngLogonShiiresakiCd		: agSelect_Common_LogonShiiresakiCd
-			, intLogonEigyoshoCd		: agSelect_Common_LogonEigyoshoCd
+			, intLogonEigyoshoCd		: xEigyoshoCode
 			, intTenpoKubun				: agSelect_Common_TenpoKubun
 			, strKitenDay				: agSelect_Common_KitenDay
 			, intFlgNoSelect			: <% = xAg_FlagNoSelect %>
