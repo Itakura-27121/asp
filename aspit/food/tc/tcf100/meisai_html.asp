@@ -187,7 +187,7 @@ Sub asCreateHtml_KouteihyoMeisai()
             Case "R11_A001"
                 xstrSubHeaderLabel = "アレルゲン7品目（○：含む、×：含まない、－：未入力、＊：後日登録）"
             Case "R11_A002"
-                xstrSubHeaderLabel = "アレルゲン28品目（○：含む、×：含まない、－：未入力、＊：後日登録）"
+                xstrSubHeaderLabel = "アレルゲン" & P_CON_TOTAL_ALLERGEN_CATEGORY & "品目（○：含む、×：含まない、－：未入力、＊：後日登録）"
             Case "R11_N001"
                 xstrSubHeaderLabel = "栄養成分表示"
             End Select

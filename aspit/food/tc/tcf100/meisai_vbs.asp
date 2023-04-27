@@ -319,7 +319,7 @@ Function afInsertWork_MeisaiSearch(ByVal vlngGeneration)
     xSql = xSql & "  , [MNT_調理工程表_帳票項目ID].[帳票項目ID] "
     '世代=0(最新)の調理工程表IDに紐づくレイアウトの表示内容IDの取得（アレルゲン情報は登録が無いので履歴データから取得）
     xSql = xSql & "  , CASE "
-    xSql = xSql & "    WHEN [MNT_調理工程表_帳票項目ID].[帳票項目ID] BETWEEN 'R11_A01' AND 'R11_A28' "
+    xSql = xSql & "    WHEN [MNT_調理工程表_帳票項目ID].[帳票項目ID] BETWEEN 'R11_A01' AND 'R11_A" & P_CON_TOTAL_ALLERGEN_CATEGORY & "' "
     xSql = xSql & "    THEN ISNULL(アレルゲン.[表示内容ID],[MNT_調理工程表_帳票項目ID].[帳票項目ID]) "
     xSql = xSql & "    WHEN [MNT_調理工程表_帳票項目ID].[帳票項目ID] BETWEEN 'R11_N01' AND 'R11_N06' "
     xSql = xSql & "    THEN ISNULL(栄養成分.[表示内容ID],[MNT_調理工程表_帳票項目ID].[帳票項目ID]) "
@@ -332,7 +332,7 @@ Function afInsertWork_MeisaiSearch(ByVal vlngGeneration)
     xSql = xSql & "  , [C_履歴_調理工程表].[公開日時]"
     xSql = xSql & "  , [C_調理工程表].[選択レイアウトCD]"
     xSql = xSql & "  , CASE "
-    xSql = xSql & "    WHEN [MNT_調理工程表_帳票項目ID].[帳票項目ID] BETWEEN 'R11_A01' AND 'R11_A28' "
+    xSql = xSql & "    WHEN [MNT_調理工程表_帳票項目ID].[帳票項目ID] BETWEEN 'R11_A01' AND 'R11_A" & P_CON_TOTAL_ALLERGEN_CATEGORY & "' "
     xSql = xSql & "    THEN ISNULL(アレルゲン.[入力値],0) "
     xSql = xSql & "    WHEN [MNT_調理工程表_帳票項目ID].[帳票項目ID] BETWEEN 'R11_N01' AND 'R11_N06' "
     xSql = xSql & "    THEN ISNULL(栄養成分.[入力値],'') "
@@ -365,7 +365,7 @@ Function afInsertWork_MeisaiSearch(ByVal vlngGeneration)
     xSql = xSql & "  LEFT JOIN [C_履歴_調理工程表詳細] AS アレルゲン WITH (NOLOCK) "
     xSql = xSql & "    ON アレルゲン.[調理工程表履歴ID] = [C_履歴_調理工程表].[調理工程表履歴ID] "
     xSql = xSql & "    AND アレルゲン.[表示内容ID] = [MNT_調理工程表_帳票項目ID].[帳票項目ID] "
-    xSql = xSql & "    AND アレルゲン.[表示内容ID] BETWEEN 'R11_A01' AND 'R11_A28' "
+    xSql = xSql & "    AND アレルゲン.[表示内容ID] BETWEEN 'R11_A01' AND 'R11_A" & P_CON_TOTAL_ALLERGEN_CATEGORY & "' "
     xSql = xSql & "  LEFT JOIN [C_履歴_調理工程表詳細] AS 栄養成分 WITH (NOLOCK) "
     xSql = xSql & "    ON 栄養成分.[調理工程表履歴ID] = [C_履歴_調理工程表].[調理工程表履歴ID] "
     xSql = xSql & "    AND 栄養成分.[表示内容ID] = [MNT_調理工程表_帳票項目ID].[帳票項目ID] "
@@ -376,7 +376,7 @@ Function afInsertWork_MeisaiSearch(ByVal vlngGeneration)
     xSql = xSql & "   OR アレルゲン.表示内容ID IS NOT NULL "
     xSql = xSql & "   OR 栄養成分.表示内容ID IS NOT NULL "
     xSql = xSql & "   OR [MNT_調理工程表_帳票項目ID].[帳票項目ID] in ('R11_A00','R11_N00')"
-    xSql = xSql & "   OR [MNT_調理工程表_帳票項目ID].[帳票項目ID] BETWEEN 'R11_A01' AND 'R11_A28'"
+    xSql = xSql & "   OR [MNT_調理工程表_帳票項目ID].[帳票項目ID] BETWEEN 'R11_A01' AND 'R11_A" & P_CON_TOTAL_ALLERGEN_CATEGORY & "'"
     xSql = xSql & "   OR [MNT_調理工程表_帳票項目ID].[帳票項目ID] BETWEEN 'R11_N01' AND 'R11_N06'"
 
     'INSERT実行
@@ -467,105 +467,18 @@ Function afUpdateWorkData_LayoutInfo_ByContentsId()
     Dim xParameterList
     Dim xDBSelectResult
     Dim xDBResult
+    Dim xAllergenInfoDBResult   'アレルゲン情報格納用
     Dim xIdx_A   'アレルゲン配列用インデックス
     Dim xIdx_N   '栄養成分配列用インデックス
     Dim xarrIdx     '非表示となる[表示内容ID]リスト作成用インデックス
 
     Dim xblnAllergenInfoDispFlg     'アレルゲン情報を表示するか否か
     Dim xblnNutritionalInfoDispFlg  '栄養成分情報を表示するか否か
-    Dim xlngAllergenCount           'アレルゲン品目数（7:アレルゲン7品目 28:アレルゲン28品目）
+    Dim xlngAllergenCount           'アレルゲン品目数（7:アレルゲン7品目 29:アレルゲン29品目）
     Dim xstrNotDisplayContentsIdList    '非表示となる[表示内容ID]のリスト（カンマ区切り）    
 
-    Dim xarrAllergenInfo(1,27)      'アレルゲン情報格納配列
     Dim xarrNutritionalInfo(1,5)    '栄養成分情報格納配列
 
-
-    '--アレルゲン情報のセット--
-
-    xarrAllergenInfo(0,0) = "'R11_A01'"
-    xarrAllergenInfo(1,0) = "'えび'"
-
-    xarrAllergenInfo(0,1) = "'R11_A02'"
-    xarrAllergenInfo(1,1) = "'かに'"
-
-    xarrAllergenInfo(0,2) = "'R11_A03'"
-    xarrAllergenInfo(1,2) = "'小麦'"
-
-    xarrAllergenInfo(0,3) = "'R11_A04'"
-    xarrAllergenInfo(1,3) = "'そば'"
-
-    xarrAllergenInfo(0,4) = "'R11_A05'"
-    xarrAllergenInfo(1,4) = "'卵'"
-
-    xarrAllergenInfo(0,5) = "'R11_A06'"
-    xarrAllergenInfo(1,5) = "'乳'"
-    
-    xarrAllergenInfo(0,6) = "'R11_A07'"
-    xarrAllergenInfo(1,6) = "'落花生'"
-    
-    xarrAllergenInfo(0,7) = "'R11_A08'"
-    xarrAllergenInfo(1,7) = "'あわび'"
-
-    xarrAllergenInfo(0,8) = "'R11_A09'"
-    xarrAllergenInfo(1,8) = "'いか'"
-
-    xarrAllergenInfo(0,9) = "'R11_A10'"
-    xarrAllergenInfo(1,9) = "'いくら'"
-
-    xarrAllergenInfo(0,10) = "'R11_A11'"
-    xarrAllergenInfo(1,10) = "'オレンジ'"
-
-    xarrAllergenInfo(0,11) = "'R11_A12'"
-    xarrAllergenInfo(1,11) = "'ｶｼｭｰﾅｯﾂ'"
-
-    xarrAllergenInfo(0,12) = "'R11_A13'"
-    xarrAllergenInfo(1,12) = "'ｷｳｲﾌﾙｰﾂ'"
-
-    xarrAllergenInfo(0,13) = "'R11_A14'"
-    xarrAllergenInfo(1,13) = "'牛肉'"
-
-    xarrAllergenInfo(0,14) = "'R11_A15'"
-    xarrAllergenInfo(1,14) = "'くるみ'"
-
-    xarrAllergenInfo(0,15) = "'R11_A16'"
-    xarrAllergenInfo(1,15) = "'ごま'"
-
-    xarrAllergenInfo(0,16) = "'R11_A17'"
-    xarrAllergenInfo(1,16) = "'さけ'"
-
-    xarrAllergenInfo(0,17) = "'R11_A18'"
-    xarrAllergenInfo(1,17) = "'さば'"
-
-    xarrAllergenInfo(0,18) = "'R11_A19'"
-    xarrAllergenInfo(1,18) = "'大豆'"
-
-    xarrAllergenInfo(0,19) = "'R11_A20'"
-    xarrAllergenInfo(1,19) = "'鶏肉'"
-
-    xarrAllergenInfo(0,20) = "'R11_A21'"
-    xarrAllergenInfo(1,20) = "'バナナ'"
-
-    xarrAllergenInfo(0,21) = "'R11_A22'"
-    xarrAllergenInfo(1,21) = "'豚肉'"
-
-    xarrAllergenInfo(0,22) = "'R11_A23'"
-    xarrAllergenInfo(1,22) = "'まつたけ'"
-
-    xarrAllergenInfo(0,23) = "'R11_A24'"
-    xarrAllergenInfo(1,23) = "'もも'"
-
-    xarrAllergenInfo(0,24) = "'R11_A25'"
-    xarrAllergenInfo(1,24) = "'やまいも'"
-
-    xarrAllergenInfo(0,25) = "'R11_A26'"
-    xarrAllergenInfo(1,25) = "'りんご'"
-
-    xarrAllergenInfo(0,26) = "'R11_A27'"
-    xarrAllergenInfo(1,26) = "'ゼラチン'"
-
-    xarrAllergenInfo(0,27) = "'R11_A28'"
-    xarrAllergenInfo(1,27) = "'魚介類'"
-    '---------
 
     '--栄養成分情報のセット--
     xarrNutritionalInfo(0,0) = "'R11_N01'"
@@ -601,7 +514,7 @@ Function afUpdateWorkData_LayoutInfo_ByContentsId()
     xSql = xSql & "   , ISNULL([WC_調理工程表変更履歴].[項目非表示化], 1) AS 項目非表示化 "
     xSql = xSql & "   , CASE ISNULL([WC_調理工程表変更履歴].[表示内容ID], '') "
     xSql = xSql & "     WHEN 'R11_A001' THEN 7 "
-    xSql = xSql & "     WHEN 'R11_A002' THEN 28 "
+    xSql = xSql & "     WHEN 'R11_A002' THEN " & P_CON_TOTAL_ALLERGEN_CATEGORY
     xSql = xSql & "     ELSE 0 "
     xSql = xSql & "     END AS アレルゲン品目数"
     xSql = xSql & " FROM [MNT_調理工程表_帳票項目ID] WITH(NOLOCK) "
@@ -657,6 +570,50 @@ Function afUpdateWorkData_LayoutInfo_ByContentsId()
     End Select
     xParameterList.Clear()
 
+        '--------------------------------------------------
+    'アレルゲン情報を取得
+    '--------------------------------------------------
+
+    'SQL文
+    xSql = ""
+    xSql = xSql & " SELECT DISTINCT"
+    xSql = xSql & "  [WC_調理工程表変更履歴].[表示内容ID]"
+    xSql = xSql & " ,[MNT_調理工程表_帳票項目ID].[標準内容]"
+    xSql = xSql & " ,[MNT_調理工程表_帳票項目ID_アレルゲン項目].[表示順]"
+    xSql = xSql & " FROM [WC_調理工程表変更履歴]"
+    xSql = xSql & " INNER JOIN [MNT_調理工程表_帳票項目ID] WITH (NOLOCK) "
+    xSql = xSql & "    ON [WC_調理工程表変更履歴].[帳票項目ID] = [MNT_調理工程表_帳票項目ID].[帳票項目ID] "
+    xSql = xSql & " INNER JOIN [MNT_調理工程表_帳票項目ID_アレルゲン項目] WITH (NOLOCK) "
+    xSql = xSql & "    ON [WC_調理工程表変更履歴].[帳票項目ID] = [MNT_調理工程表_帳票項目ID_アレルゲン項目].[帳票項目ID] "
+    xSql = xSql & " WHERE [SESSIONID] = ?"
+    xSql = xSql & " AND [作成日時] = ?"
+    xSql = xSql & " AND [サーバー名] = ?"
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名, varchar(20)
+    xSql = xSql & " AND [WC_調理工程表変更履歴].[帳票項目ID] BETWEEN ? AND ?"
+    Call xParameterList.AddVarchar("R11_A01", 7)     '帳票項目ID:varchar(7)
+    Call xParameterList.AddVarchar("R11_A" & P_CON_TOTAL_ALLERGEN_CATEGORY & "", 7)     '帳票項目ID:varchar(7)
+    xSql = xSql & " ORDER BY [MNT_調理工程表_帳票項目ID_アレルゲン項目].[表示順] "
+
+    Set xAllergenInfoDBResult = cfSelectArrayData(xSql, xParameterList, "afUpdateWorkData_LayoutInfo_ByContentsId(meisai_vbs.asp)")
+    Select Case xAllergenInfoDBResult.Code
+    Case SQL_SUCCESS
+    Case SQL_DATA_NONE
+        Call csOutputSqlLogError_Param("afUpdateWorkData_LayoutInfo_ByContentsId(meisai_vbs.asp):SQL_DATA_NONE", xSql, xParameterList)
+        aplngErrorCode = G_CON_RESULT_CODE_NG
+        Exit Function
+    Case Else
+        'SQL_NG
+        If xAllergenInfoDBResult.IsSystemRetryPossible() Then
+            aplngErrorCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngErrorCode = G_CON_RESULT_CODE_NG
+        End If
+        Exit Function
+    End Select
+    xParameterList.Clear()
+
     '--------------------------------------------------
     '非表示となる[表示内容ID]をカンマ区切りでセット（SQLのIN句で使用する）
     '--------------------------------------------------
@@ -670,11 +627,11 @@ Function afUpdateWorkData_LayoutInfo_ByContentsId()
         xarrIdx = xlngAllergenCount
     End If
 
-    For xIdx_A = xarrIdx To UBound(xarrAllergenInfo,2)
+    For xIdx_A = xarrIdx To xAllergenInfoDBResult.RecordCnt - 1
         If xstrNotDisplayContentsIdList = "" Then
-            xstrNotDisplayContentsIdList = xarrAllergenInfo(0, xIdx_A)
+            xstrNotDisplayContentsIdList = "'" & Cstr(xAllergenInfoDBResult.RecordTbl(0, xIdx_A)) & "'"
         Else
-            xstrNotDisplayContentsIdList = xstrNotDisplayContentsIdList & "," & xarrAllergenInfo(0, xIdx_A)
+            xstrNotDisplayContentsIdList = xstrNotDisplayContentsIdList & ",'" & Cstr(xAllergenInfoDBResult.RecordTbl(0, xIdx_A)) & "'"
         End If
     Next
 
@@ -707,8 +664,8 @@ Function afUpdateWorkData_LayoutInfo_ByContentsId()
     If xblnAllergenInfoDispFlg Then
         'アレルゲン情報のセット
         For xIdx_A = 0 To xlngAllergenCount - 1
-            xSql = xSql & "    WHEN [表示内容ID] = "& xarrAllergenInfo(0, xIdx_A)
-            xSql = xSql & "     THEN " & xarrAllergenInfo(1, xIdx_A)
+            xSql = xSql & "    WHEN [表示内容ID] = '" & Cstr(xAllergenInfoDBResult.RecordTbl(0, xIdx_A)) & "'"
+            xSql = xSql & "     THEN '" & Cstr(xAllergenInfoDBResult.RecordTbl(1, xIdx_A))& "'"
         Next
     End If
     If xblnNutritionalInfoDispFlg Then
@@ -728,8 +685,13 @@ Function afUpdateWorkData_LayoutInfo_ByContentsId()
         xSql = xSql & "     END "
     End If
     xSql = xSql & "  ,[項目No] = CASE "
-    xSql = xSql & "    WHEN [表示内容ID] in (" & P_CON_CONTENTS_ID_ALLERGEN_CATEGORY & ")"
-    xSql = xSql & "     THEN 99"
+    'アレルゲン情報のセット
+    xSql = xSql & "    WHEN [表示内容ID] IN ('R11_A001','R11_A002') "
+    xSql = xSql & "     THEN 0 "
+    For xIdx_A = 0 To xlngAllergenCount - 1
+        xSql = xSql & "    WHEN [表示内容ID] = '" & Cstr(xAllergenInfoDBResult.RecordTbl(0, xIdx_A))& "'"
+        xSql = xSql & "     THEN " & xAllergenInfoDBResult.RecordTbl(2,xIdx_A)
+    Next
     xSql = xSql & "     ELSE [項目No]"
     xSql = xSql & "     END "
     xSql = xSql & " WHERE [SESSIONID] = ?"
