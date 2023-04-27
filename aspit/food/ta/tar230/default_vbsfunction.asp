@@ -14,6 +14,7 @@ Response.Charset = "Shift_JIS"
 ' ■変数定義 
 '************************************************************************
 '参照期間用項目
+Dim apstrSysDateTime        'システム日付（yyyy/MM/dd hh:mm:ss）
 Dim apstrLimitMessage       '参照期間メッセージ
 Dim aplngLimitNendo         '下限年度(yyyy)
 Dim apstrLimitGatsudo       '下限月度(yyyy/MM)
@@ -26,7 +27,7 @@ Dim errorMessageCd          'エラーメッセージCD
 '************************************************************************
 ' ■定数定義 
 '************************************************************************
-Const P_CON_TENPO_KUBUN	 = 0        '店舗区分「0：店舗」
+Const P_CON_TENPO_KUBUN	 = 0        '店舗区分「0：店舗/１：本部」
 
 Function afGetLimitDateForKigyoUser()
 '************************************************************************
@@ -39,7 +40,9 @@ Function afGetLimitDateForKigyoUser()
     Dim xResultCode
     Dim xReferLimitDate
     afGetLimitDateForKigyoUser = False
+
     xResultCode = cfGetReferLimitDateByKey_ForKigyoUser(apstrPGID, xReferLimitDate)
+
     Select Case xResultCode
     Case SQL_SUCCESS, SQL_DATA_NONE
         'SQL_OK
@@ -56,8 +59,7 @@ Function afGetLimitDateForKigyoUser()
             '年（月度）を設定(yyyy)
             aplngLimitGatsudoY = Left(apstrLimitGatsudo, 4)
             '年（日付）を設定(yyyy)
-            aplngLimitDateY = Left(apstrLimitDate, 4)
-           
+            aplngLimitDateY = Left(apstrLimitDate, 4)           
         End If
     Case Else
         'SQL_NG
@@ -71,60 +73,79 @@ Function afGetLimitDateForKigyoUser()
     afGetLimitDateForKigyoUser = True
 End Function
 
-Function afGetLimitDate(Byval apstrSelKigyo)
+Function afGetLimitDateWorkTable()
 '************************************************************************
 '*  関数名      : Function afGetLimitDate
-'*  機能概要    : 参照期間の取得処理（FCジー／ザー・SVRユーザー用）
+'*  機能概要    : 参照期間のワークテーブル作成（FCジー／ザー・SVRユーザー用）
 '*  引数        : 
 '*  備考        : 
 '*  更新履歴　  : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
 '************************************************************************
-    Dim xResultCodeDateWorkTable
     Dim xResultCode
-    Dim xReferLimitDate
-    afGetLimitDate = False
+    afGetLimitDateWorkTable = False
+
     '処理モード（プログラムID右1桁）
     apintFcMode = CInt(Right(Session("PROCID"),1))
 
+    'システム日付取得
+    apstrSysDateTime = cfSetDatetime()
+
     'ワークテーブルの初期化
-    xResultCodeDateWorkTable = cfInitializeReferLimitDateWorkTableByKey(apstrPGID, apstrSysDate, apintFcMode, P_CON_TENPO_KUBUN, apstrKiten, "")
-    Select Case xResultCodeDateWorkTable
+    xResultCode = cfInitializeReferLimitDateWorkTableByKey(apstrPGID, apstrSysDateTime, apintFcMode, P_CON_TENPO_KUBUN, apstrKiten, "")
+
+    Select Case xResultCode
     Case SQL_SUCCESS, SQL_DATA_NONE
         'SQL_OK
-        '参照日付の取得
-        If apstrSelKigyo <> 0 Then
-            xResultCode = cfGetReferLimitDateByKey_ByWorkTable(apstrPGID, apstrSelKigyo, apstrSysDate, xReferLimitDate)   
+    Case Else
+        'SQL_NG
+        If cfSystemRetryPossible(xResultCode) Then
+            errorMessageCd = SQL_NG
         Else
-            '選択無し、またはSVRユーザの場合
-            xResultCode = cfGetReferLimitDateByKey_ByWorkTable(apstrPGID, "", apstrSysDate, xReferLimitDate) 
+            errorMessageCd = G_CON_RESULT_CODE_NG
         End If
-           
-        Select Case xResultCodeDateWorkTable
-        Case SQL_SUCCESS, SQL_DATA_NONE
-            If xReferLimitDate.LimitDate <> "" Then
-                '参照期間の開始日付が空でない場合
-                '参照期間メッセージを設定
-                apstrLimitMessage = xReferLimitDate.LimitText
-                '下限年度を設定(yyyy)
-                aplngLimitNendo = xReferLimitDate.LimitNendo
-                '下限月度を設定(yyyy/MM)
-                apstrLimitGatsudo = xReferLimitDate.LimitGatsudo
-                '下限日付を設定(yyyy/MM/dd)
-                apstrLimitDate = xReferLimitDate.LimitDate
-                '年（月度）を設定(yyyy)
-                aplngLimitGatsudoY = Left(apstrLimitGatsudo, 4)
-                '年（日付）を設定(yyyy)
-                aplngLimitDateY = Left(apstrLimitDate, 4)           
-            End If
-        Case Else
-            'SQL_NG
-            If cfSystemRetryPossible(xResultCode) Then
-                errorMessageCd = SQL_NG
-            Else
-                errorMessageCd = G_CON_RESULT_CODE_NG
-            End If
-            Exit Function
-        End Select
+        Exit Function
+    End Select
+    afGetLimitDateWorkTable = True
+End Function
+    
+Function afGetLimitDate(Byval apstrPGID, Byval apstrSelKigyo, Byval apstrSysDateTime)
+'************************************************************************
+'*  関数名      : Function afGetLimitDate
+'*  機能概要    : 参照期間の取得処理（FCジー／ザー・SVRユーザー用）
+'*  引数        : apstrSelKigyo：選択した企業CD（SVRユーザの場合と「選択無し」を指定した場合、初期表示の場合は0が入る）
+'*              : apstrSysDateTime：ワークテーブル作成日時(yyyy/MM/dd hh:mm:ss)
+'*  備考        : 
+'*  更新履歴　  : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
+'************************************************************************
+    Dim xResultCode
+    Dim xReferLimitDate
+    afGetLimitDate = False
+
+    '参照日付の取得
+    If apstrSelKigyo <> 0 Then
+        xResultCode = cfGetReferLimitDateByKey_ByWorkTable(apstrPGID, apstrSelKigyo, apstrSysDateTime, xReferLimitDate)   
+    Else
+        '選択無し、またはSVRユーザの場合
+        xResultCode = cfGetReferLimitDateByKey_ByWorkTable(apstrPGID, "", apstrSysDateTime, xReferLimitDate) 
+    End If
+
+    Select Case xResultCode
+    Case SQL_SUCCESS, SQL_DATA_NONE
+        If xReferLimitDate.LimitDate <> "" Then
+            '参照期間の開始日付が空でない場合
+            '参照期間メッセージを設定
+            apstrLimitMessage = xReferLimitDate.LimitText
+            '下限年度を設定(yyyy)
+            aplngLimitNendo = xReferLimitDate.LimitNendo
+            '下限月度を設定(yyyy/MM)
+            apstrLimitGatsudo = xReferLimitDate.LimitGatsudo
+            '下限日付を設定(yyyy/MM/dd)
+            apstrLimitDate = xReferLimitDate.LimitDate
+            '年（月度）を設定(yyyy)
+            aplngLimitGatsudoY = Left(apstrLimitGatsudo, 4)
+            '年（日付）を設定(yyyy)
+            aplngLimitDateY = Left(apstrLimitDate, 4)           
+        End If
     Case Else
         'SQL_NG
         If cfSystemRetryPossible(xResultCode) Then
@@ -136,5 +157,4 @@ Function afGetLimitDate(Byval apstrSelKigyo)
     End Select
     afGetLimitDate = True
 End Function
-
 %>

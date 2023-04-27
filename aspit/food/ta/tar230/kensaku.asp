@@ -573,8 +573,10 @@ Dim xIdx
   <tr><td>
       <%'TODO:参照期間メッセージ表示【以降4行追加】（このコメントは削除します） %>
       <%If Trim(Session("ComType")) <> CON_ASPIT and apstrLimitMessage <> "" Then%>
-            <!-- 参照期間メッセージ -->
-            <span class="forMessage"><%cwStr(apstrLimitMessage)%></span>
+          <!-- 参照期間メッセージ -->
+          <span id="idSanshoArea">
+              <span class="forMessage"><%cwStr(apstrLimitMessage)%></span>
+          </span>
       <%End If%>
 <!-- ﾘｾｯﾄﾎﾞﾀﾝ -->
 	<table align="right">
@@ -682,6 +684,10 @@ Sub asMakeCommonHiddenHTML()
     	<input type="hidden" id="idTaCommon_MinYear_Day_To"       value="<%=CInt(Left(apstrSysDate, 4)) - URIAGE_YEARRANGE_PREV%>">
     <% End If %>
 	
+<%'参照期間取得用隠し項目 %>
+	<input type="hidden" id="idSanshoSel"   value="">
+    <input type="hidden" name="hidSysDateTime" value="<% cwStr(apstrSysDateTime) %>" />
+
 <!-- PDF帳票設定用 -->
 	<input type="hidden" name="hidPage">
 	<input type="hidden" name="hidDate">
