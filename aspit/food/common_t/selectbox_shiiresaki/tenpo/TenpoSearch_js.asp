@@ -10,6 +10,7 @@
 '*                  : Rev 14.9.24  jQueryのattrを廃止 by 鈴木
 '*                  : Rev 15.3.18  表示外の選択状態まで変わってしまうバグの修正 by 吉村
 '*                  : Rev 17.9.25  No.17_040 タイムアウトを無効化 by 鈴木
+'*                  : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190）「(ID名)_IdEigyoshoSelect」を追加 by 吉村
 '************************************************************************
 
 Sub csIncludeTenpoSearchHeader_Shiiresaki(ByVal vblnIsSecond, ByVal vblnDebugMode)
@@ -21,6 +22,7 @@ Sub csIncludeTenpoSearchHeader_Shiiresaki(ByVal vblnIsSecond, ByVal vblnDebugMod
 '*  備考        :
 '*  更新履歴    : Rev 13.9.25  仕入先ログイン用追加 新規作成 by 吉村
 '*              : Rev 17.9.25  No.17_040 タイムアウトを無効化 by 鈴木
+'*              : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190）「(ID名)_IdEigyoshoSelect」を追加 by 吉村
 '************************************************************************
 '■定数（Ajaxタイムアウト(msec)）
 Const X_CON_AJAX_TIMEOUT = 0
@@ -35,6 +37,7 @@ Dim xSecond
 <!--
 <%'呼出元情報'%>
 var agTenpoSearch<% = xSecond %>_Shiiresaki_Id_SelectBox    = "idTenpoSelector";
+var agTenpoSearch<% = xSecond %>_Shiiresaki_Id_EigyoshoSelect = "idEigyoshoSelector";
 var agTenpoSearch<% = xSecond %>_Shiiresaki_Id_KigyoSelect  = "idKigyoSelector";
 var agTenpoSearch<% = xSecond %>_Shiiresaki_Id_BunsekiGroup = "selBunsekiGroup";<%'現在、"Id_BunsekiGroup"は指定されていない模様。"selBunsekiGroup"が定義されているのは売上比較分析(tar810)のみ'%>
 var agTenpoSearch<% = xSecond %>_Shiiresaki_ValueType       = "<% = G_CON_S_TENPO_SELECT_VALUE_TYPE_CODE %>";
@@ -57,6 +60,10 @@ $(function(){
 		var xLayerTop  = undefined;	<%' 検索レイヤーのTOP位置 '%>
 		var xLayerLeft = undefined;	<%' 検索レイヤーのLEFT位置 '%>
 		if ($(this).children(".Id_SelectBox").size()    != 0) {agTenpoSearch<% = xSecond %>_Shiiresaki_Id_SelectBox    = $(this).children(".Id_SelectBox").val();}
+        var _IdEigyoshoSelect = agTenpoSearch<% = xSecond %>_Shiiresaki_Id_SelectBox + "_IdEigyoshoSelect";
+        if ($("#" + _IdEigyoshoSelect).size() != 0) {
+            agTenpoSearch<% = xSecond %>_Shiiresaki_Id_EigyoshoSelect = $("#" + _IdEigyoshoSelect).val();
+        }
 		if ($(this).children(".Id_KigyoSelect").size()  != 0) {agTenpoSearch<% = xSecond %>_Shiiresaki_Id_KigyoSelect  = $(this).children(".Id_KigyoSelect").val();}
 		if ($(this).children(".Id_BunsekiGroup").size() != 0) {agTenpoSearch<% = xSecond %>_Shiiresaki_Id_BunsekiGroup = $(this).children(".Id_BunsekiGroup").val();}
 		if ($(this).children(".FlgTenpoTanka").size()   != 0) {agTenpoSearch<% = xSecond %>_Shiiresaki_FlgTenpoTanka   = $(this).children(".FlgTenpoTanka").val();}
@@ -188,6 +195,11 @@ function cfExecuteTenpoSearch<% = xSecond %>_Shiiresaki(vPageHoukou, vRcdNumber)
 			agTenpoSearch<% = xSecond %>_Shiiresaki_BunsekiGroup = $("#" + agTenpoSearch<% = xSecond %>_Shiiresaki_Id_BunsekiGroup).val();
 		}
 	}
+    <%' 選択営業所CD取得 '%>
+    var xEigyoshoCode = agSelect_Common_LogonEigyoshoCd;
+    if (cfIsSingleSelectBox(agTenpoSearch<% = xSecond %>_Shiiresaki_Id_EigyoshoSelect)) {
+        xEigyoshoCode = $("#" + agTenpoSearch<% = xSecond %>_Shiiresaki_Id_EigyoshoSelect).val();
+    }
 	<%' 待ち画像表示 '%>
 	cfInitialze_Select_Common_Func();
 	agSelect_Common_Func_AjaxWaitShow();
@@ -203,7 +215,7 @@ function cfExecuteTenpoSearch<% = xSecond %>_Shiiresaki(vPageHoukou, vRcdNumber)
 			, intMstReferType			: agSelect_Common_MstReferType
 			, intFlagMaintenanceOnly	: agSelect_Common_FlagMaintenanceOnly
 			, lngLogonShiiresakiCd		: agSelect_Common_LogonShiiresakiCd
-			, intLogonEigyoshoCd		: agSelect_Common_LogonEigyoshoCd
+			, intLogonEigyoshoCd		: xEigyoshoCode
 			, intTenpoKubun				: xTenpoKubun
 			, strKitenDay				: agSelect_Common_KitenDay
 			, lngSelKigyoCd				: agTenpoSearch<% = xSecond %>_Shiiresaki_SelKigyoCd

@@ -1,4 +1,4 @@
-<!-- Rev 11.11.16 S_KigyoSearch_js.asp -->
+<!-- Rev 23.4.26 S_KigyoSearch_js.asp -->
 <%
 '************************************************************************
 '*  ファイル名   : S_KigyoSearch_js.asp
@@ -6,6 +6,7 @@
 '*  備考         :
 '*  更新履歴     : Rev 11.11.16 新規作成 by 神田
 '*  更新履歴　   : Rev 11.11.29 複数選択対応 by 田坂
+'*               : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 吉村
 '************************************************************************
 Sub csIncludeSKigyoSearchHeader()
 '************************************************************************
@@ -15,6 +16,7 @@ Sub csIncludeSKigyoSearchHeader()
 '*  備考　　　: 
 '*  更新履歴　: Rev 11.11.16 新規作成 by 神田
 '*  更新履歴　: Rev 11.11.29 複数選択対応 by 田坂
+'*            : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 吉村
 '************************************************************************
 %>
 <script type="text/javascript" src="../../common_t/selectbox/s_kigyo/S_KigyoSearch.js"></script>
@@ -26,6 +28,8 @@ var agSKigyoSearch_LogonShiireCd = "";	// ﾛｸﾞｵﾝ仕入先CD
 var agSKigyoSelect_LogonEigyoCd  = "";	// ﾛｸﾞｵﾝ営業所CD
 var agSKigyoSearch_LayerTop      = "";	// 店舗検索レイヤーのTOP位置
 var agSKigyoSearch_LayerLeft     = "";	// 店舗検索レイヤーのLEFT位置
+
+var agSKigyoSearch_ExistsEigyosho = false;	// 連動元営業所セレクト有無
 
 var agSKigyoSearch_DispMaxCnt;
 var agSKigyoSearch_CodeFrom;
@@ -42,6 +46,9 @@ $(function(){
 		if ($("#idSearch_SKigyo_LayerTop").size()      != 0) {agSKigyoSearch_LayerTop      = $("#idSearch_SKigyo_LayerTop").val();}
 		if ($("#idSearch_SKigyo_LayerLeft").size()     != 0) {agSKigyoSearch_LayerLeft     = $("#idSearch_SKigyo_LayerLeft").val();}
     }
+    
+    //連動元営業所セレクト有無
+    agSKigyoSearch_ExistsEigyosho = cfIsSingleSelectBox("idEigyoshoSelector");
     
     // 企業検索ボタン押下時処理
     $(".SKigyoSearchAreaOpener").click(function(){
@@ -78,6 +85,11 @@ function cfExecuteSKigyoSearch(xHoukou, xStartNum) {
 		agSKigyoSearch_CodeTo     = document.frmSKigyoListSearch.txtCodeTo.value;
 		agSKigyoSearch_Name       = document.frmSKigyoListSearch.txtName.value;
 	}
+    // 選択営業所CD取得
+    var xEigyoshoCode = agSKigyoSelect_LogonEigyoCd;
+    if (agSKigyoSearch_ExistsEigyosho) {
+        xEigyoshoCode = $("#idEigyoshoSelector").val();
+    }
 	// 待ち画像表示
     $("#idAjaxWaitGif").show();
 	// Ajax処理実行
@@ -86,7 +98,7 @@ function cfExecuteSKigyoSearch(xHoukou, xStartNum) {
 		(  "../../common_t/selectbox/s_kigyo/S_KigyoSearch_ajax.asp"
 		 , {  Mode          : agSKigyoSelect_Mode
 		    , LogonShiireCd	: agSKigyoSearch_LogonShiireCd
-		    , LogonEigyoCd  : agSKigyoSelect_LogonEigyoCd
+		    , LogonEigyoCd  : xEigyoshoCode
 		    , CodeFrom      : agSKigyoSearch_CodeFrom
 		    , CodeTo        : agSKigyoSearch_CodeTo
 		    , Name          : cfSKigyoSearch_EscapeSJIS(agSKigyoSearch_Name)

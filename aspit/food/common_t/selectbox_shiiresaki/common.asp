@@ -10,6 +10,7 @@
 '*                  : Rev 14.2.24  vblnFlagMaintenanceOnlyの挙動変更 by 吉村
 '*                  : Rev 16.12.7  cfGetSelectedTenpoSubQuery_ShiiresakiEの選択企業CDについて、(カンマ区切り)指定可に変更 by 吉村
 '*                  : Rev 17.10.6  vintMstReferType=5に対応 by 鈴木
+'*                  : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 吉村
 '************************************************************************
 
 
@@ -121,7 +122,7 @@ Function cfGetSelectedTenpoSubQuery_ShiiresakiE(ByVal vintMstReferType, ByVal vb
 '*              :                               （5:[M_企業仕入先]と[M_店舗仕入先選択]と[M_仕入先営業所設定]を参照）
 '*              : ByVal vblnFlagMaintenanceOnly : メンテナンス企業限定フラグ(IN)
 '*              : ByVal vlngLogonShiiresakiCd   : ログオン仕入先CD(IN)
-'*              : ByVal vintLogonEigyoshoCd     : ログオン営業所CD(IN)
+'*              : ByVal vintLogonEigyoshoCd     : ログオン営業所CDまたは、選択営業所CD(IN)
 '*              : ByVal vintTenpoKbn            : 表示店舗区分（0:店舗、1:店舗+本部、2:店舗+配送、3:本部+配送、4:配送、9:全て）(IN)
 '*              : ByVal vstrKitenDay            : 基点日(IN)
 '*              : ByVal vstrSelectedKigyoCd     : 選択企業CD(カンマ区切り)(IN)
@@ -135,6 +136,7 @@ Function cfGetSelectedTenpoSubQuery_ShiiresakiE(ByVal vintMstReferType, ByVal vb
 '*              : Rev 14.3.17  vintMstReferType＝4に対応。 by 吉村
 '*              : Rev 16.12.7  選択企業CDについて、(カンマ区切り)指定可に変更 by 吉村
 '*              : Rev 17.10.6  vintMstReferType=5に対応 by 鈴木
+'*              : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 吉村
 '************************************************************************
 	Dim xSql
 	Dim xArray
@@ -478,12 +480,14 @@ Function cfGetSelectedTenpoSubQuery_ShiiresakiE(ByVal vintMstReferType, ByVal vb
 			Next
 			xSql = xSql & ")"
 		End If
-		If CStr(vintLogonEigyoshoCd) <> "" AND CStr(vintLogonEigyoshoCd) <> "0" Then
-			xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] = ?"
-			Call rParameterList.AddNumeric(vintLogonEigyoshoCd, 4, 0)	'営業所CD…Numeric(4, 0)
-		Else
-			xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] IS NULL"
-		End If
+        If CStr(vintLogonEigyoshoCd) <> G_CON_S_ALL_EIGYOSHO Then
+    		If CStr(vintLogonEigyoshoCd) <> "" AND CStr(vintLogonEigyoshoCd) <> "0" Then
+    			xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] = ?"
+    			Call rParameterList.AddNumeric(vintLogonEigyoshoCd, 4, 0)	'営業所CD…Numeric(4, 0)
+    		Else
+    			xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] IS NULL"
+    		End If
+        End If
 		If InStr("," & Trim(CStr(vstrSelectedTenpoCd)) & ",", ",0,") = 0 Then
 			xArray = Split(vstrSelectedTenpoCd, ",")
 			If Len(xArray(0)) = 12 Then
@@ -567,12 +571,14 @@ Function cfGetSelectedTenpoSubQuery_ShiiresakiE(ByVal vintMstReferType, ByVal vb
 			Next
 			xSql = xSql & ")"
 		End If
-		If CStr(vintLogonEigyoshoCd) <> "" AND CStr(vintLogonEigyoshoCd) <> "0" Then
-			xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] = ?"
-			Call rParameterList.AddNumeric(vintLogonEigyoshoCd, 4, 0)	'営業所CD…Numeric(4, 0)
-		Else
-			xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] IS NULL"
-		End If
+        If CStr(vintLogonEigyoshoCd) <> G_CON_S_ALL_EIGYOSHO Then
+    		If CStr(vintLogonEigyoshoCd) <> "" AND CStr(vintLogonEigyoshoCd) <> "0" Then
+    			xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] = ?"
+    			Call rParameterList.AddNumeric(vintLogonEigyoshoCd, 4, 0)	'営業所CD…Numeric(4, 0)
+    		Else
+    			xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] IS NULL"
+    		End If
+        End If
 		If InStr("," & Trim(CStr(vstrSelectedTenpoCd)) & ",", ",0,") = 0 Then
 			xArray = Split(vstrSelectedTenpoCd, ",")
 			If Len(xArray(0)) = 12 Then

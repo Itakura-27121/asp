@@ -1,4 +1,4 @@
-<!-- Rev 12.6.15 S_KigyoSelect.asp -->
+<!-- Rev 23.4.26 S_KigyoSelect.asp -->
 
 <%
 '************************************************************************
@@ -7,6 +7,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 11.11.16 新規作成 by 神田
 '*  　　　　　　　: Rev 12.6.15  閉店店舗対応を追加 by 神田
+'*                : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 吉村
 '************************************************************************
 %>
 
@@ -16,7 +17,7 @@ Function cfIsExsistSKigyoList(vLogonShiireCd, vLogonEigyoshoCd, vMode, vDbConnec
 '*  関数名　　: Function cfIsExsistSKigyoList()
 '*  機能概要　: 企業リストデータの存在チェック
 '*  引数　　　: vLogonShiireCd   : ログオン仕入先CD
-'*  　　　　　: vLogonEigyoshoCd : ログオン営業所CD
+'*  　　　　　: vLogonEigyoshoCd : ログオン営業所CD（または営業所で絞り込まない場合、9999）
 '*  　　　　　: vMode            : 0:M_企業仕入先から取得
 '*  　　　　　:                  : 1:M_仕入先営業所設定から取得(閉店店舗も対応)
 '*  　　　　　: vDbConnectFlag   : DB接続フラグ
@@ -24,6 +25,7 @@ Function cfIsExsistSKigyoList(vLogonShiireCd, vLogonEigyoshoCd, vMode, vDbConnec
 '*  備考　　　: どのテーブルから取得するかは、vModeにより変更すること
 '*  更新履歴　: Rev 11.11.16 新規作成 by 神田
 '*  　　　　　: Rev 12.6.15  閉店店舗対応を追加 by 神田
+'*            : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 吉村
 '************************************************************************
 Dim xSql
 Dim xTempTbl()
@@ -58,11 +60,13 @@ Dim xTempCnt
 		xSql = xSql & "    ON M_店舗仕入先選択.企業CD = M_企業修正.企業CD "
 		'WHERE
 		xSql = xSql & " WHERE M_店舗仕入先選択.仕入先CD = " & vLogonShiireCd
-		If Cstr(vLogonEigyoshoCd) = "0" Then
-			xSql = xSql & " AND M_仕入先営業所設定.営業所CD IS NULL"
-		Else
-			xSql = xSql & " AND M_仕入先営業所設定.営業所CD = " & vLogonEigyoshoCd
-		End If
+        If Cstr(vLogonEigyoshoCd) <> G_CON_S_ALL_EIGYOSHO Then
+    		If Cstr(vLogonEigyoshoCd) = "0" Then
+    			xSql = xSql & " AND M_仕入先営業所設定.営業所CD IS NULL"
+    		Else
+    			xSql = xSql & " AND M_仕入先営業所設定.営業所CD = " & vLogonEigyoshoCd
+    		End If
+        End If
 		xSql = xSql & " AND (CASE WHEN M_店舗詳細.ASPITﾃﾞｰﾀ終了日付 <> '9999/99/99' "
 		xSql = xSql & "           THEN CONVERT(VARCHAR,DATEADD(MONTH,M_企業修正.終了店舗表示期間,M_店舗詳細.ASPITデータ終了日付),111) "
 		xSql = xSql & "           ELSE '9999/99/99' "

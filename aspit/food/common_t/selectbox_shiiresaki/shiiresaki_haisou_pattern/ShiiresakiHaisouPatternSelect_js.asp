@@ -13,6 +13,7 @@
 '*                  : Rev 14.4.15  新しいjQueryライブラリに対応 by 吉村
 '*                  : Rev 17.9.25  No.17_040　タイムアウトを無効化 by 松尾
 '*                  : Rev 17.11.16 No.17_066 買掛締済の未検品、未出荷伝票の表示制御(s-50) by 吉村み
+'*                  : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190）「(ID名)_IdEigyoshoSelect」を追加 by 吉村
 '************************************************************************
 
 Sub csIncludeShiiresakiHaisouPatternSelectHeader_Shiiresaki(ByVal vstrSelectBoxId, ByVal vblnDebugMode)
@@ -25,6 +26,7 @@ Sub csIncludeShiiresakiHaisouPatternSelectHeader_Shiiresaki(ByVal vstrSelectBoxI
 '*              : ・(ID名)_InitValue             : 初期選択値
 '*              : ・(ID名)_FlagNoSelect          : 選択無し表示フラグ(0:表示しない 1:表示する 2:連動の直近の親(企業)が"選択無し"の場合基本配送のみ)
 '*              : ・(ID名)_ValueType             : 値の持ち方（100:配送パターンCD、101:企業CD8桁+仕入先CD8桁+配送パターンCD4桁、102:企業CD8桁+配送パターンCD4桁、その他:エラー）
+'*              : ・(ID名)_IdEigyoshoSelect      : 連動させる連動元セレクトボックスのID(例："idEigyoshoSelector"・省略時連動無し)
 '*              : ・(ID名)_IdKigyoSelect         : 連動させる企業セレクトボックスのID(例："idKigyoSelector"・省略時連動無し)
 '*              : ・(ID名)_FlagKeepSelected      : 連動時値保持フラグ(0:保持しない 1:保持する)
 '*              : ・(ID名)_CouplingType          : 連動種別(0:単一選択フォームアイテム限定 1:単一値限定・マルチセレクトで複数選択時は"選択無し"(値=0)選択と同一扱い)
@@ -45,6 +47,7 @@ Sub csIncludeShiiresakiHaisouPatternSelectHeader_Shiiresaki(ByVal vstrSelectBoxI
 '*  更新履歴    : Rev 13.12.9  仕入先ログイン用追加 新規作成 by 吉村
 '*              : Rev 17.9.25  No.17_040　タイムアウトを無効化 by 松尾
 '*              : Rev 17.11.16 No.17_066 買掛締済の未検品、未出荷伝票の表示制御(s-50) by 吉村み
+'*              : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190）「(ID名)_IdEigyoshoSelect」を追加 by 吉村
 '************************************************************************
 '■定数（Ajaxタイムアウト(msec)）
 Const X_CON_AJAX_TIMEOUT = 0
@@ -61,6 +64,7 @@ Dim xId_InitValue
 Dim xId_FlagNoSelect
 Dim xId_NoSelectLabelType
 Dim xId_ValueType
+Dim xId_IdEigyoshoSelect
 Dim xId_IdKigyoSelect
 Dim xId_FlagKeepSelected
 Dim xId_CouplingType
@@ -71,6 +75,7 @@ Dim xId_SpecialValueLabelType
 	xId_FlagNoSelect		  = xId_SelectBox & "_FlagNoSelect"
 	xId_NoSelectLabelType	  = xId_SelectBox & "_NoSelectLabelType"
 	xId_ValueType			  = xId_SelectBox & "_ValueType"
+	xId_IdEigyoshoSelect	  = xId_SelectBox & "_IdEigyoshoSelect"
 	xId_IdKigyoSelect		  = xId_SelectBox & "_IdKigyoSelect"
 	xId_FlagKeepSelected	  = xId_SelectBox & "_FlagKeepSelected"
 	xId_CouplingType		  = xId_SelectBox & "_CouplingType"
@@ -83,6 +88,7 @@ Dim xAg_InitValue
 Dim xAg_FlagNoSelect
 Dim xAg_NoSelectLabelType
 Dim xAg_ValueType
+Dim xAg_IdEigyoshoSelect
 Dim xAg_IdKigyoSelect
 Dim xAg_FlagKeepSelected
 Dim xAg_CouplingType
@@ -98,6 +104,7 @@ Dim xAg_LoadFlag			'ロード中フラグ
 	xAg_FlagNoSelect		  = "ag_" & xId_SelectBox & "_FlagNoSelect"
 	xAg_NoSelectLabelType	  = "ag_" & xId_SelectBox & "_NoSelectLabelType"
 	xAg_ValueType			  = "ag_" & xId_SelectBox & "_ValueType"
+	xAg_IdEigyoshoSelect	  = "ag_" & xId_SelectBox & "_IdEigyoshoSelect"
 	xAg_IdKigyoSelect		  = "ag_" & xId_SelectBox & "_IdKigyoSelect"
 	xAg_IsValueUnique		  = "ag_" & xId_SelectBox & "_IsValueUnique"
 	xAg_FlagKeepSelected	  = "ag_" & xId_SelectBox & "_FlagKeepSelected"
@@ -118,6 +125,7 @@ var <% = xAg_InitValue			  %> = "0";
 var <% = xAg_FlagNoSelect		  %> = "1";
 var <% = xAg_NoSelectLabelType	  %> = "<% = G_CON_NOSELECT_LABEL_TYPE_DEFAULT %>";
 var <% = xAg_ValueType			  %> = "<% = G_CON_S_SHIIRESAKI_HAISOU_PATTERN_SELECT_VALUE_TYPE_CODE %>";
+var <% = xAg_IdEigyoshoSelect	  %> = "";
 var <% = xAg_IdKigyoSelect		  %> = "";
 var <% = xAg_FlagKeepSelected	  %> = "0";
 var <% = xAg_CouplingType		  %> = "<% = G_CON_COUPLING_TYPE_SINGLE_FORM_ONLY %>";
@@ -139,6 +147,7 @@ $(function(){
 		if ($("#<% = xId_FlagNoSelect		  %>").size() != 0) {<% = xAg_FlagNoSelect		   %> = $("#<% = xId_FlagNoSelect		%>").val();}
 		if ($("#<% = xId_NoSelectLabelType	  %>").size() != 0) {<% = xAg_NoSelectLabelType	   %> = $("#<% = xId_NoSelectLabelType	%>").val();}
 		if ($("#<% = xId_ValueType			  %>").size() != 0) {<% = xAg_ValueType			   %> = $("#<% = xId_ValueType			%>").val();}
+		if ($("#<% = xId_IdEigyoshoSelect	  %>").size() != 0) {<% = xAg_IdEigyoshoSelect	   %> = $("#<% = xId_IdEigyoshoSelect	%>").val();}
 		if ($("#<% = xId_IdKigyoSelect		  %>").size() != 0) {<% = xAg_IdKigyoSelect		   %> = $("#<% = xId_IdKigyoSelect		%>").val();}
 		if ($("#<% = xId_FlagKeepSelected	  %>").size() != 0) {<% = xAg_FlagKeepSelected	   %> = $("#<% = xId_FlagKeepSelected	%>").val();}
 		if ($("#<% = xId_CouplingType		  %>").size() != 0) {<% = xAg_CouplingType		   %> = $("#<% = xId_CouplingType		%>").val();}
@@ -189,14 +198,31 @@ $(function(){
 			});
 		}
 	} else {
-		cfLoadSelect_<% = xId_SelectBox %>();
-		if (agSelect_Common_FormId != "") {
-			$("#" + agSelect_Common_FormId).bind("reset", function() {
-				<% = xAg_InitFlag %> = true;
-				<% = xAg_SetValue %> = <% = xAg_InitValue %>;
-				cfLoadSelect_<% = xId_SelectBox %>();
-			});
-		}
+        if (<% = xAg_IdEigyoshoSelect %> != "" && cfIsSingleSelectBox(<% = xAg_IdEigyoshoSelect %>)) {
+            //営業所連動あり
+            $("#" + <% = xAg_IdEigyoshoSelect %>).change(function(){
+                if (<% = xAg_FlagKeepSelected %> == "1" && !<% = xAg_InitFlag %>) {
+                    <% = xAg_InitFlag %> = true;
+                }
+                cfLoadSelect_<% = xId_SelectBox %>();
+            });
+            if (agSelect_Common_FormId != "") {
+                $("#" + agSelect_Common_FormId).bind("reset", function() {
+                    <% = xAg_SetValue %> = <% = xAg_InitValue %>;
+                    <% = xAg_InitFlag %> = true;
+                });
+            }
+        } else {
+            //連動無し
+    		cfLoadSelect_<% = xId_SelectBox %>();
+    		if (agSelect_Common_FormId != "") {
+    			$("#" + agSelect_Common_FormId).bind("reset", function() {
+    				<% = xAg_InitFlag %> = true;
+    				<% = xAg_SetValue %> = <% = xAg_InitValue %>;
+    				cfLoadSelect_<% = xId_SelectBox %>();
+    			});
+    		}
+        }
 	}
 })
 <%
@@ -207,6 +233,7 @@ $(function(){
 '*  備考        : 
 '*  更新履歴    : Rev 13.12.9  仕入先ログイン用追加 新規作成 by 吉村
 '*              : Rev 17.11.16 No.17_066 買掛締済の未検品、未出荷伝票の表示制御(s-50) by 吉村み
+'*              : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190）「(ID名)_IdEigyoshoSelect」を追加 by 吉村
 '************************************************************************
 %>
 function cfLoadSelect_<% = xId_SelectBox %>() {
@@ -247,6 +274,11 @@ function cfLoadSelect_<% = xId_SelectBox %>() {
 		}
 		break;
 	}
+    <%' 選択営業所CD取得 %>
+    var xEigyoshoCode = agSelect_Common_LogonEigyoshoCd;
+    if (cfIsSingleSelectBox(<% = xAg_IdEigyoshoSelect %>)) {
+        xEigyoshoCode = $("#" + <% = xAg_IdEigyoshoSelect %>).val();
+    }
 	
 	<%' Ajax処理実施 %>
 	$.ajaxSetup({timeout:<% = X_CON_AJAX_TIMEOUT %>, type:"POST"});
@@ -256,7 +288,7 @@ function cfLoadSelect_<% = xId_SelectBox %>() {
 			, intMstReferType			: agSelect_Common_MstReferType
 			, intFlagMaintenanceOnly	: agSelect_Common_FlagMaintenanceOnly
 			, lngLogonShiiresakiCd		: agSelect_Common_LogonShiiresakiCd
-			, intLogonEigyoshoCd		: agSelect_Common_LogonEigyoshoCd
+			, intLogonEigyoshoCd		: xEigyoshoCode
 			, intTenpoKubun				: agSelect_Common_TenpoKubun
 			, strKitenDay				: agSelect_Common_KitenDay
 			, lngSelKigyoCd				: xSelKigyoCd

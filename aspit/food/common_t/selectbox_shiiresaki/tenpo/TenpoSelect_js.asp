@@ -9,6 +9,7 @@
 '*                  : Rev 14.4.15  新しいjQueryライブラリに対応 by 吉村
 '*                  : Rev 15.3.18  「FlagKeepSelected」のマルチセレクト時バグを修正 by 吉村
 '*                  : Rev 17.9.25  No.17_040 タイムアウトを無効化 by 鈴木
+'*                  : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190）「(ID名)_IdEigyoshoSelect」を追加 by 吉村
 '************************************************************************
 
 Sub csIncludeTenpoSelectHeader_Shiiresaki(ByVal vstrSelectBoxId, ByVal vblnDebugMode)
@@ -23,6 +24,7 @@ Sub csIncludeTenpoSelectHeader_Shiiresaki(ByVal vstrSelectBoxId, ByVal vblnDebug
 '*              : ・(ID名)_FlagTenpoTanka    : 店舗単価適用フラグ(0:適用しない 1:適用する 9:全て)
 '*              : ・(ID名)_FlagHacchuBunrui  : 発注分類必須フラグ(0:なし 1:発注分類必須)
 '*              : ・(ID名)_ValueType         : 値の持ち方（100:店舗CD、101:企業CD8桁+店舗CD4桁、その他:エラー）
+'*              : ・(ID名)_IdEigyoshoSelect  : 連動させる連動元セレクトボックスのID(例："idEigyoshoSelector"・省略時連動無し)
 '*              : ・(ID名)_IdKigyoSelect     : 連動させる企業セレクトボックスのID(例："idKigyoSelector"・省略時連動無し)
 '*              : ・(ID名)_FlagKeepSelected  : 連動時値保持フラグ(0:保持しない 1:保持する)
 '*              : ・(ID名)_ThisTenpoKubun    : このセレクトボックス専用の店舗区分
@@ -37,6 +39,7 @@ Sub csIncludeTenpoSelectHeader_Shiiresaki(ByVal vstrSelectBoxId, ByVal vblnDebug
 '*  更新履歴    : Rev 13.9.25  仕入先ログイン用追加 新規作成 by 吉村
 '*              : Rev 16.1.13  選択無し表示ラベル変更対応 by 鈴木
 '*              : Rev 17.9.25  No.17_040　タイムアウトを無効化 by 鈴木
+'*              : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190）「(ID名)_IdEigyoshoSelect」を追加 by 吉村
 '************************************************************************
 '■定数（Ajaxタイムアウト(msec)）
 Const X_CON_AJAX_TIMEOUT = 0
@@ -55,6 +58,7 @@ Dim xId_NoSelectLabelType
 Dim xId_FlagTenpoTanka
 Dim xId_FlagHacchuBunrui
 Dim xId_ValueType
+Dim xId_IdEigyoshoSelect
 Dim xId_IdKigyoSelect
 Dim xId_FlagKeepSelected
 Dim xId_ThisTenpoKubun
@@ -64,6 +68,7 @@ Dim xId_ThisTenpoKubun
 	xId_FlagTenpoTanka		= xId_SelectBox & "_FlagTenpoTanka"
 	xId_FlagHacchuBunrui	= xId_SelectBox & "_FlagHacchuBunrui"
 	xId_ValueType			= xId_SelectBox & "_ValueType"
+	xId_IdEigyoshoSelect	= xId_SelectBox & "_IdEigyoshoSelect"
 	xId_IdKigyoSelect		= xId_SelectBox & "_IdKigyoSelect"
 	xId_FlagKeepSelected	= xId_SelectBox & "_FlagKeepSelected"
 	xId_ThisTenpoKubun		= xId_SelectBox & "_ThisTenpoKubun"
@@ -76,6 +81,7 @@ Dim xAg_NoSelectLabelType
 Dim xAg_FlagTenpoTanka
 Dim xAg_FlagHacchuBunrui
 Dim xAg_ValueType
+Dim xAg_IdEigyoshoSelect
 Dim xAg_IdKigyoSelect
 Dim xAg_FlagKeepSelected
 Dim xAg_ThisTenpoKubun
@@ -91,6 +97,7 @@ Dim xAg_LoadFlag			'ロード中フラグ
 	xAg_FlagTenpoTanka		= "ag_" & xId_SelectBox & "_FlagTenpoTanka"
 	xAg_FlagHacchuBunrui	= "ag_" & xId_SelectBox & "_FlagHacchuBunrui"
 	xAg_ValueType			= "ag_" & xId_SelectBox & "_ValueType"
+	xAg_IdEigyoshoSelect	= "ag_" & xId_SelectBox & "_IdEigyoshoSelect"
 	xAg_IdKigyoSelect		= "ag_" & xId_SelectBox & "_IdKigyoSelect"
 	xAg_FlagKeepSelected	= "ag_" & xId_SelectBox & "_FlagKeepSelected"
 	xAg_ThisTenpoKubun		= "ag_" & xId_SelectBox & "_ThisTenpoKubun"
@@ -111,6 +118,7 @@ var <% = xAg_NoSelectLabelType	%> = "<% = G_CON_NOSELECT_LABEL_TYPE_DEFAULT %>";
 var <% = xAg_FlagTenpoTanka		%> = "9";
 var <% = xAg_FlagHacchuBunrui	%> = "0";
 var <% = xAg_ValueType			%> = "<% = G_CON_S_TENPO_SELECT_VALUE_TYPE_CODE %>";
+var <% = xAg_IdEigyoshoSelect	%> = "";
 var <% = xAg_IdKigyoSelect		%> = "";
 var <% = xAg_FlagKeepSelected	%> = "0";
 var <% = xAg_ThisTenpoKubun		%> = "";
@@ -150,6 +158,7 @@ function cfInitialze_Select_<% = xId_SelectBox %>() {
 		if ($("#<% = xId_FlagTenpoTanka		%>").size() != 0) {<% = xAg_FlagTenpoTanka		%> = $("#<% = xId_FlagTenpoTanka	%>").val();}
 		if ($("#<% = xId_FlagHacchuBunrui	%>").size() != 0) {<% = xAg_FlagHacchuBunrui	%> = $("#<% = xId_FlagHacchuBunrui	%>").val();}
 		if ($("#<% = xId_ValueType			%>").size() != 0) {<% = xAg_ValueType			%> = $("#<% = xId_ValueType			%>").val();}
+		if ($("#<% = xId_IdEigyoshoSelect	%>").size() != 0) {<% = xAg_IdEigyoshoSelect	%> = $("#<% = xId_IdEigyoshoSelect	%>").val();}
 		if ($("#<% = xId_IdKigyoSelect		%>").size() != 0) {<% = xAg_IdKigyoSelect		%> = $("#<% = xId_IdKigyoSelect		%>").val();}
 		if ($("#<% = xId_FlagKeepSelected	%>").size() != 0) {<% = xAg_FlagKeepSelected	%> = $("#<% = xId_FlagKeepSelected	%>").val();}
 		if ($("#<% = xId_ThisTenpoKubun		%>").size() != 0) {<% = xAg_ThisTenpoKubun		%> = $("#<% = xId_ThisTenpoKubun	%>").val();}
@@ -204,14 +213,36 @@ function cfBindAutoLinkage_<% = xId_SelectBox %>() {
 				});
 			}
 		} else {
-			cfLoadSelect_<% = xId_SelectBox %>();
-			if (agSelect_Common_FormId != "") {
-				$("#" + agSelect_Common_FormId).bind("reset", function() {
-					<% = xAg_SetValue %> = <% = xAg_InitValue %>;
-					<% = xAg_InitFlag %> = true;
-					cfLoadSelect_<% = xId_SelectBox %>();
-				});
-			}
+            if (<% = xAg_IdEigyoshoSelect %> != "" && cfIsSingleSelectBox(<% = xAg_IdEigyoshoSelect %>)) {
+                //営業所連動あり
+                $("#" + <% = xAg_IdEigyoshoSelect %>).change(function(){
+                    if (<% = xAg_FlagKeepSelected %> == "1" && !<% = xAg_InitFlag %>) {
+                        if ($("#<% = xId_SelectBox %>").prop("multiple")) {
+                            <% = xAg_SetValue %> = $("#<% = xId_SelectBox %>").val().join();
+                        } else {
+                            <% = xAg_SetValue %> = $("#<% = xId_SelectBox %>").val();
+                        }
+                        <% = xAg_InitFlag %> = true;
+                    }
+                    cfLoadSelect_<% = xId_SelectBox %>();
+                });
+                if (agSelect_Common_FormId != "") {
+                    $("#" + agSelect_Common_FormId).bind("reset", function() {
+                        <% = xAg_SetValue %> = <% = xAg_InitValue %>;
+                        <% = xAg_InitFlag %> = true;
+                    });
+                }
+            } else {
+                //連動無し
+    			cfLoadSelect_<% = xId_SelectBox %>();
+    			if (agSelect_Common_FormId != "") {
+    				$("#" + agSelect_Common_FormId).bind("reset", function() {
+    					<% = xAg_SetValue %> = <% = xAg_InitValue %>;
+    					<% = xAg_InitFlag %> = true;
+    					cfLoadSelect_<% = xId_SelectBox %>();
+    				});
+    			}
+            }
 		}
     }
 }
@@ -240,7 +271,13 @@ function cfLoadSelect_<% = xId_SelectBox %>() {
 	<%' セレクトボックス無効化 '%>
 	<% = xAg_DisabledFlag %> = $("#<% = xId_SelectBox %>").prop("disabled");
 	$("#<% = xId_SelectBox %>").prop("disabled", true);
-	
+
+    <%' 選択営業所CD取得 '%>
+    var xEigyoshoCode = agSelect_Common_LogonShiiresakiCd;
+    if (<% = xAg_IdEigyoshoSelect %> != "" && cfIsSingleSelectBox(<% = xAg_IdEigyoshoSelect %>)) {
+        xEigyoshoCode = $("#" + <% = xAg_IdEigyoshoSelect %>).val();
+    }
+
 	<%' 選択企業CD取得（企業選択(単一選択フォームアイテム)が存在する場合） '%>
 	var xSelKigyoCd = "0";
 	if (<% = xAg_IdKigyoSelect %> != "" && cfIsSingleFormItem(<% = xAg_IdKigyoSelect %>)) {

@@ -1,10 +1,11 @@
-<!-- Rev 11.11.16 S_KigyoSelect_js.asp -->
+<!-- Rev 23.4.26 S_KigyoSelect_js.asp -->
 <%
 '************************************************************************
 '*  モジュール名　: S_KigyoSelect_js.asp
-'*  機能概要　　　: 企業セレクト共通Javascript処理
+'*  機能概要　　　: （仕入先ユーザ用）企業セレクト共通Javascript処理
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 11.11.16 新規作成 by 神田
+'*                : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 吉村
 '************************************************************************
 %>
 
@@ -12,10 +13,11 @@
 Sub csIncludeSKigyoSelectHeader()
 '************************************************************************
 '*  関数名　　: Sub csIncludeSKigyoSelectHeader()
-'*  機能概要　: 企業セレクトボックス用のHTMLヘッダ内イクルード文を作成
+'*  機能概要　: （仕入先ユーザ用）企業セレクトボックス用のHTMLヘッダ内インクルード文を作成
 '*  引数　　　: 無し
 '*  備考　　　: 
 '*  更新履歴　: Rev 11.11.16 新規作成 by 神田
+'*            : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 吉村
 '************************************************************************
 %>
 <script type="text/javascript">
@@ -28,10 +30,10 @@ var agSKigyoSelect_InitValue     = "0";		// 初期選択値(企業CD[8])
 var agSKigyoSelect_FlagNoSelect  = "1";		// 選択無し表示ﾌﾗｸﾞ(0:表示しない 1:表示する)
 var agSKigyoSelect_FormId        = "";		// 所属フォーム名
 
-var agSKigyoSelect_CoupledFlag   = false;	// 連動フラグ
 var agSKigyoSelect_InitFlag      = true;	// 初期表示フラグ
 var agSKigyoSelect_DisabledFlag  = false;	// 不活性フラグ
 var agSKigyoSelect_LoadFlag      = false;	// ロード中フラグ
+var agSKigyoSelect_ExistsEigyosho = false;	// 連動元営業所セレクト有無
 
 $(function(){
 
@@ -44,17 +46,34 @@ $(function(){
 		if ($("#idSelect_SKigyo_InitValue").size()    != 0) {agSKigyoSelect_InitValue     = $("#idSelect_SKigyo_InitValue").val();}
 		if ($("#idSelect_SKigyo_FlagNoSelect").size() != 0) {agSKigyoSelect_FlagNoSelect  = $("#idSelect_SKigyo_FlagNoSelect").val();}
     }
-
-	// 所属フォームリセット時処理
-	if (agSKigyoSelect_FormId != "") {
-		$("#" + agSKigyoSelect_FormId).bind("reset", function() {
-			cfLoadSKigyoSelect();
-		})
-	}
-
-	//読込処理
-	cfLoadSKigyoSelect();
     
+    //連動元営業所セレクト有無
+    agSKigyoSelect_ExistsEigyosho = cfIsSingleSelectBox("idEigyoshoSelector");
+    
+    if (agSKigyoSelect_ExistsEigyosho) {
+        //連動あり
+        // 営業所セレクト変更時、読込処理
+        $("#idEigyoshoSelector").change(function(){
+            cfLoadSKigyoSelect();
+        });
+        // 所属フォームリセット時処理
+        if (agSKigyoSelect_FormId != "") {
+            $("#" + agSKigyoSelect_FormId).bind("reset", function() {
+                agSKigyoSelect_InitFlag = true;
+            });
+        }
+    } else {
+        //連動無し
+    	// 所属フォームリセット時処理
+    	if (agSKigyoSelect_FormId != "") {
+    		$("#" + agSKigyoSelect_FormId).bind("reset", function() {
+    			cfLoadSKigyoSelect();
+    		})
+    	}
+
+    	//読込処理
+    	cfLoadSKigyoSelect();
+    }
 })
 
 // 企業セレクトの再読込み
@@ -71,6 +90,12 @@ function cfLoadSKigyoSelect() {
 	agSKigyoSelect_DisabledFlag = $("#idSKigyoSelector").attr("disabled");
 	$("#idSKigyoSelector").attr("disabled", "disabled");
 	
+    // 選択営業所CD取得
+    var xEigyoshoCode = agSKigyoSelect_LogonEigyoCd;
+    if (agSKigyoSelect_ExistsEigyosho) {
+        xEigyoshoCode = $("#idEigyoshoSelector").val();
+    }
+	
 	// 初期値取得
 	var xInitVal = "";
 	if (agSKigyoSelect_InitFlag == true) { xInitVal = agSKigyoSelect_InitValue; }
@@ -81,7 +106,7 @@ function cfLoadSKigyoSelect() {
 		(  "../../common_t/selectbox/s_kigyo/S_KigyoSelect_ajax.asp"
 		 , {  hidMode          : agSKigyoSelect_Mode
 		    , hidLogonShiireCd : agSKigyoSelect_LogonShiireCd
-		    , hidLogonEigyoCd  : agSKigyoSelect_LogonEigyoCd
+		    , hidLogonEigyoCd  : xEigyoshoCode
 		    , hidInitSelected  : xInitVal
 		    , hidFlagNoSelect  : agSKigyoSelect_FlagNoSelect
            }
@@ -92,7 +117,7 @@ function cfLoadSKigyoSelect() {
 function cfLoadSKigyoSelect_CallBack(text, status) {
 	if (status == "success") {
 		// 企業セレクト無効化解除(ロード前に有効だった場合のみ)
-		if (agSKigyoSelect_DisabledFlag == false) {
+		if (!agSKigyoSelect_DisabledFlag) {
 			$("#idSKigyoSelector").removeAttr("disabled");
 		}
 		// 企業セレクト変更イベント
