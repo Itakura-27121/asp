@@ -21,6 +21,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 22.4.26  【保守対応】受注予定CSVファイル名について(help-7611) by 井上
 '*              : Rev 23.3.14  【保守対応】V2A9-533 受注予定照会 タイムアウトエラー対応(help-9155) by 末永
 '*              : Rev 23.4.24  【保守対応】V2A9-673 タイムアウトエラー（受注予定照会）対応(help-9386) by 末永
+'*              : Rev 23.4.28 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 ' ⇒PCでしか使用しない機能の場合、vbs_multidevice.aspを削除してください
 ' ⇒共通セレクトボックス・検索レイヤーを使用しない場合、selectbox_paramを削除してください
@@ -43,6 +44,11 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/kigyo/KigyoSelect_js.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/kigyo/KigyoSearch.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/kigyo/KigyoSearch_js.asp"-->
+<%'■仕入先営業所検索・セレクト %>
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/eigyosho/EigyoshoSelect.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/eigyosho/EigyoshoSelect_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/eigyosho/EigyoshoSearch.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/eigyosho/EigyoshoSearch_js.asp"-->
 <%'■配送パターンセレクト %>
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/shiiresaki_haisou_pattern/ShiiresakiHaisouPatternSelect_js.asp"-->
 

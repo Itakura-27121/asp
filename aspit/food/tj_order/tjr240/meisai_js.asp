@@ -11,6 +11,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*  備考        : 
 '*  更新履歴    : Rev 14.9.4 新規作成 by森川
 '*              : Rev 18.10.31 全営業所の受注予定照会DL機能(s-895) by 石川
+'*              :Rev 23.4.28 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -21,6 +22,10 @@ Sub asCreateJavascriptHtml_Meisai()
 	Call csIncludeKigyoSelectHeader_Shiiresaki("strKigyoCd", apblnConst_DebugMode)
 	'企業検索レイヤーを利用
 	Call csIncludeKigyoSearchHeader_Shiiresaki(False, apblnConst_DebugMode)
+	'営業所セレクトを使用
+	Call csIncludeEigyoshoSelectHeader_Shiiresaki("idEigyoshoSelector", apblnConst_DebugMode)
+	'営業所検索レイヤーを利用
+	Call csIncludeEigyoshoSearchHeader_Shiiresaki(False, apblnConst_DebugMode)
 	'配送ﾊﾟﾀｰﾝセレクト
 	Call csIncludeShiiresakiHaisouPatternSelectHeader_Shiiresaki("strHaisouPatternCd",apblnConst_DebugMode)
 %>

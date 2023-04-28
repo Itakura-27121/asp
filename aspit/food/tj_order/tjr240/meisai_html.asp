@@ -12,6 +12,7 @@ Sub asCreateHtml_Meisai()
 '*  更新履歴    : Rev 14.9.4 新規作成 by森川
 '*              : Rev 18.10.31 全営業所の受注予定照会DL機能(s-895) by 石川
 '*              : Rev 21.11.02 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3 by 吉村
+'*              : Rev 23.4.28 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 	Dim xIdx
 %>
@@ -96,6 +97,22 @@ End If
 	<tr>
 	    <td class="cell_header cell_center" colspan="4">検索条件</td>
 	</tr>
+	<% If 1 = 1 Then %>
+	<tr>
+		<td class="cell_header_search EigyoshoSearchAreaOpener_Shiiresaki">
+			営業所名
+			<img src="<%=G_CON_IMG_ICON_SEARCH_GLASS%>" width="20px" height="20px" style="vertical-align: middle;">
+			<input type="hidden" class="Id_SelectBox" value="idEigyoshoSelector" />
+			<input type="hidden" class="LayerTop"  value="" />
+			<input type="hidden" class="LayerLeft" value="350" />
+		</td>
+		<td class="cell_field" style="padding: 3px;" colspan="3">
+			<select id="idEigyoshoSelector" class="sel_100per">
+			</select>
+			<input type="hidden" aspitignore="true" id="idEigyoshoSelector_9999AllAnd0None"  value="1">
+		</td>
+	</tr>
+	<%End If %>
 	<tr>
 		<td class="cell_header_search KigyoSearchAreaOpener_Shiiresaki">
 			企業名
@@ -109,6 +126,7 @@ End If
 			</select>
 			<input type="hidden" aspitignore="true" id="strKigyoCd_InitValue"     value="<% = apstrKigyoCd %>">
 			<input type="hidden" aspitignore="true" id="strKigyoCd_FlagNoSelect"  value="1">
+			<input type="hidden" aspitignore="true" id="strKigyoCd_IdEigyoshoSelect"  value="idEigyoshoSelector">
 		</td>
 	</tr>
 	<tr>
@@ -474,6 +492,8 @@ Call asCreateHtml_Common_Message
 <%
 '企業検索レイヤー用
 Call csCreateKigyoSearchLayerHtml_Shiiresaki(False)
+'営業所検索レイヤー用
+Call csCreateEigyoshoSearchLayerHtml_Shiiresaki(False)
 %>
 
 <%
