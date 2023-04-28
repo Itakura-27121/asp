@@ -100,7 +100,7 @@ Dim apstrDateTT					'対象期間範囲ﾁｪｯｸ用(FROM)
 Dim apstrDateFF					'対象期間範囲ﾁｪｯｸ用(TO)
 Dim apintErrFlg					'対象期間ﾁｪｯｸﾌﾗｸﾞ
 
-Dim apstrSysDateTime            'システム日付（yyyy/MM/dd hh:mm:ss）    'TODO:追加（このコメントは削除します）
+Dim apstrReferWorkCreateDateTime            '参照日付用ワークテーブル作成日時（yyyy/MM/dd hh:mm:ss）
 
 '************************************************************************
 ' ■定数定義 
@@ -238,7 +238,7 @@ Dim xIdx
 	apintAddJyoken      = Request("addJyokenKigyo")					 '1:検索条件に企業CDを含める / 0:含めない
 	apintSumKigyo       = Request("chkSumKigyo")					 '計出力内容：企業計[0:非表示 1:表示]
 	apintTotal          = Request("chkTotal")					     '計出力内容：総合計[0:非表示 1:表示]
-	apstrSysDateTime    = Request("hidSysDateTime")					 'システム日付（yyyy/MM/dd hh:mm:ss）    'TODO:追加（このコメントは削除します）
+	apstrReferWorkCreateDateTime    = Request("hidReferWorkCreateDate")					 'システム日付（yyyy/MM/dd hh:mm:ss）    'TODO:追加（このコメントは削除します）
 	
 	'基点日
 	If apstrSelTenpo = "0" or apintTenpoKbn = 0 Then
@@ -291,7 +291,7 @@ Dim xIdx
             '企業ユーザー用の共通関数で参照期間を取得
             If Not afGetLimitDateForKigyoUser() Then
                 '参照日取得
-                Select Case  errorMessageCd
+                Select Case  apintErrorCd
                 Case SQL_NG
                     Call asErrorHTML(SQL_NG)
                 Case G_CON_RESULT_CODE_NG
@@ -301,9 +301,9 @@ Dim xIdx
             End If    
         Else
             'FCジー/ザー・SVR用の共通関数で参照期間を取得
-            If Not afGetLimitDate(apstrSelKigyo, apstrSysDateTime) Then
+            If Not afGetLimitDate(apstrPGID, apstrSelKigyo, apstrReferWorkCreateDateTime) Then
                 '参照日取得
-                Select Case  errorMessageCd
+                Select Case  apintErrorCd
                 Case SQL_NG
                     Call asErrorHTML(SQL_NG)
                 Case G_CON_RESULT_CODE_NG

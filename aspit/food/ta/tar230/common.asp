@@ -47,6 +47,7 @@ Dim apintFcKbn        'FC区分
 Dim apstrKiten        '基点日
 Dim apstrBackURL      '遷移元URL
 Dim apintKbn          '本部 or 店舗
+Dim apstrReferWorkCreateDate    '参照日付用ワークテーブル作成日時
 %>
 
 <%
@@ -126,9 +127,19 @@ Sub asMainInit()
         Else    
             'FCジー/ザー・SVR用の共通関数で参照期間のワークテーブルを作成
             '参照期間は企業名セレクトボックスのonchangeイベントで取得するためここでは不要
-            If Not afGetLimitDateWorkTable() Then
+            'システム日付取得（参照日付用ワークテーブル作成日時に設定）
+            apstrReferWorkCreateDate = cfSetDatetime()
+            If Not afGetLimitDateWorkTable(apstrReferWorkCreateDate) Then
                 apintErrorCd = 4
                 Exit Sub
+            Else
+                If CInt(Right(Trim(CStr(SESSION("PROCID"))), 1)) = 3 Then
+                    'SVRユーザの場合
+                    If Not afGetLimitDate(apstrPGID, 0, apstrReferWorkCreateDate) Then
+                        apintErrorCd = 4
+                        Exit Sub
+                    End If
+                End If
             End If
         End If
     End If

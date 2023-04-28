@@ -465,7 +465,9 @@ Dim xIdx
 		<td class="common_search_cell_header"><%=xKigyoTitle%></td>
 		<td class="cell_field">
 		  <input type="hidden" id="idSelect_Kigyo_InitValue" name="Select_Kigyo_InitValue" value="<%=apstrKigyoInit%>">
-	      <select id="idKigyoSelector" name='selKigyoList' class='sel_100per'></select>
+        <%'TODO:コメントアウト処理削除 %>
+	      <%'<select id="idKigyoSelector" name='selKigyoList' class='sel_100per'></select>%>
+	      <select id="idKigyoSelector" name='selKigyoList' class='sel_100per' onchange="asjSelKensakuKigyoChange(this.value)"></select>
 		</td>
       </tr>
 <% End If %>
@@ -572,12 +574,10 @@ Dim xIdx
   </td></tr>
   <tr><td>
       <%'TODO:参照期間メッセージ表示【以降4行追加】（このコメントは削除します） %>
-      <%If Trim(Session("ComType")) <> CON_ASPIT and apstrLimitMessage <> "" Then%>
           <!-- 参照期間メッセージ -->
-          <span id="idSanshoArea">
-              <span class="forMessage"><%cwStr(apstrLimitMessage)%></span>
+          <span id="idSanshoArea" class="forMessage">
+              <%cwStr(apstrLimitMessage)%>
           </span>
-      <%End If%>
 <!-- ﾘｾｯﾄﾎﾞﾀﾝ -->
 	<table align="right">
 		<tr><td>
@@ -685,8 +685,8 @@ Sub asMakeCommonHiddenHTML()
     <% End If %>
 	
 <%'参照期間取得用隠し項目 %>
-	<input type="hidden" id="idSanshoSel"   value="">
-    <input type="hidden" name="hidSysDateTime" value="<% cwStr(apstrSysDateTime) %>" />
+	<%'<input type="hidden" id="idSanshoSel"   value="">%>
+    <input type="hidden" id="hidReferWorkCreateDate" value="<% cwStr(apstrReferWorkCreateDate) %>" />
 
 <!-- PDF帳票設定用 -->
 	<input type="hidden" name="hidPage">

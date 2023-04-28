@@ -26,7 +26,6 @@ Sub asCreateJavascriptForSearch()
 %>
 <script Language="JavaScript">
 <!--
-    var xSelId;
     
 /*
 // ==========================================
@@ -92,13 +91,24 @@ $(function () {
     //------------------------------------------------
     // 参照期間再表示
     //------------------------------------------------
+  //  <%' 管理者ログイン以外 ' %>
+    //<% If Trim(Session("ComType")) <> CON_ASPIT Then %>
+      //      $("#idKigyoSelector").change(function(){
+        //        window.console.log("チェンジイベント発生");
+          //  asDispSanshoDate("");
+        //})
+    //<% End If %>
+})
+
+function asjSelKensakuKigyoChange(jValue){
+    // 選択企業をhidden項目に格納し、検索条件とする
+    frmKensaku.hidSelKigyoCd.value = jValue;
     <%' 管理者ログイン以外 ' %>
     <% If Trim(Session("ComType")) <> CON_ASPIT Then %>
-            $("#idKigyoSelector").change(function(){
-            asDispSanshoDate("");
-        })
+           window.console.log("チェンジイベント発生");
+           asDispSanshoDate();
     <% End If %>
-})
+}
 
 // ==========================================
 // 機能概要: ﾏｽﾀﾃﾞｰﾀなしｴﾗｰ時、項目非表示
@@ -211,7 +221,7 @@ function asjSethidItemsForSearch(){
 	frmKensaku.hidRdoJyoken.value = $("input[name=rdoDateJyoken]:checked").val();		    // 対象期間(年/月/日)
 	frmKensaku.hidRdoKikan.value  = $("input[name=rdoDateKikan]:checked").val();		    // 対象期間(単日/範囲)
 	frmKensaku.hidRdoWeekDay.value = $("input[name=rdoWeekDayJyoken]:checked").val();       // 対象期間(同日/同曜日)
-    
+    	    
 	if(frmKensaku.selFromYear){frmKensaku.hidSelYF.value   = frmKensaku.selFromYear.value;} // 対象年（FROM)
     if(frmKensaku.selFromMonth){frmKensaku.hidSelMF.value = frmKensaku.selFromMonth.value;} // 対象月（FROM)
     if(frmKensaku.selFromDay){frmKensaku.hidSelDF.value = frmKensaku.selFromDay.value;}     // 対象日（FROM)
@@ -612,6 +622,7 @@ function csjTaisyobiChk()
 		   ,hidPage			    : frmKensaku.hidPage.value
 		   ,hidDate				: frmKensaku.hidDate.value
 		   ,hidTime			    : frmKensaku.hidTime.value
+           ,hidReferWorkCreateDate      : $('#hidReferWorkCreateDate').val()
            }
          , function(text, status) {asjExecute_CallBack(text, status);}
         );
@@ -676,16 +687,14 @@ function asjSearchExecute() {
 '************************************************************************
 '*  JS関数名    : asDispSanshoDate
 '*  機能概要    : 参照日付取得処理(ajax)
-'*  　　        : vintOutKbn  : 選択セレクトボックス(0:企業/1:地区/2:業態/3:店舗)
+'*  　　        :
 '*  備考        : FCｼﾞｰ、ｻﾞｰ、SVRのときのみ(管理者を除く)
 '*  更新履歴     Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
 '************************************************************************
 %>
-function asDispSanshoDate(vintOutKbn) {
+function asDispSanshoDate() {
     var xDataMap;
-    var xSelData;
-    var xValue;
-    var vstrSysDateTime;
+    var xstrReferWorkCreateDate;
     var vlngSelKigyoCd;
 
     <%' ajaxWait画像を表示 '%>
@@ -693,105 +702,107 @@ function asDispSanshoDate(vintOutKbn) {
 
     <%' 参照日付表示エリアをクリア '%>
     $("#idSanshoArea").html("");
-
-    <%' 企業名セレクトボックス ' %>
-    xSelId = "idKigyoSelector";
-
-    xValue = $("#" + xSelId).val();
-
-    <%' システム日時を設定 '%>
-    vstrSysDateTime = $('input:hidden[name="hidSysDateTime"]').val()
+    
+    <%' 参照日付用のワークテーブル作成日時 '%>
+    xstrReferWorkCreateDate = $('#hidReferWorkCreateDate').val();
 
     <%' 選択企業CDを設定 '%>
-    vlngSelKigyoCd = $('input:hidden[name="selKigyoList"]').val()
-
-    <%' セレクトボックスにて選択していた値を隠し項目に入れておく(複数起動チェック用) '%>
-    <%' (同じ値が入っていた場合は処理を行わないようにするため。) '%>
-    $("#idSanshoSel").val(xValue);
-    
-    <%' 指定IDがマルチセレクトボックスかどうかを判別 '%>
-    if (cfIsMultchSelectBox(xSelId)) {
-        xSelData = xValue.join();
-    } else {
-        xSelData = xValue;
-    }
-
+    vlngSelKigyoCd = frmKensaku.hidSelKigyoCd.value;
 
 var xDataMap = {
         strPGID          : '<%=apstrPGID%>'         //プログラム識別キー
         , lngSelKigyoCd   : vlngSelKigyoCd        //企業CD
-        , strSysDateTime  : vstrSysDateTime   //ワーク作成日時
+        , strReferWorkCreateDate  : xstrReferWorkCreateDate   //ワーク作成日時
     }
 
     <%' Ajax実行 '%>
-/*
-$("#idSanshoArea").load
-        ("../tar160/sanshoAjax_disp.asp"
-        , xDataMap
-        , function(text, status) {
-            asExecute_CallBack(text, status);
-        })
-*/
     csAspitAjaxJSON({
         name       : "asDispSanshoDate"
+      //  ,timeoutmsec : 1
         ,url        : "../tar230/referLimitAjax.asp"
         ,data       : xDataMap
         ,procid     : "<%=SESSION("PROCID")%>"
         ,success    : function(json, textStatus, jqXHR) { // 正常系処理
             window.console.log("正常系処理");
-            asExecute_CallBack(json, textStatus);
-            //window.console.log(json.strLimitMessage);
-            //window.console.log(json.strErrorMessageCd);
-            //window.console.log(json);
-            //window.console.log(textStatus);
-            //window.console.log(jqXHR);
-            //alert("ajaxsuccess");
+            if(json.lngErrorCd == 0){
+                //参照期間メッセージを表示
+                $("#idSanshoArea").text(json.strLimitMessage);
+
+                //対象年のリストボックスの変更処理
+                //対象年Fromの最小値を設定しなおし
+                $("#idTaCommon_MinYear_Nendo_From").val(json.lngLimitNendo);
+                $("#idTaCommon_MinYear_Gatsudo_From").val(json.lngLimitGatsudoY);
+                $("#idTaCommon_MinYear_Day_From").val(json.lngLimitDateY);
+                //対象年Toの最小値を設定しなおし
+                $("#idTaCommon_MinYear_Nendo_To").val(json.lngLimitNendo);
+                $("#idTaCommon_MinYear_Gatsudo_To").val(json.lngLimitGatsudoY);
+                $("#idTaCommon_MinYear_Day_To").val(json.lngLimitDateY);
+
+                //<option>を作り直し（リストボックス変更）
+                cfSetYearSelectOption(true);
+                cfSetYearSelectOption(false);
+
+                // 対象年セレクトボックスの初期値をセット
+                switch ($("*[name=rdoDateJyoken]:checked").val()) {
+                    case "1": // 年度
+                        $("#idFromYear").val(agintTaCommon_InitNendoY_From);
+                        $("#idToYear").val(agintTaCommon_InitNendoY_To);
+                        break;
+                    case "2": // 月度
+                        $("#idFromYear").val(agintTaCommon_InitGatsudoY_From);
+                        $("#idToYear").val(agintTaCommon_InitGatsudoY_To);
+                        break;
+                    default: // 日
+                        $("#idFromYear").val(agintTaCommon_InitDayY_From);
+                        $("#idToYear").val(agintTaCommon_InitDayY_To);
+                        break;
+                }
+
+                //カレンダーアイコンの「年」の表示範囲変更処理
+                agintTaCommon_CalendarMinY_From = json.lngLimitDateY;
+                agintTaCommon_CalendarMinY_To = json.lngLimitDateY;
+            
+            }else{
+                <%'エラー内容を明細部に表示 '%>
+                asShowMessage();
+                <%'検索条件非表示 '%>
+                $("#divKensaku").hide();
+            }
         }
         ,error      : function(jqXHR, textStatus, errorThrown) { // Ajaxエラー時処理
-            window.console.log("Ajaxエラー時処理");
-            window.console.log(jqXHR);
-            window.console.log(textStatus);
-            window.console.log(errorThrown);
+            <%'エラー内容を明細部に表示 '%>
+            asShowMessage();
+            <%'検索条件非表示 '%>
+            $("#divKensaku").hide();
         }
         ,complete   : function(jqXHR, textStatus) { // 共通後処理
-            window.console.log("共通後処理");
-    }
-});
+            // Wait画像非表示
+            $("#Ajax_divWait").hide();
+        }
+    });
 }
 
-//Ajax終了処理
-    function asExecute_CallBack(jsonStr, textStatus) {
-
-        
-    //Ajax用ｾｯｼｮﾝﾁｪｯｸ関数  ★ここが動かない！
- //       if (!csSessionCheck_Ajax(jsonStr)) {
- //       return false;
- //   }
-
-    // Wait画像非表示
-    $("#Ajax_divWait").hide();
-        
-    alert("Wait画像非表示");
-    if (textStatus == "success") {
-
-        // 通信成功 ★この書き方したら動かない！
-//        var xResult = $.parseJSON(json);
-//       $("#idSanshoArea").html(xResult.strLimitMessage);
-              
-        $("#idSanshoArea").html(json.strLimitMessage);
-        // ★むりくりこう書いたけど、画面に出ない
-
-        return true;
-    } else if (status == "timeout") {
-        // ﾀｲﾑｱｳﾄ
-        asjSetTimeOutHtml();
-        return false;
-    } else {
-        // 通信失敗
-       // alert(MSG_ERR010);
-        //alert(text.substring(text.length - 1000));
-        return false;
-    }
+<%
+'************************************************************************
+'*  JS関数名    : asShowMessage
+'*  機能概要    : 指定メッセージを表示する
+'*  引数        : vMessage : 指定メッセージ
+'*  備考        : 
+'*  更新履歴     Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
+'************************************************************************
+%>
+function asShowMessage(){
+    var jHtml = '';
+    jHtml = jHtml + '<table align="center" height="100px" width="100%">'
+    jHtml = jHtml + '	<tr valign="center">'
+    jHtml = jHtml + '		<td nowrap align="center">'
+    jHtml = jHtml + '			<span class="forMessage">'
+    jHtml = jHtml + 'データの取得に失敗しました。<br>再度実行してください。<br>問題が解決しない場合は、お手数ですがアスピットまでお問い合わせください。'
+    jHtml = jHtml + '		    </span>'
+    jHtml = jHtml + '		</td>'
+    jHtml = jHtml + '	</tr>'
+    jHtml = jHtml + '</table>'
+    $("#divMeisai").html(jHtml);
 }
 -->
 </script>
