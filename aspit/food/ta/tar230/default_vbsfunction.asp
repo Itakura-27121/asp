@@ -14,7 +14,7 @@ Response.Charset = "Shift_JIS"
 ' ■変数定義 
 '************************************************************************
 '参照期間用項目
-Dim apstrSysDateTime        'システム日付（yyyy/MM/dd hh:mm:ss）
+'Dim apstrReferWorkCreateDate        'システム日付（yyyy/MM/dd hh:mm:ss）
 Dim apstrLimitMessage       '参照期間メッセージ
 Dim aplngLimitNendo         '下限年度(yyyy)
 Dim apstrLimitGatsudo       '下限月度(yyyy/MM)
@@ -22,7 +22,6 @@ Dim apstrLimitDate          '下限日付(yyyy/MM/dd)
 Dim aplngLimitGatsudoY      '年（月度）(yyyy)
 Dim aplngLimitDateY         '年（日付）(yyyy)
 Dim apintFcMode             '処理モード
-Dim errorMessageCd          'エラーメッセージCD
     
 '************************************************************************
 ' ■定数定義 
@@ -64,18 +63,18 @@ Function afGetLimitDateForKigyoUser()
     Case Else
         'SQL_NG
         If cfSystemRetryPossible(xResultCode) Then
-            errorMessageCd = SQL_NG
+            apintErrorCd = SQL_NG
         Else
-            errorMessageCd = G_CON_RESULT_CODE_NG
+            apintErrorCd = G_CON_RESULT_CODE_NG
         End If
         Exit Function
     End Select
     afGetLimitDateForKigyoUser = True
 End Function
 
-Function afGetLimitDateWorkTable()
+Function afGetLimitDateWorkTable(Byval apstrReferWorkCreateDate)
 '************************************************************************
-'*  関数名      : Function afGetLimitDate
+'*  関数名      : Function afGetLimitDateWorkTable
 '*  機能概要    : 参照期間のワークテーブル作成（FCジー／ザー・SVRユーザー用）
 '*  引数        : 
 '*  備考        : 
@@ -87,11 +86,11 @@ Function afGetLimitDateWorkTable()
     '処理モード（プログラムID右1桁）
     apintFcMode = CInt(Right(Session("PROCID"),1))
 
-    'システム日付取得
-    apstrSysDateTime = cfSetDatetime()
+    'システム日付取得（参照日付用ワークテーブル作成日時に設定）
+    'apstrReferWorkCreateDate = cfSetDatetime()
 
     'ワークテーブルの初期化
-    xResultCode = cfInitializeReferLimitDateWorkTableByKey(apstrPGID, apstrSysDateTime, apintFcMode, P_CON_TENPO_KUBUN, apstrKiten, "")
+    xResultCode = cfInitializeReferLimitDateWorkTableByKey(apstrPGID, apstrReferWorkCreateDate, apintFcMode, P_CON_TENPO_KUBUN, apstrKiten, "")
 
     Select Case xResultCode
     Case SQL_SUCCESS, SQL_DATA_NONE
@@ -99,21 +98,22 @@ Function afGetLimitDateWorkTable()
     Case Else
         'SQL_NG
         If cfSystemRetryPossible(xResultCode) Then
-            errorMessageCd = SQL_NG
+            apintErrorCd = SQL_NG
         Else
-            errorMessageCd = G_CON_RESULT_CODE_NG
+            apintErrorCd = G_CON_RESULT_CODE_NG
         End If
         Exit Function
     End Select
     afGetLimitDateWorkTable = True
 End Function
     
-Function afGetLimitDate(Byval apstrPGID, Byval apstrSelKigyo, Byval apstrSysDateTime)
+Function afGetLimitDate(Byval apstrPGID, Byval apstrSelKigyo, Byval apstrReferWorkCreateDate)
 '************************************************************************
 '*  関数名      : Function afGetLimitDate
 '*  機能概要    : 参照期間の取得処理（FCジー／ザー・SVRユーザー用）
-'*  引数        : apstrSelKigyo：選択した企業CD（SVRユーザの場合と「選択無し」を指定した場合、初期表示の場合は0が入る）
-'*              : apstrSysDateTime：ワークテーブル作成日時(yyyy/MM/dd hh:mm:ss)
+'*  引数        : apstrPGID：プログラム識別キー
+'*              : apstrSelKigyo：選択した企業CD（SVRユーザの場合と「選択無し」を指定した場合、初期表示の場合は0が入る）
+'*              : apstrReferWorkCreateDate：ワークテーブル作成日時(yyyy/MM/dd hh:mm:ss)
 '*  備考        : 
 '*  更新履歴　  : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
 '************************************************************************
@@ -123,10 +123,10 @@ Function afGetLimitDate(Byval apstrPGID, Byval apstrSelKigyo, Byval apstrSysDate
 
     '参照日付の取得
     If apstrSelKigyo <> 0 Then
-        xResultCode = cfGetReferLimitDateByKey_ByWorkTable(apstrPGID, apstrSelKigyo, apstrSysDateTime, xReferLimitDate)   
+        xResultCode = cfGetReferLimitDateByKey_ByWorkTable(apstrPGID, apstrSelKigyo, apstrReferWorkCreateDate, xReferLimitDate)   
     Else
         '選択無し、またはSVRユーザの場合
-        xResultCode = cfGetReferLimitDateByKey_ByWorkTable(apstrPGID, "", apstrSysDateTime, xReferLimitDate) 
+        xResultCode = cfGetReferLimitDateByKey_ByWorkTable(apstrPGID, "", apstrReferWorkCreateDate, xReferLimitDate) 
     End If
 
     Select Case xResultCode
@@ -149,12 +149,13 @@ Function afGetLimitDate(Byval apstrPGID, Byval apstrSelKigyo, Byval apstrSysDate
     Case Else
         'SQL_NG
         If cfSystemRetryPossible(xResultCode) Then
-            errorMessageCd = SQL_NG
+            apintErrorCd = SQL_NG
         Else
-            errorMessageCd = G_CON_RESULT_CODE_NG
+            apintErrorCd = G_CON_RESULT_CODE_NG
         End If
         Exit Function
     End Select
     afGetLimitDate = True
 End Function
+
 %>

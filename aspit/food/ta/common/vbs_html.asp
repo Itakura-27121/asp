@@ -1,10 +1,11 @@
-<!-- Rev 11.6.22 vbs_html.asp -->
+<!-- Rev 23.4.27 vbs_html.asp -->
 <%
 '************************************************************************
 '*  モジュール名	: TA共通HTML関数
 '*  機能概要		: 
 '*  備考			: 
 '*  更新履歴		: Rev 11.6.22 新規作成 by 鈴木
+'*                  : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
 '************************************************************************
 %>
 
@@ -82,6 +83,7 @@ Sub csDateFromHtml(xInitNendoY, xInitGatsudoY, xInitGatsudoM, xInitDayY, xInitDa
 '*				: xCalenderTitle : カレンダータイトル
 '*  備考		:
 '*  更新履歴	: Rev 11.6.22 新規作成 by 鈴木
+'*              : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
 '************************************************************************
 	Dim xIdx
 %>
@@ -126,7 +128,7 @@ agintTaCommon_CalendarMinY_From = <%= xCalenderMinY%>;
 		</select>日
 		<font id="idFromYoubi"></font>&nbsp;
 		<%'カレンダー%>
-		<img id="idCalenderFrom1" src="<%= G_CON_IMG_CALENDER%>" class="point imgCalender" alt="カレンダーを表示します" onclick="csSetCalender('idFromYear', 'idFromMonth', 'idFromDay', '<%= xCalenderTitle%>', '', cfGetYoubi_From, '<%=xCalenderMinY%>', '<%=xCalenderMaxY%>', <%= xCalenderTop%>, <%= xCalenderLeft%>);">
+		<img id="idCalenderFrom1" src="<%= G_CON_IMG_CALENDER%>" class="point imgCalender" alt="カレンダーを表示します" onclick="csSetCalender('idFromYear', 'idFromMonth', 'idFromDay', '<%= xCalenderTitle%>', '', cfGetYoubi_From, agintTaCommon_CalendarMinY_From, agintTaCommon_CalendarMaxY_From, <%= xCalenderTop%>, <%= xCalenderLeft%>);">
 		<img id="idCalenderFrom2" src="<%=G_CON_IMG_CALENDER_DIS%>" class="imgCalender" style="display:none">
 	</span>
 	～	
@@ -153,6 +155,7 @@ Sub csDateToHtml(xInitNendoY, xInitGatsudoY, xInitGatsudoM, xInitDayY, xInitDayM
 '*				: xCalenderTitle : カレンダータイトル
 '*  備考		:
 '*  更新履歴	: Rev 11.6.22 新規作成 by 鈴木
+'*              : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
 '************************************************************************
 	Dim xIdx
 %>
@@ -197,7 +200,7 @@ agintTaCommon_CalendarMinY_To = <%= xCalenderMinY%>;
 		</select>日
 		<font id="idToYoubi"></font>&nbsp;
 		<%'カレンダー%>
-		<img id="idCalenderTo1" src="<%= G_CON_IMG_CALENDER%>" class="point imgCalender" alt="カレンダーを表示します" onclick="csSetCalender('idToYear', 'idToMonth', 'idToDay', '<%= xCalenderTitle%>', '', cfGetYoubi_To, '<%=xCalenderMinY%>', '<%=xCalenderMaxY%>', <%= xCalenderTop%>, <%= xCalenderLeft%>);">
+		<img id="idCalenderTo1" src="<%= G_CON_IMG_CALENDER%>" class="point imgCalender" alt="カレンダーを表示します" onclick="csSetCalender('idToYear', 'idToMonth', 'idToDay', '<%= xCalenderTitle%>', '', cfGetYoubi_To, agintTaCommon_CalendarMinY_To, agintTaCommon_CalendarMaxY_To, <%= xCalenderTop%>, <%= xCalenderLeft%>);">
 		<img id="idCalenderTo2" src="<%=G_CON_IMG_CALENDER_DIS%>" class="imgCalender" style="display:none">
 	</span>
 </span>

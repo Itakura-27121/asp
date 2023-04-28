@@ -17,10 +17,10 @@ Response.Clear()
 '*  備考        : 
 '*  更新履歴　  : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
 '************************************************************************
-Dim apstrPGIDPost
-Dim aplngSelKigyoCdPost
-Dim apstrSysDateTimePost
-Dim apstrErrorMessageCd 
+Dim apstrPGIDPost          //プログラム識別キー
+Dim aplngSelKigyoCdPost    //企業CD
+Dim apstrReferWorkCreateDatePost   //参照日付用ワークテーブル作成日時）
+Dim apintErrorCd           //エラーCD
 
     '--------------------------------------------------------
     ' セッションチェック
@@ -34,35 +34,27 @@ Dim apstrErrorMessageCd
     '--------------------------------------------------------
     apstrPGIDPost           = Request("strPGID")
     aplngSelKigyoCdPost     = cfIIF(Request("lngSelKigyoCd") = "", 0, Request("lngSelKigyoCd"))
-    apstrSysDateTimePost    = Request("strSysDateTime")
+    apstrReferWorkCreateDatePost    = Request("strReferWorkCreateDate")
 
     'DB接続
-	If cfConnectDatabase Then
-
+	If cfConnectDatabase Then    
         'FCジー/ザー・SVR用の共通関数で参照期間を取得
-        If Not afGetLimitDate(apstrPGIDPost, aplngSelKigyoCdPost, apstrSysDateTimePost) Then
-            Select Case  errorMessageCd
+        If Not afGetLimitDate(apstrPGIDPost, aplngSelKigyoCdPost, apstrReferWorkCreateDatePost) Then
+            Select Case  apintErrorCd
             Case SQL_NG
-                apstrErrorMessageCd = SQL_NG
+                apintErrorCd = SQL_NG
             Case G_CON_RESULT_CODE_NG
-                apstrErrorMessageCd = G_CON_RESULT_CODE_NG
+                apintErrorCd = G_CON_RESULT_CODE_NG
             End Select
         Else 
-            apstrErrorMessageCd = "SQL_OK"
-        End If    
-
+            apintErrorCd = 0
+        End If
         'DB接続解除
         Call cfCloseDatabase 
     Else       
         'DB接続エラー 
-        apstrErrorMessageCd = SQL_NG
+        apintErrorCd = SQL_NG
     End If
-
-    'エラーの場合、処理を抜ける
-    If apstrErrorMessageCd = SQL_NG Then
-        Response.End()
-    End If
-
 
     '--------------------------------------------------------
     ' 返却データ作成
@@ -73,5 +65,8 @@ Dim apstrErrorMessageCd
 %>
 {
  "strLimitMessage"   : "<% = apstrLimitMessage %>"
- ,"strErrorMessageCd"   : "<% = apstrErrorMessageCd %>"
+ ,"lngLimitNendo"   : "<% = aplngLimitNendo %>"
+ ,"lngLimitGatsudoY"   : "<% = aplngLimitGatsudoY %>"
+ ,"lngLimitDateY"   : "<% = aplngLimitDateY %>"
+ ,"lngErrorCd"   : "<% = apintErrorCd %>"
 }
