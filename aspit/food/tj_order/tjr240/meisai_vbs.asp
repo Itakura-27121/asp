@@ -103,6 +103,12 @@ Sub asInitialize_Meisai()
 	    Exit Sub
 	End If
 
+    '営業所無しユーザ全営業所操作フラグの取得
+	If Not selectExistAllEigyoshoControlFlg() Then
+	    apintDefault_ErrCd = 99
+	    Exit Sub
+	End If
+
 	'企業リストの存在チェック
 	If Not cfIsExistKigyoList_Shiiresaki(apintMstReferType, apblnFlagMaintenanceOnly, aplngLogonShiiresakiCd, apintTenpoKbn, apstrKitenDay, apblnConst_DebugMode) Then
 		apintDefault_ErrCd = 2
@@ -228,6 +234,42 @@ Function afGetEigyoshoSelectFlg()
 	Set xParameterList = Nothing
 
 End Function
+
+
+Function selectExistAllEigyoshoControlFlg()
+    '************************************************************************
+    '*  関数名      : Function afselectExistAll()
+    '*  機能概要    : ログイン営業所CD = 0 かつ M_仕入先.営業所無しユーザ全営業所操作フラグ = True であるかどうか判定
+    '*  引数        : なし
+	'*  戻り値      : True/False
+    '*  備考        :
+    '************************************************************************
+	Dim xSql
+	Dim xParameterList
+    Dim rListTbl()
+    Dim rListCnt
+    selectExistAllEigyoshoControlFlg = False
+	Set xParameterList = New ParameterList
+	
+	xSql = "SELECT"
+	xSql = xSql & " [M_仕入先].[営業所無しユーザ全営業所操作フラグ]"
+	xSql = xSql & " FROM [M_仕入先] WITH(NOLOCK)" 
+	xSql = xSql & " WHERE [M_仕入先].[仕入先CD] = ?"
+	Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)			'仕入先CD:Numeric(8, 0)
+	
+	Select Case cfMkArraySearchData_Param(xSql, xParameterList, rListCnt, rListTbl, "selectExistAllEigyoshoControlFlg(meisai_vbs.asp)", apstrLogName, apblnConst_DebugMode)
+	Case SQL_SUCCESS
+		'SQL_SUCCESS
+        If apintLogonEigyoshoCd = 0 Then
+	        apEigyoshoResultFlg = rListTbl(0, 0)
+        End If
+		selectExistAllEigyoshoControlFlg = True
+	Case Else
+	End Select
+	Set xParameterList = Nothing
+
+End Function
+
 
 Function afGetSpecialLbl(ByRef rstrSpecialLbl)
 '************************************************************************

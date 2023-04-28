@@ -149,6 +149,9 @@ Const P_CON_OUTPUTTARGET_ALLEIGYOSHO     = 1   '全営業所
 Dim apintEigyoshoSelectCd       '営業所抽出対象区分保持用
 apintEigyoshoSelectCd       = 0
 
+'【営業所無しユーザ全営業所操作フラグ】
+Dim apEigyoshoResultFlg
+
 '【画像パス】
 'コマンドボタン
 

@@ -97,7 +97,7 @@ End If
 	<tr>
 	    <td class="cell_header cell_center" colspan="4">ŒŸõğŒ</td>
 	</tr>
-	<% If 1 = 1 Then %>
+	<% If apEigyoshoResultFlg Then %>
 	<tr>
 		<td class="cell_header_search EigyoshoSearchAreaOpener_Shiiresaki">
 			‰c‹ÆŠ–¼
