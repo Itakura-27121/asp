@@ -305,7 +305,7 @@ Function afGetHacchuKihonData(ByRef rintSpecialFormatFlg, Byref rintNouhinsakiFl
 	End If
 	If apEigyoshoResultFlg Then
 		' 営業所セレクトボックスが表示の場合
-		If apintSelectEigyoshoCd <> 0 Then
+		If apintSelectEigyoshoCd <> 0 AND apintSelectEigyoshoCd <> 9999 Then
 			xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] = ?"
 			Call xParameterList.AddNumeric(apintSelectEigyoshoCd, 3, 0)			    '選択営業所CD, numeric(3, 0)
 			Call csMonitorLog("meisai_vbs.asp", "afGetHacchuKihonData3")
