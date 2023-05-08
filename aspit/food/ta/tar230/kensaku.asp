@@ -465,8 +465,6 @@ Dim xIdx
 		<td class="common_search_cell_header"><%=xKigyoTitle%></td>
 		<td class="cell_field">
 		  <input type="hidden" id="idSelect_Kigyo_InitValue" name="Select_Kigyo_InitValue" value="<%=apstrKigyoInit%>">
-        <%'TODO:コメントアウト処理削除 %>
-	      <%'<select id="idKigyoSelector" name='selKigyoList' class='sel_100per'></select>%>
 	      <select id="idKigyoSelector" name='selKigyoList' class='sel_100per' onchange="asjSelKensakuKigyoChange(this.value)"></select>
 		</td>
       </tr>
@@ -495,7 +493,6 @@ Dim xIdx
 	<!-- 対象期間(FROM) -->
 	  <tr>
 	    <td class="cell_field">
-            <%'TODO:対象期間「年」のカレンダー表示（このコメントは削除します） %>
             <% If apstrLimitDate <> "" Then
                 '参照期間が空ではない場合 %>
 		        <% Call csDateFromHtml(apstrFromNenY, apstrFromGetuY, apstrFromGetuM, _
@@ -512,7 +509,6 @@ Dim xIdx
 	<!-- 対象期間(TO) -->
 	  <tr>
 	    <td class="cell_field">
-            <%'TODO:対象期間「年」のカレンダー表示（このコメントは削除します） %>
             <% If apstrLimitDate <> "" Then
                 '参照期間が空ではない場合 %>
 		        <% Call csDateToHtml(apstrToNenY, apstrToGetuY, apstrToGetuM, _
@@ -573,7 +569,6 @@ Dim xIdx
 	</table>
   </td></tr>
   <tr><td>
-      <%'TODO:参照期間メッセージ表示【以降4行追加】（このコメントは削除します） %>
           <!-- 参照期間メッセージ -->
           <span id="idSanshoArea" class="forMessage">
               <%cwStr(apstrLimitMessage)%>
@@ -649,8 +644,6 @@ Sub asMakeCommonHiddenHTML()
 	<input type="hidden" id="idCalender_HideIdName" value="divKensakuMeisai">
 <!-- 対象期間ｾﾚｸﾄﾎﾞｯｸｽ初期値用 -->
 	<!-- FROM初期値 -->
-    <%'TODO:以下URIAGE_YEARRANGE_PREVに関するコメントアウトおよび処理の追加は「年」リスト表示のための処理（このコメントは削除します） %>
-    <%'TODO:コメントアウトした処理は最終的に処理ごと削除すること！！！（このコメントは削除します） %>
 	<input type="hidden" id="idTaCommon_MaxYear_Nendo_From"   value="<%=CInt(apstrSysNendo)%>">
 	<input type="hidden" id="idTaCommon_MaxYear_Gatsudo_From" value="<%=Left(apstrSysGatsudo, 4)%>">
 	<input type="hidden" id="idTaCommon_MaxYear_Day_From"     value="<%=Left(apstrSysDate, 4)%>">
@@ -667,8 +660,6 @@ Sub asMakeCommonHiddenHTML()
     <% End If %>
 
 	<!-- TO初期値 -->
-    <%'TODO:以下URIAGE_YEARRANGE_PREVに関するコメントアウトおよび処理の追加は「年」リスト表示のための処理（このコメントは削除します） %>
-    <%'TODO:コメントアウトした処理は最終的に処理ごと削除すること！！！（このコメントは削除します） %>
 	<input type="hidden" id="idTaCommon_MaxYear_Nendo_To"     value="<%=CInt(apstrSysNendo)%>">
 	<input type="hidden" id="idTaCommon_MaxYear_Gatsudo_To"   value="<%=Left(apstrSysGatsudo, 4)%>">
 	<input type="hidden" id="idTaCommon_MaxYear_Day_To"       value="<%=Left(apstrSysDate, 4)%>">
@@ -685,7 +676,6 @@ Sub asMakeCommonHiddenHTML()
     <% End If %>
 	
 <%'参照期間取得用隠し項目 %>
-	<%'<input type="hidden" id="idSanshoSel"   value="">%>
     <input type="hidden" id="hidReferWorkCreateDate" value="<% cwStr(apstrReferWorkCreateDate) %>" />
 
 <!-- PDF帳票設定用 -->

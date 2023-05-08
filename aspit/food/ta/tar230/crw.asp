@@ -238,7 +238,7 @@ Dim xIdx
 	apintAddJyoken      = Request("addJyokenKigyo")					 '1:検索条件に企業CDを含める / 0:含めない
 	apintSumKigyo       = Request("chkSumKigyo")					 '計出力内容：企業計[0:非表示 1:表示]
 	apintTotal          = Request("chkTotal")					     '計出力内容：総合計[0:非表示 1:表示]
-	apstrReferWorkCreateDateTime    = Request("hidReferWorkCreateDate")					 'システム日付（yyyy/MM/dd hh:mm:ss）    'TODO:追加（このコメントは削除します）
+	apstrReferWorkCreateDateTime    = Request("hidReferWorkCreateDate")					 'システム日付（yyyy/MM/dd hh:mm:ss）
 	
 	'基点日
 	If apstrSelTenpo = "0" or apintTenpoKbn = 0 Then
@@ -281,7 +281,6 @@ Dim xIdx
 		Call cfSrchWriteLog(False, apstrSakuseiDate)
 	End If	
     
-    'TODO:参照期間の再取得と参照期間外のチェック（このコメントは削除します）
 	'----------------------------------------------
 	'　参照期間外チェック処理実行
 	'----------------------------------------------
@@ -312,9 +311,10 @@ Dim xIdx
                 Exit Sub
             End If
         End If
-
+    
+        '参照期間外チェック
         If apstrLimitDate<>"" Then
-            '参照日付が空の場合は処理を行わない
+            '参照日付が空の場合は処理しない
             If DateDiff("d", apstrLimitDate, Request("selFromYear") & "/" & right("00" & Request("selFromMonth"),2) & "/" & right("00" & Request("selFromDay"),2)) < 0 Then
                 '参照期間外の判定
                 Call asErrorHTML(P_CON_RESULT_CODE_SANSHOUKIKAN_GAI)
@@ -4314,11 +4314,9 @@ Sub asErrorHTML(xErrCd)
 	Case 3
 		'「対象期間の設定が異なりますので合計は表示できません<br>同一条件になるように条件を絞って検索してください」
 		xMsg = MSG_ERR018
-    'TODO:参照期間外のエラーメッセージ（このコメントは削除します）
 	Case P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
 		'「参照期間外です。<br>年度：yyyy、月度：yyyy/MM、日：yyyy/MM/dd 以降のデータが参照可能です。」
 		xMsg = "参照期間外です。<br>" & apstrLimitMessage
-    'TODO:SQLのエラーメッセージ（このコメントは削除します）
 	Case G_CON_RESULT_CODE_NG
 		'「現在アクセスが集中しているか、処理に時間がかかっている可能性があります。<br>大変申し訳ありませんが、 しばらく時間をあけてから再度実行してください。<br>※検索条件がある場合は項目を絞り込んでから再度実行してください。」
         xMsg = MSG_ERR001

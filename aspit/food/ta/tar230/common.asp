@@ -113,11 +113,9 @@ Sub asMainInit()
 	'FC店舗存在チェック
 	If Not afCheckFcTenpo() Then Exit Sub
 
-    'TODO:初期表示用の参照期間取得（このコメントは削除します）
     '参照日を取得
     If Trim(Session("ComType")) <> CON_ASPIT Then
         '管理者以外ログインの場合
-        'TODO：参照期間を取得する共通関数にFCとSVR用のものを用いる（このコメントは削除します）
         If apstrPGID = "TAR230" Then
             '企業ユーザー用の共通関数で参照期間を取得
             If Not afGetLimitDateForKigyoUser() Then
