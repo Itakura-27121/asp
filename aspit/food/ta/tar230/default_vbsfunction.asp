@@ -76,7 +76,7 @@ Function afGetLimitDateWorkTable(Byval apstrReferWorkCreateDate)
 '************************************************************************
 '*  関数名      : Function afGetLimitDateWorkTable
 '*  機能概要    : 参照期間のワークテーブル作成（FCジー／ザー・SVRユーザー用）
-'*  引数        : 
+'*  引数        : apstrReferWorkCreateDate：ワークテーブル作成日時(yyyy/MM/dd hh:mm:ss)
 '*  備考        : 
 '*  更新履歴　  : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
 '************************************************************************
