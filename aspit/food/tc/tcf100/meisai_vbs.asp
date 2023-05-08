@@ -594,9 +594,6 @@ Function afUpdateWorkData_LayoutInfo_ByContentsId()
     Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
     Call xParameterList.AddVarchar(apstrServerName, 20)     'サーバー名, varchar(20)
-    xSql = xSql & " AND [WC_調理工程表変更履歴].[帳票項目ID] BETWEEN ? AND ?"
-    Call xParameterList.AddVarchar("R11_A01", 7)     '帳票項目ID:varchar(7)
-    Call xParameterList.AddVarchar("R11_A" & P_CON_TOTAL_ALLERGEN_CATEGORY & "", 7)     '帳票項目ID:varchar(7)
     xSql = xSql & " ORDER BY [MNT_調理工程表_帳票項目ID_アレルゲン項目].[表示順] "
 
     Set xAllergenInfoDBResult = cfSelectArrayData(xSql, xParameterList, "afUpdateWorkData_LayoutInfo_ByContentsId(meisai_vbs.asp)")
