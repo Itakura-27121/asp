@@ -715,20 +715,19 @@ var xDataMap = {
         ,success    : function(json, textStatus, jqXHR) { // 正常系処理
             window.console.log("正常系処理");
             if(json.lngErrorCd == 0){
-                var xstrReferWorkCreateDateYear = (json.strReferWorkCreateDatePost).substr(0, 4);    //ワークテーブル作成日時の年
                 var xlngDrfaultLimitDate = 2;    //参照期間が設定されていない場合のデフォルトの参照期間（年単位）
                 
                 if(json.strLimitMessage == ''){
                     //参照期間が空の場合
                     //対象年のリストボックスの変更処理
                     //対象年Fromの最小値を設定しなおし
-                    $("#idTaCommon_MinYear_Nendo_From").val(xstrReferWorkCreateDateYear - xlngDrfaultLimitDate);
-                    $("#idTaCommon_MinYear_Gatsudo_From").val(xstrReferWorkCreateDateYear - xlngDrfaultLimitDate);
-                    $("#idTaCommon_MinYear_Day_From").val(xstrReferWorkCreateDateYear - xlngDrfaultLimitDate);
+                    $("#idTaCommon_MinYear_Nendo_From").val($('#idTaCommon_MaxYear_Nendo_From').val() - xlngDrfaultLimitDate);
+                    $("#idTaCommon_MinYear_Gatsudo_From").val($('#idTaCommon_MaxYear_Gatsudo_From').val() - xlngDrfaultLimitDate);
+                    $("#idTaCommon_MinYear_Day_From").val($('#idTaCommon_MaxYear_Day_From').val() - xlngDrfaultLimitDate);
                     //対象年Toの最小値を設定しなおし
-                    $("#idTaCommon_MinYear_Nendo_To").val(xstrReferWorkCreateDateYear - xlngDrfaultLimitDate);
-                    $("#idTaCommon_MinYear_Gatsudo_To").val(xstrReferWorkCreateDateYear - xlngDrfaultLimitDate);
-                    $("#idTaCommon_MinYear_Day_To").val(xstrReferWorkCreateDateYear - xlngDrfaultLimitDate);
+                    $("#idTaCommon_MinYear_Nendo_To").val($('#idTaCommon_MaxYear_Nendo_To').val() - xlngDrfaultLimitDate);
+                    $("#idTaCommon_MinYear_Gatsudo_To").val($('#idTaCommon_MaxYear_Gatsudo_To').val() - xlngDrfaultLimitDate);
+                    $("#idTaCommon_MinYear_Day_To").val($('#idTaCommon_MaxYear_Day_To').val() - xlngDrfaultLimitDate);
                 }else{
                     //参照期間メッセージを表示
                     $("#idSanshoArea").text(json.strLimitMessage);
@@ -765,8 +764,8 @@ var xDataMap = {
                 //カレンダーアイコンの「年」の表示範囲変更処理
                 if(json.strLimitMessage == ''){
                     //参照期間が空の場合
-                    agintTaCommon_CalendarMinY_From = xstrReferWorkCreateDateYear - xlngDrfaultLimitDate;
-                    agintTaCommon_CalendarMinY_To = xstrReferWorkCreateDateYear - xlngDrfaultLimitDate;
+                    agintTaCommon_CalendarMinY_From = $('#idTaCommon_MaxYear_Nendo_From').val() - xlngDrfaultLimitDate;
+                    agintTaCommon_CalendarMinY_To = $('#idTaCommon_MaxYear_Day_To').val() - xlngDrfaultLimitDate;
                 }else{
                     agintTaCommon_CalendarMinY_From = json.lngLimitDateY;
                     agintTaCommon_CalendarMinY_To = json.lngLimitDateY;

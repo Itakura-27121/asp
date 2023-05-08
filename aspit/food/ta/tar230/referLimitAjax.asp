@@ -72,7 +72,6 @@ Dim apstrErrorMessage      //エラーメッセージ
  ,"lngLimitNendo"   : "<% = aplngLimitNendo %>"
  ,"lngLimitGatsudoY"   : "<% = aplngLimitGatsudoY %>"
  ,"lngLimitDateY"   : "<% = aplngLimitDateY %>"
- ,"strReferWorkCreateDatePost"   : "<% = apstrReferWorkCreateDatePost %>"
  ,"lngErrorCd"   : "<% = apintErrorCd %>"
  ,"strErrorMessage"   : "<% = apstrErrorMessage %>"
 }

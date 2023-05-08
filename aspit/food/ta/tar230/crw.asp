@@ -311,9 +311,10 @@ Dim xIdx
                 Exit Sub
             End If
         End If
-
+    
+        '参照期間外チェック
         If apstrLimitDate<>"" Then
-            '参照日付が空の場合は処理を行わない
+            '参照日付が空の場合は処理しない
             If DateDiff("d", apstrLimitDate, Request("selFromYear") & "/" & right("00" & Request("selFromMonth"),2) & "/" & right("00" & Request("selFromDay"),2)) < 0 Then
                 '参照期間外の判定
                 Call asErrorHTML(P_CON_RESULT_CODE_SANSHOUKIKAN_GAI)
