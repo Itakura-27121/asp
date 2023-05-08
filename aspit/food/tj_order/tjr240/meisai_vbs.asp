@@ -883,7 +883,7 @@ Function afInsertWork_MeisaiSearch()
 					'営業所セレクトで"全ての営業所"を選択の場合、営業所CDで絞り込みを行わない。
 				Case Else
 					'営業所セレクトで営業所選択が有る場合
-				xSql = xSql & " AND [S_入出荷予定伝票HF].[仕入先営業所CD] = ?"
+					xSql = xSql & " AND [S_入出荷予定伝票HF].[仕入先営業所CD] = ?"
 					Call xParameterList.AddNumeric(apintSelectEigyoshoCd, 3, 0) '選択営業所CD, numeric(3, 0)
 					Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch6")
 			End Select
