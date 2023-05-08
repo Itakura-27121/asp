@@ -479,6 +479,7 @@ Function afUpdateWorkData_LayoutInfo_ByContentsId()
     Dim xlngAllergenCount           'アレルゲン品目数（7:アレルゲン7品目 29:アレルゲン29品目）
     Dim xstrNotDisplayContentsIdList    '非表示となる[表示内容ID]のリスト（カンマ区切り）    
 
+    ReDim Preserve xarrAllergenInfo(2 ,P_CON_TOTAL_ALLERGEN_CATEGORY)      'アレルゲン情報格納配列
     Dim xarrNutritionalInfo(1,5)    '栄養成分情報格納配列
 
 
@@ -601,6 +602,11 @@ Function afUpdateWorkData_LayoutInfo_ByContentsId()
     Set xAllergenInfoDBResult = cfSelectArrayData(xSql, xParameterList, "afUpdateWorkData_LayoutInfo_ByContentsId(meisai_vbs.asp)")
     Select Case xAllergenInfoDBResult.Code
     Case SQL_SUCCESS
+        For xIdx_A = 0 To xAllergenInfoDBResult.RecordCnt - 1
+            xarrAllergenInfo(0, xIdx_A) = "'" & Cstr(xAllergenInfoDBResult.RecordTbl(0, xIdx_A)) & "'"
+            xarrAllergenInfo(1, xIdx_A) = "'" & Cstr(xAllergenInfoDBResult.RecordTbl(1, xIdx_A)) & "'"
+            xarrAllergenInfo(2, xIdx_A) = xAllergenInfoDBResult.RecordTbl(2, xIdx_A)
+        Next
     Case SQL_DATA_NONE
         Call csOutputSqlLogError_Param("afUpdateWorkData_LayoutInfo_ByContentsId(meisai_vbs.asp):SQL_DATA_NONE", xSql, xParameterList)
         aplngErrorCode = G_CON_RESULT_CODE_NG
@@ -666,8 +672,8 @@ Function afUpdateWorkData_LayoutInfo_ByContentsId()
     If xblnAllergenInfoDispFlg Then
         'アレルゲン情報のセット
         For xIdx_A = 0 To xlngAllergenCount - 1
-            xSql = xSql & "    WHEN [表示内容ID] = '" & Cstr(xAllergenInfoDBResult.RecordTbl(0, xIdx_A)) & "'"
-            xSql = xSql & "     THEN '" & Cstr(xAllergenInfoDBResult.RecordTbl(1, xIdx_A))& "'"
+            xSql = xSql & "    WHEN [表示内容ID] =  "& xarrAllergenInfo(0, xIdx_A)
+            xSql = xSql & "     THEN " & xarrAllergenInfo(1, xIdx_A)
         Next
     End If
     If xblnNutritionalInfoDispFlg Then
@@ -691,8 +697,8 @@ Function afUpdateWorkData_LayoutInfo_ByContentsId()
     xSql = xSql & "    WHEN [表示内容ID] IN ('R11_A001','R11_A002') "
     xSql = xSql & "     THEN 0 "
     For xIdx_A = 0 To xlngAllergenCount - 1
-        xSql = xSql & "    WHEN [表示内容ID] = '" & Cstr(xAllergenInfoDBResult.RecordTbl(0, xIdx_A))& "'"
-        xSql = xSql & "     THEN " & xAllergenInfoDBResult.RecordTbl(2,xIdx_A)
+        xSql = xSql & "    WHEN [表示内容ID] = " & xarrAllergenInfo(0, xIdx_A)
+        xSql = xSql & "     THEN " & xarrAllergenInfo(2,xIdx_A)
     Next
     xSql = xSql & "     ELSE [項目No]"
     xSql = xSql & "     END "
