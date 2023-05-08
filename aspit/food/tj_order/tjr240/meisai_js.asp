@@ -26,6 +26,8 @@ Sub asCreateJavascriptHtml_Meisai()
 	Call csIncludeEigyoshoSelectHeader_Shiiresaki("idEigyoshoSelector", apblnConst_DebugMode)
 	'営業所検索レイヤーを利用
 	Call csIncludeEigyoshoSearchHeader_Shiiresaki(False, apblnConst_DebugMode)
+	'仕分グループセレクト
+	Call csIncludeShiwakeGroupSelectHeader_Shiiresaki("strShiwakeGroupCd",apblnConst_DebugMode)
 	'配送ﾊﾟﾀｰﾝセレクト
 	Call csIncludeShiiresakiHaisouPatternSelectHeader_Shiiresaki("strHaisouPatternCd",apblnConst_DebugMode)
 %>

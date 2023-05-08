@@ -12,6 +12,7 @@ Response.Charset = "Shift_JIS"
 
 	'■変数宣言
 	Dim apintOutputTanni            '出力単位
+	Dim apintSelectEigyoshoCd		'選択営業所CD
 	Dim apstrKigyoCd				'企業CD(複数可)
 	Dim apstrHaisouPatternCd		'配送ﾊﾟﾀｰﾝCD(複数可)
 	Dim apintKaiPageHaisouPattern   '配送ﾊﾟﾀｰﾝごとの改ページフラグ
@@ -58,6 +59,7 @@ Sub asInitialize_Meisai()
 '*              : Rev 14.10.22 MonitorLog出力 by 西野
 '*              : Rev 18.8.29  【保守対応】数量表示不具合対応(help-2978 s-886) by tamura
 '*              : Rev 18.10.31 全営業所の受注予定照会DL機能(s-895) by 石川
+'*              : Rev 23.4.28 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -65,6 +67,7 @@ Sub asInitialize_Meisai()
 	'--------------------------------------------------
 	
 	apintOutputTanni            = P_CON_OUTPUT_TANNI_KIGYO
+	apintSelectEigyoshoCd		= 0
 	apstrKigyoCd				= ""
 	apstrHaisouPatternCd        = ""
 	apintKaiPageHaisouPattern   = 0
@@ -115,13 +118,6 @@ Sub asInitialize_Meisai()
 		Exit sub
 	End If
 	
-	'仕分グループの取得
-	If Not afGetShiwakeGroupDataList(aparrShiwakeGroupTbl, apintShiwakeGroupCnt) Then
-	    apintDefault_ErrCd = 99
-	    Exit Sub
-	End If
-	
-	
 	'納品日の置換データを取得
 	If Not afGetSpecialLbl(apstrNouhinbiLbl) Then
 	    apintDefault_ErrCd = 99
@@ -131,59 +127,6 @@ Sub asInitialize_Meisai()
 	Call csMonitorLog("meisai_vbs.asp", "END" & vbCrLf)
 	
 End Sub
-
-Function afGetShiwakeGroupDataList(ByRef rListTbl(), ByRef rListCnt)
-'************************************************************************
-'*  関数名      : Function afGetShiwakeGroupDataList()
-'*  機能概要    : 仕分グループのデータを取得する
-'*  引数        : ByRef rListTbl：リストデータ(OUT)
-'*              : ByRef rListCnt：検索結果レコード数(OUT)
-'*  備考        :
-'*  更新履歴    : Rev 14.9.4 新規作成 by 森川
-'************************************************************************
-
-	Dim xSql
-	Dim xParameterList
-	
-	afGetShiwakeGroupDataList = False
-	Call csMonitorLog("meisai_vbs.asp", "afGetShiwakeGroupDataList")
-	Set xParameterList = New ParameterList
-	
-	'SQL文
-	xSql = "SELECT"
-	xSql = xSql & " RIGHT('0000' + CONVERT(VARCHAR,[営業所CD]), 4) + RIGHT('0000' + CONVERT(VARCHAR,[仕分グループCD]), 4) AS 仕分グループCD"
-	xSql = xSql & ",[仕分グループ名称]"
-	xSql = xSql & " FROM [M_仕分グループ] WITH(NOLOCK)"
-	xSql = xSql & " WHERE [仕入先CD] = ?"
-	xSql = xSql & " AND [営業所CD] in( ?, 9999)"
-	xSql = xSql & " AND EXISTS("
-	xSql = xSql & "     SELECT *"
-	xSql = xSql & "     FROM [M_仕分グループ設定] WITH(NOLOCK)"
-	xSql = xSql & "     WHERE [M_仕分グループ設定].[仕入先CD] = [M_仕分グループ].[仕入先CD]"
-	xSql = xSql & "     AND [M_仕分グループ設定].[営業所CD] = [M_仕分グループ].[営業所CD]"
-	xSql = xSql & "     AND [M_仕分グループ設定].[仕分グループCD] = [M_仕分グループ].[仕分グループCD]"
-	xSql = xSql & " )"
-	xSql = xSql & " ORDER BY"
-	xSql = xSql & " [営業所CD]"
-	xSql = xSql & ",[仕分グループCD]"
-	Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)		'仕入先CD:Numeric(8, 0)
-	Call xParameterList.AddNumeric(apintLogonEigyoshoCd, 4, 0)			'営業所CD:Numeric(4, 0)
-	
-	Call csSQLMonitorLog("meisai_vbs.asp", "afGetShiwakeGroupDataList", xSql, xParameterList)
-	Select Case cfMkArraySearchData_Param(xSql, xParameterList, rListCnt, rListTbl, "afGetShiwakeGroupDataList(meisai_vbs.asp)", apstrLogName, apblnConst_DebugMode)
-	Case SQL_NG
-	Case SQL_DATA_NONE
-		Erase rListTbl
-		rListCnt = 0
-		afGetShiwakeGroupDataList = True
-	Case Else
-		'SQL_SUCCESS
-		afGetShiwakeGroupDataList = True
-	End Select
-	Set xParameterList = Nothing
-	
-
-End Function
 
 Function afGetEigyoshoSelectFlg()
 '************************************************************************
@@ -243,6 +186,7 @@ Function selectExistAllEigyoshoControlFlg()
     '*  引数        : なし
 	'*  戻り値      : True/False
     '*  備考        :
+	'*  更新履歴    : Rev 23.4.28 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
     '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -316,6 +260,7 @@ Function afGetHacchuKihonData(ByRef rintSpecialFormatFlg, Byref rintNouhinsakiFl
 '*              : ByRef rintNouhinsakiFlg    : 納品先使用ﾌﾗｸﾞ(OUT)
 '*  備考        :
 '*  更新履歴    : Rev 14.9.4 新規作成 by 森川
+'*              : Rev 23.4.28 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
     Dim xSql
 	Dim xParameterList
@@ -358,10 +303,20 @@ Function afGetHacchuKihonData(ByRef rintSpecialFormatFlg, Byref rintNouhinsakiFl
 		Next
 		xSql = xSql & ")"
 	End If
-	If apintLogonEigyoshoCd <> 0 Then
-	    xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] = ?"
-	    Call xParameterList.AddNumeric(apintLogonEigyoshoCd, 3, 0)			    'ﾛｸﾞｵﾝ営業所CD, numeric(3, 0)
-	    Call csMonitorLog("meisai_vbs.asp", "afGetHacchuKihonData3")
+	If apEigyoshoResultFlg Then
+		' 営業所セレクトボックスが表示の場合
+		If apintSelectEigyoshoCd <> 0 Then
+			xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] = ?"
+			Call xParameterList.AddNumeric(apintSelectEigyoshoCd, 3, 0)			    '選択営業所CD, numeric(3, 0)
+			Call csMonitorLog("meisai_vbs.asp", "afGetHacchuKihonData3")
+		End If
+	Else
+		' 営業所セレクトボックスが非表示の場合
+		If apintLogonEigyoshoCd <> 0 Then
+			xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] = ?"
+			Call xParameterList.AddNumeric(apintLogonEigyoshoCd, 3, 0)			    'ﾛｸﾞｵﾝ営業所CD, numeric(3, 0)
+			Call csMonitorLog("meisai_vbs.asp", "afGetHacchuKihonData3")
+		End If
 	End If
 	xSql = xSql & ")"
 	
@@ -444,6 +399,7 @@ Function afInsertWork_MeisaiSearch()
 '*              : Rev 21.10.20 【保守対応】 No.296 受注予定照会で検索条件によって数量が異なる不具合(help-7137) by 松尾
 '*              : Rev 23.3.14  【保守対応】V2A9-533 受注予定照会 タイムアウトエラー対応(help-9155) by 末永
 '*              : Rev 23.4.24  【保守対応】V2A9-673 タイムアウトエラー（受注予定照会）対応(help-9386) by 末永
+'*              : Rev 23.4.28 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -591,16 +547,34 @@ Function afInsertWork_MeisaiSearch()
 	
 	xSql = xSql & " WHERE [M_店舗仕入先選択].[仕入先CD] = ?"
 	Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)			'ﾛｸﾞｵﾝ仕入先CD, numeric(8, 0)
-	If apintLogonEigyoshoCd <> 0 Then
-	    xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] = ?"
-	    Call xParameterList.AddNumeric(apintLogonEigyoshoCd, 3, 0)			    'ﾛｸﾞｵﾝ営業所CD, numeric(3, 0)
-	    Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch6")
+	If apEigyoshoResultFlg Then
+		'営業所セレクトボックスが表示の場合
+		Select Case apintSelectEigyoshoCd
+			Case 9999
+				'営業所セレクトで"全ての営業所"を選択の場合、営業所CDで絞り込みを行わない。
+			Case 0
+				'営業所セレクトで"営業所無し"を選択の場合
+				xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] IS NULL"
+				Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch7")
+			Case Else
+				'営業所セレクトで営業所選択が有る場合
+				xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] = ?"
+				Call xParameterList.AddNumeric(apintSelectEigyoshoCd, 3, 0) '選択営業所CD, numeric(3, 0)
+				Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch6")
+		End Select
 	Else
-        '営業所抽出対象区分が全営業所の場合、全営業所を抽出対象にする([営業所CD] IS NULLは条件にしない)
-        If apintEigyoshoSelectCd <> P_CON_OUTPUTTARGET_ALLEIGYOSHO Then
-	        xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] IS NULL"
-        End If
-	    Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch7")
+		'営業所セレクトボックスが非表示の場合
+		If apintLogonEigyoshoCd <> 0 Then
+			xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] = ?"
+			Call xParameterList.AddNumeric(apintLogonEigyoshoCd, 3, 0)			    'ﾛｸﾞｵﾝ営業所CD, numeric(3, 0)
+			Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch6")
+		Else
+			'営業所抽出対象区分が全営業所の場合、全営業所を抽出対象にする([営業所CD] IS NULLは条件にしない)
+			If apintEigyoshoSelectCd <> P_CON_OUTPUTTARGET_ALLEIGYOSHO Then
+				xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] IS NULL"
+			End If
+			Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch7")
+		End If
 	End If
 	If apstrKigyoCd <> 0 Then
 		xArray = Split(apstrKigyoCd, ",")
@@ -703,12 +677,26 @@ Function afInsertWork_MeisaiSearch()
 	Call xParameterList.AddVarchar(apdateNouhinbiTo, 10)			'納品日, varchar(10)
 	xSql = xSql & " AND [H_発注F].[仕入先CD] = ?"
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)			'ﾛｸﾞｵﾝ仕入先CD, numeric(8, 0)    
-    '営業所ログイン = 0 かつ営業所抽出対象区分が全営業所対象の場合、営業所は条件にしない
-    If apintLogonEigyoshoCd = 0 And apintEigyoshoSelectCd = P_CON_OUTPUTTARGET_ALLEIGYOSHO Then
-    Else
-    	xSql = xSql & " AND [H_発注F].[営業所CD] = ?"
-	    Call xParameterList.AddNumeric(apintLogonEigyoshoCd, 3, 0)			'ﾛｸﾞｵﾝ営業所CD, numeric(3, 0)
-    End If
+	If apEigyoshoResultFlg Then
+		'営業所セレクトボックスが表示の場合
+		Select Case apintSelectEigyoshoCd
+			Case 9999
+				'営業所セレクトで"全ての営業所"を選択の場合、営業所CDで絞り込みを行わない。
+			Case Else
+				'営業所セレクトで営業所選択が有る場合
+				xSql = xSql & " AND [H_発注F].[営業所CD] = ?"
+				Call xParameterList.AddNumeric(apintSelectEigyoshoCd, 3, 0) '選択営業所CD, numeric(3, 0)
+				Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch6")
+		End Select
+	Else
+		'営業所セレクトボックスが非表示の場合
+		'営業所ログイン = 0 かつ営業所抽出対象区分が全営業所対象の場合、営業所は条件にしない
+		If apintLogonEigyoshoCd = 0 And apintEigyoshoSelectCd = P_CON_OUTPUTTARGET_ALLEIGYOSHO Then
+		Else
+			xSql = xSql & " AND [H_発注F].[営業所CD] = ?"
+			Call xParameterList.AddNumeric(apintLogonEigyoshoCd, 3, 0)			'ﾛｸﾞｵﾝ営業所CD, numeric(3, 0)
+		End If
+	End If
 	xSql = xSql & " AND [H_発注F].[発注締フラグ] = 0"
 	xSql = xSql & " AND [H_発注F].[発注数量] <> 0"
 	If apstrKigyoCd <> 0 Then
@@ -888,12 +876,26 @@ Function afInsertWork_MeisaiSearch()
 	    Call xParameterList.AddVarchar(apdateNouhinbiTo, 10)			'納品日, varchar(10)
 	    xSql = xSql & " AND [S_入出荷予定伝票HF].[仕入先CD] = ?"
 	    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)			'ﾛｸﾞｵﾝ仕入先CD, numeric(8, 0)
-        '営業所ログイン = 0 かつ営業所抽出対象区分が全営業所対象の場合、営業所は条件にしない
-        If apintLogonEigyoshoCd = 0 And apintEigyoshoSelectCd = P_CON_OUTPUTTARGET_ALLEIGYOSHO Then
-        Else
-    	    xSql = xSql & " AND [S_入出荷予定伝票HF].[仕入先営業所CD] = ?"
-	        Call xParameterList.AddNumeric(apintLogonEigyoshoCd, 3, 0)			    'ﾛｸﾞｵﾝ営業所CD, numeric(3, 0)
-        End If
+		If apEigyoshoResultFlg Then
+			'営業所セレクトボックスが表示の場合
+			Select Case apintSelectEigyoshoCd
+				Case 9999
+					'営業所セレクトで"全ての営業所"を選択の場合、営業所CDで絞り込みを行わない。
+				Case Else
+					'営業所セレクトで営業所選択が有る場合
+				xSql = xSql & " AND [S_入出荷予定伝票HF].[仕入先営業所CD] = ?"
+					Call xParameterList.AddNumeric(apintSelectEigyoshoCd, 3, 0) '選択営業所CD, numeric(3, 0)
+					Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch6")
+			End Select
+		Else
+			'営業所セレクトボックスが非表示の場合
+			'営業所ログイン = 0 かつ営業所抽出対象区分が全営業所対象の場合、営業所は条件にしない
+			If apintLogonEigyoshoCd = 0 And apintEigyoshoSelectCd = P_CON_OUTPUTTARGET_ALLEIGYOSHO Then
+			Else
+				xSql = xSql & " AND [S_入出荷予定伝票HF].[仕入先営業所CD] = ?"
+				Call xParameterList.AddNumeric(apintLogonEigyoshoCd, 3, 0)			    'ﾛｸﾞｵﾝ営業所CD, numeric(3, 0)
+			End If
+		End If
 	    xSql = xSql & " AND [S_入出荷予定伝票MF].[出荷数量] <> 0"
 	    If apstrKigyoCd <> 0 Then
 		    xArray = Split(apstrKigyoCd, ",")

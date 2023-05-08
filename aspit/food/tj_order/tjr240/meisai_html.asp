@@ -208,8 +208,10 @@ End If
 		</td>
 		<td class="cell_field" colspan="3">
 			<select id="strShiwakeGroupCd" name="strShiwakeGroupCd" style = "width:280px;" >
-				<% Call csMakeTblList3(aparrShiwakeGroupTbl, apintShiwakeGroupCnt, 0, 1, apstrShiwakeGroupCd, "0", "‘I‘ð–³‚µ") %>
 		    </select>
+			<input type="hidden" aspitignore="true" id="strShiwakeGroupCd_InitValue"     value="0">
+			<input type="hidden" aspitignore="true" id="strShiwakeGroupCd_FlagNoSelect"  value="2">
+			<input type="hidden" aspitignore="true" id="strShiwakeGroupCd_IdEigyoshoSelect"  value="idEigyoshoSelector">
 		</td>
 	</tr>
 	<tr>
