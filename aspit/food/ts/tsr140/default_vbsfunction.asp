@@ -3569,6 +3569,9 @@ Function afGetLimitDate()
             aplngLimitMinYear = left(apstrLimitDate, 4) 
             '参照期間メッセージを設定
             apstrLimitDateMessage = xReferLimitDate.LimitDateText
+        Else
+            '参照期間が未設定の場合
+            aplngLimitMinYear= (Year(Now)-1)
         End If
     Case Else
         'SQL_NG
