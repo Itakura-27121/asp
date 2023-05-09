@@ -57,6 +57,22 @@ Call asCreateHtml_Common_Message
             <span id="dateNouhinYoteiDateTo_W">　</span>
         </td>
     </tr>
+	<% If apEigyoshoResultFlg Then %>
+	<tr>
+		<td class="cell_header_search EigyoshoSearchAreaOpener_Shiiresaki">
+			営業所名
+			<img src="<%=G_CON_IMG_ICON_SEARCH_GLASS%>" width="20px" height="20px" style="vertical-align: middle;">
+			<input type="hidden" class="Id_SelectBox" value="idEigyoshoSelector" />
+			<input type="hidden" class="LayerTop"  value="" />
+			<input type="hidden" class="LayerLeft" value="350" />
+		</td>
+		<td class="cell_field" style="padding: 3px;" colspan="3">
+			<select id="idEigyoshoSelector" class="sel_100per">
+			</select>
+			<input type="hidden" aspitignore="true" id="idEigyoshoSelector_9999AllAnd0None"  value="1">
+		</td>
+	</tr>
+	<%End If %>
     <tr>
         <td id="tdKigyoSearchArea" class="cell_header_search KigyoSearchAreaOpenerSecond_Shiiresaki">
             企業
@@ -74,6 +90,7 @@ Call asCreateHtml_Common_Message
 
             <input type="hidden" aspitignore="true" id="lngKigyo_InitValue"     value="0">
             <input type="hidden" aspitignore="true" id="lngKigyo_FlagNoSelect"  value="0">
+            <input type="hidden" aspitignore="true" id="lngKigyo_IdEigyoshoSelect"  value="idEigyoshoSelector">
         </td>
     </tr>
     <tr id="trDispJoken">
@@ -349,6 +366,9 @@ Call asCreateHtml_Common_Message
 '--------------------------------------------------
 ' 共通部品用レイヤ
 '--------------------------------------------------
+'営業所検索レイヤー用
+Call csCreateEigyoshoSearchLayerHtml_Shiiresaki(True)
+
 '企業検索レイヤー用
 Call csCreateKigyoSearchLayerHtml_Shiiresaki(True)
 

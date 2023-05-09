@@ -53,7 +53,7 @@ Sub asInitialize_Kensaku()
 
     '営業所無しユーザ全営業所操作フラグの取得
 	If Not selectExistAllEigyoshoControlFlg() Then
-	    aplngErrorCode = P_CON_RESULT_CODE_KIGYO_MASTER_NONE
+	    aplngErrorCode = G_CON_RESULT_CODE_NG
 	    Exit Sub
 	End If
 
