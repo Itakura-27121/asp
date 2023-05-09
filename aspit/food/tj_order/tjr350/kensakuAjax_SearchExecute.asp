@@ -285,7 +285,7 @@ Function afInsertHistoryDataFromDisplay_Main(ByRef rstrRirekiId)
     xSql = xSql & " ?"
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'<ŒŸõŽÀsÕ°»ÞŽd“üæCD, numeric(8,0)>"
     xSql = xSql & ",?"
-    If apEigyoshoResultFlg Then
+    If aplngSelectEigyoshoCd <> "" Then
         Call xParameterList.AddNumeric(aplngSelectEigyoshoCd, 4, 0)	    '<‘I‘ð‰c‹ÆŠCD, numeric(4,0)>"
     Else
         Call xParameterList.AddNumeric(aplngLogonEigyoshoCd, 4, 0)	    '<ŒŸõŽÀsÕ°»Þ‰c‹ÆŠCD, numeric(4,0)>"
