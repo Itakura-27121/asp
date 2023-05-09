@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 検索画面のVBScript
 '*  備考        : 
 '*  更新履歴    : Rev 16.9.2 新規作成 by 藤本
+'*              : Rev 23.5.09 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 
 Sub asInitialize_Kensaku()
@@ -15,6 +16,7 @@ Sub asInitialize_Kensaku()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 16.9.2 新規作成 by 藤本
+'*              : Rev 23.5.09 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
     
     Call csCollectOperationLog("初期表示")
@@ -48,7 +50,13 @@ Sub asInitialize_Kensaku()
         aplngErrorCode = P_CON_RESULT_CODE_JUCHU_KIHON_MASTER_NONE
         Exit Sub
     End If
-    
+
+    '営業所無しユーザ全営業所操作フラグの取得
+	If Not selectExistAllEigyoshoControlFlg() Then
+	    aplngErrorCode = P_CON_RESULT_CODE_KIGYO_MASTER_NONE
+	    Exit Sub
+	End If
+
     '企業リストの存在チェック
     If Not cfIsExistKigyoList_Shiiresaki(aplngMstReferType, apblnFlagMaintenanceOnly, aplngLogonShiiresakiCd, aplngTenpoKbn, apstrKitenDay, agblnDebugMode) Then
         aplngErrorCode = P_CON_RESULT_CODE_KIGYO_MASTER_NONE

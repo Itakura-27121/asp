@@ -305,7 +305,7 @@ Function selectExistAllEigyoshoControlFlg()
 	Select Case cfMkArraySearchData_Param(xSql, xParameterList, rListCnt, rListTbl, "selectExistAllEigyoshoControlFlg(default_vbsfunction.asp)", agstrLogName, agblnDebugMode)
 	Case SQL_SUCCESS
 		'SQL_SUCCESS
-        If apintLogonEigyoshoCd = 0 Then
+        If aplngLogonEigyoshoCd = 0 Then
 	        apEigyoshoResultFlg = rListTbl(0, 0)
         End If
 		selectExistAllEigyoshoControlFlg = True
