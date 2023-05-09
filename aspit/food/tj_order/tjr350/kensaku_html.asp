@@ -284,7 +284,7 @@ Call asCreateHtml_Common_Message
             </select>
 			<input type="hidden" aspitignore="true" id="lngHaisouRouteCode_InitValue"     value="0">
 			<input type="hidden" aspitignore="true" id="lngHaisouRouteCode_FlagNoSelect"  value="2">
-			<input type="hidden" aspitignore="true" id="lngHaisouRouteCode_IdRouteGroupSelect"  value="lngHaisouRouteGroupCode">
+    		<input type="hidden" aspitignore="true" id="lngHaisouRouteCode_IdEigyoshoSelect"  value="idEigyoshoSelector">
 			<input type="hidden" aspitignore="true" id="lngHaisouRouteCode_DataType"  value="TJR350">
         </td>
     </tr>
