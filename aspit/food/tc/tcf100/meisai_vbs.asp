@@ -273,6 +273,7 @@ Function afInsertWork_MeisaiSearch(ByVal vlngGeneration)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 16.1.16 No.16_059 レシピPJ(調理工程表) 新規作成 by森川
+'*              : Rev 23.4.27  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
     Dim xSql
     Dim xParameterList
