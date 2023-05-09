@@ -51,8 +51,6 @@ function asjSelMeisaiKigyoChange(jValue){
 	// 選択店舗をhidden項目に格納し、検索条件とする
     frmKensaku.hidSelKigyoCd.value = jValue;
 
-    <%%>
-
 	// 表示制御 - ボタン、検索条件エリアを非表示に
 	asjAllCommandButtonDispChange(0);
 	

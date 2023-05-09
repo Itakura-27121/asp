@@ -714,20 +714,18 @@ var xDataMap = {
         ,procid     : "<%=SESSION("PROCID")%>"
         ,success    : function(json, textStatus, jqXHR) { // 正常系処理
             window.console.log("正常系処理");
-            if(json.lngErrorCd == 0){
-                var xlngDrfaultLimitDate = 2;    //参照期間が設定されていない場合のデフォルトの参照期間（年単位）
-                
+            if(json.lngErrorCd == 0){                
                 if(json.strLimitMessage == ''){
                     //参照期間が空の場合
                     //対象年のリストボックスの変更処理
-                    //対象年Fromの最小値を設定しなおし
-                    $("#idTaCommon_MinYear_Nendo_From").val($('#idTaCommon_MaxYear_Nendo_From').val() - xlngDrfaultLimitDate);
-                    $("#idTaCommon_MinYear_Gatsudo_From").val($('#idTaCommon_MaxYear_Gatsudo_From').val() - xlngDrfaultLimitDate);
-                    $("#idTaCommon_MinYear_Day_From").val($('#idTaCommon_MaxYear_Day_From').val() - xlngDrfaultLimitDate);
-                    //対象年Toの最小値を設定しなおし
-                    $("#idTaCommon_MinYear_Nendo_To").val($('#idTaCommon_MaxYear_Nendo_To').val() - xlngDrfaultLimitDate);
-                    $("#idTaCommon_MinYear_Gatsudo_To").val($('#idTaCommon_MaxYear_Gatsudo_To').val() - xlngDrfaultLimitDate);
-                    $("#idTaCommon_MinYear_Day_To").val($('#idTaCommon_MaxYear_Day_To').val() - xlngDrfaultLimitDate);
+                    //対象年Fromの最小値を設定しなおし（デフォルトの参照期間を設定）
+                    $("#idTaCommon_MinYear_Nendo_From").val($('#idTaCommon_MaxYear_Nendo_From').val() - <%=URIAGE_YEARRANGE_PREV%>);
+                    $("#idTaCommon_MinYear_Gatsudo_From").val($('#idTaCommon_MaxYear_Gatsudo_From').val() - <%=URIAGE_YEARRANGE_PREV%>);
+                    $("#idTaCommon_MinYear_Day_From").val($('#idTaCommon_MaxYear_Day_From').val() - <%=URIAGE_YEARRANGE_PREV%>);
+                    //対象年Toの最小値を設定しなおし（デフォルトの参照期間を設定）
+                    $("#idTaCommon_MinYear_Nendo_To").val($('#idTaCommon_MaxYear_Nendo_To').val() - <%=URIAGE_YEARRANGE_PREV%>);
+                    $("#idTaCommon_MinYear_Gatsudo_To").val($('#idTaCommon_MaxYear_Gatsudo_To').val() - <%=URIAGE_YEARRANGE_PREV%>);
+                    $("#idTaCommon_MinYear_Day_To").val($('#idTaCommon_MaxYear_Day_To').val() - <%=URIAGE_YEARRANGE_PREV%>);
                 }else{
                     //参照期間メッセージを表示
                     $("#idSanshoArea").text(json.strLimitMessage);
@@ -764,8 +762,8 @@ var xDataMap = {
                 //カレンダーアイコンの「年」の表示範囲変更処理
                 if(json.strLimitMessage == ''){
                     //参照期間が空の場合
-                    agintTaCommon_CalendarMinY_From = $('#idTaCommon_MaxYear_Nendo_From').val() - xlngDrfaultLimitDate;
-                    agintTaCommon_CalendarMinY_To = $('#idTaCommon_MaxYear_Day_To').val() - xlngDrfaultLimitDate;
+                    agintTaCommon_CalendarMinY_From = $('#idTaCommon_MaxYear_Day_From').val() - <%=URIAGE_YEARRANGE_PREV%>;
+                    agintTaCommon_CalendarMinY_To = $('#idTaCommon_MaxYear_Day_To').val() - <%=URIAGE_YEARRANGE_PREV%>;
                 }else{
                     agintTaCommon_CalendarMinY_From = json.lngLimitDateY;
                     agintTaCommon_CalendarMinY_To = json.lngLimitDateY;
@@ -773,14 +771,14 @@ var xDataMap = {
             
             }else{
                 <%'エラー内容を明細部に表示 '%>
-                asShowMessage(json.strErrorMessage);
+                asShowReferLimitErrorMessage();
                 <%'検索条件非表示 '%>
                 $("#divKensaku").hide();
             }
         }
         ,error      : function(jqXHR, textStatus, errorThrown) { // Ajaxエラー時処理
             <%'エラー内容を明細部に表示 '%>
-            asShowMessage(json.strErrorMessage);
+                asShowReferLimitErrorMessage();
             <%'検索条件非表示 '%>
             $("#divKensaku").hide();
         }
@@ -793,20 +791,20 @@ var xDataMap = {
 
 <%
 '************************************************************************
-'*  JS関数名    : asShowMessage
-'*  機能概要    : 指定メッセージを明細部に表示
-'*  引数        : xMessage：表示するメッセージ
+'*  JS関数名    : asShowReferLimitErrorMessage
+'*  機能概要    : 参照日付取得処理エラーメッセージを明細部に表示
+'*  引数        : 
 '*  備考        : 
-'*  更新履歴     Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
+'*  更新履歴    : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
 '************************************************************************
 %>
-function asShowMessage(xMessage){
+function asShowReferLimitErrorMessage(){
     var jHtml = '';
     jHtml = jHtml + '<table align="center" height="100px" width="100%">'
     jHtml = jHtml + '	<tr valign="center">'
     jHtml = jHtml + '		<td nowrap align="center">'
     jHtml = jHtml + '			<span class="forMessage">'
-    jHtml = jHtml + xMessage
+    jHtml = jHtml + '               <%=MSG_ERR057%>'
     jHtml = jHtml + '		    </span>'
     jHtml = jHtml + '		</td>'
     jHtml = jHtml + '	</tr>'

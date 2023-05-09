@@ -21,7 +21,6 @@ Dim apstrPGIDPost          //プログラム識別キー
 Dim aplngSelKigyoCdPost    //企業CD
 Dim apstrReferWorkCreateDatePost   //参照日付用ワークテーブル作成日時
 Dim apintErrorCd           //エラーCD
-Dim apstrErrorMessage      //エラーメッセージ
 
     '--------------------------------------------------------
     ' セッションチェック
@@ -44,13 +43,10 @@ Dim apstrErrorMessage      //エラーメッセージ
             Select Case  apintErrorCd
             Case SQL_NG
                 apintErrorCd = SQL_NG
-                apstrErrorMessage = MSG_ERR057
             Case G_CON_RESULT_CODE_NG
                 apintErrorCd = G_CON_RESULT_CODE_NG
-                apstrErrorMessage = MSG_ERR057
             End Select
         Else 
-            'apintErrorCd = 0
             apintErrorCd = SQL_SUCCESS
         End If
         'DB接続解除
@@ -73,5 +69,4 @@ Dim apstrErrorMessage      //エラーメッセージ
  ,"lngLimitGatsudoY"   : "<% = aplngLimitGatsudoY %>"
  ,"lngLimitDateY"   : "<% = aplngLimitDateY %>"
  ,"lngErrorCd"   : "<% = apintErrorCd %>"
- ,"strErrorMessage"   : "<% = apstrErrorMessage %>"
 }
