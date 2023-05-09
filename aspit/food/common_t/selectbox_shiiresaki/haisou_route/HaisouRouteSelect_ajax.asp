@@ -57,7 +57,7 @@
     '--------------------------------------------------------
     ' 表示配送ルートリスト取得
     '--------------------------------------------------------
-    If xintFlgNoSelect = 2 And xintHaisouRouteGroupCode = 0 Then
+    If xintFlgNoSelect = 2 And ((xstrDataType = "TJR350" And xintEigyoshoCd = G_CON_S_ALL_EIGYOSHO) Or (xstrDataType = "TJR080" And xintHaisouRouteGroupCode = 0)) Then
         xDataListCnt = 0
     Else
         'DB接続
