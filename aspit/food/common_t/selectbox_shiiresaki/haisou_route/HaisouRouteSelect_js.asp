@@ -15,8 +15,8 @@ Sub csIncludeHaisouRouteSelectHeader_Shiiresaki(ByVal vstrSelectBoxId, ByVal vbl
 '*              : ByVal vblnDebugMode   : デバッグモードフラグ
 '*  備考        : hiddenで受け渡すパラメータについて、以下の通り
 '*              : ・(ID名)_InitValue         : 初期選択値
-'*              : ・(ID名)_FlagNoSelect      : "全ての配送ルート"表示フラグ(0:表示しない 1:表示する 2:連動の親(配送ルートグループ)が"全ての配送ルートグループ"の場合"全ての配送ルート"のみ)
-'*              : ・(ID名)_IdRouteGroupSelect: 連動させる連動元セレクトボックスのID(例："idHaisouRouteGroupSelector"・省略時連動無し)
+'*              : ・(ID名)_FlagNoSelect      : "全ての配送ルート"表示フラグ(0:表示しない 1:表示する 2:連動の親(営業所または、配送ルートグループ)が"全て"の場合"全ての配送ルート"のみ)
+'*              : ・(ID名)_IdRouteGroupSelect: 連動させる連動元セレクトボックスのID(例："idHaisouRouteGroupSelector"・省略時連動無し・"TJR350"の場合無効)
 '*              : ・(ID名)_IdEigyoshoSelect  : 連動させる連動元セレクトボックスのID(例："idEigyoshoSelector"・省略時連動無し)
 '*              : ・(ID名)_FlagKeepSelected  : 連動時値保持フラグ(0:保持しない 1:保持する)
 '*              : ・(ID名)_DataType          : "TJR080"(デフォルト) or "TJR350"
@@ -100,6 +100,9 @@ $(function(){
         if ($("#<% = xId_IdEigyoshoSelect   %>").size() != 0) {<% = xAg_IdEigyoshoSelect    %> = $("#<% = xId_IdEigyoshoSelect  %>").val();}
         if ($("#<% = xId_FlagKeepSelected   %>").size() != 0) {<% = xAg_FlagKeepSelected    %> = $("#<% = xId_FlagKeepSelected  %>").val();}
         if ($("#<% = xId_DataType           %>").size() != 0) {<% = xAg_DataType            %> = $("#<% = xId_DataType          %>").val();}
+        if (<% = xAg_DataType %> == "TJR350") {
+            <% = xAg_IdRouteGroupSelect %> = "";
+        }
         <% = xAg_SetValue %> = <% = xAg_InitValue %>;
     }
     
@@ -208,7 +211,7 @@ function cfLoadSelect_<% = xId_SelectBox %>() {
     }
     
     <%' 選択配送ルートグループCD取得 %>
-    var xHaisouRouteGroupCode = agSelect_Common_LogonEigyoshoCd;
+    var xHaisouRouteGroupCode = 0;
     if (cfIsSingleSelectBox(<% = xAg_IdRouteGroupSelect %>)) {
         xHaisouRouteGroupCode = $("#" + <% = xAg_IdRouteGroupSelect %>).val();
     }
