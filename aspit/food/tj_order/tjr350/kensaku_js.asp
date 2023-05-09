@@ -31,6 +31,12 @@ Sub asCreateJavascriptHtml_Kensaku()
     '企業セレクト・検索レイヤを使用
     Call csIncludeKigyoSelectHeader_Shiiresaki("lngKigyo", agblnDebugMode)
     Call csIncludeKigyoSearchHeader_Shiiresaki(True, agblnDebugMode)
+    '配送ルートグループセレクト
+	Call csIncludeHaisouRouteGroupSelectHeader_Shiiresaki("lngHaisouRouteGroupCode",agblnDebugMode)
+    '配送ルートセレクト
+	Call csIncludeHaisouRouteSelectHeader_Shiiresaki("lngHaisouRouteCode",agblnDebugMode)
+    '仕分グループセレクト
+	Call csIncludeShiwakeGroupSelectHeader_Shiiresaki("lngShiwakeGroupCode",agblnDebugMode)
     '配送パターンセレクト
 	Call csIncludeShiiresakiHaisouPatternSelectHeader_Shiiresaki("lngHaisouPatternCode",agblnDebugMode)
 %>

@@ -11,6 +11,7 @@ Sub asCreateHtml_Kensaku()
 '*  備考        : 
 '*  更新履歴    : Rev 16.9.2 新規作成 by 藤本
 '*              : Rev 17.4.5 文言修正　プレビュー/DLボタン修正 by 力久
+'*              : Rev 23.5.09 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
     Dim xIdx
 
@@ -268,9 +269,10 @@ Call asCreateHtml_Common_Message
         </td>
         <td class="cell_field" colspan="3">
             <select id="lngHaisouRouteGroupCode" class="sel_100per">
-                <option value="0"><% cwStr("全ての配送ルートグループ") %></option>
-                <% Call csMakeTblList(aparrHaisouRouteGroupDBResult.RecordTbl, aparrHaisouRouteGroupDBResult.RecordCnt, 2, 3, 0) %>
             </select>
+			<input type="hidden" aspitignore="true" id="lngHaisouRouteGroupCode_InitValue"     value="0">
+			<input type="hidden" aspitignore="true" id="lngHaisouRouteGroupCode_FlagNoSelect"  value="2">
+			<input type="hidden" aspitignore="true" id="lngHaisouRouteGroupCode_IdEigyoshoSelect"  value="idEigyoshoSelector">
         </td>
     </tr>
     <tr>
@@ -279,9 +281,11 @@ Call asCreateHtml_Common_Message
         </td>
         <td class="cell_field" colspan="3">
             <select id="lngHaisouRouteCode" class="sel_100per">
-                <option value="0"><% cwStr("全ての配送ルート") %></option>
-                 <% Call csMakeTblList(aparrHaisouRouteDBResult.RecordTbl, aparrHaisouRouteDBResult.RecordCnt, 2, 3, 0) %>
             </select>
+			<input type="hidden" aspitignore="true" id="lngHaisouRouteCode_InitValue"     value="0">
+			<input type="hidden" aspitignore="true" id="lngHaisouRouteCode_FlagNoSelect"  value="2">
+			<input type="hidden" aspitignore="true" id="lngHaisouRouteCode_IdRouteGroupSelect"  value="lngHaisouRouteGroupCode">
+			<input type="hidden" aspitignore="true" id="lngHaisouRouteCode_DataType"  value="TJR350">
         </td>
     </tr>
     <tr>
@@ -290,9 +294,10 @@ Call asCreateHtml_Common_Message
         </td>
         <td class="cell_field" colspan="3">
             <select id="lngShiwakeGroupCode" class="sel_100per">
-                <option value="0"><% cwStr("全ての仕分グループ") %></option>
-                 <% Call csMakeTblList(aparrShiwakeGroupDBResult.RecordTbl, aparrShiwakeGroupDBResult.RecordCnt, 2, 3, 0) %>
             </select>
+			<input type="hidden" aspitignore="true" id="lngShiwakeGroupCode_InitValue"     value="0">
+			<input type="hidden" aspitignore="true" id="lngShiwakeGroupCode_FlagNoSelect"  value="2">
+			<input type="hidden" aspitignore="true" id="lngShiwakeGroupCode_IdEigyoshoSelect"  value="idEigyoshoSelector">
         </td>
     </tr>
     <tr>
