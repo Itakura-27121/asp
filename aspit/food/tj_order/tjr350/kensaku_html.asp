@@ -60,7 +60,7 @@ Call asCreateHtml_Common_Message
     </tr>
 	<% If apEigyoshoResultFlg Then %>
 	<tr>
-		<td class="cell_header_search EigyoshoSearchAreaOpener_Shiiresaki">
+		<td id="tdEigyoshoSearchArea" class="cell_header_search EigyoshoSearchAreaOpener_Shiiresaki">
 			âcã∆èäñº
 			<img src="<%=G_CON_IMG_ICON_SEARCH_GLASS%>" width="20px" height="20px" style="vertical-align: middle;">
 			<input type="hidden" class="Id_SelectBox" value="idEigyoshoSelector" />

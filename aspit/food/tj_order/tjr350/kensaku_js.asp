@@ -227,7 +227,8 @@ function asInitialize_DispControl() {
         <%' ｜--○(差分元の実行日時メッセージを表示し、[差分出力]ラジオボタンの行を表示する)'%>
         $("#divSabunSearchMessage").show();
         $("#trSabunOutput").show();
-        <%' ｜--○(納品予定日と企業セレクトの非活性処理) '%>
+        <%' ｜--○(納品予定日と営業所セレクトと企業セレクトの非活性処理) '%>
+        asDisabledControl_EigyoshoSelect(true);
         asDisabledControl_KigyoSelect(true);
         asDisabledControl_NohinYoteiDate(true);
     }else{
@@ -235,7 +236,8 @@ function asInitialize_DispControl() {
         <%' ｜--○(差分元の実行日時メッセージと[差分出力]ラジオボタンの行を非表示)'%>
         $("#divSabunSearchMessage").hide();
         $("#trSabunOutput").hide();
-        <%' ｜--○(納品予定日と企業セレクトの活性処理)'%>
+        <%' ｜--○(納品予定日と営業所セレクトと企業セレクトの活性処理)'%>
+        asDisabledControl_EigyoshoSelect(false);
         asDisabledControl_KigyoSelect(false);
         asDisabledControl_NohinYoteiDate(false);
     }
@@ -254,6 +256,25 @@ function asInitialize_DispControl() {
     <%'配送ﾊﾟﾀｰﾝｾﾚｸﾄの表示(活性/非活性)制御'%>
     asOnChangeKaiPageHaisouPattern();
 
+}
+
+<%'
+'************************************************************************
+'*  JS関数名    : asDisabledControl_EigyoshoSelect
+'*  機能概要    : 営業所セレクトの活性非活性制御
+'*  引数        : vDisabled : 非活性の場合true , 活性の場合false
+'*  備考        : ｾﾚｸﾄの活性非活性制御と同時に営業所検索レイヤ表示ボタンの活性非活性制御も行う
+'*  更新履歴    : Rev 23.5.09 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'************************************************************************
+%>
+function asDisabledControl_EigyoshoSelect(vDisabled){
+    if( ! vDisabled ){
+        $("#idEigyoshoSelector").prop("disabled",false);
+        $("#tdEigyoshoSearchArea").addClass("EigyoshoSearchAreaOpener_Shiiresaki")
+    }else{
+        $("#idEigyoshoSelector").prop("disabled",true);
+        $("#tdEigyoshoSearchArea").removeClass("EigyoshoSearchAreaOpener_Shiiresaki")
+    }
 }
 
 <%'
@@ -882,7 +903,8 @@ function asOpenPopupSearchExecuteHistoryLayer(vMode) {
 
     <%'パラメータ取得 '%>
     var xDataMap = { "strLogName" : $("#strLogName").val()
-                    ,"lngModeHistoryOpenTrigger" : vMode }
+                    ,"lngModeHistoryOpenTrigger" : vMode 
+                    ,"idEigyoshoSelector" : $("#idEigyoshoSelector").val()}
 
     <%'「戻る」ボタンクリック時の遷移に関しては、[参照期間]ラジオボタンの引継値をセットする '%>
     if( vMode == <% cwStr(P_CON_MODE_HISTORY_OPEN_TRIGGER_SUB_RETURN) %> ){
@@ -965,7 +987,8 @@ function asOpenPopupSearchExecuteHistory_JokenChangeLayer(vRirekiId) {
     <%'パラメータ取得 '%>
     var xDataMap = { "strLogName"  : $("#strLogName").val() 
                     ,"strRirekiId" : vRirekiId 
-                    ,"lngReferenceDateKubun" : $("input[name=lngReferenceDateKubun]:checked").val() }
+                    ,"lngReferenceDateKubun" : $("input[name=lngReferenceDateKubun]:checked").val() 
+                    ,"idEigyoshoSelector" : $("#idEigyoshoSelector").val()}
 
     asDebugShowMap(xDataMap, "asOpenPopupSearchExecuteHistory_JokenChangeLayer")
 
