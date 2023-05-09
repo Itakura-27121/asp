@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : includeされるファイルを一括で呼び出す（default.asp用）
 '*  備考        : default.asp以外からの利用を禁止！！！
 '*  更新履歴    : Rev 16.9.2 新規作成 by 藤本
+'*             : Rev 23.5.09 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 '★★★INCLUDEは最小限になるように調整してください★★★
 '
@@ -26,10 +27,17 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/common.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/common_js.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/common.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/eigyosho/eigyoshoSelect.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/eigyosho/eigyoshoSelect_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/eigyosho/eigyoshoSearch.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/eigyosho/eigyoshoSearch_js.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/kigyo/KigyoSelect.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/kigyo/KigyoSelect_js.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/kigyo/KigyoSearch.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/kigyo/KigyoSearch_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/haisou_route/HaisouRouteSelect_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/haisou_route_group/HaisouRouteGroupSelect_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/shiwake_group/ShiwakeGroupSelect_js.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/shiiresaki_haisou_pattern/ShiiresakiHaisouPatternSelect.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/shiiresaki_haisou_pattern/ShiiresakiHaisouPatternSelect_js.asp"-->
 
