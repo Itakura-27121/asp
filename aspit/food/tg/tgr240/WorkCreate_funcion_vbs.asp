@@ -1343,13 +1343,18 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrUpdColumn = ""
 	xstrUpdColumn = xstrUpdColumn & " UPD_TBL.[怳懼擖屔嬥妟] = TMP.怳懼擖屔嬥妟"
 	xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[怳懼弌屔嬥妟] = TMP.怳懼弌屔嬥妟"
-    xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[怳懼擖屔嬥妟_弌椡梡] = TMP.怳懼擖屔嬥妟_弌椡梡"
+	xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[怳懼擖屔嬥妟_弌椡梡] = TMP.怳懼擖屔嬥妟_弌椡梡"
 	xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[怳懼弌屔嬥妟_弌椡梡] = TMP.怳懼弌屔嬥妟_弌椡梡"
 	xstrRefColumn = ""
 	xstrRefColumn = xstrRefColumn & " SUM(IsNull(TBL_怳懼擖屔.[怳懼擖屔嬥妟],0)) AS 怳懼擖屔嬥妟"
 	xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_怳懼擖屔.[怳懼弌屔嬥妟],0)) AS 怳懼弌屔嬥妟"
-    xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_怳懼擖屔.[弌椡梡怳懼擖屔嬥妟],0)) AS 怳懼擖屔嬥妟_弌椡梡"
-	xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_怳懼擖屔.[弌椡梡怳懼弌屔嬥妟],0)) AS 怳懼弌屔嬥妟_弌椡梡"
+	If apTempZeikomiTankaDispKbn = "2" Then
+		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_怳懼擖屔.[弌椡梡怳懼擖屔嬥妟],0)) AS 怳懼擖屔嬥妟_弌椡梡"
+		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_怳懼擖屔.[弌椡梡怳懼弌屔嬥妟],0)) AS 怳懼弌屔嬥妟_弌椡梡"
+	Else
+		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_怳懼擖屔.[怳懼擖屔嬥妟],0)) AS 怳懼擖屔嬥妟_弌椡梡"
+		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_怳懼擖屔.[怳懼弌屔嬥妟],0)) AS 怳懼弌屔嬥妟_弌椡梡"
+	End If
 	xstrJoinOn = ""
 	xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
 	xstrJoinOn = xstrJoinOn & " SELECT"
@@ -1361,42 +1366,46 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrJoinOn = xstrJoinOn & ",[M_戝暘椶].[戝暘椶CD]"
 	xstrJoinOn = xstrJoinOn & ",     SUM(CASE WHEN [M_怳懼尦揦曑].[揦曑嬫暘] <> 0 OR  [M_怳懼愭揦曑].[揦曑嬫暘] =  0 THEN [G_怳懼F].[怳懼嬥妟] ELSE 0 END) AS 怳懼擖屔嬥妟"
 	xstrJoinOn = xstrJoinOn & ",-1 * SUM(CASE WHEN [M_怳懼尦揦曑].[揦曑嬫暘] =  0 AND [M_怳懼愭揦曑].[揦曑嬫暘] <> 0 THEN [G_怳懼F].[怳懼嬥妟] ELSE 0 END) AS 怳懼弌屔嬥妟"
-    xstrJoinOn = xstrJoinOn & ",     SUM( "
-    xstrJoinOn = xstrJoinOn & "        CASE WHEN [M_怳懼尦揦曑].[揦曑嬫暘] <> 0 OR [M_怳懼愭揦曑].[揦曑嬫暘] = 0 "
-    xstrJoinOn = xstrJoinOn & "            THEN CASE WHEN [M_嵼屔狠嫩百].[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 "
-    xstrJoinOn = xstrJoinOn & "                AND (CASE WHEN [G_怳懼F].[怳懼擔] >= 揦曑巊梡怘嵽.[怴徚旓惻嬫暘奐巒擔] "
-    xstrJoinOn = xstrJoinOn & "                    THEN ISNULL(揦曑巊梡怘嵽.[怴徚旓惻嬫暘], 0) "
-    xstrJoinOn = xstrJoinOn & "                    ELSE ISNULL(揦曑巊梡怘嵽.[徚旓惻嬫暘], 0) "
-    xstrJoinOn = xstrJoinOn & "                    END) = 1 "
-    xstrJoinOn = xstrJoinOn & "                THEN ROUND( "
-    xstrJoinOn = xstrJoinOn & "                    CASE WHEN 揦曑巊梡怘嵽.[徚旓惻棪嬫暘] = 1 "
-    xstrJoinOn = xstrJoinOn & "                    THEN dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_怳懼F].[怳懼扨壙] * 100) / (100 + (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END)), 3, [M_婇嬈巇擖愭].[徚旓惻抂悢張棟嬫暘]) "
-    xstrJoinOn = xstrJoinOn & "                    ELSE dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_怳懼F].[怳懼扨壙] * 100) / (100 + (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END)), 3, [M_婇嬈巇擖愭].[徚旓惻抂悢張棟嬫暘]) "
-    xstrJoinOn = xstrJoinOn & "                    END * [G_怳懼F].[怳懼悢検] "
-    xstrJoinOn = xstrJoinOn & "                    , 0) "
-    xstrJoinOn = xstrJoinOn & "                ELSE [G_怳懼F].[怳懼嬥妟] "
-    xstrJoinOn = xstrJoinOn & "                END "
-    xstrJoinOn = xstrJoinOn & "            ELSE 0 "
-    xstrJoinOn = xstrJoinOn & "            END "
-    xstrJoinOn = xstrJoinOn & "        ) AS 弌椡梡怳懼擖屔嬥妟 "
-    xstrJoinOn = xstrJoinOn & ",-1 * SUM( "
-    xstrJoinOn = xstrJoinOn & "        CASE WHEN [M_怳懼尦揦曑].[揦曑嬫暘] = 0 AND [M_怳懼愭揦曑].[揦曑嬫暘] <> 0 "
-    xstrJoinOn = xstrJoinOn & "            THEN CASE WHEN [M_嵼屔狠嫩百].[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 "
-    xstrJoinOn = xstrJoinOn & "                AND (CASE WHEN [G_怳懼F].[怳懼擔] >= 揦曑巊梡怘嵽.[怴徚旓惻嬫暘奐巒擔] "
-    xstrJoinOn = xstrJoinOn & "                    THEN ISNULL(揦曑巊梡怘嵽.[怴徚旓惻嬫暘], 0) "
-    xstrJoinOn = xstrJoinOn & "                    ELSE ISNULL(揦曑巊梡怘嵽.[徚旓惻嬫暘], 0) "
-    xstrJoinOn = xstrJoinOn & "                    END) = 1 "
-    xstrJoinOn = xstrJoinOn & "                THEN ROUND( "
-    xstrJoinOn = xstrJoinOn & "                    CASE WHEN 揦曑巊梡怘嵽.[徚旓惻棪嬫暘] = 1 "
-    xstrJoinOn = xstrJoinOn & "                    THEN dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_怳懼F].[怳懼扨壙] * 100) / (100 + (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END)), 3, [M_婇嬈巇擖愭].[徚旓惻抂悢張棟嬫暘]) "
-    xstrJoinOn = xstrJoinOn & "                    ELSE dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_怳懼F].[怳懼扨壙] * 100) / (100 + (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END)), 3, [M_婇嬈巇擖愭].[徚旓惻抂悢張棟嬫暘]) "
-    xstrJoinOn = xstrJoinOn & "                    END * [G_怳懼F].[怳懼悢検] "
-    xstrJoinOn = xstrJoinOn & "                    , 0) "
-    xstrJoinOn = xstrJoinOn & "                ELSE [G_怳懼F].[怳懼嬥妟] "
-    xstrJoinOn = xstrJoinOn & "                END "
-    xstrJoinOn = xstrJoinOn & "            ELSE 0 "
-    xstrJoinOn = xstrJoinOn & "            END "
-    xstrJoinOn = xstrJoinOn & " ) AS 弌椡梡怳懼弌屔嬥妟 "
+	
+	If apTempZeikomiTankaDispKbn = "2" Then
+		xstrJoinOn = xstrJoinOn & ",     SUM( "
+		xstrJoinOn = xstrJoinOn & "        CASE WHEN [M_怳懼尦揦曑].[揦曑嬫暘] <> 0 OR [M_怳懼愭揦曑].[揦曑嬫暘] = 0 "
+		xstrJoinOn = xstrJoinOn & "            THEN CASE WHEN [M_嵼屔狠嫩百].[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 "
+		xstrJoinOn = xstrJoinOn & "                AND (CASE WHEN [G_怳懼F].[怳懼擔] >= 揦曑巊梡怘嵽.[怴徚旓惻嬫暘奐巒擔] "
+		xstrJoinOn = xstrJoinOn & "                    THEN ISNULL(揦曑巊梡怘嵽.[怴徚旓惻嬫暘], 0) "
+		xstrJoinOn = xstrJoinOn & "                    ELSE ISNULL(揦曑巊梡怘嵽.[徚旓惻嬫暘], 0) "
+		xstrJoinOn = xstrJoinOn & "                    END) = 1 "
+		xstrJoinOn = xstrJoinOn & "                THEN ROUND( "
+		xstrJoinOn = xstrJoinOn & "                    CASE WHEN 揦曑巊梡怘嵽.[徚旓惻棪嬫暘] = 1 "
+		xstrJoinOn = xstrJoinOn & "                    THEN dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_怳懼F].[怳懼扨壙] * 100) / (100 + (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END)), 3, [M_婇嬈巇擖愭].[徚旓惻抂悢張棟嬫暘]) "
+		xstrJoinOn = xstrJoinOn & "                    ELSE dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_怳懼F].[怳懼扨壙] * 100) / (100 + (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END)), 3, [M_婇嬈巇擖愭].[徚旓惻抂悢張棟嬫暘]) "
+		xstrJoinOn = xstrJoinOn & "                    END * [G_怳懼F].[怳懼悢検] "
+		xstrJoinOn = xstrJoinOn & "                    , 0) "
+		xstrJoinOn = xstrJoinOn & "                ELSE [G_怳懼F].[怳懼嬥妟] "
+		xstrJoinOn = xstrJoinOn & "                END "
+		xstrJoinOn = xstrJoinOn & "            ELSE 0 "
+		xstrJoinOn = xstrJoinOn & "            END "
+		xstrJoinOn = xstrJoinOn & "        ) AS 弌椡梡怳懼擖屔嬥妟 "
+		xstrJoinOn = xstrJoinOn & ",-1 * SUM( "
+		xstrJoinOn = xstrJoinOn & "        CASE WHEN [M_怳懼尦揦曑].[揦曑嬫暘] = 0 AND [M_怳懼愭揦曑].[揦曑嬫暘] <> 0 "
+		xstrJoinOn = xstrJoinOn & "            THEN CASE WHEN [M_嵼屔狠嫩百].[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 "
+		xstrJoinOn = xstrJoinOn & "                AND (CASE WHEN [G_怳懼F].[怳懼擔] >= 揦曑巊梡怘嵽.[怴徚旓惻嬫暘奐巒擔] "
+		xstrJoinOn = xstrJoinOn & "                    THEN ISNULL(揦曑巊梡怘嵽.[怴徚旓惻嬫暘], 0) "
+		xstrJoinOn = xstrJoinOn & "                    ELSE ISNULL(揦曑巊梡怘嵽.[徚旓惻嬫暘], 0) "
+		xstrJoinOn = xstrJoinOn & "                    END) = 1 "
+		xstrJoinOn = xstrJoinOn & "                THEN ROUND( "
+		xstrJoinOn = xstrJoinOn & "                    CASE WHEN 揦曑巊梡怘嵽.[徚旓惻棪嬫暘] = 1 "
+		xstrJoinOn = xstrJoinOn & "                    THEN dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_怳懼F].[怳懼扨壙] * 100) / (100 + (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END)), 3, [M_婇嬈巇擖愭].[徚旓惻抂悢張棟嬫暘]) "
+		xstrJoinOn = xstrJoinOn & "                    ELSE dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_怳懼F].[怳懼扨壙] * 100) / (100 + (CASE WHEN [G_怳懼F].[怳懼擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END)), 3, [M_婇嬈巇擖愭].[徚旓惻抂悢張棟嬫暘]) "
+		xstrJoinOn = xstrJoinOn & "                    END * [G_怳懼F].[怳懼悢検] "
+		xstrJoinOn = xstrJoinOn & "                    , 0) "
+		xstrJoinOn = xstrJoinOn & "                ELSE [G_怳懼F].[怳懼嬥妟] "
+		xstrJoinOn = xstrJoinOn & "                END "
+		xstrJoinOn = xstrJoinOn & "            ELSE 0 "
+		xstrJoinOn = xstrJoinOn & "            END "
+		xstrJoinOn = xstrJoinOn & " ) AS 弌椡梡怳懼弌屔嬥妟 "
+	End If
+	
 	xstrJoinOn = xstrJoinOn & " FROM [G_怳懼F] WITH(NOLOCK)"
 	xstrJoinOn = xstrJoinOn & " INNER JOIN ("
 	xstrJoinOn = xstrJoinOn &   cfGetSelectedTenpoSubQuery_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, vlngKigyoCd, apintTenpoIndex, xParameterList)
@@ -1425,24 +1434,26 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_揦曑] [M_怳懼愭揦曑] WITH(NOLOCK)"
 	xstrJoinOn = xstrJoinOn & "   ON [G_怳懼F].[婇嬈CD] = [M_怳懼愭揦曑].[婇嬈CD]"
 	xstrJoinOn = xstrJoinOn & "  AND [G_怳懼F].[怳懼愭揦曑CD] = [M_怳懼愭揦曑].[揦曑CD]"
-
-    Set xObjArgument = New Argument_TenpoShiyoShokuzai 
-    xObjArgument.Select_ShiiresakiItem = True
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS 揦曑巊梡怘嵽"
-    Set xObjArgument = Nothing
-    xstrJoinOn = xstrJoinOn & "     ON 揦曑巊梡怘嵽.[婇嬈CD] = [G_怳懼F].[婇嬈CD]"
-    xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[揦曑CD] = [G_怳懼F].[怳懼愭揦曑CD]"
-    xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[婇嬈怘嵽CD] = [G_怳懼F].[婇嬈怘嵽CD]"
-    xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[奐巒擔] <= [G_怳懼F].[怳懼擔] "
-    xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[廔椆擔] > [G_怳懼F].[怳懼擔] "
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_嵼屔狠嫩百] WITH (NOLOCK) "
-    xstrJoinOn = xstrJoinOn & "     ON [M_嵼屔狠嫩百].[婇嬈CD] = [G_怳懼F].[婇嬈CD] "
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_婇嬈巇擖愭] WITH (NOLOCK) "
-    xstrJoinOn = xstrJoinOn & "     ON  [M_婇嬈巇擖愭].[婇嬈CD] = [G_怳懼F].[婇嬈CD] "
-    xstrJoinOn = xstrJoinOn & "     AND [M_婇嬈巇擖愭].[巇擖愭CD] = 揦曑巊梡怘嵽.[巇擖愭CD] "
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_狠嫩百] WITH (NOLOCK) "
-    xstrJoinOn = xstrJoinOn & "     ON [M_狠嫩百].[ID] = 1 "
- 
+	
+	If apTempZeikomiTankaDispKbn = "2" Then
+		Set xObjArgument = New Argument_TenpoShiyoShokuzai 
+		xObjArgument.Select_ShiiresakiItem = True
+		xstrJoinOn = xstrJoinOn & " LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS 揦曑巊梡怘嵽"
+		Set xObjArgument = Nothing
+		xstrJoinOn = xstrJoinOn & "     ON 揦曑巊梡怘嵽.[婇嬈CD] = [G_怳懼F].[婇嬈CD]"
+		xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[揦曑CD] = [G_怳懼F].[怳懼愭揦曑CD]"
+		xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[婇嬈怘嵽CD] = [G_怳懼F].[婇嬈怘嵽CD]"
+		xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[奐巒擔] <= [G_怳懼F].[怳懼擔] "
+		xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[廔椆擔] > [G_怳懼F].[怳懼擔] "
+		xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_嵼屔狠嫩百] WITH (NOLOCK) "
+		xstrJoinOn = xstrJoinOn & "     ON [M_嵼屔狠嫩百].[婇嬈CD] = [G_怳懼F].[婇嬈CD] "
+		xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_婇嬈巇擖愭] WITH (NOLOCK) "
+		xstrJoinOn = xstrJoinOn & "     ON  [M_婇嬈巇擖愭].[婇嬈CD] = [G_怳懼F].[婇嬈CD] "
+		xstrJoinOn = xstrJoinOn & "     AND [M_婇嬈巇擖愭].[巇擖愭CD] = 揦曑巊梡怘嵽.[巇擖愭CD] "
+		xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_狠嫩百] WITH (NOLOCK) "
+		xstrJoinOn = xstrJoinOn & "     ON [M_狠嫩百].[ID] = 1 "
+	End If
+	
 	xstrJoinOn = xstrJoinOn & " WHERE [G_怳懼F].[婇嬈CD]= ?"
 	Call xParameterList.AddNumeric(vlngKigyoCd, 8, 0)
 	xstrJoinOn = xstrJoinOn & " AND [G_怳懼F].[怳懼擔] > ? AND [G_怳懼F].[怳懼擔] <= ? "
@@ -1484,10 +1495,14 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xParameterList.Clear()
 	xstrUpdColumn = ""
 	xstrUpdColumn = xstrUpdColumn & " UPD_TBL.[惗嶻擖屔嬥妟] = TMP.惗嶻擖屔嬥妟"
-    xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[惗嶻擖屔嬥妟_弌椡梡] = TMP.惗嶻擖屔嬥妟_弌椡梡"
+	xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[惗嶻擖屔嬥妟_弌椡梡] = TMP.惗嶻擖屔嬥妟_弌椡梡"
 	xstrRefColumn = ""
 	xstrRefColumn = xstrRefColumn & " SUM(IsNull(TBL_惗嶻擖屔.[惗嶻擖屔嬥妟],0)) AS 惗嶻擖屔嬥妟"
-    xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_惗嶻擖屔.[弌椡梡惗嶻擖屔嬥妟],0)) AS 惗嶻擖屔嬥妟_弌椡梡"
+	If apTempZeikomiTankaDispKbn = "2" Then
+		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_惗嶻擖屔.[弌椡梡惗嶻擖屔嬥妟],0)) AS 惗嶻擖屔嬥妟_弌椡梡"
+	Else
+		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_惗嶻擖屔.[惗嶻擖屔嬥妟],0)) AS 惗嶻擖屔嬥妟_弌椡梡"
+	End If
 	xstrJoinOn = ""
 	xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
 	xstrJoinOn = xstrJoinOn & " SELECT"
@@ -1498,17 +1513,21 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrJoinOn = xstrJoinOn & ",[M_戝暘椶].[壢栚CD]"
 	xstrJoinOn = xstrJoinOn & ",[M_戝暘椶].[戝暘椶CD]"
 	xstrJoinOn = xstrJoinOn & " ,SUM([G_惗嶻擖屔F].[擖屔嬥妟]) AS 惗嶻擖屔嬥妟"
-    xstrJoinOn = xstrJoinOn & " ,SUM( "
-    xstrJoinOn = xstrJoinOn & "     CASE WHEN [M_嵼屔狠嫩百].[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 "
-    xstrJoinOn = xstrJoinOn & "         AND ( CASE WHEN [G_惗嶻擖屔F].[惗嶻擔] >= 揦曑巊梡怘嵽.[怴徚旓惻嬫暘奐巒擔] THEN ISNULL(揦曑巊梡怘嵽.[怴徚旓惻嬫暘], 0) ELSE ISNULL(揦曑巊梡怘嵽.[徚旓惻嬫暘], 0) END ) = 1 "
-    xstrJoinOn = xstrJoinOn & "         THEN ROUND( "
-    xstrJoinOn = xstrJoinOn & "             CASE WHEN 揦曑巊梡怘嵽.[徚旓惻棪嬫暘] = 1 "
-    xstrJoinOn = xstrJoinOn & "             THEN dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_惗嶻擖屔F].[擖屔扨壙] * 100) / (100 + (CASE WHEN [G_惗嶻擖屔F].[惗嶻擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END)), 3, [M_婇嬈巇擖愭].[徚旓惻抂悢張棟嬫暘]) "
-    xstrJoinOn = xstrJoinOn & "             ELSE dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_惗嶻擖屔F].[擖屔扨壙] * 100) / (100 + (CASE WHEN [G_惗嶻擖屔F].[惗嶻擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END)), 3, [M_婇嬈巇擖愭].[徚旓惻抂悢張棟嬫暘]) "
-    xstrJoinOn = xstrJoinOn & "             END * [G_惗嶻擖屔F].[擖屔悢検], 0) "
-    xstrJoinOn = xstrJoinOn & "     ELSE [G_惗嶻擖屔F].[擖屔嬥妟] "
-    xstrJoinOn = xstrJoinOn & "     END "
-    xstrJoinOn = xstrJoinOn & " ) AS 弌椡梡惗嶻擖屔嬥妟 "
+	
+	If apTempZeikomiTankaDispKbn = "2" Then
+		xstrJoinOn = xstrJoinOn & " ,SUM( "
+		xstrJoinOn = xstrJoinOn & "     CASE WHEN [M_嵼屔狠嫩百].[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 "
+		xstrJoinOn = xstrJoinOn & "         AND ( CASE WHEN [G_惗嶻擖屔F].[惗嶻擔] >= 揦曑巊梡怘嵽.[怴徚旓惻嬫暘奐巒擔] THEN ISNULL(揦曑巊梡怘嵽.[怴徚旓惻嬫暘], 0) ELSE ISNULL(揦曑巊梡怘嵽.[徚旓惻嬫暘], 0) END ) = 1 "
+		xstrJoinOn = xstrJoinOn & "         THEN ROUND( "
+		xstrJoinOn = xstrJoinOn & "             CASE WHEN 揦曑巊梡怘嵽.[徚旓惻棪嬫暘] = 1 "
+		xstrJoinOn = xstrJoinOn & "             THEN dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_惗嶻擖屔F].[擖屔扨壙] * 100) / (100 + (CASE WHEN [G_惗嶻擖屔F].[惗嶻擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END)), 3, [M_婇嬈巇擖愭].[徚旓惻抂悢張棟嬫暘]) "
+		xstrJoinOn = xstrJoinOn & "             ELSE dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_惗嶻擖屔F].[擖屔扨壙] * 100) / (100 + (CASE WHEN [G_惗嶻擖屔F].[惗嶻擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END)), 3, [M_婇嬈巇擖愭].[徚旓惻抂悢張棟嬫暘]) "
+		xstrJoinOn = xstrJoinOn & "             END * [G_惗嶻擖屔F].[擖屔悢検], 0) "
+		xstrJoinOn = xstrJoinOn & "     ELSE [G_惗嶻擖屔F].[擖屔嬥妟] "
+		xstrJoinOn = xstrJoinOn & "     END "
+		xstrJoinOn = xstrJoinOn & " ) AS 弌椡梡惗嶻擖屔嬥妟 "
+	End If
+	
 	xstrJoinOn = xstrJoinOn & " FROM [G_惗嶻擖屔F] WITH(NOLOCK)"
     xstrJoinOn = xstrJoinOn & " INNER JOIN ("
     xstrJoinOn = xstrJoinOn &   cfGetSelectedTenpoSubQuery_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, vlngKigyoCd, apintTenpoIndex, xParameterList)
@@ -1521,24 +1540,26 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_戝暘椶] WITH(NOLOCK)"
 	xstrJoinOn = xstrJoinOn & "   ON [M_婇嬈怘嵽].婇嬈CD = [M_戝暘椶].婇嬈CD"
 	xstrJoinOn = xstrJoinOn & "  AND [M_婇嬈怘嵽].戝暘椶CD = [M_戝暘椶].戝暘椶CD"
-
-    Set xObjArgument = New Argument_TenpoShiyoShokuzai 
-    xObjArgument.Select_ShiiresakiItem = True
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS 揦曑巊梡怘嵽"
-    Set xObjArgument = Nothing
-    xstrJoinOn = xstrJoinOn & "     ON 揦曑巊梡怘嵽.[婇嬈CD] = [G_惗嶻擖屔F].[婇嬈CD]"
-    xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[揦曑CD] = [G_惗嶻擖屔F].[揦曑CD]"
-    xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[婇嬈怘嵽CD] = [G_惗嶻擖屔F].[婇嬈怘嵽CD]"
-    xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[奐巒擔] <= [G_惗嶻擖屔F].[惗嶻擔] "
-    xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[廔椆擔] > [G_惗嶻擖屔F].[惗嶻擔] "
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_嵼屔狠嫩百] WITH (NOLOCK) "
-    xstrJoinOn = xstrJoinOn & "     ON [M_嵼屔狠嫩百].[婇嬈CD] = [G_惗嶻擖屔F].[婇嬈CD] "
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_婇嬈巇擖愭] WITH (NOLOCK) "
-    xstrJoinOn = xstrJoinOn & "     ON  [M_婇嬈巇擖愭].[婇嬈CD] = [G_惗嶻擖屔F].[婇嬈CD] "
-    xstrJoinOn = xstrJoinOn & "     AND [M_婇嬈巇擖愭].[巇擖愭CD] = 揦曑巊梡怘嵽.[巇擖愭CD] "
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_狠嫩百] WITH (NOLOCK) "
-    xstrJoinOn = xstrJoinOn & "     ON [M_狠嫩百].[ID] = 1 "
-
+	
+	If apTempZeikomiTankaDispKbn = "2" Then
+		Set xObjArgument = New Argument_TenpoShiyoShokuzai 
+		xObjArgument.Select_ShiiresakiItem = True
+		xstrJoinOn = xstrJoinOn & " LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS 揦曑巊梡怘嵽"
+		Set xObjArgument = Nothing
+		xstrJoinOn = xstrJoinOn & "     ON 揦曑巊梡怘嵽.[婇嬈CD] = [G_惗嶻擖屔F].[婇嬈CD]"
+		xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[揦曑CD] = [G_惗嶻擖屔F].[揦曑CD]"
+		xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[婇嬈怘嵽CD] = [G_惗嶻擖屔F].[婇嬈怘嵽CD]"
+		xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[奐巒擔] <= [G_惗嶻擖屔F].[惗嶻擔] "
+		xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[廔椆擔] > [G_惗嶻擖屔F].[惗嶻擔] "
+		xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_嵼屔狠嫩百] WITH (NOLOCK) "
+		xstrJoinOn = xstrJoinOn & "     ON [M_嵼屔狠嫩百].[婇嬈CD] = [G_惗嶻擖屔F].[婇嬈CD] "
+		xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_婇嬈巇擖愭] WITH (NOLOCK) "
+		xstrJoinOn = xstrJoinOn & "     ON  [M_婇嬈巇擖愭].[婇嬈CD] = [G_惗嶻擖屔F].[婇嬈CD] "
+		xstrJoinOn = xstrJoinOn & "     AND [M_婇嬈巇擖愭].[巇擖愭CD] = 揦曑巊梡怘嵽.[巇擖愭CD] "
+		xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_狠嫩百] WITH (NOLOCK) "
+		xstrJoinOn = xstrJoinOn & "     ON [M_狠嫩百].[ID] = 1 "
+	End If
+	
 	xstrJoinOn = xstrJoinOn & " WHERE [G_惗嶻擖屔F].[婇嬈CD]= ?"
 	Call xParameterList.AddNumeric(vlngKigyoCd, 8, 0)
 	xstrJoinOn = xstrJoinOn & " AND [G_惗嶻擖屔F].[惗嶻擔] > ? AND [G_惗嶻擖屔F].[惗嶻擔] <= ? "
@@ -1583,8 +1604,13 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrRefColumn = ""
 	xstrRefColumn = xstrRefColumn & " SUM(IsNull(TBL_弌屔.[攧忋弌屔嬥妟],0)) AS 攧忋弌屔嬥妟"
 	xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_弌屔.[惗嶻弌屔嬥妟],0)) AS 惗嶻弌屔嬥妟"
-	xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_弌屔.[弌椡梡攧忋弌屔嬥妟],0)) AS 攧忋弌屔嬥妟_弌椡梡"
-	xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_弌屔.[弌椡梡惗嶻弌屔嬥妟],0)) AS 惗嶻弌屔嬥妟_弌椡梡"
+	If apTempZeikomiTankaDispKbn = "2" Then
+		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_弌屔.[弌椡梡攧忋弌屔嬥妟],0)) AS 攧忋弌屔嬥妟_弌椡梡"
+		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_弌屔.[弌椡梡惗嶻弌屔嬥妟],0)) AS 惗嶻弌屔嬥妟_弌椡梡"
+	Else
+		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_弌屔.[攧忋弌屔嬥妟],0)) AS 攧忋弌屔嬥妟_弌椡梡"
+		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_弌屔.[惗嶻弌屔嬥妟],0)) AS 惗嶻弌屔嬥妟_弌椡梡"
+	End If
 	xstrJoinOn = ""
 	xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
 	xstrJoinOn = xstrJoinOn & " SELECT"
@@ -1596,64 +1622,70 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrJoinOn = xstrJoinOn & ",[M_戝暘椶].[戝暘椶CD]"
 	xstrJoinOn = xstrJoinOn & " ,SUM(CASE WHEN [G_弌屔F].[弌屔嬫暘]= " & P_CON_SHUKKO_KUBUN_URIAGE   & " THEN [G_弌屔F].[弌屔嬥妟] ELSE 0 END) AS 攧忋弌屔嬥妟"
 	xstrJoinOn = xstrJoinOn & " ,SUM(CASE WHEN [G_弌屔F].[弌屔嬫暘]= " & P_CON_SHUKKO_KUBUN_PURODUCE & " THEN [G_弌屔F].[弌屔嬥妟] ELSE 0 END) AS 惗嶻弌屔嬥妟"
-    xstrJoinOn = xstrJoinOn & " ,SUM( "
-    xstrJoinOn = xstrJoinOn & "     CASE WHEN [G_弌屔F].[弌屔嬫暘] = " & P_CON_SHUKKO_KUBUN_URIAGE
-    xstrJoinOn = xstrJoinOn & "     THEN CASE WHEN [M_嵼屔狠嫩百].[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 "
-    xstrJoinOn = xstrJoinOn & "         AND ( CASE WHEN [G_弌屔F].[弌屔擔] >= 揦曑巊梡怘嵽.[怴徚旓惻嬫暘奐巒擔] THEN ISNULL(揦曑巊梡怘嵽.[怴徚旓惻嬫暘], 0) ELSE ISNULL(揦曑巊梡怘嵽.[徚旓惻嬫暘], 0) END ) = 1 "
-    xstrJoinOn = xstrJoinOn & "         THEN ROUND( "
-    xstrJoinOn = xstrJoinOn & "             CASE WHEN 揦曑巊梡怘嵽.[徚旓惻棪嬫暘] = 1 "
-    xstrJoinOn = xstrJoinOn & "             THEN dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_弌屔F].[弌屔扨壙] * 100) / (100 + (CASE WHEN [G_弌屔F].[弌屔擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END)), 3, [M_婇嬈巇擖愭].[徚旓惻抂悢張棟嬫暘]) "
-    xstrJoinOn = xstrJoinOn & "             ELSE dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_弌屔F].[弌屔扨壙] * 100) / (100 + (CASE WHEN [G_弌屔F].[弌屔擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END)), 3, [M_婇嬈巇擖愭].[徚旓惻抂悢張棟嬫暘]) "
-    xstrJoinOn = xstrJoinOn & "             END * [G_弌屔F].[弌屔悢検], 0) "
-    xstrJoinOn = xstrJoinOn & "         ELSE [G_弌屔F].[弌屔嬥妟] "
-    xstrJoinOn = xstrJoinOn & "         END "
-    xstrJoinOn = xstrJoinOn & "     ELSE 0 "
-    xstrJoinOn = xstrJoinOn & "     END "
-    xstrJoinOn = xstrJoinOn & " ) AS 弌椡梡攧忋弌屔嬥妟 "
-    xstrJoinOn = xstrJoinOn & " , SUM( "
-    xstrJoinOn = xstrJoinOn & "     CASE WHEN [G_弌屔F].[弌屔嬫暘] = " & P_CON_SHUKKO_KUBUN_PURODUCE
-    xstrJoinOn = xstrJoinOn & "     THEN CASE WHEN [M_嵼屔狠嫩百].[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 "
-    xstrJoinOn = xstrJoinOn & "          AND ( CASE WHEN [G_弌屔F].[弌屔擔] >= 揦曑巊梡怘嵽.[怴徚旓惻嬫暘奐巒擔] THEN ISNULL(揦曑巊梡怘嵽.[怴徚旓惻嬫暘], 0) ELSE ISNULL(揦曑巊梡怘嵽.[徚旓惻嬫暘], 0) END) = 1 "
-    xstrJoinOn = xstrJoinOn & "          THEN ROUND( "
-    xstrJoinOn = xstrJoinOn & "                CASE WHEN 揦曑巊梡怘嵽.[徚旓惻棪嬫暘] = 1 "
-    xstrJoinOn = xstrJoinOn & "                THEN dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_弌屔F].[弌屔扨壙] * 100) / (100 + (CASE WHEN [G_弌屔F].[弌屔擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END)), 3, [M_婇嬈巇擖愭].[徚旓惻抂悢張棟嬫暘]) "
-    xstrJoinOn = xstrJoinOn & "                ELSE dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_弌屔F].[弌屔扨壙] * 100) / (100 + (CASE WHEN [G_弌屔F].[弌屔擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END)), 3, [M_婇嬈巇擖愭].[徚旓惻抂悢張棟嬫暘]) "
-    xstrJoinOn = xstrJoinOn & "                END * [G_弌屔F].[弌屔悢検], 0) "
-    xstrJoinOn = xstrJoinOn & "          ELSE [G_弌屔F].[弌屔嬥妟] "
-    xstrJoinOn = xstrJoinOn & "          END "
-    xstrJoinOn = xstrJoinOn & "     ELSE 0 "
-    xstrJoinOn = xstrJoinOn & "     END "
-    xstrJoinOn = xstrJoinOn & " ) AS 弌椡梡惗嶻弌屔嬥妟 "
+	
+	If apTempZeikomiTankaDispKbn = "2" Then
+		xstrJoinOn = xstrJoinOn & " ,SUM( "
+		xstrJoinOn = xstrJoinOn & "     CASE WHEN [G_弌屔F].[弌屔嬫暘] = " & P_CON_SHUKKO_KUBUN_URIAGE
+		xstrJoinOn = xstrJoinOn & "     THEN CASE WHEN [M_嵼屔狠嫩百].[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 "
+		xstrJoinOn = xstrJoinOn & "         AND ( CASE WHEN [G_弌屔F].[弌屔擔] >= 揦曑巊梡怘嵽.[怴徚旓惻嬫暘奐巒擔] THEN ISNULL(揦曑巊梡怘嵽.[怴徚旓惻嬫暘], 0) ELSE ISNULL(揦曑巊梡怘嵽.[徚旓惻嬫暘], 0) END ) = 1 "
+		xstrJoinOn = xstrJoinOn & "         THEN ROUND( "
+		xstrJoinOn = xstrJoinOn & "             CASE WHEN 揦曑巊梡怘嵽.[徚旓惻棪嬫暘] = 1 "
+		xstrJoinOn = xstrJoinOn & "             THEN dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_弌屔F].[弌屔扨壙] * 100) / (100 + (CASE WHEN [G_弌屔F].[弌屔擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END)), 3, [M_婇嬈巇擖愭].[徚旓惻抂悢張棟嬫暘]) "
+		xstrJoinOn = xstrJoinOn & "             ELSE dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_弌屔F].[弌屔扨壙] * 100) / (100 + (CASE WHEN [G_弌屔F].[弌屔擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END)), 3, [M_婇嬈巇擖愭].[徚旓惻抂悢張棟嬫暘]) "
+		xstrJoinOn = xstrJoinOn & "             END * [G_弌屔F].[弌屔悢検], 0) "
+		xstrJoinOn = xstrJoinOn & "         ELSE [G_弌屔F].[弌屔嬥妟] "
+		xstrJoinOn = xstrJoinOn & "         END "
+		xstrJoinOn = xstrJoinOn & "     ELSE 0 "
+		xstrJoinOn = xstrJoinOn & "     END "
+		xstrJoinOn = xstrJoinOn & " ) AS 弌椡梡攧忋弌屔嬥妟 "
+		xstrJoinOn = xstrJoinOn & " , SUM( "
+		xstrJoinOn = xstrJoinOn & "     CASE WHEN [G_弌屔F].[弌屔嬫暘] = " & P_CON_SHUKKO_KUBUN_PURODUCE
+		xstrJoinOn = xstrJoinOn & "     THEN CASE WHEN [M_嵼屔狠嫩百].[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 "
+		xstrJoinOn = xstrJoinOn & "          AND ( CASE WHEN [G_弌屔F].[弌屔擔] >= 揦曑巊梡怘嵽.[怴徚旓惻嬫暘奐巒擔] THEN ISNULL(揦曑巊梡怘嵽.[怴徚旓惻嬫暘], 0) ELSE ISNULL(揦曑巊梡怘嵽.[徚旓惻嬫暘], 0) END) = 1 "
+		xstrJoinOn = xstrJoinOn & "          THEN ROUND( "
+		xstrJoinOn = xstrJoinOn & "                CASE WHEN 揦曑巊梡怘嵽.[徚旓惻棪嬫暘] = 1 "
+		xstrJoinOn = xstrJoinOn & "                THEN dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_弌屔F].[弌屔扨壙] * 100) / (100 + (CASE WHEN [G_弌屔F].[弌屔擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END)), 3, [M_婇嬈巇擖愭].[徚旓惻抂悢張棟嬫暘]) "
+		xstrJoinOn = xstrJoinOn & "                ELSE dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_弌屔F].[弌屔扨壙] * 100) / (100 + (CASE WHEN [G_弌屔F].[弌屔擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END)), 3, [M_婇嬈巇擖愭].[徚旓惻抂悢張棟嬫暘]) "
+		xstrJoinOn = xstrJoinOn & "                END * [G_弌屔F].[弌屔悢検], 0) "
+		xstrJoinOn = xstrJoinOn & "          ELSE [G_弌屔F].[弌屔嬥妟] "
+		xstrJoinOn = xstrJoinOn & "          END "
+		xstrJoinOn = xstrJoinOn & "     ELSE 0 "
+		xstrJoinOn = xstrJoinOn & "     END "
+		xstrJoinOn = xstrJoinOn & " ) AS 弌椡梡惗嶻弌屔嬥妟 "
+	End If
+	
 	xstrJoinOn = xstrJoinOn & " FROM [G_弌屔F] WITH(NOLOCK)"
-    xstrJoinOn = xstrJoinOn & " INNER JOIN ("
-    xstrJoinOn = xstrJoinOn &   cfGetSelectedTenpoSubQuery_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, vlngKigyoCd, apintTenpoIndex, xParameterList)
-    xstrJoinOn = xstrJoinOn & " ) AS WK_慖戰揦曑"
-    xstrJoinOn = xstrJoinOn & " ON WK_慖戰揦曑.婇嬈CD = [G_弌屔F].[婇嬈CD]"
-    xstrJoinOn = xstrJoinOn & " AND WK_慖戰揦曑.揦曑CD = [G_弌屔F].[揦曑CD]"
+	xstrJoinOn = xstrJoinOn & " INNER JOIN ("
+	xstrJoinOn = xstrJoinOn &   cfGetSelectedTenpoSubQuery_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, vlngKigyoCd, apintTenpoIndex, xParameterList)
+	xstrJoinOn = xstrJoinOn & " ) AS WK_慖戰揦曑"
+	xstrJoinOn = xstrJoinOn & " ON WK_慖戰揦曑.婇嬈CD = [G_弌屔F].[婇嬈CD]"
+	xstrJoinOn = xstrJoinOn & " AND WK_慖戰揦曑.揦曑CD = [G_弌屔F].[揦曑CD]"
 	xstrJoinOn = xstrJoinOn & " INNER JOIN [M_婇嬈怘嵽] WITH(NOLOCK)"
 	xstrJoinOn = xstrJoinOn & "   ON [G_弌屔F].婇嬈CD = [M_婇嬈怘嵽].婇嬈CD"
 	xstrJoinOn = xstrJoinOn & "  AND [G_弌屔F].婇嬈怘嵽CD = [M_婇嬈怘嵽].婇嬈怘嵽CD"
 	xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_戝暘椶] WITH(NOLOCK)"
 	xstrJoinOn = xstrJoinOn & "   ON [M_婇嬈怘嵽].婇嬈CD = [M_戝暘椶].婇嬈CD"
 	xstrJoinOn = xstrJoinOn & "  AND [M_婇嬈怘嵽].戝暘椶CD = [M_戝暘椶].戝暘椶CD"
-
-    Set xObjArgument = New Argument_TenpoShiyoShokuzai 
-    xObjArgument.Select_ShiiresakiItem = True
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS 揦曑巊梡怘嵽"
-    Set xObjArgument = Nothing
-    xstrJoinOn = xstrJoinOn & "     ON 揦曑巊梡怘嵽.[婇嬈CD] = [G_弌屔F].[婇嬈CD]"
-    xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[揦曑CD] = [G_弌屔F].[揦曑CD]"
-    xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[婇嬈怘嵽CD] = [G_弌屔F].[婇嬈怘嵽CD]"
-    xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[奐巒擔] <= [G_弌屔F].[弌屔擔] "
-    xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[廔椆擔] > [G_弌屔F].[弌屔擔] "
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN M_嵼屔狠嫩百 WITH (NOLOCK) "
-    xstrJoinOn = xstrJoinOn & "     ON [M_嵼屔狠嫩百].[婇嬈CD] = [G_弌屔F].[婇嬈CD] "
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN M_婇嬈巇擖愭 WITH (NOLOCK) "
-    xstrJoinOn = xstrJoinOn & "     ON  [M_婇嬈巇擖愭].[婇嬈CD] = [G_弌屔F].[婇嬈CD] "
-    xstrJoinOn = xstrJoinOn & "     AND [M_婇嬈巇擖愭].[巇擖愭CD] = 揦曑巊梡怘嵽.[巇擖愭CD] "
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN M_狠嫩百 WITH (NOLOCK) "
-    xstrJoinOn = xstrJoinOn & "     ON M_狠嫩百.[ID] = 1 "
-
+	
+	If apTempZeikomiTankaDispKbn = "2" Then
+		Set xObjArgument = New Argument_TenpoShiyoShokuzai 
+		xObjArgument.Select_ShiiresakiItem = True
+		xstrJoinOn = xstrJoinOn & " LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS 揦曑巊梡怘嵽"
+		Set xObjArgument = Nothing
+		xstrJoinOn = xstrJoinOn & "     ON 揦曑巊梡怘嵽.[婇嬈CD] = [G_弌屔F].[婇嬈CD]"
+		xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[揦曑CD] = [G_弌屔F].[揦曑CD]"
+		xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[婇嬈怘嵽CD] = [G_弌屔F].[婇嬈怘嵽CD]"
+		xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[奐巒擔] <= [G_弌屔F].[弌屔擔] "
+		xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[廔椆擔] > [G_弌屔F].[弌屔擔] "
+		xstrJoinOn = xstrJoinOn & " LEFT JOIN M_嵼屔狠嫩百 WITH (NOLOCK) "
+		xstrJoinOn = xstrJoinOn & "     ON [M_嵼屔狠嫩百].[婇嬈CD] = [G_弌屔F].[婇嬈CD] "
+		xstrJoinOn = xstrJoinOn & " LEFT JOIN M_婇嬈巇擖愭 WITH (NOLOCK) "
+		xstrJoinOn = xstrJoinOn & "     ON  [M_婇嬈巇擖愭].[婇嬈CD] = [G_弌屔F].[婇嬈CD] "
+		xstrJoinOn = xstrJoinOn & "     AND [M_婇嬈巇擖愭].[巇擖愭CD] = 揦曑巊梡怘嵽.[巇擖愭CD] "
+		xstrJoinOn = xstrJoinOn & " LEFT JOIN M_狠嫩百 WITH (NOLOCK) "
+		xstrJoinOn = xstrJoinOn & "     ON M_狠嫩百.[ID] = 1 "
+	End If
+	
 	xstrJoinOn = xstrJoinOn & " WHERE [G_弌屔F].[婇嬈CD]= ?"
 	Call xParameterList.AddNumeric(vlngKigyoCd, 8, 0)
 	xstrJoinOn = xstrJoinOn & " AND [G_弌屔F].[弌屔擔] > ? AND [G_弌屔F].[弌屔擔] <= ? "
@@ -1693,13 +1725,18 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrUpdColumn = ""
 	xstrUpdColumn = xstrUpdColumn & " UPD_TBL.[怳懼擖屔嬥妟] = UPD_TBL.[怳懼擖屔嬥妟] + TMP.怳懼擖屔嬥妟"
 	xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[怳懼弌屔嬥妟] = UPD_TBL.[怳懼弌屔嬥妟] + TMP.怳懼弌屔嬥妟"
-    xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[怳懼擖屔嬥妟_弌椡梡] = ISNULL(UPD_TBL.[怳懼擖屔嬥妟_弌椡梡], 0) + TMP.[怳懼擖屔嬥妟_弌椡梡]"
+	xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[怳懼擖屔嬥妟_弌椡梡] = ISNULL(UPD_TBL.[怳懼擖屔嬥妟_弌椡梡], 0) + TMP.[怳懼擖屔嬥妟_弌椡梡]"
 	xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[怳懼弌屔嬥妟_弌椡梡] = ISNULL(UPD_TBL.[怳懼弌屔嬥妟_弌椡梡], 0) + TMP.[怳懼弌屔嬥妟_弌椡梡]"
 	xstrRefColumn = ""
 	xstrRefColumn = xstrRefColumn & " SUM(IsNull(TBL_怳懼弌屔.[怳懼擖屔嬥妟],0)) AS 怳懼擖屔嬥妟"
 	xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_怳懼弌屔.[怳懼弌屔嬥妟],0)) AS 怳懼弌屔嬥妟"
-    xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_怳懼弌屔.[弌椡梡怳懼擖屔嬥妟],0)) AS 怳懼擖屔嬥妟_弌椡梡"
-	xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_怳懼弌屔.[弌椡梡怳懼弌屔嬥妟],0)) AS 怳懼弌屔嬥妟_弌椡梡"
+	If apTempZeikomiTankaDispKbn = "2" Then
+		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_怳懼弌屔.[弌椡梡怳懼擖屔嬥妟],0)) AS 怳懼擖屔嬥妟_弌椡梡"
+		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_怳懼弌屔.[弌椡梡怳懼弌屔嬥妟],0)) AS 怳懼弌屔嬥妟_弌椡梡"
+	Else
+		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_怳懼弌屔.[怳懼擖屔嬥妟],0)) AS 怳懼擖屔嬥妟_弌椡梡"
+		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_怳懼弌屔.[怳懼弌屔嬥妟],0)) AS 怳懼弌屔嬥妟_弌椡梡"
+	End If
 	xstrJoinOn = ""
 	xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
 	xstrJoinOn = xstrJoinOn & " SELECT"
@@ -1712,36 +1749,36 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrJoinOn = xstrJoinOn & ",-1 * SUM(CASE WHEN [M_怳懼尦揦曑].[揦曑嬫暘] =  0 AND [M_怳懼愭揦曑].[揦曑嬫暘] <> 0 THEN [G_怳懼F].[怳懼嬥妟] ELSE 0 END) AS 怳懼擖屔嬥妟"
 	xstrJoinOn = xstrJoinOn & ",     SUM(CASE WHEN [M_怳懼尦揦曑].[揦曑嬫暘] <> 0 OR  [M_怳懼愭揦曑].[揦曑嬫暘] =  0 THEN [G_怳懼F].[怳懼嬥妟] ELSE 0 END) AS 怳懼弌屔嬥妟"
 
-    xstrJoinOn = xstrJoinOn & ",-1 * SUM(CASE WHEN [M_怳懼尦揦曑].[揦曑嬫暘] = 0 AND [M_怳懼愭揦曑].[揦曑嬫暘] <> 0 "
-
-    xstrJoinOn = xstrJoinOn & "     THEN CASE WHEN M_嵼屔狠嫩百.[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 "
-    xstrJoinOn = xstrJoinOn & "         AND (CASE WHEN G_怳懼F.[怳懼擔] >= 揦曑巊梡怘嵽.[怴徚旓惻嬫暘奐巒擔]"
-    xstrJoinOn = xstrJoinOn & "         THEN ISNULL(揦曑巊梡怘嵽.[怴徚旓惻嬫暘], 0) "
-    xstrJoinOn = xstrJoinOn & "         ELSE ISNULL(揦曑巊梡怘嵽.[徚旓惻嬫暘], 0) "
-    xstrJoinOn = xstrJoinOn & "     END ) = 1 "
-    xstrJoinOn = xstrJoinOn & "         THEN ROUND( "
-    xstrJoinOn = xstrJoinOn & "             CASE WHEN 揦曑巊梡怘嵽.[徚旓惻棪嬫暘] = 1 "
-    xstrJoinOn = xstrJoinOn & "             THEN dbo.fn_嬥妟寁嶼_彫悢抂悢張棟( (G_怳懼F.[怳懼扨壙] * 100 ) / ( 100 + ( CASE WHEN G_怳懼F.[怳懼擔] >= M_狠嫩百.[怴徚旓惻奐巒擔] THEN M_狠嫩百.[怴徚旓惻棪] ELSE M_狠嫩百.[媽徚旓惻棪] END ) ), 3, M_婇嬈巇擖愭.[徚旓惻抂悢張棟嬫暘] ) "
-    xstrJoinOn = xstrJoinOn & "             ELSE dbo.fn_嬥妟寁嶼_彫悢抂悢張棟( (G_怳懼F.[怳懼扨壙] * 100 ) / ( 100 + ( CASE WHEN G_怳懼F.[怳懼擔] >= M_狠嫩百.[怴徚旓惻奐巒擔] THEN M_狠嫩百.[怴寉尭惻棪] ELSE M_狠嫩百.[媽寉尭惻棪] END ) ), 3, M_婇嬈巇擖愭.[徚旓惻抂悢張棟嬫暘] ) "
-    xstrJoinOn = xstrJoinOn & "             END * ISNULL(G_怳懼F.[怳懼悢検], 0), 0 ) "
-    xstrJoinOn = xstrJoinOn & "     ELSE ISNULL(G_怳懼F.[怳懼嬥妟], 0) "
-    xstrJoinOn = xstrJoinOn & "     END "
-    xstrJoinOn = xstrJoinOn & " ELSE 0 END) AS 弌椡梡怳懼擖屔嬥妟"
-
-    xstrJoinOn = xstrJoinOn & ",SUM(CASE WHEN [M_怳懼尦揦曑].[揦曑嬫暘] <> 0 OR [M_怳懼愭揦曑].[揦曑嬫暘] =  0 "
-    xstrJoinOn = xstrJoinOn & "     THEN CASE WHEN M_嵼屔狠嫩百.[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 "
-    xstrJoinOn = xstrJoinOn & "         AND ( CASE WHEN G_怳懼F.[怳懼擔] >= 揦曑巊梡怘嵽.[怴徚旓惻嬫暘奐巒擔]"
-    xstrJoinOn = xstrJoinOn & "         THEN ISNULL(揦曑巊梡怘嵽.[怴徚旓惻嬫暘], 0) "
-    xstrJoinOn = xstrJoinOn & "         ELSE ISNULL(揦曑巊梡怘嵽.[徚旓惻嬫暘], 0) "
-    xstrJoinOn = xstrJoinOn & "     END ) = 1 "
-    xstrJoinOn = xstrJoinOn & "         THEN ROUND( "
-    xstrJoinOn = xstrJoinOn & "             CASE WHEN 揦曑巊梡怘嵽.[徚旓惻棪嬫暘] = 1 "
-    xstrJoinOn = xstrJoinOn & "             THEN dbo.fn_嬥妟寁嶼_彫悢抂悢張棟( (G_怳懼F.[怳懼扨壙] * 100 ) / ( 100 + ( CASE WHEN G_怳懼F.[怳懼擔] >= M_狠嫩百.[怴徚旓惻奐巒擔] THEN M_狠嫩百.[怴徚旓惻棪] ELSE M_狠嫩百.[媽徚旓惻棪] END ) ), 3, M_婇嬈巇擖愭.[徚旓惻抂悢張棟嬫暘] ) "
-    xstrJoinOn = xstrJoinOn & "             ELSE dbo.fn_嬥妟寁嶼_彫悢抂悢張棟( (G_怳懼F.[怳懼扨壙] * 100 ) / ( 100 + ( CASE WHEN G_怳懼F.[怳懼擔] >= M_狠嫩百.[怴徚旓惻奐巒擔] THEN M_狠嫩百.[怴寉尭惻棪] ELSE M_狠嫩百.[媽寉尭惻棪] END ) ), 3, M_婇嬈巇擖愭.[徚旓惻抂悢張棟嬫暘] ) "
-    xstrJoinOn = xstrJoinOn & "             END * ISNULL(G_怳懼F.[怳懼悢検], 0), 0 ) "
-    xstrJoinOn = xstrJoinOn & "         ELSE ISNULL(G_怳懼F.[怳懼嬥妟], 0) "
-    xstrJoinOn = xstrJoinOn & "     END "
-    xstrJoinOn = xstrJoinOn & " ELSE 0 END) AS 弌椡梡怳懼弌屔嬥妟"
+	If apTempZeikomiTankaDispKbn = "2" Then
+		xstrJoinOn = xstrJoinOn & ",-1 * SUM(CASE WHEN [M_怳懼尦揦曑].[揦曑嬫暘] = 0 AND [M_怳懼愭揦曑].[揦曑嬫暘] <> 0 "
+		xstrJoinOn = xstrJoinOn & "     THEN CASE WHEN M_嵼屔狠嫩百.[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 "
+		xstrJoinOn = xstrJoinOn & "         AND (CASE WHEN G_怳懼F.[怳懼擔] >= 揦曑巊梡怘嵽.[怴徚旓惻嬫暘奐巒擔]"
+		xstrJoinOn = xstrJoinOn & "         THEN ISNULL(揦曑巊梡怘嵽.[怴徚旓惻嬫暘], 0) "
+		xstrJoinOn = xstrJoinOn & "         ELSE ISNULL(揦曑巊梡怘嵽.[徚旓惻嬫暘], 0) "
+		xstrJoinOn = xstrJoinOn & "     END ) = 1 "
+		xstrJoinOn = xstrJoinOn & "         THEN ROUND( "
+		xstrJoinOn = xstrJoinOn & "             CASE WHEN 揦曑巊梡怘嵽.[徚旓惻棪嬫暘] = 1 "
+		xstrJoinOn = xstrJoinOn & "             THEN dbo.fn_嬥妟寁嶼_彫悢抂悢張棟( (G_怳懼F.[怳懼扨壙] * 100 ) / ( 100 + ( CASE WHEN G_怳懼F.[怳懼擔] >= M_狠嫩百.[怴徚旓惻奐巒擔] THEN M_狠嫩百.[怴徚旓惻棪] ELSE M_狠嫩百.[媽徚旓惻棪] END ) ), 3, M_婇嬈巇擖愭.[徚旓惻抂悢張棟嬫暘] ) "
+		xstrJoinOn = xstrJoinOn & "             ELSE dbo.fn_嬥妟寁嶼_彫悢抂悢張棟( (G_怳懼F.[怳懼扨壙] * 100 ) / ( 100 + ( CASE WHEN G_怳懼F.[怳懼擔] >= M_狠嫩百.[怴徚旓惻奐巒擔] THEN M_狠嫩百.[怴寉尭惻棪] ELSE M_狠嫩百.[媽寉尭惻棪] END ) ), 3, M_婇嬈巇擖愭.[徚旓惻抂悢張棟嬫暘] ) "
+		xstrJoinOn = xstrJoinOn & "             END * ISNULL(G_怳懼F.[怳懼悢検], 0), 0 ) "
+		xstrJoinOn = xstrJoinOn & "     ELSE ISNULL(G_怳懼F.[怳懼嬥妟], 0) "
+		xstrJoinOn = xstrJoinOn & "     END "
+		xstrJoinOn = xstrJoinOn & " ELSE 0 END) AS 弌椡梡怳懼擖屔嬥妟"
+		xstrJoinOn = xstrJoinOn & ",SUM(CASE WHEN [M_怳懼尦揦曑].[揦曑嬫暘] <> 0 OR [M_怳懼愭揦曑].[揦曑嬫暘] =  0 "
+		xstrJoinOn = xstrJoinOn & "     THEN CASE WHEN M_嵼屔狠嫩百.[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 "
+		xstrJoinOn = xstrJoinOn & "         AND ( CASE WHEN G_怳懼F.[怳懼擔] >= 揦曑巊梡怘嵽.[怴徚旓惻嬫暘奐巒擔]"
+		xstrJoinOn = xstrJoinOn & "         THEN ISNULL(揦曑巊梡怘嵽.[怴徚旓惻嬫暘], 0) "
+		xstrJoinOn = xstrJoinOn & "         ELSE ISNULL(揦曑巊梡怘嵽.[徚旓惻嬫暘], 0) "
+		xstrJoinOn = xstrJoinOn & "     END ) = 1 "
+		xstrJoinOn = xstrJoinOn & "         THEN ROUND( "
+		xstrJoinOn = xstrJoinOn & "             CASE WHEN 揦曑巊梡怘嵽.[徚旓惻棪嬫暘] = 1 "
+		xstrJoinOn = xstrJoinOn & "             THEN dbo.fn_嬥妟寁嶼_彫悢抂悢張棟( (G_怳懼F.[怳懼扨壙] * 100 ) / ( 100 + ( CASE WHEN G_怳懼F.[怳懼擔] >= M_狠嫩百.[怴徚旓惻奐巒擔] THEN M_狠嫩百.[怴徚旓惻棪] ELSE M_狠嫩百.[媽徚旓惻棪] END ) ), 3, M_婇嬈巇擖愭.[徚旓惻抂悢張棟嬫暘] ) "
+		xstrJoinOn = xstrJoinOn & "             ELSE dbo.fn_嬥妟寁嶼_彫悢抂悢張棟( (G_怳懼F.[怳懼扨壙] * 100 ) / ( 100 + ( CASE WHEN G_怳懼F.[怳懼擔] >= M_狠嫩百.[怴徚旓惻奐巒擔] THEN M_狠嫩百.[怴寉尭惻棪] ELSE M_狠嫩百.[媽寉尭惻棪] END ) ), 3, M_婇嬈巇擖愭.[徚旓惻抂悢張棟嬫暘] ) "
+		xstrJoinOn = xstrJoinOn & "             END * ISNULL(G_怳懼F.[怳懼悢検], 0), 0 ) "
+		xstrJoinOn = xstrJoinOn & "         ELSE ISNULL(G_怳懼F.[怳懼嬥妟], 0) "
+		xstrJoinOn = xstrJoinOn & "     END "
+		xstrJoinOn = xstrJoinOn & " ELSE 0 END) AS 弌椡梡怳懼弌屔嬥妟"
+	End If
 
 	xstrJoinOn = xstrJoinOn & " FROM [G_怳懼F] WITH(NOLOCK)"
 	xstrJoinOn = xstrJoinOn & " INNER JOIN ("
@@ -1761,23 +1798,26 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_揦曑] [M_怳懼愭揦曑] WITH(NOLOCK)"
 	xstrJoinOn = xstrJoinOn & "   ON [G_怳懼F].[婇嬈CD] = [M_怳懼愭揦曑].[婇嬈CD]"
 	xstrJoinOn = xstrJoinOn & "  AND [G_怳懼F].[怳懼愭揦曑CD] = [M_怳懼愭揦曑].[揦曑CD]"
-    '==*惻敳昞帵懳墳偺偨傔偺Join==
-    Set xObjArgument = New Argument_TenpoShiyoShokuzai 
-    xObjArgument.Select_ShiiresakiItem = True
-    xstrJoinOn = xstrJoinOn & "  LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS 揦曑巊梡怘嵽"
-    Set xObjArgument = Nothing
-    xstrJoinOn = xstrJoinOn & "     ON 揦曑巊梡怘嵽.[婇嬈CD] = G_怳懼F.[婇嬈CD]"
-    xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[揦曑CD] = G_怳懼F.[怳懼尦揦曑CD]"
-    xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[婇嬈怘嵽CD] = G_怳懼F.[婇嬈怘嵽CD]"
-    xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[奐巒擔] <= G_怳懼F.[怳懼擔] "
-    xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[廔椆擔] > G_怳懼F.[怳懼擔] "
-    xstrJoinOn = xstrJoinOn & "  LEFT JOIN M_嵼屔狠嫩百 WITH (NOLOCK) "
-    xstrJoinOn = xstrJoinOn & "     ON G_怳懼F.[婇嬈CD] = M_嵼屔狠嫩百.[婇嬈CD] "
-    xstrJoinOn = xstrJoinOn & "  LEFT JOIN M_婇嬈巇擖愭 WITH (NOLOCK) "
-    xstrJoinOn = xstrJoinOn & "     ON G_怳懼F.[婇嬈CD] = M_婇嬈巇擖愭.[婇嬈CD] "
-    xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[巇擖愭CD] = M_婇嬈巇擖愭.[巇擖愭CD] "
-    xstrJoinOn = xstrJoinOn & "  LEFT JOIN M_狠嫩百 WITH (NOLOCK) "
-    xstrJoinOn = xstrJoinOn & "     ON M_狠嫩百.[ID] = 1 "	
+	
+	If apTempZeikomiTankaDispKbn = "2" Then
+		Set xObjArgument = New Argument_TenpoShiyoShokuzai 
+		xObjArgument.Select_ShiiresakiItem = True
+		xstrJoinOn = xstrJoinOn & "  LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS 揦曑巊梡怘嵽"
+		Set xObjArgument = Nothing
+		xstrJoinOn = xstrJoinOn & "     ON 揦曑巊梡怘嵽.[婇嬈CD] = G_怳懼F.[婇嬈CD]"
+		xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[揦曑CD] = G_怳懼F.[怳懼尦揦曑CD]"
+		xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[婇嬈怘嵽CD] = G_怳懼F.[婇嬈怘嵽CD]"
+		xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[奐巒擔] <= G_怳懼F.[怳懼擔] "
+		xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[廔椆擔] > G_怳懼F.[怳懼擔] "
+		xstrJoinOn = xstrJoinOn & "  LEFT JOIN M_嵼屔狠嫩百 WITH (NOLOCK) "
+		xstrJoinOn = xstrJoinOn & "     ON G_怳懼F.[婇嬈CD] = M_嵼屔狠嫩百.[婇嬈CD] "
+		xstrJoinOn = xstrJoinOn & "  LEFT JOIN M_婇嬈巇擖愭 WITH (NOLOCK) "
+		xstrJoinOn = xstrJoinOn & "     ON G_怳懼F.[婇嬈CD] = M_婇嬈巇擖愭.[婇嬈CD] "
+		xstrJoinOn = xstrJoinOn & "     AND 揦曑巊梡怘嵽.[巇擖愭CD] = M_婇嬈巇擖愭.[巇擖愭CD] "
+		xstrJoinOn = xstrJoinOn & "  LEFT JOIN M_狠嫩百 WITH (NOLOCK) "
+		xstrJoinOn = xstrJoinOn & "     ON M_狠嫩百.[ID] = 1 "
+	End If
+	
 	If vintKeihiCheckKubun = 0 Then
 		xstrJoinOn = xstrJoinOn & " LEFT JOIN [S_怳懼揱昜HF] WITH (NOLOCK) "
 		xstrJoinOn = xstrJoinOn & " ON   [G_怳懼F].[婇嬈CD] = [S_怳懼揱昜HF].[婇嬈CD] "
@@ -1837,10 +1877,14 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xParameterList.Clear()
 	xstrUpdColumn = ""
 	xstrUpdColumn = xstrUpdColumn & " UPD_TBL.[攑婞弌屔嬥妟] = TMP.攑婞弌屔嬥妟"
-    xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[攑婞弌屔嬥妟_弌椡梡] = TMP.攑婞弌屔嬥妟_弌椡梡"
+	xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[攑婞弌屔嬥妟_弌椡梡] = TMP.攑婞弌屔嬥妟_弌椡梡"
 	xstrRefColumn = ""
 	xstrRefColumn = xstrRefColumn & " SUM(IsNull(TBL_攑婞弌屔.[攑婞嬥妟],0)) AS 攑婞弌屔嬥妟"
-    xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_攑婞弌屔.[弌椡梡攑婞嬥妟],0)) AS 攑婞弌屔嬥妟_弌椡梡"
+	If apTempZeikomiTankaDispKbn = "2" Then
+		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_攑婞弌屔.[弌椡梡攑婞嬥妟],0)) AS 攑婞弌屔嬥妟_弌椡梡"
+	Else
+		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_攑婞弌屔.[攑婞嬥妟],0)) AS 攑婞弌屔嬥妟_弌椡梡"
+	End If
 	xstrJoinOn = ""
 	xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
 	xstrJoinOn = xstrJoinOn & " SELECT"
@@ -1848,29 +1892,31 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrJoinOn = xstrJoinOn & ",[G_怘嵽攑婞F].[揦曑CD]"
 	xstrJoinOn = xstrJoinOn & ",[G_怘嵽攑婞F].[婇嬈怘嵽CD]"
 	xstrJoinOn = xstrJoinOn & ",[G_怘嵽攑婞F].[晹栧CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_怘嵽攑婞F].[攑婞擔]"
+	xstrJoinOn = xstrJoinOn & ",[G_怘嵽攑婞F].[攑婞擔]"
 	xstrJoinOn = xstrJoinOn & ",[M_戝暘椶].[壢栚CD]"
 	xstrJoinOn = xstrJoinOn & ",[M_戝暘椶].[戝暘椶CD]"
 	xstrJoinOn = xstrJoinOn & ",SUM([G_怘嵽攑婞F].[攑婞嬥妟]) AS 攑婞嬥妟"
-
-    xstrJoinOn = xstrJoinOn & ",SUM("
-    xstrJoinOn = xstrJoinOn & "     CASE "
-    xstrJoinOn = xstrJoinOn & "       WHEN M_嵼屔狠嫩百.[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 AND "
-    xstrJoinOn = xstrJoinOn & "       ( CASE WHEN G_怘嵽攑婞F.[攑婞擔] >= 揦曑巊梡怘嵽.[怴徚旓惻嬫暘奐巒擔]"
-    xstrJoinOn = xstrJoinOn & "         THEN ISNULL(揦曑巊梡怘嵽.[怴徚旓惻嬫暘], 0) "
-    xstrJoinOn = xstrJoinOn & "         ELSE ISNULL(揦曑巊梡怘嵽.[徚旓惻嬫暘], 0) "
-    xstrJoinOn = xstrJoinOn & "         END ) = 1 "
-    xstrJoinOn = xstrJoinOn & "       THEN ROUND( "
-    xstrJoinOn = xstrJoinOn & "           CASE WHEN 揦曑巊梡怘嵽.[徚旓惻棪嬫暘] = 1 "
-    xstrJoinOn = xstrJoinOn & "           THEN dbo.fn_嬥妟寁嶼_彫悢抂悢張棟( (G_怘嵽攑婞F.[攑婞扨壙] * 100 ) / "
-    xstrJoinOn = xstrJoinOn & "               ( 100 + ( CASE WHEN G_怘嵽攑婞F.[攑婞擔] >= M_狠嫩百.[怴徚旓惻奐巒擔] THEN M_狠嫩百.[怴徚旓惻棪] ELSE M_狠嫩百.[媽徚旓惻棪] END ) ), 3, M_婇嬈巇擖愭.[徚旓惻抂悢張棟嬫暘] ) "
-    xstrJoinOn = xstrJoinOn & "           ELSE dbo.fn_嬥妟寁嶼_彫悢抂悢張棟( (G_怘嵽攑婞F.[攑婞扨壙] * 100 ) / "
-    xstrJoinOn = xstrJoinOn & "               ( 100 + ( CASE WHEN G_怘嵽攑婞F.[攑婞擔] >= M_狠嫩百.[怴徚旓惻奐巒擔] THEN M_狠嫩百.[怴寉尭惻棪] ELSE M_狠嫩百.[媽寉尭惻棪] END ) ), 3, M_婇嬈巇擖愭.[徚旓惻抂悢張棟嬫暘] ) "
-    xstrJoinOn = xstrJoinOn & "           END * ISNULL(G_怘嵽攑婞F.[攑婞悢検], 0), 0 ) "
-    xstrJoinOn = xstrJoinOn & "       ELSE ISNULL(G_怘嵽攑婞F.[攑婞嬥妟], 0) "
-    xstrJoinOn = xstrJoinOn & "       END "
-    xstrJoinOn = xstrJoinOn & "     ) AS 弌椡梡攑婞嬥妟"
-
+	
+	If apTempZeikomiTankaDispKbn = "2" Then
+		xstrJoinOn = xstrJoinOn & ",SUM("
+		xstrJoinOn = xstrJoinOn & "     CASE "
+		xstrJoinOn = xstrJoinOn & "       WHEN M_嵼屔狠嫩百.[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 AND "
+		xstrJoinOn = xstrJoinOn & "       ( CASE WHEN G_怘嵽攑婞F.[攑婞擔] >= 揦曑巊梡怘嵽.[怴徚旓惻嬫暘奐巒擔]"
+		xstrJoinOn = xstrJoinOn & "         THEN ISNULL(揦曑巊梡怘嵽.[怴徚旓惻嬫暘], 0) "
+		xstrJoinOn = xstrJoinOn & "         ELSE ISNULL(揦曑巊梡怘嵽.[徚旓惻嬫暘], 0) "
+		xstrJoinOn = xstrJoinOn & "         END ) = 1 "
+		xstrJoinOn = xstrJoinOn & "       THEN ROUND( "
+		xstrJoinOn = xstrJoinOn & "           CASE WHEN 揦曑巊梡怘嵽.[徚旓惻棪嬫暘] = 1 "
+		xstrJoinOn = xstrJoinOn & "           THEN dbo.fn_嬥妟寁嶼_彫悢抂悢張棟( (G_怘嵽攑婞F.[攑婞扨壙] * 100 ) / "
+		xstrJoinOn = xstrJoinOn & "               ( 100 + ( CASE WHEN G_怘嵽攑婞F.[攑婞擔] >= M_狠嫩百.[怴徚旓惻奐巒擔] THEN M_狠嫩百.[怴徚旓惻棪] ELSE M_狠嫩百.[媽徚旓惻棪] END ) ), 3, M_婇嬈巇擖愭.[徚旓惻抂悢張棟嬫暘] ) "
+		xstrJoinOn = xstrJoinOn & "           ELSE dbo.fn_嬥妟寁嶼_彫悢抂悢張棟( (G_怘嵽攑婞F.[攑婞扨壙] * 100 ) / "
+		xstrJoinOn = xstrJoinOn & "               ( 100 + ( CASE WHEN G_怘嵽攑婞F.[攑婞擔] >= M_狠嫩百.[怴徚旓惻奐巒擔] THEN M_狠嫩百.[怴寉尭惻棪] ELSE M_狠嫩百.[媽寉尭惻棪] END ) ), 3, M_婇嬈巇擖愭.[徚旓惻抂悢張棟嬫暘] ) "
+		xstrJoinOn = xstrJoinOn & "           END * ISNULL(G_怘嵽攑婞F.[攑婞悢検], 0), 0 ) "
+		xstrJoinOn = xstrJoinOn & "       ELSE ISNULL(G_怘嵽攑婞F.[攑婞嬥妟], 0) "
+		xstrJoinOn = xstrJoinOn & "       END "
+		xstrJoinOn = xstrJoinOn & "     ) AS 弌椡梡攑婞嬥妟"
+	End If
+	
 	xstrJoinOn = xstrJoinOn & " FROM [G_怘嵽攑婞F] WITH(NOLOCK)"
     xstrJoinOn = xstrJoinOn & " INNER JOIN ("
     xstrJoinOn = xstrJoinOn &   cfGetSelectedTenpoSubQuery_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, vlngKigyoCd, apintTenpoIndex, xParameterList)
@@ -1883,23 +1929,25 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_戝暘椶] WITH(NOLOCK)"
 	xstrJoinOn = xstrJoinOn & "   ON [M_婇嬈怘嵽].婇嬈CD = [M_戝暘椶].婇嬈CD"
 	xstrJoinOn = xstrJoinOn & "  AND [M_婇嬈怘嵽].戝暘椶CD = [M_戝暘椶].戝暘椶CD"
-
-    Set xObjArgument = New Argument_TenpoShiyoShokuzai 
-    xObjArgument.Select_ShiiresakiItem = True
-    xstrJoinOn = xstrJoinOn & "  LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS 揦曑巊梡怘嵽"
-    Set xObjArgument = Nothing
-    xstrJoinOn = xstrJoinOn & "      ON 揦曑巊梡怘嵽.[婇嬈CD] = G_怘嵽攑婞F.[婇嬈CD]"
-    xstrJoinOn = xstrJoinOn & "      AND 揦曑巊梡怘嵽.[揦曑CD] =G_怘嵽攑婞F.[揦曑CD]"
-    xstrJoinOn = xstrJoinOn & "      AND 揦曑巊梡怘嵽.[婇嬈怘嵽CD] = G_怘嵽攑婞F.[婇嬈怘嵽CD]"
-    xstrJoinOn = xstrJoinOn & "      AND 揦曑巊梡怘嵽.[奐巒擔] <= G_怘嵽攑婞F.[攑婞擔] "
-    xstrJoinOn = xstrJoinOn & "      AND 揦曑巊梡怘嵽.[廔椆擔] > G_怘嵽攑婞F.[攑婞擔] "
-    xstrJoinOn = xstrJoinOn & "  LEFT JOIN M_嵼屔狠嫩百 WITH (NOLOCK) "
-    xstrJoinOn = xstrJoinOn & "      ON G_怘嵽攑婞F.[婇嬈CD] = M_嵼屔狠嫩百.[婇嬈CD] "
-    xstrJoinOn = xstrJoinOn & "  LEFT JOIN M_婇嬈巇擖愭 WITH (NOLOCK) "
-    xstrJoinOn = xstrJoinOn & "      ON G_怘嵽攑婞F.[婇嬈CD] = M_婇嬈巇擖愭.[婇嬈CD] "
-    xstrJoinOn = xstrJoinOn & "      AND 揦曑巊梡怘嵽.[巇擖愭CD] = M_婇嬈巇擖愭.[巇擖愭CD] "
-    xstrJoinOn = xstrJoinOn & "  LEFT JOIN M_狠嫩百 WITH (NOLOCK) "
-    xstrJoinOn = xstrJoinOn & "      ON M_狠嫩百.[ID] = 1 "	
+	
+	If apTempZeikomiTankaDispKbn = "2" Then
+		Set xObjArgument = New Argument_TenpoShiyoShokuzai 
+		xObjArgument.Select_ShiiresakiItem = True
+		xstrJoinOn = xstrJoinOn & "  LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS 揦曑巊梡怘嵽"
+		Set xObjArgument = Nothing
+		xstrJoinOn = xstrJoinOn & "      ON 揦曑巊梡怘嵽.[婇嬈CD] = G_怘嵽攑婞F.[婇嬈CD]"
+		xstrJoinOn = xstrJoinOn & "      AND 揦曑巊梡怘嵽.[揦曑CD] =G_怘嵽攑婞F.[揦曑CD]"
+		xstrJoinOn = xstrJoinOn & "      AND 揦曑巊梡怘嵽.[婇嬈怘嵽CD] = G_怘嵽攑婞F.[婇嬈怘嵽CD]"
+		xstrJoinOn = xstrJoinOn & "      AND 揦曑巊梡怘嵽.[奐巒擔] <= G_怘嵽攑婞F.[攑婞擔] "
+		xstrJoinOn = xstrJoinOn & "      AND 揦曑巊梡怘嵽.[廔椆擔] > G_怘嵽攑婞F.[攑婞擔] "
+		xstrJoinOn = xstrJoinOn & "  LEFT JOIN M_嵼屔狠嫩百 WITH (NOLOCK) "
+		xstrJoinOn = xstrJoinOn & "      ON G_怘嵽攑婞F.[婇嬈CD] = M_嵼屔狠嫩百.[婇嬈CD] "
+		xstrJoinOn = xstrJoinOn & "  LEFT JOIN M_婇嬈巇擖愭 WITH (NOLOCK) "
+		xstrJoinOn = xstrJoinOn & "      ON G_怘嵽攑婞F.[婇嬈CD] = M_婇嬈巇擖愭.[婇嬈CD] "
+		xstrJoinOn = xstrJoinOn & "      AND 揦曑巊梡怘嵽.[巇擖愭CD] = M_婇嬈巇擖愭.[巇擖愭CD] "
+		xstrJoinOn = xstrJoinOn & "  LEFT JOIN M_狠嫩百 WITH (NOLOCK) "
+		xstrJoinOn = xstrJoinOn & "      ON M_狠嫩百.[ID] = 1 "
+	End If
 
 	xstrJoinOn = xstrJoinOn & " WHERE [G_怘嵽攑婞F].[婇嬈CD]= ?"
 	Call xParameterList.AddNumeric(vlngKigyoCd, 8, 0)
