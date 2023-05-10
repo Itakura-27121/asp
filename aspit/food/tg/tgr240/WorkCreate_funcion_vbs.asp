@@ -1352,7 +1352,7 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_U‘Ö“üŒÉ.[o—Í—pU‘Ö“üŒÉ‹àŠz],0)) AS U‘Ö“üŒÉ‹àŠz_o—Í—p"
 		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_U‘Ö“üŒÉ.[o—Í—pU‘ÖoŒÉ‹àŠz],0)) AS U‘ÖoŒÉ‹àŠz_o—Í—p"
 	Else
-		xstrRefColumn = xstrRefColumn & " SUM(IsNull(TBL_U‘Ö“üŒÉ.[U‘Ö“üŒÉ‹àŠz],0)) AS U‘Ö“üŒÉ‹àŠz_o—Í—p"
+		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_U‘Ö“üŒÉ.[U‘Ö“üŒÉ‹àŠz],0)) AS U‘Ö“üŒÉ‹àŠz_o—Í—p"
 		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_U‘Ö“üŒÉ.[U‘ÖoŒÉ‹àŠz],0)) AS U‘ÖoŒÉ‹àŠz_o—Í—p"
 	End If
 	xstrJoinOn = ""
@@ -1501,7 +1501,7 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	If apTempZeikomiTankaDispKbn = "2" Then
 		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_¶Y“üŒÉ.[o—Í—p¶Y“üŒÉ‹àŠz],0)) AS ¶Y“üŒÉ‹àŠz_o—Í—p"
 	Else
-		xstrRefColumn = xstrRefColumn & " SUM(IsNull(TBL_¶Y“üŒÉ.[¶Y“üŒÉ‹àŠz],0)) AS ¶Y“üŒÉ‹àŠz_o—Í—p"
+		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_¶Y“üŒÉ.[¶Y“üŒÉ‹àŠz],0)) AS ¶Y“üŒÉ‹àŠz_o—Í—p"
 	End If
 	xstrJoinOn = ""
 	xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
@@ -1608,7 +1608,7 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_oŒÉ.[o—Í—p”„ãoŒÉ‹àŠz],0)) AS ”„ãoŒÉ‹àŠz_o—Í—p"
 		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_oŒÉ.[o—Í—p¶YoŒÉ‹àŠz],0)) AS ¶YoŒÉ‹àŠz_o—Í—p"
 	Else
-		xstrRefColumn = xstrRefColumn & " SUM(IsNull(TBL_oŒÉ.[”„ãoŒÉ‹àŠz],0)) AS ”„ãoŒÉ‹àŠz_o—Í—p"
+		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_oŒÉ.[”„ãoŒÉ‹àŠz],0)) AS ”„ãoŒÉ‹àŠz_o—Í—p"
 		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_oŒÉ.[¶YoŒÉ‹àŠz],0)) AS ¶YoŒÉ‹àŠz_o—Í—p"
 	End If
 	xstrJoinOn = ""
@@ -1734,7 +1734,7 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_U‘ÖoŒÉ.[o—Í—pU‘Ö“üŒÉ‹àŠz],0)) AS U‘Ö“üŒÉ‹àŠz_o—Í—p"
 		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_U‘ÖoŒÉ.[o—Í—pU‘ÖoŒÉ‹àŠz],0)) AS U‘ÖoŒÉ‹àŠz_o—Í—p"
 	Else
-		xstrRefColumn = xstrRefColumn & " SUM(IsNull(TBL_U‘ÖoŒÉ.[U‘Ö“üŒÉ‹àŠz],0)) AS U‘Ö“üŒÉ‹àŠz_o—Í—p"
+		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_U‘ÖoŒÉ.[U‘Ö“üŒÉ‹àŠz],0)) AS U‘Ö“üŒÉ‹àŠz_o—Í—p"
 		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_U‘ÖoŒÉ.[U‘ÖoŒÉ‹àŠz],0)) AS U‘ÖoŒÉ‹àŠz_o—Í—p"
 	End If
 	xstrJoinOn = ""
@@ -1883,7 +1883,7 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	If apTempZeikomiTankaDispKbn = "2" Then
 		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_”pŠüoŒÉ.[o—Í—p”pŠü‹àŠz],0)) AS ”pŠüoŒÉ‹àŠz_o—Í—p"
 	Else
-		xstrRefColumn = xstrRefColumn & " SUM(IsNull(TBL_”pŠüoŒÉ.[”pŠü‹àŠz],0)) AS ”pŠüoŒÉ‹àŠz_o—Í—p"
+		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_”pŠüoŒÉ.[”pŠü‹àŠz],0)) AS ”pŠüoŒÉ‹àŠz_o—Í—p"
 	End If
 	xstrJoinOn = ""
 	xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
