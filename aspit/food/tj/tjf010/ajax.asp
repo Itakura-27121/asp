@@ -34,6 +34,7 @@ Response.Charset = "Shift_JIS"
 '*            : Rev 19.4.4  【保守対応】ダウンロード時タイムアウト対応(LOOP JOIN 追加)  by tamura
 '*            : Rev 19.4.11 【保守対応】ダウンロード時タイムアウト対応(OPTION(RECOMPILE) 追加)  by tamura
 '*            : Rev 19.6.11 【保守対応】ダウンロード時タイムアウト対応(VJ_受注データDL2廃止 食材共通関数使用)  by tamura
+'*            : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 '■定数宣言
 Const P_CON_SHITEIBI      = 0	'指定日
@@ -76,9 +77,18 @@ Const P_CON_COL_HACCHU_KBN_TAISHO   = 24		'発注区分対象
 	Dim apintTokusyuFlg				'食材特殊フォーマット使用フラグ
 	Dim apintNouhinFlg				'納品先使用フラグ
 	Dim apintHacchuKbnFlg			'発注区分対象使用ﾌﾗｸﾞ
+
+	Dim apintEigyoshoCD				'引継営業所CD
 	
 	'Request値を取得
 	apintHacchuKbnFlg = CDbl(Request("hidHacchuKbnFlg"))
+	If Request("idEigyoshoSelector") <> "" Then
+		apintEigyoshoCD = Request("idEigyoshoSelector")
+	Else
+		apintEigyoshoCD = Session("wk_BrcCD")
+	End If
+	Response.Write apintEigyoshoCD
+	Response.Write Request("SKigyoSelector")
 
 	'作成日時をセット
 	apstrSysDate = cfSetDatetime()
@@ -242,6 +252,7 @@ Function afInsertWork()
 '*	 　　　　   : Rev 13.12.5  複数便対応、取引終了判断、ﾋﾟｯｷﾝｸﾞ日検索追加 by 内田
 '*              : Rev 17.9.5 【保守対応】(20170810 返品伝票加算調査)返品伝票が加算されてしまうバグを修正 by 藤本
 '*              : Rev 18.2.15  No.18_004 ASPITサーバー移行に伴うプログラム改修(s-826) SQLNCLI使用停止 by tamura
+'*              : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 	Dim xSql
 	Dim xDateFrom
@@ -274,7 +285,9 @@ On Error Resume Next
 	    xSql = xSql & "     ON S_入出荷予定伝票HF.企業CD = S_入出荷予定伝票ｻﾌﾞHF.企業CD "
 	    xSql = xSql & "    AND S_入出荷予定伝票HF.企業伝票番号 = S_入出荷予定伝票ｻﾌﾞHF.企業伝票番号 "
 	    xSql = xSql & "  WHERE S_入出荷予定伝票HF.仕入先CD = " & Session("wk_ComCD")
-	    xSql = xSql & "    AND S_入出荷予定伝票HF.仕入先営業所CD = " & Session("wk_BrcCD")
+		If apintEigyoshoCD <> 9999 Then
+			xSql = xSql & "    AND S_入出荷予定伝票HF.仕入先営業所CD = " & apintEigyoshoCD
+		End If
 	    xSql = xSql & "    AND ISNULL(S_入出荷予定伝票ｻﾌﾞHF.ﾋﾟｯｷﾝｸﾞ日, S_入出荷予定伝票HF.精算仕入日) BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
 	    If Request("SKigyoSelector") Then
 	        xSql = xSql & "    AND S_入出荷予定伝票HF.企業CD IN (" & Request("SKigyoSelector") & ")"
@@ -527,8 +540,9 @@ On Error Resume Next
     If CStr(Request("SHaisoPatternSelector")) <> "-999" Then
     	xSql = xSql & "             AND S_入出荷予定伝票ｻﾌﾞHF.配送ﾊﾟﾀｰﾝCD IN (" & Request("SHaisoPatternSelector") & ")"
     End If
-
-	xSql = xSql & "             AND 仕入先営業所CD = " & Session("wk_BrcCD")
+	If apintEigyoshoCD <> 9999 Then
+		xSql = xSql & "             AND 仕入先営業所CD = " & apintEigyoshoCD
+	End If
 	xSql = xSql & "             AND S_入出荷予定伝票HF.企業CD = M_仕入先営業所設定.企業CD "
 	xSql = xSql & "             AND S_入出荷予定伝票HF.店舗CD = M_仕入先営業所設定.店舗CD "
 	xSql = xSql & "             AND S_入出荷予定伝票HF.仕入先CD = M_仕入先営業所設定.仕入先CD "
@@ -570,7 +584,9 @@ On Error Resume Next
     xSql = xSql & "              ON S_入出荷予定伝票HF.企業CD = S_入出荷予定伝票ｻﾌﾞHF.企業CD "
     xSql = xSql & "             AND S_入出荷予定伝票HF.企業伝票番号 = S_入出荷予定伝票ｻﾌﾞHF.企業伝票番号 "
 	xSql = xSql & " 		   WHERE 仕入先CD=" & Session("wk_ComCD")
-	xSql = xSql & " 			 AND 仕入先営業所CD =" & Session("wk_BrcCD")
+	If apintEigyoshoCD <> 9999 Then
+		xSql = xSql & "             AND 仕入先営業所CD = " & apintEigyoshoCD
+	End If
 	'科目CD
 	If Request("SKamokuSelector") Then
 		xSql = xSql & "       AND 科目CD IN (" & Request("SKamokuSelector") & ")"
@@ -651,7 +667,9 @@ On Error Resume Next
 	        xSql = xSql & "         AND S_入出荷予定伝票ｻﾌﾞHF.配送ﾊﾟﾀｰﾝCD = M_仕入先配送ﾊﾟﾀｰﾝ.配送ﾊﾟﾀｰﾝCD"
 	    End If
 	    xSql = xSql & "     WHERE S_入出荷予定伝票HF.仕入先CD = " & Session("wk_ComCD")
-	    xSql = xSql & "       AND S_入出荷予定伝票HF.仕入先営業所CD = " & Session("wk_BrcCD")
+		If apintEigyoshoCD <> 9999 Then
+			xSql = xSql & "       AND S_入出荷予定伝票HF.仕入先営業所CD = " & apintEigyoshoCD
+		End If
 	    '科目CD
 	    If Request("SKamokuSelector") Then
 	        xSql = xSql & "       AND S_入出荷予定伝票HF.科目CD IN (" & Request("SKamokuSelector") & ")"
@@ -729,19 +747,18 @@ On Error Resume Next
 		xSql = xSql & "   AND H_発注コメントF.店舗CD = M_店舗仕入先選択.店舗CD "
 		xSql = xSql & "   AND H_発注コメントF.仕入先CD = M_取引設定.仕入先CD"
 		xSql = xSql & "   AND H_発注コメントF." & afGetPdfHidukeTitle() & " = 日付範囲.日付"
-		
-		if Session("wk_BrcCD") = 0 then    
-			xSql = xSql & "   AND H_発注コメントF.営業所CD = " & Session("wk_BrcCD")
-		else
+		If apintEigyoshoCD = 0 Then
+			xSql = xSql & "   AND H_発注コメントF.営業所CD = " & apintEigyoshoCD
+		Else
 			xSql = xSql & "   AND H_発注コメントF.営業所CD = TMP_営業所.営業所CD "
-		end if
+		End If
 	end if
 	
 	'**** WHERE ****************
-	If Session("wk_BrcCD") = 0 Then     '営業所CD=0
+	If apintEigyoshoCD = 0 Then     '営業所CD=0
 		xSql = xSql & " WHERE (TMP_営業所.営業所CD IS NULL OR TMP_営業所.CHK_CD = 1)"
 	Else
-		xSql = xSql & " WHERE (TMP_営業所.営業所CD = " & Session("wk_BrcCD") & " OR TMP_営業所.CHK_CD = 1)"
+		xSql = xSql & " WHERE (TMP_営業所.営業所CD = " & apintEigyoshoCD & " OR TMP_営業所.CHK_CD = 1)"
 	End If
 	'受注データ有 Or 閉店以外
 	xSql = xSql & " AND ( CASE WHEN IsNull(受注件数, 0) = 0 THEN 0 ELSE 1 END = 1 "	'受注データ有
@@ -4357,6 +4374,7 @@ Function afInsertWorkPreview()
 '*              : Rev 14.12.4  発注区分対象追加対応 by 藤本
 '*              : Rev 16.2.5   明細表示時（食材単位）の総合計の不具合修正 by 森川
 '*              : Rev 19.6.11 【保守対応】食材の開始終了日の判断間違いを修正  by tamura
+'*            : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 	Dim xSql
 	Dim xDateFrom
@@ -4653,7 +4671,9 @@ On Error Resume Next
 				xSql = xSql & "       AND 発注日 <> '' AND 発注日 IS NOT NULL"
 			End If
 	End Select
-	xSql = xSql & "           AND 仕入先営業所CD =" & Session("wk_BrcCD")
+	If apintEigyoshoCD <> 9999 Then
+		xSql = xSql & "           AND 仕入先営業所CD =" & apintEigyoshoCD
+	End If
 	xSql = xSql & "           AND S_入出荷予定伝票HF.企業CD = M_仕入先営業所設定.企業CD"
 	xSql = xSql & "           AND S_入出荷予定伝票HF.店舗CD = M_仕入先営業所設定.店舗CD"
 	xSql = xSql & "           AND S_入出荷予定伝票HF.仕入先CD = M_仕入先営業所設定.仕入先CD"
@@ -4669,12 +4689,14 @@ On Error Resume Next
 
 	'**** WHERE ************************
 	xSql = xSql & " WHERE S_入出荷予定伝票HF.仕入先CD = " & Session("wk_ComCd")
-	xSql = xSql & "   AND S_入出荷予定伝票HF.仕入先営業所CD =" & Session("wk_BrcCD")
-	If Session("wk_BrcCD") = 0 Then
+	If apintEigyoshoCD <> 9999 Then
+		xSql = xSql & "   AND S_入出荷予定伝票HF.仕入先営業所CD =" & apintEigyoshoCD
+	End If
+	If apintEigyoshoCD = 0 Then
 		'営業所CD=0
 		xSql = xSql & " AND (TMP_営業所.営業所CD IS NULL OR TMP_営業所.CHK_CD = 1)"
 	Else
-		xSql = xSql & " AND (TMP_営業所.営業所CD = " & Session("wk_BrcCD") & " OR TMP_営業所.CHK_CD = 1)"
+		xSql = xSql & " AND (TMP_営業所.営業所CD = " & apintEigyoshoCD & " OR TMP_営業所.CHK_CD = 1)"
 	End If
     If CStr(Request("SHaisoPatternSelector")) <> "-999" Then
 	    xSql = xSql & " AND S_入出荷予定伝票ｻﾌﾞHF.配送ﾊﾟﾀｰﾝCD IN (" & Request("SHaisoPatternSelector") & ")"
@@ -4903,6 +4925,7 @@ Function afInsertWorkHattyuComment()
 '*  備考　　　	:
 '*  更新履歴　	: Rev.12.9.19 新規作成 by tamura
 '*	 　　　　   : Rev 13.12.5 複数便、ﾋﾟｯｷﾝｸﾞ日検索対応 by 内田
+'*            : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 	Dim xSql
 	Dim xDateFrom
@@ -5006,7 +5029,9 @@ On Error Resume Next
 	xSql = xSql & "   AND H_発注コメントF.配送ﾊﾟﾀｰﾝCD = M_仕入先配送パターン.配送ﾊﾟﾀｰﾝCD"
 
 	xSql = xSql & "   WHERE H_発注コメントF.仕入先CD = " & Session("wk_ComCd")
-	xSql = xSql & "   AND H_発注コメントF.営業所CD = " & Session("wk_BrcCD")
+	If apintEigyoshoCD <> 9999 Then
+		xSql = xSql & "   AND H_発注コメントF.営業所CD = " & apintEigyoshoCD
+	End if
 	xSql = xSql & "   AND H_発注コメントF.締フラグ = 1"
     If CStr(Request("SHaisoPatternSelector")) <> "-999" Then
     	xSql = xSql & "   AND H_発注コメントF.配送ﾊﾟﾀｰﾝCD IN (" & Request("SHaisoPatternSelector") & ")"
@@ -5260,6 +5285,7 @@ Function afOpenRpt()
 '*  更新履歴　: Rev11.11.17 新規作成 by 田坂
 '*	 　　　　 : Rev 12.9.19  発注コメント機能追加 by tamura
 '*	 　　　　 : Rev 13.12.5  複数便、ﾋﾟｯｷﾝｸﾞ日検索対応 by 内田
+'*            : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 	Dim xSql
 	Dim xobjSvf		'帳票エンジン
@@ -5462,6 +5488,7 @@ Function afDownLoad()
 '*            : Rev 19.4.4  【保守対応】ダウンロード時タイムアウト対応(LOOP JOIN 追加)  by tamura
 '*            : Rev 19.4.11 【保守対応】ダウンロード時タイムアウト対応(OPTION(RECOMPILE) 追加)  by tamura
 '*            : Rev 19.6.11 【保守対応】ダウンロード時タイムアウト対応(VJ_受注データDL2廃止 食材共通関数使用)  by tamura
+'*            : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 	Dim xIdx
 	Dim xSql
@@ -5649,7 +5676,9 @@ Function afDownLoad()
 
 	'**** WHERE **********************
 	xSqlTemp = xSqlTemp & " WHERE S_入出荷予定伝票HF.仕入先CD = " & CLng(Session("WK_ComCD"))
-	xSqlTemp = xSqlTemp & "   AND S_入出荷予定伝票HF.仕入先営業所CD = " & Session("wk_BrcCD")
+	If apintEigyoshoCD <> 9999 Then
+		xSqlTemp = xSqlTemp & "   AND S_入出荷予定伝票HF.仕入先営業所CD = " & apintEigyoshoCD
+	End If
 	If CStr(Trim(Request("Date"))) = "" Then
 		If Request("hidSKigyoSelector") <> "0" Then
 			xSqlTemp = xSqlTemp & "       AND S_入出荷予定伝票HF.企業CD IN (" & Request("hidSKigyoSelector") & ")"
@@ -6000,7 +6029,9 @@ Function afDownLoad()
 			xSql = xSql & "   AND 発注日 <> ''"
 		End If
 	End Select
-	xSql = xSql & "           AND 仕入先営業所CD =" & Session("wk_BrcCD")
+	If apintEigyoshoCD <> 9999 Then
+		xSql = xSql & "           AND 仕入先営業所CD =" & apintEigyoshoCD
+	End If
 	xSql = xSql & "           AND S_入出荷予定伝票HF.企業CD = M_仕入先営業所設定.企業CD"
 	xSql = xSql & "           AND S_入出荷予定伝票HF.店舗CD = M_仕入先営業所設定.店舗CD"
 	xSql = xSql & "           AND S_入出荷予定伝票HF.仕入先CD = M_仕入先営業所設定.仕入先CD"
@@ -6011,11 +6042,13 @@ Function afDownLoad()
 	xSql = xSql & "   AND VJ_受注データDL2.受注企業コード = TMP_営業所.仕入先CD"
 	'**** WHERE **********************
 	xSql = xSql & " WHERE 受注企業コード = " & CLng(Session("WK_ComCD"))
-	xSql = xSql & "   AND 受注企業営業所コード = " & Session("wk_BrcCD")
-	If Session("wk_BrcCD") = 0 Then     '営業所CD=0
+	If apintEigyoshoCD <> 9999 Then
+		xSql = xSql & "   AND 受注企業営業所コード = " & apintEigyoshoCD
+	End If
+	If apintEigyoshoCD = 0 Then     '営業所CD=0
 		xSql = xSql & " AND (TMP_営業所.営業所CD IS NULL OR TMP_営業所.CHK_CD = 1)"
 	Else
-		xSql = xSql & " AND (TMP_営業所.営業所CD = " & Session("wk_BrcCD") & " OR TMP_営業所.CHK_CD = 1)"
+		xSql = xSql & " AND (TMP_営業所.営業所CD = " & apintEigyoshoCD & " OR TMP_営業所.CHK_CD = 1)"
 	End If
 	'科目
 	If Request("hidSKamokuSelector") <> "0" Then
