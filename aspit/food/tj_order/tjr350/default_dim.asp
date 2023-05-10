@@ -57,7 +57,7 @@ Dim aplngShoriKubun             '処理区分
 Dim aplbltextNohinYoteiDate     '納品予定日ラベルテキスト
 Dim apdateNouhinYoteiDateFrom   '納品予定日(From)
 Dim apdateNouhinYoteiDateTo     '納品予定日(To)
-Dim aplngSelectEigyoshoCd       '選択営業所CD
+Dim aplngSelectEigyoshoCd       'ログインor選択営業所CD
 Dim aplngKigyoCode              '企業CD
 Dim apstrKigyoName              '企業名
 Dim aplngDispJoken              '表示条件

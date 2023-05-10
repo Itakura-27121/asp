@@ -36,7 +36,7 @@ Dim aplnglngModeHistoryOpenTrigger  '履歴表示のイベント発生元区分
     aplngRdoReferenceDateKubun = apRequestDataMap.GetLng("lngReferenceDateKubun",P_CON_REFERENCE_NO_DISP_AFTER_NOHIN_DATE)  '参照期間ラジオボタンの引継値
     aplnglngModeHistoryOpenTrigger = apRequestDataMap.GetLng("lngModeHistoryOpenTrigger",P_CON_MODE_HISTORY_OPEN_TRIGGER_CMD_HISTORY)
     aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
-    aplngSelectEigyoshoCd     = apRequestDataMap.GetLng("idEigyoshoSelector",9999)
+    aplngSelectEigyoshoCd     = apRequestDataMap.GetLng("EigyoshoCD",9999)
     
     '--------------------------------------------------
     ' メイン処理
@@ -155,8 +155,7 @@ Function afSelectHistory(ByRef rDBResult, ByRef rJokenDBResult)
     xSql = xSql & " AND 実行履歴.[検索実行ﾕｰｻﾞ営業所CD] = ?"
     xSql = xSql & " AND 実行履歴.[検索実行ﾕｰｻﾞID]       = ?"
     Call xParameterList.AddNumeric(Session("wk_ComCd"), 8, 0)   '<ComCD, numeric(8,0),>
-    Call xParameterList.AddNumeric(Session("wk_BrcCd"), 4, 0)   '<BrcCD, numeric(4,0),>
-    ' Call xParameterList.AddNumeric(aplngSelectEigyoshoCd, 4, 0)   '<選択営業所CD, numeric(4,0),>
+    Call xParameterList.AddNumeric(aplngSelectEigyoshoCd, 4, 0)   '<ログインor選択営業所CD, numeric(4,0),>
     Call xParameterList.AddVarchar(apstrLogonUserId , 8)        '<ﾕｰｻﾞID,varchar(8),>
     '④原則削除フラグが０（削除されていないもの）のみ表示(しかし全削除フラグ=1のものはグレー表示で出すためその条件もORで追加)
     xSql = xSql & "    AND (実行履歴.削除フラグ = 0 OR 削除確認用ﾜｰｸ.全削除ﾌﾗｸﾞ = 1) "
@@ -168,7 +167,7 @@ Function afSelectHistory(ByRef rDBResult, ByRef rJokenDBResult)
     xSql = xSql & "    AND TMP.[検索実行ﾕｰｻﾞ営業所CD] = ?"
     xSql = xSql & "    AND TMP.[検索実行ﾕｰｻﾞID]       = ?"
     Call xParameterList.AddNumeric(Session("wk_ComCd"), 8, 0)   '<ComCD, numeric(8,0),>
-    Call xParameterList.AddNumeric(Session("wk_BrcCd"), 4, 0)   '<BrcCD, numeric(4,0),>
+    Call xParameterList.AddNumeric(aplngSelectEigyoshoCd, 4, 0)   '<ログインor選択営業所CD, numeric(4,0),>
     Call xParameterList.AddVarchar(apstrLogonUserId , 8)        '<ﾕｰｻﾞID,varchar(8),>
     xSql = xSql & "    AND TMP.納品日From >= CONVERT(VARCHAR,DATEADD(MONTH, -1,  GETDATE()), 111) "
     xSql = xSql & "    AND TMP.納品日From  = 実行履歴.納品日From "
@@ -213,7 +212,7 @@ Function afSelectHistory(ByRef rDBResult, ByRef rJokenDBResult)
     xSql = xSql & " AND ログ.[検索実行ﾕｰｻﾞ営業所CD] = ?"
     xSql = xSql & " AND ログ.[検索実行ﾕｰｻﾞID]       = ?"
     Call xParameterList.AddNumeric(Session("wk_ComCd"), 8, 0)   '<ComCD, numeric(8,0),>
-    Call xParameterList.AddNumeric(Session("wk_BrcCd"), 4, 0)   '<BrcCD, numeric(4,0),>
+    Call xParameterList.AddNumeric(aplngSelectEigyoshoCd, 4, 0)   '<ログインor選択営業所CD, numeric(4,0),>
     Call xParameterList.AddVarchar(apstrLogonUserId , 8)        '<ﾕｰｻﾞID,varchar(8),>
     '③[企業CD/納品日FROM]単位で集約し、作成日時が最大のものだけを取り出す
     xSql = xSql & " AND NOT EXISTS( "
@@ -223,7 +222,7 @@ Function afSelectHistory(ByRef rDBResult, ByRef rJokenDBResult)
     xSql = xSql & "    AND TMP.[検索実行ﾕｰｻﾞ営業所CD] = ?"
     xSql = xSql & "    AND TMP.[検索実行ﾕｰｻﾞID]       = ?"
     Call xParameterList.AddNumeric(Session("wk_ComCd"), 8, 0)   '<ComCD, numeric(8,0),>
-    Call xParameterList.AddNumeric(Session("wk_BrcCd"), 4, 0)   '<BrcCD, numeric(4,0),>
+    Call xParameterList.AddNumeric(aplngSelectEigyoshoCd, 4, 0)   '<ログインor選択営業所CD, numeric(4,0),>
     Call xParameterList.AddVarchar(apstrLogonUserId , 8)        '<ﾕｰｻﾞID,varchar(8),>
     xSql = xSql & "    AND TMP.納品日From >= CONVERT(VARCHAR,DATEADD(MONTH, -1,  GETDATE()), 111) "
     xSql = xSql & "    AND TMP.納品日From  = ログ.納品日From "

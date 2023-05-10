@@ -901,10 +901,17 @@ function asOpenPopupSearchExecuteHistoryLayer(vMode) {
     <%' ajaxWait画像を表示 '%>
     afAjaxWaitShow()
 
+    
+    <% If apEigyoshoResultFlg Then %>
+        var EigyoshoCD = $("#idEigyoshoSelector").val();
+    <% Else %>
+        var EigyoshoCD = "<%= aplngLogonEigyoshoCd %>";
+    <% End If%>
+
     <%'パラメータ取得 '%>
     var xDataMap = { "strLogName" : $("#strLogName").val()
                     ,"lngModeHistoryOpenTrigger" : vMode 
-                    ,"idEigyoshoSelector" : $("#idEigyoshoSelector").val()}
+                    ,"EigyoshoCD" : EigyoshoCD }
 
     <%'「戻る」ボタンクリック時の遷移に関しては、[参照期間]ラジオボタンの引継値をセットする '%>
     if( vMode == <% cwStr(P_CON_MODE_HISTORY_OPEN_TRIGGER_SUB_RETURN) %> ){
