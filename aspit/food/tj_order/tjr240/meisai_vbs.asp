@@ -1089,46 +1089,7 @@ Function afInsertWork_MeisaiSearch()
 	xSql = xSql & " AND Wk_仕入先配送ﾊﾟﾀｰﾝ.[配送ﾊﾟﾀｰﾝCD] = WK_受注予定情報.[配送ﾊﾟﾀｰﾝCD]"
 	
 	'===食材情報のJOIN【Wk_企業店舗食材】================================================================
-	xSql = xSql & " LEFT LOOP JOIN ("
-	xSql = xSql & " SELECT"
-	xSql = xSql & "  [業者食材CD]"
-	xSql = xSql & " ,[新業者食材CD]"
-	xSql = xSql & " ,[業者食材名称]"
-	xSql = xSql & " ,[新業者食材名称]"
-	xSql = xSql & " ,[規格]"
-	xSql = xSql & " ,[新規格]"
-	xSql = xSql & " ,[発注入数]"
-	xSql = xSql & " ,[新発注入数]"
-	xSql = xSql & " ,[単価単位]"
-	xSql = xSql & " ,[新単価単位]"
-	xSql = xSql & " ,[発注単位]"
-	xSql = xSql & " ,[新発注単位]"
-	xSql = xSql & " ,[仕入先CD]"
-	xSql = xSql & " ,[新仕入先CD]"
-	xSql = xSql & " ,[企業CD]"
-	xSql = xSql & " ,[店舗CD]"
-	xSql = xSql & " ,[企業食材CD]"
-	xSql = xSql & " ,[新仕入先開始日]"
-	xSql = xSql & " ,[自社管理項目]"
-	xSql = xSql & "  FROM (" & afCreate_VMKigyoTenpoShokuzaiSubQuery() & ") AS VM_企業店舗食材"
-	xSql = xSql & "  WHERE ([仕入先CD] =? OR [新仕入先CD] = ?)"
-	Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)			'ﾛｸﾞｵﾝ仕入先CD, numeric(8, 0)
-	Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)			'ﾛｸﾞｵﾝ仕入先CD, numeric(8, 0)
-	If apstrKigyoCd <> 0 Then
-	    xArray = Split(apstrKigyoCd, ",")
-	    xSql = xSql & " AND VM_企業店舗食材.[企業CD] IN ("
-	    For xIdx = 0 To UBound(xArray)
-		    If xIdx > 0 Then
-			    xSql = xSql & ", ?"
-		    Else
-			    xSql = xSql & "?"
-		    End If
-		    Call xParameterList.AddNumeric(cfTryCLng(xArray(xIdx),0), 8, 0)		'企業CD, numeric(8, 0)
-		    Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch51")
-	    Next
-	    xSql = xSql & ")"
-	End If
-	xSql = xSql & ") Wk_企業店舗食材"
+	xSql = xSql & " LEFT JOIN VM_店舗使用食材 AS  Wk_企業店舗食材"
 	xSql = xSql & " ON WK_受注予定情報.[仕入先CD] = (CASE WHEN Wk_企業店舗食材.[新仕入先開始日] > WK_受注予定情報.[納品日]"
 	xSql = xSql & "                                     THEN Wk_企業店舗食材.[仕入先CD]"
 	xSql = xSql & "                                     ELSE Wk_企業店舗食材.[新仕入先CD] END )"
