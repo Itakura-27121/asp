@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Revision 23.3.9 -->
+<!-- Revision 23.5.10 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -23,6 +23,10 @@
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/common.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/common_js.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/common.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/eigyosho/EigyoshoSearch_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/eigyosho/EigyoshoSearch.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/eigyosho/EigyoshoSelect_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/eigyosho/EigyoshoSelect.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/shiiresaki_haisou_pattern/ShiiresakiHaisouPatternSelect_js.asp"-->
 <!--#INCLUDE FILE="../../tj/common/include.asp"-->
 <!--#INCLUDE FILE="../../common/multidevice.asp"-->
@@ -49,6 +53,7 @@
 '*            : Rev 19.6.11 【保守対応】ダウンロード時タイムアウト対応(VJ_受注データDL2廃止 食材共通関数使用)  by tamura
 '*            : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '*            : Rev 23.3.9  V2A9-419 iOS16・Android12対応(s-1161) by 川上
+'*				:Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 	SESSION("PROCID") = P_CON_PROGRAM_ID
 	

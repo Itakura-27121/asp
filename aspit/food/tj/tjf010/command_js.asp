@@ -59,6 +59,7 @@ $(function () {
 				, {
 					Phase                    : <%= P_CON_PHASE_SEARCH %>
 					,rdoShuturyokuTanni      : $("input[name=rdoShuturyokuTanni]:checked").val()	//出力単位[1:企業単位/2:店舗単位/3:明細単位]
+					,EigyoshoSelector   	 : $('#hidEigyoshoSelector').val()						//選択営業所CD
 					,SKigyoSelector          : $('#hidSKigyoSelector').val()						//選択企業CD
 					,SKamokuSelector         : $('#hidSKamokuSelector').val()						//選択科目CD
 					,SHaisoPatternSelector   : $('#hidSHaisoPatternSelector').val()				    //選択配送パターンCD
@@ -94,6 +95,7 @@ $(function () {
 			, {
 				Phase                    : <%= P_CON_PHASE_SEARCH %>
 				,rdoShuturyokuTanni      : $("input[name=rdoShuturyokuTanni]:checked").val()	//出力単位[1:企業単位/2:店舗単位/3:明細単位]
+				,EigyoshoSelector  		 : $('#hidEigyoshoSelector').val()						//選択営業所CD
 				,SKigyoSelector          : $('#hidSKigyoSelector').val()						//選択企業CD
 				,SKamokuSelector         : $('#hidSKamokuSelector').val()						//選択科目CD
 				,SHaisoPatternSelector   : $('#hidSHaisoPatternSelector').val()				    //選択配送パターンCD
@@ -156,6 +158,7 @@ $(function () {
 		, {
 			Phase               : <%= P_CON_PHASE_PREVIEW %>
 			,rdoShuturyokuTanni      : $("input[name=rdoShuturyokuTanni]:checked").val()	//出力単位[1:企業単位/2:店舗単位/3:明細単位]
+			,EigyoshoSelector  		 : $('#hidEigyoshoSelector').val()						//選択営業所CD
 			,SKigyoSelector          : $('#hidSKigyoSelector').val()						//選択企業CD
 			,SKamokuSelector         : $('#hidSKamokuSelector').val()						//選択科目CD
 			,SHaisoPatternSelector   : $('#hidSHaisoPatternSelector').val()				    //選択配送パターンCD
@@ -255,6 +258,7 @@ $(function () {
 				    ,hidKigyoCheckHaisoCd   : jHaisoCD.join(",")
 				    ,hidKigyoCheckPickingBi : jPickingBi.join(",")
 					//検索画面項目の引継
+					,EigyoshoSelector        : $('#hidEigyoshoSelector').val()			//選択営業所CD
 					,SKamokuSelector         : $('#hidSKamokuSelector').val()			//科目CD
 				    ,SHaisoPatternSelector   : $('#hidSHaisoPatternSelector').val()	    //選択配送パターンCD
 					,rdoHidukeSitei          : $('#hidrdoHidukeSitei').val()			//日付指定[受注日/納品日/ﾋﾟｯｷﾝｸﾞ日]
@@ -297,6 +301,7 @@ $(function () {
 				,hidKigyoCheckHaisoCd   : jHaisoCD.join(",")
 			    ,hidKigyoCheckPickingBi : jPickingBi.join(",")
 				//検索画面項目の引継
+				,EigyoshoSelector        : $('#hidEigyoshoSelector').val()			//選択営業所CD
 				,SKamokuSelector         : $('#hidSKamokuSelector').val()			//科目CD
 				,SHaisoPatternSelector   : $('#hidSHaisoPatternSelector').val()	    //選択配送パターンCD
 				,rdoHidukeSitei          : $('#hidrdoHidukeSitei').val()			//日付指定[受注日/納品日/ﾋﾟｯｷﾝｸﾞ日]
@@ -371,6 +376,7 @@ $(function () {
 			    ,PickingBi               : jPickingBi.join(",")
 			    ,SelectedKey             : jSelectedKey.join(",")
 			    //検索画面項目の引継
+				,EigyoshoSelector        : $('#hidEigyoshoSelector').val()			//選択営業所CD
 			    ,SKamokuSelector         : $('#hidSKamokuSelector').val()			//科目CD
 			    ,SHaisoPatternSelector   : $('#hidSHaisoPatternSelector').val()	    //選択配送パターンCD
 			    ,rdoHidukeSitei          : $('#hidrdoHidukeSitei').val()			//日付指定[受注日/納品日/ﾋﾟｯｷﾝｸﾞ日]
@@ -408,6 +414,7 @@ $(function () {
 		        ,PickingBi               : jPickingBi.join(",")
 		        ,SelectedKey             : jSelectedKey.join(",")
 		        //検索画面項目の引継
+		        ,EigyoshoSelector        : $('#hidEigyoshoSelector').val()			//選択営業所CD
 		        ,SKamokuSelector         : $('#hidSKamokuSelector').val()			//科目CD
 		        ,SHaisoPatternSelector   : $('#hidSHaisoPatternSelector').val()	    //選択配送パターンCD
 		        ,rdoHidukeSitei          : $('#hidrdoHidukeSitei').val()			//日付指定[受注日/納品日/ﾋﾟｯｷﾝｸﾞ日]
@@ -478,6 +485,7 @@ $(function () {
 		, {
 			Phase               : <%= P_CON_PHASE_DOWNLOAD1 %>
 			,rdoShuturyokuTanni         : $("input[name=rdoShuturyokuTanni]:checked").val()	//出力単位[1:企業単位/2:店舗単位/3:明細単位]
+			,hidEigyoshoSelector  		: $('#hidEigyoshoSelector').val()					//選択営業所CD
 			,hidSKigyoSelector          : $('#hidSKigyoSelector').val()						//選択企業CD
 			,hidSKamokuSelector         : $('#hidSKamokuSelector').val()					//選択科目CD
             ,hidSHaisoPatternSelector   : $('#hidSHaisoPatternSelector').val()				//選択配送パターンCD
@@ -631,6 +639,7 @@ function asSetKensakuJoukenToHidden(){
 	var jDateFrom   = $("#idFromYear").val()  + "/" + $("#idFromMonth").val() + "/" + $("#idFromDay").val();
 	var jDateTo     = $("#idToYear").val()  + "/" + $("#idToMonth").val() + "/" + $("#idToDay").val();
 
+	$('#hidEigyoshoSelector').val( $("#idEigyoshoSelector").val() );		        //営業所企業CD
 	$('#hidSKigyoSelector').val( jSKigyoVal );			                            //選択企業CD
 	$('#hidSKamokuSelector').val( $("#idSKamokuSelector").val() );			        //選択科目CD
 	$('#hidSHaisoPatternSelector').val( jHaisoPatternVal );                         //選択配送パターンCD

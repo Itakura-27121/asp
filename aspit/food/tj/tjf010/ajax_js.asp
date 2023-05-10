@@ -112,6 +112,7 @@ Sub asMakeJavaScript_Ajax()
 				,hidPage            : csGetCookie('hidPage')
 				,hidDate            : csGetCookie('hidDate')
 				,hidTime            : csGetCookie('hidTime')
+				,EigyoshoSelector   : $('#hidEigyoshoSelector').val()	//選択営業所CD
 				,SKigyoSelector     : $('#hidSKigyoSelector').val()		//選択企業CD
 				,DateFrom	        : $('#hidDateFrom').val()			//FROM年月日
 				,DateTo	            : $('#hidDateTo').val()				//TO年月日
@@ -188,6 +189,7 @@ Sub asMakeJavaScript_Ajax()
 				,PickingBi          : jTextPickingBi
 				,SelectedKey        : jTextSelectedKey
 				,rdoShuturyokuTanni         : $("input[name=rdoShuturyokuTanni]:checked").val()	//出力単位[1:企業単位/2:店舗単位/3:明細単位]
+				,hidEigyoshoSelector	    : $('#hidEigyoshoSelector').val()					//選択営業所CD
 				,hidSKigyoSelector          : $('#hidSKigyoSelector').val()						//選択企業CD
 				,hidSKamokuSelector         : $('#hidSKamokuSelector').val()					//選択科目CD
                 ,hidSHaisoPatternSelector   : $('#hidSHaisoPatternSelector').val()				//選択配送パターンCD
@@ -255,6 +257,7 @@ Sub asMakeJavaScript_Ajax()
 				    ,hidKigyoCheckHaisoCd    : $('#hidKigyoCheckHaisoCd').val()
 				    ,hidKigyoCheckPickingBi  : $('#hidKigyoCheckPickingBi').val()
 					//検索画面項目の引継
+					,EigyoshoSelector        : $('#hidEigyoshoSelector').val()			//選択営業所CD
 					,SKamokuSelector         : $('#hidSKamokuSelector').val()			//科目CD
 					,rdoHidukeSitei          : $('#hidrdoHidukeSitei').val()			//日付指定[受注日/納品日/ﾋﾟｯｷﾝｸﾞ日]
 					,chkDenpyo               : $('#hidchkDenpyo').val()					//修正・追加伝票を含む
@@ -293,6 +296,7 @@ Sub asMakeJavaScript_Ajax()
 				,hidKigyoCheckHaisoCd    : $('#hidKigyoCheckHaisoCd').val()
 				,hidKigyoCheckPickingBi  : $('#hidKigyoCheckPickingBi').val()
 				//検索画面項目の引継
+				,EigyoshoSelector        : $('#hidEigyoshoSelector').val()			//選択営業所CD
 				,SKamokuSelector         : $('#hidSKamokuSelector').val()			//科目CD
 				,rdoHidukeSitei          : $('#hidrdoHidukeSitei').val()			//日付指定[受注日/納品日/ﾋﾟｯｷﾝｸﾞ日]
 				,chkDenpyo               : $('#hidchkDenpyo').val()					//修正・追加伝票を含む
@@ -397,6 +401,7 @@ Sub asMakeJavaScript_Ajax()
     					,hidKigyoCheckHaisoCd   : $('#hidKigyoCheckHaisoCd').val()
     					,hidKigyoCheckPickingBi : $('#hidKigyoCheckPickingBi').val()
 						//検索画面項目の引継
+						,EigyoshoSelector        : $('#hidEigyoshoSelector').val()			//選択営業所CD
 						,SKamokuSelector         : $('#hidSKamokuSelector').val()			//科目CD
 						,rdoHidukeSitei          : $('#hidrdoHidukeSitei').val()			//日付指定[受注日/納品日/ﾋﾟｯｷﾝｸﾞ日]
 						,chkDenpyo               : $('#hidchkDenpyo').val()					//修正・追加伝票を含む
@@ -438,6 +443,7 @@ Sub asMakeJavaScript_Ajax()
 					,hidKigyoCheckHaisoCd   : $('#hidKigyoCheckHaisoCd').val()
 					,hidKigyoCheckPickingBi : $('#hidKigyoCheckPickingBi').val()
 					//検索画面項目の引継
+					,EigyoshoSelector        : $('#hidEigyoshoSelector').val()			//選択営業所CD
 					,SKamokuSelector         : $('#hidSKamokuSelector').val()			//科目CD
 					,rdoHidukeSitei          : $('#hidrdoHidukeSitei').val()			//日付指定[受注日/納品日/ﾋﾟｯｷﾝｸﾞ日]
 					,chkDenpyo               : $('#hidchkDenpyo').val()					//修正・追加伝票を含む
@@ -492,6 +498,7 @@ function asjMovePage(vDate, vKey){
 		,hidPageBreak_Date   : vDate
 		,hidPageBreak_Key    : vKey
 		//検索画面項目の引継
+		,EigyoshoSelector        : $('#hidEigyoshoSelector').val()			//選択営業所CD
 		,SKamokuSelector         : $('#hidSKamokuSelector').val()			//科目CD
         ,SHaisoPatternSelector   : $('#hidSHaisoPatternSelector').val()	    //選択配送パターンCD
 		,rdoHidukeSitei          : $('#hidrdoHidukeSitei').val()			//日付指定[受注日/納品日/ﾋﾟｯｷﾝｸﾞ日]
