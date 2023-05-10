@@ -304,19 +304,32 @@ Function afGetHacchuKihonData(ByRef rintSpecialFormatFlg, Byref rintNouhinsakiFl
 		xSql = xSql & ")"
 	End If
 	If apEigyoshoResultFlg Then
-		' 営業所セレクトボックスが表示の場合
-		If apintSelectEigyoshoCd <> 0 AND apintSelectEigyoshoCd <> 9999 Then
-			xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] = ?"
-			Call xParameterList.AddNumeric(apintSelectEigyoshoCd, 3, 0)			    '選択営業所CD, numeric(3, 0)
-			Call csMonitorLog("meisai_vbs.asp", "afGetHacchuKihonData3")
-		End If
+		'営業所セレクトボックスが表示の場合
+		Select Case apintSelectEigyoshoCd
+			Case 9999
+				'営業所セレクトで"全ての営業所"を選択の場合、営業所CDで絞り込みを行わない。
+			Case 0
+				'営業所セレクトで"営業所無し"を選択の場合
+				xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] IS NULL"
+				Call csMonitorLog("meisai_vbs.asp", "afGetHacchuKihonData3")
+			Case Else
+				'営業所セレクトで営業所選択が有る場合
+				xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] = ?"
+				Call xParameterList.AddNumeric(apintSelectEigyoshoCd, 3, 0)		'選択営業所CD, numeric(3, 0)
+				Call csMonitorLog("meisai_vbs.asp", "afGetHacchuKihonData3")
+		End Select
 	Else
 		' 営業所セレクトボックスが非表示の場合
-		If apintLogonEigyoshoCd <> 0 Then
-			xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] = ?"
-			Call xParameterList.AddNumeric(apintLogonEigyoshoCd, 3, 0)			    'ﾛｸﾞｵﾝ営業所CD, numeric(3, 0)
-			Call csMonitorLog("meisai_vbs.asp", "afGetHacchuKihonData3")
-		End If
+		Select Case apintLogonEigyoshoCd
+			Case 0
+				'ログオン営業所CDが0の場合
+				xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] IS NULL"
+				Call csMonitorLog("meisai_vbs.asp", "afGetHacchuKihonData3")
+			Case Else
+				xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] = ?"
+				Call xParameterList.AddNumeric(apintLogonEigyoshoCd, 3, 0)		'ﾛｸﾞｵﾝ営業所CD, numeric(3, 0)
+				Call csMonitorLog("meisai_vbs.asp", "afGetHacchuKihonData3")
+		End Select
 	End If
 	xSql = xSql & ")"
 	
