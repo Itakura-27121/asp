@@ -320,16 +320,16 @@ Function afGetHacchuKihonData(ByRef rintSpecialFormatFlg, Byref rintNouhinsakiFl
 		End Select
 	Else
 		' 営業所セレクトボックスが非表示の場合
-		Select Case apintLogonEigyoshoCd
-			Case 0
-				'ログオン営業所CDが0の場合
-				xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] IS NULL"
-				Call csMonitorLog("meisai_vbs.asp", "afGetHacchuKihonData3")
-			Case Else
-				xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] = ?"
-				Call xParameterList.AddNumeric(apintLogonEigyoshoCd, 3, 0)		'ﾛｸﾞｵﾝ営業所CD, numeric(3, 0)
-				Call csMonitorLog("meisai_vbs.asp", "afGetHacchuKihonData3")
-		End Select
+		If apintLogonEigyoshoCd <> 0 Then
+			'ログイン営業所CDが0ではない場合
+			xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] = ?"
+			Call xParameterList.AddNumeric(apintLogonEigyoshoCd, 3, 0)			'ﾛｸﾞｵﾝ営業所CD, numeric(3, 0)
+			Call csMonitorLog("meisai_vbs.asp", "afGetHacchuKihonData3")
+		ElseIf apintEigyoshoSelectCd <> P_CON_OUTPUTTARGET_ALLEIGYOSHO Then
+			'ログイン営業所CDが0 かつ 営業所抽出対象区分が全営業所対象ではない場合
+			xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] IS NULL"
+			Call csMonitorLog("meisai_vbs.asp", "afGetHacchuKihonData3")
+		End If
 	End If
 	xSql = xSql & ")"
 	
