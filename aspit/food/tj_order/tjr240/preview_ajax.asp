@@ -22,6 +22,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.10.10 No.17_030  ソフトメリット連携時の固有データのcsvダウンロード機能追加（s-707）by 藤本
 '*              : Rev 18.8.29  【保守対応】数量表示不具合対応(help-2978 s-886) by tamura
 '*              : Rev 18.10.31 全営業所の受注予定照会DL機能(s-895) by 石川	
+'*              : Rev 23.4.28 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 	'■変数宣言
 	Dim xintOutputTanni     '出力単位
@@ -48,6 +49,7 @@ Response.Charset = "Shift_JIS"
 	apstrNouhinbiLbl            = apRequestDataMap.GetStr("hidNouhinbiLbl")
 	
 	apintOutputTanni		    = apRequestDataMap.GetInt("intOutputTanni", P_CON_OUTPUT_TANNI_KIGYO) 
+	apintSelectEigyoshoCd		= apRequestDataMap.GetStr("idEigyoshoSelector")
 	apstrKigyoCd				= apRequestDataMap.GetStr("strKigyoCd")
 	apstrHaisouPatternCd		= apRequestDataMap.GetStr("strHaisouPatternCd")
 	apintKaiPageHaisouPattern   = apRequestDataMap.GetInt("intKaiPageHaisouPattern", 0) 

@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 14.9.4 新規作成 by森川
 '*              : Rev 18.10.31 全営業所の受注予定照会DL機能(s-895) by 石川
+'*              : Rev 23.4.28 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 
 '【デバッグモードフラグ】
@@ -148,6 +149,9 @@ aparrMaxCount(6) = 100
 Const P_CON_OUTPUTTARGET_ALLEIGYOSHO     = 1   '全営業所
 Dim apintEigyoshoSelectCd       '営業所抽出対象区分保持用
 apintEigyoshoSelectCd       = 0
+
+'【営業所無しユーザ全営業所操作フラグ】
+Dim apEigyoshoResultFlg
 
 '【画像パス】
 'コマンドボタン

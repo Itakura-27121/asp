@@ -25,6 +25,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 18.8.29  【保守対応】数量表示不具合対応(help-2978 s-886) by tamura
 '*              : Rev 18.10.31 全営業所の受注予定照会DL機能(s-895) by 石川
 '*              : Rev 20.1.30 No.34 店舗価格、本部価格の表示の改修（s-1014） by 川浪
+'*              : Rev 23.4.28 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 	'■定数宣言
 	Const P_CON_IDX_KIGYOTENPO_TANNI_KIGYO_CODE			    = 0
@@ -97,6 +98,7 @@ Response.Charset = "Shift_JIS"
 	apstrNouhinbiLbl            = apRequestDataMap.GetStr("hidNouhinbiLbl")
 	
 	apintOutputTanni		    = apRequestDataMap.GetInt("intOutputTanni", P_CON_OUTPUT_TANNI_KIGYO) 
+	apintSelectEigyoshoCd		= apRequestDataMap.GetStr("idEigyoshoSelector")
 	apstrKigyoCd				= apRequestDataMap.GetStr("strKigyoCd")
 	apstrHaisouPatternCd		= apRequestDataMap.GetStr("strHaisouPatternCd")
 	apintKaiPageHaisouPattern   = apRequestDataMap.GetInt("intKaiPageHaisouPattern", 0)
