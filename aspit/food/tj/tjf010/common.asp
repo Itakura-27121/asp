@@ -9,6 +9,7 @@
 '*	 　　　　 : Rev 13.12.5  複数便対応 by 内田
 '*	 　　　　 : Rev 14.8.12  DLフォーマット(配送パターン項目)選択機能追加 by 福岡
 '*            : Rev 18.10.31 全営業所の受注予定照会DL機能(s-895) by 石川
+'*			: Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 '************************************************************************
 ' 定数定義
@@ -122,6 +123,8 @@ Dim apstrLabelJuchubi
 Dim apstrLabelNohinbi
 Dim apstrLabelHacchubi
 
+'【営業所無しユーザ全営業所操作フラグ】
+Dim apEigyoshoResultFlg
 
 '************************************************************************
 '*	関数名	  : asMain 
@@ -168,6 +171,7 @@ End Sub
 '*	引数	  : 無し
 '*	備考	  :
 '*	更新履歴  : Rev.11.11.16 新規作成 by 田坂
+'*			: Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 Sub asMake_Html()
 
@@ -228,6 +232,10 @@ Call csWriteJavaScriptDebugInformation(apblnConst_DebugMode, apDebugInformation)
 
 '*** 各種ｾﾚｸﾄﾎﾞｯｸｽ使用時必要ﾌﾟﾛｼｰｼﾞｬ ***
 
+'営業所Select関数
+Call csIncludeEigyoshoSelectHeader_Shiiresaki("idEigyoshoSelector", apblnConst_DebugMode)
+'営業所検索関数
+Call csIncludeEigyoshoSearchHeader_Shiiresaki(False, apblnConst_DebugMode)
 '企業Select関数
 Call csIncludeSKigyoSelectHeader()
 '企業検索関数
@@ -324,6 +332,7 @@ Call csIncludeShiiresakiHaisouPatternSelectHeader_Shiiresaki("idShiiresakiHaisou
 		<div id="footer">
 		</div>
 	</div>
+	<script type="text/javascript" src="../../../food/common_t/js_ajax_escape.js"></script>
 </body>
 </html>
 <!--#INCLUDE FILE="common_js.asp"-->

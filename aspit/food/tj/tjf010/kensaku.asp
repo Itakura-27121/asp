@@ -9,6 +9,7 @@
 '*  　　　　　: Rev.12.9.19  発注コメント機能追加 by tamura
 '*	 　　　　 : Rev 13.12.5  複数便、ﾋﾟｯｷﾝｸﾞ日検索対応 by 内田
 '*	 　　　　 : Rev 14.8.12  DLフォーマット(配送パターン項目)選択機能追加 by 福岡
+'*	 　　　　 : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 Dim apintHattyuCommentUseFlg
 Dim apintHattyuCommentDisp
@@ -23,6 +24,7 @@ Dim apintHacchuKbnFlg
 '*  　　　　　: Rev.12.9.19  発注コメント機能追加 by tamura
 '*	 　　　　 : Rev 13.12.5  複数便、ﾋﾟｯｷﾝｸﾞ日検索対応 by 内田
 '*	 　　　　 : Rev 14.8.12  DLフォーマット(配送パターン項目)選択機能追加 by 福岡
+'*	 　　　　 : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 Sub asMakehtml_Kensaku()
 
@@ -54,6 +56,20 @@ Sub asMakehtml_Kensaku()
 		Call asErrorHTML(P_CON_ERR_INIT_PROC)
 		Exit Sub
 	End If
+	Call csCreateEigyoshoSearchLayerHtml_Shiiresaki(False)
+
+	If cfConnectDatabase Then
+		'営業所無しユーザ全営業所操作フラグの取得
+		If Not selectExistAllEigyoshoControlFlg() Then
+			apintDefault_ErrCd = 99
+			Exit Sub
+		End If
+		'DB接続解除
+		Call cfCloseDatabase
+    Else
+        apintDefault_ErrCd = 99
+    End If
+
 %>
 <form name="frmKensaku" id="idFrmKensaku" action="ajax.asp" method="post" target="_self">
 <%Select Case cfGetDeviceTypeWithoutOS
@@ -90,6 +106,22 @@ Sub asMakehtml_Kensaku()
 									<label for="rdoShuturyokuTanni_3">受注明細</label>
 							</td>
 						</tr>
+						<% If apEigyoshoResultFlg Then %>
+						<tr>
+							<td class="cell_header_search EigyoshoSearchAreaOpener_Shiiresaki">
+								営業所名
+								<img src="<%=G_CON_IMG_ICON_SEARCH_GLASS%>" width="20px" height="20px" style="vertical-align: middle;">
+								<input type="hidden" class="Id_SelectBox" value="idEigyoshoSelector" />
+								<input type="hidden" class="LayerTop"  value="" />
+								<input type="hidden" class="LayerLeft" value="" />
+							</td>
+							<td class="cell_field" style="padding: 3px;" colspan="3">
+								<select id="idEigyoshoSelector" class="sel_100per">
+								</select>
+								<input type="hidden" aspitignore="true" id="idEigyoshoSelector_9999AllAnd0None"  value="1">
+							</td>
+						</tr>
+						<%End If %>
 						<tr>
 							<td class="cell_header_search cell_header_searchable SKigyoSearchAreaOpener" style="cursor:pointer;">
 								企業名<img src="<%= G_CON_IMG_ICON_SEARCH_GLASS%>" width="20px" height="20px" alt="企業検索">
@@ -123,6 +155,7 @@ Sub asMakehtml_Kensaku()
 			                    <input type="hidden" id="idShiiresakiHaisouPatternSelector_CouplingType"  value="<% = G_CON_COUPLING_TYPE_ONE_VALUE_FILTER %>">
 			                    <input type="hidden" id="idShiiresakiHaisouPatternSelector_SpecialValueType"   value="<% = G_CON_SPECIAL_VALUE_TYPE_999NOSELECT %>">
 			                    <input type="hidden" id="idShiiresakiHaisouPatternSelector_ReferHacchuControl" value="1">
+								<input type="hidden" aspitignore="true" id="idShiiresakiHaisouPatternSelector_IdEigyoshoSelect"  value="idEigyoshoSelector">
                                 <%If cfGetDeviceTypeWithoutOS = G_CON_DEVICE_SMARTPHONE Then%>
                                     <br />
                 	                <input type="radio" name="rdoPageBreak" id="rdoPageBreak_<%=P_CON_PAGE_BREAK_OFF %>"    value="<%=P_CON_PAGE_BREAK_OFF%>" checked ><label for="rdoPageBreak_<%=P_CON_PAGE_BREAK_OFF%>"  >配送ﾊﾟﾀｰﾝごとに改ページしない</label> <br />
@@ -513,4 +546,40 @@ Function afGetHacchuKbnTaishoUseFlg()
 	afGetHacchuKbnTaishoUseFlg = True
 	
 End Function
+
+Function selectExistAllEigyoshoControlFlg()
+    '************************************************************************
+    '*  関数名      : Function afselectExistAll()
+    '*  機能概要    : ログイン営業所CD = 0 かつ M_仕入先.営業所無しユーザ全営業所操作フラグ = True であるかどうか判定
+    '*  引数        : なし
+	'*  戻り値      : True/False
+    '*  備考        : TJR240からコピー
+	'*  更新履歴    : Rev 23.4.28 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+    '************************************************************************
+	Dim xSql
+	Dim xParameterList
+    Dim rListTbl()
+    Dim rListCnt
+    selectExistAllEigyoshoControlFlg = False
+	Set xParameterList = New ParameterList
+	
+	xSql = "SELECT"
+	xSql = xSql & " [M_仕入先].[営業所無しユーザ全営業所操作フラグ]"
+	xSql = xSql & " FROM [M_仕入先] WITH(NOLOCK)" 
+	xSql = xSql & " WHERE [M_仕入先].[仕入先CD] = ?"
+	Call xParameterList.AddNumeric(Session("wk_ComCD"), 8, 0)			'仕入先CD:Numeric(8, 0)
+	
+	Select Case cfMkArraySearchData_Param(xSql, xParameterList, rListCnt, rListTbl, "selectExistAllEigyoshoControlFlg(common.asp)", SESSION("PROCID"), apblnConst_DebugMode)
+	Case SQL_SUCCESS
+		'SQL_SUCCESS
+        If Session("wk_BrcCD") = 0 Then
+	        apEigyoshoResultFlg = rListTbl(0, 0)
+        End If
+		selectExistAllEigyoshoControlFlg = True
+	Case Else
+	End Select
+	Set xParameterList = Nothing
+
+End Function
+
 %>
