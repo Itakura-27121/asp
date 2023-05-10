@@ -890,6 +890,7 @@ function asPreview(vPdfName) {
 '*              :          3:履歴確認/条件変更ﾚｲﾔから[戻る]ｸﾘｯｸ時
 '*  備考        : 無し
 '*  更新履歴    : Rev 16.9.2 新規作成 by 藤本
+'*              :Rev 23.5.09 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 %>
 function asOpenPopupSearchExecuteHistoryLayer(vMode) {
@@ -980,6 +981,7 @@ function asChangeRdoReferenceDateKubun(){
 '*  引数        : vRirekiId : 対象履歴ID
 '*  備考        : 無し
 '*  更新履歴    : Rev 16.9.2 新規作成 by 藤本
+'*              :Rev 23.5.09 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 %>
 function asOpenPopupSearchExecuteHistory_JokenChangeLayer(vRirekiId) {
@@ -991,11 +993,17 @@ function asOpenPopupSearchExecuteHistory_JokenChangeLayer(vRirekiId) {
     <%' ajaxWait画像を表示 '%>
     afAjaxWaitShow()
 
+    <% If apEigyoshoResultFlg Then %>
+        var EigyoshoCD = $("#idEigyoshoSelector").val();
+    <% Else %>
+        var EigyoshoCD = "<%= aplngLogonEigyoshoCd %>";
+    <% End If%>
+
     <%'パラメータ取得 '%>
     var xDataMap = { "strLogName"  : $("#strLogName").val() 
                     ,"strRirekiId" : vRirekiId 
                     ,"lngReferenceDateKubun" : $("input[name=lngReferenceDateKubun]:checked").val() 
-                    ,"idEigyoshoSelector" : $("#idEigyoshoSelector").val()}
+                    ,"EigyoshoCD" : EigyoshoCD }
 
     asDebugShowMap(xDataMap, "asOpenPopupSearchExecuteHistory_JokenChangeLayer")
 

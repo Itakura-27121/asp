@@ -15,6 +15,7 @@ Response.Clear()
 '*  備考        : 
 '*  更新履歴    : Rev 16.9.2 新規作成 by 藤本
 '*              : Rev 17.4.5 文言修正　プレビュー/DLボタン修正 by 力久
+'*              :Rev 23.5.09 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 Dim apHistoryDBResult           '実行履歴のDBResult
 Dim apstrRirekiId               '履歴ID
@@ -36,6 +37,7 @@ Dim apblnKanrenRirekiChecked    '関連履歴ラジオボタンの先頭への"checked"付与ﾌﾗｸﾞ
     apstrRirekiId   = apRequestDataMap.GetStr("strRirekiId")
     aplngRdoReferenceDateKubun = apRequestDataMap.GetLng("lngReferenceDateKubun",P_CON_REFERENCE_NO_DISP_AFTER_NOHIN_DATE)
     aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
+    aplngSelectEigyoshoCd     = apRequestDataMap.GetLng("EigyoshoCD",9999)
     
     '--------------------------------------------------
     ' メイン処理
@@ -102,6 +104,7 @@ Function afSelectHistory(ByRef rDBResult)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 16.9.2 新規作成 by 藤本
+'*              :Rev 23.5.09 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -124,7 +127,7 @@ Function afSelectHistory(ByRef rDBResult)
     xSql = xSql & "   AND ログ.[検索実行ﾕｰｻﾞ営業所CD] = ?"
     xSql = xSql & "   AND ログ.[検索実行ﾕｰｻﾞID]       = ?"
     Call xParameterList.AddNumeric(Session("wk_ComCd"), 8, 0)   '<ComCD, numeric(8,0),>
-    Call xParameterList.AddNumeric(Session("wk_BrcCd"), 4, 0)   '<BrcCD, numeric(4,0),>
+    Call xParameterList.AddNumeric(aplngSelectEigyoshoCd, 4, 0)   '<ログインor選択営業所CD, numeric(4,0),>
     Call xParameterList.AddVarchar(apstrLogonUserId , 8)        '<ﾕｰｻﾞID,varchar(8),>
     '②対象の履歴IDにおける[企業CD/納品日FROM]が同じものが対象
     xSql = xSql & "   AND EXISTS ( "
