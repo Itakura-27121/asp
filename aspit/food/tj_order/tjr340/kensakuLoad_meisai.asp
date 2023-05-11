@@ -53,6 +53,7 @@ Response.Clear()
         aplngNouhinDayShitei        = apRequestDataMap.GetLng("lngNouhinDayShitei", P_CON_DATE_SHITEI_SINGLE)
         apdateNouhinDayDateFrom     = apRequestDataMap.GetStr("dateNouhinDayDateFrom")
         apdateNouhinDayDateTo       = apRequestDataMap.GetStr("dateNouhinDayDateTo")
+        apstrSelectEigyoshoCode     = apRequestDataMap.GetStr("idEigyoshoSelector")
         apstrKigyoCode              = apRequestDataMap.GetStr("idKigyoSelector")
         apstrTenpoCode              = apRequestDataMap.GetStr("idTenpoSelector")
     Else

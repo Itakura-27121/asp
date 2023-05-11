@@ -161,7 +161,7 @@ Sub asCreateHtml_Kensaku()
                 </td>
             </tr>
         <% End If %>
-        <% If 1=1 Then %>
+        <% If apEigyoshoResultFlg Then %>
             <tr>
                 <td class="cell_header_search EigyoshoSearchAreaOpenerSecond_Shiiresaki">
                     âcã∆èäñº
