@@ -37,6 +37,8 @@
 '************************************************************************
 Const P_CON_TITLE = "予算実績表(店舗別)"  'プログラム名
 Const P_CON_COL_WIDTH = "820px"			  '幅設定用
+'TODO：【障害②】定数定義
+Const P_CON_PG_KEY = "TAR230"             'プログラム識別キー
 
 Dim aplngKigyoCd	  'ﾛｸﾞｲﾝ企業ｺｰﾄﾞ
 Dim aplngTenpoCd	  'ﾛｸﾞｲﾝ店舗ｺｰﾄﾞ
@@ -118,7 +120,8 @@ Sub asMainInit()
         '管理者以外ログインの場合
         If apstrPGID = "TAR230" Then
             '企業ユーザー用の共通関数で参照期間を取得
-            If Not afGetLimitDateForKigyoUser() Then
+            'TODO：【障害②】定数のプログラム識別キーを引数に設定
+            If Not afGetLimitDateForKigyoUser(P_CON_PG_KEY) Then
                 apintErrorCd = 4
                 Exit Sub
             End If
@@ -127,13 +130,15 @@ Sub asMainInit()
             '参照期間は企業名セレクトボックスのonchangeイベントで取得するためここでは不要
             'システム日付取得（参照日付用ワークテーブル作成日時に設定）
             apstrReferWorkCreateDate = cfSetDatetime()
-            If Not afGetLimitDateWorkTable(apstrReferWorkCreateDate) Then
+            'TODO：【障害②】定数のプログラム識別キーを引数に設定
+            If Not afGetLimitDateWorkTable(P_CON_PG_KEY, apstrReferWorkCreateDate) Then
                 apintErrorCd = 4
                 Exit Sub
             Else
                 If CInt(Right(Trim(CStr(SESSION("PROCID"))), 1)) = 3 Then
                     'SVRユーザの場合
-                    If Not afGetLimitDate(apstrPGID, 0, apstrReferWorkCreateDate) Then
+                    'TODO：【障害②】引数を定数のプログラム識別キーに変更
+                    If Not afGetLimitDate(P_CON_PG_KEY, 0, apstrReferWorkCreateDate) Then
                         apintErrorCd = 4
                         Exit Sub
                     End If

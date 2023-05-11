@@ -28,7 +28,8 @@ Dim apintFcMode             '処理モード
 '************************************************************************
 Const P_CON_TENPO_KUBUN	 = 0        '店舗区分「0：店舗/１：本部」
 
-Function afGetLimitDateForKigyoUser()
+'TODO：【障害②】引数を設定
+Function afGetLimitDateForKigyoUser(Byval apstrPGKey)
 '************************************************************************
 '*  関数名      : Function afGetLimitDate
 '*  機能概要    : 参照期間の取得処理（企業ユーザー用）
@@ -40,7 +41,7 @@ Function afGetLimitDateForKigyoUser()
     Dim xReferLimitDate
     afGetLimitDateForKigyoUser = False
 
-    xResultCode = cfGetReferLimitDateByKey_ForKigyoUser(apstrPGID, xReferLimitDate)
+    xResultCode = cfGetReferLimitDateByKey_ForKigyoUser(apstrPGKey, xReferLimitDate)
 
     Select Case xResultCode
     Case SQL_SUCCESS, SQL_DATA_NONE
@@ -72,7 +73,7 @@ Function afGetLimitDateForKigyoUser()
     afGetLimitDateForKigyoUser = True
 End Function
 
-Function afGetLimitDateWorkTable(Byval apstrReferWorkCreateDate)
+Function afGetLimitDateWorkTable(Byval apstrPGKey, Byval apstrReferWorkCreateDate)
 '************************************************************************
 '*  関数名      : Function afGetLimitDateWorkTable
 '*  機能概要    : 参照期間のワークテーブル作成（FCジー／ザー・SVRユーザー用）
@@ -90,7 +91,7 @@ Function afGetLimitDateWorkTable(Byval apstrReferWorkCreateDate)
     'apstrReferWorkCreateDate = cfSetDatetime()
 
     'ワークテーブルの初期化
-    xResultCode = cfInitializeReferLimitDateWorkTableByKey(apstrPGID, apstrReferWorkCreateDate, apintFcMode, P_CON_TENPO_KUBUN, apstrKiten, "")
+    xResultCode = cfInitializeReferLimitDateWorkTableByKey(apstrPGKey, apstrReferWorkCreateDate, apintFcMode, P_CON_TENPO_KUBUN, apstrKiten, "")
 
     Select Case xResultCode
     Case SQL_SUCCESS, SQL_DATA_NONE
@@ -107,7 +108,8 @@ Function afGetLimitDateWorkTable(Byval apstrReferWorkCreateDate)
     afGetLimitDateWorkTable = True
 End Function
     
-Function afGetLimitDate(Byval apstrPGID, Byval apstrSelKigyo, Byval apstrReferWorkCreateDate)
+'TODO：【障害②】引数名を変更
+Function afGetLimitDate(Byval apstrPGKey, Byval apstrSelKigyo, Byval apstrReferWorkCreateDate)
 '************************************************************************
 '*  関数名      : Function afGetLimitDate
 '*  機能概要    : 参照期間の取得処理（FCジー／ザー・SVRユーザー用）
@@ -123,10 +125,10 @@ Function afGetLimitDate(Byval apstrPGID, Byval apstrSelKigyo, Byval apstrReferWo
 
     '参照日付の取得
     If apstrSelKigyo <> 0 Then
-        xResultCode = cfGetReferLimitDateByKey_ByWorkTable(apstrPGID, apstrSelKigyo, apstrReferWorkCreateDate, xReferLimitDate)   
+        xResultCode = cfGetReferLimitDateByKey_ByWorkTable(apstrPGKey, apstrSelKigyo, apstrReferWorkCreateDate, xReferLimitDate)   
     Else
         '選択無し、またはSVRユーザの場合
-        xResultCode = cfGetReferLimitDateByKey_ByWorkTable(apstrPGID, "", apstrReferWorkCreateDate, xReferLimitDate) 
+        xResultCode = cfGetReferLimitDateByKey_ByWorkTable(apstrPGKey, "", apstrReferWorkCreateDate, xReferLimitDate) 
     End If
 
     Select Case xResultCode
