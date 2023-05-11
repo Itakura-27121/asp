@@ -635,9 +635,9 @@ Function afUpdateWorkData_LayoutInfo_ByContentsId()
 
     For xIdx_A = xarrIdx To xAllergenInfoDBResult.RecordCnt - 1
         If xstrNotDisplayContentsIdList = "" Then
-            xstrNotDisplayContentsIdList = "'" & Cstr(xAllergenInfoDBResult.RecordTbl(0, xIdx_A)) & "'"
+            xstrNotDisplayContentsIdList = xarrAllergenInfo(0, xIdx_A)
         Else
-            xstrNotDisplayContentsIdList = xstrNotDisplayContentsIdList & ",'" & Cstr(xAllergenInfoDBResult.RecordTbl(0, xIdx_A)) & "'"
+            xstrNotDisplayContentsIdList = xstrNotDisplayContentsIdList & "," & xarrAllergenInfo(0, xIdx_A)
         End If
     Next
 
@@ -692,6 +692,8 @@ Function afUpdateWorkData_LayoutInfo_ByContentsId()
     End If
     xSql = xSql & "  ,[項目No] = CASE "
     'アレルゲン情報のセット
+    xSql = xSql & "    WHEN [表示内容ID] = 'R11_N001' "
+    xSql = xSql & "     THEN 99 "
     xSql = xSql & "    WHEN [表示内容ID] IN ('R11_A001','R11_A002') "
     xSql = xSql & "     THEN 0 "
     For xIdx_A = 0 To xlngAllergenCount - 1
