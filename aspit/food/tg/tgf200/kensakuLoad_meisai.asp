@@ -5038,7 +5038,7 @@ Function afGetWorkDataList()
     xSql = xSql & "                 )"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) 'ì¬“ú:Varchar(19)
     Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
-    xSql = xSql & "            ELSE SUM(ROUND(ISNULL([WG_’I‰µ“ü—Í2015].[ŒvZ—ñ_’I‰µ‹àŠz],0),0)) AS ¡‰ñ’I‰µ‹àŠz"
+    xSql = xSql & "            ELSE SUM(ROUND(ISNULL([WG_’I‰µ“ü—Í2015].[ŒvZ—ñ_’I‰µ‹àŠz],0),0))"
     xSql = xSql & "        END AS ¡‰ñ’I‰µ‹àŠz_o—Í—p "
     xSql = xSql & "     , CASE WHEN M_İŒÉºİÄÛ°Ù.[ÅHŞ’P‰¿‹àŠz•\¦‹æ•ª] = 2 "
     xSql = xSql & "            THEN (SELECT SUM(ROUND(ISNULL([WG_’I‰µ“ü—Í2015].[‘O‰ñ’I‰µ‹àŠz_o—Í—p],0),0))"
@@ -5048,7 +5048,7 @@ Function afGetWorkDataList()
     xSql = xSql & "                 )"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) 'ì¬“ú:Varchar(19)
     Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
-    xSql = xSql & "            ELSE SUM(ROUND(ISNULL([WG_’I‰µ“ü—Í2015].[‘O‰ñ’I‰µ‹àŠz],0),0)) AS ‘O‰ñ’I‰µ‹àŠz"
+    xSql = xSql & "            ELSE SUM(ROUND(ISNULL([WG_’I‰µ“ü—Í2015].[‘O‰ñ’I‰µ‹àŠz],0),0))"
     xSql = xSql & "        END AS ‘O‰ñ’I‰µ‹àŠz_o—Í—p "
     xSql = xSql & "  FROM [WG_’I‰µ“ü—Í2015] WITH(NOLOCK)"
     xSql = xSql & "  LEFT JOIN [WG_’I‰µ“ü—Í2015] AS ¡‰ñ•\¦‘ÎÛ WITH(NOLOCK)"
@@ -5069,6 +5069,8 @@ Function afGetWorkDataList()
     If apblnShowOnlyZaikoPositive Then
         xSql = xSql & " AND ([WG_’I‰µ“ü—Í2015].[”­’•ª—ŞCD] IS NOT NULL OR ([WG_’I‰µ“ü—Í2015].[”­’•ª—ŞCD] IS NULL AND ([WG_’I‰µ“ü—Í2015].[ŒvZ—ñ_—˜_İŒÉ”] > 0 OR [WG_’I‰µ“ü—Í2015].[’I‰µ”] > 0)))"
     End If
+    xSql = xSql & " GROUP BY"
+    xSql = xSql & "       M_İŒÉºİÄÛ°Ù.[ÅHŞ’P‰¿‹àŠz•\¦‹æ•ª] "
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) 'ì¬“ú:Varchar(19)
     Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
     xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
