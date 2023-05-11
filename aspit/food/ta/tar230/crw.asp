@@ -315,11 +315,26 @@ Dim xIdx
         '参照期間外チェック
         If apstrLimitDate<>"" Then
             '参照日付が空の場合は処理しない
-            If DateDiff("d", apstrLimitDate, Request("selFromYear") & "/" & right("00" & Request("selFromMonth"),2) & "/" & right("00" & Request("selFromDay"),2)) < 0 Then
-                '参照期間外の判定
-                Call asErrorHTML(P_CON_RESULT_CODE_SANSHOUKIKAN_GAI)
-                Exit Sub
-            End If
+            Select Case apintJyoken
+            Case 1    '年度
+                If aplngLimitNendo > Request("selFromYear") Then
+                   '参照期間外の判定
+                    Call asErrorHTML(P_CON_RESULT_CODE_SANSHOUKIKAN_GAI)
+                    Exit Sub
+                End If
+            Case 2    '月度
+                If apstrLimitGatsudo > Request("selFromYear") & "/" & right("00" & Request("selFromMonth"),2) Then
+                   '参照期間外の判定
+                    Call asErrorHTML(P_CON_RESULT_CODE_SANSHOUKIKAN_GAI)
+                    Exit Sub
+                End If
+            Case 3    '日度
+                If DateDiff("d", apstrLimitDate, Request("selFromYear") & "/" & right("00" & Request("selFromMonth"),2) & "/" & right("00" & Request("selFromDay"),2)) < 0 Then
+                    '参照期間外の判定
+                    Call asErrorHTML(P_CON_RESULT_CODE_SANSHOUKIKAN_GAI)
+                    Exit Sub
+                End If
+            End Select
         End If
     End If
 
