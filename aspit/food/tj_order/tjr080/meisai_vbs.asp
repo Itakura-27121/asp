@@ -19,6 +19,7 @@ Sub asInitialize_Meisai()
 '*  　　　　    : Rev 19.4.23 No.19_007  イートアンド新受発注対応 by 松尾み
 '*              : Rev 19.7.10  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 19.9.11  No.19_024  納品明細書の検索項目追加2(s-1003) by 藤本
+'*              : Rev 23.4.28 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -57,6 +58,12 @@ Sub asInitialize_Meisai()
         Exit sub
     End If
 
+    '営業所無しユーザ全営業所操作フラグの取得
+    If Not selectExistAllEigyoshoControlFlg() Then
+        apintDefault_ErrCd = 99
+        Exit Sub
+    End If
+
 	'起点日を取得
 	If Not(cfGetKitenDay_Shiiresaki(aplngLogonShiiresakiCd, cfSetDatetime(), apstrKitenDay, apblnConst_DebugMode)) Then
 	    apintDefault_ErrCd = P_CON_ERROR_CODE_JUCHUKIHON_NONE
@@ -87,13 +94,13 @@ Sub asInitialize_Meisai()
 
     '配送ルートグループリストの取得
     If Not afGetHaisouRouteGroupList(aparrHaisouRouteGroupDBResult) Then
-        'apintDefault_ErrCd = G_CON_RESULT_CODE_NG
+        apintDefault_ErrCd = 99
         Exit sub
     End If
 
     '配送ルートリストの取得
     If Not afGetHaisouRouteList(aparrHaisouRouteDBResult) Then
-        'apintDefault_ErrCd = G_CON_RESULT_CODE_NG
+        apintDefault_ErrCd = 99
         Exit sub
     End If
 

@@ -182,4 +182,39 @@ Function afGetSpecialLbl(ByVal vintLabelType, ByRef rstrSpecialLbl)
 	Set xParameterList = Nothing
 
 End Function
+
+Function selectExistAllEigyoshoControlFlg()
+    '************************************************************************
+    '*  関数名      : Function afselectExistAll()
+    '*  機能概要    : ログイン営業所CD = 0 かつ M_仕入先.営業所無しユーザ全営業所操作フラグ = True であるかどうか判定
+    '*  引数        : なし
+	'*  戻り値      : True/False
+    '*  備考        : TJR240からコピー
+	'*  更新履歴    : Rev 23.4.28 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+    '************************************************************************
+	Dim xSql
+	Dim xParameterList
+    Dim rListTbl()
+    Dim rListCnt
+    selectExistAllEigyoshoControlFlg = False
+	Set xParameterList = New ParameterList
+	
+	xSql = "SELECT"
+	xSql = xSql & " [M_仕入先].[営業所無しユーザ全営業所操作フラグ]"
+	xSql = xSql & " FROM [M_仕入先] WITH(NOLOCK)" 
+	xSql = xSql & " WHERE [M_仕入先].[仕入先CD] = ?"
+	Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)			'仕入先CD:Numeric(8, 0)
+	
+	Select Case cfMkArraySearchData_Param(xSql, xParameterList, rListCnt, rListTbl, "selectExistAllEigyoshoControlFlg(meisai_vbs.asp)", apstrLogName, apblnConst_DebugMode)
+	Case SQL_SUCCESS
+		'SQL_SUCCESS
+        If apintLogonEigyoshoCd = 0 Then
+	        apEigyoshoResultFlg = rListTbl(0, 0)
+        End If
+		selectExistAllEigyoshoControlFlg = True
+	Case Else
+	End Select
+	Set xParameterList = Nothing
+
+End Function
 %>
