@@ -15,11 +15,12 @@
 '*  備考　　　　　:
 '*  更新履歴　    : 2009/09/10 Ver 9.9.10 新規作成（ポータル再作成）by 大庭
 '*                : Rev 18.7.23  No.18_014 ポータル機能強化 ポータルURLを定数に置換 by 鈴木
+'*                : Rev 23.5.11  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 鈴木
 '************************************************************************
 %>
 
 <html>
-<!--Revision 18.7.23 -->
+<!--Revision 23.5.11 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

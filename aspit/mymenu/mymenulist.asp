@@ -11,10 +11,10 @@
 <%
 '************************************************************************
 '*  ファイル名　  : mymenulist.asp
-'*  版数　　　　　: 001
 '*  機能概要　　　: マイメニュー設定（下フレーム）
 '*  備考　　　　　:
 '*  更新履歴　    : 2009/09/10 Ver 9.9.10 新規作成（ポータル再作成）by 大庭
+'*                : Rev 23.5.11  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 鈴木
 '************************************************************************
 %>
 <%
@@ -245,12 +245,12 @@ end function
 function afGetMenuList()
 '************************************************************************
 '*  関数名　　: function afGetMenuList()
-'*  版数　　　: 001
 '*  機能概要　: 使用可能メニューのリストを取得
 '*  引数　　　: 無し
 '*  戻り値　　: true 成功 / false 失敗
 '*  備考　　　:
 '*  更新履歴　: 2009/09/10 Ver 9.9.10 新規作成（ポータル再作成）by 大庭
+'*            : Rev 23.5.11  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 鈴木
 '************************************************************************
 Dim xSql
 	
@@ -259,12 +259,12 @@ Dim xSql
 	xSql = "select M_ﾒﾆｭｰ定義.ﾒﾆｭｰID,M_ﾒﾆｭｰ定義.ｻﾌﾞﾒﾆｭｰID,M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ.ﾒﾆｭｰ名,"
 	xSql = xSql & " M_ﾒﾆｭｰ定義.ｻﾌﾞｸﾞﾙｰﾌﾟ名称,M_ﾒﾆｭｰ定義.ﾀｲﾄﾙ,M_ﾒﾆｭｰ定義.LinkURL,M_ﾒﾆｭｰ定義.表示順位,M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ.表示順 "
 	xSql = xSql & " from M_ﾒﾆｭｰ定義"
-		xSql = xSql & " LEFT JOIN "
-		xSql = xSql & "  (select * from WM_ﾏｲﾒﾆｭｰ設定 "
-		xSql = xSql & "     where SESSIONID='" & Session.SessionID & "' and 作成日時='" & apWkTime & "') WM_ﾏｲﾒﾆｭｰ設定"
-		xSql = xSql & "   ON M_ﾒﾆｭｰ定義.ﾒﾆｭｰID=WM_ﾏｲﾒﾆｭｰ設定.ﾒﾆｭｰID "
-		xSql = xSql & "   AND M_ﾒﾆｭｰ定義.ｻﾌﾞﾒﾆｭｰID=WM_ﾏｲﾒﾆｭｰ設定.ｻﾌﾞﾒﾆｭｰID "
-		xSql = xSql & "   AND M_ﾒﾆｭｰ定義.LinkURL=WM_ﾏｲﾒﾆｭｰ設定.LinkURL "
+	xSql = xSql & " LEFT JOIN "
+	xSql = xSql & "  (select * from WM_ﾏｲﾒﾆｭｰ設定 "
+	xSql = xSql & "     where SESSIONID='" & Session.SessionID & "' and 作成日時='" & apWkTime & "') WM_ﾏｲﾒﾆｭｰ設定"
+	xSql = xSql & "   ON M_ﾒﾆｭｰ定義.ﾒﾆｭｰID=WM_ﾏｲﾒﾆｭｰ設定.ﾒﾆｭｰID "
+	xSql = xSql & "   AND M_ﾒﾆｭｰ定義.ｻﾌﾞﾒﾆｭｰID=WM_ﾏｲﾒﾆｭｰ設定.ｻﾌﾞﾒﾆｭｰID "
+	xSql = xSql & "   AND M_ﾒﾆｭｰ定義.LinkURL=WM_ﾏｲﾒﾆｭｰ設定.LinkURL "
 	if trim(Session("ComType")) = CON_ASPIT then
 		xSql = xSql & " LEFT JOIN (select 1 as GPID,'管理者メニュー' as ﾒﾆｭｰ名)M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ "
 		xSql = xSql & "   ON M_ﾒﾆｭｰ定義.GPID=M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ.GPID "	
@@ -307,6 +307,7 @@ Dim xSql
 		xSql = xSql & "   and ISNULL(M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ.PDAﾒﾆｭｰﾌﾗｸﾞ,0) <> 1"
 	end if
 	xSql = xSql & "   and WM_ﾏｲﾒﾆｭｰ設定.ﾕｰｻﾞID is null"
+	xSql = xSql & "   and M_ﾒﾆｭｰ定義.LinkURL is not null"
 	xSql = xSql & " group by M_ﾒﾆｭｰ定義.ﾒﾆｭｰID,M_ﾒﾆｭｰ定義.ｻﾌﾞﾒﾆｭｰID,M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ.ﾒﾆｭｰ名,"
 	xSql = xSql & "          M_ﾒﾆｭｰ定義.ｻﾌﾞｸﾞﾙｰﾌﾟ名称,M_ﾒﾆｭｰ定義.ﾀｲﾄﾙ,M_ﾒﾆｭｰ定義.LinkURL,M_ﾒﾆｭｰ定義.表示順位,M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ.表示順 "
 	if trim(Session("ComType")) = CON_ASPIT then
