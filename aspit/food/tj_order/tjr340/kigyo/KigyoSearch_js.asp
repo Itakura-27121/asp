@@ -6,6 +6,7 @@
 '*  機能概要        : 企業検索レイヤー(仕入先ログイン用)共通Javascript処理
 '*  備考            : 
 '*  更新履歴        : Rev 16.5.20 新規作成 by 力久
+'*			    : Rev 23.5.11 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 
 Sub asIncludeKigyoSearchHeader_Shiiresaki(ByVal vblnIsSecond, ByVal vblnDebugMode)
@@ -16,6 +17,7 @@ Sub asIncludeKigyoSearchHeader_Shiiresaki(ByVal vblnIsSecond, ByVal vblnDebugMod
 '*              : ByVal vblnDebugMode : デバッグモードフラグ
 '*  備考        :
 '*  更新履歴    : Rev 16.5.20 新規作成 by 力久
+'*			    : Rev 23.5.11 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 '■定数（Ajaxタイムアウト(msec)）
 Const X_CON_AJAX_TIMEOUT = 10000
@@ -30,6 +32,7 @@ Dim xSecond
 <!--
 <%'呼出元情報'%>
 var agKigyoSearch<% = xSecond %>_Shiiresaki_Id_SelectBox    = "idKigyoSelector";
+var agKigyoSearch<% = xSecond %>_Shiiresaki_Id_EigyoshoSelect = "idEigyoshoSelector";
 <%'検索用パラメータ'%>
 var agKigyoSearch<% = xSecond %>_Shiiresaki_DispMaxCnt;
 var agKigyoSearch<% = xSecond %>_Shiiresaki_CodeFrom;
@@ -44,6 +47,10 @@ $(function(){
 		var xLayerTop  = undefined;	<%' 検索レイヤーのTOP位置 '%>
 		var xLayerLeft = undefined;	<%' 検索レイヤーのLEFT位置 '%>
 		if ($(this).children(".Id_SelectBox").size()    != 0) {agKigyoSearch<% = xSecond %>_Shiiresaki_Id_SelectBox    = $(this).children(".Id_SelectBox").val();}
+        var _IdEigyoshoSelect = agKigyoSearch<% = xSecond %>_Shiiresaki_Id_SelectBox + "_IdEigyoshoSelect";
+        if ($("#" + _IdEigyoshoSelect).size() != 0) {
+            agKigyoSearch<% = xSecond %>_Shiiresaki_Id_EigyoshoSelect = $("#" + _IdEigyoshoSelect).val();
+        }
 		if ($(this).children(".LayerTop").size()        != 0) {xLayerTop  = $(this).children(".LayerTop").val();}
 		if ($(this).children(".LayerLeft").size()       != 0) {xLayerLeft = $(this).children(".LayerLeft").val();}
 		<% If vblnDebugMode Then %>
@@ -139,6 +146,7 @@ function cfValidateKigyoSearch<% = xSecond %>_Shiiresaki() {
 '*              : vRcdNumber  : 検索開始レコード位置(IN/OUT)
 '*  備考        : 
 '*  更新履歴    : Rev 16.5.20 新規作成 by 力久
+'*			    : Rev 23.5.11 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 %>
 function afExecuteKigyoSearch<% = xSecond %>_Shiiresaki(vPageHoukou, vRcdNumber) {
@@ -151,6 +159,11 @@ function afExecuteKigyoSearch<% = xSecond %>_Shiiresaki(vPageHoukou, vRcdNumber)
 		agKigyoSearch<% = xSecond %>_Shiiresaki_CodeTo     = $("#idKigyoSearch<% = xSecond %>_Shiiresaki_txtCodeTo").val();
 		agKigyoSearch<% = xSecond %>_Shiiresaki_Name       = $("#idKigyoSearch<% = xSecond %>_Shiiresaki_txtName").val();
 	}
+	<%' 選択営業所CD取得 '%>
+    var xEigyoshoCode = agSelect_Common_LogonEigyoshoCd;
+    if (cfIsSingleSelectBox(agKigyoSearch<% = xSecond %>_Shiiresaki_Id_EigyoshoSelect)) {
+        xEigyoshoCode = $("#" + agKigyoSearch<% = xSecond %>_Shiiresaki_Id_EigyoshoSelect).val();
+    }
 	<%' 待ち画像表示 '%>
 	cfInitialze_Select_Common_Func();
 	agSelect_Common_Func_AjaxWaitShow();
@@ -162,7 +175,7 @@ function afExecuteKigyoSearch<% = xSecond %>_Shiiresaki(vPageHoukou, vRcdNumber)
 			, intMstReferType			: agSelect_Common_MstReferType
 			, intFlagMaintenanceOnly	: agSelect_Common_FlagMaintenanceOnly
 			, lngLogonShiiresakiCd		: agSelect_Common_LogonShiiresakiCd
-			, intLogonEigyoshoCd		: agSelect_Common_LogonEigyoshoCd
+			, intLogonEigyoshoCd		: xEigyoshoCode
 			, intTenpoKubun				: agSelect_Common_TenpoKubun
 			, strKitenDay				: agSelect_Common_KitenDay
 			, intDispMaxCnt				: agKigyoSearch<% = xSecond %>_Shiiresaki_DispMaxCnt
