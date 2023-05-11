@@ -10,6 +10,7 @@ Sub asCreateHtml_Meisai()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.16 No.16_059 レシピPJ(調理工程表) 新規作成 by森川
+'*              : Rev 23.4.27  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
     Dim xIdx
 %>
@@ -110,6 +111,7 @@ Sub asCreateHtml_KouteihyoMeisai()
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.16 No.16_059 レシピPJ(調理工程表) 新規作成 by森川
 '*              : Rev 19.1.25 No.18_058 食の安心の改善要件(s-902) ｱﾚﾙｹﾞﾝ情報に[*:後日登録]追加 by 酒匂
+'*              : Rev 23.4.27  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
     Dim xIdx
     Dim xTempCategoryNumber 'カテゴリ番号
@@ -187,7 +189,7 @@ Sub asCreateHtml_KouteihyoMeisai()
             Case "R11_A001"
                 xstrSubHeaderLabel = "アレルゲン7品目（○：含む、×：含まない、－：未入力、＊：後日登録）"
             Case "R11_A002"
-                xstrSubHeaderLabel = "アレルゲン28品目（○：含む、×：含まない、－：未入力、＊：後日登録）"
+                xstrSubHeaderLabel = "アレルゲン" & P_CON_TOTAL_ALLERGEN_CATEGORY & "品目（○：含む、×：含まない、－：未入力、＊：後日登録）"
             Case "R11_N001"
                 xstrSubHeaderLabel = "栄養成分表示"
             End Select
