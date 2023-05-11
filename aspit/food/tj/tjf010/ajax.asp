@@ -82,13 +82,11 @@ Const P_CON_COL_HACCHU_KBN_TAISHO   = 24		'”­’‹æ•ª‘ÎÛ
 	
 	'Request’l‚ğæ“¾
 	apintHacchuKbnFlg = CDbl(Request("hidHacchuKbnFlg"))
-	If Request("idEigyoshoSelector") <> "" Then
-		apintEigyoshoCD = Request("idEigyoshoSelector")
+	If Request("EigyoshoSelector") <> "" Then
+		apintEigyoshoCD = Request("EigyoshoSelector")
 	Else
 		apintEigyoshoCD = Session("wk_BrcCD")
 	End If
-	Response.Write apintEigyoshoCD
-	Response.Write Request("SKigyoSelector")
 
 	'ì¬“ú‚ğƒZƒbƒg
 	apstrSysDate = cfSetDatetime()
@@ -749,7 +747,7 @@ On Error Resume Next
 		xSql = xSql & "   AND H_”­’ƒRƒƒ“ƒgF." & afGetPdfHidukeTitle() & " = “ú•t”ÍˆÍ.“ú•t"
 		If apintEigyoshoCD = 0 Then
 			xSql = xSql & "   AND H_”­’ƒRƒƒ“ƒgF.‰c‹ÆŠCD = " & apintEigyoshoCD
-		Else
+		ElseIf apintEigyoshoCD <> 9999 Then
 			xSql = xSql & "   AND H_”­’ƒRƒƒ“ƒgF.‰c‹ÆŠCD = TMP_‰c‹ÆŠ.‰c‹ÆŠCD "
 		End If
 	end if
@@ -757,7 +755,7 @@ On Error Resume Next
 	'**** WHERE ****************
 	If apintEigyoshoCD = 0 Then     '‰c‹ÆŠCD=0
 		xSql = xSql & " WHERE (TMP_‰c‹ÆŠ.‰c‹ÆŠCD IS NULL OR TMP_‰c‹ÆŠ.CHK_CD = 1)"
-	Else
+	ElseIf apintEigyoshoCD <> 9999 Then
 		xSql = xSql & " WHERE (TMP_‰c‹ÆŠ.‰c‹ÆŠCD = " & apintEigyoshoCD & " OR TMP_‰c‹ÆŠ.CHK_CD = 1)"
 	End If
 	'ó’ƒf[ƒ^—L Or •Â“XˆÈŠO
@@ -4695,7 +4693,7 @@ On Error Resume Next
 	If apintEigyoshoCD = 0 Then
 		'‰c‹ÆŠCD=0
 		xSql = xSql & " AND (TMP_‰c‹ÆŠ.‰c‹ÆŠCD IS NULL OR TMP_‰c‹ÆŠ.CHK_CD = 1)"
-	Else
+	ElseIf apintEigyoshoCD <> 9999 Then
 		xSql = xSql & " AND (TMP_‰c‹ÆŠ.‰c‹ÆŠCD = " & apintEigyoshoCD & " OR TMP_‰c‹ÆŠ.CHK_CD = 1)"
 	End If
     If CStr(Request("SHaisoPatternSelector")) <> "-999" Then
@@ -6047,7 +6045,7 @@ Function afDownLoad()
 	End If
 	If apintEigyoshoCD = 0 Then     '‰c‹ÆŠCD=0
 		xSql = xSql & " AND (TMP_‰c‹ÆŠ.‰c‹ÆŠCD IS NULL OR TMP_‰c‹ÆŠ.CHK_CD = 1)"
-	Else
+	ElseIf apintEigyoshoCD <> 9999 Then
 		xSql = xSql & " AND (TMP_‰c‹ÆŠ.‰c‹ÆŠCD = " & apintEigyoshoCD & " OR TMP_‰c‹ÆŠ.CHK_CD = 1)"
 	End If
 	'‰È–Ú
