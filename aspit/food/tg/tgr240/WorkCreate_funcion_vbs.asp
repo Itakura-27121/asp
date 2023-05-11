@@ -1244,10 +1244,14 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xParameterList.Clear()
 	xstrUpdColumn = ""
 	xstrUpdColumn = xstrUpdColumn & " UPD_TBL.[仕入入庫金額] = TMP.仕入入庫金額"
-    xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[仕入入庫金額_出力用] = TMP.仕入金額_出力用"
+	xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[仕入入庫金額_出力用] = TMP.仕入金額_出力用"
 	xstrRefColumn = ""
 	xstrRefColumn = xstrRefColumn & " SUM(IsNull(TBL_仕入入庫.[仕入金額],0)) AS 仕入入庫金額"
-    xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_仕入入庫.[出力用仕入金額],0)) AS 仕入金額_出力用"
+	If apTempZeikomiTankaDispKbn = "2" Then
+		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_仕入入庫.[出力用仕入金額],0)) AS 仕入金額_出力用"
+	Else
+		xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_仕入入庫.[仕入金額],0)) AS 仕入入庫金額_出力用"
+	End If
 	xstrJoinOn = ""
 	xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
 	xstrJoinOn = xstrJoinOn & " SELECT"
@@ -1259,13 +1263,17 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrJoinOn = xstrJoinOn & ",[S_仕入伝票MF].[企業食材CD]"
 	xstrJoinOn = xstrJoinOn & ",SUM(CASE WHEN TEMP_仕入伝票HF.[伝票区分] = 1 THEN -[S_仕入伝票MF].[店舗仕入金額]"
 	xstrJoinOn = xstrJoinOn & "          ELSE [S_仕入伝票MF].[店舗仕入金額] END) AS 仕入金額"
-    xstrJoinOn = xstrJoinOn & ",SUM( ( CASE WHEN TEMP_仕入伝票HF.[伝票区分] = 1 THEN - 1 ELSE 1 END ) "
-    xstrJoinOn = xstrJoinOn & "       * "
-    xstrJoinOn = xstrJoinOn & "      ( CASE WHEN [S_仕入伝票MF].[消費税区分] = 1 "
-    xstrJoinOn = xstrJoinOn & "        THEN dbo.fn_金額計算_整数端数処理([S_仕入伝票MF].[店舗税抜単価] * [S_仕入伝票MF].[仕入数量],[M_企業仕入先].[合計端数桁数],[M_企業仕入先].[合計端数処理区分]) "
-    xstrJoinOn = xstrJoinOn & "        ELSE [S_仕入伝票MF].[店舗仕入金額] "
-    xstrJoinOn = xstrJoinOn & "        END )"
-    xstrJoinOn = xstrJoinOn & " ) AS 出力用仕入金額 "
+	
+	If apTempZeikomiTankaDispKbn = "2" Then
+		xstrJoinOn = xstrJoinOn & ",SUM( ( CASE WHEN TEMP_仕入伝票HF.[伝票区分] = 1 THEN - 1 ELSE 1 END ) "
+		xstrJoinOn = xstrJoinOn & "       * "
+		xstrJoinOn = xstrJoinOn & "      ( CASE WHEN [S_仕入伝票MF].[消費税区分] = 1 "
+		xstrJoinOn = xstrJoinOn & "        THEN dbo.fn_金額計算_整数端数処理([S_仕入伝票MF].[店舗税抜単価] * [S_仕入伝票MF].[仕入数量],[M_企業仕入先].[合計端数桁数],[M_企業仕入先].[合計端数処理区分]) "
+		xstrJoinOn = xstrJoinOn & "        ELSE [S_仕入伝票MF].[店舗仕入金額] "
+		xstrJoinOn = xstrJoinOn & "        END )"
+		xstrJoinOn = xstrJoinOn & " ) AS 出力用仕入金額 "
+	End If
+	
 	xstrJoinOn = xstrJoinOn & " FROM ("
 	xstrJoinOn = xstrJoinOn & "     SELECT"
 	xstrJoinOn = xstrJoinOn & "      [S_仕入伝票HF].[企業CD]"
@@ -1303,9 +1311,13 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 	xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_大分類] WITH(NOLOCK)"
 	xstrJoinOn = xstrJoinOn & " ON [M_企業食材].[企業CD] = [M_大分類].[企業CD]"
 	xstrJoinOn = xstrJoinOn & " AND [M_企業食材].[大分類CD] = [M_大分類].[大分類CD]"
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_企業仕入先] WITH (NOLOCK) "
-    xstrJoinOn = xstrJoinOn & " ON [M_企業仕入先].[企業CD] = [TEMP_仕入伝票HF].[企業CD] "
-    xstrJoinOn = xstrJoinOn & " AND [M_企業仕入先].[仕入先CD] = [TEMP_仕入伝票HF].[仕入先CD] "
+	
+	If apTempZeikomiTankaDispKbn = "2" Then
+		xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_企業仕入先] WITH (NOLOCK) "
+		xstrJoinOn = xstrJoinOn & " ON [M_企業仕入先].[企業CD] = [TEMP_仕入伝票HF].[企業CD] "
+		xstrJoinOn = xstrJoinOn & " AND [M_企業仕入先].[仕入先CD] = [TEMP_仕入伝票HF].[仕入先CD] "
+	End If
+	
 	If vintKeihiCheckKubun = 0 Then
 	    xstrJoinOn = xstrJoinOn & " WHERE [M_科目].[経費区分] <>" & P_CON_KAMOKU_KEIHIKUBUN_KEIHI
 	    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateSVGWorkTanaoroshiShukeihyo71")
