@@ -630,6 +630,7 @@ Function afInsertTable_KigyoShiiresaki()
 '*              : Rev 17.3.23  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) by 力久
 '*        　　　: Rev 18.11.21 No.18_041 食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 藤本
 '*        　　　: Rev 19.3.27  No.18_015 軽減税率対応(s-57) by 藤本
+'*              : Rev 23.4.16　V2A9-488トーホー様買掛システム（1次フェーズ）by 徳永
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -806,7 +807,7 @@ Function afInsertTable_KigyoShiiresaki()
     Call xParameterList.AddVarchar(apstrLogonUserId,8)                      'ﾕｰｻﾞID           , varchar(8)
     xSql = xSql & " ,? "
     Call xParameterList.AddVarchar(apstrWorkCreateDate,19)                  '更新日時         , varchar(19)
-    xSql = xSql & ")  "
+    xSql = xSql & " ,? "
     Call xParameterList.AddNumeric(aplngTenpogotoTankaUseKubun, 1, 0)                  '店舗毎単価使用区分         , numeric(1,0)
     xSql = xSql & ")  "
     
