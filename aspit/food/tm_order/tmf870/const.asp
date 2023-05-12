@@ -23,7 +23,7 @@ apblnConst_IkoSeigyo = True
 '  （引継ぎ変数値、SQL文、ajaxのエラーHTML、等）
 Dim apblnConst_DebugMode
 apblnConst_DebugMode = false
-apblnConst_DebugMode = True
+'apblnConst_DebugMode = True
 '  デバッグ情報コレクション
 Dim apDebugInformation
 
