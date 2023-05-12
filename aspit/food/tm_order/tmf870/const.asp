@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 13.9.30 新規作成 by 内田
 '*              : Rev 14.5.19 追加配送設定機能追加 by 内田
 '*              : Rev 14.9.29 追加配送設定機能を追加(文言修正等) by 森川
+'*              : Rev 23.5.11 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
 
 '【移行判定制御フラグ】
@@ -22,7 +23,7 @@ apblnConst_IkoSeigyo = True
 '  （引継ぎ変数値、SQL文、ajaxのエラーHTML、等）
 Dim apblnConst_DebugMode
 apblnConst_DebugMode = false
-'apblnConst_DebugMode = True
+apblnConst_DebugMode = True
 '  デバッグ情報コレクション
 Dim apDebugInformation
 
@@ -228,6 +229,12 @@ Const P_CON_COL_L_SHIME_DATA_7 	        = 10		'-- 締時間7
 
 Const P_CON_COL_COPY_FROM_IKOFLG        = 14        '-- (配送設定用)新Ver.移行フラグ(0→移行前、1→移行完了)
 Const P_CON_COL_COPY_FROM_SHIME_IKOFLG  = 11        '-- (締時間設定用)新Ver.移行フラグ(0→移行前、1→移行完了)
+
+'ロールバック判断用
+Const P_CON_SHIMETIME_OVER             = 1          '不正データ存在ﾌﾗｸﾞ
+
+Const P_CON_SHIME_COMMIT               = FALSE	    '-- 正常データ
+Const P_CON_SHIME_ROLLBACK             = TRUE	    '-- 不正データ
 
 '【数値設定】
 'Ajaxタイムアウト(msec)
