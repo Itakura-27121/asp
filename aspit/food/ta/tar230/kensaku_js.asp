@@ -687,8 +687,6 @@ function asDispSanshoDate() {
     var xDataMap;
     var xstrReferWorkCreateDate;
     var vlngSelKigyoCd;
-    //TODO：【障害②】プログラム識別キーを定義
-    var xstrPGKey;
 
     <%' ajaxWait画像を表示 '%>
 	$("#Ajax_divWait").show();
@@ -701,15 +699,9 @@ function asDispSanshoDate() {
 
     <%' 選択企業CDを設定 '%>
     vlngSelKigyoCd = frmKensaku.hidSelKigyoCd.value;
-    
-    //TODO：【障害②】プログラム識別キーを設定
-    <%' プログラム識別キーを設定 '%>
-    xstrPGKey = 'TAR230';
 
 var xDataMap = {
-        //strPGID          : '<%=apstrPGID%>'         //プログラム識別キー
-        strPGKey          : xstrPGKey         //プログラム識別キー  //TODO：【障害②】
-        , lngSelKigyoCd   : vlngSelKigyoCd        //企業CD
+        lngSelKigyoCd   : vlngSelKigyoCd        //企業CD
         , strReferWorkCreateDate  : xstrReferWorkCreateDate   //ワーク作成日時
     }
 

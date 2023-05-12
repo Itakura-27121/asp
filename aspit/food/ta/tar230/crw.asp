@@ -160,10 +160,6 @@ Const P_CON_99999_SUM = "99999"   '合計レコード
 'リンク先の定義
 Const P_CON_PAGE_TITLE_TAR180 = "予算実績表(日別)"
 Const P_CON_PAGE_TITLE_TAR210 = "予算実績表(月別)"
-
-'TODO：【障害②】プログラム識別キーを定義
-'プログラム識別キーの定義
-Const P_CON_PG_KEY = "TAR230"
     
 Dim apstrLinkTar18x
 Dim apstrLinkTar21x
@@ -292,8 +288,7 @@ Dim xIdx
         '管理者以外ログインの場合
         If apstrPGID = "TAR230" Then
             '企業ユーザー用の共通関数で参照期間を取得
-            'TODO：【障害②】定数のプログラム識別キーを引数に設定
-            If Not afGetLimitDateForKigyoUser(P_CON_PG_KEY) Then
+            If Not afGetLimitDateForKigyoUser() Then
                 '参照日取得
                 Select Case  apintErrorCd
                 Case SQL_NG
@@ -305,8 +300,7 @@ Dim xIdx
             End If    
         Else
             'FCジー/ザー・SVR用の共通関数で参照期間を取得
-            'TODO：【障害②】引数を定数のプログラム識別キーに変更
-            If Not afGetLimitDate(P_CON_PG_KEY, apstrSelKigyo, apstrReferWorkCreateDateTime) Then
+            If Not afGetLimitDate(apstrSelKigyo, apstrReferWorkCreateDateTime) Then
                 '参照日取得
                 Select Case  apintErrorCd
                 Case SQL_NG
