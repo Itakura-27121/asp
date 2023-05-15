@@ -300,7 +300,7 @@ Dim xIdx
             End If    
         Else
             'FCジー/ザー・SVR用の共通関数で参照期間を取得
-            If Not afGetLimitDate(apstrPGID, apstrSelKigyo, apstrReferWorkCreateDateTime) Then
+            If Not afGetLimitDate(apstrSelKigyo, apstrReferWorkCreateDateTime) Then
                 '参照日取得
                 Select Case  apintErrorCd
                 Case SQL_NG

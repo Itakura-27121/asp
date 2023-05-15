@@ -133,7 +133,7 @@ Sub asMainInit()
             Else
                 If CInt(Right(Trim(CStr(SESSION("PROCID"))), 1)) = 3 Then
                     'SVRユーザの場合
-                    If Not afGetLimitDate(apstrPGID, 0, apstrReferWorkCreateDate) Then
+                    If Not afGetLimitDate(0, apstrReferWorkCreateDate) Then
                         apintErrorCd = 4
                         Exit Sub
                     End If
@@ -169,6 +169,9 @@ Sub asCreateHTML()
     <link rel="StyleSheet" type="text/css" href="../tar230/tar230.css">
 	<% '共通CSS、JavaScriptファイルInclude
 	   Call csIncludeCommonCssHtmlHeader()
+        %>
+      <script type="text/javascript" src="../../../food/common/javascript/moment.min.2.5.1.js"></script>
+      <%
 	   Call csIncludeCommonJavascriptHtmlHeader()
 	   'クッキー操作関数呼出
 	   Call csGetCookie

@@ -17,7 +17,6 @@ Response.Clear()
 '*  備考        : 
 '*  更新履歴　  : Rev 23.4.20  V2A9-498 「予算実績（店舗別）」の保持期間の延長対応（s-1228） by 吉田
 '************************************************************************
-Dim apstrPGIDPost          //プログラム識別キー
 Dim aplngSelKigyoCdPost    //企業CD
 Dim apstrReferWorkCreateDatePost   //参照日付用ワークテーブル作成日時
 Dim apintErrorCd           //エラーCD
@@ -32,14 +31,13 @@ Dim apintErrorCd           //エラーCD
     '--------------------------------------------------------
     ' POSTされた値を取得
     '--------------------------------------------------------
-    apstrPGIDPost           = Request("strPGID")
     aplngSelKigyoCdPost     = cfIIF(Request("lngSelKigyoCd") = "", 0, Request("lngSelKigyoCd"))
     apstrReferWorkCreateDatePost    = Request("strReferWorkCreateDate")
 
     'DB接続
 	If cfConnectDatabase Then    
         'FCジー/ザー・SVR用の共通関数で参照期間を取得
-        If Not afGetLimitDate(apstrPGIDPost, aplngSelKigyoCdPost, apstrReferWorkCreateDatePost) Then
+        If Not afGetLimitDate(aplngSelKigyoCdPost, apstrReferWorkCreateDatePost) Then
             Select Case  apintErrorCd
             Case SQL_NG
                 apintErrorCd = SQL_NG
