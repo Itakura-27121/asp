@@ -994,6 +994,8 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
 			    Else
 				    cwStr("-")
 			    End If
+            Case "99:99"
+                cwStr("‘¦Žž") 
 		    Case Else
 			    cwStr(aparrRecordTbl(IDX_SENDING_TIME,vIdx)) 
 		    End Select

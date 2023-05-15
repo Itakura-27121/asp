@@ -308,6 +308,26 @@ $(function(){
 		asChangeKigyoSelect();
 	});
 
+    if(!$("#selSendingSokuji").length){
+        $("#selSendingTime > option").eq(0).after("<option id='selSendingSokuji'value='99:99'>即時</option>");
+    }
+
+    $("#lngKigyo_Config").live("change", function() {
+        var xDataFtpNew = $("option:selected",this).data("ftpnew");
+        if ($(".clsInsert_Config").css('display') != 'none') {
+            //選択された企業のFTP管理パターンが「トーホー（発注）」の場合
+            if(xDataFtpNew == 1){
+                $("#selSendingSokuji").removeClass("nodisp");
+                $("#divSendTimeMessage_Juchu").hide();
+                $("#divSendTimeMessage_TohoHacchu").show();
+            }else{
+                $("#selSendingSokuji").addClass("nodisp");
+                $("#divSendTimeMessage_Juchu").show();
+                $("#divSendTimeMessage_TohoHacchu").hide();
+            }
+        }
+    });
+
 	<%'店舗名 '%>
     $("#idUriageMail_TenpoKubun input[name=lngUriageMail_TenpoKubun]").live("click", asChangeTenpoKubun);
 	
@@ -1095,7 +1115,6 @@ function asOpenPopupMailConfigLayer(vMode,vIdx) {
         xDataMap["strSendingTime_Config"] = afAjaxSearch_EscapeSJIS($("#strSendingTime_Meisai_" + vIdx).val());
         xDataMap["strSendingTimeKbn_Config"] = $("#strSendingTimeKbnCSV_Meisai_" + vIdx).val();
         xConfigMode = $("#intGyomuNaiyo_Meisai_" + vIdx).val();
-
     }
     xDataMap["intGyomuNaiyo"] = xConfigMode;
     asDebugShowMap(xDataMap, "asOpenPopupMailConfigLayer")
@@ -1133,7 +1152,9 @@ function asOpenPopupMailConfigLayer(vMode,vIdx) {
         <% Else %>
         $("#tdSelShiiresaki").addClass("cell_header_search ShiiresakiSearchAreaOpenerSecond");
         $("#tdSelEigyosho").addClass("cell_header_search EigyoshoSearchAreaOpenerSecond");
-        $("#tdSelTenpo").addClass("cell_header_search TenpoSearchAreaOpenerSecond");	
+        $("#tdSelTenpo").addClass("cell_header_search TenpoSearchAreaOpenerSecond");
+
+
         <% End If %>
         } else {
         <%'修正時'%>
@@ -1180,20 +1201,9 @@ function asOpenPopupMailConfigLayer(vMode,vIdx) {
 				    $("#trSending").show();
 					$("#divJuchuOshirase").show();
 					$("#divSendTime").show();
-					$("#divSendTimeMessage_Juchu").show();
-                    //トーホー（発注）対象企業選択時の処理（送信時刻）
-                    $("#intTenpogotoTankaUseKbn_Config").val($("#intTenpogotoTankaUseKbn_Meisai_" + vIdx).val());
-                    //「即時」項目の初期化
                     
-                    //更新時、「店舗毎単価使用=1」の場合
-                    if($("#intTenpogotoTankaUseKbn_Config").val() == 1){
-                        $("#selSendingTime > option").eq(0).after("<option id='selSendingSokuji'value='99:99'>即時</option>");
-
-                    //新規登録の場合
-                    }else if(!$("#selSendingSokuji").length){
-                        $(this).remove();
-                        $("#selSendingTime > option").eq(0).after("<option id='selSendingSokuji'value='99:99' class='nodisp'>即時</option>");
-                    }
+                    //トーホー（発注）対象企業選択時の処理（送信時刻）
+                    asChangeTenpogotoTankaUseKbn($("#intTenpogotoTankaUseKbn_Meisai_" + vIdx).val());
 
 				    break;
 				case "<% cwStr(P_CON_KBN_GYOMU_KEIJIBAN) %>":
@@ -1371,10 +1381,10 @@ function asInitialize_Config(vResetFlg) {
     $("#intTenpogotoTankaUseKbn_Config").val(apResultMailConfigLayer.intTenpogotoTankaUseKbn);
     
     $('#selSendingTime option').filter(function(index){
-    	return $(this).text() !== apResultMailConfigLayer.strSendingTime; 
+    	return $(this).val() !== apResultMailConfigLayer.strSendingTime; 
     }).prop('selected', false);
 	$('#selSendingTime option').filter(function(index){
-    	return $(this).text() === apResultMailConfigLayer.strSendingTime; 
+    	return $(this).val() === apResultMailConfigLayer.strSendingTime; 
     }).prop('selected', true);
     $("#lblSelectCdName").text(apResultMailConfigLayer.strSelectCdName);
     $("#intGyomuNaiyo").val(apResultMailConfigLayer.intGyomuNaiyo);
@@ -1622,10 +1632,9 @@ function asCopy_Back() {
 '************************************************************************
 '*  JS関数名    : asChangeSelectKbn
 '*  機能概要    : 選択区分変更時処理
-'*  引数        : vMessage : 指定メッセージ
-'*  備考        : 
+'*  引数        : 
+'*  備考        : 無し
 '*  更新履歴    : Rev 15.5.21 新規作成 by 末永
-'*              : Rev 23.4.24  V2A9-488トーホー様買掛システム（1次フェーズ) by 徳永
 '************************************************************************
 %>
 function asChangeSelectKbn() {
@@ -1645,22 +1654,30 @@ function asChangeKigyoSelect() {
     } else {
         $("#intTenpo_Config").prop("disabled",false);
     }
+}
 
-    if($("#intGyomuNaiyo").val() == 0){
-        var xDataFtpNew = $("#lngKigyo_Config option:selected").data("ftpnew");
-        //選択された企業のFTP管理パターンが「トーホー（発注）」の場合
-        if(xDataFtpNew == 1){
-            $("#selSendingTime > option").eq(1).removeClass("nodisp");
-            //$('#selSendingTime').val("");
-            $("#divSendTimeMessage_Juchu").css("display","none");
-            $("#divSendTimeMessage_TohoHacchu").removeClass("nodisp");
-        }else{
-            $("#selSendingTime > option").eq(1).addClass("nodisp");
-            //$('#selSendingTime').val("");
-            $("#divSendTimeMessage_Juchu").css("display","block");
-            $("#divSendTimeMessage_TohoHacchu").addClass("nodisp");
-        }
+<%'
+'************************************************************************
+'*  JS関数名    : asChangeTenpogotoTankaUseKbn
+'*  機能概要    : 店舗毎単価使用区分フラグ
+'*  引数        : vTenpogotoTankaUseKbn: 0:使用しない 1:使用する
+'*  備考        : 無し
+'*  更新履歴    : Rev 23.4.24  V2A9-488トーホー様買掛システム（1次フェーズ) by 徳永
+'************************************************************************
+%>
+
+function asChangeTenpogotoTankaUseKbn(vTenpogotoTankaUseKbn) {
+
+    if(vTenpogotoTankaUseKbn == 1){
+        $("#selSendingSokuji").removeClass("nodisp");
+        $("#divSendTimeMessage_Juchu").hide();
+        $("#divSendTimeMessage_TohoHacchu").show();
+    }else{
+        $("#selSendingSokuji").addClass("nodisp");
+        $("#divSendTimeMessage_Juchu").show();
+        $("#divSendTimeMessage_TohoHacchu").hide();
     }
+
 }
 
 <%
