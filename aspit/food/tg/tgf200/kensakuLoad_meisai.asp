@@ -5064,9 +5064,9 @@ Function afGetWorkDataList()
     xSql = xSql & "        END AS 今回棚卸金額_出力用 "
     xSql = xSql & "     , CASE WHEN M_在庫ｺﾝﾄﾛｰﾙ.[税込食材単価金額表示区分] = 2 "
     xSql = xSql & "            THEN (SELECT SUM(ROUND(ISNULL([WG_棚卸入力2015].[前回棚卸金額_出力用],0),0))"
-    xSql = xSql & "                    FROM [WG_中間棚卸2015] WITH(NOLOCK)"
-    xSql = xSql & "                   WHERE [WG_中間棚卸2015].[作成日時] = ?"
-    xSql = xSql & "                     AND [WG_中間棚卸2015].[AspitID] = ?"
+    xSql = xSql & "                    FROM [WG_棚卸入力2015] WITH(NOLOCK)"
+    xSql = xSql & "                   WHERE [WG_棚卸入力2015].[作成日時] = ?"
+    xSql = xSql & "                     AND [WG_棚卸入力2015].[AspitID] = ?"
     xSql = xSql & "                 )"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
     Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
