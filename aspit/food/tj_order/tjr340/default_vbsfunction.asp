@@ -438,6 +438,7 @@ Sub asCreateHacchuNouhinSql(ByVal vMode, ByRef rSql, ByRef rParameterList)
 '*              : Rev 17.3.1  No.16_090 発注書兼納品書　項目追加 by 藤本
 '*              : Rev 17.5.25 備考登録内容によりキー違反になる不具合対応 by 力久
 '*			    : Rev 19.7.9    軽減税率対応(s-57)のため処理を追加 by 小川
+'*			    : Rev 23.5.11 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
     Dim xArray
     Dim xIdx
@@ -782,12 +783,19 @@ Sub asCreateHacchuNouhinSql(ByVal vMode, ByRef rSql, ByRef rParameterList)
     rSql = rSql & "         AND M_発注ｺﾝﾄﾛｰﾙ.ｿﾌﾒﾘ使用ﾌﾗｸﾞ = 1 "
     '検索条件WHERE句作成
     Call asCreateSearchJyoken(P_CON_AFTER_SHUKKA1, rSql, rParameterList)
-    rSql = rSql & " AND CASE "
-    rSql = rSql & "   WHEN S_売上伝票HF.仕入先営業所CD = 0 "
-    rSql = rSql & "   THEN M_仕入先.発注区分 "
-    rSql = rSql & "   ELSE M_仕入先営業所.発注区分 "
-    rSql = rSql & "   END < 3 "
-    rSql = rSql & "     ) 出荷確定1 "
+    If apstrWkComType = CON_SIIRE Then
+        If apstrSelectEigyoshoCode = 0 OR (apstrSelectEigyoshoCode = "" AND aplngLogonEigyoshoCd = 0) Then
+            rSql = rSql & " AND M_仕入先.発注区分 < 3 "
+        Else
+            rSql = rSql & " AND M_仕入先営業所.発注区分 < 3 "
+        End If
+    Else
+        rSql = rSql & " AND CASE "
+        rSql = rSql & "   WHEN S_売上伝票HF.仕入先営業所CD = 0 "
+        rSql = rSql & "   THEN M_仕入先.発注区分 "
+        rSql = rSql & "   ELSE M_仕入先営業所.発注区分 "
+        rSql = rSql & "   END < 3 "
+    End If
 
     If vMode = P_CON_GET_MEISAI_SQL Then
         rSql = rSql & "   GROUP BY "
@@ -932,6 +940,7 @@ Sub asCreateSearchJyoken(ByVal vMode, ByRef rSql, ByRef rParameterList)
 '*  　　        : ByRef rParameterList    :   パラメータリスト
 '*  備考        :
 '*  更新履歴    : Rev 16.5.20 新規作成 by 力久
+'*			    : Rev 23.5.11 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
     Dim xArray
     Dim xIdx
