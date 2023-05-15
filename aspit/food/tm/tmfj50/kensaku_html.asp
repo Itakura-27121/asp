@@ -698,7 +698,7 @@ Dim xIdx
         <input type="hidden" id="intEigyoshoCd_Config" />
         <input type="hidden" id="lngKigyoCd_Config" />
         <input type="hidden" id="intTenpoCd_Config" />
-        <input type="hidden" id="intTenpogotoTankaUseKubun_Config" />
+        <input type="hidden" id="intTenpogotoTankaUseKbn_Config" />
              
         <div id="divMeisai_Config">
         </div>

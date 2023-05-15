@@ -44,7 +44,8 @@ Dim apblnUriageMailDisp         'îÑè„ïÒçêÉÅÅ[Éãï\é¶êßå‰
     apstrSelJushinNaiyo			= apRequestDataMap.GetStr("strJushinNaiyo")
     apstrSelKigyoName			= apRequestDataMap.GetStr("strSelKigyoName")
 	apstrSelEigyoshoName		= apRequestDataMap.GetStr("strSelEigyoshoName") 
-	apstrSelShiiresakiName		= apRequestDataMap.GetStr("strSelShiiresakiName") 
+	apstrSelShiiresakiName		= apRequestDataMap.GetStr("strSelShiiresakiName")
+    apintTenpogotoTankaUseKbn	= apRequestDataMap.GetStr("intTenpogotoTankaUseKbn")
     apintResultCode = G_CON_RESULT_CODE_SUCCESSFUL
     
     
@@ -1061,7 +1062,7 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
 <input type="hidden" id="strSendingTime_Meisai_<% cwStr(vIdx) %>" value="<% cwStr(aparrRecordTbl(IDX_SENDING_TIME,vIdx)) %>" />
 <input type="hidden" id="intJuchuMeisaiDispKbn_Meisai_<% cwStr(vIdx) %>" value="<% cwStr(aparrRecordTbl(IDX_JUCHU_MEISAI_DISPLAY_FLG,vIdx)) %>" />
 <input type="hidden" id="strSendingTimeKbnCSV_Meisai_<% cwStr(vIdx) %>" value="<% cwStr(aparrRecordTbl(IDX_SENDING_TIME_CSV,vIdx)) %>"/>
-<input type="hidden" id="intTenpogotoTankaUseKubun_Meisai_<% cwStr(vIdx) %>" value="<% cwStr(aparrRecordTbl(IDX_TENPOGOTOTANKAUSE_KBN,vIdx)) %>"/>
+<input type="hidden" id="intTenpogotoTankaUseKbn_Meisai_<% cwStr(vIdx) %>" value="<% cwStr(aparrRecordTbl(IDX_TENPOGOTOTANKAUSE_KBN,vIdx)) %>"/>
 <%
 End Sub
 

@@ -1182,11 +1182,19 @@ function asOpenPopupMailConfigLayer(vMode,vIdx) {
 					$("#divSendTime").show();
 					$("#divSendTimeMessage_Juchu").show();
                     //トーホー（発注）対象企業選択時の処理（送信時刻）
+                    $("#intTenpogotoTankaUseKbn_Config").val($("#intTenpogotoTankaUseKbn_Meisai_" + vIdx).val());
                     //「即時」項目の初期化
-                    if(!$("#selSendingSokuji").length){
+                    
+                    //更新時、「店舗毎単価使用=1」の場合
+                    if($("#intTenpogotoTankaUseKbn_Config").val() == 1){
+                        $("#selSendingTime > option").eq(0).after("<option id='selSendingSokuji'value='99:99'>即時</option>");
+
+                    //新規登録の場合
+                    }else if(!$("#selSendingSokuji").length){
                         $(this).remove();
                         $("#selSendingTime > option").eq(0).after("<option id='selSendingSokuji'value='99:99' class='nodisp'>即時</option>");
                     }
+
 				    break;
 				case "<% cwStr(P_CON_KBN_GYOMU_KEIJIBAN) %>":
 					<% If apstrWkComType = CON_SIIRE Then %>
@@ -1360,6 +1368,7 @@ function asInitialize_Config(vResetFlg) {
     $("#rdoShokuzaiMeisaiDispKbn_" + apResultMailConfigLayer.intShokuzaiMeisaiDispKbn).prop("checked",true);
     $("#rdoJuchuMeisaiDispKbn_" + apResultMailConfigLayer.intJuchuMeisaiDispKbn).prop("checked",true);
     $("#rdoSendingKbn_" + apResultMailConfigLayer.intSendingKbn).prop("checked",true);
+    $("#intTenpogotoTankaUseKbn_Config").val(apResultMailConfigLayer.intTenpogotoTankaUseKbn);
     
     $('#selSendingTime option').filter(function(index){
     	return $(this).text() !== apResultMailConfigLayer.strSendingTime; 
@@ -1616,6 +1625,7 @@ function asCopy_Back() {
 '*  引数        : vMessage : 指定メッセージ
 '*  備考        : 
 '*  更新履歴    : Rev 15.5.21 新規作成 by 末永
+'*              : Rev 23.4.24  V2A9-488トーホー様買掛システム（1次フェーズ) by 徳永
 '************************************************************************
 %>
 function asChangeSelectKbn() {
@@ -1632,10 +1642,8 @@ function asChangeSelectKbn() {
 function asChangeKigyoSelect() {
     if ($("#lngKigyo_Config").prop("selectedIndex") == 0 || $("input[name=rdoSelectKbn]:checked").val() == "<% cwStr(P_CON_KBN_SELECT_EIGYOSHO) %>") {	
         $("#intTenpo_Config").prop("disabled",true);
-        console.log("a");
     } else {
         $("#intTenpo_Config").prop("disabled",false);
-        console.log("b");
     }
 
     if($("#intGyomuNaiyo").val() == 0){
@@ -1652,8 +1660,6 @@ function asChangeKigyoSelect() {
             $("#divSendTimeMessage_Juchu").css("display","block");
             $("#divSendTimeMessage_TohoHacchu").addClass("nodisp");
         }
-
-        console.log(xDataFtpNew);
     }
 }
 

@@ -50,6 +50,8 @@ Response.Clear()
 	apintMailAddressUpdateKbn	= apRequestDataMap.GetInt("intInsertMode",0)
 	apintGyomuNaiyo				= apRequestDataMap.GetInt("intGyomuNaiyo",0)
     apintResultCode = G_CON_RESULT_CODE_SUCCESSFUL
+
+    apintTenpogotoTankaUseKbn	= Trim(apRequestDataMap.GetStr("intTenpogotoTankaUseKbn_Config"))
     
     '--------------------------------------------------
     ' DBê⁄ë±
