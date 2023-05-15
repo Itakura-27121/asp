@@ -4565,7 +4565,8 @@ Function afUpdateWork_OutputPrice()
     'SQL暥
     xSql = ""
     xSql = xSql & " UPDATE WG_拞娫扞壍2015 "
-    xSql = xSql & " SET [扞壍扨壙_弌椡梡] = IsNull(TMP.[弌椡梡扞壍扨壙], WG_拞娫扞壍2015.[扞壍扨壙]) "
+    xSql = xSql & " SET [扞壍扨壙_弌椡梡]       = IsNull(TMP.[扞壍扨壙_弌椡梡]      , WG_拞娫扞壍2015.[扞壍扨壙]      ) "
+    xSql = xSql & "   , [専嶕帪扞壍扨壙_弌椡梡] = IsNull(TMP.[専嶕帪扞壍扨壙_弌椡梡], WG_拞娫扞壍2015.[専嶕帪扞壍扨壙]) "
     xSql = xSql & " FROM ( "
     xSql = xSql & "         SELECT "
     xSql = xSql & "             WG_拞娫扞壍2015.[嶌惉擔帪] "
@@ -4574,6 +4575,7 @@ Function afUpdateWork_OutputPrice()
     xSql = xSql & "             , WG_拞娫扞壍2015.[婇嬈怘嵽CD] "  
     xSql = xSql & "             , WG_拞娫扞壍2015.[曄姺攞棪] "
     xSql = xSql & "             , WG_拞娫扞壍2015.[扨埵CD] "
+    
     xSql = xSql & "             , CASE "
     xSql = xSql & "                 WHEN M_嵼屔狠嫩百.[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 AND "
     xSql = xSql & "                 ( CASE WHEN ? >= 揦曑巊梡怘嵽.[怴徚旓惻嬫暘奐巒擔] "
@@ -4588,13 +4590,33 @@ Function afUpdateWork_OutputPrice()
     xSql = xSql & "                          ( 100 + ( CASE WHEN ? >= M_狠嫩百.[怴徚旓惻奐巒擔] THEN M_狠嫩百.[怴寉尭惻棪] ELSE M_狠嫩百.[媽寉尭惻棪] END ) ), 3, M_婇嬈巇擖愭.[徚旓惻抂悢張棟嬫暘] ) "
     xSql = xSql & "                      END "
     xSql = xSql & "                 ELSE WG_拞娫扞壍2015.[扞壍扨壙] "
-    xSql = xSql & "                 END AS 弌椡梡扞壍扨壙 "
+    xSql = xSql & "                 END AS 扞壍扨壙_弌椡梡 "
     Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '擭寧擔:Varchar(10) 仸扞壍幚巤擔
     Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '擭寧擔:Varchar(10) 仸扞壍幚巤擔
     Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '擭寧擔:Varchar(10) 仸扞壍幚巤擔
+    
+    xSql = xSql & "             , CASE "
+    xSql = xSql & "                 WHEN M_嵼屔狠嫩百.[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 AND "
+    xSql = xSql & "                 ( CASE WHEN ? >= 揦曑巊梡怘嵽.[怴徚旓惻嬫暘奐巒擔] "
+    xSql = xSql & "                       THEN ISNULL(揦曑巊梡怘嵽.[怴徚旓惻嬫暘], 0) "
+    xSql = xSql & "                       ELSE ISNULL(揦曑巊梡怘嵽.[徚旓惻嬫暘], 0) "
+    xSql = xSql & "                       END "
+    xSql = xSql & "                 ) = 1 "
+    xSql = xSql & "                 THEN CASE WHEN 揦曑巊梡怘嵽.[徚旓惻棪嬫暘] = 1 "
+    xSql = xSql & "                      THEN dbo.fn_嬥妟寁嶼_彫悢抂悢張棟( ( WG_拞娫扞壍2015.[専嶕帪扞壍扨壙] * 100 ) / "
+    xSql = xSql & "                          ( 100 + ( CASE WHEN ? >= M_狠嫩百.[怴徚旓惻奐巒擔] THEN M_狠嫩百.[怴徚旓惻棪] ELSE M_狠嫩百.[媽徚旓惻棪] END ) ), 3, M_婇嬈巇擖愭.[徚旓惻抂悢張棟嬫暘] ) "
+    xSql = xSql & "                      ELSE dbo.fn_嬥妟寁嶼_彫悢抂悢張棟( ( WG_拞娫扞壍2015.[専嶕帪扞壍扨壙] * 100 ) / "
+    xSql = xSql & "                          ( 100 + ( CASE WHEN ? >= M_狠嫩百.[怴徚旓惻奐巒擔] THEN M_狠嫩百.[怴寉尭惻棪] ELSE M_狠嫩百.[媽寉尭惻棪] END ) ), 3, M_婇嬈巇擖愭.[徚旓惻抂悢張棟嬫暘] ) "
+    xSql = xSql & "                      END "
+    xSql = xSql & "                 ELSE WG_拞娫扞壍2015.[専嶕帪扞壍扨壙] "
+    xSql = xSql & "                 END AS 専嶕帪扞壍扨壙_弌椡梡 "
+    Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '擭寧擔:Varchar(10) 仸扞壍幚巤擔
+    Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '擭寧擔:Varchar(10) 仸扞壍幚巤擔
+    Call xParameterList.AddVarchar(apdateTanaoroshiDate, 10)    '擭寧擔:Varchar(10) 仸扞壍幚巤擔
+    
     xSql = xSql & "         FROM "
     xSql = xSql & "             WG_拞娫扞壍2015 WITH (NOLOCK)"
-
+    
     xSql = xSql & "             LEFT JOIN WG_扞壍擖椡2015 WITH (NOLOCK)"
     xSql = xSql & "             ON WG_扞壍擖椡2015.[嶌惉擔帪] = WG_拞娫扞壍2015.[嶌惉擔帪] "
     xSql = xSql & "             AND WG_扞壍擖椡2015.[AspitID] = WG_拞娫扞壍2015.[AspitID] "
@@ -5192,7 +5214,11 @@ Function afGetWorkDataList()
     xSql = xSql & ",[M_拞暘椶].[拞暘椶柤徧]"                '29
     xSql = xSql & ",[WG_拞娫扞壍2015].[擺昳擔]"             '30
     xSql = xSql & ",[WG_拞娫扞壍2015].[徿枴婜尷]"           '31
-    xSql = xSql & ",[WG_拞娫扞壍2015].[扞壍扨壙_弌椡梡]"    '32
+    If apblnIsReadOnly Then
+        xSql = xSql & ",[WG_拞娫扞壍2015].[専嶕帪扞壍扨壙_弌椡梡]" '32
+    Else
+        xSql = xSql & ",[WG_拞娫扞壍2015].[扞壍扨壙_弌椡梡]"       '32
+    End If
     xSql = xSql & ",ISNULL([WG_拞娫扞壍2015].[寁嶼楍_扞壍嬥妟_弌椡梡], 0) AS 扞壍嬥妟_弌椡梡"    '33
     xSql = xSql & " FROM [WG_扞壍擖椡2015] WITH(NOLOCK)"
     xSql = xSql & " LEFT JOIN [WG_拞娫扞壍2015] WITH(NOLOCK)"
