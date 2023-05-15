@@ -907,6 +907,7 @@ Sub asCreateHacchuNouhinSql(ByVal vMode, ByRef rSql, ByRef rParameterList)
 
     '検索条件WHERE句作成
     Call asCreateSearchJyoken(P_CON_AFTER_SHUKKA2, rSql, rParameterList)
+
     If apstrWkComType = CON_SIIRE AND apstrSelectEigyoshoCode = "" Then
         If aplngLogonEigyoshoCd = 0 Then
             rSql = rSql & " AND M_仕入先.発注区分 > 2 "
@@ -920,6 +921,7 @@ Sub asCreateHacchuNouhinSql(ByVal vMode, ByRef rSql, ByRef rParameterList)
         rSql = rSql & "   ELSE M_仕入先営業所.発注区分 "
         rSql = rSql & "   END > 2 "
     End If
+
     rSql = rSql & "   ) 出荷確定2 "
     
     If apstrBikouFrom <> "" And apstrBikouFrom <> "0" Then               '備考が検索条件にあった場合、出荷確定2データは出力しない
