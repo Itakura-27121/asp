@@ -300,6 +300,7 @@ Function afGetWorkDataList()
 	xSql = xSql & " + LTRIM(STR([通知時刻_16])) + ',' + LTRIM(STR([通知時刻_17])) + ',' + LTRIM(STR([通知時刻_18])) + ',' + LTRIM(STR([通知時刻_19])) + ',' +"
 	xSql = xSql & " + LTRIM(STR([通知時刻_20])) + ',' + LTRIM(STR([通知時刻_21])) + ',' + LTRIM(STR([通知時刻_22])) + ',' + LTRIM(STR([通知時刻_23]))"
 	xSql = xSql & ",[仕入先名称]"
+    xSql = xSql & ",[店舗毎単価使用区分]"
 	xSql = xSql & " FROM [M_送信ﾒｰﾙｱﾄﾞﾚｽ管理] WITH(NOLOCK)"
 	xSql = xSql & " LEFT JOIN [M_送信ﾒｰﾙ管理]"
 	xSql = xSql & " ON [M_送信ﾒｰﾙｱﾄﾞﾚｽ管理].[ﾒｰﾙｱﾄﾞﾚｽID] = [M_送信ﾒｰﾙ管理].[ﾒｰﾙｱﾄﾞﾚｽID]"
@@ -321,6 +322,9 @@ Function afGetWorkDataList()
 	xSql = xSql & " ON [M_送信ﾒｰﾙ管理].[業務区分] = [MNT_業務ﾒｰﾙ管理].[業務区分]"
 	xSql = xSql & " AND [MNT_業務ﾒｰﾙ管理].[利用者区分] = ?"
 	Call xParameterList.AddNumeric(apstrWkComType, 10, 0)		'利用者区分…Numeric(10, 0)
+    xSql = xSql & " LEFT JOIN [M_企業仕入先]"
+	xSql = xSql & " ON [M_送信ﾒｰﾙ管理].[企業CD] = [M_企業仕入先].[企業CD]"
+    xSql = xSql & " AND [M_送信ﾒｰﾙ管理].[仕入先CD] = [M_企業仕入先].[仕入先CD]"
 
     xKeijiban_Flg = false
     xUriageMail_Flg = false
@@ -880,6 +884,7 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
     Const IDX_SHOKUZAI_MEISAI_DISPLAY_FLG	= 15	'食材明細表示区分
     Const IDX_SENDING_TIME_CSV				= 40	'通知時刻ﾌﾗｸﾞ(CSV形式)
     Const IDX_SHIIRESAKI_NAME				= 41	'仕入先名称
+    Const IDX_TENPOGOTOTANKAUSE_KBN			= 42	'店舗毎単価使用区分
     Dim xIdx
     Dim xCnt
     Dim xstrTime
@@ -1056,6 +1061,7 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
 <input type="hidden" id="strSendingTime_Meisai_<% cwStr(vIdx) %>" value="<% cwStr(aparrRecordTbl(IDX_SENDING_TIME,vIdx)) %>" />
 <input type="hidden" id="intJuchuMeisaiDispKbn_Meisai_<% cwStr(vIdx) %>" value="<% cwStr(aparrRecordTbl(IDX_JUCHU_MEISAI_DISPLAY_FLG,vIdx)) %>" />
 <input type="hidden" id="strSendingTimeKbnCSV_Meisai_<% cwStr(vIdx) %>" value="<% cwStr(aparrRecordTbl(IDX_SENDING_TIME_CSV,vIdx)) %>"/>
+<input type="hidden" id="intTenpogotoTankaUseKubun_Meisai_<% cwStr(vIdx) %>" value="<% cwStr(aparrRecordTbl(IDX_TENPOGOTOTANKAUSE_KBN,vIdx)) %>"/>
 <%
 End Sub
 

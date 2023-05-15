@@ -1095,6 +1095,7 @@ function asOpenPopupMailConfigLayer(vMode,vIdx) {
         xDataMap["strSendingTime_Config"] = afAjaxSearch_EscapeSJIS($("#strSendingTime_Meisai_" + vIdx).val());
         xDataMap["strSendingTimeKbn_Config"] = $("#strSendingTimeKbnCSV_Meisai_" + vIdx).val();
         xConfigMode = $("#intGyomuNaiyo_Meisai_" + vIdx).val();
+
     }
     xDataMap["intGyomuNaiyo"] = xConfigMode;
     asDebugShowMap(xDataMap, "asOpenPopupMailConfigLayer")
@@ -1180,7 +1181,7 @@ function asOpenPopupMailConfigLayer(vMode,vIdx) {
 					$("#divJuchuOshirase").show();
 					$("#divSendTime").show();
 					$("#divSendTimeMessage_Juchu").show();
-                    //企業名変更時の処理（送信時刻）
+                    //トーホー（発注）対象企業選択時の処理（送信時刻）
                     //「即時」項目の初期化
                     if(!$("#selSendingSokuji").length){
                         $(this).remove();
@@ -1222,9 +1223,6 @@ function asOpenPopupMailConfigLayer(vMode,vIdx) {
 					$("#divSendTimeMessage_Hacchu").show();
 					break;
                 }
-
-                <%'「受信のお知らせ」の場合のみ、企業選択時、送信時刻「即時」の表示切替制御' %>
-                asChange_KigyoSelect();
 
             } catch (e) {
                 asShowMessage("<% Response.Write MSG_ERR001 %>");
@@ -1339,41 +1337,6 @@ function asInsert_UriageMailConfig(vMode,vIdx) {
 
 <%'
 '************************************************************************
-'*  JS関数名    : asChange_KigyoSelect
-'*  機能概要    : メール受信設定（受注のお知らせ）レイヤの企業名変更時処理
-'*  引数        : なし
-'*  備考        : なし
-'*  更新履歴    : Rev 23.4.24  V2A9-488トーホー様買掛システム（1次フェーズ) by 徳永
-'************************************************************************
-%>
-
-function asChange_KigyoSelect() {
- 
-    $("#lngKigyo_Config").change(function() {
-
-        //企業セレクトボックスを変更した場合、受注のお知らせレイヤであれば処理
-        if($("#intGyomuNaiyo").val() == 0){
-            var xDataFtpNew = $("option:selected",this).data("ftpnew");
-            //選択された企業のFTP管理パターンが「トーホー（発注）」の場合
-            if(xDataFtpNew == 1){
-                $("#selSendingTime > option").eq(1).removeClass("nodisp");
-                $('#selSendingTime').val("");
-                $("#divSendTimeMessage_Juchu").css("display","none");
-                $("#divSendTimeMessage_TohoHacchu").removeClass("nodisp");
-            }else{
-                $("#selSendingTime > option").eq(1).addClass("nodisp");
-                $('#selSendingTime').val("");
-                $("#divSendTimeMessage_Juchu").css("display","block");
-                $("#divSendTimeMessage_TohoHacchu").addClass("nodisp");
-            }
-        }
-
-    });
-
-}
-
-<%'
-'************************************************************************
 '*  JS関数名    : asInitialize_Config
 '*  機能概要    : メール受信設定レイヤの表示初期化処理
 '*  引数        : vResetFlg : リセットフラグ
@@ -1397,7 +1360,7 @@ function asInitialize_Config(vResetFlg) {
     $("#rdoShokuzaiMeisaiDispKbn_" + apResultMailConfigLayer.intShokuzaiMeisaiDispKbn).prop("checked",true);
     $("#rdoJuchuMeisaiDispKbn_" + apResultMailConfigLayer.intJuchuMeisaiDispKbn).prop("checked",true);
     $("#rdoSendingKbn_" + apResultMailConfigLayer.intSendingKbn).prop("checked",true);
-
+    
     $('#selSendingTime option').filter(function(index){
     	return $(this).text() !== apResultMailConfigLayer.strSendingTime; 
     }).prop('selected', false);
@@ -1668,10 +1631,30 @@ function asChangeSelectKbn() {
 
 function asChangeKigyoSelect() {
     if ($("#lngKigyo_Config").prop("selectedIndex") == 0 || $("input[name=rdoSelectKbn]:checked").val() == "<% cwStr(P_CON_KBN_SELECT_EIGYOSHO) %>") {	
-		$("#intTenpo_Config").prop("disabled",true);
-	} else {
-		$("#intTenpo_Config").prop("disabled",false);
-	}		
+        $("#intTenpo_Config").prop("disabled",true);
+        console.log("a");
+    } else {
+        $("#intTenpo_Config").prop("disabled",false);
+        console.log("b");
+    }
+
+    if($("#intGyomuNaiyo").val() == 0){
+        var xDataFtpNew = $("#lngKigyo_Config option:selected").data("ftpnew");
+        //選択された企業のFTP管理パターンが「トーホー（発注）」の場合
+        if(xDataFtpNew == 1){
+            $("#selSendingTime > option").eq(1).removeClass("nodisp");
+            //$('#selSendingTime').val("");
+            $("#divSendTimeMessage_Juchu").css("display","none");
+            $("#divSendTimeMessage_TohoHacchu").removeClass("nodisp");
+        }else{
+            $("#selSendingTime > option").eq(1).addClass("nodisp");
+            //$('#selSendingTime').val("");
+            $("#divSendTimeMessage_Juchu").css("display","block");
+            $("#divSendTimeMessage_TohoHacchu").addClass("nodisp");
+        }
+
+        console.log(xDataFtpNew);
+    }
 }
 
 <%
