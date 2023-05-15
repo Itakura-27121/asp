@@ -523,34 +523,37 @@ function csjTaisyobiChk()
 	}
 
     //対象期間の範囲チェック
-	if (jYMD == 1){
-	    //年度	    
-	    if(jHani == "2"){
-	        //(範囲指定の場合のみ）
-	        if (moment(frmKensaku.selToYear.value + "/01/01").diff(moment(frmKensaku.selFromYear.value + "/01/01"), "year", true) >= 3.0) {
-	            alert('対象期間は3年未満で入力してください');
-	           return false;
+	<%' 管理者ログイン以外 ' %>
+    <% If Trim(Session("ComType")) <> CON_ASPIT Then %>
+	    if (jYMD == 1){
+	        //年度	    
+	        if(jHani == "2"){
+	            //(範囲指定の場合のみ）
+	            if (moment(frmKensaku.selToYear.value + "/01/01").diff(moment(frmKensaku.selFromYear.value + "/01/01"), "year", true) >= 3.0) {
+	                alert('対象期間は3年未満で入力してください');
+	                return false;
+	            }
+	        }		
+	    }else if (jYMD == 2){
+	        //月度
+	        if(jHani == "2"){
+	            //(範囲指定の場合のみ)
+	            if (moment(frmKensaku.selToYear.value +  "/" + frmKensaku.selToMonth.value + "/01").diff(moment(frmKensaku.selFromYear.value + "/" + frmKensaku.selFromMonth.value + "/01"), "year", true) >= 3.0) {
+	                alert('対象期間は3年未満で入力してください');
+	                return false;
+	            }
 	        }
-	    }		
-	}else if (jYMD == 2){
-	    //月度
-	    if(jHani == "2"){
-	        //(範囲指定の場合のみ)
-	        if (moment(frmKensaku.selToYear.value +  "/" + frmKensaku.selToMonth.value + "/01").diff(moment(frmKensaku.selFromYear.value + "/" + frmKensaku.selFromMonth.value + "/01"), "year", true) >= 3.0) {
-	            alert('対象期間は3年未満で入力してください');
-	            return false;
+	    }else{
+            //日
+	        if(jHani == "2"){
+	            //(範囲指定の場合のみ)
+	            if (moment(frmKensaku.selToYear.value +  "/" + frmKensaku.selToMonth.value + "/" + frmKensaku.selToDay.value).diff(moment(frmKensaku.selFromYear.value + "/" + frmKensaku.selFromMonth.value + "/" + frmKensaku.selFromDay.value), "year", true) >= 3.0) {
+	                alert('対象期間は3年未満で入力してください');
+	                return false;
+	            }
 	        }
-	    }
-	}else{
-	    //日
-	    if(jHani == "2"){
-	        //(範囲指定の場合のみ)
-	        if (moment(frmKensaku.selToYear.value +  "/" + frmKensaku.selToMonth.value + "/" + frmKensaku.selToDay.value).diff(moment(frmKensaku.selFromYear.value + "/" + frmKensaku.selFromMonth.value + "/" + frmKensaku.selFromDay.value), "year", true) >= 3.0) {
-	            alert('対象期間は3年未満で入力してください');
-	            return false;
-	        }
-		}
-	}
+        }    
+    <% End If %>
 	return true;
 }
 
@@ -717,6 +720,8 @@ function asDispSanshoDate() {
     var xDataMap;
     var xstrReferWorkCreateDate;
     var vlngSelKigyoCd;
+    var xstrSelFromYear;
+    var xstrSelToYear
 
     <%' ajaxWait画像を表示 '%>
 	$("#Ajax_divWait").show();
@@ -768,23 +773,28 @@ var xDataMap = {
                     $("#idTaCommon_MinYear_Gatsudo_To").val(json.lngLimitGatsudoY);
                     $("#idTaCommon_MinYear_Day_To").val(json.lngLimitDateY);
                 }
+
+                //現在選択中の「年」を取得（cfSetYearSelectOptionで書き変わるため）
+                xstrSelFromYear = frmKensaku.selFromYear.value;
+                xstrSelToYear = frmKensaku.selToYear.value;
+
                 //<option>を作り直し（リストボックス変更）
                 cfSetYearSelectOption(true);
                 cfSetYearSelectOption(false);
 
-                // 対象年セレクトボックスの初期値をセット
+                // 対象年セレクトボックスに値を再セット（企業セレクト時、選択値を初期化しないよう選択していた「年」の値を再セット）
                 switch ($("*[name=rdoDateJyoken]:checked").val()) {
                     case "1": // 年度
-                        $("#idFromYear").val(agintTaCommon_InitNendoY_From);
-                        $("#idToYear").val(agintTaCommon_InitNendoY_To);
+                        $("#idFromYear").val(xstrSelFromYear);
+                        $("#idToYear").val(xstrSelToYear);
                         break;
                     case "2": // 月度
-                        $("#idFromYear").val(agintTaCommon_InitGatsudoY_From);
-                        $("#idToYear").val(agintTaCommon_InitGatsudoY_To);
+                        $("#idFromYear").val(xstrSelFromYear);
+                        $("#idToYear").val(xstrSelToYear);
                         break;
                     default: // 日
-                        $("#idFromYear").val(agintTaCommon_InitDayY_From);
-                        $("#idToYear").val(agintTaCommon_InitDayY_To);
+                        $("#idFromYear").val(xstrSelFromYear);
+                        $("#idToYear").val(xstrSelToYear);
                         break;
                 }
 
