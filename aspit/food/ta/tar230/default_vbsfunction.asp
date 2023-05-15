@@ -29,7 +29,6 @@ Dim apintFcMode             '処理モード
 Const P_CON_TENPO_KUBUN	 = 0        '店舗区分「0：店舗/１：本部」
 Const P_CON_REFER_PG_KEY = "TAR230"       'プログラム識別キー
 
-'TODO：【障害②】引数を設定
 Function afGetLimitDateForKigyoUser()
 '************************************************************************
 '*  関数名      : Function afGetLimitDate
@@ -87,10 +86,7 @@ Function afGetLimitDateWorkTable(Byval apstrReferWorkCreateDate)
 
     '処理モード（プログラムID右1桁）
     apintFcMode = CInt(Right(Session("PROCID"),1))
-
-    'システム日付取得（参照日付用ワークテーブル作成日時に設定）
-    'apstrReferWorkCreateDate = cfSetDatetime()
-
+    
     'ワークテーブルの初期化
     xResultCode = cfInitializeReferLimitDateWorkTableByKey(P_CON_REFER_PG_KEY, apstrReferWorkCreateDate, apintFcMode, P_CON_TENPO_KUBUN, apstrKiten, "")
 
@@ -109,7 +105,6 @@ Function afGetLimitDateWorkTable(Byval apstrReferWorkCreateDate)
     afGetLimitDateWorkTable = True
 End Function
     
-'TODO：【障害②】引数名を変更
 Function afGetLimitDate(Byval apstrSelKigyo, Byval apstrReferWorkCreateDate)
 '************************************************************************
 '*  関数名      : Function afGetLimitDate
