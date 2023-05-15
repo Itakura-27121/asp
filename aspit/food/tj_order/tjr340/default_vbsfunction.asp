@@ -783,8 +783,8 @@ Sub asCreateHacchuNouhinSql(ByVal vMode, ByRef rSql, ByRef rParameterList)
     rSql = rSql & "         AND M_発注ｺﾝﾄﾛｰﾙ.ｿﾌﾒﾘ使用ﾌﾗｸﾞ = 1 "
     '検索条件WHERE句作成
     Call asCreateSearchJyoken(P_CON_AFTER_SHUKKA1, rSql, rParameterList)
-    If apstrWkComType = CON_SIIRE Then
-        If apstrSelectEigyoshoCode = 0 OR (apstrSelectEigyoshoCode = "" AND aplngLogonEigyoshoCd = 0) Then
+    If apstrWkComType = CON_SIIRE AND apstrSelectEigyoshoCode = "" Then
+        If apstrSelectEigyoshoCode = 0 Then
             rSql = rSql & " AND M_仕入先.発注区分 < 3 "
         Else
             rSql = rSql & " AND M_仕入先営業所.発注区分 < 3 "
@@ -796,6 +796,7 @@ Sub asCreateHacchuNouhinSql(ByVal vMode, ByRef rSql, ByRef rParameterList)
         rSql = rSql & "   ELSE M_仕入先営業所.発注区分 "
         rSql = rSql & "   END < 3 "
     End If
+    rSql = rSql & "     ) 出荷確定1 "
 
     If vMode = P_CON_GET_MEISAI_SQL Then
         rSql = rSql & "   GROUP BY "
@@ -906,11 +907,19 @@ Sub asCreateHacchuNouhinSql(ByVal vMode, ByRef rSql, ByRef rParameterList)
 
     '検索条件WHERE句作成
     Call asCreateSearchJyoken(P_CON_AFTER_SHUKKA2, rSql, rParameterList)
-    rSql = rSql & " AND CASE "
-    rSql = rSql & "   WHEN S_入出荷予定伝票HF.仕入先営業所CD = 0 "
-    rSql = rSql & "   THEN M_仕入先.発注区分 "
-    rSql = rSql & "   ELSE M_仕入先営業所.発注区分 "
-    rSql = rSql & "   END > 2 "
+    If apstrWkComType = CON_SIIRE AND apstrSelectEigyoshoCode = "" Then
+        If aplngLogonEigyoshoCd = 0 Then
+            rSql = rSql & " AND M_仕入先.発注区分 > 2 "
+        Else
+            rSql = rSql & " AND M_仕入先営業所.発注区分 > 2 "
+        End If
+    Else
+        rSql = rSql & " AND CASE "
+        rSql = rSql & "   WHEN S_入出荷予定伝票HF.仕入先営業所CD = 0 "
+        rSql = rSql & "   THEN M_仕入先.発注区分 "
+        rSql = rSql & "   ELSE M_仕入先営業所.発注区分 "
+        rSql = rSql & "   END > 2 "
+    End If
     rSql = rSql & "   ) 出荷確定2 "
     
     If apstrBikouFrom <> "" And apstrBikouFrom <> "0" Then               '備考が検索条件にあった場合、出荷確定2データは出力しない
