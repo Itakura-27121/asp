@@ -279,6 +279,7 @@ function asInitialize(vResetFlg) {
 '*  備考        : 無し
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
+'*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '************************************************************************
 %>
 function afValidateInput(){
@@ -395,6 +396,15 @@ function afValidateInput(){
             return false;
         }
     }
+
+    <%' 対象期間の範囲チェック ' %>
+    <% If Trim(Session("ComType")) <> CON_ASPIT Then %>
+        //管理者ログイン以外
+	    if (moment(frmKensaku.dateSeisanShiireTo_Y.value +  "/" + frmKensaku.dateSeisanShiireTo_M.value + "/" + frmKensaku.dateSeisanShiireTo_D.value).diff(moment(frmKensaku.dateSeisanShiireFrom_Y.value + "/" + frmKensaku.dateSeisanShiireFrom_M.value + "/" + frmKensaku.dateSeisanShiireFrom_D.value), "year", true) >= 2.0) {
+            alert('対象期間は2年未満で入力してください');
+            return false;
+        }
+    <% End If %>
 
     return true;
 }

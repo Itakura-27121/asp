@@ -199,69 +199,10 @@ Dim P_CON_IMG_BTN_OPEN_SEARCH_LAYER
 
 '【固定文字列】
 '**アレルゲン項目名**
-ReDim aparrAllergenName(P_CON_ALLERGEN_COUNT_MAX)
-    aparrAllergenName(0) = ""        '未使用
-    aparrAllergenName(1) = "えび"
-    aparrAllergenName(2) = "かに"
-    aparrAllergenName(3) = "小麦"
-    aparrAllergenName(4) = "そば"
-    aparrAllergenName(5) = "卵"
-    aparrAllergenName(6) = "乳"
-    aparrAllergenName(7) = "落花生"
-    aparrAllergenName(8) = "あわび"
-    aparrAllergenName(9) = "いか"
-    aparrAllergenName(10) = "いくら"
-    aparrAllergenName(11) = "オレンジ"
-    aparrAllergenName(12) = "カシューナッツ"
-    aparrAllergenName(13) = "キウイフルーツ"
-    aparrAllergenName(14) = "牛肉"
-    aparrAllergenName(15) = "くるみ"
-    aparrAllergenName(16) = "ごま"
-    aparrAllergenName(17) = "さけ"
-    aparrAllergenName(18) = "さば"
-    aparrAllergenName(19) = "大豆"
-    aparrAllergenName(20) = "鶏肉"
-    aparrAllergenName(21) = "バナナ"
-    aparrAllergenName(22) = "豚肉"
-    aparrAllergenName(23) = "まつたけ"
-    aparrAllergenName(24) = "もも"
-    aparrAllergenName(25) = "やまいも"
-    aparrAllergenName(26) = "りんご"
-    aparrAllergenName(27) = "ゼラチン"
-    aparrAllergenName(28) = "魚介類"
-    aparrAllergenName(29) = "アーモンド"
+ReDim Preserve aparrAllergenName(P_CON_ALLERGEN_COUNT_MAX)
 
 '**表示項目順**
-ReDim aparrDisplayOrder(P_CON_ALLERGEN_COUNT_MAX)
-    aparrDisplayOrder(1) = 1
-    aparrDisplayOrder(2) = 2
-    aparrDisplayOrder(3) = 3
-    aparrDisplayOrder(4) = 4
-    aparrDisplayOrder(5) = 5
-    aparrDisplayOrder(6) = 6
-    aparrDisplayOrder(7) = 7
-    aparrDisplayOrder(8) = 29
-    aparrDisplayOrder(9) = 8
-    aparrDisplayOrder(10) = 9
-    aparrDisplayOrder(11) = 10
-    aparrDisplayOrder(12) = 11
-    aparrDisplayOrder(13) = 12
-    aparrDisplayOrder(14) = 13
-    aparrDisplayOrder(15) = 14
-    aparrDisplayOrder(16) = 15
-    aparrDisplayOrder(17) = 16
-    aparrDisplayOrder(18) = 17
-    aparrDisplayOrder(19) = 18
-    aparrDisplayOrder(20) = 19
-    aparrDisplayOrder(21) = 20
-    aparrDisplayOrder(22) = 21
-    aparrDisplayOrder(23) = 22
-    aparrDisplayOrder(24) = 23
-    aparrDisplayOrder(25) = 24
-    aparrDisplayOrder(26) = 25
-    aparrDisplayOrder(27) = 26
-    aparrDisplayOrder(28) = 27
-    aparrDisplayOrder(29) = 28
+ReDim Preserve  aparrDisplayOrder(P_CON_ALLERGEN_COUNT_MAX)
 
 '**栄養成分項目名**
 ReDim aparrNutritionName(P_CON_CALORY_COUNT_MAX)

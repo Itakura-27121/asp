@@ -271,6 +271,12 @@ Sub asInitialize_InitialLoad()
 
     End If
 
+    'アレルゲン情報取得(共通)
+    If (Not afGetChohyoKoumokuAllergenCommon()) Then
+        aplngErrorCode = afSetErrorCodeByResultCode(aplngResultCode, P_CON_RESULT_CODE_ALLERGEN_GET_ERROR)
+        Exit Sub
+    End If
+
     '＊＊調理工程表のアレルゲン、カロリー情報を取得する
     If apblnUseAllergen Then
         '調理工程表のアレルゲン情報取得
@@ -454,6 +460,55 @@ Function afGetBaseLayoutCode(ByVal vstrKouteihyoId ,ByRef rlngLayoutCode)
 End Function
 
 
+Function afGetChohyoKoumokuAllergenCommon()
+'************************************************************************
+'*  関数名      : Function afGetChohyoKoumokuAllergenCommon
+'*  機能概要    : MNT_調理工程表_帳票項目IDからアレルゲンの情報を取得（共通）
+'*  引数        : なし
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 23.5.8   V2A9-98 食の安心情報サービス　リニューアル（s-1162） 新規作成 by 白水
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xIdx
+    Dim xDBResult
+
+    afGetChohyoKoumokuAllergenCommon = False
+    
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "SELECT  "
+    xSql = xSql & "   [標準内容] "
+    xSql = xSql & " FROM [MNT_調理工程表_帳票項目ID] WITH(NOLOCK) "
+    xSql = xSql & " INNER JOIN [MNT_調理工程表_帳票項目ID_アレルゲン項目] WITH (NOLOCK) "
+    xSql = xSql & "    ON [MNT_調理工程表_帳票項目ID].[帳票項目ID] = [MNT_調理工程表_帳票項目ID_アレルゲン項目].[帳票項目ID] "
+    xSql = xSql & " ORDER BY "
+    xSql = xSql & "  [MNT_調理工程表_帳票項目ID_アレルゲン項目].[帳票項目ID] "
+
+    Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afGetChohyoKoumokuAllergenCommon(makeKouteihyo_vbs.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        For xIdx = 1 To xDBResult.RecordCnt 
+            aparrAllergenName(xIdx) = Cstr(xDBResult.RecordTbl(0, xIdx - 1))
+        Next
+        afGetChohyoKoumokuAllergenCommon = True
+    Case SQL_DATA_NONE
+        'NOTFOUND時はFalseで終了
+        Call csOutputSqlLogError_Param("afGetChohyoKoumokuAllergenCommon(makeKouteihyo_vbs.asp):SQL_DATA_NONE", xSql, xParameterList)
+        Call csOutputLogDebug("afGetChohyoKoumokuAllergenCommon(makeKouteihyo_vbs.asp)", "MNT_調理工程表_帳票項目ID【NOTFOUND】", agblnDebugMode)
+    Case Else
+        'SQL_NG
+        If xDBResult.IsSystemRetryPossible() Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
+    End Select
+    Set xParameterList = Nothing
+End Function
+
 Function afGetChohyoKoumokuAllergen()
 '************************************************************************
 '*  関数名      : Function afGetChohyoKoumokuAllergen
@@ -466,6 +521,8 @@ Function afGetChohyoKoumokuAllergen()
 '************************************************************************
     Dim xSql
     Dim xParameterList
+    Dim xIdx
+    Dim xDBResult
     
     afGetChohyoKoumokuAllergen = False
     
@@ -502,6 +559,39 @@ Function afGetChohyoKoumokuAllergen()
         End If
     End Select
     Set xParameterList = Nothing
+
+    '表示順取得
+    'SQL文
+    xSql = ""
+    xSql = xSql & "SELECT  "
+    xSql = xSql & "    row_number()　OVER(ORDER BY [MNT_調理工程表_帳票項目ID].[帳票項目ID] ASC) AS 項番 "
+    xSql = xSql & " FROM [MNT_調理工程表_帳票項目ID] WITH(NOLOCK) "
+    xSql = xSql & " INNER JOIN [MNT_調理工程表_帳票項目ID_アレルゲン項目] WITH (NOLOCK) "
+    xSql = xSql & "    ON [MNT_調理工程表_帳票項目ID].[帳票項目ID] = [MNT_調理工程表_帳票項目ID_アレルゲン項目].[帳票項目ID] "
+    xSql = xSql & " ORDER BY "
+    xSql = xSql & "  [MNT_調理工程表_帳票項目ID_アレルゲン項目].[表示順] "
+
+    Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afGetChohyoKoumokuAllergen(makeKouteihyo_vbs.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        For xIdx = 1 To xDBResult.RecordCnt 
+            aparrDisplayOrder(xIdx) = Cstr(xDBResult.RecordTbl(0, xIdx - 1))
+        Next
+        afGetChohyoKoumokuAllergen = True
+    Case SQL_DATA_NONE
+        'NOTFOUND時はFalseで終了
+        Call csOutputSqlLogError_Param("afGetChohyoKoumokuAllergen(makeKouteihyo_vbs.asp):SQL_DATA_NONE", xSql, xParameterList)
+        Call csOutputLogDebug("afGetChohyoKoumokuAllergen(makeKouteihyo_vbs.asp)", "MNT_調理工程表_帳票項目ID【NOTFOUND】", agblnDebugMode)
+    Case Else
+        'SQL_NG
+        If xDBResult.IsSystemRetryPossible() Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
+    End Select
+    Set xParameterList = Nothing
+
 End Function
 
 
