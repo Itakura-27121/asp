@@ -322,10 +322,11 @@ Sub asCreateHtml_MailAddressLayer()
 <%
 End Sub
 
-Sub asCreateHtml_MailConfigLayerSokuji()
+Sub asSoushinTimeTbl()
+
 '************************************************************************
-'*  関数名      : Sub asCreateHtml_MailConfigLayerSokuji()
-'*  機能概要    : メール受信設定レイヤのHTMLを出力する(即時追加)
+'*  関数名      : Sub asSoushinTimeTbl()
+'*  機能概要    : 送信時刻セレクトボックスの生成（即時対応）
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 23.4.24  V2A9-488トーホー様買掛システム（1次フェーズ) by 徳永          
