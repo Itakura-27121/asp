@@ -145,7 +145,7 @@ End If
 		</td>
 	</tr>
 	<%End If %>
-    <% If aparrHaisouRouteGroupDBResult.RecordCnt <> 0 and aparrHaisouRouteDBResult.RecordCnt <> 0 Then %>
+    <% If apHaisoRouteFlg Then %>
         <tr>
 	    	<td class="cell_header">
 	    		配送ルートグループ
@@ -333,7 +333,7 @@ End If
 		    
 		</td>
 	</tr>
-    <% If aparrHaisouRouteGroupDBResult.RecordCnt <> 0 and aparrHaisouRouteDBResult.RecordCnt <> 0 Then %>
+    <% If apHaisoRouteFlg Then %>
     <tr>
 		<td class="cell_header">
 			表示順
