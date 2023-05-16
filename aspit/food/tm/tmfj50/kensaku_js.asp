@@ -310,11 +310,6 @@ $(function(){
 		asChangeKigyoSelect();
 	});
 
-    if(!$("#selSendingSokuji").length){
-        //送信時刻セレクトボックスに「即時」がない場合、追加する
-        $("#selSendingTime > option").eq(0).after("<option id='selSendingSokuji'value='99:99'>即時</option>");
-    }
-
     //選択された企業のデータ属性ftpnew（FTP管理パターン 0:使用しない 1:使用する）を取得
     $("#lngKigyo_Config").live("change", function() {
         var xDataFtpNew = $("option:selected",this).data("ftpnew");
