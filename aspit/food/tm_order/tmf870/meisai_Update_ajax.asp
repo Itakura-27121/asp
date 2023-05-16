@@ -72,6 +72,7 @@ Response.Charset = "Shift_JIS"
     apListTblHaisoShimejikanCnt = 0
     Dim xIsExecuteRollBack
     xIsExecuteRollBack = False
+    Dim xstrMessage
     
 	Dim objBASP
 	Dim xParameterList
@@ -129,6 +130,8 @@ On Error Resume Next
 		Response.End
 	Case P_CON_LAYER_RESULT_DATA_NONE	'上位締情報なし
 		Response.Write("data_none")
+    Case P_CON_LAYER_RESULT_CHECK_NG    '更新NG
+        Response.Write("data_NG" & "/" & xstrMessage)
 	End Select
 
 Sub asRequestDataSet
@@ -235,6 +238,10 @@ Sub asMeisai_Update_ajaxMain()
         End If
     	apintResult = P_CON_LAYER_DELETE_SUCCESS
 
+    End If
+
+    If xIsExecuteRollBack Then
+        apintResult = P_CON_LAYER_RESULT_CHECK_NG
     End If
 
     'ワークデータ削除
@@ -643,12 +650,19 @@ Function afHaisoUpdateSQL()
         xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
     End If
     '不正なデータが存在する場合ロールバック
-    If apListTblHaisoShimejikan(7,0) = P_CON_SHIMETIME_OVER Then
-        xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
+    If apListTblHaisoShimejikanCnt > 0 Then
+        If apListTblHaisoShimejikan(7,0) = P_CON_SHIMETIME_OVER Then
+            xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
+        End If
+        If xIsExecuteRollBack = P_CON_SHIME_ROLLBACK Then
+            xstrMessage = afCreateAlertMessage()
+        End If
+            
     End If
 
     If xIsExecuteRollBack Then
         objConn.RollbackTrans           'ロールバック
+        apintResult = P_CON_LAYER_RESULT_CHECK_NG
     Else
         objConn.CommitTrans             'コミット
     End If
@@ -936,7 +950,31 @@ Function afHaisoDeleteSQL()
         End If
     End If
 
-    objConn.CommitTrans             'コミット
+    'ストアドプロシージャ[PM_WM_配送締時間設定_仕入先作成]の実行
+    If Not afExecuteProcedure_ShimeTime_Setting() Then
+        xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
+    End If
+    'ﾘｰﾄﾞﾀｲﾑと発注締時間の組み合わせを取得
+    If Not afCheckHaisoShimejikanSQL() Then
+        xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
+    End If
+    '不正なデータが存在する場合ロールバック
+    If apListTblHaisoShimejikanCnt > 0 Then
+        If apListTblHaisoShimejikan(7,0) = P_CON_SHIMETIME_OVER Then
+            xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
+        End If
+        If xIsExecuteRollBack = P_CON_SHIME_ROLLBACK Then
+            xstrMessage = afCreateAlertMessage()
+        End If
+            
+    End If
+
+    If xIsExecuteRollBack Then
+        objConn.RollbackTrans           'ロールバック
+        apintResult = P_CON_LAYER_RESULT_CHECK_NG
+    Else
+        objConn.CommitTrans             'コミット
+    End If
 
 	afHaisoDeleteSQL	= True
 
@@ -1009,7 +1047,7 @@ End Function
 Function afExecuteProcedure_ShimeTime_Setting()
 '************************************************************************
 '*  関数名      : Function afExecuteProcedure_ShimeTime_Setting
-'*  機能概要    : ストアドプロシージャ「PM_WM_配送締時間設定_仕入先作成(_追加)」の実行
+'*  機能概要    : ストアドプロシージャ「PM_WM_配送締時間設定_仕入先作成」の実行
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
@@ -1033,7 +1071,6 @@ Dim xErrorCd
 		.CommandText = "PM_WM_配送締時間設定_仕入先作成" & xstrTuikaTbl_Name
 		
 		'ﾊﾟﾗﾒｰﾀ設定
-		'.Parameters.Append .CreateParameter("R_value", 3, 4)									'実行結果
         .Parameters.Append .CreateParameter("varCreateDateTime", 200, 1, 26, xstrSysDateTime)	'作成日時
         .Parameters.Append .CreateParameter("varAspitID", 200, 1, 60, SESSION("AspitID"))	    'AspitID
         .Parameters.Append .CreateParameter("numShiiresakiCode",3,1,,aplngLogonShiiresakiCd)    '仕入先CD
@@ -1102,6 +1139,45 @@ Function afCheckHaisoShimejikanSQL()
 	Set xParameterList = Nothing
 
 	afCheckHaisoShimejikanSQL	= True
+
+End Function
+
+Function afCreateAlertMessage
+'************************************************************************
+'*	関数名		: Function afCreateAlertMessage()
+'*	機能概要	: アラート文言を作成する
+'*  引数        : 無し
+'*  戻り値      : アラート用文字列
+'*  備考        : ﾘｰﾄﾞﾀｲﾑと締時間の不正な組み合わせがある場合のみ使用する
+'*  更新履歴    : Rev 23.5.11 新規作成 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
+'************************************************************************
+    Dim xIdx
+    Dim xUseComma
+    Dim xYoubiArray
+    Dim xMessage
+
+    xMessage = ""
+    xUseComma = False
+
+    afCreateAlertMessage = ""
+
+    xYoubiArray = Array("日曜日","月曜日","火曜日","水曜日","木曜日","金曜日","土曜日")
+
+    For xIdx = 0 to 6
+        '曜日ごとにチェックを行う
+        If apListTblHaisoShimejikan(xIdx,0) = 1 Then
+            If xUseComma Then
+                xMessage = xMessage & ","
+            Else
+                xUseComma = True
+            End If
+            xMessage = xMessage & xYoubiArray(xIdx)
+        End If
+    Next
+
+    xMessage = xMessage & "の締時間が日付を跨いでいるため、受注日が納品日の翌日となる臨時設定が存在します。設定を見直してください。"
+    
+    afCreateAlertMessage = xMessage
 
 End Function
 

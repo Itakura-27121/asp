@@ -574,7 +574,8 @@ function asOpenPopupHaisoSettei(vObj, vBtnKbn) {
 		, intTuikaHaisoKbn  : xTuikaHaisoKbn
 	}
 	asDebugShowMap(xDataMap)
-	$("#idHaisoSetteiLayerMeisai").load
+    $("#idHaisoSetteiLayerMeisai").hide();
+    $("#idHaisoSetteiLayerMeisai_Message").load
 		(  "../tmf870/HaisoSettei_layer_ajax.asp"
 		  , xDataMap
 		  , function(text, status) {asOpenPopupHaisoSetteiLayer_CallBack(text, status);}
@@ -697,7 +698,8 @@ function asOpenPopupShimejikanSettei(vObj, vBtnKbn) {
 	}
 
 	asDebugShowMap(xDataMap)
-	$("#idShimejikanSetteiLayerMeisai").load
+	$("#idShimejikanSetteiLayerMeisai").hide();
+	$("#idShimejikanSetteiLayerMeisai_Message").load
 		(  "../tmf870/ShimejikanSettei_layer_ajax.asp"
 		  , xDataMap
 		  , function(text, status) {asOpenPopupShimejikanSetteiLayer_CallBack(text, status);}
@@ -1492,7 +1494,9 @@ function afShimejikanUpdate(){
 }
 function asHaiso_ShimejikanUpdate_CallBack(text, status) {
 	// セッション切れチェック
-	if (!csSessionCheck_Ajax(text)) {return;}
+    if (!csSessionCheck_Ajax(text)) {return;}
+
+    console.log(text);
 	// 処理結果確認
 	if (status == "success") {
 		switch (text) {
@@ -1504,10 +1508,17 @@ function asHaiso_ShimejikanUpdate_CallBack(text, status) {
 	        cfClosePopup();
 			afShowMessage("<%= MSG_ERR001%>");
 			break;
-		default:	// 正常終了
-	        $("img[name=imgSystem]").css("display", "none");
-            //明細画面リロード
-            afPageMove(document.getElementById("selPage"));
+		default:
+		    // 不正パターン
+		    var array = text.split("/");
+		    if (array[0] === "data_NG") {
+		        alert(array[1]);
+		    } else {
+		        // 正常終了
+		        $("img[name=imgSystem]").css("display", "none");
+		        //明細画面リロード
+		        afPageMove(document.getElementById("selPage"));
+		    }
 			break;
 		}
 	} else {
@@ -1875,11 +1886,18 @@ function asHaiso_ShimejikanDelete_CallBack(text, status) {
 	        cfClosePopup();
 			afShowMessage("<%= MSG_ERR001%>");
 			break;
-		default:	// 正常終了
-			// 明細Divを表示化
-	        $("img[name=imgSystem]").css("display", "none");
-            //明細画面リロード
-            afPageMove(document.getElementById("selPage"));
+		default:
+		    // 不正パターン
+		    var array = text.split("/");
+		    if (array[0] === "data_NG") {
+		        alert(array[1]);
+		    } else {
+		        // 正常終了
+		        $("img[name=imgSystem]").css("display", "none");
+		        //明細画面リロード
+		        afPageMove(document.getElementById("selPage"));
+		    }
+		    break;
 		}
 	} else {
 		// ajaxエラー
