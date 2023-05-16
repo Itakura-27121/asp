@@ -351,7 +351,7 @@ End Sub
 
 Sub asCreateHtml_MailConfigLayer()
 '************************************************************************
-'*  関数名      : Sub asCreateHtml_MailAddressLayer()
+'*  関数名      : Sub asCreateHtml_MailConfigLayer()
 '*  機能概要    : メール受信設定レイヤのHTMLを出力する
 '*  引数        : 無し
 '*  備考        : 
@@ -666,7 +666,7 @@ Dim xIdx
 					</td>
 					<td class="cell_field" nowrap>
 						<select id="selSendingTime" name="selSendingTime">
-						<% Call asCreateHtml_MailConfigLayerSokuji() %>
+						<% Call asSoushinTimeTbl() %>
 						</select>
 					</td>
 				</tr>
