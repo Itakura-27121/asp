@@ -525,34 +525,28 @@ function csjTaisyobiChk()
     //対象期間の範囲チェック
 	<%' 管理者ログイン以外 ' %>
     <% If Trim(Session("ComType")) <> CON_ASPIT Then %>
-	    if (jYMD == 1){
-	        //年度	    
 	        if(jHani == "2"){
 	            //(範囲指定の場合のみ）
-	            if (moment(frmKensaku.selToYear.value + "/01/01").diff(moment(frmKensaku.selFromYear.value + "/01/01"), "year", true) >= 3.0) {
-	                alert('対象期間は3年未満で入力してください');
-	                return false;
-	            }
-	        }		
-	    }else if (jYMD == 2){
-	        //月度
-	        if(jHani == "2"){
-	            //(範囲指定の場合のみ)
-	            if (moment(frmKensaku.selToYear.value +  "/" + frmKensaku.selToMonth.value + "/01").diff(moment(frmKensaku.selFromYear.value + "/" + frmKensaku.selFromMonth.value + "/01"), "year", true) >= 3.0) {
-	                alert('対象期間は3年未満で入力してください');
-	                return false;
-	            }
+	            if (jYMD == 1){
+	                //年度	    
+	                if (moment(frmKensaku.selToYear.value + "/01/01").diff(moment(frmKensaku.selFromYear.value + "/01/01"), "year", true) >= 3.0) {
+	                    alert('対象期間は3年未満で入力してください');
+	                    return false;
+	                }
+	            }else if (jYMD == 2){
+	                //月度
+	                if (moment(frmKensaku.selToYear.value +  "/" + frmKensaku.selToMonth.value + "/01").diff(moment(frmKensaku.selFromYear.value + "/" + frmKensaku.selFromMonth.value + "/01"), "year", true) >= 3.0) {
+	                    alert('対象期間は3年未満で入力してください');
+	                    return false;
+	                }
+	            }else{
+	                //日
+	                if (moment(frmKensaku.selToYear.value +  "/" + frmKensaku.selToMonth.value + "/" + frmKensaku.selToDay.value).diff(moment(frmKensaku.selFromYear.value + "/" + frmKensaku.selFromMonth.value + "/" + frmKensaku.selFromDay.value), "year", true) >= 3.0) {
+	                    alert('対象期間は3年未満で入力してください');
+	                    return false;
+	                }
+	            }    
 	        }
-	    }else{
-            //日
-	        if(jHani == "2"){
-	            //(範囲指定の場合のみ)
-	            if (moment(frmKensaku.selToYear.value +  "/" + frmKensaku.selToMonth.value + "/" + frmKensaku.selToDay.value).diff(moment(frmKensaku.selFromYear.value + "/" + frmKensaku.selFromMonth.value + "/" + frmKensaku.selFromDay.value), "year", true) >= 3.0) {
-	                alert('対象期間は3年未満で入力してください');
-	                return false;
-	            }
-	        }
-        }    
     <% End If %>
 	return true;
 }

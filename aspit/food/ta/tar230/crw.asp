@@ -99,9 +99,7 @@ Dim apstrTukibetuLinkURLFlg		'予算実績表月別ﾘﾝｸ表示制御ﾌﾗｸﾞ
 Dim apstrDateTT					'対象期間範囲ﾁｪｯｸ用(FROM)
 Dim apstrDateFF					'対象期間範囲ﾁｪｯｸ用(TO)
 Dim apintErrFlg					'対象期間ﾁｪｯｸﾌﾗｸﾞ
-
-Dim apstrReferWorkCreateDateTime            '参照日付用ワークテーブル作成日時（yyyy/MM/dd hh:mm:ss）
-
+    
 '************************************************************************
 ' ■定数定義 
 '************************************************************************

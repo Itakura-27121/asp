@@ -676,7 +676,7 @@ Sub asMakeCommonHiddenHTML()
     <% End If %>
 	
 <%'ŽQÆŠúŠÔŽæ“¾—p‰B‚µ€–Ú %>
-    <input type="hidden" id="hidReferWorkCreateDate" value="<% cwStr(apstrReferWorkCreateDate) %>" />
+    <input type="hidden" id="hidReferWorkCreateDate" value="<% cwStr(apstrReferWorkCreateDateTime) %>" />
 
 <!-- PDF’ •[Ý’è—p -->
 	<input type="hidden" name="hidPage">
