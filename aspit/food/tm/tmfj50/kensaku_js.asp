@@ -311,18 +311,24 @@ $(function(){
 	});
 
     if(!$("#selSendingSokuji").length){
+        //送信時刻セレクトボックスに「即時」がない場合、追加する
         $("#selSendingTime > option").eq(0).after("<option id='selSendingSokuji'value='99:99'>即時</option>");
     }
 
+    //選択された企業のデータ属性ftpnew（FTP管理パターン 0:使用しない 1:使用する）を取得
     $("#lngKigyo_Config").live("change", function() {
         var xDataFtpNew = $("option:selected",this).data("ftpnew");
+
+        //新規登録の場合のみ処理を行う
         if ($(".clsInsert_Config").css('display') != 'none') {
             //選択された企業のFTP管理パターンが「トーホー（発注）」の場合
             if(xDataFtpNew == 1){
+                //即時、即時用メッセージを表示
                 $("#selSendingSokuji").removeClass("nodisp");
                 $("#divSendTimeMessage_Juchu").hide();
                 $("#divSendTimeMessage_TohoHacchu").show();
             }else{
+                //即時、即時用メッセージを非表示
                 $("#selSendingSokuji").addClass("nodisp");
                 $("#divSendTimeMessage_Juchu").show();
                 $("#divSendTimeMessage_TohoHacchu").hide();
