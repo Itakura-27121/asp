@@ -31,6 +31,10 @@ Sub asCreateJavascriptHtml_Meisai()
 	Call csIncludeTenpoSelectHeader_Shiiresaki("idTenpoSelector",apblnConst_DebugMode)
 	'科目セレクト
 	Call csIncludeKamokuSelectHeader_Shiiresaki("idKamokuSelector",apblnConst_DebugMode)
+    '配送ルートグループセレクト
+	Call csIncludeHaisouRouteGroupSelectHeader_Shiiresaki("selRouteGp",apblnConst_DebugMode)
+    '配送ルートセレクト
+	Call csIncludeHaisouRouteSelectHeader_Shiiresaki("selRoute",apblnConst_DebugMode)
 	'配送ﾊﾟﾀｰﾝセレクト
 	Call csIncludeShiiresakiHaisouPatternSelectHeader_Shiiresaki("idHaisouPatternSelector",apblnConst_DebugMode)
 
@@ -482,7 +486,7 @@ function asDispControl_DispOrder() {
 
     <%'表示順ラジオボタン活性/非活性制御'%>
     if($("#selRouteGp").length !== 0){
-        if($("#selRouteGp").val() == "NOSELECT"){
+        if($("#selRouteGp").val() == "0"){
             <%' 「全ての配送ルートグループ」選択時   →「配送ルート、企業伝票番号順」は非活性、「企業CD、企業伝票番号順」を強制選択 '%>
             $("#rdoDispOrder_<% cwStr(P_CON_ORDER_HAISOUROUTE_DENPYO) %>").prop("disabled", true);
             $("input[name=rdoDispOrder]").val([<% cwStr(P_CON_ORDER_KIGYO_TENPO_BUMON_DENPYO) %>]);

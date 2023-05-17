@@ -637,7 +637,7 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
     End If
     
     'M_配送ﾙｰﾄﾊﾟﾀｰﾝJOIN時は配送ﾙｰﾄCD,優先順位を、非JOIN時は9999をセット
-    If xstrHaisouRouteGroup <> "" And xstrHaisouRouteGroup <> "NOSELECT" And xstrHaisouRoute <> "99999" Then
+    If xstrHaisouRouteGroup <> "" And xstrHaisouRouteGroup <> "0" And xstrHaisouRoute <> "99999" Then
 	    xSql = xSql & ",[M_配送ﾙｰﾄﾊﾟﾀｰﾝ].[配送ﾙｰﾄCD] AS 表示順用配送ﾙｰﾄCD "
 	    xSql = xSql & ",[M_配送ﾙｰﾄﾊﾟﾀｰﾝ].[優先順位]  AS 表示順用優先順位 "
     Else
@@ -752,7 +752,7 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
     End If
     
     '配送ルートグループが選択されていてかつ配送ルート指定が「未設定店舗」でない場合に配送ルート関連テーブルをJOIN
-    If xstrHaisouRouteGroup <> "" And xstrHaisouRouteGroup <> "NOSELECT" And xstrHaisouRoute <> "99999" Then
+    If xstrHaisouRouteGroup <> "" And xstrHaisouRouteGroup <> "0" And xstrHaisouRoute <> "99999" Then
         xSql = xSql & "   INNER JOIN M_配送ﾙｰﾄﾊﾟﾀｰﾝ WITH (NOLOCK) "
         xSql = xSql & "      ON M_配送ﾙｰﾄﾊﾟﾀｰﾝ.仕入先CD  = TBL_HF.仕入先CD "
         xSql = xSql & "     AND M_配送ﾙｰﾄﾊﾟﾀｰﾝ.営業所CD  = TBL_HF.仕入先営業所CD "

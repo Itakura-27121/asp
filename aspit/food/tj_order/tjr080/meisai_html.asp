@@ -152,9 +152,10 @@ End If
 	    	</td>
 	    	<td class="cell_field">
 	    	    <select id="selRouteGp" name="selRouteGp" class="sel_100per" >
-                    <option value="NOSELECT"><% cwStr("全ての配送ルートグループ") %></option>
-                    <% Call csMakeTblList(aparrHaisouRouteGroupDBResult.RecordTbl, aparrHaisouRouteGroupDBResult.RecordCnt, 0, 1, 0) %>
                 </select>
+				<input type="hidden" aspitignore="true" id="selRouteGp_InitValue"     value="0">
+				<input type="hidden" aspitignore="true" id="selRouteGp_FlagNoSelect"  value="1">
+				<input type="hidden" aspitignore="true" id="selRouteGp_IdEigyoshoSelect"  value="idEigyoshoSelector">
 	    	</td>
 	    </tr>
         <tr>
@@ -219,7 +220,6 @@ End If
 			<input type="hidden" id="idKamokuSelector_SummaryKubun"      value="<% = G_CON_S_KAMOKU_SELECT_SUMMARY_KUBUN_ALL %>">
 			<input type="hidden" id="idKamokuSelector_CostKubun"         value="<% = G_CON_S_KAMOKU_SELECT_COST_KUBUN_ALL %>">
 			<input type="hidden" id="idKamokuSelector_DisplayGyomuKubun" value="<% = G_CON_S_KAMOKU_SELECT_DISPLAY_GYOMU_KUBUN_ALL_GYOMU %>,<% = G_CON_S_KAMOKU_SELECT_DISPLAY_GYOMU_KUBUN_HACCHU_SHIIRE_ZAIKO %>">
-			<input type="hidden" id="idKamokuSelector_IdKigyoSelect"     value="idKigyoSelector">
 		</td>
 	</tr>
 
