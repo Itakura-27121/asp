@@ -145,17 +145,17 @@ End If
 		</td>
 	</tr>
 	<%End If %>
-    <% If aparrHaisouRouteGroupDBResult.RecordCnt <> 0 and aparrHaisouRouteDBResult.RecordCnt <> 0 Then %>
+    <% If apblnHaisouRouteFlg Then %>
         <tr>
 	    	<td class="cell_header">
 	    		配送ルートグループ
 	    	</td>
 	    	<td class="cell_field">
-	    	    <select id="selRouteGp1" name="selRouteGp1" class="sel_100per" >
+	    	    <select id="selRoutegp" name="selRoutegp" class="sel_100per" >
                 </select>
-				<input type="hidden" aspitignore="true" id="selRouteGp1_InitValue"     value="0">
-				<input type="hidden" aspitignore="true" id="selRouteGp1_FlagNoSelect"  value="2">
-				<input type="hidden" aspitignore="true" id="selRouteGp1_IdEigyoshoSelect"  value="idEigyoshoSelector">
+				<input type="hidden" aspitignore="true" id="selRoutegp_InitValue"     value="0">
+				<input type="hidden" aspitignore="true" id="selRoutegp_FlagNoSelect"  value="2">
+				<input type="hidden" aspitignore="true" id="selRoutegp_IdEigyoshoSelect"  value="idEigyoshoSelector">
 	    	</td>
 	    </tr>
         <tr>
@@ -163,11 +163,11 @@ End If
 	    		配送ルート
 	    	</td>
 	    	<td class="cell_field">
-	    	    <select id="selRoute1" name="selRoute1" class="sel_100per">
+	    	    <select id="selRoute" name="selRoute" class="sel_100per">
                 </select>
-				<input type="hidden" aspitignore="true" id="selRoute1_InitValue"     value="0">
-				<input type="hidden" aspitignore="true" id="selRoute1_FlagNoSelect"  value="2">
-				<input type="hidden" aspitignore="true" id="selRoute1_IdRouteGroupSelect"  value="selRouteGp1">
+				<input type="hidden" aspitignore="true" id="selRoute_InitValue"     value="0">
+				<input type="hidden" aspitignore="true" id="selRoute_FlagNoSelect"  value="2">
+				<input type="hidden" aspitignore="true" id="selRoute_IdRouteGroupSelect"  value="selRoutegp">
 	    	</td>
 	    </tr>
     <% End If %>
@@ -332,7 +332,7 @@ End If
 		    
 		</td>
 	</tr>
-    <% If aparrHaisouRouteGroupDBResult.RecordCnt <> 0 and aparrHaisouRouteDBResult.RecordCnt <> 0 Then %>
+    <% If apblnHaisouRouteFlg Then %>
     <tr>
 		<td class="cell_header">
 			表示順

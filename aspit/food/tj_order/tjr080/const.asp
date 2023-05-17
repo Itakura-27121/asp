@@ -68,6 +68,9 @@ apblnFlagMaintenanceOnly = False
 '【営業所無しユーザ全営業所操作フラグ】
 Dim apEigyoshoResultFlg
 
+'【配送ルートグループ・配送ルート存在チェック】
+Dim apblnHaisouRouteFlg
+
 '【ログオン仕入先・企業CD】
 Dim aplngLogonShiiresakiCd
 aplngLogonShiiresakiCd	= cfTryCLng(Trim(Session("wk_ComCd")), 0)
