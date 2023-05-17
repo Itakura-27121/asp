@@ -929,7 +929,7 @@ Sub asCreateHtml_HaisoSettei_layer()
 	<input type="hidden" id="hidSHaisoCD"		value="<%= xintHaisoCD %>">
 	<input type="hidden" id="hidSSelfName"      value="<%= xstrSelfNm %>">
     <input type="hidden" id="hidSTuikaHaisoKbn" value="<%= xintTuikaHaisoKbn%>">
-    <input type="hidden" id="hidBtnKbn"         value="2">
+    <input type="hidden" id="hidLayerKbn"       value="2">
 
     <input type="hidden" id="hidSListTblIkomaeCnt"   value="<%=apListTblIkomaeCnt %>">
 	<input type="hidden" id="hidSInputMeisaiModify"  name="hidSInputMeisaiModify" value="false" />

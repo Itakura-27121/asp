@@ -2002,9 +2002,9 @@ function asSMeisaiModify(){
 %>
 function asMeisaiModifySelect(){
 
-    if ($("#hidBtnKbn").val() === "1") {
+    if ($("#hidLayerKbn").val() === "1") {
         $("#hidInputMeisaiModify").val('false');
-    } else if ($("#hidBtnKbn").val() === "2") {
+    } else if ($("#hidLayerKbn").val() === "2") {
         $("#hidSInputMeisaiModify").val('false');
     }
     return true;
@@ -2023,9 +2023,9 @@ function asMeisaiModifySelect(){
 function afCreateLayerPrefix(){
     var xPrefix = "";
 
-    if ($("#hidBtnKbn").val() === "1") {
+    if ($("#hidLayerKbn").val() === "1") {
         xPrefix = "#idHaisoSetteiLayerMeisai";
-    } else if ($("#hidBtnKbn").val() === "2") {
+    } else if ($("#hidLayerKbn").val() === "2") {
         xPrefix = "#idShimejikanSetteiLayerMeisai";
     }
     return xPrefix;
@@ -2102,14 +2102,17 @@ function asCreateAlertMessage(){
     alert(xMessage);
 
     // フォーカス対象idのプレフィックスの設定
-    if ($("#hidBtnKbn").val() === "1") {
+    if ($("#hidLayerKbn").val() === "1") {
         xPrefix = "#idSelLeadTime_";
-    } else if ($("#hidBtnKbn").val() === "2") {
+    } else if ($("#hidLayerKbn").val() === "2") {
         xPrefix = "#idSelShimejikan_";
     }
 
-    // 複数の曜日が該当する場合は一番左に表示されている曜日にフォーカスが当たるようにする
-    $(xPrefix + xFocusNumList[0]).focus();
+    // 個別設定削除の場合は、レイヤー内の操作ではアラートに引っかかったステータスを変更できないためフォーカスは行わない
+    if ($("#hidBtnShoriKbn").val() === "0") {
+        // 複数の曜日が該当する場合は一番左に表示されている曜日にフォーカスが当たるようにする
+        $(xPrefix + xFocusNumList[0]).focus();
+    }
 
     return true;
 }

@@ -134,7 +134,7 @@ On Error Resume Next
     Case P_CON_LAYER_RESULT_CHECK_NG    '更新NG
         Response.Write("data_NG" & "/")
         'レイヤーにhidden値を設定
-        Call asCreateHtml_CreateAlertMessageHtml(apArrayKihonData, apArrayRinjiData)
+        Call asCreateHtml_CreateAlertMessageHtml(apArrayKihonData, apArrayRinjiData, xintDelUpdFlg)
 	End Select
 
 Sub asRequestDataSet
