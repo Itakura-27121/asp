@@ -49,6 +49,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.9.11  No.19_024  納品明細書の検索項目追加2(s-1003) by 藤本
 '*              : Rev 19.10.2  No.19_024  納品明細書の検索項目追加2(s-1003) (2次フェーズ) by 藤本
 '*              : Rev 20.1.29  No.34 店舗価格、本部価格の表示の改修（s-1014）
+'*              : Rev 23.4.28  V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 	'■定数宣言
 	'伝票名
@@ -79,6 +80,7 @@ Response.Charset = "Shift_JIS"
     Dim xstrHaisouRouteGroupName        '配送ﾙｰﾄｸﾞﾙｰﾌﾟ名
     Dim xstrHaisouRoute                 '配送ﾙｰﾄCD
     Dim xstrHaisouRouteName             '配送ﾙｰﾄ名
+    Dim xlngSelectEigyosho              '選択営業所CD
 	Dim xlngKigyo                       '企業CD
 	Dim xstrKigyoName                   '企業名称
 	Dim xstrShiiresaki                  '仕入先CD
@@ -153,6 +155,7 @@ On Error Resume Next
     xstrHaisouRouteGroupName	= cfRequestToCStrWithBASP("strHaisouRouteGroupName", objBASP)
     xstrHaisouRoute             = cfRequestToCStr("strHaisouRoute")
     xstrHaisouRouteName         = cfRequestToCStrWithBASP("strHaisouRouteName", objBASP)
+	xlngSelectEigyosho          = cfRequestToCLng("lngEigyosho", 0)
 	xlngKigyo                   = cfRequestToCLng("lngKigyo", 0)
 	xstrKigyoName               = cfRequestToCStrWithBASP("strKigyoName", objBASP)
 	xstrShiiresaki              = cfRequestToCStr("strShiiresaki")

@@ -518,6 +518,7 @@ function asDispControl_DispOrder() {
 '*              : Rev 19.4.23 No.19_007  イートアンド新受発注対応 by 松尾み
 '*              : Rev 19.7.10  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 19.9.11  No.19_024  納品明細書の検索項目追加2(s-1003) by 藤本
+'*              : Rev 23.4.28  V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 %>
 function asMeisaiSearch(jMode) {	
@@ -580,6 +581,7 @@ function asMeisaiSearch(jMode) {
         , strHaisouRouteName         : afAjaxSearch_EscapeSJIS($("#selRoute option:selected").text())
 		, strUriagebi_From           : $("#From_Year" ).val() + "/" + $("#From_Month" ).val() + "/" + $("#From_Day" ).val()
 		, strUriagebi_To             : $("#To_Year" ).val() + "/" + $("#To_Month" ).val() + "/" + $("#To_Day" ).val()
+		, lngEigyosho                : $("#idEigyoshoSelector option:selected").val()
 		, lngKigyo                   : $("#idKigyoSelector option:selected").val()
 		, strKigyoName               : afAjaxSearch_EscapeSJIS($("#idKigyoSelector option:selected").text())
 		, strTenpo                   : xstrTenpo

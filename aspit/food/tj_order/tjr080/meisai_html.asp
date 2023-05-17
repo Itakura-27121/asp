@@ -136,7 +136,7 @@ End If
 			<img src="<%=G_CON_IMG_ICON_SEARCH_GLASS%>" width="20px" height="20px" style="vertical-align: middle;">
 			<input type="hidden" class="Id_SelectBox" value="idEigyoshoSelector" />
 			<input type="hidden" class="LayerTop"  value="" />
-			<input type="hidden" class="LayerLeft" value="350" />
+			<input type="hidden" class="LayerLeft" value="" />
 		</td>
 		<td class="cell_field" style="padding: 3px;" colspan="3">
 			<select id="idEigyoshoSelector" class="sel_100per">
