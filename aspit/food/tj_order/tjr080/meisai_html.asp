@@ -151,11 +151,11 @@ End If
 	    		配送ルートグループ
 	    	</td>
 	    	<td class="cell_field">
-	    	    <select id="selRouteGp" name="selRouteGp" class="sel_100per" >
+	    	    <select id="selRouteGp1" name="selRouteGp1" class="sel_100per" >
                 </select>
-				<input type="hidden" aspitignore="true" id="selRouteGp_InitValue"     value="0">
-				<input type="hidden" aspitignore="true" id="selRouteGp_FlagNoSelect"  value="1">
-				<input type="hidden" aspitignore="true" id="selRouteGp_IdEigyoshoSelect"  value="idEigyoshoSelector">
+				<input type="hidden" aspitignore="true" id="selRouteGp1_InitValue"     value="0">
+				<input type="hidden" aspitignore="true" id="selRouteGp1_FlagNoSelect"  value="2">
+				<input type="hidden" aspitignore="true" id="selRouteGp1_IdEigyoshoSelect"  value="idEigyoshoSelector">
 	    	</td>
 	    </tr>
         <tr>
@@ -163,8 +163,11 @@ End If
 	    		配送ルート
 	    	</td>
 	    	<td class="cell_field">
-	    	    <select id="selRoute" name="selRoute" class="sel_100per">
+	    	    <select id="selRoute1" name="selRoute1" class="sel_100per">
                 </select>
+				<input type="hidden" aspitignore="true" id="selRoute1_InitValue"     value="0">
+				<input type="hidden" aspitignore="true" id="selRoute1_FlagNoSelect"  value="2">
+				<input type="hidden" aspitignore="true" id="selRoute1_IdRouteGroupSelect"  value="selRouteGp1">
 	    	</td>
 	    </tr>
     <% End If %>

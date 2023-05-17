@@ -32,9 +32,9 @@ Sub asCreateJavascriptHtml_Meisai()
 	'‰È–ÚƒZƒŒƒNƒg
 	Call csIncludeKamokuSelectHeader_Shiiresaki("idKamokuSelector",apblnConst_DebugMode)
     '”z‘—ƒ‹[ƒgƒOƒ‹[ƒvƒZƒŒƒNƒg
-	Call csIncludeHaisouRouteGroupSelectHeader_Shiiresaki("selRouteGp",apblnConst_DebugMode)
+	Call csIncludeHaisouRouteGroupSelectHeader_Shiiresaki("selRouteGp1",apblnConst_DebugMode)
     '”z‘—ƒ‹[ƒgƒZƒŒƒNƒg
-	Call csIncludeHaisouRouteSelectHeader_Shiiresaki("selRoute",apblnConst_DebugMode)
+	Call csIncludeHaisouRouteSelectHeader_Shiiresaki("selRoute1",apblnConst_DebugMode)
 	'”z‘—ÊßÀ°İƒZƒŒƒNƒg
 	Call csIncludeShiiresakiHaisouPatternSelectHeader_Shiiresaki("idHaisouPatternSelector",apblnConst_DebugMode)
 
@@ -145,9 +145,7 @@ $(function(){
     asInitializeKensaku(false);
 
     //”z‘—ƒ‹[ƒgƒZƒŒƒNƒgƒ{ƒbƒNƒX•ÏX‚Ì˜A“®ˆ—
-    $("#selRouteGp").change(function(){
-        csChgSecondListValue(frmSearch.selRoute, frmSearch.selRouteGp.selectedIndex, null, true, true, agValRoute, agTxtRoute, agCntRoute);
-        $("#selRoute option[value='NOSELECT']").text("‘S‚Ä‚Ì”z‘—ƒ‹[ƒg");
+    $("#selRouteGp1").change(function(){
         asDispControl_DispOrder();   <%' •\¦‡ •\¦§Œä '%>
     });
 })
@@ -181,11 +179,6 @@ function asInitializeKensaku(vResetFlg){
     	
         // ƒRƒ}ƒ“ƒh•”‚Ì‰¡•’²®
 	    csSetCommandWidth();
-    }
-    if($("#selRouteGp").length !== 0 && $("#selRoute").length !== 0){
-        //@”z‘—ƒ‹[ƒgƒZƒŒƒNƒgƒ{ƒbƒNƒX˜A“®ˆ—
-        csChgSecondListValue(frmSearch.selRoute, frmSearch.selRouteGp.selectedIndex, null, true, true, agValRoute, agTxtRoute, agCntRoute);
-        $("#selRoute option[value='NOSELECT']").text("‘S‚Ä‚Ì”z‘—ƒ‹[ƒg");
     }
 }
 
@@ -485,8 +478,8 @@ var apFlg_AllHaisouRouteGroup;   <%' ’¼‘O‚Éu‘S‚Ä‚Ì”z‘—ƒ‹[ƒgƒOƒ‹[ƒvv‚ª‘I‘ğ‚³‚
 function asDispControl_DispOrder() {
 
     <%'•\¦‡ƒ‰ƒWƒIƒ{ƒ^ƒ“Šˆ«/”ñŠˆ«§Œä'%>
-    if($("#selRouteGp").length !== 0){
-        if($("#selRouteGp").val() == "0"){
+    if($("#selRouteGp1").length !== 0){
+        if($("#selRouteGp1").val() == "0"){
             <%' u‘S‚Ä‚Ì”z‘—ƒ‹[ƒgƒOƒ‹[ƒvv‘I‘ğ   ¨u”z‘—ƒ‹[ƒgAŠé‹Æ“`•[”Ô†‡v‚Í”ñŠˆ«AuŠé‹ÆCDAŠé‹Æ“`•[”Ô†‡v‚ğ‹­§‘I‘ğ '%>
             $("#rdoDispOrder_<% cwStr(P_CON_ORDER_HAISOUROUTE_DENPYO) %>").prop("disabled", true);
             $("input[name=rdoDispOrder]").val([<% cwStr(P_CON_ORDER_KIGYO_TENPO_BUMON_DENPYO) %>]);
@@ -555,9 +548,9 @@ function asMeisaiSearch(jMode) {
     //”z‘—ƒ‹[ƒgƒOƒ‹[ƒvE”z‘—ƒ‹[ƒg‚Ìæ“¾
 	var xstrHaisouRouteGroup
 	var xstrHaisouRoute
-	if($("#selRouteGp").length !== 0 && $("#selRoute").length !== 0){
-	    xstrHaisouRouteGroup = $("#selRouteGp option:selected").val()
-	    xstrHaisouRoute = $("#selRoute option:selected").val()
+	if($("#selRouteGp1").length !== 0 && $("#selRoute1").length !== 0){
+	    xstrHaisouRouteGroup = $("#selRouteGp1 option:selected").val()
+	    xstrHaisouRoute = $("#selRoute1 option:selected").val()
 	}else{
 	    xstrHaisouRouteGroup = ""
 	    xstrHaisouRoute = ""
@@ -580,9 +573,9 @@ function asMeisaiSearch(jMode) {
 		, intOutputForm              : $("input[name=rdoOutputForm]:checked").val()
         , intDenpyoFilter            : $("input[name=rdoDenpyoFilter]:checked").val()
         , strHaisouRouteGroup        : xstrHaisouRouteGroup
-        , strHaisouRouteGroupName    : afAjaxSearch_EscapeSJIS($("#selRouteGp option:selected").text())
+        , strHaisouRouteGroupName    : afAjaxSearch_EscapeSJIS($("#selRouteGp1 option:selected").text())
         , strHaisouRoute             : xstrHaisouRoute
-        , strHaisouRouteName         : afAjaxSearch_EscapeSJIS($("#selRoute option:selected").text())
+        , strHaisouRouteName         : afAjaxSearch_EscapeSJIS($("#selRoute1 option:selected").text())
 		, strUriagebi_From           : $("#From_Year" ).val() + "/" + $("#From_Month" ).val() + "/" + $("#From_Day" ).val()
 		, strUriagebi_To             : $("#To_Year" ).val() + "/" + $("#To_Month" ).val() + "/" + $("#To_Day" ).val()
 		, lngEigyosho                : $("#idEigyoshoSelector option:selected").val()
