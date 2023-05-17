@@ -161,7 +161,7 @@ Sub asCreateHtml_Kensaku()
                 </td>
             </tr>
         <% End If %>
-        <% If apEigyoshoResultFlg Then %>
+        <% If apblnEigyoshoResultFlg Then %>
             <tr>
                 <td class="cell_header_search EigyoshoSearchAreaOpenerSecond_Shiiresaki">
                     営業所名
@@ -359,7 +359,8 @@ Sub asCreateHtml_Kensaku()
         <img src="<% cwStr(G_CON_IMG_BTN_SUB_RESET) %>" name="imgReset" class="img_button right" style="margin-top: 10px;"
          alt="入力リセット" title="入力リセット" />
     </div>
-    
+    <input type="hidden" id="blnEigyoshoResultFlg"      value="<%= cfIIf(apblnEigyoshoResultFlg, 1, 0) %>" />
+
     <%'セッションチェック用hidden項目%>
     <%Call csSessionCheck_hiddenHtml()%>
     <%'共通セレクトボックス・レイヤー用hidden項目 %>

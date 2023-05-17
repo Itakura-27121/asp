@@ -243,7 +243,7 @@ Function selectExistAllEigyoshoControlFlg()
 	Case SQL_SUCCESS
 		'SQL_SUCCESS
         If aplngLogonEigyoshoCd = 0 Then
-	        apEigyoshoResultFlg = rListTbl(0, 0)
+	        apblnEigyoshoResultFlg = rListTbl(0, 0)
         End If
 		selectExistAllEigyoshoControlFlg = True
 	Case Else
@@ -783,8 +783,8 @@ Sub asCreateHacchuNouhinSql(ByVal vMode, ByRef rSql, ByRef rParameterList)
     rSql = rSql & "         AND M_発注ｺﾝﾄﾛｰﾙ.ｿﾌﾒﾘ使用ﾌﾗｸﾞ = 1 "
     '検索条件WHERE句作成
     Call asCreateSearchJyoken(P_CON_AFTER_SHUKKA1, rSql, rParameterList)
-    If apstrWkComType = CON_SIIRE AND apstrSelectEigyoshoCode = "" Then
-        If apstrSelectEigyoshoCode = 0 Then
+    If apstrWkComType = CON_SIIRE AND Not(apblnEigyoshoResultFlg) Then
+        If aplngLogonEigyoshoCd = 0 Then
             rSql = rSql & " AND M_仕入先.発注区分 < 3 "
         Else
             rSql = rSql & " AND M_仕入先営業所.発注区分 < 3 "
@@ -908,7 +908,7 @@ Sub asCreateHacchuNouhinSql(ByVal vMode, ByRef rSql, ByRef rParameterList)
     '検索条件WHERE句作成
     Call asCreateSearchJyoken(P_CON_AFTER_SHUKKA2, rSql, rParameterList)
 
-    If apstrWkComType = CON_SIIRE AND apstrSelectEigyoshoCode = "" Then
+    If apstrWkComType = CON_SIIRE AND Not(apblnEigyoshoResultFlg) Then
         If aplngLogonEigyoshoCd = 0 Then
             rSql = rSql & " AND M_仕入先.発注区分 > 2 "
         Else
@@ -1033,11 +1033,11 @@ Sub asCreateSearchJyoken(ByVal vMode, ByRef rSql, ByRef rParameterList)
     If apstrWkComType = CON_SIIRE Then
         rSql = rSql & " AND " & xCommonTableName & ".仕入先CD = ? "
         Call rParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)        '仕入先コード, numeric(8, 0)
-        If apstrSelectEigyoshoCode = "" Then
+        If Not(apblnEigyoshoResultFlg) Then
             '営業所セレクトボックスが存在しない場合
             rSql = rSql & " AND " & xCommonTableName & "." & xEigyousho & " = ? "
             Call rParameterList.AddNumeric(aplngLogonEigyoshoCd, 4, 0)      'ログオン営業所コード, numeric(4, 0)
-        ElseIf apstrSelectEigyoshoCode <> "" And apstrSelectEigyoshoCode <> "9999" Then
+        ElseIf apstrSelectEigyoshoCode <> "9999" Then
             '「全ての営業所」以外を選択した場合
             rSql = rSql & " AND " & xCommonTableName & "." & xEigyousho & " = ? "
             Call rParameterList.AddNumeric(apstrSelectEigyoshoCode, 4, 0)   '選択営業所コード, numeric(4, 0)

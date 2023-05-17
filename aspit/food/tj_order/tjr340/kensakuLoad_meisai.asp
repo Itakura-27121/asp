@@ -37,6 +37,8 @@ Response.Clear()
     aplngCurrentPage            = apRequestDataMap.GetLng("lngCurrentPage", 1)
     apstrSourceId               = apRequestDataMap.GetStr("strSourceId")
 
+    apblnEigyoshoResultFlg                = apRequestDataMap.GetBool("blnEigyoshoResultFlg")
+
     If apstrSourceId = "" Then 
         aplngHikaeOutput            = apRequestDataMap.GetLng("lngHikaeOutput", P_CON_HIKAE_OUTPUT_ON)
     Else

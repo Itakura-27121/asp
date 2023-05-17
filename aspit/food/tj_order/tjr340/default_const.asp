@@ -85,7 +85,7 @@ Dim apblnFlagMaintenanceOnly
 apblnFlagMaintenanceOnly = False
 
 'y‰c‹ÆŠ–³‚µƒ†[ƒU‘S‰c‹ÆŠ‘€ìƒtƒ‰ƒOz
-Dim apEigyoshoResultFlg
+Dim apblnEigyoshoResultFlg
 
 'y“X•Ü‹æ•ªz
 '0:G_CON_TENPO_KBN_TENPOi“X•Üj
