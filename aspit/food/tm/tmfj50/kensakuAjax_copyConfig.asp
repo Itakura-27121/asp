@@ -167,7 +167,7 @@ Function afGetWorkDataList()
 	xSql = xSql & ",CASE WHEN [通知時刻_22] = 1 THEN '22:30' ELSE '' END"
 	xSql = xSql & ",CASE WHEN [通知時刻_23] = 1 THEN '23:30' ELSE '' END"
 	xSql = xSql & ",[仕入先名称]"
-    xSql = xSql & ",[店舗毎単価使用区分]"
+    xSql = xSql & ",ISNULL([店舗毎単価使用区分],0),"
 	xSql = xSql & " FROM [M_送信ﾒｰﾙｱﾄﾞﾚｽ管理]"
 	xSql = xSql & " LEFT JOIN [M_送信ﾒｰﾙ管理]"
 	xSql = xSql & " ON [M_送信ﾒｰﾙｱﾄﾞﾚｽ管理].[ﾒｰﾙｱﾄﾞﾚｽID] = [M_送信ﾒｰﾙ管理].[ﾒｰﾙｱﾄﾞﾚｽID]"

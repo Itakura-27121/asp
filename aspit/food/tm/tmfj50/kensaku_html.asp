@@ -322,29 +322,33 @@ Sub asCreateHtml_MailAddressLayer()
 <%
 End Sub
 
-Sub asSoushinTimeTbl()
+Sub asCreateSoushinTimeTbl(vDataTbl)
 
 '************************************************************************
-'*  関数名      : Sub asSoushinTimeTbl()
+'*  関数名      : Sub asCreateSoushinTimeTbl()
 '*  機能概要    : 送信時刻セレクトボックスの生成（即時対応）
-'*  引数        : 無し
+'*  引数        : vDataTbl：セレクトボックス生成元データ
 '*  備考        : 
 '*  更新履歴    : Rev 23.4.24  V2A9-488トーホー様買掛システム（1次フェーズ) by 徳永          
 '************************************************************************
 Dim xIdx
+Dim xValue
+Dim xLabel
+Dim xstrValue
 
-    Response.Write "<option value=''></option>" & vbCrLf
-    Response.Write "<option id='selSendingSokuji' value='99:99'>即時</option>" & vbCrLf
-	For xIdx = 0 To 22
-
-        If xIdx < 6 Then 
-            Response.Write "<option value=""" & Right("00" & xIdx,2) & ":00" & """>" & Right("00" & xIdx,2) & ":00" & "</option>" & vbCrLf
-		    Response.Write "<option value=""" & Right("00" & xIdx,2) & ":30" & """>" & Right("00" & xIdx,2) & ":30" & "</option>" & vbCrLf 
+    For xIdx = 0 To UBound(vDataTbl, 2)
+		xValue = vDataTbl(0, xIdx)
+		xLabel = cfHtmlEncode(vDataTbl(1, xIdx))
+		If IsNull(xValue) Then
+			xstrValue = ""
 		Else
-		    Response.Write "<option value=""" & Right("00" & xIdx,2) & ":00" & """>" & Right("00" & xIdx + 1,2) & ":00" & "</option>" & vbCrLf
-		    Response.Write "<option value=""" & Right("00" & xIdx,2) & ":30" & """>" & Right("00" & xIdx + 1,2) & ":30" & "</option>" & vbCrLf 
-        
-        End If
+			xstrValue = CStr(xValue)
+		End If
+		If xstrValue = "" Then
+			Response.Write "<option value=""" & xValue & """ selected>" & xLabel & "</option>" & vbCrLf
+		Else
+			Response.Write "<option value=""" & xValue & """>" & xLabel & "</option>" & vbCrLf
+		End If
 	Next
 
 End Sub
@@ -361,11 +365,32 @@ Sub asCreateHtml_MailConfigLayer()
 '*              : Rev 23.4.24  V2A9-488トーホー様買掛システム（1次フェーズ) by 徳永
 '************************************************************************
 Dim xTsuchiTimeTbl(1,23)
+Dim xShoshinTimeTbl(1,47)
+
 Dim xIdx
 
 	For xIdx = 0 To 23
 		xTsuchiTimeTbl(0,xIdx) = xIdx
 		xTsuchiTimeTbl(1,xIdx) = Right("00" & xIdx,2) & ":30"
+	Next
+
+    xShoshinTimeTbl(0,0) = ""
+    xShoshinTimeTbl(1,0) = ""
+    xShoshinTimeTbl(0,1) = "99:99"
+    xShoshinTimeTbl(1,1) = "即時"
+
+	For xIdx = 0 To 22
+        If xIdx < 6 Then
+            xShoshinTimeTbl(0,2 * xIdx + 2) = Right("00" & xIdx,2) & ":00"
+            xShoshinTimeTbl(1,2 * xIdx + 2) = Right("00" & xIdx,2) & ":00"
+            xShoshinTimeTbl(0,2 * xIdx + 3) = Right("00" & xIdx,2) & ":30"
+            xShoshinTimeTbl(1,2 * xIdx + 3) = Right("00" & xIdx,2) & ":30"
+        Else
+            xShoshinTimeTbl(0,2 * xIdx + 2) = Right("00" & xIdx + 1,2) & ":00"
+            xShoshinTimeTbl(1,2 * xIdx + 2) = Right("00" & xIdx + 1,2) & ":00"
+            xShoshinTimeTbl(0,2 * xIdx + 3) = Right("00" & xIdx + 1,2) & ":30"
+            xShoshinTimeTbl(1,2 * xIdx + 3) = Right("00" & xIdx + 1,2) & ":30"
+        End if
 	Next
 
 %>
@@ -666,7 +691,7 @@ Dim xIdx
 					</td>
 					<td class="cell_field" nowrap>
 						<select id="selSendingTime" name="selSendingTime">
-						<% Call asSoushinTimeTbl() %>
+						<% Call asCreateSoushinTimeTbl(xShoshinTimeTbl) %>
 						</select>
 					</td>
 				</tr>

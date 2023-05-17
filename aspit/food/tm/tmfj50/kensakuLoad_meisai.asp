@@ -303,7 +303,7 @@ Function afGetWorkDataList()
 	xSql = xSql & " + LTRIM(STR([通知時刻_16])) + ',' + LTRIM(STR([通知時刻_17])) + ',' + LTRIM(STR([通知時刻_18])) + ',' + LTRIM(STR([通知時刻_19])) + ',' +"
 	xSql = xSql & " + LTRIM(STR([通知時刻_20])) + ',' + LTRIM(STR([通知時刻_21])) + ',' + LTRIM(STR([通知時刻_22])) + ',' + LTRIM(STR([通知時刻_23]))"
 	xSql = xSql & ",[仕入先名称]"
-    xSql = xSql & ",[店舗毎単価使用区分]"
+    xSql = xSql & ",ISNULL([店舗毎単価使用区分],0)"
 	xSql = xSql & " FROM [M_送信ﾒｰﾙｱﾄﾞﾚｽ管理] WITH(NOLOCK)"
 	xSql = xSql & " LEFT JOIN [M_送信ﾒｰﾙ管理]"
 	xSql = xSql & " ON [M_送信ﾒｰﾙｱﾄﾞﾚｽ管理].[ﾒｰﾙｱﾄﾞﾚｽID] = [M_送信ﾒｰﾙ管理].[ﾒｰﾙｱﾄﾞﾚｽID]"
