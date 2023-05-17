@@ -322,10 +322,9 @@ Sub asCreateHtml_MailAddressLayer()
 <%
 End Sub
 
-
 Sub asCreateHtml_MailConfigLayer()
 '************************************************************************
-'*  関数名      : Sub asCreateHtml_MailAddressLayer()
+'*  関数名      : Sub asCreateHtml_MailConfigLayer()
 '*  機能概要    : メール受信設定レイヤのHTMLを出力する
 '*  引数        : 無し
 '*  備考        : 
@@ -335,7 +334,8 @@ Sub asCreateHtml_MailConfigLayer()
 '*              : Rev 23.4.24  V2A9-488トーホー様買掛システム（1次フェーズ) by 徳永
 '************************************************************************
 Dim xTsuchiTimeTbl(1,23)
-Dim xShoshinTimeTbl(1,45)
+Dim xShoshinTimeTbl(1,47)
+
 Dim xIdx
 
 	For xIdx = 0 To 23
@@ -343,21 +343,27 @@ Dim xIdx
 		xTsuchiTimeTbl(1,xIdx) = Right("00" & xIdx,2) & ":30"
 	Next
 
+    xShoshinTimeTbl(0,0) = ""
+    xShoshinTimeTbl(1,0) = ""
+    xShoshinTimeTbl(0,1) = "99:99"
+    xShoshinTimeTbl(1,1) = "即時"
+
 	For xIdx = 0 To 22
-		If xIdx < 6 Then 
-			
-			xShoshinTimeTbl(0,2 * xIdx) = 2 * xIdx
-			xShoshinTimeTbl(0,2 * xIdx + 1) = 2 * xIdx + 1
-			xShoshinTimeTbl(1,2 * xIdx) = Right("00" & xIdx,2) & ":00"
-			xShoshinTimeTbl(1,2 * xIdx + 1) = Right("00" & xIdx,2) & ":30"
-		Else
-			xShoshinTimeTbl(0,2 * xIdx) = 2 * xIdx
-			xShoshinTimeTbl(0,2 * xIdx + 1) = 2 * xIdx + 1
-			xShoshinTimeTbl(1,2 * xIdx) = Right("00" & xIdx + 1,2) & ":00"
-			xShoshinTimeTbl(1,2 * xIdx + 1) = Right("00" & xIdx + 1,2) & ":30"
-		End If
+        If xIdx < 6 Then
+            xShoshinTimeTbl(0,2 * xIdx + 2) = Right("00" & xIdx,2) & ":00"
+            xShoshinTimeTbl(1,2 * xIdx + 2) = Right("00" & xIdx,2) & ":00"
+            xShoshinTimeTbl(0,2 * xIdx + 3) = Right("00" & xIdx,2) & ":30"
+            xShoshinTimeTbl(1,2 * xIdx + 3) = Right("00" & xIdx,2) & ":30"
+        Else
+            xShoshinTimeTbl(0,2 * xIdx + 2) = Right("00" & xIdx + 1,2) & ":00"
+            xShoshinTimeTbl(1,2 * xIdx + 2) = Right("00" & xIdx + 1,2) & ":00"
+            xShoshinTimeTbl(0,2 * xIdx + 3) = Right("00" & xIdx + 1,2) & ":30"
+            xShoshinTimeTbl(1,2 * xIdx + 3) = Right("00" & xIdx + 1,2) & ":30"
+        End if
 	Next
+
 %>
+
 <div id="divConfigLayer" class="PopupWrapper">
     <img src="<% cwStr(G_CON_IMG_BTN_CLOSE_LAYER) %>" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
     <div class="divTitleBox1 divTitleBox1Red">
@@ -654,7 +660,13 @@ Dim xIdx
 					</td>
 					<td class="cell_field" nowrap>
 						<select id="selSendingTime" name="selSendingTime">
-						<% Call csMakeTblList2(xShoshinTimeTbl,44,1,1,"","") %>
+						<% For xIdx = 0 To 47 %>
+                            <% If xShoshinTimeTbl(0,xIdx) = "" Then %>
+				                <option value="" selected></option>
+                            <% Else %>
+                                <option value="<% cwStr(xShoshinTimeTbl(0,xIdx)) %>"><% cwStr(xShoshinTimeTbl(1,xIdx)) %></option>
+                            <% End If %>
+			            <% Next %>
 						</select>
 					</td>
 				</tr>
@@ -698,8 +710,7 @@ Dim xIdx
         <input type="hidden" id="intEigyoshoCd_Config" />
         <input type="hidden" id="lngKigyoCd_Config" />
         <input type="hidden" id="intTenpoCd_Config" />
-		     
-        
+             
         <div id="divMeisai_Config">
         </div>
     </form>

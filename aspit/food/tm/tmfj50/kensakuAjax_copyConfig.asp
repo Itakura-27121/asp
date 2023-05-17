@@ -167,6 +167,7 @@ Function afGetWorkDataList()
 	xSql = xSql & ",CASE WHEN [通知時刻_22] = 1 THEN '22:30' ELSE '' END"
 	xSql = xSql & ",CASE WHEN [通知時刻_23] = 1 THEN '23:30' ELSE '' END"
 	xSql = xSql & ",[仕入先名称]"
+    xSql = xSql & ",ISNULL([店舗毎単価使用区分],0),"
 	xSql = xSql & " FROM [M_送信ﾒｰﾙｱﾄﾞﾚｽ管理]"
 	xSql = xSql & " LEFT JOIN [M_送信ﾒｰﾙ管理]"
 	xSql = xSql & " ON [M_送信ﾒｰﾙｱﾄﾞﾚｽ管理].[ﾒｰﾙｱﾄﾞﾚｽID] = [M_送信ﾒｰﾙ管理].[ﾒｰﾙｱﾄﾞﾚｽID]"
@@ -188,6 +189,9 @@ Function afGetWorkDataList()
 	xSql = xSql & " ON [M_送信ﾒｰﾙ管理].[業務区分] = [MNT_業務ﾒｰﾙ管理].[業務区分]"
 	xSql = xSql & " AND [MNT_業務ﾒｰﾙ管理].[利用者区分] = ?"
 	Call xParameterList.AddNumeric(apstrWkComType, 10, 0)		'利用者区分…Numeric(10, 0)
+    xSql = xSql & " LEFT JOIN [M_企業仕入先]"
+	xSql = xSql & " ON [M_送信ﾒｰﾙ管理].[企業CD] = [M_企業仕入先].[企業CD]"
+    xSql = xSql & " AND [M_送信ﾒｰﾙ管理].[仕入先CD] = [M_企業仕入先].[仕入先CD]"
 	xSql = xSql & " WHERE [M_送信ﾒｰﾙ管理].[ﾒｰﾙｱﾄﾞﾚｽID] = ?"
 	Call xParameterList.AddNumeric(aplngMailAddressID, 12,0) 'ﾒｰﾙｱﾄﾞﾚｽID, Numeric(12,0)
     
@@ -369,6 +373,7 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
     Const IDX_JUCHU_MEISAI_DISPLAY_FLG		= 14	'受注明細表示区分
     Const IDX_SHOKUZAI_MEISAI_DISPLAY_FLG	= 15	'食材明細表示区分
     Const IDX_SHIIRESAKI_NAME				= 38	'仕入先名称
+    Const IDX_TENPOGOTOTANKAUSE_KBN		    = 39	'店舗毎単価使用区分
     
     Dim xIdx
     Dim xCnt

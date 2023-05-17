@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : モジュールグローバル変数の宣言
 '*  備考        : 定数はdefault_const.asp
 '*  更新履歴    : Rev 15.5.21 新規作成 by 末永
+'*              : Rev 23.4.24  V2A9-488トーホー様買掛システム（1次フェーズ) by 徳永
 '************************************************************************
 
 '【デバッグモードフラグ】
@@ -103,4 +104,5 @@ Dim apstrSelEigyoshoName		'選択営業所名称
 Dim apstrSelShiiresakiName		'選択仕入先名称
 Dim	apstrSelJushinNaiyoName		'選択受信内容名称
 Dim apstrShiiresakiName
+Dim apintTenpogotoTankaUseKbn	'店舗毎単価使用区分
 %>

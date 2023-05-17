@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 18.10.18 文言の改善・売上ポータルから利用できるよう修正等 by 末永
 '*              : Rev 18.11.12 使用不可文字が取得できない不具合を修正 by 末永
 '*              : Rev 19.2.20  店舗セレクトがグレーアウトのまま選択できない不具合を修正(help-3612) by 末永
+'*              : Rev 23.4.24  V2A9-488トーホー様買掛システム（1次フェーズ) by 徳永
 '************************************************************************
 
 
@@ -24,6 +25,7 @@ Sub asCreateJavascriptHtml_Kensaku()
 '*              : Rev 17.2.8   No.15_031 売上速報機能（メール送信） by 佐藤
 '*              : Rev 17.4.17  掲示板メール修正対応 by 力久
 '*              : Rev 19.2.20  店舗セレクトがグレーアウトのまま選択できない不具合を修正(help-3612) by 末永
+'*              : Rev 23.4.24  V2A9-488トーホー様買掛システム（1次フェーズ) by 徳永
 '************************************************************************
     
     '-----------------------------------------------------------------------------------
@@ -307,6 +309,27 @@ $(function(){
     $("#lngKigyo_Config,#intTenpo_Config").live("change", function() {
 		asChangeKigyoSelect();
 	});
+
+    //選択された企業のデータ属性ftpnew（FTP管理パターン 0:使用しない 1:使用する）を取得
+    $("#lngKigyo_Config").live("change", function() {
+        var xDataFtpNew = $("option:selected",this).data("ftpnew");
+
+        //新規登録の場合のみ処理を行う
+        if ($(".clsInsert_Config").css('display') != 'none') {
+            //選択された企業のFTP管理パターンが「トーホー（発注）」の場合
+            if(xDataFtpNew == 1){
+                //即時、即時用メッセージを表示
+                $("#selSendingSokuji").removeClass("nodisp");
+                $("#divSendTimeMessage_Juchu").hide();
+                $("#divSendTimeMessage_TohoHacchu").show();
+            }else{
+                //即時、即時用メッセージを非表示
+                $("#selSendingSokuji").addClass("nodisp");
+                $("#divSendTimeMessage_Juchu").show();
+                $("#divSendTimeMessage_TohoHacchu").hide();
+            }
+        }
+    });
 
 	<%'店舗名 '%>
     $("#idUriageMail_TenpoKubun input[name=lngUriageMail_TenpoKubun]").live("click", asChangeTenpoKubun);
@@ -1132,7 +1155,9 @@ function asOpenPopupMailConfigLayer(vMode,vIdx) {
         <% Else %>
         $("#tdSelShiiresaki").addClass("cell_header_search ShiiresakiSearchAreaOpenerSecond");
         $("#tdSelEigyosho").addClass("cell_header_search EigyoshoSearchAreaOpenerSecond");
-        $("#tdSelTenpo").addClass("cell_header_search TenpoSearchAreaOpenerSecond");	
+        $("#tdSelTenpo").addClass("cell_header_search TenpoSearchAreaOpenerSecond");
+
+
         <% End If %>
         } else {
         <%'修正時'%>
@@ -1179,13 +1204,10 @@ function asOpenPopupMailConfigLayer(vMode,vIdx) {
 				    $("#trSending").show();
 					$("#divJuchuOshirase").show();
 					$("#divSendTime").show();
-					$("#divSendTimeMessage_Juchu").show();
-                    //企業名変更時の処理（送信時刻）
-                    //「即時」項目の初期化
-                    if(!$("#selSendingSokuji").length){
-                        $(this).remove();
-                        $("#selSendingTime > option").eq(0).after("<option id='selSendingSokuji'value='99:99' class='nodisp'>即時</option>");
-                    }
+                    
+                    //トーホー（発注）対象企業選択時の処理（送信時刻）
+                    asChangeTenpogotoTankaUseKbn($("#intTenpogotoTankaUseKbn_Meisai_" + vIdx).val());
+
 				    break;
 				case "<% cwStr(P_CON_KBN_GYOMU_KEIJIBAN) %>":
 					<% If apstrWkComType = CON_SIIRE Then %>
@@ -1222,9 +1244,6 @@ function asOpenPopupMailConfigLayer(vMode,vIdx) {
 					$("#divSendTimeMessage_Hacchu").show();
 					break;
                 }
-
-                <%'「受信のお知らせ」の場合のみ、企業選択時、送信時刻「即時」の表示切替制御' %>
-                asChange_KigyoSelect();
 
             } catch (e) {
                 asShowMessage("<% Response.Write MSG_ERR001 %>");
@@ -1339,47 +1358,13 @@ function asInsert_UriageMailConfig(vMode,vIdx) {
 
 <%'
 '************************************************************************
-'*  JS関数名    : asChange_KigyoSelect
-'*  機能概要    : メール受信設定（受注のお知らせ）レイヤの企業名変更時処理
-'*  引数        : なし
-'*  備考        : なし
-'*  更新履歴    : Rev 23.4.24  V2A9-488トーホー様買掛システム（1次フェーズ) by 徳永
-'************************************************************************
-%>
-
-function asChange_KigyoSelect() {
- 
-    $("#lngKigyo_Config").change(function() {
-
-        //企業セレクトボックスを変更した場合、受注のお知らせレイヤであれば処理
-        if($("#intGyomuNaiyo").val() == 0){
-            var xDataFtpNew = $("option:selected",this).data("ftpnew");
-            //選択された企業のFTP管理パターンが「トーホー（発注）」の場合
-            if(xDataFtpNew == 1){
-                $("#selSendingTime > option").eq(1).removeClass("nodisp");
-                $('#selSendingTime').val("");
-                $("#divSendTimeMessage_Juchu").css("display","none");
-                $("#divSendTimeMessage_TohoHacchu").removeClass("nodisp");
-            }else{
-                $("#selSendingTime > option").eq(1).addClass("nodisp");
-                $('#selSendingTime').val("");
-                $("#divSendTimeMessage_Juchu").css("display","block");
-                $("#divSendTimeMessage_TohoHacchu").addClass("nodisp");
-            }
-        }
-
-    });
-
-}
-
-<%'
-'************************************************************************
 '*  JS関数名    : asInitialize_Config
 '*  機能概要    : メール受信設定レイヤの表示初期化処理
 '*  引数        : vResetFlg : リセットフラグ
 '*  備考        : 
 '*  更新履歴    : Rev 15.5.21 新規作成 by 末永
 '*              : Rev 17.4.17  掲示板メール修正対応 by 力久
+'*              : Rev 23.4.24  V2A9-488トーホー様買掛システム（1次フェーズ) by 徳永
 '************************************************************************
 %>
 function asInitialize_Config(vResetFlg) {
@@ -1397,12 +1382,13 @@ function asInitialize_Config(vResetFlg) {
     $("#rdoShokuzaiMeisaiDispKbn_" + apResultMailConfigLayer.intShokuzaiMeisaiDispKbn).prop("checked",true);
     $("#rdoJuchuMeisaiDispKbn_" + apResultMailConfigLayer.intJuchuMeisaiDispKbn).prop("checked",true);
     $("#rdoSendingKbn_" + apResultMailConfigLayer.intSendingKbn).prop("checked",true);
-
+    $("#intTenpogotoTankaUseKbn_Config").val(apResultMailConfigLayer.intTenpogotoTankaUseKbn);
+    
     $('#selSendingTime option').filter(function(index){
-    	return $(this).text() !== apResultMailConfigLayer.strSendingTime; 
+    	return $(this).val() !== apResultMailConfigLayer.strSendingTime; 
     }).prop('selected', false);
 	$('#selSendingTime option').filter(function(index){
-    	return $(this).text() === apResultMailConfigLayer.strSendingTime; 
+    	return $(this).val() === apResultMailConfigLayer.strSendingTime; 
     }).prop('selected', true);
     $("#lblSelectCdName").text(apResultMailConfigLayer.strSelectCdName);
     $("#intGyomuNaiyo").val(apResultMailConfigLayer.intGyomuNaiyo);
@@ -1650,8 +1636,8 @@ function asCopy_Back() {
 '************************************************************************
 '*  JS関数名    : asChangeSelectKbn
 '*  機能概要    : 選択区分変更時処理
-'*  引数        : vMessage : 指定メッセージ
-'*  備考        : 
+'*  引数        : 
+'*  備考        : 無し
 '*  更新履歴    : Rev 15.5.21 新規作成 by 末永
 '************************************************************************
 %>
@@ -1668,10 +1654,34 @@ function asChangeSelectKbn() {
 
 function asChangeKigyoSelect() {
     if ($("#lngKigyo_Config").prop("selectedIndex") == 0 || $("input[name=rdoSelectKbn]:checked").val() == "<% cwStr(P_CON_KBN_SELECT_EIGYOSHO) %>") {	
-		$("#intTenpo_Config").prop("disabled",true);
-	} else {
-		$("#intTenpo_Config").prop("disabled",false);
-	}		
+        $("#intTenpo_Config").prop("disabled",true);
+    } else {
+        $("#intTenpo_Config").prop("disabled",false);
+    }
+}
+
+<%'
+'************************************************************************
+'*  JS関数名    : asChangeTenpogotoTankaUseKbn
+'*  機能概要    : 店舗毎単価使用区分フラグ
+'*  引数        : vTenpogotoTankaUseKbn: 0:使用しない 1:使用する
+'*  備考        : 無し
+'*  更新履歴    : Rev 23.4.24  V2A9-488トーホー様買掛システム（1次フェーズ) by 徳永
+'************************************************************************
+%>
+
+function asChangeTenpogotoTankaUseKbn(vTenpogotoTankaUseKbn) {
+
+    if(vTenpogotoTankaUseKbn == 1){
+        $("#selSendingSokuji").removeClass("nodisp");
+        $("#divSendTimeMessage_Juchu").hide();
+        $("#divSendTimeMessage_TohoHacchu").show();
+    }else{
+        $("#selSendingSokuji").addClass("nodisp");
+        $("#divSendTimeMessage_Juchu").show();
+        $("#divSendTimeMessage_TohoHacchu").hide();
+    }
+
 }
 
 <%
