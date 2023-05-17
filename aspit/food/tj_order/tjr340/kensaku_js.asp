@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 検索画面のJavaScript
 '*  備考        : 
 '*  更新履歴    : Rev 16.5.20 新規作成 by 力久
+'*			    : Rev 23.5.11 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 
 
@@ -16,6 +17,7 @@ Sub asCreateJavascriptHtml_Kensaku()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 16.5.20 新規作成 by 力久
+'*			    : Rev 23.5.11 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
     
     '-----------------------------------------------------------------------------------
@@ -24,6 +26,9 @@ Sub asCreateJavascriptHtml_Kensaku()
     ' (レイヤで使う検索レイヤもここで定義します)
     '-----------------------------------------------------------------------------------
     If apblnIsShiire Then
+        '営業所セレクトを使用
+        Call csIncludeEigyoshoSelectHeader_Shiiresaki("idEigyoshoSelector", agblnDebugMode)
+        Call csIncludeEigyoshoSearchHeader_Shiiresaki(True, agblnDebugMode)
         '企業セレクトを使用
         Call asIncludeKigyoSelectHeader_Shiiresaki("idKigyoSelector", agblnDebugMode)
         Call asIncludeKigyoSearchHeader_Shiiresaki(True, agblnDebugMode)

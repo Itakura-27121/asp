@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.5.25 備考登録内容によりキー違反になる不具合対応 by 力久
 '*              : Rev 18.2.8 【保守対応】複数の発注者が存在する場合の伝票不具合修正（help-1711） by 末永
 '*			    : Rev 19.7.9    軽減税率対応(s-57)のため処理を追加 by 小川
+'*			    : Rev 23.5.11 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 
 Function afGetMessage(ByVal vErrorCode)
@@ -216,6 +217,41 @@ Function afIsSoftMeritKigyo()
 
 End Function
 
+Function selectExistAllEigyoshoControlFlg()
+    '************************************************************************
+    '*  関数名      : Function afselectExistAll()
+    '*  機能概要    : ログイン営業所CD = 0 かつ M_仕入先.営業所無しユーザ全営業所操作フラグ = True であるかどうか判定
+    '*  引数        : なし
+	'*  戻り値      : True/False
+    '*  備考        : TJR240からコピー
+	'*  更新履歴    : Rev 23.4.28 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+    '************************************************************************
+	Dim xSql
+	Dim xParameterList
+    Dim rListTbl()
+    Dim rListCnt
+    selectExistAllEigyoshoControlFlg = False
+	Set xParameterList = New ParameterList
+	
+	xSql = "SELECT"
+	xSql = xSql & " [M_仕入先].[営業所無しユーザ全営業所操作フラグ]"
+	xSql = xSql & " FROM [M_仕入先] WITH(NOLOCK)" 
+	xSql = xSql & " WHERE [M_仕入先].[仕入先CD] = ?"
+	Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)			'仕入先CD:Numeric(8, 0)
+	
+	Select Case cfMkArraySearchData_Param(xSql, xParameterList, rListCnt, rListTbl, "selectExistAllEigyoshoControlFlg(meisai_vbs.asp)", agstrLogName, agblnDebugMode)
+	Case SQL_SUCCESS
+		'SQL_SUCCESS
+        If aplngLogonEigyoshoCd = 0 Then
+	        apblnEigyoshoResultFlg = rListTbl(0, 0)
+        End If
+		selectExistAllEigyoshoControlFlg = True
+	Case Else
+	End Select
+	Set xParameterList = Nothing
+
+End Function
+
 Function afSelectKigyoShortName(ByVal vKigyoCode)
 '************************************************************************
 '*  関数名      : Function afSelectKigyoShortName
@@ -402,6 +438,7 @@ Sub asCreateHacchuNouhinSql(ByVal vMode, ByRef rSql, ByRef rParameterList)
 '*              : Rev 17.3.1  No.16_090 発注書兼納品書　項目追加 by 藤本
 '*              : Rev 17.5.25 備考登録内容によりキー違反になる不具合対応 by 力久
 '*			    : Rev 19.7.9    軽減税率対応(s-57)のため処理を追加 by 小川
+'*			    : Rev 23.5.11 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
     Dim xArray
     Dim xIdx
@@ -746,7 +783,7 @@ Sub asCreateHacchuNouhinSql(ByVal vMode, ByRef rSql, ByRef rParameterList)
     rSql = rSql & "         AND M_発注ｺﾝﾄﾛｰﾙ.ｿﾌﾒﾘ使用ﾌﾗｸﾞ = 1 "
     '検索条件WHERE句作成
     Call asCreateSearchJyoken(P_CON_AFTER_SHUKKA1, rSql, rParameterList)
-    If apstrWkComType = CON_SIIRE Then
+    If apstrWkComType = CON_SIIRE AND Not(apblnEigyoshoResultFlg) Then
         If aplngLogonEigyoshoCd = 0 Then
             rSql = rSql & " AND M_仕入先.発注区分 < 3 "
         Else
@@ -871,7 +908,7 @@ Sub asCreateHacchuNouhinSql(ByVal vMode, ByRef rSql, ByRef rParameterList)
     '検索条件WHERE句作成
     Call asCreateSearchJyoken(P_CON_AFTER_SHUKKA2, rSql, rParameterList)
 
-    If apstrWkComType = CON_SIIRE Then
+    If apstrWkComType = CON_SIIRE AND Not(apblnEigyoshoResultFlg) Then
         If aplngLogonEigyoshoCd = 0 Then
             rSql = rSql & " AND M_仕入先.発注区分 > 2 "
         Else
@@ -914,6 +951,7 @@ Sub asCreateSearchJyoken(ByVal vMode, ByRef rSql, ByRef rParameterList)
 '*  　　        : ByRef rParameterList    :   パラメータリスト
 '*  備考        :
 '*  更新履歴    : Rev 16.5.20 新規作成 by 力久
+'*			    : Rev 23.5.11 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
     Dim xArray
     Dim xIdx
@@ -995,8 +1033,15 @@ Sub asCreateSearchJyoken(ByVal vMode, ByRef rSql, ByRef rParameterList)
     If apstrWkComType = CON_SIIRE Then
         rSql = rSql & " AND " & xCommonTableName & ".仕入先CD = ? "
         Call rParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)        '仕入先コード, numeric(8, 0)
-        rSql = rSql & " AND " & xCommonTableName & "." & xEigyousho & " = ? "
-        Call rParameterList.AddNumeric(aplngLogonEigyoshoCd, 4, 0)          '営業所コード, numeric(4, 0)
+        If Not(apblnEigyoshoResultFlg) Then
+            '営業所セレクトボックスが存在しない場合
+            rSql = rSql & " AND " & xCommonTableName & "." & xEigyousho & " = ? "
+            Call rParameterList.AddNumeric(aplngLogonEigyoshoCd, 4, 0)      'ログオン営業所コード, numeric(4, 0)
+        ElseIf apstrSelectEigyoshoCode <> "9999" Then
+            '「全ての営業所」以外を選択した場合
+            rSql = rSql & " AND " & xCommonTableName & "." & xEigyousho & " = ? "
+            Call rParameterList.AddNumeric(apstrSelectEigyoshoCode, 4, 0)   '選択営業所コード, numeric(4, 0)
+        End If
         '企業を選択した場合
         If apstrSelectKigyoCode <> "" And apstrSelectKigyoCode <> "0" Then
             rSql = rSql & " AND " & xCommonTableName & ".企業CD = ? "

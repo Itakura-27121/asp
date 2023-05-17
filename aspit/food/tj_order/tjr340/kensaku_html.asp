@@ -11,6 +11,7 @@ Sub asCreateHtml_Kensaku()
 '*  備考        : 
 '*  更新履歴    : Rev 16.5.20 新規作成 by 力久
 '*              : Rev 17.3.16 共通セレクトボックスのリスト表示に必要な、営業所CDのhidden値を設定 by 末永
+'*			    : Rev 23.5.11 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
     Dim xIdx
 %>
@@ -160,6 +161,22 @@ Sub asCreateHtml_Kensaku()
                 </td>
             </tr>
         <% End If %>
+        <% If apblnEigyoshoResultFlg Then %>
+            <tr>
+                <td class="cell_header_search EigyoshoSearchAreaOpenerSecond_Shiiresaki">
+                    営業所名
+                    <img src="<% cwStr(G_CON_IMG_ICON_SEARCH_GLASS) %>" width="20px" height="20px" style="vertical-align: middle;">
+                    <input type="hidden" class="Id_SelectBox" value="idEigyoshoSelector" />
+                    <input type="hidden" class="LayerTop"  value="" />
+                    <input type="hidden" class="LayerLeft" value="350" />
+                </td>
+                <td class="cell_field" style="padding: 3px;" colspan="3">
+                    <select id="idEigyoshoSelector" class="sel_100per">
+                    </select>
+                    <input type="hidden" aspitignore="true" id="idEigyoshoSelector_9999AllAnd0None"  value="1">
+                </td>
+            </tr>
+        <%End If %>
         <% If apblnIsShiire Then %>
             <tr>
                 <td class="cell_header_search KigyoSearchAreaOpenerSecond_Shiiresaki" width="120px">
@@ -175,6 +192,7 @@ Sub asCreateHtml_Kensaku()
                     <input type="hidden" aspitignore="true" id="idKigyoSelector_InitValue"    value="0">
                     <input type="hidden" aspitignore="true" id="idKigyoSelector_FlagNoSelect" value="1">
                     <input type="hidden" aspitignore="true" id="idKigyoSelector_ValueType"    value="<% cwStr(G_CON_S_KIGYO_SELECT_VALUE_TYPE_CODE) %>">
+        			<input type="hidden" aspitignore="true" id="idKigyoSelector_IdEigyoshoSelect"  value="idEigyoshoSelector">
                 </td>
             </tr>
             <tr>
@@ -341,7 +359,8 @@ Sub asCreateHtml_Kensaku()
         <img src="<% cwStr(G_CON_IMG_BTN_SUB_RESET) %>" name="imgReset" class="img_button right" style="margin-top: 10px;"
          alt="入力リセット" title="入力リセット" />
     </div>
-    
+    <input type="hidden" id="blnEigyoshoResultFlg"      value="<%= cfIIf(apblnEigyoshoResultFlg, 1, 0) %>" />
+
     <%'セッションチェック用hidden項目%>
     <%Call csSessionCheck_hiddenHtml()%>
     <%'共通セレクトボックス・レイヤー用hidden項目 %>
@@ -385,6 +404,8 @@ Call asCreateHtml_Common_Message
     
 
 If apblnIsShiire Then
+    '営業所検索レイヤー用
+    Call csCreateEigyoshoSearchLayerHtml_Shiiresaki(True)
     '企業検索レイヤー用
     Call asCreateKigyoSearchLayerHtml_Shiiresaki(True)
     '店舗検索レイヤー用

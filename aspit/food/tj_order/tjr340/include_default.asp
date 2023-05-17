@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : includeされるファイルを一括で呼び出す（default.asp用）
 '*  備考        : default.asp以外からの利用を禁止！！！
 '*  更新履歴    : Rev 16.5.20 新規作成 by 力久
+'*			    : Rev 23.5.11 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 '★★★INCLUDEは最小限になるように調整してください★★★
 '
@@ -40,6 +41,11 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/tenpo/TenpoSelect_js.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/tenpo/TenpoSearch.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/tenpo/TenpoSearch_js.asp"-->
+
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/eigyosho/EigyoshoSelect.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/eigyosho/EigyoshoSelect_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/eigyosho/EigyoshoSearch.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/eigyosho/EigyoshoSearch_js.asp"-->
 
 <!--#INCLUDE FILE="kigyo/KigyoSelect.asp"-->
 <!--#INCLUDE FILE="kigyo/KigyoSelect_js.asp"-->

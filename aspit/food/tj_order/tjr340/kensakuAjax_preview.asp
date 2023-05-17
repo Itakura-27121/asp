@@ -21,6 +21,7 @@ Response.Clear()
 '*              : Rev 17.5.25 備考登録内容によりキー違反になる不具合対応 by 力久
 '*              : Rev 17.10.20 【保守対応】複数の発注者が存在する場合の伝票不具合修正（help-1711） by 力久
 '*			    : Rev 19.7.9    軽減税率対応(s-57)のため処理を追加 by 小川
+'*			    : Rev 23.5.11 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
     
     '--------------------------------------------------------
@@ -57,6 +58,7 @@ Response.Clear()
         aplngNouhinDayShitei        = apRequestDataMap.GetLng("lngNouhinDayShitei", P_CON_DATE_SHITEI_SINGLE)
         apdateNouhinDayDateFrom     = apRequestDataMap.GetStr("dateNouhinDayDateFrom")
         apdateNouhinDayDateTo       = apRequestDataMap.GetStr("dateNouhinDayDateTo")
+        apstrSelectEigyoshoCode     = apRequestDataMap.GetStr("idEigyoshoSelector")
         apstrKigyoCode              = apRequestDataMap.GetStr("idKigyoSelector")
         apstrTenpoCode              = apRequestDataMap.GetStr("idTenpoSelector")
     Else

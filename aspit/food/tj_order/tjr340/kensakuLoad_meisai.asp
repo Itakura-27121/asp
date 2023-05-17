@@ -15,6 +15,7 @@ Response.Clear()
 '*  備考        : 
 '*  更新履歴    : Rev 16.5.20 新規作成 by 力久
 '*              : Rev 17.5.25 備考登録内容によりキー違反になる不具合対応 by 力久
+'*			    : Rev 23.5.11 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
     Dim agOutputCheckFlg
 
@@ -36,6 +37,8 @@ Response.Clear()
     aplngCurrentPage            = apRequestDataMap.GetLng("lngCurrentPage", 1)
     apstrSourceId               = apRequestDataMap.GetStr("strSourceId")
 
+    apblnEigyoshoResultFlg                = apRequestDataMap.GetBool("blnEigyoshoResultFlg")
+
     If apstrSourceId = "" Then 
         aplngHikaeOutput            = apRequestDataMap.GetLng("lngHikaeOutput", P_CON_HIKAE_OUTPUT_ON)
     Else
@@ -53,6 +56,7 @@ Response.Clear()
         aplngNouhinDayShitei        = apRequestDataMap.GetLng("lngNouhinDayShitei", P_CON_DATE_SHITEI_SINGLE)
         apdateNouhinDayDateFrom     = apRequestDataMap.GetStr("dateNouhinDayDateFrom")
         apdateNouhinDayDateTo       = apRequestDataMap.GetStr("dateNouhinDayDateTo")
+        apstrSelectEigyoshoCode     = apRequestDataMap.GetStr("idEigyoshoSelector")
         apstrKigyoCode              = apRequestDataMap.GetStr("idKigyoSelector")
         apstrTenpoCode              = apRequestDataMap.GetStr("idTenpoSelector")
     Else

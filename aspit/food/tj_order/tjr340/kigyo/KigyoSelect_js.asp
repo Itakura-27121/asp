@@ -5,6 +5,7 @@
 '*  機能概要        : 企業セレクト(仕入先ログイン用)共通Javascript処理
 '*  備考            : 
 '*  更新履歴    : Rev 16.5.20 新規作成 by 力久
+'*			    : Rev 23.5.11 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 
 Sub asIncludeKigyoSelectHeader_Shiiresaki(ByVal vstrSelectBoxId, ByVal vblnDebugMode)
@@ -17,12 +18,14 @@ Sub asIncludeKigyoSelectHeader_Shiiresaki(ByVal vstrSelectBoxId, ByVal vblnDebug
 '*              : ・(ID名)_InitValue         : 初期選択値
 '*              : ・(ID名)_FlagNoSelect      : 選択無し表示フラグ(0:表示しない 1:表示する)
 '*              : ・(ID名)_NoSelectLabelType : 選択なし項目のラベル区分(0:"選択無し"、3:"全企業")
+'*              : ・(ID名)_IdEigyoshoSelect  : 連動させる連動元セレクトボックスのID(例："idEigyoshoSelector"・省略時連動無し)
 '*              : ・(ID名)_ValueType         : 値の持ち方（0:企業CD、その他:エラー）
 '*              : セレクトボックスの中身について、以下の通り
 '*              : ・vintValueType＝100(G_CON_S_KIGYO_SELECT_VALUE_TYPE_CODE)
 '*              :   Value : 企業CD
 '*              :   Text  : 企業名称
 '*  更新履歴    : Rev 16.5.20 新規作成 by 力久
+'*			    : Rev 23.5.11 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 '■定数（Ajaxタイムアウト(msec)）
 Const X_CON_AJAX_TIMEOUT = 10000
@@ -43,12 +46,15 @@ Dim xId_ValueType
 	xId_FlagNoSelect		= xId_SelectBox & "_FlagNoSelect"
 	xId_NoSelectLabelType	= xId_SelectBox & "_NoSelectLabelType"
 	xId_ValueType			= xId_SelectBox & "_ValueType"
+Dim xId_IdEigyoshoSelect
+	xId_IdEigyoshoSelect	= xId_SelectBox & "_IdEigyoshoSelect"
 
 '■変数（javaScript変数）
 Dim xAg_InitValue
 Dim xAg_FlagNoSelect
 Dim xAg_NoSelectLabelType
 Dim xAg_ValueType
+Dim xAg_IdEigyoshoSelect
 Dim xAg_SetValue			'設定値
 Dim xAg_IsValueUnique		'ValueTypeが一意性を持ち、日本語を含まない場合True(主キー・店舗INDEX等)
 Dim xAg_InitFlag			'初期表示フラグ
@@ -58,6 +64,7 @@ Dim xAg_LoadFlag			'ロード中フラグ
 	xAg_FlagNoSelect		= "ag_" & xId_SelectBox & "_FlagNoSelect"
 	xAg_NoSelectLabelType	= "ag_" & xId_SelectBox & "_NoSelectLabelType"
 	xAg_ValueType			= "ag_" & xId_SelectBox & "_ValueType"
+	xAg_IdEigyoshoSelect	= "ag_" & xId_SelectBox & "_IdEigyoshoSelect"
 	xAg_SetValue			= "ag_" & xId_SelectBox & "_SetValue"
 	xAg_IsValueUnique		= "ag_" & xId_SelectBox & "_IsValueUnique"
 	xAg_InitFlag			= "ag_" & xId_SelectBox & "_InitFlag"
@@ -72,6 +79,7 @@ var <% = xAg_InitValue			%> = "0";
 var <% = xAg_FlagNoSelect		%> = "1";
 var <% = xAg_NoSelectLabelType	%> = "<% = G_CON_NOSELECT_LABEL_TYPE_DEFAULT %>";
 var <% = xAg_ValueType			%> = "<% = G_CON_S_KIGYO_SELECT_VALUE_TYPE_CODE %>";
+var <% = xAg_IdEigyoshoSelect	%> = "";
 var <% = xAg_SetValue			%> = "0";
 var <% = xAg_IsValueUnique		%> = false;
 var <% = xAg_InitFlag			%> = true;
@@ -85,6 +93,7 @@ $(function(){
 		if ($("#<% = xId_InitValue			%>").size() != 0) {<% = xAg_InitValue			%> = $("#<% = xId_InitValue			%>").val();}
 		if ($("#<% = xId_FlagNoSelect		%>").size() != 0) {<% = xAg_FlagNoSelect		%> = $("#<% = xId_FlagNoSelect		%>").val();}
 		if ($("#<% = xId_NoSelectLabelType	%>").size() != 0) {<% = xAg_NoSelectLabelType	%> = $("#<% = xId_NoSelectLabelType	%>").val();}
+		if ($("#<% = xId_IdEigyoshoSelect	%>").size() != 0) {<% = xAg_IdEigyoshoSelect	%> = $("#<% = xId_IdEigyoshoSelect	%>").val();}
 		if ($("#<% = xId_ValueType			%>").size() != 0) {<% = xAg_ValueType			%> = $("#<% = xId_ValueType			%>").val();}
 		switch (<% = xAg_ValueType %>) {
 		case "<% = G_CON_S_KIGYO_SELECT_VALUE_TYPE_CODE %>":
@@ -128,19 +137,33 @@ $(function(){
 			return false;
 		});
 	}
-	<%
-	' 所属フォームリセット時処理
-	' ・内容初期化処理呼出
-	%>
-	if (agSelect_Common_FormId != "") {
-		$("#" + agSelect_Common_FormId).bind("reset", function() {
-			<% = xAg_InitFlag %> = true;
-			<% = xAg_SetValue %> = <% = xAg_InitValue %>;
-			afLoadSelect_<% = xId_SelectBox %>();
-		});
-	}
-	<% '初回の内容初期化処理呼出 %>
-	afLoadSelect_<% = xId_SelectBox %>();
+    if (<% = xAg_IdEigyoshoSelect %> != "" && cfIsSingleSelectBox(<% = xAg_IdEigyoshoSelect %>)) {
+        //営業所連動あり
+        $("#" + <% = xAg_IdEigyoshoSelect %>).change(function(){
+            afLoadSelect_<% = xId_SelectBox %>();
+        });
+        if (agSelect_Common_FormId != "") {
+            $("#" + agSelect_Common_FormId).bind("reset", function() {
+                <% = xAg_SetValue %> = <% = xAg_InitValue %>;
+                <% = xAg_InitFlag %> = true;
+            });
+        }
+    } else {
+        //連動無し
+		<%
+		' 所属フォームリセット時処理
+		' ・内容初期化処理呼出
+		%>
+		if (agSelect_Common_FormId != "") {
+			$("#" + agSelect_Common_FormId).bind("reset", function() {
+				<% = xAg_InitFlag %> = true;
+				<% = xAg_SetValue %> = <% = xAg_InitValue %>;
+				afLoadSelect_<% = xId_SelectBox %>();
+			});
+		}
+		<% '初回の内容初期化処理呼出 %>
+		afLoadSelect_<% = xId_SelectBox %>();
+    }
 })
 <%
 '************************************************************************
@@ -149,6 +172,7 @@ $(function(){
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 16.5.20 新規作成 by 力久
+'*			    : Rev 23.5.11 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 %>
 function afLoadSelect_<% = xId_SelectBox %>() {
@@ -167,6 +191,12 @@ function afLoadSelect_<% = xId_SelectBox %>() {
 	<%' セレクトボックス無効化 %>
 	<% = xAg_DisabledFlag %> = $("#<% = xId_SelectBox %>").prop("disabled");
 	$("#<% = xId_SelectBox %>").prop("disabled", true);
+
+    <%' 選択営業所CD取得 %>
+    var xEigyoshoCode = agSelect_Common_LogonEigyoshoCd;
+    if (cfIsSingleSelectBox(<% = xAg_IdEigyoshoSelect %>)) {
+        xEigyoshoCode = $("#" + <% = xAg_IdEigyoshoSelect %>).val();
+    }
 	
 	<%' Ajax処理実施 %>
 	$.ajaxSetup({timeout:<% = X_CON_AJAX_TIMEOUT %>, type:"POST"});
@@ -176,7 +206,7 @@ function afLoadSelect_<% = xId_SelectBox %>() {
 			, intMstReferType			: agSelect_Common_MstReferType
 			, intFlagMaintenanceOnly	: agSelect_Common_FlagMaintenanceOnly
 			, lngLogonShiiresakiCd		: agSelect_Common_LogonShiiresakiCd
-			, intLogonEigyoshoCd		: agSelect_Common_LogonEigyoshoCd
+			, intLogonEigyoshoCd		: xEigyoshoCode
 			, intTenpoKubun				: agSelect_Common_TenpoKubun
 			, strKitenDay				: agSelect_Common_KitenDay
 			, intFlgNoSelect			: <% = xAg_FlagNoSelect %>
