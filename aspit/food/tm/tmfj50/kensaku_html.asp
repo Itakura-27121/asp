@@ -322,37 +322,6 @@ Sub asCreateHtml_MailAddressLayer()
 <%
 End Sub
 
-Sub asCreateSoushinTimeTbl(vDataTbl)
-
-'************************************************************************
-'*  関数名      : Sub asCreateSoushinTimeTbl()
-'*  機能概要    : 送信時刻セレクトボックスの生成（即時対応）
-'*  引数        : vDataTbl：セレクトボックス生成元データ
-'*  備考        : 
-'*  更新履歴    : Rev 23.4.24  V2A9-488トーホー様買掛システム（1次フェーズ) by 徳永          
-'************************************************************************
-Dim xIdx
-Dim xValue
-Dim xLabel
-Dim xstrValue
-
-    For xIdx = 0 To UBound(vDataTbl, 2)
-		xValue = vDataTbl(0, xIdx)
-		xLabel = cfHtmlEncode(vDataTbl(1, xIdx))
-		If IsNull(xValue) Then
-			xstrValue = ""
-		Else
-			xstrValue = CStr(xValue)
-		End If
-		If xstrValue = "" Then
-			Response.Write "<option value=""" & xValue & """ selected>" & xLabel & "</option>" & vbCrLf
-		Else
-			Response.Write "<option value=""" & xValue & """>" & xLabel & "</option>" & vbCrLf
-		End If
-	Next
-
-End Sub
-
 Sub asCreateHtml_MailConfigLayer()
 '************************************************************************
 '*  関数名      : Sub asCreateHtml_MailConfigLayer()
@@ -691,7 +660,13 @@ Dim xIdx
 					</td>
 					<td class="cell_field" nowrap>
 						<select id="selSendingTime" name="selSendingTime">
-						<% Call asCreateSoushinTimeTbl(xShoshinTimeTbl) %>
+						<% For xIdx = 0 To 47 %>
+                            <% If xShoshinTimeTbl(0,xIdx) = "" Then %>
+				                <option value="" selected></option>
+                            <% Else %>
+                                <option value="<% cwStr(xShoshinTimeTbl(0,xIdx)) %>"><% cwStr(xShoshinTimeTbl(1,xIdx)) %></option>
+                            <% End If %>
+			            <% Next %>
 						</select>
 					</td>
 				</tr>
