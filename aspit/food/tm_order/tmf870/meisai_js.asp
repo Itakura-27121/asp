@@ -13,6 +13,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*              : Rev 14.5.19 追加配送設定機能追加 by 内田
 '*              : Rev 14.9.29 追加配送設定機能を追加(文言修正) by 森川
 '*              : Rev 15.6.19 No.15_010 配送設定チェック改修 by 安田
+'*              : Rev 23.5.11 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -529,6 +530,7 @@ function asDisplay_CallBack(text, status) {
 '*  更新履歴    : Rev 13.9.30 新規作成 by 内田
 '*              : Rev 14.5.19 追加配送設定機能追加 by 内田
 '*              : Rev 14.9.29 追加配送設定機能を追加(文言修正) by 森川
+'*              : Rev 23.5.11 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
 %>
 function asOpenPopupHaisoSettei(vObj, vBtnKbn) {
@@ -547,7 +549,8 @@ function asOpenPopupHaisoSettei(vObj, vBtnKbn) {
     }
 
 	// 明細Divをクリア
-	$("#idHaisoSetteiLayerMeisai").html("");
+    $("#idHaisoSetteiLayerMeisai").html("");
+    $("#idHaisoSetteiLayerMeisai_Message").html("");
 	$("#idHaisoSetteiLayer").hide();
 	// 一番上にScrollTopさせる
 	$(window).scrollTop(0);
@@ -574,8 +577,7 @@ function asOpenPopupHaisoSettei(vObj, vBtnKbn) {
 		, intTuikaHaisoKbn  : xTuikaHaisoKbn
 	}
 	asDebugShowMap(xDataMap)
-    $("#idHaisoSetteiLayerMeisai").hide();
-    $("#idHaisoSetteiLayerMeisai_Message").load
+    $("#idHaisoSetteiLayerMeisai").load
 		(  "../tmf870/HaisoSettei_layer_ajax.asp"
 		  , xDataMap
 		  , function(text, status) {asOpenPopupHaisoSetteiLayer_CallBack(text, status);}
@@ -652,6 +654,7 @@ function asOpenPopupHaisoSetteiLayer_CallBack(text, status) {
 '*  更新履歴    : Rev 13.9.30 新規作成 by 内田
 '*              : Rev 14.5.19 追加配送設定機能追加 by 内田
 '*              : Rev 14.9.29 追加配送設定機能を追加(文言修正) by 森川
+'*              : Rev 23.5.11 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
 %>
 function asOpenPopupShimejikanSettei(vObj, vBtnKbn) {
@@ -670,7 +673,8 @@ function asOpenPopupShimejikanSettei(vObj, vBtnKbn) {
     }
 
 	// 明細Divをクリア
-	$("#idShimejikanSetteiLayerMeisai").html("");
+    $("#idShimejikanSetteiLayerMeisai").html("");
+    $("#idShimejikanSetteiLayerMeisai_Message").html("");
 	$("#idShimejikanSetteiLayer").hide();
 	// 一番上にScrollTopさせる
 	$(window).scrollTop(0);
@@ -698,8 +702,7 @@ function asOpenPopupShimejikanSettei(vObj, vBtnKbn) {
 	}
 
 	asDebugShowMap(xDataMap)
-	$("#idShimejikanSetteiLayerMeisai").hide();
-	$("#idShimejikanSetteiLayerMeisai_Message").load
+    $("#idShimejikanSetteiLayerMeisai").load
 		(  "../tmf870/ShimejikanSettei_layer_ajax.asp"
 		  , xDataMap
 		  , function(text, status) {asOpenPopupShimejikanSetteiLayer_CallBack(text, status);}
@@ -1229,6 +1232,7 @@ function asUpdateConfirm_CallBack(text, status, xHaisoShimeKbn) {
 '*	備考        : 無し
 '*  更新履歴    : Rev 13.9.30 新規作成 by 内田
 '*              : Rev 14.5.19 追加配送設定機能追加 by 内田
+'*              : Rev 23.5.11 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
 %>
 function afHaisoUpdate(){
@@ -1286,7 +1290,8 @@ function afHaisoUpdate(){
 	}
 
 	asDebugShowMap(xDataMap)
-	$("#idHaisoSetteiLayerMeisai").load
+	$("#idHaisoSetteiLayerMeisai").hide();
+	$("#idHaisoSetteiLayerMeisai_Message").load
 		(  "../tmf870/meisai_Update_ajax.asp"
 		  , xDataMap
 		  , function(text, status) {asHaiso_ShimejikanUpdate_CallBack(text, status);}
@@ -1451,6 +1456,7 @@ function afHaisoInputCheck(){
 '*	備考        : 無し
 '*  更新履歴    : Rev 13.9.30 新規作成 by 内田
 '*              : Rev 14.5.19 追加配送設定機能追加 by 内田
+'*              : Rev 23.5.11 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
 %>
 function afShimejikanUpdate(){
@@ -1486,7 +1492,8 @@ function afShimejikanUpdate(){
 	}
 
 	asDebugShowMap(xDataMap)
-	$("#idShimejikanSetteiLayerMeisai").load
+	$("#idShimejikanSetteiLayerMeisai").hide();
+    $("#idShimejikanSetteiLayerMeisai_Message").load
 		(  "../tmf870/meisai_Update_ajax.asp"
 		  , xDataMap
 		  , function(text, status) {asHaiso_ShimejikanUpdate_CallBack(text, status);}
@@ -1495,8 +1502,6 @@ function afShimejikanUpdate(){
 function asHaiso_ShimejikanUpdate_CallBack(text, status) {
 	// セッション切れチェック
     if (!csSessionCheck_Ajax(text)) {return;}
-
-    console.log(text);
 	// 処理結果確認
 	if (status == "success") {
 		switch (text) {
@@ -1509,17 +1514,21 @@ function asHaiso_ShimejikanUpdate_CallBack(text, status) {
 			afShowMessage("<%= MSG_ERR001%>");
 			break;
 		default:
-		    // 不正パターン
-		    var array = text.split("/");
-		    if (array[0] === "data_NG") {
-		        alert(array[1]);
+		    var xArray = text.split("/");
+		    if (xArray[0] === "data_NG") {
+		        // ﾘｰﾄﾞﾀｲﾑと締時間の組み合わせが不正の場合
+		        $(afCreateLayerPrefix()).show();
+		        asCreateAlertMessage();
+		        $(afCreateLayerPrefix() + "_Message").hide();
 		    } else {
 		        // 正常終了
+		        $(afCreateLayerPrefix() + "_Message").show();
 		        $("img[name=imgSystem]").css("display", "none");
+		        asMeisaiModifySelect();
 		        //明細画面リロード
 		        afPageMove(document.getElementById("selPage"));
 		    }
-			break;
+		    break;
 		}
 	} else {
 		// ajaxエラー
@@ -1823,7 +1832,8 @@ function afHaisoDelete(){
 	}
 
 	asDebugShowMap(xDataMap)
-	$("#idHaisoSetteiLayerMeisai").load
+	$("#idHaisoSetteiLayerMeisai").hide();
+	$("#idHaisoSetteiLayerMeisai_Message").load
 		(  "../tmf870/meisai_Update_ajax.asp"
 		  , xDataMap
 		  , function(text, status) {asHaiso_ShimejikanDelete_CallBack(text, status);}
@@ -1839,6 +1849,7 @@ function afHaisoDelete(){
 '*	備考        : 無し
 '*  更新履歴    : Rev 13.9.30 新規作成 by 内田
 '*              : Rev 14.5.19 追加配送設定機能追加 by 内田
+'*              : Rev 23.5.11 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
 %>
 function afShimejikanDelete(){
@@ -1865,7 +1876,8 @@ function afShimejikanDelete(){
 	}
 
 	asDebugShowMap(xDataMap)
-	$("#idShimejikanSetteiLayerMeisai").load
+	$("#idShimejikanSetteiLayerMeisai").hide();
+	$("#idShimejikanSetteiLayerMeisai_Message").load
 		(  "../tmf870/meisai_Update_ajax.asp"
 		  , xDataMap
 		  , function(text, status) {asHaiso_ShimejikanDelete_CallBack(text, status);}
@@ -1887,13 +1899,17 @@ function asHaiso_ShimejikanDelete_CallBack(text, status) {
 			afShowMessage("<%= MSG_ERR001%>");
 			break;
 		default:
-		    // 不正パターン
-		    var array = text.split("/");
-		    if (array[0] === "data_NG") {
-		        alert(array[1]);
+		    var xArray = text.split("/");
+		    if (xArray[0] === "data_NG") {
+		        // ﾘｰﾄﾞﾀｲﾑと締時間の組み合わせが不正の場合
+		        $(afCreateLayerPrefix()).show();
+		        asCreateAlertMessage();
+		        $(afCreateLayerPrefix() + "_Message").hide();
 		    } else {
 		        // 正常終了
+		        $(afCreateLayerPrefix() + "_Message").show();
 		        $("img[name=imgSystem]").css("display", "none");
+		        asMeisaiModifySelect();
 		        //明細画面リロード
 		        afPageMove(document.getElementById("selPage"));
 		    }
@@ -1974,6 +1990,130 @@ function asSMeisaiModify(){
     return true;
 
 }
+
+<%
+'************************************************************************
+'*	JS関数名    : asMeisaiModifySelect
+'*	機能概要    : 明細変更フラグ使用切り分け
+'*	引数        : 無し
+'*	備考        : 無し
+'*  更新履歴    : Rev 23.5.11 新規作成 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
+'************************************************************************
+%>
+function asMeisaiModifySelect(){
+
+    if ($("#hidBtnKbn").val() === "1") {
+        $("#hidInputMeisaiModify").val('false');
+    } else if ($("#hidBtnKbn").val() === "2") {
+        $("#hidSInputMeisaiModify").val('false');
+    }
+    return true;
+}
+
+<%
+'************************************************************************
+'*	JS関数名    : afCreateLayerPrefix
+'*	機能概要    : レイヤーに合わせたidのプレフィックスを返却する
+'*	引数        : 無し
+'*	戻り値      : xPrefix : idのプレフィックス
+'*	備考        : 無し
+'*  更新履歴    : Rev 23.5.11 新規作成 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
+'************************************************************************
+%>
+function afCreateLayerPrefix(){
+    var xPrefix = "";
+
+    if ($("#hidBtnKbn").val() === "1") {
+        xPrefix = "#idHaisoSetteiLayerMeisai";
+    } else if ($("#hidBtnKbn").val() === "2") {
+        xPrefix = "#idShimejikanSetteiLayerMeisai";
+    }
+    return xPrefix;
+}
+
+<%
+'************************************************************************
+'*	JS関数名    : asCreateAlertMessage
+'*	機能概要    : ﾘｰﾄﾞﾀｲﾑと締時間の不正な組み合わせが存在する場合のアラートを作成する
+'*	引数        : 無し
+'*	備考        : 不正な組み合わせがある場合のみ使用される
+'*  更新履歴    : Rev 23.5.11 新規作成 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
+'************************************************************************
+%>
+function asCreateAlertMessage(){
+    var xIdx = 0;
+    var xMessage = "";
+    var xYoubiList = ["日曜日","月曜日","火曜日","水曜日","木曜日","金曜日","土曜日"];
+    var xIsAlertKihon = false;
+    var xIsAlertRinji = false;
+    var xIsUseComma = false;
+
+    var xPrefix = "";
+    var xFocusNumList = [];
+
+    // 基本設定の不正データ存在確認
+    for (xIdx = 0; xIdx <= 6; xIdx++){
+        if ($("#hidAlertData_Kihon_" + xIdx).val() === "1") {
+            xIsAlertKihon = true;
+        }
+    }
+
+    // 臨時設定の不正データ存在確認
+    for (xIdx = 0; xIdx <= 6; xIdx++){
+        if ($("#hidAlertData_Rinji_" + xIdx).val() === "1") {
+            xIsAlertRinji = true;
+        }
+    }
+
+    // 該当曜日をアラート文章に当てはめる
+    if (xIsAlertRinji) {
+        // 臨時設定に不正データが存在する場合は臨時設定用のアラートを表示となる
+        for (xIdx = 0; xIdx <= 6; xIdx++){
+            if ($("#hidAlertData_Rinji_" + xIdx).val() === "1") {
+                if (xIsUseComma) {
+                    xMessage += "、";
+                } else {
+                    xIsUseComma = true;
+                }
+                xMessage += xYoubiList[xIdx];
+                xFocusNumList.push(xIdx);
+            }  
+        }
+    } else if (xIsAlertKihon) {
+        for (xIdx = 0; xIdx <= 6; xIdx++){
+            if ($("#hidAlertData_Kihon_" + xIdx).val() === "1") {
+                if (xIsUseComma) {
+                    xMessage += "、";
+                } else {
+                    xIsUseComma = true;
+                }
+                xMessage += xYoubiList[xIdx];
+                xFocusNumList.push(xIdx);
+            }  
+        }
+    }
+
+    if (xIsAlertRinji) {
+        xMessage += "\nの締時間が日付を跨いでいるため、受注日が納品日の翌日となる臨時設定が存在します。設定を見直してください。";
+    } else if (xIsAlertKihon) {
+        xMessage += "\nの締時間が日付を跨いでいるため、受注日が納品日の翌日となります。設定を見直してください。";
+    }
+
+    alert(xMessage);
+
+    // フォーカス対象idのプレフィックスの設定
+    if ($("#hidBtnKbn").val() === "1") {
+        xPrefix = "#idSelLeadTime_";
+    } else if ($("#hidBtnKbn").val() === "2") {
+        xPrefix = "#idSelShimejikan_";
+    }
+
+    // 複数の曜日が該当する場合は一番左に表示されている曜日にフォーカスが当たるようにする
+    $(xPrefix + xFocusNumList[0]).focus();
+
+    return true;
+}
+
 // -->
 </script>
 <%
