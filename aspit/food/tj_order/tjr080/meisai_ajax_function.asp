@@ -12,6 +12,7 @@ Response.Charset = "Shift_JIS"
 '*                  : Rev 19.4.23 No.19_007  イートアンド新受発注対応 by 松尾み
 '*                  : Rev 19.9.11 No.19_024  納品明細書の検索項目追加2(s-1003) by 藤本
 '*                  : Rev 19.10.2  No.19_024  納品明細書の検索項目追加2(s-1003) (2次フェーズ) by 藤本
+'*                  : Rev 23.4.28  V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 
 Function afGetShiiresakiHacchuKubun(Byref rShiiresakiHacchuKubun)
@@ -22,25 +23,36 @@ Function afGetShiiresakiHacchuKubun(Byref rShiiresakiHacchuKubun)
 '*	戻り値		: True:成功、False:失敗
 '*	備考		:
 '*  更新履歴　  : Rev 14.2.17 新規作成 by 森川
+'*              : Rev 23.4.28  V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
     Dim xSql
     Dim xParameterList
     Dim xTemp
+    Dim xEigyoshoCd
     
     afGetShiiresakiHacchuKubun = False
     
     Set xParameterList = New ParameterList
+
+    If xlngSelectEigyosho <> "" Then
+        '営業所セレクトボックスが存在する
+        xEigyoshoCd = xlngSelectEigyosho
+    Else
+        '営業所セレクトボックスが存在しない
+        xEigyoshoCd = apintLogonEigyoshoCd
+    End If  
     
     'SQL文
     xSql = "SELECT"
-	xSql = xSql & "[発注区分]"
-	If apintLogonEigyoshoCd <> 0 Then
-    '--*ﾛｸﾞｵﾝ営業所の設定がある場合
+	xSql = xSql & "[発注区分]" 
+
+	If xEigyoshoCd <> 0 And xEigyoshoCd <> 9999 Then
+    '--*ﾛｸﾞｵﾝ(選択)営業所の設定がある場合
 	    xSql = xSql & " FROM [M_仕入先営業所] WITH(NOLOCK)"
 	    xSql = xSql & " WHERE [仕入先CD] = ?"
 	    xSql = xSql & " AND [営業所CD] = ?"
 	    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)   
-	    Call xParameterList.AddNumeric(apintLogonEigyoshoCd, 4, 0)		'営業所CD:Numeric(8, 0)
+	    Call xParameterList.AddNumeric(xEigyoshoCd, 4, 0)		'営業所CD:Numeric(8, 0)
 	Else
 	   xSql = xSql & " FROM [M_仕入先] WITH(NOLOCK)"
 	   xSql = xSql & " WHERE [仕入先CD] = ?"
@@ -358,6 +370,7 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
 '*              : Rev 19.4.23 No.19_007  イートアンド新受発注対応 by 松尾み
 '*              : Rev 19.7.10  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 19.9.11  No.19_024  納品明細書の検索項目追加2(s-1003) by 藤本
+'*              : Rev 23.4.28  V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
     Dim xSql
     Dim xTemp
@@ -369,6 +382,17 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
     Dim xTankaColumnName
     Dim xKingakuColumnName
     Dim xNouhinDate_Column
+
+    Dim xEigyoshoCd
+    
+    If xlngSelectEigyosho <> "" Then
+        '営業所セレクトボックスが存在する
+        xEigyoshoCd = xlngSelectEigyosho
+    Else
+        '営業所セレクトボックスが存在しない
+        xEigyoshoCd = apintLogonEigyoshoCd
+    End If  
+
 	If vDenpyoType = P_CON_DENPYO_TABLE_NYUSHUKKAYOTEI Then
 	    '--*入出荷予定伝票の場合
         xTankaColumnName = "店舗仕入単価"
@@ -613,7 +637,7 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
     End If
     
     'M_配送ﾙｰﾄﾊﾟﾀｰﾝJOIN時は配送ﾙｰﾄCD,優先順位を、非JOIN時は9999をセット
-    If xstrHaisouRouteGroup <> "" And xstrHaisouRouteGroup <> "NOSELECT" And xstrHaisouRoute <> "99999" Then
+    If xstrHaisouRouteGroup <> "" And xstrHaisouRouteGroup <> "0" And xstrHaisouRoute <> "99999" Then
 	    xSql = xSql & ",[M_配送ﾙｰﾄﾊﾟﾀｰﾝ].[配送ﾙｰﾄCD] AS 表示順用配送ﾙｰﾄCD "
 	    xSql = xSql & ",[M_配送ﾙｰﾄﾊﾟﾀｰﾝ].[優先順位]  AS 表示順用優先順位 "
     Else
@@ -728,7 +752,7 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
     End If
     
     '配送ルートグループが選択されていてかつ配送ルート指定が「未設定店舗」でない場合に配送ルート関連テーブルをJOIN
-    If xstrHaisouRouteGroup <> "" And xstrHaisouRouteGroup <> "NOSELECT" And xstrHaisouRoute <> "99999" Then
+    If xstrHaisouRouteGroup <> "" And xstrHaisouRouteGroup <> "0" And xstrHaisouRoute <> "99999" Then
         xSql = xSql & "   INNER JOIN M_配送ﾙｰﾄﾊﾟﾀｰﾝ WITH (NOLOCK) "
         xSql = xSql & "      ON M_配送ﾙｰﾄﾊﾟﾀｰﾝ.仕入先CD  = TBL_HF.仕入先CD "
         xSql = xSql & "     AND M_配送ﾙｰﾄﾊﾟﾀｰﾝ.営業所CD  = TBL_HF.仕入先営業所CD "
@@ -757,8 +781,10 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
 	    xSql = xSql & "   AND [TBL_HF].[企業伝票番号] = ? "
 	        Call rParameterList.AddNumeric(aplngDenpyoNumber, 8, 0)	    '伝票番号…numeric(8,0)  
 	Else
-        xSql = xSql & "   AND [TBL_HF].[仕入先営業所CD] = ? "
-	        Call rParameterList.AddNumeric(apintLogonEigyoshoCd, 4, 0)	'営業所CD:Numeric(8, 0)
+        If xEigyoshoCd <> 9999 Then
+            xSql = xSql & "   AND [TBL_HF].[仕入先営業所CD] = ? "
+                Call rParameterList.AddNumeric(xEigyoshoCd, 4, 0)	'営業所CD:Numeric(4, 0)
+        End If
 	    If xintKamoku <> 0 Then	'選択科目有り
 		    xSql = xSql & "   AND [TBL_HF].[科目CD] = ? "
 		        Call rParameterList.AddNumeric(xintKamoku, 4, 0)	            '科目CD:Numeric(8, 0)

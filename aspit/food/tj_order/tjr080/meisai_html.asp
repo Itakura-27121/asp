@@ -14,6 +14,7 @@ Sub asCreateHtml_Meisai()
 '*              : Rev 19.4.23 No.19_007  イートアンド新受発注対応 by 松尾み
 '*              : Rev 19.7.10  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 19.9.11  No.19_024  納品明細書の検索項目追加2(s-1003) by 藤本
+'*              : Rev 23.4.28  V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 	Dim xIdx
 	
@@ -128,16 +129,33 @@ End If
 			<label for="rdoDenpyoFilter_<%=P_CON_DENPYO_FILTER_RETURNS %>">返品伝票</label>
 		</td>
 	</tr>
-    <% If aparrHaisouRouteGroupDBResult.RecordCnt <> 0 and aparrHaisouRouteDBResult.RecordCnt <> 0 Then %>
+	<% If apEigyoshoResultFlg Then %>
+	<tr>
+		<td class="cell_header_search EigyoshoSearchAreaOpener_Shiiresaki">
+			営業所名
+			<img src="<%=G_CON_IMG_ICON_SEARCH_GLASS%>" width="20px" height="20px" style="vertical-align: middle;">
+			<input type="hidden" class="Id_SelectBox" value="idEigyoshoSelector" />
+			<input type="hidden" class="LayerTop"  value="" />
+			<input type="hidden" class="LayerLeft" value="" />
+		</td>
+		<td class="cell_field" style="padding: 3px;" colspan="3">
+			<select id="idEigyoshoSelector" class="sel_100per">
+			</select>
+			<input type="hidden" aspitignore="true" id="idEigyoshoSelector_9999AllAnd0None"  value="1">
+		</td>
+	</tr>
+	<%End If %>
+    <% If apblnHaisouRouteFlg Then %>
         <tr>
 	    	<td class="cell_header">
 	    		配送ルートグループ
 	    	</td>
 	    	<td class="cell_field">
-	    	    <select id="selRouteGp" name="selRouteGp" class="sel_100per" >
-                    <option value="NOSELECT"><% cwStr("全ての配送ルートグループ") %></option>
-                    <% Call csMakeTblList(aparrHaisouRouteGroupDBResult.RecordTbl, aparrHaisouRouteGroupDBResult.RecordCnt, 0, 1, 0) %>
+	    	    <select id="selRoutegp" name="selRoutegp" class="sel_100per" >
                 </select>
+				<input type="hidden" aspitignore="true" id="selRoutegp_InitValue"     value="0">
+				<input type="hidden" aspitignore="true" id="selRoutegp_FlagNoSelect"  value="2">
+				<input type="hidden" aspitignore="true" id="selRoutegp_IdEigyoshoSelect"  value="idEigyoshoSelector">
 	    	</td>
 	    </tr>
         <tr>
@@ -147,6 +165,9 @@ End If
 	    	<td class="cell_field">
 	    	    <select id="selRoute" name="selRoute" class="sel_100per">
                 </select>
+				<input type="hidden" aspitignore="true" id="selRoute_InitValue"     value="0">
+				<input type="hidden" aspitignore="true" id="selRoute_FlagNoSelect"  value="2">
+				<input type="hidden" aspitignore="true" id="selRoute_IdRouteGroupSelect"  value="selRoutegp">
 	    	</td>
 	    </tr>
     <% End If %>
@@ -165,6 +186,7 @@ End If
 			<input type="hidden" id="idKigyoSelector_InitValue"    value="<% = 0 %>">
 			<input type="hidden" id="idKigyoSelector_FlagNoSelect" value="1">
 			<input type="hidden" id="idKigyoSelector_NoSelectLabelType" value="<% = G_CON_NOSELECT_LABEL_TYPE_EVERY_KIGYO %>">
+			<input type="hidden" aspitignore="true" id="idKigyoSelector_IdEigyoshoSelect"  value="idEigyoshoSelector">
 		</td>
 	</tr>
 	<tr>
@@ -181,6 +203,7 @@ End If
 			<input type="hidden" id="idTenpoSelector_InitValue"     value="<% = 0 %>">
 			<input type="hidden" id="idTenpoSelector_FlagNoSelect"  value="2">
 			<input type="hidden" id="idTenpoSelector_ValueType"     value="<% = G_CON_S_TENPO_SELECT_VALUE_TYPE_CODE %>">
+			<input type="hidden" aspitignore="true" id="idTenpoSelector_IdEigyoshoSelect"  value="idEigyoshoSelector">
 			<input type="hidden" id="idTenpoSelector_IdKigyoSelect" value="idKigyoSelector">
             <input type="hidden" id="idTenpoSelector_NoSelectLabelType" value="<% = G_CON_NOSELECT_LABEL_TYPE_EVERY_TENPO %>">
 		</td>
@@ -200,7 +223,6 @@ End If
 			<input type="hidden" id="idKamokuSelector_SummaryKubun"      value="<% = G_CON_S_KAMOKU_SELECT_SUMMARY_KUBUN_ALL %>">
 			<input type="hidden" id="idKamokuSelector_CostKubun"         value="<% = G_CON_S_KAMOKU_SELECT_COST_KUBUN_ALL %>">
 			<input type="hidden" id="idKamokuSelector_DisplayGyomuKubun" value="<% = G_CON_S_KAMOKU_SELECT_DISPLAY_GYOMU_KUBUN_ALL_GYOMU %>,<% = G_CON_S_KAMOKU_SELECT_DISPLAY_GYOMU_KUBUN_HACCHU_SHIIRE_ZAIKO %>">
-			<input type="hidden" id="idKamokuSelector_IdKigyoSelect"     value="idKigyoSelector">
 		</td>
 	</tr>
 
@@ -310,7 +332,7 @@ End If
 		    
 		</td>
 	</tr>
-    <% If aparrHaisouRouteGroupDBResult.RecordCnt <> 0 and aparrHaisouRouteDBResult.RecordCnt <> 0 Then %>
+    <% If apblnHaisouRouteFlg Then %>
     <tr>
 		<td class="cell_header">
 			表示順
@@ -381,6 +403,8 @@ Call asCreateHtml_Common_Message
 ' レイヤー
 '--------------------------------------------------
 
+'営業所検索レイヤー
+Call csCreateEigyoshoSearchLayerHtml_Shiiresaki(false)
 '企業検索レイヤー
 Call csCreateKigyoSearchLayerHtml_Shiiresaki(false)
 '店舗検索レイヤー

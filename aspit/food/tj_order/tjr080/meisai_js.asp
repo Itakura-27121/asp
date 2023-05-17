@@ -15,6 +15,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*              : Rev 19.7.10  No.18_015 ŒyŒ¸Å—¦‘Î‰(s-57) - ‡Bó”­’Fo—Í‹@”\ by —Í‹v
 '*              : Rev 19.9.11  No.19_024  ”[•i–¾×‘‚ÌŒŸõ€–Ú’Ç‰Á2(s-1003) by “¡–{
 '*              : Rev 19.10.2  No.19_024  ”[•i–¾×‘‚ÌŒŸõ€–Ú’Ç‰Á2(s-1003) (2ŸƒtƒF[ƒY) by “¡–{
+'*              : Rev 23.4.28  V2A9-488ƒg[ƒz[—l”ƒŠ|ƒVƒXƒeƒ€i1ŸƒtƒF[ƒYjis-1190j by ’†ŠÔ
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -22,14 +23,23 @@ Sub asCreateJavascriptHtml_Meisai()
 	' (•K—v‚ÈŠÖ”‚ğ’Ç‰ÁEíœ‚µ‚Ä‚­‚¾‚³‚¢)
 	'--------------------------------------------------
 
+	'‰c‹ÆŠƒZƒŒƒNƒg
+	Call csIncludeEigyoshoSelectHeader_Shiiresaki("idEigyoshoSelector", apblnConst_DebugMode)
 	'Šé‹ÆƒZƒŒƒNƒg
 	Call csIncludeKigyoSelectHeader_Shiiresaki("idKigyoSelector",apblnConst_DebugMode) 
 	'“X•ÜƒZƒŒƒNƒg
 	Call csIncludeTenpoSelectHeader_Shiiresaki("idTenpoSelector",apblnConst_DebugMode)
 	'‰È–ÚƒZƒŒƒNƒg
 	Call csIncludeKamokuSelectHeader_Shiiresaki("idKamokuSelector",apblnConst_DebugMode)
+    '”z‘—ƒ‹[ƒgƒOƒ‹[ƒvƒZƒŒƒNƒg
+	Call csIncludeHaisouRouteGroupSelectHeader_Shiiresaki("selRoutegp",apblnConst_DebugMode)
+    '”z‘—ƒ‹[ƒgƒZƒŒƒNƒg
+	Call csIncludeHaisouRouteSelectHeader_Shiiresaki("selRoute",apblnConst_DebugMode)
 	'”z‘—ÊßÀ°İƒZƒŒƒNƒg
 	Call csIncludeShiiresakiHaisouPatternSelectHeader_Shiiresaki("idHaisouPatternSelector",apblnConst_DebugMode)
+
+	'‰c‹ÆŠŒŸõƒŒƒCƒ„[
+	Call csIncludeEigyoshoSearchHeader_Shiiresaki(false, apblnConst_DebugMode)
 	'Šé‹ÆŒŸõƒŒƒCƒ„[
 	Call csIncludeKigyoSearchHeader_Shiiresaki(false,apblnConst_DebugMode)
 	'“X•ÜŒŸõƒŒƒCƒ„[
@@ -135,9 +145,7 @@ $(function(){
     asInitializeKensaku(false);
 
     //”z‘—ƒ‹[ƒgƒZƒŒƒNƒgƒ{ƒbƒNƒX•ÏX‚Ì˜A“®ˆ—
-    $("#selRouteGp").change(function(){
-        csChgSecondListValue(frmSearch.selRoute, frmSearch.selRouteGp.selectedIndex, null, true, true, agValRoute, agTxtRoute, agCntRoute);
-        $("#selRoute option[value='NOSELECT']").text("‘S‚Ä‚Ì”z‘—ƒ‹[ƒg");
+    $("#selRoutegp").change(function(){
         asDispControl_DispOrder();   <%' •\¦‡ •\¦§Œä '%>
     });
 })
@@ -171,11 +179,6 @@ function asInitializeKensaku(vResetFlg){
     	
         // ƒRƒ}ƒ“ƒh•”‚Ì‰¡•’²®
 	    csSetCommandWidth();
-    }
-    if($("#selRouteGp").length !== 0 && $("#selRoute").length !== 0){
-        //@”z‘—ƒ‹[ƒgƒZƒŒƒNƒgƒ{ƒbƒNƒX˜A“®ˆ—
-        csChgSecondListValue(frmSearch.selRoute, frmSearch.selRouteGp.selectedIndex, null, true, true, agValRoute, agTxtRoute, agCntRoute);
-        $("#selRoute option[value='NOSELECT']").text("‘S‚Ä‚Ì”z‘—ƒ‹[ƒg");
     }
 }
 
@@ -475,8 +478,8 @@ var apFlg_AllHaisouRouteGroup;   <%' ’¼‘O‚Éu‘S‚Ä‚Ì”z‘—ƒ‹[ƒgƒOƒ‹[ƒvv‚ª‘I‘ğ‚³‚
 function asDispControl_DispOrder() {
 
     <%'•\¦‡ƒ‰ƒWƒIƒ{ƒ^ƒ“Šˆ«/”ñŠˆ«§Œä'%>
-    if($("#selRouteGp").length !== 0){
-        if($("#selRouteGp").val() == "NOSELECT"){
+    if($("#selRoutegp").length !== 0){
+        if($("#selRoutegp").val() == "0"){
             <%' u‘S‚Ä‚Ì”z‘—ƒ‹[ƒgƒOƒ‹[ƒvv‘I‘ğ   ¨u”z‘—ƒ‹[ƒgAŠé‹Æ“`•[”Ô†‡v‚Í”ñŠˆ«AuŠé‹ÆCDAŠé‹Æ“`•[”Ô†‡v‚ğ‹­§‘I‘ğ '%>
             $("#rdoDispOrder_<% cwStr(P_CON_ORDER_HAISOUROUTE_DENPYO) %>").prop("disabled", true);
             $("input[name=rdoDispOrder]").val([<% cwStr(P_CON_ORDER_KIGYO_TENPO_BUMON_DENPYO) %>]);
@@ -512,6 +515,7 @@ function asDispControl_DispOrder() {
 '*              : Rev 19.4.23 No.19_007  ƒC[ƒgƒAƒ“ƒhVó”­’‘Î‰ by ¼”ö‚İ
 '*              : Rev 19.7.10  No.18_015 ŒyŒ¸Å—¦‘Î‰(s-57) - ‡Bó”­’Fo—Í‹@”\ by —Í‹v
 '*              : Rev 19.9.11  No.19_024  ”[•i–¾×‘‚ÌŒŸõ€–Ú’Ç‰Á2(s-1003) by “¡–{
+'*              : Rev 23.4.28  V2A9-488ƒg[ƒz[—l”ƒŠ|ƒVƒXƒeƒ€i1ŸƒtƒF[ƒYjis-1190j by ’†ŠÔ
 '************************************************************************
 %>
 function asMeisaiSearch(jMode) {	
@@ -544,8 +548,8 @@ function asMeisaiSearch(jMode) {
     //”z‘—ƒ‹[ƒgƒOƒ‹[ƒvE”z‘—ƒ‹[ƒg‚Ìæ“¾
 	var xstrHaisouRouteGroup
 	var xstrHaisouRoute
-	if($("#selRouteGp").length !== 0 && $("#selRoute").length !== 0){
-	    xstrHaisouRouteGroup = $("#selRouteGp option:selected").val()
+	if($("#selRoutegp").length !== 0 && $("#selRoute").length !== 0){
+	    xstrHaisouRouteGroup = $("#selRoutegp option:selected").val()
 	    xstrHaisouRoute = $("#selRoute option:selected").val()
 	}else{
 	    xstrHaisouRouteGroup = ""
@@ -569,11 +573,12 @@ function asMeisaiSearch(jMode) {
 		, intOutputForm              : $("input[name=rdoOutputForm]:checked").val()
         , intDenpyoFilter            : $("input[name=rdoDenpyoFilter]:checked").val()
         , strHaisouRouteGroup        : xstrHaisouRouteGroup
-        , strHaisouRouteGroupName    : afAjaxSearch_EscapeSJIS($("#selRouteGp option:selected").text())
+        , strHaisouRouteGroupName    : afAjaxSearch_EscapeSJIS($("#selRoutegp option:selected").text())
         , strHaisouRoute             : xstrHaisouRoute
         , strHaisouRouteName         : afAjaxSearch_EscapeSJIS($("#selRoute option:selected").text())
 		, strUriagebi_From           : $("#From_Year" ).val() + "/" + $("#From_Month" ).val() + "/" + $("#From_Day" ).val()
 		, strUriagebi_To             : $("#To_Year" ).val() + "/" + $("#To_Month" ).val() + "/" + $("#To_Day" ).val()
+		, lngEigyosho                : $("#idEigyoshoSelector option:selected").val()
 		, lngKigyo                   : $("#idKigyoSelector option:selected").val()
 		, strKigyoName               : afAjaxSearch_EscapeSJIS($("#idKigyoSelector option:selected").text())
 		, strTenpo                   : xstrTenpo

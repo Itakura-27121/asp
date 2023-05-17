@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.9.11  No.19_024  納品明細書の検索項目追加2(s-1003) by 藤本
 '*              : Rev 19.10.2  No.19_024  納品明細書の検索項目追加2(s-1003) (2次フェーズ) by 藤本
 '*              : Rev 20.1.29  No.34 店舗価格、本部価格の表示の改修（s-1014）
+'*              : Rev 23.4.28  V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 
 '【デバッグモードフラグ】
@@ -63,6 +64,12 @@ apintMstReferType = G_CON_MASTER_REFER_TYPE_TENPO_SHIIRE_SELECTION_SHIIRE_EIGYOS
 '【メンテナンス企業限定フラグ】
 Dim apblnFlagMaintenanceOnly
 apblnFlagMaintenanceOnly = False
+
+'【営業所無しユーザ全営業所操作フラグ】
+Dim apEigyoshoResultFlg
+
+'【配送ルートグループ・配送ルート存在チェック】
+Dim apblnHaisouRouteFlg
 
 '【ログオン仕入先・企業CD】
 Dim aplngLogonShiiresakiCd
