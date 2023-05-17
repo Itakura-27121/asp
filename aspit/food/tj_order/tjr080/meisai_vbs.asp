@@ -92,16 +92,16 @@ Sub asInitialize_Meisai()
 	    Exit Sub    
 	End If
 
-    '配送ルートグループ・配送ルートリスト存在チェック
-    Dim xEigyoshoCd
-    if apEigyoshoResultFlg Then
-        xEigyoshoCd = "9999"
-    Else
-        xEigyoshoCd = apintLogonEigyoshoCd
-    End if
+    '配送ルートグループリストの取得
+    If Not afGetHaisouRouteGroupList(aparrHaisouRouteGroupDBResult) Then
+        'apintDefault_ErrCd = G_CON_RESULT_CODE_NG
+        Exit sub
+    End If
 
-    If cfIsExistHaisouRouteGroupList_Shiiresaki(aplngLogonShiiresakiCd, xEigyoshoCd, apblnConst_DebugMode) and cfIsExistHaisouRouteList_Shiiresaki(aplngLogonShiiresakiCd, xEigyoshoCd, "TJR080", apblnConst_DebugMode) Then
-        apHaisoRouteFlg = True
+    '配送ルートリストの取得
+    If Not afGetHaisouRouteList(aparrHaisouRouteDBResult) Then
+        'apintDefault_ErrCd = G_CON_RESULT_CODE_NG
+        Exit sub
     End If
 
     Call csChgSecondListValue

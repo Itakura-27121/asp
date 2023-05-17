@@ -15,7 +15,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*              : Rev 19.7.10  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 19.9.11  No.19_024  納品明細書の検索項目追加2(s-1003) by 藤本
 '*              : Rev 19.10.2  No.19_024  納品明細書の検索項目追加2(s-1003) (2次フェーズ) by 藤本
-'*              : Rev 23.5.11 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*              : Rev 23.4.28  V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -31,12 +31,9 @@ Sub asCreateJavascriptHtml_Meisai()
 	Call csIncludeTenpoSelectHeader_Shiiresaki("idTenpoSelector",apblnConst_DebugMode)
 	'科目セレクト
 	Call csIncludeKamokuSelectHeader_Shiiresaki("idKamokuSelector",apblnConst_DebugMode)
-    '配送ルートグループセレクト
-	Call csIncludeHaisouRouteGroupSelectHeader_Shiiresaki("selRouteGp",apblnConst_DebugMode)
-    '配送ルートセレクト
-	Call csIncludeHaisouRouteSelectHeader_Shiiresaki("selRoute",apblnConst_DebugMode)
 	'配送ﾊﾟﾀｰﾝセレクト
 	Call csIncludeShiiresakiHaisouPatternSelectHeader_Shiiresaki("idHaisouPatternSelector",apblnConst_DebugMode)
+
 	'営業所検索レイヤー
 	Call csIncludeEigyoshoSearchHeader_Shiiresaki(false, apblnConst_DebugMode)
 	'企業検索レイヤー
@@ -583,7 +580,6 @@ function asMeisaiSearch(jMode) {
         , strHaisouRouteName         : afAjaxSearch_EscapeSJIS($("#selRoute option:selected").text())
 		, strUriagebi_From           : $("#From_Year" ).val() + "/" + $("#From_Month" ).val() + "/" + $("#From_Day" ).val()
 		, strUriagebi_To             : $("#To_Year" ).val() + "/" + $("#To_Month" ).val() + "/" + $("#To_Day" ).val()
-		, lngEigyosho                : $("#idEigyoshoSelector option:selected").val()
 		, lngKigyo                   : $("#idKigyoSelector option:selected").val()
 		, strKigyoName               : afAjaxSearch_EscapeSJIS($("#idKigyoSelector option:selected").text())
 		, strTenpo                   : xstrTenpo

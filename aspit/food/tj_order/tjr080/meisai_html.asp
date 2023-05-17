@@ -14,7 +14,7 @@ Sub asCreateHtml_Meisai()
 '*              : Rev 19.4.23 No.19_007  イートアンド新受発注対応 by 松尾み
 '*              : Rev 19.7.10  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 19.9.11  No.19_024  納品明細書の検索項目追加2(s-1003) by 藤本
-'*              : Rev 23.5.11 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*              : Rev 23.4.28  V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 	Dim xIdx
 	
@@ -145,17 +145,16 @@ End If
 		</td>
 	</tr>
 	<%End If %>
-    <% If apHaisoRouteFlg Then %>
+    <% If aparrHaisouRouteGroupDBResult.RecordCnt <> 0 and aparrHaisouRouteDBResult.RecordCnt <> 0 Then %>
         <tr>
 	    	<td class="cell_header">
 	    		配送ルートグループ
 	    	</td>
 	    	<td class="cell_field">
 	    	    <select id="selRouteGp" name="selRouteGp" class="sel_100per" >
+                    <option value="NOSELECT"><% cwStr("全ての配送ルートグループ") %></option>
+                    <% Call csMakeTblList(aparrHaisouRouteGroupDBResult.RecordTbl, aparrHaisouRouteGroupDBResult.RecordCnt, 0, 1, 0) %>
                 </select>
-				<input type="hidden" aspitignore="true" id="selRouteGp_InitValue"     value="0">
-				<input type="hidden" aspitignore="true" id="selRouteGp_FlagNoSelect"  value="2">
-				<input type="hidden" aspitignore="true" id="selRouteGp_IdEigyoshoSelect"  value="idEigyoshoSelector">
 	    	</td>
 	    </tr>
         <tr>
@@ -165,9 +164,6 @@ End If
 	    	<td class="cell_field">
 	    	    <select id="selRoute" name="selRoute" class="sel_100per">
                 </select>
-				<input type="hidden" aspitignore="true" id="selRoute_InitValue"     value="0">
-				<input type="hidden" aspitignore="true" id="selRoute_FlagNoSelect"  value="2">
-				<input type="hidden" aspitignore="true" id="selRoute_IdRouteGroupSelect"  value="selRouteGp">
 	    	</td>
 	    </tr>
     <% End If %>
@@ -333,7 +329,7 @@ End If
 		    
 		</td>
 	</tr>
-    <% If apHaisoRouteFlg Then %>
+    <% If aparrHaisouRouteGroupDBResult.RecordCnt <> 0 and aparrHaisouRouteDBResult.RecordCnt <> 0 Then %>
     <tr>
 		<td class="cell_header">
 			表示順
@@ -404,7 +400,7 @@ Call asCreateHtml_Common_Message
 ' レイヤー
 '--------------------------------------------------
 
-'営業所検索レイヤー用
+'営業所検索レイヤー
 Call csCreateEigyoshoSearchLayerHtml_Shiiresaki(false)
 '企業検索レイヤー
 Call csCreateKigyoSearchLayerHtml_Shiiresaki(false)
