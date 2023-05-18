@@ -58,7 +58,7 @@ Call asCreateHtml_Common_Message
             <span id="dateNouhinYoteiDateTo_W">　</span>
         </td>
     </tr>
-	<% If apEigyoshoResultFlg Then %>
+	<% If apblnEigyoshoResultFlg Then %>
 	<tr>
 		<td id="tdEigyoshoSearchArea" class="cell_header_search EigyoshoSearchAreaOpener_Shiiresaki">
 			営業所名
@@ -342,6 +342,9 @@ Call asCreateHtml_Common_Message
         <img src="<% cwStr(G_CON_IMG_BTN_SUB_RESET) %>" name="imgReset" class="img_button right" style="margin-top: 10px;"
          alt="入力リセット" title="入力リセット" />
     </div>
+
+    <%'営業所セレクトボックス表示フラグ用hidden項目%>
+    <input type="hidden" id="blnEigyoshoResultFlg"      value="<%= cfIIf(apblnEigyoshoResultFlg, 1, 0) %>" />
     
     <%'セッションチェック用hidden項目%>
     <%Call csSessionCheck_hiddenHtml()%>

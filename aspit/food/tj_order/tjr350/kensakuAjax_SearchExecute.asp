@@ -62,6 +62,7 @@ Dim apstrMessage
 
     aplngDispSearchOptionFlg  = apRequestDataMap.GetLng("lngDispSearchOptionFlg",P_CON_DISP_SEARCH_OPTION_OFF)
 
+    apblnEigyoshoResultFlg    = apRequestDataMap.GetBool("blnEigyoshoResultFlg")
     aplngSelectEigyoshoCd     = apRequestDataMap.GetStr("idEigyoshoSelector")
     
     If aplngDispSearchOptionFlg = P_CON_DISP_SEARCH_OPTION_ON Then
@@ -285,7 +286,7 @@ Function afInsertHistoryDataFromDisplay_Main(ByRef rstrRirekiId)
     xSql = xSql & " ?"
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'<ŒŸõŽÀsÕ°»ÞŽd“üæCD, numeric(8,0)>"
     xSql = xSql & ",?"
-    If aplngSelectEigyoshoCd <> "" Then
+    If apblnEigyoshoResultFlg <> "" Then
         Call xParameterList.AddNumeric(aplngSelectEigyoshoCd, 4, 0)	    '<‘I‘ð‰c‹ÆŠCD, numeric(4,0)>"
     Else
         Call xParameterList.AddNumeric(aplngLogonEigyoshoCd, 4, 0)	    '<ŒŸõŽÀsÕ°»Þ‰c‹ÆŠCD, numeric(4,0)>"

@@ -306,7 +306,7 @@ Function selectExistAllEigyoshoControlFlg()
 	Case SQL_SUCCESS
 		'SQL_SUCCESS
         If aplngLogonEigyoshoCd = 0 Then
-	        apEigyoshoResultFlg = rListTbl(0, 0)
+	        apblnEigyoshoResultFlg = rListTbl(0, 0)
         End If
 		selectExistAllEigyoshoControlFlg = True
 	Case Else

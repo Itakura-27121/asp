@@ -56,7 +56,7 @@ Dim apblnFlagMaintenanceOnly
 apblnFlagMaintenanceOnly = False
 
 '【営業所無しユーザ全営業所操作フラグ】
-Dim apEigyoshoResultFlg
+Dim apblnEigyoshoResultFlg
 
 '【ログオン仕入先CD】
 Dim aplngLogonShiiresakiCd
