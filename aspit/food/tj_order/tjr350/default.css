@@ -37,7 +37,7 @@ div.divMeisaiMain {
 */
 #divSearchExecuteHistoryLayer {
     background-color:white;
-    width:1000px;
+    min-width:1000px;
     height:auto;
     padding: 20px 20px 20px 20px;
     text-align:left;
@@ -45,7 +45,7 @@ div.divMeisaiMain {
 
 #divSearchExecuteHistory_JokenChangeLayer {
     background-color:white;
-    width:660px;
+    min-width:660px;
     height:auto;
     padding: 20px 20px 20px 20px;
     text-align:left;
