@@ -320,14 +320,18 @@ $(function(){
             xBumonCD = 0;
         }
         if(Number(xTenpoBumonseigyo) == 0){
-            //店舗CDをセット
-            $("#idFurikaeSakiTenpoSelector").val(xTenpoCD);
-            $("#idFurikaeSakiTenpoSelector").change();
-            afSetDisabled_FurikaesakiTenpoSelector(false);
-            //部門CDをセット
-            //$("#idFurikaeSakiBumonSelector").val(xBumonCD);
-            afSetSelectValue_FurikaesakiBumon(xBumonCD);
-            $("#idFurikaeSakiBumonSelector").removeAttr("disabled");
+            if(xTenpoCD == '' && xBumonCD == 0){
+                //店舗CD、部門CDが設定なしの場合
+                //選択値を変更しない
+            }else{
+                //店舗CDをセット
+                $("#idFurikaeSakiTenpoSelector").val(xTenpoCD);
+                $("#idFurikaeSakiTenpoSelector").change();
+                afSetDisabled_FurikaesakiTenpoSelector(false);
+                //部門CDをセット
+                afSetSelectValue_FurikaesakiBumon(xBumonCD);
+                $("#idFurikaeSakiBumonSelector").removeAttr("disabled");
+            }
         }else if(Number(xTenpoBumonseigyo) == 1){
             //店舗CDをセット
             $("#idFurikaeSakiTenpoSelector").val(xTenpoCD);
