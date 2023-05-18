@@ -593,7 +593,7 @@ Sub csCreateHtml_SafetyFoodInfoLayer()
                             <%=apShokuNoAnshinData(8,0)%>
                         </td>
                         <td class="sub_cell_header cell_center">
-                            乳
+                            乳成分
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(9,0)%>
@@ -746,7 +746,7 @@ Sub csCreateHtml_SafetyFoodInfoLayer()
                     </tr>
                     <tr>
                         <td class="sub_cell_header cell_center" colspan=12>
-                            製造工場のアレルゲンコンタミ注意喚起
+                            アレルゲンコンタミ注意喚起
                         </td>
                     </tr>
                     <tr>
@@ -848,7 +848,7 @@ Sub csCreateHtml_SafetyFoodInfoLayer()
                             <%=apShokuNoAnshinData(8,0) %>
                         </td>
                         <td class="sub_cell_header cell_center">
-                            乳
+                            乳成分
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(9,0) %>
@@ -1016,7 +1016,7 @@ Sub csCreateHtml_SafetyFoodInfoLayer()
                     </tr>
                     <tr>
                         <td class="sub_cell_header cell_center" colspan=4>
-                            製造工場のｱﾚﾙｹﾞﾝｺﾝﾀﾐ注意喚起
+                            アレルゲンコンタミ注意喚起
                         </td>
                     </tr>
                     <tr>
