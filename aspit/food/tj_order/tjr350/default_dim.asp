@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : モジュールグローバル変数の宣言
 '*  備考        : 定数はdefault_const.asp
 '*  更新履歴    : Rev 16.9.2 新規作成 by 藤本
+'*              : Rev 23.5.09 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 
 '【デバッグモードフラグ】※food/common/const.aspで定義
@@ -56,6 +57,7 @@ Dim aplngShoriKubun             '処理区分
 Dim aplbltextNohinYoteiDate     '納品予定日ラベルテキスト
 Dim apdateNouhinYoteiDateFrom   '納品予定日(From)
 Dim apdateNouhinYoteiDateTo     '納品予定日(To)
+Dim aplngSelectEigyoshoCd       'ログインor選択営業所CD
 Dim aplngKigyoCode              '企業CD
 Dim apstrKigyoName              '企業名
 Dim aplngDispJoken              '表示条件

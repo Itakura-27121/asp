@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 定数および、実質的に定数であるモジュールグローバル変数の宣言
 '*  備考        : 
 '*  更新履歴    : Rev 16.9.2 新規作成 by 藤本
+'*              :Rev 23.5.09 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 
 '【ポータルシステムID】
@@ -53,6 +54,9 @@ apstrProgramId = Session("PROCID")
 '【メンテナンス企業限定フラグ】
 Dim apblnFlagMaintenanceOnly
 apblnFlagMaintenanceOnly = False
+
+'【営業所無しユーザ全営業所操作フラグ】
+Dim apblnEigyoshoResultFlg
 
 '【ログオン仕入先CD】
 Dim aplngLogonShiiresakiCd

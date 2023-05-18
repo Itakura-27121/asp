@@ -12,6 +12,7 @@
 '*  機能概要    : プレビュー/ダウンロード実行処理
 '*  備考        : 検索画面からの実行処理
 '*  更新履歴    : Rev 16.9.2 新規作成 by 藤本
+'*              : Rev 23.5.09 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 Dim apintKoumokuSelectCnt       '全出力項目リスト件数
 Dim apstrShoriId                '処理ID
@@ -60,6 +61,9 @@ Dim apstrMessage
     aplngDispTanni            = apRequestDataMap.GetLng("lngDispTanni",P_CON_DISP_TANNI_TANKA)
 
     aplngDispSearchOptionFlg  = apRequestDataMap.GetLng("lngDispSearchOptionFlg",P_CON_DISP_SEARCH_OPTION_OFF)
+
+    apblnEigyoshoResultFlg    = apRequestDataMap.GetBool("blnEigyoshoResultFlg")
+    aplngSelectEigyoshoCd     = apRequestDataMap.GetStr("idEigyoshoSelector")
     
     If aplngDispSearchOptionFlg = P_CON_DISP_SEARCH_OPTION_ON Then
     '検索オプションが開いていた時のみ以下の値を取得
@@ -282,7 +286,11 @@ Function afInsertHistoryDataFromDisplay_Main(ByRef rstrRirekiId)
     xSql = xSql & " ?"
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'<検索実行ﾕｰｻﾞ仕入先CD, numeric(8,0)>"
     xSql = xSql & ",?"
-    Call xParameterList.AddNumeric(aplngLogonEigyoshoCd, 4, 0)	    '<検索実行ﾕｰｻﾞ営業所CD, numeric(4,0)>"
+    If apblnEigyoshoResultFlg Then
+        Call xParameterList.AddNumeric(aplngSelectEigyoshoCd, 4, 0)	    '<選択営業所CD, numeric(4,0)>"
+    Else
+        Call xParameterList.AddNumeric(aplngLogonEigyoshoCd, 4, 0)	    '<検索実行ﾕｰｻﾞ営業所CD, numeric(4,0)>"
+    End If
     xSql = xSql & ",?"
     Call xParameterList.AddVarchar(apstrLogonUserId, 8)	            '<検索実行ﾕｰｻﾞID , varchar(8)>"
     xSql = xSql & ",?"

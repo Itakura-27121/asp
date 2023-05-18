@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 検索画面のJavaScript
 '*  備考        : 
 '*  更新履歴    : Rev 16.9.2 新規作成 by 藤本
+'*              : Rev 23.5.09 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 
 
@@ -16,6 +17,7 @@ Sub asCreateJavascriptHtml_Kensaku()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 16.9.2 新規作成 by 藤本
+'*              : Rev 23.5.09 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
     
     '-----------------------------------------------------------------------------------
@@ -23,9 +25,18 @@ Sub asCreateJavascriptHtml_Kensaku()
     ' (セレクトボックス・検索レイヤ用JavaScript等、必要な関数を追加・削除してください)
     ' (レイヤで使う検索レイヤもここで定義します)
     '-----------------------------------------------------------------------------------
+	'営業所セレクト・検索レイヤを使用
+	Call csIncludeEigyoshoSelectHeader_Shiiresaki("idEigyoshoSelector", agblnDebugMode)
+	Call csIncludeEigyoshoSearchHeader_Shiiresaki(True, agblnDebugMode)
     '企業セレクト・検索レイヤを使用
     Call csIncludeKigyoSelectHeader_Shiiresaki("lngKigyo", agblnDebugMode)
     Call csIncludeKigyoSearchHeader_Shiiresaki(True, agblnDebugMode)
+    '配送ルートグループセレクト
+	Call csIncludeHaisouRouteGroupSelectHeader_Shiiresaki("lngHaisouRouteGroupCode",agblnDebugMode)
+    '配送ルートセレクト
+	Call csIncludeHaisouRouteSelectHeader_Shiiresaki("lngHaisouRouteCode",agblnDebugMode)
+    '仕分グループセレクト
+	Call csIncludeShiwakeGroupSelectHeader_Shiiresaki("lngShiwakeGroupCode",agblnDebugMode)
     '配送パターンセレクト
 	Call csIncludeShiiresakiHaisouPatternSelectHeader_Shiiresaki("lngHaisouPatternCode",agblnDebugMode)
 %>
@@ -216,7 +227,8 @@ function asInitialize_DispControl() {
         <%' ｜--○(差分元の実行日時メッセージを表示し、[差分出力]ラジオボタンの行を表示する)'%>
         $("#divSabunSearchMessage").show();
         $("#trSabunOutput").show();
-        <%' ｜--○(納品予定日と企業セレクトの非活性処理) '%>
+        <%' ｜--○(納品予定日と営業所セレクトと企業セレクトの非活性処理) '%>
+        asDisabledControl_EigyoshoSelect(true);
         asDisabledControl_KigyoSelect(true);
         asDisabledControl_NohinYoteiDate(true);
     }else{
@@ -224,7 +236,8 @@ function asInitialize_DispControl() {
         <%' ｜--○(差分元の実行日時メッセージと[差分出力]ラジオボタンの行を非表示)'%>
         $("#divSabunSearchMessage").hide();
         $("#trSabunOutput").hide();
-        <%' ｜--○(納品予定日と企業セレクトの活性処理)'%>
+        <%' ｜--○(納品予定日と営業所セレクトと企業セレクトの活性処理)'%>
+        asDisabledControl_EigyoshoSelect(false);
         asDisabledControl_KigyoSelect(false);
         asDisabledControl_NohinYoteiDate(false);
     }
@@ -243,6 +256,25 @@ function asInitialize_DispControl() {
     <%'配送ﾊﾟﾀｰﾝｾﾚｸﾄの表示(活性/非活性)制御'%>
     asOnChangeKaiPageHaisouPattern();
 
+}
+
+<%'
+'************************************************************************
+'*  JS関数名    : asDisabledControl_EigyoshoSelect
+'*  機能概要    : 営業所セレクトの活性非活性制御
+'*  引数        : vDisabled : 非活性の場合true , 活性の場合false
+'*  備考        : ｾﾚｸﾄの活性非活性制御と同時に営業所検索レイヤ表示ボタンの活性非活性制御も行う
+'*  更新履歴    : Rev 23.5.09 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'************************************************************************
+%>
+function asDisabledControl_EigyoshoSelect(vDisabled){
+    if( ! vDisabled ){
+        $("#idEigyoshoSelector").prop("disabled",false);
+        $("#tdEigyoshoSearchArea").addClass("EigyoshoSearchAreaOpener_Shiiresaki")
+    }else{
+        $("#idEigyoshoSelector").prop("disabled",true);
+        $("#tdEigyoshoSearchArea").removeClass("EigyoshoSearchAreaOpener_Shiiresaki")
+    }
 }
 
 <%'
@@ -858,6 +890,7 @@ function asPreview(vPdfName) {
 '*              :          3:履歴確認/条件変更ﾚｲﾔから[戻る]ｸﾘｯｸ時
 '*  備考        : 無し
 '*  更新履歴    : Rev 16.9.2 新規作成 by 藤本
+'*              :Rev 23.5.09 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 %>
 function asOpenPopupSearchExecuteHistoryLayer(vMode) {
@@ -871,7 +904,8 @@ function asOpenPopupSearchExecuteHistoryLayer(vMode) {
 
     <%'パラメータ取得 '%>
     var xDataMap = { "strLogName" : $("#strLogName").val()
-                    ,"lngModeHistoryOpenTrigger" : vMode }
+                    ,"lngModeHistoryOpenTrigger" : vMode 
+                    ,"blnEigyoshoResultFlg" : "<%= apblnEigyoshoResultFlg %>"}
 
     <%'「戻る」ボタンクリック時の遷移に関しては、[参照期間]ラジオボタンの引継値をセットする '%>
     if( vMode == <% cwStr(P_CON_MODE_HISTORY_OPEN_TRIGGER_SUB_RETURN) %> ){
@@ -940,6 +974,7 @@ function asChangeRdoReferenceDateKubun(){
 '*  引数        : vRirekiId : 対象履歴ID
 '*  備考        : 無し
 '*  更新履歴    : Rev 16.9.2 新規作成 by 藤本
+'*              :Rev 23.5.09 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 %>
 function asOpenPopupSearchExecuteHistory_JokenChangeLayer(vRirekiId) {
@@ -954,7 +989,8 @@ function asOpenPopupSearchExecuteHistory_JokenChangeLayer(vRirekiId) {
     <%'パラメータ取得 '%>
     var xDataMap = { "strLogName"  : $("#strLogName").val() 
                     ,"strRirekiId" : vRirekiId 
-                    ,"lngReferenceDateKubun" : $("input[name=lngReferenceDateKubun]:checked").val() }
+                    ,"lngReferenceDateKubun" : $("input[name=lngReferenceDateKubun]:checked").val() 
+                    ,"blnEigyoshoResultFlg" : "<%= apblnEigyoshoResultFlg %>"}
 
     asDebugShowMap(xDataMap, "asOpenPopupSearchExecuteHistory_JokenChangeLayer")
 
@@ -1123,6 +1159,7 @@ function asReflectSearchJoken(){
                 $("#dateNouhinYoteiDateFrom_Y").val(json.dateNouhinYoteiDateFrom_Y);
                 $("#dateNouhinYoteiDateFrom_M").val(json.dateNouhinYoteiDateFrom_M);
                 $("#dateNouhinYoteiDateFrom_D").val(json.dateNouhinYoteiDateFrom_D);
+                $("#idEigyoshoSelector").val(json.lngEigyoshoCode);
                 $("#lngKigyo").val(json.lngKigyoCode);
                 $("input[name=lngDispJoken]").val([json.lngDispJoken]);
                 $("input[name=lngOutputKubun]").val([json.lngOutputJoken]);

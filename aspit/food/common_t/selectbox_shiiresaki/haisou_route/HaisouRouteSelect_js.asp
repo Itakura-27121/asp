@@ -5,6 +5,7 @@
 '*  機能概要        : 配送ルートセレクト(仕入先ログイン用)共通Javascript処理
 '*  備考            : 
 '*  更新履歴        : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 吉村
+'*                 : Rev 23.5.9  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 
 Sub csIncludeHaisouRouteSelectHeader_Shiiresaki(ByVal vstrSelectBoxId, ByVal vblnDebugMode)
@@ -226,7 +227,7 @@ function cfLoadSelect_<% = xId_SelectBox %>() {
             , lngLogonShiiresakiCd      : agSelect_Common_LogonShiiresakiCd
             , intEigyoshoCd             : xEigyoshoCode
             , intHaisouRouteGroupCode   : xHaisouRouteGroupCode
-            , strDataType               : "<% = xAg_DataType %>"
+            , strDataType               : <% = xAg_DataType %>
             , intTenpoKubun             : agSelect_Common_TenpoKubun
             , strKitenDay               : agSelect_Common_KitenDay
             , intFlgNoSelect            : <% = xAg_FlagNoSelect %>

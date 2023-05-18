@@ -11,6 +11,7 @@ Sub asCreateHtml_Kensaku()
 '*  備考        : 
 '*  更新履歴    : Rev 16.9.2 新規作成 by 藤本
 '*              : Rev 17.4.5 文言修正　プレビュー/DLボタン修正 by 力久
+'*              : Rev 23.5.09 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
     Dim xIdx
 
@@ -57,6 +58,22 @@ Call asCreateHtml_Common_Message
             <span id="dateNouhinYoteiDateTo_W">　</span>
         </td>
     </tr>
+	<% If apblnEigyoshoResultFlg Then %>
+	<tr>
+		<td id="tdEigyoshoSearchArea" class="cell_header_search EigyoshoSearchAreaOpener_Shiiresaki">
+			営業所名
+			<img src="<%=G_CON_IMG_ICON_SEARCH_GLASS%>" width="20px" height="20px" style="vertical-align: middle;">
+			<input type="hidden" class="Id_SelectBox" value="idEigyoshoSelector" />
+			<input type="hidden" class="LayerTop"  value="" />
+			<input type="hidden" class="LayerLeft" value="350" />
+		</td>
+		<td class="cell_field" style="padding: 3px;" colspan="3">
+			<select id="idEigyoshoSelector" class="sel_100per">
+			</select>
+			<input type="hidden" aspitignore="true" id="idEigyoshoSelector_9999AllAnd0None"  value="1">
+		</td>
+	</tr>
+	<%End If %>
     <tr>
         <td id="tdKigyoSearchArea" class="cell_header_search KigyoSearchAreaOpenerSecond_Shiiresaki">
             企業
@@ -74,6 +91,7 @@ Call asCreateHtml_Common_Message
 
             <input type="hidden" aspitignore="true" id="lngKigyo_InitValue"     value="0">
             <input type="hidden" aspitignore="true" id="lngKigyo_FlagNoSelect"  value="0">
+            <input type="hidden" aspitignore="true" id="lngKigyo_IdEigyoshoSelect"  value="idEigyoshoSelector">
         </td>
     </tr>
     <tr id="trDispJoken">
@@ -251,9 +269,10 @@ Call asCreateHtml_Common_Message
         </td>
         <td class="cell_field" colspan="3">
             <select id="lngHaisouRouteGroupCode" class="sel_100per">
-                <option value="0"><% cwStr("全ての配送ルートグループ") %></option>
-                <% Call csMakeTblList(aparrHaisouRouteGroupDBResult.RecordTbl, aparrHaisouRouteGroupDBResult.RecordCnt, 2, 3, 0) %>
             </select>
+			<input type="hidden" aspitignore="true" id="lngHaisouRouteGroupCode_InitValue"     value="0">
+			<input type="hidden" aspitignore="true" id="lngHaisouRouteGroupCode_FlagNoSelect"  value="2">
+			<input type="hidden" aspitignore="true" id="lngHaisouRouteGroupCode_IdEigyoshoSelect"  value="idEigyoshoSelector">
         </td>
     </tr>
     <tr>
@@ -262,9 +281,11 @@ Call asCreateHtml_Common_Message
         </td>
         <td class="cell_field" colspan="3">
             <select id="lngHaisouRouteCode" class="sel_100per">
-                <option value="0"><% cwStr("全ての配送ルート") %></option>
-                 <% Call csMakeTblList(aparrHaisouRouteDBResult.RecordTbl, aparrHaisouRouteDBResult.RecordCnt, 2, 3, 0) %>
             </select>
+			<input type="hidden" aspitignore="true" id="lngHaisouRouteCode_InitValue"     value="0">
+			<input type="hidden" aspitignore="true" id="lngHaisouRouteCode_FlagNoSelect"  value="2">
+    		<input type="hidden" aspitignore="true" id="lngHaisouRouteCode_IdEigyoshoSelect"  value="idEigyoshoSelector">
+			<input type="hidden" aspitignore="true" id="lngHaisouRouteCode_DataType"  value="TJR350">
         </td>
     </tr>
     <tr>
@@ -273,9 +294,10 @@ Call asCreateHtml_Common_Message
         </td>
         <td class="cell_field" colspan="3">
             <select id="lngShiwakeGroupCode" class="sel_100per">
-                <option value="0"><% cwStr("全ての仕分グループ") %></option>
-                 <% Call csMakeTblList(aparrShiwakeGroupDBResult.RecordTbl, aparrShiwakeGroupDBResult.RecordCnt, 2, 3, 0) %>
             </select>
+			<input type="hidden" aspitignore="true" id="lngShiwakeGroupCode_InitValue"     value="0">
+			<input type="hidden" aspitignore="true" id="lngShiwakeGroupCode_FlagNoSelect"  value="2">
+			<input type="hidden" aspitignore="true" id="lngShiwakeGroupCode_IdEigyoshoSelect"  value="idEigyoshoSelector">
         </td>
     </tr>
     <tr>
@@ -320,6 +342,9 @@ Call asCreateHtml_Common_Message
         <img src="<% cwStr(G_CON_IMG_BTN_SUB_RESET) %>" name="imgReset" class="img_button right" style="margin-top: 10px;"
          alt="入力リセット" title="入力リセット" />
     </div>
+
+    <%'営業所セレクトボックス表示フラグ用hidden項目%>
+    <input type="hidden" id="blnEigyoshoResultFlg"      value="<%= cfIIf(apblnEigyoshoResultFlg, 1, 0) %>" />
     
     <%'セッションチェック用hidden項目%>
     <%Call csSessionCheck_hiddenHtml()%>
@@ -349,6 +374,9 @@ Call asCreateHtml_Common_Message
 '--------------------------------------------------
 ' 共通部品用レイヤ
 '--------------------------------------------------
+'営業所検索レイヤー用
+Call csCreateEigyoshoSearchLayerHtml_Shiiresaki(True)
+
 '企業検索レイヤー用
 Call csCreateKigyoSearchLayerHtml_Shiiresaki(True)
 
