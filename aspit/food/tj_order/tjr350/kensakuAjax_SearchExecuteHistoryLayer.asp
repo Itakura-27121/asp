@@ -172,11 +172,9 @@ Function afSelectHistory(ByRef rDBResult, ByRef rJokenDBResult)
     xSql = xSql & " AND NOT EXISTS( "
     xSql = xSql & "   SELECT * "
     xSql = xSql & "   FROM  L_受注予定検索実行履歴 TMP "
-    xSql = xSql & "  WHERE TMP.[検索実行ﾕｰｻﾞ仕入先CD] = ?"
-    xSql = xSql & "    AND TMP.[検索実行ﾕｰｻﾞID]       = ?"
-    Call xParameterList.AddNumeric(Session("wk_ComCd"), 8, 0)   '<ComCD, numeric(8,0),>
-    Call xParameterList.AddVarchar(apstrLogonUserId , 8)        '<ﾕｰｻﾞID,varchar(8),>
+    xSql = xSql & "  WHERE TMP.[検索実行ﾕｰｻﾞ仕入先CD] = 実行履歴.[検索実行ﾕｰｻﾞ仕入先CD] "
     xSql = xSql & "    AND TMP.[検索実行ﾕｰｻﾞ営業所CD] = 実行履歴.[検索実行ﾕｰｻﾞ営業所CD] "
+    xSql = xSql & "    AND TMP.[検索実行ﾕｰｻﾞID] = 実行履歴.[検索実行ﾕｰｻﾞID] "
     xSql = xSql & "    AND TMP.納品日From >= CONVERT(VARCHAR,DATEADD(MONTH, -1,  GETDATE()), 111) "
     xSql = xSql & "    AND TMP.納品日From  = 実行履歴.納品日From "
     xSql = xSql & "    AND TMP.企業CD      = 実行履歴.企業CD "
@@ -228,11 +226,9 @@ Function afSelectHistory(ByRef rDBResult, ByRef rJokenDBResult)
     xSql = xSql & " AND NOT EXISTS( "
     xSql = xSql & "   SELECT * "
     xSql = xSql & "   FROM  L_受注予定検索実行履歴 TMP "
-    xSql = xSql & "  WHERE TMP.[検索実行ﾕｰｻﾞ仕入先CD] = ?"
-    xSql = xSql & "    AND TMP.[検索実行ﾕｰｻﾞID]       = ?"
-    Call xParameterList.AddNumeric(Session("wk_ComCd"), 8, 0)   '<ComCD, numeric(8,0),>
-    Call xParameterList.AddVarchar(apstrLogonUserId , 8)        '<ﾕｰｻﾞID,varchar(8),>
+    xSql = xSql & "  WHERE TMP.[検索実行ﾕｰｻﾞ仕入先CD] = ログ.[検索実行ﾕｰｻﾞ仕入先CD] "
     xSql = xSql & "    AND TMP.[検索実行ﾕｰｻﾞ営業所CD] = ログ.[検索実行ﾕｰｻﾞ営業所CD] "
+    xSql = xSql & "    AND TMP.[検索実行ﾕｰｻﾞID] = ログ.[検索実行ﾕｰｻﾞID] "
     xSql = xSql & "    AND TMP.納品日From >= CONVERT(VARCHAR,DATEADD(MONTH, -1,  GETDATE()), 111) "
     xSql = xSql & "    AND TMP.納品日From  = ログ.納品日From "
     xSql = xSql & "    AND TMP.企業CD      = ログ.企業CD "
