@@ -67,12 +67,10 @@ Response.Charset = "Shift_JIS"
     Dim xintTuikaHaiso_Kbn      '追加配送区分(0:通常配送　1:追加配送)
 	Dim xstrTuikaTbl_Name       'テーブル付加名称(通常配送:""　追加配送:"_追加")
 
-    Dim apListTblHaisoShimejikanCnt     'レコード数
     Dim apListTblHaisoShimejikan()      'ワークテーブルのデータ格納用配列
     Dim xIsExecuteRollBack              'ロールバック処理を実行するかのステータス
     Dim apArrayKihonData(6)             '基本設定を曜日ごとに判定したデータの格納用配列
-    Dim apArrayRinjiData(6)             '臨時設定を曜日ごとに判定したデータの格納用配列
-    apListTblHaisoShimejikanCnt = 0       
+    Dim apArrayRinjiData(6)             '臨時設定を曜日ごとに判定したデータの格納用配列      
     xIsExecuteRollBack = False
     
 	Dim objBASP
@@ -132,7 +130,7 @@ On Error Resume Next
 	Case P_CON_LAYER_RESULT_DATA_NONE	'上位締情報なし
 		Response.Write("data_none")
     Case P_CON_LAYER_RESULT_CHECK_NG    '更新NG
-        Response.Write("data_NG" & "/")
+        Response.Write("data_NG")
         'レイヤーにhidden値を設定
         Call asCreateHtml_CreateAlertMessageHtml(apArrayKihonData, apArrayRinjiData, xintDelUpdFlg)
 	End Select
@@ -651,20 +649,12 @@ Function afHaisoUpdateSQL()
     If Not afExecuteProcedure_ShimeTime_Setting() Then
         xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
     End If
-    'ﾘｰﾄﾞﾀｲﾑと発注締時間の組み合わせを取得
-    If Not afCheckHaisoShimejikanSQL() Then
-        xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
-    End If
-    '不正なデータが存在する場合ロールバック
-    If apListTblHaisoShimejikanCnt > 0 Then
-        If apListTblHaisoShimejikan(P_CON_COL_L_EXIST_ERROR_DATA,0) = P_CON_SHIMETIME_OVER Then
+
+    If Not xIsExecuteRollBack Then
+        'ﾘｰﾄﾞﾀｲﾑと発注締時間の組み合わせを取得
+        If Not afCheckHaisoShimejikanSQL() Then
             xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
         End If
-        If xIsExecuteRollBack = P_CON_SHIME_ROLLBACK Then
-            '配列の値をhidden値として保持
-            asCreateAlertArray()
-        End If
-            
     End If
 
     If xIsExecuteRollBack Then
@@ -807,20 +797,12 @@ Function afShimejikanUpdateSQL()
     If Not afExecuteProcedure_ShimeTime_Setting() Then
         xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
     End If
-    'ﾘｰﾄﾞﾀｲﾑと発注締時間の組み合わせを取得
-    If Not afCheckHaisoShimejikanSQL() Then
-        xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
-    End If
-    '不正なデータが存在する場合ロールバック
-    If apListTblHaisoShimejikanCnt > 0 Then
-        If apListTblHaisoShimejikan(P_CON_COL_L_EXIST_ERROR_DATA,0) = P_CON_SHIMETIME_OVER Then
+
+    If Not xIsExecuteRollBack Then
+        'ﾘｰﾄﾞﾀｲﾑと発注締時間の組み合わせを取得
+        If Not afCheckHaisoShimejikanSQL() Then
             xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
         End If
-        If xIsExecuteRollBack = P_CON_SHIME_ROLLBACK Then
-            '配列の値をhidden値として保持
-            asCreateAlertArray()
-        End If
-            
     End If
 
     If xIsExecuteRollBack Then
@@ -989,20 +971,12 @@ Function afHaisoDeleteSQL()
     If Not afExecuteProcedure_ShimeTime_Setting() Then
         xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
     End If
-    'ﾘｰﾄﾞﾀｲﾑと発注締時間の組み合わせを取得
-    If Not afCheckHaisoShimejikanSQL() Then
-        xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
-    End If
-    '不正なデータが存在する場合ロールバック
-    If apListTblHaisoShimejikanCnt > 0 Then
-        If apListTblHaisoShimejikan(P_CON_COL_L_EXIST_ERROR_DATA,0) = P_CON_SHIMETIME_OVER Then
+
+    If Not xIsExecuteRollBack Then
+        'ﾘｰﾄﾞﾀｲﾑと発注締時間の組み合わせを取得
+        If Not afCheckHaisoShimejikanSQL() Then
             xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
         End If
-        If xIsExecuteRollBack = P_CON_SHIME_ROLLBACK Then
-            '配列の値をhidden値として保持
-            asCreateAlertArray()
-        End If
-            
     End If
 
     If xIsExecuteRollBack Then
@@ -1079,20 +1053,12 @@ Function afShimejikanDeleteSQL()
     If Not afExecuteProcedure_ShimeTime_Setting() Then
         xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
     End If
-    'ﾘｰﾄﾞﾀｲﾑと発注締時間の組み合わせを取得
-    If Not afCheckHaisoShimejikanSQL() Then
-        xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
-    End If
-    '不正なデータが存在する場合ロールバック
-    If apListTblHaisoShimejikanCnt > 0 Then
-        If apListTblHaisoShimejikan(P_CON_COL_L_EXIST_ERROR_DATA,0) = P_CON_SHIMETIME_OVER Then
+
+    If Not xIsExecuteRollBack Then
+        'ﾘｰﾄﾞﾀｲﾑと発注締時間の組み合わせを取得
+        If Not afCheckHaisoShimejikanSQL() Then
             xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
         End If
-        If xIsExecuteRollBack = P_CON_SHIME_ROLLBACK Then
-            '配列の値をhidden値として保持
-            asCreateAlertArray()
-        End If
-            
     End If
 
     If xIsExecuteRollBack Then
@@ -1137,8 +1103,12 @@ Dim xErrorCd
         .Parameters.Append .CreateParameter("varAspitID", 200, 1, 60, SESSION("AspitID"))	    'AspitID
         .Parameters.Append .CreateParameter("numShiiresakiCode",3,1,,aplngLogonShiiresakiCd)    '仕入先CD
 		.Parameters.Append .CreateParameter("numKigyoCode",3,1,,xlngKigyo_CD)                   '企業CD
-        .Parameters.Append .CreateParameter("numEigyoshoCode",3,1,,xlngEigyosho_CD)             '営業所CD
-		.Parameters.Append .CreateParameter("numTenpoCode",3,1,,xintTenpo_CD)                   '店舗CD
+        If xlngEigyosho_CD <> 0 Then
+            .Parameters.Append .CreateParameter("numEigyoshoCode",3,1,,xlngEigyosho_CD)         '営業所CD
+        End If
+        If xintTenpo_CD <> 0 Then
+		    .Parameters.Append .CreateParameter("numTenpoCode",3,1,,xintTenpo_CD)               '店舗CD
+        End If
         .Parameters.Append .CreateParameter("numHaisouPatternCode",3,1,,xintHaiso_CD)           '配送パターンCD
 		
 		'実行
@@ -1157,11 +1127,12 @@ Function afCheckHaisoShimejikanSQL()
 '*	関数名		: Function afCheckHaisoShimejikanSQL()
 '*	機能概要	: ﾘｰﾄﾞﾀｲﾑ = 0 かつ 発注締時間が24:00～28:00のデータをチェックする
 '*  引数        : 無し
-'*  戻り値      : True:正常時、False:異常時
+'*  戻り値      : True:不正データ存在無し、False:異常時または不正データ存在有り
 '*  備考        : 無し
 '*  更新履歴    : Rev 23.5.11 新規作成 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
 	Dim xSql
+    Dim xRecCnt
     Dim xIdx
     Dim xIsUseComma
 	Dim xParameterList
@@ -1216,19 +1187,26 @@ Function afCheckHaisoShimejikanSQL()
     Call xParameterList.AddVarchar(SESSION("AspitID"), 60)	        'AspitID …Varchar(60)
     Call xParameterList.AddVarchar(xstrSysDateTime, 26)	            '作成日時…Varchar(26)
 
-    Select Case cfMkArraySearchData_Param(xSql, xParameterList, apListTblHaisoShimejikanCnt, apListTblHaisoShimejikan, "afCheckHaisoShimejikanSQL(meisai_Update_ajax.asp)", apstrLogName, apblnConst_DebugMode)
+    Select Case cfMkArraySearchData_Param(xSql, xParameterList, xRecCnt, apListTblHaisoShimejikan, "afCheckHaisoShimejikanSQL(meisai_Update_ajax.asp)", apstrLogName, apblnConst_DebugMode)
     Case SQL_NG
     	apintResult = P_CON_LAYER_DELETE_ERROR
         Exit Function
     Case SQL_DATA_NONE
-	    apintResult = P_CON_LAYER_DELETE_ERROR
     Case Else
 	    'SQL_SUCCESS
+        If xRecCnt > 0 Then
+            '不正なデータが存在する場合ロールバック処理へ
+            If apListTblHaisoShimejikan(P_CON_COL_L_EXIST_ERROR_DATA,0) = P_CON_SHIMETIME_OVER Then
+                xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
+                asCreateAlertArray()
+                Exit Function
+            End If
+        End If
     End Select
         
 	Set xParameterList = Nothing
 
-	afCheckHaisoShimejikanSQL	= True
+    afCheckHaisoShimejikanSQL	= True
 
 End Function
 
@@ -1265,8 +1243,6 @@ Function afDeleteWorkDataSQL()
 
 	afDeleteWorkDataSQL = False
 
-    objConn.BeginTrans	            'トランザクション開始
-
 	Set xParameterList = New ParameterList
 
 	xSql = ""	
@@ -1282,12 +1258,10 @@ Function afDeleteWorkDataSQL()
     If Not cfExecSql_Param(xSql, xParameterList, xRecCnt, "afDeleteWorkDataSQL(meisai_Update_ajax.asp)", apstrLogName, apblnConst_DebugMode) Then
     	call csInsLog_Param(P_CON_INS_UPD_DEL,xSql,xParameterList,0)
         Set xParameterList = Nothing
-        objConn.RollbackTrans           'ロールバック
         apintResult = P_CON_LAYER_DELETE_ERROR
         Exit Function
     Else
         call csInsLog_Param(P_CON_INS_UPD_DEL,xSql,xParameterList,xRecCnt)
-        objConn.CommitTrans         	'コミット
     End If
 
     afDeleteWorkDataSQL = True

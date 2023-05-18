@@ -577,6 +577,7 @@ function asOpenPopupHaisoSettei(vObj, vBtnKbn) {
 		, intTuikaHaisoKbn  : xTuikaHaisoKbn
 	}
 	asDebugShowMap(xDataMap)
+	$("#idHaisoSetteiLayerMeisai").show();
     $("#idHaisoSetteiLayerMeisai").load
 		(  "../tmf870/HaisoSettei_layer_ajax.asp"
 		  , xDataMap
@@ -702,6 +703,7 @@ function asOpenPopupShimejikanSettei(vObj, vBtnKbn) {
 	}
 
 	asDebugShowMap(xDataMap)
+	$("#idShimejikanSetteiLayerMeisai").show();
     $("#idShimejikanSetteiLayerMeisai").load
 		(  "../tmf870/ShimejikanSettei_layer_ajax.asp"
 		  , xDataMap
@@ -1514,17 +1516,16 @@ function asHaiso_ShimejikanUpdate_CallBack(text, status) {
 			afShowMessage("<%= MSG_ERR001%>");
 			break;
 		default:
-		    var xArray = text.split("/");
-		    if (xArray[0] === "data_NG") {
+		    if (text.substr(0, 7) === "data_NG") {
 		        // ﾘｰﾄﾞﾀｲﾑと締時間の組み合わせが不正の場合
-		        $(afCreateLayerPrefix()).show();
+		        $(afCreateLayerPrefix()).show();	        
 		        asCreateAlertMessage();
-		        $(afCreateLayerPrefix() + "_Message").hide();
+		        $(afCreateLayerPrefix() + "_Message").html("");
 		    } else {
 		        // 正常終了
 		        $(afCreateLayerPrefix() + "_Message").show();
 		        $("img[name=imgSystem]").css("display", "none");
-		        asMeisaiModifySelect();
+		        $(afCreateLayerPrefix()).html("");
 		        //明細画面リロード
 		        afPageMove(document.getElementById("selPage"));
 		    }
@@ -1899,17 +1900,16 @@ function asHaiso_ShimejikanDelete_CallBack(text, status) {
 			afShowMessage("<%= MSG_ERR001%>");
 			break;
 		default:
-		    var xArray = text.split("/");
-		    if (xArray[0] === "data_NG") {
+		    if (text.substr(0, 7) === "data_NG") {
 		        // ﾘｰﾄﾞﾀｲﾑと締時間の組み合わせが不正の場合
 		        $(afCreateLayerPrefix()).show();
 		        asCreateAlertMessage();
-		        $(afCreateLayerPrefix() + "_Message").hide();
+		        $(afCreateLayerPrefix() + "_Message").html("");
 		    } else {
 		        // 正常終了
 		        $(afCreateLayerPrefix() + "_Message").show();
 		        $("img[name=imgSystem]").css("display", "none");
-		        asMeisaiModifySelect();
+		        $(afCreateLayerPrefix()).html("");
 		        //明細画面リロード
 		        afPageMove(document.getElementById("selPage"));
 		    }
@@ -1993,25 +1993,6 @@ function asSMeisaiModify(){
 
 <%
 '************************************************************************
-'*	JS関数名    : asMeisaiModifySelect
-'*	機能概要    : 明細変更フラグ使用切り分け
-'*	引数        : 無し
-'*	備考        : 無し
-'*  更新履歴    : Rev 23.5.11 新規作成 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
-'************************************************************************
-%>
-function asMeisaiModifySelect(){
-
-    if ($("#hidLayerKbn").val() === "1") {
-        $("#hidInputMeisaiModify").val('false');
-    } else if ($("#hidLayerKbn").val() === "2") {
-        $("#hidSInputMeisaiModify").val('false');
-    }
-    return true;
-}
-
-<%
-'************************************************************************
 '*	JS関数名    : afCreateLayerPrefix
 '*	機能概要    : レイヤーに合わせたidのプレフィックスを返却する
 '*	引数        : 無し
@@ -2049,7 +2030,7 @@ function asCreateAlertMessage(){
     var xIsUseComma = false;
 
     var xPrefix = "";
-    var xFocusNumList = [];
+    var xFocusNum;  
 
     // 基本設定の不正データ存在確認
     for (xIdx = 0; xIdx <= 6; xIdx++){
@@ -2074,9 +2055,9 @@ function asCreateAlertMessage(){
                     xMessage += "、";
                 } else {
                     xIsUseComma = true;
+                    xFocusNum = xIdx;
                 }
                 xMessage += xYoubiList[xIdx];
-                xFocusNumList.push(xIdx);
             }  
         }
     } else if (xIsAlertKihon) {
@@ -2086,9 +2067,9 @@ function asCreateAlertMessage(){
                     xMessage += "、";
                 } else {
                     xIsUseComma = true;
+                    xFocusNum = xIdx;
                 }
                 xMessage += xYoubiList[xIdx];
-                xFocusNumList.push(xIdx);
             }  
         }
     }
@@ -2111,7 +2092,7 @@ function asCreateAlertMessage(){
     // 個別設定削除の場合は、レイヤー内の操作ではアラートに引っかかったステータスを変更できないためフォーカスは行わない
     if ($("#hidBtnShoriKbn").val() === "0") {
         // 複数の曜日が該当する場合は一番左に表示されている曜日にフォーカスが当たるようにする
-        $(xPrefix + xFocusNumList[0]).focus();
+        $(xPrefix + xFocusNum).focus();
     }
 
     return true;
