@@ -234,9 +234,6 @@ Const P_CON_COL_COPY_FROM_SHIME_IKOFLG  = 11        '-- (締時間設定用)新Ver.移行
 Const P_CON_COL_L_EXIST_ERROR_DATA      = 14        'ｴﾗｰﾃﾞｰﾀ存在ﾌﾗｸﾞ
 Const P_CON_SHIMETIME_OVER              = 1         'ｴﾗｰﾃﾞｰﾀ存在ﾌﾗｸﾞでｴﾗｰﾃﾞｰﾀが存在する場合
 
-Const P_CON_SHIME_COMMIT                = FALSE	    '-- 正常データ
-Const P_CON_SHIME_ROLLBACK              = TRUE	    '-- 不正データ
-
 '【数値設定】
 'Ajaxタイムアウト(msec)
 Const P_CON_AJAX_TIMEOUT = 150000

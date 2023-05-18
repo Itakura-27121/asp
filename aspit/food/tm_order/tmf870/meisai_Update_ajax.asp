@@ -647,13 +647,13 @@ Function afHaisoUpdateSQL()
 
     'ストアドプロシージャ[PM_WM_配送締時間設定_仕入先作成]の実行
     If Not afExecuteProcedure_ShimeTime_Setting() Then
-        xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
+        xIsExecuteRollBack = True
     End If
 
     If Not xIsExecuteRollBack Then
         'ﾘｰﾄﾞﾀｲﾑと発注締時間の組み合わせを取得
         If Not afCheckHaisoShimejikanSQL() Then
-            xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
+            xIsExecuteRollBack = True
         End If
     End If
 
@@ -795,13 +795,13 @@ Function afShimejikanUpdateSQL()
 
     'ストアドプロシージャ[PM_WM_配送締時間設定_仕入先作成]の実行
     If Not afExecuteProcedure_ShimeTime_Setting() Then
-        xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
+        xIsExecuteRollBack = True
     End If
 
     If Not xIsExecuteRollBack Then
         'ﾘｰﾄﾞﾀｲﾑと発注締時間の組み合わせを取得
         If Not afCheckHaisoShimejikanSQL() Then
-            xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
+            xIsExecuteRollBack = True
         End If
     End If
 
@@ -969,13 +969,13 @@ Function afHaisoDeleteSQL()
 
     'ストアドプロシージャ[PM_WM_配送締時間設定_仕入先作成]の実行
     If Not afExecuteProcedure_ShimeTime_Setting() Then
-        xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
+        xIsExecuteRollBack = True
     End If
 
     If Not xIsExecuteRollBack Then
         'ﾘｰﾄﾞﾀｲﾑと発注締時間の組み合わせを取得
         If Not afCheckHaisoShimejikanSQL() Then
-            xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
+            xIsExecuteRollBack = True
         End If
     End If
 
@@ -1051,13 +1051,13 @@ Function afShimejikanDeleteSQL()
 
     'ストアドプロシージャ[PM_WM_配送締時間設定_仕入先作成]の実行
     If Not afExecuteProcedure_ShimeTime_Setting() Then
-        xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
+        xIsExecuteRollBack = True
     End If
 
     If Not xIsExecuteRollBack Then
         'ﾘｰﾄﾞﾀｲﾑと発注締時間の組み合わせを取得
         If Not afCheckHaisoShimejikanSQL() Then
-            xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
+            xIsExecuteRollBack = True
         End If
     End If
 
@@ -1082,7 +1082,6 @@ Function afExecuteProcedure_ShimeTime_Setting()
 '*  更新履歴    : Rev 23.5.11 新規作成 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
 Dim xCommand
-Dim xErrorCd
 	
 	afExecuteProcedure_ShimeTime_Setting = False
 	
@@ -1197,7 +1196,7 @@ Function afCheckHaisoShimejikanSQL()
         If xRecCnt > 0 Then
             '不正なデータが存在する場合ロールバック処理へ
             If apListTblHaisoShimejikan(P_CON_COL_L_EXIST_ERROR_DATA,0) = P_CON_SHIMETIME_OVER Then
-                xIsExecuteRollBack = P_CON_SHIME_ROLLBACK
+                xIsExecuteRollBack = True
                 asCreateAlertArray()
                 Exit Function
             End If
