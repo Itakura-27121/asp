@@ -18,6 +18,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*              : Rev 21.1.25  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '*				: Rev 22.4.11   No.224 在庫棚卸管理システムにおける本部単価関連項目の表示改修（s-1098）by 横尾
 '*              : Rev 22.5.9   No.369 振替伝票0更新対応(help-7763) by 吉村
+'*              : Rev 23.5.18   V2A9-495 振替伝票作成時の挙動変更（s-1221） by 吉田
 '************************************************************************
 Dim xShime
 	
@@ -320,14 +321,18 @@ $(function(){
             xBumonCD = 0;
         }
         if(Number(xTenpoBumonseigyo) == 0){
-            //店舗CDをセット
-            $("#idFurikaeSakiTenpoSelector").val(xTenpoCD);
-            $("#idFurikaeSakiTenpoSelector").change();
-            afSetDisabled_FurikaesakiTenpoSelector(false);
-            //部門CDをセット
-            //$("#idFurikaeSakiBumonSelector").val(xBumonCD);
-            afSetSelectValue_FurikaesakiBumon(xBumonCD);
-            $("#idFurikaeSakiBumonSelector").removeAttr("disabled");
+            if(xTenpoCD == '' && xBumonCD == 0){
+                //店舗CD、部門CDが設定なしの場合
+                //選択値を変更しない
+            }else{
+                //店舗CDをセット
+                $("#idFurikaeSakiTenpoSelector").val(xTenpoCD);
+                $("#idFurikaeSakiTenpoSelector").change();
+                afSetDisabled_FurikaesakiTenpoSelector(false);
+                //部門CDをセット
+                afSetSelectValue_FurikaesakiBumon(xBumonCD);
+                $("#idFurikaeSakiBumonSelector").removeAttr("disabled");
+            }
         }else if(Number(xTenpoBumonseigyo) == 1){
             //店舗CDをセット
             $("#idFurikaeSakiTenpoSelector").val(xTenpoCD);
