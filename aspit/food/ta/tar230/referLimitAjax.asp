@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../../../food/common_t/include_core.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/vbs_multidevice.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/vbs_ReferLimitDate.asp"-->
 <!--#INCLUDE FILE="default_vbsfunction.asp"-->
 <%
