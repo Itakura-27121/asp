@@ -37,7 +37,7 @@ Dim apblnKanrenRirekiChecked    '関連履歴ラジオボタンの先頭への"checked"付与ﾌﾗｸﾞ
     apstrRirekiId   = apRequestDataMap.GetStr("strRirekiId")
     aplngRdoReferenceDateKubun = apRequestDataMap.GetLng("lngReferenceDateKubun",P_CON_REFERENCE_NO_DISP_AFTER_NOHIN_DATE)
     aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
-    aplngSelectEigyoshoCd     = apRequestDataMap.GetLng("EigyoshoCD",9999)
+    apblnEigyoshoResultFlg    = apRequestDataMap.GetStr("blnEigyoshoResultFlg")
     
     '--------------------------------------------------
     ' メイン処理
@@ -121,14 +121,20 @@ Function afSelectHistory(ByRef rDBResult)
     xSql = xSql & ",ログ.[作成日時]"					'3
     xSql = xSql & ",ログ.[検索実行ﾕｰｻﾞID]"				'4
     xSql = xSql & ",ログ.[削除ﾌﾗｸﾞ]"				    '5
+    xSql = xSql & ",CASE WHEN ログ.[検索実行ﾕｰｻﾞ営業所CD] = 9999 THEN '全ての営業所' WHEN ログ.[検索実行ﾕｰｻﾞ営業所CD] = 0 THEN '営業所設定無し' ELSE M_仕入先営業所.[営業所名称] END " '6
     xSql = xSql & " FROM [L_受注予定検索実行履歴] AS ログ WITH(NOLOCK)"
+    xSql = xSql & " LEFT JOIN M_仕入先営業所 "
+    xSql = xSql & " ON ログ.検索実行ﾕｰｻﾞ仕入先CD = M_仕入先営業所.仕入先CD "
+    xSql = xSql & " AND ログ.検索実行ﾕｰｻﾞ営業所CD = M_仕入先営業所.営業所CD "
     '①ログインしているユーザの検索分だけを表示
     xSql = xSql & " WHERE ログ.[検索実行ﾕｰｻﾞ仕入先CD] = ?"
-    xSql = xSql & "   AND ログ.[検索実行ﾕｰｻﾞ営業所CD] = ?"
     xSql = xSql & "   AND ログ.[検索実行ﾕｰｻﾞID]       = ?"
     Call xParameterList.AddNumeric(Session("wk_ComCd"), 8, 0)   '<ComCD, numeric(8,0),>
-    Call xParameterList.AddNumeric(aplngSelectEigyoshoCd, 4, 0)   '<ログインor選択営業所CD, numeric(4,0),>
     Call xParameterList.AddVarchar(apstrLogonUserId , 8)        '<ﾕｰｻﾞID,varchar(8),>
+    If Not(apblnEigyoshoResultFlg) Then
+        xSql = xSql & " AND ログ.[検索実行ﾕｰｻﾞ営業所CD] = ?"
+        Call xParameterList.AddNumeric(Session("wk_BrcCd"), 4, 0)   '<ログイン営業所CD, numeric(4,0),>
+    End If
     '②対象の履歴IDにおける[企業CD/納品日FROM]が同じものが対象
     xSql = xSql & "   AND EXISTS ( "
     xSql = xSql & "    SELECT * "
@@ -293,6 +299,9 @@ Sub asCreateHtml_UploadHistory_TableHeader()
     <td></td>
     <td class="cell_header cell_center" width="45px" nowrap>検索No</td>
     <td class="cell_header cell_center" width="100px" nowrap><% cwStr(aplbltextNohinYoteiDate) %></td>
+    <% If apblnEigyoshoResultFlg Then %>
+        <td class="cell_header cell_center" width="130px" nowrap>営業所名</td>
+    <%End If %>
     <td class="cell_header cell_center" width="130px" nowrap>企業名</td>
     <td class="cell_header cell_center" width="130px" nowrap>実行日時</td>
     <td class="cell_header cell_center" width="75px" nowrap>実行ﾕｰｻﾞID</td>
@@ -309,6 +318,7 @@ Sub asCreateHtml_UploadHistory_TableField(ByVal vIdx)
 '*  引数        : ByVal vIdx : インデックス
 '*  備考        : 
 '*  更新履歴    : Rev 16.9.2 新規作成 by 藤本
+'*              : Rev 23.5.09 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
     Const IDX_RIREKI_ID         = 0
     Const IDX_NOHIN_DATE_FROM   = 1
@@ -316,6 +326,7 @@ Sub asCreateHtml_UploadHistory_TableField(ByVal vIdx)
     Const IDX_CREATE_DATE       = 3
     Const IDX_USER_ID           = 4
     Const IDX_DELETED_FLG       = 5
+    Const IDX_EIGYOSHO_CD       = 6
 
     Dim xRirekiId
     Dim xIsDeleted
@@ -349,6 +360,12 @@ Sub asCreateHtml_UploadHistory_TableField(ByVal vIdx)
     <td class="cell_field cell_center <% cwStr(cfIIf(xIsDeleted,"clsDeleted","")) %>" nowrap>
         <% cwStr(apHistoryDBResult.RecordTbl(IDX_NOHIN_DATE_FROM, vIdx) & " ～") %>
     </td>
+    <% If apblnEigyoshoResultFlg Then %>
+    <%'営業所名'%>
+    <td class="cell_field cell_left <% cwStr(cfIIf(xIsDeleted,"clsDeleted","")) %>" nowrap>
+        <% cwStr(apHistoryDBResult.RecordTbl(IDX_EIGYOSHO_CD, vIdx)) %>
+    </td>
+    <%End If %>
     <%'企業名'%>
     <td class="cell_field cell_left <% cwStr(cfIIf(xIsDeleted,"clsDeleted","")) %>" nowrap>
         <% cwStr(apHistoryDBResult.RecordTbl(IDX_KIGYO_NAME, vIdx)) %>

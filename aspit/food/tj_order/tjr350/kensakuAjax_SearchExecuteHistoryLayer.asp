@@ -15,6 +15,7 @@ Response.Clear()
 '*  備考        : 
 '*  更新履歴    : Rev 16.9.2 新規作成 by 藤本
 '*              : Rev 17.4.5 文言修正　プレビュー/DLボタン修正 by 力久
+'*              : Rev 23.5.09 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 Dim apHistoryDBResult           'ダウンロード実行履歴のDBResult
 Dim apHistoryJokenDBResult      'ダウンロード実行履歴の検索条件のDBResult
@@ -36,7 +37,7 @@ Dim aplnglngModeHistoryOpenTrigger  '履歴表示のイベント発生元区分
     aplngRdoReferenceDateKubun = apRequestDataMap.GetLng("lngReferenceDateKubun",P_CON_REFERENCE_NO_DISP_AFTER_NOHIN_DATE)  '参照期間ラジオボタンの引継値
     aplnglngModeHistoryOpenTrigger = apRequestDataMap.GetLng("lngModeHistoryOpenTrigger",P_CON_MODE_HISTORY_OPEN_TRIGGER_CMD_HISTORY)
     aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
-    aplngSelectEigyoshoCd     = apRequestDataMap.GetLng("EigyoshoCD",9999)
+    apblnEigyoshoResultFlg    = apRequestDataMap.Getstr("blnEigyoshoResultFlg")
     
     '--------------------------------------------------
     ' メイン処理
@@ -104,6 +105,7 @@ Function afSelectHistory(ByRef rDBResult, ByRef rJokenDBResult)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 16.9.2 新規作成 by 藤本
+'*              : Rev 23.5.09 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -125,6 +127,7 @@ Function afSelectHistory(ByRef rDBResult, ByRef rJokenDBResult)
     '参照期間ラジオボタン(納品予定日を既に過ぎている履歴を表示させるかどうか)の制御で必要になるフラグ
     xSql = xSql & ",CASE WHEN CONVERT(varchar, DATEADD(DAY, 6, 実行履歴.[納品日From]), 111) < CONVERT(varchar, GETDATE(), 111) THEN 1 ELSE 0 END AS 過去納品予定日ﾌﾗｸﾞ " '
     xSql = xSql & ",削除確認用ﾜｰｸ.全削除ﾌﾗｸﾞ "
+    xSql = xSql & ",CASE WHEN 実行履歴.[検索実行ﾕｰｻﾞ営業所CD] = 9999 THEN '全ての営業所' WHEN 実行履歴.[検索実行ﾕｰｻﾞ営業所CD] = 0 THEN '営業所設定無し' ELSE M_仕入先営業所.[営業所名称] END " '7
     xSql = xSql & " FROM [L_受注予定検索実行履歴] 実行履歴 WITH(NOLOCK)"
     '企業CD/納品日Fromのくくりで削除フラグが全て1(すべて削除されている)の場合に立てる全削除フラグを生成(列のグレーアウト表示・各ボタン非出力の処理で使用)
     xSql = xSql & " LEFT JOIN ("
@@ -148,15 +151,21 @@ Function afSelectHistory(ByRef rDBResult, ByRef rJokenDBResult)
     xSql = xSql & " AND 実行履歴.検索実行ﾕｰｻﾞID       = 削除確認用ﾜｰｸ.検索実行ﾕｰｻﾞID "
     xSql = xSql & " AND 実行履歴.納品日From           = 削除確認用ﾜｰｸ.納品日From "
     xSql = xSql & " AND 実行履歴.企業CD               = 削除確認用ﾜｰｸ.企業CD "
+    '選択営業所名を取得
+    xSql = xSql & " LEFT JOIN M_仕入先営業所 "
+    xSql = xSql & " ON 実行履歴.検索実行ﾕｰｻﾞ仕入先CD = M_仕入先営業所.仕入先CD "
+    xSql = xSql & " AND 実行履歴.検索実行ﾕｰｻﾞ営業所CD = M_仕入先営業所.営業所CD "
     '①最大、納品日To(Fromから当日含めて7日後)が１か月前までのデータを表示
     xSql = xSql & " WHERE CONVERT(varchar, DATEADD(DAY, 6, 実行履歴.[納品日From]), 111) >= CONVERT(varchar, DATEADD(MONTH, -1, GETDATE()), 111)"
-    '②ログインしているユーザの検索分だけを表示
+    '②ログインしているユーザの検索分だけを表示(営業所セレクトが存在する場合、営業所で絞り込みを行わない)
     xSql = xSql & " AND 実行履歴.[検索実行ﾕｰｻﾞ仕入先CD] = ?"
-    xSql = xSql & " AND 実行履歴.[検索実行ﾕｰｻﾞ営業所CD] = ?"
     xSql = xSql & " AND 実行履歴.[検索実行ﾕｰｻﾞID]       = ?"
     Call xParameterList.AddNumeric(Session("wk_ComCd"), 8, 0)   '<ComCD, numeric(8,0),>
-    Call xParameterList.AddNumeric(aplngSelectEigyoshoCd, 4, 0)   '<ログインor選択営業所CD, numeric(4,0),>
     Call xParameterList.AddVarchar(apstrLogonUserId , 8)        '<ﾕｰｻﾞID,varchar(8),>
+    If Not(apblnEigyoshoResultFlg) Then
+        xSql = xSql & " AND 実行履歴.[検索実行ﾕｰｻﾞ営業所CD] = ?"
+        Call xParameterList.AddNumeric(Session("wk_BrcCd"), 4, 0)   '<ログイン営業所CD, numeric(4,0),>
+    End If
     '④原則削除フラグが０（削除されていないもの）のみ表示(しかし全削除フラグ=1のものはグレー表示で出すためその条件もORで追加)
     xSql = xSql & "    AND (実行履歴.削除フラグ = 0 OR 削除確認用ﾜｰｸ.全削除ﾌﾗｸﾞ = 1) "
     '③[企業CD/納品日FROM]単位で集約し、作成日時が最大のものだけを取り出す
@@ -164,11 +173,10 @@ Function afSelectHistory(ByRef rDBResult, ByRef rJokenDBResult)
     xSql = xSql & "   SELECT * "
     xSql = xSql & "   FROM  L_受注予定検索実行履歴 TMP "
     xSql = xSql & "  WHERE TMP.[検索実行ﾕｰｻﾞ仕入先CD] = ?"
-    xSql = xSql & "    AND TMP.[検索実行ﾕｰｻﾞ営業所CD] = ?"
     xSql = xSql & "    AND TMP.[検索実行ﾕｰｻﾞID]       = ?"
     Call xParameterList.AddNumeric(Session("wk_ComCd"), 8, 0)   '<ComCD, numeric(8,0),>
-    Call xParameterList.AddNumeric(aplngSelectEigyoshoCd, 4, 0)   '<ログインor選択営業所CD, numeric(4,0),>
     Call xParameterList.AddVarchar(apstrLogonUserId , 8)        '<ﾕｰｻﾞID,varchar(8),>
+    xSql = xSql & "    AND TMP.[検索実行ﾕｰｻﾞ営業所CD] = 実行履歴.[検索実行ﾕｰｻﾞ営業所CD] "
     xSql = xSql & "    AND TMP.納品日From >= CONVERT(VARCHAR,DATEADD(MONTH, -1,  GETDATE()), 111) "
     xSql = xSql & "    AND TMP.納品日From  = 実行履歴.納品日From "
     xSql = xSql & "    AND TMP.企業CD      = 実行履歴.企業CD "
@@ -209,21 +217,22 @@ Function afSelectHistory(ByRef rDBResult, ByRef rJokenDBResult)
     xSql = xSql & " AND CONVERT(varchar, DATEADD(DAY, 6, ログ.[納品日From]), 111) >= CONVERT(varchar, DATEADD(MONTH, -1, GETDATE()), 111)"
     '②ログインしているユーザの検索分だけを表示
     xSql = xSql & " AND ログ.[検索実行ﾕｰｻﾞ仕入先CD] = ?"
-    xSql = xSql & " AND ログ.[検索実行ﾕｰｻﾞ営業所CD] = ?"
     xSql = xSql & " AND ログ.[検索実行ﾕｰｻﾞID]       = ?"
     Call xParameterList.AddNumeric(Session("wk_ComCd"), 8, 0)   '<ComCD, numeric(8,0),>
-    Call xParameterList.AddNumeric(aplngSelectEigyoshoCd, 4, 0)   '<ログインor選択営業所CD, numeric(4,0),>
     Call xParameterList.AddVarchar(apstrLogonUserId , 8)        '<ﾕｰｻﾞID,varchar(8),>
+    If Not(apblnEigyoshoResultFlg) Then
+        xSql = xSql & " AND ログ.[検索実行ﾕｰｻﾞ営業所CD] = ?"
+        Call xParameterList.AddNumeric(Session("wk_BrcCd"), 4, 0)   '<ログイン営業所CD, numeric(4,0),>
+    End If
     '③[企業CD/納品日FROM]単位で集約し、作成日時が最大のものだけを取り出す
     xSql = xSql & " AND NOT EXISTS( "
     xSql = xSql & "   SELECT * "
     xSql = xSql & "   FROM  L_受注予定検索実行履歴 TMP "
     xSql = xSql & "  WHERE TMP.[検索実行ﾕｰｻﾞ仕入先CD] = ?"
-    xSql = xSql & "    AND TMP.[検索実行ﾕｰｻﾞ営業所CD] = ?"
     xSql = xSql & "    AND TMP.[検索実行ﾕｰｻﾞID]       = ?"
     Call xParameterList.AddNumeric(Session("wk_ComCd"), 8, 0)   '<ComCD, numeric(8,0),>
-    Call xParameterList.AddNumeric(aplngSelectEigyoshoCd, 4, 0)   '<ログインor選択営業所CD, numeric(4,0),>
     Call xParameterList.AddVarchar(apstrLogonUserId , 8)        '<ﾕｰｻﾞID,varchar(8),>
+    xSql = xSql & "    AND TMP.[検索実行ﾕｰｻﾞ営業所CD] = ログ.[検索実行ﾕｰｻﾞ営業所CD] "
     xSql = xSql & "    AND TMP.納品日From >= CONVERT(VARCHAR,DATEADD(MONTH, -1,  GETDATE()), 111) "
     xSql = xSql & "    AND TMP.納品日From  = ログ.納品日From "
     xSql = xSql & "    AND TMP.企業CD      = ログ.企業CD "
@@ -308,10 +317,14 @@ Sub asCreateHtml_UploadHistory_TableHeader()
 '*  備考        : 
 '*  更新履歴    : Rev 16.9.2 新規作成 by 藤本
 '*              : Rev 17.4.5 文言修正　プレビュー/DLボタン修正 by 力久
+'*              : Rev 23.5.09 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 %>
 <tr>
     <td class="cell_header cell_center" rowspan="2" width="100px" nowrap><% cwStr(aplbltextNohinYoteiDate) %></td>
+    <% If apblnEigyoshoResultFlg Then %>
+        <td class="cell_header cell_center" rowspan="2" width="130px" nowrap>営業所名</td>
+    <%End If %>
     <td class="cell_header cell_center" rowspan="2" width="130px" nowrap>企業名</td>
     <td class="cell_header cell_center" rowspan="2" width="130px" nowrap>実行日時</td>
     <td class="cell_header cell_center" rowspan="2" width="95px" nowrap>詳細情報</td>
@@ -348,6 +361,7 @@ Sub asCreateHtml_UploadHistory_TableField(ByVal vIdx)
     Const IDX_USER_ID           = 4
     Const IDX_KAKO_NOHIN_DATE_FLG = 5
     Const IDX_ALL_DELETE_FLG    = 6
+    Const IDX_EIGYOSHO_CD       = 7
     
     Const IDX_JOKEN_NAME       = 2
     Const IDX_JOKEN_VALUE      = 3
@@ -377,6 +391,12 @@ Sub asCreateHtml_UploadHistory_TableField(ByVal vIdx)
     <td class="cell_field cell_center <% cwStr(cfIIf(xDeletedFlg,"clsDeleted","")) %>" nowrap>
         <% cwStr(apHistoryDBResult.RecordTbl(IDX_NOHIN_DATE_FROM, vIdx) & " ～") %>
     </td>
+    <% If apblnEigyoshoResultFlg Then %>
+    <%'営業所名'%>
+    <td class="cell_field cell_left <% cwStr(cfIIf(xDeletedFlg,"clsDeleted","")) %>" nowrap>
+        <% cwStr(apHistoryDBResult.RecordTbl(IDX_EIGYOSHO_CD, vIdx)) %>
+    </td>
+    <%End If %>
     <%'企業名'%>
     <td class="cell_field cell_left <% cwStr(cfIIf(xDeletedFlg,"clsDeleted","")) %>" nowrap>
         <% cwStr(apHistoryDBResult.RecordTbl(IDX_KIGYO_NAME, vIdx)) %>
