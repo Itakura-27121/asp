@@ -121,7 +121,7 @@ Function afSelectHistory(ByRef rDBResult)
     xSql = xSql & ",ログ.[作成日時]"					'3
     xSql = xSql & ",ログ.[検索実行ﾕｰｻﾞID]"				'4
     xSql = xSql & ",ログ.[削除ﾌﾗｸﾞ]"				    '5
-    xSql = xSql & ",CASE WHEN ログ.[検索実行ﾕｰｻﾞ営業所CD] = 9999 THEN '全ての営業所' WHEN ログ.[検索実行ﾕｰｻﾞ営業所CD] = 0 THEN '営業所設定無し' ELSE M_仕入先営業所.[営業所名称] END " '6
+    xSql = xSql & ",CASE WHEN ログ.[検索実行ﾕｰｻﾞ営業所CD] = 9999 THEN '全ての営業所' WHEN ログ.[検索実行ﾕｰｻﾞ営業所CD] = 0 THEN '営業所設定無し' ELSE M_仕入先営業所.[営業所略称] END " '6
     xSql = xSql & " FROM [L_受注予定検索実行履歴] AS ログ WITH(NOLOCK)"
     xSql = xSql & " LEFT JOIN M_仕入先営業所 "
     xSql = xSql & " ON ログ.検索実行ﾕｰｻﾞ仕入先CD = M_仕入先営業所.仕入先CD "

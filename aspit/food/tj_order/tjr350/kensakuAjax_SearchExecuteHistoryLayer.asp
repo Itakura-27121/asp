@@ -127,7 +127,7 @@ Function afSelectHistory(ByRef rDBResult, ByRef rJokenDBResult)
     '参照期間ラジオボタン(納品予定日を既に過ぎている履歴を表示させるかどうか)の制御で必要になるフラグ
     xSql = xSql & ",CASE WHEN CONVERT(varchar, DATEADD(DAY, 6, 実行履歴.[納品日From]), 111) < CONVERT(varchar, GETDATE(), 111) THEN 1 ELSE 0 END AS 過去納品予定日ﾌﾗｸﾞ " '
     xSql = xSql & ",削除確認用ﾜｰｸ.全削除ﾌﾗｸﾞ "
-    xSql = xSql & ",CASE WHEN 実行履歴.[検索実行ﾕｰｻﾞ営業所CD] = 9999 THEN '全ての営業所' WHEN 実行履歴.[検索実行ﾕｰｻﾞ営業所CD] = 0 THEN '営業所設定無し' ELSE M_仕入先営業所.[営業所名称] END " '7
+    xSql = xSql & ",CASE WHEN 実行履歴.[検索実行ﾕｰｻﾞ営業所CD] = 9999 THEN '全ての営業所' WHEN 実行履歴.[検索実行ﾕｰｻﾞ営業所CD] = 0 THEN '営業所設定無し' ELSE M_仕入先営業所.[営業所略称] END " '7
     xSql = xSql & " FROM [L_受注予定検索実行履歴] 実行履歴 WITH(NOLOCK)"
     '企業CD/納品日Fromのくくりで削除フラグが全て1(すべて削除されている)の場合に立てる全削除フラグを生成(列のグレーアウト表示・各ボタン非出力の処理で使用)
     xSql = xSql & " LEFT JOIN ("

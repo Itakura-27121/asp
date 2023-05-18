@@ -12,6 +12,7 @@
 '*  機能概要    : 「検索条件画面に戻る」(反映)ボタンのクリック時のajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 16.9.2 新規作成 by 藤本
+'*              : Rev 23.5.09 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
 Const IDX_RIREKI_ID           = 0
 Const IDX_CREATE_DATE         = 1
@@ -33,6 +34,7 @@ Const IDX_KAI_PAGE_KUBUN      = 16
 Const IDX_SABUN_RIREKI_ID     = 17
 Const IDX_DELETE_FLG          = 18
 Const IDX_SEARCH_OPTION_DISP_FLG = 19
+Const IDX_EIGYOSHO_CODE       = 20
 
 Dim apstrRirekiId               '履歴ID
 Dim apSearchInfoDBResult        '取得結果保持変数
@@ -87,6 +89,7 @@ Dim apstrMessage
         Response.Write ",""dateNouhinYoteiDateFrom_Y"" : """ & Left(CStr(apSearchInfoDBResult.RecordTbl(IDX_NOHINBI_FROM,0)),4) & """"
         Response.Write ",""dateNouhinYoteiDateFrom_M"" : """ & Mid(CStr(apSearchInfoDBResult.RecordTbl(IDX_NOHINBI_FROM,0)),6,2) & """"
         Response.Write ",""dateNouhinYoteiDateFrom_D"" : """ & Right(CStr(apSearchInfoDBResult.RecordTbl(IDX_NOHINBI_FROM,0)),2) & """"
+        Response.Write ",""lngEigyoshoCode"" : """ & CStr(apSearchInfoDBResult.RecordTbl(IDX_EIGYOSHO_CODE,0)) & """"
         Response.Write ",""lngKigyoCode"" : """ & CStr(apSearchInfoDBResult.RecordTbl(IDX_KIGYO_CODE,0)) & """"
         Response.Write ",""lngDispJoken"" : """ & CStr(apSearchInfoDBResult.RecordTbl(IDX_DISP_JOKEN,0)) & """"
         Response.Write ",""lngOutputJoken"" : """ & CStr(apSearchInfoDBResult.RecordTbl(IDX_OUTPUT_JOKEN,0)) & """"
@@ -149,6 +152,7 @@ Function afGetSearchInfo_HistoryData(ByVal vstrRirekiId)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 16.9.2 新規作成 by 藤本
+'*              : Rev 23.5.09 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -191,6 +195,7 @@ Function afGetSearchInfo_HistoryData(ByVal vstrRirekiId)
     xSql = xSql & "           OR [配送パターン] <> " & P_CON_HAISOU_SELECT_NO_SELECT_CODE
     xSql = xSql & "           OR [改ページ区分] <> " & P_CON_KAI_PAGE_HAISOU_PATTERN_OFF
     xSql = xSql & "         THEN 1 ELSE 0 END AS 検索ｵﾌﾟｼｮﾝ表示ﾌﾗｸﾞ "
+    xSql = xSql & "  , [検索実行ﾕｰｻﾞ営業所CD] "
     xSql = xSql & " FROM [L_受注予定検索実行履歴] WITH(NOLOCK)"
     xSql = xSql & " WHERE [L_受注予定検索実行履歴].[履歴ID] = ? "
     Call xParameterList.AddNumeric(vstrRirekiId, 32, 0)   '<履歴ID, numeric(32,0)>

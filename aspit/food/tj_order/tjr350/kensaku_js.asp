@@ -1159,6 +1159,7 @@ function asReflectSearchJoken(){
                 $("#dateNouhinYoteiDateFrom_Y").val(json.dateNouhinYoteiDateFrom_Y);
                 $("#dateNouhinYoteiDateFrom_M").val(json.dateNouhinYoteiDateFrom_M);
                 $("#dateNouhinYoteiDateFrom_D").val(json.dateNouhinYoteiDateFrom_D);
+                $("#idEigyoshoSelector").val(json.lngEigyoshoCode);
                 $("#lngKigyo").val(json.lngKigyoCode);
                 $("input[name=lngDispJoken]").val([json.lngDispJoken]);
                 $("input[name=lngOutputKubun]").val([json.lngOutputJoken]);
