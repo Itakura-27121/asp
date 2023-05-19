@@ -30,6 +30,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*  更新履歴    : Rev 13.12.18 新規作成 by minenaga
 '*  更新履歴    : Rev 14.04.09 1or6週間ずらすボタン追加 by 佐藤
 '*              : Rev 21.12.23 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応（s-1103） by 吉村
+'*              : Rev 23.5.11 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -3523,6 +3524,7 @@ function asToggleKensakuFromSettingBt_CallBack(text, status) {
 '*	引数        : 無し
 '*	備考        : 
 '*  更新履歴    : Rev 13.12.18 新規作成 by minenaga
+'*              : Rev 23.5.11 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
  %>
 //meisai_ajax_kensaku.asp 更新処理
@@ -3729,21 +3731,27 @@ function afKensakuUpdate_CallBack(text, status) {
 	if (!csSessionCheck_Ajax(text)) {return;}
 	// 処理結果確認
 	if (status == "success") {
-		// レイヤーを表示
-		$(window).scrollTop(0);
-	    if($("#idhidInterval").val() == ""){
-	        //検索実行を行わずに新規登録処理を行った場合(検索条件で検索処理)
-		    $("#idhidInterval").val("0")
-        }else{
-	        //検索実行を行った後に新規登録処理を行った場合(検索実行時の引継値で検索処理)
-		    $("#idhidInterval").val("9")
-		}
-		//再検索
-		asMeisaiSearch();
-		$("#divAjaxKensaku").css("display", "none");
-		$("#divAjaxKensaku").html("");
-		afShowLayer("idMeisaiTestLayer");
-		$("#idLayer3").css("display", "block");
+
+	    if ($("#hidExecuteAlert").val() === 'true') {
+	        asCreateAlertMessage();
+	    } else {
+	        // レイヤーを表示
+	        $(window).scrollTop(0);
+	        if($("#idhidInterval").val() == ""){
+	            //検索実行を行わずに新規登録処理を行った場合(検索条件で検索処理)
+	            $("#idhidInterval").val("0")
+	        }else{
+	            //検索実行を行った後に新規登録処理を行った場合(検索実行時の引継値で検索処理)
+	            $("#idhidInterval").val("9")
+	        }
+	    
+	        //再検索
+	        asMeisaiSearch();
+	        $("#divAjaxKensaku").css("display", "none");
+	        $("#divAjaxKensaku").html("");
+	    }
+	    afShowLayer("idMeisaiTestLayer"); 
+	    $("#idLayer3").css("display", "block");
 	} else {
 		// ajaxエラー
 		afShowMessage("<%= MSG_ERR001%>");
@@ -3758,6 +3766,44 @@ function afKensakuUpdate_CallBack(text, status) {
 	// ajaxWait画面非表示化
 	afAjaxWaitHide();
     
+}
+
+<%
+'************************************************************************
+'*	JS関数名    : asCreateAlertMessage
+'*	機能概要    : ﾘｰﾄﾞﾀｲﾑと締時間の不正な組み合わせが存在する場合のアラートを作成する
+'*	引数        : 無し
+'*	備考        : 不正な組み合わせがある場合のみ使用される
+'*  更新履歴    : Rev 23.5.11 新規作成 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
+'************************************************************************
+%>
+function asCreateAlertMessage(){
+    var xIdx = 0;
+    var xMessage = "";
+    var xCount = 0;
+
+    var xTenpoName;
+    xTenpoName = $("#hidAlertTenpoName").val().split(',');
+
+    for (xIdx = 0; xIdx < xTenpoName.length; xIdx++){
+        if (xCount > 0) {
+            xMessage += "\n";
+        }
+        xMessage += xTenpoName[xIdx];
+        xCount ++;
+        // 最大8店舗までの表示とする
+        if (xCount >= 8) {
+            break;
+        }
+    }
+
+    xMessage += "\nの締時間が日付を跨いでいるため、受注日が納品日の翌日（";
+    xMessage += $("#hidAlertNohinbi").val();
+    xMessage += "）となります。設定を見直してください。";
+    
+    alert(xMessage);
+
+    return true;
 }
 
 // -->
