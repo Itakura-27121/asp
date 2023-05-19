@@ -98,6 +98,7 @@ Response.Charset = "Shift_JIS"
 	apstrNouhinbiLbl            = apRequestDataMap.GetStr("hidNouhinbiLbl")
 	
 	apintOutputTanni		    = apRequestDataMap.GetInt("intOutputTanni", P_CON_OUTPUT_TANNI_KIGYO) 
+	apEigyoshoResultFlg         = apRequestDataMap.GetBool("blnEigyoshoResultFlg")
 	apintSelectEigyoshoCd		= apRequestDataMap.GetStr("idEigyoshoSelector")
 	apstrKigyoCd				= apRequestDataMap.GetStr("strKigyoCd")
 	apstrHaisouPatternCd		= apRequestDataMap.GetStr("strHaisouPatternCd")
