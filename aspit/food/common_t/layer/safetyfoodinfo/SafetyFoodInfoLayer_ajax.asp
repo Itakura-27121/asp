@@ -254,7 +254,7 @@ Sub asGetShokuNoAnshinData()
             apShokuNoAnshinKanrendukeFlag = True
             xParameterList.Clear()
         End Select
-        xDataCnt = 32
+        xDataCnt = 33
         '配列に項目名を定義
         ReDim xDispFoodInfoData(xDataCnt)
         xDispFoodInfoData(0)   = ("メーカー名（正式メーカー名）" )
@@ -290,6 +290,7 @@ Sub asGetShokuNoAnshinData()
         xDispFoodInfoData(30)  = ("アレルギー物質：ゼラチン" )
         xDispFoodInfoData(31)  = ("アレルギー物質：魚介類" )
         xDispFoodInfoData(32)  = ("製造工場のアレルゲンコンタミ注意喚起")  
+        xDispFoodInfoData(33)  = ("アレルギー物質：ｱｰﾓﾝﾄﾞ")  
                         
                             
         'データ有りの場合、取得値に応じて食の安心情報を取得
@@ -607,6 +608,12 @@ Sub csCreateHtml_SafetyFoodInfoLayer()
                             <%=apShokuNoAnshinData(10,0)%>
                         </td>
                         <td class="sub_cell_header cell_center">
+                            ｱｰﾓﾝﾄﾞ
+                        </td>
+                        <td class="sub_cell_field cell_center">
+                            <%=apShokuNoAnshinData(33,0)%>
+                        </td>
+                        <td class="sub_cell_header cell_center">
                             あわび
                         </td>
                         <td class="sub_cell_field cell_center">
@@ -630,14 +637,14 @@ Sub csCreateHtml_SafetyFoodInfoLayer()
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(14,0)%>
                         </td>
+                    </tr>
+                    <tr>
                         <td class="sub_cell_header cell_center">
                             ｶｼｭｰﾅｯﾂ
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(15,0)%>
                         </td>                        
-                    </tr>
-                    <tr>
                         <td class="sub_cell_header cell_center">
                             ｷｳｲﾌﾙｰﾂ
                         </td>
@@ -668,14 +675,14 @@ Sub csCreateHtml_SafetyFoodInfoLayer()
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(20,0)%>
                         </td>
+                    </tr>
+                    <tr>
                         <td class="sub_cell_header cell_center">
                             さば
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(21,0)%>
                         </td>
-                    </tr>
-                    <tr>
                         <td class="sub_cell_header cell_center">
                             大豆
                         </td>
@@ -706,14 +713,14 @@ Sub csCreateHtml_SafetyFoodInfoLayer()
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(26,0)%>
                         </td>
+                    </tr>
+                    <tr>
                         <td class="sub_cell_header cell_center">
                             もも
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(27,0)%>
                         </td>
-                    </tr>
-                    <tr>
                         <td class="sub_cell_header cell_center">
                             やまいも
                         </td>
@@ -862,146 +869,153 @@ Sub csCreateHtml_SafetyFoodInfoLayer()
                             <%=apShokuNoAnshinData(10,0) %>
                         </td>
                         <td class="sub_cell_header cell_center">
+                            ｱｰﾓﾝﾄﾞ
+                        </td>
+                        <td class="sub_cell_field cell_center">
+                            <%=apShokuNoAnshinData(33,0) %>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="sub_cell_header cell_center">
                             あわび
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(11,0) %>
                         </td>
-                    </tr>
-                    <tr>
                         <td class="sub_cell_header cell_center">
                             いか
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(12,0) %>
                         </td>
+                    </tr>
+                    <tr>
                         <td class="sub_cell_header cell_center">
                             いくら
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(13,0) %>
                         </td>
-                    </tr>
-                    <tr>
                         <td class="sub_cell_header cell_center">
                             オレンジ
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(14,0) %>
                         </td>
+                    </tr>
+                    <tr>
                         <td class="sub_cell_header cell_center">
                             ｶｼｭｰﾅｯﾂ
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(15,0) %>
                         </td>
-
-                    </tr>
-                    <tr>
                         <td class="sub_cell_header cell_center">
                             ｷｳｲﾌﾙｰﾂ
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(16,0) %>
                         </td>
+                    </tr>
+                    <tr>
                         <td class="sub_cell_header cell_center">
                             牛肉
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(17,0) %>
                         </td>
-                    </tr>
-                    <tr>
                         <td class="sub_cell_header cell_center">
                             くるみ
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(18,0) %>
                         </td>
+                    </tr>
+                    <tr>
                         <td class="sub_cell_header cell_center">
                             ごま
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(19,0) %>
                         </td>
-                    </tr>                    
-                    <tr>
                         <td class="sub_cell_header cell_center">
                             さけ
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(20,0) %>
                         </td>
+                    </tr>
+                    <tr>
                         <td class="sub_cell_header cell_center">
                             さば
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(21,0) %>
                         </td>
-                    </tr>
-                    <tr>
                         <td class="sub_cell_header cell_center">
                             大豆
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(22,0) %>
                         </td>
+                    </tr>
+                    <tr>
                         <td class="sub_cell_header cell_center">
                             鶏肉
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(23,0) %>
                         </td>
-                    </tr>
-                    <tr>
                         <td class="sub_cell_header cell_center">
                             バナナ
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(24,0) %>
                         </td>
+                    </tr>
+                    <tr>
                         <td class="sub_cell_header cell_center">
                             豚肉
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(25,0) %>
                         </td>
-                    </tr>
-                    <tr>
                         <td class="sub_cell_header cell_center">
                             まつたけ
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(26,0) %>
                         </td>
+                    </tr>
+                    <tr>
                         <td class="sub_cell_header cell_center">
                             もも
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(27,0) %>
                         </td>
-                    </tr>
-                    <tr>
                         <td class="sub_cell_header cell_center">
                             やまいも
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(28,0) %>
                         </td>
+                    </tr>
+                    <tr>
                         <td class="sub_cell_header cell_center">
                             りんご
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(29,0) %>
                         </td>
-                    </tr>
-                    <tr>
                         <td class="sub_cell_header cell_center">
                             ゼラチン
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(30,0) %>
                         </td>
+                    </tr>
+                    <tr>
                         <td class="sub_cell_header cell_center">
                             魚介類
                         </td>
