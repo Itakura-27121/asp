@@ -12,6 +12,7 @@ Sub asCreateHtml_Meisai()
 '*  更新履歴    : Rev 13.9.30 新規作成 by 内田
 '*              : Rev 14.5.19 追加配送設定機能追加 by 内田
 '*              : Rev 14.9.29 追加配送設定機能を追加(文言修正等) by 森川
+'*              : Rev 23.5.11 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
 	Dim xIdx
 
@@ -213,8 +214,8 @@ Call asCreateHtml_Common_Message
 	        <img src="<% = G_CON_IMG_BTN_CLOSE_LAYER %>" alt="閉じる" class="img_button img_right PopupCloser">
 	        <img src="../tmf870/images/System.jpg" alt="配送システム説明" name="imgSystem" class="img_right" width="440" height="180" > 
 		</div>
-	<div id="idHaisoSetteiLayerMeisai" style="margin-top: 10px;">
-	</div>
+	<div id="idHaisoSetteiLayerMeisai" style="margin-top: 10px;"></div>
+    <div id="idHaisoSetteiLayerMeisai_Message" style="margin-top: 10px;"></div>
 	<div id="idHaisoSetteiLayerConfirm" class="nodisp"></div>
 </div>
 
@@ -224,8 +225,8 @@ Call asCreateHtml_Common_Message
 	        <img src="<% = G_CON_IMG_BTN_CLOSE_LAYER %>" alt="閉じる" class="img_button img_right PopupCloser">
 	        <img src="../tmf870/images/System.jpg" alt="配送システム説明" name="imgSystem" class="img_right" width="440" height="180" > 
 		</div>
-	<div id="idShimejikanSetteiLayerMeisai" style="margin-top: 10px;">
-	</div>
+	<div id="idShimejikanSetteiLayerMeisai" style="margin-top: 10px;"></div>
+    <div id="idShimejikanSetteiLayerMeisai_Message" style="margin-top: 10px;"></div>
     <div id="idShimejikanSetteiLayerConfirm" class="nodisp"></div>
 </div>
 <%

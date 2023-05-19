@@ -26,6 +26,7 @@
 '*  更新履歴    : Rev 13.9.30 新規作成 by 内田
 '*              : Rev 14.5.19 追加配送設定機能追加 by 内田
 '*              : Rev 14.9.29 追加配送設定機能を追加(文言修正等) by 森川
+'*              : Rev 23.5.11 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
 	'■変数宣言
 	Dim xintKensaku				'検索処理結果
@@ -582,6 +583,7 @@ Sub asCreateHtml_HaisoSettei_layer()
 '*  備考        : 
 '*  更新履歴    : Rev 13.9.30 新規作成 by 内田
 '*              : Rev 14.5.19 追加配送設定機能追加 by 内田
+'*              : Rev 23.5.11 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
     Dim xIdx
     Dim xWkVal
@@ -927,6 +929,7 @@ Sub asCreateHtml_HaisoSettei_layer()
 	<input type="hidden" id="hidSHaisoCD"		value="<%= xintHaisoCD %>">
 	<input type="hidden" id="hidSSelfName"      value="<%= xstrSelfNm %>">
     <input type="hidden" id="hidSTuikaHaisoKbn" value="<%= xintTuikaHaisoKbn%>">
+    <input type="hidden" id="hidLayerKbn"       value="2">
 
     <input type="hidden" id="hidSListTblIkomaeCnt"   value="<%=apListTblIkomaeCnt %>">
 	<input type="hidden" id="hidSInputMeisaiModify"  name="hidSInputMeisaiModify" value="false" />
