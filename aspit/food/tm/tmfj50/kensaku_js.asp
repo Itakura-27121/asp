@@ -310,24 +310,14 @@ $(function(){
 		asChangeKigyoSelect();
 	});
 
-    //選択された企業のデータ属性ftpnew（FTP管理パターン 0:使用しない 1:使用する）を取得
+    //選択された企業のデータ属性ftpnew（FTP管理パターン 0:専用（トーホー発注）以外 1:専用（トーホー発注））を取得
     $("#lngKigyo_Config").live("change", function() {
         var xDataFtpNew = $("option:selected",this).data("ftpnew");
 
         //新規登録の場合のみ処理を行う
         if ($(".clsInsert_Config").css('display') != 'none') {
-            //選択された企業のFTP管理パターンが「トーホー（発注）」の場合
-            if(xDataFtpNew == 1){
-                //即時、即時用メッセージを表示
-                $("#selSendingSokuji").removeClass("nodisp");
-                $("#divSendTimeMessage_Juchu").hide();
-                $("#divSendTimeMessage_TohoHacchu").show();
-            }else{
-                //即時、即時用メッセージを非表示
-                $("#selSendingSokuji").addClass("nodisp");
-                $("#divSendTimeMessage_Juchu").show();
-                $("#divSendTimeMessage_TohoHacchu").hide();
-            }
+            //選択された企業のFTP管理パターンによる表示切替
+            asChangeTohoNewFlg(xDataFtpNew)
         }
     });
 
@@ -1206,8 +1196,8 @@ function asOpenPopupMailConfigLayer(vMode,vIdx) {
 					$("#divSendTime").show();
                     
                     //トーホー（発注）対象企業選択時の処理（送信時刻）
-                    asChangeTenpogotoTankaUseKbn($("#intTenpogotoTankaUseKbn_Meisai_" + vIdx).val());
-
+                    asChangeTohoNewFlg($("#intTohoNewFlg_Meisai_" + vIdx).val());
+                    
 				    break;
 				case "<% cwStr(P_CON_KBN_GYOMU_KEIJIBAN) %>":
 					<% If apstrWkComType = CON_SIIRE Then %>
@@ -1382,7 +1372,6 @@ function asInitialize_Config(vResetFlg) {
     $("#rdoShokuzaiMeisaiDispKbn_" + apResultMailConfigLayer.intShokuzaiMeisaiDispKbn).prop("checked",true);
     $("#rdoJuchuMeisaiDispKbn_" + apResultMailConfigLayer.intJuchuMeisaiDispKbn).prop("checked",true);
     $("#rdoSendingKbn_" + apResultMailConfigLayer.intSendingKbn).prop("checked",true);
-    $("#intTenpogotoTankaUseKbn_Config").val(apResultMailConfigLayer.intTenpogotoTankaUseKbn);
     
     $('#selSendingTime option').filter(function(index){
     	return $(this).val() !== apResultMailConfigLayer.strSendingTime; 
@@ -1662,21 +1651,28 @@ function asChangeKigyoSelect() {
 
 <%'
 '************************************************************************
-'*  JS関数名    : asChangeTenpogotoTankaUseKbn
-'*  機能概要    : 店舗毎単価使用区分フラグ
-'*  引数        : vTenpogotoTankaUseKbn: 0:使用しない 1:使用する
+'*  JS関数名    : asChangeTohoNewFlg
+'*  機能概要    : FTP管理パターンフラグ
+'*  引数        : vTohoNewFlg: 0:専用(トーホー発注)以外 1:専用(トーホー発注)
 '*  備考        : 無し
 '*  更新履歴    : Rev 23.4.24  V2A9-488トーホー様買掛システム（1次フェーズ) by 徳永
 '************************************************************************
 %>
 
-function asChangeTenpogotoTankaUseKbn(vTenpogotoTankaUseKbn) {
+function asChangeTohoNewFlg(vTohoNewFlg) {
 
-    if(vTenpogotoTankaUseKbn == 1){
+    var xSendingTimeVal = $("#selSendingTime").val();
+
+    if(vTohoNewFlg == 1){
         $("#selSendingSokuji").removeClass("nodisp");
         $("#divSendTimeMessage_Juchu").hide();
         $("#divSendTimeMessage_TohoHacchu").show();
     }else{
+        //即時登録後、管理パターン（専用：トーホー発注）対象企業を選択した場合
+        if(xSendingTimeVal == "99:99"){
+            //初期値を選択
+            $("#selSendingTime").val("");
+        }
         $("#selSendingSokuji").addClass("nodisp");
         $("#divSendTimeMessage_Juchu").show();
         $("#divSendTimeMessage_TohoHacchu").hide();

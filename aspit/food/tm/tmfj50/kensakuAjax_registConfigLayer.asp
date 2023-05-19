@@ -52,7 +52,7 @@ Response.Clear()
 	apintGyomuNaiyo				= apRequestDataMap.GetInt("intGyomuNaiyo",0)
     apintResultCode = G_CON_RESULT_CODE_SUCCESSFUL
 
-    apintTenpogotoTankaUseKbn	= Trim(apRequestDataMap.GetStr("intTenpogotoTankaUseKbn_Config"))
+    apintTohoNewFlg	= Trim(apRequestDataMap.GetStr("intTohoNewFlg_Config"))
     
     '--------------------------------------------------
     ' DBê⁄ë±

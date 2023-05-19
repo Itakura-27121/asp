@@ -76,7 +76,7 @@ Response.Clear()
 
     apintResultCode				= G_CON_RESULT_CODE_SUCCESSFUL
 
-    apintTenpogotoTankaUseKbn				= apRequestDataMap.GetInt("intTenpogotoTankaUseKbn_Config",0)
+    apintTohoNewFlg				= apRequestDataMap.GetInt("intTohoNewFlg_Config",0)
     
     '--------------------------------------------------
     ' DBê⁄ë±
