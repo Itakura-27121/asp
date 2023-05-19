@@ -1155,8 +1155,6 @@ Function afCheckHaisoShimejikanSQL()
         xSql = xSql & " CASE WHEN [納品曜日] = ? "
         Call xParameterList.AddNumeric(xIdx, 1, 0)	'納品曜日1～7:Numeric(1, 0)
         xSql = xSql & "     AND [納品日] = '9999/99/99' "
-        xSql = xSql & "     AND [リードタイム] = 0 "
-        xSql = xSql & "     AND [発注締時間] BETWEEN '00:00' AND '04:00' "
         xSql = xSql & " THEN 1 "
         xSql = xSql & " ELSE 0 "
         xSql = xSql & " END "
@@ -1168,20 +1166,25 @@ Function afCheckHaisoShimejikanSQL()
         xSql = xSql & "   CASE WHEN [納品曜日] = ? "
         Call xParameterList.AddNumeric(xIdx, 1, 0)	'納品曜日1～7:Numeric(1, 0)
         xSql = xSql & "       AND [納品日] <> '9999/99/99' "
-        xSql = xSql & "       AND [リードタイム] = 0 "
-        xSql = xSql & "       AND [発注締時間] BETWEEN '00:00' AND '04:00' "
         xSql = xSql & "   THEN 1 "
         xSql = xSql & "   ELSE 0 "
         xSql = xSql & "   END "
         xSql = xSql & "   ) AS [臨時締時間" & xIdx & "]"
     Next
 
-	xSql = xSql & "     , MAX(CASE WHEN [リードタイム] = 0 AND [発注締時間] BETWEEN '00:00' AND '04:00' THEN 1 ELSE 0 END ) AS ｴﾗｰﾃﾞｰﾀ存在ﾌﾗｸﾞ "
 	xSql = xSql & " FROM "
 	xSql = xSql & "     [WM_配送締時間設定_仕入先" & xstrTuikaTbl_Name & "] WITH (NOLOCK) "
 	xSql = xSql & " WHERE "
 	xSql = xSql & "     [AspitID] = ? "
 	xSql = xSql & "     AND [作成日時] = ? "
+    xSql = xSql & "     AND [リードタイム] = 0 "
+    xSql = xSql & "     AND [発注締時間] BETWEEN '00:00' AND '04:00' "
+
+    xSql = xSql & " GROUP BY "
+    xSql = xSql & "     [企業CD] "
+    xSql = xSql & "     , [営業所CD] "
+    xSql = xSql & "     , [店舗CD] "
+    xSql = xSql & "     , [配送ﾊﾟﾀｰﾝCD] "
 
     Call xParameterList.AddVarchar(SESSION("AspitID"), 60)	        'AspitID …Varchar(60)
     Call xParameterList.AddVarchar(xstrSysDateTime, 26)	            '作成日時…Varchar(26)
@@ -1193,14 +1196,10 @@ Function afCheckHaisoShimejikanSQL()
     Case SQL_DATA_NONE
     Case Else
 	    'SQL_SUCCESS
-        If xRecCnt > 0 Then
-            '不正なデータが存在する場合ロールバック処理へ
-            If apListTblHaisoShimejikan(P_CON_COL_L_EXIST_ERROR_DATA,0) = P_CON_SHIMETIME_OVER Then
-                xIsExecuteRollBack = True
-                asCreateAlertArray()
-                Exit Function
-            End If
-        End If
+        '不正なデータが存在する場合ロールバック処理へ
+        xIsExecuteRollBack = True
+        asCreateAlertArray()
+        Exit Function
     End Select
         
 	Set xParameterList = Nothing

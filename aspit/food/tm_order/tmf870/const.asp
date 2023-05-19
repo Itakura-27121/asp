@@ -230,10 +230,6 @@ Const P_CON_COL_L_SHIME_DATA_7 	        = 10		'-- 締時間7
 Const P_CON_COL_COPY_FROM_IKOFLG        = 14        '-- (配送設定用)新Ver.移行フラグ(0→移行前、1→移行完了)
 Const P_CON_COL_COPY_FROM_SHIME_IKOFLG  = 11        '-- (締時間設定用)新Ver.移行フラグ(0→移行前、1→移行完了)
 
-'ロールバック判断用
-Const P_CON_COL_L_EXIST_ERROR_DATA      = 14        'ｴﾗｰﾃﾞｰﾀ存在ﾌﾗｸﾞ
-Const P_CON_SHIMETIME_OVER              = 1         'ｴﾗｰﾃﾞｰﾀ存在ﾌﾗｸﾞでｴﾗｰﾃﾞｰﾀが存在する場合
-
 '【数値設定】
 'Ajaxタイムアウト(msec)
 Const P_CON_AJAX_TIMEOUT = 150000
