@@ -46,7 +46,7 @@ Dim apblnUriageMailDisp         '売上報告メール表示制御
     apstrSelKigyoName			= apRequestDataMap.GetStr("strSelKigyoName")
 	apstrSelEigyoshoName		= apRequestDataMap.GetStr("strSelEigyoshoName") 
 	apstrSelShiiresakiName		= apRequestDataMap.GetStr("strSelShiiresakiName")
-    apintTenpogotoTankaUseKbn	= apRequestDataMap.GetStr("intTenpogotoTankaUseKbn")
+    apintTohoNewFlg	= apRequestDataMap.GetStr("intTohoNewFlg")
     apintResultCode = G_CON_RESULT_CODE_SUCCESSFUL
     
     
@@ -303,7 +303,10 @@ Function afGetWorkDataList()
 	xSql = xSql & " + LTRIM(STR([通知時刻_16])) + ',' + LTRIM(STR([通知時刻_17])) + ',' + LTRIM(STR([通知時刻_18])) + ',' + LTRIM(STR([通知時刻_19])) + ',' +"
 	xSql = xSql & " + LTRIM(STR([通知時刻_20])) + ',' + LTRIM(STR([通知時刻_21])) + ',' + LTRIM(STR([通知時刻_22])) + ',' + LTRIM(STR([通知時刻_23]))"
 	xSql = xSql & ",[仕入先名称]"
-    xSql = xSql & ",ISNULL([店舗毎単価使用区分],0)"
+    xSql = xSql & ",CASE WHEN EXISTS"
+    xSql = xSql & " (SELECT [M_FTP企業管理_新].[企業CD] FROM [M_FTP企業管理_新]"
+    xSql = xSql & " WHERE [M_FTP企業管理_新].[企業CD] = [M_送信ﾒｰﾙ管理].[企業CD]"
+    xSql = xSql & ") THEN 1 ELSE 0 END AS FTP企業管理_新"
 	xSql = xSql & " FROM [M_送信ﾒｰﾙｱﾄﾞﾚｽ管理] WITH(NOLOCK)"
 	xSql = xSql & " LEFT JOIN [M_送信ﾒｰﾙ管理]"
 	xSql = xSql & " ON [M_送信ﾒｰﾙｱﾄﾞﾚｽ管理].[ﾒｰﾙｱﾄﾞﾚｽID] = [M_送信ﾒｰﾙ管理].[ﾒｰﾙｱﾄﾞﾚｽID]"
@@ -880,7 +883,7 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
     Const IDX_TENPO_CODE					= 7		'店舗CD
     Const IDX_TENPO_NAME					= 8		'店舗名称
     Const IDX_SHIIRESAKI_CODE				= 9		'仕入先CD
-    Const IDX_EIGYOSHO_CODE					= 10	'営業所CD
+    Const IDX_EIGYOSHO_CODE					= 10    '営業所CD
     Const IDX_EIGYOSHO_NAME					= 11	'営業所名称
     Const IDX_SENDING_KBN					= 12	'送信区分
     Const IDX_SENDING_TIME					= 13	'送信時刻
@@ -888,7 +891,7 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
     Const IDX_SHOKUZAI_MEISAI_DISPLAY_FLG	= 15	'食材明細表示区分
     Const IDX_SENDING_TIME_CSV				= 40	'通知時刻ﾌﾗｸﾞ(CSV形式)
     Const IDX_SHIIRESAKI_NAME				= 41	'仕入先名称
-    Const IDX_TENPOGOTOTANKAUSE_KBN			= 42	'店舗毎単価使用区分
+    Const IDX_TOHONEW_FLG                   = 42    '管理パターン「専用（トーホー発注）」
     Dim xIdx
     Dim xCnt
     Dim xstrTime
@@ -1067,7 +1070,7 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
 <input type="hidden" id="strSendingTime_Meisai_<% cwStr(vIdx) %>" value="<% cwStr(aparrRecordTbl(IDX_SENDING_TIME,vIdx)) %>" />
 <input type="hidden" id="intJuchuMeisaiDispKbn_Meisai_<% cwStr(vIdx) %>" value="<% cwStr(aparrRecordTbl(IDX_JUCHU_MEISAI_DISPLAY_FLG,vIdx)) %>" />
 <input type="hidden" id="strSendingTimeKbnCSV_Meisai_<% cwStr(vIdx) %>" value="<% cwStr(aparrRecordTbl(IDX_SENDING_TIME_CSV,vIdx)) %>"/>
-<input type="hidden" id="intTenpogotoTankaUseKbn_Meisai_<% cwStr(vIdx) %>" value="<% cwStr(aparrRecordTbl(IDX_TENPOGOTOTANKAUSE_KBN,vIdx)) %>"/>
+<input type="hidden" id="intTohoNewFlg_Meisai_<% cwStr(vIdx) %>" value="<% cwStr(aparrRecordTbl(IDX_TOHONEW_FLG,vIdx)) %>"/>
 <%
 End Sub
 

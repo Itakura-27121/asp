@@ -167,8 +167,10 @@ Function afGetWorkDataList()
 	xSql = xSql & ",CASE WHEN [通知時刻_22] = 1 THEN '22:30' ELSE '' END"
 	xSql = xSql & ",CASE WHEN [通知時刻_23] = 1 THEN '23:30' ELSE '' END"
 	xSql = xSql & ",[仕入先名称]"
-    xSql = xSql & ",ISNULL([店舗毎単価使用区分],0),"
-	xSql = xSql & " FROM [M_送信ﾒｰﾙｱﾄﾞﾚｽ管理]"
+    xSql = xSql & ",CASE WHEN EXISTS"
+    xSql = xSql & " (SELECT [M_FTP企業管理_新].[企業CD] FROM [M_FTP企業管理_新]"
+    xSql = xSql & " WHERE [M_FTP企業管理_新].[企業CD] = [M_送信ﾒｰﾙ管理].[企業CD]"
+    xSql = xSql & ") THEN 1 ELSE 0 END AS FTP企業管理_新"
 	xSql = xSql & " LEFT JOIN [M_送信ﾒｰﾙ管理]"
 	xSql = xSql & " ON [M_送信ﾒｰﾙｱﾄﾞﾚｽ管理].[ﾒｰﾙｱﾄﾞﾚｽID] = [M_送信ﾒｰﾙ管理].[ﾒｰﾙｱﾄﾞﾚｽID]"
 	xSql = xSql & " LEFT JOIN [M_承認却下ﾒｰﾙ管理]"
@@ -373,7 +375,6 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
     Const IDX_JUCHU_MEISAI_DISPLAY_FLG		= 14	'受注明細表示区分
     Const IDX_SHOKUZAI_MEISAI_DISPLAY_FLG	= 15	'食材明細表示区分
     Const IDX_SHIIRESAKI_NAME				= 38	'仕入先名称
-    Const IDX_TENPOGOTOTANKAUSE_KBN		    = 39	'店舗毎単価使用区分
     
     Dim xIdx
     Dim xCnt

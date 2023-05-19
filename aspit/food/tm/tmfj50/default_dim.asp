@@ -104,5 +104,5 @@ Dim apstrSelEigyoshoName		'選択営業所名称
 Dim apstrSelShiiresakiName		'選択仕入先名称
 Dim	apstrSelJushinNaiyoName		'選択受信内容名称
 Dim apstrShiiresakiName
-Dim apintTenpogotoTankaUseKbn	'店舗毎単価使用区分
+Dim apintTohoNewFlg             '企業マスタ管理パターン「専用（トーホー発注）」フラグ
 %>

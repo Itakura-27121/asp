@@ -663,6 +663,8 @@ Dim xIdx
 						<% For xIdx = 0 To 47 %>
                             <% If xShoshinTimeTbl(0,xIdx) = "" Then %>
 				                <option value="" selected></option>
+                            <% ElseIf xShoshinTimeTbl(0,xIdx) = "99:99" Then %>
+                                <option id="selSendingSokuji" value="<% cwStr(xShoshinTimeTbl(0,xIdx)) %>"><% cwStr(xShoshinTimeTbl(1,xIdx)) %></option>
                             <% Else %>
                                 <option value="<% cwStr(xShoshinTimeTbl(0,xIdx)) %>"><% cwStr(xShoshinTimeTbl(1,xIdx)) %></option>
                             <% End If %>
