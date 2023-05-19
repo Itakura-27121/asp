@@ -1669,7 +1669,7 @@ function asChangeTohoNewFlg(vTohoNewFlg) {
         $("#divSendTimeMessage_TohoHacchu").show();
     }else{
         //即時登録後、管理パターン（専用：トーホー発注）対象企業を選択した場合
-        if(xSendingTimeVal = "99:99"){
+        if(xSendingTimeVal == "99:99"){
             //初期値を選択
             $("#selSendingTime").val("");
         }
