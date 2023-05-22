@@ -42,6 +42,10 @@
     Dim xReqJuchuDate   ''request("xJuchuDate")
     Dim xReqShimetime   ''request("xShimeTime")
     
+    Dim xReqKigyoCDList
+    Dim xReqEigyoshoCDList
+    Dim xReqTenpoCDList
+    
     Dim xReqQKubun      ''request("xQKubun")    ''12:締時間解除時追加
     Dim xReqNohinBi     ''request("xNohinBi")
     
@@ -68,7 +72,8 @@
     Dim xstrErrorTenpoName              'アラート作成用店舗名称
     Dim xNohinbiAdd1Day                 'アラート作成用納品日
     Dim xIsExecuteRollBack              'ロールバック処理を実行するかのステータス  
-    apListTblCnt = 0  
+    apListTblCnt = 0
+    xstrErrorTenpoName = ""
     xIsExecuteRollBack = False
 	
 	'POSTされた値を取得
@@ -80,6 +85,11 @@ On Error Resume Next
 	xReqEigyoshoCD  = Split(cfRequestToCStr("xEigyoshoCD"),",")
 	xReqKigyoCD     = Split(cfRequestToCStr("xKigyoCD"),",")
 	xReqTenpoCD     = Split(cfRequestToCStr("xTenpoCD"),",")
+
+    xReqEigyoshoCDList = cfRequestToCStr("xEigyoshoCD")
+    xReqKigyoCDList = cfRequestToCStr("xKigyoCD")
+    xReqTenpoCDList = cfRequestToCStr("xTenpoCD")
+
     xReqHaisoCD     = cfRequestToCStr("xHaisoCD")
     
     xReqJuchuDate   = Split(cfRequestToCStr("xJuchuDate"),",")
@@ -537,28 +547,10 @@ Dim xCommand
         .Parameters.Append .CreateParameter("varCreateDateTime", 200, 1, 26, apstrSysDateTime)	'作成日時
         .Parameters.Append .CreateParameter("varAspitID", 200, 1, 60, SESSION("AspitID"))	    'AspitID
         .Parameters.Append .CreateParameter("numShiiresakiCode",3,1,,aplngLogonShiiresakiCd)    '仕入先CD
-
-        '配列の値が1つの場合は該当店舗を絞る事が可能なため以下のパラメータを渡す 複数の場合は仕入先CDのみで絞る
-        If UBound(xReqKigyoCD) = 0 Then
-            If xReqKigyoCD(0) <> 0 Then
-		    .Parameters.Append .CreateParameter("numKigyoCode",3,1,,xReqKigyoCD(0))             '企業CD
-            End If
-        End If
-        If UBound(xReqEigyoshoCD) = 0 Then
-            If xReqEigyoshoCD(0) <> 0 Then
-            .Parameters.Append .CreateParameter("numEigyoshoCode",3,1,,xReqEigyoshoCD(0))       '営業所CD
-            End If
-        End If
-
-        If UBound(xReqTenpoCD) = 0 Then
-            If xReqTenpoCD(0) <> 0 Then
-            .Parameters.Append .CreateParameter("numEigyoshoCode",3,1,,xReqTenpoCD(0))          '店舗CD
-            End If
-        End If
-
-        If xReqHaisoCD <> 99999 Then
-            .Parameters.Append .CreateParameter("numHaisouPatternCode",3,1,,xReqHaisoCD)        '配送パターンCD
-		End If
+        .Parameters.Append .CreateParameter("varKigyoCodes", 200, 1, Len(xReqKigyoCDList), xReqKigyoCDList)         '企業CD           
+		.Parameters.Append .CreateParameter("varEigyoshoCodes", 200, 1, Len(xReqEigyoshoCDList), xReqEigyoshoCDList)'営業所CD           
+        .Parameters.Append .CreateParameter("varTenpoCodes", 200, 1, Len(xReqTenpoCDList), xReqTenpoCDList)         '店舗CD           
+        .Parameters.Append .CreateParameter("numHaisouPatternCode",3,1,,xReqHaisoCD)        '配送パターンCD
 		'実行
 		.Execute
 		
@@ -636,14 +628,10 @@ Sub asCreateAlertData()
 '*  更新履歴    : Rev 23.5.11 新規作成 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
     Dim xIdx
-    DIm xIsUseComma
-    xIsUseComma = False
 
     For xIdx = 0 to apListTblCnt - 1
-        If xIsUseComma Then
+        If xstrErrorTenpoName <> "" Then
             xstrErrorTenpoName = xstrErrorTenpoName & ","
-        Else
-            xIsUseComma = True
         End If
         xstrErrorTenpoName = xstrErrorTenpoName & apListTblHaisoShimejikan(0, xIdx)
     Next
@@ -671,7 +659,7 @@ Function afDeleteWorkDataSQL()
 	Set xParameterList = New ParameterList
 
 	xSql = ""	
-    xSql = xSql & " DELETE FROM [WM_配送締時間設定_仕入先" & "] "
+    xSql = xSql & " DELETE FROM [WM_配送締時間設定_仕入先] "
     xSql = xSql & " WHERE "
 	xSql = xSql & "     [AspitID] = ? "
 	xSql = xSql & "     AND [作成日時] = ? "
