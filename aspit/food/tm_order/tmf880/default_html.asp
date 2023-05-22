@@ -12,6 +12,7 @@ Sub asCreateHtml_Default()
 '*  更新履歴    : Rev 13.12.18 新規作成 by minenaga
 '*              : Rev 20.10.29 No.134 配送確認カレンダー画面のタブレット対応（s-1057） by 鈴木
 '*              : Rev 21.10.21 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
+'*              : Rev 23.5.11 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
 Dim xDivHeaderWidth
 Dim xDivCommandClass
@@ -190,4 +191,23 @@ Sub asCreateHtml_CreateMessageHtml(ByVal vMessage)
 </div>
 <%
 End Sub
+
+Sub asCreateHtml_CreateAlertMessageHtml(ByVal vText, ByVal vDate)
+'************************************************************************
+'*  関数名      : Sub asCreateHtml_CreateAlertMessageHtml
+'*  機能概要    : メッセージ表示HTMLを出力
+'*  引数        : ByVal vText : 「,」区切りの不正データ該当店舗名称
+'*              : ByVal vDate : 不正データの納品日の翌日の日付
+'*  備考        : 
+'*  更新履歴    : Rev 23.5.11 新規作成 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
+'************************************************************************
+%>
+<div>
+    <input type="hidden" id="hidAlertTenpoName" value="<%=vText %>">
+    <input type="hidden" id="hidAlertNohinbi" value="<%=vDate %>">
+    <input type="hidden" id="hidExecuteAlert" value="true">
+</div>
+<%
+End Sub
+
 %>

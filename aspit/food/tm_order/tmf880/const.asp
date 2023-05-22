@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 定数および、定数的に使用するモジュールグローバル変数の宣言
 '*  備考        : 
 '*  更新履歴    : Rev 13.12.18 新規作成 by minenaga
+'*              : Rev 23.5.11 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
 
 '【デバッグモードフラグ】
@@ -88,6 +89,8 @@ Const P_CON_INS_UPD_DEL = 1						'登録・更新・削除
 Const P_CON_LAYER_UPDATE_SUCCESS		    = 1	'更新成功
 Const P_CON_LAYER_DELETE_SUCCESS		    = 2	'削除成功
 Const P_CON_LAYER_DELETE_ERROR			    = 3	'処理エラー
+Const P_CON_LAYER_NG_DATA_ROLLBACK          = 4 'ﾘｰﾄﾞﾀｲﾑと締時間の組み合わせが不正のためロールバック
+
 
 
 '【数値設定】
