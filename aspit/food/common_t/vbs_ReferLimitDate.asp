@@ -904,11 +904,11 @@ Function cfGetReferLimitDate_ByWorkTable(ByVal vstrTableNames, ByVal vstrKigyoCo
             xSql = xSql & " [下限年度]"
         End Select
         xSql = xSql & " FROM [WM_テーブル参照下限期間] WITH(NOLOCK)"
-        xSql = xSql & " WHERE [SESSIONID] = ?"
-        xSql = xSql & " AND [作成日時] = ?"
+        xSql = xSql & " WHERE [作成日時] = ?"
+        xSql = xSql & " AND [SESSIONID] = ?"
         xSql = xSql & " AND [サーバー名] = ?"
-        Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
         Call xParameterList.AddVarchar(vstrWorkCreateDate, 19)  '作成日時, varchar(19)
+        Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
         Call xParameterList.AddVarchar(cfGetServerName(), 20)   'サーバー名, varchar(20)
         If vstrKigyoCodes > "" Then
             xArray = Split(vstrKigyoCodes, ",")
