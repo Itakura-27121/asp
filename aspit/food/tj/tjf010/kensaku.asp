@@ -116,7 +116,7 @@ Sub asMakehtml_Kensaku()
 								<input type="hidden" class="LayerLeft" value="" />
 							</td>
 							<td class="cell_field" style="padding: 3px;" colspan="3">
-								<select id="idEigyoshoSelector" name="EigyoshoSelector" class="sel_100per">
+								<select id="idEigyoshoSelector" class="sel_100per">
 								</select>
 								<input type="hidden" aspitignore="true" id="idEigyoshoSelector_9999AllAnd0None"  value="1">
 							</td>
@@ -418,7 +418,7 @@ Sub asMakehtml_Kensaku()
 	<input type="hidden" id="hidSelectedKey" name="SelectedKey" value="">
 
 	<!-- 検索条件保持(明細用) -->
-	<input type="hidden" id="hidEigyoshoSelector"        name="hidEigyoshoSelector"        value=""><%'選択営業所CD%>
+	<input type="hidden" id="hidEigyoshoSelector"        name="EigyoshoSelector"        value=""><%'選択営業所CD%>
 	<input type="hidden" id="hidSKigyoSelector"          name="hidSKigyoSelector"          value=""><%'企業CD%>
 	<input type="hidden" id="hidSKamokuSelector"         name="hidSKamokuSelector"         value=""><%'科目CD%>
 	<input type="hidden" id="hidSHaisoPatternSelector"   name="hidSHaisoPatternSelector"   value=""><%'配送パターンCD%>
