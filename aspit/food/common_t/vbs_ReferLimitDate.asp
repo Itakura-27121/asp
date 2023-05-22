@@ -585,6 +585,7 @@ End Function
 '*              :   ※「vstrFilterParameters」将来の拡張に備えて文字列としている。
 '*              : 
 '*  更新履歴    : Rev 17.4.28  No.16_083 TECPOS 客層別売上集信対応 新規作成 by 吉村
+'*              : Rev 23.4.6   V2A9-453 納品明細書の保持期間の延長対応(s-1207)・[MNT_プログラム別参照テーブル管理]を参照するように機能強化 by 吉村
 '************************************************************************
 Function cfInitializeReferLimitDateWorkTable(ByVal vstrTableNames, ByVal vstrWorkCreateDate, ByVal vlngFcMode, ByVal vlngTenpoKbn, ByVal vstrKitenDate, ByVal vstrFilterParameters)
     Dim xlngLogonKigyoCd    'ログオン企業CD
@@ -870,6 +871,7 @@ End Function
 '*              : End Select
 '*              : 
 '*  更新履歴    : Rev 17.4.28  No.16_083 TECPOS 客層別売上集信対応 新規作成 by 吉村
+'*              : Rev 23.4.6   V2A9-453 納品明細書の保持期間の延長対応(s-1207)・[MNT_プログラム別参照テーブル管理]を参照するように機能強化 by 吉村
 '************************************************************************
 Function cfGetReferLimitDate_ByWorkTable(ByVal vstrTableNames, ByVal vstrKigyoCodes, ByVal vstrWorkCreateDate, ByRef rReferLimitDate)
     Dim xLimitArray(2)
