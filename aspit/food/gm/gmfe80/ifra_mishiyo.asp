@@ -16,6 +16,7 @@
 '*  更新履歴    : 2007/10/06 Ver 7.10.1 新規作成  by Iiduka
 '*              : Rev 19.6.18  No.18_055  宅配システム軽減税率対応(s-888)  by 力久
 '*              : Rev 21.12.27 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*              : Rev 23.5.19 メニューマスタ店舗設定より閉店店舗の除外 （help-9092） by 末永
 '************************************************************************
 %>
 <HTML>
@@ -65,6 +66,7 @@ sub asMain
 '*  機能概要　: メイン
 '*  備考　　　:
 '*  更新履歴  : 2007/10/06 Ver 7.10.1 新規作成  by Iiduka
+'*            : Rev 23.5.19 メニューマスタ店舗設定より閉店店舗の除外 （help-9092） by 末永
 '************************************************************************
 Dim xIdx
 
@@ -85,14 +87,25 @@ Dim xIdx
 		   and agintMenuCd = "" then
 			agintMenuCnt = 0
 		else
+			Dim xstrBaseDate
+			xstrBaseDate = format(Now(),"yyyy/mm/dd")
+	
 			'【店舗未使用ﾒﾆｭｰ取得】
 			xStr = " SELECT M_店舗.店舗名称,M_店舗未使用ﾒﾆｭｰ.店舗CD FROM M_店舗未使用ﾒﾆｭｰ"
 			xStr = xStr & " LEFT JOIN M_店舗"
 			xStr = xStr & " ON M_店舗未使用ﾒﾆｭｰ.企業CD=M_店舗.企業CD"
 			xStr = xStr & " AND M_店舗未使用ﾒﾆｭｰ.店舗CD=M_店舗.店舗CD"
+			xStr = xStr & " LEFT JOIN M_店舗詳細" 
+			xStr = xStr & " ON M_店舗.企業CD = M_店舗詳細.企業CD"
+			xStr = xStr & " AND M_店舗.店舗CD = M_店舗詳細.店舗CD"
+			xStr = xStr & " LEFT JOIN M_企業修正"
+			xStr = xStr & " ON M_店舗.企業CD = M_企業修正.企業CD"
 			xStr = xStr & " WHERE M_店舗.企業CD = " & aglngKigyoCd
 			xStr = xStr & " AND M_店舗.業態CD = " & agintGyotaiCd
 			xStr = xStr & " AND M_店舗未使用ﾒﾆｭｰ.ﾒﾆｭｰCD = " & agintMenuCd
+		    xStr = xStr & " AND (CASE WHEN M_店舗詳細.aspitデータ終了日付<>'9999/99/99' "
+			xStr = xStr & " THEN CONVERT(VARCHAR,DATEADD(MONTH,M_企業修正.終了店舗表示期間,M_店舗詳細.aspitデータ終了日付),111) "
+			xStr = xStr & " ELSE '9999/99/99' END)>='" & xstrBaseDate & "'"
 			xStr = xStr & " ORDER BY M_店舗未使用ﾒﾆｭｰ.店舗CD"
 
 			select case cfMkArraySearchData(xStr,agintMenuCnt,agstrMenu,false)
