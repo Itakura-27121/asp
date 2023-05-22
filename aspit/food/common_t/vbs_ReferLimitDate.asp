@@ -75,6 +75,20 @@ Class ReferLimitDate
     End Sub
     
     '************************************************************************
+    '*  関数名      : Public Sub InitializeByLimit
+    '*  機能概要    : 下限日付・下限月度・下限年度を指定する初期化処理
+    '*  引数        : ByVal vstrLimitDate    : 下限日付
+    '*              : ByVal vstrLimitGatsudo : 下限月度
+    '*              : ByVal vstrLimitNendo   : 下限年度
+    '*  備考        : 
+    '************************************************************************
+    Public Sub InitializeByLimit(ByVal vstrLimitDate, ByVal vstrLimitGatsudo, ByVal vstrLimitNendo)
+        m_strLimitDate = vstrLimitDate
+        m_strLimitGatsudo = vstrLimitGatsudo
+        m_strLimitNendo = vstrLimitNendo
+    End Sub
+    
+    '************************************************************************
     '*  関数名      : Public Property Get LimitDate
     '*  機能概要    : 下限日付の取得
     '*  引数        : 無し
@@ -617,11 +631,11 @@ Function cfInitializeReferLimitDateWorkTable(ByVal vstrTableNames, ByVal vstrWor
     'SQL文(事前削除)
     xSql = ""
     xSql = xSql & "DELETE FROM [WM_テーブル参照下限期間]"
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [SESSIONID] = ?"
     xSql = xSql & " AND [サーバー名] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(vstrWorkCreateDate, 19)  '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(cfGetServerName(), 20)   'サーバー名, varchar(20)
     
     'DELETE実行
@@ -636,11 +650,11 @@ Function cfInitializeReferLimitDateWorkTable(ByVal vstrTableNames, ByVal vstrWor
     End Select
     xParameterList.Clear()
     
-    'SQL文(事前削除)
+    'SQL文(一括登録)
     xSql = ""
     xSql = xSql & "INSERT INTO [WM_テーブル参照下限期間] "
-    xSql = xSql & "([SESSIONID]"
-    xSql = xSql & ",[作成日時]"
+    xSql = xSql & "([作成日時]"
+    xSql = xSql & ",[SESSIONID]"
     xSql = xSql & ",[サーバー名]"
     xSql = xSql & ",[企業CD]"
     xSql = xSql & ",[テーブルID]"
@@ -654,11 +668,11 @@ Function cfInitializeReferLimitDateWorkTable(ByVal vstrTableNames, ByVal vstrWor
     xSql = xSql & ",[下限日付]"
     xSql = xSql & ") "
     xSql = xSql & "SELECT"
-    xSql = xSql & " ? AS [SESSIONID]"
-    xSql = xSql & ",? AS [作成日時]"
+    xSql = xSql & " ? AS [作成日時]"
+    xSql = xSql & ",? AS [SESSIONID]"
     xSql = xSql & ",? AS [サーバー名]"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(vstrWorkCreateDate, 19)  '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(cfGetServerName(), 20)   'サーバー名, varchar(20)
     xSql = xSql & ",[企業CD]"
     xSql = xSql & ",[ﾃｰﾌﾞﾙID]"
@@ -770,6 +784,53 @@ Function cfInitializeReferLimitDateWorkTable(ByVal vstrTableNames, ByVal vstrWor
         Set xParameterList = Nothing
         Exit Function
     End Select
+    xParameterList.Clear()
+    
+    'SQL文(月度算出)
+    xSql = ""
+    xSql = xSql & "UPDATE [WM_テーブル参照下限期間] SET"
+    xSql = xSql & " [下限月度] = dbo.fn_GetGetsudo([下限日付], [月度締日], [月度ﾌﾗｸﾞ])"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [SESSIONID] = ?"
+    xSql = xSql & " AND [サーバー名] = ?"
+    Call xParameterList.AddVarchar(vstrWorkCreateDate, 19)  '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
+    Call xParameterList.AddVarchar(cfGetServerName(), 20)   'サーバー名, varchar(20)
+    
+    'UPDATE実行
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "cfInitializeReferLimitDateWorkTable(vbs_ReferLimitDate.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+    Case Else
+        'SQL_NG
+        cfInitializeReferLimitDateWorkTable = xDBResult.Code
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    xParameterList.Clear()
+    
+    'SQL文(年度算出)
+    xSql = ""
+    xSql = xSql & "UPDATE [WM_テーブル参照下限期間] SET"
+    xSql = xSql & " [下限年度] = dbo.fn_GetNendo([下限月度], [年度締月], [月度締日], [年度ﾌﾗｸﾞ], [月度ﾌﾗｸﾞ])"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [SESSIONID] = ?"
+    xSql = xSql & " AND [サーバー名] = ?"
+    Call xParameterList.AddVarchar(vstrWorkCreateDate, 19)  '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
+    Call xParameterList.AddVarchar(cfGetServerName(), 20)   'サーバー名, varchar(20)
+    
+    'UPDATE実行
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "cfInitializeReferLimitDateWorkTable(vbs_ReferLimitDate.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+    Case Else
+        'SQL_NG
+        cfInitializeReferLimitDateWorkTable = xDBResult.Code
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
     
     cfInitializeReferLimitDateWorkTable = SQL_SUCCESS
     
@@ -811,11 +872,8 @@ End Function
 '*  更新履歴    : Rev 17.4.28  No.16_083 TECPOS 客層別売上集信対応 新規作成 by 吉村
 '************************************************************************
 Function cfGetReferLimitDate_ByWorkTable(ByVal vstrTableNames, ByVal vstrKigyoCodes, ByVal vstrWorkCreateDate, ByRef rReferLimitDate)
-    Dim xstrLimitDate   '下限日付
-    Dim xlngKessanM     '決算月
-    Dim xlngKessanD     '決算日
-    Dim xlngNendoFlg    '年度ﾌﾗｸﾞ
-    Dim xlngGatsudoFlg  '月度ﾌﾗｸﾞ
+    Dim xLimitArray(2)
+    Dim xLimitIdx
     Dim xSql
     Dim xParameterList
     Dim xDBResult
@@ -831,73 +889,79 @@ Function cfGetReferLimitDate_ByWorkTable(ByVal vstrTableNames, ByVal vstrKigyoCo
     
     
     Set xParameterList = New ParameterList
-    'SQL文
-    xSql = ""
-    xSql = xSql & "SELECT TOP 1"
-    xSql = xSql & " [下限日付]"
-    xSql = xSql & ",[年度締月]"
-    xSql = xSql & ",[月度締日]"
-    xSql = xSql & ",[年度ﾌﾗｸﾞ]"
-    xSql = xSql & ",[月度ﾌﾗｸﾞ]"
-    xSql = xSql & " FROM [WM_テーブル参照下限期間] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [SESSIONID] = ?"
-    xSql = xSql & " AND [作成日時] = ?"
-    xSql = xSql & " AND [サーバー名] = ?"
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
-    Call xParameterList.AddVarchar(vstrWorkCreateDate, 19)  '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(cfGetServerName(), 20)   'サーバー名, varchar(20)
-    If vstrKigyoCodes > "" Then
-        xArray = Split(vstrKigyoCodes, ",")
-        xSql = xSql & " AND [企業CD] IN ("
-        For xIdx = 0 To UBound(xArray)
-            If xIdx > 0 Then
-                xSql = xSql & ", ?"
-            Else
-                xSql = xSql & "?"
-            End If
-            Call xParameterList.AddNumeric(Trim(xArray(xIdx)), 8, 0)    '企業CD:numeric(8, 0)
-        Next
-        xSql = xSql & ")"
-    End If
-    If vstrTableNames > "" Then
-        xArray = Split(vstrTableNames, ",")
-        xSql = xSql & " AND [ﾃｰﾌﾞﾙ名] IN ("
-        For xIdx = 0 To UBound(xArray)
-            If xIdx > 0 Then
-                xSql = xSql & ", ?"
-            Else
-                xSql = xSql & "?"
-            End If
-            Call xParameterList.AddVarchar(Trim(xArray(xIdx)), 50)      'ﾃｰﾌﾞﾙ名:varchar(50)
-        Next
-        xSql = xSql & ")"
-    End If
-    xSql = xSql & " ORDER BY"
-    xSql = xSql & " [下限日付] DESC"
-    
-    Set xDBResult = cfSelectArrayData(xSql, xParameterList, "cfGetReferLimitDate_ByWorkTable(vbs_ReferLimitDate.asp)")
-    Select Case xDBResult.Code
-    Case SQL_SUCCESS
-        xstrLimitDate   = CStr(xDBResult.RecordTbl(0, 0))
-        xlngKessanM     = CLng(xDBResult.RecordTbl(1, 0))
-        xlngKessanD     = CLng(xDBResult.RecordTbl(2, 0))
-        xlngNendoFlg    = CLng(xDBResult.RecordTbl(3, 0))
-        xlngGatsudoFlg  = CLng(xDBResult.RecordTbl(4, 0))
-    Case SQL_DATA_NONE
-        xstrLimitDate   = ""
-        xlngKessanM     = 3
-        xlngKessanD     = 99
-        xlngNendoFlg    = 0
-        xlngGatsudoFlg  = 0
-    Case Else
-        'SQL_NG
-        cfGetReferLimitDate_ByWorkTable = xDBResult.Code
-        Set xParameterList = Nothing
-        Exit Function
-    End Select
+    For xLimitIdx = 0 To 2
+        'SQL文
+        xSql = ""
+        xSql = xSql & "SELECT TOP 1"
+        Select Case xLimitIdx
+        Case 0
+            xSql = xSql & " [下限日付]"
+        Case 1
+            xSql = xSql & " [下限月度]"
+        Case 2
+            xSql = xSql & " [下限年度]"
+        End Select
+        xSql = xSql & " FROM [WM_テーブル参照下限期間] WITH(NOLOCK)"
+        xSql = xSql & " WHERE [SESSIONID] = ?"
+        xSql = xSql & " AND [作成日時] = ?"
+        xSql = xSql & " AND [サーバー名] = ?"
+        Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
+        Call xParameterList.AddVarchar(vstrWorkCreateDate, 19)  '作成日時, varchar(19)
+        Call xParameterList.AddVarchar(cfGetServerName(), 20)   'サーバー名, varchar(20)
+        If vstrKigyoCodes > "" Then
+            xArray = Split(vstrKigyoCodes, ",")
+            xSql = xSql & " AND [企業CD] IN ("
+            For xIdx = 0 To UBound(xArray)
+                If xIdx > 0 Then
+                    xSql = xSql & ", ?"
+                Else
+                    xSql = xSql & "?"
+                End If
+                Call xParameterList.AddNumeric(Trim(xArray(xIdx)), 8, 0)    '企業CD:numeric(8, 0)
+            Next
+            xSql = xSql & ")"
+        End If
+        If vstrTableNames > "" Then
+            xArray = Split(vstrTableNames, ",")
+            xSql = xSql & " AND [ﾃｰﾌﾞﾙ名] IN ("
+            For xIdx = 0 To UBound(xArray)
+                If xIdx > 0 Then
+                    xSql = xSql & ", ?"
+                Else
+                    xSql = xSql & "?"
+                End If
+                Call xParameterList.AddVarchar(Trim(xArray(xIdx)), 50)      'ﾃｰﾌﾞﾙ名:varchar(50)
+            Next
+            xSql = xSql & ")"
+        End If
+        xSql = xSql & " ORDER BY"
+        Select Case xLimitIdx
+        Case 0
+            xSql = xSql & " [下限日付] DESC"
+        Case 1
+            xSql = xSql & " [下限月度] DESC"
+        Case 2
+            xSql = xSql & " [下限年度] DESC"
+        End Select
+        
+        Set xDBResult = cfSelectFirstData(xSql, xParameterList, "cfGetReferLimitDate_ByWorkTable(vbs_ReferLimitDate.asp)")
+        Select Case xDBResult.Code
+        Case SQL_SUCCESS
+            xLimitArray(xLimitIdx) = CStr(xDBResult.FirstData)
+        Case SQL_DATA_NONE
+            xLimitArray(xLimitIdx) = ""
+        Case Else
+            'SQL_NG
+            cfGetReferLimitDate_ByWorkTable = xDBResult.Code
+            Set xParameterList = Nothing
+            Exit Function
+        End Select
+        xParameterList.Clear
+    Next
+    Set xParameterList = Nothing
     
     Set rReferLimitDate = New ReferLimitDate
-    Call rReferLimitDate.InitializeByDateAndFlags(xstrLimitDate, xlngKessanM, xlngKessanD, xlngNendoFlg, xlngGatsudoFlg)
+    Call rReferLimitDate.InitializeByLimit(xLimitArray(0), xLimitArray(1), xLimitArray(2))
     
     cfGetReferLimitDate_ByWorkTable = SQL_SUCCESS
     
