@@ -82,8 +82,9 @@ Const P_CON_COL_HACCHU_KBN_TAISHO   = 24		'”­’‹æ•ª‘ÎÛ
 	
 	'Request’l‚ğæ“¾
 	apintHacchuKbnFlg = CDbl(Request("hidHacchuKbnFlg"))
-	If Request("hidEigyoshoSelector") <> "" Then
-		apintEigyoshoCD = Request("hidEigyoshoSelector")
+
+	If Request("EigyoshoSelector") <> "" Then
+		apintEigyoshoCD = Request("EigyoshoSelector")
 	Else
 		apintEigyoshoCD = Session("wk_BrcCD")
 	End If

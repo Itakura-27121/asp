@@ -116,7 +116,7 @@ Sub asMakehtml_Kensaku()
 								<input type="hidden" class="LayerLeft" value="" />
 							</td>
 							<td class="cell_field" style="padding: 3px;" colspan="3">
-								<select id="idEigyoshoSelector" class="sel_100per">
+								<select id="idEigyoshoSelector" name="EigyoshoSelector" class="sel_100per">
 								</select>
 								<input type="hidden" aspitignore="true" id="idEigyoshoSelector_9999AllAnd0None"  value="1">
 							</td>
