@@ -7,6 +7,7 @@
 '*  ”õl@@@@@:
 '*  XV—š—ğ@@@: 2002/01/30 Ver 001 ”Å”‚ğ001‚Æ‚·‚é  by ‹{é
 '*  XV—š—ğ@@@: 2008/08/18 Ver 8.1.18  ÊŞ¸Ş‘Î‰isubmit‚·‚é‡”Ô‚ğ•ÏXj by ‘å’ë
+'*                : Rev 23.5.19 ƒƒjƒ…[ƒ}ƒXƒ^“X•Üİ’è‚æ‚è•Â“X“X•Ü‚ÌœŠO ihelp-9092j by ––‰i
 '************************************************************************
 %>
 <%
@@ -169,14 +170,25 @@ Sub asMain()
 		xStr = xStr & "and Šé‹ÆCD = " & Session("wk_ComCd") & " "
 	else
 	'–{•”‹N“®
-		xStr = "select “X•ÜCD,“X•Ü–¼Ì from M_“X•Ü where "
-		xStr = xStr & "Šé‹ÆCD = " & Session("wk_ComCd") & " AND "
-		xStr = xStr & " “X•ÜCD >= " & aglngFrom & " and “X•ÜCD <= " & aglngTo
+		Dim xstrBaseDate
+		xstrBaseDate = format(Now(),"yyyy/mm/dd")
+		xStr = "SELECT M_“X•Ü.“X•ÜCD,M_“X•Ü.“X•Ü–¼Ì FROM M_“X•Ü "
+		xStr = xStr & " LEFT JOIN M_“X•ÜÚ×" 
+		xStr = xStr & " ON M_“X•Ü.Šé‹ÆCD = M_“X•ÜÚ×.Šé‹ÆCD"
+		xStr = xStr & " AND M_“X•Ü.“X•ÜCD = M_“X•ÜÚ×.“X•ÜCD"
+		xStr = xStr & " LEFT JOIN M_Šé‹ÆC³"
+		xStr = xStr & " ON M_“X•Ü.Šé‹ÆCD = M_Šé‹ÆC³.Šé‹ÆCD"
+		xStr = xStr & " WHERE M_“X•Ü.Šé‹ÆCD = " & Session("wk_ComCd") & " AND "
+		xStr = xStr & " M_“X•Ü.“X•ÜCD >= " & aglngFrom & " AND M_“X•Ü.“X•ÜCD <= " & aglngTo
+		xStr = xStr & " AND (CASE WHEN M_“X•ÜÚ×.aspitƒf[ƒ^I—¹“ú•t<>'9999/99/99' "
+		xStr = xStr & " THEN CONVERT(VARCHAR,DATEADD(MONTH,M_Šé‹ÆC³.I—¹“X•Ü•\¦ŠúŠÔ,M_“X•ÜÚ×.aspitƒf[ƒ^I—¹“ú•t),111) "
+		xStr = xStr & " ELSE '9999/99/99' END)>='" & xstrBaseDate & "'"	
+
 		if agstrKensakuNm <> "" then
 			xStr = xStr & " and “X•Ü–¼Ì like '%" & agstrKensakuNm & "%'"
 		end if
 	end if
-	xStr = xStr & " order by “X•ÜCD"
+	xStr = xStr & " order by M_“X•Ü.“X•ÜCD"
 	
 	'ŒŸõŠJnƒŒƒR[ƒhˆÊ’uİ’è
 	aglngRcdNum = Request("hidRcdNumber")

@@ -18,11 +18,12 @@
 '*  更新履歴　　　: 2008/08/18 Rev 8.1.18  ﾊﾞｸﾞ対応（koushin.aspからsubmitされるように変更） by 大庭
 '*  更新履歴　　　: 2009/07/23 Rev 9.7.23  CSVダウンロード処理を追加 by 鈴木
 '*                : Rev 22.1.27 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by 横尾
+'*                : Rev 23.5.19 メニューマスタ店舗設定より閉店店舗の除外 （help-9092） by 末永
 '************************************************************************
 %>
 <html>
 <head>
-<!-- Revision 22.1.27 -->
+<!-- Revision 23.5.19 -->
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
 <title>店舗住所マスタ</title>
