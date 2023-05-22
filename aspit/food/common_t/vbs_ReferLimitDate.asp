@@ -831,6 +831,29 @@ Function cfInitializeReferLimitDateWorkTable(ByVal vstrTableNames, ByVal vstrWor
         Set xParameterList = Nothing
         Exit Function
     End Select
+    xParameterList.Clear()
+    
+    'SQL文(年度開始日算出)
+    xSql = ""
+    xSql = xSql & "UPDATE [WM_テーブル参照下限期間] SET"
+    xSql = xSql & " [年度開始日] = LEFT(dbo.fn_GetNendoHanni2([下限年度], [年度締月], [月度締日], [年度ﾌﾗｸﾞ], [月度ﾌﾗｸﾞ]), 10)"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [SESSIONID] = ?"
+    xSql = xSql & " AND [サーバー名] = ?"
+    Call xParameterList.AddVarchar(vstrWorkCreateDate, 19)  '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
+    Call xParameterList.AddVarchar(cfGetServerName(), 20)   'サーバー名, varchar(20)
+    
+    'UPDATE実行
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "cfInitializeReferLimitDateWorkTable(vbs_ReferLimitDate.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+    Case Else
+        'SQL_NG
+        cfInitializeReferLimitDateWorkTable = xDBResult.Code
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
     Set xParameterList = Nothing
     
     cfInitializeReferLimitDateWorkTable = SQL_SUCCESS
@@ -876,6 +899,7 @@ End Function
 Function cfGetReferLimitDate_ByWorkTable(ByVal vstrTableNames, ByVal vstrKigyoCodes, ByVal vstrWorkCreateDate, ByRef rReferLimitDate)
     Dim xLimitArray(2)
     Dim xLimitIdx
+    Dim xNendoFrom
     Dim xSql
     Dim xParameterList
     Dim xDBResult
@@ -901,7 +925,7 @@ Function cfGetReferLimitDate_ByWorkTable(ByVal vstrTableNames, ByVal vstrKigyoCo
         Case 1
             xSql = xSql & " [下限月度]"
         Case 2
-            xSql = xSql & " [下限年度]"
+            xSql = xSql & " [下限年度],[年度開始日]"
         End Select
         xSql = xSql & " FROM [WM_テーブル参照下限期間] WITH(NOLOCK)"
         xSql = xSql & " WHERE [作成日時] = ?"
@@ -946,12 +970,16 @@ Function cfGetReferLimitDate_ByWorkTable(ByVal vstrTableNames, ByVal vstrKigyoCo
             xSql = xSql & " [下限年度] DESC"
         End Select
         
-        Set xDBResult = cfSelectFirstData(xSql, xParameterList, "cfGetReferLimitDate_ByWorkTable(vbs_ReferLimitDate.asp)")
+        Set xDBResult = cfSelectArrayData(xSql, xParameterList, "cfGetReferLimitDate_ByWorkTable(vbs_ReferLimitDate.asp)")
         Select Case xDBResult.Code
         Case SQL_SUCCESS
-            xLimitArray(xLimitIdx) = CStr(xDBResult.FirstData)
+            xLimitArray(xLimitIdx) = CStr(xDBResult.RecordTbl(0, 0))
+            If xLimitIdx = 2 Then
+                xNendoFrom = CStr(xDBResult.RecordTbl(1, 0))
+            End If
         Case SQL_DATA_NONE
             xLimitArray(xLimitIdx) = ""
+            xNendoFrom = ""
         Case Else
             'SQL_NG
             cfGetReferLimitDate_ByWorkTable = xDBResult.Code
@@ -961,6 +989,13 @@ Function cfGetReferLimitDate_ByWorkTable(ByVal vstrTableNames, ByVal vstrKigyoCo
         xParameterList.Clear
     Next
     Set xParameterList = Nothing
+    
+    If xNendoFrom > "" Then
+        If DateDiff("d", xNendoFrom, xLimitArray(0)) > 0 Then
+            '下限年度の年度開始日 < 下限日付の場合、下限年度に＋１年
+            xLimitArray(2) = CStr(CLng(xLimitArray(2)) + 1)
+        End If
+    End If
     
     Set rReferLimitDate = New ReferLimitDate
     Call rReferLimitDate.InitializeByLimit(xLimitArray(0), xLimitArray(1), xLimitArray(2))
