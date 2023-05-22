@@ -585,6 +585,7 @@ End Function
 '*              :   ※「vstrFilterParameters」将来の拡張に備えて文字列としている。
 '*              : 
 '*  更新履歴    : Rev 17.4.28  No.16_083 TECPOS 客層別売上集信対応 新規作成 by 吉村
+'*              : Rev 23.4.6   V2A9-453 納品明細書の保持期間の延長対応(s-1207)・[MNT_プログラム別参照テーブル管理]を参照するように機能強化 by 吉村
 '************************************************************************
 Function cfInitializeReferLimitDateWorkTable(ByVal vstrTableNames, ByVal vstrWorkCreateDate, ByVal vlngFcMode, ByVal vlngTenpoKbn, ByVal vstrKitenDate, ByVal vstrFilterParameters)
     Dim xlngLogonKigyoCd    'ログオン企業CD
@@ -870,6 +871,7 @@ End Function
 '*              : End Select
 '*              : 
 '*  更新履歴    : Rev 17.4.28  No.16_083 TECPOS 客層別売上集信対応 新規作成 by 吉村
+'*              : Rev 23.4.6   V2A9-453 納品明細書の保持期間の延長対応(s-1207)・[MNT_プログラム別参照テーブル管理]を参照するように機能強化 by 吉村
 '************************************************************************
 Function cfGetReferLimitDate_ByWorkTable(ByVal vstrTableNames, ByVal vstrKigyoCodes, ByVal vstrWorkCreateDate, ByRef rReferLimitDate)
     Dim xLimitArray(2)
@@ -902,11 +904,11 @@ Function cfGetReferLimitDate_ByWorkTable(ByVal vstrTableNames, ByVal vstrKigyoCo
             xSql = xSql & " [下限年度]"
         End Select
         xSql = xSql & " FROM [WM_テーブル参照下限期間] WITH(NOLOCK)"
-        xSql = xSql & " WHERE [SESSIONID] = ?"
-        xSql = xSql & " AND [作成日時] = ?"
+        xSql = xSql & " WHERE [作成日時] = ?"
+        xSql = xSql & " AND [SESSIONID] = ?"
         xSql = xSql & " AND [サーバー名] = ?"
-        Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
         Call xParameterList.AddVarchar(vstrWorkCreateDate, 19)  '作成日時, varchar(19)
+        Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
         Call xParameterList.AddVarchar(cfGetServerName(), 20)   'サーバー名, varchar(20)
         If vstrKigyoCodes > "" Then
             xArray = Split(vstrKigyoCodes, ",")
