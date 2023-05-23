@@ -479,13 +479,10 @@ $(function () {
 
 		//検索データの保持
 		asSetKensakuJoukenToHidden()
-
-		//Ajax処理
-		$("#divMeisai").load("../tjf010/ajax.asp"
-		, {
+		var xData = {
 			Phase               : <%= P_CON_PHASE_DOWNLOAD1 %>
 			,rdoShuturyokuTanni         : $("input[name=rdoShuturyokuTanni]:checked").val()	//出力単位[1:企業単位/2:店舗単位/3:明細単位]
-			,hidEigyoshoSelector  		: $('#hidEigyoshoSelector').val()					//選択営業所CD
+			,EigyoshoSelector  			: $('#hidEigyoshoSelector').val()					//選択営業所CD
 			,hidSKigyoSelector          : $('#hidSKigyoSelector').val()						//選択企業CD
 			,hidSKamokuSelector         : $('#hidSKamokuSelector').val()					//選択科目CD
             ,hidSHaisoPatternSelector   : $('#hidSHaisoPatternSelector').val()				//選択配送パターンCD
@@ -499,8 +496,10 @@ $(function () {
 			,hidrdoJuchuShuturyokuTanni : $('#hidrdoJuchuShuturyokuTanni').val()			//受注内容出力単位[1:伝票単位/2:食材単位(店舗別)]
 			,hidrdoShokuzaiTanni        : $('#hidrdoShokuzaiTanni').val()					//食材表示単位[1:単価単位/2:発注単位]
 			,chkHaisoSyuyakuFlg         : $('#hidHaisoSyuyakuChkFlg').val()				    //配送パターン集約チェックフラグ[false:集約しない/true:集約する]
-
-		  }
+		};
+		//Ajax処理
+		$("#divMeisai").load("../tjf010/ajax.asp"
+		, xData
 		, function (text, status, request) {
 			if (asjExecute_CallBack(text, status)){
 			}
@@ -512,6 +511,7 @@ $(function () {
 				$("#divMeisai").html("");
 			}
 
+			//データはOKだったのでダウンロードのためのsubmit()
 			$("#hidPhase").val(<%= P_CON_PHASE_DOWNLOAD2 %>);
 			document.frmKensaku.submit();
 		});

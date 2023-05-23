@@ -418,7 +418,7 @@ Sub asMakehtml_Kensaku()
 	<input type="hidden" id="hidSelectedKey" name="SelectedKey" value="">
 
 	<!-- 検索条件保持(明細用) -->
-	<input type="hidden" id="hidEigyoshoSelector"        name="hidEigyoshoSelector"        value=""><%'選択営業所CD%>
+	<input type="hidden" id="hidEigyoshoSelector"        name="EigyoshoSelector"        value=""><%'選択営業所CD%>
 	<input type="hidden" id="hidSKigyoSelector"          name="hidSKigyoSelector"          value=""><%'企業CD%>
 	<input type="hidden" id="hidSKamokuSelector"         name="hidSKamokuSelector"         value=""><%'科目CD%>
 	<input type="hidden" id="hidSHaisoPatternSelector"   name="hidSHaisoPatternSelector"   value=""><%'配送パターンCD%>

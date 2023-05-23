@@ -189,7 +189,7 @@ Sub asMakeJavaScript_Ajax()
 				,PickingBi          : jTextPickingBi
 				,SelectedKey        : jTextSelectedKey
 				,rdoShuturyokuTanni         : $("input[name=rdoShuturyokuTanni]:checked").val()	//出力単位[1:企業単位/2:店舗単位/3:明細単位]
-				,hidEigyoshoSelector	    : $('#hidEigyoshoSelector').val()					//選択営業所CD
+				,EigyoshoSelector	        : $('#hidEigyoshoSelector').val()					//選択営業所CD
 				,hidSKigyoSelector          : $('#hidSKigyoSelector').val()						//選択企業CD
 				,hidSKamokuSelector         : $('#hidSKamokuSelector').val()					//選択科目CD
                 ,hidSHaisoPatternSelector   : $('#hidSHaisoPatternSelector').val()				//選択配送パターンCD
