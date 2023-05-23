@@ -88,17 +88,17 @@ Dim xIdx
 			agintMenuCnt = 0
 		else
 			Dim xstrBaseDate
-			xstrBaseDate = format(Now(),"yyyy/mm/dd")
+			xstrBaseDate = cfSetDatetime()
 	
 			'y“X•Ü–¢g—pÒÆ­°æ“¾z
-			xStr = " SELECT M_“X•Ü.“X•Ü–¼Ì,M_“X•Ü–¢g—pÒÆ­°.“X•ÜCD FROM M_“X•Ü–¢g—pÒÆ­°"
-			xStr = xStr & " LEFT JOIN M_“X•Ü"
+			xStr = " SELECT M_“X•Ü.“X•Ü–¼Ì,M_“X•Ü–¢g—pÒÆ­°.“X•ÜCD FROM M_“X•Ü–¢g—pÒÆ­° with(nolock)"
+			xStr = xStr & " LEFT JOIN M_“X•Ü with(nolock)"
 			xStr = xStr & " ON M_“X•Ü–¢g—pÒÆ­°.Šé‹ÆCD=M_“X•Ü.Šé‹ÆCD"
 			xStr = xStr & " AND M_“X•Ü–¢g—pÒÆ­°.“X•ÜCD=M_“X•Ü.“X•ÜCD"
-			xStr = xStr & " LEFT JOIN M_“X•ÜÚ×" 
+			xStr = xStr & " LEFT JOIN M_“X•ÜÚ× with(nolock)" 
 			xStr = xStr & " ON M_“X•Ü.Šé‹ÆCD = M_“X•ÜÚ×.Šé‹ÆCD"
 			xStr = xStr & " AND M_“X•Ü.“X•ÜCD = M_“X•ÜÚ×.“X•ÜCD"
-			xStr = xStr & " LEFT JOIN M_Šé‹ÆC³"
+			xStr = xStr & " LEFT JOIN M_Šé‹ÆC³ with(nolock)"
 			xStr = xStr & " ON M_“X•Ü.Šé‹ÆCD = M_Šé‹ÆC³.Šé‹ÆCD"
 			xStr = xStr & " WHERE M_“X•Ü.Šé‹ÆCD = " & aglngKigyoCd
 			xStr = xStr & " AND M_“X•Ü.‹Æ‘ÔCD = " & agintGyotaiCd

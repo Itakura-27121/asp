@@ -28,6 +28,7 @@
 '*              : Rev 19.6.18  No.18_055  宅配システム軽減税率対応(s-888)  by 力久
 '*              : Rev 22.1.4   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '*              : Rev 22.2.17 No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by 横尾
+'*              : Rev 23.5.19 メニューマスタ店舗設定より閉店店舗の除外 （help-9092） by 末永
 '************************************************************************
 Const NAME_MAXLENGTH = "40"		
 
@@ -1212,6 +1213,7 @@ Sub asShinkiHTML()
 '*  更新履歴    : 2007/10/02 Ver 7.10.1 新規作成  by Iiduka
 '*              : Rev 19.6.18  No.18_055  宅配システム軽減税率対応(s-888)  by 力久
 '*              : Rev 21.12.27 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*              : Rev 23.5.19 メニューマスタ店舗設定より閉店店舗の除外 （help-9092） by 末永
 '************************************************************************
 Dim xIdx
 Dim xSql
@@ -1287,17 +1289,28 @@ on error resume next
 		aglngTaxKubun        = Request("selTaxKubun")         '消費税率区分
 		aglngNewTaxKubun     = Request("selNewTaxKubun")      '新消費税率区分
 		
+		Dim xstrBaseDate
+		xstrBaseDate = cfSetDatetime()
+		
 		'【未使用店舗取得】
 		xStr = " SELECT M_未使用.店舗CD,M_店舗.店舗名称"
-		xStr = xStr & " FROM M_店舗"
-		xStr = xStr & " LEFT JOIN (SELECT * FROM M_店舗未使用ﾒﾆｭｰ WHERE ﾒﾆｭｰCD = " & agintMenuCd & ")M_未使用"
+		xStr = xStr & " FROM M_店舗 with(nolock)"
+		xStr = xStr & " LEFT JOIN (SELECT * FROM M_店舗未使用ﾒﾆｭｰ with(nolock) WHERE ﾒﾆｭｰCD = " & agintMenuCd & ")M_未使用"
 		xStr = xStr & " ON M_店舗.企業CD=M_未使用.企業CD"
 		xStr = xStr & " AND M_店舗.店舗CD=M_未使用.店舗CD"
-		xStr = xStr & " LEFT JOIN  M_地区"
+		xStr = xStr & " LEFT JOIN  M_地区 with(nolock)"
 		xStr = xStr & " ON M_店舗.企業CD=M_地区.企業CD"
 		xStr = xStr & " AND M_店舗.地区CD=M_地区.地区CD"
+		xStr = xStr & " LEFT JOIN M_店舗詳細 with(nolock)" 
+		xStr = xStr & " ON M_店舗.企業CD = M_店舗詳細.企業CD"
+		xStr = xStr & " AND M_店舗.店舗CD = M_店舗詳細.店舗CD"
+		xStr = xStr & " LEFT JOIN M_企業修正 with(nolock)"
+		xStr = xStr & " ON M_店舗.企業CD = M_企業修正.企業CD"
 		xStr = xStr & " WHERE M_店舗.企業CD = " & aglngKigyoCd
 		xStr = xStr & " AND M_店舗.業態CD = " & agintGyotaiCd
+		xStr = xStr & " AND (CASE WHEN M_店舗詳細.aspitデータ終了日付<>'9999/99/99' "
+		xStr = xStr & " THEN CONVERT(VARCHAR,DATEADD(MONTH,M_企業修正.終了店舗表示期間,M_店舗詳細.aspitデータ終了日付),111) "
+		xStr = xStr & " ELSE '9999/99/99' END)>='" & xstrBaseDate & "'"
 		xStr = xStr & " ORDER BY M_地区.地区CD,M_店舗.店舗CD"
 
 		select case cfMkArraySearchData(xStr,agintMishiyoMenuCnt,agstrMishiyoMenu,false)
