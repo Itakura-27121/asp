@@ -646,7 +646,7 @@ Function afHaisoUpdateSQL()
     End If
 
     'ストアドプロシージャ[PM_WM_配送締時間設定_仕入先作成]の実行
-    If Not afExecuteProcedure_ShimeTime_Setting() Then
+    If Not afExecuteProcedure_ShimeTime_Setting(xintDelUpdFlg) Then
         xIsExecuteRollBack = True
     End If
 
@@ -794,7 +794,7 @@ Function afShimejikanUpdateSQL()
 	Set xParameterList = Nothing
 
     'ストアドプロシージャ[PM_WM_配送締時間設定_仕入先作成]の実行
-    If Not afExecuteProcedure_ShimeTime_Setting() Then
+    If Not afExecuteProcedure_ShimeTime_Setting(xintDelUpdFlg) Then
         xIsExecuteRollBack = True
     End If
 
@@ -968,7 +968,7 @@ Function afHaisoDeleteSQL()
     End If
 
     'ストアドプロシージャ[PM_WM_配送締時間設定_仕入先作成]の実行
-    If Not afExecuteProcedure_ShimeTime_Setting() Then
+    If Not afExecuteProcedure_ShimeTime_Setting(xintDelUpdFlg) Then
         xIsExecuteRollBack = True
     End If
 
@@ -1050,7 +1050,7 @@ Function afShimejikanDeleteSQL()
 	End If
 
     'ストアドプロシージャ[PM_WM_配送締時間設定_仕入先作成]の実行
-    If Not afExecuteProcedure_ShimeTime_Setting() Then
+    If Not afExecuteProcedure_ShimeTime_Setting(xintDelUpdFlg) Then
         xIsExecuteRollBack = True
     End If
 
@@ -1072,16 +1072,16 @@ Function afShimejikanDeleteSQL()
 
 End Function
 
-Function afExecuteProcedure_ShimeTime_Setting()
+Function afExecuteProcedure_ShimeTime_Setting(vKubun)
 '************************************************************************
 '*  関数名      : Function afExecuteProcedure_ShimeTime_Setting
 '*  機能概要    : ストアドプロシージャ「PM_WM_配送締時間設定_仕入先作成」の実行
-'*  引数        : 無し
+'*  引数        : vKubun :  1: 更新処理 2: 個別設定削除処理
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 23.5.11 新規作成 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
-Dim xCommand
+    Dim xCommand
 	
 	afExecuteProcedure_ShimeTime_Setting = False
 	
@@ -1098,17 +1098,24 @@ Dim xCommand
 		.CommandText = "PM_WM_配送締時間設定_仕入先作成" & xstrTuikaTbl_Name
 		
 		'ﾊﾟﾗﾒｰﾀ設定
-        .Parameters.Append .CreateParameter("varCreateDateTime", 200, 1, 26, xstrSysDateTime)	'作成日時
-        .Parameters.Append .CreateParameter("varAspitID", 200, 1, 60, SESSION("AspitID"))	    'AspitID
-        .Parameters.Append .CreateParameter("numShiiresakiCode",3,1,,aplngLogonShiiresakiCd)    '仕入先CD
-		.Parameters.Append .CreateParameter("numKigyoCode",3,1,,xlngKigyo_CD)                   '企業CD
-        If xlngEigyosho_CD <> 0 Then
-            .Parameters.Append .CreateParameter("numEigyoshoCode",3,1,,xlngEigyosho_CD)         '営業所CD
+        .Parameters.Append .CreateParameter("varCreateDateTime", 200, 1, 26, xstrSysDateTime)	    '作成日時
+        .Parameters.Append .CreateParameter("varAspitID", 200, 1, 60, SESSION("AspitID"))	        'AspitID
+        .Parameters.Append .CreateParameter("numShiiresakiCode",3,1,,aplngLogonShiiresakiCd)        '仕入先CD
+		.Parameters.Append .CreateParameter("varKigyoCodes",200,1,Len(xlngKigyo_CD),xlngKigyo_CD)   '企業CD
+
+        '個別設定削除時は営業所CDと店舗CDを絞らない
+        If vKubun = P_CON_MODIFY_FLG_UPDATE Then
+            If xlngEigyosho_CD <> 0 Then
+                '営業所CD
+                .Parameters.Append .CreateParameter("varEigyoshoCodes",200,1,Len(xlngEigyosho_CD),xlngEigyosho_CD)
+            End If
+            If xintTenpo_CD <> 0 Then
+                '店舗CD
+		        .Parameters.Append .CreateParameter("varTenpoCodes",200,1,Len(xintTenpo_CD),xintTenpo_CD)
+            End If
         End If
-        If xintTenpo_CD <> 0 Then
-		    .Parameters.Append .CreateParameter("numTenpoCode",3,1,,xintTenpo_CD)               '店舗CD
-        End If
-        .Parameters.Append .CreateParameter("numHaisouPatternCode",3,1,,xintHaiso_CD)           '配送パターンCD
+
+        .Parameters.Append .CreateParameter("numHaisouPatternCode",3,1,,xintHaiso_CD)               '配送パターンCD
 		
 		'実行
 		.Execute
