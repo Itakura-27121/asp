@@ -19,6 +19,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 明細更新処理時のajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 14.05.09 新規作成 by 内田
+'*  更新履歴    : Rev 23.5.11  V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
 	'■変数宣言
 	Dim apstrInsertDate             'データ登録日時(システム日付)
@@ -42,6 +43,15 @@ Response.Charset = "Shift_JIS"
 	
 	Dim xShimejikanCnt
 	Dim xShimejikanList()
+
+    Dim apListTblCnt                    'ワークテーブルの該当レコード数
+    Dim apListTblHaisoShimejikan()      'ワークテーブルのデータ格納用配列
+    Dim xstrErrorTenpoName              'アラート作成用店舗名称
+    Dim xNohinbiAdd1Day                 'アラート作成用納品日
+    Dim xIsExecuteRollBack              'ロールバック処理を実行するかのステータス  
+    apListTblCnt = 0  
+    xstrErrorTenpoName = ""
+    xIsExecuteRollBack = False
 	
 	Dim xArrSearchTaisho
     'xArrSearchTaisho(0)   地区CD
@@ -67,6 +77,8 @@ Response.Charset = "Shift_JIS"
 	Const P_CON_COL_UPD_SHIMEJIKAN      = 4
 	Const P_CON_COL_UPD_KYUJITU_KIKAN   = 5
 	Const P_CON_COL_UPD_MEISAI_FLG      = 6
+
+    Const P_CON_ERROR_DATA_ROLLBACK     = 10    'meisaiInsert_layer_js.aspでのアラート判断用定数
 	
 	'--------------------------------------------------------
 	' セッションチェック
@@ -131,6 +143,10 @@ Response.Charset = "Shift_JIS"
 	    Response.Write(apintResultCode & "," & xRetShimejikan)
         Response.End
     Else
+        If apintDefault_ErrCd = P_CON_ERROR_DATA_ROLLBACK Then
+            'アラート用のデータ作成
+            Call asCreateHtml_CreateAlertMessageHtml(xstrErrorTenpoName, xNohinbiAdd1Day)
+        End If
     	Call asCreateHTML_UpdateMessage()
     End If
 
@@ -243,6 +259,7 @@ Sub asMain_MeisaiUpdate()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 14.05.09 新規作成 by 内田
+'*  更新履歴    : Rev 23.5.11  V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
 
 	Dim xSql
@@ -723,9 +740,210 @@ Sub asMain_MeisaiUpdate()
     End If
     
 	Set xParameterList = Nothing
-	objConn.CommitTrans
+
+	'ストアドプロシージャ[PM_WM_配送締時間設定_配送部門作成]の実行
+    If Not afExecuteProcedure_ShimeTime_Setting() Then
+        xIsExecuteRollBack = True
+    End If
+
+    If Not xIsExecuteRollBack Then
+        'ﾘｰﾄﾞﾀｲﾑと発注締時間の組み合わせを取得
+        If Not afCheckHaisoShimejikanSQL() Then
+            xIsExecuteRollBack = True
+        End If
+    End If
+
+    If xIsExecuteRollBack Then
+        objConn.RollbackTrans           'ロールバック
+        apintDefault_ErrCd = P_CON_ERROR_DATA_ROLLBACK
+    Else
+        objConn.CommitTrans             'コミット
+    End If
+
+    'ワークデータの削除
+    If Not afDeleteWorkDataSQL() Then
+        Exit Sub
+    End If
 	
 End Sub
+
+Function afExecuteProcedure_ShimeTime_Setting()
+'************************************************************************
+'*  関数名      : Function afExecuteProcedure_ShimeTime_Setting
+'*  機能概要    : ストアドプロシージャ「PM_WM_配送締時間設定_配送部門作成」の実行
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 23.5.11 新規作成 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
+'************************************************************************
+Dim xCommand
+	
+	afExecuteProcedure_ShimeTime_Setting = False
+	
+	Set xCommand = Server.CreateObject ("ADODB.Command")
+	
+	With xCommand
+		'ｺﾈｸﾄ
+		Set .ActiveConnection = objConn
+		'TimeOut時間の設定
+		.CommandTimeout = SQL_TIMEOUT
+		'ｺﾏﾝﾄﾞﾀｲﾌﾟをｽﾄｱﾄﾞに設定
+		.CommandType = 4
+		'ｽﾄｱﾄﾞ名設定
+		.CommandText = "PM_WM_配送締時間設定_配送部門作成"
+		
+		'ﾊﾟﾗﾒｰﾀ設定
+        .Parameters.Append .CreateParameter("varCreateDateTime", 200, 1, 26, apstrWorkCreateDate)	'作成日時
+        .Parameters.Append .CreateParameter("varAspitID", 200, 1, 60, SESSION("AspitID"))	        'AspitID
+    	.Parameters.Append .CreateParameter("numKigyoCode",3,1,,aplngLogonKigyoCd)                  '企業CD
+
+        'TODO: パラメータの名前はストアド変更後に変える
+        .Parameters.Append .CreateParameter("numHaisouBumonCode",3,1,,3000)                         '配送部門CD
+        .Parameters.Append .CreateParameter("numChikuCode",3,1,,1)                                  '地区CD
+        '.Parameters.Append .CreateParameter("numEigyoshoCode",3,1,,1001)                           '店舗CD
+        .Parameters.Append .CreateParameter("numHaisouPatternCode",3,1,,xintHaisoPatternCD)         '配送パターンCD
+		'実行
+		.Execute
+		
+	End With
+	
+	Set xCommand = Nothing
+	
+	afExecuteProcedure_ShimeTime_Setting = True
+	
+End Function
+
+Function afCheckHaisoShimejikanSQL()
+'************************************************************************
+'*	関数名		: Function afCheckHaisoShimejikanSQL()
+'*	機能概要	: ﾘｰﾄﾞﾀｲﾑ = 0 かつ 発注締時間が24:00～28:00のデータをチェックする
+'*  引数        : 無し
+'*  戻り値      : True:不正データ存在無し、False:異常時または不正データ存在有り
+'*  備考        : 無し
+'*  更新履歴    : Rev 23.5.11 新規作成 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
+'************************************************************************
+	Dim xSql
+    Dim xIdx
+	Dim xParameterList
+
+	afCheckHaisoShimejikanSQL = False
+
+	Set xParameterList = New ParameterList
+	
+	xSql = xSql & " SELECT "
+    xSql = xSql & " [M_店舗].[店舗名称] "
+    xSql = xSql & " , MAX( "
+    xSql = xSql & "     FORMAT( "
+    xSql = xSql & "         DATEADD(DAY, 1 "
+    xSql = xSql & "             , ( "
+    xSql = xSql & "                 CASE "
+    xSql = xSql & "                     WHEN [WM_配送締時間設定_配送部門].[納品日] = '9999/99/99' "
+    xSql = xSql & "                         THEN '2000/1/1' "
+    xSql = xSql & "                     ELSE [WM_配送締時間設定_配送部門].[納品日] "
+    xSql = xSql & "                     END "
+    xSql = xSql & "             ) "
+    xSql = xSql & "         ) "
+    xSql = xSql & "         , 'yyyy年M月d日' "
+    xSql = xSql & "     ) "
+    xSql = xSql & " ) AS [納品日の翌日] "
+
+    xSql = xSql & " FROM "
+    xSql = xSql & "     [WM_配送締時間設定_配送部門] WITH (NOLOCK) "
+    xSql = xSql & "     LEFT JOIN [M_店舗] WITH (NOLOCK) "
+    xSql = xSql & "         ON [WM_配送締時間設定_配送部門].[企業CD] = [M_店舗].[企業CD] "
+    xSql = xSql & "         AND [WM_配送締時間設定_配送部門].[店舗CD] = [M_店舗].[店舗CD] "
+	xSql = xSql & " WHERE "
+	xSql = xSql & "     [AspitID] = ? "
+	xSql = xSql & "     AND [作成日時] = ? "
+    xSql = xSql & "     AND [リードタイム] = 0 "
+    xSql = xSql & "     AND [発注締時間] BETWEEN '00:00' AND '04:00' "
+    xSql = xSql & " GROUP BY "
+    xSql = xSql & "     [M_店舗].[企業CD] "
+    xSql = xSql & "     , [M_店舗].[店舗CD] "
+    xSql = xSql & "     , [M_店舗].[店舗名称] "
+
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)	        'AspitID …Varchar(60)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 26)	        '作成日時…Varchar(26)
+
+    Select Case cfMkArraySearchData_Param(xSql, xParameterList, apListTblCnt, apListTblHaisoShimejikan, "afCheckHaisoShimejikanSQL(meisaiInsert_layer_ajax_update.asp)", apstrLogName, apblnConst_DebugMode)
+    Case SQL_NG
+    	apintDefault_ErrCd = G_CON_RESULT_CODE_NG
+        Exit Function
+    Case SQL_DATA_NONE
+    Case Else
+	    'SQL_SUCCESS
+        '不正なデータが存在する場合ロールバック処理へ
+        asCreateAlertData()
+        Exit Function
+    End Select
+        
+	Set xParameterList = Nothing
+
+    afCheckHaisoShimejikanSQL	= True
+
+End Function
+
+Sub asCreateAlertData()
+'************************************************************************
+'*	関数名		: Function asCreateAlertData()
+'*	機能概要	: アラート文言用の店舗名称と日付を作成する
+'*  引数        : 無し
+'*  備考        : ﾘｰﾄﾞﾀｲﾑと締時間の不正な組み合わせがある場合のみ使用する
+'*  更新履歴    : Rev 23.5.11 新規作成 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
+'************************************************************************
+    Dim xIdx
+
+    For xIdx = 0 to apListTblCnt - 1
+        If xstrErrorTenpoName <> "" Then
+            xstrErrorTenpoName = xstrErrorTenpoName & ","
+        End If
+        xstrErrorTenpoName = xstrErrorTenpoName & apListTblHaisoShimejikan(0, xIdx)
+    Next
+
+    '該当納品日の翌日の日付をセット
+    xNohinbiAdd1Day = apListTblHaisoShimejikan(1, 0)
+
+End Sub
+
+Function afDeleteWorkDataSQL()
+'************************************************************************
+'*	関数名		: Function afDeleteWorkDataSQL()
+'*	機能概要	: [WM_配送締時間設定_配送部門]のレコード削除
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        : 無し
+'*  更新履歴    : Rev 23.5.11 新規作成 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
+'************************************************************************
+    Dim xSql
+	Dim xParameterList
+    Dim xRecCnt
+
+	afDeleteWorkDataSQL = False
+
+	Set xParameterList = New ParameterList
+
+	xSql = ""	
+    xSql = xSql & " DELETE FROM [WM_配送締時間設定_配送部門] "
+    xSql = xSql & " WHERE "
+	xSql = xSql & "     [AspitID] = ? "
+	xSql = xSql & "     AND [作成日時] = ? "
+
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)	        'AspitID …Varchar(60)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 26)	        '作成日時…Varchar(26)
+
+    'DELETE実行
+    If Not cfExecSql_Param(xSql, xParameterList, xRecCnt, "afDeleteWorkDataSQL(meisaiInsert_layer_ajax_update.asp)", apstrLogName, apblnConst_DebugMode) Then
+    	call csInsLog_Param(1,xSql,xParameterList,0)
+        Set xParameterList = Nothing
+        apintDefault_ErrCd = G_CON_RESULT_CODE_NG
+        Exit Function
+    Else
+        call csInsLog_Param(1,xSql,xParameterList,xRecCnt)
+    End If
+
+    afDeleteWorkDataSQL = True
+
+End Function
 
 Sub asCreateHTML_UpdateMessage()
 '************************************************************************
@@ -745,6 +963,25 @@ Response.Charset = "Shift_JIS"
 
     <input type="hidden" id="hidUpdateSearchResult" value="<% = apintDefault_ErrCd %>" />
 <%	
+End Sub
+
+Sub asCreateHtml_CreateAlertMessageHtml(ByVal vText, ByVal vDate)
+'************************************************************************
+'*  関数名      : Sub asCreateHtml_CreateAlertMessageHtml
+'*  機能概要    : メッセージ表示HTMLを出力
+'*  引数        : ByVal vText : 「,」区切りの不正データ該当店舗名称
+'*              : ByVal vDate : 不正データの納品日の翌日の日付
+'*  備考        : 
+'*  更新履歴    : Rev 23.5.11 新規作成 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
+'************************************************************************
+Response.ContentType = "text/html"
+Response.Charset = "Shift_JIS"
+%>
+<div>
+    <input type="hidden" id="hidAlertTenpoName" value="<%=vText %>">
+    <input type="hidden" id="hidAlertNohinbi" value="<%=vDate %>">
+</div>
+<%
 End Sub
 
 %>
