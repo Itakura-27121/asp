@@ -148,17 +148,20 @@ Sub asAjaxMain()
 
     If Trim(Session("ComType")) <> CON_ASPIT Then
         '管理者以外ログインの場合
-        If Not afGetLimitDate() Then
-            '参照日取得
-            Exit Sub
-        End If
-
-        If apstrLimitDate<>"" Then
-            '参照日付が空の場合は処理を行わない
-            If DateDiff("d", apstrLimitDate, apdateSeisanShiireFrom) < 0 Then
-                '参照期間外の判定
-                aplngResultCode = P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
+        If apstrSourceId = "" Then
+            'イベント起動元IDが空の場合
+            If Not afGetLimitDate() Then
+                '参照日取得
                 Exit Sub
+            End If
+
+            If apstrLimitDate<>"" Then
+                '参照日付が空の場合は処理を行わない
+                If DateDiff("d", apstrLimitDate, apdateSeisanShiireFrom) < 0 Then
+                    '参照期間外の判定
+                    aplngResultCode = P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
+                    Exit Sub
+                End If
             End If
         End If
     End If
