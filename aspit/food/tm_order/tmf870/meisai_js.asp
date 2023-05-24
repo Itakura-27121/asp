@@ -551,7 +551,8 @@ function asOpenPopupHaisoSettei(vObj, vBtnKbn) {
 	// 明細Divをクリア
     $("#idHaisoSetteiLayerMeisai").html("");
     $("#idHaisoSetteiLayerMeisai_Message").html("");
-	$("#idHaisoSetteiLayer").hide();
+    $("#idHaisoSetteiLayer").hide();
+    $("#idShimejikanSetteiLayerMeisai").html("");
 	// 一番上にScrollTopさせる
 	$(window).scrollTop(0);
 	$(window).scrollLeft(0);
@@ -674,9 +675,10 @@ function asOpenPopupShimejikanSettei(vObj, vBtnKbn) {
     }
 
 	// 明細Divをクリア
-    $("#idShimejikanSetteiLayerMeisai").html("");
+    $("#idHaisoSetteiLayerMeisai").html("");
     $("#idShimejikanSetteiLayerMeisai_Message").html("");
-	$("#idShimejikanSetteiLayer").hide();
+    $("#idShimejikanSetteiLayer").hide();
+    $("#idShimejikanSetteiLayerMeisai").html("");
 	// 一番上にScrollTopさせる
 	$(window).scrollTop(0);
 	$(window).scrollLeft(0);
