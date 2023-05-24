@@ -527,9 +527,35 @@ Function afExecuteProcedure_ShimeTime_Setting()
 '*  備考        :
 '*  更新履歴    : Rev 23.5.11 新規作成 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
-Dim xCommand
-	
+    Dim xCommand
+	Dim xIdx
+    Dim xIsResetKigyo
+    Dim xIsResetEigyosho
+    Dim xIsResetTenpo
+
+    xIsResetKigyo = False
+    xIsResetEigyosho = False
+    xIsResetTenpo = False
+
 	afExecuteProcedure_ShimeTime_Setting = False
+
+    For xIdx = 0 to Ubound(xReqKigyoCD)
+        If xReqKigyoCD(xIdx) = "0" Then
+            xIsResetKigyo = True
+        End If
+    Next
+    
+    For xIdx = 0 to Ubound(xReqEigyoshoCD)
+        If xReqEigyoshoCD(xIdx) = "0" Then
+            xIsResetEigyosho = True
+        End If
+    Next
+
+    For xIdx = 0 to Ubound(xReqTenpoCD)
+        If xReqTenpoCD(xIdx) = "0" Then
+            xIsResetTenpo = True
+        End If
+    Next
 	
 	Set xCommand = Server.CreateObject ("ADODB.Command")
 	
@@ -547,9 +573,24 @@ Dim xCommand
         .Parameters.Append .CreateParameter("varCreateDateTime", 200, 1, 26, apstrSysDateTime)	'作成日時
         .Parameters.Append .CreateParameter("varAspitID", 200, 1, 60, SESSION("AspitID"))	    'AspitID
         .Parameters.Append .CreateParameter("numShiiresakiCode",3,1,,aplngLogonShiiresakiCd)    '仕入先CD
-        .Parameters.Append .CreateParameter("varKigyoCodes", 200, 1, Len(xReqKigyoCDList), xReqKigyoCDList)         '企業CD           
-		.Parameters.Append .CreateParameter("varEigyoshoCodes", 200, 1, Len(xReqEigyoshoCDList), xReqEigyoshoCDList)'営業所CD           
-        .Parameters.Append .CreateParameter("varTenpoCodes", 200, 1, Len(xReqTenpoCDList), xReqTenpoCDList)         '店舗CD           
+        '企業CD
+        If xIsResetKigyo Then
+            .Parameters.Append .CreateParameter("varKigyoCodes", 200, 1, 1, "")
+        Else
+            .Parameters.Append .CreateParameter("varKigyoCodes", 200, 1, Len(xReqKigyoCDList), xReqKigyoCDList)         
+        End If
+        '営業所CD
+        If xIsResetEigyosho Then
+            .Parameters.Append .CreateParameter("varEigyoshoCodes", 200, 1, 1, "")
+        Else
+		    .Parameters.Append .CreateParameter("varEigyoshoCodes", 200, 1, Len(xReqEigyoshoCDList), xReqEigyoshoCDList)       
+        End If
+        '店舗CD 
+        If xIsResetTenpo Then
+            .Parameters.Append .CreateParameter("varTenpoCodes", 200, 1, 1, "")
+        Else
+            .Parameters.Append .CreateParameter("varTenpoCodes", 200, 1, Len(xReqTenpoCDList), xReqTenpoCDList)
+        End If
         .Parameters.Append .CreateParameter("numHaisouPatternCode",3,1,,xReqHaisoCD)        '配送パターンCD
 		'実行
 		.Execute
