@@ -742,7 +742,7 @@ Sub asMain_MeisaiUpdate()
 	Set xParameterList = Nothing
 
 	'ストアドプロシージャ[PM_WM_配送締時間設定_配送部門作成]の実行
-    If Not afExecuteProcedure_ShimeTime_Setting() Then
+    If Not afExecuteProcedure_ShimeTime_Setting(xWM_TblCnt - 1, xWM_TblList) Then
         xIsExecuteRollBack = True
     End If
 
@@ -767,7 +767,7 @@ Sub asMain_MeisaiUpdate()
 	
 End Sub
 
-Function afExecuteProcedure_ShimeTime_Setting()
+Function afExecuteProcedure_ShimeTime_Setting(vCnt, vList)
 '************************************************************************
 '*  関数名      : Function afExecuteProcedure_ShimeTime_Setting
 '*  機能概要    : ストアドプロシージャ「PM_WM_配送締時間設定_配送部門作成」の実行
@@ -776,9 +776,49 @@ Function afExecuteProcedure_ShimeTime_Setting()
 '*  備考        :
 '*  更新履歴    : Rev 23.5.11 新規作成 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
-Dim xCommand
+    Dim xCommand
+    Dim xIdx
+    Dim xIsReset
+    Dim xstrChikuCDList
+    Dim xstrTenpoCDList
+
+    xstrChikuCDList = ""
+    xstrTenpoCDList = ""
+    xIsReset = False
 	
 	afExecuteProcedure_ShimeTime_Setting = False
+
+    '地区CDをカンマ区切りの文字列に
+    For xIdx = 0 to vCnt
+        If xstrChikuCDList <> "" Then
+            xstrChikuCDList = xstrChikuCDList & ","
+        End If
+        xstrChikuCDList = xstrChikuCDList & vList(P_CON_COL_UPD_CHIKU_CD, xIdx)
+        If vList(P_CON_COL_UPD_CHIKU_CD, xIdx) = "0" Then
+            xIsReset = True
+        End If
+    Next
+    '1つでも0を含む場合はパラメータ省略のため空文字に
+    If xIsReset Then
+        xstrChikuCDList = ""
+    End If
+
+    xIsReset = False
+
+    '店舗CDをカンマ区切りの文字列に
+    For xIdx = 0 to vCnt
+        If xstrTenpoCDList <> "" Then
+            xstrTenpoCDList = xstrTenpoCDList & ","
+        End If
+        xstrTenpoCDList = xstrTenpoCDList & vList(P_CON_COL_UPD_TENPO_CD, xIdx)
+        If vList(P_CON_COL_UPD_TENPO_CD, xIdx) = "0" Then
+            xIsReset = True
+        End If
+    Next
+    '1つでも0を含む場合はパラメータ省略のため空文字に
+    If xIsReset Then
+        xstrTenpoCDList = ""
+    End If
 	
 	Set xCommand = Server.CreateObject ("ADODB.Command")
 	
@@ -793,15 +833,23 @@ Dim xCommand
 		.CommandText = "PM_WM_配送締時間設定_配送部門作成"
 		
 		'ﾊﾟﾗﾒｰﾀ設定
-        .Parameters.Append .CreateParameter("varCreateDateTime", 200, 1, 26, apstrWorkCreateDate)	'作成日時
-        .Parameters.Append .CreateParameter("varAspitID", 200, 1, 60, SESSION("AspitID"))	        'AspitID
-    	.Parameters.Append .CreateParameter("numKigyoCode",3,1,,aplngLogonKigyoCd)                  '企業CD
-
-        'TODO: パラメータの名前はストアド変更後に変える
-        .Parameters.Append .CreateParameter("numHaisouBumonCode",3,1,,3000)                         '配送部門CD
-        .Parameters.Append .CreateParameter("numChikuCode",3,1,,1)                                  '地区CD
-        '.Parameters.Append .CreateParameter("numEigyoshoCode",3,1,,1001)                           '店舗CD
-        .Parameters.Append .CreateParameter("numHaisouPatternCode",3,1,,xintHaisoPatternCD)         '配送パターンCD
+        .Parameters.Append .CreateParameter("varCreateDateTime", 200, 1, 26, apstrWorkCreateDate)	            '作成日時
+        .Parameters.Append .CreateParameter("varAspitID", 200, 1, 60, SESSION("AspitID"))	                    'AspitID
+    	.Parameters.Append .CreateParameter("numKigyoCode",3,1,,aplngLogonKigyoCd)                              '企業CD
+        .Parameters.Append .CreateParameter("varHaisouBumonCodes",200,1,Len(xintHaisoBumonCD),xintHaisoBumonCD) '配送部門CD
+        '地区CD
+        If xstrChikuCDList <> "" Then
+            .Parameters.Append .CreateParameter("varChikuCodes",200,1,Len(xstrChikuCDList),xstrChikuCDList)
+        Else
+            .Parameters.Append .CreateParameter("varChikuCodes",200,1,1,"")
+        End If
+        '店舗CD
+        If xstrTenpoCDList <> "" Then
+            .Parameters.Append .CreateParameter("varTenpoCodes",200,1,Len(xstrTenpoCDList),xstrTenpoCDList)
+        Else 
+            .Parameters.Append .CreateParameter("varTenpoCodes",200,1,1,"")
+        End If
+        .Parameters.Append .CreateParameter("numHaisouPatternCode",3,1,,xintHaisoPatternCD) '配送パターンCD
 		'実行
 		.Execute
 		

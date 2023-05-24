@@ -870,7 +870,8 @@ function asInsert_Update_CallBack(text, status) {
 		    case 10:
 		        asCreateAlertMessage();
 		        $("#divInsertMeisai").show();
-		        break;
+		        $("#hidInputMeisaiModify").val('true');
+		    break;
 
 		default:
 		    // ƒGƒ‰[
