@@ -12,6 +12,7 @@
 '*              : Rev 15.1.16 勤怠シフト改修５次 by 内田
 '*              : Rev 15.8.24 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No12 by 吉村
+'*              : Rev 23.5.24  V2A9-419 iOS16・Android12対応（s-1161） by 川上
 '************************************************************************
 %>
 
@@ -1946,6 +1947,7 @@ function afShainAddExecute(vShainCode, vRow){
 '*  備考        : 
 '*  更新履歴    : Rev 14.9.22 新規作成 by 内田
 '*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No12 by 吉村
+'*              : Rev 23.5.24  V2A9-419 iOS16・Android12対応（s-1161） by 川上
 '************************************************************************
 %>
 function asColorDiscription(){
@@ -1963,7 +1965,7 @@ xHtml = xHtml + '   <div style="clear:both;"></div>';
 xHtml = xHtml + '</div>';
 xHtml = xHtml + '<table width="75%">';
 xHtml = xHtml + '<tr>';
-xHtml = xHtml + '<td width="70%">';
+xHtml = xHtml + '<td width="65%">';
 xHtml = xHtml + '<table width="90%">';
 //自店舗情報
 xHtml = xHtml + '<tr>';
