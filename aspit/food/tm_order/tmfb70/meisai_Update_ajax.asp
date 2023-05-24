@@ -553,7 +553,7 @@ Function afHaisoUpdateSQL()
     End If
     
     'ストアドプロシージャ[PM_WM_配送締時間設定_配送部門作成]の実行
-    If Not afExecuteProcedure_ShimeTime_Setting() Then
+    If Not afExecuteProcedure_ShimeTime_Setting(xintDelUpdFlg) Then
         xIsExecuteRollBack = True
     End If
 
@@ -702,7 +702,7 @@ Function afShimejikanUpdateSQL()
 	Set xParameterList = Nothing
 
     'ストアドプロシージャ[PM_WM_配送締時間設定_配送部門作成]の実行
-    If Not afExecuteProcedure_ShimeTime_Setting() Then
+    If Not afExecuteProcedure_ShimeTime_Setting(xintDelUpdFlg) Then
         xIsExecuteRollBack = True
     End If
 
@@ -858,7 +858,7 @@ Function afHaisoDeleteSQL()
     End If
 
     'ストアドプロシージャ[PM_WM_配送締時間設定_配送部門作成]の実行
-    If Not afExecuteProcedure_ShimeTime_Setting() Then
+    If Not afExecuteProcedure_ShimeTime_Setting(xintDelUpdFlg) Then
         xIsExecuteRollBack = True
     End If
 
@@ -939,7 +939,7 @@ Function afShimejikanDeleteSQL()
 	End If
 
     'ストアドプロシージャ[PM_WM_配送締時間設定_配送部門作成]の実行
-    If Not afExecuteProcedure_ShimeTime_Setting() Then
+    If Not afExecuteProcedure_ShimeTime_Setting(xintDelUpdFlg) Then
         xIsExecuteRollBack = True
     End If
 
@@ -961,11 +961,11 @@ Function afShimejikanDeleteSQL()
 
 End Function
 
-Function afExecuteProcedure_ShimeTime_Setting()
+Function afExecuteProcedure_ShimeTime_Setting(vKubun)
 '************************************************************************
 '*  関数名      : Function afExecuteProcedure_ShimeTime_Setting
 '*  機能概要    : ストアドプロシージャ「PM_WM_配送締時間設定_配送部門作成」の実行
-'*  引数        : 無し
+'*  引数        : vKubun : 1 : 更新時  2 : 個別設定削除時
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 23.5.11 新規作成 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
@@ -991,9 +991,28 @@ Function afExecuteProcedure_ShimeTime_Setting()
         .Parameters.Append .CreateParameter("varAspitID", 200, 1, 60, SESSION("AspitID"))	            'AspitID
 		.Parameters.Append .CreateParameter("numKigyoCode",3,1,,aplngLogonKigyoCd)                      '企業CD
         .Parameters.Append .CreateParameter("varHaisouBumonCodes",200,1,Len(xintBumon_CD),xintBumon_CD) '配送部門CD
-        .Parameters.Append .CreateParameter("varChikuCodes",200,1,Len(xintJChiku_CD),xintJChiku_CD)     '地区CD
-		.Parameters.Append .CreateParameter("varTenpoCodes",200,1,Len(xintTenpo_CD),xintTenpo_CD)       '店舗CD
-        .Parameters.Append .CreateParameter("numHaisouPatternCode",3,1,,xintHaiso_CD)                   '配送パターンCD
+
+        If vKubun = P_CON_MODIFY_FLG_UPDATE Then
+            '地区CD
+            If xintJChiku_CD <> 0 Then
+
+                .Parameters.Append .CreateParameter("varChikuCodes",200,1,Len(xintJChiku_CD),xintJChiku_CD)
+            Else
+                .Parameters.Append .CreateParameter("varChikuCodes",200,1,1,"")
+            End If
+            '店舗CD
+            If xintTenpo_CD <> 0 Then
+                .Parameters.Append .CreateParameter("varTenpoCodes",200,1,Len(xintTenpo_CD),xintTenpo_CD) 
+            Else
+                .Parameters.Append .CreateParameter("varTenpoCodes",200,1,1,"") 
+            End If
+        Else
+            '個別設定削除時は地区CD・店舗CDを絞らない
+            .Parameters.Append .CreateParameter("varChikuCodes",200,1,1,"")             '地区CD
+		    .Parameters.Append .CreateParameter("varTenpoCodes",200,1,1,"")             '店舗CD       
+        End If
+
+        .Parameters.Append .CreateParameter("numHaisouPatternCode",3,1,,xintHaiso_CD)   '配送パターンCD
 		
 		'実行
 		.Execute
@@ -1058,7 +1077,7 @@ Function afCheckHaisoShimejikanSQL()
     Next
 
 	xSql = xSql & " FROM "
-	xSql = xSql & "     [WM_配送締時間設定_配送部門" & xstrTuikaTbl_Name & "] WITH (NOLOCK) "
+	xSql = xSql & "     [WM_配送締時間設定_配送部門] WITH (NOLOCK) "
 	xSql = xSql & " WHERE "
 	xSql = xSql & "     [AspitID] = ? "
 	xSql = xSql & "     AND [作成日時] = ? "
@@ -1130,7 +1149,7 @@ Function afDeleteWorkDataSQL()
 	Set xParameterList = New ParameterList
 
 	xSql = ""	
-    xSql = xSql & " DELETE FROM [WM_配送締時間設定_配送部門" & xstrTuikaTbl_Name & "] "
+    xSql = xSql & " DELETE FROM [WM_配送締時間設定_配送部門] "
     xSql = xSql & " WHERE "
 	xSql = xSql & "     [AspitID] = ? "
 	xSql = xSql & "     AND [作成日時] = ? "
