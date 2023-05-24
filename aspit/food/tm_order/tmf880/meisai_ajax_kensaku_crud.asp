@@ -581,7 +581,19 @@ Function afCheckHaisoShimejikanSQL()
 	
 	xSql = xSql & " SELECT "
     xSql = xSql & " [M_店舗].[店舗名称] "
-    xSql = xSql & " , FORMAT(DATEADD(day, 1, [WM_配送締時間設定_仕入先].[納品日]),'yyyy年M月d日') AS [納品日の翌日] "
+    xSql = xSql & " , MAX( "
+    xSql = xSql & "     FORMAT(DATEADD(DAY, 1 "
+    xSql = xSql & "             , ( "
+    xSql = xSql & "                 CASE "
+    xSql = xSql & "                     WHEN [WM_配送締時間設定_仕入先].[納品日] = '9999/99/99' "
+    xSql = xSql & "                         THEN '2000/1/1' "
+    xSql = xSql & "                     ELSE [WM_配送締時間設定_仕入先].[納品日] "
+    xSql = xSql & "                     END "
+    xSql = xSql & "             ) "
+    xSql = xSql & "         ) "
+    xSql = xSql & "         , 'yyyy年M月d日' "
+    xSql = xSql & "     ) "
+    xSql = xSql & " ) AS [納品日の翌日] "
     xSql = xSql & " FROM "
     xSql = xSql & "     [WM_配送締時間設定_仕入先] WITH (NOLOCK) "
     xSql = xSql & "     LEFT JOIN [M_店舗] WITH (NOLOCK) "
@@ -596,7 +608,6 @@ Function afCheckHaisoShimejikanSQL()
     xSql = xSql & "     [M_店舗].[企業CD] "
     xSql = xSql & "     , [M_店舗].[店舗CD] "
     xSql = xSql & "     , [M_店舗].[店舗名称] "
-    xSql = xSql & "     , [WM_配送締時間設定_仕入先].[納品日] "
 
     Call xParameterList.AddVarchar(SESSION("AspitID"), 60)	        'AspitID …Varchar(60)
     Call xParameterList.AddVarchar(apstrSysDateTime, 26)	        '作成日時…Varchar(26)
