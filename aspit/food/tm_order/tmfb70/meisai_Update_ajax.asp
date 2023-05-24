@@ -970,13 +970,11 @@ Function afExecuteProcedure_ShimeTime_Setting()
 '*  備考        :
 '*  更新履歴    : Rev 23.5.11 新規作成 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
-Dim xCommand
+    Dim xCommand
 	
 	afExecuteProcedure_ShimeTime_Setting = False
 	
 	Set xCommand = Server.CreateObject ("ADODB.Command")
-
-    Call csOutputLogTxt(-1, "【調査用】" & SESSION("AspitID"), "Error", "調査用")
 	
 	With xCommand
 		'ｺﾈｸﾄ
@@ -989,17 +987,13 @@ Dim xCommand
 		.CommandText = "PM_WM_配送締時間設定_配送部門作成" & xstrTuikaTbl_Name
 		
 		'ﾊﾟﾗﾒｰﾀ設定
-        .Parameters.Append .CreateParameter("varCreateDateTime", 200, 1, 26, xstrSysDateTime)	'作成日時
-        .Parameters.Append .CreateParameter("varAspitID", 200, 1, 60, SESSION("AspitID"))	    'AspitID
-		.Parameters.Append .CreateParameter("numKigyoCode",3,1,,aplngLogonKigyoCd)              '企業CD
-        .Parameters.Append .CreateParameter("numShiiresakiCode",3,1,,xintBumon_CD)              '配送部門CD
-        If xintJChiku_CD <> 0 Then
-            .Parameters.Append .CreateParameter("numChikuCode",3,1,,xintJChiku_CD)              '地区CD
-        End If
-        If xintTenpo_CD <> 0 Then
-		    .Parameters.Append .CreateParameter("numTenpoCode",3,1,,xintTenpo_CD)               '店舗CD
-        End If
-        .Parameters.Append .CreateParameter("numHaisouPatternCode",3,1,,xintHaiso_CD)           '配送パターンCD
+        .Parameters.Append .CreateParameter("varCreateDateTime", 200, 1, 26, xstrSysDateTime)	        '作成日時
+        .Parameters.Append .CreateParameter("varAspitID", 200, 1, 60, SESSION("AspitID"))	            'AspitID
+		.Parameters.Append .CreateParameter("numKigyoCode",3,1,,aplngLogonKigyoCd)                      '企業CD
+        .Parameters.Append .CreateParameter("varHaisouBumonCodes",200,1,Len(xintBumon_CD),xintBumon_CD) '配送部門CD
+        .Parameters.Append .CreateParameter("varChikuCodes",200,1,Len(xintJChiku_CD),xintJChiku_CD)     '地区CD
+		.Parameters.Append .CreateParameter("varTenpoCodes",200,1,Len(xintTenpo_CD),xintTenpo_CD)       '店舗CD
+        .Parameters.Append .CreateParameter("numHaisouPatternCode",3,1,,xintHaiso_CD)                   '配送パターンCD
 		
 		'実行
 		.Execute
