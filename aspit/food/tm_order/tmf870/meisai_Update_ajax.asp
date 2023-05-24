@@ -1118,7 +1118,7 @@ Function afExecuteProcedure_ShimeTime_Setting(vKubun)
                 .Parameters.Append .CreateParameter("varTenpoCodes",200,1,1,"")
             End If
         Else
-            '個別設定削除時は営業所CDを絞らない
+            '個別設定削除時は営業所CD・店舗CDを絞らない
             .Parameters.Append .CreateParameter("varEigyoshoCodes",200,1,1,"")          '営業所CD
             .Parameters.Append .CreateParameter("varTenpoCodes",200,1,1,"")             '店舗CD
         End If
@@ -1188,7 +1188,7 @@ Function afCheckHaisoShimejikanSQL()
     Next
 
 	xSql = xSql & " FROM "
-	xSql = xSql & "     [WM_配送締時間設定_仕入先" & xstrTuikaTbl_Name & "] WITH (NOLOCK) "
+	xSql = xSql & "     [WM_配送締時間設定_仕入先] WITH (NOLOCK) "
 	xSql = xSql & " WHERE "
 	xSql = xSql & "     [AspitID] = ? "
 	xSql = xSql & "     AND [作成日時] = ? "
@@ -1259,7 +1259,7 @@ Function afDeleteWorkDataSQL()
 	Set xParameterList = New ParameterList
 
 	xSql = ""	
-    xSql = xSql & " DELETE FROM [WM_配送締時間設定_仕入先" & xstrTuikaTbl_Name & "] "
+    xSql = xSql & " DELETE FROM [WM_配送締時間設定_仕入先] "
     xSql = xSql & " WHERE "
 	xSql = xSql & "     [AspitID] = ? "
 	xSql = xSql & "     AND [作成日時] = ? "
