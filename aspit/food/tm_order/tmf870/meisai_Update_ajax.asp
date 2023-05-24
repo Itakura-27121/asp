@@ -1103,19 +1103,27 @@ Function afExecuteProcedure_ShimeTime_Setting(vKubun)
         .Parameters.Append .CreateParameter("numShiiresakiCode",3,1,,aplngLogonShiiresakiCd)        'd“üæCD
 		.Parameters.Append .CreateParameter("varKigyoCodes",200,1,Len(xlngKigyo_CD),xlngKigyo_CD)   'Šé‹ÆCD
 
-        'ŒÂ•Êİ’èíœ‚Í‰c‹ÆŠCD‚Æ“X•ÜCD‚ği‚ç‚È‚¢
+    
         If vKubun = P_CON_MODIFY_FLG_UPDATE Then
+            '‰c‹ÆŠCD 
             If xlngEigyosho_CD <> 0 Then
-                '‰c‹ÆŠCD
                 .Parameters.Append .CreateParameter("varEigyoshoCodes",200,1,Len(xlngEigyosho_CD),xlngEigyosho_CD)
+            Else
+                .Parameters.Append .CreateParameter("varEigyoshoCodes",200,1,1,"")
             End If
+            '“X•ÜCD
             If xintTenpo_CD <> 0 Then
-                '“X•ÜCD
-		        .Parameters.Append .CreateParameter("varTenpoCodes",200,1,Len(xintTenpo_CD),xintTenpo_CD)
+                .Parameters.Append .CreateParameter("varTenpoCodes",200,1,Len(xintTenpo_CD),xintTenpo_CD)
+            Else
+                .Parameters.Append .CreateParameter("varTenpoCodes",200,1,1,"")
             End If
+        Else
+            'ŒÂ•Êİ’èíœ‚Í‰c‹ÆŠCD‚ği‚ç‚È‚¢
+            .Parameters.Append .CreateParameter("varEigyoshoCodes",200,1,1,"")          '‰c‹ÆŠCD
+            .Parameters.Append .CreateParameter("varTenpoCodes",200,1,1,"")             '“X•ÜCD
         End If
 
-        .Parameters.Append .CreateParameter("numHaisouPatternCode",3,1,,xintHaiso_CD)               '”z‘—ƒpƒ^[ƒ“CD
+        .Parameters.Append .CreateParameter("numHaisouPatternCode",3,1,,xintHaiso_CD)   '”z‘—ƒpƒ^[ƒ“CD
 		
 		'Às
 		.Execute
