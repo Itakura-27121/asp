@@ -527,9 +527,38 @@ Function afExecuteProcedure_ShimeTime_Setting()
 '*  備考        :
 '*  更新履歴    : Rev 23.5.11 新規作成 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
-Dim xCommand
-	
+    Dim xCommand
+	Dim xIdx
+    Dim xIsResetKigyo
+    Dim xIsResetEigyosho
+    Dim xIsResetTenpo
+
+    xIsResetKigyo = False
+    xIsResetEigyosho = False
+    xIsResetTenpo = False
+
 	afExecuteProcedure_ShimeTime_Setting = False
+
+    For xIdx = 0 to Ubound(xReqKigyoCD)
+        If xReqKigyoCD(xIdx) = "0" Then
+            xIsResetKigyo = True
+            Exit For
+        End If
+    Next
+    
+    For xIdx = 0 to Ubound(xReqEigyoshoCD)
+        If xReqEigyoshoCD(xIdx) = "0" Then
+            xIsResetEigyosho = True
+            Exit For
+        End If
+    Next
+
+    For xIdx = 0 to Ubound(xReqTenpoCD)
+        If xReqTenpoCD(xIdx) = "0" Then
+            xIsResetTenpo = True
+            Exit For
+        End If
+    Next
 	
 	Set xCommand = Server.CreateObject ("ADODB.Command")
 	
@@ -547,9 +576,24 @@ Dim xCommand
         .Parameters.Append .CreateParameter("varCreateDateTime", 200, 1, 26, apstrSysDateTime)	'作成日時
         .Parameters.Append .CreateParameter("varAspitID", 200, 1, 60, SESSION("AspitID"))	    'AspitID
         .Parameters.Append .CreateParameter("numShiiresakiCode",3,1,,aplngLogonShiiresakiCd)    '仕入先CD
-        .Parameters.Append .CreateParameter("varKigyoCodes", 200, 1, Len(xReqKigyoCDList), xReqKigyoCDList)         '企業CD           
-		.Parameters.Append .CreateParameter("varEigyoshoCodes", 200, 1, Len(xReqEigyoshoCDList), xReqEigyoshoCDList)'営業所CD           
-        .Parameters.Append .CreateParameter("varTenpoCodes", 200, 1, Len(xReqTenpoCDList), xReqTenpoCDList)         '店舗CD           
+        '企業CD
+        If xIsResetKigyo Then
+            .Parameters.Append .CreateParameter("varKigyoCodes", 200, 1, 1, "")
+        Else
+            .Parameters.Append .CreateParameter("varKigyoCodes", 200, 1, Len(xReqKigyoCDList), xReqKigyoCDList)         
+        End If
+        '営業所CD
+        If xIsResetEigyosho Then
+            .Parameters.Append .CreateParameter("varEigyoshoCodes", 200, 1, 1, "")
+        Else
+		    .Parameters.Append .CreateParameter("varEigyoshoCodes", 200, 1, Len(xReqEigyoshoCDList), xReqEigyoshoCDList)       
+        End If
+        '店舗CD 
+        If xIsResetTenpo Then
+            .Parameters.Append .CreateParameter("varTenpoCodes", 200, 1, 1, "")
+        Else
+            .Parameters.Append .CreateParameter("varTenpoCodes", 200, 1, Len(xReqTenpoCDList), xReqTenpoCDList)
+        End If
         .Parameters.Append .CreateParameter("numHaisouPatternCode",3,1,,xReqHaisoCD)        '配送パターンCD
 		'実行
 		.Execute
@@ -581,7 +625,10 @@ Function afCheckHaisoShimejikanSQL()
 	
 	xSql = xSql & " SELECT "
     xSql = xSql & " [M_店舗].[店舗名称] "
-    xSql = xSql & " , FORMAT(DATEADD(day, 1, [WM_配送締時間設定_仕入先].[納品日]),'yyyy年M月d日') AS [納品日の翌日] "
+    xSql = xSql & " , FORMAT( "
+    xSql = xSql & "     DATEADD(DAY, 1, [WM_配送締時間設定_仕入先].[納品日]) "
+    xSql = xSql & "     , 'yyyy年M月d日' "
+    xSql = xSql & " ) AS [納品日の翌日] "
     xSql = xSql & " FROM "
     xSql = xSql & "     [WM_配送締時間設定_仕入先] WITH (NOLOCK) "
     xSql = xSql & "     LEFT JOIN [M_店舗] WITH (NOLOCK) "
@@ -592,11 +639,7 @@ Function afCheckHaisoShimejikanSQL()
 	xSql = xSql & "     AND [作成日時] = ? "
     xSql = xSql & "     AND [リードタイム] = 0 "
     xSql = xSql & "     AND [発注締時間] BETWEEN '00:00' AND '04:00' "
-    xSql = xSql & " GROUP BY "
-    xSql = xSql & "     [M_店舗].[企業CD] "
-    xSql = xSql & "     , [M_店舗].[店舗CD] "
-    xSql = xSql & "     , [M_店舗].[店舗名称] "
-    xSql = xSql & "     , [WM_配送締時間設定_仕入先].[納品日] "
+    xSql = xSql & "     AND [納品日] <> '9999/99/99' "
 
     Call xParameterList.AddVarchar(SESSION("AspitID"), 60)	        'AspitID …Varchar(60)
     Call xParameterList.AddVarchar(apstrSysDateTime, 26)	        '作成日時…Varchar(26)
