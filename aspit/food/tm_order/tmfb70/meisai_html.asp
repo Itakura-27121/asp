@@ -195,6 +195,8 @@ Call asCreateHtml_Common_Message
 		</div>
 	<div id="idHaisoSetteiLayerMeisai" style="margin-top: 10px;">
 	</div>
+    <div id="idHaisoSetteiLayerMeisai_Message" style="margin-top: 10px;">
+	</div>
 	<div id="idHaisoSetteiLayerConfirm"></div>
 </div>
 
@@ -205,6 +207,8 @@ Call asCreateHtml_Common_Message
 	        <img src="../tmfb70/images/System.jpg" alt="配送システム説明" name="imgSystem" class="img_right" width="440" height="180" > 
 		</div>
 	<div id="idShimejikanSetteiLayerMeisai" style="margin-top: 10px;">
+	</div>
+    <div id="idShimejikanSetteiLayerMeisai_Message" style="margin-top: 10px;">
 	</div>
     <div id="idShimejikanSetteiLayerConfirm"></div>
 </div>

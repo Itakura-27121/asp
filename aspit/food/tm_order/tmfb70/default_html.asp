@@ -13,6 +13,7 @@ Sub asCreateHtml_Default()
 '*              : Rev 14.6.4   追加配送設定機能追加 by 内田
 '*              : Rev 15.3.26 文言変更・追加対応 by 内田
 '*              : Rev 20.10.29 No.134 配送確認カレンダー画面のタブレット対応（s-1057） by 鈴木
+'*              : Rev 23.5.11 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
 Dim xDivHeaderWidth
 Dim xDivCommandClass
@@ -186,6 +187,30 @@ Sub asCreateHtml_CreateMessageHtml(ByVal vMessage)
 %>
 <div style="margin-top:50px; margin-bottom:50px;">
 	<div class="forMessage" style="width:900px; text-align:center;"><%= vMessage %></div>
+</div>
+<%
+End Sub
+
+Sub asCreateHtml_CreateAlertMessageHtml(ByVal vArrayKihon, ByVal vArrayRinji, ByVal vBtnShoriKbn)
+'************************************************************************
+'*  関数名      : Sub asCreateHtml_CreateAlertMessageHtml
+'*  機能概要    : メッセージ表示HTMLを出力
+'*  引数        : ByVal vArrayKihon   　: 基本設定の配列
+'*              : ByVal vArrayRinji     : 臨時設定の配列
+'*              : ByVal vBtnShoriKbn    : 0:更新処理　1:個別設定削除処理
+'*  備考        : 
+'*  更新履歴    : Rev 23.5.11 新規作成 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
+'************************************************************************
+    Dim xIdx
+%>
+<div>
+    <%For xIdx = 0 to 6 %>
+    <input type="hidden" id="hidAlertData_Kihon_<%=xIdx %>" value="<%=vArrayKihon(xIdx) %>">
+    <%Next %>
+    <%For xIdx = 0 to 6 %>
+    <input type="hidden" id="hidAlertData_Rinji_<%=xIdx %>" value="<%=vArrayRinji(xIdx) %>">
+    <%Next %>
+    <input type="hidden" id="hidBtnShoriKbn" value="<%=vBtnShoriKbn %>">
 </div>
 <%
 End Sub
