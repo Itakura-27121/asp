@@ -778,13 +778,15 @@ Function afExecuteProcedure_ShimeTime_Setting(vCnt, vList)
 '************************************************************************
     Dim xCommand
     Dim xIdx
-    Dim xIsReset
+    Dim xIsResetChikuCD
+    Dim xIsResetTenpoCD
     Dim xstrChikuCDList
     Dim xstrTenpoCDList
 
     xstrChikuCDList = ""
     xstrTenpoCDList = ""
-    xIsReset = False
+    xIsResetChikuCD = False
+    xIsResetTenpoCD = False
 	
 	afExecuteProcedure_ShimeTime_Setting = False
 
@@ -795,15 +797,10 @@ Function afExecuteProcedure_ShimeTime_Setting(vCnt, vList)
         End If
         xstrChikuCDList = xstrChikuCDList & vList(P_CON_COL_UPD_CHIKU_CD, xIdx)
         If vList(P_CON_COL_UPD_CHIKU_CD, xIdx) = "0" Then
-            xIsReset = True
+            xIsResetChikuCD = True
+            Exit For
         End If
     Next
-    '1つでも0を含む場合はパラメータ省略のため空文字に
-    If xIsReset Then
-        xstrChikuCDList = ""
-    End If
-
-    xIsReset = False
 
     '店舗CDをカンマ区切りの文字列に
     For xIdx = 0 to vCnt
@@ -812,13 +809,10 @@ Function afExecuteProcedure_ShimeTime_Setting(vCnt, vList)
         End If
         xstrTenpoCDList = xstrTenpoCDList & vList(P_CON_COL_UPD_TENPO_CD, xIdx)
         If vList(P_CON_COL_UPD_TENPO_CD, xIdx) = "0" Then
-            xIsReset = True
+            xIsResetTenpoCD = True
+            Exit For
         End If
     Next
-    '1つでも0を含む場合はパラメータ省略のため空文字に
-    If xIsReset Then
-        xstrTenpoCDList = ""
-    End If
 	
 	Set xCommand = Server.CreateObject ("ADODB.Command")
 	
@@ -838,19 +832,20 @@ Function afExecuteProcedure_ShimeTime_Setting(vCnt, vList)
     	.Parameters.Append .CreateParameter("numKigyoCode",3,1,,aplngLogonKigyoCd)                              '企業CD
         .Parameters.Append .CreateParameter("varHaisouBumonCodes",200,1,Len(xintHaisoBumonCD),xintHaisoBumonCD) '配送部門CD
         '地区CD
-        If xstrChikuCDList <> "" Then
-            .Parameters.Append .CreateParameter("varChikuCodes",200,1,Len(xstrChikuCDList),xstrChikuCDList)
+        If xIsResetChikuCD Then
+            .Parameters.Append .CreateParameter("varChikuCodes",200,1,1,"") 
         Else
-            .Parameters.Append .CreateParameter("varChikuCodes",200,1,1,"")
+            .Parameters.Append .CreateParameter("varChikuCodes",200,1,Len(xstrChikuCDList),xstrChikuCDList)
         End If
         '店舗CD
-        If xstrTenpoCDList <> "" Then
-            .Parameters.Append .CreateParameter("varTenpoCodes",200,1,Len(xstrTenpoCDList),xstrTenpoCDList)
-        Else 
+        If xIsResetTenpoCD Then
             .Parameters.Append .CreateParameter("varTenpoCodes",200,1,1,"")
+        Else 
+            .Parameters.Append .CreateParameter("varTenpoCodes",200,1,Len(xstrTenpoCDList),xstrTenpoCDList)   
         End If
-        .Parameters.Append .CreateParameter("numHaisouPatternCode",3,1,,xintHaisoPatternCD) '配送パターンCD
-		'実行
+        .Parameters.Append .CreateParameter("numHaisouPatternCode",3,1,,xintHaisoPatternCD)                     '配送パターンCD
+		
+        '実行
 		.Execute
 		
 	End With
@@ -880,21 +875,10 @@ Function afCheckHaisoShimejikanSQL()
 	
 	xSql = xSql & " SELECT "
     xSql = xSql & " [M_店舗].[店舗名称] "
-    xSql = xSql & " , MAX( "
-    xSql = xSql & "     FORMAT( "
-    xSql = xSql & "         DATEADD(DAY, 1 "
-    xSql = xSql & "             , ( "
-    xSql = xSql & "                 CASE "
-    xSql = xSql & "                     WHEN [WM_配送締時間設定_配送部門].[納品日] = '9999/99/99' "
-    xSql = xSql & "                         THEN '2000/1/1' "
-    xSql = xSql & "                     ELSE [WM_配送締時間設定_配送部門].[納品日] "
-    xSql = xSql & "                     END "
-    xSql = xSql & "             ) "
-    xSql = xSql & "         ) "
-    xSql = xSql & "         , 'yyyy年M月d日' "
-    xSql = xSql & "     ) "
+    xSql = xSql & " , FORMAT( "
+    xSql = xSql & "     DATEADD(DAY, 1, [WM_配送締時間設定_配送部門].[納品日]) "
+    xSql = xSql & "     , 'yyyy年M月d日' "
     xSql = xSql & " ) AS [納品日の翌日] "
-
     xSql = xSql & " FROM "
     xSql = xSql & "     [WM_配送締時間設定_配送部門] WITH (NOLOCK) "
     xSql = xSql & "     LEFT JOIN [M_店舗] WITH (NOLOCK) "
@@ -902,13 +886,10 @@ Function afCheckHaisoShimejikanSQL()
     xSql = xSql & "         AND [WM_配送締時間設定_配送部門].[店舗CD] = [M_店舗].[店舗CD] "
 	xSql = xSql & " WHERE "
 	xSql = xSql & "     [AspitID] = ? "
-	xSql = xSql & "     AND [作成日時] = ? "
-    xSql = xSql & "     AND [リードタイム] = 0 "
-    xSql = xSql & "     AND [発注締時間] BETWEEN '00:00' AND '04:00' "
-    xSql = xSql & " GROUP BY "
-    xSql = xSql & "     [M_店舗].[企業CD] "
-    xSql = xSql & "     , [M_店舗].[店舗CD] "
-    xSql = xSql & "     , [M_店舗].[店舗名称] "
+	xSql = xSql & "     AND [WM_配送締時間設定_配送部門].[作成日時] = ? "
+    xSql = xSql & "     AND [WM_配送締時間設定_配送部門].[リードタイム] = 0 "
+    xSql = xSql & "     AND [WM_配送締時間設定_配送部門].[発注締時間] BETWEEN '00:00' AND '04:00' "
+    xSql = xSql & "     AND [WM_配送締時間設定_配送部門].[納品日] <> '9999/99/99' "
 
     Call xParameterList.AddVarchar(SESSION("AspitID"), 60)	        'AspitID …Varchar(60)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 26)	        '作成日時…Varchar(26)
