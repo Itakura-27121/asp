@@ -10,6 +10,7 @@ Sub asCreateJavascriptHtml_MeisaiInsert_Layer()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 14.05.09 新規作成 by 内田
+'*  更新履歴    : Rev 23.5.11  V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -801,6 +802,7 @@ function asKyujituSetteiCheck(){
 '*  引数        : 無し
 '*  備考        : 無し
 '*  更新履歴    : Rev 14.05.09 新規作成 by 内田
+'*  更新履歴    : Rev 23.5.11  V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
 %>
 function afKensakuUpdate() {
@@ -828,10 +830,10 @@ function afKensakuUpdate() {
 	var xDataMap = apUpdateParameter.getDataMap();
 	asDebugShowMap(xDataMap, "asOpenPopupInsertLayer")
 
-	$("#divInsertMeisai").html("");
+	$("#divInsertMeisai").hide();
 
 	$.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
-	$("#divInsertMeisai").load
+    $("#divInsertMeisai_Message").load
 		(  "../tmfb80/meisaiInsert_layer_ajax_update.asp"
 		  , xDataMap
 		  , function(text, status) {asInsert_Update_CallBack(text, status);}
@@ -842,7 +844,7 @@ function asInsert_Update_CallBack(text, status) {
 
 	//セッション切れチェック
 	if (!csSessionCheck_Ajax(text)) {return;}
-	
+
 	//処理結果確認
 	if (status === "success") {
 		switch ($("#hidUpdateSearchResult").val() - 0) {
@@ -858,19 +860,31 @@ function asInsert_Update_CallBack(text, status) {
 		    //再検索
 		    asMeisaiSearch();
 
+		    $("#divInsertMeisai").html("");
+		    $("#divInsertMeisai_Message").show()
     		$("#divInsertKensaku").css("display", "none");
 			$("#divInsertMeisai").css("display", "block");
 			afShowMessageUpdate("更新が終了しました");
 			break;
 
+		    case 10:
+		        asCreateAlertMessage();
+		        $("#divInsertMeisai").show();
+		        $("#hidInputMeisaiModify").val('true');
+		    break;
+
 		default:
-			// エラー
+		    // エラー
+		    $("#divInsertMeisai").html("");
+		    $("#divInsertMeisai_Message").show()
     		$("#divInsertKensaku").css("display", "none");
 			$("#divInsertMeisai").css("display", "block");
 			afShowMessageUpdate("<%= MSG_ERR001 %>");
 			break;
 		}
 	} else {
+	    $("#divInsertMeisai").html("");
+	    $("#divInsertMeisai_Message").show()
 		<%' ajaxエラー '%>
 		afShowMessageUpdate("<%= MSG_ERR001%>");
 		<%If apblnConst_DebugMode Then%>
@@ -884,6 +898,44 @@ function asInsert_Update_CallBack(text, status) {
 	}
 	<%' ajaxWait画面非表示化 '%>
 	afAjaxWaitHide();
+}
+
+<%
+'************************************************************************
+'*	JS関数名    : asCreateAlertMessage
+'*	機能概要    : ﾘｰﾄﾞﾀｲﾑと締時間の不正な組み合わせが存在する場合のアラートを作成する
+'*	引数        : 無し
+'*	備考        : 不正な組み合わせがある場合のみ使用される
+'*  更新履歴    : Rev 23.5.11 新規作成 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
+'************************************************************************
+%>
+function asCreateAlertMessage(){
+    var xIdx = 0;
+    var xMessage = "";
+    var xCount = 0;
+
+    var xTenpoName;
+    xTenpoName = $("#hidAlertTenpoName").val().split(',');
+
+    for (xIdx = 0; xIdx < xTenpoName.length; xIdx++){
+        if (xCount > 0) {
+            xMessage += "\n";
+        }
+        xMessage += xTenpoName[xIdx];
+        xCount ++;
+        // 最大8店舗までの表示とする
+        if (xCount >= 8) {
+            break;
+        }
+    }
+
+    xMessage += "\nの締時間が日付を跨いでいるため、受注日が納品日の翌日（";
+    xMessage += $("#hidAlertNohinbi").val();
+    xMessage += "）となります。設定を見直してください。";
+    
+    alert(xMessage);
+
+    return true;
 }
 
 // -->

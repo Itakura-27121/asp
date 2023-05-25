@@ -27,6 +27,7 @@
 '*  機能概要    : 新規登録レイヤのajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 14.05.09 新規作成 by 内田
+'*  更新履歴    : Rev 23.5.11  V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
 	'■変数宣言
 	Dim apRequestDataMap
@@ -108,6 +109,7 @@ Sub asCreateHtml_MeisaiInsert_Layer()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 14.05.09 新規作成 by 内田
+'*  更新履歴    : Rev 23.5.11  V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '************************************************************************
 	Dim xIdx
 Response.Clear()
@@ -257,7 +259,8 @@ Response.Charset = "Shift_JIS"
 
 <form id="frmInsertMeisai" name="frmInsertMeisai">
 <div id="divInsertMeisai" style="display:none;">
-
+</div>
+<div id="divInsertMeisai_Message" style="display:none;">
 </div>
 </form>
 
