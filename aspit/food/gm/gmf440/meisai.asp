@@ -20,6 +20,7 @@
 '*                : Rev 14.2.25  M_業者企業食材_承認履歴更新処理追加 by 森川
 '*                : Rev 19.3.28  No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
 '*                : Rev 21.10.21 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
+'*                : Rev 23.05.24 M_企業仕入先.店舗毎単価使用区分による店舗毎単価の項目表示条件追加 by 山下
 '************************************************************************
 %>
 <HTML>
@@ -66,6 +67,77 @@ function KaisibiChk()
 	}
 
 	return true;
+}
+
+//店舗毎単価使用区分=1の存在チェック
+function afChkKubunOne(){
+	Dim xSql
+	Dim xParameterList
+
+	afChkKubunOne = false;
+	Set xParameterList = New ParameterList
+	
+	'SQL文
+	xStr ="select * from M_企業仕入先" 
+	xStr = xStr & " where exists select * from M_企業仕入先"
+	xStr = xStr & " where M_企業仕入先.仕入先CD = ?"
+	xStr = xStr & " and 店舗毎単価使用区分 = 1"
+	Call xParameterList.AddNumeric(Session("wk_ComCD"), 8, 0)	'仕入先CD:Numeric(8, 0)
+
+	Select Case cfIsExistData_Param(xSql, xParameterList , "afChkKubunOne(meisai.asp)", SESSION("PROCID"), apblnConst_DebugMode)
+	Case SQL_SUCCESS
+	    afChkKubunOne = true;
+	Case SQL_NG
+	    Set xParameterList = Nothing
+	    Exit Function
+	End Select 
+	
+	Set xParameterList = Nothing
+}
+
+//店舗毎単価使用区分=1で該当食材がM_業者企業食材_店舗毎に存在する
+function afChkBtnSettei(ByVal apSyokuzaiId){
+	Dim xSql
+	Dim xParameterList
+
+	afChkBtnSettei = false;
+	Set xParameterList = New ParameterList
+	
+	'SQL文
+	xStr ="select * from M_企業仕入先" 
+	xStr = xStr & " where 該当企業CD = M_企業仕入先.企業CD"
+	xStr = xStr & " and 店舗毎単価使用区分 = 1"
+	xStr = xStr & " and exists select * from M_業者企業食材_店舗毎"
+	xStr = xStr & " where M_業者企業食材_店舗毎.食材ID = ?"
+	Call xParameterList.AddNumeric(apSyokuzaiId, 8, 0)	'食材ID:Numeric(8, 0)
+
+	Select Case cfIsExistData_Param(xSql, xParameterList , "afChkBtnSettei(meisai.asp)", SESSION("PROCID"), apblnConst_DebugMode)
+	Case SQL_SUCCESS
+	    afChkBtnSettei = True;
+	Case SQL_NG
+	    Set xParameterList = Nothing
+	    Exit Function
+	End Select 
+	
+	Set xParameterList = Nothing
+}
+
+function afOpenTenpoSubWin(ByVal apSyokuzaiId){
+	Dim option;
+	
+	<%
+		url = 'pop.asp?hidSyokuzaiId=' + apSyokuzaiId;
+	%>
+	
+	frmTenpoSubWin.hidSyokuzaiId.value = apSyokuzaiId;
+	
+	option = 'width=580,height=620,scrollbars=yes';
+	option = option + ',toolbar=no,menubar=no';
+	option = option + ',status=no,location=no,resizable=yes';
+	
+	subWin = window.open("",'subWindow',option);
+	frmTenpoSubWin.submit();
+
 }
 
 //更新データチェック
@@ -413,6 +485,7 @@ Sub asEditHTML()
 '*  更新履歴　: 2001/05/18 Ver 002 単価アンマッチ時のbgcolor変更  by 田中
 '*  更新履歴　: 2005/08/10 Rev5.8.10 検索条件追加対応 by 安倍
 '*            : Rev 21.10.21 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
+'*            : Rev 23.05.24 店舗毎単価の項目追加 by 山下
 '************************************************************************
 	Dim apintI			'ループカウンタ
 	Dim apstrColor		'bgcolor
@@ -607,6 +680,11 @@ Sub asEditHTML()
 			<TD noWrap width="8%" height="14px" align="center" rowspan="2" bgcolor="<% = MASTER_TABLE_TITLE %>">
 				<FONT color="white">店舗変更後<br>単価</FONT>
 			</TD>
+		<% if afChkKubunOne() Then %>
+			<TD noWrap width="8%" height="14px" align="center" rowspan="2" bgcolor="<% = MASTER_TABLE_TITLE %>">
+				<FONT color="white">店舗毎単価</FONT>
+			</TD>
+		<% end if %>
 			<TD noWrap width="14%" height="14px" align="center" rowspan="2" bgcolor="<% = MASTER_TABLE_TITLE %>">
 				<FONT color="white">企業名</FONT>
 			</TD>
@@ -709,6 +787,16 @@ Sub asEditHTML()
 			<TD nowrap  rowspan=2 width="8%">
 				<input name="txtTenpoTanKa" maxlength="10" value="" style="width: 100%;height: 20px;text-align:right" onfocus="this.focus();">
 			</TD>
+			<% if afChkKubunOne() Then %>
+				<!-- 店舗毎単価 -->
+				<td nowrap width="8%" height="10px" align="center">
+				<% if afChkBtnSettei(agvalTblData(0,apintI)) Then %>
+					<!--設定ボタン表示-->
+					<INPUT type="button" value="設定" name=btnSettei style="WIDTH: 75px" width="75px" 
+							onclick="afOpenTenpoSubWin(agvalTblData(0,apintI))">
+				<% end if %>
+				</td>
+			<% end if %>
 			<!--企業略称-->
 			<TD style="word-break: break-all" rowspan=2 width="14%"><% = cfSetSpace(agvalTblData(10,apintI)) %>
 			</TD>
@@ -766,6 +854,11 @@ Sub asEditHTML()
 		<input type="hidden" name="hidTankaTekiyouKbn" value="<%=agintTankaTekiyouKbn%>">
 	</TABLE>
 	</div>
+	</form>
+
+	<!--店舗毎単価設定 POPUP用フォーム-->
+	<form action="pop.asp" method="post" name="frmTenpoSubWin" onsubmit="return false">
+		<input type="hidden" name="hidSyokuzaiId">
 	</form>
 
 	</CENTER>
