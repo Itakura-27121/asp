@@ -20,7 +20,7 @@
 '*                : Rev 14.2.25  M_業者企業食材_承認履歴更新処理追加 by 森川
 '*                : Rev 19.3.28  No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
 '*                : Rev 21.10.21 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
-'*                : Rev 23.05.24 M_企業仕入先.店舗毎単価使用区分による店舗毎単価の項目表示条件追加 by 山下
+'*                : Rev 23.05.24 V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 山下
 '************************************************************************
 %>
 <HTML>
@@ -74,6 +74,7 @@ function afChkKubunOne(){
 	Dim xSql
 	Dim xParameterList
 
+	agintTenpoFlg = 0;
 	afChkKubunOne = false;
 	Set xParameterList = New ParameterList
 	
@@ -86,6 +87,7 @@ function afChkKubunOne(){
 
 	Select Case cfIsExistData_Param(xSql, xParameterList , "afChkKubunOne(meisai.asp)", SESSION("PROCID"), apblnConst_DebugMode)
 	Case SQL_SUCCESS
+		agintTenpoFlg = 1;
 	    afChkKubunOne = true;
 	Case SQL_NG
 	    Set xParameterList = Nothing
@@ -95,33 +97,7 @@ function afChkKubunOne(){
 	Set xParameterList = Nothing
 }
 
-//店舗毎単価使用区分=1で該当食材がM_業者企業食材_店舗毎に存在する
-function afChkBtnSettei(ByVal apSyokuzaiId){
-	Dim xSql
-	Dim xParameterList
-
-	afChkBtnSettei = false;
-	Set xParameterList = New ParameterList
-	
-	'SQL文
-	xStr ="select * from M_企業仕入先" 
-	xStr = xStr & " where 該当企業CD = M_企業仕入先.企業CD"
-	xStr = xStr & " and 店舗毎単価使用区分 = 1"
-	xStr = xStr & " and exists select * from M_業者企業食材_店舗毎"
-	xStr = xStr & " where M_業者企業食材_店舗毎.食材ID = ?"
-	Call xParameterList.AddNumeric(apSyokuzaiId, 8, 0)	'食材ID:Numeric(8, 0)
-
-	Select Case cfIsExistData_Param(xSql, xParameterList , "afChkBtnSettei(meisai.asp)", SESSION("PROCID"), apblnConst_DebugMode)
-	Case SQL_SUCCESS
-	    afChkBtnSettei = True;
-	Case SQL_NG
-	    Set xParameterList = Nothing
-	    Exit Function
-	End Select 
-	
-	Set xParameterList = Nothing
-}
-
+//店舗毎単価設定サブウィンドウを表示
 function afOpenTenpoSubWin(ByVal apSyokuzaiId){
 	Dim option;
 	
@@ -338,6 +314,7 @@ function afMovePage(apHyoujiKensu,apintPage)
 	Dim agstrSysDate		    'システム日付
 	Dim agintDispCnt		    '表示明細数
 	Dim agintMode			    '更新モード
+	Dim agintTenpoFlg			'店舗毎単価表示フラグ
 	
     Dim agstrFromDate		    '抽出条件：日付ＦＲＯＭ
     Dim agstrKigyo			    '抽出条件：企業ＣＤ
@@ -423,13 +400,15 @@ sub afGetData()
 	'SQL文作成
 	agstrSQL = "SELECT 業者食材CD,業者食材名称,規格,業者新単価開始日,業者本部旧売価,業者本部新売価,業者店舗旧売価,業者店舗新売価,M_業者企業食材.企業CD,"
 	agstrSQL = agstrSQL & "CASE WHEN (業者本部旧売価<>本部旧売価 OR 業者本部新売価<>本部新売価 OR 業者店舗旧売価<>店舗旧売価 OR 業者店舗新売価<>店舗新売価) "
-	agstrSQL = agstrSQL & "THEN 'UNMATCH' ELSE 'MATCH' END,企業略称,相場品区分,食材ID "
+	agstrSQL = agstrSQL & "THEN 'UNMATCH' ELSE 'MATCH' END,企業略称,相場品区分,M_業者企業食材.食材ID "
 	agstrSQL = agstrSQL & ", CASE WHEN 業者店舗旧単価適用区分 IS NULL THEN '2' ELSE 業者店舗旧単価適用区分 END "
 	agstrSQL = agstrSQL & ", CASE WHEN 業者店舗新単価適用区分 IS NULL THEN '2' ELSE 業者店舗新単価適用区分 END "
 '' upd-sta 2005/09/14 by 安倍 仕様変更対応
 	agstrSQL = agstrSQL & ", 登録ﾕｰｻﾞID "
+	agstrSQL = agstrSQL & ", M_業者企業食材_店舗毎.食材ID "
 '' upd-end 2005/09/14 by 安倍 仕様変更対応
-	agstrSQL = agstrSQL & "FROM M_業者企業食材 LEFT JOIN M_企業 ON M_業者企業食材.企業CD = M_企業.企業CD WHERE "
+	agstrSQL = agstrSQL & "FROM M_業者企業食材 LEFT JOIN M_企業 ON M_業者企業食材.企業CD = M_企業.企業CD "
+	agstrSQL = agstrSQL & "LEFT JOIN (SELECT DISTINCT 食材ID FROM M_業者企業食材_店舗毎) M_業者企業食材_店舗毎 ON M_業者企業食材.食材ID = M_業者企業食材_店舗毎.食材ID WHERE "
 '' upd-sta 2005/09/14 by 安倍 仕様変更対応 : 登録ユーザID未設定時も表示対象に加える
 	agstrSQL = agstrSQL & "業者CD = " & Session("wk_ComCD") & " AND 諸口区分=0 " 
 ''	agstrSQL = agstrSQL & "業者CD = " & Session("wk_ComCD") & " AND not (登録ﾕｰｻﾞID is null) AND 諸口区分=0 " 
@@ -787,10 +766,10 @@ Sub asEditHTML()
 			<TD nowrap  rowspan=2 width="8%">
 				<input name="txtTenpoTanKa" maxlength="10" value="" style="width: 100%;height: 20px;text-align:right" onfocus="this.focus();">
 			</TD>
-			<% if afChkKubunOne() Then %>
+			<% if agintTenpoFlg = 1 Then %>
 				<!-- 店舗毎単価 -->
 				<td nowrap width="8%" height="10px" align="center">
-				<% if afChkBtnSettei(agvalTblData(0,apintI)) Then %>
+				<% if agvalTblData(16,apintI) <> "" Then%>
 					<!--設定ボタン表示-->
 					<INPUT type="button" value="設定" name=btnSettei style="WIDTH: 75px" width="75px" 
 							onclick="afOpenTenpoSubWin(agvalTblData(0,apintI))">
