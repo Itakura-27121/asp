@@ -46,14 +46,100 @@ Sub asMain()
 '*  更新履歴    : Rev 23.05.24 V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 山下
 '************************************************************************
 
-	'店舗毎単価の明細表示
-	
-
 
 %>
 <body>
 	<center>
+	'明細上部（食材コードなど）表示する
+	<div>
+		<table>
+			<tr>
+				<td>
+					<FONT color="white">食材コード</FONT>
+				</td>
+				<td>
+					'食材コードの値
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<FONT color="white">食材名称</FONT>
+				</td>
+				<td>
+					'食材名称の値
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<FONT color="white">規格</FONT>
+				</td>
+				<td>
+					'規格の値
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<FONT color="white">相場品区分</FONT>
+				</td>
+				<td>
+					'相場品区分の値
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<FONT color="white">更新条件新単価開始日</FONT>
+				</td>
+				<td>
+					'更新条件新単価開始日の値
+				</td>
+			</tr>
+		</table>
+	</div>
 	'店舗毎単価の明細表示
+		<div id="Layer_Top" style="position:absolute; width:1015px; z-index:2;top: 45px; left: 0px;">
+		<!--見出し・明細部-->
+		'明細項目表示
+		<TABLE  ALIGN="left" BORDER="1" CELLSPACING="1" CELLPADDING="1" 
+			   bordercolor		="<% = MASTER_TABLE_BORDERCOLOR %>" 
+			   bordercolordark	="<% = MASTER_TABLE_BORDERCOLORDARK %>" 
+			   bordercolorlight	="<% = MASTER_TABLE_BORDERCOLORLIGHT %>"
+			   WIDTH="998px">
+
+			<TR>
+				<TD noWrap width="10%" height="14px" align="center" rowspan="2" bgcolor="<% = MASTER_TABLE_TITLE %>">
+					<FONT color="white">店舗コード</FONT>
+				</TD>
+				<TD noWrap width="28%" height="14px" align="center" rowspan="2" bgcolor="<% = MASTER_TABLE_TITLE %>">
+					<FONT color="white">店舗名称</FONT>
+				</TD>
+				<TD noWrap width="8%" height="14px" align="center" rowspan="2" bgcolor="<% = MASTER_TABLE_TITLE %>">
+					<FONT color="white">新単価<br>開始日</FONT>
+				</TD>
+				<TD noWrap width="8%" height="14px" align="center" bgcolor="<% = MASTER_TABLE_TITLE %>">
+					<FONT color="white">本部単価</FONT>
+				</TD>
+				<TD noWrap width="8%" height="14px" align="center" rowspan="2" bgcolor="<% = MASTER_TABLE_TITLE %>">
+					<FONT color="white">本部変更後<br>単価</FONT>
+				</TD>
+				<TD noWrap width="8%" height="14px" align="center" bgcolor="<% = MASTER_TABLE_TITLE %>">
+					<FONT color="white">店舗単価</FONT>
+				</TD>
+				<TD noWrap width="8%" height="14px" align="center" rowspan="2" bgcolor="<% = MASTER_TABLE_TITLE %>">
+					<FONT color="white">店舗変更後<br>単価</FONT>
+				</TD>
+			</TR>
+			<TR>
+				<TD noWrap width="8%" height="14px" align="center" bgcolor="<% = MASTER_TABLE_TITLE %>">
+					<FONT color="white">本部新単価</FONT>
+				</TD>
+				<TD noWrap width="8%" height="14px" align="center" bgcolor="<% = MASTER_TABLE_TITLE %>">
+					<FONT color="white">店舗新単価</FONT>
+				</TD>
+			</TR>			
+		</TABLE>
+		</div>
+		
+		'明細を表示する
 
 
 		'ボタンの表示
