@@ -98,14 +98,24 @@ function afChkKubunOne(){
 }
 
 //店舗毎単価設定サブウィンドウを表示
-function afOpenTenpoSubWin(ByVal apSyokuzaiId){
+function afOpenTenpoSubWin(ByVal apSyokuzaiId, ByVal apSyokizaiName, ByVal apKikaku, Byval apSoubahin, ByVal apTankaFromDate){
 	Dim option;
+	Dim url;
 	
 	<%
 		url = 'pop.asp?hidSyokuzaiId=' + apSyokuzaiId;
+		url = url + 'hidSyokuzaiName=' + apSyokizaiName;
+		url = url + 'hidKikaku=' + apKikaku;
+		url = url + 'hidSoubahin=' + apSoubahin;
+		url = url + 'hidTankaFromDate=' + apTankaFromDate;
 	%>
 	
 	frmTenpoSubWin.hidSyokuzaiId.value = apSyokuzaiId;
+	frmTenpoSubWin.hidSyokuzaiName.value = apSyokizaiName;
+	frmTenpoSubWin.hidKikaku.value = apKikaku;
+	frmTenpoSubWin.hidSoubahin.value = apSoubahin;
+	frmTenpoSubWin.hidTankaFromDate.value = apTankaFromDate
+	
 	
 	option = 'width=580,height=620,scrollbars=yes';
 	option = option + ',toolbar=no,menubar=no';
@@ -389,6 +399,7 @@ sub afGetData()
 '*  更新履歴　: 2001/03/26 Ver 001 版数を001とする  by 白石
 '*  更新履歴　: 2001/05/18 Ver 002 SQL文に単価アンマッチ時を追加  by 田中
 '*  更新履歴　: 2005/08/10 Rev5.8.10 検索条件追加対応 by 安倍
+'*  更新履歴　: 2023/05/26 Rev23.5.26 M_業者企業食材_店舗毎の食材IDを取得
 '************************************************************************
 
 	'検索開始レコード位置設定 
@@ -772,7 +783,13 @@ Sub asEditHTML()
 				<% if agvalTblData(16,apintI) <> "" Then%>
 					<!--設定ボタン表示-->
 					<INPUT type="button" value="設定" name=btnSettei style="WIDTH: 75px" width="75px" 
-							onclick="afOpenTenpoSubWin(agvalTblData(0,apintI))">
+							onclick="afOpenTenpoSubWin(
+								agvalTblData(0,apintI).value
+								,agvalTblData(1,apintI).value
+								,agvalTblData(2,apintI).value
+								,agvalTblData(11,apintI).value
+								,agstrFromDate.value
+							);" disabled>
 				<% end if %>
 				</td>
 			<% end if %>
@@ -838,6 +855,10 @@ Sub asEditHTML()
 	<!--店舗毎単価設定 POPUP用フォーム-->
 	<form action="pop.asp" method="post" name="frmTenpoSubWin" onsubmit="return false">
 		<input type="hidden" name="hidSyokuzaiId">
+		<input type="hidden" name="hidSyokuzaiName">
+		<input type="hidden" name="hidKikaku">
+		<input type="hidden" name="hidSoubahin">
+		<input type="hidden" name="hidTankaFromDate">
 	</form>
 
 	</CENTER>
