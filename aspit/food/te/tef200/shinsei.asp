@@ -17,6 +17,7 @@
 '*  備考　　　　　: 
 '*  更新履歴　　　: Rev 12.9.5 新規作成 by 神田
 '*                : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'*            　　: Rev 23.5.26  V2A9-765 「非同期通信に失敗しました」という表示が出てシフト入力ができない（help-9547） by 松尾
 '************************************************************************
 %>
 
@@ -126,6 +127,12 @@ Dim xIdx
 	'出勤時間・退勤時間
 	xShukkin = CStr(Trim(Request("SelShukkinCSV")))
 	xTaikin  = CStr(Trim(Request("SelTaikinCSV")))
+
+    '【help-9547暫定対応】調査用ログ出力
+    If aplngKigyoCd = "345136" Or aplngKigyoCd = "26084028" Then
+        Call csOutputLogTxt(-1, "【調査用】" & "出勤時間CSV：" & xShukkin & " 退勤時間CSV：" & xTaikin, "Error", "tef200_調査用")
+    End If
+
 	'配列化
 	xShukkin = Split(xShukkin, ",")
 	xTaikin  = Split(xTaikin, ",")
