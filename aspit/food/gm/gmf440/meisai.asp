@@ -69,6 +69,28 @@ function KaisibiChk()
 	return true;
 }
 
+//店舗毎単価設定サブウィンドウを表示
+var subWin
+function afOpenTenpoSubWin(apSyokuzaiId, apSyokizaiName, apKikaku, apSoubahin, apTankaFromDate){
+	var option;
+	
+	
+	frmTenpoSubWin.hidSyokuzaiId.value = apSyokuzaiId;
+	frmTenpoSubWin.hidSyokuzaiName.value = apSyokizaiName;
+	frmTenpoSubWin.hidKikaku.value = apKikaku;
+	frmTenpoSubWin.hidSoubahin.value = apSoubahin;
+	frmTenpoSubWin.hidTankaFromDate.value = apTankaFromDate
+	
+	
+	option = 'width=580,height=620,scrollbars=yes';
+	option = option + ',toolbar=no,menubar=no';
+	option = option + ',status=no,location=no,resizable=yes';
+	
+	subWin = window.open("",'subWindow',option);
+	frmTenpoSubWin.submit();
+
+}
+
 //更新データチェック
 function afChkMaisai()
 {
@@ -358,18 +380,19 @@ sub afGetData()
 	agstrSQL = agstrSQL & ", CASE WHEN 業者店舗新単価適用区分 IS NULL THEN '2' ELSE 業者店舗新単価適用区分 END "
 '' upd-sta 2005/09/14 by 安倍 仕様変更対応
 	agstrSQL = agstrSQL & ", 登録ﾕｰｻﾞID "
-	agstrSQL = agstrSQL & ", M_業者企業食材_店舗毎.食材ID "
-'' 仕入先CDに対して店舗毎単価使用区分=1が一つでもある場合、店舗毎単価表示フラグに1が入る
-	agstrSQL = agstrSQL & ", M_企業仕入先.店舗毎単価表示フラグ "
+'' 店舗毎単価使用区分=1の存在チェック
+	agstrSQL = agstrSQL & ", CASE WHEN EXISTS (SELECT * FROM M_企業仕入先 WITH(NOLOCK) "
+	agstrSQL = agstrSQL & "WHERE M_企業仕入先.仕入先CD = " & Session("wk_ComCD") & "AND M_企業仕入先.店舗毎単価使用区分 = 1) "
+	agstrSQL = agstrSQL & "THEN '1' ELSE '0' END AS 店舗毎単価表示フラグ "
+'' 店舗毎単価使用区分=1&M_業者企業食材_店舗毎に該当食材の存在チェック
+	agstrSQL = agstrSQL & ", CASE WHEN EXISTS (SELECT * FROM M_企業仕入先 WITH(NOLOCK) "
+	agstrSQL = agstrSQL & "WHERE M_企業仕入先.仕入先CD = " & Session("wk_ComCD") &
+	agstrSQL = agstrSQL & "AND M_企業仕入先.店舗毎単価使用区分 = 1 "
+	agstrSQL = agstrSQL & "AND EXISTS (SELECT * FROM M_業者企業食材_店舗毎 WITH(NOLOCK) WHERE M_業者企業食材_店舗毎.食材ID = 業者食材CD)) "
+	agstrSQL = agstrSQL & "THEN '1' ELSE '0' END AS 設定ボタンフラグ "
+
 '' upd-end 2005/09/14 by 安倍 仕様変更対応
 	agstrSQL = agstrSQL & "FROM M_業者企業食材 LEFT JOIN M_企業 ON M_業者企業食材.企業CD = M_企業.企業CD "
-	agstrSQL = agstrSQL & "LEFT JOIN (SELECT DISTINCT 食材ID FROM M_業者企業食材_店舗毎) M_業者企業食材_店舗毎 ON M_業者企業食材.食材ID = M_業者企業食材_店舗毎.食材ID "
-	agstrSQL = agstrSQL & "LEFT JOIN (SELECT MAX(店舗毎単価使用区分) AS 店舗毎単価表示フラグ ,仕入先CD FROM M_企業仕入先 "
-	agstrSQL = agstrSQL & "WHERE 仕入先CD = " & Session("wk_ComCD") & "" 
-	IF agstrKigyo <> "NOSELECT" THEN
-		agstrSQL = agstrSQL & " AND M_企業仕入先.企業CD = " & agstrKigyo
-	END IF
-	agstrSQL = agstrSQL & "GROUP BY 仕入先CD ) M_企業仕入先 ON M_業者企業食材.業者CD = M_企業仕入先.仕入先CD "
 '' upd-sta 2005/09/14 by 安倍 仕様変更対応 : 登録ユーザID未設定時も表示対象に加える
 	agstrSQL = agstrSQL & "WHERE 業者CD = " & Session("wk_ComCD") & " AND 諸口区分=0 " 
 ''	agstrSQL = agstrSQL & "業者CD = " & Session("wk_ComCD") & " AND not (登録ﾕｰｻﾞID is null) AND 諸口区分=0 " 
@@ -620,7 +643,7 @@ Sub asEditHTML()
 			<TD noWrap width="8%" height="14px" align="center" rowspan="2" bgcolor="<% = MASTER_TABLE_TITLE %>">
 				<FONT color="white">店舗変更後<br>単価</FONT>
 			</TD>
-			<% if agvalTblData(17,apintI) = "1" Then %>
+			<% if agvalTblData(16,apintI) = "1" Then %>
 				<TD noWrap width="8%" height="14px" align="center" rowspan="2" bgcolor="<% = MASTER_TABLE_TITLE %>">
 					<FONT color="white">店舗毎単価</FONT>
 				</TD>
@@ -728,12 +751,13 @@ Sub asEditHTML()
 				<input name="txtTenpoTanKa" maxlength="10" value="" style="width: 100%;height: 20px;text-align:right" onfocus="this.focus();">
 			</TD>
 			<!-- 店舗毎単価 -->
-			<% if agvalTblData(17,apintI) = "1" Then %>
+			<% if agvalTblData(16,apintI) = "1" Then %>
 				<TD nowrap width="8%" height="10px" align="center" rowspan=2>
-				<% if agvalTblData(16,apintI) <> "" Then %>
+				<% if agvalTblData(17,apintI) = "1" Then %>
 					<!--設定ボタン表示-->
-					<INPUT type="button" value="設定" name=btnSettei style="WIDTH: 75px" width="75px" 
-							onclick="a" disabled>
+					<INPUT type="button" value="設定" name="btnSettei" align="right" style="HEIGHT: 30px;WIDTH: 50px;" 
+							onclick="afOpenTenpoSubWin(
+							);" >
 				<% end if %>
 				</TD>
 			<% end if %>
@@ -794,6 +818,15 @@ Sub asEditHTML()
 		<input type="hidden" name="hidTankaTekiyouKbn" value="<%=agintTankaTekiyouKbn%>">
 	</TABLE>
 	</div>
+	</form>
+	
+	<!--店舗毎単価設定 POPUP用フォーム-->
+	<form action="pop.asp" method="post" name="frmTenpoSubWin" target="subWindow" onsubmit="return false">
+		<input type="hidden" name="hidSyokuzaiId">
+		<input type="hidden" name="hidSyokuzaiName">
+		<input type="hidden" name="hidKikaku">
+		<input type="hidden" name="hidSoubahin">
+		<input type="hidden" name="hidTankaFromDate">
 	</form>
 
 	</CENTER>
