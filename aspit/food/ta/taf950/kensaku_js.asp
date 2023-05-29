@@ -1,4 +1,4 @@
-<!-- kensaku_js.asp Rev 19.10.28 -->
+<!-- kensaku_js.asp Rev 23.5.29 -->
 <%
 '************************************************************************
 '*  ファイル名　  : kensaku_js.asp
@@ -6,6 +6,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: 2012/04/27 Rev 12.4.27 新規作成 by 橋本
 '*                : Rev 19.10.28 No.19_035  ios12,android9対応(s-978) by 川浪
+'*                : Rev 23.5.29  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '************************************************************************
 %>
 
@@ -186,7 +187,7 @@ Sub asCreateKensakuJavascript()
 		
 					$("input[name='rdoJisseki']:checked").val(csGetCookie("RdoJisseki"));
 		
-					<% If Cstr(SESSION("wk_ComType")) <> "4" And apBlnFcKbnFlg Then %> 
+				<% If Cstr(SESSION("wk_ComType")) <> "4" Or Cstr(SESSION("wk_ComType")) = CON_TENPO Then %> 
 						$("input[name='rdoGenka']:checked").val([csGetCookie("RdoGenka_c")]);
 					
 						<% If Request("hidExeFlg") = "1" Then %>
