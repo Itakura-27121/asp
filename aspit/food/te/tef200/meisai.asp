@@ -18,6 +18,7 @@
 '*  更新履歴　　　: Rev 12.9.5   新規作成 by 神田
 '*  更新履歴　　　: Rev 12.12.13 曜日が不正(スマホのみ)のバグ修正 by 神田
 '*                : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'*            　　: Rev 23.5.26  V2A9-765 「非同期通信に失敗しました」という表示が出てシフト入力ができない（help-9547） by 松尾
 '************************************************************************
 %>
 
@@ -112,6 +113,8 @@ Sub asMain()
 			If Not afGetShiftMaster() Then Exit Sub
 			'②そのページのワークデータ更新
 			If Not afUpdateWork_Page() Then Exit Sub
+            '【help-9547暫定対応】不正データ存在チェック
+            If Not afSelectExistsErrorData() Then Exit Sub
 			'③ワークを各テーブルに更新
 			If Not afUpdateTableFromWork() Then Exit Sub
 			apintErrCd = P_CON_ERR_KOUSHIN

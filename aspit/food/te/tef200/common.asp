@@ -6,6 +6,7 @@
 '*  備考　　　　　: ※携帯版でも使用する関数を記載
 '*  更新履歴　　　: Rev 12.8.17 新規作成 by 神田
 '*                : Rev 21.7.28  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'*            　　: Rev 23.5.26  V2A9-765 「非同期通信に失敗しました」という表示が出てシフト入力ができない（help-9547） by 松尾
 '************************************************************************
 %>
 
@@ -1049,6 +1050,64 @@ On Error Resume Next
 
 
 	afUpdateWork_Shinsei = True
+
+End Function
+%>
+
+<%
+Function afSelectExistsErrorData()
+'************************************************************************
+'*  関数名　　　: Function afSelectExistsErrorData()
+'*  機能概要　　: 実績更新処理前に、不正データの存在チェックを実施
+'*  引数　　　　: 無し
+'*  戻り値　　　: True:不正データなし / False:不正データあり（異常終了含む）
+'*  備考　　　　: help-9547の暫定対応
+'*  更新履歴　　: Rev 23.5.26  V2A9-765 「非同期通信に失敗しました」という表示が出てシフト入力ができない（help-9547） by 松尾
+'************************************************************************
+Dim xSql
+Dim xCount
+Dim xData()
+
+On Error Resume Next
+
+	afSelectExistsErrorData = False
+
+	'----------------------------------------------
+	'　不正データの抽出（出勤時間 or 退勤時間に "font" を含む
+	'----------------------------------------------
+	xSql = ""
+	xSql = xSql & " SELECT TOP 1 企業CD "
+	xSql = xSql & "   FROM WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F WITH(NOLOCK) "
+	xSql = xSql & "  WHERE 作成日時 = '" & apstrCreateDate & "' "
+	xSql = xSql & "    AND AspitID = '" & apstrSessionId & "' "
+	xSql = xSql & "    AND 勤務区分 IS NOT NULL "
+    xSql = xSql & "    AND (   出勤時間 LIKE '%font%' "
+    xSql = xSql & "         OR 退勤時間 LIKE '%font%') "
+	
+	'**** 実行 ****
+	Select Case cfMkArraySearchData(xSql, xCount, xData, False)
+		Case SQL_NG
+            'あくまで暫定対応のためのロジックなので、万が一エラーが発生した場合は正常扱いのまま進める
+			Call csOutputLogTxt(Err.Number, "afSelectExistsErrorData(common.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
+		Case SQL_DATA_NONE
+		    '不正ﾃﾞｰﾀ無し => OK
+		Case SQL_SUCCESS
+            '不正ﾃﾞｰﾀ有り => 問題のワークを調査用テーブルに退避して異常終了とする
+            apintErrCd = P_CON_ERR_DB_ERROR
+			
+            xSql = ""
+		    xSql = xSql & " INSERT INTO [WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F_help-9547調査用] "
+            xSql = xSql & " SELECT * FROM WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F "
+	        xSql = xSql & "  WHERE WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F.作成日時 = '" & apstrCreateDate & "' "
+	        xSql = xSql & "    AND WE_ｼﾌﾄ申請ﾃﾞｰﾀ更新F.AspitID = '" & apstrSessionId & "' "
+
+		    '**** 実行 ****
+		    objConn.EXECUTE xSql,xCount
+            
+			Exit Function
+	End Select
+
+	afSelectExistsErrorData = True
 
 End Function
 %>
