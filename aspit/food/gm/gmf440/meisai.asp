@@ -69,46 +69,11 @@ function KaisibiChk()
 	return true;
 }
 
-//店舗毎単価使用区分=1の存在チェック
-function afChkKubunOne(){
-	Dim xSql
-	Dim xParameterList
-
-	agintTenpoFlg = 0;
-	afChkKubunOne = false;
-	Set xParameterList = New ParameterList
-	
-	'SQL文
-	xStr ="select * from M_企業仕入先" 
-	xStr = xStr & " where exists select * from M_企業仕入先"
-	xStr = xStr & " where M_企業仕入先.仕入先CD = ?"
-	xStr = xStr & " and 店舗毎単価使用区分 = 1"
-	Call xParameterList.AddNumeric(Session("wk_ComCD"), 8, 0)	'仕入先CD:Numeric(8, 0)
-
-	Select Case cfIsExistData_Param(xSql, xParameterList , "afChkKubunOne(meisai.asp)", SESSION("PROCID"), apblnConst_DebugMode)
-	Case SQL_SUCCESS
-		agintTenpoFlg = 1;
-	    afChkKubunOne = true;
-	Case SQL_NG
-	    Set xParameterList = Nothing
-	    Exit Function
-	End Select 
-	
-	Set xParameterList = Nothing
-}
-
 //店舗毎単価設定サブウィンドウを表示
-function afOpenTenpoSubWin(ByVal apSyokuzaiId, ByVal apSyokizaiName, ByVal apKikaku, Byval apSoubahin, ByVal apTankaFromDate){
-	Dim option;
-	Dim url;
+var subWin
+function afOpenTenpoSubWin(apSyokuzaiId, apSyokizaiName, apKikaku, apSoubahin, apTankaFromDate){
+	var option;
 	
-	<%
-		url = 'pop.asp?hidSyokuzaiId=' + apSyokuzaiId;
-		url = url + 'hidSyokuzaiName=' + apSyokizaiName;
-		url = url + 'hidKikaku=' + apKikaku;
-		url = url + 'hidSoubahin=' + apSoubahin;
-		url = url + 'hidTankaFromDate=' + apTankaFromDate;
-	%>
 	
 	frmTenpoSubWin.hidSyokuzaiId.value = apSyokuzaiId;
 	frmTenpoSubWin.hidSyokuzaiName.value = apSyokizaiName;
@@ -324,7 +289,6 @@ function afMovePage(apHyoujiKensu,apintPage)
 	Dim agstrSysDate		    'システム日付
 	Dim agintDispCnt		    '表示明細数
 	Dim agintMode			    '更新モード
-	Dim agintTenpoFlg			'店舗毎単価表示フラグ
 	
     Dim agstrFromDate		    '抽出条件：日付ＦＲＯＭ
     Dim agstrKigyo			    '抽出条件：企業ＣＤ
@@ -399,7 +363,7 @@ sub afGetData()
 '*  更新履歴　: 2001/03/26 Ver 001 版数を001とする  by 白石
 '*  更新履歴　: 2001/05/18 Ver 002 SQL文に単価アンマッチ時を追加  by 田中
 '*  更新履歴　: 2005/08/10 Rev5.8.10 検索条件追加対応 by 安倍
-'*  更新履歴　: 2023/05/26 Rev23.5.26 M_業者企業食材_店舗毎の食材IDを取得
+'*  更新履歴　: 2023/05/29 Rev23.5.29 M_業者企業食材_店舗毎.食材ID、店舗毎単価表示フラグを取得 by 山下
 '************************************************************************
 
 	'検索開始レコード位置設定 
@@ -416,12 +380,17 @@ sub afGetData()
 	agstrSQL = agstrSQL & ", CASE WHEN 業者店舗新単価適用区分 IS NULL THEN '2' ELSE 業者店舗新単価適用区分 END "
 '' upd-sta 2005/09/14 by 安倍 仕様変更対応
 	agstrSQL = agstrSQL & ", 登録ﾕｰｻﾞID "
-	agstrSQL = agstrSQL & ", M_業者企業食材_店舗毎.食材ID "
+'' 店舗毎単価使用区分=1の存在チェック
+	agstrSQL = agstrSQL & ", CASE WHEN EXISTS (SELECT * FROM M_企業仕入先 WITH(NOLOCK) "
+	agstrSQL = agstrSQL & "WHERE M_企業仕入先.仕入先CD = " & Session("wk_ComCD") & " AND M_企業仕入先.店舗毎単価使用区分 = 1) "
+	agstrSQL = agstrSQL & "THEN '1' ELSE '0' END AS 店舗毎単価表示フラグ "
+'' 業者企業食材_店舗毎に該当食材の存在チェック
+	agstrSQL = agstrSQL & ", CASE WHEN EXISTS (SELECT * FROM M_業者企業食材_店舗毎 WITH(NOLOCK) WHERE M_業者企業食材_店舗毎.食材ID = M_業者企業食材.食材ID ) "
+	agstrSQL = agstrSQL & "THEN '1' ELSE '0' END AS 店舗毎存在フラグ "
 '' upd-end 2005/09/14 by 安倍 仕様変更対応
 	agstrSQL = agstrSQL & "FROM M_業者企業食材 LEFT JOIN M_企業 ON M_業者企業食材.企業CD = M_企業.企業CD "
-	agstrSQL = agstrSQL & "LEFT JOIN (SELECT DISTINCT 食材ID FROM M_業者企業食材_店舗毎) M_業者企業食材_店舗毎 ON M_業者企業食材.食材ID = M_業者企業食材_店舗毎.食材ID WHERE "
 '' upd-sta 2005/09/14 by 安倍 仕様変更対応 : 登録ユーザID未設定時も表示対象に加える
-	agstrSQL = agstrSQL & "業者CD = " & Session("wk_ComCD") & " AND 諸口区分=0 " 
+	agstrSQL = agstrSQL & "WHERE 業者CD = " & Session("wk_ComCD") & " AND 諸口区分=0 " 
 ''	agstrSQL = agstrSQL & "業者CD = " & Session("wk_ComCD") & " AND not (登録ﾕｰｻﾞID is null) AND 諸口区分=0 " 
 '' upd-end 2005/09/14 by 安倍 仕様変更対応
 	IF agstrKigyo <> "NOSELECT" THEN
@@ -475,7 +444,7 @@ Sub asEditHTML()
 '*  更新履歴　: 2001/05/18 Ver 002 単価アンマッチ時のbgcolor変更  by 田中
 '*  更新履歴　: 2005/08/10 Rev5.8.10 検索条件追加対応 by 安倍
 '*            : Rev 21.10.21 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
-'*            : Rev 23.05.24 店舗毎単価の項目追加 by 山下
+'*            : Rev 23.05.29 店舗毎単価の項目追加 by 山下
 '************************************************************************
 	Dim apintI			'ループカウンタ
 	Dim apstrColor		'bgcolor
@@ -670,11 +639,11 @@ Sub asEditHTML()
 			<TD noWrap width="8%" height="14px" align="center" rowspan="2" bgcolor="<% = MASTER_TABLE_TITLE %>">
 				<FONT color="white">店舗変更後<br>単価</FONT>
 			</TD>
-		<% if afChkKubunOne() Then %>
-			<TD noWrap width="8%" height="14px" align="center" rowspan="2" bgcolor="<% = MASTER_TABLE_TITLE %>">
-				<FONT color="white">店舗毎単価</FONT>
-			</TD>
-		<% end if %>
+			<% if agvalTblData(16,apintI) = "1" Then %>
+				<TD noWrap width="8%" height="14px" align="center" rowspan="2" bgcolor="<% = MASTER_TABLE_TITLE %>">
+					<FONT color="white">店舗毎単価</FONT>
+				</TD>
+			<% end if %>
 			<TD noWrap width="14%" height="14px" align="center" rowspan="2" bgcolor="<% = MASTER_TABLE_TITLE %>">
 				<FONT color="white">企業名</FONT>
 			</TD>
@@ -777,21 +746,16 @@ Sub asEditHTML()
 			<TD nowrap  rowspan=2 width="8%">
 				<input name="txtTenpoTanKa" maxlength="10" value="" style="width: 100%;height: 20px;text-align:right" onfocus="this.focus();">
 			</TD>
-			<% if agintTenpoFlg = 1 Then %>
-				<!-- 店舗毎単価 -->
-				<td nowrap width="8%" height="10px" align="center">
-				<% if agvalTblData(16,apintI) <> "" Then%>
+			<!-- 店舗毎単価 -->
+			<% if agvalTblData(16,apintI) = "1" Then %>
+				<TD nowrap width="8%" height="10px" align="center" rowspan=2>
+				<% if agvalTblData(17,apintI) = "1" Then %>
 					<!--設定ボタン表示-->
-					<INPUT type="button" value="設定" name=btnSettei style="WIDTH: 75px" width="75px" 
+					<INPUT type="button" value="設定" name="btnSettei" align="right" style="HEIGHT: 30px;WIDTH: 50px;" 
 							onclick="afOpenTenpoSubWin(
-								agvalTblData(0,apintI).value
-								,agvalTblData(1,apintI).value
-								,agvalTblData(2,apintI).value
-								,agvalTblData(11,apintI).value
-								,agstrFromDate.value
-							);" disabled>
+							);" >
 				<% end if %>
-				</td>
+				</TD>
 			<% end if %>
 			<!--企業略称-->
 			<TD style="word-break: break-all" rowspan=2 width="14%"><% = cfSetSpace(agvalTblData(10,apintI)) %>
@@ -851,9 +815,9 @@ Sub asEditHTML()
 	</TABLE>
 	</div>
 	</form>
-
+	
 	<!--店舗毎単価設定 POPUP用フォーム-->
-	<form action="pop.asp" method="post" name="frmTenpoSubWin" onsubmit="return false">
+	<form action="pop.asp" method="post" name="frmTenpoSubWin" target="subWindow" onsubmit="return false">
 		<input type="hidden" name="hidSyokuzaiId">
 		<input type="hidden" name="hidSyokuzaiName">
 		<input type="hidden" name="hidKikaku">
