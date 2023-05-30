@@ -71,16 +71,14 @@ function KaisibiChk()
 
 //店舗毎単価設定サブウィンドウを表示
 var subWin
-function afOpenTenpoSubWin(apSyokuzaiId, apSyokizaiName, apKikaku, apSoubahin, apTankaFromDate){
+function afOpenTenpoSubWin(apSyokuzaiId, apTankaFromNen, apTankaFromTuki, apTankaFromHi){
 	var option;
 	
 	
 	frmTenpoSubWin.hidSyokuzaiId.value = apSyokuzaiId;
-	frmTenpoSubWin.hidSyokuzaiName.value = apSyokizaiName;
-	frmTenpoSubWin.hidKikaku.value = apKikaku;
-	frmTenpoSubWin.hidSoubahin.value = apSoubahin;
-	frmTenpoSubWin.hidTankaFromDate.value = apTankaFromDate
-	
+	frmTenpoSubWin.hidTankaFromNen.value = apTankaFromNen;
+	frmTenpoSubWin.hidTankaFromTuki.value = apTankaFromTuki;
+	frmTenpoSubWin.hidTankaFromHi.value = apTankaFromHi;
 	
 	option = 'width=580,height=620,scrollbars=yes';
 	option = option + ',toolbar=no,menubar=no';
@@ -711,7 +709,7 @@ Sub asEditHTML()
 		<TR height="10px" bgcolor="<% = apstrColor %>">
 			<!--業者食材コード-->
 			<TD noWrap width="10%" height="10px" rowspan="2" align="right"><% = agvalTblData(0,apintI) %>
-				<INPUT type="hidden" name="hidKSyokuzai" value="<%= agvalTblData(0,apintI) %>">
+				<INPUT type="hidden" name="hidKSyokuzai<% =apintI %>" value="<%= agvalTblData(0,apintI) %>">
 			</TD>
 			<!--業者食材名称-->
 			<TD style="word-break: break-all" width="28%" height="10px" colspan="2" ><% = rtrim(agvalTblData(1,apintI)) %>
@@ -753,6 +751,10 @@ Sub asEditHTML()
 					<!--設定ボタン表示-->
 					<INPUT type="button" value="設定" name="btnSettei" align="right" style="HEIGHT: 30px;WIDTH: 50px;" 
 							onclick="afOpenTenpoSubWin(
+								hidKSyokuzai<% =apintI %>.value
+								,<% =Request("hidFromNen") %>
+								,<% =Request("hidFromTuki") %>
+								,<% =Request("hidFromHi") %>
 							);" >
 				<% end if %>
 				</TD>
@@ -819,10 +821,9 @@ Sub asEditHTML()
 	<!--店舗毎単価設定 POPUP用フォーム-->
 	<form action="pop.asp" method="post" name="frmTenpoSubWin" target="subWindow" onsubmit="return false">
 		<input type="hidden" name="hidSyokuzaiId">
-		<input type="hidden" name="hidSyokuzaiName">
-		<input type="hidden" name="hidKikaku">
-		<input type="hidden" name="hidSoubahin">
-		<input type="hidden" name="hidTankaFromDate">
+		<input type="hidden" name="hidTankaFromNen">
+		<input type="hidden" name="hidTankaFromTuki">
+		<input type="hidden" name="hidTankaFromHi">
 	</form>
 
 	</CENTER>
