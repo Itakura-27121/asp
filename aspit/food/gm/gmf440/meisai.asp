@@ -384,7 +384,7 @@ sub afGetData()
 	agstrSQL = agstrSQL & ", CASE WHEN EXISTS (SELECT * FROM M_企業仕入先 WITH(NOLOCK) "
 	agstrSQL = agstrSQL & "WHERE M_企業仕入先.仕入先CD = " & Session("wk_ComCD") & " AND M_企業仕入先.店舗毎単価使用区分 = 1) "
 	agstrSQL = agstrSQL & "THEN '1' ELSE '0' END AS 店舗毎単価表示フラグ "
-'' 店舗毎単価使用区分=1&M_業者企業食材_店舗毎に該当食材の存在チェック
+'' 業者企業食材_店舗毎に該当食材の存在チェック
 	agstrSQL = agstrSQL & ", CASE WHEN EXISTS (SELECT * FROM M_業者企業食材_店舗毎 WITH(NOLOCK) WHERE M_業者企業食材_店舗毎.食材ID = M_業者企業食材.食材ID ) "
 	agstrSQL = agstrSQL & "THEN '1' ELSE '0' END AS 店舗毎存在フラグ "
 '' upd-end 2005/09/14 by 安倍 仕様変更対応
