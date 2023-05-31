@@ -15,7 +15,8 @@
 ' INCLUDE 
 '************************************************************************
 %>
-<!--#INCLUDE FILE="../../common/include.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/include.asp"-->
+	
 <html>
 <head>
 	<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
@@ -32,7 +33,17 @@ history.forward();
 </script>
 <%
 Dim agSyokuzaiId        '食材ID
+Dim agSyokuzaiName      '食材名称
+Dim agKikaku            '規格
+Dim agSoubahin          '相場品区分
+Dim agTankaFromDate     '新単価開始日
 
+Dim agstrSQL            'SQL文
+
+Dim apblnConst_DebugMode    'デバッグモード
+
+apblnConst_DebugMode = False
+agintDefaultDBConnection	= cfRequestToCInt("intDefaultDBConnection", G_CON_DBCONNECTION_STANDARD)
 
 	'メイン
 	call asMain
@@ -48,6 +59,96 @@ Sub asMain()
 '*  更新履歴    : Rev 23.05.24 V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 山下
 '************************************************************************
 
+	
+	'フィールド項目セット
+	agSyokuzaiId = Request("hidSyokuzaiId")
+	agTankaFromDate = Request("hidTankaFromNen") & "/" & right("00" & Request("hidTankaFromTuki"),2) & "/" & right("00" & Request("hidTankaFromHi"),2)
+
+	'明細上部データ取得
+	Call asSyokuzaiGetData(agSyokuzaiId)
+	
+	'明細データ取得
+	Call asGetData()
+	
+	'HTML表示
+	Call asEditHTML()
+	
+End Sub
+%>
+
+<%
+sub asSyokuzaiGetData(apSyokuzaiId)
+'************************************************************************
+'*  関数名　　: sub afGetData()
+'*  版数　　　: 001
+'*  機能概要　: M_業者企業食材よりデータ取得
+'*  引数　　　: apSyokuzaiId 食材ID
+'*  戻り値　　: 
+'*  備考　　　:
+'*  更新履歴　: 2023/05/30 Ver 001 版数を001とする  by 山下
+'************************************************************************
+	Dim xParameterList
+	Dim apTempCnt
+	Dim apTempTbl()
+
+	'データベース接続
+	call cfConnectDatabase
+	
+	
+	Set xParameterList = New ParameterList
+	'SQL文作成
+	agstrSQL = "SELECT 業者食材名称,規格,相場品区分 "
+	agstrSQL = agstrSQL & "FROM M_業者企業食材 "
+	agstrSQL = agstrSQL & "WHERE 業者食材CD = ? " 
+	Call xParameterList.AddVarchar(apSyokuzaiId, 13)   '食材ID:Varchar(13)
+
+	Select Case cfMkArraySearchData_Param(agstrSQL, xParameterList, apTempCnt, apTempTbl, "asSyokuzaiGetData(pop.asp)", SESSION("PROCID"), apblnConst_DebugMode)
+	Case SQL_NG
+		Set xParameterList = Nothing
+		Exit Sub
+	Case SQL_DATA_NONE
+	    Set xParameterList = Nothing
+		Exit Sub
+	Case Else
+	    agSyokuzaiName = apTempTbl(0,0)
+	    agKikaku = apTempTbl(1,0)
+	    agSoubahin = apTempTbl(2,0)
+	End Select
+	
+	Set xParameterList = Nothing
+	
+	'データベース接続解除
+	call cfCloseDatabase
+End Sub
+%>
+
+<%
+sub asGetData()
+'************************************************************************
+'*  関数名　　: sub afGetData()
+'*  版数　　　: 001
+'*  機能概要　: M_業者企業食材_店舗毎よりデータ取得
+'*  引数　　　: 無し
+'*  戻り値　　: 
+'*  備考　　　:
+'*  更新履歴　: 2023/05/30 Ver 001 版数を001とする  by 山下
+'************************************************************************
+
+
+End Sub
+%>
+
+<%
+Sub asEditHTML()
+'************************************************************************
+'*  関数名      : Sub asEditHTML()
+'*  版数        : 001
+'*  機能概要    : 店舗毎単価設定のHTML文作成
+'*  引数        : 無し
+'*  戻り値      : 無し
+'*  備考        :
+'*  更新履歴　: 2023/05/30 Ver 001 版数を001とする  by 山下
+'************************************************************************
 
 %>
 <body>
@@ -59,7 +160,7 @@ Sub asMain()
 					<FONT color="white">食材コード</FONT>
 				</td>
 				<td nowrap width="250px" HEIGHT="20px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-					<!--食材コードの値-->
+					<% =agSyokuzaiId %>
 				</td>
 			</tr>
 			<tr>
@@ -67,7 +168,7 @@ Sub asMain()
 					<FONT color="white">食材名称</FONT>
 				</td>
 				<td nowrap width="250px" HEIGHT="20px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-					<!--食材名称の値-->
+					<% =agSyokuzaiName %>
 				</td>
 			</tr>
 			<tr>
@@ -75,7 +176,7 @@ Sub asMain()
 					<FONT color="white">規格</FONT>
 				</td>
 				<td nowrap width="250px" HEIGHT="20px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-					<!--規格の値-->
+					<% =agKikaku %>
 				</td>
 			</tr>
 			<tr>
@@ -83,7 +184,7 @@ Sub asMain()
 					<FONT color="white">相場品区分</FONT>
 				</td>
 				<td nowrap width="250px" HEIGHT="20px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-					<!--相場品区分の値-->
+					<% =agSoubahin %>
 				</td>
 			</tr>
 			<tr>
@@ -91,7 +192,7 @@ Sub asMain()
 					<FONT color="white">更新条件新単価開始日</FONT>
 				</td>
 				<td nowrap width="250px" HEIGHT="20px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-					<!--更新条件新単価開始日の値-->
+					<% =agTankaFromDate %>
 				</td>
 			</tr>
 		</table>
@@ -140,8 +241,15 @@ Sub asMain()
 			</TR>			
 		</TABLE>
 		</div>
-		
+		<div>
 		<!--明細を表示する-->
+		<TABLE  ALIGN="left" BORDER="1" CELLSPACING="1" CELLPADDING="1" 
+			   bordercolor		="<% = MASTER_TABLE_BORDERCOLOR %>" 
+			   bordercolordark	="<% = MASTER_TABLE_BORDERCOLORDARK %>" 
+			   bordercolorlight	="<% = MASTER_TABLE_BORDERCOLORLIGHT %>"
+			   WIDTH="90%">
+		<?
+		</div>
 
 		<div>
 		<!--ボタンの表示-->
