@@ -30,6 +30,54 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 //-->
+
+function afTenpoUpData(){
+	var apintIdx;
+	var apintKousin;
+	var apstrRet;
+	var apstrHonbuTan
+	var apstrTenpoTan
+	var apFlg=0;
+	
+	apintKousin = 0;
+	if(document.frmTenpoMeisai.agintDispCnt.value == 1){
+		if (((document.frmTenpoMeisai.txtHonbuTanKa.value!="") && (document.frmTenpoMeisai.txtTenpoTanKa.value==""))
+			|| ((document.frmTenpoMeisai.txtTenpoTanKa.value!="") && (document.frmTenpoMeisai.txtHonbuTanKa.value==""))){
+				alert("両方の売価を設定して下さい");
+				return false;
+		}
+		//本部売価
+		if ((document.frmTenpoMeisai.txtHonbuTanKa.value != "") && (document.frmTenpoMeisai.txtHonbuTanKa.value != null)){
+		
+		}
+		//店舗単価
+		if ((document.frmTenpoMeisai.txtTenpoTanKa.value != "") && (document.frmTenpoMeisai.txtTenpoTanKa.value != null)){
+		
+		}
+	}
+	else{
+		apintIdx = 0;
+		while (apintIdx < document.frmTenpoMeisai.agintDispCnt.value ){
+			if (((parent.fraMeisai.document.frmTenpoMeisai.txtHonbuTanKa[apintIdx].value!="") && (parent.fraMeisai.document.frmTenpoMeisai.txtTenpoTanKa[apintIdx].value==""))
+				|| ((parent.fraMeisai.document.frmTenpoMeisai.txtTenpoTanKa[apintIdx].value!="") && (parent.fraMeisai.document.frmTenpoMeisai.txtHonbuTanKa[apintIdx].value=="")){
+					apFlg=1;	
+			}
+			//本部売価
+			if ((document.frmTenpoMeisai.txtHonbuTanKa[apintIdx].value != "") && (document.frmTenpoMeisai.txtHonbuTanKa[apintIdx].value != null)){
+				
+			}
+			//店舗単価
+			if ((document.frmTenpoMeisai.txtTenpoTanKa[apintIdx].value != "") && (document.frmTenpoMeisai.txtTenpoTanKa[apintIdx].value != null)){
+				
+			}
+			
+			apintIdx = apintIdx +1
+		}
+	}
+	
+
+}
+
 </script>
 <%
 Dim agSyokuzaiId        '食材ID
@@ -42,6 +90,7 @@ Dim agKigyoCd           '企業CD
 Dim agstrSQL            'SQL文
 Dim agTenpoTblData()    '検索結果データ
 Dim agTenpoCnt          '店舗カウント
+Dim agintDispCnt	    '表示明細数
 
 Dim apblnConst_DebugMode    'デバッグモード
 
@@ -189,6 +238,7 @@ Sub asEditHTML()
 '************************************************************************
 	Dim apintI
 	Dim apstrColor		'bgcolor
+	Dim xIndex
 
 %>
 <body>
@@ -237,6 +287,7 @@ Sub asEditHTML()
 			</tr>
 		</table>
 	</div>
+	<form action="pop.asp" method="post" name="frmTenpoMeisai" target="fraTenpoMeisai" onsubmit="return false">
 	<center>
 	<!--店舗毎単価の明細表示-->
 		<div style="margin: 20px">
@@ -287,39 +338,58 @@ Sub asEditHTML()
 				else
 					apstrColor = MASTER_TABLE_FIELD
 				end if
+				
+				if ubound(agTenpoTblData,2)=0 then
+					xIndex=""
+				else
+					xIndex="[" & apintI & "]"
+				end if
 			%>
 			<TR style="height:14px" bgcolor="<% = apstrColor %>">
+				<!--店舗CD-->
 				<TD noWrap width="10%" align="center" rowspan="2" >
 					<% =agTenpoTblData(0, apintI) %>
 				</TD>
+				<!--店舗名称-->
 				<TD noWrap width="28%" align="center" rowspan="2" >
 					<% =agTenpoTblData(1, apintI) %>
 				</TD>
+				<!--新単価開始日-->
 				<TD noWrap width="8%" align="center" rowspan="2" >
 					<% =agTenpoTblData(2, apintI) %>
 				</TD>
+				<!--本部単価-->
 				<TD noWrap width="8%" align="center" >
 					<% =agTenpoTblData(3, apintI) %>
 				</TD>
+				<!--本部変更後単価-->
 				<TD noWrap width="8%" align="center" rowspan="2" >
-					<input name="txtTenpoTanKa" maxlength="10" value="" style="width: 100%;height: 20px;text-align:right" onfocus="this.focus();">
+					<input name="txtHonbuTanKa" maxlength="10" value="" style="width: 100%;height: 20px;text-align:right" 
+					onchange="if (((document.frmTenpoMeisai.txtTenpoTanKa<%=xIndex%>.value==0||document.frmTenpoMeisai.txtTenpoTanKa<%=xIndex%>.value=='')==true))
+					{document.frmTenpoMeisai.txtTenpoTanKa<%=xIndex%>.value=this.value;}" onfocus="this.focus();">
 				</TD>
+				<!--店舗単価-->
 				<TD noWrap width="8%" align="center" >
 					<% =agTenpoTblData(5, apintI) %>
 				</TD>
+				<!--店舗変更後単価-->
 				<TD noWrap width="8%" align="center" rowspan="2" >
 					<input name="txtTenpoTanKa" maxlength="10" value="" style="width: 100%;height: 20px;text-align:right" onfocus="this.focus();">
 				</TD>
 			</TR>
 			<TR style="height:14px" bgcolor="<% = apstrColor %>">
+				<!--本部新単価-->
 				<TD noWrap width="8%" align="center" >
 					<% =agTenpoTblData(4, apintI) %>
 				</TD>
+				<!--店舗新単価-->
 				<TD noWrap width="8%" align="center" >
 					<% =agTenpoTblData(6, apintI) %>
 				</TD>
 			</TR>
-			<% Next %>
+			<% Next 
+				agintDispCnt = apintI
+			%>
 		</TABLE>
 		</div>
 		<div>
@@ -328,7 +398,7 @@ Sub asEditHTML()
 		<tr align="center">
 			<td>
 				<input type="button" name="btnUpdate" id="btnUpdate" style="HEIGHT: 25px; WIDTH: 110px" 
-				 value="更新" onclick="<!--更新処理-->;">
+				 value="更新" onclick="afTenpoUpData();">
 			</td>
 			<td>
 				<input type="button" name="reset1" id="reset1" style="HEIGHT: 25px; WIDTH: 110px"
@@ -341,8 +411,8 @@ Sub asEditHTML()
 		</tr>
 		</table>
 		</div>
-		
 	</center>
+	</form>
 </body>
 </html>
 <%
@@ -415,4 +485,35 @@ Sub asErrorHTML()
 	</HTML>
 <%
 end sub
+%>
+
+<%
+Sub afTenpoUpData()
+'************************************************************************
+'*  関数名　　: sub asTenpoUpData() 
+'*  機能概要　: 更新処理
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2001/03/26 Ver 001 版数を001とする  by 山下
+'************************************************************************
+	
+	afTenpoUpData = false
+	
+	'データベース接続
+	call cfConnectDatabase
+	
+	'▼▼トランザクションの開始▼▼
+    objConn.begintrans
+    
+    
+    
+    objConn.committrans
+    '▲▲トランザクションの終了▲▲
+    
+    'データベース接続解除
+	call cfCloseDatabase
+	asUpData = true
+
+End Sub
 %>
