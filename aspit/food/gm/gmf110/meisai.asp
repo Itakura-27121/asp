@@ -44,6 +44,7 @@
 '*                : Rev 19.3.14 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分追加 by田原
 '*                : Rev 22.6.14　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '*                : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
+'*                : Rev 23.5.31　V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 森口
 '************************************************************************
 Const CON_DEBUG="Debug"
 
@@ -141,6 +142,9 @@ Dim agintFtpErr						'FTPｴﾗｰﾃﾞｰﾀ送信区分
 Dim agintFDBKbn						'FDB使用区分　→　食の安心情報サービス　項目名のみ変更 by清家
 Dim agstrFDBMail					'FDB担当窓口ﾒｰﾙｱﾄﾞﾚｽ
 Dim agintFinetKbn					'Finet使用区分　→　FDB加入 項目名のみ変更 by清家
+
+Dim agintNoEigyoUserAllOperationFlg	'営業所無しユーザ全営業所操作フラグ
+Dim agintRiyoKikykuKubun			'利用規約表示区分
 
 Dim agintKinkyuID					'【緊急】ID
 Dim aglngKinkyuFax					'【緊急】FAX
@@ -1008,14 +1012,14 @@ function afGetData()
 	aglngKaishiNo = objRS("自社開始伝票番号")		
 	aglngSyuryoNo = objRS("自社終了伝票番号")	
 	aglngSaisyuNo = objRS("自社最終伝票番号")
-	agstrJyutyusv = objRS("受注データサーバーパス")
-	agstrJyutyulocal = objRS("受注データローカルパス") 
-	agstrSyukkosv = objRS("出庫データサーバーパス")
-	agstrSyukkolocal = objRS("出庫データローカルパス")
-	agstrShiharaisv = objRS("支払データサーバーパス")
-	agstrShiharailocal = objRS("支払データローカルパス")
-	agstrSyokuzaisv = objRS("食材データサーバーパス")
-	agstrSyokuzailocal = objRS("食材データローカルパス")
+	agstrJyutyusv = objRS("受注ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ")
+	agstrJyutyulocal = objRS("受注ﾃﾞｰﾀﾛｰｶﾙﾊﾟｽ") 
+	agstrSyukkosv = objRS("出庫ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ")
+	agstrSyukkolocal = objRS("出庫ﾃﾞｰﾀﾛｰｶﾙﾊﾟｽ")
+	agstrShiharaisv = objRS("支払ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ")
+	agstrShiharailocal = objRS("支払ﾃﾞｰﾀﾛｰｶﾙﾊﾟｽ")
+	agstrSyokuzaisv = objRS("食材ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ")
+	agstrSyokuzailocal = objRS("食材ﾃﾞｰﾀﾛｰｶﾙﾊﾟｽ")
 	agintFtpErr = objRS("FTPｴﾗｰ送信区分")
 	agintFDBKbn = objRS("FDB使用区分") 
 	agstrFDBMail = objRS("FDB担当窓口ﾒｰﾙｱﾄﾞﾚｽ")	
@@ -1023,6 +1027,8 @@ function afGetData()
 	agstrFileOutputKubun = objRS("ﾌｧｲﾙ出力先区分")
     agstrSeikyusyoHakkouZigyosyaNo  = Replace(objRS("適格請求書発行事業者登録番号"), INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO, "", 1, 1)
     agintDaihyoTaxRateKubun = objRS("消費税率区分")
+    agintNoEigyoUserAllOperationFlg = objRS("営業所無しユーザ全営業所操作フラグ") 
+	agintRiyoKikykuKubun = objRS("利用規約表示区分") 
 	
 	objRS.close
 '	call cfCloseDatabase
