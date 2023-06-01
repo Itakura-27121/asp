@@ -709,7 +709,7 @@ Sub asEditHTML()
 		<TR height="10px" bgcolor="<% = apstrColor %>">
 			<!--業者食材コード-->
 			<TD noWrap width="10%" height="10px" rowspan="2" align="right"><% = agvalTblData(0,apintI) %>
-				<INPUT type="hidden" name="hidKSyokuzai<% =apintI %>" value="<%= agvalTblData(0,apintI) %>">
+				<INPUT type="hidden" name="hidKSyokuzai" value="<%= agvalTblData(0,apintI) %>">
 			</TD>
 			<!--業者食材名称-->
 			<TD style="word-break: break-all" width="28%" height="10px" colspan="2" ><% = rtrim(agvalTblData(1,apintI)) %>
@@ -751,7 +751,7 @@ Sub asEditHTML()
 					<!--設定ボタン表示-->
 					<INPUT type="button" value="設定" name="btnSettei" align="right" style="HEIGHT: 30px;WIDTH: 50px;" 
 							onclick="afOpenTenpoSubWin(
-								hidKSyokuzai<% =apintI %>.value
+								hidKSyokuzai[<% =apintI %>].value
 								,<% =Request("hidFromNen") %>
 								,<% =Request("hidFromTuki") %>
 								,<% =Request("hidFromHi") %>
