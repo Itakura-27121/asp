@@ -125,6 +125,7 @@ Sub asEditHTML()
 '*            : Rev 15.7.14 No.14_037 各種メール受信設定 メール送信設定ボタンの削除 by 福岡
 '*            : Rev 16.10.13 No.16_044 SFTPでのデータ連携 by 力久
 '*            : Rev 19.3.14 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分追加 by田原
+'*            : Rev 23.5.31　V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 森口
 '************************************************************************
 	Dim apstrJidoStr		'Aspitからのお知らせを自動登録する/しない文字列
 
@@ -344,6 +345,30 @@ Sub asEditHTML()
 		<td bgcolor=<% = MASTER_TABLE_TITLE %>><font color="white">FDB加入</font></td>
 		<td nowrap bgcolor=<% = MASTER_TABLE_FIELD %>>&nbsp;<label><% = Request("hidFinetKbnNm") %></label>
 			<input type="hidden" name="hidFinetKbn" value="<% = Request("hidFinetKbn") %>"></td></tr>  
+	<tr height="26px">
+		<td bgcolor=<% = MASTER_TABLE_TITLE %>><font color="white">営業所無しユーザ全営業所操作ﾌﾗｸﾞ</font></td>
+        <td nowrap bgcolor=<% = MASTER_TABLE_FIELD %>>
+		    <% if Request("chkNoEigyoUserAllOperationFlg") then %>
+		        &nbsp;<label>営業所ログイン指定無しの場合、全営業所を参照可とする</label>
+		    <% else %>
+		        &nbsp;<label>営業所ログイン指定無しの場合、全営業所を参照可としない</label>
+		    <%	end if %>
+		    <input type="hidden" name="chkNoEigyoUserAllOperationFlg" value="<% = Request("chkNoEigyoUserAllOperationFlg") %>">
+        </td>
+	</tr>  
+	<tr height="26px">
+		<td bgcolor=<% = MASTER_TABLE_TITLE %>><font color="white">利用規約ページ表示区分</font></td>
+		<td nowrap bgcolor=<% = MASTER_TABLE_FIELD %>>
+            <%　if Request("radRiyoKikykuKubun") = "0" then %>
+                &nbsp;<label>表示しない</label>
+            <%	else if Request("radRiyoKikykuKubun") = "1" then %>
+                &nbsp;<label>表示する</label>
+            <%	else %>
+                &nbsp;<label>表示する　※同意済</label>
+		    <%	end if %>
+            &nbsp;<label></label>
+		<input type="hidden" name="radRiyoKikykuKubun" value="<% = Request("radRiyoKikykuKubun") %>"></td>
+	</tr>  
 	<tr height="26px">
 		<td nowrap bgcolor="<% = MASTER_TABLE_TITLE %>"colspan="2" align="center"><font color="white">緊急連絡先</font></td>
 	</tr>
