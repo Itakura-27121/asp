@@ -186,7 +186,7 @@ Dim agstrSQL            'SQL文
 Dim agTenpoTblData()    '検索結果データ
 Dim agTenpoCnt          '店舗カウント
 Dim agintDispCnt	    '表示明細数
-Dim Kousin        '更新処理フラグ
+
 
 
 Dim apblnConst_DebugMode    'デバッグモード
