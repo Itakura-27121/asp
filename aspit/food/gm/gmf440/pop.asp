@@ -31,7 +31,7 @@
 history.forward();
 //-->
 
-function afTenpoUpData(){
+function afChkTenpoData(){
 	var apintIdx;
 	var apintKousin;
 	var apstrRet;
@@ -48,34 +48,89 @@ function afTenpoUpData(){
 		}
 		//本部売価
 		if ((document.frmTenpoMeisai.txtHonbuTanKa.value != "") && (document.frmTenpoMeisai.txtHonbuTanKa.value != null)){
-		
+			if (afChkNumber(frmTenpoMeisai.txtHonbuTanKa,'本部売価',7,2,10,false,agSoubahin,1)==false){
+				return false;
+			}
+			if (parseFloat(document.frmTenpoMeisai.txtHonbuTanKa.value) != parseFloat(document.frmTenpoMeisai.hidHonbuTanKa.value)){
+				apintKousin = 1;
+			}
 		}
 		//店舗単価
 		if ((document.frmTenpoMeisai.txtTenpoTanKa.value != "") && (document.frmTenpoMeisai.txtTenpoTanKa.value != null)){
-		
+			if (afChkNumber(frTenpomMeisai.txtTenpoTanKa,'店舗単価',7,2,10,false,agSoubahin,0)==false){
+				return false;
+			}
+			if (parseFloat(document.frmTenpoMeisai.txtTenpoTanKa.value) != parseFloat(document.frmTenpoMeisai.hidTenpoTanKa.value)){
+				apintKousin = 1;
+			}
 		}
 	}
 	else{
 		apintIdx = 0;
 		while (apintIdx < document.frmTenpoMeisai.agintDispCnt.value ){
-			if (((parent.fraMeisai.document.frmTenpoMeisai.txtHonbuTanKa[apintIdx].value!="") && (parent.fraMeisai.document.frmTenpoMeisai.txtTenpoTanKa[apintIdx].value==""))
-				|| ((parent.fraMeisai.document.frmTenpoMeisai.txtTenpoTanKa[apintIdx].value!="") && (parent.fraMeisai.document.frmTenpoMeisai.txtHonbuTanKa[apintIdx].value=="")){
+			if (((parent.fraTenpoMeisai.document.frmTenpoMeisai.txtHonbuTanKa[apintIdx].value!="") && (parent.fraTenpoMeisai.document.frmTenpoMeisai.txtTenpoTanKa[apintIdx].value==""))
+				|| ((parent.fraTenpoMeisai.document.frmTenpoMeisai.txtTenpoTanKa[apintIdx].value!="") && (parent.fraTenpoMeisai.document.frmTenpoMeisai.txtHonbuTanKa[apintIdx].value=="")){
 					apFlg=1;	
 			}
 			//本部売価
 			if ((document.frmTenpoMeisai.txtHonbuTanKa[apintIdx].value != "") && (document.frmTenpoMeisai.txtHonbuTanKa[apintIdx].value != null)){
-				
+				if (afChkNumber(frmTenpoMeisai.txtHonbuTanKa,'本部売価',7,2,10,false,agSoubahin,1)==false){
+				return false;
+				}
+				if (parseFloat(document.frmTenpoMeisai.txtHonbuTanKa.value) != parseFloat(document.frmTenpoMeisai.hidHonbuTanKa.value)){
+					apintKousin = 1;
+				}
 			}
 			//店舗単価
 			if ((document.frmTenpoMeisai.txtTenpoTanKa[apintIdx].value != "") && (document.frmTenpoMeisai.txtTenpoTanKa[apintIdx].value != null)){
-				
+				if (afChkNumber(frTenpomMeisai.txtTenpoTanKa,'店舗単価',7,2,10,false,agSoubahin,0)==false){
+				return false;
+				}
+				if (parseFloat(document.frmTenpoMeisai.txtTenpoTanKa.value) != parseFloat(document.frmTenpoMeisai.hidTenpoTanKa.value)){
+					apintKousin = 1;
+				}
 			}
 			
 			apintIdx = apintIdx +1
 		}
+		if (apintKousin == 1){
+			apstrRet = confirm("新単価開始日『" + parent.fraKensaku.frmSearch.DataFrom_Year.value + "/" 
+					+ parent.fraKensaku.frmSearch.DataFrom_Month.value + "/"
+					+ parent.fraKensaku.frmSearch.DataFrom_Day.value + "』で更新後、改頁します。" + "\r" + "よろしいですか？");
+			if (apstrRet == true){
+				
+			}
+			else{
+			
+			}
+		}
 	}
-	
+}
 
+//数値チェック
+function afChkNumber(apCtlNm,agstrMsg,aglngKeta,aglngKeta1,aglngKeta2,apblnBlk,apSouba,apKubun)
+{
+	if (apblnBlk==null || apblnBlk==true){
+		if (csFuncIsBlank(apCtlNm,agstrMsg)==false){return false};}		//ブランクチェック
+	csFuncToHankaku(apCtlNm);											//全角⇒半角
+	if (aglngKeta1 == 0){
+		if (csFuncIsNumeric(apCtlNm)==false){return false};					//数値チェック
+	}
+	else{
+		if (csFuncIsNumeric2(apCtlNm,aglngKeta,aglngKeta1)==false){return false};		//数値チェック
+	}
+	if (csFuncChkLength(apCtlNm,aglngKeta2)==false){return false};		//桁数チェック
+	if (apSouba.value!=2 && apCtlNm.value==0){
+		alert("相場品(通常),通常品の食材は単価を設定してください");
+		apCtlNm.focus();
+		return false;}
+	else{
+		if (apSouba.value==2 && apCtlNm.value==0 && apKubun==0){
+			alert("相場品の食材は店舗単価を設定してください");
+			apCtlNm.focus();
+			return false;}
+		}
+	
 }
 
 </script>
@@ -380,11 +435,11 @@ Sub asEditHTML()
 			<TR style="height:14px" bgcolor="<% = apstrColor %>">
 				<!--本部新単価-->
 				<TD noWrap width="8%" align="center" >
-					<% =agTenpoTblData(4, apintI) %>
+					<INPUT type="hidden" name="hidHonbuTanKa" value="<% =agTenpoTblData(4, apintI) %>">
 				</TD>
 				<!--店舗新単価-->
 				<TD noWrap width="8%" align="center" >
-					<% =agTenpoTblData(6, apintI) %>
+					<INPUT type="hidden" name="hidTenpoTanKa" value="<% =agTenpoTblData(6, apintI) %>">
 				</TD>
 			</TR>
 			<% Next 
@@ -398,7 +453,7 @@ Sub asEditHTML()
 		<tr align="center">
 			<td>
 				<input type="button" name="btnUpdate" id="btnUpdate" style="HEIGHT: 25px; WIDTH: 110px" 
-				 value="更新" onclick="afTenpoUpData();">
+				 value="更新" onclick="afChkTenpoData();">
 			</td>
 			<td>
 				<input type="button" name="reset1" id="reset1" style="HEIGHT: 25px; WIDTH: 110px"
