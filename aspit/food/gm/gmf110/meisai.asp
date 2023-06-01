@@ -1844,6 +1844,41 @@ Sub asCommonHTML(ByVal vMode)
 <%	end if	%>
 			</select></td></tr>
 	<tr height="26px">
+		<td nowrap bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">営業所無しユーザ全営業所操作ﾌﾗｸﾞ</font></td>
+		<td nowrap bgcolor="<% = MASTER_TABLE_FIELD %>">
+		<%	if agintNoEigyoUserAllOperationFlg then %>
+			<input type="checkbox" name="chkNoEigyoUserAllOperationFlg" value="1" checked>営業所ログイン指定無しの場合、全営業所を参照可とする
+		<%	else %>
+			<input type="checkbox" name="chkNoEigyoUserAllOperationFlg" value="1">営業所ログイン指定無しの場合、全営業所を参照可とする
+		<%	end if %>
+		</td>
+	</tr>
+	<tr height="26px">
+		<td nowrap bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">利用規約ページ表示区分</font></td>
+		<td nowrap bgcolor="<% = MASTER_TABLE_FIELD %>">
+		<% select case cint(agintRiyoKikykuKubun) 
+			case 0	%>
+				<label>
+			        <input type="radio" name="radRiyoKikykuKubun" value="0" checked>表示しない
+			    </label>
+			    <label>
+			        <input type="radio" name="radRiyoKikykuKubun" value="1">表示する
+			    </label>
+			<% case 1 %>
+				<label>
+			        <input type="radio" name="radRiyoKikykuKubun" value="0">表示しない
+			    </label>
+			    <label>
+			        <input type="radio" name="radRiyoKikykuKubun" value="1" checked>表示する
+			    </label>
+			<% case 2 %>
+				<label>
+			        表示する　※同意済
+			    </label>
+		<%	end select	%>
+		</td>
+	</tr>
+	<tr height="26px">
 		<td nowrap bgcolor="<% = MASTER_TABLE_TITLE %>"colspan="2" align="center"><font color="white">緊急連絡先</font></td>
 	</tr>
 	<tr height="26px">
