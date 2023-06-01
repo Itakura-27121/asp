@@ -144,7 +144,7 @@ Dim agstrFDBMail					'FDB担当窓口ﾒｰﾙｱﾄﾞﾚｽ
 Dim agintFinetKbn					'Finet使用区分　→　FDB加入 項目名のみ変更 by清家
 
 Dim agintNoEigyoUserAllOperationFlg	'営業所無しユーザ全営業所操作フラグ
-Dim agintRiyoKikykuKubun			'利用規約表示区分
+Dim agintRiyoKiyakuKubun			'利用規約表示区分
 
 Dim agintKinkyuID					'【緊急】ID
 Dim aglngKinkyuFax					'【緊急】FAX
@@ -1012,14 +1012,14 @@ function afGetData()
 	aglngKaishiNo = objRS("自社開始伝票番号")		
 	aglngSyuryoNo = objRS("自社終了伝票番号")	
 	aglngSaisyuNo = objRS("自社最終伝票番号")
-	agstrJyutyusv = objRS("受注ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ")
-	agstrJyutyulocal = objRS("受注ﾃﾞｰﾀﾛｰｶﾙﾊﾟｽ") 
-	agstrSyukkosv = objRS("出庫ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ")
-	agstrSyukkolocal = objRS("出庫ﾃﾞｰﾀﾛｰｶﾙﾊﾟｽ")
-	agstrShiharaisv = objRS("支払ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ")
-	agstrShiharailocal = objRS("支払ﾃﾞｰﾀﾛｰｶﾙﾊﾟｽ")
-	agstrSyokuzaisv = objRS("食材ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ")
-	agstrSyokuzailocal = objRS("食材ﾃﾞｰﾀﾛｰｶﾙﾊﾟｽ")
+	agstrJyutyusv = objRS("受注データサーバーパス")
+	agstrJyutyulocal = objRS("受注データローカルパス") 
+	agstrSyukkosv = objRS("出庫データサーバーパス")
+	agstrSyukkolocal = objRS("出庫データローカルパス")
+	agstrShiharaisv = objRS("支払データサーバーパス")
+	agstrShiharailocal = objRS("支払データローカルパス")
+	agstrSyokuzaisv = objRS("食材データサーバーパス")
+	agstrSyokuzailocal = objRS("食材データローカルパス")
 	agintFtpErr = objRS("FTPｴﾗｰ送信区分")
 	agintFDBKbn = objRS("FDB使用区分") 
 	agstrFDBMail = objRS("FDB担当窓口ﾒｰﾙｱﾄﾞﾚｽ")	
@@ -1028,7 +1028,7 @@ function afGetData()
     agstrSeikyusyoHakkouZigyosyaNo  = Replace(objRS("適格請求書発行事業者登録番号"), INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO, "", 1, 1)
     agintDaihyoTaxRateKubun = objRS("消費税率区分")
     agintNoEigyoUserAllOperationFlg = objRS("営業所無しユーザ全営業所操作フラグ") 
-	agintRiyoKikykuKubun = objRS("利用規約表示区分") 
+	agintRiyoKiyakuKubun = objRS("利用規約表示区分") 
 	
 	objRS.close
 '	call cfCloseDatabase
@@ -1856,24 +1856,25 @@ Sub asCommonHTML(ByVal vMode)
 	<tr height="26px">
 		<td nowrap bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">利用規約ページ表示区分</font></td>
 		<td nowrap bgcolor="<% = MASTER_TABLE_FIELD %>">
-		<% select case cint(agintRiyoKikykuKubun) 
+		<% select case cint(agintRiyoKiyakuKubun) 
 			case 0	%>
 				<label>
-			        <input type="radio" name="radRiyoKikykuKubun" value="0" checked>表示しない
+			        <input type="radio" name="radRiyoKiyakuKubun" value="0" checked>表示しない
 			    </label>
 			    <label>
-			        <input type="radio" name="radRiyoKikykuKubun" value="1">表示する
+			        <input type="radio" name="radRiyoKiyakuKubun" value="1">表示する
 			    </label>
 			<% case 1 %>
 				<label>
-			        <input type="radio" name="radRiyoKikykuKubun" value="0">表示しない
+			        <input type="radio" name="radRiyoKiyakuKubun" value="0">表示しない
 			    </label>
 			    <label>
-			        <input type="radio" name="radRiyoKikykuKubun" value="1" checked>表示する
+			        <input type="radio" name="radRiyoKiyakuKubun" value="1" checked>表示する
 			    </label>
 			<% case 2 %>
 				<label>
 			        表示する　※同意済
+                    <input type="hidden" name="radRiyoKiyakuKubun" value="2">
 			    </label>
 		<%	end select	%>
 		</td>

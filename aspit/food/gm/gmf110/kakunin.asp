@@ -359,15 +359,16 @@ Sub asEditHTML()
 	<tr height="26px">
 		<td bgcolor=<% = MASTER_TABLE_TITLE %>><font color="white">利用規約ページ表示区分</font></td>
 		<td nowrap bgcolor=<% = MASTER_TABLE_FIELD %>>
-            <%　if Request("radRiyoKikykuKubun") = "0" then %>
-                &nbsp;<label>表示しない</label>
-            <%	else if Request("radRiyoKikykuKubun") = "1" then %>
-                &nbsp;<label>表示する</label>
-            <%	else %>
-                &nbsp;<label>表示する　※同意済</label>
-		    <%	end if %>
+            <% select case Request("radRiyoKiyakuKubun")
+                case 0	%>
+                    &nbsp;<label>表示しない</label>
+                <% case 1 %>
+                    &nbsp;<label>表示する</label>
+                <% case 2 %>
+                    &nbsp;<label>表示する　※同意済</label>
+		    <% end select %>
             &nbsp;<label></label>
-		<input type="hidden" name="radRiyoKikykuKubun" value="<% = Request("radRiyoKikykuKubun") %>"></td>
+		<input type="hidden" name="radRiyoKiyakuKubun" value="<% = Request("radRiyoKiyakuKubun") %>"></td>
 	</tr>  
 	<tr height="26px">
 		<td nowrap bgcolor="<% = MASTER_TABLE_TITLE %>"colspan="2" align="center"><font color="white">緊急連絡先</font></td>
