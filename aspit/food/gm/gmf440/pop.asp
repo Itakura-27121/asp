@@ -30,15 +30,67 @@
 //ブラウザの戻るボタンを無効化
 history.forward();
 //-->
+
+function afTenpoUpData(){
+	var apintIdx;
+	var apintKousin;
+	var apstrRet;
+	var apstrHonbuTan
+	var apstrTenpoTan
+	var apFlg=0;
+	
+	apintKousin = 0;
+	if(document.frmTenpoMeisai.agintDispCnt.value == 1){
+		if (((document.frmTenpoMeisai.txtHonbuTanKa.value!="") && (document.frmTenpoMeisai.txtTenpoTanKa.value==""))
+			|| ((document.frmTenpoMeisai.txtTenpoTanKa.value!="") && (document.frmTenpoMeisai.txtHonbuTanKa.value==""))){
+				alert("両方の売価を設定して下さい");
+				return false;
+		}
+		//本部売価
+		if ((document.frmTenpoMeisai.txtHonbuTanKa.value != "") && (document.frmTenpoMeisai.txtHonbuTanKa.value != null)){
+		
+		}
+		//店舗単価
+		if ((document.frmTenpoMeisai.txtTenpoTanKa.value != "") && (document.frmTenpoMeisai.txtTenpoTanKa.value != null)){
+		
+		}
+	}
+	else{
+		apintIdx = 0;
+		while (apintIdx < document.frmTenpoMeisai.agintDispCnt.value ){
+			if (((parent.fraMeisai.document.frmTenpoMeisai.txtHonbuTanKa[apintIdx].value!="") && (parent.fraMeisai.document.frmTenpoMeisai.txtTenpoTanKa[apintIdx].value==""))
+				|| ((parent.fraMeisai.document.frmTenpoMeisai.txtTenpoTanKa[apintIdx].value!="") && (parent.fraMeisai.document.frmTenpoMeisai.txtHonbuTanKa[apintIdx].value=="")){
+					apFlg=1;	
+			}
+			//本部売価
+			if ((document.frmTenpoMeisai.txtHonbuTanKa[apintIdx].value != "") && (document.frmTenpoMeisai.txtHonbuTanKa[apintIdx].value != null)){
+				
+			}
+			//店舗単価
+			if ((document.frmTenpoMeisai.txtTenpoTanKa[apintIdx].value != "") && (document.frmTenpoMeisai.txtTenpoTanKa[apintIdx].value != null)){
+				
+			}
+			
+			apintIdx = apintIdx +1
+		}
+	}
+	
+
+}
+
 </script>
 <%
 Dim agSyokuzaiId        '食材ID
 Dim agSyokuzaiName      '食材名称
 Dim agKikaku            '規格
 Dim agSoubahin          '相場品区分
-Dim agTankaFromDate     '新単価開始日
+Dim agTankaFromUpDate   '更新条件新単価開始日
+Dim agKigyoCd           '企業CD
 
 Dim agstrSQL            'SQL文
+Dim agTenpoTblData()    '検索結果データ
+Dim agTenpoCnt          '店舗カウント
+Dim agintDispCnt	    '表示明細数
 
 Dim apblnConst_DebugMode    'デバッグモード
 
@@ -62,13 +114,13 @@ Sub asMain()
 	
 	'フィールド項目セット
 	agSyokuzaiId = Request("hidSyokuzaiId")
-	agTankaFromDate = Request("hidTankaFromNen") & "/" & right("00" & Request("hidTankaFromTuki"),2) & "/" & right("00" & Request("hidTankaFromHi"),2)
+	agTankaFromUpDate = Request("hidTankaFromNen") & "/" & right("00" & Request("hidTankaFromTuki"),2) & "/" & right("00" & Request("hidTankaFromHi"),2)
 
 	'明細上部データ取得
 	Call asSyokuzaiGetData(agSyokuzaiId)
 	
 	'明細データ取得
-	Call asGetData()
+	Call asTenpoGetData(agSyokuzaiId, agKigyoCd)
 	
 	'HTML表示
 	Call asEditHTML()
@@ -88,8 +140,9 @@ sub asSyokuzaiGetData(apSyokuzaiId)
 '*  更新履歴　: 2023/05/30 Ver 001 版数を001とする  by 山下
 '************************************************************************
 	Dim xParameterList
-	Dim apTempCnt
-	Dim apTempTbl()
+	Dim apSQL
+	Dim apCnt
+	Dim apTbl()
 
 	'データベース接続
 	call cfConnectDatabase
@@ -97,12 +150,12 @@ sub asSyokuzaiGetData(apSyokuzaiId)
 	
 	Set xParameterList = New ParameterList
 	'SQL文作成
-	agstrSQL = "SELECT 業者食材名称,規格,相場品区分 "
-	agstrSQL = agstrSQL & "FROM M_業者企業食材 "
-	agstrSQL = agstrSQL & "WHERE 業者食材CD = ? " 
+	apSQL = "SELECT 業者食材名称,規格,相場品区分,企業CD "
+	apSQL = apSQL & "FROM M_業者企業食材 "
+	apSQL = apSQL & "WHERE 業者食材CD = ? " 
 	Call xParameterList.AddVarchar(apSyokuzaiId, 13)   '食材ID:Varchar(13)
 
-	Select Case cfMkArraySearchData_Param(agstrSQL, xParameterList, apTempCnt, apTempTbl, "asSyokuzaiGetData(pop.asp)", SESSION("PROCID"), apblnConst_DebugMode)
+	Select Case cfMkArraySearchData_Param(apSQL, xParameterList, apCnt, apTbl, "asSyokuzaiGetData(pop.asp)", SESSION("PROCID"), apblnConst_DebugMode)
 	Case SQL_NG
 		Set xParameterList = Nothing
 		Exit Sub
@@ -110,9 +163,10 @@ sub asSyokuzaiGetData(apSyokuzaiId)
 	    Set xParameterList = Nothing
 		Exit Sub
 	Case Else
-	    agSyokuzaiName = apTempTbl(0,0)
-	    agKikaku = apTempTbl(1,0)
-	    agSoubahin = apTempTbl(2,0)
+	    agSyokuzaiName = apTbl(0,0)
+	    agKikaku = apTbl(1,0)
+	    agSoubahin = apTbl(2,0)
+	    agKigyoCd = apTbl(3,0)
 	End Select
 	
 	Set xParameterList = Nothing
@@ -123,7 +177,7 @@ End Sub
 %>
 
 <%
-sub asGetData()
+sub asTenpoGetData(apSyokuzaiId, apKigyoCd)
 '************************************************************************
 '*  関数名　　: sub afGetData()
 '*  版数　　　: 001
@@ -133,7 +187,40 @@ sub asGetData()
 '*  備考　　　:
 '*  更新履歴　: 2023/05/30 Ver 001 版数を001とする  by 山下
 '************************************************************************
+	Dim xParameterList
 
+	'データベース接続
+	call cfConnectDatabase
+	
+	
+	Set xParameterList = New ParameterList
+	'SQL文作成
+	agstrSQL = "SELECT M_業者企業食材_店舗毎.店舗CD,店舗名称,業者新単価開始日,業者本部旧売価,業者本部新売価,業者店舗旧売価,業者店舗新売価, "
+	agstrSQL = agstrSQL & "CASE WHEN (業者本部旧売価<>本部旧売価 OR 業者本部新売価<>本部新売価 OR 業者店舗旧売価<>店舗旧売価 OR 業者店舗新売価<>店舗新売価) "
+	agstrSQL = agstrSQL & "THEN 'UNMATCH' ELSE 'MATCH' END "
+	agstrSQL = agstrSQL & "FROM M_業者企業食材_店舗毎 LEFT JOIN M_店舗 ON M_業者企業食材_店舗毎.店舗CD = M_店舗.店舗CD "
+	agstrSQL = agstrSQL & "AND 企業CD = ? "
+	Call xParameterList.AddNumeric(apKigyoCd, 8, 0)   '店舗:Numeric(8, 0)
+	agstrSQL = agstrSQL & "WHERE 食材ID = ? " 
+	Call xParameterList.AddNumeric(apSyokuzaiId, 12, 0)   '食材ID:Numeric(12, 0)
+
+	Select Case cfMkArraySearchData_Param(agstrSQL, xParameterList, agTenpoCnt, agTenpoTblData, "asSyokuzaiGetData(pop.asp)", SESSION("PROCID"), apblnConst_DebugMode)
+	Case SQL_NG
+		call asErrorHTML
+		Set xParameterList = Nothing
+		Exit Sub
+	Case SQL_DATA_NONE
+		call asNullHTML
+	    Set xParameterList = Nothing
+		Exit Sub
+	Case Else
+		
+	End Select
+	
+	Set xParameterList = Nothing
+	
+	'データベース接続解除
+	call cfCloseDatabase
 
 End Sub
 %>
@@ -149,6 +236,9 @@ Sub asEditHTML()
 '*  備考        :
 '*  更新履歴　: 2023/05/30 Ver 001 版数を001とする  by 山下
 '************************************************************************
+	Dim apintI
+	Dim apstrColor		'bgcolor
+	Dim xIndex
 
 %>
 <body>
@@ -192,11 +282,12 @@ Sub asEditHTML()
 					<FONT color="white">更新条件新単価開始日</FONT>
 				</td>
 				<td nowrap width="250px" HEIGHT="20px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-					<% =agTankaFromDate %>
+					<% =agTankaFromUpDate %>
 				</td>
 			</tr>
 		</table>
 	</div>
+	<form action="pop.asp" method="post" name="frmTenpoMeisai" target="fraTenpoMeisai" onsubmit="return false">
 	<center>
 	<!--店舗毎単価の明細表示-->
 		<div style="margin: 20px">
@@ -239,25 +330,75 @@ Sub asEditHTML()
 					<FONT color="white">店舗新単価</FONT>
 				</TD>
 			</TR>			
+		<!--明細を表示する-->
+			<%  For apintI = 0 To agTenpoCnt-1 
+				'単価アンマッチ時のbgcolor変更
+				if agTenpoTblData(7,apintI) = "UNMATCH" then
+					apstrColor = MASTER_TABLE_SUBFIELD
+				else
+					apstrColor = MASTER_TABLE_FIELD
+				end if
+				
+				if ubound(agTenpoTblData,2)=0 then
+					xIndex=""
+				else
+					xIndex="[" & apintI & "]"
+				end if
+			%>
+			<TR style="height:14px" bgcolor="<% = apstrColor %>">
+				<!--店舗CD-->
+				<TD noWrap width="10%" align="center" rowspan="2" >
+					<% =agTenpoTblData(0, apintI) %>
+				</TD>
+				<!--店舗名称-->
+				<TD noWrap width="28%" align="center" rowspan="2" >
+					<% =agTenpoTblData(1, apintI) %>
+				</TD>
+				<!--新単価開始日-->
+				<TD noWrap width="8%" align="center" rowspan="2" >
+					<% =agTenpoTblData(2, apintI) %>
+				</TD>
+				<!--本部単価-->
+				<TD noWrap width="8%" align="center" >
+					<% =agTenpoTblData(3, apintI) %>
+				</TD>
+				<!--本部変更後単価-->
+				<TD noWrap width="8%" align="center" rowspan="2" >
+					<input name="txtHonbuTanKa" maxlength="10" value="" style="width: 100%;height: 20px;text-align:right" 
+					onchange="if (((document.frmTenpoMeisai.txtTenpoTanKa<%=xIndex%>.value==0||document.frmTenpoMeisai.txtTenpoTanKa<%=xIndex%>.value=='')==true))
+					{document.frmTenpoMeisai.txtTenpoTanKa<%=xIndex%>.value=this.value;}" onfocus="this.focus();">
+				</TD>
+				<!--店舗単価-->
+				<TD noWrap width="8%" align="center" >
+					<% =agTenpoTblData(5, apintI) %>
+				</TD>
+				<!--店舗変更後単価-->
+				<TD noWrap width="8%" align="center" rowspan="2" >
+					<input name="txtTenpoTanKa" maxlength="10" value="" style="width: 100%;height: 20px;text-align:right" onfocus="this.focus();">
+				</TD>
+			</TR>
+			<TR style="height:14px" bgcolor="<% = apstrColor %>">
+				<!--本部新単価-->
+				<TD noWrap width="8%" align="center" >
+					<% =agTenpoTblData(4, apintI) %>
+				</TD>
+				<!--店舗新単価-->
+				<TD noWrap width="8%" align="center" >
+					<% =agTenpoTblData(6, apintI) %>
+				</TD>
+			</TR>
+			<% Next 
+				agintDispCnt = apintI
+			%>
 		</TABLE>
 		</div>
-		<div>
-		<!--明細を表示する-->
-		<TABLE  ALIGN="left" BORDER="1" CELLSPACING="1" CELLPADDING="1" 
-			   bordercolor		="<% = MASTER_TABLE_BORDERCOLOR %>" 
-			   bordercolordark	="<% = MASTER_TABLE_BORDERCOLORDARK %>" 
-			   bordercolorlight	="<% = MASTER_TABLE_BORDERCOLORLIGHT %>"
-			   WIDTH="90%">
-		<?
-		</div>
-
 		<div>
 		<!--ボタンの表示-->
 		<table align="center" border="0" cellPadding="0" cellSpacing="2" width="340px">
 		<tr align="center">
 			<td>
 				<input type="button" name="btnUpdate" id="btnUpdate" style="HEIGHT: 25px; WIDTH: 110px" 
-				 value="更新" onclick="<!--更新処理-->;">
+				 value="更新" onclick="afTenpoUpData();">
 			</td>
 			<td>
 				<input type="button" name="reset1" id="reset1" style="HEIGHT: 25px; WIDTH: 110px"
@@ -270,10 +411,109 @@ Sub asEditHTML()
 		</tr>
 		</table>
 		</div>
-		
 	</center>
+	</form>
 </body>
 </html>
 <%
 end Sub
+%>
+<%
+Sub asNullHTML()
+'************************************************************************
+'*  関数名　　: Sub asNullHTML() 
+'*  版数　　　: 001
+'*  機能概要　: 検索データ無し時のHTML文作成
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2023/05/31 Ver 001 版数を001とする  by 山下
+'************************************************************************
+
+	'HTML作成
+	%>
+	<BODY onload="CommandRedrawNone();">
+	<CENTER>
+	<table BORDER="0" CELLSPACING="0" CELLPADDING="0" align="center" height="100%" width="100%">
+		<tr align="center">
+			<td NOWRAP align="center">
+			<center>
+				<font color="red" size="4">
+				<strong>検索データはありませんでした
+				</strong>
+				</font>
+			</center>
+			</td>
+		</tr>
+	</table>
+	</CENTER>
+	</BODY>
+	</HTML>
+<%
+end sub
+%>
+<%
+Sub asErrorHTML()
+'************************************************************************
+'*  関数名　　: Sub asErrorHTML() 
+'*  版数　　　: 001
+'*  機能概要　: エラー時のHTML文作成
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2001/03/26 Ver 001 版数を001とする  by 白石
+'************************************************************************
+
+	'HTML作成
+	%>
+	<BODY onload="CommandRedrawNone();">
+	<CENTER>
+	<table BORDER="0" CELLSPACING="0" CELLPADDING="0" align="center" height="100%" width="100%">
+		<tr align="center">
+			<td NOWRAP align="center">
+			<center>
+				<font color="red" size="4">
+				<strong>データベースエラー<br>管理者にお問い合わせください
+				</strong>
+				</font>
+			</center>
+			</td>
+		</tr>
+	</table>
+	</CENTER>
+	</BODY>
+	</HTML>
+<%
+end sub
+%>
+
+<%
+Sub afTenpoUpData()
+'************************************************************************
+'*  関数名　　: sub asTenpoUpData() 
+'*  機能概要　: 更新処理
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2001/03/26 Ver 001 版数を001とする  by 山下
+'************************************************************************
+	
+	afTenpoUpData = false
+	
+	'データベース接続
+	call cfConnectDatabase
+	
+	'▼▼トランザクションの開始▼▼
+    objConn.begintrans
+    
+    
+    
+    objConn.committrans
+    '▲▲トランザクションの終了▲▲
+    
+    'データベース接続解除
+	call cfCloseDatabase
+	asUpData = true
+
+End Sub
 %>
