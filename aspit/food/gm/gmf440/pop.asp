@@ -31,6 +31,16 @@
 history.forward();
 //-->
 
+<%
+	call csFuncIsBlank
+	call csFuncIsNumeric2
+	call csFuncToHankaku
+	call csFuncChkLength
+	call csFuncChkSQL
+	call csFuncChkZenkaku
+	call csFuncIsNumeric
+%>
+
 function afChkTenpoData(){
 	var apintIdx;
 	var apintKousin;
@@ -40,7 +50,7 @@ function afChkTenpoData(){
 	var apFlg=0;
 	
 	apintKousin = 0;
-	if(document.frmTenpoMeisai.agintDispCnt.value == 1){
+	if(document.frmTenpoMeisai.hidDispCnt.value == 1){
 		if (((document.frmTenpoMeisai.txtHonbuTanKa.value!="") && (document.frmTenpoMeisai.txtTenpoTanKa.value==""))
 			|| ((document.frmTenpoMeisai.txtTenpoTanKa.value!="") && (document.frmTenpoMeisai.txtHonbuTanKa.value==""))){
 				alert("両方の売価を設定して下さい");
@@ -67,26 +77,26 @@ function afChkTenpoData(){
 	}
 	else{
 		apintIdx = 0;
-		while (apintIdx < document.frmTenpoMeisai.agintDispCnt.value ){
-			if (((parent.fraTenpoMeisai.document.frmTenpoMeisai.txtHonbuTanKa[apintIdx].value!="") && (parent.fraTenpoMeisai.document.frmTenpoMeisai.txtTenpoTanKa[apintIdx].value==""))
-				|| ((parent.fraTenpoMeisai.document.frmTenpoMeisai.txtTenpoTanKa[apintIdx].value!="") && (parent.fraTenpoMeisai.document.frmTenpoMeisai.txtHonbuTanKa[apintIdx].value=="")){
+		while (apintIdx < document.frmTenpoMeisai.hidDispCnt.value ){
+			if (((frmTenpoMeisai.txtHonbuTanKa[apintIdx].value!="") && (frmTenpoMeisai.txtTenpoTanKa[apintIdx].value==""))
+				|| ((frmTenpoMeisai.txtTenpoTanKa[apintIdx].value!="") && (frmTenpoMeisai.txtHonbuTanKa[apintIdx].value==""))){
 					apFlg=1;	
 			}
 			//本部売価
 			if ((document.frmTenpoMeisai.txtHonbuTanKa[apintIdx].value != "") && (document.frmTenpoMeisai.txtHonbuTanKa[apintIdx].value != null)){
-				if (afChkNumber(frmTenpoMeisai.txtHonbuTanKa,'本部売価',7,2,10,false,agSoubahin,1)==false){
+				if (afChkNumber(document.frmTenpoMeisai.txtHonbuTanKa[apintIdx],'本部売価',7,2,10,false,frmTenpoMeisai.hidSoubahin,1)==false){
 				return false;
 				}
-				if (parseFloat(document.frmTenpoMeisai.txtHonbuTanKa.value) != parseFloat(document.frmTenpoMeisai.hidHonbuTanKa.value)){
+				if (parseFloat(document.frmTenpoMeisai.txtHonbuTanKa[apintIdx].value) != parseFloat(document.frmTenpoMeisai.hidHonbuTanKa[apintIdx].value)){
 					apintKousin = 1;
 				}
 			}
 			//店舗単価
 			if ((document.frmTenpoMeisai.txtTenpoTanKa[apintIdx].value != "") && (document.frmTenpoMeisai.txtTenpoTanKa[apintIdx].value != null)){
-				if (afChkNumber(frTenpomMeisai.txtTenpoTanKa,'店舗単価',7,2,10,false,agSoubahin,0)==false){
+				if (afChkNumber(document.frmTenpoMeisai.txtTenpoTanKa[apintIdx],'店舗単価',7,2,10,false,frmTenpoMeisai.hidSoubahin,0)==false){
 				return false;
 				}
-				if (parseFloat(document.frmTenpoMeisai.txtTenpoTanKa.value) != parseFloat(document.frmTenpoMeisai.hidTenpoTanKa.value)){
+				if (parseFloat(document.frmTenpoMeisai.txtTenpoTanKa[apintIdx].value) != parseFloat(document.frmTenpoMeisai.hidTenpoTanKa[apintIdx].value)){
 					apintKousin = 1;
 				}
 			}
@@ -94,15 +104,20 @@ function afChkTenpoData(){
 			apintIdx = apintIdx +1
 		}
 		if (apintKousin == 1){
-			apstrRet = confirm("新単価開始日『" + parent.fraKensaku.frmSearch.DataFrom_Year.value + "/" 
-					+ parent.fraKensaku.frmSearch.DataFrom_Month.value + "/"
-					+ parent.fraKensaku.frmSearch.DataFrom_Day.value + "』で更新後、改頁します。" + "\r" + "よろしいですか？");
+			apstrRet = confirm("新単価開始日『" + document.frmTenpoMeisai.hidTankaFromUpDate.value + "』で更新後、改頁します。" + "\r" + "よろしいですか？");
 			if (apstrRet == true){
-				
+				if (KaisibiChk() == false){
+					return false;
+				}
+				if ((apFlg==1)==true){
+					alert("両方の売価を設定して下さい");
+					return false;
+				}
+				<% Call afTenpoUpData %>
 			}
-			else{
-			
-			}
+		}
+		else{
+			alert("変更後単価が設定されていません");
 		}
 	}
 }
@@ -130,6 +145,24 @@ function afChkNumber(apCtlNm,agstrMsg,aglngKeta,aglngKeta1,aglngKeta2,apblnBlk,a
 			apCtlNm.focus();
 			return false;}
 		}
+	
+}
+
+//開始日妥当チェック
+function KaisibiChk()
+{
+	var apstrRet;
+	
+	apstrTo = document.frmTenpoMeisai.hidToNen.value + document.frmTenpoMeisai.hidToTuki.value + document.frmTenpoMeisai.hidToHi.value;
+	apstrFrom = document.frmTenpoMeisai.hidFromNen.value + document.frmTenpoMeisai.hidFromTuki.value + document.frmTenpoMeisai.hidFromHi.value;
+	
+	if ( apstrFrom > apstrTo){
+		apstrRet = confirm("新単価開始日に過去日付が設定されています。" + "\r" + "よろしいですか？");
+		if (apstrRet == false){
+			return false;
+		}
+		
+	}
 	
 }
 
@@ -461,12 +494,25 @@ Sub asEditHTML()
 			</td>
 			<td>
 				<input type="button" name="close1" id="close1" style="HEIGHT: 25px; WIDTH: 110px"
-				 value="閉じる" onclick="<!--閉じる処理-->;">
+				 value="閉じる" onclick="top.window.close();">
 			</td>
 		</tr>
 		</table>
 		</div>
 	</center>
+	
+	<input type="hidden" name="hidDispCnt" value="<%= agintDispCnt %>">
+	<input type="hidden" name="hidSoubahin" value="<% =agSoubahin %>">
+	<input type="hidden" name="hidTankaFromUpDate" value="<% =agTankaFromUpDate %>">
+	<input type="hidden" name="hidFromNen" value="<%=DatePart("yyyy",now)%>">
+	<input type="hidden" name="hidFromTuki" value="<%=right("00" & DatePart("m",now),2)%>">
+	<input type="hidden" name="hidFromHi" value="<%=right("00" & DatePart("d",now),2)%>">
+	<input type="hidden" name="hidToNen" value="<%=Request("hidTankaFromNen")%>">
+	<input type="hidden" name="hidToTuki" value="<%=right("00" & Request("hidTankaFromTuki"),2)%>">
+	<input type="hidden" name="hidToHi" value="<%=right("00" & Request("hidTankaFromHi"),2)%>">
+	
+	
+	
 	</form>
 </body>
 </html>
@@ -552,23 +598,22 @@ Sub afTenpoUpData()
 '*  備考　　　:
 '*  更新履歴　: 2001/03/26 Ver 001 版数を001とする  by 山下
 '************************************************************************
-	
-	afTenpoUpData = false
+
 	
 	'データベース接続
 	call cfConnectDatabase
 	
 	'▼▼トランザクションの開始▼▼
     objConn.begintrans
-    
-    
-    
+    %>
+    confirm("新単価開始日『』で更新後、改頁します。" + "\r" + "よろしいですか？");
+    <%
     objConn.committrans
     '▲▲トランザクションの終了▲▲
     
     'データベース接続解除
 	call cfCloseDatabase
-	asUpData = true
+
 
 End Sub
 %>
