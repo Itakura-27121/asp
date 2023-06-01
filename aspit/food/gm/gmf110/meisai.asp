@@ -44,6 +44,7 @@
 '*                : Rev 19.3.14 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分追加 by田原
 '*                : Rev 22.6.14　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '*                : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
+'*                : Rev 23.5.31　V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 森口
 '************************************************************************
 Const CON_DEBUG="Debug"
 
@@ -141,6 +142,9 @@ Dim agintFtpErr						'FTPｴﾗｰﾃﾞｰﾀ送信区分
 Dim agintFDBKbn						'FDB使用区分　→　食の安心情報サービス　項目名のみ変更 by清家
 Dim agstrFDBMail					'FDB担当窓口ﾒｰﾙｱﾄﾞﾚｽ
 Dim agintFinetKbn					'Finet使用区分　→　FDB加入 項目名のみ変更 by清家
+
+Dim agintNoEigyoUserAllOperationFlg	'営業所無しユーザ全営業所操作フラグ
+Dim agintRiyoKiyakuKubun			'利用規約表示区分
 
 Dim agintKinkyuID					'【緊急】ID
 Dim aglngKinkyuFax					'【緊急】FAX
@@ -1023,6 +1027,8 @@ function afGetData()
 	agstrFileOutputKubun = objRS("ﾌｧｲﾙ出力先区分")
     agstrSeikyusyoHakkouZigyosyaNo  = Replace(objRS("適格請求書発行事業者登録番号"), INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO, "", 1, 1)
     agintDaihyoTaxRateKubun = objRS("消費税率区分")
+    agintNoEigyoUserAllOperationFlg = objRS("営業所無しユーザ全営業所操作フラグ") 
+	agintRiyoKiyakuKubun = objRS("利用規約表示区分") 
 	
 	objRS.close
 '	call cfCloseDatabase
@@ -1837,6 +1843,42 @@ Sub asCommonHTML(ByVal vMode)
 			<option value="1" selected>加入</option>
 <%	end if	%>
 			</select></td></tr>
+	<tr height="26px">
+		<td nowrap bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">営業所無しユーザ全営業所操作ﾌﾗｸﾞ</font></td>
+		<td nowrap bgcolor="<% = MASTER_TABLE_FIELD %>">
+		<%	if agintNoEigyoUserAllOperationFlg then %>
+			<input type="checkbox" name="chkNoEigyoUserAllOperationFlg" value="1" checked>営業所ログイン指定無しの場合、全営業所を参照可とする
+		<%	else %>
+			<input type="checkbox" name="chkNoEigyoUserAllOperationFlg" value="1">営業所ログイン指定無しの場合、全営業所を参照可とする
+		<%	end if %>
+		</td>
+	</tr>
+	<tr height="26px">
+		<td nowrap bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">利用規約ページ表示区分</font></td>
+		<td nowrap bgcolor="<% = MASTER_TABLE_FIELD %>">
+		<% select case cint(agintRiyoKiyakuKubun) 
+			case 0	%>
+				<label>
+			        <input type="radio" name="radRiyoKiyakuKubun" value="0" checked>表示しない
+			    </label>
+			    <label>
+			        <input type="radio" name="radRiyoKiyakuKubun" value="1">表示する
+			    </label>
+			<% case 1 %>
+				<label>
+			        <input type="radio" name="radRiyoKiyakuKubun" value="0">表示しない
+			    </label>
+			    <label>
+			        <input type="radio" name="radRiyoKiyakuKubun" value="1" checked>表示する
+			    </label>
+			<% case 2 %>
+				<label>
+			        表示する　※同意済
+                    <input type="hidden" name="radRiyoKiyakuKubun" value="2">
+			    </label>
+		<%	end select	%>
+		</td>
+	</tr>
 	<tr height="26px">
 		<td nowrap bgcolor="<% = MASTER_TABLE_TITLE %>"colspan="2" align="center"><font color="white">緊急連絡先</font></td>
 	</tr>
