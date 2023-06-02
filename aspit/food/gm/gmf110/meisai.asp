@@ -309,6 +309,11 @@ sub asMain()
 	if cstr(agintFinetKbn)="" then
 		agintFinetKbn=0
 	end if
+
+    '営業所無しユーザ全営業所操作ﾌﾗｸﾞ
+    agintNoEigyoUserAllOperationFlg = Request("chkNoEigyoUserAllOperationFlg")
+    '利用規約ページ表示区分
+    agintRiyoKiyakuKubun = Request("radRiyoKiyakuKubun")
 		
 	'【緊急】ID		
 	agintKinkyuID = Request("hidKinkyuID")
@@ -2130,6 +2135,8 @@ on error resume next
             xStr =	xStr &	"適格請求書発行事業者登録番号 = '',"
         End If
 		xStr = xStr & "消費税率区分 = " & agintDaihyoTaxRateKubun & ","
+    	xStr = xStr & "営業所無しユーザ全営業所操作フラグ = " & agintNoEigyoUserAllOperationFlg & ","
+    	xStr = xStr & "利用規約表示区分 = " & agintRiyoKiyakuKubun & ","
 		xStr = xStr & "ユーザID = '" & aglngUserCd & "',"
 		xStr = xStr & "更新日付 = '" & cfSetDatetime() & "'"
 		xStr = xStr & " where 仕入先CD = " & aglngShiiresakiCd
