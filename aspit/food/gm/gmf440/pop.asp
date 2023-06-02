@@ -221,6 +221,7 @@ Dim agintDispCnt	    '表示明細数
 Dim agintResultFlg      '検索結果フラグ
 Dim aglngRecCnt			'更新件数
 Dim apblnAutoApproveFlg     '自動承認ﾌﾗｸﾞ
+Dim agintMode
 
 Dim agstrSysDate		    'システム日付
 
@@ -262,20 +263,23 @@ Sub asMain()
 	agintDispCnt = Request("hidDispCnt")
 	agKigyoCd = Request("hidKigyoCd")
 	agSId = Request("hidSId")
+	agintMode = Request("hidMode")
 
-		if Request("hidKousin") = 1 then
+	if Request("hidKousin") = 1 then
 	'更新処理
 		Call asTenpoUpData()
 	end if
 	
-	'明細上部データ取得
-	Call asSyokuzaiGetData(agSyokuzaiId)
-	
-	'明細データ取得
-	Call asTenpoGetData(agSyokuzaiId, agKigyoCd)
-	
-	'HTML表示
-	Call asEditHTML()
+	if agintMode = 0 then
+		'明細上部データ取得
+		Call asSyokuzaiGetData(agSyokuzaiId)
+		
+		'明細データ取得
+		Call asTenpoGetData(agSyokuzaiId, agKigyoCd)
+		
+		'HTML表示
+		Call asEditHTML()
+	end if
 
 
 	
@@ -624,6 +628,7 @@ Sub asEditHTML()
 	<input type="hidden" name="hidTankaTekiyouKbn" value="<%=agintTankaTekiyouKbn%>">
 	<input type="hidden" name="hidKigyoCd" value="<%=agKigyoCd%>">
 	<input type="hidden" name="hidSId" value="<%=agSId%>">
+	<input type="hidden" name="hidmode" value="0">
 	
 	</form>
 </body>
@@ -714,7 +719,6 @@ Sub asTenpoUpData()
 	Dim Idx
 	Dim apstrTemp	'業者新単価開始日格納用
 	Dim apintAutoApproveKubun   '自動承認区分
-	Dim agintMode
 	Dim apintShoninKubun        '承認区分
 	Dim apblnSoubahinFlg        '相場品ﾌﾗｸﾞ
 	Dim apblnShoninTsuchiFlg    '相場品の売価変更通知ﾌﾗｸﾞ
