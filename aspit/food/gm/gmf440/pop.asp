@@ -63,6 +63,8 @@ function afChkTenpoData(){
 			}
 			if (parseFloat(document.frmTenpoMeisai.txtHonbuTanKa.value) != parseFloat(document.frmTenpoMeisai.hidHonbuTanKa.value)){
 				apintKousin = 1;
+				document.frmTenpoMeisai.hidUpData1.value = 1;
+				document.frmTenpoMeisai.hidUpData2.value = 1;
 			}
 		}
 		//店舗単価
@@ -72,6 +74,8 @@ function afChkTenpoData(){
 			}
 			if (parseFloat(document.frmTenpoMeisai.txtTenpoTanKa.value) != parseFloat(document.frmTenpoMeisai.hidTenpoTanKa.value)){
 				apintKousin = 1;
+				document.frmTenpoMeisai.hidUpData1.value = 1;
+				document.frmTenpoMeisai.hidUpData2.value = 1;
 			}
 		}
 	}
@@ -89,6 +93,8 @@ function afChkTenpoData(){
 				}
 				if (parseFloat(document.frmTenpoMeisai.txtHonbuTanKa[apintIdx].value) != parseFloat(document.frmTenpoMeisai.hidHonbuTanKa[apintIdx].value)){
 					apintKousin = 1;
+					document.frmTenpoMeisai.hidUpData1[apintIdx].value = 1;
+					document.frmTenpoMeisai.hidUpData2[apintIdx].value = 1;
 				}
 			}
 			//店舗単価
@@ -98,6 +104,8 @@ function afChkTenpoData(){
 				}
 				if (parseFloat(document.frmTenpoMeisai.txtTenpoTanKa[apintIdx].value) != parseFloat(document.frmTenpoMeisai.hidTenpoTanKa[apintIdx].value)){
 					apintKousin = 1;
+					document.frmTenpoMeisai.hidUpData1[apintIdx].value = 1;
+					document.frmTenpoMeisai.hidUpData2[apintIdx].value = 1;
 				}
 			}
 			
@@ -185,19 +193,34 @@ function afSet_Focus()
 
 </script>
 <%
-Dim agSyokuzaiId        '食材ID
+
+'■定数宣言
+    '--自動承認区分--
+    Const P_CON_AUTOAPPROVE_KUBUN_NONE          = 0  '承認なし
+    Const P_CON_AUTOAPPROVE_KUBUN_SHINKI_ONLY   = 1  '承認あり（新規のみ）
+    Const P_CON_AUTOAPPROVE_KUBUN_KOUSHIN_ONLY  = 2  '承認あり（更新のみ）
+    Const P_CON_AUTOAPPROVE_KUBUN_BOTH          = 3  '承認あり（新規食材・更新食材両方'--承認区分
+    '--承認区分--
+    Const P_CON_SHONIN_KUBUN_UNAPPROVED_SHINKI       = 0    '未承認（新規）
+    Const P_CON_SHONIN_KUBUN_UNAPPROVED_KOUSHIN      = 1    '未承認（更新）
+    Const P_CON_SHONIN_KUBUN_APPROVED                = 2    '承認済
+
+Dim agSyokuzaiId        '食材ID(M_業者企業食材_店舗毎)
 Dim agSyokuzaiName      '食材名称
 Dim agKikaku            '規格
 Dim agSoubahin          '相場品区分
 Dim agTankaFromUpDate   '更新条件新単価開始日
 Dim agKigyoCd           '企業CD
 Dim agintTankaTekiyouKbn	'抽出条件: 単価適用区分
+Dim agSId               '食材ID(M_業者企業食材)
 
 Dim agstrSQL            'SQL文
 Dim agTenpoTblData()    '検索結果データ
 Dim agTenpoCnt          '店舗カウント
 Dim agintDispCnt	    '表示明細数
 Dim agintResultFlg      '検索結果フラグ
+Dim aglngRecCnt			'更新件数
+Dim apblnAutoApproveFlg     '自動承認ﾌﾗｸﾞ
 
 Dim agstrSysDate		    'システム日付
 
@@ -223,6 +246,9 @@ Sub asMain()
 '************************************************************************
 
 	
+	'セッションの値設定
+	Call cfSessionSet
+	
 	'セッションチェック
 	if not cfSessionChk then exit sub
 	
@@ -234,7 +260,8 @@ Sub asMain()
 	agTankaFromUpDate = Request("hidTankaFromNen") & "/" & right("00" & Request("hidTankaFromTuki"),2) & "/" & right("00" & Request("hidTankaFromHi"),2)
 	agintTankaTekiyouKbn  = Request("hidTankaTekiyouKbn")
 	agintDispCnt = Request("hidDispCnt")
-
+	agKigyoCd = Request("hidKigyoCd")
+	agSId = Request("hidSId")
 
 		if Request("hidKousin") = 1 then
 	'更新処理
@@ -277,7 +304,7 @@ sub asSyokuzaiGetData(apSyokuzaiId)
 	
 	Set xParameterList = New ParameterList
 	'SQL文作成
-	apSQL = "SELECT 業者食材名称,規格,相場品区分,企業CD "
+	apSQL = "SELECT 業者食材名称,規格,相場品区分,企業CD,食材ID "
 	apSQL = apSQL & "FROM M_業者企業食材 "
 	apSQL = apSQL & "WHERE 業者食材CD = ? " 
 	Call xParameterList.AddVarchar(apSyokuzaiId, 13)   '食材ID:Varchar(13)
@@ -294,6 +321,7 @@ sub asSyokuzaiGetData(apSyokuzaiId)
 	    agKikaku = apTbl(1,0)
 	    agSoubahin = apTbl(2,0)
 	    agKigyoCd = apTbl(3,0)
+	    agSId = apTbl(4,0)
 	End Select
 	
 	Set xParameterList = Nothing
@@ -327,6 +355,7 @@ sub asTenpoGetData(apSyokuzaiId, apKigyoCd)
 	agstrSQL = agstrSQL & "THEN 'UNMATCH' ELSE 'MATCH' END "
 	agstrSQL = agstrSQL & ", CASE WHEN 業者店舗旧単価適用区分 IS NULL THEN '2' ELSE 業者店舗旧単価適用区分 END "
 	agstrSQL = agstrSQL & ", CASE WHEN 業者店舗新単価適用区分 IS NULL THEN '2' ELSE 業者店舗新単価適用区分 END "
+	agstrSQL = agstrSQL & ", 登録ユーザID "
 	agstrSQL = agstrSQL & "FROM M_業者企業食材_店舗毎 LEFT JOIN M_店舗 ON M_業者企業食材_店舗毎.店舗CD = M_店舗.店舗CD "
 	agstrSQL = agstrSQL & "AND 企業CD = ? "
 	Call xParameterList.AddNumeric(apKigyoCd, 8, 0)   '店舗:Numeric(8, 0)
@@ -418,7 +447,7 @@ Sub asEditHTML()
 			</tr>
 		</table>
 	</div>
-	<form action="pop.asp" method="post" name="frmTenpoMeisai" target="fraTenpoMeisai" onsubmit="return false">
+	<form action="pop.asp" method="post" name="frmTenpoMeisai" target="subWindow" onsubmit="return false">
 	<center>
 	<!--店舗毎単価の明細表示-->
 		<div style="margin: 20px">
@@ -537,17 +566,20 @@ Sub asEditHTML()
 			</TR>
 			<TR style="height:14px" bgcolor="<% = apstrColor %>">
 				<!--本部新単価-->
-				<TD noWrap width="8%" align="center" >
-					<INPUT type="hidden" name="hidHonbuTanKa" value="<% =agTenpoTblData(4, apintI) %>">
+				<TD noWrap width="8%" align="center" ><% =Formatnumber(agTenpoTblData(4, apintI),2,-1,0,0) %>
+					<INPUT type="hidden" name="hidHonbuTanKa" value="<% =Formatnumber(agTenpoTblData(4, apintI),2,-1,0,0) %>">
 				</TD>
 				<!--店舗新単価-->
-				<TD noWrap width="8%" align="center" >
+				<TD noWrap width="8%" align="center" ><% = Formatnumber(afCalcTenpoTanka(agTenpoTblData(4, apintI),agTenpoTblData(6, apintI),apNewTankaTekiyouKbn),2,-1,0,0) %>
 					<INPUT type="hidden" name="hidTenpoTanKa" value="<% = Formatnumber(afCalcTenpoTanka(agTenpoTblData(4, apintI),agTenpoTblData(6, apintI),apNewTankaTekiyouKbn),2,-1,0,0) %>">
 				</TD>
 				<TD nowrap width="80px" height="10px" align="center">
 					<%	Call asTankaTekiyouKbnHTML(apNewTankaTekiyouKbn) %>
 				</TD>
 			</TR>
+			<INPUT type="hidden" name="hidUserID" value="<%= agTenpoTblData(10,apintI) %>">
+			<input type="hidden" name="hidUpData1"value="0">	
+			<input type="hidden" name="hidUpData2" value="0">
 			<% Next 
 				agintDispCnt = apintI
 			%>
@@ -590,6 +622,8 @@ Sub asEditHTML()
 	<input type="hidden" name="hidTankaFromTuki" value="<%= Request("hidTankaFromTuki") %>">
 	<input type="hidden" name="hidTankaFromHi" value="<%= Request("hidTankaFromHi") %>">
 	<input type="hidden" name="hidTankaTekiyouKbn" value="<%=agintTankaTekiyouKbn%>">
+	<input type="hidden" name="hidKigyoCd" value="<%=agKigyoCd%>">
+	<input type="hidden" name="hidSId" value="<%=agSId%>">
 	
 	</form>
 </body>
@@ -682,7 +716,6 @@ Sub asTenpoUpData()
 	Dim apintAutoApproveKubun   '自動承認区分
 	Dim agintMode
 	Dim apintShoninKubun        '承認区分
-	Dim apblnAutoApproveFlg     '自動承認ﾌﾗｸﾞ
 	Dim apblnSoubahinFlg        '相場品ﾌﾗｸﾞ
 	Dim apblnShoninTsuchiFlg    '相場品の売価変更通知ﾌﾗｸﾞ
 	Dim apstrMsg	'ﾒｯｾｰｼﾞ
@@ -696,13 +729,13 @@ Sub asTenpoUpData()
     objConn.begintrans
     for Idx=1 to cInt(agintDispCnt)
     
-    	xStr ="select 業者新単価開始日 from M_業者企業食材" 
+    if	(Request("hidUpData1")(Idx) = 1) or (Request("hidUpData2")(Idx) = 1) then
+    	xStr ="select 業者新単価開始日 from M_業者企業食材_店舗毎" 
 		xStr = xStr & " where 食材ID = " & agSyokuzaiId
 		xStr = xStr & " AND 店舗CD = " & Request("hidTenpoCd")(Idx)
 		
 		agintResultFlg = cfGetSearchData(xStr,apstrTemp,false)
 		
-		if objRS.EOF then
 			if agintResultFlg = SQL_DATA_NONE then
 				'データがすでに削除されている時の処理
 %>
@@ -731,7 +764,7 @@ Sub asTenpoUpData()
 	                End If
 					
 					'食材の承認区分の取得
-	                If Not afGetShokuzaiShoninKubun(agSyokuzaiId,apintShoninKubun) Then
+	                If Not afGetShokuzaiShoninKubun(agSId,apintShoninKubun) Then
 	                    agintMode = 99
 						objConn.rollbacktrans	'ロールバック
 						exit for
@@ -753,7 +786,7 @@ Sub asTenpoUpData()
 	                End Select
 	                
 	                '対象の食材が相場品かどうかの取得
-	                If Not afGetShokuzaiSoubahinKubun(agSyokuzaiId, apintShoninKubun, apblnSoubahinFlg) Then
+	                If Not afGetShokuzaiSoubahinKubun(agSId, apintShoninKubun, apblnSoubahinFlg) Then
 	                    agintMode = 99
 						objConn.rollbacktrans	'ロールバック
 						exit for
@@ -782,8 +815,11 @@ Sub asTenpoUpData()
 						xStr = xStr & ",M_業者企業食材_店舗毎.修正ﾕｰｻﾞID='" & Session("LogonID") & "'"		'修正ユーザーＩＤ
 						xStr = xStr & ",M_業者企業食材_店舗毎.修正日付='" & agstrSysDate & "'"			'修正日付					
 					End If
-					if Request("hidKousin")(Idx) = 1	then
+					if Request("hidUpData1")(Idx) = 1	then
 						xStr = xStr & ",M_業者企業食材_店舗毎.業者本部新売価 =" & Formatnumber(Request("txtHonbuTanKa")(Idx),2,-1,0,0)	'本部新売価
+					end if
+					
+					if Request("hidUpData2")(Idx) = 1	then
 						xStr = xStr & ",M_業者企業食材_店舗毎.業者店舗新売価 =" & Formatnumber(Request("txtTenpoTanKa")(Idx),2,-1,0,0)	'店舗新売価
 					end if
 					
@@ -791,10 +827,12 @@ Sub asTenpoUpData()
 						xStr = xStr & ",M_業者企業食材_店舗毎.業者前回新単価開始日=M_業者企業食材_店舗毎.業者新単価開始日"
 						xStr = xStr & ", M_業者企業食材_店舗毎.業者店舗旧単価適用区分 = M_業者企業食材_店舗毎.業者店舗新単価適用区分 "
 						xStr = xStr & ", M_業者企業食材_店舗毎.業者店舗新単価適用区分 = " & agintTankaTekiyouKbn
-						if Request("hidKousin")(Idx) = 1	then
+						if Request("hidUpData1")(Idx) = 1	then
 							xStr = xStr & ",M_業者企業食材_店舗毎.業者本部旧売価 = M_業者企業食材_店舗毎.業者本部新売価"
 							xStr = xStr & ",M_業者企業食材_店舗毎.業者前回本部旧売価 = M_業者企業食材_店舗毎.業者本部旧売価"
 							xStr = xStr & ",M_業者企業食材_店舗毎.業者前回本部新売価 = M_業者企業食材_店舗毎.業者本部新売価"
+						end if
+						if Request("hidUpData2")(Idx) = 1	then
 							xStr = xStr & ",M_業者企業食材_店舗毎.業者店舗旧売価 = M_業者企業食材_店舗毎.業者店舗新売価" 	 		'店舗旧売価
 							xStr = xStr & ", M_業者企業食材_店舗毎.業者前回店舗新売価 = CASE WHEN M_業者企業食材_店舗毎.業者店舗新単価適用区分 = 0 THEN "
 							xStr = xStr & "		M_業者企業食材_店舗毎.業者本部新売価 + (M_業者企業食材_店舗毎.業者本部新売価 * (M_業者企業食材_店舗毎.業者店舗新売価 / 100)) "
@@ -920,9 +958,9 @@ Sub asTenpoUpData()
 					    xStr = xStr & " FROM M_業者企業食材_店舗毎 left join VM_企業食材一覧 on "
 					    xStr = xStr & " M_業者企業食材_店舗毎.食材ID = VM_企業食材一覧.食材ID "
 					    xStr = xStr & " where M_業者企業食材_店舗毎.食材ID = " & agSyokuzaiId
-					    xStr = xStr & " where M_業者企業食材_店舗毎.店舗CD = " & Request("hidTenpoCd")(Idx)
+					    xStr = xStr & " and M_業者企業食材_店舗毎.店舗CD = " & Request("hidTenpoCd")(Idx)
 					End If
-
+					
 					objConn.execute xStr,aglngRecCnt
 					
 					If ERR.NUMBER = 0 Then
