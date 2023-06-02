@@ -824,6 +824,8 @@ Sub asEditHTML()
 		<input type="hidden" name="hidTankaFromNen">
 		<input type="hidden" name="hidTankaFromTuki">
 		<input type="hidden" name="hidTankaFromHi">
+		<input type="hidden" name="hidUserID">
+		<input type="hidden" name="hidTankaTekiyouKbn" value="<%=agintTankaTekiyouKbn%>">
 	</form>
 
 	</CENTER>
