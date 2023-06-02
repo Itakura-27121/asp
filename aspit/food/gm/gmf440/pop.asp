@@ -596,7 +596,7 @@ Sub asEditHTML()
 			</td>
 			<td>
 				<input type="button" name="reset1" id="reset1" style="HEIGHT: 25px; WIDTH: 110px"
-				 value="入力リセット" onclick="<!--入力リセット処理-->;">
+				 value="入力リセット" onclick="frmTenpoMeisai.reset();">
 			</td>
 			<td>
 				<input type="button" name="close1" id="close1" style="HEIGHT: 25px; WIDTH: 110px"
