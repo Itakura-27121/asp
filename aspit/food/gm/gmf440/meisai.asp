@@ -80,7 +80,7 @@ function afOpenTenpoSubWin(apSyokuzaiId, apTankaFromNen, apTankaFromTuki, apTank
 	frmTenpoSubWin.hidTankaFromTuki.value = apTankaFromTuki;
 	frmTenpoSubWin.hidTankaFromHi.value = apTankaFromHi;
 	
-	option = 'width=580,height=620,scrollbars=yes';
+	option = 'width=620,height=620,scrollbars=yes';
 	option = option + ',toolbar=no,menubar=no';
 	option = option + ',status=no,location=no,resizable=yes';
 	

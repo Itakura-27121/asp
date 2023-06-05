@@ -205,32 +205,29 @@ function afSet_Focus()
     Const P_CON_SHONIN_KUBUN_UNAPPROVED_KOUSHIN      = 1    '未承認（更新）
     Const P_CON_SHONIN_KUBUN_APPROVED                = 2    '承認済
 
-Dim agSyokuzaiId        '食材ID(M_業者企業食材_店舗毎)
-Dim agSyokuzaiName      '食材名称
-Dim agKikaku            '規格
-Dim agSoubahin          '相場品区分
-Dim agTankaFromUpDate   '更新条件新単価開始日
-Dim agKigyoCd           '企業CD
-Dim agintTankaTekiyouKbn	'抽出条件: 単価適用区分
-Dim agSId               '食材ID(M_業者企業食材)
+	Dim agSyokuzaiId            '食材ID(M_業者企業食材_店舗毎)
+	Dim agSyokuzaiName          '食材名称
+	Dim agKikaku                '規格
+	Dim agSoubahin              '相場品区分
+	Dim agTankaFromUpDate       '更新条件新単価開始日
+	Dim agKigyoCd               '企業CD
+	Dim agintTankaTekiyouKbn	'抽出条件: 単価適用区分
+	Dim agSId                   '食材ID(M_業者企業食材)
 
-Dim agstrSQL            'SQL文
-Dim agTenpoTblData()    '検索結果データ
-Dim agTenpoCnt          '店舗カウント
-Dim agintDispCnt	    '表示明細数
-Dim agintResultFlg      '検索結果フラグ
-Dim aglngRecCnt			'更新件数
-Dim apblnAutoApproveFlg     '自動承認ﾌﾗｸﾞ
-Dim agintMode
+	Dim agstrSQL                'SQL文
+	Dim agTenpoTblData()        '検索結果データ
+	Dim agTenpoCnt              '店舗カウント
+	Dim agintDispCnt	        '表示明細数
+	Dim agintResultFlg          '検索結果フラグ
+	Dim aglngRecCnt			    '更新件数
+	Dim apblnAutoApproveFlg     '自動承認ﾌﾗｸﾞ
+	Dim agintMode               '更新モード
 
-Dim agstrSysDate		    'システム日付
+	Dim agstrSysDate		    'システム日付
+	Dim apblnConst_DebugMode    'デバッグモード
 
-
-
-Dim apblnConst_DebugMode    'デバッグモード
-
-apblnConst_DebugMode = False
-agintDefaultDBConnection	= cfRequestToCInt("intDefaultDBConnection", G_CON_DBCONNECTION_STANDARD)
+	apblnConst_DebugMode = False
+	agintDefaultDBConnection	= cfRequestToCInt("intDefaultDBConnection", G_CON_DBCONNECTION_STANDARD)
 
 	'メイン
 	call asMain
@@ -270,13 +267,13 @@ Sub asMain()
 		Call asTenpoUpData()
 	end if
 	
-	if agintMode = 0 then
 		'明細上部データ取得
 		Call asSyokuzaiGetData(agSyokuzaiId)
 		
 		'明細データ取得
 		Call asTenpoGetData(agSyokuzaiId, agKigyoCd)
-		
+	
+	if agintMode <> 1 then
 		'HTML表示
 		Call asEditHTML()
 	end if
@@ -668,6 +665,7 @@ Sub asNullHTML()
 	</BODY>
 	</HTML>
 <%
+agintMode = 1
 end sub
 %>
 <%
@@ -702,6 +700,7 @@ Sub asErrorHTML()
 	</BODY>
 	</HTML>
 <%
+agintMode = 1
 end sub
 %>
 
@@ -717,12 +716,12 @@ Sub asTenpoUpData()
 '************************************************************************
 
 	Dim Idx
-	Dim apstrTemp	'業者新単価開始日格納用
+	Dim apstrTemp	            '業者新単価開始日格納用
 	Dim apintAutoApproveKubun   '自動承認区分
 	Dim apintShoninKubun        '承認区分
 	Dim apblnSoubahinFlg        '相場品ﾌﾗｸﾞ
 	Dim apblnShoninTsuchiFlg    '相場品の売価変更通知ﾌﾗｸﾞ
-	Dim apstrMsg	'ﾒｯｾｰｼﾞ
+	Dim apstrMsg	            'ﾒｯｾｰｼﾞ
 	
 	'asTenpoUpData = false
 	
@@ -1008,7 +1007,7 @@ Sub asTenpoUpData()
 		apstrMsg="更新が終了しました"	
 	end if
 	
-	if (apstrMsg<>"") and (agintMode<>0) then 	
+	if (apstrMsg<>"") and (agintMode=0) then 	
 %>
 		<body>
 			<table BORDER="0" CELLSPACING="0" CELLPADDING="0" align="center" height="100%" width="100%">
@@ -1018,7 +1017,8 @@ Sub asTenpoUpData()
 			</table>
 		</body>
 		</html>
-<%	end if
+<%	agintMode = 1
+	end if
 	
 
 End Sub
