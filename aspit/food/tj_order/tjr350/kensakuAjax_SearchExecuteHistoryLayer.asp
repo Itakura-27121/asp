@@ -37,7 +37,7 @@ Dim aplnglngModeHistoryOpenTrigger  '履歴表示のイベント発生元区分
     aplngRdoReferenceDateKubun = apRequestDataMap.GetLng("lngReferenceDateKubun",P_CON_REFERENCE_NO_DISP_AFTER_NOHIN_DATE)  '参照期間ラジオボタンの引継値
     aplnglngModeHistoryOpenTrigger = apRequestDataMap.GetLng("lngModeHistoryOpenTrigger",P_CON_MODE_HISTORY_OPEN_TRIGGER_CMD_HISTORY)
     aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
-    apblnEigyoshoResultFlg    = apRequestDataMap.Getstr("blnEigyoshoResultFlg")
+    apblnEigyoshoResultFlg    = apRequestDataMap.GetBool("blnEigyoshoResultFlg")
     
     '--------------------------------------------------
     ' メイン処理
