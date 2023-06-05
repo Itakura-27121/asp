@@ -861,7 +861,7 @@ Sub asTenpoUpData()
 					        '---相場品食材で、使用中＆承認済みの場合は自動承認
 					        xStr = xStr & ",M_業者企業食材_店舗毎.企業反映日付 = CASE WHEN M_企業食材一覧.使用区分 = 1 "
 					        xStr = xStr & " AND ((IsNull(M_業者企業食材_店舗毎.修正日付,'') = '' AND M_業者企業食材_店舗毎.企業反映日付 >= IsNull(M_業者企業食材_店舗毎.登録日付,'')) OR (IsNull(M_業者企業食材_店舗毎.修正日付,'') <> '' AND M_業者企業食材_店舗毎.企業反映日付 >= M_業者企業食材_店舗毎.修正日付)) "
-					        xStr = xStr & " AND (M_業者企業食材_店舗毎.相場品区分 = M_業者企業食材_店舗毎.業者相場品区分 AND M_業者企業食材_店舗毎.相場品区分 = 2) "
+					        xStr = xStr & " AND (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
 					        xStr = xStr & " THEN '" & agstrSysDate & "' ELSE M_業者企業食材_店舗毎.企業反映日付 END "
 					    End If
 					End If
@@ -905,31 +905,31 @@ Sub asTenpoUpData()
 					    If apblnShoninTsuchiFlg = False Then
 					    '--*食材登録ルール.相場品の売価変更承認通知が「通知なし」の場合
 					    '---未使用食材、もしくは相場品食材に関しては業者売価を企業売価に反映
-					        xStr = xStr & " M_業者企業食材_店舗毎.本部新売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材_店舗毎.相場品区分 = M_業者企業食材_店舗毎.業者相場品区分 AND M_業者企業食材_店舗毎.相場品区分 = 2) "
+					        xStr = xStr & " M_業者企業食材_店舗毎.本部新売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
 					        xStr = xStr & " THEN  M_業者企業食材_店舗毎.業者本部新売価 ELSE M_業者企業食材.本部新売価 END "
-					        xStr = xStr & ",M_業者企業食材_店舗毎.店舗新売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材_店舗毎.相場品区分 = M_業者企業食材_店舗毎.業者相場品区分 AND M_業者企業食材_店舗毎.相場品区分 = 2) "
+					        xStr = xStr & ",M_業者企業食材_店舗毎.店舗新売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
 					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者店舗新売価 ELSE M_業者企業食材_店舗毎.店舗新売価 END "
-					        xStr = xStr & ",M_業者企業食材_店舗毎.本部旧売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材_店舗毎.相場品区分 = M_業者企業食材_店舗毎.業者相場品区分 AND M_業者企業食材_店舗毎.相場品区分 = 2) "
+					        xStr = xStr & ",M_業者企業食材_店舗毎.本部旧売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
 					        xStr = xStr & " THEN  M_業者企業食材_店舗毎.業者本部旧売価 ELSE M_業者企業食材_店舗毎.本部旧売価 END "
-					        xStr = xStr & ",M_業者企業食材_店舗毎.店舗旧売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材_店舗毎.相場品区分 = M_業者企業食材_店舗毎.業者相場品区分 AND M_業者企業食材_店舗毎.相場品区分 = 2) "
+					        xStr = xStr & ",M_業者企業食材_店舗毎.店舗旧売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
 					        xStr = xStr & " THEN  M_業者企業食材_店舗毎.業者店舗旧売価 ELSE M_業者企業食材_店舗毎.店舗旧売価 END "
-					        xStr = xStr & ",M_業者企業食材_店舗毎.新単価開始日 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材_店舗毎.相場品区分 = M_業者企業食材_店舗毎.業者相場品区分 AND M_業者企業食材_店舗毎.相場品区分 = 2) "
+					        xStr = xStr & ",M_業者企業食材_店舗毎.新単価開始日 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
 					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者新単価開始日 ELSE M_業者企業食材_店舗毎.新単価開始日 END "
-					        xStr = xStr & ",M_業者企業食材_店舗毎.前回新単価開始日 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材_店舗毎.相場品区分 = M_業者企業食材_店舗毎.業者相場品区分 AND M_業者企業食材_店舗毎.相場品区分 = 2) "
+					        xStr = xStr & ",M_業者企業食材_店舗毎.前回新単価開始日 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
 					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者前回新単価開始日 ELSE M_業者企業食材_店舗毎.前回新単価開始日 END "
-					        xStr = xStr & ",M_業者企業食材_店舗毎.前回本部旧売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材_店舗毎.相場品区分 = M_業者企業食材_店舗毎.業者相場品区分 AND M_業者企業食材_店舗毎.相場品区分 = 2) "
+					        xStr = xStr & ",M_業者企業食材_店舗毎.前回本部旧売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
 					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者前回本部旧売価 ELSE M_業者企業食材_店舗毎.前回本部旧売価 END "		
-					        xStr = xStr & ",M_業者企業食材_店舗毎.前回本部新売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材_店舗毎.相場品区分 = M_業者企業食材_店舗毎.業者相場品区分 AND M_業者企業食材_店舗毎.相場品区分 = 2) "
+					        xStr = xStr & ",M_業者企業食材_店舗毎.前回本部新売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
 					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者前回本部新売価 ELSE M_業者企業食材_店舗毎.前回本部新売価 END "	 	 		
-					        xStr = xStr & ",M_業者企業食材_店舗毎.前回店舗旧売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材_店舗毎.相場品区分 = M_業者企業食材_店舗毎.業者相場品区分 AND M_業者企業食材_店舗毎.相場品区分 = 2) "
+					        xStr = xStr & ",M_業者企業食材_店舗毎.前回店舗旧売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
 					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者前回店舗旧売価 ELSE M_業者企業食材_店舗毎.前回店舗旧売価 END "	
-					        xStr = xStr & ",M_業者企業食材_店舗毎.前回店舗新売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材_店舗毎.相場品区分 = M_業者企業食材_店舗毎.業者相場品区分 AND M_業者企業食材_店舗毎.相場品区分 = 2) "
+					        xStr = xStr & ",M_業者企業食材_店舗毎.前回店舗新売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
 					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者前回店舗新売価 ELSE M_業者企業食材_店舗毎.前回店舗新売価 END "	
 					        xStr = xStr & ",M_業者企業食材_店舗毎.店舗旧単価適用区分 = CASE WHEN "
-					        xStr = xStr & "	VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材_店舗毎.相場品区分 = M_業者企業食材_店舗毎.業者相場品区分 AND M_業者企業食材_店舗毎.相場品区分 = 2) "
+					        xStr = xStr & "	VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
 					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者店舗旧単価適用区分 ELSE M_業者企業食材_店舗毎.店舗旧単価適用区分 END "
 					        xStr = xStr & ",M_業者企業食材_店舗毎.店舗新単価適用区分 = CASE WHEN "
-					        xStr = xStr & "	VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材_店舗毎.相場品区分 = M_業者企業食材_店舗毎.業者相場品区分 AND M_業者企業食材_店舗毎.相場品区分 = 2) "
+					        xStr = xStr & "	VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
 					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者店舗新単価適用区分 ELSE M_業者企業食材_店舗毎.店舗新単価適用区分 END "
 					    Else
 					    '--*食材登録ルール.相場品の売価変更承認通知が「通知あり」の場合
@@ -961,6 +961,7 @@ Sub asTenpoUpData()
 					    End If
 					    xStr = xStr & " FROM M_業者企業食材_店舗毎 left join VM_企業食材一覧 on "
 					    xStr = xStr & " M_業者企業食材_店舗毎.食材ID = VM_企業食材一覧.食材ID "
+					    xStr = xStr & " left join M_業者企業食材 on M_業者企業食材_店舗毎.食材ID = M_業者企業食材.食材ID "
 					    xStr = xStr & " where M_業者企業食材_店舗毎.食材ID = " & agSyokuzaiId
 					    xStr = xStr & " and M_業者企業食材_店舗毎.店舗CD = " & Request("hidTenpoCd")(Idx)
 					End If
@@ -1112,7 +1113,7 @@ Function afGetShokuzaiShoninKubun(ByVal vlngShokuzaiId, ByRef rintShoninKubun)
 	xSql = xSql & " WHERE [M_業者企業食材].[食材ID] = ?"
 	Call xParameterList.AddNumeric(vlngShokuzaiId, 12, 0)			'食材ID:Numeric(12, 0)
 	
-	Select Case cfGetSearchData_Param(xSql, xParameterList, xTemp, "afGetShokuzaiShoninKubun(meisai.asp)", SESSION("PROCID"), apblnConst_DebugMode)
+	Select Case cfGetSearchData_Param(xSql, xParameterList, xTemp, "afGetShokuzaiShoninKubun(pop.asp)", SESSION("PROCID"), apblnConst_DebugMode)
 	Case SQL_NG
 		Set xParameterList = Nothing
 		Exit Function
@@ -1162,7 +1163,7 @@ Function afGetShokuzaiSoubahinKubun(ByVal vlngShokuzaiId, ByVal vintShoninKubun,
 	xSql = xSql & " WHERE M_業者企業食材.食材ID = ? "
 	Call xParameterList.AddNumeric(vlngShokuzaiId, 12, 0)			'食材ID:Numeric(12, 0)
 	
-	Select Case cfGetSearchData_Param(xSql, xParameterList, xTemp, "afGetShokuzaiSoubahinKubun(meisai.asp)", SESSION("PROCID"), apblnConst_DebugMode)
+	Select Case cfGetSearchData_Param(xSql, xParameterList, xTemp, "afGetShokuzaiSoubahinKubun(pop.asp)", SESSION("PROCID"), apblnConst_DebugMode)
 	Case SQL_NG
 		Set xParameterList = Nothing
 		Exit Function
@@ -1215,7 +1216,7 @@ Function afGetRegistRule_HenkouTsuchi(ByVal vlngKigyoCd, ByRef rblnShoninTsuchiF
 	    Call xParameterList.AddNumeric(vlngKigyoCd, 8, 0)		        '企業CD:Numeric(8, 0)
 	xSql = xSql & " ORDER BY [仕入先CD] DESC"
 	
-	Select Case cfMkArraySearchData_Param(xSql, xParameterList, xTempCnt, xTempTbl, "afGetRegistRule_HenkouTsuchi(meisai.asp)", SESSION("PROCID"), apblnConst_DebugMode)
+	Select Case cfMkArraySearchData_Param(xSql, xParameterList, xTempCnt, xTempTbl, "afGetRegistRule_HenkouTsuchi(pop.asp)", SESSION("PROCID"), apblnConst_DebugMode)
 	Case SQL_NG
 		Set xParameterList = Nothing
 		Exit Function
@@ -1340,7 +1341,7 @@ Dim xErrorCd
 		.Parameters.Append .CreateParameter("varProgramId", 200, 1, 8, SESSION("PROCID"))		'プログラムID
 		.Parameters.Append .CreateParameter("varUserId", 200, 1, 8, Session("LogonID"))			'ユーザID
 		.Parameters.Append .CreateParameter("varUpdateDate", 200, 1, 19, agstrSysDate)	    '更新日時
-		Call csOutputLogTxt(0, "afExecute_PMGyoshaKigyoShokuzai_ShoninHistory_Update(meisai.asp):【PM_業者企業食材_承認履歴_登録更新】intActionType=" & xintActionType & ",numShokuzaiId=" & vlngShokuzaiId, "Debug", SESSION("PROCID"))
+		Call csOutputLogTxt(0, "afExecute_PMGyoshaKigyoShokuzai_ShoninHistory_Update(pop.asp):【PM_業者企業食材_承認履歴_登録更新】intActionType=" & xintActionType & ",numShokuzaiId=" & vlngShokuzaiId, "Debug", SESSION("PROCID"))
 		
 		'実行
 		.Execute
@@ -1353,7 +1354,7 @@ Dim xErrorCd
 		End If
 		If xErrorCd <> 0 Then
 			apstrMessage = MSG_ERR001
-			Call csOutputLogTxt(Err.Number, "afExecute_PMGyoshaKigyoShokuzai_ShoninHistory_Update(meisai.asp):" & xErrorCd & ":" & Err.Description, "Error", SESSION("PROCID"))
+			Call csOutputLogTxt(Err.Number, "afExecute_PMGyoshaKigyoShokuzai_ShoninHistory_Update(pop.asp):" & xErrorCd & ":" & Err.Description, "Error", SESSION("PROCID"))
 			Set xCommand = Nothing
 			Exit Function
 		End If
