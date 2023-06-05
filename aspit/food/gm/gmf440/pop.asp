@@ -267,19 +267,17 @@ Sub asMain()
 		Call asTenpoUpData()
 	end if
 	
-		'明細上部データ取得
-		Call asSyokuzaiGetData(agSyokuzaiId)
-		
-		'明細データ取得
-		Call asTenpoGetData(agSyokuzaiId, agKigyoCd)
+	'明細上部データ取得
+	Call asSyokuzaiGetData(agSyokuzaiId)
+	
+	'明細データ取得
+	Call asTenpoGetData(agSyokuzaiId, agKigyoCd)
 	
 	if agintMode <> 1 then
 		'HTML表示
 		Call asEditHTML()
 	end if
 
-
-	
 End Sub
 %>
 
@@ -352,11 +350,10 @@ sub asTenpoGetData(apSyokuzaiId, apKigyoCd)
 	Set xParameterList = New ParameterList
 	'SQL文作成
 	agstrSQL = "SELECT M_業者企業食材_店舗毎.店舗CD,店舗名称,業者新単価開始日,業者本部旧売価,業者本部新売価,業者店舗旧売価,業者店舗新売価, "
-	agstrSQL = agstrSQL & "CASE WHEN (業者本部旧売価<>本部旧売価 OR 業者本部新売価<>本部新売価 OR 業者店舗旧売価<>店舗旧売価 OR 業者店舗新売価<>店舗新売価) "
-	agstrSQL = agstrSQL & "THEN 'UNMATCH' ELSE 'MATCH' END "
-	agstrSQL = agstrSQL & ", CASE WHEN 業者店舗旧単価適用区分 IS NULL THEN '2' ELSE 業者店舗旧単価適用区分 END "
-	agstrSQL = agstrSQL & ", CASE WHEN 業者店舗新単価適用区分 IS NULL THEN '2' ELSE 業者店舗新単価適用区分 END "
-	agstrSQL = agstrSQL & ", 登録ユーザID "
+	agstrSQL = agstrSQL & " CASE WHEN (業者本部旧売価<>本部旧売価 OR 業者本部新売価<>本部新売価 OR 業者店舗旧売価<>店舗旧売価 OR 業者店舗新売価<>店舗新売価) THEN 'UNMATCH' ELSE 'MATCH' END "
+	agstrSQL = agstrSQL & ",CASE WHEN 業者店舗旧単価適用区分 IS NULL THEN '2' ELSE 業者店舗旧単価適用区分 END "
+	agstrSQL = agstrSQL & ",CASE WHEN 業者店舗新単価適用区分 IS NULL THEN '2' ELSE 業者店舗新単価適用区分 END "
+	agstrSQL = agstrSQL & ",登録ユーザID "
 	agstrSQL = agstrSQL & "FROM M_業者企業食材_店舗毎 LEFT JOIN M_店舗 ON M_業者企業食材_店舗毎.店舗CD = M_店舗.店舗CD "
 	agstrSQL = agstrSQL & "AND 企業CD = ? "
 	Call xParameterList.AddNumeric(apKigyoCd, 8, 0)   '店舗:Numeric(8, 0)
@@ -809,14 +806,14 @@ Sub asTenpoUpData()
 					
 					'データ更新
 					xStr = " UPDATE M_業者企業食材_店舗毎 SET" 
-					xStr = xStr & " M_業者企業食材_店舗毎.業者新単価開始日='" & agTankaFromUpDate & "'"		'新単価開始日
+					xStr = xStr & " M_業者企業食材_店舗毎.業者新単価開始日='" & agTankaFromUpDate & "'"			'新単価開始日
 					' 登録ﾕｰｻﾞIDが未設定ならば
 					If Request("hidUserID")(Idx) = "" Or IsNull(Request("hidUserID")(Idx)) Then
-						xStr = xStr & ",M_業者企業食材_店舗毎.登録ﾕｰｻﾞID='" & Session("LogonID") & "'"		'登録ユーザーＩＤ
-						xStr = xStr & ",M_業者企業食材_店舗毎.登録日付='" & agstrSysDate & "'"			'登録日付					
+						xStr = xStr & ",M_業者企業食材_店舗毎.登録ﾕｰｻﾞID = '" & Session("LogonID") & "'"		'登録ユーザーＩＤ
+						xStr = xStr & ",M_業者企業食材_店舗毎.登録日付   = '" & agstrSysDate & "'"				'登録日付
 					Else
-						xStr = xStr & ",M_業者企業食材_店舗毎.修正ﾕｰｻﾞID='" & Session("LogonID") & "'"		'修正ユーザーＩＤ
-						xStr = xStr & ",M_業者企業食材_店舗毎.修正日付='" & agstrSysDate & "'"			'修正日付					
+						xStr = xStr & ",M_業者企業食材_店舗毎.修正ﾕｰｻﾞID='" & Session("LogonID") & "'"			'修正ユーザーＩＤ
+						xStr = xStr & ",M_業者企業食材_店舗毎.修正日付='" & agstrSysDate & "'"					'修正日付
 					End If
 					if Request("hidUpData1")(Idx) = 1	then
 						xStr = xStr & ",M_業者企業食材_店舗毎.業者本部新売価 =" & Formatnumber(Request("txtHonbuTanKa")(Idx),2,-1,0,0)	'本部新売価
@@ -827,28 +824,23 @@ Sub asTenpoUpData()
 					end if
 					
 					if apstrTemp <= left(agstrSysDate,10) then
-						xStr = xStr & ",M_業者企業食材_店舗毎.業者前回新単価開始日=M_業者企業食材_店舗毎.業者新単価開始日"
+						xStr = xStr & ", M_業者企業食材_店舗毎.業者前回新単価開始日   = M_業者企業食材_店舗毎.業者新単価開始日"
 						xStr = xStr & ", M_業者企業食材_店舗毎.業者店舗旧単価適用区分 = M_業者企業食材_店舗毎.業者店舗新単価適用区分 "
 						xStr = xStr & ", M_業者企業食材_店舗毎.業者店舗新単価適用区分 = " & agintTankaTekiyouKbn
 						if Request("hidUpData1")(Idx) = 1	then
-							xStr = xStr & ",M_業者企業食材_店舗毎.業者本部旧売価 = M_業者企業食材_店舗毎.業者本部新売価"
-							xStr = xStr & ",M_業者企業食材_店舗毎.業者前回本部旧売価 = M_業者企業食材_店舗毎.業者本部旧売価"
-							xStr = xStr & ",M_業者企業食材_店舗毎.業者前回本部新売価 = M_業者企業食材_店舗毎.業者本部新売価"
+							xStr = xStr & ", M_業者企業食材_店舗毎.業者本部旧売価     = M_業者企業食材_店舗毎.業者本部新売価"
+							xStr = xStr & ", M_業者企業食材_店舗毎.業者前回本部旧売価 = M_業者企業食材_店舗毎.業者本部旧売価"
+							xStr = xStr & ", M_業者企業食材_店舗毎.業者前回本部新売価 = M_業者企業食材_店舗毎.業者本部新売価"
 						end if
 						if Request("hidUpData2")(Idx) = 1	then
-							xStr = xStr & ",M_業者企業食材_店舗毎.業者店舗旧売価 = M_業者企業食材_店舗毎.業者店舗新売価" 	 		'店舗旧売価
-							xStr = xStr & ", M_業者企業食材_店舗毎.業者前回店舗新売価 = CASE WHEN M_業者企業食材_店舗毎.業者店舗新単価適用区分 = 0 THEN "
-							xStr = xStr & "		M_業者企業食材_店舗毎.業者本部新売価 + (M_業者企業食材_店舗毎.業者本部新売価 * (M_業者企業食材_店舗毎.業者店舗新売価 / 100)) "
-							xStr = xStr & " WHEN M_業者企業食材_店舗毎.業者店舗新単価適用区分 = 1 THEN "
-							xStr = xStr & "		M_業者企業食材_店舗毎.業者本部新売価 + M_業者企業食材_店舗毎.業者店舗新売価 "
-							xStr = xStr & " WHEN M_業者企業食材_店舗毎.業者店舗新単価適用区分 <> 0 OR M_業者企業食材_店舗毎.業者店舗新単価適用区分 <> 1 THEN "
-							xStr = xStr & "		M_業者企業食材_店舗毎.業者店舗新売価 END "
-							xStr = xStr & ", M_業者企業食材_店舗毎.業者前回店舗旧売価 = CASE WHEN M_業者企業食材_店舗毎.業者店舗旧単価適用区分 = 0 THEN "
-							xStr = xStr & "		M_業者企業食材_店舗毎.業者本部旧売価 + (M_業者企業食材_店舗毎.業者本部旧売価 * (M_業者企業食材_店舗毎.業者店舗旧売価 / 100)) "
-							xStr = xStr & " WHEN M_業者企業食材_店舗毎.業者店舗旧単価適用区分 = 1 THEN "
-							xStr = xStr & "		M_業者企業食材_店舗毎.業者本部旧売価 + M_業者企業食材_店舗毎.業者店舗旧売価 "
-							xStr = xStr & " WHEN M_業者企業食材_店舗毎.業者店舗旧単価適用区分 <> 0 OR M_業者企業食材_店舗毎.業者店舗旧単価適用区分 <> 1 THEN "
-							xStr = xStr & "		M_業者企業食材_店舗毎.業者店舗旧売価 END "
+							xStr = xStr & ", M_業者企業食材_店舗毎.業者前回店舗新売価 = CASE "
+							xStr = xStr & " WHEN M_業者企業食材_店舗毎.業者店舗新単価適用区分 =  0 THEN M_業者企業食材_店舗毎.業者本部新売価 + (M_業者企業食材_店舗毎.業者本部新売価 * (M_業者企業食材_店舗毎.業者店舗新売価 / 100)) "
+							xStr = xStr & " WHEN M_業者企業食材_店舗毎.業者店舗新単価適用区分 =  1 THEN M_業者企業食材_店舗毎.業者本部新売価 + M_業者企業食材_店舗毎.業者店舗新売価 "
+							xStr = xStr & " WHEN M_業者企業食材_店舗毎.業者店舗新単価適用区分 <> 0 OR   M_業者企業食材_店舗毎.業者店舗新単価適用区分 <> 1 THEN M_業者企業食材_店舗毎.業者店舗新売価 END "
+							xStr = xStr & ", M_業者企業食材_店舗毎.業者前回店舗旧売価 = CASE "
+							xStr = xStr & " WHEN M_業者企業食材_店舗毎.業者店舗旧単価適用区分 =  0 THEN M_業者企業食材_店舗毎.業者本部旧売価 + (M_業者企業食材_店舗毎.業者本部旧売価 * (M_業者企業食材_店舗毎.業者店舗旧売価 / 100)) "
+							xStr = xStr & " WHEN M_業者企業食材_店舗毎.業者店舗旧単価適用区分 =  1 THEN M_業者企業食材_店舗毎.業者本部旧売価 + M_業者企業食材_店舗毎.業者店舗旧売価 "
+							xStr = xStr & " WHEN M_業者企業食材_店舗毎.業者店舗旧単価適用区分 <> 0 OR   M_業者企業食材_店舗毎.業者店舗旧単価適用区分 <> 1 THEN M_業者企業食材_店舗毎.業者店舗旧売価 END "
 						end if
 					end if
 					If apblnAutoApproveFlg Then
@@ -858,14 +850,15 @@ Sub asTenpoUpData()
 					    If apblnShoninTsuchiFlg = False Then
 					        '--*食材登録ルール.相場品の売価変更承認通知が「通知なし」の場合のみ
 					        '---相場品食材で、使用中＆承認済みの場合は自動承認
-					        xStr = xStr & ",M_業者企業食材_店舗毎.企業反映日付 = CASE WHEN M_企業食材一覧.使用区分 = 1 "
-					        xStr = xStr & " AND ((IsNull(M_業者企業食材_店舗毎.修正日付,'') = '' AND M_業者企業食材_店舗毎.企業反映日付 >= IsNull(M_業者企業食材_店舗毎.登録日付,'')) OR (IsNull(M_業者企業食材_店舗毎.修正日付,'') <> '' AND M_業者企業食材_店舗毎.企業反映日付 >= M_業者企業食材_店舗毎.修正日付)) "
-					        xStr = xStr & " AND (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
-					        xStr = xStr & " THEN '" & agstrSysDate & "' ELSE M_業者企業食材_店舗毎.企業反映日付 END "
+							xStr = xStr & ",M_業者企業食材_店舗毎.企業反映日付 = CASE WHEN M_企業食材一覧.使用区分 = 1 "
+							xStr = xStr & " AND ((IsNull(M_業者企業食材_店舗毎.修正日付,'') = '' AND M_業者企業食材_店舗毎.企業反映日付 >= IsNull(M_業者企業食材_店舗毎.登録日付,'')) "
+							xStr = xStr & " OR  (IsNull(M_業者企業食材_店舗毎.修正日付,'') <> '' AND M_業者企業食材_店舗毎.企業反映日付 >= M_業者企業食材_店舗毎.修正日付)) "
+							xStr = xStr & " AND (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
+							xStr = xStr & " THEN '" & agstrSysDate & "' ELSE M_業者企業食材_店舗毎.企業反映日付 END "
 					    End If
 					End If
 					xStr = xStr & " where M_業者企業食材_店舗毎.食材ID = " & agSyokuzaiId
-					xStr = xStr & " AND M_業者企業食材_店舗毎.店舗CD = " & Request("hidTenpoCd")(Idx)
+					xStr = xStr & " AND   M_業者企業食材_店舗毎.店舗CD = " & Request("hidTenpoCd")(Idx)
 					
 					objConn.execute xStr,aglngRecCnt
 					
@@ -883,86 +876,59 @@ Sub asTenpoUpData()
 					If apblnAutoApproveFlg Then
 					    '--*自動承認の場合
 					    '---業者売価を企業売価に反映
-					    xStr = " UPDATE M_業者企業食材_店舗毎 SET" 
-					    xStr = xStr & " M_業者企業食材_店舗毎.本部新売価 = M_業者企業食材_店舗毎.業者本部新売価"
-					    xStr = xStr & ",M_業者企業食材_店舗毎.店舗新売価 = M_業者企業食材_店舗毎.業者店舗新売価"
-					    xStr = xStr & ",M_業者企業食材_店舗毎.本部旧売価 = M_業者企業食材_店舗毎.業者本部旧売価"
-					    xStr = xStr & ",M_業者企業食材_店舗毎.店舗旧売価 = M_業者企業食材_店舗毎.業者店舗旧売価"
-					    xStr = xStr & ",M_業者企業食材_店舗毎.新単価開始日 = M_業者企業食材_店舗毎.業者新単価開始日"
-					    xStr = xStr & ",M_業者企業食材_店舗毎.前回新単価開始日 = M_業者企業食材_店舗毎.業者前回新単価開始日"
-					    xStr = xStr & ",M_業者企業食材_店舗毎.前回本部旧売価 = M_業者企業食材_店舗毎.業者前回本部旧売価"
-					    xStr = xStr & ",M_業者企業食材_店舗毎.前回本部新売価 = M_業者企業食材_店舗毎.業者前回本部新売価"
-					    xStr = xStr & ",M_業者企業食材_店舗毎.前回店舗旧売価 = M_業者企業食材_店舗毎.業者前回店舗旧売価"
-					    xStr = xStr & ",M_業者企業食材_店舗毎.前回店舗新売価 = M_業者企業食材_店舗毎.業者前回店舗新売価"
+					    xStr = xStr & " M_業者企業食材_店舗毎.本部新売価         = M_業者企業食材_店舗毎.業者本部新売価"
+  					    xStr = xStr & ",M_業者企業食材_店舗毎.店舗新売価         = M_業者企業食材_店舗毎.業者店舗新売価"
+  					    xStr = xStr & ",M_業者企業食材_店舗毎.本部旧売価         = M_業者企業食材_店舗毎.業者本部旧売価"
+  					    xStr = xStr & ",M_業者企業食材_店舗毎.店舗旧売価         = M_業者企業食材_店舗毎.業者店舗旧売価"
+  					    xStr = xStr & ",M_業者企業食材_店舗毎.新単価開始日       = M_業者企業食材_店舗毎.業者新単価開始日"
+  					    xStr = xStr & ",M_業者企業食材_店舗毎.前回新単価開始日   = M_業者企業食材_店舗毎.業者前回新単価開始日"
+  					    xStr = xStr & ",M_業者企業食材_店舗毎.前回本部旧売価     = M_業者企業食材_店舗毎.業者前回本部旧売価"
+  					    xStr = xStr & ",M_業者企業食材_店舗毎.前回本部新売価     = M_業者企業食材_店舗毎.業者前回本部新売価"
+  					    xStr = xStr & ",M_業者企業食材_店舗毎.前回店舗旧売価     = M_業者企業食材_店舗毎.業者前回店舗旧売価"
+					    xStr = xStr & ",M_業者企業食材_店舗毎.前回店舗新売価     = M_業者企業食材_店舗毎.業者前回店舗新売価"
 					    xStr = xStr & ",M_業者企業食材_店舗毎.店舗旧単価適用区分 = M_業者企業食材_店舗毎.業者店舗旧単価適用区分"
 					    xStr = xStr & ",M_業者企業食材_店舗毎.店舗新単価適用区分 = M_業者企業食材_店舗毎.業者店舗新単価適用区分"
 					    xStr = xStr & " FROM M_業者企業食材_店舗毎"
 					    xStr = xStr & " where M_業者企業食材_店舗毎.食材ID = " & agSyokuzaiId
-					    xStr = xStr & " and M_業者企業食材_店舗毎.店舗CD = " & Request("hidTenpoCd")(Idx)
+					    xStr = xStr & " and   M_業者企業食材_店舗毎.店舗CD = " & Request("hidTenpoCd")(Idx)
 					Else
 					    xStr = " UPDATE M_業者企業食材_店舗毎 SET" 
 					    If apblnShoninTsuchiFlg = False Then
 					    '--*食材登録ルール.相場品の売価変更承認通知が「通知なし」の場合
 					    '---未使用食材、もしくは相場品食材に関しては業者売価を企業売価に反映
-					        xStr = xStr & " M_業者企業食材_店舗毎.本部新売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
-					        xStr = xStr & " THEN  M_業者企業食材_店舗毎.業者本部新売価 ELSE M_業者企業食材.本部新売価 END "
-					        xStr = xStr & ",M_業者企業食材_店舗毎.店舗新売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
-					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者店舗新売価 ELSE M_業者企業食材_店舗毎.店舗新売価 END "
-					        xStr = xStr & ",M_業者企業食材_店舗毎.本部旧売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
-					        xStr = xStr & " THEN  M_業者企業食材_店舗毎.業者本部旧売価 ELSE M_業者企業食材_店舗毎.本部旧売価 END "
-					        xStr = xStr & ",M_業者企業食材_店舗毎.店舗旧売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
-					        xStr = xStr & " THEN  M_業者企業食材_店舗毎.業者店舗旧売価 ELSE M_業者企業食材_店舗毎.店舗旧売価 END "
-					        xStr = xStr & ",M_業者企業食材_店舗毎.新単価開始日 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
-					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者新単価開始日 ELSE M_業者企業食材_店舗毎.新単価開始日 END "
-					        xStr = xStr & ",M_業者企業食材_店舗毎.前回新単価開始日 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
-					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者前回新単価開始日 ELSE M_業者企業食材_店舗毎.前回新単価開始日 END "
-					        xStr = xStr & ",M_業者企業食材_店舗毎.前回本部旧売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
-					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者前回本部旧売価 ELSE M_業者企業食材_店舗毎.前回本部旧売価 END "		
-					        xStr = xStr & ",M_業者企業食材_店舗毎.前回本部新売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
-					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者前回本部新売価 ELSE M_業者企業食材_店舗毎.前回本部新売価 END "	 	 		
-					        xStr = xStr & ",M_業者企業食材_店舗毎.前回店舗旧売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
-					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者前回店舗旧売価 ELSE M_業者企業食材_店舗毎.前回店舗旧売価 END "	
-					        xStr = xStr & ",M_業者企業食材_店舗毎.前回店舗新売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
-					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者前回店舗新売価 ELSE M_業者企業食材_店舗毎.前回店舗新売価 END "	
-					        xStr = xStr & ",M_業者企業食材_店舗毎.店舗旧単価適用区分 = CASE WHEN "
-					        xStr = xStr & "	VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
-					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者店舗旧単価適用区分 ELSE M_業者企業食材_店舗毎.店舗旧単価適用区分 END "
-					        xStr = xStr & ",M_業者企業食材_店舗毎.店舗新単価適用区分 = CASE WHEN "
-					        xStr = xStr & "	VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
-					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者店舗新単価適用区分 ELSE M_業者企業食材_店舗毎.店舗新単価適用区分 END "
+							xStr = xStr & " M_業者企業食材_店舗毎.本部新売価         = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) THEN M_業者企業食材_店舗毎.業者本部新売価         ELSE M_業者企業食材.本部新売価                END "
+							xStr = xStr & ",M_業者企業食材_店舗毎.店舗新売価         = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) THEN M_業者企業食材_店舗毎.業者店舗新売価         ELSE M_業者企業食材_店舗毎.店舗新売価         END "
+							xStr = xStr & ",M_業者企業食材_店舗毎.本部旧売価         = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) THEN M_業者企業食材_店舗毎.業者本部旧売価         ELSE M_業者企業食材_店舗毎.本部旧売価         END "
+							xStr = xStr & ",M_業者企業食材_店舗毎.店舗旧売価         = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) THEN M_業者企業食材_店舗毎.業者店舗旧売価         ELSE M_業者企業食材_店舗毎.店舗旧売価         END "
+							xStr = xStr & ",M_業者企業食材_店舗毎.新単価開始日       = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) THEN M_業者企業食材_店舗毎.業者新単価開始日       ELSE M_業者企業食材_店舗毎.新単価開始日       END "
+							xStr = xStr & ",M_業者企業食材_店舗毎.前回新単価開始日   = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) THEN M_業者企業食材_店舗毎.業者前回新単価開始日   ELSE M_業者企業食材_店舗毎.前回新単価開始日   END "
+							xStr = xStr & ",M_業者企業食材_店舗毎.前回本部旧売価     = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) THEN M_業者企業食材_店舗毎.業者前回本部旧売価     ELSE M_業者企業食材_店舗毎.前回本部旧売価     END "
+							xStr = xStr & ",M_業者企業食材_店舗毎.前回本部新売価     = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) THEN M_業者企業食材_店舗毎.業者前回本部新売価     ELSE M_業者企業食材_店舗毎.前回本部新売価     END "
+							xStr = xStr & ",M_業者企業食材_店舗毎.前回店舗旧売価     = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) THEN M_業者企業食材_店舗毎.業者前回店舗旧売価     ELSE M_業者企業食材_店舗毎.前回店舗旧売価     END "
+							xStr = xStr & ",M_業者企業食材_店舗毎.前回店舗新売価     = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) THEN M_業者企業食材_店舗毎.業者前回店舗新売価     ELSE M_業者企業食材_店舗毎.前回店舗新売価     END "
+							xStr = xStr & ",M_業者企業食材_店舗毎.店舗旧単価適用区分 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) THEN M_業者企業食材_店舗毎.業者店舗旧単価適用区分 ELSE M_業者企業食材_店舗毎.店舗旧単価適用区分 END "
+							xStr = xStr & ",M_業者企業食材_店舗毎.店舗新単価適用区分 = CASE WHEN VM_企業食材一覧.使用区分 = 0 OR (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) THEN M_業者企業食材_店舗毎.業者店舗新単価適用区分 ELSE M_業者企業食材_店舗毎.店舗新単価適用区分 END "
 					    Else
 					    '--*食材登録ルール.相場品の売価変更承認通知が「通知あり」の場合
 					    '---未使用食材に関しては業者売価を企業売価に反映
-					        xStr = xStr & " M_業者企業食材_店舗毎.本部新売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 "
-					        xStr = xStr & " THEN  M_業者企業食材_店舗毎.業者本部新売価 ELSE M_業者企業食材_店舗毎.本部新売価 END "
-					        xStr = xStr & ",M_業者企業食材_店舗毎.店舗新売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 "
-					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者店舗新売価 ELSE M_業者企業食材_店舗毎.店舗新売価 END "
-					        xStr = xStr & ",M_業者企業食材_店舗毎.本部旧売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 "
-					        xStr = xStr & " THEN  M_業者企業食材_店舗毎.業者本部旧売価 ELSE M_業者企業食材_店舗毎.本部旧売価 END "
-					        xStr = xStr & ",M_業者企業食材_店舗毎.店舗旧売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 "
-					        xStr = xStr & " THEN  M_業者企業食材_店舗毎.業者店舗旧売価 ELSE M_業者企業食材_店舗毎.店舗旧売価 END "
-					        xStr = xStr & ",M_業者企業食材_店舗毎.新単価開始日 = CASE WHEN VM_企業食材一覧.使用区分 = 0 "
-					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者新単価開始日 ELSE M_業者企業食材_店舗毎.新単価開始日 END "
-					        xStr = xStr & ",M_業者企業食材_店舗毎.前回新単価開始日 = CASE WHEN VM_企業食材一覧.使用区分 = 0 "
-					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者前回新単価開始日 ELSE M_業者企業食材_店舗毎.前回新単価開始日 END "
-					        xStr = xStr & ",M_業者企業食材_店舗毎.前回本部旧売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 "
-					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者前回本部旧売価 ELSE M_業者企業食材_店舗毎.前回本部旧売価 END "		
-					        xStr = xStr & ",M_業者企業食材_店舗毎.前回本部新売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 "
-					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者前回本部新売価 ELSE M_業者企業食材_店舗毎.前回本部新売価 END "	 	 		
-					        xStr = xStr & ",M_業者企業食材_店舗毎.前回店舗旧売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 "
-					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者前回店舗旧売価 ELSE M_業者企業食材_店舗毎.前回店舗旧売価 END "	
-					        xStr = xStr & ",M_業者企業食材_店舗毎.前回店舗新売価 = CASE WHEN VM_企業食材一覧.使用区分 = 0 "
-					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者前回店舗新売価 ELSE M_業者企業食材_店舗毎.前回店舗新売価 END "	
-					        xStr = xStr & ",M_業者企業食材_店舗毎.店舗旧単価適用区分 = CASE WHEN VM_企業食材一覧.使用区分 = 0 "
-					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者店舗旧単価適用区分 ELSE M_業者企業食材_店舗毎.店舗旧単価適用区分 END "
-					        xStr = xStr & ",M_業者企業食材_店舗毎.店舗新単価適用区分 = CASE WHEN VM_企業食材一覧.使用区分 = 0 "
-					        xStr = xStr & " THEN M_業者企業食材_店舗毎.業者店舗新単価適用区分 ELSE M_業者企業食材_店舗毎.店舗新単価適用区分 END "
+							xStr = xStr & " M_業者企業食材_店舗毎.本部新売価         = CASE WHEN VM_企業食材一覧.使用区分 = 0 THEN M_業者企業食材_店舗毎.業者本部新売価         ELSE M_業者企業食材_店舗毎.本部新売価         END "
+							xStr = xStr & ",M_業者企業食材_店舗毎.店舗新売価         = CASE WHEN VM_企業食材一覧.使用区分 = 0 THEN M_業者企業食材_店舗毎.業者店舗新売価         ELSE M_業者企業食材_店舗毎.店舗新売価         END "
+							xStr = xStr & ",M_業者企業食材_店舗毎.本部旧売価         = CASE WHEN VM_企業食材一覧.使用区分 = 0 THEN M_業者企業食材_店舗毎.業者本部旧売価         ELSE M_業者企業食材_店舗毎.本部旧売価         END "
+							xStr = xStr & ",M_業者企業食材_店舗毎.店舗旧売価         = CASE WHEN VM_企業食材一覧.使用区分 = 0 THEN M_業者企業食材_店舗毎.業者店舗旧売価         ELSE M_業者企業食材_店舗毎.店舗旧売価         END "
+							xStr = xStr & ",M_業者企業食材_店舗毎.新単価開始日       = CASE WHEN VM_企業食材一覧.使用区分 = 0 THEN M_業者企業食材_店舗毎.業者新単価開始日       ELSE M_業者企業食材_店舗毎.新単価開始日       END "
+							xStr = xStr & ",M_業者企業食材_店舗毎.前回新単価開始日   = CASE WHEN VM_企業食材一覧.使用区分 = 0 THEN M_業者企業食材_店舗毎.業者前回新単価開始日   ELSE M_業者企業食材_店舗毎.前回新単価開始日   END "
+							xStr = xStr & ",M_業者企業食材_店舗毎.前回本部旧売価     = CASE WHEN VM_企業食材一覧.使用区分 = 0 THEN M_業者企業食材_店舗毎.業者前回本部旧売価     ELSE M_業者企業食材_店舗毎.前回本部旧売価     END "
+							xStr = xStr & ",M_業者企業食材_店舗毎.前回本部新売価     = CASE WHEN VM_企業食材一覧.使用区分 = 0 THEN M_業者企業食材_店舗毎.業者前回本部新売価     ELSE M_業者企業食材_店舗毎.前回本部新売価     END "
+							xStr = xStr & ",M_業者企業食材_店舗毎.前回店舗旧売価     = CASE WHEN VM_企業食材一覧.使用区分 = 0 THEN M_業者企業食材_店舗毎.業者前回店舗旧売価     ELSE M_業者企業食材_店舗毎.前回店舗旧売価     END "
+							xStr = xStr & ",M_業者企業食材_店舗毎.前回店舗新売価     = CASE WHEN VM_企業食材一覧.使用区分 = 0 THEN M_業者企業食材_店舗毎.業者前回店舗新売価     ELSE M_業者企業食材_店舗毎.前回店舗新売価     END "
+							xStr = xStr & ",M_業者企業食材_店舗毎.店舗旧単価適用区分 = CASE WHEN VM_企業食材一覧.使用区分 = 0 THEN M_業者企業食材_店舗毎.業者店舗旧単価適用区分 ELSE M_業者企業食材_店舗毎.店舗旧単価適用区分 END "
+							xStr = xStr & ",M_業者企業食材_店舗毎.店舗新単価適用区分 = CASE WHEN VM_企業食材一覧.使用区分 = 0 THEN M_業者企業食材_店舗毎.業者店舗新単価適用区分 ELSE M_業者企業食材_店舗毎.店舗新単価適用区分 END "
 					    End If
-					    xStr = xStr & " FROM M_業者企業食材_店舗毎 left join VM_企業食材一覧 on "
-					    xStr = xStr & " M_業者企業食材_店舗毎.食材ID = VM_企業食材一覧.食材ID "
-					    xStr = xStr & " left join M_業者企業食材 on M_業者企業食材_店舗毎.食材ID = M_業者企業食材.食材ID "
-					    xStr = xStr & " where M_業者企業食材_店舗毎.食材ID = " & agSyokuzaiId
-					    xStr = xStr & " and M_業者企業食材_店舗毎.店舗CD = " & Request("hidTenpoCd")(Idx)
+						xStr = xStr & " FROM M_業者企業食材_店舗毎 "
+						xStr = xStr & " left join VM_企業食材一覧 on M_業者企業食材_店舗毎.食材ID = VM_企業食材一覧.食材ID "
+						xStr = xStr & " left join M_業者企業食材  on M_業者企業食材_店舗毎.食材ID = M_業者企業食材.食材ID "
+						xStr = xStr & " where M_業者企業食材_店舗毎.食材ID = " & agSyokuzaiId
+						xStr = xStr & " and   M_業者企業食材_店舗毎.店舗CD = " & Request("hidTenpoCd")(Idx)
 					End If
 					
 					objConn.execute xStr,aglngRecCnt
