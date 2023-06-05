@@ -108,6 +108,7 @@ Sub asCreate_HTML()
 '*              : 2011/04/28 Rev 11.04.20 ｶﾚﾝﾀﾞ-機能と虫眼鏡の追加 BY 江﨑
 '*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '*              : Rev 22.1.5   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*              : Rev 23.6.5   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 山下
 '************************************************************************
 	Dim xIdx	'一時INDEX
 	Dim xInitDispCnt
@@ -136,7 +137,7 @@ function csOpenGyoSyokuSubWin2(apintSiireCd,apstrProc){
 	var url
 	var option
 		
-	url = '../../subwin/gyosya_syokuzai2/syokuzai_serch.asp?cgintSiireCd=' 
+	url = './syokuzai_serch.asp?cgintSiireCd=' 
 	+ apintSiireCd + '&cgstrProc=' + apstrProc;
 		
 	option = 'width=520,height=550,'
