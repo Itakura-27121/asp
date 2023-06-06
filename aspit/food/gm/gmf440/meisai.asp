@@ -71,11 +71,11 @@ function KaisibiChk()
 
 //店舗毎単価設定サブウィンドウを表示
 var subWin
-function afOpenTenpoSubWin(apSyokuzaiId, apTankaFromNen, apTankaFromTuki, apTankaFromHi){
+function afOpenTenpoSubWin(apGSyokuzaiCd, apTankaFromNen, apTankaFromTuki, apTankaFromHi){
 	var option;
 	
 	
-	frmTenpoSubWin.hidSyokuzaiId.value = apSyokuzaiId;
+	frmTenpoSubWin.hidGSyokuzaiCd.value = apGSyokuzaiCd;
 	frmTenpoSubWin.hidTankaFromNen.value = apTankaFromNen;
 	frmTenpoSubWin.hidTankaFromTuki.value = apTankaFromTuki;
 	frmTenpoSubWin.hidTankaFromHi.value = apTankaFromHi;
@@ -820,7 +820,7 @@ Sub asEditHTML()
 	
 	<!--店舗毎単価設定 POPUP用フォーム-->
 	<form action="pop.asp" method="post" name="frmTenpoSubWin" target="subWindow" onsubmit="return false">
-		<input type="hidden" name="hidSyokuzaiId">
+		<input type="hidden" name="hidGSyokuzaiCd">
 		<input type="hidden" name="hidTankaFromNen">
 		<input type="hidden" name="hidTankaFromTuki">
 		<input type="hidden" name="hidTankaFromHi">
