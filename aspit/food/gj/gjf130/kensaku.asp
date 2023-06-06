@@ -133,12 +133,12 @@ function afGetYoubiFrom()
 }
 var subWin;
 //サブウィンドウ表示
-function csOpenGyoSyokuSubWin2(apintSiireCd,apstrProc){
+function csOpenGyoSyokuSubWin2(apintSiireCd,apstrProc,apstrDate){
 	var url
 	var option
 		
-	url = './syokuzai_serch.asp?cgintSiireCd=' 
-	+ apintSiireCd + '&cgstrProc=' + apstrProc;
+	url = '../../subwin/gyosya_syokuzai2/syokuzai_serch.asp?cgintSiireCd=' 
+	+ apintSiireCd + '&cgstrProc=' + apstrProc + '&cgstrDate=' + apstrDate;
 		
 	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
@@ -291,7 +291,7 @@ function afInitialize()
 					<td WIDTH="<% = COL3_WIDTH %>" ALIGN="center" BGCOLOR="<% = REFER_TABLE_FIELD %>">
 						<input type="button" disabled name="btnSearchShokuzai" value="食材検索" style="width:75px"
 						 onclick="csOpenGyoSyokuSubWin2(frmSearch.selKigyo.value,
-						 	'parent.opener.afSyokuzaiNmSet(apstrSyoCd,apstrSyoNm)',0);">
+						 	'parent.opener.afSyokuzaiNmSet(apstrSyoCd,apstrSyoNm)',document.frmSearch.selSyukkabi_Year.value + document.frmSearch.selSyukkabi_Month.value + document.frmSearch.selSyukkabi_Day.value,0);">
 					</td>
 				</tr>
 				</table>	
