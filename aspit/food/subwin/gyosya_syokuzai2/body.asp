@@ -64,10 +64,11 @@ Sub asEditTable()
 	else
 		apstrSyokuzai_Nm = Request("txtKana")
 	end if
-		
+
+
 	'SQL文
 	apstrSQL = "SELECT DISTINCT 業者食材CD,業者食材名称"
-	apstrSQL = apstrSQL & " FROM M_業者企業食材 " 
+	apstrSQL = apstrSQL & " FROM M_業者企業食材 LEFT JOIN M_企業仕入先 ON M_業者企業食材.企業CD = M_企業仕入先.企業CD AND M_業者企業食材.業者CD = M_企業仕入先.仕入先CD " 
 	apstrSQL = apstrSQL & " WHERE (M_業者企業食材.業者CD = " & Session("wk_ComCD") & ")"						'実際は仕入先CD
 	apstrSQL = apstrSQL & " AND (M_業者企業食材.業者食材CD BETWEEN '" & apintSyokuzai_From & "' AND '" & apintSyokuzai_To & "')"
 	'企業が指定されていれば条件に指定
@@ -79,6 +80,8 @@ Sub asEditTable()
 		apstrSQL = apstrSQL & " AND (M_業者企業食材.業者食材名称 LIKE '%" & apstrSyokuzai_Nm & "%')"
 	end if
 
+	apstrSQL = apstrSQL & " AND ((M_企業仕入先.店舗毎単価使用区分 = 0) AND NOT EXISTS(SELECT * FROM M_業者企業食材_店舗毎 WHERE M_業者企業食材_店舗毎.食材ID = M_業者企業食材.食材ID AND (" & Request.QueryString("cgstrDate") & " NOT BETWEEN M_業者企業食材_店舗毎.適用開始日 AND M_業者企業食材_店舗毎.適用終了日))) "
+	
 	apstrSQL = apstrSQL & " ORDER BY M_業者企業食材.業者食材CD"
 '	Response.Write apstrSQL
 	

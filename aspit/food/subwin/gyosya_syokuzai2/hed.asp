@@ -18,7 +18,7 @@ Sub asMain()
 	%>
 	<body bgcolor="papayawhip">
 
-	<form action="body.asp?cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>&amp;cgstrProc=<%=Request.QueryString("cgstrProc")%>" method="post" name="frmSearch" target="fraBody">
+	<form action="body.asp?cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>&amp;cgstrProc=<%=Request.QueryString("cgstrProc")%>&amp;cgstrDate=<%=Request.QueryString("cgstrDate")%>" method="post" name="frmSearch" target="fraBody">
 	<input type="hidden" name="hidKensakuHoukou" value="0">
 	<input type="hidden" name="hidRcdNumber" value="0">
 	<table WIDTH="300px" height="20px" BORDER="1" CELLSPACING="1" CELLPADDING="2" bordercolor="<% = SUBWIN_TABLE_BORDERCOLOR %>" bordercolordark="<% = SUBWIN_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = SUBWIN_TABLE_BORDERCOLORLIGHT %>" align="center">

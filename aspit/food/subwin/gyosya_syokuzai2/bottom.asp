@@ -9,7 +9,7 @@
 </head>
 
 <body>
-<form name="fraClear" action="body.asp?cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>&amp;cgstrProc=<%=Request.QueryString("cgstrProc")%>" target="fraBody">
+<form name="fraClear" action="body.asp?cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>&amp;cgstrProc=<%=Request.QueryString("cgstrProc")%>&amp;cgstrDate=<%=Request.QueryString("cgstrDate")%>" target="fraBody">
 </form>
 <form name="frmBottom">
 <table width="100%">

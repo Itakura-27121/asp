@@ -17,9 +17,9 @@ Sub asMain()
 	<title>ã∆é“êHçﬁåüçı</title>
 	</head>
 	<frameset frameborder="YES" border="0" rows="150,*,70"> 
-		<frame name="fraHed" scrolling="auto" src="hed.asp?cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>&amp;cgstrProc=<%=Request.QueryString("cgstrProc")%>">
-		<frame name="fraBody" scrolling="auto" src="body.asp?cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>&amp;cgstrProc=<%=Request.QueryString("cgstrProc")%>">
-		<frame name="fraBottom" scrolling="auto" src="bottom.asp?cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>&amp;cgstrProc=<%=Request.QueryString("cgstrProc")%>">
+		<frame name="fraHed" scrolling="auto" src="hed.asp?cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>&amp;cgstrProc=<%=Request.QueryString("cgstrProc")%>&amp;cgstrDate=<%=Request.QueryString("cgstrDate")%>">
+		<frame name="fraBody" scrolling="auto" src="body.asp?cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>&amp;cgstrProc=<%=Request.QueryString("cgstrProc")%>&amp;cgstrDate=<%=Request.QueryString("cgstrDate")%>">
+		<frame name="fraBottom" scrolling="auto" src="bottom.asp?cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>&amp;cgstrProc=<%=Request.QueryString("cgstrProc")%>&amp;cgstrDate=<%=Request.QueryString("cgstrDate")%>">
 	</frameset>
 	</html>
 <%
