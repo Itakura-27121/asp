@@ -4,6 +4,7 @@
 '*  改修時の変更ファイル検出用
 '*
 '*  更新履歴    : Rev 21.10.20 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
+'*              : Rev 23.06.06 V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 山下
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
@@ -47,6 +48,7 @@ Sub asEditTable()
 	dim apstrSQL				'SQL文格納変数
 	Dim apstrWkNew
 
+
 	if Request("txtFrom")="" then
 		apintSyokuzai_From = ""
 	else
@@ -65,7 +67,8 @@ Sub asEditTable()
 		apstrSyokuzai_Nm = Request("txtKana")
 	end if
 
-
+	
+	
 	'SQL文
 	apstrSQL = "SELECT DISTINCT 業者食材CD,業者食材名称"
 	apstrSQL = apstrSQL & " FROM M_業者企業食材 LEFT JOIN M_企業仕入先 ON M_業者企業食材.企業CD = M_企業仕入先.企業CD AND M_業者企業食材.業者CD = M_企業仕入先.仕入先CD " 
@@ -80,7 +83,8 @@ Sub asEditTable()
 		apstrSQL = apstrSQL & " AND (M_業者企業食材.業者食材名称 LIKE '%" & apstrSyokuzai_Nm & "%')"
 	end if
 
-	apstrSQL = apstrSQL & " AND ((M_企業仕入先.店舗毎単価使用区分 = 0) AND NOT EXISTS(SELECT * FROM M_業者企業食材_店舗毎 WHERE M_業者企業食材_店舗毎.食材ID = M_業者企業食材.食材ID AND (" & Request.QueryString("cgstrDate") & " NOT BETWEEN M_業者企業食材_店舗毎.適用開始日 AND M_業者企業食材_店舗毎.適用終了日))) "
+	apstrSQL = apstrSQL & " AND ((M_企業仕入先.店舗毎単価使用区分 = 0) "
+	apstrSQL = apstrSQL & " AND NOT EXISTS(SELECT * FROM M_業者企業食材_店舗毎 WHERE M_業者企業食材_店舗毎.食材ID = M_業者企業食材.食材ID AND (" & Request.QueryString("cgstrDate") & " NOT BETWEEN REPLACE(M_業者企業食材_店舗毎.適用開始日,'/','') AND REPLACE(M_業者企業食材_店舗毎.適用終了日,'/','')))) "
 	
 	apstrSQL = apstrSQL & " ORDER BY M_業者企業食材.業者食材CD"
 '	Response.Write apstrSQL
