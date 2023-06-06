@@ -71,11 +71,11 @@ function KaisibiChk()
 
 //店舗毎単価設定サブウィンドウを表示
 var subWin
-function afOpenTenpoSubWin(apSyokuzaiCd, apTankaFromNen, apTankaFromTuki, apTankaFromHi){
+function afOpenTenpoSubWin(apGSyokuzaiCd, apTankaFromNen, apTankaFromTuki, apTankaFromHi){
 	var option;
 	
 	
-	frmTenpoSubWin.hidGSyokuzaiCd.value = apSyokuzaiCd;
+	frmTenpoSubWin.hidGSyokuzaiCd.value = apGSyokuzaiCd;
 	frmTenpoSubWin.hidTankaFromNen.value = apTankaFromNen;
 	frmTenpoSubWin.hidTankaFromTuki.value = apTankaFromTuki;
 	frmTenpoSubWin.hidTankaFromHi.value = apTankaFromHi;
