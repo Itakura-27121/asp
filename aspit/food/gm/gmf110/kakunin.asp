@@ -350,10 +350,11 @@ Sub asEditHTML()
         <td nowrap bgcolor=<% = MASTER_TABLE_FIELD %>>
 		    <% if Request("chkNoEigyoUserAllOperationFlg") then %>
 		        &nbsp;<label>営業所ログイン指定無しの場合、全営業所を参照可とする</label>
+		        <input type="hidden" name="chkNoEigyoUserAllOperationFlg" value="1">
 		    <% else %>
 		        &nbsp;<label>営業所ログイン指定無しの場合、全営業所を参照可としない</label>
+		        <input type="hidden" name="chkNoEigyoUserAllOperationFlg" value="0">
 		    <%	end if %>
-		    <input type="hidden" name="chkNoEigyoUserAllOperationFlg" value="<% = Request("chkNoEigyoUserAllOperationFlg") %>">
         </td>
 	</tr>  
 	<tr height="26px">
