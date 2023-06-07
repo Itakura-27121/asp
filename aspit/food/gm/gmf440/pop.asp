@@ -760,14 +760,12 @@ function afTenpoUpData()
 					'自動承認区分の取得
 	                If Not afGetAutoApproveKubun(agKigyoCd,apintAutoApproveKubun) Then
 	                    agintMode = 99
-						objConn.rollbacktrans	'ロールバック
 						exit for
 	                End If
 					
 					'食材の承認区分の取得
 	                If Not afGetShokuzaiShoninKubun(agSId,apintShoninKubun) Then
 	                    agintMode = 99
-						objConn.rollbacktrans	'ロールバック
 						exit for
 	                End If
 	                
@@ -789,7 +787,6 @@ function afTenpoUpData()
 	                '対象の食材が相場品かどうかの取得
 	                If Not afGetShokuzaiSoubahinKubun(agSId, apintShoninKubun, apblnSoubahinFlg) Then
 	                    agintMode = 99
-						objConn.rollbacktrans	'ロールバック
 						exit for
 	                End If
 	                
@@ -797,7 +794,6 @@ function afTenpoUpData()
 	                    '食材登録ルールの相場品の売価変更通知設定の取得
 	                    If Not afGetRegistRule_HenkouTsuchi(agKigyoCd,apblnShoninTsuchiFlg) Then
 	                        agintMode = 99
-						    objConn.rollbacktrans	'ロールバック
 						    exit for
 						End If
 					Else
@@ -870,7 +866,6 @@ function afTenpoUpData()
 						'ｴﾗｰﾛｸﾞ
 						Call csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 						agintMode = 99
-						objConn.rollbacktrans	'ロールバック
 						exit for
 					End If
 					
@@ -942,14 +937,12 @@ function afTenpoUpData()
 						'◆M_業者企業食材_承認履歴の登録、更新（ストアド）
                         If Not(afExecute_PMGyoshaKigyoShokuzai_ShoninHistory_Update(apblnShoninTsuchiFlg, agSId)) Then
 			                agintMode = 99
-						    objConn.rollbacktrans	'ロールバック
 						    exit for
 		                End If
 					Else
 						'ｴﾗｰﾛｸﾞ
 						Call csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 						agintMode = 99
-						objConn.rollbacktrans	'ロールバック
 						exit for
 					End If
 					
