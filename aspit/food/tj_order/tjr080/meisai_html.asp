@@ -168,6 +168,7 @@ End If
 				<input type="hidden" aspitignore="true" id="selRoute_InitValue"     value="0">
 				<input type="hidden" aspitignore="true" id="selRoute_FlagNoSelect"  value="2">
 				<input type="hidden" aspitignore="true" id="selRoute_IdRouteGroupSelect"  value="selRoutegp">
+				<input type="hidden" aspitignore="true" id="selRoute_IdEigyoshoSelect"  value="idEigyoshoSelector">
 	    	</td>
 	    </tr>
     <% End If %>
