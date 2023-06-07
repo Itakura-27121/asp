@@ -229,6 +229,7 @@ function afSet_Focus()
 	apblnConst_DebugMode = False
 	agintDefaultDBConnection	= cfRequestToCInt("intDefaultDBConnection", G_CON_DBCONNECTION_STANDARD)
 
+	
 	'メイン
 	call asMain
 	
@@ -261,10 +262,20 @@ Sub asMain()
 	agKigyoCd = Request("hidKigyoCd")
 	agSId = Request("hidSId")
 	agintMode = Request("hidMode")
+	
+	'データベース接続
+	call cfConnectDatabase
 
 	if Request("hidKousin") = 1 then
-	'更新処理
-		Call asTenpoUpData()
+		'▼▼トランザクションの開始▼▼
+		objConn.BeginTrans
+		'更新処理
+		If afTenpoUpData() Then
+		    objConn.CommitTrans
+		    '▲▲トランザクションの終了▲▲
+		Else
+		    objConn.RollbackTrans
+		End If
 	end if
 	
 	'明細上部データ取得
@@ -277,6 +288,9 @@ Sub asMain()
 		'HTML表示
 		Call asEditHTML()
 	end if
+	
+	'データベース接続解除
+	call cfCloseDatabase
 
 End Sub
 %>
@@ -297,8 +311,6 @@ sub asSyokuzaiGetData(apSyokuzaiId)
 	Dim apCnt
 	Dim apTbl()
 	
-	'データベース接続
-	call cfConnectDatabase
 	
 	
 	Set xParameterList = New ParameterList
@@ -325,8 +337,6 @@ sub asSyokuzaiGetData(apSyokuzaiId)
 	
 	Set xParameterList = Nothing
 	
-	'データベース接続解除
-	call cfCloseDatabase
 End Sub
 %>
 
@@ -342,9 +352,6 @@ sub asTenpoGetData(apSId, apKigyoCd)
 '*  更新履歴　: 2023/05/30 Ver 001 版数を001とする  by 山下
 '************************************************************************
 	Dim xParameterList
-
-	'データベース接続
-	call cfConnectDatabase
 	
 	
 	Set xParameterList = New ParameterList
@@ -375,8 +382,6 @@ sub asTenpoGetData(apSId, apKigyoCd)
 	
 	Set xParameterList = Nothing
 	
-	'データベース接続解除
-	call cfCloseDatabase
 
 End Sub
 %>
@@ -702,9 +707,9 @@ end sub
 %>
 
 <%
-Sub asTenpoUpData()
+function afTenpoUpData()
 '************************************************************************
-'*  関数名　　: sub asTenpoUpData() 
+'*  関数名　　: function afTenpoUpData() 
 '*  機能概要　: 更新処理
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
@@ -720,13 +725,9 @@ Sub asTenpoUpData()
 	Dim apblnShoninTsuchiFlg    '相場品の売価変更通知ﾌﾗｸﾞ
 	Dim apstrMsg	            'ﾒｯｾｰｼﾞ
 	
-	'asTenpoUpData = false
+	afTenpoUpData = false
 	
-	'データベース接続
-	call cfConnectDatabase
 	
-	'▼▼トランザクションの開始▼▼
-    objConn.begintrans
     for Idx=1 to cInt(agintDispCnt)
     
     if	(Request("hidUpData1")(Idx) = 1) or (Request("hidUpData2")(Idx) = 1) then
@@ -750,7 +751,7 @@ Sub asTenpoUpData()
 				</body>
 				</html>
 <%				call cfCloseDatabase
-				exit Sub
+				exit function
 			else
 				
 				'ﾃﾞｰﾀがあったときのみ更新
@@ -959,13 +960,9 @@ Sub asTenpoUpData()
     
     
     if agintMode <> 99 then
-        objConn.committrans
-        '▲▲トランザクションの終了▲▲
+    	afTenpoUpData = true
     End If
     
-    'データベース接続解除
-	call cfCloseDatabase
-	'asTenpoUpData = true
 	
 	apstrMsg = ""
 	if agintMode = 99 then
@@ -977,18 +974,22 @@ Sub asTenpoUpData()
 	if (apstrMsg<>"") and (agintMode=0) then 	
 %>
 		<body>
-			<table BORDER="0" CELLSPACING="0" CELLPADDING="0" align="center" height="100%" width="100%">
+			<table BORDER="0" CELLSPACING="0" CELLPADDING="0" align="center" height="80%" width="100%">
 			<tr align="center">
 				<td NOWRAP align="center">
 				<center><font color="red" size="4"><strong><%=apstrMsg%></strong></font></center></td></tr>
 			</table>
+			<center>
+				<input type="button" name="close1" id="close1" style="HEIGHT: 25px; WIDTH: 110px"
+					 value="閉じる" onclick="top.window.close();">
+			</center>
 		</body>
 		</html>
 <%	agintMode = 1
 	end if
 	
 
-End Sub
+End function
 %>
 
 <%
