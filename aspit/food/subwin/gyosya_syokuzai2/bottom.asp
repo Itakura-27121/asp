@@ -1,5 +1,13 @@
 <%@ Language=VBScript %><% Option Explicit %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
+<%
+'************************************************************************
+'*  ファイル名  : bottom.asp
+'*  機能概要    : サブウィンドウのボタンを表示
+'*  備考        :
+'*  更新履歴    : Rev 23.6.5   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 山下
+'************************************************************************
+%>
 <html>
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
