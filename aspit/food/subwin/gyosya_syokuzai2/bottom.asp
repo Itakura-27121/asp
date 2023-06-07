@@ -1,5 +1,13 @@
 <%@ Language=VBScript %><% Option Explicit %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
+<%
+'************************************************************************
+'*  ファイル名  : bottom.asp
+'*  機能概要    : サブウィンドウのボタンを表示
+'*  備考        :
+'*  更新履歴    : Rev 23.6.5   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 山下
+'************************************************************************
+%>
 <html>
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
@@ -9,7 +17,7 @@
 </head>
 
 <body>
-<form name="fraClear" action="body.asp?cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>&amp;cgstrProc=<%=Request.QueryString("cgstrProc")%>" target="fraBody">
+<form name="fraClear" action="body.asp?cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>&amp;cgstrProc=<%=Request.QueryString("cgstrProc")%>&amp;cgstrDate=<%=Request.QueryString("cgstrDate")%>" target="fraBody">
 </form>
 <form name="frmBottom">
 <table width="100%">
