@@ -278,13 +278,13 @@ Sub asMain()
 		End If
 	end if
 	
+	if agintMode <> 1 then
 	'明細上部データ取得
 	Call asSyokuzaiGetData(agGSyokuzaiCd)
 	
 	'明細データ取得
 	Call asTenpoGetData(agSId, agKigyoCd)
 	
-	if agintMode <> 1 then
 		'HTML表示
 		Call asEditHTML()
 	end if
