@@ -70,7 +70,7 @@
         xSql = xSql & " FROM [M_”z‘—Ù°Ä¸ŞÙ°Ìß] WITH(NOLOCK)"
         xSql = xSql & " WHERE [d“üæCD] = ?"
         Call xParameterList.AddNumeric(xlngLogonShiiresakiCd, 8, 0)   'd“üæCD:Numeric(8, 0)
-        If xintEigyoshoCd <> G_CON_S_ALL_EIGYOSHO Then
+        If CStr(xintEigyoshoCd) <> G_CON_S_ALL_EIGYOSHO Then
             xSql = xSql & " AND [‰c‹ÆŠCD] = ?"
             Call xParameterList.AddNumeric(xintEigyoshoCd, 4, 0)     '‰c‹ÆŠCD:Numeric(4, 0)
         End If
