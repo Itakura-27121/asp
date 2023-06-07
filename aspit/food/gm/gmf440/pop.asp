@@ -847,7 +847,7 @@ function afTenpoUpData()
 					    If apblnShoninTsuchiFlg = False Then
 					        '--*食材登録ルール.相場品の売価変更承認通知が「通知なし」の場合のみ
 					        '---相場品食材で、使用中＆承認済みの場合は自動承認
-							xStr = xStr & ",M_業者企業食材_店舗毎.企業反映日付 = CASE WHEN M_企業食材一覧.使用区分 = 1 "
+							xStr = xStr & ",M_業者企業食材_店舗毎.企業反映日付 = CASE WHEN VM_企業食材一覧.使用区分 = 1 "
 							xStr = xStr & " AND ((IsNull(M_業者企業食材_店舗毎.修正日付,'') = '' AND M_業者企業食材_店舗毎.企業反映日付 >= IsNull(M_業者企業食材_店舗毎.登録日付,'')) "
 							xStr = xStr & " OR  (IsNull(M_業者企業食材_店舗毎.修正日付,'') <> '' AND M_業者企業食材_店舗毎.企業反映日付 >= M_業者企業食材_店舗毎.修正日付)) "
 							xStr = xStr & " AND (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
