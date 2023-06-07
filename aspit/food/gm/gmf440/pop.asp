@@ -854,6 +854,10 @@ function afTenpoUpData()
 							xStr = xStr & " THEN '" & agstrSysDate & "' ELSE M_業者企業食材_店舗毎.企業反映日付 END "
 					    End If
 					End If
+					xStr = xStr & " FROM M_業者企業食材_店舗毎 left join VM_企業食材一覧 on "
+					xStr = xStr & " M_業者企業食材_店舗毎.食材ID = VM_企業食材一覧.食材ID "
+					xStr = xStr & " left join M_業者企業食材 on "
+					xStr = xStr & " M_業者企業食材_店舗毎.食材ID = M_業者企業食材.食材ID "
 					xStr = xStr & " where M_業者企業食材_店舗毎.食材ID = " & agSId
 					xStr = xStr & " AND   M_業者企業食材_店舗毎.店舗CD = " & Request("hidTenpoCd")(Idx)
 					
