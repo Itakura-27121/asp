@@ -758,7 +758,7 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
         xSql = xSql & "     AND M_配送ﾙｰﾄﾊﾟﾀｰﾝ.営業所CD  = TBL_HF.仕入先営業所CD "
         xSql = xSql & "     AND M_配送ﾙｰﾄﾊﾟﾀｰﾝ.企業CD    = TBL_HF.企業CD "
         xSql = xSql & "     AND M_配送ﾙｰﾄﾊﾟﾀｰﾝ.店舗CD    = TBL_HF.店舗CD "
-        If xstrHaisouRoute <> "NOSELECT" Then
+        If xstrHaisouRoute <> "0" Then
             xSql = xSql & "     AND M_配送ﾙｰﾄﾊﾟﾀｰﾝ.配送ﾙｰﾄCD = ? "
             Call rParameterList.AddNumeric(xstrHaisouRoute, 4, 0)	        '配送ﾙｰﾄCD:Numeric(4, 0)   
         End If
