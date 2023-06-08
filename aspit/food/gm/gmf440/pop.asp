@@ -58,7 +58,7 @@ function afChkTenpoData(){
 		}
 		//本部売価
 		if ((document.frmTenpoMeisai.txtHonbuTanKa.value != "") && (document.frmTenpoMeisai.txtHonbuTanKa.value != null)){
-			if (afChkNumber(frmTenpoMeisai.txtHonbuTanKa,'本部売価',7,2,10,false,agSoubahin,1)==false){
+			if (afChkNumber(frmTenpoMeisai.txtHonbuTanKa,'本部売価',7,2,10,false,frmTenpoMeisai.hidSoubahin,1)==false){
 				return false;
 			}
 			if (parseFloat(document.frmTenpoMeisai.txtHonbuTanKa.value) != parseFloat(document.frmTenpoMeisai.hidHonbuTanKa.value)){
@@ -69,7 +69,7 @@ function afChkTenpoData(){
 		}
 		//店舗単価
 		if ((document.frmTenpoMeisai.txtTenpoTanKa.value != "") && (document.frmTenpoMeisai.txtTenpoTanKa.value != null)){
-			if (afChkNumber(frTenpomMeisai.txtTenpoTanKa,'店舗単価',7,2,10,false,agSoubahin,0)==false){
+			if (afChkNumber(frmTenpoMeisai.txtTenpoTanKa,'店舗単価',7,2,10,false,frmTenpoMeisai.hidSoubahin,0)==false){
 				return false;
 			}
 			if (parseFloat(document.frmTenpoMeisai.txtTenpoTanKa.value) != parseFloat(document.frmTenpoMeisai.hidTenpoTanKa.value)){
@@ -111,7 +111,8 @@ function afChkTenpoData(){
 			
 			apintIdx = apintIdx +1
 		}
-		if (apintKousin == 1){
+	}
+	if (apintKousin == 1){
 			apstrRet = confirm("新単価開始日『" + document.frmTenpoMeisai.hidTankaFromUpDate.value + "』で更新後、改頁します。" + "\r" + "よろしいですか？");
 			if (apstrRet == true){
 				if (KaisibiChk() == false){
@@ -130,7 +131,6 @@ function afChkTenpoData(){
 		else{
 			alert("変更後単価が設定されていません");
 		}
-	}
 	frmTenpoMeisai.submit();
 	return true;
 }
@@ -610,6 +610,7 @@ Sub asEditHTML()
 		</div>
 	</center>
 	
+	<input type="hidden" name="hidGSyokuzaiCd" value="<% =agGSyokuzaiCd %>">
 	<input type="hidden" name="hidDispCnt" value="<%= agintDispCnt %>">
 	<input type="hidden" name="hidSoubahin" value="<% =agSoubahin %>">
 	<input type="hidden" name="hidTankaFromUpDate" value="<% =agTankaFromUpDate %>">
@@ -847,13 +848,17 @@ function afTenpoUpData()
 					    If apblnShoninTsuchiFlg = False Then
 					        '--*食材登録ルール.相場品の売価変更承認通知が「通知なし」の場合のみ
 					        '---相場品食材で、使用中＆承認済みの場合は自動承認
-							xStr = xStr & ",M_業者企業食材_店舗毎.企業反映日付 = CASE WHEN M_企業食材一覧.使用区分 = 1 "
+							xStr = xStr & ",M_業者企業食材_店舗毎.企業反映日付 = CASE WHEN VM_企業食材一覧.使用区分 = 1 "
 							xStr = xStr & " AND ((IsNull(M_業者企業食材_店舗毎.修正日付,'') = '' AND M_業者企業食材_店舗毎.企業反映日付 >= IsNull(M_業者企業食材_店舗毎.登録日付,'')) "
 							xStr = xStr & " OR  (IsNull(M_業者企業食材_店舗毎.修正日付,'') <> '' AND M_業者企業食材_店舗毎.企業反映日付 >= M_業者企業食材_店舗毎.修正日付)) "
 							xStr = xStr & " AND (M_業者企業食材.相場品区分 = M_業者企業食材.業者相場品区分 AND M_業者企業食材.相場品区分 = 2) "
 							xStr = xStr & " THEN '" & agstrSysDate & "' ELSE M_業者企業食材_店舗毎.企業反映日付 END "
 					    End If
 					End If
+					xStr = xStr & " FROM M_業者企業食材_店舗毎 left join VM_企業食材一覧 on "
+					xStr = xStr & " M_業者企業食材_店舗毎.食材ID = VM_企業食材一覧.食材ID "
+					xStr = xStr & " left join M_業者企業食材 on "
+					xStr = xStr & " M_業者企業食材_店舗毎.食材ID = M_業者企業食材.食材ID "
 					xStr = xStr & " where M_業者企業食材_店舗毎.食材ID = " & agSId
 					xStr = xStr & " AND   M_業者企業食材_店舗毎.店舗CD = " & Request("hidTenpoCd")(Idx)
 					
