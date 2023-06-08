@@ -1372,6 +1372,7 @@ Sub asCommonHTML(ByVal vMode)
 '*            : Rev 16.10.13 No.16_044 SFTPでのデータ連携 by 力久
 '*            : Rev 17.3.2  レスポンス対応（銀行・銀行支店セレクトをajaxにて処理）WITH(NOLOCK)追加 by 酒匂
 '*            : Rev 19.3.14 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分追加 by田原
+'*            : Rev 23.5.31　V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 森口
 '************************************************************************
 
 	Dim apColor_SiireskiNm					'仕入先名称(申)フォントカラー
@@ -1395,6 +1396,9 @@ Sub asCommonHTML(ByVal vMode)
 	'複写登録の場合は申請の項目を表示しない
 	if apintPhase = 4 then
 		agstrSinseiShiiresakiCD = ""
+        if cint(agintRiyoKiyakuKubun) = 2 then
+            agintRiyoKiyakuKubun = 1
+        end if
 	end if 
     
 	' -------------------------------------
