@@ -3214,6 +3214,11 @@ Function afGetWorkDataList()
     xSql = xSql & "  ,[WM_食材設定状況確認].[中分類CD] "
     xSql = xSql & "  ,[WM_食材設定状況確認].[更新日] "
     xSql = xSql & "  ,[WM_食材設定状況確認].[行番号] "
+    xSql = xSql & "  ,CASE WHEN [M_企業仕入先].[店舗毎単価使用区分] = 1"
+    xSql = xSql & "   AND [M_業者企業食材_店舗毎].[適用開始日] <= ? AND ? <= [M_業者企業食材_店舗毎].[適用終了日]"
+    xSql = xSql & "   THEN 1 ELSE 0 END AS 店舗毎単価フラグ"
+    Call xParameterList.AddVarchar(apdateKijunDate, 10)		'基準日, varchar(10)
+    Call xParameterList.AddVarchar(apdateKijunDate, 10)		'基準日, varchar(10)
     If apstrWkComType = CON_HONBU Then
         xSql = xSql & "  ,[MT_店舗選択表示].[表示順] "
         xSql = xSql & "FROM [WM_食材設定状況確認] WITH (NOLOCK) "
@@ -3227,6 +3232,12 @@ Function afGetWorkDataList()
         xSql = xSql & "LEFT JOIN [M_業者企業食材] WITH(NOLOCK) "
         xSql = xSql & "  ON [M_業者企業食材].[食材ID] = [WM_食材設定状況確認].[食材ID] "
     End If
+    xSql = xSql & " LEFT JOIN [M_企業仕入先]"
+    xSql = xSql & " ON [M_企業仕入先].[企業CD] = [WM_食材設定状況確認].[企業CD]"
+    xSql = xSql & " AND [M_企業仕入先].[仕入先CD] = [WM_食材設定状況確認].[仕入先CD]"
+    xSql = xSql & " LEFT JOIN [M_業者企業食材_店舗毎]"
+    xSql = xSql & " ON [M_業者企業食材_店舗毎].[食材ID] = [WM_食材設定状況確認].[食材ID]"
+    xSql = xSql & " AND [M_業者企業食材_店舗毎].[店舗CD] = [WM_食材設定状況確認].[店舗CD]"
     xSql = xSql & " WHERE [WM_食材設定状況確認].[SESSIONID] = ?"
     xSql = xSql & " AND [WM_食材設定状況確認].[作成日時] = ?"
     xSql = xSql & " AND [WM_食材設定状況確認].[サーバー名] = ? "
@@ -3947,6 +3958,11 @@ Sub asCreateHtml_MeisaiSearch_TableField_Shokuzai_Shokuzai(byVal vIdx)
 
     <% '単価' %>
     <td class="<% cwStr(xFieldClass) %> cell_right" id="tdUnitPrice_<% cwStr(vIdx) %>" nowrap>
+        <% If apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_PER_TENPO_TANKA_FLAG, vIdx) Then %>
+            <span style="float:left">
+                ※
+            </span>
+        <% End If %>
         <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_UNIT_PRICE, vIdx)) %>
     </td>
 
@@ -4692,6 +4708,11 @@ Sub asCreateHtml_MeisaiSearch_TableField_Tenpo_Tenpo(ByVal vIdx)
     </td>
 
     <td class="<% cwStr(xFieldClass) %> cell_right" id="tdUnitPrice_<% cwStr(vIdx) %>" nowrap>
+        <% If apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_PER_TENPO_TANKA_FLAG, vIdx) Then %>
+            <span style="float:left">
+                ※
+            </span>
+        <% End If %>
         <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_UNIT_PRICE, vIdx)) %>
     </td>
 

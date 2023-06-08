@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 16.2.8 新規作成 by 八太
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
 '*              : Rev 18.10.16 No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
+'*              : Rev 22.6.8   V2A9-488 トーホー様買掛システム（1次フェーズ）店舗毎単価対応 by 廣瀬
 '************************************************************************
 
 '【ポータルシステムID】
@@ -437,8 +438,9 @@ Dim P_CON_IMG_BTN_OPEN_SEARCH_LAYER
     Const P_CON_MEISAI_IDX_CHU_BUNRUI_CD               = 40   '中分類CD
     Const P_CON_MEISAI_IDX_UPDATE_DATE                 = 41   '更新日
     Const P_CON_MEISAI_IDX_DISPLAY_FLAG                = 42   '行番号
-    Const P_CON_MEISAI_IDX_TENPOSENTAKU_HYOJIJUN       = 43   '表示順（MT_店舗選択表示）
-    Const P_CON_MEISAI_IDX_GYOSHA_SHOKUZAI_NAME        = 44   '業者食材名称（仕入先ログオン時のみ）
+    Const P_CON_MEISAI_IDX_PER_TENPO_TANKA_FLAG        = 43   '店舗毎単価フラグ
+    Const P_CON_MEISAI_IDX_TENPOSENTAKU_HYOJIJUN       = 44   '表示順（MT_店舗選択表示）
+    Const P_CON_MEISAI_IDX_GYOSHA_SHOKUZAI_NAME        = 45   '業者食材名称（仕入先ログオン時のみ）
     
 '検索条件（M_企業の一部）
     Const P_CON_JYOKEN_KIGYO_CD                        = 0      '企業CD
