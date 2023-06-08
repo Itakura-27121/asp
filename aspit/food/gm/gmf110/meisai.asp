@@ -2679,7 +2679,7 @@ on error resume next
 	xStr = xStr & "受注データサーバーパス,受注データローカルパス,出庫データサーバーパス,"
 	xStr = xStr & "出庫データローカルパス,支払データサーバーパス,支払データローカルパス,"
     xStr = xStr & "食材データサーバーパス,食材データローカルパス,FDB使用区分,FDB担当窓口ﾒｰﾙｱﾄﾞﾚｽ,FINET使用区分,ﾌｧｲﾙ出力先区分," 
-	xStr = xStr & "適格請求書発行事業者登録番号,消費税率区分,"
+	xStr = xStr & "適格請求書発行事業者登録番号,消費税率区分,営業所無しユーザ全営業所操作フラグ,利用規約表示区分,"
     xStr = xStr & "ユーザID,更新日付" 
 	xStr = xStr & ") VALUES ("
 	xStr = xStr & aglngShiiresakiCd & ","
@@ -2735,7 +2735,9 @@ on error resume next
         xStr = xStr & "'',"
     End If
     xStr = xStr & agintDaihyoTaxRateKubun & ","
-	xStr = xStr & "'" & aglngUserCd & "',"
+    xStr = xStr & agintNoEigyoUserAllOperationFlg & ","
+	xStr = xStr & agintRiyoKiyakuKubun & ","
+    xStr = xStr & "'" & aglngUserCd & "',"
 	xStr = xStr & "'" & cfSetDatetime() & "')"
 
 	objConn.EXECUTE xStr,apintRecCont
