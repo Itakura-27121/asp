@@ -155,6 +155,7 @@ On Error Resume Next
     xstrHaisouRouteGroupName	= cfRequestToCStrWithBASP("strHaisouRouteGroupName", objBASP)
     xstrHaisouRoute             = cfRequestToCStr("strHaisouRoute")
     xstrHaisouRouteName         = cfRequestToCStrWithBASP("strHaisouRouteName", objBASP)
+	apEigyoshoResultFlg         = cfIIf(cfRequestToCLng("blnEigyoshoResultFlg",0) = 1, True, False) 
 	xlngSelectEigyosho          = cfRequestToCLng("lngEigyosho", 0)
 	xlngKigyo                   = cfRequestToCLng("lngKigyo", 0)
 	xstrKigyoName               = cfRequestToCStrWithBASP("strKigyoName", objBASP)

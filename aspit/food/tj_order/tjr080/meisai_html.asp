@@ -363,6 +363,8 @@ End If
 	</td></tr>
 	</table>  
 	
+	<%'営業所セレクトボックス表示用hidden項目%>
+    <input type="hidden" id="blnEigyoshoResultFlg"      value="<%= cfIIf(apEigyoshoResultFlg, 1, 0) %>" />
 	
 	<%'共通セレクトボックス・レイヤー用hidden項目 %>
 	<input type="hidden" id="idSelect_Common_MstReferType"		    name="Common_MstReferType"				value="<%= apintMstReferType %>">

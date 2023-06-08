@@ -34,7 +34,7 @@ Function afGetShiiresakiHacchuKubun(Byref rShiiresakiHacchuKubun)
     
     Set xParameterList = New ParameterList
 
-    If xlngSelectEigyosho <> "" Then
+    If apEigyoshoResultFlg Then
         '営業所セレクトボックスが存在する
         xEigyoshoCd = xlngSelectEigyosho
     Else
@@ -385,7 +385,7 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
 
     Dim xEigyoshoCd
     
-    If xlngSelectEigyosho <> "" Then
+    If apEigyoshoResultFlg Then
         '営業所セレクトボックスが存在する
         xEigyoshoCd = xlngSelectEigyosho
     Else

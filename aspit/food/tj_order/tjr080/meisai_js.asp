@@ -599,6 +599,7 @@ function asMeisaiSearch(jMode) {
 		, strReducedTaxStartDate     : $("#hidReducedTaxStartDate").val()	
 		, lngDispOrder               : $("input[name=rdoDispOrder]:checked").val()
 		, strDispOrderLabel          : afAjaxSearch_EscapeSJIS($("label[for=" + $("input[name=rdoDispOrder]:checked").attr("id") + "]").text())
+		, blnEigyoshoResultFlg		 : $("#blnEigyoshoResultFlg").val()
 	}
 	asDebugShowMap(xDataMap, "asMeisaiSearch")
 	$("#divMeisai").load
