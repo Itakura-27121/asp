@@ -401,6 +401,17 @@ Sub asEditHTML()
 	Dim xIndex
 	Dim apOldTankaTekiyouKbn
 	Dim apNewTankaTekiyouKbn
+	Dim xTemp
+	
+	
+	select case cint(agSoubahin)
+	case 1
+		xTemp="‘Šê•i(’Êí)"
+	case 2
+		xTemp="‘Šê•i"
+	case else
+		xTemp=""
+	end select
 
 %>
 <body onload="afSet_Focus();">
@@ -436,7 +447,7 @@ Sub asEditHTML()
 					<FONT color="white">‘Šê•i‹æ•ª</FONT>
 				</td>
 				<td nowrap width="250px" HEIGHT="20px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-					<% =agSoubahin %>
+					<% =xTemp %>
 				</td>
 			</tr>
 			<tr>
