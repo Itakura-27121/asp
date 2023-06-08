@@ -58,7 +58,7 @@ function afChkTenpoData(){
 		}
 		//–{•””„‰¿
 		if ((document.frmTenpoMeisai.txtHonbuTanKa.value != "") && (document.frmTenpoMeisai.txtHonbuTanKa.value != null)){
-			if (afChkNumber(frmTenpoMeisai.txtHonbuTanKa,'–{•””„‰¿',7,2,10,false,agSoubahin,1)==false){
+			if (afChkNumber(frmTenpoMeisai.txtHonbuTanKa,'–{•””„‰¿',7,2,10,false,frmTenpoMeisai.hidSoubahin,1)==false){
 				return false;
 			}
 			if (parseFloat(document.frmTenpoMeisai.txtHonbuTanKa.value) != parseFloat(document.frmTenpoMeisai.hidHonbuTanKa.value)){
@@ -69,7 +69,7 @@ function afChkTenpoData(){
 		}
 		//“X•Ü’P‰¿
 		if ((document.frmTenpoMeisai.txtTenpoTanKa.value != "") && (document.frmTenpoMeisai.txtTenpoTanKa.value != null)){
-			if (afChkNumber(frTenpomMeisai.txtTenpoTanKa,'“X•Ü’P‰¿',7,2,10,false,agSoubahin,0)==false){
+			if (afChkNumber(frmTenpoMeisai.txtTenpoTanKa,'“X•Ü’P‰¿',7,2,10,false,frmTenpoMeisai.hidSoubahin,0)==false){
 				return false;
 			}
 			if (parseFloat(document.frmTenpoMeisai.txtTenpoTanKa.value) != parseFloat(document.frmTenpoMeisai.hidTenpoTanKa.value)){
