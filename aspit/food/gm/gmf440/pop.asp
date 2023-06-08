@@ -111,7 +111,8 @@ function afChkTenpoData(){
 			
 			apintIdx = apintIdx +1
 		}
-		if (apintKousin == 1){
+	}
+	if (apintKousin == 1){
 			apstrRet = confirm("新単価開始日『" + document.frmTenpoMeisai.hidTankaFromUpDate.value + "』で更新後、改頁します。" + "\r" + "よろしいですか？");
 			if (apstrRet == true){
 				if (KaisibiChk() == false){
@@ -130,7 +131,6 @@ function afChkTenpoData(){
 		else{
 			alert("変更後単価が設定されていません");
 		}
-	}
 	frmTenpoMeisai.submit();
 	return true;
 }
@@ -610,6 +610,7 @@ Sub asEditHTML()
 		</div>
 	</center>
 	
+	<input type="hidden" name="hidGSyokuzaiCd" value="<% =agGSyokuzaiCd %>">
 	<input type="hidden" name="hidDispCnt" value="<%= agintDispCnt %>">
 	<input type="hidden" name="hidSoubahin" value="<% =agSoubahin %>">
 	<input type="hidden" name="hidTankaFromUpDate" value="<% =agTankaFromUpDate %>">
