@@ -751,7 +751,11 @@ Sub asEditHTML()
 					<!--Ý’èƒ{ƒ^ƒ“•\Ž¦-->
 					<INPUT type="button" value="Ý’è" name="btnSettei" align="right" style="HEIGHT: 30px;WIDTH: 50px;" 
 							onclick="afOpenTenpoSubWin(
-								hidKSyokuzai[<% =apintI %>].value
+								<% if agintRcdCnt = 1 then %>
+									hidKSyokuzai.value
+								<% else %>
+									hidKSyokuzai[<% =apintI %>].value
+								<% end if %>
 								,<% =Request("hidFromNen") %>
 								,<% =Request("hidFromTuki") %>
 								,<% =Request("hidFromHi") %>
