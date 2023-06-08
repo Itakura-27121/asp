@@ -736,8 +736,9 @@ function afTenpoUpData()
 		xStr = xStr & " AND 店舗CD = " & Request("hidTenpoCd")(Idx)
 		
 		agintResultFlg = cfGetSearchData(xStr,apstrTemp,false)
-		
-			if agintResultFlg = SQL_DATA_NONE then
+			
+			select case agintResultFlg
+			case SQL_DATA_NONE
 				'データがすでに削除されている時の処理
 %>
 				<body>
@@ -752,7 +753,9 @@ function afTenpoUpData()
 				</html>
 <%				call cfCloseDatabase
 				exit function
-			else
+			Case SQL_NG
+				agintMode = 99
+			case else
 				
 				'ﾃﾞｰﾀがあったときのみ更新
 				if agintResultFlg = SQL_SUCCESS then
@@ -862,7 +865,6 @@ function afTenpoUpData()
 					xStr = xStr & " AND   M_業者企業食材_店舗毎.店舗CD = " & Request("hidTenpoCd")(Idx)
 					
 					objConn.execute xStr,aglngRecCnt
-					Response.Write ERR.NUMBER&"-------------------------------"
 					If ERR.NUMBER = 0 Then
 						'ｴﾗｰﾛｸﾞ
 						Call csInsLog(1,xStr,aglngRecCnt,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
@@ -951,7 +953,7 @@ function afTenpoUpData()
 					End If
 					
 				end if
-			end if
+			end select
 		end if
     Next
     
@@ -968,7 +970,7 @@ function afTenpoUpData()
 		apstrMsg="更新が終了しました"	
 	end if
 	
-	if (apstrMsg<>"") and (agintMode=0) then 	
+	if (apstrMsg<>"") then 	
 %>
 		<body>
 			<table BORDER="0" CELLSPACING="0" CELLPADDING="0" align="center" height="80%" width="100%">
