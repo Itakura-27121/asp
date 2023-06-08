@@ -260,7 +260,7 @@ Sub asMain()
 	agintTankaTekiyouKbn  = Request("hidTankaTekiyouKbn")
 	agintDispCnt = Request("hidDispCnt")
 	agKigyoCd = Request("hidKigyoCd")
-	agSId = Request("hidSId")
+	agSId = Request("hidSID")
 	agintMode = Request("hidMode")
 	
 	'データベース接続
@@ -280,7 +280,7 @@ Sub asMain()
 	
 	if agintMode <> 1 then
 		'明細上部データ取得
-		Call asSyokuzaiGetData(agGSyokuzaiCd)
+		Call asSyokuzaiGetData(agSId)
 		
 		'明細データ取得
 		Call asTenpoGetData(agSId, agKigyoCd)
@@ -296,7 +296,7 @@ End Sub
 %>
 
 <%
-sub asSyokuzaiGetData(apSyokuzaiId)
+sub asSyokuzaiGetData(apSId)
 '************************************************************************
 '*  関数名　　: sub afGetData()
 '*  版数　　　: 001
@@ -315,10 +315,10 @@ sub asSyokuzaiGetData(apSyokuzaiId)
 	
 	Set xParameterList = New ParameterList
 	'SQL文作成
-	apSQL = "SELECT 業者食材名称,規格,相場品区分,企業CD,食材ID "
+	apSQL = "SELECT 業者食材名称,規格,相場品区分,企業CD "
 	apSQL = apSQL & "FROM M_業者企業食材 "
-	apSQL = apSQL & "WHERE 業者食材CD = ? " 
-	Call xParameterList.AddVarchar(apSyokuzaiId, 13)   '業者食材CD:Varchar(13)
+	apSQL = apSQL & "WHERE 食材ID = ? " 
+	Call xParameterList.AddNumeric(apSId, 12, 0)   '食材ID:Numeric(12, 0)
 
 	Select Case cfMkArraySearchData_Param(apSQL, xParameterList, apCnt, apTbl, "asSyokuzaiGetData(pop.asp)", SESSION("PROCID"), apblnConst_DebugMode)
 	Case SQL_NG
@@ -332,7 +332,6 @@ sub asSyokuzaiGetData(apSyokuzaiId)
 	    agKikaku = apTbl(1,0)
 	    agSoubahin = apTbl(2,0)
 	    agKigyoCd = apTbl(3,0)
-	    agSId = apTbl(4,0)
 	End Select
 	
 	Set xParameterList = Nothing
@@ -413,7 +412,7 @@ Sub asEditHTML()
 					<FONT color="white">食材コード</FONT>
 				</td>
 				<td nowrap width="250px" HEIGHT="20px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-					<% =agSId %>
+					<% =agGSyokuzaiCd %>
 				</td>
 			</tr>
 			<tr>
@@ -627,7 +626,7 @@ Sub asEditHTML()
 	<input type="hidden" name="hidTankaFromHi" value="<%= Request("hidTankaFromHi") %>">
 	<input type="hidden" name="hidTankaTekiyouKbn" value="<%=agintTankaTekiyouKbn%>">
 	<input type="hidden" name="hidKigyoCd" value="<%=agKigyoCd%>">
-	<input type="hidden" name="hidSId" value="<%=agSId%>">
+	<input type="hidden" name="hidSID" value="<%=agSId%>">
 	<input type="hidden" name="hidmode" value="0">
 	
 	</form>
@@ -863,7 +862,7 @@ function afTenpoUpData()
 					xStr = xStr & " AND   M_業者企業食材_店舗毎.店舗CD = " & Request("hidTenpoCd")(Idx)
 					
 					objConn.execute xStr,aglngRecCnt
-					
+					Response.Write ERR.NUMBER&"-------------------------------"
 					If ERR.NUMBER = 0 Then
 						'ｴﾗｰﾛｸﾞ
 						Call csInsLog(1,xStr,aglngRecCnt,ERR.NUMBER,ERR.DESCRIPTION,FALSE)

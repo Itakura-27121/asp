@@ -71,11 +71,12 @@ function KaisibiChk()
 
 //店舗毎単価設定サブウィンドウを表示
 var subWin
-function afOpenTenpoSubWin(apGSyokuzaiCd, apTankaFromNen, apTankaFromTuki, apTankaFromHi){
+function afOpenTenpoSubWin(apGSyokuzaiCd, apSId, apTankaFromNen, apTankaFromTuki, apTankaFromHi){
 	var option;
 	
 	
 	frmTenpoSubWin.hidGSyokuzaiCd.value = apGSyokuzaiCd;
+	frmTenpoSubWin.hidSID.value = apSId;
 	frmTenpoSubWin.hidTankaFromNen.value = apTankaFromNen;
 	frmTenpoSubWin.hidTankaFromTuki.value = apTankaFromTuki;
 	frmTenpoSubWin.hidTankaFromHi.value = apTankaFromHi;
@@ -753,8 +754,10 @@ Sub asEditHTML()
 							onclick="afOpenTenpoSubWin(
 								<% if agintRcdCnt = 1 then %>
 									hidKSyokuzai.value
+									,hidSID.value
 								<% else %>
 									hidKSyokuzai[<% =apintI %>].value
+									,hidSID[<% =apintI %>].value
 								<% end if %>
 								,<% =Request("hidFromNen") %>
 								,<% =Request("hidFromTuki") %>
