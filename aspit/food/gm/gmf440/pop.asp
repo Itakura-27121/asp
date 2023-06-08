@@ -58,7 +58,7 @@ function afChkTenpoData(){
 		}
 		//–{•””„‰¿
 		if ((document.frmTenpoMeisai.txtHonbuTanKa.value != "") && (document.frmTenpoMeisai.txtHonbuTanKa.value != null)){
-			if (afChkNumber(frmTenpoMeisai.txtHonbuTanKa,'–{•””„‰¿',7,2,10,false,frmTenpoMeisai.hidSoubahin,1)==false){
+			if (afChkNumber(frmTenpoMeisai.txtHonbuTanKa,'–{•””„‰¿',8,2,10,false,frmTenpoMeisai.hidSoubahin,1)==false){
 				return false;
 			}
 			if (parseFloat(document.frmTenpoMeisai.txtHonbuTanKa.value) != parseFloat(document.frmTenpoMeisai.hidHonbuTanKa.value)){
@@ -69,7 +69,7 @@ function afChkTenpoData(){
 		}
 		//“X•Ü’P‰¿
 		if ((document.frmTenpoMeisai.txtTenpoTanKa.value != "") && (document.frmTenpoMeisai.txtTenpoTanKa.value != null)){
-			if (afChkNumber(frmTenpoMeisai.txtTenpoTanKa,'“X•Ü’P‰¿',7,2,10,false,frmTenpoMeisai.hidSoubahin,0)==false){
+			if (afChkNumber(frmTenpoMeisai.txtTenpoTanKa,'“X•Ü’P‰¿',8,2,10,false,frmTenpoMeisai.hidSoubahin,0)==false){
 				return false;
 			}
 			if (parseFloat(document.frmTenpoMeisai.txtTenpoTanKa.value) != parseFloat(document.frmTenpoMeisai.hidTenpoTanKa.value)){
@@ -88,7 +88,7 @@ function afChkTenpoData(){
 			}
 			//–{•””„‰¿
 			if ((document.frmTenpoMeisai.txtHonbuTanKa[apintIdx].value != "") && (document.frmTenpoMeisai.txtHonbuTanKa[apintIdx].value != null)){
-				if (afChkNumber(document.frmTenpoMeisai.txtHonbuTanKa[apintIdx],'–{•””„‰¿',7,2,10,false,frmTenpoMeisai.hidSoubahin,1)==false){
+				if (afChkNumber(document.frmTenpoMeisai.txtHonbuTanKa[apintIdx],'–{•””„‰¿',8,2,10,false,frmTenpoMeisai.hidSoubahin,1)==false){
 				return false;
 				}
 				if (parseFloat(document.frmTenpoMeisai.txtHonbuTanKa[apintIdx].value) != parseFloat(document.frmTenpoMeisai.hidHonbuTanKa[apintIdx].value)){
@@ -99,7 +99,7 @@ function afChkTenpoData(){
 			}
 			//“X•Ü’P‰¿
 			if ((document.frmTenpoMeisai.txtTenpoTanKa[apintIdx].value != "") && (document.frmTenpoMeisai.txtTenpoTanKa[apintIdx].value != null)){
-				if (afChkNumber(document.frmTenpoMeisai.txtTenpoTanKa[apintIdx],'“X•Ü’P‰¿',7,2,10,false,frmTenpoMeisai.hidSoubahin,0)==false){
+				if (afChkNumber(document.frmTenpoMeisai.txtTenpoTanKa[apintIdx],'“X•Ü’P‰¿',8,2,10,false,frmTenpoMeisai.hidSoubahin,0)==false){
 				return false;
 				}
 				if (parseFloat(document.frmTenpoMeisai.txtTenpoTanKa[apintIdx].value) != parseFloat(document.frmTenpoMeisai.hidTenpoTanKa[apintIdx].value)){
