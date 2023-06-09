@@ -17,6 +17,7 @@ Response.Clear()
 '*              : Rev 18.10.16 No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
 '*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '*              : Rev 22.4.13  【保守対応】No.360 タイムアウトエラーの頻発 by 松尾
+'*              : Rev 22.6.8   V2A9-488 トーホー様買掛システム（1次フェーズ）店舗毎単価対応 by 廣瀬
 '************************************************************************
     
     '--------------------------------------------------------
@@ -471,9 +472,44 @@ Function afCreateSql_SelectPhrase_Tenpo(ByRef rParameterList, byVal vlngRealMaxC
     xSql = xSql & "       ) "
     xSql = xSql & "       ELSE TMP_食材半製品.承認ステータス "
     xSql = xSql & "  END AS 承認ステータス "
-    xSql = xSql & ", ISNULL(TMP_食材半製品.単価,0) AS 単価 "
-    xSql = xSql & ", ISNULL(TMP_食材半製品.本部売価,0) AS 本部売価 "
-    xSql = xSql & ", ISNULL(TMP_食材半製品.店舗売価,0) AS 店舗売価 "
+    xSql = xSql & ", CASE WHEN M_企業仕入先.店舗毎単価使用区分 = 1 AND M_業者企業食材_店舗毎.適用開始日 <= ? AND ? <= M_業者企業食材_店舗毎.適用終了日 "
+    xSql = xSql & "      THEN CASE WHEN M_業者企業食材_店舗毎.新単価開始日 <= ? "
+    Call rParameterList.AddVarchar(apdateKijunDate, 10)		'基準日, varchar(10)
+    Call rParameterList.AddVarchar(apdateKijunDate, 10)		'基準日, varchar(10)
+    Call rParameterList.AddVarchar(apdateKijunDate, 10)		'基準日, varchar(10)
+    xSql = xSql & "          THEN M_業者企業食材_店舗毎.本部新売価 "
+    xSql = xSql & "          ELSE M_業者企業食材_店舗毎.本部旧売価 "
+    xSql = xSql & "      END "
+    xSql = xSql & "      ELSE ISNULL(TMP_食材半製品.単価, 0) "
+    xSql = xSql & "  END AS 単価 "
+    xSql = xSql & ", CASE WHEN M_企業仕入先.店舗毎単価使用区分 = 1 AND M_業者企業食材_店舗毎.適用開始日 <= ? AND ? <= M_業者企業食材_店舗毎.適用終了日 "
+    xSql = xSql & "      THEN CASE WHEN M_業者企業食材_店舗毎.新単価開始日 <= ? "
+    Call rParameterList.AddVarchar(apdateKijunDate, 10)		'基準日, varchar(10)
+    Call rParameterList.AddVarchar(apdateKijunDate, 10)		'基準日, varchar(10)
+    Call rParameterList.AddVarchar(apdateKijunDate, 10)		'基準日, varchar(10)
+    xSql = xSql & "          THEN M_業者企業食材_店舗毎.本部新売価 "
+    xSql = xSql & "          ELSE M_業者企業食材_店舗毎.本部旧売価 "
+    xSql = xSql & "      END "
+    xSql = xSql & "      ELSE ISNULL(TMP_食材半製品.単価, 0) "
+    xSql = xSql & "  END AS 本部売価 "
+    xSql = xSql & ", CASE WHEN M_企業仕入先.店舗毎単価使用区分 = 1 AND M_業者企業食材_店舗毎.適用開始日 <= ? AND ? <= M_業者企業食材_店舗毎.適用終了日 "
+    xSql = xSql & "      THEN CASE WHEN M_業者企業食材_店舗毎.新単価開始日 <= ? "
+    Call rParameterList.AddVarchar(apdateKijunDate, 10)		'基準日, varchar(10)
+    Call rParameterList.AddVarchar(apdateKijunDate, 10)		'基準日, varchar(10)
+    Call rParameterList.AddVarchar(apdateKijunDate, 10)		'基準日, varchar(10)
+    xSql = xSql & "          THEN CASE M_業者企業食材_店舗毎.店舗新単価適用区分 "
+    xSql = xSql & "              WHEN 0 THEN M_業者企業食材_店舗毎.本部新売価 * (100 + M_業者企業食材_店舗毎.店舗新売価) / 100 "
+    xSql = xSql & "              WHEN 1 THEN M_業者企業食材_店舗毎.本部新売価 + M_業者企業食材_店舗毎.店舗新売価 "
+    xSql = xSql & "              ELSE M_業者企業食材_店舗毎.店舗新売価 "
+    xSql = xSql & "          END "
+    xSql = xSql & "          ELSE CASE M_業者企業食材_店舗毎.店舗旧単価適用区分 "
+    xSql = xSql & "              WHEN 0 THEN M_業者企業食材_店舗毎.本部旧売価 * (100 + M_業者企業食材_店舗毎.店舗旧売価) / 100 "
+    xSql = xSql & "              WHEN 1 THEN M_業者企業食材_店舗毎.本部旧売価 + M_業者企業食材_店舗毎.店舗旧売価 "
+    xSql = xSql & "              ELSE M_業者企業食材_店舗毎.店舗旧売価 "
+    xSql = xSql & "          END "
+    xSql = xSql & "      END "
+    xSql = xSql & "      ELSE ISNULL(TMP_食材半製品.店舗売価, 0) "
+    xSql = xSql & "  END AS 店舗売価 "
     xSql = xSql & ", ISNULL(WK_単価単位.単位名称, '') AS 単価単位 "
     xSql = xSql & ", ISNULL(WK_単価単位.単位名称, '') AS 発注単位 "
     xSql = xSql & ", TMP_食材半製品.発注入数 "
@@ -630,6 +666,12 @@ Function afCreateSql_FromPhrase_Tenpo(ByRef rParameterList)
     xSql = xSql & "    ON M_店舗別食材終了日設定.企業CD = M_店舗.企業CD  "
     xSql = xSql & "    AND M_店舗別食材終了日設定.店舗CD = M_店舗.店舗CD  "
     xSql = xSql & "    AND M_店舗別食材終了日設定.企業食材CD = TMP_食材半製品.企業食材CD "
+    xSql = xSql & "  LEFT JOIN M_企業仕入先 "
+    xSql = xSql & "    ON M_企業仕入先.企業CD = M_店舗.企業CD "
+    xSql = xSql & "    AND M_企業仕入先.仕入先CD = TMP_食材半製品.業者CD "
+    xSql = xSql & "  LEFT JOIN M_業者企業食材_店舗毎 "
+    xSql = xSql & "    ON M_業者企業食材_店舗毎.食材ID = TMP_食材半製品.食材ID "
+    xSql = xSql & "    AND M_業者企業食材_店舗毎.店舗CD = M_店舗.店舗CD "
 
 
     afCreateSql_FromPhrase_Tenpo = xSql
@@ -3172,6 +3214,11 @@ Function afGetWorkDataList()
     xSql = xSql & "  ,[WM_食材設定状況確認].[中分類CD] "
     xSql = xSql & "  ,[WM_食材設定状況確認].[更新日] "
     xSql = xSql & "  ,[WM_食材設定状況確認].[行番号] "
+    xSql = xSql & "  ,CASE WHEN [M_企業仕入先].[店舗毎単価使用区分] = 1"
+    xSql = xSql & "   AND [M_業者企業食材_店舗毎].[適用開始日] <= ? AND ? <= [M_業者企業食材_店舗毎].[適用終了日]"
+    xSql = xSql & "   THEN 1 ELSE 0 END AS 店舗毎単価フラグ"
+    Call xParameterList.AddVarchar(apdateKijunDate, 10)		'基準日, varchar(10)
+    Call xParameterList.AddVarchar(apdateKijunDate, 10)		'基準日, varchar(10)
     If apstrWkComType = CON_HONBU Then
         xSql = xSql & "  ,[MT_店舗選択表示].[表示順] "
         xSql = xSql & "FROM [WM_食材設定状況確認] WITH (NOLOCK) "
@@ -3185,6 +3232,12 @@ Function afGetWorkDataList()
         xSql = xSql & "LEFT JOIN [M_業者企業食材] WITH(NOLOCK) "
         xSql = xSql & "  ON [M_業者企業食材].[食材ID] = [WM_食材設定状況確認].[食材ID] "
     End If
+    xSql = xSql & " LEFT JOIN [M_企業仕入先]"
+    xSql = xSql & " ON [M_企業仕入先].[企業CD] = [WM_食材設定状況確認].[企業CD]"
+    xSql = xSql & " AND [M_企業仕入先].[仕入先CD] = [WM_食材設定状況確認].[仕入先CD]"
+    xSql = xSql & " LEFT JOIN [M_業者企業食材_店舗毎]"
+    xSql = xSql & " ON [M_業者企業食材_店舗毎].[食材ID] = [WM_食材設定状況確認].[食材ID]"
+    xSql = xSql & " AND [M_業者企業食材_店舗毎].[店舗CD] = [WM_食材設定状況確認].[店舗CD]"
     xSql = xSql & " WHERE [WM_食材設定状況確認].[SESSIONID] = ?"
     xSql = xSql & " AND [WM_食材設定状況確認].[作成日時] = ?"
     xSql = xSql & " AND [WM_食材設定状況確認].[サーバー名] = ? "
@@ -3203,6 +3256,36 @@ Function afGetWorkDataList()
     Case Else
         'SQL_NG
         If apMeisaiDBResult.IsSystemRetryPossible() Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    xParameterList.Clear()
+    
+    'SQL文(店舗毎単価の使用有無を取得)
+    xSql = ""
+    xSql = xSql & "SELECT "
+    xSql = xSql & "  SUM(CASE WHEN [M_企業仕入先].[店舗毎単価使用区分] = 1 THEN 1 ELSE 0 END) "
+    xSql = xSql & "FROM [M_企業仕入先]"
+    If apstrWkComType = CON_HONBU Then
+        xSql = xSql & " WHERE [M_企業仕入先].[企業CD] = ?"
+        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)  '企業CD, numeric(8, 0)
+    Else
+        xSql = xSql & " WHERE [M_企業仕入先].[仕入先CD] = ?"
+        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)  '仕入先CD, numeric(8, 0)
+    End If
+    
+    Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afGetWorkDataList(kensakuLoad_meisai.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        apPerTenpoTankaUsing = xDBResult.RecordTbl(0, 0) > 0
+    Case SQL_DATA_NONE
+    Case Else
+        'SQL_NG
+        If xDBResult.IsSystemRetryPossible() Then
             aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
         Else
             aplngResultCode = G_CON_RESULT_CODE_NG
@@ -3385,6 +3468,11 @@ Response.Charset = "Shift_JIS"
             <td class="cell_size" style="width:400px;">
                 ：<% cwStr(apdateKijunDate) %>（<% cwStr(weekdayname(weekday(apdateKijunDate),true)) %>）時点で利用できない原因となる設定
             </td>
+            <% If aplngKensakuKijunKubun <> P_CON_DISPLAY_GYOTAI_BASE AND apPerTenpoTankaUsing Then %>
+                <td class="cell_size" style="width:400px;">
+                    ※店舗毎単価が反映された単価
+                </td>
+            <% End If %>
         </tr>
     </table>
 
@@ -3905,6 +3993,11 @@ Sub asCreateHtml_MeisaiSearch_TableField_Shokuzai_Shokuzai(byVal vIdx)
 
     <% '単価' %>
     <td class="<% cwStr(xFieldClass) %> cell_right" id="tdUnitPrice_<% cwStr(vIdx) %>" nowrap>
+        <% If apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_PER_TENPO_TANKA_FLAG, vIdx) Then %>
+            <span style="float:left">
+                ※
+            </span>
+        <% End If %>
         <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_UNIT_PRICE, vIdx)) %>
     </td>
 
@@ -4650,6 +4743,11 @@ Sub asCreateHtml_MeisaiSearch_TableField_Tenpo_Tenpo(ByVal vIdx)
     </td>
 
     <td class="<% cwStr(xFieldClass) %> cell_right" id="tdUnitPrice_<% cwStr(vIdx) %>" nowrap>
+        <% If apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_PER_TENPO_TANKA_FLAG, vIdx) Then %>
+            <span style="float:left">
+                ※
+            </span>
+        <% End If %>
         <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_UNIT_PRICE, vIdx)) %>
     </td>
 
