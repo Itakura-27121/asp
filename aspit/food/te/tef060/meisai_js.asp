@@ -244,7 +244,11 @@ $(function () {
 	});
 
 	asSetScrollDivPosition();
-	asSetScrollTablePosition(true);
+	
+	//処理のタイミング依存でレイアウトが正しくならないケースがあったので、1秒待つ
+	setTimeout(function() {
+		asSetScrollTablePosition(true);
+	}, 1000);
 
 })
 
