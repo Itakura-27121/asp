@@ -3268,7 +3268,7 @@ Function afGetWorkDataList()
     'SQL文(店舗毎単価の使用有無を取得)
     xSql = ""
     xSql = xSql & "SELECT "
-    xSql = xSql & "  COUNT(CASE WHEN [M_企業仕入先].[店舗毎単価使用区分] = 1 THEN 1 END)"
+    xSql = xSql & "  SUM(CASE WHEN [M_企業仕入先].[店舗毎単価使用区分] = 1 THEN 1 ELSE 0 END) "
     xSql = xSql & "FROM [M_企業仕入先]"
     If apstrWkComType = CON_HONBU Then
         xSql = xSql & " WHERE [M_企業仕入先].[企業CD] = ?"
