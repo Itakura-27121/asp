@@ -58,7 +58,7 @@ function afChkTenpoData(){
 		}
 		//本部売価
 		if ((document.frmTenpoMeisai.txtHonbuTanKa.value != "") && (document.frmTenpoMeisai.txtHonbuTanKa.value != null)){
-			if (afChkNumber(frmTenpoMeisai.txtHonbuTanKa,'本部売価',7,2,10,false,frmTenpoMeisai.hidSoubahin,1)==false){
+			if (afChkNumber(frmTenpoMeisai.txtHonbuTanKa,'本部売価',8,2,10,false,frmTenpoMeisai.hidSoubahin,1)==false){
 				return false;
 			}
 			if (parseFloat(document.frmTenpoMeisai.txtHonbuTanKa.value) != parseFloat(document.frmTenpoMeisai.hidHonbuTanKa.value)){
@@ -69,7 +69,7 @@ function afChkTenpoData(){
 		}
 		//店舗単価
 		if ((document.frmTenpoMeisai.txtTenpoTanKa.value != "") && (document.frmTenpoMeisai.txtTenpoTanKa.value != null)){
-			if (afChkNumber(frmTenpoMeisai.txtTenpoTanKa,'店舗単価',7,2,10,false,frmTenpoMeisai.hidSoubahin,0)==false){
+			if (afChkNumber(frmTenpoMeisai.txtTenpoTanKa,'店舗単価',8,2,10,false,frmTenpoMeisai.hidSoubahin,0)==false){
 				return false;
 			}
 			if (parseFloat(document.frmTenpoMeisai.txtTenpoTanKa.value) != parseFloat(document.frmTenpoMeisai.hidTenpoTanKa.value)){
@@ -88,7 +88,7 @@ function afChkTenpoData(){
 			}
 			//本部売価
 			if ((document.frmTenpoMeisai.txtHonbuTanKa[apintIdx].value != "") && (document.frmTenpoMeisai.txtHonbuTanKa[apintIdx].value != null)){
-				if (afChkNumber(document.frmTenpoMeisai.txtHonbuTanKa[apintIdx],'本部売価',7,2,10,false,frmTenpoMeisai.hidSoubahin,1)==false){
+				if (afChkNumber(document.frmTenpoMeisai.txtHonbuTanKa[apintIdx],'本部売価',8,2,10,false,frmTenpoMeisai.hidSoubahin,1)==false){
 				return false;
 				}
 				if (parseFloat(document.frmTenpoMeisai.txtHonbuTanKa[apintIdx].value) != parseFloat(document.frmTenpoMeisai.hidHonbuTanKa[apintIdx].value)){
@@ -99,7 +99,7 @@ function afChkTenpoData(){
 			}
 			//店舗単価
 			if ((document.frmTenpoMeisai.txtTenpoTanKa[apintIdx].value != "") && (document.frmTenpoMeisai.txtTenpoTanKa[apintIdx].value != null)){
-				if (afChkNumber(document.frmTenpoMeisai.txtTenpoTanKa[apintIdx],'店舗単価',7,2,10,false,frmTenpoMeisai.hidSoubahin,0)==false){
+				if (afChkNumber(document.frmTenpoMeisai.txtTenpoTanKa[apintIdx],'店舗単価',8,2,10,false,frmTenpoMeisai.hidSoubahin,0)==false){
 				return false;
 				}
 				if (parseFloat(document.frmTenpoMeisai.txtTenpoTanKa[apintIdx].value) != parseFloat(document.frmTenpoMeisai.hidTenpoTanKa[apintIdx].value)){
@@ -260,7 +260,7 @@ Sub asMain()
 	agintTankaTekiyouKbn  = Request("hidTankaTekiyouKbn")
 	agintDispCnt = Request("hidDispCnt")
 	agKigyoCd = Request("hidKigyoCd")
-	agSId = Request("hidSId")
+	agSId = Request("hidSID")
 	agintMode = Request("hidMode")
 	
 	'データベース接続
@@ -280,7 +280,7 @@ Sub asMain()
 	
 	if agintMode <> 1 then
 		'明細上部データ取得
-		Call asSyokuzaiGetData(agGSyokuzaiCd)
+		Call asSyokuzaiGetData(agSId)
 		
 		'明細データ取得
 		Call asTenpoGetData(agSId, agKigyoCd)
@@ -296,7 +296,7 @@ End Sub
 %>
 
 <%
-sub asSyokuzaiGetData(apSyokuzaiId)
+sub asSyokuzaiGetData(apSId)
 '************************************************************************
 '*  関数名　　: sub afGetData()
 '*  版数　　　: 001
@@ -315,10 +315,10 @@ sub asSyokuzaiGetData(apSyokuzaiId)
 	
 	Set xParameterList = New ParameterList
 	'SQL文作成
-	apSQL = "SELECT 業者食材名称,規格,相場品区分,企業CD,食材ID "
+	apSQL = "SELECT 業者食材名称,規格,相場品区分,企業CD "
 	apSQL = apSQL & "FROM M_業者企業食材 "
-	apSQL = apSQL & "WHERE 業者食材CD = ? " 
-	Call xParameterList.AddVarchar(apSyokuzaiId, 13)   '業者食材CD:Varchar(13)
+	apSQL = apSQL & "WHERE 食材ID = ? " 
+	Call xParameterList.AddNumeric(apSId, 12, 0)   '食材ID:Numeric(12, 0)
 
 	Select Case cfMkArraySearchData_Param(apSQL, xParameterList, apCnt, apTbl, "asSyokuzaiGetData(pop.asp)", SESSION("PROCID"), apblnConst_DebugMode)
 	Case SQL_NG
@@ -332,7 +332,6 @@ sub asSyokuzaiGetData(apSyokuzaiId)
 	    agKikaku = apTbl(1,0)
 	    agSoubahin = apTbl(2,0)
 	    agKigyoCd = apTbl(3,0)
-	    agSId = apTbl(4,0)
 	End Select
 	
 	Set xParameterList = Nothing
@@ -402,6 +401,17 @@ Sub asEditHTML()
 	Dim xIndex
 	Dim apOldTankaTekiyouKbn
 	Dim apNewTankaTekiyouKbn
+	Dim xTemp
+	
+	
+	select case cint(agSoubahin)
+	case 1
+		xTemp="相場品(通常)"
+	case 2
+		xTemp="相場品"
+	case else
+		xTemp=""
+	end select
 
 %>
 <body onload="afSet_Focus();">
@@ -413,7 +423,7 @@ Sub asEditHTML()
 					<FONT color="white">食材コード</FONT>
 				</td>
 				<td nowrap width="250px" HEIGHT="20px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-					<% =agSId %>
+					<% =agGSyokuzaiCd %>
 				</td>
 			</tr>
 			<tr>
@@ -437,7 +447,7 @@ Sub asEditHTML()
 					<FONT color="white">相場品区分</FONT>
 				</td>
 				<td nowrap width="250px" HEIGHT="20px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-					<% =agSoubahin %>
+					<% =xTemp %>
 				</td>
 			</tr>
 			<tr>
@@ -627,7 +637,7 @@ Sub asEditHTML()
 	<input type="hidden" name="hidTankaFromHi" value="<%= Request("hidTankaFromHi") %>">
 	<input type="hidden" name="hidTankaTekiyouKbn" value="<%=agintTankaTekiyouKbn%>">
 	<input type="hidden" name="hidKigyoCd" value="<%=agKigyoCd%>">
-	<input type="hidden" name="hidSId" value="<%=agSId%>">
+	<input type="hidden" name="hidSID" value="<%=agSId%>">
 	<input type="hidden" name="hidmode" value="0">
 	
 	</form>
@@ -737,8 +747,9 @@ function afTenpoUpData()
 		xStr = xStr & " AND 店舗CD = " & Request("hidTenpoCd")(Idx)
 		
 		agintResultFlg = cfGetSearchData(xStr,apstrTemp,false)
-		
-			if agintResultFlg = SQL_DATA_NONE then
+			
+			select case agintResultFlg
+			case SQL_DATA_NONE
 				'データがすでに削除されている時の処理
 %>
 				<body>
@@ -753,7 +764,9 @@ function afTenpoUpData()
 				</html>
 <%				call cfCloseDatabase
 				exit function
-			else
+			Case SQL_NG
+				agintMode = 99
+			case else
 				
 				'ﾃﾞｰﾀがあったときのみ更新
 				if agintResultFlg = SQL_SUCCESS then
@@ -831,6 +844,7 @@ function afTenpoUpData()
 							xStr = xStr & ", M_業者企業食材_店舗毎.業者前回本部新売価 = M_業者企業食材_店舗毎.業者本部新売価"
 						end if
 						if Request("hidUpData2")(Idx) = 1	then
+							xStr = xStr & ", M_業者企業食材_店舗毎.業者店舗旧売価 = M_業者企業食材_店舗毎.業者店舗新売価" 	 		'店舗旧売価
 							xStr = xStr & ", M_業者企業食材_店舗毎.業者前回店舗新売価 = CASE "
 							xStr = xStr & " WHEN M_業者企業食材_店舗毎.業者店舗新単価適用区分 =  0 THEN M_業者企業食材_店舗毎.業者本部新売価 + (M_業者企業食材_店舗毎.業者本部新売価 * (M_業者企業食材_店舗毎.業者店舗新売価 / 100)) "
 							xStr = xStr & " WHEN M_業者企業食材_店舗毎.業者店舗新単価適用区分 =  1 THEN M_業者企業食材_店舗毎.業者本部新売価 + M_業者企業食材_店舗毎.業者店舗新売価 "
@@ -863,7 +877,6 @@ function afTenpoUpData()
 					xStr = xStr & " AND   M_業者企業食材_店舗毎.店舗CD = " & Request("hidTenpoCd")(Idx)
 					
 					objConn.execute xStr,aglngRecCnt
-					
 					If ERR.NUMBER = 0 Then
 						'ｴﾗｰﾛｸﾞ
 						Call csInsLog(1,xStr,aglngRecCnt,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
@@ -952,7 +965,7 @@ function afTenpoUpData()
 					End If
 					
 				end if
-			end if
+			end select
 		end if
     Next
     
@@ -969,7 +982,7 @@ function afTenpoUpData()
 		apstrMsg="更新が終了しました"	
 	end if
 	
-	if (apstrMsg<>"") and (agintMode=0) then 	
+	if (apstrMsg<>"") then 	
 %>
 		<body>
 			<table BORDER="0" CELLSPACING="0" CELLPADDING="0" align="center" height="80%" width="100%">
