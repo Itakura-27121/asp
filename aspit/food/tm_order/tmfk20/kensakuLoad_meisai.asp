@@ -3263,6 +3263,38 @@ Function afGetWorkDataList()
         Set xParameterList = Nothing
         Exit Function
     End Select
+    xParameterList.Clear()
+    
+    'SQL文(店舗毎単価の使用有無を取得)
+    xSql = ""
+    xSql = xSql & "SELECT "
+    xSql = xSql & "  COUNT(CASE WHEN [M_企業仕入先].[店舗毎単価使用区分] = 1 THEN 1 END)"
+    xSql = xSql & "FROM [WM_食材設定状況確認] WITH (NOLOCK) "
+    xSql = xSql & " LEFT JOIN [M_企業仕入先]"
+    xSql = xSql & " ON [M_企業仕入先].[企業CD] = [WM_食材設定状況確認].[企業CD]"
+    xSql = xSql & " AND [M_企業仕入先].[仕入先CD] = [WM_食材設定状況確認].[仕入先CD]"
+    xSql = xSql & " WHERE [WM_食材設定状況確認].[SESSIONID] = ?"
+    xSql = xSql & " AND [WM_食材設定状況確認].[作成日時] = ?"
+    xSql = xSql & " AND [WM_食材設定状況確認].[サーバー名] = ? "
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
+	Call xParameterList.AddVarchar(apstrServerName, 20)		'サーバー名, varchar(20)
+    
+    Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afGetWorkDataList(kensakuLoad_meisai.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        apPerTenpoTankaUsing = xDBResult.RecordTbl(0, 0) > 0
+    Case SQL_DATA_NONE
+    Case Else
+        'SQL_NG
+        If xDBResult.IsSystemRetryPossible() Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
     Set xParameterList = Nothing
     
     afGetWorkDataList = True
@@ -3438,6 +3470,11 @@ Response.Charset = "Shift_JIS"
             <td class="cell_size" style="width:400px;">
                 ：<% cwStr(apdateKijunDate) %>（<% cwStr(weekdayname(weekday(apdateKijunDate),true)) %>）時点で利用できない原因となる設定
             </td>
+            <% If aplngKensakuKijunKubun <> P_CON_DISPLAY_GYOTAI_BASE AND apPerTenpoTankaUsing Then %>
+                <td class="cell_size" style="width:400px;">
+                    ※店舗毎単価が反映された単価
+                </td>
+            <% End If %>
         </tr>
     </table>
 

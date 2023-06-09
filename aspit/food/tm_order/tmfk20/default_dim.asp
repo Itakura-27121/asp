@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 16.2.8 新規作成 by 八太
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
 '*              : Rev 18.10.16 No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
+'*              : Rev 22.6.9   V2A9-488 トーホー様買掛システム（1次フェーズ）店舗毎単価対応 by 廣瀬
 '************************************************************************
 
 '【デバッグモードフラグ】※food/common/const.aspで定義
@@ -117,6 +118,7 @@ Dim apRequestDataMap
 Dim apPageMoveUtil
 Dim aplngPageMove
 Dim apDetailSearchResult        '確認画面検索用のDBResult
+Dim apPerTenpoTankaUsing        '店舗毎単価の使用有無
 
 '【帳票出力用】
 Dim bHeaderAdded                'SendHTMLHeader内で使用するグローバル変数（※変数名固定）
