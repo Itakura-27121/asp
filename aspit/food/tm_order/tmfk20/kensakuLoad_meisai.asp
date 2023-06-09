@@ -3269,16 +3269,14 @@ Function afGetWorkDataList()
     xSql = ""
     xSql = xSql & "SELECT "
     xSql = xSql & "  COUNT(CASE WHEN [M_企業仕入先].[店舗毎単価使用区分] = 1 THEN 1 END)"
-    xSql = xSql & "FROM [WM_食材設定状況確認] WITH (NOLOCK) "
-    xSql = xSql & " LEFT JOIN [M_企業仕入先]"
-    xSql = xSql & " ON [M_企業仕入先].[企業CD] = [WM_食材設定状況確認].[企業CD]"
-    xSql = xSql & " AND [M_企業仕入先].[仕入先CD] = [WM_食材設定状況確認].[仕入先CD]"
-    xSql = xSql & " WHERE [WM_食材設定状況確認].[SESSIONID] = ?"
-    xSql = xSql & " AND [WM_食材設定状況確認].[作成日時] = ?"
-    xSql = xSql & " AND [WM_食材設定状況確認].[サーバー名] = ? "
-    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
-    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
-	Call xParameterList.AddVarchar(apstrServerName, 20)		'サーバー名, varchar(20)
+    xSql = xSql & "FROM [M_企業仕入先]"
+    If apstrWkComType = CON_HONBU Then
+        xSql = xSql & " WHERE [M_企業仕入先].[企業CD] = ?"
+        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)  '企業CD, numeric(8, 0)
+    Else
+        xSql = xSql & " WHERE [M_企業仕入先].[仕入先CD] = ?"
+        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)  '仕入先CD, numeric(8, 0)
+    End If
     
     Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afGetWorkDataList(kensakuLoad_meisai.asp)")
     Select Case xDBResult.Code
