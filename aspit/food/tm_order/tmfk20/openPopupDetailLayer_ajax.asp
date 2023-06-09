@@ -14,6 +14,7 @@ Response.Clear()
 '*  機能概要    : 設定内容詳細確認レイヤの表示
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.8 新規作成 by 八太
+'*              : Rev 22.6.8   V2A9-488 トーホー様買掛システム（1次フェーズ）店舗毎単価対応 by 廣瀬
 '************************************************************************
     
     '--------------------------------------------------------
@@ -998,10 +999,45 @@ Function afGet_GyoshaShokuzaiMaster()
     xSql = xSql & "  , M_業者企業食材.取扱開始日 "
     xSql = xSql & "  , M_業者企業食材.取扱終了日 "
     xSql = xSql & "  , M_業者企業食材.新単価開始日 "
-    xSql = xSql & "  , CASE WHEN M_業者企業食材.新単価開始日 > ? THEN M_業者企業食材.本部旧売価 ELSE M_業者企業食材.本部新売価 END AS 本部売価 "
-    Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
-    xSql = xSql & "  , CASE WHEN M_業者企業食材.新単価開始日 > ? THEN M_業者企業食材.店舗旧売価 ELSE M_業者企業食材.店舗新売価 END AS 店舗売価 "
-    Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+    If aplngKensakuKijunKubun <> P_CON_DISPLAY_GYOTAI_BASE Then
+        xSql = xSql & "  , CASE WHEN M_企業仕入先.店舗毎単価使用区分 = 1 "
+        xSql = xSql & "    AND M_業者企業食材_店舗毎.適用開始日 <= ? "
+        xSql = xSql & "    AND ? <= M_業者企業食材_店舗毎.適用終了日 "
+        xSql = xSql & "      THEN CASE WHEN M_業者企業食材_店舗毎.新単価開始日 <= ? "
+        xSql = xSql & "        THEN M_業者企業食材_店舗毎.本部新売価 "
+        xSql = xSql & "        ELSE M_業者企業食材_店舗毎.本部旧売価 "
+        xSql = xSql & "      END "
+        xSql = xSql & "      ELSE CASE WHEN M_業者企業食材.新単価開始日 <= ? "
+        xSql = xSql & "        THEN M_業者企業食材.本部新売価 "
+        xSql = xSql & "        ELSE M_業者企業食材.本部旧売価 "
+        xSql = xSql & "      END "
+        xSql = xSql & "  END AS 本部売価 "
+        Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+        Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+        Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+        Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+        xSql = xSql & "  , CASE WHEN M_企業仕入先.店舗毎単価使用区分 = 1 "
+        xSql = xSql & "    AND M_業者企業食材_店舗毎.適用開始日 <= ? "
+        xSql = xSql & "    AND ? <= M_業者企業食材_店舗毎.適用終了日 "
+        xSql = xSql & "      THEN CASE WHEN M_業者企業食材_店舗毎.新単価開始日 <= ? "
+        xSql = xSql & "        THEN M_業者企業食材_店舗毎.店舗新売価 "
+        xSql = xSql & "        ELSE M_業者企業食材_店舗毎.店舗旧売価 "
+        xSql = xSql & "      END "
+        xSql = xSql & "      ELSE CASE WHEN M_業者企業食材.新単価開始日 <= ? "
+        xSql = xSql & "        THEN M_業者企業食材.店舗新売価 "
+        xSql = xSql & "        ELSE M_業者企業食材.店舗旧売価 "
+        xSql = xSql & "      END "
+        xSql = xSql & "  END AS 店舗売価 "
+        Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+        Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+        Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+        Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+    Else
+        xSql = xSql & "  , CASE WHEN M_業者企業食材.新単価開始日 > ? THEN M_業者企業食材.本部旧売価 ELSE M_業者企業食材.本部新売価 END AS 本部売価 "
+        Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+        xSql = xSql & "  , CASE WHEN M_業者企業食材.新単価開始日 > ? THEN M_業者企業食材.店舗旧売価 ELSE M_業者企業食材.店舗新売価 END AS 店舗売価 "
+        Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+    End If
     xSql = xSql & "  , CASE WHEN M_業者企業食材.新単価開始日 > ? THEN M_業者企業食材.店舗旧単価適用区分 ELSE M_業者企業食材.店舗新単価適用区分 END AS 店舗単価適用区分"
     Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
     xSql = xSql & "  , M_業者企業食材.単価単位 "
@@ -1117,6 +1153,10 @@ Function afGet_GyoshaShokuzaiMaster()
         xSql = xSql & "      THEN M_企業食材.配送部門CD  "
         xSql = xSql & "      ELSE ISNULL(M_配送店舗設定.配送部門CD, 0)  "
         xSql = xSql & "      END  "
+        xSql = xSql & "  LEFT JOIN M_業者企業食材_店舗毎 "
+        xSql = xSql & "    ON M_業者企業食材_店舗毎.食材ID = M_業者企業食材.食材ID "
+        xSql = xSql & "    AND M_業者企業食材_店舗毎.店舗CD = ? "
+        Call xParameterList.AddNumeric(aplngTenpoCd, 4, 0)      '店舗CD, numeric(4, 0)
     Else
         xSql = xSql & "  LEFT JOIN M_店舗 WK_配送店舗  "
         xSql = xSql & "    ON WK_配送店舗.企業CD = M_企業食材.企業CD  "
