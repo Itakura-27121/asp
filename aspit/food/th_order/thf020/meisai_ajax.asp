@@ -2946,7 +2946,15 @@ Function afUpdateHatchuSupportColumn()
         Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)         '“X•ÜCD
         Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)           'Šé‹ÆCD
         Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)         '“X•ÜCD
+        
     End If
+    'G_İŒÉF‚Ìi‚İi‚µ‚Ä‚¨‚¢‚½•û‚ª‘¬“x‚ªƒŒƒXƒ|ƒ“ƒX‚ª‘‚¢‚½‚ßj
+    xSql = xSql & "       WHERE [G_İŒÉF].[Šé‹ÆCD] = ? "
+    xSql = xSql & "         AND [G_İŒÉF].[“X•ÜCD] = ? "
+    xSql = xSql & "         AND [G_İŒÉF].[•”–åCD] = ? "
+    Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)           'Šé‹ÆCD
+    Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)         '“X•ÜCD
+    Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0)         '•”–åCD
     xSql = xSql & "      ) AS TMP_İŒÉ "
     xSql = xSql & "        ON TMP_İŒÉ.[Šé‹ÆCD]     = TMP_”­’“ü—Í.[Šé‹ÆCD] "
     xSql = xSql & "       AND TMP_İŒÉ.[“X•ÜCD]     = TMP_”­’“ü—Í.[“X•ÜCD] "
