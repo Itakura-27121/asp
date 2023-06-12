@@ -210,6 +210,7 @@ Sub asCreateHtml_Kensaku()
                     <input type="hidden" aspitignore="true" id="idTenpoSelector_FlagNoSelect"  value="2">
                     <input type="hidden" aspitignore="true" id="idTenpoSelector_ValueType"     value="<% cwStr(G_CON_S_TENPO_SELECT_VALUE_TYPE_KIGYO_TENPO) %>">
                     <input type="hidden" aspitignore="true" id="idTenpoSelector_IdKigyoSelect" value="idKigyoSelector">
+        			<input type="hidden" aspitignore="true" id="idTenpoSelector_IdEigyoshoSelect"  value="idEigyoshoSelector">
                 </td>
             </tr>
         

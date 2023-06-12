@@ -292,7 +292,7 @@ function cfLoadSelect_<% = xId_SelectBox %>() {
 			, intMstReferType			: agSelect_Common_MstReferType
 			, intFlagMaintenanceOnly	: agSelect_Common_FlagMaintenanceOnly
 			, lngLogonShiiresakiCd		: agSelect_Common_LogonShiiresakiCd
-			, intLogonEigyoshoCd		: agSelect_Common_LogonEigyoshoCd
+			, intLogonEigyoshoCd		: xEigyoshoCode
 			, intTenpoKubun				: (<% = xAg_ThisTenpoKubun %> == "") ? agSelect_Common_TenpoKubun : <% = xAg_ThisTenpoKubun %>
 			, strKitenDay				: agSelect_Common_KitenDay
 			, lngSelKigyoCd				: xSelKigyoCd
