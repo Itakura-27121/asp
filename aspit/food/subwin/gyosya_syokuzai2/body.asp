@@ -91,7 +91,7 @@ Sub asEditTable()
 	end if
 
 	apstrSQL = apstrSQL & " AND ((M_企業仕入先.店舗毎単価使用区分 = 0) "
-	apstrSQL = apstrSQL & " AND NOT EXISTS(SELECT * FROM M_業者企業食材_店舗毎 WHERE M_業者企業食材_店舗毎.食材ID = M_業者企業食材.食材ID AND (" & Request.QueryString("cgstrDate") & " NOT BETWEEN REPLACE(M_業者企業食材_店舗毎.適用開始日,'/','') AND REPLACE(M_業者企業食材_店舗毎.適用終了日,'/','')))) "
+	apstrSQL = apstrSQL & " AND NOT EXISTS(SELECT * FROM M_業者企業食材_店舗毎 WHERE M_業者企業食材_店舗毎.食材ID = M_業者企業食材.食材ID AND (" & Request.QueryString("cgstrDate") & " BETWEEN REPLACE(M_業者企業食材_店舗毎.適用開始日,'/','') AND REPLACE(M_業者企業食材_店舗毎.適用終了日,'/','')))) "
 	
 	apstrSQL = apstrSQL & " ORDER BY M_業者企業食材.業者食材CD"
 '	Response.Write apstrSQL
