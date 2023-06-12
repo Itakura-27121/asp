@@ -125,6 +125,8 @@ Function afGetBaseSettingData()
     xSql = xSql & "     ,M_仕入先.口座名 "
     xSql = xSql & "     ,M_仕入先.適格請求書発行事業者登録番号 "
     xSql = xSql & "     ,M_仕入先.消費税率区分 "
+    'TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
+    'TODO:事業者区分、税額算定区分、事業者登録番号出力適用日の新たな3項目もセレクトするよう追加
     xSql = xSql & " FROM "
     xSql = xSql & "     M_仕入先 WITH(NOLOCK) "
     xSql = xSql & " WHERE  "
@@ -209,6 +211,7 @@ Sub asCreateHtml_BaseSettingSearch()
 '*  備考        : 
 '*  更新履歴    : Rev 17.3.23  No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分追加 by田原
+'*              : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
 Dim xintShokuchiToriatukaiKubun
 Dim xstrSeikyusyoHakkouZigyosyaNo
@@ -414,6 +417,14 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
                 <input type="hidden" id="hidDaihyoTaxRateKubun" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_DAIHYO_TAX_RATE_KUBUN,0)) %>" />
             </td>
         </tr>
+         <%'TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
+           'TODO: 事業者区分 class:cell_header cell_事業者区分/class:cell_field, <select>style(float:left;width:210px;margin: 3px 0px)
+           'TODO: 事業者区分のセレクトボックス class:cell_header / default_const.aspで定義した事業者区分CDの定数の値が0（未設定）ではないか条件分岐。cell_事業者区分を設定。
+           'TODO:税額算定区分 class:cell_header/class:cell_field
+           'TODO:税額算定区分のラジオボタン default_const.aspで定義した一般課税・簡易課税を設定
+           'TODO:事業者登録番号出力適用日 class:cell_header/class:cell_field 
+           'TODO:事業者登録番号出力適用日の日付セレクトボックス　共通vbs_vbscript_view.aspのcsMakeNumberListを使って年・月・日のセレクトボックスを作成（default_const.aspで定義した年・月・日を設定）
+           'TODO:事業者登録番号出力適用日のカレンダー　共通const_img.aspのG_CON_IMG_CALENDERを使ってカレンダーアイコンを表示 %>
 
     </table>
     <div>

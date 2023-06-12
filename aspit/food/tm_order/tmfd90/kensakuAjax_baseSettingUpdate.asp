@@ -15,6 +15,7 @@ Response.Clear()
 '*  備考        : 
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分追加 by田原
+'*              : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
     
     '--------------------------------------------------------
@@ -46,6 +47,8 @@ Response.Clear()
     apblnEigyoshoInfoTempUpdateFlg = apRequestDataMap.GetBool("lngEigyoshoInfoTempUpdateFlg")
     apstrSeikyusyoHakkouZigyosyaNo = apRequestDataMap.GetStr("idSeikyusyoHakkouZigyosyaNo")
     apintDaihyoTaxRateKubun = apRequestDataMap.GetCur("intDaihyoTaxRateKubun", P_CON_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_KEIGEN)
+    'TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
+    'TODO:事業者区分、税額算定区分、事業者登録番号出力適用日を追加（kensakuLoad_baseSettingLayer.aspで設定したid）
     
     IF aplngShiireBankCode = 0 Then
         aplngShiireBankBranchCode   = "0"
@@ -53,6 +56,9 @@ Response.Clear()
         apstrShiireKouzaNumber      = ""
         apstrShiireKouzaName        = ""
     End if
+        
+    'TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
+    'TODO:事業者区分＝２（免税事業者）選択時の場合、税額算定区分に""を設定
 
     aplngResultCode = G_CON_RESULT_CODE_NG
     
@@ -245,6 +251,7 @@ Function afUpdateShiiresaki()
 '*  備考        :
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分追加 by田原
+'*              : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -286,7 +293,9 @@ Function afUpdateShiiresaki()
         xSql = xSql & ",適格請求書発行事業者登録番号 = ''"
     End If                                                              '適格請求書発行事業者登録番号, varchar(14)
     xSql = xSql & ",消費税率区分 = ?"
-    Call xParameterList.AddNumeric(apintDaihyoTaxRateKubun, 1, 0)       '消費税率区分, numeric(1, 0)
+    Call xParameterList.AddNumeric(apintDaihyoTaxRateKubun, 1, 0)       '消費税率区分, numeric(1, 0)    
+    'TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
+    'TODO:事業者区分、税額算定区分、事業者登録番号出力適用日を追加（default_dim.aspで定義した変数名）
     xSql = xSql & ",ﾕｰｻﾞID = ?"
     Call xParameterList.AddVarchar(Session("LogonID"), 8)               'ﾕｰｻﾞID, varchar(8)
     xSql = xSql & ",更新日付 = ?"

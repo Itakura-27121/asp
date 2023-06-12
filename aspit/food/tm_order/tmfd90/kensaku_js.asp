@@ -314,7 +314,10 @@ $(function(){
                 <%'入力値を検証する '%>
                 if (!afValidateInput_BaseSettingUpdate()) {
                     break;
-                }
+                }                
+                //TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
+                //TODO:事業者区分の設定値によってアラートメッセージを出す場合、ここで呼び出す。（新規追加関数★★）
+                //TODO:上記に伴って、下記の「更新してもよろしいですか？」アラートを表示するか否かASPITに問い合わせ中。回答によっては処理が変更になる可能性あり。
                 if (!confirm(MSG_COMF003)) {
                     break;
                 }
@@ -390,6 +393,8 @@ $(function(){
         var xShowFlag = ($(this).val() - 0 !== 0);
         <%'基本設定レイヤの取引銀行支店以下の表示設定'%>
         asToggle_BaseSettingBankSelectView(xShowFlag);
+        //TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
+        //TODO:事業者区分以下の表示設定。事業者区分選択時の表示制御処理（新規追加関数★呼び出し）
     });
 
     $(document).on("change", "input[name='idFtpDataKbn']", function() {
@@ -1012,6 +1017,7 @@ function afValidateInput_EigyoshoSearch(){
 '*  備考        : 無し
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) by 田原
+'*              : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
 %>
 function afValidateInput_BaseSettingUpdate() {
@@ -1149,9 +1155,17 @@ function afValidateInput_BaseSettingUpdate() {
         $xObj.focus();
         return false;
     }
+    
+    //TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
+    //TODO:事業者登録番号出力適用日の日付妥当性チェック
 
     return true;
 }
+
+    //TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
+    //TODO:新規関数追加★★
+    //TODO:事業者区分の選択値によって、表示するアラートメッセージを変更する
+    //TODO:既存の更新アラートメッセージはどうするのかが懸念点。現在ASPITに問い合わせ中。回答によって処理が変更になる可能性あり。
 
 <%
 '************************************************************************
@@ -2085,6 +2099,7 @@ function asUpdate_BaseSetting() {
 '*  引数        : 無し
 '*  備考        : 無し
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
 %>
 function asInitBaseSettingDisplay(){
@@ -2095,6 +2110,9 @@ function asInitBaseSettingDisplay(){
     } else {
         asToggle_BaseSettingBankSelectView(true);
     }
+        
+    //TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
+    //TODO:事業者区分の表示制御（新規追加関数★）
 
     <%'閉じる前の確認要求(共通関数を上書き) '%>
     cfConfirmClosePopup = function() {
@@ -2139,7 +2157,9 @@ function asInitBaseSettingDisplay(){
         }
         if ($("#idKouzaName").val() !== cfConfirmClosePopup.strKouzaName) {
             xFlgModify = true;
-        }
+        }        
+        //TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
+        //TODO:事業者区分、税額算定区分、事業者登録番号出力適用日を追加
         if (asEigyoshoInfoTempUpdateFlg === true) {
             xFlgModify = true;
         }
@@ -2164,6 +2184,8 @@ function asInitBaseSettingDisplay(){
     cfConfirmClosePopup.intYokinType = $("input[name=intYokinType]:checked").val();
     cfConfirmClosePopup.strKouzaNumber = $("#idKouzaNumber").val();
     cfConfirmClosePopup.strKouzaName = $("#idKouzaName").val();
+    //TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
+    //TODO:事業者区分、税額算定区分、事業者登録番号出力適用日を追加
 
 }
 
@@ -2203,6 +2225,12 @@ function asToggle_BaseSettingBankSelectView(vActiveFlag){
         $("#imgBaseSettingKouzaNameRequired").hide();
     }
 }
+
+//TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
+//TODO:新規関数追加★
+//TODO:事業者区分の表示制御（基本設定レイヤ）
+//TODO:レイヤ読み込み時・事業者区分セレクトボックス変更時に使用
+//TODO:処理の書き方はasToggle_BaseSettingBankSelectViewに倣う
 
 <%
 '******

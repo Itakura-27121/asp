@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分、消費税率区分追加 by田原
 '*              : Rev 23.4.20   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
+'*              : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
 
 '【デバッグモードフラグ】※food/common/const.aspで定義
@@ -79,6 +80,8 @@ Dim apstrShiireKouzaNumber
 Dim apstrShiireKouzaName
 Dim apstrSeikyusyoHakkouZigyosyaNo
 Dim apintDaihyoTaxRateKubun
+'TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
+'TODO:事業者区分、税額算定区分、事業者登録番号出力適用日を追加
 
 '【営業所情報明細検索画面用】
 Dim apstrEigyoshoCodeFrom
