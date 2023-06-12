@@ -14,6 +14,7 @@ Response.Clear()
 '*  機能概要    : 設定内容詳細確認レイヤの表示
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.8 新規作成 by 八太
+'*              : Rev 22.6.8   V2A9-488 トーホー様買掛システム（1次フェーズ）店舗毎単価対応 by 廣瀬
 '************************************************************************
     
     '--------------------------------------------------------
@@ -88,6 +89,7 @@ Sub asGetRequestParametersFromInput()
     aplngZaikoExists                    = apRequestDataMap.GetLng("lngEnabledZaiko", 0)
     aplngRowIndex                       = apRequestDataMap.GetLng("lngRowIndex", 0)
     aplngApprovalStatus                 = apRequestDataMap.GetLng("lngApprovalStatus", 0)
+    apblnPerTenpoTankaUsing             = apRequestDataMap.GetBool("blnPerTenpoTankaUsing")
 End Sub
 
 
@@ -998,10 +1000,45 @@ Function afGet_GyoshaShokuzaiMaster()
     xSql = xSql & "  , M_業者企業食材.取扱開始日 "
     xSql = xSql & "  , M_業者企業食材.取扱終了日 "
     xSql = xSql & "  , M_業者企業食材.新単価開始日 "
-    xSql = xSql & "  , CASE WHEN M_業者企業食材.新単価開始日 > ? THEN M_業者企業食材.本部旧売価 ELSE M_業者企業食材.本部新売価 END AS 本部売価 "
-    Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
-    xSql = xSql & "  , CASE WHEN M_業者企業食材.新単価開始日 > ? THEN M_業者企業食材.店舗旧売価 ELSE M_業者企業食材.店舗新売価 END AS 店舗売価 "
-    Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+    If aplngKensakuKijunKubun <> P_CON_DISPLAY_GYOTAI_BASE Then
+        xSql = xSql & "  , CASE WHEN M_企業仕入先.店舗毎単価使用区分 = 1 "
+        xSql = xSql & "    AND M_業者企業食材_店舗毎.適用開始日 <= ? "
+        xSql = xSql & "    AND ? <= M_業者企業食材_店舗毎.適用終了日 "
+        xSql = xSql & "      THEN CASE WHEN M_業者企業食材_店舗毎.新単価開始日 <= ? "
+        xSql = xSql & "        THEN M_業者企業食材_店舗毎.本部新売価 "
+        xSql = xSql & "        ELSE M_業者企業食材_店舗毎.本部旧売価 "
+        xSql = xSql & "      END "
+        xSql = xSql & "      ELSE CASE WHEN M_業者企業食材.新単価開始日 <= ? "
+        xSql = xSql & "        THEN M_業者企業食材.本部新売価 "
+        xSql = xSql & "        ELSE M_業者企業食材.本部旧売価 "
+        xSql = xSql & "      END "
+        xSql = xSql & "  END AS 本部売価 "
+        Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+        Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+        Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+        Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+        xSql = xSql & "  , CASE WHEN M_企業仕入先.店舗毎単価使用区分 = 1 "
+        xSql = xSql & "    AND M_業者企業食材_店舗毎.適用開始日 <= ? "
+        xSql = xSql & "    AND ? <= M_業者企業食材_店舗毎.適用終了日 "
+        xSql = xSql & "      THEN CASE WHEN M_業者企業食材_店舗毎.新単価開始日 <= ? "
+        xSql = xSql & "        THEN M_業者企業食材_店舗毎.店舗新売価 "
+        xSql = xSql & "        ELSE M_業者企業食材_店舗毎.店舗旧売価 "
+        xSql = xSql & "      END "
+        xSql = xSql & "      ELSE CASE WHEN M_業者企業食材.新単価開始日 <= ? "
+        xSql = xSql & "        THEN M_業者企業食材.店舗新売価 "
+        xSql = xSql & "        ELSE M_業者企業食材.店舗旧売価 "
+        xSql = xSql & "      END "
+        xSql = xSql & "  END AS 店舗売価 "
+        Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+        Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+        Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+        Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+    Else
+        xSql = xSql & "  , CASE WHEN M_業者企業食材.新単価開始日 > ? THEN M_業者企業食材.本部旧売価 ELSE M_業者企業食材.本部新売価 END AS 本部売価 "
+        Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+        xSql = xSql & "  , CASE WHEN M_業者企業食材.新単価開始日 > ? THEN M_業者企業食材.店舗旧売価 ELSE M_業者企業食材.店舗新売価 END AS 店舗売価 "
+        Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+    End If
     xSql = xSql & "  , CASE WHEN M_業者企業食材.新単価開始日 > ? THEN M_業者企業食材.店舗旧単価適用区分 ELSE M_業者企業食材.店舗新単価適用区分 END AS 店舗単価適用区分"
     Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
     xSql = xSql & "  , M_業者企業食材.単価単位 "
@@ -1117,6 +1154,10 @@ Function afGet_GyoshaShokuzaiMaster()
         xSql = xSql & "      THEN M_企業食材.配送部門CD  "
         xSql = xSql & "      ELSE ISNULL(M_配送店舗設定.配送部門CD, 0)  "
         xSql = xSql & "      END  "
+        xSql = xSql & "  LEFT JOIN M_業者企業食材_店舗毎 "
+        xSql = xSql & "    ON M_業者企業食材_店舗毎.食材ID = M_業者企業食材.食材ID "
+        xSql = xSql & "    AND M_業者企業食材_店舗毎.店舗CD = ? "
+        Call xParameterList.AddNumeric(aplngTenpoCd, 4, 0)      '店舗CD, numeric(4, 0)
     Else
         xSql = xSql & "  LEFT JOIN M_店舗 WK_配送店舗  "
         xSql = xSql & "    ON WK_配送店舗.企業CD = M_企業食材.企業CD  "
@@ -1588,9 +1629,112 @@ Function afGet_UsingTanka_Tenpo()
 
     xSql = ""
     xSql = xSql & "SELECT "
-    xSql = xSql & "  本部売価 "
-    xSql = xSql & "  , 店舗売価 "
+    xSql = xSql & "  CASE WHEN M_企業仕入先.店舗毎単価使用区分 = 1 "
+    xSql = xSql & "  AND M_業者企業食材_店舗毎.適用開始日 <= ? "
+    xSql = xSql & "  AND ? <= M_業者企業食材_店舗毎.適用終了日 "
+    xSql = xSql & "    THEN CASE WHEN M_業者企業食材_店舗毎.新単価開始日 <= ? "
+    xSql = xSql & "      THEN M_業者企業食材_店舗毎.本部新売価 "
+    xSql = xSql & "      ELSE M_業者企業食材_店舗毎.本部旧売価 "
+    xSql = xSql & "    END "
+    xSql = xSql & "    ELSE TEMP_マスタ単価.本部売価 "
+    xSql = xSql & "  END AS 本部売価 "
+    Call xParameterList.AddVarchar(apdateKijunDate, 10)         '基準日, varchar(10)
+    Call xParameterList.AddVarchar(apdateKijunDate, 10)         '基準日, varchar(10)
+    Call xParameterList.AddVarchar(apdateKijunDate, 10)         '基準日, varchar(10)
+    xSql = xSql & " ,CASE WHEN M_企業仕入先.店舗毎単価使用区分 = 1 "
+    xSql = xSql & "  AND M_業者企業食材_店舗毎.適用開始日 <= ? "
+    xSql = xSql & "  AND ? <= M_業者企業食材_店舗毎.適用終了日 "
+    xSql = xSql & "    THEN CASE WHEN M_業者企業食材_店舗毎.新単価開始日 <= ? "
+    ' 店舗毎単価使用あり・新単価開始日後
+    xSql = xSql & "      THEN CASE WHEN (TEMP_マスタ単価.FC区分 = 1 AND TEMP_マスタ単価.配送部門CD = 0) OR (M_店舗.FC区分 = 1 AND TEMP_マスタ単価.配送部門CD <> 0) "
+    If apTenpoShiireTanka_Tenpo.RecordTbl(P_CON_TENPOTANKA_IDX_SETTEI_KUBUN, 0) <> "" Then
+        ' 店舗仕入単価設定ありの場合
+        xSql = xSql & "        THEN CASE ISNULL(VM_店舗仕入単価端数設定.端数処理区分, 2) "
+        xSql = xSql & "          WHEN 1 THEN CASE VM_店舗仕入単価端数設定.端数桁数 "
+        xSql = xSql & "            WHEN 1 THEN FLOOR((M_業者企業食材_店舗毎.本部新売価 * UP率) + UP額) "
+        xSql = xSql & "            WHEN 2 THEN FLOOR(((M_業者企業食材_店舗毎.本部新売価 * UP率) + UP額) * 10) / 10 "
+        xSql = xSql & "            ELSE FLOOR(((M_業者企業食材_店舗毎.本部新売価 * UP率) + UP額) * 100) / 100 "
+        xSql = xSql & "          END "
+        xSql = xSql & "          WHEN 2 THEN CASE VM_店舗仕入単価端数設定.端数桁数 "
+        xSql = xSql & "            WHEN 1 THEN ROUND((M_業者企業食材_店舗毎.本部新売価 * UP率) + UP額, 0) "
+        xSql = xSql & "            WHEN 2 THEN ROUND(((M_業者企業食材_店舗毎.本部新売価 * UP率) + UP額) * 10, 0) / 10 "
+        xSql = xSql & "            ELSE ROUND(((M_業者企業食材_店舗毎.本部新売価 * UP率) + UP額) * 100, 0) / 100 "
+        xSql = xSql & "          END "
+        xSql = xSql & "          ELSE CASE VM_店舗仕入単価端数設定.端数桁数 "
+        xSql = xSql & "            WHEN 1 THEN CEILING((M_業者企業食材_店舗毎.本部新売価 * UP率) + UP額) "
+        xSql = xSql & "            WHEN 2 THEN CEILING(((M_業者企業食材_店舗毎.本部新売価 * UP率) + UP額) * 10) / 10 "
+        xSql = xSql & "            ELSE CEILING(((M_業者企業食材_店舗毎.本部新売価 * UP率) + UP額) * 100) / 100 "
+        xSql = xSql & "          END "
+        xSql = xSql & "        END "
+    ELSE
+        xSql = xSql & "        THEN CASE TEMP_マスタ単価.店舗新単価適用区分 "
+        xSql = xSql & "          WHEN 0 THEN ROUND(M_業者企業食材_店舗毎.本部新売価 * (1 + M_業者企業食材_店舗毎.店舗新売価 / 100) * 100, 0) / 100 "
+        xSql = xSql & "          WHEN 1 THEN M_業者企業食材_店舗毎.店舗新売価 + M_業者企業食材_店舗毎.本部新売価 "
+        xSql = xSql & "          ELSE M_業者企業食材_店舗毎.店舗新売価 "
+        xSql = xSql & "        END "
+    End If
+    xSql = xSql & "        ELSE M_業者企業食材_店舗毎.本部新売価 "
+    xSql = xSql & "      END "
+    ' 店舗毎単価使用あり・新単価開始日前
+    xSql = xSql & "      ELSE CASE WHEN (TEMP_マスタ単価.FC区分 = 1 AND TEMP_マスタ単価.配送部門CD = 0) OR (M_店舗.FC区分 = 1 AND TEMP_マスタ単価.配送部門CD <> 0) "
+    If apTenpoShiireTanka_Tenpo.RecordTbl(P_CON_TENPOTANKA_IDX_SETTEI_KUBUN, 0) <> "" Then
+        ' 店舗仕入単価設定ありの場合
+        xSql = xSql & "        THEN CASE ISNULL(VM_店舗仕入単価端数設定.端数処理区分, 2) "
+        xSql = xSql & "          WHEN 1 THEN CASE VM_店舗仕入単価端数設定.端数桁数 "
+        xSql = xSql & "            WHEN 1 THEN FLOOR((M_業者企業食材_店舗毎.本部旧売価 * UP率) + UP額) "
+        xSql = xSql & "            WHEN 2 THEN FLOOR(((M_業者企業食材_店舗毎.本部旧売価 * UP率) + UP額) * 10) / 10 "
+        xSql = xSql & "            ELSE FLOOR(((M_業者企業食材_店舗毎.本部旧売価 * UP率) + UP額) * 100) / 100 "
+        xSql = xSql & "          END "
+        xSql = xSql & "          WHEN 2 THEN CASE VM_店舗仕入単価端数設定.端数桁数 "
+        xSql = xSql & "            WHEN 1 THEN ROUND((M_業者企業食材_店舗毎.本部旧売価 * UP率) + UP額, 0) "
+        xSql = xSql & "            WHEN 2 THEN ROUND(((M_業者企業食材_店舗毎.本部旧売価 * UP率) + UP額) * 10, 0) / 10 "
+        xSql = xSql & "            ELSE ROUND(((M_業者企業食材_店舗毎.本部旧売価 * UP率) + UP額) * 100, 0) / 100 "
+        xSql = xSql & "          END "
+        xSql = xSql & "          ELSE CASE VM_店舗仕入単価端数設定.端数桁数 "
+        xSql = xSql & "            WHEN 1 THEN CEILING((M_業者企業食材_店舗毎.本部旧売価 * UP率) + UP額) "
+        xSql = xSql & "            WHEN 2 THEN CEILING(((M_業者企業食材_店舗毎.本部旧売価 * UP率) + UP額) * 10) / 10 "
+        xSql = xSql & "            ELSE CEILING(((M_業者企業食材_店舗毎.本部旧売価 * UP率) + UP額) * 100) / 100 "
+        xSql = xSql & "          END "
+        xSql = xSql & "        END "
+    ELSE
+        xSql = xSql & "        THEN CASE TEMP_マスタ単価.店舗旧単価適用区分 "
+        xSql = xSql & "          WHEN 0 THEN ROUND(M_業者企業食材_店舗毎.本部旧売価 * (1 + M_業者企業食材_店舗毎.店舗旧売価 / 100) * 100, 0) / 100 "
+        xSql = xSql & "          WHEN 1 THEN M_業者企業食材_店舗毎.店舗旧売価 + M_業者企業食材_店舗毎.本部旧売価 "
+        xSql = xSql & "          ELSE M_業者企業食材_店舗毎.店舗旧売価 "
+        xSql = xSql & "        END "
+    End If
+    xSql = xSql & "        ELSE M_業者企業食材_店舗毎.本部旧売価 "
+    xSql = xSql & "      END "
+    xSql = xSql & "    END "
+    ' 店舗毎単価使用なしの場合
+    xSql = xSql & "    ELSE TEMP_マスタ単価.店舗売価 "
+    xSql = xSql & "  END AS 店舗売価 "
+    Call xParameterList.AddVarchar(apdateKijunDate, 10)         '基準日, varchar(10)
+    Call xParameterList.AddVarchar(apdateKijunDate, 10)         '基準日, varchar(10)
+    Call xParameterList.AddVarchar(apdateKijunDate, 10)         '基準日, varchar(10)
     xSql = xSql & "FROM (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS TEMP_マスタ単価 "
+    xSql = xSql & "LEFT JOIN M_企業仕入先 "
+    xSql = xSql & "  ON M_企業仕入先.企業CD = TEMP_マスタ単価.企業CD "
+    xSql = xSql & "  AND M_企業仕入先.仕入先CD = TEMP_マスタ単価.仕入先CD "
+    xSql = xSql & "LEFT JOIN M_業者企業食材_店舗毎 "
+    xSql = xSql & "  ON M_業者企業食材_店舗毎.食材ID = TEMP_マスタ単価.食材ID "
+    xSql = xSql & "  AND M_業者企業食材_店舗毎.店舗CD = TEMP_マスタ単価.店舗CD "
+    xSql = xSql & "LEFT JOIN M_店舗 "
+    xSql = xSql & "  ON M_店舗.企業CD = TEMP_マスタ単価.企業CD "
+    xSql = xSql & "  AND M_店舗.店舗CD = TEMP_マスタ単価.配送部門CD "
+    xSql = xSql & "  AND M_店舗.店舗区分 = 2 "
+    If apTenpoShiireTanka_Tenpo.RecordTbl(P_CON_TENPOTANKA_IDX_SETTEI_KUBUN, 0) <> "" Then
+        xSql = xSql & "LEFT LOOP JOIN VM_店舗仕入単価設定 WITH(NOLOCK) "
+        xSql = xSql & "  ON VM_店舗仕入単価設定.企業CD = TEMP_マスタ単価.企業CD "
+        xSql = xSql & "  AND VM_店舗仕入単価設定.店舗CD = TEMP_マスタ単価.店舗CD "
+        xSql = xSql & "  AND VM_店舗仕入単価設定.仕入先CD = TEMP_マスタ単価.仕入先CD "
+        xSql = xSql & "  AND VM_店舗仕入単価設定.企業食材CD = TEMP_マスタ単価.企業食材CD "
+        xSql = xSql & "  AND VM_店舗仕入単価設定.開始日 < TEMP_マスタ単価.終了日 "
+        xSql = xSql & "  AND VM_店舗仕入単価設定.終了日 > TEMP_マスタ単価.開始日 "
+        xSql = xSql & "LEFT LOOP JOIN VM_店舗仕入単価端数設定 WITH(NOLOCK) "
+        xSql = xSql & "  ON VM_店舗仕入単価端数設定.企業CD = TEMP_マスタ単価.企業CD "
+        xSql = xSql & "  AND VM_店舗仕入単価端数設定.店舗CD = TEMP_マスタ単価.店舗CD "
+    End If
     xSql = xSql & "WHERE "
     xSql = xSql & "  TEMP_マスタ単価.企業CD = ? "
     xSql = xSql & "  AND TEMP_マスタ単価.店舗CD = ? "
@@ -3584,6 +3728,9 @@ Sub asCreateHtml_ContentsSub_ShokuzaiDetail()
             <td class="cell_size cell_highlight_orange cell_left cell_border_top" colspan="3">
                 <% If xblnTankaAri Then %>
                 現在設定している本部売価・店舗売価：【<% cwStr(xstrTekiyouShokuzai) %>】&nbsp;&nbsp;&nbsp;本部　<% cwStr(xstrTekiyouHonbuTanka & "円") %>&nbsp;&nbsp;&nbsp;店舗　<% cwStr(xstrTekiyouTenpoTanka & "円") %>
+                <% End If %>
+                <% If xblnTankaAri AND aplngKensakuKijunKubun <> P_CON_DISPLAY_GYOTAI_BASE AND apblnPerTenpoTankaUsing Then %>
+                    　※店舗毎単価
                 <% End If %>
             </td>
         </tr>

@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 16.2.8 新規作成 by 八太
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
 '*              : Rev 18.10.16 No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
+'*              : Rev 22.6.8   V2A9-488 トーホー様買掛システム（1次フェーズ）店舗毎単価対応 by 廣瀬
 '************************************************************************
 
 
@@ -1660,16 +1661,17 @@ function asOpenPopupDetailLayer(vlngRow){
     <%' メッセージクリア '%>
     $("#spanMessage_Detail").html("");
     var xDataMap = apLayerParameter.getDataMap();
-    xDataMap["lngRowIndex"]          = $("#lngRowIndex_" + vlngRow).val();
-    xDataMap["lngKigyoCd"]           = $("#lngKigyoCode_" + vlngRow).val();
-    xDataMap["strKigyoShokuzaiCd"]   = $("#strKigyoShokuzaiCode_" + vlngRow).val();
-    xDataMap["lngShokuzaiID"]        = $("#lngShokuzaiID_" + vlngRow).val();
-    xDataMap["lngGyotaiCd"]          = $("#lngGyotaiCode_" + vlngRow).val();
-    xDataMap["lngTenpoCd"]           = $("#lngTenpoCode_" + vlngRow).val();
-    xDataMap["lngApprovalStatus"]    = $("#lngApprovalStatus_" + vlngRow).val();
-    xDataMap["dateKijunDate"]        = $("#hidKijunDate").val();
-    xDataMap["lngEnabledZaiko"]      = $("#hidEnabledZaiko").val();
-    xDataMap["lngKensakuKijunKubun"] = $("#hidKensakuKijunKubun_work").val();
+    xDataMap["lngRowIndex"]           = $("#lngRowIndex_" + vlngRow).val();
+    xDataMap["lngKigyoCd"]            = $("#lngKigyoCode_" + vlngRow).val();
+    xDataMap["strKigyoShokuzaiCd"]    = $("#strKigyoShokuzaiCode_" + vlngRow).val();
+    xDataMap["lngShokuzaiID"]         = $("#lngShokuzaiID_" + vlngRow).val();
+    xDataMap["lngGyotaiCd"]           = $("#lngGyotaiCode_" + vlngRow).val();
+    xDataMap["lngTenpoCd"]            = $("#lngTenpoCode_" + vlngRow).val();
+    xDataMap["lngApprovalStatus"]     = $("#lngApprovalStatus_" + vlngRow).val();
+    xDataMap["dateKijunDate"]         = $("#hidKijunDate").val();
+    xDataMap["lngEnabledZaiko"]       = $("#hidEnabledZaiko").val();
+    xDataMap["lngKensakuKijunKubun"]  = $("#hidKensakuKijunKubun_work").val();
+    xDataMap["blnPerTenpoTankaUsing"] = $("#hidPerTenpoTankaUsing").val();
     asDebugShowMap(xDataMap, "asOpenPopupDetailLayer")
     <%' Ajax実行 '%>
     csAspitLoad({
