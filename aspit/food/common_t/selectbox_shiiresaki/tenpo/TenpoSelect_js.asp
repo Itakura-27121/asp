@@ -273,7 +273,7 @@ function cfLoadSelect_<% = xId_SelectBox %>() {
 	$("#<% = xId_SelectBox %>").prop("disabled", true);
 
     <%' ‘I‘ð‰c‹ÆŠCDŽæ“¾ '%>
-    var xEigyoshoCode = agSelect_Common_LogonShiiresakiCd;
+    var xEigyoshoCode = agSelect_Common_LogonEigyoshoCd;
     if (<% = xAg_IdEigyoshoSelect %> != "" && cfIsSingleSelectBox(<% = xAg_IdEigyoshoSelect %>)) {
         xEigyoshoCode = $("#" + <% = xAg_IdEigyoshoSelect %>).val();
     }
