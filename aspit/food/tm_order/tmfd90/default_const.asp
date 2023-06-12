@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) 基本設定、取引設定情報の項目追加 by田原
 '*              : Rev 23.4.20   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
+'*              : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
 
 '【画面別固有情報のSpecificInfoオブジェクト】
@@ -167,6 +168,8 @@ Const P_CON_BASE_SETTING_DATA_INDEX_KOUZA_NAME = 12
 '軽減税率対応分
 Const P_CON_BASE_SETTING_DATA_INDEX_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO = 13
 Const P_CON_BASE_SETTING_DATA_INDEX_DAIHYO_TAX_RATE_KUBUN = 14
+'TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
+'TODO:事業者区分、税額算定区分、事業者登録番号出力適用日に15,16,17を割り当てる
 
 Const P_CON_DATA_VALUE_YOKIN_TYPE_FUTSU = 0    ' 預金種別_普通
 Const P_CON_DATA_VALUE_YOKIN_TYPE_TOUZA = 1    ' 預金種別_当座
@@ -176,6 +179,12 @@ Const INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO = "T"
 
 Const P_CON_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_KEIGEN = 0 '軽減税率
 Const P_CON_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_HYOZYUN = 1 '標準税率
+        
+'TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
+'TODO:税額算定区分（一般課税＝0、簡易課税＝1）
+
+'TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
+'TODO:事業者登録番号出力適用日（年・月・日をそれぞれで定義）
 
 '【取引設定レイヤ】
 ' 取引設定ﾏｽﾀの選択企業の有無
