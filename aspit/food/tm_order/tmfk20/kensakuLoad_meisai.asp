@@ -3512,6 +3512,7 @@ Response.Charset = "Shift_JIS"
 <input type="hidden" id="hidReuseGyotaiCd" 		value="<% cwStr(aplngGyotaiCd) %>">
 <input type="hidden" id="hidReuseTenpoCd" 		value="<% cwStr(aplngTenpoCd) %>">
 <input type="hidden" id="hidOutputCondition"    value="<% cwStr(aplngOutputCondition) %>">
+<input type="hidden" id="hidPerTenpoTankaUsing" value="<% cwStr(cfIIf(apPerTenpoTankaUsing, 1, 0)) %>" />
 <input type="hidden" id="hidSiyoShokuzaiKubun_work"       value="<% cwStr(aplngSiyoShokuzaiKubunValue) %>">
 <input type="hidden" id="hidGyotaiEndSiyoKubun_work"      value="<% cwStr(aplngGyotaiEndSiyoKubunValue) %>">
 <input type="hidden" id="hidKensakuKijunKubun_work"       value="<% cwStr(aplngKensakuKijunKubun) %>">
