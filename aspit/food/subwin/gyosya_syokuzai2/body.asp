@@ -91,7 +91,7 @@ Sub asEditTable()
 	end if
 
 	apstrSQL = apstrSQL & " AND ((M_企業仕入先.店舗毎単価使用区分 = 0) "
-	apstrSQL = apstrSQL & " AND NOT EXISTS(SELECT * FROM M_業者企業食材_店舗毎 WHERE M_業者企業食材_店舗毎.食材ID = M_業者企業食材.食材ID AND (" & Request.QueryString("cgstrDate") & " NOT BETWEEN REPLACE(M_業者企業食材_店舗毎.適用開始日,'/','') AND REPLACE(M_業者企業食材_店舗毎.適用終了日,'/','')))) "
+	apstrSQL = apstrSQL & " AND NOT EXISTS(SELECT * FROM M_業者企業食材_店舗毎 WHERE M_業者企業食材_店舗毎.食材ID = M_業者企業食材.食材ID AND (" & Request.QueryString("cgstrDate") & " BETWEEN REPLACE(M_業者企業食材_店舗毎.適用開始日,'/','') AND REPLACE(M_業者企業食材_店舗毎.適用終了日,'/','')))) "
 	
 	apstrSQL = apstrSQL & " ORDER BY M_業者企業食材.業者食材CD"
 '	Response.Write apstrSQL
@@ -161,7 +161,7 @@ Sub asEditHTML()
 		call asKekkaTbl
 		%>
 		<!--戻るボタン用フォーム-->
-		<form action="body.asp?selSyokuzai=<%=Request.QueryString("selSyokuzai")%>&amp;cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>" method="post" name="beforedata" target="fraBody">
+		<form action="body.asp?selSyokuzai=<%=Request.QueryString("selSyokuzai")%>&amp;cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>&amp;cgstrDate=<%=Request.QueryString("cgstrDate")%>" method="post" name="beforedata" target="fraBody">
 		<input type="hidden" name="hidKensakuHoukou" value="2">
 		<input type="hidden" name="hidRcdNumber" value="<% = agintRcdNum %>">
 		<input type="hidden" name="selHyoujiKensuList" value="<% = Request("selHyoujiKensuList") %>">
@@ -189,7 +189,7 @@ Sub asEditHTML()
 		call asKekkaTbl
 		%>
 		<!--戻るボタン用フォーム-->
-		<form action="body.asp?selSyokuzai=<%=Request.QueryString("selSyokuzai")%>&amp;cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>" method="post" name="beforedata" target="fraBody">
+		<form action="body.asp?selSyokuzai=<%=Request.QueryString("selSyokuzai")%>&amp;cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>&amp;cgstrDate=<%=Request.QueryString("cgstrDate")%>" method="post" name="beforedata" target="fraBody">
 		<input type="hidden" name="hidKensakuHoukou" value="2">
 		<input type="hidden" name="hidRcdNumber" value="<% = agintRcdNum %>">
 		<input type="hidden" name="selHyoujiKensuList" value="<% = Request("selHyoujiKensuList") %>">
@@ -199,7 +199,7 @@ Sub asEditHTML()
 		<input type="hidden" name="cgstrProc" value="<% = Request("cgstrProc") %>">		<!--INS	HAYASHIDA-->
 		</form>
 		<!--次ボタン用フォーム-->
-		<form action="body.asp?selSyokuzai=<%=Request.QueryString("selSyokuzai")%>&amp;cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>" method="post" name="nextdata" target="fraBody">
+		<form action="body.asp?selSyokuzai=<%=Request.QueryString("selSyokuzai")%>&amp;cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>&amp;cgstrDate=<%=Request.QueryString("cgstrDate")%>" method="post" name="nextdata" target="fraBody">
 		<input type="hidden" name="hidKensakuHoukou" value="1">
 		<input type="hidden" name="hidRcdNumber" value="<% = agintRcdNum %>">
 		<input type="hidden" name="selHyoujiKensuList" value="<% = Request("selHyoujiKensuList") %>">
@@ -227,7 +227,7 @@ Sub asEditHTML()
 		call asKekkaTbl
 		%>
 		<!--次ボタン用フォーム-->
-		<form action="body.asp?selSyokuzai=<%=Request.QueryString("selSyokuzai")%>&amp;cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>" method="post" name="nextdata" target="fraBody">
+		<form action="body.asp?selSyokuzai=<%=Request.QueryString("selSyokuzai")%>&amp;cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>&amp;cgstrDate=<%=Request.QueryString("cgstrDate")%>" method="post" name="nextdata" target="fraBody">
 		<input type="hidden" name="hidKensakuHoukou" value="1">
 		<input type="hidden" name="hidRcdNumber" value="<% = agintRcdNum %>">
 		<input type="hidden" name="selHyoujiKensuList" value="<% = Request("selHyoujiKensuList") %>">
