@@ -161,7 +161,7 @@ Sub asEditHTML()
 		call asKekkaTbl
 		%>
 		<!--戻るボタン用フォーム-->
-		<form action="body.asp?selSyokuzai=<%=Request.QueryString("selSyokuzai")%>&amp;cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>" method="post" name="beforedata" target="fraBody">
+		<form action="body.asp?selSyokuzai=<%=Request.QueryString("selSyokuzai")%>&amp;cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>&amp;cgstrDate=<%=Request.QueryString("cgstrDate")%>" method="post" name="beforedata" target="fraBody">
 		<input type="hidden" name="hidKensakuHoukou" value="2">
 		<input type="hidden" name="hidRcdNumber" value="<% = agintRcdNum %>">
 		<input type="hidden" name="selHyoujiKensuList" value="<% = Request("selHyoujiKensuList") %>">
@@ -189,7 +189,7 @@ Sub asEditHTML()
 		call asKekkaTbl
 		%>
 		<!--戻るボタン用フォーム-->
-		<form action="body.asp?selSyokuzai=<%=Request.QueryString("selSyokuzai")%>&amp;cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>" method="post" name="beforedata" target="fraBody">
+		<form action="body.asp?selSyokuzai=<%=Request.QueryString("selSyokuzai")%>&amp;cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>&amp;cgstrDate=<%=Request.QueryString("cgstrDate")%>" method="post" name="beforedata" target="fraBody">
 		<input type="hidden" name="hidKensakuHoukou" value="2">
 		<input type="hidden" name="hidRcdNumber" value="<% = agintRcdNum %>">
 		<input type="hidden" name="selHyoujiKensuList" value="<% = Request("selHyoujiKensuList") %>">
@@ -199,7 +199,7 @@ Sub asEditHTML()
 		<input type="hidden" name="cgstrProc" value="<% = Request("cgstrProc") %>">		<!--INS	HAYASHIDA-->
 		</form>
 		<!--次ボタン用フォーム-->
-		<form action="body.asp?selSyokuzai=<%=Request.QueryString("selSyokuzai")%>&amp;cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>" method="post" name="nextdata" target="fraBody">
+		<form action="body.asp?selSyokuzai=<%=Request.QueryString("selSyokuzai")%>&amp;cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>&amp;cgstrDate=<%=Request.QueryString("cgstrDate")%>" method="post" name="nextdata" target="fraBody">
 		<input type="hidden" name="hidKensakuHoukou" value="1">
 		<input type="hidden" name="hidRcdNumber" value="<% = agintRcdNum %>">
 		<input type="hidden" name="selHyoujiKensuList" value="<% = Request("selHyoujiKensuList") %>">
@@ -227,7 +227,7 @@ Sub asEditHTML()
 		call asKekkaTbl
 		%>
 		<!--次ボタン用フォーム-->
-		<form action="body.asp?selSyokuzai=<%=Request.QueryString("selSyokuzai")%>&amp;cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>" method="post" name="nextdata" target="fraBody">
+		<form action="body.asp?selSyokuzai=<%=Request.QueryString("selSyokuzai")%>&amp;cgintSiireCd=<%=Request.QueryString("cgintSiireCd")%>&amp;cgstrDate=<%=Request.QueryString("cgstrDate")%>" method="post" name="nextdata" target="fraBody">
 		<input type="hidden" name="hidKensakuHoukou" value="1">
 		<input type="hidden" name="hidRcdNumber" value="<% = agintRcdNum %>">
 		<input type="hidden" name="selHyoujiKensuList" value="<% = Request("selHyoujiKensuList") %>">
