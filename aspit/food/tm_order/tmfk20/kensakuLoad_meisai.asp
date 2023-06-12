@@ -242,6 +242,12 @@ Sub asAjaxMain()
 	    End If
     End If    
 
+    '--------------------------------------------------------
+    ' 店舗毎単価の使用有無を取得
+    '--------------------------------------------------------
+    If Not afGetPerTenpoTankaUsing() Then
+        Exit Sub
+    End If
 
     
 End Sub
@@ -3263,36 +3269,6 @@ Function afGetWorkDataList()
         Set xParameterList = Nothing
         Exit Function
     End Select
-    xParameterList.Clear()
-    
-    'SQL文(店舗毎単価の使用有無を取得)
-    xSql = ""
-    xSql = xSql & "SELECT "
-    xSql = xSql & "  SUM(CASE WHEN [M_企業仕入先].[店舗毎単価使用区分] = 1 THEN 1 ELSE 0 END) "
-    xSql = xSql & "FROM [M_企業仕入先]"
-    If apstrWkComType = CON_HONBU Then
-        xSql = xSql & " WHERE [M_企業仕入先].[企業CD] = ?"
-        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)  '企業CD, numeric(8, 0)
-    Else
-        xSql = xSql & " WHERE [M_企業仕入先].[仕入先CD] = ?"
-        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)  '仕入先CD, numeric(8, 0)
-    End If
-    
-    Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afGetWorkDataList(kensakuLoad_meisai.asp)")
-    Select Case xDBResult.Code
-    Case SQL_SUCCESS
-        apPerTenpoTankaUsing = xDBResult.RecordTbl(0, 0) > 0
-    Case SQL_DATA_NONE
-    Case Else
-        'SQL_NG
-        If xDBResult.IsSystemRetryPossible() Then
-            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-        Else
-            aplngResultCode = G_CON_RESULT_CODE_NG
-        End If
-        Set xParameterList = Nothing
-        Exit Function
-    End Select
     Set xParameterList = Nothing
     
     afGetWorkDataList = True
@@ -3348,6 +3324,54 @@ Function afGetKensakuJyokenData()
     
 End Function
 
+Function afGetPerTenpoTankaUsing()
+'************************************************************************
+'*  関数名      : Function afGetPerTenpoTankaUsing
+'*  機能概要    : 店舗毎単価の使用有無を取得
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 22.6.8   V2A9-488 トーホー様買掛システム（1次フェーズ）店舗毎単価対応 by 廣瀬
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+    
+    afGetPerTenpoTankaUsing = False
+    
+    Set xParameterList = New ParameterList
+    xSql = ""
+    xSql = xSql & "SELECT "
+    xSql = xSql & "  SUM(CASE WHEN [M_企業仕入先].[店舗毎単価使用区分] = 1 THEN 1 ELSE 0 END) "
+    xSql = xSql & "FROM [M_企業仕入先]"
+    If apstrWkComType = CON_HONBU Then
+        xSql = xSql & " WHERE [M_企業仕入先].[企業CD] = ?"
+        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)  '企業CD, numeric(8, 0)
+    Else
+        xSql = xSql & " WHERE [M_企業仕入先].[仕入先CD] = ?"
+        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)  '仕入先CD, numeric(8, 0)
+    End If
+    
+    Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afGetPerTenpoTankaUsing(kensakuLoad_meisai.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        apPerTenpoTankaUsing = xDBResult.RecordTbl(0, 0) > 0
+    Case SQL_DATA_NONE
+    Case Else
+        'SQL_NG
+        If xDBResult.IsSystemRetryPossible() Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+    
+    afGetPerTenpoTankaUsing = True
+    
+End Function
 
 Sub asCreateHtml_MeisaiSearch()
 '************************************************************************
