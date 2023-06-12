@@ -226,7 +226,7 @@ function cfLoadSelect_<% = xId_SelectBox %>() {
             , lngLogonShiiresakiCd      : agSelect_Common_LogonShiiresakiCd
             , intEigyoshoCd             : xEigyoshoCode
             , intHaisouRouteGroupCode   : xHaisouRouteGroupCode
-            , strDataType               : "<% = xAg_DataType %>"
+            , strDataType               : <% = xAg_DataType %>
             , intTenpoKubun             : agSelect_Common_TenpoKubun
             , strKitenDay               : agSelect_Common_KitenDay
             , intFlgNoSelect            : <% = xAg_FlagNoSelect %>
