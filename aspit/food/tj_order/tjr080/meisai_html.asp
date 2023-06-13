@@ -168,6 +168,7 @@ End If
 				<input type="hidden" aspitignore="true" id="selRoute_InitValue"     value="0">
 				<input type="hidden" aspitignore="true" id="selRoute_FlagNoSelect"  value="2">
 				<input type="hidden" aspitignore="true" id="selRoute_IdRouteGroupSelect"  value="selRoutegp">
+				<input type="hidden" aspitignore="true" id="selRoute_IdEigyoshoSelect"  value="idEigyoshoSelector">
 	    	</td>
 	    </tr>
     <% End If %>
@@ -362,6 +363,8 @@ End If
 	</td></tr>
 	</table>  
 	
+	<%'営業所セレクトボックス表示用hidden項目%>
+    <input type="hidden" id="blnEigyoshoResultFlg"      value="<%= cfIIf(apEigyoshoResultFlg, 1, 0) %>" />
 	
 	<%'共通セレクトボックス・レイヤー用hidden項目 %>
 	<input type="hidden" id="idSelect_Common_MstReferType"		    name="Common_MstReferType"				value="<%= apintMstReferType %>">
