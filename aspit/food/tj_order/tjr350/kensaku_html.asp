@@ -375,7 +375,7 @@ Call asCreateHtml_Common_Message
 ' 共通部品用レイヤ
 '--------------------------------------------------
 '営業所検索レイヤー用
-Call csCreateEigyoshoSearchLayerHtml_Shiiresaki(True)
+Call csCreateEigyoshoSearchLayerHtml_Shiiresaki(False)
 
 '企業検索レイヤー用
 Call csCreateKigyoSearchLayerHtml_Shiiresaki(True)
