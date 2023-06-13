@@ -905,7 +905,7 @@ function asOpenPopupSearchExecuteHistoryLayer(vMode) {
     <%'パラメータ取得 '%>
     var xDataMap = { "strLogName" : $("#strLogName").val()
                     ,"lngModeHistoryOpenTrigger" : vMode 
-                    ,"blnEigyoshoResultFlg" : "<%= apblnEigyoshoResultFlg %>"}
+                    ,"blnEigyoshoResultFlg" : $("#blnEigyoshoResultFlg").val()}
 
     <%'「戻る」ボタンクリック時の遷移に関しては、[参照期間]ラジオボタンの引継値をセットする '%>
     if( vMode == <% cwStr(P_CON_MODE_HISTORY_OPEN_TRIGGER_SUB_RETURN) %> ){
@@ -990,7 +990,7 @@ function asOpenPopupSearchExecuteHistory_JokenChangeLayer(vRirekiId) {
     var xDataMap = { "strLogName"  : $("#strLogName").val() 
                     ,"strRirekiId" : vRirekiId 
                     ,"lngReferenceDateKubun" : $("input[name=lngReferenceDateKubun]:checked").val() 
-                    ,"blnEigyoshoResultFlg" : "<%= apblnEigyoshoResultFlg %>"}
+                    ,"blnEigyoshoResultFlg" : $("#blnEigyoshoResultFlg").val()}
 
     asDebugShowMap(xDataMap, "asOpenPopupSearchExecuteHistory_JokenChangeLayer")
 
