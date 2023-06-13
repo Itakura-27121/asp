@@ -27,7 +27,7 @@ Sub asCreateJavascriptHtml_Kensaku()
     '-----------------------------------------------------------------------------------
 	'営業所セレクト・検索レイヤを使用
 	Call csIncludeEigyoshoSelectHeader_Shiiresaki("idEigyoshoSelector", agblnDebugMode)
-	Call csIncludeEigyoshoSearchHeader_Shiiresaki(True, agblnDebugMode)
+	Call csIncludeEigyoshoSearchHeader_Shiiresaki(False, agblnDebugMode)
     '企業セレクト・検索レイヤを使用
     Call csIncludeKigyoSelectHeader_Shiiresaki("lngKigyo", agblnDebugMode)
     Call csIncludeKigyoSearchHeader_Shiiresaki(True, agblnDebugMode)
