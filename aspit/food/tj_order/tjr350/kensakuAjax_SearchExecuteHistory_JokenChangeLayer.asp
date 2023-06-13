@@ -37,7 +37,7 @@ Dim apblnKanrenRirekiChecked    '関連履歴ラジオボタンの先頭への"checked"付与ﾌﾗｸﾞ
     apstrRirekiId   = apRequestDataMap.GetStr("strRirekiId")
     aplngRdoReferenceDateKubun = apRequestDataMap.GetLng("lngReferenceDateKubun",P_CON_REFERENCE_NO_DISP_AFTER_NOHIN_DATE)
     aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
-    apblnEigyoshoResultFlg    = apRequestDataMap.GetStr("blnEigyoshoResultFlg")
+    apblnEigyoshoResultFlg    = apRequestDataMap.GetBool("blnEigyoshoResultFlg")
     
     '--------------------------------------------------
     ' メイン処理
