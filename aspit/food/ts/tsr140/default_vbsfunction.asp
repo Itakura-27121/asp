@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
+'*              : Rev 23.6.8   V2A9-72 FC請求の適格請求書対応（s-1017） by 鷺山
 '************************************************************************
 
 Function afGetMessage(ByVal vErrorCode)
@@ -216,6 +217,7 @@ Function afInsertWork_MeisaiSearch()
 '*              : Rev 17.10.4 企業食材名称を M_企業食材 から取得するように修正 by 松尾
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
+'*              : Rev 23.6.8   V2A9-72 FC請求の適格請求書対応（s-1017） by 鷺山
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -410,7 +412,11 @@ Function afInsertWork_MeisaiSearch()
             xSql = xSql & "   , CASE WHEN [仕入伝票].[精算仕入日] >= [M_ｺﾝﾄﾛｰﾙ].[適格請求書開始日] "
             xSql = xSql & "                 AND [M_企業仕入先].[消費税計算区分] = 1 "
             xSql = xSql & "                 AND [M_企業仕入先].[適格請求書発行事業者登録番号出力区分] = 3 "
-            xSql = xSql & "          THEN [M_企業仕入先].[企業発行適格請求書_仕入先登録番号] "
+            xSql = xSql & "                 AND [M_FC管理].[企業CD] IS NULL AND [M_FC管理].[FCｵｰﾅｰ企業CD] IS NULL "
+            xSql = xSql & "                 AND [M_FC管理2020].[企業CD] IS NULL AND [M_FC管理2020].[FCｵｰﾅｰ企業CD] IS NULL "
+            xSql = xSql & "          THEN CASE WHEN [M_企業仕入先].[企業発行適格請求書_仕入先登録番号] > '' "
+            xSql = xSql & "                    THEN [M_企業仕入先].[企業発行適格請求書_仕入先登録番号] "
+            xSql = xSql & "                    ELSE [M_仕入先].[適格請求書発行事業者登録番号] END "
             xSql = xSql & "          ELSE '' "
             xSql = xSql & "     END AS [適格請求書発行事業者番号] "
             xSql = xSql & "   , ISNULL([仕入伝票].[返品元年月], '') AS [返品元年月] "
@@ -493,6 +499,14 @@ Function afInsertWork_MeisaiSearch()
         xSql = xSql & " LEFT JOIN [M_企業食材] WITH(NOLOCK)"
         xSql = xSql & " ON  [M_企業食材].[企業CD] = [S_仕入伝票MF].[企業CD]"
         xSql = xSql & " AND [M_企業食材].[企業食材CD] = [S_仕入伝票MF].[企業食材CD]"
+  	    xSql = xSql & " LEFT JOIN [M_企業] AS M_FC企業 WITH (NOLOCK)"
+	    xSql = xSql & " ON [M_店舗].[FCｵｰﾅｰ企業CD] = M_FC企業.[企業CD]"
+        xSql = xSql & " LEFT JOIN [M_FC管理] WITH (NOLOCK)"
+        xSql = xSql & " ON 仕入伝票.[企業CD] = [M_FC管理].[企業CD]"
+        xSql = xSql & " AND M_FC企業.[企業CD] = [M_FC管理].[FCｵｰﾅｰ企業CD]"
+        xSql = xSql & " LEFT JOIN [M_FC管理2020] WITH (NOLOCK)"
+        xSql = xSql & " ON 仕入伝票.[企業CD] = [M_FC管理2020].[企業CD]"
+        xSql = xSql & " AND M_FC企業.[企業CD] = [M_FC管理2020].[FCｵｰﾅｰ企業CD]"
 
         xSql = xSql & " WHERE [仕入伝票].[企業CD] = ?"
         Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)              '企業CD, numeric(8, 0)
@@ -622,6 +636,7 @@ Function afInsertWork4Denpyo_MeisaiSearch()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
+'*              : Rev 23.6.8   V2A9-72 FC請求の適格請求書対応（s-1017） by 鷺山
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -796,8 +811,11 @@ Function afInsertWork4Denpyo_MeisaiSearch()
     xSql = xSql & ",CASE WHEN [仕入伝票].[精算仕入日] >= [M_ｺﾝﾄﾛｰﾙ].[適格請求書開始日] "
     xSql = xSql & "      AND [M_企業仕入先].[消費税計算区分] = 1 "
     xSql = xSql & "      AND [M_企業仕入先].[適格請求書発行事業者登録番号出力区分] = 3 "
-    xSql = xSql & "      THEN [M_企業仕入先].[企業発行適格請求書_仕入先登録番号] "
-    xSql = xSql & "      ELSE '' "
+    xSql = xSql & "      AND [M_FC管理].[企業CD] IS NULL AND [M_FC管理].[FCｵｰﾅｰ企業CD] IS NULL "
+    xSql = xSql & "      AND [M_FC管理2020].[企業CD] IS NULL AND [M_FC管理2020].[FCｵｰﾅｰ企業CD] IS NULL "
+    xSql = xSql & "      THEN CASE WHEN [M_企業仕入先].[企業発行適格請求書_仕入先登録番号] > '' "
+    xSql = xSql & "                THEN [M_企業仕入先].[企業発行適格請求書_仕入先登録番号] "
+    xSql = xSql & "                ELSE [M_仕入先].[適格請求書発行事業者登録番号] END "
     xSql = xSql & "      END AS [適格請求書発行事業者番号] "
     xSql = xSql & ",ISNULL([仕入伝票].[返品元年月], '') AS [返品元年月] "
     xSql = xSql & ",[M_企業仕入先].[企業発行適格請求書_確認メッセージ] AS [適格請求書_確認メッセージ] "
@@ -878,6 +896,14 @@ Function afInsertWork4Denpyo_MeisaiSearch()
     xSql = xSql & "LEFT JOIN [M_企業食材] WITH(NOLOCK)"
     xSql = xSql & " ON  [M_企業食材].[企業CD] = [S_仕入伝票MF].[企業CD]"
     xSql = xSql & " AND [M_企業食材].[企業食材CD] = [S_仕入伝票MF].[企業食材CD]"
+  	xSql = xSql & "LEFT JOIN [M_企業] AS M_FC企業 WITH (NOLOCK)"
+	xSql = xSql & " ON [M_店舗].[FCｵｰﾅｰ企業CD] = M_FC企業.[企業CD]"
+    xSql = xSql & "LEFT JOIN [M_FC管理] WITH (NOLOCK)"
+    xSql = xSql & " ON 仕入伝票.[企業CD] = [M_FC管理].[企業CD]"
+    xSql = xSql & " AND M_FC企業.[企業CD] = [M_FC管理].[FCｵｰﾅｰ企業CD]"
+    xSql = xSql & "LEFT JOIN [M_FC管理2020] WITH (NOLOCK)"
+    xSql = xSql & " ON 仕入伝票.[企業CD] = [M_FC管理2020].[企業CD]"
+    xSql = xSql & " AND M_FC企業.[企業CD] = [M_FC管理2020].[FCｵｰﾅｰ企業CD]"
 
     xSql = xSql & " WHERE [仕入伝票].[企業CD] = ?"
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)              '企業CD, numeric(8, 0)
