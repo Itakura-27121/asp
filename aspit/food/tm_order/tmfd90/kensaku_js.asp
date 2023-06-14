@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) by 田原
+'*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
 
 
@@ -18,6 +19,7 @@ Sub asCreateJavascriptHtml_Kensaku()
 '*  備考        : 
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) by 田原
+'*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
     
     '-----------------------------------------------------------------------------------
@@ -393,8 +395,12 @@ $(function(){
         var xShowFlag = ($(this).val() - 0 !== 0);
         <%'基本設定レイヤの取引銀行支店以下の表示設定'%>
         asToggle_BaseSettingBankSelectView(xShowFlag);
-        //TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
-        //TODO:事業者区分以下の表示設定。事業者区分選択時の表示制御処理（新規追加関数★呼び出し）
+    });
+
+    $(document).on("change", "#divBaseSettingLayer #idZigyosyaKubun_Base", function() {
+        var xShowFlag = ($(this).val() - 0 !== 0);
+        <%'基本設定レイヤの税額算定区分の表示設定'%>
+        asToggle_BaseSettingTaxSanteiKubunSelectView(xShowFlag);
     });
 
     $(document).on("change", "input[name='idFtpDataKbn']", function() {
@@ -2110,9 +2116,9 @@ function asInitBaseSettingDisplay(){
     } else {
         asToggle_BaseSettingBankSelectView(true);
     }
-        
-    //TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
-    //TODO:事業者区分の表示制御（新規追加関数★）
+
+    <%'税額算定区分の表示制御 '%>
+    asToggle_BaseSettingTaxSanteiKubunSelectView(false);
 
     <%'閉じる前の確認要求(共通関数を上書き) '%>
     cfConfirmClosePopup = function() {
@@ -2226,11 +2232,28 @@ function asToggle_BaseSettingBankSelectView(vActiveFlag){
     }
 }
 
-//TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
-//TODO:新規関数追加★
-//TODO:事業者区分の表示制御（基本設定レイヤ）
-//TODO:レイヤ読み込み時・事業者区分セレクトボックス変更時に使用
-//TODO:処理の書き方はasToggle_BaseSettingBankSelectViewに倣う
+<%'
+        '************************************************************************
+        '*  JS関数名    : asToggle_BaseSettingTaxSanteiKubunSelectView
+        '*  機能概要    : 基本設定レイヤの税額算定区分の表示制御（基本設定レイヤ）
+        '*  引数        : vActiveFlag：表示制御フラグ
+        '*                             true:表示/活性
+        '*                             false:非表示/非活性
+        '*  備考        : レイヤ読み込み時・事業者区分セレクトボックス変更時に使用
+        '*  更新履歴    : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
+        '************************************************************************
+        %>
+        function asToggle_BaseSettingTaxSanteiKubunSelectView(vActiveFlag){
+            if(vActiveFlag === true) {
+                $("input[name='intTaxSanteiKubun']").prop("disabled",false);
+                if($("input[name='intTaxSanteiKubun']:checked").val() === undefined) {
+                    $("#intTaxSanteiKubun__0").prop("checked",true);
+                }
+        
+            } else {
+                $("input[name='intTaxSanteiKubun']").prop("disabled",true);
+            }
+        }
 
 <%
 '******
