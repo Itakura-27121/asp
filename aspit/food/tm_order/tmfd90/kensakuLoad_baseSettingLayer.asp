@@ -419,15 +419,15 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
                 <input type="hidden" id="hidDaihyoTaxRateKubun" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_DAIHYO_TAX_RATE_KUBUN,0)) %>" />
             </td>
         </tr>
-         <%'TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）%>
-         <%'TODO: 事業者区分のセレクトボックス class:cell_header / default_const.aspで定義した事業者区分CDの定数の値が0（未設定）ではないか条件分岐。cell_事業者区分を設定。%>
-         <%'TODO: 事業者区分のセレクトボックス ボックスリストが表示されるようにする%>
-         <tr>
+        <tr>
             <td class="cell_header cell_header_zigyosya_kubun_Base">
                 事業者区分
             </td>
             <td class="cell_field" nowrap>
-                <select id="Select1" style="float:left;width:210px;margin: 3px 0px;">
+                <select id="idZigyosyaKubun_Base" class="selNum10">
+                    <option value="0">未設定</option>
+                    <option value="1">課税事業者</option>
+                    <option value="2">免税事業者</option>
                 </select>
             </td>
         </tr>
@@ -461,13 +461,13 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
             </td>
             <td class="cell_field" nowrap>
                 <select id="dateZigyosyaNo_Y" aspitdate="true">
-                    <% Call csMakeNumberList(2019, 2023, 4, cfYear(2021), NULL) %>
+                    <% Call csMakeNumberList(2019, 2023, 4, cfYear("2023/10/01"), NULL) %>
                 </select>年
                 <select id="dateZigyosyaNo_M" aspitdate="true">
-                    <% Call csMakeNumberList(1, 12, 2, cfMonth(10), NULL) %>
+                    <% Call csMakeNumberList(1, 12, 2, cfMonth("2023/10/1"), NULL) %>
                 </select>月
                 <select id="dateZigyosyaNo_D" aspitdate="true">
-                    <% Call csMakeNumberList(1, 31, 2, cfDay(1), NULL) %>
+                    <% Call csMakeNumberList(1, 31, 2, cfDay("2023/10/1"), NULL) %>
                 </select>日
                 <span id="dateZigyosyaNo_W"></span>
                 <img name="imgDateZigyosyaNo_Calender" src="<% cwStr(G_CON_IMG_CALENDER) %>" class="point imgCalender img_button" alt="カレンダー" title="カレンダーを表示します" />
