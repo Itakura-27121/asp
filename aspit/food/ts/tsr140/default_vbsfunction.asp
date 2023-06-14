@@ -413,7 +413,7 @@ Function afInsertWork_MeisaiSearch()
             xSql = xSql & "                 AND [M_企業仕入先].[消費税計算区分] = 1 "
             xSql = xSql & "                 AND [M_企業仕入先].[適格請求書発行事業者登録番号出力区分] = 3 "
             xSql = xSql & "                 AND [M_FC管理].[企業CD] IS NULL AND [M_FC管理].[FCｵｰﾅｰ企業CD] IS NULL "
-            xSql = xSql & "                 AND [M_FC管理2020].[企業CD] IS NULL AND [M_FC管理2020].[FCｵｰﾅｰ企業CD] IS NULL "
+            xSql = xSql & "                 AND [M_FC管理2023].[企業CD] IS NULL AND [M_FC管理2023].[FCｵｰﾅｰ企業CD] IS NULL "
             xSql = xSql & "          THEN CASE WHEN [M_企業仕入先].[企業発行適格請求書_仕入先登録番号] > '' "
             xSql = xSql & "                    THEN [M_企業仕入先].[企業発行適格請求書_仕入先登録番号] "
             xSql = xSql & "                    ELSE [M_仕入先].[適格請求書発行事業者登録番号] END "
@@ -504,9 +504,9 @@ Function afInsertWork_MeisaiSearch()
         xSql = xSql & " LEFT JOIN [M_FC管理] WITH (NOLOCK)"
         xSql = xSql & " ON 仕入伝票.[企業CD] = [M_FC管理].[企業CD]"
         xSql = xSql & " AND M_FC企業.[企業CD] = [M_FC管理].[FCｵｰﾅｰ企業CD]"
-        xSql = xSql & " LEFT JOIN [M_FC管理2020] WITH (NOLOCK)"
-        xSql = xSql & " ON 仕入伝票.[企業CD] = [M_FC管理2020].[企業CD]"
-        xSql = xSql & " AND M_FC企業.[企業CD] = [M_FC管理2020].[FCｵｰﾅｰ企業CD]"
+        xSql = xSql & " LEFT JOIN [M_FC管理2023] WITH (NOLOCK)"
+        xSql = xSql & " ON 仕入伝票.[企業CD] = [M_FC管理2023].[企業CD]"
+        xSql = xSql & " AND M_FC企業.[企業CD] = [M_FC管理2023].[FCｵｰﾅｰ企業CD]"
 
         xSql = xSql & " WHERE [仕入伝票].[企業CD] = ?"
         Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)              '企業CD, numeric(8, 0)
@@ -812,7 +812,7 @@ Function afInsertWork4Denpyo_MeisaiSearch()
     xSql = xSql & "      AND [M_企業仕入先].[消費税計算区分] = 1 "
     xSql = xSql & "      AND [M_企業仕入先].[適格請求書発行事業者登録番号出力区分] = 3 "
     xSql = xSql & "      AND [M_FC管理].[企業CD] IS NULL AND [M_FC管理].[FCｵｰﾅｰ企業CD] IS NULL "
-    xSql = xSql & "      AND [M_FC管理2020].[企業CD] IS NULL AND [M_FC管理2020].[FCｵｰﾅｰ企業CD] IS NULL "
+    xSql = xSql & "      AND [M_FC管理2023].[企業CD] IS NULL AND [M_FC管理2023].[FCｵｰﾅｰ企業CD] IS NULL "
     xSql = xSql & "      THEN CASE WHEN [M_企業仕入先].[企業発行適格請求書_仕入先登録番号] > '' "
     xSql = xSql & "                THEN [M_企業仕入先].[企業発行適格請求書_仕入先登録番号] "
     xSql = xSql & "                ELSE [M_仕入先].[適格請求書発行事業者登録番号] END "
@@ -901,9 +901,9 @@ Function afInsertWork4Denpyo_MeisaiSearch()
     xSql = xSql & "LEFT JOIN [M_FC管理] WITH (NOLOCK)"
     xSql = xSql & " ON 仕入伝票.[企業CD] = [M_FC管理].[企業CD]"
     xSql = xSql & " AND M_FC企業.[企業CD] = [M_FC管理].[FCｵｰﾅｰ企業CD]"
-    xSql = xSql & "LEFT JOIN [M_FC管理2020] WITH (NOLOCK)"
-    xSql = xSql & " ON 仕入伝票.[企業CD] = [M_FC管理2020].[企業CD]"
-    xSql = xSql & " AND M_FC企業.[企業CD] = [M_FC管理2020].[FCｵｰﾅｰ企業CD]"
+    xSql = xSql & "LEFT JOIN [M_FC管理2023] WITH (NOLOCK)"
+    xSql = xSql & " ON 仕入伝票.[企業CD] = [M_FC管理2023].[企業CD]"
+    xSql = xSql & " AND M_FC企業.[企業CD] = [M_FC管理2023].[FCｵｰﾅｰ企業CD]"
 
     xSql = xSql & " WHERE [仕入伝票].[企業CD] = ?"
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)              '企業CD, numeric(8, 0)
