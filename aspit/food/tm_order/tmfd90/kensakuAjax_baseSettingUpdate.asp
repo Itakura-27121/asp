@@ -47,8 +47,9 @@ Response.Clear()
     apblnEigyoshoInfoTempUpdateFlg = apRequestDataMap.GetBool("lngEigyoshoInfoTempUpdateFlg")
     apstrSeikyusyoHakkouZigyosyaNo = apRequestDataMap.GetStr("idSeikyusyoHakkouZigyosyaNo")
     apintDaihyoTaxRateKubun = apRequestDataMap.GetCur("intDaihyoTaxRateKubun", P_CON_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_KEIGEN)
-    'TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
-    'TODO:事業者区分、税額算定区分、事業者登録番号出力適用日を追加（kensakuLoad_baseSettingLayer.aspで設定したid）
+    aplngZigyosyaKubun = apRequestDataMap.GetLng("idZigyosyaKubun_Base", P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_NON)
+    aplngTaxSanteiKubun = apRequestDataMap.GetLng("intTaxSanteiKubun", P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL)
+    apstrDateZigyosyaNo = apRequestDataMap.GetStr("dateZigyosyaNo")
     
     IF aplngShiireBankCode = 0 Then
         aplngShiireBankBranchCode   = "0"
@@ -57,8 +58,10 @@ Response.Clear()
         apstrShiireKouzaName        = ""
     End if
         
-    'TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
-    'TODO:事業者区分＝２（免税事業者）選択時の場合、税額算定区分に""を設定
+    IF aplngZigyosyaKubun = 2 Then
+        '事業者区分が免税事業者の場合
+        aplngTaxSanteiKubun   = P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL
+    End if
 
     aplngResultCode = G_CON_RESULT_CODE_NG
     
@@ -296,6 +299,12 @@ Function afUpdateShiiresaki()
     Call xParameterList.AddNumeric(apintDaihyoTaxRateKubun, 1, 0)       '消費税率区分, numeric(1, 0)    
     'TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
     'TODO:事業者区分、税額算定区分、事業者登録番号出力適用日を追加（default_dim.aspで定義した変数名）
+    xSql = xSql & ",事業者区分 = ?"
+    Call xParameterList.AddNumeric(aplngZigyosyaKubun , 1, 0)           '事業者区分, numeric(1, 0)
+    xSql = xSql & ",税額算定区分 = ?"
+    Call xParameterList.AddNumeric(aplngTaxSanteiKubun , 1, 0)          '税額算定区分, numeric(1, 0)
+    xSql = xSql & ",事業者登録番号出力適用日 = ?"
+    Call xParameterList.AddVarchar(apstrDateZigyosyaNo, 10)             '事業者登録番号出力適用日, varchar(10)
     xSql = xSql & ",ﾕｰｻﾞID = ?"
     Call xParameterList.AddVarchar(Session("LogonID"), 8)               'ﾕｰｻﾞID, varchar(8)
     xSql = xSql & ",更新日付 = ?"
