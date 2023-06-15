@@ -180,6 +180,8 @@ Const P_CON_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_HYOZYUN = 1 '•W€Å—¦
 
 'Ž–‹ÆŽÒ‹æ•ª
 Const P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_NON = 0       '–¢‘I‘ð
+Const P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_KAZEI = 1     '‰ÛÅŽ–‹ÆŽÒ
+Const P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_MENZEI = 2    '–ÆÅŽ–‹ÆŽÒ
 
 'ÅŠzŽZ’è‹æ•ª
 Const P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL = 0    'ˆê”Ê‰ÛÅ

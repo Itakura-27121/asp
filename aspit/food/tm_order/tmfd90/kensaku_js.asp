@@ -322,9 +322,9 @@ $(function(){
                 if (!afValidateInput_BaseSettingUpdate()) {
                     break;
                 }                
-                //TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
-                //TODO:事業者区分の設定値によってアラートメッセージを出す場合、ここで呼び出す。（新規追加関数★★）
-                //TODO:上記に伴って、下記の「更新してもよろしいですか？」アラートを表示するか否かASPITに問い合わせ中。回答によっては処理が変更になる可能性あり。
+                //todo:既存アラート「更新してもよろしいですか？」を表示するか否かASPITに問い合わせ中。回答によっては処理が変更になる可能性あり。
+                <%'アラートを表示する '%>
+                asAlert_BaseSettingUpdate();            
 
                 if (!confirm(MSG_COMF003)) {
                     break;
@@ -1175,17 +1175,53 @@ function afValidateInput_BaseSettingUpdate() {
         return false;
     }
     
-    //TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
-    //TODO:事業者登録番号出力適用日の日付妥当性チェック
+    <%'事業者登録番号出力適用日：日付妥当性チェック '%>
+    var $xDateZigyosyaNoY = $("#dateZigyosyaNo_Y");
+    var $xDateZigyosyaNoM = $("#dateZigyosyaNo_M");
+    var $xDateZigyosyaNoD = $("#dateZigyosyaNo_D");
+    if ($xDateZigyosyaNoY.val() != "" && $xDateZigyosyaNoM.val() != "" && $xDateZigyosyaNoD.val() != "") {
+        if (!cfValidateIsDate_jQueryObj($xDateZigyosyaNoY, $xDateZigyosyaNoM, $xDateZigyosyaNoD)) {
+            return false;
+        }
+    }
 
     return true;
 }
 
-    //TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
-    //TODO:新規関数追加★★
-    //TODO:事業者区分の選択値によって、表示するアラートメッセージを変更する
-    //TODO:既存の更新アラートメッセージはどうするのかが懸念点。現在ASPITに問い合わせ中。回答によって処理が変更になる可能性あり。
+<%
+'************************************************************************
+'*  JS関数名    : asAlert_BaseSettingUpdate
+'*  機能概要    : 基本設定更新処理時に、事業者区分・適格請求書発行事業者番号の値によってアラートを表示する(基本設定レイヤ)
+'*  引数        : 無し
+'*  戻り値      : 無し
+'*  備考        : 無し
+'*  更新履歴    : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
+'************************************************************************
+%>
+function asAlert_BaseSettingUpdate() {
+    var $xZigyosyaKubunBase = $("#idZigyosyaKubun_Base");    
+    var $xSeikyusyoHakkouZigyosyaNo = $("#idSeikyusyoHakkouZigyosyaNo");    
 
+    if ($xZigyosyaKubunBase.val() == <% cwStr(P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_NON) %>){
+        <%'事業者区分：未選択 '%>
+        alert("事業者区分が未設定で更新されます。");
+    }
+    else if ($xZigyosyaKubunBase.val() == <% cwStr(P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_KAZEI) %>){
+        <%'事業者区分：課税事業者 '%>
+        if ($xSeikyusyoHakkouZigyosyaNo.val() == ""){
+            <%'適格請求書発行事業者番号：未設定 '%>
+            alert("事業者区分が「課税事業者」ですが、適格請求書発行事業者番号が未設定で更新されます。");
+        }
+    }
+    else if ($xZigyosyaKubunBase.val() == <% cwStr(P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_MENZEI) %>){
+        <%'事業者区分：免税事業者 '%>
+        if ($xSeikyusyoHakkouZigyosyaNo.val() != ""){
+            <%'適格請求書発行事業者番号：設定 '%>
+            alert("事業者区分が「免税事業者」ですが、適格請求書発行事業者番号が設定されて更新されます。");
+        }
+    }
+}
+    
 <%
 '************************************************************************
 '*  JS関数名    : afValidateInput_KigyoSettingUpdate
@@ -2177,8 +2213,21 @@ function asInitBaseSettingDisplay(){
         if ($("#idKouzaName").val() !== cfConfirmClosePopup.strKouzaName) {
             xFlgModify = true;
         }        
-        //TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
-        //TODO:事業者区分、税額算定区分、事業者登録番号出力適用日を追加
+        if ($("#idZigyosyaKubun_Base").val() !== cfConfirmClosePopup.strZigyosyaKubunBase) {
+            xFlgModify = true;
+        }        
+        if ($("input[name=intTaxSanteiKubun]:checked").val() !== cfConfirmClosePopup.intTaxSanteiKubun) {
+            xFlgModify = true;
+        }        
+        if ($("#dateZigyosyaNo_Y").val() !== cfConfirmClosePopup.intDateZigyosyaNoY) {
+            xFlgModify = true;
+        }        
+        if ($("#dateZigyosyaNo_M").val() !== cfConfirmClosePopup.intDateZigyosyaNoM) {
+            xFlgModify = true;
+        }        
+        if ($("#dateZigyosyaNo_D").val() !== cfConfirmClosePopup.intDateZigyosyaNoD) {
+            xFlgModify = true;
+        }        
         if (asEigyoshoInfoTempUpdateFlg === true) {
             xFlgModify = true;
         }
@@ -2204,8 +2253,11 @@ function asInitBaseSettingDisplay(){
     cfConfirmClosePopup.intYokinType = $("input[name=intYokinType]:checked").val();
     cfConfirmClosePopup.strKouzaNumber = $("#idKouzaNumber").val();
     cfConfirmClosePopup.strKouzaName = $("#idKouzaName").val();
-    //TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
-    //TODO:事業者区分、税額算定区分、事業者登録番号出力適用日を追加
+    cfConfirmClosePopup.strZigyosyaKubunBase = $("#idZigyosyaKubun_Base").val();
+    cfConfirmClosePopup.intTaxSanteiKubun = $("input[name=intTaxSanteiKubun]:checked").val();
+    cfConfirmClosePopup.intDateZigyosyaNoY = $("#dateZigyosyaNo_Y").val();
+    cfConfirmClosePopup.intDateZigyosyaNoM = $("#dateZigyosyaNo_M").val();
+    cfConfirmClosePopup.intDateZigyosyaNoD = $("#dateZigyosyaNo_D").val();
 
 }
 

@@ -177,7 +177,7 @@ Function afGetTekikakuSeikyuStartDate()
     Set xParameterList = New ParameterList
     
     'SQL文(表示用リスト取得)
-    xSql =  " SELECT M_ｺﾝﾄﾛｰﾙ.適格請求書開始日 FROM M_ｺﾝﾄﾛｰﾙ "
+    xSql =  " SELECT M_ｺﾝﾄﾛｰﾙ.適格請求書開始日 FROM M_ｺﾝﾄﾛｰﾙ WHERE ID = 1 "
     
     Set xDBResult = cfSelectFirstData(xSql, xParameterList, "afGetTekikakuSeikyuStartDate(kensakuLoad_baseSettingLayser.asp)")
     Select Case xDBResult.Code
@@ -466,9 +466,9 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
             </td>
             <td class="cell_field" nowrap>
                 <select id="idZigyosyaKubun_Base" class="selNum10">
-                    <option value="0">未設定</option>
-                    <option value="1">課税事業者</option>
-                    <option value="2">免税事業者</option>
+                    <option value="<% cwStr(P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_NON) %>">未設定</option>
+                    <option value="<% cwStr(P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_KAZEI) %>">課税事業者</option>
+                    <option value="<% cwStr(P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_MENZEI) %>">免税事業者</option>
                 </select>
             </td>
         </tr>
