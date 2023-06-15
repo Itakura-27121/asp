@@ -110,6 +110,8 @@ var apConfirmCloseEigyoshoSettingCheckAll;
 var apConfirmCloseEigyoshoSettingCheckVal = [];
 <%'営業所設定変更時表示制御変数'%>
 var apEigyoshoSettingModifyFlg = false;
+<%'基本設定レイヤ用'%>
+var apDateZigyosyaNo;
 
 <%
 '******
@@ -129,7 +131,10 @@ $(function(){
     apMeisaiParameter.addCookieDef("lngSettingShiteiMethod");
     apMeisaiParameter.addCookieDef("blnPrecedence");
     apKensakuOnLoadParameter = cfCreateParameterObj();
-    apEigyoshoInfoSettingKensakuParameter = cfCreateParameterObj("frmEigyoshoInfoSettingKensaku");
+    apEigyoshoInfoSettingKensakuParameter = cfCreateParameterObj("frmEigyoshoInfoSettingKensaku");    
+    <%'DateObj取得'%>
+     apDateZigyosyaNo = cfCreateDateObj("dateZigyosyaNo", "事業者登録番号出力適用日");   
+    
     
 
     <%
@@ -320,11 +325,16 @@ $(function(){
                 //TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
                 //TODO:事業者区分の設定値によってアラートメッセージを出す場合、ここで呼び出す。（新規追加関数★★）
                 //TODO:上記に伴って、下記の「更新してもよろしいですか？」アラートを表示するか否かASPITに問い合わせ中。回答によっては処理が変更になる可能性あり。
+
                 if (!confirm(MSG_COMF003)) {
                     break;
                 }
                 <%'登録実行 '%>
                 asUpdate_BaseSetting();
+                break;
+                
+            case "imgDateZigyosyaNo_Calender":    <%' 『事業者登録番号出力適用日』（基本設定レイヤ・カレンダー） '%>
+                apDateZigyosyaNo.showCalendar();
                 break;
 
             case "imgKigyoSettingUpdate":    <%'『更新』（取引設定レイヤ・ボタン） '%>
@@ -397,7 +407,7 @@ $(function(){
         asToggle_BaseSettingBankSelectView(xShowFlag);
     });
 
-    $(document).on("change", "#divBaseSettingLayer #idZigyosyaKubun_Base", function() {
+    $(document).on("change", "#idZigyosyaKubun_Base", function() {
         var xShowFlag = ($(this).val() - 0 !== 0);
         <%'基本設定レイヤの税額算定区分の表示設定'%>
         asToggle_BaseSettingTaxSanteiKubunSelectView(xShowFlag);
@@ -496,6 +506,9 @@ $(function(){
     <%'コード・指定方法 '%>
     $(document).on("click", "#idKigyoCodeShiteiMethod input[name=lngKigyoCodeShiteiMethod]", asChangeKigyoCodeShiteiMethod);
     
+    <%'カレンダーの設定 '%>
+    $(document).on("change", "#dateZigyosyaNo_Y, #dateZigyosyaNo_M, #dateZigyosyaNo_D", apDateZigyosyaNo.setWeekName);
+
     <%'表示初期化処理 '%>
     asMeisaiSearchInitialize(false);
 })
@@ -2177,7 +2190,8 @@ function asInitBaseSettingDisplay(){
         cfConfirmClosePopup = function() {return true};
         return true;
     };
-
+    
+    apDateZigyosyaNo.setWeekName();
     cfConfirmClosePopup.strShiireName = $("#idShiireName").val();
     cfConfirmClosePopup.strShiireRyakusho = $("#idShiireRyakusho").val();
     cfConfirmClosePopup.strZipCode = $("#idZipCode").val();
@@ -2233,27 +2247,26 @@ function asToggle_BaseSettingBankSelectView(vActiveFlag){
 }
 
 <%'
-        '************************************************************************
-        '*  JS関数名    : asToggle_BaseSettingTaxSanteiKubunSelectView
-        '*  機能概要    : 基本設定レイヤの税額算定区分の表示制御（基本設定レイヤ）
-        '*  引数        : vActiveFlag：表示制御フラグ
-        '*                             true:表示/活性
-        '*                             false:非表示/非活性
-        '*  備考        : レイヤ読み込み時・事業者区分セレクトボックス変更時に使用
-        '*  更新履歴    : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
-        '************************************************************************
-        %>
-        function asToggle_BaseSettingTaxSanteiKubunSelectView(vActiveFlag){
-            if(vActiveFlag === true) {
-                $("input[name='intTaxSanteiKubun']").prop("disabled",false);
-                if($("input[name='intTaxSanteiKubun']:checked").val() === undefined) {
-                    $("#intTaxSanteiKubun__0").prop("checked",true);
-                }
-        
-            } else {
-                $("input[name='intTaxSanteiKubun']").prop("disabled",true);
-            }
+'************************************************************************
+'*  JS関数名    : asToggle_BaseSettingTaxSanteiKubunSelectView
+'*  機能概要    : 基本設定レイヤの税額算定区分の表示制御（基本設定レイヤ）
+'*  引数        : vActiveFlag：表示制御フラグ
+'*                             true:表示/活性
+'*                             false:非表示/非活性
+'*  備考        : レイヤ読み込み時・事業者区分セレクトボックス変更時に使用
+'*  更新履歴    : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
+'************************************************************************
+%>
+function asToggle_BaseSettingTaxSanteiKubunSelectView(vActiveFlag){
+    if(vActiveFlag) {
+        $("input[name='intTaxSanteiKubun']").prop("disabled",false);
+        if($("input[name='intTaxSanteiKubun']:checked").val() === undefined) {
+            $("#intTaxSanteiKubun__0").prop("checked",true);
         }
+    } else {
+        $("input[name='intTaxSanteiKubun']").prop("disabled",true);
+    }
+}
 
 <%
 '******

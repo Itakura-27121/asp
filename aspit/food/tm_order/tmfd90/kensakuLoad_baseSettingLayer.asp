@@ -126,9 +126,6 @@ Function afGetBaseSettingData()
     xSql = xSql & "     ,M_仕入先.口座名 "
     xSql = xSql & "     ,M_仕入先.適格請求書発行事業者登録番号 "
     xSql = xSql & "     ,M_仕入先.消費税率区分 "
-    xSql = xSql & "     ,M_仕入先.事業者区分 "
-    xSql = xSql & "     ,M_仕入先.税額算定区分 "
-    xSql = xSql & "     ,M_仕入先.事業者登録番号出力適用日 "
     xSql = xSql & " FROM "
     xSql = xSql & "     M_仕入先 WITH(NOLOCK) "
     xSql = xSql & " WHERE  "
@@ -440,34 +437,35 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
                     <input type="radio" name="intTaxSanteiKubun"
                         id="intTaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL) %>"
                         value="<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL) %>"
-                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_TAX_SANTEI_KUBUN,0), P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL)) %>
                         />一般課税
                </label>
                <label for="intTaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_SIMPLE) %>">
                     <input type="radio" name="intTaxSanteiKubun"
                         id="intTaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_SIMPLE) %>"
                         value="<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_SIMPLE) %>"
-                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_TAX_SANTEI_KUBUN,0), P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_SIMPLE)) %>
                         />簡易課税
                </label>
-               <input type="hidden" id="hidTaxSanteiKubun" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_TAX_SANTEI_KUBUN,0)) %>" />
             </td>
         </tr>
-          <% 'TODO:事業者登録番号出力適用日 カレンダーをクリックして中身が見れるようにする%>
-          <% 'TODO:事業者登録番号出力適用日 初期値の指定を変数で行う%>
         <tr>
             <td class="cell_header">
                 事業者登録番号出力適用日
             </td>
             <td class="cell_field" nowrap>
+			<% if Trim(CStr(Session("ComType"))) = CON_ASPIT then %>
+                <% '管理者ログインの場合、テキストボックス %>
+                <input type="text" id="dateZigyosyaNo_Y" name="selYear" class="txtNum4" value="<%=cfYear(P_CON_DATA_VALUE_DATE_ZIGYOSYA_NO)%>" maxlength="4" onchange="afGetYoubi();" style="vertical-align: middle;">
+			<%Else %>
                 <select id="dateZigyosyaNo_Y" aspitdate="true">
-                    <% Call csMakeNumberList(2019, 2023, 4, cfYear("2023/10/01"), NULL) %>
+                    <% 'TODO:ASPITの回答待ち。セレクトボックスにするかテキストボックスにするか%>
+                    <% Call csMakeNumberList(2019, 2023, 4, cfYear(P_CON_DATA_VALUE_DATE_ZIGYOSYA_NO), NULL) %>
                 </select>年
+			<%End If %>
                 <select id="dateZigyosyaNo_M" aspitdate="true">
-                    <% Call csMakeNumberList(1, 12, 2, cfMonth("2023/10/1"), NULL) %>
+                    <% Call csMakeNumberList(1, 12, 2, cfMonth(P_CON_DATA_VALUE_DATE_ZIGYOSYA_NO), NULL) %>
                 </select>月
                 <select id="dateZigyosyaNo_D" aspitdate="true">
-                    <% Call csMakeNumberList(1, 31, 2, cfDay("2023/10/1"), NULL) %>
+                    <% Call csMakeNumberList(1, 31, 2, cfDay(P_CON_DATA_VALUE_DATE_ZIGYOSYA_NO), NULL) %>
                 </select>日
                 <span id="dateZigyosyaNo_W"></span>
                 <img name="imgDateZigyosyaNo_Calender" src="<% cwStr(G_CON_IMG_CALENDER) %>" class="point imgCalender img_button" alt="カレンダー" title="カレンダーを表示します" />
