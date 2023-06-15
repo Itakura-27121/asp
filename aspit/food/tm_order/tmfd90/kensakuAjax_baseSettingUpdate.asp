@@ -296,9 +296,7 @@ Function afUpdateShiiresaki()
         xSql = xSql & ",適格請求書発行事業者登録番号 = ''"
     End If                                                              '適格請求書発行事業者登録番号, varchar(14)
     xSql = xSql & ",消費税率区分 = ?"
-    Call xParameterList.AddNumeric(apintDaihyoTaxRateKubun, 1, 0)       '消費税率区分, numeric(1, 0)    
-    'TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
-    'TODO:事業者区分、税額算定区分、事業者登録番号出力適用日を追加（default_dim.aspで定義した変数名）
+    Call xParameterList.AddNumeric(apintDaihyoTaxRateKubun, 1, 0)       '消費税率区分, numeric(1, 0) 
     xSql = xSql & ",事業者区分 = ?"
     Call xParameterList.AddNumeric(aplngZigyosyaKubun , 1, 0)           '事業者区分, numeric(1, 0)
     xSql = xSql & ",税額算定区分 = ?"
