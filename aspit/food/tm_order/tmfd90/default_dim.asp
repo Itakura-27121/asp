@@ -80,8 +80,11 @@ Dim apstrShiireKouzaNumber
 Dim apstrShiireKouzaName
 Dim apstrSeikyusyoHakkouZigyosyaNo
 Dim apintDaihyoTaxRateKubun
-'TODO:V2A9-464 適格請求書事業者管理機能の追加（s-1213）
-'TODO:事業者区分、税額算定区分、事業者登録番号出力適用日を追加
+Dim aplngZigyosyaKubun 
+Dim aplngTaxSanteiKubun
+Dim apstrDateZigyosyaNo
+
+Dim apstrTekikakuSeikyuStartDate
 
 '【営業所情報明細検索画面用】
 Dim apstrEigyoshoCodeFrom

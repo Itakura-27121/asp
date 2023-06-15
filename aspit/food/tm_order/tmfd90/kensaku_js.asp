@@ -408,7 +408,7 @@ $(function(){
     });
 
     $(document).on("change", "#idZigyosyaKubun_Base", function() {
-        var xShowFlag = ($(this).val() - 0 !== 0);
+        var xShowFlag = ($(this).val() - 0 !== 2);
         <%'Šî–{Ý’èƒŒƒCƒ„‚ÌÅŠzŽZ’è‹æ•ª‚Ì•\Ž¦Ý’è'%>
         asToggle_BaseSettingTaxSanteiKubunSelectView(xShowFlag);
     });
@@ -2131,7 +2131,7 @@ function asInitBaseSettingDisplay(){
     }
 
     <%'ÅŠzŽZ’è‹æ•ª‚Ì•\Ž¦§Œä '%>
-    asToggle_BaseSettingTaxSanteiKubunSelectView(false);
+    asToggle_BaseSettingTaxSanteiKubunSelectView(true);
 
     <%'•Â‚¶‚é‘O‚ÌŠm”F—v‹(‹¤’ÊŠÖ”‚ðã‘‚«) '%>
     cfConfirmClosePopup = function() {
@@ -2261,7 +2261,7 @@ function asToggle_BaseSettingTaxSanteiKubunSelectView(vActiveFlag){
     if(vActiveFlag) {
         $("input[name='intTaxSanteiKubun']").prop("disabled",false);
         if($("input[name='intTaxSanteiKubun']:checked").val() === undefined) {
-            $("#intTaxSanteiKubun__0").prop("checked",true);
+            $("#intTaxSanteiKubun_0").prop("checked",true);
         }
     } else {
         $("input[name='intTaxSanteiKubun']").prop("disabled",true);

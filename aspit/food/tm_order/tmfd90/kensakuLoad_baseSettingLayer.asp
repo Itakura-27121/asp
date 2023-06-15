@@ -69,6 +69,7 @@ Sub asAjaxSearchMain()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
     
     '--------------------------------------------------------
@@ -88,6 +89,11 @@ Sub asAjaxSearchMain()
     
         aplngResultCode = G_CON_RESULT_CODE_NO_DATA
     End If    
+
+    If Not afGetTekikakuSeikyuStartDate() Then
+        Exit Sub
+    End If
+    
 End Sub
 
 Function afGetBaseSettingData()
@@ -99,7 +105,6 @@ Function afGetBaseSettingData()
 '*  備考        :
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分追加 by田原
-'*              : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -152,6 +157,45 @@ Function afGetBaseSettingData()
     Set xParameterList = Nothing
     
     afGetBaseSettingData = True
+    
+End Function
+
+Function afGetTekikakuSeikyuStartDate()
+'************************************************************************
+'*  関数名      : Function afGetTekikakuSeikyuStartDate
+'*  機能概要    : 適格請求書開始日を取得
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+    
+    afGetTekikakuSeikyuStartDate = False
+    Set xParameterList = New ParameterList
+    
+    'SQL文(表示用リスト取得)
+    xSql =  " SELECT M_ｺﾝﾄﾛｰﾙ.適格請求書開始日 FROM M_ｺﾝﾄﾛｰﾙ "
+    
+    Set xDBResult = cfSelectFirstData(xSql, xParameterList, "afGetTekikakuSeikyuStartDate(kensakuLoad_baseSettingLayser.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        apstrTekikakuSeikyuStartDate = CStr(xDBResult.FirstData)
+    Case Else
+        'SQL_NG & SQL_DATA_NONE
+        If apMeisaiDBResult.IsSystemRetryPossible() Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+    
+    afGetTekikakuSeikyuStartDate = True
     
 End Function
 
@@ -454,18 +498,18 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
             <td class="cell_field" nowrap>
 			<% if Trim(CStr(Session("ComType"))) = CON_ASPIT then %>
                 <% '管理者ログインの場合、テキストボックス %>
-                <input type="text" id="dateZigyosyaNo_Y" name="selYear" class="txtNum4" value="<%=cfYear(P_CON_DATA_VALUE_DATE_ZIGYOSYA_NO)%>" maxlength="4" onchange="afGetYoubi();" style="vertical-align: middle;">
+                <input type="text" id="dateZigyosyaNo_Y" name="selYear" class="txtNum4" value="<%=cfYear(apstrTekikakuSeikyuStartDate)%>" maxlength="4" onchange="afGetYoubi();" style="vertical-align: middle;">
 			<%Else %>
                 <select id="dateZigyosyaNo_Y" aspitdate="true">
                     <% 'TODO:ASPITの回答待ち。セレクトボックスにするかテキストボックスにするか%>
-                    <% Call csMakeNumberList(2019, 2023, 4, cfYear(P_CON_DATA_VALUE_DATE_ZIGYOSYA_NO), NULL) %>
+                    <% Call csMakeNumberList(2019, 2023, 4, cfYear(apstrTekikakuSeikyuStartDate), NULL) %>
                 </select>年
 			<%End If %>
                 <select id="dateZigyosyaNo_M" aspitdate="true">
-                    <% Call csMakeNumberList(1, 12, 2, cfMonth(P_CON_DATA_VALUE_DATE_ZIGYOSYA_NO), NULL) %>
+                    <% Call csMakeNumberList(1, 12, 2, cfMonth(apstrTekikakuSeikyuStartDate), NULL) %>
                 </select>月
                 <select id="dateZigyosyaNo_D" aspitdate="true">
-                    <% Call csMakeNumberList(1, 31, 2, cfDay(P_CON_DATA_VALUE_DATE_ZIGYOSYA_NO), NULL) %>
+                    <% Call csMakeNumberList(1, 31, 2, cfDay(apstrTekikakuSeikyuStartDate), NULL) %>
                 </select>日
                 <span id="dateZigyosyaNo_W"></span>
                 <img name="imgDateZigyosyaNo_Calender" src="<% cwStr(G_CON_IMG_CALENDER) %>" class="point imgCalender img_button" alt="カレンダー" title="カレンダーを表示します" />

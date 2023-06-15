@@ -177,13 +177,13 @@ Const INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO = "T"
 
 Const P_CON_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_KEIGEN = 0 '軽減税率
 Const P_CON_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_HYOZYUN = 1 '標準税率
-        
+
+'事業者区分
+Const P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_NON = 0       '未選択
+
 '税額算定区分
 Const P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL = 0    '一般課税
 Const P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_SIMPLE = 1     '簡易課税
-
-'事業者登録番号出力適用日
-Const P_CON_DATA_VALUE_DATE_ZIGYOSYA_NO = "2023/10/1"    
     
 '【取引設定レイヤ】
 ' 取引設定ﾏｽﾀの選択企業の有無
