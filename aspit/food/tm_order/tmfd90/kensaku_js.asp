@@ -318,9 +318,7 @@ $(function(){
                 break;
 
             case "imgBaseSettingUpdate":    <%'『更新』（基本設定レイヤ・ボタン） '%>
-                if (afOnClickBaseSettingUpdate()){
-                    break;
-                }
+                asOnClickBaseSettingUpdate();
                 break;
                 
             case "imgDateZigyosyaNo_Calender":    <%' 『事業者登録番号出力適用日』（基本設定レイヤ・カレンダー） '%>
@@ -1019,7 +1017,7 @@ function afValidateInput_EigyoshoSearch(){
 
 <%
 '************************************************************************
-'*  JS関数名    : afOnClickBaseSettingUpdate
+'*  JS関数名    : asOnClickBaseSettingUpdate
 '*  機能概要    : 基本設定更新処理(基本設定レイヤ)
 '*  引数        : 無し
 '*  戻り値      : 無し
@@ -1027,7 +1025,7 @@ function afValidateInput_EigyoshoSearch(){
 '*  更新履歴    : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
 %>
-function afOnClickBaseSettingUpdate() {
+function asOnClickBaseSettingUpdate() {
     <%'入力値を検証する '%>
     if (!afValidateInput_BaseSettingUpdate()) {
         return false;
@@ -1055,8 +1053,6 @@ function afOnClickBaseSettingUpdate() {
     }
     <%'登録実行 '%>
     asUpdate_BaseSetting();
-
-    return true;
 }
 
 <%
