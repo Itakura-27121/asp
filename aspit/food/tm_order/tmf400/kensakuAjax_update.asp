@@ -25,6 +25,7 @@ Response.Clear()
 '*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '*              : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
 '*              : Rev 23.4.16　V2A9-488トーホー様買掛システム（1次フェーズ）by 徳永
+'*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
     
     '--------------------------------------------------------
@@ -86,6 +87,7 @@ Response.Clear()
     aplngInvoiceRegistrationNumberOutputKubun = apRequestDataMap.GetLng("lngTekikakuSeikyushoJigyoshaNumberOutputKubun",G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOTHING)
     apblnDisplay_Invoice_ShiiresakiRegistrationNumber = (apRequestDataMap.GetLng("hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber", 0) = 1)
     apstrInvoice_ShiiresakiRegistrationNumber  = G_CON_CHAR_REGISTRATION_NUMBER_INITIAL & apRequestDataMap.GetStrNullToDefault("strKigyoTekikakuSeikyusho_ShiiresakiTourokuNumber","")
+    'TODO:新規３項目（取引情報タブ）
     apstrInvoice_Message                  = apRequestDataMap.GetStrNullToDefault("strKigyoTekikakuSeikyusho_Message","")
     aplngZenginFormatTesuryoKubun         = apRequestDataMap.GetLng("rdoZenginFormatTesuryoKubun",P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_TOHO)
     aplngRebateSettingsUseKubun             = apRequestDataMap.GetLng("lngRebateSettingsUseKubun",P_CON_REBATE_SETTINGS_USE_KUBUN_OFF)
@@ -798,6 +800,8 @@ Function afInsertTable_KigyoShiiresaki()
         xSql = xSql & " ,? "
         Call xParameterList.AddVarchar(apstrInvoice_ShiiresakiRegistrationNumber, 14)       '企業発行適格請求書_仕入先登録番号 , varchar(14)
     End If
+    'TODO:新規３項目追加（取引情報タブ）
+    'TODO:事業者区分が未選択のとき、M_仕入先マスタの情報で登録する
 
     xSql = xSql & " ,? "
     Call xParameterList.AddVarchar(apstrInvoice_Message, 100)     '企業発行適格請求書_確認メッセージ , varchar(100)
@@ -1106,7 +1110,8 @@ Function afUpdateTable_KigyoShiiresaki()
         xSql = xSql & ",[企業発行適格請求書_仕入先登録番号] = ? "
         Call xParameterList.AddVarchar(apstrInvoice_ShiiresakiRegistrationNumber, 14)       '企業発行適格請求書_仕入先登録番号 , varchar(14)
     End If
-
+    'TODO:新規３項目追加（取引情報タブ）
+    'TODO:事業者区分が未選択のとき、M_仕入先マスタの情報で更新する
     xSql = xSql & ",[企業発行適格請求書_確認メッセージ] = ? "
     Call xParameterList.AddVarchar(apstrInvoice_Message, 100)     '企業発行適格請求書_確認メッセージ , varchar(100)
     

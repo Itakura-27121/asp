@@ -143,6 +143,9 @@ Const P_CON_COL_ASP_TANTO_TEL_SUB           = 14            'ASP担当副窓口連絡先
 Const P_CON_COL_ASP_TANTO_MAIL_SUB          = 15            'ASP担当副窓口メールアドレス
 Const P_CON_COL_JISHA_SHIIRESAKI_CODE       = 16            '自社仕入先コード
 Const P_CON_COL_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN    = 85     '適格請求書発行事業者登録番号出力区分
+Const P_CON_COL_ZIGYOSYA_KUBUN              = 99            '事業者区分
+Const P_CON_COL_TAX_SANTEI_KUBUN            = 100           '税額算定区分
+Const P_CON_COL_DATE_ZIGYOSYA_TOUROKU_NUM   = 101           '事業者登録番号出力適用日
 
 '〇取引情報タブ
 Const P_CON_COL_TORIHIKI_GINKO_CODE         = 17            '取引銀行コード
@@ -397,6 +400,15 @@ Const P_CON_SHIIRESAKI_USE_SHOKUZAI_SETTING_KUBUN_OK = 1
 '食材承認ルート使用有無区分
 Const P_CON_SHOKUZAI_SHONIN_ROUTE_SETTING_KUBUN_OFF = 0
 Const P_CON_SHOKUZAI_SHONIN_ROUTE_SETTING_KUBUN_ON  = 1
+        
+'事業者区分
+Const P_CON_ZIGYOSYA_KUBUN_NON = 0
+Const P_CON_ZIGYOSYA_KUBUN_KAZEI = 1
+Const P_CON_ZIGYOSYA_KUBUN_MENZEI = 2
+    
+'税額算定区分
+Const P_CON_TAX_SANTEI_KUBUN_GENERAL = 0
+Const P_CON_TAX_SANTEI_KUBUN_SIMPLE = 1
 
 '割戻設定使用区分
 Const P_CON_REBATE_SETTINGS_USE_KUBUN_OFF = 0

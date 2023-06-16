@@ -129,10 +129,12 @@ $(function(){
             }
             break;
         case "imgSetting_Insert":    <%'『登録』（企業仕入先設定レイヤ・ボタン） '%>
+            //TODO:このCASE内の処理を新規関数に書く
             <%'入力値を検証する '%>
             if (!afValidateInput_Setting()) {
                 break;
             }
+            //TODO:新規アラート表示処理
             if (!confirm(MSG_COMF003)) {
                 break;
             }
@@ -803,6 +805,7 @@ function asInitialize_Setting(vResetFlg) {
             if ($("#strKigyoTekikakuSeikyusho_ShiiresakiTourokuNumber").val() !== cfConfirmClosePopup.strKigyoTekikakuSeikyusho_ShiiresakiTourokuNumber) {
                 xFlgModify = true;
             }
+            //TODO:新規３項目追加（取引情報タブ）
             if ($("#strKigyoTekikakuSeikyusho_Message").val() !== cfConfirmClosePopup.strKigyoTekikakuSeikyusho_Message) {
                 xFlgModify = true;
             }
@@ -900,6 +903,7 @@ function asInitialize_Setting(vResetFlg) {
         cfConfirmClosePopup.rdoShiiresakiUseShokuzaiSettingKubun = $("input[name=rdoShiiresakiUseShokuzaiSettingKubun]:checked").val();
         cfConfirmClosePopup.rdoShokuzaiShoninRouteUseKubun = $("input[name=rdoShokuzaiShoninRouteUseKubun]:checked").val();
         cfConfirmClosePopup.lngTekikakuSeikyushoJigyoshaNumberOutputKubun = $("input[name=lngTekikakuSeikyushoJigyoshaNumberOutputKubun]:checked").val();
+        //TODO:新規３項目追加（取引情報タブ）
         cfConfirmClosePopup.strKigyoTekikakuSeikyusho_ShiiresakiTourokuNumber = $("#strKigyoTekikakuSeikyusho_ShiiresakiTourokuNumber").val();
         cfConfirmClosePopup.strKigyoTekikakuSeikyusho_Message = $("#strKigyoTekikakuSeikyusho_Message").val();
         cfConfirmClosePopup.rdoZenginFormatTesuryoKubun = $("input[name=rdoZenginFormatTesuryoKubun]:checked").val();
@@ -927,6 +931,7 @@ function asInitialize_Setting(vResetFlg) {
     asDenpyoControlKubunChange();
     <%'企業発行適格請求書 仕入先登録番号のテキストボックスchange処理を実行'%>
     asKigyoTekikakuSeikyushoShiiresakiTourokuNumberChange();
+    //TODO:事業者区分のchenge処理（取引情報タブ）
     <%'食材自動承認区分のセレクトボックスchannge処理を実行'%>
     asShokuzaiJidoShoninKubunChange(false);
     <%'食材承認ルート使用有無区分のラジオボタンchannge処理を実行'%>
@@ -1172,6 +1177,10 @@ function asControl_TekikakuSeikyushoJigyoshaNumberOutputKubun(){
 
     }
 }
+
+//TODO:事業者区分変更時の税額算定区分表示制御関数の追加（取引情報タブ）
+//TODO:非活性の条件（免税事業者の場合、税額算定区分を非活性）
+//TODO:非活性の条件（未選択の場合、税額算定区分・事業者登録番号出力適用日を非活性）
 
 
 <%
@@ -1559,6 +1568,7 @@ function asShokuzaiSetting(vIdx) {
 '*              : Rev 16.5.9   センターフィー設定の項目追加と全企業オープン（No.15_086 仕入データアップロード） by 高木
 '*              : Rev 17.3.23  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) by 力久
 '*              : Rev 19.3.27  No.18_015 軽減税率対応(s-57) by 藤本
+'*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
 %>
 function afValidateInput_Setting() {
@@ -1699,6 +1709,7 @@ function afValidateInput_Setting() {
             }
         }
     }
+    //TODO:日付チェック（取引情報タブ）
 
     return true;
 }
