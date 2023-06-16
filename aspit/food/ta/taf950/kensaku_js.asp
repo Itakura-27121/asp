@@ -184,20 +184,20 @@ Sub asCreateKensakuJavascript()
 				<% End If%>
 			<% Else %>
 				<% If apIntDefault_ErrCd = "" Then %>
-		
 					$("input[name='rdoJisseki']:checked").val(csGetCookie("RdoJisseki"));
 		
-				<% If Cstr(SESSION("wk_ComType")) <> "4" Or Cstr(SESSION("wk_ComType")) = CON_TENPO Then %> 
+					<% If Cstr(SESSION("wk_ComType")) <> "4" And apBlnFcKbnFlg Then %> 
 						$("input[name='rdoGenka']:checked").val([csGetCookie("RdoGenka_c")]);
-					
-						<% If Request("hidExeFlg") = "1" Then %>
-							for(i = 1;i <= 12; i++) {
-								if(i != 8 || i != 9) {
-									asjToggleDetail(i,asjGetColumnHideInfo(i));
-								}
-							}
-						<% End If%>
 					<% End If%>
+				
+					<% If Request("hidExeFlg") = "1" Then %>
+						for(i = 1;i <= 12; i++) {
+							if(i != 8 || i != 9) {
+								asjToggleDetail(i,asjGetColumnHideInfo(i));
+							}
+						}
+					<% End If%>
+				
 				<% End If %>
 			<% End If %>
 		<% End If %>
