@@ -23,6 +23,7 @@ Response.Clear()
 '*        　　　: Rev 19.3.27 No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '*              : Rev 23.4.17 V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
+'*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
     
     '--------------------------------------------------------
@@ -153,6 +154,7 @@ Function afGetKigyoShiiresakiInfoList()
 '*              : Rev 17.3.23  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) by 力久
 '*        　　　: Rev 18.11.21 No.18_041 食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 藤本
 '*        　　　: Rev 19.3.27 No.18_015 軽減税率対応(s-57) by 藤本
+'*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -297,6 +299,9 @@ Function afGetKigyoShiiresakiInfoList()
     xSql = xSql & " , WK_食材.非課税食材存在フラグ "      '96
     xSql = xSql & " , ISNULL([M_企業仕入先].[全銀フォーマット手数料区分],1) AS 全銀フォーマット手数料区分 " '97
     xSql = xSql & " , ISNULL([M_企業仕入先].[店舗毎単価使用区分],0) AS 店舗毎単価使用区分 " '98
+    xSql = xSql & " , [M_仕入先].[事業者区分] "                                             '99
+    xSql = xSql & " , [M_仕入先].[税額算定区分] "                                           '100
+    xSql = xSql & " , [M_仕入先].[事業者登録番号出力適用日] "                               '101
 
     xSql = xSql & " FROM [M_仕入先] WITH(NOLOCK)"
     xSql = xSql & " INNER JOIN [M_企業選択] WITH(NOLOCK) "
@@ -630,7 +635,36 @@ Dim xintShokuchiToriatukaiKubun
                 <span><% cwStr(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER,0)) %></span>
             </td>
             <input type="hidden" id="strTekikakuSeikyushoJigyoshaNumber" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER,0)) %>" />
+        </tr>       
+        <tr>
+            <td class="cell_header" width="215px" nowrap>
+                事業者区分
+            </td>
+            <td class="cell_field" nowrap>
+                <% Select Case clng(aparrRecordTbl_Setting(P_CON_COL_ZIGYOSYA_KUBUN,0)) %>
+                    <% Case P_CON_ZIGYOSYA_KUBUN_NON %>
+                    <% Case P_CON_ZIGYOSYA_KUBUN_KAZEI %>
+                        課税事業者
+                    <% Case P_CON_ZIGYOSYA_KUBUN_MENZEI %>
+                        免税事業者
+                <% End Select %>
+            </td>
         </tr>
+        <tr>
+            <td class="cell_header" width="215px" nowrap>
+                税額算定区分
+            </td>
+            <td class="cell_field" nowrap>
+                <% Select Case clng(aparrRecordTbl_Setting(P_CON_COL_TAX_SANTEI_KUBUN,0)) %>
+                    <% Case P_CON_TAX_SANTEI_KUBUN_GENERAL %>
+                        一般課税
+                    <% Case P_CON_TAX_SANTEI_KUBUN_SIMPLE %>
+                        簡易課税
+                    <% Case Else %>
+                <% End Select %>
+            </td>
+        </tr>
+        <% Call asOutputRowByArrIndex("事業者登録番号出力適用日",P_CON_COL_DATE_ZIGYOSYA_TOUROKU_NUM) %>
     </table>
 
     <%'--------- 取引情報タブ ---------- '%>
@@ -1375,6 +1409,9 @@ Dim xintShokuchiToriatukaiKubun
                 <input type="hidden" id="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" name="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" value="1" />
             </td>
         </tr>
+        <%'TODO:企業発行適格請求書_事業者区分　ヘッダー説明付き %>
+        <%'TODO:企業発行適格請求書_税額算定区分　ヘッダー説明付き %>
+        <%'TODO:企業発行適格請求書_事業者登録番号出力適用日　ヘッダー説明付き %>
         <% Case Else %>
                 <input type="hidden" id="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" name="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" value="0" />
         <% End Select %>
