@@ -318,19 +318,9 @@ $(function(){
                 break;
 
             case "imgBaseSettingUpdate":    <%'『更新』（基本設定レイヤ・ボタン） '%>
-                <%'入力値を検証する '%>
-                if (!afValidateInput_BaseSettingUpdate()) {
-                    break;
-                }                
-                //todo:既存アラート「更新してもよろしいですか？」を表示するか否かASPITに問い合わせ中。回答によっては処理が変更になる可能性あり。
-                <%'アラートを表示する '%>
-                asAlert_BaseSettingUpdate();            
-
-                if (!confirm(MSG_COMF003)) {
+                if (afOnClickBaseSettingUpdate()){
                     break;
                 }
-                <%'登録実行 '%>
-                asUpdate_BaseSetting();
                 break;
                 
             case "imgDateZigyosyaNo_Calender":    <%' 『事業者登録番号出力適用日』（基本設定レイヤ・カレンダー） '%>
@@ -1029,6 +1019,48 @@ function afValidateInput_EigyoshoSearch(){
 
 <%
 '************************************************************************
+'*  JS関数名    : afOnClickBaseSettingUpdate
+'*  機能概要    : 基本設定更新処理(基本設定レイヤ)
+'*  引数        : 無し
+'*  戻り値      : 無し
+'*  備考        : 無し
+'*  更新履歴    : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
+'************************************************************************
+%>
+function afOnClickBaseSettingUpdate() {
+    <%'入力値を検証する '%>
+    if (!afValidateInput_BaseSettingUpdate()) {
+        return false;
+    }                
+    <%'アラートを表示する '%>
+    switch ($("#idZigyosyaKubun_Base").val()) {
+    case "<% cwStr(P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_NON) '未選択 %>":
+        alert("事業者区分が未設定で更新されます。");
+        break;
+    case "<% cwStr(P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_KAZEI) '課税事業者 %>":
+        if ($("#idSeikyusyoHakkouZigyosyaNo").val() == "") {
+            alert("事業者区分が「課税事業者」ですが、適格請求書発行事業者番号が未設定で更新されます。");
+        }
+        break;
+    case "<% cwStr(P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_MENZEI) '免税事業者 %>":    
+        if ($("#idSeikyusyoHakkouZigyosyaNo").val() != "") {
+            alert("事業者区分が「免税事業者」ですが、適格請求書発行事業者番号が設定されて更新されます。");
+        }
+        break;
+    }
+    
+    //todo:既存アラート「更新してもよろしいですか？」を表示するか否かASPITに問い合わせ中。回答によっては処理が変更になる可能性あり。
+    if (!confirm(MSG_COMF003)) {
+        return false;
+    }
+    <%'登録実行 '%>
+    asUpdate_BaseSetting();
+
+    return true;
+}
+
+<%
+'************************************************************************
 '*  JS関数名    : afValidateInput_BaseSettingUpdate
 '*  機能概要    : 基本設定更新処理の入力値を検証する(基本設定レイヤ)
 '*  引数        : 無し
@@ -1188,40 +1220,6 @@ function afValidateInput_BaseSettingUpdate() {
     return true;
 }
 
-<%
-'************************************************************************
-'*  JS関数名    : asAlert_BaseSettingUpdate
-'*  機能概要    : 基本設定更新処理時に、事業者区分・適格請求書発行事業者番号の値によってアラートを表示する(基本設定レイヤ)
-'*  引数        : 無し
-'*  戻り値      : 無し
-'*  備考        : 無し
-'*  更新履歴    : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
-'************************************************************************
-%>
-function asAlert_BaseSettingUpdate() {
-    var $xZigyosyaKubunBase = $("#idZigyosyaKubun_Base");    
-    var $xSeikyusyoHakkouZigyosyaNo = $("#idSeikyusyoHakkouZigyosyaNo");    
-
-    if ($xZigyosyaKubunBase.val() == <% cwStr(P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_NON) %>){
-        <%'事業者区分：未選択 '%>
-        alert("事業者区分が未設定で更新されます。");
-    }
-    else if ($xZigyosyaKubunBase.val() == <% cwStr(P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_KAZEI) %>){
-        <%'事業者区分：課税事業者 '%>
-        if ($xSeikyusyoHakkouZigyosyaNo.val() == ""){
-            <%'適格請求書発行事業者番号：未設定 '%>
-            alert("事業者区分が「課税事業者」ですが、適格請求書発行事業者番号が未設定で更新されます。");
-        }
-    }
-    else if ($xZigyosyaKubunBase.val() == <% cwStr(P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_MENZEI) %>){
-        <%'事業者区分：免税事業者 '%>
-        if ($xSeikyusyoHakkouZigyosyaNo.val() != ""){
-            <%'適格請求書発行事業者番号：設定 '%>
-            alert("事業者区分が「免税事業者」ですが、適格請求書発行事業者番号が設定されて更新されます。");
-        }
-    }
-}
-    
 <%
 '************************************************************************
 '*  JS関数名    : afValidateInput_KigyoSettingUpdate
