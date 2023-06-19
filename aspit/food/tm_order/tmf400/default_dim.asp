@@ -14,6 +14,7 @@ Response.Charset = "Shift_JIS"
 '*        　　　: Rev 19.3.27  No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '*              : Rev 23.4.17 V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
+'*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
 
 '【デバッグモードフラグ】
@@ -138,6 +139,12 @@ Dim aplngShokuzaiShoninRouteUseKubun        '食材承認ルート使用有無区分
 Dim aplngInvoiceRegistrationNumberOutputKubun   '適格請求書発行事業者登録番号出力区分
 Dim apstrInvoice_ShiiresakiRegistrationNumber   '企業発行適格請求書 仕入先登録番号
 Dim apblnDisplay_Invoice_ShiiresakiRegistrationNumber   '企業発行適格請求書 仕入先登録番号 テキストボックス表示フラグ(非表示項目であれば更新しない)
+Dim aplngInvoice_ZigyosyaKubun              '企業発行適格請求書 事業者区分
+Dim apblnDisplay_Invoice_ZigyosyaKubun      '企業発行適格請求書 事業者区分 セレクトボックス表示フラグ(非表示項目であれば更新しない)
+Dim aplngInvoice_TaxSanteiKubun             '企業発行適格請求書 税額算定区分
+Dim apblnDisplay_Invoice_TaxSanteiKubun     '企業発行適格請求書 税額算定区分 ラジオボタン表示フラグ(非表示項目であれば更新しない)
+Dim apstrInvoice_DateZigyosyaNo             '企業発行適格請求書 事業者登録番号出力適用日
+Dim apblnDisplay_Invoice_DateZigyosyaNo     '企業発行適格請求書 事業者登録番号出力適用日 セレクトボックス表示フラグ(非表示項目であれば更新しない)
 Dim apstrInvoice_Message                   '企業発行適格請求書 確認メッセージ
 Dim aplngZenginFormatTesuryoKubun	       '全銀フォーマット手数料区分
 Dim aplngRebateSettingsUseKubun	            '割戻設定使用区分
