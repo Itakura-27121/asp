@@ -1456,10 +1456,9 @@ Dim xintShokuchiToriatukaiKubun
                 <input type="hidden" id="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" name="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" value="1" />
             </td>
         </tr>        
-        <%'TODO:企業発行適格請求書_事業者区分　ヘッダー説明を変更すること(common_t\description配下にファイル追加) %>
         <tr>
             <td class="cell_header">
-                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TekikakuSeikyusho_ShiiresakiTourokuNumber')">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TekikakuSeikyusho_ZigyosyaKubun')">
                     企業発行適格請求書_事業者区分
                 </span>                
             </td>
@@ -1469,17 +1468,17 @@ Dim xintShokuchiToriatukaiKubun
                     <option value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_KAZEI) %>">課税事業者</option>
                     <option value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_MENZEI) %>">免税事業者</option>
                 </select>
+                <input type="hidden" id="hidSelecttBoxExistsFlg_KigyoTekikakuSeikyusho_ZigyosyaKubun" name="hidSelecttBoxExistsFlg_KigyoTekikakuSeikyusho_ZigyosyaKubun" value="1" />
             </td>
         </tr>
-        <%'TODO:企業発行適格請求書_税額算定区分　ヘッダー説明を変更すること(common_t\description配下にファイル追加) %>
         <tr>
            <td class="cell_header">
-                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TekikakuSeikyusho_ShiiresakiTourokuNumber')">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TekikakuSeikyusho_TaxSanteiKubun')">
                 企業発行適格請求書_税額算定区分
            </td>
            <td class="cell_field" nowrap>
                <label for="intKigyoTekikakuSeikyusho_TaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL) %>">
-                    <input type="radio" name="intKigyoTekikakuSeikyusho_TaxSanteiKubun"
+                    <input checked="checked" type="radio" name="intKigyoTekikakuSeikyusho_TaxSanteiKubun"
                         id="intKigyoTekikakuSeikyusho_TaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL) %>"
                         value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL) %>"
                         />一般課税
@@ -1490,24 +1489,24 @@ Dim xintShokuchiToriatukaiKubun
                         value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_SIMPLE) %>"
                         />簡易課税
                </label>
+                <input type="hidden" id="hidRadioBottunExistsFlg_KigyoTekikakuSeikyusho_TaxSanteiKubun" name="hidRadioBottunExistsFlg_KigyoTekikakuSeikyusho_TaxSanteiKubun" value="1" />
             </td>
         </tr>
-        <%'TODO:企業発行適格請求書_事業者登録番号出力適用日　ヘッダー説明を変更すること(common_t\description配下にファイル追加) %>
         <tr>
             <td class="cell_header">
-                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TekikakuSeikyusho_ShiiresakiTourokuNumber')">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TekikakuSeikyusho_DateZigyosyaNo')">
                 企業発行適格請求書_事業者登録番号出力適用日
             </td>
             <td class="cell_field" nowrap>
-			<% if Trim(CStr(Session("ComType"))) = CON_ASPIT then %>
-                <% '管理者ログインの場合、テキストボックス %>
-                <input type="text" id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y" name="selYear" class="txtNum4" value="<%=cfYear(apstrTekikakuSeikyuStartDate)%>" maxlength="4" onchange="afGetYoubi();" style="vertical-align: middle;">
-			<%Else %>
-                <select id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y" aspitdate="true">
-                    <% 'TODO:ASPITの回答待ち。セレクトボックスにするかテキストボックスにするか%>
-                    <% Call csMakeNumberList(2018, 2023, 4, cfYear(apstrTekikakuSeikyuStartDate), NULL) %>
-                </select>年
-			<%End If %>
+                <% if Trim(CStr(Session("ComType"))) = CON_ASPIT then %>
+                    <% '管理者ログインの場合、テキストボックス %>
+                    <input type="text" id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y" name="selYear" class="txtNum4" value="<%=cfYear(apstrTekikakuSeikyuStartDate)%>" maxlength="4" onchange="afGetYoubi();" style="vertical-align: middle;">
+                <% Else %>
+                    <select id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y" aspitdate="true">
+                        <% 'TODO:ASPITの回答待ち。セレクトボックスにするかテキストボックスにするか%>
+                        <% Call csMakeNumberList(2018, 2023, 4, cfYear(apstrTekikakuSeikyuStartDate), NULL) %>
+                    </select>年
+                <% End If %>
                 <select id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_M" aspitdate="true">
                     <% Call csMakeNumberList(1, 12, 2, cfMonth(apstrTekikakuSeikyuStartDate), NULL) %>
                 </select>月
@@ -1516,10 +1515,14 @@ Dim xintShokuchiToriatukaiKubun
                 </select>日
                 <span id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_W"></span>
                 <img name="imgKigyoTekikakuSeikyusho_DateZigyosyaNo_Calender" src="<% cwStr(G_CON_IMG_CALENDER) %>" class="point imgCalender img_button" alt="カレンダー" title="カレンダーを表示します" />
+                <input type="hidden" id="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateZigyosyaNo" name="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateZigyosyaNo" value="1" />
             </td>
         </tr>
         <% Case Else %>
                 <input type="hidden" id="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" name="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" value="0" />
+                <input type="hidden" id="hidSelecttBoxExistsFlg_KigyoTekikakuSeikyusho_ZigyosyaKubun" name="hidSelecttBoxExistsFlg_KigyoTekikakuSeikyusho_ZigyosyaKubun" value="0" />
+                <input type="hidden" id="hidRadioBottunExistsFlg_KigyoTekikakuSeikyusho_TaxSanteiKubun" name="hidRadioBottunExistsFlg_KigyoTekikakuSeikyusho_TaxSanteiKubun" value="0" />
+                <input type="hidden" id="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateZigyosyaNo" name="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateZigyosyaNo" value="0" />
         <% End Select %>
         <tr>
             <td class="cell_header">

@@ -12,6 +12,7 @@ Response.Charset = "Shift_JIS"
 '*        　　　: Rev 18.11.21 No.18_041 食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 藤本
 '*        　　　: Rev 19.3.27  No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
+'*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
 
 
@@ -27,6 +28,7 @@ Sub asCreateJavascriptHtml_Kensaku()
 '*              : Rev 17.3.23  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) by 力久
 '*        　　　: Rev 18.11.21 No.18_041 食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 藤本
 '*        　　　: Rev 19.3.27  No.18_015 軽減税率対応(s-57) by 藤本
+'*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
     
     '-----------------------------------------------------------------------------------
@@ -176,6 +178,21 @@ $(function(){
         
     });
     
+    <%'企業仕入先設定レイヤの税額算定区分の表示設定'%>
+    $(document).on("change", "#selKigyoTekikakuSeikyusho_ZigyosyaKubun", function() {
+        var xShowFlag;
+        switch ($(this).val() - 0) {
+            case 0:
+            case 2:
+                xShowFlag = false;
+                break;
+            default:
+                xShowFlag = true;
+                break;
+        }
+        asToggle_TaxSanteiKubunSelectView(xShowFlag);
+    });
+
     <%
     '---------------------------------------------------'
     ' ページ移動時確認関数の上書き                      '
@@ -692,6 +709,12 @@ function asInitialize_Setting(vResetFlg) {
         <%'諸口置換・ｾﾝﾀｰﾌｨｰにおける食材名・食材コードの初期化'%>
         asInitialize_Setting_ShokuzaiCodeAndName();
     }
+    
+    <%'企業発行適格請求書_税額算定区分の表示制御 '%>
+    asToggle_TaxSanteiKubunSelectView(false);
+    <%'企業発行適格請求書_事業者登録番号出力適用日の表示制御 '%>
+    //asToggle_DateZigyosyaNoSelectView(false);
+
     if (!vResetFlg) {
         <%'閉じる前の確認要求(共通関数を上書き) '%>
         cfConfirmClosePopup = function() {
@@ -1181,7 +1204,47 @@ function asControl_TekikakuSeikyushoJigyoshaNumberOutputKubun(){
 //TODO:事業者区分変更時の税額算定区分表示制御関数の追加（取引情報タブ）
 //TODO:非活性の条件（免税事業者の場合、税額算定区分を非活性）
 //TODO:非活性の条件（未選択の場合、税額算定区分・事業者登録番号出力適用日を非活性）
-
+<%'
+'************************************************************************
+'*  JS関数名    : asToggle_TaxSanteiKubunSelectView
+'*  機能概要    : 企業仕入先設定レイヤの企業発行適格請求書_税額算定区分、企業発行適格請求書_事業者登録番号出力適用日の表示制御（企業仕入先設定レイヤ）
+'*  引数        : vActiveFlag：表示制御フラグ
+'*                             true:表示/活性
+'*                             false:非表示/非活性
+'*  備考        : レイヤ読み込み時・事業者区分セレクトボックス変更時に使用
+'*  更新履歴    : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
+'************************************************************************
+%>
+function asToggle_TaxSanteiKubunSelectView(vActiveFlag){
+    if(vActiveFlag) {
+        <% '企業発行適格請求書_税額算定区分の表示制御 %>
+        $("input[name='intKigyoTekikakuSeikyusho_TaxSanteiKubun']").prop("disabled",false);
+        if($("input[name='intKigyoTekikakuSeikyusho_TaxSanteiKubun']:checked").val() === undefined) {
+            $("#intKigyoTekikakuSeikyusho_TaxSanteiKubun_0").prop("checked",true);
+        }
+        <% '企業発行適格請求書_事業者登録番号出力適用日の表示制御 %>
+        $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y").prop("disabled",false);
+        $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_M").prop("disabled",false);
+        $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_D").prop("disabled",false);
+    } else {
+        <% '企業発行適格請求書_税額算定区分の表示制御 %>
+        $("input[name='intKigyoTekikakuSeikyusho_TaxSanteiKubun']").prop("disabled",true);
+        <% '企業発行適格請求書_事業者登録番号出力適用日の表示制御 %>
+        switch($("#selKigyoTekikakuSeikyusho_ZigyosyaKubun").val() - 0){
+            case <% cwstr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON) %>:
+                <% '企業発行適格請求書_事業者区分が未設定の場合 %>
+                $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y").prop("disabled",true);
+                $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_M").prop("disabled",true);
+                $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_D").prop("disabled",true);
+                break;
+            default:
+                $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y").prop("disabled",false);
+                $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_M").prop("disabled",false);
+                $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_D").prop("disabled",false);
+                break;
+        }
+    }
+}
 
 <%
 '************************************************************************
