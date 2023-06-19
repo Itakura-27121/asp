@@ -161,7 +161,7 @@ Dim apintZandakaKanri                       '残高管理
 Dim apintKamokuHininKubun                   '科目違い伝票登録否認区分
 Dim aplngKenpinControlKubun                 '検品制御区分
 
-
+Dim apstrTekikakuSeikyuStartDate            '適格請求書開始日
 
 Dim apintResultCode             '結果コード
 Dim apstrWorkCreateDate         'ワーク作成日時
