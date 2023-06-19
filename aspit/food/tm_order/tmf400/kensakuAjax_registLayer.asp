@@ -83,6 +83,7 @@ Sub asMain_registLayer()
 '*              : Rev 15.7.13  引き継ぎ製造 by 藤本
 '*              : Rev 16.5.9   センターフィー設定の項目追加と全企業オープン（No.15_086 仕入データアップロード） by 高木
 '*              : Rev 17.3.23  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) by 力久
+'*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
 
     '--------------------------------------------------------
@@ -111,6 +112,13 @@ Sub asMain_registLayer()
         If Not afGetShokuzaiShoninRouteInfoList() Then
             Exit Sub
         End If
+    End If
+    
+    '--------------------------------------------------------
+    ' データ取得処理(M_ｺﾝﾄﾛｰﾙ)
+    '--------------------------------------------------------
+    If Not afGetTekikakuSeikyuStartDate() Then
+        Exit Sub
     End If
 
     '--------------------------------------------------------
@@ -521,6 +529,44 @@ Function afGetExistFlg_ShokuzaiShoninRoute_Shiiresaki(rExistFlg)
 
 End Function
 
+Function afGetTekikakuSeikyuStartDate()
+'************************************************************************
+'*  関数名      : Function afGetTekikakuSeikyuStartDate
+'*  機能概要    : 適格請求書開始日を取得
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+    
+    afGetTekikakuSeikyuStartDate = False
+    Set xParameterList = New ParameterList
+    
+    'SQL文(表示用リスト取得)
+    xSql =  " SELECT M_ｺﾝﾄﾛｰﾙ.適格請求書開始日 FROM M_ｺﾝﾄﾛｰﾙ WHERE ID = 1 "
+    
+    Set xDBResult = cfSelectFirstData(xSql, xParameterList, "afGetTekikakuSeikyuStartDate(kensakuAjax_registLayer.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        apstrTekikakuSeikyuStartDate = CStr(xDBResult.FirstData)
+    Case Else
+        'SQL_NG & SQL_DATA_NONE
+        If apMeisaiDBResult.IsSystemRetryPossible() Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+    
+    afGetTekikakuSeikyuStartDate = True
+    
+End Function
 
 Sub asCreateHtml_MeisaiSearch()
 '************************************************************************
@@ -535,6 +581,7 @@ Sub asCreateHtml_MeisaiSearch()
 '*              : Rev 17.3.23  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) by 力久
 '*        　　　: Rev 18.11.21 No.18_041 食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 藤本
 '*        　　　: Rev 19.3.27 No.18_015 軽減税率対応(s-57) by 藤本
+'*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
 Dim xintShokuchiToriatukaiKubun
 
@@ -1408,10 +1455,69 @@ Dim xintShokuchiToriatukaiKubun
                     value="<% cwStr(Replace(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_SHIIRESAKI_TOUROKU_NUMBER,0),G_CON_CHAR_REGISTRATION_NUMBER_INITIAL,"",1,1)) %>" />
                 <input type="hidden" id="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" name="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" value="1" />
             </td>
+        </tr>        
+        <%'TODO:企業発行適格請求書_事業者区分　ヘッダー説明を変更すること(common_t\description配下にファイル追加) %>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TekikakuSeikyusho_ShiiresakiTourokuNumber')">
+                    企業発行適格請求書_事業者区分
+                </span>                
+            </td>
+            <td class="cell_field" nowrap>
+                <select id="selKigyoTekikakuSeikyusho_ZigyosyaKubun" class="selNum10">
+                    <option value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON) %>">未設定</option>
+                    <option value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_KAZEI) %>">課税事業者</option>
+                    <option value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_MENZEI) %>">免税事業者</option>
+                </select>
+            </td>
         </tr>
-        <%'TODO:企業発行適格請求書_事業者区分　ヘッダー説明付き %>
-        <%'TODO:企業発行適格請求書_税額算定区分　ヘッダー説明付き %>
-        <%'TODO:企業発行適格請求書_事業者登録番号出力適用日　ヘッダー説明付き %>
+        <%'TODO:企業発行適格請求書_税額算定区分　ヘッダー説明を変更すること(common_t\description配下にファイル追加) %>
+        <tr>
+           <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TekikakuSeikyusho_ShiiresakiTourokuNumber')">
+                企業発行適格請求書_税額算定区分
+           </td>
+           <td class="cell_field" nowrap>
+               <label for="intKigyoTekikakuSeikyusho_TaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL) %>">
+                    <input type="radio" name="intKigyoTekikakuSeikyusho_TaxSanteiKubun"
+                        id="intKigyoTekikakuSeikyusho_TaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL) %>"
+                        value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL) %>"
+                        />一般課税
+               </label>
+               <label for="intKigyoTekikakuSeikyusho_TaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_SIMPLE) %>">
+                    <input type="radio" name="intKigyoTekikakuSeikyusho_TaxSanteiKubun"
+                        id="intKigyoTekikakuSeikyusho_TaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_SIMPLE) %>"
+                        value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_SIMPLE) %>"
+                        />簡易課税
+               </label>
+            </td>
+        </tr>
+        <%'TODO:企業発行適格請求書_事業者登録番号出力適用日　ヘッダー説明を変更すること(common_t\description配下にファイル追加) %>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TekikakuSeikyusho_ShiiresakiTourokuNumber')">
+                企業発行適格請求書_事業者登録番号出力適用日
+            </td>
+            <td class="cell_field" nowrap>
+			<% if Trim(CStr(Session("ComType"))) = CON_ASPIT then %>
+                <% '管理者ログインの場合、テキストボックス %>
+                <input type="text" id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y" name="selYear" class="txtNum4" value="<%=cfYear(apstrTekikakuSeikyuStartDate)%>" maxlength="4" onchange="afGetYoubi();" style="vertical-align: middle;">
+			<%Else %>
+                <select id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y" aspitdate="true">
+                    <% 'TODO:ASPITの回答待ち。セレクトボックスにするかテキストボックスにするか%>
+                    <% Call csMakeNumberList(2018, 2023, 4, cfYear(apstrTekikakuSeikyuStartDate), NULL) %>
+                </select>年
+			<%End If %>
+                <select id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_M" aspitdate="true">
+                    <% Call csMakeNumberList(1, 12, 2, cfMonth(apstrTekikakuSeikyuStartDate), NULL) %>
+                </select>月
+                <select id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_D" aspitdate="true">
+                    <% Call csMakeNumberList(1, 31, 2, cfDay(apstrTekikakuSeikyuStartDate), NULL) %>
+                </select>日
+                <span id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_W"></span>
+                <img name="imgKigyoTekikakuSeikyusho_DateZigyosyaNo_Calender" src="<% cwStr(G_CON_IMG_CALENDER) %>" class="point imgCalender img_button" alt="カレンダー" title="カレンダーを表示します" />
+            </td>
+        </tr>
         <% Case Else %>
                 <input type="hidden" id="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" name="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" value="0" />
         <% End Select %>
