@@ -75,8 +75,6 @@ $(function(){
     apKensakuParameter.addCookieDef("intDisplayCount");
     apMeisaiParameter = cfCreateParameterObj(); 
     <%'DateObj取得'%>       
-    //TODO:ASPITの回答により、カレンダー年の最大値と最小値をセット
-    //TODO:カレンダーの表示位置が高すぎるのでどうにかする。ただし項目数がユーザーによって変わるため、カレンダーの表示位置も変動させる必要あり？
     apKigyoTekikakuSeikyusho_DateZigyosyaNo = cfCreateDateObj("lngKigyoTekikakuSeikyusho_DateZigyosyaNo", "企業発行適格請求書_事業者登録番号出力適用日");   
     <%
     '---------------------------------------------------'
@@ -137,26 +135,12 @@ $(function(){
             }
             break;
         case "imgSetting_Insert":    <%'『登録』（企業仕入先設定レイヤ・ボタン） '%>
-            //TODO:このCASE内の処理を新規関数に書く
-            <%'入力値を検証する '%>
-            if (!afValidateInput_Setting()) {
-                break;
-            }
-            //TODO:新規アラート表示処理
-            if (!confirm(MSG_COMF003)) {
-                break;
-            }
-            
-            <%'登録実行 '%>
-            if($("#selTaxKeisanHouhouKirikaeGatsudo_Before").val() == $("#selTaxKeisanHouhouKirikaeGatsudo").val()
-                && $("#lngTaxKeisanHouhouKubun_Before").val() == $("input[name=lngTaxKeisanHouhouKubun]:checked").val()){
-                asSetting_Update(xName);
-            }else{
-                asSetting_Update_WithLastConfirm(xName);
-            }
-            break;        
-        case "imgKigyoTekikakuSeikyusho_DateZigyosyaNo_Calender":    <%' 『企業発行適格請求書_事業者登録番号出力適用日』（企業仕入先設定レイヤ・カレンダー） '%>
-                apKigyoTekikakuSeikyusho_DateZigyosyaNo.showCalendar();
+            asOnClickKigyoShiiresakiUpdate(xName);
+            break;
+        case "imgKigyoTekikakuSeikyusho_DateZigyosyaNo_Calender":    <%' 『企業発行適格請求書_事業者登録番号出力適用日』（企業仕入先設定レイヤ・カレンダー） '%>  
+            //TODO:ASPITの回答により、カレンダー年の最大値と最小値をセット              
+            apKigyoTekikakuSeikyusho_DateZigyosyaNo = cfCreateDateObj("lngKigyoTekikakuSeikyusho_DateZigyosyaNo", "企業発行適格請求書_事業者登録番号出力適用日","","","",($("#selKigyoTekikakuSeikyusho_ZigyosyaKubun").offset().top) - <% cwStr(P_CON_TOP_KIGYO_TEKIKAKU_SEIKYUSYO_DATE_ZIGYOSYA_TOUROKU_NUM_CALENDER) %>);   
+            apKigyoTekikakuSeikyusho_DateZigyosyaNo.showCalendar();
             break;
         case "imgSetting_Delete":    <%'『削除』（企業仕入先設定レイヤ・ボタン） '%>
             if (!confirm(MSG_COMF004)) {
@@ -983,7 +967,6 @@ function asInitialize_Setting(vResetFlg) {
     asDenpyoControlKubunChange();
     <%'企業発行適格請求書 仕入先登録番号のテキストボックスchange処理を実行'%>
     asKigyoTekikakuSeikyushoShiiresakiTourokuNumberChange();
-    //TODO:事業者区分のchange処理（取引情報タブ）
     <%'食材自動承認区分のセレクトボックスchannge処理を実行'%>
     asShokuzaiJidoShoninKubunChange(false);
     <%'食材承認ルート使用有無区分のラジオボタンchannge処理を実行'%>
@@ -1252,7 +1235,7 @@ function asToggle_TaxSanteiKubun_DateZigyosyaNo_SelectView(vActiveFlag){
         $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y").prop("disabled",false);
         $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_M").prop("disabled",false);
         $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_D").prop("disabled",false);
-        //todo:カレンダーの表示制御
+        $("#imgKigyoTekikakuSeikyusho_DateZigyosyaNo_Calender").show();
     } else {
         <% '企業発行適格請求書_税額算定区分の表示制御 %>
         $("input[name='intKigyoTekikakuSeikyusho_TaxSanteiKubun']").prop("disabled",true);
@@ -1263,13 +1246,13 @@ function asToggle_TaxSanteiKubun_DateZigyosyaNo_SelectView(vActiveFlag){
                 $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y").prop("disabled",true);
                 $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_M").prop("disabled",true);
                 $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_D").prop("disabled",true);
-                //todo:カレンダーの表示制御     
+                $("#imgKigyoTekikakuSeikyusho_DateZigyosyaNo_Calender").hide();
                 break;
             default:
                 $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y").prop("disabled",false);
                 $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_M").prop("disabled",false);
                 $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_D").prop("disabled",false);
-                //todo:カレンダーの表示制御
+                $("#imgKigyoTekikakuSeikyusho_DateZigyosyaNo_Calender").show();
                 break;
         }
     }
@@ -1650,6 +1633,53 @@ function asShokuzaiSetting(vIdx) {
 
 <%
 '************************************************************************
+'*  JS関数名    : asOnClickKigyoShiiresakiUpdate
+'*  機能概要    : 企業仕入先設定更新処理(企業仕入先設定レイヤ)
+'*  引数        : vButtonName：押下されたボタン名
+'*  戻り値      : 無し
+'*  備考        : 無し
+'*  更新履歴    : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
+'************************************************************************
+%>
+function asOnClickKigyoShiiresakiUpdate(vButtonName) {
+    <%'入力値を検証する '%>
+    if (!afValidateInput_Setting()) {
+        return false;
+    }
+
+    <%'アラートを表示する '%>
+    switch ($("#selKigyoTekikakuSeikyusho_ZigyosyaKubun").val()) {
+    case "<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON) '未設定 %>":
+        alert("企業発行適格請求書_事業者区分が未設定で更新されます。");
+        break;
+    case "<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_KAZEI) '課税事業者 %>":
+        if ($("#strKigyoTekikakuSeikyusho_ShiiresakiTourokuNumber").val() == "") {
+            alert("企業発行適格請求書_事業者区分が「課税事業者」ですが、企業発行適格請求書_仕入先登録番号が未設定で更新されます。");
+        }
+        break;
+    case "<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_MENZEI) '免税事業者 %>":    
+        if ($("#strKigyoTekikakuSeikyusho_ShiiresakiTourokuNumber").val() != "") {
+            alert("企業発行適格請求書_事業者区分が「免税事業者」ですが、企業発行適格請求書_仕入先登録番号が設定されて更新されます。");
+        }
+        break;
+    }
+    
+    //todo:既存アラート「更新してもよろしいですか？」を表示するか否かASPITに問い合わせ中。回答によっては処理が変更になる可能性あり。
+    if (!confirm(MSG_COMF003)) {
+        return false;
+    }
+            
+    <%'登録実行 '%>
+    if($("#selTaxKeisanHouhouKirikaeGatsudo_Before").val() == $("#selTaxKeisanHouhouKirikaeGatsudo").val()
+        && $("#lngTaxKeisanHouhouKubun_Before").val() == $("input[name=lngTaxKeisanHouhouKubun]:checked").val()){
+        asSetting_Update(vButtonName);
+    }else{
+        asSetting_Update_WithLastConfirm(vButtonName);
+    }
+}
+
+<%
+'************************************************************************
 '*  JS関数名    : afValidateInput_Setting
 '*  機能概要    : 入力検索条件を検証する(企業仕入先設定レイヤ)
 '*  引数        : 無し
@@ -1801,7 +1831,23 @@ function afValidateInput_Setting() {
             }
         }
     }
-    //TODO:日付チェック（取引情報タブ）
+
+    <%'企業発行適格請求書_事業者登録番号出力適用日：日付妥当性チェック '%>
+    switch($("#selKigyoTekikakuSeikyusho_ZigyosyaKubun").val() - 0){
+        case <% cwstr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON) %>:
+            <% '企業発行適格請求書_事業者区分が未設定の場合 %>
+            break;
+        default:
+            var $xKigyoTekikakuSeikyushoDateZigyosyaNoY = $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y");
+            var $xKigyoTekikakuSeikyushoDateZigyosyaNoM = $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_M");
+            var $xKigyoTekikakuSeikyushoDateZigyosyaNoD = $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_D");
+            if ($xKigyoTekikakuSeikyushoDateZigyosyaNoY.val() != "" && $xKigyoTekikakuSeikyushoDateZigyosyaNoM.val() != "" && $xKigyoTekikakuSeikyushoDateZigyosyaNoD.val() != "") {
+                if (!cfValidateIsDate_jQueryObj($xKigyoTekikakuSeikyushoDateZigyosyaNoY, $xKigyoTekikakuSeikyushoDateZigyosyaNoM, $xKigyoTekikakuSeikyushoDateZigyosyaNoD)) {
+                    return false;
+                }
+            }
+            break;
+    }
 
     return true;
 }
