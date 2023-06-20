@@ -229,7 +229,11 @@ Dim xIdx
 		if agstrTblNm = "M_業者企業食材" then
 			agstrKeyNm = "業者CD"
 		else
-			agstrKeyNm = "仕入先CD"
+			if agstrTblNm = "M_業者企業食材_店舗毎" then
+				agstrKeyNm = "食材ID"
+			else
+				agstrKeyNm = "仕入先CD"
+			end if
 		end if
 	case else 
 		agstrKeyNm = null
@@ -580,7 +584,12 @@ Dim xDBResult
 			xstr = xstr & " where "
 	    End If
 	    If Right(Session("PROCID"),1) <> 3 Then
-	        xstr = xstr & agstrTblNm & "." & agstrKeyNm & " = " & aglngKigyoCd & " "
+	    	'M_業者企業食材_店舗毎の場合
+	    	if agstrKeyNm = "食材ID" then
+	    		xstr = xstr & agstrTblNm & "." & agstrKeyNm & " = (SELECT 食材ID FROM M_業者企業食材 WHERE 業者CD=" & aglngKigyoCd & ") "
+	    	else
+	        	xstr = xstr & agstrTblNm & "." & agstrKeyNm & " = " & aglngKigyoCd & " "
+	        end if
 		End If
 		xstr = xstr & agstrWhere & " " & apstrGroup & " " & apstrOrder
 	end if
