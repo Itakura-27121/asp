@@ -56,6 +56,8 @@ Sub asCreateJavascriptHtml_Kensaku()
 var apKensakuParameter;
 var apMeisaiParameter;
 var apSettingParameter;
+<%'企業仕入先設定レイヤ用'%>
+var apKigyoTekikakuSeikyusho_DateZigyosyaNo;
 <%
 '******
 '*----- 画面ロード時の初期処理
@@ -71,7 +73,11 @@ $(function(){
     <%'ParameterObj取得'%>
     apKensakuParameter = cfCreateParameterObj("frmKensaku");
     apKensakuParameter.addCookieDef("intDisplayCount");
-    apMeisaiParameter = cfCreateParameterObj();
+    apMeisaiParameter = cfCreateParameterObj(); 
+    <%'DateObj取得'%>       
+    //TODO:ASPITの回答により、カレンダー年の最大値と最小値をセット
+    //TODO:カレンダーの表示位置が高すぎるのでどうにかする。ただし項目数がユーザーによって変わるため、カレンダーの表示位置も変動させる必要あり？
+    apKigyoTekikakuSeikyusho_DateZigyosyaNo = cfCreateDateObj("lngKigyoTekikakuSeikyusho_DateZigyosyaNo", "企業発行適格請求書_事業者登録番号出力適用日");   
     <%
     '---------------------------------------------------'
     ' 画像ボタン押下イベントに処理をバインド            '
@@ -148,6 +154,9 @@ $(function(){
             }else{
                 asSetting_Update_WithLastConfirm(xName);
             }
+            break;        
+        case "imgKigyoTekikakuSeikyusho_DateZigyosyaNo_Calender":    <%' 『企業発行適格請求書_事業者登録番号出力適用日』（企業仕入先設定レイヤ・カレンダー） '%>
+                apKigyoTekikakuSeikyusho_DateZigyosyaNo.showCalendar();
             break;
         case "imgSetting_Delete":    <%'『削除』（企業仕入先設定レイヤ・ボタン） '%>
             if (!confirm(MSG_COMF004)) {
@@ -178,7 +187,7 @@ $(function(){
         
     });
     
-    <%'企業仕入先設定レイヤの税額算定区分の表示設定'%>
+    <%'企業仕入先設定レイヤの企業発行適格請求書_税額算定区分、企業発行適格請求書_事業者登録番号出力適用日の表示設定'%>
     $(document).on("change", "#selKigyoTekikakuSeikyusho_ZigyosyaKubun", function() {
         var xShowFlag;
         switch ($(this).val() - 0) {
@@ -190,7 +199,7 @@ $(function(){
                 xShowFlag = true;
                 break;
         }
-        asToggle_TaxSanteiKubunSelectView(xShowFlag);
+        asToggle_TaxSanteiKubun_DateZigyosyaNo_SelectView(xShowFlag);
     });
 
     <%
@@ -214,6 +223,9 @@ $(function(){
             apWindowShoninRouteSettings.close();
         }
     });
+    
+    <%'カレンダーの設定 '%>
+    $(document).on("change", "#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y, #lngKigyoTekikakuSeikyusho_DateZigyosyaNo_M, #lngKigyoTekikakuSeikyusho_DateZigyosyaNo_D", apKigyoTekikakuSeikyusho_DateZigyosyaNo.setWeekName);
 
     <%'表示初期化処理 '%>
     asInitialize(false);
@@ -710,10 +722,8 @@ function asInitialize_Setting(vResetFlg) {
         asInitialize_Setting_ShokuzaiCodeAndName();
     }
     
-    <%'企業発行適格請求書_税額算定区分の表示制御 '%>
-    asToggle_TaxSanteiKubunSelectView(false);
-    <%'企業発行適格請求書_事業者登録番号出力適用日の表示制御 '%>
-    //asToggle_DateZigyosyaNoSelectView(false);
+    <%'企業発行適格請求書_税額算定区分、企業発行適格請求書_事業者登録番号出力適用日の表示制御 '%>
+    asToggle_TaxSanteiKubun_DateZigyosyaNo_SelectView(false);
 
     if (!vResetFlg) {
         <%'閉じる前の確認要求(共通関数を上書き) '%>
@@ -892,6 +902,7 @@ function asInitialize_Setting(vResetFlg) {
             cfConfirmClosePopup = function() {return true};
             return true;
         };
+        apKigyoTekikakuSeikyusho_DateZigyosyaNo.setWeekName();
         cfConfirmClosePopup.strShiiresakiRyakuName = $("#strShiiresakiRyakuName").val();
         cfConfirmClosePopup.strJishaShiiresakCode = $("#strJishaShiiresakCode").val();
         cfConfirmClosePopup.selShimebiList = $("#selShimebiList").val();
@@ -1201,12 +1212,9 @@ function asControl_TekikakuSeikyushoJigyoshaNumberOutputKubun(){
     }
 }
 
-//TODO:事業者区分変更時の税額算定区分表示制御関数の追加（取引情報タブ）
-//TODO:非活性の条件（免税事業者の場合、税額算定区分を非活性）
-//TODO:非活性の条件（未選択の場合、税額算定区分・事業者登録番号出力適用日を非活性）
 <%'
 '************************************************************************
-'*  JS関数名    : asToggle_TaxSanteiKubunSelectView
+'*  JS関数名    : asToggle_TaxSanteiKubun_DateZigyosyaNo_SelectView
 '*  機能概要    : 企業仕入先設定レイヤの企業発行適格請求書_税額算定区分、企業発行適格請求書_事業者登録番号出力適用日の表示制御（企業仕入先設定レイヤ）
 '*  引数        : vActiveFlag：表示制御フラグ
 '*                             true:表示/活性
@@ -1215,17 +1223,18 @@ function asControl_TekikakuSeikyushoJigyoshaNumberOutputKubun(){
 '*  更新履歴    : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
 %>
-function asToggle_TaxSanteiKubunSelectView(vActiveFlag){
+function asToggle_TaxSanteiKubun_DateZigyosyaNo_SelectView(vActiveFlag){
     if(vActiveFlag) {
         <% '企業発行適格請求書_税額算定区分の表示制御 %>
         $("input[name='intKigyoTekikakuSeikyusho_TaxSanteiKubun']").prop("disabled",false);
-        if($("input[name='intKigyoTekikakuSeikyusho_TaxSanteiKubun']:checked").val() === undefined) {
+        if (!$("input[name='intKigyoTekikakuSeikyusho_TaxSanteiKubun']").prop("checked")) {
             $("#intKigyoTekikakuSeikyusho_TaxSanteiKubun_0").prop("checked",true);
         }
         <% '企業発行適格請求書_事業者登録番号出力適用日の表示制御 %>
         $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y").prop("disabled",false);
         $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_M").prop("disabled",false);
         $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_D").prop("disabled",false);
+        //todo:カレンダーの表示制御
     } else {
         <% '企業発行適格請求書_税額算定区分の表示制御 %>
         $("input[name='intKigyoTekikakuSeikyusho_TaxSanteiKubun']").prop("disabled",true);
@@ -1236,11 +1245,13 @@ function asToggle_TaxSanteiKubunSelectView(vActiveFlag){
                 $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y").prop("disabled",true);
                 $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_M").prop("disabled",true);
                 $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_D").prop("disabled",true);
+                //todo:カレンダーの表示制御     
                 break;
             default:
                 $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y").prop("disabled",false);
                 $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_M").prop("disabled",false);
                 $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_D").prop("disabled",false);
+                //todo:カレンダーの表示制御
                 break;
         }
     }

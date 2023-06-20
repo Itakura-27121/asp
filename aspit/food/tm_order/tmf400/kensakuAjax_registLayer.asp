@@ -1516,13 +1516,14 @@ Dim xintShokuchiToriatukaiKubun
                 <span id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_W"></span>
                 <img name="imgKigyoTekikakuSeikyusho_DateZigyosyaNo_Calender" src="<% cwStr(G_CON_IMG_CALENDER) %>" class="point imgCalender img_button" alt="カレンダー" title="カレンダーを表示します" />
                 <input type="hidden" id="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateZigyosyaNo" name="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateZigyosyaNo" value="1" />
+                <input type="hidden" id="hidTekikakuSeikyuStartDate" value="<%=apstrTekikakuSeikyuStartDate%>" />
             </td>
         </tr>
         <% Case Else %>
                 <input type="hidden" id="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" name="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" value="0" />
-                <input type="hidden" id="hidSelecttBoxExistsFlg_KigyoTekikakuSeikyusho_ZigyosyaKubun" name="hidSelecttBoxExistsFlg_KigyoTekikakuSeikyusho_ZigyosyaKubun" value="0" />
-                <input type="hidden" id="hidRadioBottunExistsFlg_KigyoTekikakuSeikyusho_TaxSanteiKubun" name="hidRadioBottunExistsFlg_KigyoTekikakuSeikyusho_TaxSanteiKubun" value="0" />
-                <input type="hidden" id="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateZigyosyaNo" name="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateZigyosyaNo" value="0" />
+                <input type="hidden" id="hidSelecttBoxExistsFlg_KigyoTekikakuSeikyusho_ZigyosyaKubun"  value="0" />
+                <input type="hidden" id="hidRadioBottunExistsFlg_KigyoTekikakuSeikyusho_TaxSanteiKubun"  value="0" />
+                <input type="hidden" id="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateZigyosyaNo"  value="0" />
         <% End Select %>
         <tr>
             <td class="cell_header">

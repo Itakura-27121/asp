@@ -89,10 +89,11 @@ Response.Clear()
     apstrInvoice_ShiiresakiRegistrationNumber  = G_CON_CHAR_REGISTRATION_NUMBER_INITIAL & apRequestDataMap.GetStrNullToDefault("strKigyoTekikakuSeikyusho_ShiiresakiTourokuNumber","")
     apblnDisplay_Invoice_ZigyosyaKubun      = (apRequestDataMap.GetLng("hidSelecttBoxExistsFlg_KigyoTekikakuSeikyusho_ZigyosyaKubun", 0) = 1)
     aplngInvoice_ZigyosyaKubun              = apRequestDataMap.GetLng("selKigyoTekikakuSeikyusho_ZigyosyaKubun", P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON)
-    apblnDisplay_Invoice_TaxSanteiKubun      = (apRequestDataMap.GetLng("hidRadioBottunExistsFlg_KigyoTekikakuSeikyusho_TaxSanteiKubun", 0) = 1)
+    apblnDisplay_Invoice_TaxSanteiKubun     = (apRequestDataMap.GetLng("hidRadioBottunExistsFlg_KigyoTekikakuSeikyusho_TaxSanteiKubun", 0) = 1)
     aplngInvoice_TaxSanteiKubun             = apRequestDataMap.GetLng("intKigyoTekikakuSeikyusho_TaxSanteiKubun", P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL)
-    'TODO:適用日の項目
-
+    apblnDisplay_Invoice_DateZigyosyaNo     = (apRequestDataMap.GetLng("hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateZigyosyaNo", 0) = 1)
+    apstrInvoice_DateZigyosyaNo             = apRequestDataMap.GetStr("lngKigyoTekikakuSeikyusho_DateZigyosyaNo")
+    apstrTekikakuSeikyuStartDate            = apRequestDataMap.GetStr("hidTekikakuSeikyuStartDate")
     apstrInvoice_Message                  = apRequestDataMap.GetStrNullToDefault("strKigyoTekikakuSeikyusho_Message","")
     aplngZenginFormatTesuryoKubun         = apRequestDataMap.GetLng("rdoZenginFormatTesuryoKubun",P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_TOHO)
     aplngRebateSettingsUseKubun             = apRequestDataMap.GetLng("lngRebateSettingsUseKubun",P_CON_REBATE_SETTINGS_USE_KUBUN_OFF)
@@ -805,17 +806,25 @@ Function afInsertTable_KigyoShiiresaki()
         xSql = xSql & " ,? "
         Call xParameterList.AddVarchar(apstrInvoice_ShiiresakiRegistrationNumber, 14)       '企業発行適格請求書_仕入先登録番号 , varchar(14)
     End If
-    If apblnDisplay_Invoice_ZigyosyaKubun Then
-        'TODO:事業者区分が未選択のとき、M_仕入先マスタの情報で登録するIf文追加
-        xSql = xSql & " ,? "
-        Call xParameterList.AddNumeric(aplngInvoice_ZigyosyaKubun, 1, 0)       '企業発行適格請求書_事業者区分 , numeric(1,0)
+    
+    If apblnDisplay_Invoice_ZigyosyaKubun And apblnDisplay_Invoice_TaxSanteiKubun And apblnDisplay_Invoice_DateZigyosyaNo Then
+        If aplngInvoice_ZigyosyaKubun = 0 Then
+            '企業発行適格請求書_事業者区分が未設定の場合
+            xSql = xSql & " ,? "
+            Call xParameterList.AddNumeric(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON, 1, 0)       '企業発行適格請求書_事業者区分 , numeric(1,0)
+            xSql = xSql & " ,? "
+            Call xParameterList.AddNumeric(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL, 1, 0)       '企業発行適格請求書_税額算定区分 , numeric(1,0)
+            xSql = xSql & " ,? "
+            Call xParameterList.AddVarchar(apstrTekikakuSeikyuStartDate, 10)       '企業発行適格請求書_事業者登録番号出力適用日 , varchar(10)
+        Else    
+            xSql = xSql & " ,? "
+            Call xParameterList.AddNumeric(aplngInvoice_ZigyosyaKubun, 1, 0)       '企業発行適格請求書_事業者区分 , numeric(1,0)
+            xSql = xSql & " ,? "
+            Call xParameterList.AddNumeric(aplngInvoice_TaxSanteiKubun, 1, 0)       '企業発行適格請求書_税額算定区分 , numeric(1,0)
+            xSql = xSql & " ,? "
+            Call xParameterList.AddVarchar(apstrInvoice_DateZigyosyaNo, 10)       '企業発行適格請求書_事業者登録番号出力適用日 , varchar(10)
+        End If
     End If
-    If apblnDisplay_Invoice_TaxSanteiKubun Then
-        'TODO:事業者区分が未選択のとき、M_仕入先マスタの情報で登録するIf文追加
-        xSql = xSql & " ,? "
-        Call xParameterList.AddNumeric(aplngInvoice_TaxSanteiKubun, 1, 0)       '企業発行適格請求書_税額算定区分 , numeric(1,0)
-    End If
-    'TODO:適用日の項目
 
     xSql = xSql & " ,? "
     Call xParameterList.AddVarchar(apstrInvoice_Message, 100)     '企業発行適格請求書_確認メッセージ , varchar(100)
@@ -1124,17 +1133,26 @@ Function afUpdateTable_KigyoShiiresaki()
         xSql = xSql & ",[企業発行適格請求書_仕入先登録番号] = ? "
         Call xParameterList.AddVarchar(apstrInvoice_ShiiresakiRegistrationNumber, 14)       '企業発行適格請求書_仕入先登録番号 , varchar(14)
     End If
-    If apblnDisplay_Invoice_ZigyosyaKubun Then
-        'TODO:事業者区分が未選択のとき、M_仕入先マスタの情報で登録するIf文追加
-        xSql = xSql & ",[企業発行適格請求書_事業者区分] = ? "
-        Call xParameterList.AddNumeric(aplngInvoice_ZigyosyaKubun, 1, 0)    '企業発行適格請求書_事業者区分 , numeric(1,0)
+
+    If apblnDisplay_Invoice_ZigyosyaKubun And apblnDisplay_Invoice_TaxSanteiKubun And apblnDisplay_Invoice_DateZigyosyaNo Then
+        If aplngInvoice_ZigyosyaKubun = 0 Then
+            '企業発行適格請求書_事業者区分が未設定の場合
+            xSql = xSql & ",[企業発行適格請求書_事業者区分] = ? "
+            Call xParameterList.AddNumeric(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON, 1, 0)       '企業発行適格請求書_事業者区分 , numeric(1,0)
+            xSql = xSql & ",[企業発行適格請求書_税額算定区分] = ? "
+            Call xParameterList.AddNumeric(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL, 1, 0)       '企業発行適格請求書_税額算定区分 , numeric(1,0)
+            xSql = xSql & ",[企業発行適格請求書_事業者登録番号出力適用日] = ? "
+            Call xParameterList.AddVarchar(apstrTekikakuSeikyuStartDate, 10)       '企業発行適格請求書_事業者登録番号出力適用日 , varchar(10)
+        Else    
+            xSql = xSql & ",[企業発行適格請求書_事業者区分] = ? "
+            Call xParameterList.AddNumeric(aplngInvoice_ZigyosyaKubun, 1, 0)       '企業発行適格請求書_事業者区分 , numeric(1,0)
+            xSql = xSql & ",[企業発行適格請求書_税額算定区分] = ? "
+            Call xParameterList.AddNumeric(aplngInvoice_TaxSanteiKubun, 1, 0)       '企業発行適格請求書_税額算定区分 , numeric(1,0)
+            xSql = xSql & ",[企業発行適格請求書_事業者登録番号出力適用日] = ? "
+            Call xParameterList.AddVarchar(apstrInvoice_DateZigyosyaNo, 10)       '企業発行適格請求書_事業者登録番号出力適用日 , varchar(10)
+        End If
     End If
-    If apblnDisplay_Invoice_TaxSanteiKubun Then
-        'TODO:事業者区分が未選択のとき、M_仕入先マスタの情報で登録するIf文追加
-        xSql =xSql & ",[企業発行適格請求書_税額算定区分] = ? "
-        Call xParameterList.AddNumeric(aplngInvoice_TaxSanteiKubun, 1, 0)   '企業発行適格請求書_税額算定区分 , numeric(1,0)
-    End If
-    'TODO:適用日の項目
+    
     xSql = xSql & ",[企業発行適格請求書_確認メッセージ] = ? "
     Call xParameterList.AddVarchar(apstrInvoice_Message, 100)     '企業発行適格請求書_確認メッセージ , varchar(100)
     
