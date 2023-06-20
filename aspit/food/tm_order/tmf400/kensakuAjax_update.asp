@@ -639,6 +639,7 @@ Function afInsertTable_KigyoShiiresaki()
 '*        　　　: Rev 18.11.21 No.18_041 食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 藤本
 '*        　　　: Rev 19.3.27  No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 23.4.16　V2A9-488トーホー様買掛システム（1次フェーズ）by 徳永
+'*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -705,6 +706,21 @@ Function afInsertTable_KigyoShiiresaki()
     '企業発行適格請求書_仕入先登録番号が非表示項目だった場合は変数値では登録しない(DB既定値で登録させる)
     If apblnDisplay_Invoice_ShiiresakiRegistrationNumber Then
         xSql = xSql & ",[企業発行適格請求書_仕入先登録番号]"
+    End If
+    
+    '企業発行適格請求書_事業者区分が非表示項目だった場合は変数値では登録しない(DB既定値で登録させる)
+    If apblnDisplay_Invoice_ZigyosyaKubun Then
+        xSql = xSql & ",[企業発行適格請求書_事業者区分]"
+    End If
+
+    '企業発行適格請求書_税額算定区分が非表示項目だった場合は変数値では登録しない(DB既定値で登録させる)
+    If apblnDisplay_Invoice_TaxSanteiKubun Then
+        xSql = xSql & ",[企業発行適格請求書_税額算定区分]"
+    End If
+
+    '企業発行適格請求書_事業者登録番号出力適用日が非表示項目だった場合は変数値では登録しない(DB既定値で登録させる)
+    If apblnDisplay_Invoice_DateZigyosyaNo Then
+        xSql = xSql & ",[企業発行適格請求書_事業者登録番号出力適用日]"
     End If
 
     xSql = xSql & ",[企業発行適格請求書_確認メッセージ]"
@@ -808,24 +824,27 @@ Function afInsertTable_KigyoShiiresaki()
     End If
     
     If apblnDisplay_Invoice_ZigyosyaKubun And apblnDisplay_Invoice_TaxSanteiKubun And apblnDisplay_Invoice_DateZigyosyaNo Then
-        If aplngInvoice_ZigyosyaKubun = 0 Then
-            '企業発行適格請求書_事業者区分が未設定の場合
-            xSql = xSql & " ,? "
-            Call xParameterList.AddNumeric(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON, 1, 0)       '企業発行適格請求書_事業者区分 , numeric(1,0)
-            xSql = xSql & " ,? "
-            Call xParameterList.AddNumeric(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL, 1, 0)       '企業発行適格請求書_税額算定区分 , numeric(1,0)
-            xSql = xSql & " ,? "
-            Call xParameterList.AddVarchar(apstrTekikakuSeikyuStartDate, 10)       '企業発行適格請求書_事業者登録番号出力適用日 , varchar(10)
-        Else    
-            xSql = xSql & " ,? "
-            Call xParameterList.AddNumeric(aplngInvoice_ZigyosyaKubun, 1, 0)       '企業発行適格請求書_事業者区分 , numeric(1,0)
-            xSql = xSql & " ,? "
-            Call xParameterList.AddNumeric(aplngInvoice_TaxSanteiKubun, 1, 0)       '企業発行適格請求書_税額算定区分 , numeric(1,0)
-            xSql = xSql & " ,? "
-            Call xParameterList.AddVarchar(apstrInvoice_DateZigyosyaNo, 10)       '企業発行適格請求書_事業者登録番号出力適用日 , varchar(10)
-        End If
+        xSql = xSql & " ,? "    '企業発行適格請求書_事業者区分
+        xSql = xSql & " ,? "    '企業発行適格請求書_税額算定区分
+        xSql = xSql & " ,? "    '企業発行適格請求書_事業者登録番号出力適用日
+        Select Case aplngInvoice_ZigyosyaKubun
+            Case 0
+                '企業発行適格請求書_事業者区分が未設定の場合
+                Call xParameterList.AddNumeric(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON, 1, 0)             '企業発行適格請求書_事業者区分 , numeric(1,0)
+                Call xParameterList.AddNumeric(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL, 1, 0)       '企業発行適格請求書_税額算定区分 , numeric(1,0)
+                Call xParameterList.AddVarchar(apstrTekikakuSeikyuStartDate, 10)                                               '企業発行適格請求書_事業者登録番号出力適用日 , varchar(10)
+            Case 2
+                '企業発行適格請求書_事業者区分が免税事業者の場合
+                Call xParameterList.AddNumeric(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_MENZEI, 1, 0)          '企業発行適格請求書_事業者区分 , numeric(1,0)
+                Call xParameterList.AddNumeric(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL, 1, 0)       '企業発行適格請求書_税額算定区分 , numeric(1,0)
+                Call xParameterList.AddVarchar(apstrInvoice_DateZigyosyaNo, 10)                                                '企業発行適格請求書_事業者登録番号出力適用日 , varchar(10)
+            Case Else
+                Call xParameterList.AddNumeric(aplngInvoice_ZigyosyaKubun, 1, 0)       '企業発行適格請求書_事業者区分 , numeric(1,0)
+                Call xParameterList.AddNumeric(aplngInvoice_TaxSanteiKubun, 1, 0)      '企業発行適格請求書_税額算定区分 , numeric(1,0)
+                Call xParameterList.AddVarchar(apstrInvoice_DateZigyosyaNo, 10)        '企業発行適格請求書_事業者登録番号出力適用日 , varchar(10)
+        End Select
     End If
-
+    
     xSql = xSql & " ,? "
     Call xParameterList.AddVarchar(apstrInvoice_Message, 100)     '企業発行適格請求書_確認メッセージ , varchar(100)
     xSql = xSql & " ,? "
@@ -1135,22 +1154,25 @@ Function afUpdateTable_KigyoShiiresaki()
     End If
 
     If apblnDisplay_Invoice_ZigyosyaKubun And apblnDisplay_Invoice_TaxSanteiKubun And apblnDisplay_Invoice_DateZigyosyaNo Then
-        If aplngInvoice_ZigyosyaKubun = 0 Then
-            '企業発行適格請求書_事業者区分が未設定の場合
-            xSql = xSql & ",[企業発行適格請求書_事業者区分] = ? "
-            Call xParameterList.AddNumeric(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON, 1, 0)       '企業発行適格請求書_事業者区分 , numeric(1,0)
-            xSql = xSql & ",[企業発行適格請求書_税額算定区分] = ? "
-            Call xParameterList.AddNumeric(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL, 1, 0)       '企業発行適格請求書_税額算定区分 , numeric(1,0)
-            xSql = xSql & ",[企業発行適格請求書_事業者登録番号出力適用日] = ? "
-            Call xParameterList.AddVarchar(apstrTekikakuSeikyuStartDate, 10)       '企業発行適格請求書_事業者登録番号出力適用日 , varchar(10)
-        Else    
-            xSql = xSql & ",[企業発行適格請求書_事業者区分] = ? "
-            Call xParameterList.AddNumeric(aplngInvoice_ZigyosyaKubun, 1, 0)       '企業発行適格請求書_事業者区分 , numeric(1,0)
-            xSql = xSql & ",[企業発行適格請求書_税額算定区分] = ? "
-            Call xParameterList.AddNumeric(aplngInvoice_TaxSanteiKubun, 1, 0)       '企業発行適格請求書_税額算定区分 , numeric(1,0)
-            xSql = xSql & ",[企業発行適格請求書_事業者登録番号出力適用日] = ? "
-            Call xParameterList.AddVarchar(apstrInvoice_DateZigyosyaNo, 10)       '企業発行適格請求書_事業者登録番号出力適用日 , varchar(10)
-        End If
+        xSql = xSql & ",[企業発行適格請求書_事業者区分] = ? "
+        xSql = xSql & ",[企業発行適格請求書_税額算定区分] = ? "
+        xSql = xSql & ",[企業発行適格請求書_事業者登録番号出力適用日] = ? "
+        Select Case aplngInvoice_ZigyosyaKubun
+            Case 0
+                '企業発行適格請求書_事業者区分が未設定の場合
+                Call xParameterList.AddNumeric(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON, 1, 0)             '企業発行適格請求書_事業者区分 , numeric(1,0)
+                Call xParameterList.AddNumeric(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL, 1, 0)       '企業発行適格請求書_税額算定区分 , numeric(1,0)
+                Call xParameterList.AddVarchar(apstrTekikakuSeikyuStartDate, 10)                                               '企業発行適格請求書_事業者登録番号出力適用日 , varchar(10)
+            Case 2
+                '企業発行適格請求書_事業者区分が免税事業者の場合
+                Call xParameterList.AddNumeric(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_MENZEI, 1, 0)          '企業発行適格請求書_事業者区分 , numeric(1,0)
+                Call xParameterList.AddNumeric(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL, 1, 0)       '企業発行適格請求書_税額算定区分 , numeric(1,0)
+                Call xParameterList.AddVarchar(apstrInvoice_DateZigyosyaNo, 10)                                                '企業発行適格請求書_事業者登録番号出力適用日 , varchar(10)
+            Case Else
+                Call xParameterList.AddNumeric(aplngInvoice_ZigyosyaKubun, 1, 0)       '企業発行適格請求書_事業者区分 , numeric(1,0)
+                Call xParameterList.AddNumeric(aplngInvoice_TaxSanteiKubun, 1, 0)      '企業発行適格請求書_税額算定区分 , numeric(1,0)
+                Call xParameterList.AddVarchar(apstrInvoice_DateZigyosyaNo, 10)        '企業発行適格請求書_事業者登録番号出力適用日 , varchar(10)
+        End Select
     End If
     
     xSql = xSql & ",[企業発行適格請求書_確認メッセージ] = ? "

@@ -838,7 +838,21 @@ function asInitialize_Setting(vResetFlg) {
             if ($("#strKigyoTekikakuSeikyusho_ShiiresakiTourokuNumber").val() !== cfConfirmClosePopup.strKigyoTekikakuSeikyusho_ShiiresakiTourokuNumber) {
                 xFlgModify = true;
             }
-            //TODO:新規３項目追加（取引情報タブ）
+            if ($("#selKigyoTekikakuSeikyusho_ZigyosyaKubun").val() !== cfConfirmClosePopup.selKigyoTekikakuSeikyusho_ZigyosyaKubun) {
+                xFlgModify = true;
+            }
+            if ($("input[name=intKigyoTekikakuSeikyusho_TaxSanteiKubun]:checked").val() !== cfConfirmClosePopup.intKigyoTekikakuSeikyusho_TaxSanteiKubun) {
+                xFlgModify = true;
+            }
+            if ($("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y").val() !== cfConfirmClosePopup.lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y) {
+                xFlgModify = true;
+            }        
+            if ($("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_M").val() !== cfConfirmClosePopup.lngKigyoTekikakuSeikyusho_DateZigyosyaNo_M) {
+                xFlgModify = true;
+            }        
+            if ($("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_D").val() !== cfConfirmClosePopup.lngKigyoTekikakuSeikyusho_DateZigyosyaNo_D) {
+                xFlgModify = true;
+            }        
             if ($("#strKigyoTekikakuSeikyusho_Message").val() !== cfConfirmClosePopup.strKigyoTekikakuSeikyusho_Message) {
                 xFlgModify = true;
             }
@@ -937,7 +951,11 @@ function asInitialize_Setting(vResetFlg) {
         cfConfirmClosePopup.rdoShiiresakiUseShokuzaiSettingKubun = $("input[name=rdoShiiresakiUseShokuzaiSettingKubun]:checked").val();
         cfConfirmClosePopup.rdoShokuzaiShoninRouteUseKubun = $("input[name=rdoShokuzaiShoninRouteUseKubun]:checked").val();
         cfConfirmClosePopup.lngTekikakuSeikyushoJigyoshaNumberOutputKubun = $("input[name=lngTekikakuSeikyushoJigyoshaNumberOutputKubun]:checked").val();
-        //TODO:新規３項目追加（取引情報タブ）
+        cfConfirmClosePopup.selKigyoTekikakuSeikyusho_ZigyosyaKubun = $("#selKigyoTekikakuSeikyusho_ZigyosyaKubun").val();
+        cfConfirmClosePopup.intKigyoTekikakuSeikyusho_TaxSanteiKubun = $("input[name=intKigyoTekikakuSeikyusho_TaxSanteiKubun]:checked").val();
+        cfConfirmClosePopup.lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y = $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y").val();
+        cfConfirmClosePopup.lngKigyoTekikakuSeikyusho_DateZigyosyaNo_M = $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_M").val();
+        cfConfirmClosePopup.lngKigyoTekikakuSeikyusho_DateZigyosyaNo_D = $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_D").val();
         cfConfirmClosePopup.strKigyoTekikakuSeikyusho_ShiiresakiTourokuNumber = $("#strKigyoTekikakuSeikyusho_ShiiresakiTourokuNumber").val();
         cfConfirmClosePopup.strKigyoTekikakuSeikyusho_Message = $("#strKigyoTekikakuSeikyusho_Message").val();
         cfConfirmClosePopup.rdoZenginFormatTesuryoKubun = $("input[name=rdoZenginFormatTesuryoKubun]:checked").val();
@@ -965,7 +983,7 @@ function asInitialize_Setting(vResetFlg) {
     asDenpyoControlKubunChange();
     <%'企業発行適格請求書 仕入先登録番号のテキストボックスchange処理を実行'%>
     asKigyoTekikakuSeikyushoShiiresakiTourokuNumberChange();
-    //TODO:事業者区分のchenge処理（取引情報タブ）
+    //TODO:事業者区分のchange処理（取引情報タブ）
     <%'食材自動承認区分のセレクトボックスchannge処理を実行'%>
     asShokuzaiJidoShoninKubunChange(false);
     <%'食材承認ルート使用有無区分のラジオボタンchannge処理を実行'%>

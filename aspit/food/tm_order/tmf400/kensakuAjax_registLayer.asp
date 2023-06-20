@@ -307,9 +307,9 @@ Function afGetKigyoShiiresakiInfoList()
     xSql = xSql & " , WK_食材.非課税食材存在フラグ "      '96
     xSql = xSql & " , ISNULL([M_企業仕入先].[全銀フォーマット手数料区分],1) AS 全銀フォーマット手数料区分 " '97
     xSql = xSql & " , ISNULL([M_企業仕入先].[店舗毎単価使用区分],0) AS 店舗毎単価使用区分 " '98
-    xSql = xSql & " , [M_仕入先].[事業者区分] "                                             '99
-    xSql = xSql & " , [M_仕入先].[税額算定区分] "                                           '100
-    xSql = xSql & " , [M_仕入先].[事業者登録番号出力適用日] "                               '101
+    xSql = xSql & " , ISNULL([M_仕入先].[事業者区分],0) AS 事業者区分 "                                             '99
+    xSql = xSql & " , ISNULL([M_仕入先].[税額算定区分],0) AS 税額算定区分 "                                         '100
+    xSql = xSql & " , ISNULL([M_仕入先].[事業者登録番号出力適用日],'') AS 事業者登録番号出力適用日 "                '101
 
     xSql = xSql & " FROM [M_仕入先] WITH(NOLOCK)"
     xSql = xSql & " INNER JOIN [M_企業選択] WITH(NOLOCK) "
@@ -688,7 +688,7 @@ Dim xintShokuchiToriatukaiKubun
                 事業者区分
             </td>
             <td class="cell_field" nowrap>
-                <% Select Case clng(aparrRecordTbl_Setting(P_CON_COL_ZIGYOSYA_KUBUN,0)) %>
+                <% Select Case CLng(aparrRecordTbl_Setting(P_CON_COL_ZIGYOSYA_KUBUN,0)) %>
                     <% Case P_CON_ZIGYOSYA_KUBUN_NON %>
                     <% Case P_CON_ZIGYOSYA_KUBUN_KAZEI %>
                         課税事業者
@@ -702,13 +702,15 @@ Dim xintShokuchiToriatukaiKubun
                 税額算定区分
             </td>
             <td class="cell_field" nowrap>
-                <% Select Case clng(aparrRecordTbl_Setting(P_CON_COL_TAX_SANTEI_KUBUN,0)) %>
-                    <% Case P_CON_TAX_SANTEI_KUBUN_GENERAL %>
-                        一般課税
-                    <% Case P_CON_TAX_SANTEI_KUBUN_SIMPLE %>
-                        簡易課税
-                    <% Case Else %>
-                <% End Select %>
+                <%If CLng(aparrRecordTbl_Setting(P_CON_COL_ZIGYOSYA_KUBUN,0)) <> 0 Then%>
+                    <% Select Case CLng(aparrRecordTbl_Setting(P_CON_COL_TAX_SANTEI_KUBUN,0)) %>
+                        <% Case P_CON_TAX_SANTEI_KUBUN_GENERAL %>
+                            一般課税
+                        <% Case P_CON_TAX_SANTEI_KUBUN_SIMPLE %>
+                            簡易課税
+                        <% Case Else %>
+                    <% End Select %>
+                <% End If%>
             </td>
         </tr>
         <% Call asOutputRowByArrIndex("事業者登録番号出力適用日",P_CON_COL_DATE_ZIGYOSYA_TOUROKU_NUM) %>
