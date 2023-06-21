@@ -722,7 +722,12 @@ Dim EigyoCD
 	if cint(agSearchKey2)=0 or cint(agSearchKey2)=1 then
 		if Request("selKigyo")<>"NOSELECT" and Request("selKigyo")<>"" then 
 			if agintComType=cint(CON_SIIRE) then
-				agstrWhere = agstrWhere & " AND " & agstrTblNm & ".企業CD = " & Request("selKigyo")
+			'M_業者企業食材_店舗毎の場合
+		    	if agstrKeyNm = "食材ID" then
+		    		agstrWhere = agstrWhere & " AND " & agstrTblNm & "." & agstrKeyNm & " IN (SELECT 食材ID FROM M_業者企業食材 WHERE 企業CD=" & Request("selKigyo") & ")"
+		    	else
+					agstrWhere = agstrWhere & " AND " & agstrTblNm & ".企業CD = " & Request("selKigyo")
+				end if
 			else
 				agstrWhere = agstrWhere & " AND " & agstrTblNm & ".仕入先CD = " & Request("selKigyo")
 			end if
