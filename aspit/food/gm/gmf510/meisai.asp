@@ -229,7 +229,11 @@ Dim xIdx
 		if agstrTblNm = "M_業者企業食材" then
 			agstrKeyNm = "業者CD"
 		else
-			agstrKeyNm = "仕入先CD"
+			if agstrTblNm = "M_業者企業食材_店舗毎" then
+				agstrKeyNm = "食材ID"
+			else
+				agstrKeyNm = "仕入先CD"
+			end if
 		end if
 	case else 
 		agstrKeyNm = null
@@ -303,6 +307,7 @@ function afMakeSQL()
 '*            : Rev 16.4.7  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
 '*            : Rev 17.4.6  No.17_017 汎用CSVダウンロードの制御 DL件数チェック追加 by 樋野
 '*            : Rev 20.1.14  No.34 店舗価格、本部価格の表示の改修（s-1014） by 川村
+'*            : Rev 23.06.20 V2A9-488トーホー様買掛システム（1次フェーズ） by 山下
 '************************************************************************
 Dim apstrGroup
 Dim apstrTemp()
@@ -580,7 +585,12 @@ Dim xDBResult
 			xstr = xstr & " where "
 	    End If
 	    If Right(Session("PROCID"),1) <> 3 Then
-	        xstr = xstr & agstrTblNm & "." & agstrKeyNm & " = " & aglngKigyoCd & " "
+	    	'M_業者企業食材_店舗毎の場合
+	    	if agstrKeyNm = "食材ID" then
+	    		xstr = xstr & agstrTblNm & "." & agstrKeyNm & " IN (SELECT 食材ID FROM M_業者企業食材 WHERE 業者CD=" & aglngKigyoCd & ") "
+	    	else
+	        	xstr = xstr & agstrTblNm & "." & agstrKeyNm & " = " & aglngKigyoCd & " "
+	        end if
 		End If
 		xstr = xstr & agstrWhere & " " & apstrGroup & " " & apstrOrder
 	end if
@@ -631,7 +641,12 @@ Dim xDBResult
 			xstr = xstr & " where "
 	    End If
 	    If Right(Session("PROCID"),1) <> 3 Then
-	        xstr = xstr & agstrTblNm & "." & agstrKeyNm & " = " & aglngKigyoCd & " "
+	    	'M_業者企業食材_店舗毎の場合
+	    	if agstrKeyNm = "食材ID" then
+	    		xstr = xstr & agstrTblNm & "." & agstrKeyNm & " IN (SELECT 食材ID FROM M_業者企業食材 WHERE 業者CD=" & aglngKigyoCd & ") "
+	    	else
+	        	xstr = xstr & agstrTblNm & "." & agstrKeyNm & " = " & aglngKigyoCd & " "
+	        end if
 		End If
 		xstr = xstr & agstrWhere & " " & apstrGroup & " " & apstrOrder
 	end if
