@@ -587,7 +587,7 @@ Dim xDBResult
 	    If Right(Session("PROCID"),1) <> 3 Then
 	    	'M_業者企業食材_店舗毎の場合
 	    	if agstrKeyNm = "食材ID" then
-	    		xstr = xstr & agstrTblNm & "." & agstrKeyNm & " = (SELECT 食材ID FROM M_業者企業食材 WHERE 業者CD=" & aglngKigyoCd & ") "
+	    		xstr = xstr & agstrTblNm & "." & agstrKeyNm & " IN (SELECT 食材ID FROM M_業者企業食材 WHERE 業者CD=" & aglngKigyoCd & ") "
 	    	else
 	        	xstr = xstr & agstrTblNm & "." & agstrKeyNm & " = " & aglngKigyoCd & " "
 	        end if
@@ -641,7 +641,12 @@ Dim xDBResult
 			xstr = xstr & " where "
 	    End If
 	    If Right(Session("PROCID"),1) <> 3 Then
-	        xstr = xstr & agstrTblNm & "." & agstrKeyNm & " = " & aglngKigyoCd & " "
+	    	'M_業者企業食材_店舗毎の場合
+	    	if agstrKeyNm = "食材ID" then
+	    		xstr = xstr & agstrTblNm & "." & agstrKeyNm & " IN (SELECT 食材ID FROM M_業者企業食材 WHERE 業者CD=" & aglngKigyoCd & ") "
+	    	else
+	        	xstr = xstr & agstrTblNm & "." & agstrKeyNm & " = " & aglngKigyoCd & " "
+	        end if
 		End If
 		xstr = xstr & agstrWhere & " " & apstrGroup & " " & apstrOrder
 	end if
