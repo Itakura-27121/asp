@@ -3373,6 +3373,18 @@ Function afGetPerTenpoTankaUsing()
     
 End Function
 
+Function afGetIsPerTenpoTanka(byVal vIdx)
+'************************************************************************
+'*  関数名      : Function afGetIsPerTenpoTanka
+'*  機能概要    : asMeisaiDBResultの指定したデータが店舗毎単価であるか取得
+'*  引数        : byVal vIdx：asMeisaiDBResultのインデックス
+'*  戻り値      : True:店舗毎単価である、False:店舗毎単価でない
+'*  備考        :
+'*  更新履歴    : Rev 22.6.22   V2A9-488 トーホー様買掛システム（1次フェーズ）店舗毎単価対応 by 廣瀬
+'************************************************************************
+    afGetIsPerTenpoTanka = apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_PER_TENPO_TANKA_FLAG, vIdx) and cLng(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_HAISO_BUMON_CD, vIdx)) = 0
+End Function
+
 Sub asCreateHtml_MeisaiSearch()
 '************************************************************************
 '*  関数名      : Sub asCreateHtml_MeisaiSearch()
@@ -3536,7 +3548,6 @@ Response.Charset = "Shift_JIS"
 <input type="hidden" id="hidReuseGyotaiCd" 		value="<% cwStr(aplngGyotaiCd) %>">
 <input type="hidden" id="hidReuseTenpoCd" 		value="<% cwStr(aplngTenpoCd) %>">
 <input type="hidden" id="hidOutputCondition"    value="<% cwStr(aplngOutputCondition) %>">
-<input type="hidden" id="hidPerTenpoTankaUsing" value="<% cwStr(cfIIf(apPerTenpoTankaUsing, 1, 0)) %>" />
 <input type="hidden" id="hidSiyoShokuzaiKubun_work"       value="<% cwStr(aplngSiyoShokuzaiKubunValue) %>">
 <input type="hidden" id="hidGyotaiEndSiyoKubun_work"      value="<% cwStr(aplngGyotaiEndSiyoKubunValue) %>">
 <input type="hidden" id="hidKensakuKijunKubun_work"       value="<% cwStr(aplngKensakuKijunKubun) %>">
@@ -4007,6 +4018,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Shokuzai_Shokuzai(byVal vIdx)
 		<input type="hidden" id="strGyoshaShokuzaiCode_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOSHA_SHOKUZAI_CD, vIdx)) %>" />
 		<input type="hidden" id="lngShokuzaiID_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_SYOKUZAI_ID, vIdx)) %>" />
 		<input type="hidden" id="lngApprovalStatus_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_APPROVE_STATUS, vIdx)) %>" />
+        <input type="hidden" id="blnIsPerTenpoTanka_<% cwStr(vIdx) %>" value="<% cwStr(cfIIf(afGetIsPerTenpoTanka(vIdx), 1, 0)) %>" />
     </td>
 
     <% '営業所名' %>
@@ -4018,7 +4030,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Shokuzai_Shokuzai(byVal vIdx)
 
     <% '単価' %>
     <td class="<% cwStr(xFieldClass) %> cell_right" id="tdUnitPrice_<% cwStr(vIdx) %>" nowrap>
-        <% If apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_PER_TENPO_TANKA_FLAG, vIdx) And cLng(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_HAISO_BUMON_CD, vIdx)) = 0 Then %>
+        <% If afGetIsPerTenpoTanka(vIdx) Then %>
             <span style="float:left">
                 ※
             </span>
@@ -4354,6 +4366,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Gyotai_Gyotai(ByVal vIdx)
 		<input type="hidden" id="strGyoshaShokuzaiCode_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOSHA_SHOKUZAI_CD, vIdx)) %>" />
 		<input type="hidden" id="lngShokuzaiID_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_SYOKUZAI_ID, vIdx)) %>" />
 		<input type="hidden" id="lngApprovalStatus_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_APPROVE_STATUS, vIdx)) %>" />
+        <input type="hidden" id="blnIsPerTenpoTanka_<% cwStr(vIdx) %>" value="<% cwStr(cfIIf(afGetIsPerTenpoTanka(vIdx), 1, 0)) %>" />
     </td>
 	<td class="<% cwStr(xFieldClass) %> cell_left" id="tdKigyoShokuzaiCd_<% cwStr(vIdx) %>" nowrap>
         <a href="#" onclick="asOpenPopupDetailLayer(<% cwStr(vIdx) %>);">
@@ -4750,6 +4763,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Tenpo_Tenpo(ByVal vIdx)
 		<input type="hidden" id="strGyoshaShokuzaiCode_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_GYOSHA_SHOKUZAI_CD, vIdx)) %>" />
 		<input type="hidden" id="lngShokuzaiID_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_SYOKUZAI_ID, vIdx)) %>" />
 		<input type="hidden" id="lngApprovalStatus_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_APPROVE_STATUS, vIdx)) %>" />
+        <input type="hidden" id="blnIsPerTenpoTanka_<% cwStr(vIdx) %>" value="<% cwStr(cfIIf(afGetIsPerTenpoTanka(vIdx), 1, 0)) %>" />
     </td>
 	<td class="<% cwStr(xFieldClass) %> cell_left" id="tdKigyoShokuzaiCd_<% cwStr(vIdx) %>" nowrap>
         <a href="#" onclick="asOpenPopupDetailLayer(<% cwStr(vIdx) %>);">
@@ -4768,7 +4782,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Tenpo_Tenpo(ByVal vIdx)
     </td>
 
     <td class="<% cwStr(xFieldClass) %> cell_right" id="tdUnitPrice_<% cwStr(vIdx) %>" nowrap>
-        <% If apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_PER_TENPO_TANKA_FLAG, vIdx) And cLng(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_HAISO_BUMON_CD, vIdx)) = 0 Then %>
+        <% If afGetIsPerTenpoTanka(vIdx) Then %>
             <span style="float:left">
                 ※
             </span>

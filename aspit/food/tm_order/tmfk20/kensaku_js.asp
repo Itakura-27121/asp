@@ -1668,10 +1668,10 @@ function asOpenPopupDetailLayer(vlngRow){
     xDataMap["lngGyotaiCd"]           = $("#lngGyotaiCode_" + vlngRow).val();
     xDataMap["lngTenpoCd"]            = $("#lngTenpoCode_" + vlngRow).val();
     xDataMap["lngApprovalStatus"]     = $("#lngApprovalStatus_" + vlngRow).val();
+    xDataMap["blnIsPerTenpoTanka"] = $("#blnIsPerTenpoTanka_" + vlngRow).val();
     xDataMap["dateKijunDate"]         = $("#hidKijunDate").val();
     xDataMap["lngEnabledZaiko"]       = $("#hidEnabledZaiko").val();
     xDataMap["lngKensakuKijunKubun"]  = $("#hidKensakuKijunKubun_work").val();
-    xDataMap["blnPerTenpoTankaUsing"] = $("#hidPerTenpoTankaUsing").val();
     asDebugShowMap(xDataMap, "asOpenPopupDetailLayer")
     <%' AjaxŽÀs '%>
     csAspitLoad({
