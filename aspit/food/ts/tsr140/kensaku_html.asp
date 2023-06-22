@@ -12,6 +12,7 @@ Sub asCreateHtml_Kensaku()
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
+'*              : Rev 23.6.8   V2A9-72 FC請求の適格請求書対応（s-1017） by 鷺山
 '************************************************************************
     Dim xIdx
 
@@ -67,7 +68,7 @@ Sub asCreateHtml_Kensaku()
         <td class="cell_field" colspan="3">
             <% '--- 年 %>
 			<% if Trim(CStr(Session("ComType"))) = CON_ASPIT then %>
-                <input type="text" id="dateSeisanShiireFrom_Y" name="selYear" class="txtNum4" value="<%=cfYear(apdateSeisanShiireFrom)%>" maxlength="4" onchange="afGetYoubi();" style="vertical-align: middle;">
+                <input type="text" id="dateSeisanShiireFrom_Y" name="selYear" class="txtNum4" value="<%=cfYear(apdateSeisanShiireFrom)%>" maxlength="4" onchange="afGetYoubi();" style="vertical-align: middle;">年
 			<%Else %>
                 <select id="dateSeisanShiireFrom_Y" aspitdate="true">
                     <% Call csMakeNumberList(aplngLimitMinYear, P_CON_MAX_YEAR, 4, cfYear(apdateSeisanShiireFrom), NULL) %>
@@ -84,7 +85,7 @@ Sub asCreateHtml_Kensaku()
             　～　
             <% '--- 年 %>
 			<% if Trim(CStr(Session("ComType"))) = CON_ASPIT then %>
-                <input type="text" id="dateSeisanShiireTo_Y" name="selYear" class="txtNum4" value="<%=cfYear(apdateSeisanShiireTo)%>" maxlength="4" onchange="afGetYoubi();" style="vertical-align: middle;">
+                <input type="text" id="dateSeisanShiireTo_Y" name="selYear" class="txtNum4" value="<%=cfYear(apdateSeisanShiireTo)%>" maxlength="4" onchange="afGetYoubi();" style="vertical-align: middle;">年
 			<%Else %>
             <select id="dateSeisanShiireTo_Y" aspitdate="true">
                 <% Call csMakeNumberList(aplngLimitMinYear, P_CON_MAX_YEAR, 4, cfYear(apdateSeisanShiireFrom), NULL) %>
