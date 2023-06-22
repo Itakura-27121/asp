@@ -4018,7 +4018,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Shokuzai_Shokuzai(byVal vIdx)
 
     <% 'íPâø' %>
     <td class="<% cwStr(xFieldClass) %> cell_right" id="tdUnitPrice_<% cwStr(vIdx) %>" nowrap>
-        <% If apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_PER_TENPO_TANKA_FLAG, vIdx) Then %>
+        <% If apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_PER_TENPO_TANKA_FLAG, vIdx) And cLng(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_HAISO_BUMON_CD, vIdx)) = 0 Then %>
             <span style="float:left">
                 Å¶
             </span>
@@ -4768,7 +4768,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_Tenpo_Tenpo(ByVal vIdx)
     </td>
 
     <td class="<% cwStr(xFieldClass) %> cell_right" id="tdUnitPrice_<% cwStr(vIdx) %>" nowrap>
-        <% If apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_PER_TENPO_TANKA_FLAG, vIdx) Then %>
+        <% If apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_PER_TENPO_TANKA_FLAG, vIdx) And cLng(apMeisaiDBResult.RecordTbl(P_CON_MEISAI_IDX_HAISO_BUMON_CD, vIdx)) = 0 Then %>
             <span style="float:left">
                 Å¶
             </span>
