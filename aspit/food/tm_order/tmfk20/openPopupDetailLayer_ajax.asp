@@ -1033,14 +1033,30 @@ Function afGet_GyoshaShokuzaiMaster()
         Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
         Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
         Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+        xSql = xSql & "  , CASE WHEN M_企業仕入先.店舗毎単価使用区分 = 1 "
+        xSql = xSql & "    AND M_業者企業食材_店舗毎.適用開始日 <= ? "
+        xSql = xSql & "    AND ? <= M_業者企業食材_店舗毎.適用終了日 "
+        xSql = xSql & "      THEN CASE WHEN M_業者企業食材_店舗毎.新単価開始日 <= ? "
+        xSql = xSql & "        THEN M_業者企業食材_店舗毎.店舗新単価適用区分 "
+        xSql = xSql & "        ELSE M_業者企業食材_店舗毎.店舗旧単価適用区分 "
+        xSql = xSql & "      END "
+        xSql = xSql & "      ELSE CASE WHEN M_業者企業食材.新単価開始日 <= ? "
+        xSql = xSql & "        THEN M_業者企業食材.店舗新単価適用区分 "
+        xSql = xSql & "        ELSE M_業者企業食材.店舗旧単価適用区分 "
+        xSql = xSql & "      END "
+        xSql = xSql & "  END AS 店舗単価適用区分 "
+        Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+        Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+        Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+        Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
     Else
         xSql = xSql & "  , CASE WHEN M_業者企業食材.新単価開始日 > ? THEN M_業者企業食材.本部旧売価 ELSE M_業者企業食材.本部新売価 END AS 本部売価 "
         Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
         xSql = xSql & "  , CASE WHEN M_業者企業食材.新単価開始日 > ? THEN M_業者企業食材.店舗旧売価 ELSE M_業者企業食材.店舗新売価 END AS 店舗売価 "
         Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
+        xSql = xSql & "  , CASE WHEN M_業者企業食材.新単価開始日 > ? THEN M_業者企業食材.店舗旧単価適用区分 ELSE M_業者企業食材.店舗新単価適用区分 END AS 店舗単価適用区分"
+        Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
     End If
-    xSql = xSql & "  , CASE WHEN M_業者企業食材.新単価開始日 > ? THEN M_業者企業食材.店舗旧単価適用区分 ELSE M_業者企業食材.店舗新単価適用区分 END AS 店舗単価適用区分"
-    Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
     xSql = xSql & "  , M_業者企業食材.単価単位 "
     xSql = xSql & "  , M_業者企業食材.発注入数 "
     xSql = xSql & "  , M_業者企業食材.発注単位 "
@@ -1667,7 +1683,7 @@ Function afGet_UsingTanka_Tenpo()
         xSql = xSql & "          END "
         xSql = xSql & "        END "
     ELSE
-        xSql = xSql & "        THEN CASE TEMP_マスタ単価.店舗新単価適用区分 "
+        xSql = xSql & "        THEN CASE M_業者企業食材_店舗毎.店舗新単価適用区分 "
         xSql = xSql & "          WHEN 0 THEN ROUND(M_業者企業食材_店舗毎.本部新売価 * (1 + M_業者企業食材_店舗毎.店舗新売価 / 100) * 100, 0) / 100 "
         xSql = xSql & "          WHEN 1 THEN M_業者企業食材_店舗毎.店舗新売価 + M_業者企業食材_店舗毎.本部新売価 "
         xSql = xSql & "          ELSE M_業者企業食材_店舗毎.店舗新売価 "
@@ -1697,7 +1713,7 @@ Function afGet_UsingTanka_Tenpo()
         xSql = xSql & "          END "
         xSql = xSql & "        END "
     ELSE
-        xSql = xSql & "        THEN CASE TEMP_マスタ単価.店舗旧単価適用区分 "
+        xSql = xSql & "        THEN CASE M_業者企業食材_店舗毎.店舗旧単価適用区分 "
         xSql = xSql & "          WHEN 0 THEN ROUND(M_業者企業食材_店舗毎.本部旧売価 * (1 + M_業者企業食材_店舗毎.店舗旧売価 / 100) * 100, 0) / 100 "
         xSql = xSql & "          WHEN 1 THEN M_業者企業食材_店舗毎.店舗旧売価 + M_業者企業食材_店舗毎.本部旧売価 "
         xSql = xSql & "          ELSE M_業者企業食材_店舗毎.店舗旧売価 "
