@@ -89,7 +89,7 @@ Sub asGetRequestParametersFromInput()
     aplngZaikoExists                    = apRequestDataMap.GetLng("lngEnabledZaiko", 0)
     aplngRowIndex                       = apRequestDataMap.GetLng("lngRowIndex", 0)
     aplngApprovalStatus                 = apRequestDataMap.GetLng("lngApprovalStatus", 0)
-    apblnPerTenpoTankaUsing             = apRequestDataMap.GetBool("blnPerTenpoTankaUsing")
+    apblnIsPerTenpoTanka                = apRequestDataMap.GetBool("blnIsPerTenpoTanka")
 End Sub
 
 
@@ -3729,7 +3729,7 @@ Sub asCreateHtml_ContentsSub_ShokuzaiDetail()
                 <% If xblnTankaAri Then %>
                 Œ»İİ’è‚µ‚Ä‚¢‚é–{•””„‰¿E“X•Ü”„‰¿Fy<% cwStr(xstrTekiyouShokuzai) %>z&nbsp;&nbsp;&nbsp;–{•”@<% cwStr(xstrTekiyouHonbuTanka & "‰~") %>&nbsp;&nbsp;&nbsp;“X•Ü@<% cwStr(xstrTekiyouTenpoTanka & "‰~") %>
                 <% End If %>
-                <% If xblnTankaAri AND aplngKensakuKijunKubun <> P_CON_DISPLAY_GYOTAI_BASE AND apblnPerTenpoTankaUsing Then %>
+                <% If xblnTankaAri AND apblnIsPerTenpoTanka Then %>
                     @¦“X•Ü–ˆ’P‰¿
                 <% End If %>
             </td>

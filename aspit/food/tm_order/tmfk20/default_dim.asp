@@ -189,7 +189,7 @@ Dim apstrPdfName                'PDFファイル名
 
     Dim aplngRowIndex               '検索結果行番号（詳細レイヤに引渡し）
     Dim aplngApprovalStatus         '承認ステータス（詳細レイヤに引渡し）
-    Dim apblnPerTenpoTankaUsing     '店舗毎単価使用有無（詳細レイヤに引き渡し）
+    Dim apblnIsPerTenpoTanka        '店舗毎単価使用有無（詳細レイヤに引き渡し）
     
     '詳細レイヤ表示用
     Dim apShokuzaiSetteiKubun       '使用食材設定区分取得結果
