@@ -1002,6 +1002,7 @@ Function afGet_GyoshaShokuzaiMaster()
     xSql = xSql & "  , M_業者企業食材.新単価開始日 "
     If aplngKensakuKijunKubun <> P_CON_DISPLAY_GYOTAI_BASE Then
         xSql = xSql & "  , CASE WHEN M_企業仕入先.店舗毎単価使用区分 = 1 "
+        xSql = xSql & "    AND ISNULL(M_業者企業食材_店舗毎.適用開始日, '') <> '' "
         xSql = xSql & "    AND M_業者企業食材_店舗毎.適用開始日 <= ? "
         xSql = xSql & "    AND ? <= M_業者企業食材_店舗毎.適用終了日 "
         xSql = xSql & "      THEN CASE WHEN M_業者企業食材_店舗毎.新単価開始日 <= ? "
@@ -1018,6 +1019,7 @@ Function afGet_GyoshaShokuzaiMaster()
         Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
         Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
         xSql = xSql & "  , CASE WHEN M_企業仕入先.店舗毎単価使用区分 = 1 "
+        xSql = xSql & "    AND ISNULL(M_業者企業食材_店舗毎.適用開始日, '') <> '' "
         xSql = xSql & "    AND M_業者企業食材_店舗毎.適用開始日 <= ? "
         xSql = xSql & "    AND ? <= M_業者企業食材_店舗毎.適用終了日 "
         xSql = xSql & "      THEN CASE WHEN M_業者企業食材_店舗毎.新単価開始日 <= ? "
@@ -1034,6 +1036,7 @@ Function afGet_GyoshaShokuzaiMaster()
         Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
         Call xParameterList.AddVarchar(apdateKijunDate, 10)      '基準日, varchar(10)
         xSql = xSql & "  , CASE WHEN M_企業仕入先.店舗毎単価使用区分 = 1 "
+        xSql = xSql & "    AND ISNULL(M_業者企業食材_店舗毎.適用開始日, '') <> '' "
         xSql = xSql & "    AND M_業者企業食材_店舗毎.適用開始日 <= ? "
         xSql = xSql & "    AND ? <= M_業者企業食材_店舗毎.適用終了日 "
         xSql = xSql & "      THEN CASE WHEN M_業者企業食材_店舗毎.新単価開始日 <= ? "
@@ -1646,6 +1649,7 @@ Function afGet_UsingTanka_Tenpo()
     xSql = ""
     xSql = xSql & "SELECT "
     xSql = xSql & "  CASE WHEN M_企業仕入先.店舗毎単価使用区分 = 1 "
+    xSql = xSql & "  AND ISNULL(M_業者企業食材_店舗毎.適用開始日, '') <> '' "
     xSql = xSql & "  AND M_業者企業食材_店舗毎.適用開始日 <= ? "
     xSql = xSql & "  AND ? <= M_業者企業食材_店舗毎.適用終了日 "
     xSql = xSql & "    THEN CASE WHEN M_業者企業食材_店舗毎.新単価開始日 <= ? "
@@ -1658,6 +1662,7 @@ Function afGet_UsingTanka_Tenpo()
     Call xParameterList.AddVarchar(apdateKijunDate, 10)         '基準日, varchar(10)
     Call xParameterList.AddVarchar(apdateKijunDate, 10)         '基準日, varchar(10)
     xSql = xSql & " ,CASE WHEN M_企業仕入先.店舗毎単価使用区分 = 1 "
+    xSql = xSql & "  AND ISNULL(M_業者企業食材_店舗毎.適用開始日, '') <> '' "
     xSql = xSql & "  AND M_業者企業食材_店舗毎.適用開始日 <= ? "
     xSql = xSql & "  AND ? <= M_業者企業食材_店舗毎.適用終了日 "
     xSql = xSql & "    THEN CASE WHEN M_業者企業食材_店舗毎.新単価開始日 <= ? "
