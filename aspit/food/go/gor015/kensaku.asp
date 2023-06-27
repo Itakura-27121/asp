@@ -7,8 +7,7 @@
 '*  版数            : 001
 '*  機能概要        : 検索画面を表示
 '*  備考            :
-'*  更新履歴        : 2006/08/09 Ver 6.8.9 新規作成  by T.Yoshimura
-'*                  : 2011/02/24 Rev 11.2.24 FC請求改善対応 by M.Iiduka
+'*  更新履歴        : 2023/06/27 Ver 23.6.27 新規作成 by 阿部
 '************************************************************************
 %>
 <%
@@ -88,60 +87,6 @@ function afInitialize()
 		apHyoujiKensu=15;
 	}
 	frmKensaku.selHyoujiKensuList.value = apHyoujiKensu;
-	//伝票出力単位
-	var apDenpyoTani = csGetCookie("DefaultDenpyoTani");
-	if (apDenpyoTani==""){
-		apDenpyoTani=0;
-	}
-	frmKensaku.rdoDenpyoTani[apDenpyoTani].checked = true;
-	//Cookie取得（合計出力単位）
-	afCheckBoxGetCookie(frmKensaku.chkGokeiHiduke, "DefaultGokeiHiduke", true)
-	afCheckBoxGetCookie(frmKensaku.chkGokeiShiire, "DefaultGokeiShiire", true)
-	afCheckBoxGetCookie(frmKensaku.chkGokeiTenpo, "DefaultGokeiTenpo", true)
-	//Cookie取得（改頁条件）
-	afCheckBoxGetCookie(frmKensaku.chkPageNyukin, "DefaultPageNyukin", false)
-	afCheckBoxGetCookie(frmKensaku.chkPageSiiresaki, "DefaultPageSiiresaki", false)
-	afCheckBoxGetCookie(frmKensaku.chkPageTenpo, "DefaultPageTenpo", false)
-	afCheckBoxGetCookie(frmKensaku.chkPageSaisyukei, "DefaultPageSaisyukei", false)
-	//2頁目以降のﾍｯﾀﾞｰ
-	var apHeader = csGetCookie("DefaultHeader");
-	if (apHeader==""){
-		apHeader=0;
-	}
-	frmKensaku.rdoHeader[apHeader].checked = true;
-	
-	changeListValues();
-}
-function afCheckBoxGetCookie(checkbox, key, defaultCheck)
-{
-	if (defaultCheck) {
-		if (csGetCookie(key) == "false") {
-			checkbox.checked = false;
-		} else {
-			checkbox.checked = true;
-		}
-	} else {
-		if (csGetCookie(key) == "true") {
-			checkbox.checked = true;
-		} else {
-			checkbox.checked = false;
-		}
-	}
-}
-
-// 値変更時の処理
-function changeListValues() {
-	// 合計出力単位の値を元に、改頁条件の有効無効切り替え
-	if (frmKensaku.chkGokeiShiire.checked) {
-		frmKensaku.chkPageSiiresaki.disabled = false;
-	} else {
-		frmKensaku.chkPageSiiresaki.disabled = true;
-	}
-	if (frmKensaku.chkGokeiTenpo.checked) {
-		frmKensaku.chkPageTenpo.disabled = false;
-	} else {
-		frmKensaku.chkPageTenpo.disabled = true;
-	}
 }
 
 // 入力リセットの処理
@@ -149,6 +94,7 @@ function resetFunction() {
 	frmKensaku.reset();
 	afInitialize();
 }
+
 // 発行/再発行時の検索条件チェック
 function afCheckCondition()
 {
@@ -178,38 +124,8 @@ function afCheckCondition()
 	//Cookie格納（表示件数）
 	var apHyoujiKensu = frmKensaku.selHyoujiKensuList.value;
 	csSetCookie("DefaultKensu",apHyoujiKensu);
-	//Cookie格納（伝票出力単位）
-	if (frmKensaku.rdoDenpyoTani[1].checked) {
-		csSetCookie("DefaultDenpyoTani",1);
-	} else if (frmKensaku.rdoDenpyoTani[2].checked) {
-		csSetCookie("DefaultDenpyoTani",2);
-	} else {
-		csSetCookie("DefaultDenpyoTani",0);
-	}
-	//Cookie格納（合計出力単位）
-	afCheckBoxSetCookie(frmKensaku.chkGokeiHiduke, "DefaultGokeiHiduke")
-	afCheckBoxSetCookie(frmKensaku.chkGokeiShiire, "DefaultGokeiShiire")
-	afCheckBoxSetCookie(frmKensaku.chkGokeiTenpo, "DefaultGokeiTenpo")
-	//Cookie格納（改頁条件）
-	afCheckBoxSetCookie(frmKensaku.chkPageNyukin, "DefaultPageNyukin")
-	afCheckBoxSetCookie(frmKensaku.chkPageSiiresaki, "DefaultPageSiiresaki")
-	afCheckBoxSetCookie(frmKensaku.chkPageTenpo, "DefaultPageTenpo")
-	afCheckBoxSetCookie(frmKensaku.chkPageSaisyukei, "DefaultPageSaisyukei")
-	//Cookie格納（伝票出力単位）
-	if (frmKensaku.rdoHeader[1].checked) {
-		csSetCookie("DefaultHeader",1);
-	} else {
-		csSetCookie("DefaultHeader",0);
-	}
+
 	return true;
-}
-function afCheckBoxSetCookie(checkbox, key)
-{
-	if (checkbox.checked) {
-		csSetCookie(key, "true");
-	} else {
-		csSetCookie(key, "false");
-	}
 }
 
 // プレビューウィンドウオブジェクト
@@ -369,37 +285,6 @@ function csGetDayname(){
 	</tr>
 	<tr HEIGHT="24px">
 		<td NOWRAP>
-			<font color="white">伝票出力単位</font>
-		</td>
-		<td NOWRAP colspan="2">
-			<input type="radio" name="rdoDenpyoTani" value="0" checked>明細
-			<input type="radio" name="rdoDenpyoTani" value="1">伝票
-			<input type="radio" name="rdoDenpyoTani" value="2">合計のみ
-		</td>
-	</tr>
-	<tr HEIGHT="24px">
-		<td NOWRAP>
-			<font color="white">合計出力単位</font>
-		</td>
-		<td NOWRAP colspan="2">
-			<input type="checkbox" name="chkGokeiHiduke" value="1" onclick="changeListValues()">日付
-			<input type="checkbox" name="chkGokeiShiire" value="2" onclick="changeListValues()">仕入先
-			<input type="checkbox" name="chkGokeiTenpo" value="4" onclick="changeListValues()">店舗
-		</td>
-	</tr>
-	<tr HEIGHT="24px">
-		<td NOWRAP>
-			<font color="white">改頁条件</font>
-		</td>
-		<td NOWRAP colspan="2">
-			<input type="checkbox" name="chkPageNyukin" value="1">入金
-			<input type="checkbox" name="chkPageSiiresaki" value="4">仕入先
-			<input type="checkbox" name="chkPageTenpo" value="2">店舗
-			<input type="checkbox" name="chkPageSaisyukei" value="8">最終計
-		</td>
-	</tr>
-	<tr HEIGHT="24px">
-		<td NOWRAP>
 			<font color="white">発行日</font>
 		</td>
 		<td NOWRAP colspan="2">
@@ -439,15 +324,6 @@ function csGetDayname(){
 		end if
 	next
 %>			</select>日&nbsp;<font id=WeekName></font>
-		</td>
-	</tr>
-	<tr HEIGHT="24px">
-		<td NOWRAP>
-			<font color="white">2頁目以降のﾍｯﾀﾞｰ</font>
-		</td>
-		<td NOWRAP colspan="2">
-			<input type="radio" name="rdoHeader" value="1">有
-			<input type="radio" name="rdoHeader" value="0" checked>無
 		</td>
 	</tr>
 	</table>
