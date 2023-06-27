@@ -2307,7 +2307,7 @@ function asToggle_BaseSettingBankSelectView(vActiveFlag){
 function asToggle_BaseSettingTaxSanteiKubunSelectView(vActiveFlag){
     if(vActiveFlag) {
         $("input[name='intTaxSanteiKubun']").prop("disabled",false);      
-            if (!$("input[name='intKigyoTekikakuSeikyusho_TaxSanteiKubun']").prop("checked")) {
+        if (!$("input[name='intKigyoTekikakuSeikyusho_TaxSanteiKubun']").prop("checked")) {
             $("#intTaxSanteiKubun_0").prop("checked",true);
         }
     } else {
