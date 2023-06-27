@@ -138,8 +138,7 @@ $(function(){
             asOnClickKigyoShiiresakiUpdate(xName);
             break;
         case "imgKigyoTekikakuSeikyusho_DateZigyosyaNo_Calender":    <%' 『企業発行適格請求書_事業者登録番号出力適用日』（企業仕入先設定レイヤ・カレンダー） '%>  
-            //TODO:ASPITの回答により、カレンダー年の最大値と最小値をセット              
-            apKigyoTekikakuSeikyusho_DateZigyosyaNo = cfCreateDateObj("lngKigyoTekikakuSeikyusho_DateZigyosyaNo", "企業発行適格請求書_事業者登録番号出力適用日","","","",($("#selKigyoTekikakuSeikyusho_ZigyosyaKubun").offset().top) - <% cwStr(P_CON_TOP_KIGYO_TEKIKAKU_SEIKYUSYO_DATE_ZIGYOSYA_TOUROKU_NUM_CALENDER) %>);   
+            apKigyoTekikakuSeikyusho_DateZigyosyaNo = cfCreateDateObj("lngKigyoTekikakuSeikyusho_DateZigyosyaNo", "企業発行適格請求書_事業者登録番号出力適用日", "", $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y").val(), $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y").val(), ($("#selKigyoTekikakuSeikyusho_ZigyosyaKubun").offset().top) - <% cwStr(P_CON_TOP_KIGYO_TEKIKAKU_SEIKYUSYO_DATE_ZIGYOSYA_TOUROKU_NUM_CALENDER) %>);
             apKigyoTekikakuSeikyusho_DateZigyosyaNo.showCalendar();
             break;
         case "imgSetting_Delete":    <%'『削除』（企業仕入先設定レイヤ・ボタン） '%>
