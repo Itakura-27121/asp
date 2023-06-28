@@ -704,7 +704,11 @@ Dim EigyoCD
 	    If Right(Session("PROCID"),1) <> 3 Then
 	        agstrWhere = " AND "
 		End If
-		agstrWhere = agstrWhere & agSearchKey & " BETWEEN '" & Request("hidDayFrom") & "' AND '" & Request("hidDayTo") & "' "
+		if agSearchKey = "Šé‹Æ”½‰f“ú•t" then
+			agstrWhere = agstrWhere & agSearchKey & " BETWEEN '" & Request("hidDayFrom") & " 00:00:00' AND '" & Request("hidDayTo") & " 99:99:99' "
+		else
+			agstrWhere = agstrWhere & agSearchKey & " BETWEEN '" & Request("hidDayFrom") & "' AND '" & Request("hidDayTo") & "' "
+		end if
 	    If Right(Session("PROCID"),1) = 3 And agintComboKbn <> 0 Then
 	    'SVRƒƒOƒCƒ“
 	        '“X•ÜCSVæ“¾
