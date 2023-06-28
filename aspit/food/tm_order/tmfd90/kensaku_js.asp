@@ -133,7 +133,7 @@ $(function(){
     apKensakuOnLoadParameter = cfCreateParameterObj();
     apEigyoshoInfoSettingKensakuParameter = cfCreateParameterObj("frmEigyoshoInfoSettingKensaku");    
     <%'DateObj取得'%>
-     apDateZigyosyaNo = cfCreateDateObj("dateZigyosyaNo", "事業者登録番号出力適用日");   
+    apDateZigyosyaNo = cfCreateDateObj("dateZigyosyaNo", "事業者登録番号出力適用日");   
     
     
 
@@ -322,6 +322,7 @@ $(function(){
                 break;
                 
             case "imgDateZigyosyaNo_Calender":    <%' 『事業者登録番号出力適用日』（基本設定レイヤ・カレンダー） '%>
+                apDateZigyosyaNo = cfCreateDateObj("lngKigyoTekikakuSeikyusho_DateZigyosyaNo", "企業発行適格請求書_事業者登録番号出力適用日", "", $("#dateZigyosyaNo_Y").val(), $("#dateZigyosyaNo_Y").val());            
                 apDateZigyosyaNo.showCalendar();
                 break;
 
@@ -2305,8 +2306,8 @@ function asToggle_BaseSettingBankSelectView(vActiveFlag){
 %>
 function asToggle_BaseSettingTaxSanteiKubunSelectView(vActiveFlag){
     if(vActiveFlag) {
-        $("input[name='intTaxSanteiKubun']").prop("disabled",false);
-        if($("input[name='intTaxSanteiKubun']:checked").val() === undefined) {
+        $("input[name='intTaxSanteiKubun']").prop("disabled",false);      
+        if (!$("input[name='intKigyoTekikakuSeikyusho_TaxSanteiKubun']").prop("checked")) {
             $("#intTaxSanteiKubun_0").prop("checked",true);
         }
     } else {
