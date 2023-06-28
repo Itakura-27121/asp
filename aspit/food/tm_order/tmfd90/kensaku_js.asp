@@ -1048,7 +1048,6 @@ function asOnClickBaseSettingUpdate() {
         break;
     }
     
-    //todo:既存アラート「更新してもよろしいですか？」を表示するか否かASPITに問い合わせ中。回答によっては処理が変更になる可能性あり。
     if (!confirm(MSG_COMF003)) {
         return false;
     }
