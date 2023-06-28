@@ -123,8 +123,7 @@ Sub asMakeHTML
 '*  機能概要    : HTML作成処理
 '*  引数        : 無し
 '*  備考        :
-'*  更新履歴    : 2006/08/09 Ver 6.8.9 新規作成  by T.Yoshimura
-'*              : Rev 22.1.7   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*  更新履歴    : 2023/06/27 Ver 23.6.27 適格請求書対応  by 阿部
 '************************************************************************
 Dim xPage			'現在ページ
 Dim xPageMax		'総ページ数
@@ -270,62 +269,162 @@ function allClear() {
 	 BORDERCOLORLIGHT="<% = GO_TABLE_BORDERCOLORLIGHT %>">
 	<colgroup ALIGN="center" WIDTH="30px" BGCOLOR="<% = GO_TABLE_FIELD %>"></colgroup>
 	<colgroup ALIGN="right" WIDTH="75px" BGCOLOR="<% = GO_TABLE_FIELD %>"></colgroup>
+    <colgroup ALIGN="left" BGCOLOR="<% = GO_TABLE_FIELD %>"></colgroup>
 	<colgroup ALIGN="right" WIDTH="75px" BGCOLOR="<% = GO_TABLE_FIELD %>"></colgroup>
 	<colgroup ALIGN="right" WIDTH="75px" BGCOLOR="<% = GO_TABLE_FIELD %>"></colgroup>
-	<colgroup ALIGN="left" BGCOLOR="<% = GO_TABLE_FIELD %>"></colgroup>
+	<colgroup ALIGN="right" WIDTH="75px" BGCOLOR="<% = GO_TABLE_FIELD %>"></colgroup>
 	<colgroup ALIGN="right" WIDTH="100px" BGCOLOR="<% = GO_TABLE_FIELD %>"></colgroup>
 	<tr BGCOLOR="<% = GO_TABLE_TITLE %>">
-		<td ALIGN="center">
+        <td ALIGN="center">
 			<font color="white">出力</font>
+		</td>
+        <td ALIGN="center">
+			<font color="white">企業ｺｰﾄﾞ</font>
+		</td>
+        <td ALIGN="center">
+			<font color="white">名称</font>
+		</td>
+        <td ALIGN="center">
+			<font color="white">締年月</font>
+		</td>
+        <td ALIGN="center">
+			<font color="white">請求書区分</font>
 		</td>
 		<td ALIGN="center">
 			<font color="white">請求書番号</font>
-		</td>
-		<td ALIGN="center">
-			<font color="white">締年月</font>
-		</td>
-		<td ALIGN="center">
-			<font color="white">企業ｺｰﾄﾞ</font>
-		</td>
-		<td ALIGN="center">
-			<font color="white">名称</font>
 		</td>
 		<td ALIGN="center">
 			<font color="white">請求金額</font>
 		</td>
 	</tr>
 <%
-	for xIdx = 0 to UBound(agSeikyushoTbl,2)
+    Dim xKigyoCd '企業コード
+    Dim xShimeYearMonth '締年月
+    Dim xRowspanFlg '行結合判定用
+    Dim xCellRowspan() '行結合情報格納用
+    Dim xIdy
+
+    Redim xCellRowspan(1,0)
+
+    '企業コード・締年月が同一のレコードの明細行の一部（出力・企業ｺｰﾄﾞ・名称・締年月）を結合するための情報を格納する
+	For xIdx = 0 To Ubound(agSeikyushoTbl,2)      
+		If xIdx = 0 Or (xIdx <> 0 And (Clng(xKigyoCd) <> Clng(agSeikyushoTbl(3,xIdx)) Or xShimeYearMonth <> agSeikyushoTbl(2,xIdx))) Then
+			If xIdx <> 0 Then
+				Redim Preserve xCellRowspan(1,Ubound(xCellRowspan,2)+1)
+			End If
+			If xCellRowspan(1,Ubound(xCellRowspan,2)) = "" Then
+				xCellRowspan(1,Ubound(xCellRowspan,2)) = CLng(xCellRowspan(1,Ubound(xCellRowspan,2))) + 1
+			End If
+		Else
+			xCellRowspan(0,Ubound(xCellRowspan,2)) = Clng(agSeikyushoTbl(3,xIdx))
+			xCellRowspan(1,Ubound(xCellRowspan,2)) = CLng(xCellRowspan(1,Ubound(xCellRowspan,2))) + 1 
+		End If
+
+		xKigyoCd = agSeikyushoTbl(3,xIdx)
+        xShimeYearMonth = agSeikyushoTbl(2,xIdx) 
+	Next
+
+    xKigyoCd = agSeikyushoTbl(3,0)
+    xShimeYearMonth = agSeikyushoTbl(2,0)
+
+    '明細行のHTML作成
+	For xIdx = 0 to UBound(agSeikyushoTbl,2)
+        If xIdx = 0 Or (xIdx <> 0 And (Clng(xKigyoCd) <> Clng(agSeikyushoTbl(3,xIdx)) Or xShimeYearMonth <> agSeikyushoTbl(2,xIdx))) Then
+	        xRowspanFlg = True 
+        Else
+            xRowspanFlg = False
+	    End If
 %>	<tr>
-		<td><!--出力-->
+        
+<%        
+        '企業コード・締年月が同一のレコードは明細行の一部（出力・企業ｺｰﾄﾞ・名称・締年月）の結合を行う
+        If xRowspanFlg then
+%>          <!--出力-->
+		    <td 
+<%           For xIdy = 0 To Ubound(xCellRowspan,2)
+			    If xCellRowspan(0,xIdy) = Clng(agSeikyushoTbl(3,xIdx)) Then 
+%>
+			        rowspan="<%=xCellRowspan(1,xIdy)%>"
+<%                  Exit For
+			    End If
+			 Next
+%>          >
+<%      
+		    If agSeikyushoTbl(7,xIdx) = "1" then
+%>		    	<input type="checkbox" name="chkSelect" id="chkSelect_<%=xIdx%>" value="<% = agSeikyushoTbl(5,xIdx) %>" checked>
 <%
-		if agSeikyushoTbl(7,xIdx) = "1" then
-%>			<input type="checkbox" name="chkSelect" id="chkSelect_<%=xIdx%>" value="<% = agSeikyushoTbl(5,xIdx) %>" checked>
+		    Else
+%>		    	<input type="checkbox" name="chkSelect" id="chkSelect_<%=xIdx%>" value="<% = agSeikyushoTbl(5,xIdx) %>">
 <%
-		else
-%>			<input type="checkbox" name="chkSelect" id="chkSelect_<%=xIdx%>" value="<% = agSeikyushoTbl(5,xIdx) %>">
+		    End If
+
+%>		        <input type="hidden" name="hidAllSelect" value="<% = agSeikyushoTbl(5,xIdx) %>">
+		    </td>
+
+            <!--企業ｺｰﾄﾞ-->
+		    <td 
+<%           For xIdy = 0 To Ubound(xCellRowspan,2)
+			    If xCellRowspan(0,xIdy) = Clng(agSeikyushoTbl(3,xIdx)) Then 
+%>
+			        rowspan="<%=xCellRowspan(1,xIdy)%>"
+<%                  Exit For
+			    End If
+			 Next
+%>          >
+			    <% = agSeikyushoTbl(3,xIdx) %> 
+		    </td>
+
+            <!--名称-->
+		    <td 
+<%           For xIdy = 0 To Ubound(xCellRowspan,2)
+			    If xCellRowspan(0,xIdy) = Clng(agSeikyushoTbl(3,xIdx)) Then 
+%>
+			        rowspan="<%=xCellRowspan(1,xIdy)%>"
+<%                  Exit For
+			    End If
+			 Next
+%>          >
+			    <% = agSeikyushoTbl(4,xIdx) %>
+		    </td>
+
+        <!--締年月-->
+		    <td 
+<%           For xIdy = 0 To Ubound(xCellRowspan,2)
+			    If xCellRowspan(0,xIdy) = Clng(agSeikyushoTbl(3,xIdx)) Then 
+%>
+			        rowspan="<%=xCellRowspan(1,xIdy)%>"
+<%                  Exit For
+			    End If
+			 Next
+%>          >
+			    <% = agSeikyushoTbl(2,xIdx) %>
+		    </td>
+<%      End If
+%> 
+        <td><!--請求書区分-->
 <%
-		end if
-%>			<input type="hidden" name="hidAllSelect" value="<% = agSeikyushoTbl(5,xIdx) %>">
+            Select Case agSeikyushoTbl(9,xIdx)
+            Case 1
+                Response.Write "一括"
+            Case 2
+                Response.Write "仕入分"
+            Case 3
+                Response.Write "その他"
+            End Select
+%>	
 		</td>
 		<td><!--請求書番号-->
 			<% = agSeikyushoTbl(5,xIdx) %>
-		</td>
-		<td><!--締年月-->
-			<% = agSeikyushoTbl(2,xIdx) %>
-		</td>
-		<td><!--企業ｺｰﾄﾞ-->
-			<% = agSeikyushoTbl(3,xIdx) %>
-		</td>
-		<td><!--名称-->
-			<% = agSeikyushoTbl(4,xIdx) %>
 		</td>
 		<td><!--請求金額-->
 			<% = FormatNumber(agSeikyushoTbl(6,xIdx),vbFalse,vbTrue,vbFalse,vbTrue) %>
 		</td>
 	</tr>
 <%
-	next
+        '行結合判定用
+        xKigyoCd = agSeikyushoTbl(3,xIdx)
+        xShimeYearMonth = agSeikyushoTbl(2,xIdx)
+	Next
 %>	</table>
 	<input type="hidden" id="maxIndex" value="<% =UBound(agSeikyushoTbl,2) %>">
 	<input type="hidden" name="selHyoujiKensuList" value="<% =agintHyoujiKensu %>">
@@ -379,7 +478,7 @@ function afCreateWkData
 '*  引数        : 無し
 '*  戻り値      : True:成功、False:エラー発生
 '*  備考        :
-'*  更新履歴    : 2006/08/09 Ver 6.8.9 新規作成  by T.Yoshimura
+'*  更新履歴    : 2023/06/27 Ver 23.6.27 適格請求書対応  by 阿部
 '************************************************************************
 'Request変数
 Dim apstrYYYYMMFrom		'請求年月From
@@ -435,88 +534,42 @@ Dim xRecCont		'処理レコード数
 	if Not(IsNumeric(aplngSeikyuCdTo)) then
 		aplngSeikyuCdTo = 999999
 	end if
-	
-	apintDenpyoTani = afGetRequestInt("rdoDenpyoTani", 0, 2)
-'	apintGokeiTani = afGetRequestInt("rdoGokeiTani", 0, 3)
-'	xSyuturyokuTani = apintDenpyoTani + (apintGokeiTani * 3)
-	apintHeader = Request("rdoHeader")
+
 	if apstrPreview = "" then
 		apstrPreview = Request("selPreviewYear") & "/" & Right("00" & Request("selPreviewMonth"),2) & "/" & Right("00" & Request("selPreviewDay"),2)
 	end if
-
-	if Request("chkGokeiHiduke") = "1" then
-		apintGokeiHiduke = 1
-	else
-		apintGokeiHiduke = 0
-	end if
-	if Request("chkGokeiShiire") = "2" then
-		apintGokeiShiire = 2
-	else
-		apintGokeiShiire = 0
-	end if
-	if Request("chkGokeiTenpo") = "4" then
-		apintGokeiTenpo = 4
-	else
-		apintGokeiTenpo = 0
-	end if
-	xSyuturyokuTani = apintGokeiHiduke + apintGokeiShiire + apintGokeiTenpo + (apintDenpyoTani * 8)
-	
-	if Request("chkPageNyukin") = "1" then
-		apintPageNyukin = 1
-	else
-		apintPageNyukin = 0
-	end if
-	if Request("chkPageTenpo") = "2" then
-		apintPageTenpo = 2
-	else
-		apintPageTenpo = 0
-	end if
-	if Request("chkPageSiiresaki") = "4" then
-		apintPageSiiresaki = 4
-	else
-		apintPageSiiresaki = 0
-	end if
-	if Request("chkPageSaisyukei") = "8" then
-		apintPageSaisyukei = 8
-	else
-		apintPageSaisyukei = 0
-	end if
-	xPageKey = apintPageNyukin + apintPageTenpo + apintPageSiiresaki + apintPageSaisyukei
 	
 	'SQL文
-	xSql = "INSERT INTO SVO_FC請求書再発行 "
+	xSql = "INSERT INTO SVO_FC請求書再発行2023 "
 	xSql = xSql & "(SESSIONID,作成日時,請求年月,FCｼﾞｰ企業CD,請求書名称,請求書番号,請求金額 "
-	xSql = xSql & ",出力区分,出力単位,改頁Key,発行日,ﾍｯﾀﾞ表示切替) "
+	xSql = xSql & ",出力区分,発行日,請求書区分) "
 	xSql = xSql & "SELECT '" & Session.SessionID & "' AS SESSIONID"
 	xSql = xSql & ", '" & agstrSysDateTime & "' AS 作成日時"
 	xSql = xSql & ", LEFT(請求締日, 7) AS 請求年月"
-	xSql = xSql & ", O_FC請求書.[FCｵｰﾅｰ企業CD] AS [FCｼﾞｰ企業CD]"
+	xSql = xSql & ", O_FC請求書2023.[FCｵｰﾅｰ企業CD] AS [FCｼﾞｰ企業CD]"
 	xSql = xSql & ", ISNULL(W_FC管理.請求書名称, W_企業.企業名称) AS 請求書名称"
 	xSql = xSql & ", 請求書番号"
 	xSql = xSql & ", 今回請求金額 + 今回請求消費税額 AS 請求金額"
-	'xSql = xSql & ", 
 	if agintPhase = "9" then
 		xSql = xSql & ", 1 AS 出力区分"
 	else
 		xSql = xSql & ", 0 AS 出力区分"
 	end if
-	xSql = xSql & ", " & xSyuturyokuTani & " AS 出力単位"
-	xSql = xSql & ", " & xPageKey & " AS 改頁Key"
 	xSql = xSql & ",'" & apstrPreview & "' AS 発行日"
-	xSql = xSql & ", " & apintHeader & " AS ﾍｯﾀﾞ表示切替"
-	xSql = xSql & " FROM O_FC請求書"
+    xSql = xSql & ", O_FC請求書2023.請求書区分"
+	xSql = xSql & " FROM O_FC請求書2023"
 	xSql = xSql & " LEFT JOIN (SELECT 企業CD,企業名称 FROM M_企業) W_企業"
-	xSql = xSql & " ON O_FC請求書.[FCｵｰﾅｰ企業CD] = W_企業.企業CD"
+	xSql = xSql & " ON O_FC請求書2023.[FCｵｰﾅｰ企業CD] = W_企業.企業CD"
 	xSql = xSql & " LEFT JOIN (SELECT [FCｵｰﾅｰ企業CD],CASE 請求書名称 WHEN '' THEN NULL ELSE 請求書名称 END AS 請求書名称"
-	xSql = xSql & " FROM M_FC管理 WHERE 企業CD = " & Session("wk_ComCD")
+	xSql = xSql & " FROM M_FC管理2023 WHERE 企業CD = " & Session("wk_ComCD")
 	xSql = xSql & ") W_FC管理"
-	xSql = xSql & " ON O_FC請求書.[FCｵｰﾅｰ企業CD] = W_FC管理.[FCｵｰﾅｰ企業CD]"
+	xSql = xSql & " ON O_FC請求書2023.[FCｵｰﾅｰ企業CD] = W_FC管理.[FCｵｰﾅｰ企業CD]"
 	xSql = xSql & " "
-	xSql = xSql & "WHERE O_FC請求書.企業CD = " & Session("wk_ComCD")
+	xSql = xSql & "WHERE O_FC請求書2023.企業CD = " & Session("wk_ComCD")
 	xSql = xSql & " AND LEFT(請求締日, 7) >= '" & apstrYYYYMMFrom & "'"
 	xSql = xSql & " AND LEFT(請求締日, 7) <= '" & apstrYYYYMMTo & "'"
-	xSql = xSql & " AND O_FC請求書.[FCｵｰﾅｰ企業CD] >= " & aplngKigyoCdFrom
-	xSql = xSql & " AND O_FC請求書.[FCｵｰﾅｰ企業CD] <= " & aplngKigyoCdTo
+	xSql = xSql & " AND O_FC請求書2023.[FCｵｰﾅｰ企業CD] >= " & aplngKigyoCdFrom
+	xSql = xSql & " AND O_FC請求書2023.[FCｵｰﾅｰ企業CD] <= " & aplngKigyoCdTo
 	if apstrKigyoNm <> "" then
 		xSql = xSql & " AND (ISNULL(W_FC管理.請求書名称,'')='' AND 企業名称 LIKE '%" & apstrKigyoNm & "%'"
 		xSql = xSql & " OR ISNULL(W_FC管理.請求書名称,'')<>'' AND W_FC管理.請求書名称 LIKE '%" & apstrKigyoNm & "%')"
@@ -564,7 +617,7 @@ Dim xIdx			'一時INDEX
 	xSelectList = Split(Replace(Request("chkSelect")," ",""),",")
 	
 	'SQL文
-	xSql = "UPDATE SVO_FC請求書再発行 SET 出力区分=0"
+	xSql = "UPDATE SVO_FC請求書再発行2023 SET 出力区分=0"
 	xSql = xSql & " WHERE SESSIONID='" & Session.SessionID & "'"
 	xSql = xSql & " AND 作成日時='" & agstrSysDateTime & "'"
 	xSql = xSql & " AND 請求書番号 IN (" & Request("hidAllSelect") & ")"
@@ -577,7 +630,7 @@ Dim xIdx			'一時INDEX
 	end if
 	
 	for xIdx=0 to UBound(xSelectList)
-		xSql = "UPDATE SVO_FC請求書再発行 SET 出力区分=1"
+		xSql = "UPDATE SVO_FC請求書再発行2023 SET 出力区分=1"
 		xSql = xSql & " WHERE SESSIONID='" & Session.SessionID & "'"
 		xSql = xSql & " AND 作成日時='" & agstrSysDateTime & "'"
 		xSql = xSql & " AND 請求書番号='" & xSelectList(xIdx) & "'"
@@ -603,7 +656,7 @@ function afGetWkData
 '*  引数        : 無し
 '*  戻り値      : True:成功、False:エラー発生
 '*  備考        :
-'*  更新履歴    : 2006/08/09 Ver 6.8.9 新規作成  by T.Yoshimura
+'*  更新履歴    : 2023/06/27 Ver 23.6.27 適格請求書対応  by 阿部
 '************************************************************************
 Dim xSql			'SQL文
 Dim xPageHoukou		'ページ遷移方向
@@ -616,9 +669,10 @@ Dim xPageHoukou		'ページ遷移方向
 	agRcdNumber = Request("hidRcdNumber")
 	
 	'SQL文
-	xSql = "SELECT * FROM SVO_FC請求書再発行"
+	xSql = "SELECT * FROM SVO_FC請求書再発行2023"
 	xSql = xSql & " WHERE (SESSIONID = '" & Session.SessionID & "')"
 	xSql = xSql & " AND (作成日時 = '" & agstrSysDateTime & "')"
+    xSql = xSql & " ORDER BY FCｼﾞｰ企業CD,請求年月,請求書区分"
 	
 	'検索データの取得
 	agSeikyushoResult = cfMkSearchTbl(xSql,xPageHoukou,CInt(agintHyoujiKensu),agRcdNumber,agSeikyushoCount,agSeikyushoTbl,False)
