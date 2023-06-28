@@ -499,14 +499,10 @@ Function afInsertWork_MeisaiSearch()
         xSql = xSql & " LEFT JOIN [M_企業食材] WITH(NOLOCK)"
         xSql = xSql & " ON  [M_企業食材].[企業CD] = [S_仕入伝票MF].[企業CD]"
         xSql = xSql & " AND [M_企業食材].[企業食材CD] = [S_仕入伝票MF].[企業食材CD]"
-  	    xSql = xSql & " LEFT JOIN [M_企業] AS M_FC企業 WITH (NOLOCK)"
-	    xSql = xSql & " ON [M_店舗].[FCｵｰﾅｰ企業CD] = M_FC企業.[企業CD]"
         xSql = xSql & " LEFT JOIN [M_FC管理] WITH (NOLOCK)"
-        xSql = xSql & " ON 仕入伝票.[企業CD] = [M_FC管理].[企業CD]"
-        xSql = xSql & " AND M_FC企業.[企業CD] = [M_FC管理].[FCｵｰﾅｰ企業CD]"
+        xSql = xSql & " ON 仕入伝票.[企業CD] = [M_FC管理].[FCｵｰﾅｰ企業CD]"
         xSql = xSql & " LEFT JOIN [M_FC管理2023] WITH (NOLOCK)"
-        xSql = xSql & " ON 仕入伝票.[企業CD] = [M_FC管理2023].[企業CD]"
-        xSql = xSql & " AND M_FC企業.[企業CD] = [M_FC管理2023].[FCｵｰﾅｰ企業CD]"
+        xSql = xSql & " ON 仕入伝票.[企業CD] = [M_FC管理2023].[FCｵｰﾅｰ企業CD]"
 
         xSql = xSql & " WHERE [仕入伝票].[企業CD] = ?"
         Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)              '企業CD, numeric(8, 0)
@@ -896,14 +892,10 @@ Function afInsertWork4Denpyo_MeisaiSearch()
     xSql = xSql & "LEFT JOIN [M_企業食材] WITH(NOLOCK)"
     xSql = xSql & " ON  [M_企業食材].[企業CD] = [S_仕入伝票MF].[企業CD]"
     xSql = xSql & " AND [M_企業食材].[企業食材CD] = [S_仕入伝票MF].[企業食材CD]"
-  	xSql = xSql & "LEFT JOIN [M_企業] AS M_FC企業 WITH (NOLOCK)"
-	xSql = xSql & " ON [M_店舗].[FCｵｰﾅｰ企業CD] = M_FC企業.[企業CD]"
     xSql = xSql & "LEFT JOIN [M_FC管理] WITH (NOLOCK)"
-    xSql = xSql & " ON 仕入伝票.[企業CD] = [M_FC管理].[企業CD]"
-    xSql = xSql & " AND M_FC企業.[企業CD] = [M_FC管理].[FCｵｰﾅｰ企業CD]"
+    xSql = xSql & " ON 仕入伝票.[企業CD] = [M_FC管理].[FCｵｰﾅｰ企業CD]"
     xSql = xSql & "LEFT JOIN [M_FC管理2023] WITH (NOLOCK)"
-    xSql = xSql & " ON 仕入伝票.[企業CD] = [M_FC管理2023].[企業CD]"
-    xSql = xSql & " AND M_FC企業.[企業CD] = [M_FC管理2023].[FCｵｰﾅｰ企業CD]"
+    xSql = xSql & " ON 仕入伝票.[企業CD] = [M_FC管理2023].[FCｵｰﾅｰ企業CD]"
 
     xSql = xSql & " WHERE [仕入伝票].[企業CD] = ?"
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)              '企業CD, numeric(8, 0)
