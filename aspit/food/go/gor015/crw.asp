@@ -71,9 +71,9 @@ Const ZEE_SHOZAI2		    = 3	'請求先住所２
 Const ZEE_TEL			    = 4	'請求先電話番号
 Const ZEE_FAX			    = 5	'請求先FAX番号
 Const ZEE_MEISHOU		    = 6	'請求先名称
-Const ZEE_SHIIREZEITANI	    = 7	'仕入消費税単位
-Const ZEE_SEIKYUZEITANI	    = 8	'請求消費税単位
-Const ZEE_SEIKYU_SHIMEBI	= 9	'請求締日
+'Const ZEE_SHIIREZEITANI	    = 7	'仕入消費税単位 'TODO 確認
+'Const ZEE_SEIKYUZEITANI	    = 8	'請求消費税単位 'TODO 確認
+Const ZEE_SEIKYU_SHIMEBI	= 7	'請求締日
 ' agKingakuData用INDEX
 Const KINGAKU_SEIKYUCD	= 0		'請求書番号
 Const KINGAKU_SIMEBI	= 1		'請求締日
@@ -124,7 +124,7 @@ Dim agSeikyuNoList()	'請求書番号リスト
 Dim agSeikyuYMList()	'請求年月リスト
 Dim agstrSeikyuNo		'請求書番号リスト
 Dim agstrSeikyuYM		'請求年月
-Dim agSyuturyokuTani	'出力単位
+Dim agSyuturyokuTani	'出力単位 'TODO どうするか
 Dim agintDenpyoTani		'伝票出力単位
 Dim agintHeader  		'2頁目以降のﾍｯﾀﾞｰ
 Dim agstrPreview        '発行日
@@ -171,7 +171,6 @@ Dim apZeikomi(13)		'税込金額
 Dim apCommonSql			'SQL文（共通部分）
 Dim apintRoyalFlg       'ロイヤリティ出力ﾌﾗｸﾞ（0:出力しない 1:出力する）
 
-Dim apintPageNyukin		'入金改頁
 Dim apintPageTenpo		'店舗改頁
 Dim apintPageSiiresaki	'仕入先改頁
 Dim apintPageSaisyukei	'最終計改頁
@@ -184,6 +183,7 @@ Dim apstrTaxRateOld                 '旧消費税率
 Dim apstrTaxRateNew                 '新消費税率
 Dim apstrReducedTaxRateOld          '旧軽減税率
 Dim apstrReducedTaxRateNew          '新軽減税率
+Dim apstrInvoiceStartDate           '適格請求書開始日
 
 	call asMain()
 	
@@ -281,6 +281,7 @@ function afPreview()
 	if PG_KANSHI="ON" then
 		call cfSrchWriteLog(False,agstrSystemDate)
 	end if
+    'TODO コメント
 	' ワークから対象請求番号と、出力単位,改頁Key を取得
 	if Not(afGetWkData) then
 		if PG_KANSHI="ON" then
@@ -572,8 +573,7 @@ function afGetWkData
 '*  引数        : 無し
 '*  戻り値      : True:成功、False:エラー発生
 '*  備考        :
-'*  更新履歴    : 2006/08/09 Ver 6.8.9 新規作成  by T.Yoshimura
-'*              : 2011/02/24 Rev 11.2.24 FC請求改善対応 by M.Iiduka
+'*  更新履歴    : 2023/06/27 Ver 23.6.27 適格請求書対応  by 阿部
 '************************************************************************
 Dim aplngSeikyuNoTbl()	'請求書番号格納テーブル(OUT)
 Dim xSql		'SQL文
@@ -582,8 +582,8 @@ Dim xIdx		'一時INDEX
 	
 	afGetWkData = false
 	
-	xSql = "SELECT 請求書番号,出力単位,改頁Key,請求年月,ﾍｯﾀﾞ表示切替,発行日"
-	xSql = xSql & " FROM SVO_FC請求書再発行"
+	xSql = "SELECT 請求書番号,請求年月,発行日,請求書区分"
+	xSql = xSql & " FROM SVO_FC請求書再発行2023"
 	xSql = xSql & " WHERE SESSIONID='" & Session.SessionID & "'"
 	xSql = xSql & " AND 作成日時='" & agstrHidDateTime & "'"
 	xSql = xSql & " AND 出力区分=1"
@@ -604,30 +604,18 @@ Dim xIdx		'一時INDEX
 	
 	ReDim agSeikyuNoList(UBound(aplngSeikyuNoTbl,2))
 	ReDim agSeikyuYMList(UBound(aplngSeikyuNoTbl,2))
+
 	for xIdx=0 to UBound(aplngSeikyuNoTbl,2)
 		agstrSeikyuNo = agstrSeikyuNo & aplngSeikyuNoTbl(0,xIdx) & ","
 		agSeikyuNoList(xIdx) = aplngSeikyuNoTbl(0,xIdx)
-		agSeikyuYMList(xIdx) = aplngSeikyuNoTbl(3,xIdx)
+		agSeikyuYMList(xIdx) = aplngSeikyuNoTbl(1,xIdx)
 	next
+
 	'最終文字のカット
 	agstrSeikyuNo = left(agstrSeikyuNo,len(agstrSeikyuNo)-1)
 	
-	'出力単位
-	agSyuturyokuTani = CInt(aplngSeikyuNoTbl(1,0))
-	'合計出力単位（日付）
-	agintGokeiHiduke = agSyuturyokuTani Mod 2
-	'合計出力単位（仕入先）
-	agintGokeiShiire = agSyuturyokuTani \ 2 Mod 2
-	'合計出力単位（店舗）
-	agintGokeiTenpo = agSyuturyokuTani \ 4 Mod 2
-	'伝票出力単位
-	agintDenpyoTani = agSyuturyokuTani \ 8 Mod 3
-	'改頁Key
-	agPageKey = CInt(aplngSeikyuNoTbl(2,0))
-	'2頁目以降のﾍｯﾀﾞｰ
-	agintHeader = aplngSeikyuNoTbl(4,0)
 	'発行日
-	agstrPreview = aplngSeikyuNoTbl(5,0)
+	agstrPreview = aplngSeikyuNoTbl(2,0)
 	
 	afGetWkData = true
 	
@@ -642,9 +630,7 @@ function afGetZerData
 '*  引数        : 無し
 '*  戻り値      : True:成功、False:エラー発生
 '*  備考        :
-'*  更新履歴    : 2006/08/09 Ver 6.8.9 新規作成  by T.Yoshimura
-'*              : 2011/02/24 Rev 11.2.24 FC請求改善対応 by M.Iiduka
-'*              : 2011/04/22 Rev 11.4.22 請求元ﾍｯﾀﾞｰ項目可変対応 by 神田
+'*  更新履歴    : 2023/06/27 Ver 23.6.27 適格請求書対応  by 阿部
 '************************************************************************
 Dim xSql		'SQL文
 Dim xRecCont	'処理レコード数
@@ -662,32 +648,32 @@ Dim xRecCont	'処理レコード数
 	xSql = ""
 	xSql = xSql & " SELECT"
 	xSql = xSql & " 所在地郵便番号"
-	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理.項目1,'')='' AND ISNULL(M_FC管理.項目2,'')='' AND ISNULL(M_FC管理.項目3,'')='')"
+	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理2023.項目1,'')='' AND ISNULL(M_FC管理2023.項目2,'')='' AND ISNULL(M_FC管理2023.項目3,'')='')"
 	xSql = xSql & "           THEN 所在地1"
-	xSql = xSql & "           ELSE ISNULL(M_FC管理.項目1,'') END AS 所在地1"
-	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理.項目1,'')='' AND ISNULL(M_FC管理.項目2,'')='' AND ISNULL(M_FC管理.項目3,'')='')"
+	xSql = xSql & "           ELSE ISNULL(M_FC管理2023.項目1,'') END AS 所在地1"
+	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理2023.項目1,'')='' AND ISNULL(M_FC管理2023.項目2,'')='' AND ISNULL(M_FC管理2023.項目3,'')='')"
 	xSql = xSql & "           THEN 所在地2"
-	xSql = xSql & "           ELSE ISNULL(M_FC管理.項目2,'') END AS 所在地2"
+	xSql = xSql & "           ELSE ISNULL(M_FC管理2023.項目2,'') END AS 所在地2"
 	xSql = xSql & ",電話番号"
 	xSql = xSql & ",FAX番号"
-	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理.項目1,'')='' AND ISNULL(M_FC管理.項目2,'')='' AND ISNULL(M_FC管理.項目3,'')='')"
+	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理2023.項目1,'')='' AND ISNULL(M_FC管理2023.項目2,'')='' AND ISNULL(M_FC管理2023.項目3,'')='')"
 	xSql = xSql & "           THEN 企業名称"
-	xSql = xSql & "           ELSE ISNULL(M_FC管理.項目3,'') END AS 企業名称"
+	xSql = xSql & "           ELSE ISNULL(M_FC管理2023.項目3,'') END AS 企業名称"
 	xSql = xSql & ",銀行名"
 	xSql = xSql & ",支店名"
 	xSql = xSql & ",M_企業.預金種別"
 	xSql = xSql & ",M_企業.口座番号"
-	xSql = xSql & ",M_FC管理.FCｵｰﾅｰ企業CD"
-	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理.項目1,'')='' AND ISNULL(M_FC管理.項目2,'')='' AND ISNULL(M_FC管理.項目3,'')='')"
+	xSql = xSql & ",M_FC管理2023.FCｵｰﾅｰ企業CD"
+	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理2023.項目1,'')='' AND ISNULL(M_FC管理2023.項目2,'')='' AND ISNULL(M_FC管理2023.項目3,'')='')"
 	xSql = xSql & "           THEN 0"
-	xSql = xSql & "           ELSE M_FC管理.項目太字ﾌﾗｸﾞ1 END AS 項目太字ﾌﾗｸﾞ1"
-	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理.項目1,'')='' AND ISNULL(M_FC管理.項目2,'')='' AND ISNULL(M_FC管理.項目3,'')='')"
+	xSql = xSql & "           ELSE M_FC管理2023.項目太字ﾌﾗｸﾞ1 END AS 項目太字ﾌﾗｸﾞ1"
+	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理2023.項目1,'')='' AND ISNULL(M_FC管理2023.項目2,'')='' AND ISNULL(M_FC管理2023.項目3,'')='')"
 	xSql = xSql & "           THEN 0"
-	xSql = xSql & "           ELSE M_FC管理.項目太字ﾌﾗｸﾞ2 END AS 項目太字ﾌﾗｸﾞ2"
-	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理.項目1,'')='' AND ISNULL(M_FC管理.項目2,'')='' AND ISNULL(M_FC管理.項目3,'')='')"
+	xSql = xSql & "           ELSE M_FC管理2023.項目太字ﾌﾗｸﾞ2 END AS 項目太字ﾌﾗｸﾞ2"
+	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理2023.項目1,'')='' AND ISNULL(M_FC管理2023.項目2,'')='' AND ISNULL(M_FC管理2023.項目3,'')='')"
 	xSql = xSql & "           THEN 1"
-	xSql = xSql & "           ELSE M_FC管理.項目太字ﾌﾗｸﾞ3 END AS 項目太字ﾌﾗｸﾞ3"
-	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理.項目1,'')='' AND ISNULL(M_FC管理.項目2,'')='' AND ISNULL(M_FC管理.項目3,'')='')"
+	xSql = xSql & "           ELSE M_FC管理2023.項目太字ﾌﾗｸﾞ3 END AS 項目太字ﾌﾗｸﾞ3"
+	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理2023.項目1,'')='' AND ISNULL(M_FC管理2023.項目2,'')='' AND ISNULL(M_FC管理2023.項目3,'')='')"
 	xSql = xSql & "           THEN 0"
 	xSql = xSql & "           ELSE 1 END AS 項目入力ﾌﾗｸﾞ"
 	xSql = xSql & " FROM M_企業"
@@ -696,8 +682,8 @@ Dim xRecCont	'処理レコード数
 	xSql = xSql & " LEFT JOIN M_銀行支店"
 	xSql = xSql & " ON M_企業.取引銀行CD = M_銀行支店.銀行CD"
 	xSql = xSql & " AND M_企業.取引銀行支店CD = M_銀行支店.銀行支店CD"
-	xSql = xSql & " LEFT JOIN M_FC管理"
-	xSql = xSql & " ON M_FC管理.企業CD = M_企業.企業CD"
+	xSql = xSql & " LEFT JOIN M_FC管理2023"
+	xSql = xSql & " ON M_FC管理2023.企業CD = M_企業.企業CD"
 	xSql = xSql & " WHERE M_企業.企業CD = " & Session("wk_ComCD")
 	
 'DEBUG用
@@ -731,26 +717,27 @@ function afGetZeeData
 '*  引数        : 無し
 '*  戻り値      : True:成功、False:エラー発生
 '*  備考        :
-'*  更新履歴    : 2006/08/09 Ver 6.8.9 新規作成  by T.Yoshimura
+'*  更新履歴    : 2023/06/27 Ver 23.6.27 適格請求書対応  by 阿部
 '************************************************************************
 Dim xSql		'SQL文
 Dim xRecCont	'処理レコード数
 	
 	afGetZeeData = false
 	
-	xSql = "SELECT O_FC請求書.請求書番号"
+	xSql = "SELECT O_FC請求書2023.請求書番号"
 	xSql = xSql & ",ISNULL(W_FC管理.請求先郵便番号, W_企業.所在地郵便番号) AS 請求先郵便番号"
 	xSql = xSql & ",CASE WHEN W_FC管理.請求先郵便番号 IS NULL THEN W_企業.所在地1 ELSE W_FC管理.請求先住所１ END AS 請求先住所１"
 	xSql = xSql & ",CASE WHEN W_FC管理.請求先郵便番号 IS NULL THEN W_企業.所在地2 ELSE W_FC管理.請求先住所２ END AS 請求先住所２"
 	xSql = xSql & ",ISNULL(W_FC管理.請求先電話番号, W_企業.電話番号) AS 請求先電話番号"
 	xSql = xSql & ",CASE WHEN W_FC管理.請求先電話番号 IS NULL THEN W_企業.FAX番号 ELSE W_FC管理.請求先FAX END AS 請求先FAX番号"
 	xSql = xSql & ",ISNULL(W_FC管理.請求書名称, W_企業.企業名称) AS 請求先名称"
-	xSql = xSql & ",ISNULL(W_FC管理.仕入消費税単位, 0)"
-	xSql = xSql & ",ISNULL(W_FC管理.請求消費税単位, 0)"
-    xSql = xSql & ",ISNULL(RIGHT(dbo.fn_GetGetsudoHanni2(LEFT(O_FC請求書.請求締日, 7), RIGHT(O_FC請求書.請求締日, 2), 1), 10), '') AS 請求締日"
-	xSql = xSql & " FROM O_FC請求書"
+	'TODO M_FC管理2023には無い 確認
+    'xSql = xSql & ",ISNULL(W_FC管理.仕入消費税単位, 0)"
+	'xSql = xSql & ",ISNULL(W_FC管理.請求消費税単位, 0)"
+    xSql = xSql & ",ISNULL(RIGHT(dbo.fn_GetGetsudoHanni2(LEFT(O_FC請求書2023.請求締日, 7), RIGHT(O_FC請求書2023.請求締日, 2), 1), 10), '') AS 請求締日"
+	xSql = xSql & " FROM O_FC請求書2023"
 	xSql = xSql & " LEFT JOIN (SELECT 企業CD,所在地郵便番号,所在地1,所在地2,電話番号,FAX番号,企業名称 FROM M_企業) W_企業"
-	xSql = xSql & " ON O_FC請求書.[FCｵｰﾅｰ企業CD] = W_企業.企業CD"
+	xSql = xSql & " ON O_FC請求書2023.[FCｵｰﾅｰ企業CD] = W_企業.企業CD"
 	xSql = xSql & " LEFT JOIN (SELECT [FCｵｰﾅｰ企業CD]"
 	xSql = xSql & ",CASE 請求先郵便番号 WHEN '' THEN NULL ELSE 請求先郵便番号 END AS 請求先郵便番号"
 	xSql = xSql & ",CASE 請求先住所１ WHEN '' THEN NULL ELSE 請求先住所１ END AS 請求先住所１"
@@ -758,14 +745,14 @@ Dim xRecCont	'処理レコード数
 	xSql = xSql & ",CASE 請求先電話番号 WHEN '' THEN NULL ELSE 請求先電話番号 END AS 請求先電話番号"
 	xSql = xSql & ",CASE 請求先FAX番号 WHEN '' THEN NULL ELSE 請求先FAX番号 END AS 請求先FAX"
 	xSql = xSql & ",CASE 請求書名称 WHEN '' THEN NULL ELSE 請求書名称 END AS 請求書名称"
-	xSql = xSql & ",仕入消費税単位"
-	xSql = xSql & ",請求消費税単位"
-	xSql = xSql & " FROM M_FC管理 WHERE 企業CD = " & Session("wk_ComCD")
+	'xSql = xSql & ",仕入消費税単位"
+	'xSql = xSql & ",請求消費税単位"
+	xSql = xSql & " FROM M_FC管理2023 WHERE 企業CD = " & Session("wk_ComCD")
 	xSql = xSql & ") W_FC管理"
-	xSql = xSql & " ON O_FC請求書.[FCｵｰﾅｰ企業CD] = W_FC管理.[FCｵｰﾅｰ企業CD]"
+	xSql = xSql & " ON O_FC請求書2023.[FCｵｰﾅｰ企業CD] = W_FC管理.[FCｵｰﾅｰ企業CD]"
 	xSql = xSql & " "
-	xSql = xSql & "WHERE O_FC請求書.企業CD = " & Session("wk_ComCD")
-	xSql = xSql & " AND (O_FC請求書.請求書番号 IN (" & agstrSeikyuNo & "))"
+	xSql = xSql & "WHERE O_FC請求書2023.企業CD = " & Session("wk_ComCD")
+	xSql = xSql & " AND (O_FC請求書2023.請求書番号 IN (" & agstrSeikyuNo & "))"
 	
 'DEBUG用
 'Response.Write vbCRLF & "ZeeData<textarea name=""xSql"" cols=""120"" rows=""14"">" & xSql & "</textarea>"
@@ -815,15 +802,15 @@ Dim xEndDay
 	
 	afGetKingakuData = false
 	
-	xSql = "SELECT 請求書番号,請求締日,O_FC請求書.[FCｵｰﾅｰ企業CD],前回残高,今回請求金額,今回請求消費税額,FC締日,支払期日"
-	xSql = xSql & " FROM O_FC請求書"
-	xSql = xSql & " LEFT JOIN (SELECT [FCｵｰﾅｰ企業CD],締日 AS FC締日 FROM M_FC管理 WHERE 企業CD = " & Session("wk_ComCD")
+	xSql = "SELECT 請求書番号,請求締日,O_FC請求書2023.[FCｵｰﾅｰ企業CD],前回残高,今回請求金額,今回請求消費税額,FC締日,支払期日"
+	xSql = xSql & " FROM O_FC請求書2023"
+	xSql = xSql & " LEFT JOIN (SELECT [FCｵｰﾅｰ企業CD],締日 AS FC締日 FROM M_FC管理2023 WHERE 企業CD = " & Session("wk_ComCD")
 	xSql = xSql & ") AS W_FC管理"
-	xSql = xSql & " ON O_FC請求書.[FCｵｰﾅｰ企業CD] = W_FC管理.[FCｵｰﾅｰ企業CD]"
+	xSql = xSql & " ON O_FC請求書2023.[FCｵｰﾅｰ企業CD] = W_FC管理.[FCｵｰﾅｰ企業CD]"
 	xSql = xSql & " "
-	xSql = xSql & "WHERE O_FC請求書.企業CD = " & Session("wk_ComCD")
-	xSql = xSql & " AND O_FC請求書.請求書番号 IN (" & agstrSeikyuNo & ")"
-	xSql = xSql & " GROUP BY 請求書番号,請求締日,O_FC請求書.[FCｵｰﾅｰ企業CD],前回残高,今回請求金額,今回請求消費税額,FC締日,支払期日"
+	xSql = xSql & "WHERE O_FC請求書2023.企業CD = " & Session("wk_ComCD")
+	xSql = xSql & " AND O_FC請求書2023.請求書番号 IN (" & agstrSeikyuNo & ")"
+	xSql = xSql & " GROUP BY 請求書番号,請求締日,O_FC請求書2023.[FCｵｰﾅｰ企業CD],前回残高,今回請求金額,今回請求消費税額,FC締日,支払期日"
 'DEBUG用
 'Response.Write vbCRLF & "Kingaku<textarea name=""xSql"" cols=""120"" rows=""5"">" & xSql & "</textarea>"
 'Response.End
@@ -884,7 +871,7 @@ Dim xEndDay
 			agKingakuData(KINGAKU_KONKAI, xIdx2) = xTempTbl1(4,xIdx2)								'今回請求額
 			agKingakuData(KINGAKU_KONZEI, xIdx2) = xTempTbl1(5,xIdx2)								'今回請求消費税額
 			agKingakuData(KINGAKU_ZENSIMEBI, xIdx2) = xStartDay										'前回締日
-			agKingakuData(KINGAKU_FCSIMEBI, xIdx2) = xTempTbl1(6,xIdx2)								'M_FC管理.締日
+			agKingakuData(KINGAKU_FCSIMEBI, xIdx2) = xTempTbl1(6,xIdx2)								'M_FC管理2023.締日
 																									'請求締日レポート用文字列
 			agKingakuData(KINGAKU_SIMEBIRPT,xIdx2) _
 				= "（御請求締日：" & Left(xEndDay,4) & "年" & Mid(xEndDay,6,2) & "月" & Right(xEndDay,2) & "日）"
@@ -921,12 +908,12 @@ Dim xRecCont		'処理レコード数
 	afGetGokeiData = False
 	
 	xSql = "SELECT 請求書番号,店舗CD,仕入先CD,日付,行番号,請求金額,消費税,明細区分"
-	xSql = xSql & " FROM O_FC請求書明細"
+	xSql = xSql & " FROM O_FC請求書明細2023"
 	xSql = xSql & " "
-	xSql = xSql & "WHERE O_FC請求書明細.企業CD = " & Session("wk_ComCD")
+	xSql = xSql & "WHERE O_FC請求書明細2023.企業CD = " & Session("wk_ComCD")
 	xSql = xSql & " AND 請求書番号 IN (" & agstrSeikyuNo & ")"
 	xSql = xSql & " AND 合計区分 = 1 AND 請求区分=0"
-	xSql = xSql & " ORDER BY O_FC請求書明細.店舗CD,日付"
+	xSql = xSql & " ORDER BY O_FC請求書明細2023.店舗CD,日付"
 	
 'DEBUG用
 'Response.Write vbCRLF & "仕入消費税<textarea name=""xSql"" cols=""120"" rows=""4"">" & xSql & "</textarea>"
@@ -948,12 +935,12 @@ Dim xRecCont		'処理レコード数
 	end select
 	
 	xSql = "SELECT 請求書番号,店舗CD,日付,行番号,請求項目,請求金額,消費税,明細区分"
-	xSql = xSql & " FROM O_FC請求書明細"
+	xSql = xSql & " FROM O_FC請求書明細2023"
 	xSql = xSql & " "
-	xSql = xSql & "WHERE O_FC請求書明細.企業CD = " & Session("wk_ComCD")
+	xSql = xSql & "WHERE O_FC請求書明細2023.企業CD = " & Session("wk_ComCD")
 	xSql = xSql & " AND 請求書番号 IN (" & agstrSeikyuNo & ")"
 	xSql = xSql & " AND 合計区分 = 1 AND 請求区分=1"
-	xSql = xSql & " ORDER BY O_FC請求書明細.店舗CD,日付"
+	xSql = xSql & " ORDER BY O_FC請求書明細2023.店舗CD,日付"
 	
 'DEBUG用
 'Response.Write vbCRLF & "請求合計<textarea name=""xSql"" cols=""120"" rows=""4"">" & xSql & "</textarea>"
@@ -1019,11 +1006,7 @@ Function afCreateWkSeikyuNo(apSeikyuNo)
 '*  引数        : apSeikyuNo : 請求書番号
 '*  戻り値      : True:成功、False:エラー発生
 '*  備考        :
-'*  更新履歴    : 2006/08/09 Ver 6.8.9 新規作成  by T.Yoshimura
-'*              : 2008/07/23 Ver 8.7.23 ﾛｲﾔﾘﾃｨ計算機能追加/仕入ﾃﾞｰﾀがなかった場合のﾊﾞｸﾞ修正　by 大庭
-'*              : 2010/04/08 Rev 10.4.8 SVF対応 by tamura
-'*              : 2011/02/24 Rev 11.2.24 FC請求改善対応 by M.Iiduka
-'*              : Rev 18.10.9  出力対象としていない仕入先、店舗合計ヘッダーが表示される不具合対応 (help-3226) by tamura
+'*  更新履歴    : 2023/06/27 Ver 23.6.27 適格請求書対応  by 阿部
 '************************************************************************
 Dim apFCZerCd	'請求元企業CD
 Dim apFCZeeCd	'FCｵｰﾅｰ企業CD
@@ -1098,6 +1081,7 @@ Dim xUriageDateFr
 Dim xUriageDateTo
 Dim xTaisyoM
 Dim xTempTbl()
+Dim xMFcTbl()           'TODO M_FC管理2023保持用
 
 	afCreateWkSeikyuNo = False
 
@@ -1131,14 +1115,45 @@ Dim xTempTbl()
 	apYYYYMM = Left(apSimebi,7)
 	apZenSimebi = agKingakuData(KINGAKU_ZENSIMEBI,xKingakuIdx)
 	apFCShime = CInt(agKingakuData(KINGAKU_FCSIMEBI,xKingakuIdx))
-	apintPageNyukin = agPageKey Mod 2
-	apintPageTenpo = agPageKey \ 2 Mod 2
-	apintPageSiiresaki = agPageKey \ 4 Mod 2
-	apintPageSaisyukei = agPageKey \ 8 Mod 2
 	
-	
+    'TODO M_FC管理2023から必要な情報を取得
+    xSql = "SELECT 残高管理区分 ,請求書出力方法 ,請求消費税計算方法 ,仕入分消費税計算単位 ,伝票単位"
+    xSql = xSql & " ,合計出力単位_日付 ,合計出力単位_仕入先 ,合計出力単位_店舗"
+    xSql = xSql & " ,改頁条件_仕入先 ,改頁条件_店舗 ,改頁条件_最終計"
+    xSql = xSql & " ,[2行目以降のヘッダ表示]"
+	xSql = xSql & " FROM M_FC管理2023"
+	xSql = xSql & " "
+	xSql = xSql & "WHERE 企業CD = " & Session("wk_ComCD")
+	xSql = xSql & " AND FCｵｰﾅｰ企業CD = " & apFCZeeCd
+
+    select case cfMkArraySearchData(xSql,xRecCont,xMFcTbl,False)
+	case SQL_NG
+	'エラー時の処理
+		asHTMLComment(xSql)
+		call asDisplayMsg(1010)
+		call csOutputLogTxt(err.number, "afCreateWkSeikyuNo(crw.asp):" & err.Description & "【SQL】" & xSql, "Error","gor015")
+		exit function
+	case SQL_DATA_NONE
+	'データ無し処理
+		'asHTMLComment(xSql)
+		call asDisplayMsg(2010)
+		exit function
+	end select
+
+    'TODO 出力単位
+	'agSyuturyokuTani = CInt(aplngSeikyuNoTbl(1,0))
+    agintDenpyoTani = xMFcTbl(4,0) '伝票単位
+    agintGokeiHiduke = xMFcTbl(5,0)'合計出力単位_日付
+    agintGokeiShiire = xMFcTbl(6,0)'合計出力単位_仕入先
+    agintGokeiTenpo = xMFcTbl(7,0) '合計出力単位_店舗
+	apintPageSiiresaki = xMFcTbl(8,0) '改頁条件_仕入先
+	apintPageTenpo = xMFcTbl(9,0) '改頁条件_店舗
+	apintPageSaisyukei = xMFcTbl(10,0) '改頁条件_最終計
+    agintHeader = xMFcTbl(11,0)'2行目以降のヘッダ表示
+
+
 	'ロイヤリティ出力対象か？
-	xSql = "select 請求項目 from O_FC請求書明細 "
+	xSql = "select 請求項目 from O_FC請求書明細2023 "
 	xSql = xSql & " WHERE 企業CD=" & apFCZerCd
 	xSql = xSql & " AND 請求書番号=" & apSeikyuNo
 	xSql = xSql & " AND 合計区分=1"
@@ -1161,7 +1176,7 @@ Dim xTempTbl()
 	if apintRoyalFlg = 1 then
 		
 		'マスタ情報取得
-		xSql = "select ﾛｲﾔﾘﾃｨ対象売上,ﾛｲﾔﾘﾃｨ対象月度,締日 from M_FC管理 "
+		xSql = "select ﾛｲﾔﾘﾃｨ対象売上,ﾛｲﾔﾘﾃｨ対象月度,締日 from M_FC管理2023 "
 		xSql = xSql & " where 企業CD=" & apFCZerCd
 		xSql = xSql & "   and FCｵｰﾅｰ企業CD=" & apFCZeeCd
 
@@ -1224,6 +1239,7 @@ Dim xTempTbl()
 	'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
 	'☆　　　　　　　　　　　　　入金明細データ　　　　　　　　　　　　　☆
 	'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
+    'TODO 請求書出力方法：2 仕入分とその他を分割して出力（請求書区分2・3）の時、入金データ取得の処理は通らないようにする？
 	xSql = "SELECT [FCｵｰﾅｰ企業CD],入金日付,入金金額,振込手数料,調整金額"
 	xSql = xSql & " FROM O_入金"
 	xSql = xSql & " "
@@ -1278,24 +1294,9 @@ Dim xTempTbl()
 			Exit Function
 		End If
 		
-		If apintPageNyukin = 1 Then
-			'入金改頁
-			If Not(afInsertBlankData(0,-1,0,xGyosuu)) Then
-				Call asDisplayMsg(1014)
-				Exit Function
-			End If
-			
-			
-			'合計出力単位：店舗ﾁｪｯｸ無、仕入先ﾁｪｯｸ有
-			'改頁条件：入金ﾁｪｯｸ、最終計ﾁｪｯｸ
-			'時、調整用
-			Dim maeDataNyukinFlg '入金ﾃﾞｰﾀ有時で入金ﾃﾞｰﾀの次の場合は行数調整をしない判別ﾌﾗｸﾞ
-			maeDataNyukinFlg = 1
-		else
-			If Not(afInsertBlankLine(0,-1,0,xGyosuu)) Then
-				Call asDisplayMsg(1015)
-				Exit Function
-			End If
+		If Not(afInsertBlankLine(0,-1,0,xGyosuu)) Then
+			Call asDisplayMsg(1015)
+			Exit Function
 		End If
 		'☆☆☆　Satus表示　☆☆☆☆
 			call csSetPGSTATUS_Bar(1)
@@ -1307,6 +1308,8 @@ Dim xTempTbl()
 	'☆　　　　　　　　　仕入明細データと請求明細データ　　　　　　　　　☆
 	'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
 	'@@@@@@@@@@@@@@@@@@@@@@@@@@ 対象店舗と仕入先データ取得
+    'TODO 請求書出力方法：2 仕入分とその他を分割して出力（請求書区分：3）の時、仕入データ取得の処理は通らないようにする
+    'TODO 請求書出力方法：2 仕入分とその他を分割して出力（請求書区分：2）の時、請求データ取得の処理は通らないようにする
 	'SQL文作成
 	xSql = "SELECT W_対象店舗.企業CD,W_対象店舗.店舗CD,TenpoType,M_企業仕入先.仕入先CD,IsNull(締日,0)"
 	xSql = xSql & " FROM ("
@@ -1379,7 +1382,7 @@ Dim xTempTbl()
 		xSql = xSql & "       (SELECT DISTINCT 対象店舗企業CD"
 		xSql = xSql & "             , 仕入先CD"
 		xSql = xSql & "             , 店舗CD"
-		xSql = xSql & "          FROM O_FC請求書明細"
+		xSql = xSql & "          FROM O_FC請求書明細2023"
 		xSql = xSql & "         WHERE 企業CD = " & apFCZerCd
 		xSql = xSql & "           AND 請求書番号 = " & apSeikyuNo
 		'xSql = xSql & "           AND 仕入先CD <> 0"
@@ -1447,22 +1450,22 @@ Dim xTempTbl()
 			xSql = ""
 		end if
 		
-	'☆O_FC請求書明細
+	'☆O_FC請求書明細2023
 		Select Case agintDenpyoTani
 		Case 0,1	'伝票出力単位：明細,伝票
-			xSql = xSql & "SELECT 2 AS MeisaiType,O_FC請求書明細.対象店舗企業CD AS PKey1,請求書番号 AS PKey2,行番号 AS PKey3"
-			xSql = xSql & ",O_FC請求書明細.店舗CD AS 店舗CD,999999999 AS 仕入先CD,日付,明細区分 AS 区分"
+			xSql = xSql & "SELECT 2 AS MeisaiType,O_FC請求書明細2023.対象店舗企業CD AS PKey1,請求書番号 AS PKey2,行番号 AS PKey3"
+			xSql = xSql & ",O_FC請求書明細2023.店舗CD AS 店舗CD,999999999 AS 仕入先CD,日付,明細区分 AS 区分"
 			xSql = xSql & ",店舗名称,'' AS 仕入先名称"
 			xSql = xSql & ",請求金額,消費税,0"
             If apStartReducedTaxRateFlg Then
-                xSql = xSql & ",請求項目 + CASE WHEN ISNULL(O_FC請求書明細.旧税率ﾌﾗｸﾞ, 0) = 1 THEN ' (旧税率)' ELSE '' END"
+                xSql = xSql & ",請求項目"
                 xSql = xSql & ",'' AS 返品元年月"
                 xSql = xSql & ",'' AS 精算年月日"
-                xSql = xSql & ",CASE WHEN ISNULL(O_FC請求書明細.税率区分, 0) = 0 THEN 0"
-                xSql = xSql & "      WHEN O_FC請求書明細.旧税率ﾌﾗｸﾞ = 1 OR O_FC請求書明細.税率区分 = 1 THEN CASE WHEN O_FC請求書明細.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+                xSql = xSql & ",CASE WHEN ISNULL(O_FC請求書明細2023.税率区分, 0) = 0 THEN 0"
+                xSql = xSql & "      WHEN O_FC請求書明細2023.旧税率ﾌﾗｸﾞ = 1 OR O_FC請求書明細2023.税率区分 = 1 THEN CASE WHEN O_FC請求書明細2023.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
                 xSql = xSql & "                                                                                  THEN M_ｺﾝﾄﾛｰﾙ.新消費税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧消費税率"
                 xSql = xSql & "                                                                             END "
-                xSql = xSql & "      ELSE CASE WHEN O_FC請求書明細.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+                xSql = xSql & "      ELSE CASE WHEN O_FC請求書明細2023.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
                 xSql = xSql & "                THEN M_ｺﾝﾄﾛｰﾙ.新軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧軽減税率"
                 xSql = xSql & "           END"
                 xSql = xSql & " END AS 消費税率"
@@ -1470,7 +1473,7 @@ Dim xTempTbl()
                 xSql = xSql & ",請求項目"
             End If 
 		Case 2	'伝票出力単位：合計のみ
-			'xSql = xSql & "SELECT 2 AS MeisaiType,O_FC請求書明細.企業CD AS PKey1,請求書番号 AS PKey2,請求項目 AS PKey3"
+			'xSql = xSql & "SELECT 2 AS MeisaiType,O_FC請求書明細2023.企業CD AS PKey1,請求書番号 AS PKey2,請求項目 AS PKey3"
 			Select Case agSyuturyokuTani Mod 8
 			Case 0,2	'日付合計:OFF	店舗合計:OFF
 				xSql = xSql & "SELECT 2 AS MeisaiType,99999999 AS PKey1,請求書番号 AS PKey2,請求項目 AS PKey3"
@@ -1481,24 +1484,24 @@ Dim xTempTbl()
 				xSql = xSql & ",99999 AS 店舗CD,999999999 AS 仕入先CD,日付,明細区分 AS 区分"
 				xSql = xSql & ",'' AS 店舗名称,'' AS 仕入先名称"
 			Case 4,6	'日付合計:OFF	店舗合計:ON
-				xSql = xSql & "SELECT 2 AS MeisaiType,O_FC請求書明細.対象店舗企業CD AS PKey1,請求書番号 AS PKey2,請求項目 AS PKey3"
-				xSql = xSql & ",O_FC請求書明細.店舗CD AS 店舗CD,999999999 AS 仕入先CD,'' AS 日付,明細区分 AS 区分"
+				xSql = xSql & "SELECT 2 AS MeisaiType,O_FC請求書明細2023.対象店舗企業CD AS PKey1,請求書番号 AS PKey2,請求項目 AS PKey3"
+				xSql = xSql & ",O_FC請求書明細2023.店舗CD AS 店舗CD,999999999 AS 仕入先CD,'' AS 日付,明細区分 AS 区分"
 				xSql = xSql & ",店舗名称,'' AS 仕入先名称"
 			Case 5,7	'日付合計:ON	店舗合計:ON
-				xSql = xSql & "SELECT 2 AS MeisaiType,O_FC請求書明細.対象店舗企業CD AS PKey1,請求書番号 AS PKey2,請求項目 AS PKey3"
-				xSql = xSql & ",O_FC請求書明細.店舗CD AS 店舗CD,999999999 AS 仕入先CD,日付,明細区分 AS 区分"
+				xSql = xSql & "SELECT 2 AS MeisaiType,O_FC請求書明細2023.対象店舗企業CD AS PKey1,請求書番号 AS PKey2,請求項目 AS PKey3"
+				xSql = xSql & ",O_FC請求書明細2023.店舗CD AS 店舗CD,999999999 AS 仕入先CD,日付,明細区分 AS 区分"
 				xSql = xSql & ",店舗名称,'' AS 仕入先名称"
 			End Select
 			xSql = xSql & ",SUM(請求金額),SUM(消費税),0"
             If apStartReducedTaxRateFlg Then
-                xSql = xSql & ",請求項目 + CASE WHEN ISNULL(O_FC請求書明細.旧税率ﾌﾗｸﾞ, 0) = 1 THEN ' (旧税率)' ELSE '' END"
+                xSql = xSql & ",請求項目 + CASE WHEN ISNULL(O_FC請求書明細2023.旧税率ﾌﾗｸﾞ, 0) = 1 THEN ' (旧税率)' ELSE '' END"
                 xSql = xSql & ",'' AS 返品元年月"
                 xSql = xSql & ",'' AS 精算年月日"
-                xSql = xSql & ",CASE WHEN ISNULL(O_FC請求書明細.税率区分, 0) = 0 THEN 0"
-                xSql = xSql & "      WHEN O_FC請求書明細.旧税率ﾌﾗｸﾞ = 1 OR O_FC請求書明細.税率区分 = 1 THEN CASE WHEN O_FC請求書明細.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+                xSql = xSql & ",CASE WHEN ISNULL(O_FC請求書明細2023.税率区分, 0) = 0 THEN 0"
+                xSql = xSql & "      WHEN O_FC請求書明細2023.旧税率ﾌﾗｸﾞ = 1 OR O_FC請求書明細2023.税率区分 = 1 THEN CASE WHEN O_FC請求書明細2023.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
                 xSql = xSql & "                                                                                  THEN M_ｺﾝﾄﾛｰﾙ.新消費税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧消費税率"
                 xSql = xSql & "                                                                             END "
-                xSql = xSql & "      ELSE CASE WHEN O_FC請求書明細.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+                xSql = xSql & "      ELSE CASE WHEN O_FC請求書明細2023.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
                 xSql = xSql & "                THEN M_ｺﾝﾄﾛｰﾙ.新軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧軽減税率"
                 xSql = xSql & "           END"
                 xSql = xSql & " END AS 消費税率"
@@ -1506,12 +1509,12 @@ Dim xTempTbl()
                 xSql = xSql & ",請求項目"
             End If
 		End Select
-		xSql = xSql & " FROM O_FC請求書明細"
+		xSql = xSql & " FROM O_FC請求書明細2023"
         xSql = xSql & " INNER JOIN M_ｺﾝﾄﾛｰﾙ"
         xSql = xSql & " ON M_ｺﾝﾄﾛｰﾙ.ID = 1"
 		xSql = xSql & " LEFT JOIN M_店舗"
-		xSql = xSql & " ON M_店舗.店舗CD=(CASE WHEN O_FC請求書明細.店舗CD>9999 THEN 0 ELSE O_FC請求書明細.店舗CD END)"
-		xSql = xSql & " WHERE O_FC請求書明細.企業CD=" & apFCZerCd
+		xSql = xSql & " ON M_店舗.店舗CD=(CASE WHEN O_FC請求書明細2023.店舗CD>9999 THEN 0 ELSE O_FC請求書明細2023.店舗CD END)"
+		xSql = xSql & " WHERE O_FC請求書明細2023.企業CD=" & apFCZerCd
 		
 		xOldKigyo = 0
 		xOldTenpo = 0
@@ -1532,7 +1535,7 @@ Dim xTempTbl()
 				
 			end if				
 			If xIdx = UBound(xTenpoShiireData,2) Then
-			xSql = xSql & " OR (O_FC請求書明細.店舗CD>9999))"
+			xSql = xSql & " OR (O_FC請求書明細2023.店舗CD>9999))"
 		End If
 		Next
 
@@ -1541,23 +1544,23 @@ Dim xTempTbl()
 		If agintDenpyoTani = 2 Then
 			Select Case agSyuturyokuTani Mod 8
 			Case 0,2	'日付合計:OFF	店舗合計:OFF
-				'xSql = xSql & " GROUP BY O_FC請求書明細.企業CD,請求書番号,請求項目,明細区分"
+				'xSql = xSql & " GROUP BY O_FC請求書明細2023.企業CD,請求書番号,請求項目,明細区分"
 				xSql = xSql & " GROUP BY 請求書番号,請求項目,明細区分"
 			Case 1,3	'日付合計:ON	店舗合計:OFF
-				'xSql = xSql & " GROUP BY O_FC請求書明細.企業CD,請求書番号,請求項目,明細区分,日付"
+				'xSql = xSql & " GROUP BY O_FC請求書明細2023.企業CD,請求書番号,請求項目,明細区分,日付"
 				xSql = xSql & " GROUP BY 請求書番号,請求項目,明細区分,日付"
 			Case 4,6	'日付合計:OFF	店舗合計:ON
-				xSql = xSql & " GROUP BY O_FC請求書明細.対象店舗企業CD,請求書番号,請求項目,明細区分,O_FC請求書明細.店舗CD,店舗名称"
+				xSql = xSql & " GROUP BY O_FC請求書明細2023.対象店舗企業CD,請求書番号,請求項目,明細区分,O_FC請求書明細2023.店舗CD,店舗名称"
 			Case 5,7	'日付合計:ON	店舗合計:ON
-				xSql = xSql & " GROUP BY O_FC請求書明細.対象店舗企業CD,請求書番号,請求項目,明細区分,O_FC請求書明細.店舗CD,店舗名称,日付"
+				xSql = xSql & " GROUP BY O_FC請求書明細2023.対象店舗企業CD,請求書番号,請求項目,明細区分,O_FC請求書明細2023.店舗CD,店舗名称,日付"
 			End Select
             If apStartReducedTaxRateFlg Then
-                xSql = xSql & ",ISNULL(O_FC請求書明細.旧税率ﾌﾗｸﾞ, 0)"
-                xSql = xSql & ",CASE WHEN ISNULL(O_FC請求書明細.税率区分, 0) = 0 THEN 0"
-                xSql = xSql & "      WHEN O_FC請求書明細.旧税率ﾌﾗｸﾞ = 1 OR O_FC請求書明細.税率区分 = 1 THEN CASE WHEN O_FC請求書明細.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+                xSql = xSql & ",ISNULL(O_FC請求書明細2023.旧税率ﾌﾗｸﾞ, 0)"
+                xSql = xSql & ",CASE WHEN ISNULL(O_FC請求書明細2023.税率区分, 0) = 0 THEN 0"
+                xSql = xSql & "      WHEN O_FC請求書明細2023.旧税率ﾌﾗｸﾞ = 1 OR O_FC請求書明細2023.税率区分 = 1 THEN CASE WHEN O_FC請求書明細2023.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
                 xSql = xSql & "                                                                                  THEN M_ｺﾝﾄﾛｰﾙ.新消費税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧消費税率"
                 xSql = xSql & "                                                                             END "
-                xSql = xSql & "      ELSE CASE WHEN O_FC請求書明細.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+                xSql = xSql & "      ELSE CASE WHEN O_FC請求書明細2023.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
                 xSql = xSql & "                THEN M_ｺﾝﾄﾛｰﾙ.新軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧軽減税率"
                 xSql = xSql & "           END"
                 xSql = xSql & " END"
@@ -2572,7 +2575,7 @@ Dim xTempTbl()
 				call csSetPGSTATUS_Bar(1)
 			'☆☆☆　Satus表示　☆☆☆☆
 		End Select
-		xSql = "SELECT 行番号,請求項目,請求金額,消費税 FROM O_FC請求書明細"
+		xSql = "SELECT 行番号,請求項目,請求金額,消費税 FROM O_FC請求書明細2023"
 		xSql = xSql & " "
 		xSql = xSql & "WHERE 企業CD=" & apFCZerCd
 		xSql = xSql & " AND 請求書番号=" & apSeikyuNo
@@ -2959,20 +2962,17 @@ Sub asGetCommonInsertSql(xSeikyuNo,xZeeIdx,xKingakuIdx,xZerIdx)
 '*  関数名      : Sub asGetCommonInsertSql()
 '*  版数        : 001
 '*  機能概要    : 共通SQL取得
-'*              : 2011/02/24 Rev 11.2.24 FC請求改善対応 by M.Iiduka
+'*              : 2023/06/27 Ver 23.6.27 適格請求書対応  by 阿部
 '************************************************************************
-    If apStartReducedTaxRateFlg Then
-        apCommonSql = "INSERT INTO SVO_FC請求書発行K "
-    Else
-        apCommonSql = "INSERT INTO SVO_FC請求書発行 "
-    End If
+
+    apCommonSql = "INSERT INTO SVO_FC請求書発行2023 "
 	apCommonSql = apCommonSql & " (SESSIONID,作成日時,請求書番号,請求元郵便番号,請求元住所１"
 	apCommonSql = apCommonSql & ",請求元住所２,請求元電話番号,請求元FAX番号,請求元名称,振込先銀行,振込先支店"
 	apCommonSql = apCommonSql & ",項目太字ﾌﾗｸﾞ1,項目太字ﾌﾗｸﾞ2,項目太字ﾌﾗｸﾞ3,項目入力ﾌﾗｸﾞ"
 	apCommonSql = apCommonSql & ",振込口座,請求先郵便番号,請求先住所１,請求先住所２,請求先電話番号,請求先FAX番号"
 	apCommonSql = apCommonSql & ",請求先名称,請求締日,請求先企業CD,前回請求額,入金額,振込手数料,調整額,差引繰越金額,今回請求額"
 	apCommonSql = apCommonSql & ",今回請求消費税額,今回請求額合計,支払期日,店舗CD,店舗名称,仕入先CD,仕入先名称,伝票番号"
-	apCommonSql = apCommonSql & ",日付,行番号,項目,数量,単価単位,単価,明細金額,金額,消費税,伝票枚数,表示順,種別"
+	apCommonSql = apCommonSql & ",日付,行番号,項目,数量,単価単位,単価,税抜金額,税込金額,消費税,伝票枚数,表示順,種別"
 	apCommonSql = apCommonSql & ",改頁Key,企業CD,企業食材CD,業者食材CD"
     If apStartReducedTaxRateFlg Then
         apCommonSql = apCommonSql & ",消費税率"
@@ -4275,6 +4275,8 @@ Dim xTbl()
     xSql = xSql & "        ,新消費税率"
     xSql = xSql & "        ,旧軽減税率"
     xSql = xSql & "        ,新軽減税率"
+    'TODO 旧税率は使わない？確認 税率を格納した変数、どこでも使われていない（開始日は使われている）
+    xSql = xSql & "        ,適格請求書開始日"
     xSql = xSql & " FROM M_ｺﾝﾄﾛｰﾙ WITH(NOLOCK)"
     xSql = xSql & " WHERE ID = 1"
 	
@@ -4287,6 +4289,8 @@ Dim xTbl()
             apstrTaxRateNew  = xTbl(3,0)
             apstrReducedTaxRateOld = xTbl(4,0)
             apstrReducedTaxRateNew = xTbl(5,0)
+            apstrInvoiceStartDate = xTbl(6,0)
+            
 		Case SQL_NG
             Call csOutputLogTxt(err.number, "afGetMControlData(crw.asp):" & err.Description & "【SQL】" & xSql, "Error","gor015")
 			Exit Function
