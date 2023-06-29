@@ -298,109 +298,35 @@ function allClear() {
 		</td>
 	</tr>
 <%
-    Dim xKigyoCd '企業コード
-    Dim xShimeYearMonth '締年月
-    Dim xRowspanFlg '行結合判定用
-    Dim xCellRowspan() '行結合情報格納用
-    Dim xIdy
-
-    Redim xCellRowspan(1,0)
-
-    '企業コード・締年月が同一のレコードの明細行の一部（出力・企業ｺｰﾄﾞ・名称・締年月）を結合するための情報を格納する
-	For xIdx = 0 To Ubound(agSeikyushoTbl,2)      
-		If xIdx = 0 Or (xIdx <> 0 And (Clng(xKigyoCd) <> Clng(agSeikyushoTbl(3,xIdx)) Or xShimeYearMonth <> agSeikyushoTbl(2,xIdx))) Then
-			If xIdx <> 0 Then
-				Redim Preserve xCellRowspan(1,Ubound(xCellRowspan,2)+1)
-			End If
-			If xCellRowspan(1,Ubound(xCellRowspan,2)) = "" Then
-				xCellRowspan(1,Ubound(xCellRowspan,2)) = CLng(xCellRowspan(1,Ubound(xCellRowspan,2))) + 1
-			End If
-		Else
-			xCellRowspan(0,Ubound(xCellRowspan,2)) = Clng(agSeikyushoTbl(3,xIdx))
-			xCellRowspan(1,Ubound(xCellRowspan,2)) = CLng(xCellRowspan(1,Ubound(xCellRowspan,2))) + 1 
-		End If
-
-		xKigyoCd = agSeikyushoTbl(3,xIdx)
-        xShimeYearMonth = agSeikyushoTbl(2,xIdx) 
-	Next
-
-    xKigyoCd = agSeikyushoTbl(3,0)
-    xShimeYearMonth = agSeikyushoTbl(2,0)
-
     '明細行のHTML作成
 	For xIdx = 0 to UBound(agSeikyushoTbl,2)
-        If xIdx = 0 Or (xIdx <> 0 And (Clng(xKigyoCd) <> Clng(agSeikyushoTbl(3,xIdx)) Or xShimeYearMonth <> agSeikyushoTbl(2,xIdx))) Then
-	        xRowspanFlg = True 
-        Else
-            xRowspanFlg = False
-	    End If
-%>	<tr>
-        
-<%        
-        '企業コード・締年月が同一のレコードは明細行の一部（出力・企業ｺｰﾄﾞ・名称・締年月）の結合を行う
-        If xRowspanFlg then
-%>          <!--出力-->
-		    <td 
-<%           For xIdy = 0 To Ubound(xCellRowspan,2)
-			    If xCellRowspan(0,xIdy) = Clng(agSeikyushoTbl(3,xIdx)) Then 
-%>
-			        rowspan="<%=xCellRowspan(1,xIdy)%>"
-<%                  Exit For
-			    End If
-			 Next
-%>          >
+%>	<tr>        
+		<td><!--出力-->
 <%      
-		    If agSeikyushoTbl(7,xIdx) = "1" then
-%>		    	<input type="checkbox" name="chkSelect" id="chkSelect_<%=xIdx%>" value="<% = agSeikyushoTbl(5,xIdx) %>" checked>
+		If agSeikyushoTbl(7,xIdx) = "1" then
+%>			<input type="checkbox" name="chkSelect" id="chkSelect_<%=xIdx%>" value="<% = agSeikyushoTbl(5,xIdx) %>" checked>
 <%
-		    Else
-%>		    	<input type="checkbox" name="chkSelect" id="chkSelect_<%=xIdx%>" value="<% = agSeikyushoTbl(5,xIdx) %>">
+		Else
+%>			<input type="checkbox" name="chkSelect" id="chkSelect_<%=xIdx%>" value="<% = agSeikyushoTbl(5,xIdx) %>">
 <%
-		    End If
+		End If
 
-%>		        <input type="hidden" name="hidAllSelect" value="<% = agSeikyushoTbl(5,xIdx) %>">
-		    </td>
+%>		    <input type="hidden" name="hidAllSelect" value="<% = agSeikyushoTbl(5,xIdx) %>">
+		</td>
+		<td><!--企業ｺｰﾄﾞ-->
+		    <% = agSeikyushoTbl(3,xIdx) %> 
+		</td>
 
-            <!--企業ｺｰﾄﾞ-->
-		    <td 
-<%           For xIdy = 0 To Ubound(xCellRowspan,2)
-			    If xCellRowspan(0,xIdy) = Clng(agSeikyushoTbl(3,xIdx)) Then 
-%>
-			        rowspan="<%=xCellRowspan(1,xIdy)%>"
-<%                  Exit For
-			    End If
-			 Next
-%>          >
-			    <% = agSeikyushoTbl(3,xIdx) %> 
-		    </td>
+        <!--名称-->
+		<td>
+		    <% = agSeikyushoTbl(4,xIdx) %>
+		</td>
 
-            <!--名称-->
-		    <td 
-<%           For xIdy = 0 To Ubound(xCellRowspan,2)
-			    If xCellRowspan(0,xIdy) = Clng(agSeikyushoTbl(3,xIdx)) Then 
-%>
-			        rowspan="<%=xCellRowspan(1,xIdy)%>"
-<%                  Exit For
-			    End If
-			 Next
-%>          >
-			    <% = agSeikyushoTbl(4,xIdx) %>
-		    </td>
+        
+		<td><!--締年月-->
+		    <% = agSeikyushoTbl(2,xIdx) %>
+		</td>
 
-        <!--締年月-->
-		    <td 
-<%           For xIdy = 0 To Ubound(xCellRowspan,2)
-			    If xCellRowspan(0,xIdy) = Clng(agSeikyushoTbl(3,xIdx)) Then 
-%>
-			        rowspan="<%=xCellRowspan(1,xIdy)%>"
-<%                  Exit For
-			    End If
-			 Next
-%>          >
-			    <% = agSeikyushoTbl(2,xIdx) %>
-		    </td>
-<%      End If
-%> 
         <td><!--請求書区分-->
 <%
             Select Case agSeikyushoTbl(9,xIdx)
@@ -421,9 +347,6 @@ function allClear() {
 		</td>
 	</tr>
 <%
-        '行結合判定用
-        xKigyoCd = agSeikyushoTbl(3,xIdx)
-        xShimeYearMonth = agSeikyushoTbl(2,xIdx)
 	Next
 %>	</table>
 	<input type="hidden" id="maxIndex" value="<% =UBound(agSeikyushoTbl,2) %>">
