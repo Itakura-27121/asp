@@ -414,7 +414,6 @@ Dim aplngSeikyuCdTo		'請求書番号To
 Dim apintDenpyoTani		'伝票出力単位
 Dim apintHeader  		'2頁目以降のﾍｯﾀﾞｰ
 Dim apstrPreview        '発行日
-'Dim apintGokeiTani		'合計出力単位
 Dim apintGokeiHiduke	'合計出力単位（日付）
 Dim apintGokeiShiire	'合計出力単位（仕入先）
 Dim apintGokeiTenpo		'合計出力単位（店舗）
@@ -422,7 +421,6 @@ Dim apintPageNyukin		'改頁条件（入金）
 Dim apintPageTenpo		'改頁条件（店舗）
 Dim apintPageSiiresaki	'改頁条件（仕入先）
 Dim apintPageSaisyukei	'改頁条件（最終計）
-Dim xSyuturyokuTani	'出力単位
 Dim xPageKey		'改頁Key
 Dim xSql			'SQL文
 Dim xRecCont		'処理レコード数
