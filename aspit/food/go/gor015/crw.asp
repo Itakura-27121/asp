@@ -71,8 +71,6 @@ Const ZEE_SHOZAI2		    = 3	'請求先住所２
 Const ZEE_TEL			    = 4	'請求先電話番号
 Const ZEE_FAX			    = 5	'請求先FAX番号
 Const ZEE_MEISHOU		    = 6	'請求先名称
-'Const ZEE_SHIIREZEITANI	    = 7	'仕入消費税単位 'TODO 確認
-'Const ZEE_SEIKYUZEITANI	    = 8	'請求消費税単位 'TODO 確認
 Const ZEE_SEIKYU_SHIMEBI	= 7	'請求締日
 ' agKingakuData用INDEX
 Const KINGAKU_SEIKYUCD	= 0		'請求書番号
@@ -124,7 +122,7 @@ Dim agSeikyuNoList()	'請求書番号リスト
 Dim agSeikyuYMList()	'請求年月リスト
 Dim agstrSeikyuNo		'請求書番号リスト
 Dim agstrSeikyuYM		'請求年月
-Dim agSyuturyokuTani	'出力単位 'TODO どうするか
+Dim agSyuturyokuTani	'出力単位
 Dim agintDenpyoTani		'伝票出力単位
 Dim agintHeader  		'2頁目以降のﾍｯﾀﾞｰ
 Dim agstrPreview        '発行日
@@ -281,8 +279,8 @@ function afPreview()
 	if PG_KANSHI="ON" then
 		call cfSrchWriteLog(False,agstrSystemDate)
 	end if
-    'TODO コメント
-	' ワークから対象請求番号と、出力単位,改頁Key を取得
+
+	' ワークから対象請求番号、請求書区分 等を取得
 	if Not(afGetWkData) then
 		if PG_KANSHI="ON" then
 			call cfSrchWriteEndLog(False,agstrSystemDate)
@@ -728,10 +726,6 @@ Dim xRecCont	'処理レコード数
 	xSql = xSql & ",ISNULL(W_FC管理.請求先電話番号, W_企業.電話番号) AS 請求先電話番号"
 	xSql = xSql & ",CASE WHEN W_FC管理.請求先電話番号 IS NULL THEN W_企業.FAX番号 ELSE W_FC管理.請求先FAX END AS 請求先FAX番号"
 	xSql = xSql & ",ISNULL(W_FC管理.請求書名称, W_企業.企業名称) AS 請求先名称"
-	'TODO M_FC管理2023には無い 確認 
-    'TODO これを取得しない場合、agZeeDataを使っている箇所の項目取得がずれると思われる
-    'xSql = xSql & ",ISNULL(W_FC管理.仕入消費税単位, 0)"
-	'xSql = xSql & ",ISNULL(W_FC管理.請求消費税単位, 0)"
     xSql = xSql & ",ISNULL(RIGHT(dbo.fn_GetGetsudoHanni2(LEFT(O_FC請求書2023.請求締日, 7), RIGHT(O_FC請求書2023.請求締日, 2), 1), 10), '') AS 請求締日"
 	xSql = xSql & " FROM O_FC請求書2023"
 	xSql = xSql & " LEFT JOIN (SELECT 企業CD,所在地郵便番号,所在地1,所在地2,電話番号,FAX番号,企業名称 FROM M_企業) W_企業"
@@ -743,8 +737,6 @@ Dim xRecCont	'処理レコード数
 	xSql = xSql & ",CASE 請求先電話番号 WHEN '' THEN NULL ELSE 請求先電話番号 END AS 請求先電話番号"
 	xSql = xSql & ",CASE 請求先FAX番号 WHEN '' THEN NULL ELSE 請求先FAX番号 END AS 請求先FAX"
 	xSql = xSql & ",CASE 請求書名称 WHEN '' THEN NULL ELSE 請求書名称 END AS 請求書名称"
-	'xSql = xSql & ",仕入消費税単位"
-	'xSql = xSql & ",請求消費税単位"
 	xSql = xSql & " FROM M_FC管理2023 WHERE 企業CD = " & Session("wk_ComCD")
 	xSql = xSql & ") W_FC管理"
 	xSql = xSql & " ON O_FC請求書2023.[FCｵｰﾅｰ企業CD] = W_FC管理.[FCｵｰﾅｰ企業CD]"
@@ -1863,7 +1855,6 @@ Dim xSeikyuTaxCalcMethod'TODO 請求消費税計算方法 他はモジュール内変数、理由確認
                         If apStartReducedTaxRateFlg Then
                             xSql = xSql & ",返品元年月 ,仕入日, 消費税率 , 伝票補足 "
                         End If
-                        'TODO 追加
                         xSql = xSql & ",適格請求書発行事業者登録番号,請求消費税計算方法 "
                         xSql = xSql & ") "
 						xSql = xSql & " SELECT '" & CStr(Session.SessionID) & "','" & agstrSystemDate & "'," & apSeikyuNo
@@ -1968,8 +1959,7 @@ Dim xSeikyuTaxCalcMethod'TODO 請求消費税計算方法 他はモジュール内変数、理由確認
                             xSql = xSql & ",消費税率,伝票補足"
                         End If
                            
-                        'TODO 締日入っている変数 case when?
-                        'apSimebi           
+                        'TODO 締日入っている変数 apSimebi case when?     
                         xSql = xSql & ",適格請求書発行事業者登録番号 "
                         xSql = xSql & "," & xSeikyuTaxCalcMethod	'請求消費税計算方法
                         
@@ -3484,8 +3474,7 @@ Sub asGetShiireShohizeiDenpyo(xZeeIdx,xKubun,xKingaku,xShohizei,xZeikomi)
 '************************************************************************
 Dim xTempFlg
     'TODO 伝票計の表示用 
-
-    'TODO 請求処理でできるデータとは別に必要？仕入消費税単位という項目がなくなったためどうすべきか・・・
+    'TODO 仕入消費税単位という項目がなくなったためSelectCaseの削除？
 
 	If xKubun = 1 Then	'値引
 		xTempFlg = -1
@@ -3628,7 +3617,7 @@ Sub asGetShiireShohizei(xZeeIdx,xTenpoCd,xShiireCd,xHiduke,xKey)
 Dim xIdx	'一時INDEX
 Dim apSeikyuNo	'請求書番号
 	
-    'TODO 請求処理でできるデータとは別に必要？仕入消費税単位という項目がなくなったためどうすべきか・・・
+    'TODO 仕入消費税単位という項目がなくなったためSelectCaseの削除？
     'TODO ここから
         apSeikyuNo = CLng(agZeeData(ZEE_SEIKYUCD,xZeeIdx))
 
@@ -3972,7 +3961,7 @@ Sub asGetSeikyuShohizeiDenpyo(xZeeIdx,xKubun,xKingaku,xShohizei)
 '************************************************************************
 Dim xTempFlg
 
-    'TODO 請求処理でできるデータとは別に必要？請求消費税単位という項目がなくなったためどうすべきか・・・
+    'TODO 請求消費税単位という項目がなくなったためSelectCaseの削除？
 
 	If xKubun = 1 Then	'値引
 		xTempFlg = -1
@@ -3995,8 +3984,6 @@ Dim xTempFlg
 	apZeikomi(SEI_TENPO) = apKingaku(SEI_TENPO) + apShohizei(SEI_TENPO)
 
     'TODO ここまで
-
-
 
 
 	'Select Case CInt(agZeeData(ZEE_SEIKYUZEITANI,xZeeIdx))
@@ -4039,7 +4026,7 @@ Dim xIdx		'一時INDEX
 Dim apSeikyuNo	'請求書番号
 Dim xShohizei	'一時消費税額
 
-    'TODO 請求処理でできるデータとは別に必要？請求消費税単位という項目がなくなったためどうすべきか・・・
+    'TODO 請求消費税単位という項目がなくなったためSelectCaseの削除？
     'TODO ここから
     apSeikyuNo = CLng(agZeeData(ZEE_SEIKYUCD,xZeeIdx))
 	Select Case xKey
