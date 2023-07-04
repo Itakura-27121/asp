@@ -615,7 +615,7 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
             xSql = xSql & "   , CASE WHEN " & xUriageDate_Column &" >= [M_ｺﾝﾄﾛｰﾙ].[適格請求書開始日] "
             xSql = xSql & "                 AND [M_企業仕入先].[消費税計算区分] = 1 "
             xSql = xSql & "                 AND [M_企業仕入先].[適格請求書発行事業者登録番号出力区分] = 3 "
-            xSql = xSql & "                 AND ? >= [M_仕入先].[事業者登録番号出力適用日] "
+            xSql = xSql & "                 AND [M_仕入先].[事業者登録番号出力適用日] <= ? "
             Call rParameterList.AddVarchar(xstrUriagebi_To,19)	'売上日To…Varchar(19)
             xSql = xSql & "          THEN [M_仕入先].[適格請求書発行事業者登録番号] "
             xSql = xSql & "          ELSE '' "
