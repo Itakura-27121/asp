@@ -13,6 +13,7 @@ Response.Charset = "Shift_JIS"
 '*                  : Rev 19.9.11 No.19_024  納品明細書の検索項目追加2(s-1003) by 藤本
 '*                  : Rev 19.10.2  No.19_024  納品明細書の検索項目追加2(s-1003) (2次フェーズ) by 藤本
 '*                  : Rev 23.4.28  V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*                  : Rev 23.7.3  V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
 
 Function afGetShiiresakiHacchuKubun(Byref rShiiresakiHacchuKubun)
@@ -371,6 +372,7 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
 '*              : Rev 19.7.10  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 19.9.11  No.19_024  納品明細書の検索項目追加2(s-1003) by 藤本
 '*              : Rev 23.4.28  V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*              : Rev 23.7.3  V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
     Dim xSql
     Dim xTemp
@@ -613,6 +615,8 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
             xSql = xSql & "   , CASE WHEN " & xUriageDate_Column &" >= [M_ｺﾝﾄﾛｰﾙ].[適格請求書開始日] "
             xSql = xSql & "                 AND [M_企業仕入先].[消費税計算区分] = 1 "
             xSql = xSql & "                 AND [M_企業仕入先].[適格請求書発行事業者登録番号出力区分] = 3 "
+            xSql = xSql & "                 AND [M_仕入先].[事業者登録番号出力適用日] <= ? "
+            Call rParameterList.AddVarchar(xstrUriagebi_To,19)	'売上日To…Varchar(19)
             xSql = xSql & "          THEN [M_仕入先].[適格請求書発行事業者登録番号] "
             xSql = xSql & "          ELSE '' "
             xSql = xSql & "     END AS [適格請求書発行事業者番号] "
