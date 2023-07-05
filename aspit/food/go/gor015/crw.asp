@@ -845,7 +845,7 @@ Dim xEndDay
 				exit function
 			case SQL_SUCCESS
 			end select
-			'差引繰越金額=前回請求金額-入金額-調整額
+			'差引繰越金額=前回残高-入金額-調整額
 			xSabikiKurikosi = CLng(xTempTbl1(3,xIdx2)) - CLng(xTempTbl2(0,0)) - CLng(xTempTbl2(1,0)) - CLng(xTempTbl2(2,0))
 			'今回請求額=差引繰越金額+今回税抜請求金額+今回消費税額
 			xSeikyuGokei = xSabikiKurikosi + CLng(xTempTbl1(4,xIdx2)) + CLng(xTempTbl1(5,xIdx2))
@@ -1220,10 +1220,6 @@ Dim xSeikyuTaxCalcMethod '請求消費税計算方法
 	
 	end if
 	
-	'★★★★★★★★★★
-	'★SQL共通部分
-	Call asGetCommonInsertSql(apSeikyuNo,xZeeIdx,xKingakuIdx,xZerIdx,xSeikyuTaxCalcMethod)
-	'★★★★★★★★★★
 	'★変数初期化
 	for xIdx = 0 to 13
 		apDenpyoNum(xIdx) = 0
@@ -1256,74 +1252,93 @@ Dim xSeikyuTaxCalcMethod '請求消費税計算方法
 	
 	apGokeiHidukeNoneFlg = false
 	
-	'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-	'☆　　　　　　　　　　　　　入金明細データ　　　　　　　　　　　　　☆
-	'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-    'TODO 請求書出力方法：2 仕入分とその他を分割して出力（請求書区分2・3）の時、入金データ取得の処理は通らないようにする？
-	xSql = "SELECT [FCｵｰﾅｰ企業CD],入金日付,入金金額,振込手数料,調整金額"
-	xSql = xSql & " FROM O_入金"
-	xSql = xSql & " "
-	xSql = xSql & "WHERE O_入金.企業CD = " & apFCZerCd
-	xSql = xSql & " AND [FCｵｰﾅｰ企業CD] = " & apFCZeeCd
-	xSql = xSql & " AND 入金日付 BETWEEN '" & apZenSimebi & "' AND '" & apSimebi & "'"
-'DEBUG用
-'Response.Write vbCRLF & "入金明細データ<textarea name=""xSql"" cols=""120"" rows=""3"">" & xSql & "</textarea>"
-'Response.End
+    If xZandakaManage = 0 Then
+        'ヘッダの入金データを無視する
+        agKingakuData(KINGAKU_ZENKAI, xKingakuIdx) = "NULL" '前回請求額
+        agKingakuData(KINGAKU_NYUKIN, xKingakuIdx) = "NULL" '入金額
+        agKingakuData(KINGAKU_TESUURYO, xKingakuIdx) = "NULL" '振込手数料
+        agKingakuData(KINGAKU_CHOSEI, xKingakuIdx) = "NULL" '調整額
+        agKingakuData(KINGAKU_SABIKI,xKingakuIdx) = "NULL" '差引繰越金額
+        '今回御請求額 = 今回請求金額 + 今回請求消費税額
+        agKingakuData(KINGAKU_SEIKYUKEI,xKingakuIdx) = CLng(agKingakuData(KINGAKU_KONKAI, xKingakuIdx)) _
+                                                        + CLng(agKingakuData(KINGAKU_KONZEI, xKingakuIdx))
+    End If
+
+    '★★★★★★★★★★
+	'★SQL共通部分
+	Call asGetCommonInsertSql(apSeikyuNo,xZeeIdx,xKingakuIdx,xZerIdx,xSeikyuTaxCalcMethod)
+	'★★★★★★★★★★
+
+    '残高管理=1（する）かつ請求書出力方法=1（一括出力）の時のみ入金データを取得
+    If xZandakaManage = 1 And xInvoiceOutMethod = 1 Then
+
+	    '☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
+	    '☆　　　　　　　　　　　　　入金明細データ　　　　　　　　　　　　　☆
+	    '☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
+	    xSql = "SELECT [FCｵｰﾅｰ企業CD],入金日付,入金金額,振込手数料,調整金額"
+	    xSql = xSql & " FROM O_入金"
+	    xSql = xSql & " "
+	    xSql = xSql & "WHERE O_入金.企業CD = " & apFCZerCd
+	    xSql = xSql & " AND [FCｵｰﾅｰ企業CD] = " & apFCZeeCd
+	    xSql = xSql & " AND 入金日付 BETWEEN '" & apZenSimebi & "' AND '" & apSimebi & "'"
+    'DEBUG用
+    'Response.Write vbCRLF & "入金明細データ<textarea name=""xSql"" cols=""120"" rows=""3"">" & xSql & "</textarea>"
+    'Response.End
 	
-	Select Case cfMkArraySearchData(xSql,xRecCont,xNyukinData,False)
-	Case SQL_NG
-	'エラー時の処理
-		asHTMLComment(xSql)
-		Call asDisplayMsg(1011)
-		call csOutputLogTxt(err.number, "afCreateWkSeikyuNo(crw.asp):" & err.Description & "【SQL】" & xSql, "Error","gor015")
-		Exit Function
-	Case SQL_DATA_NONE
-	'データ無し処理
-		'asHTMLComment(xSql)
-		'Call asDisplayMsg(2011)
-		'Exit Function
-	Case SQL_SUCCESS
-		For xIdx = 0 To UBound(xNyukinData,2)
-			'日付
-			xHiduke	= xNyukinData(1,xIdx)
-			'入金金額=金額+振込手数料+調整金額
-			xKingaku	= CLng(xNyukinData(2,xIdx)) + CLng(xNyukinData(3,xIdx)) + CLng(xNyukinData(4,xIdx))
-			apKingaku(KEY_NYUKIN) = apKingaku(KEY_NYUKIN) + xKingaku
-			xSql = afGetNyukinInsertSql(xHiduke,xKingaku,xGyosuu)
-'DEBUG用
-'Response.Write vbCRLF & "入金データ挿入<textarea name=""xSql"" cols=""120"" rows=""4"">" & xSql & "</textarea>"
-'Response.End
-			On Error Resume Next
-			objConn.EXECUTE xSql,xRecCont
-			If err<>0 Then
-				asHTMLComment(xSql)
-				Call asDisplayMsg(1012)
-				Exit Function
-			End If
-			On Error Goto 0
-			xGyosuu = xGyosuu + 1
-		Next
-		'☆☆☆　Satus表示　☆☆☆☆
-			call csSetPGSTATUS_Bar(1)
-		'☆☆☆　Satus表示　☆☆☆☆
-		'★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★
-		'★　　　　　　　　　　　　　入金合計　　　　　　　　　　　　　　★
-		'★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★
-		if Not(afInsertGokeiData(0,-1,"",0,"",xGyosuu,"【入金合計】",KEY_NYUKIN,xHiduke)) Then
-			Call asDisplayMsg(1013)
-			Exit Function
-		End If
+	    Select Case cfMkArraySearchData(xSql,xRecCont,xNyukinData,False)
+	    Case SQL_NG
+	    'エラー時の処理
+		    asHTMLComment(xSql)
+		    Call asDisplayMsg(1011)
+		    call csOutputLogTxt(err.number, "afCreateWkSeikyuNo(crw.asp):" & err.Description & "【SQL】" & xSql, "Error","gor015")
+		    Exit Function
+	    Case SQL_DATA_NONE
+	    'データ無し処理
+		    'asHTMLComment(xSql)
+		    'Call asDisplayMsg(2011)
+		    'Exit Function
+	    Case SQL_SUCCESS
+		    For xIdx = 0 To UBound(xNyukinData,2)
+			    '日付
+			    xHiduke	= xNyukinData(1,xIdx)
+			    '入金金額=金額+振込手数料+調整金額
+			    xKingaku	= CLng(xNyukinData(2,xIdx)) + CLng(xNyukinData(3,xIdx)) + CLng(xNyukinData(4,xIdx))
+			    apKingaku(KEY_NYUKIN) = apKingaku(KEY_NYUKIN) + xKingaku
+			    xSql = afGetNyukinInsertSql(xHiduke,xKingaku,xGyosuu)
+    'DEBUG用
+    'Response.Write vbCRLF & "入金データ挿入<textarea name=""xSql"" cols=""120"" rows=""4"">" & xSql & "</textarea>"
+    'Response.End
+			    On Error Resume Next
+			    objConn.EXECUTE xSql,xRecCont
+			    If err<>0 Then
+				    asHTMLComment(xSql)
+				    Call asDisplayMsg(1012)
+				    Exit Function
+			    End If
+			    On Error Goto 0
+			    xGyosuu = xGyosuu + 1
+		    Next
+		    '☆☆☆　Satus表示　☆☆☆☆
+			    call csSetPGSTATUS_Bar(1)
+		    '☆☆☆　Satus表示　☆☆☆☆
+		    '★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★
+		    '★　　　　　　　　　　　　　入金合計　　　　　　　　　　　　　　★
+		    '★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★
+		    if Not(afInsertGokeiData(0,-1,"",0,"",xGyosuu,"【入金合計】",KEY_NYUKIN,xHiduke)) Then
+			    Call asDisplayMsg(1013)
+			    Exit Function
+		    End If
 		
-		If Not(afInsertBlankLine(0,-1,0,xGyosuu)) Then
-			Call asDisplayMsg(1015)
-			Exit Function
-		End If
-		'☆☆☆　Satus表示　☆☆☆☆
-			call csSetPGSTATUS_Bar(1)
-		'☆☆☆　Satus表示　☆☆☆☆
-	End Select
-	
-	
+		    If Not(afInsertBlankLine(0,-1,0,xGyosuu)) Then
+			    Call asDisplayMsg(1015)
+			    Exit Function
+		    End If
+		    '☆☆☆　Satus表示　☆☆☆☆
+			    call csSetPGSTATUS_Bar(1)
+		    '☆☆☆　Satus表示　☆☆☆☆
+	    End Select       
+    End If
+
 	'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
 	'☆　　　　　　　　　仕入明細データと請求明細データ　　　　　　　　　☆
 	'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
