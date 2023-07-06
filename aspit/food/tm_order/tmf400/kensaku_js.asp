@@ -1836,12 +1836,15 @@ function afValidateInput_Setting() {
             <% 'Šé‹Æ”­s“KŠi¿‹‘_Ž–‹ÆŽÒ‹æ•ª‚ª–¢Ý’è‚Ìê‡ %>
             break;
         default:
-            var $xKigyoTekikakuSeikyushoDateZigyosyaNoY = $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y");
-            var $xKigyoTekikakuSeikyushoDateZigyosyaNoM = $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_M");
-            var $xKigyoTekikakuSeikyushoDateZigyosyaNoD = $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_D");
-            if ($xKigyoTekikakuSeikyushoDateZigyosyaNoY.val() != "" && $xKigyoTekikakuSeikyushoDateZigyosyaNoM.val() != "" && $xKigyoTekikakuSeikyushoDateZigyosyaNoD.val() != "") {
-                if (!cfValidateIsDate_jQueryObj($xKigyoTekikakuSeikyushoDateZigyosyaNoY, $xKigyoTekikakuSeikyushoDateZigyosyaNoM, $xKigyoTekikakuSeikyushoDateZigyosyaNoD)) {
-                    return false;
+            if($("#hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateZigyosyaNo").val() == "1"){
+                var $xKigyoTekikakuSeikyushoDateZigyosyaNoY = $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y");
+                var $xKigyoTekikakuSeikyushoDateZigyosyaNoM = $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_M");
+                var $xKigyoTekikakuSeikyushoDateZigyosyaNoD = $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_D");
+                if ($xKigyoTekikakuSeikyushoDateZigyosyaNoY.val() != "" && $xKigyoTekikakuSeikyushoDateZigyosyaNoM.val() != "" && $xKigyoTekikakuSeikyushoDateZigyosyaNoD.val() != "") {
+                    if (!cfValidateIsDate_jQueryObj($xKigyoTekikakuSeikyushoDateZigyosyaNoY, $xKigyoTekikakuSeikyushoDateZigyosyaNoM, $xKigyoTekikakuSeikyushoDateZigyosyaNoD)) {
+                        $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_D").focus();
+                        return false;
+                    }
                 }
             }
             break;
