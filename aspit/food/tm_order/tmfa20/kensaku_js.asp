@@ -348,7 +348,7 @@ function asFoodClear2(vValue) {
 '************************************************************************
 %>
 function asFoodClear3(vValue) {
-    if(xValue != vValue){
+    if(xValue != undefined && xValue != vValue){
        $("#hidSelectFoodCD").val("");
         $("#hidSelectFoodNM").val("");
         $("#idFoodName").html("");    
