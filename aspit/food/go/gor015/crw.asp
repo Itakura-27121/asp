@@ -121,6 +121,7 @@ Dim agstrSystemDate		'システム日時
 Dim agSeikyuNoList()	'請求書番号リスト
 Dim agSeikyuYMList()	'請求年月リスト
 Dim agstrSeikyuNo		'請求書番号リスト
+Dim agFCZeeList()	    'FCｼﾞｰ企業CDリスト 'TODO
 Dim agstrSeikyuYM		'請求年月
 Dim agSyuturyokuTani	'出力単位
 Dim agintDenpyoTani		'伝票出力単位
@@ -142,9 +143,11 @@ Dim agShiireZeiData()	'仕入消費税データ格納テーブル(OUT)
 Dim agSeikyuGokeiData()	'請求合計データ格納テーブル(OUT)
 Dim agShiireZeiCount	'仕入消費税データ件数
 
+Dim agMFcTbl()          'M_FC管理2023データ格納テーブル
+
 '請求書レポート発行用のワーク作成で使用する定数・変数
 '(afCreateWkData,afInsertGokeiData,afInsertBlankData,afInsertBlankLine等)
-Const MAX_GYOSUU = 44	'レポート1ページでの行数
+Const MAX_GYOSUU = 43	'レポート1ページでの行数
 Const MAX_GYOSUU2 = 61	'レポート1ページでの行数(2ページ目以降※ヘッダなしの場合)
 Const KEY_DENPYO = 0
 Const KEY_HIDUKE = 1
@@ -380,6 +383,16 @@ function afPreview()
         Exit Sub
     End If
 
+    'M_FC管理2023データの取得
+    if Not(afGetMFcData) then
+    	if PG_KANSHI="ON" then
+			call cfSrchWriteEndLog(False,agstrSystemDate)
+		end if
+		call cfCloseDatabase
+		exit sub
+	End If
+
+
 	' ワーク作成
 	if Not(afCreateWkData) then
 		if PG_KANSHI="ON" then
@@ -435,25 +448,17 @@ function afOpenRpt()
 '*  引数        : 無し
 '*  戻り値      : 無し
 '*  備考        :
-'*  更新履歴    : 2006/08/09 Ver 6.8.9 新規作成  by T.Yoshimura
-'*              : 2011/02/24 Rev 11.2.24 FC請求改善対応 by M.Iiduka
-'*              : Rev 19.8.6  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 松尾み
+'*  更新履歴    : 2023/06/27 Ver 23.6.27 適格請求書対応  by 阿部
 '************************************************************************
 Dim xSql
 Dim xobjSvf			'帳票エンジン
+Dim xIdx
+Dim xIdx2
+Dim xMFcIdx
 
 On Error Resume Next
 	
 	afOpenRpt = false
-
-    xSql = "SELECT * FROM SVO_FC請求書発行2023 WITH (NOLOCK)"
-	xSql = xSql & " WHERE SESSIONID = '" & CStr(Session.SessionID) & "'"
-	xSql = xSql & " AND 作成日時 = '" & agstrSystemDate & "'"
-	xSql = xSql & " ORDER BY 請求書番号,表示順"
-'DEBUG用
-'asHTMLComment(xSql)
-'Response.Write vbCRLF & "<br>forReport<textarea name=""xSql"" cols=""120"" rows=""4"">" & xSql & "</textarea>"
-'Response.End
 	
 	'SVF作成
 	'★★★★ここから★★★★★
@@ -462,98 +467,135 @@ On Error Resume Next
 	call csSetPGSTATUS_Bar(1)
 '☆☆☆　Satus表示　☆☆☆☆
 
-	'帳票エンジンのオブジェクト生成
-	Set xobjSvf = New SvfAccessor
-	
-	'XML指定
-    If apStartReducedTaxRateFlg Then
-	    if CStr(agintHeader)="0" then
-	    	select case agintDenpyoTani
-	    		case 0	'伝票出力単位:明細
-	    			xobjSvf.pLayoutFileName =  "gor010k_4.xml"
-	    		case 1	'伝票出力単位:伝票
-	    			xobjSvf.pLayoutFileName =  "gor010k_5.xml"
-	    		case 2	'伝票出力単位:合計
-	    			xobjSvf.pLayoutFileName =  "gor010k_6.xml"
-	    	end select
-	    else
-	    	select case agintDenpyoTani
-	    		case 0	'伝票出力単位:明細
-	    			xobjSvf.pLayoutFileName =  "gor010k_1.xml"
-	    		case 1	'伝票出力単位:伝票
-	    			xobjSvf.pLayoutFileName =  "gor010k_2.xml"
-	    		case 2	'伝票出力単位:合計
-	    			xobjSvf.pLayoutFileName =  "gor010k_3.xml"
-	    	end select
-	    end if
-    Else
-        if CStr(agintHeader)="0" then
-	    	select case agintDenpyoTani
-	    		case 0	'伝票出力単位:明細
-	    			xobjSvf.pLayoutFileName =  "gor010_4.xml"
-	    		case 1	'伝票出力単位:伝票
-	    			xobjSvf.pLayoutFileName =  "gor010_5.xml"
-	    		case 2	'伝票出力単位:合計
-	    			xobjSvf.pLayoutFileName =  "gor010_6.xml"
-	    	end select
-	    else
-	    	select case agintDenpyoTani
-	    		case 0	'伝票出力単位:明細
-	    			xobjSvf.pLayoutFileName =  "gor010_1.xml"
-	    		case 1	'伝票出力単位:伝票
-	    			xobjSvf.pLayoutFileName =  "gor010_2.xml"
-	    		case 2	'伝票出力単位:合計
-	    			xobjSvf.pLayoutFileName =  "gor010_3.xml"
-	    	end select
-	    end if
-    End If
-	'データ抽出SQL
-	xobjSvf.pSql = xSql
-	
-	'出力日時を指定
-	agstrPreview = agstrPreview & right(cfSetDatetime(),9)
-	xobjSvf.SetOutputDateTime(agstrPreview)
-	
-	'出力形式(ページ,日付,時間)
-	xobjSvf.SetFormat Request("hidPage"), Request("hidDate"), Request("hidTime")
-	
-	'帳票出力処理実行
-	fName = xobjSvf.Execute()
-	bRunSuccess = (fName <> "")
-	iWhichRpt = CInt(Request.QueryString("cboReport"))
-	
-	'オブジェクトの破棄
-	Set xobjSvf = Nothing
-	
-	'操作監視履歴(検索終了)
-	If (bRunSuccess And PG_KANSHI="ON") Then
-		Call cfSrchWriteEndLog(True, agstrSystemDate)
-	End If
-	
-'☆☆☆　Satus表示　☆☆☆☆
-	Call csSetPGSTATUS_F()
-	Call csClsPGSTATUS()
-'☆☆☆　Satus表示　☆☆☆☆
-	
+    For xIdx=0 to UBound(agSeikyuNoList,1)
+
+        xSql = "SELECT SVO_FC請求書発行2023.*, M_ｺﾝﾄﾛｰﾙ.適格請求書開始日"
+        xSql = xSql & " FROM SVO_FC請求書発行2023 WITH (NOLOCK)"
+        xSql = xSql & " ,(SELECT 適格請求書開始日 FROM M_ｺﾝﾄﾛｰﾙ) AS M_ｺﾝﾄﾛｰﾙ"
+	    xSql = xSql & " WHERE SESSIONID = '" & CStr(Session.SessionID) & "'"
+	    xSql = xSql & " AND 作成日時 = '" & agstrSystemDate & "'"
+        xSql = xSql & " AND 請求書番号 = " & agSeikyuNoList(xIdx)
+	    xSql = xSql & " ORDER BY 請求書番号,表示順"
+
+'DEBUG用
+'asHTMLComment(xSql)
+'Response.Write vbCRLF & "<br>forReport<textarea name=""xSql"" cols=""120"" rows=""4"">" & xSql & "</textarea>"
+'Response.End
+        
+        For xIdx2=0 to UBound(agMFcTbl,2)
+            'M_FC管理2023の取得結果の中から、処理対象のFCｼﾞｰ企業CDのレコード（のインデックス）を検索
+            If CLng(agMFcTbl(12,xIdx2)) = CLng(agFCZeeList(xIdx)) Then
+                xMFcIdx = xIdx2
+                Exit For
+            End If
+        Next
+
+        '帳票エンジンのオブジェクト生成
+	    Set xobjSvf = New SvfAccessor
+
+        'XML指定
+        'TODO ★テンプレートが完成していないため、ファイル名は未修整
+        '2頁目以降のヘッダ表示＝無し
+	    If CStr(agMFcTbl(11,xMFcIdx))="0" then 
+            '請求書出力方法=一括出力
+            If CStr(agMFcTbl(1,xMFcIdx))="1" Then
+	    	    select case agMFcTbl(4,xMFcIdx) '伝票単位
+	    		    case 0	'伝票単位:明細
+	    			    xobjSvf.pLayoutFileName =  "gor010k_4.xml"
+	    		    case 1	'伝票単位:伝票
+	    			    xobjSvf.pLayoutFileName =  "gor010k_5.xml"
+	    		    case 2	'伝票単位:合計
+	    			    xobjSvf.pLayoutFileName =  "gor010k_6.xml"
+	    	    end select
+            '請求書出力方法=仕入分とその他を分割して出力
+            Else 
+                select case agMFcTbl(4,xMFcIdx) '伝票単位
+	    		    case 0	'伝票単位:明細
+	    			    xobjSvf.pLayoutFileName =  "gor010k_4.xml"
+	    		    case 1	'伝票単位:伝票
+	    			    xobjSvf.pLayoutFileName =  "gor010k_5.xml"
+	    		    case 2	'伝票単位:合計
+	    			    xobjSvf.pLayoutFileName =  "gor010k_6.xml"
+	    	    end select      
+            End If
+	    Else
+            '請求書出力方法=一括出力
+            If CStr(agMFcTbl(1,xMFcIdx))="1" Then
+	    	    select case agMFcTbl(4,xMFcIdx) '伝票単位
+	    		    case 0	'伝票単位:明細
+	    			    xobjSvf.pLayoutFileName =  "gor010k_1.xml"
+	    		    case 1	'伝票単位:伝票
+	    			    xobjSvf.pLayoutFileName =  "gor010k_2.xml"
+	    		    case 2	'伝票単位:合計
+	    			    xobjSvf.pLayoutFileName =  "gor010k_3.xml"
+	    	    end select
+            '請求書出力方法=仕入分とその他を分割して出力
+            Else 
+                select case agMFcTbl(4,xMFcIdx) '伝票単位
+	    		    case 0	'伝票単位:明細
+	    			    xobjSvf.pLayoutFileName =  "gor010k_1.xml"
+	    		    case 1	'伝票単位:伝票
+	    			    xobjSvf.pLayoutFileName =  "gor010k_2.xml"
+	    		    case 2	'伝票単位:合計
+	    			    xobjSvf.pLayoutFileName =  "gor010k_3.xml"
+	    	    end select
+            End If
+	    End if
+	    'データ抽出SQL
+	    xobjSvf.pSql = xSql
+	    
+	    '出力日時を指定
+	    agstrPreview = agstrPreview & right(cfSetDatetime(),9)
+	    xobjSvf.SetOutputDateTime(agstrPreview)
+	    
+	    '出力形式(ページ,日付,時間)
+	    xobjSvf.SetFormat Request("hidPage"), Request("hidDate"), Request("hidTime")
+	    
+	    '帳票出力処理実行
+	    fName = xobjSvf.Execute()
+	    bRunSuccess = (fName <> "")
+	    iWhichRpt = CInt(Request.QueryString("cboReport"))
+	    
+	    'オブジェクトの破棄
+	    Set xobjSvf = Nothing
+        
+        Response.Write "</span>"
+
+    'TODO ↓HTML未精査
 %>
 <script language="javascript">
 <!--
-	asEnableButtons();
-	frmPreview.hidDenpyoTani.value = <% =agintDenpyoTani %>;
-	frmPreview.hidHeader.value = <% =agintHeader %>;
-	frmPreview.hidPreview.value = "<% =agstrPreview %>";
-//-->
+    asEnableButtons();
+    frmPreview.hidDenpyoTani.value = <% =agintDenpyoTani %>;
+    frmPreview.hidHeader.value = <% =agintHeader %>;
+    frmPreview.hidPreview.value = "<% =agstrPreview %>";
+    //-->
 </script>
 <%
-	
-	'帳票表示HTMLの生成
-	If bRunSuccess Then
-		Call SendActiveXHTML_PDF(True,"afPreview();")
-	Else
-		Call SendRunReportError()
+
+        '帳票表示HTMLの生成
+	    If bRunSuccess Then
+            If xIdx = 0 then  
+	    	    Call SendActiveXHTML_PDF(True,"afPreview();")
+            Else
+                Call SendActiveXHTML_PDF(False,"")
+            End If
+	    Else
+	    	Call SendRunReportError()
+	    End If  
+	Next
+
+    '☆☆☆　Satus表示　☆☆☆☆
+    Call csSetPGSTATUS_F()
+    Call csClsPGSTATUS()
+    '☆☆☆　Satus表示　☆☆☆☆
+
+    '操作監視履歴(検索終了)
+	If (bRunSuccess And PG_KANSHI="ON") Then
+		Call cfSrchWriteEndLog(True, agstrSystemDate)
 	End If
-	Call CloseAndCleanup()
-	'★★★★ここまで★★★★★
+ 	
+    Call CloseAndCleanup()
 	
 	afOpenRpt = true
 	
@@ -577,7 +619,7 @@ Dim xIdx		'一時INDEX
 	
 	afGetWkData = false
 	
-	xSql = "SELECT 請求書番号,請求年月,発行日,請求書区分"
+	xSql = "SELECT 請求書番号,請求年月,発行日,請求書区分,FCｼﾞｰ企業CD"
 	xSql = xSql & " FROM SVO_FC請求書再発行2023"
 	xSql = xSql & " WHERE SESSIONID='" & Session.SessionID & "'"
 	xSql = xSql & " AND 作成日時='" & agstrHidDateTime & "'"
@@ -600,10 +642,13 @@ Dim xIdx		'一時INDEX
 	ReDim agSeikyuNoList(UBound(aplngSeikyuNoTbl,2))
 	ReDim agSeikyuYMList(UBound(aplngSeikyuNoTbl,2))
 
+    ReDim agFCZeeList(UBound(aplngSeikyuNoTbl,2))
+
 	for xIdx=0 to UBound(aplngSeikyuNoTbl,2)
 		agstrSeikyuNo = agstrSeikyuNo & aplngSeikyuNoTbl(0,xIdx) & ","
 		agSeikyuNoList(xIdx) = aplngSeikyuNoTbl(0,xIdx)
 		agSeikyuYMList(xIdx) = aplngSeikyuNoTbl(1,xIdx)
+        agFCZeeList(xIdx) = aplngSeikyuNoTbl(4,xIdx)
 	next
 
 	'最終文字のカット
@@ -765,7 +810,6 @@ Dim xRecCont	'処理レコード数
 	afGetZeeData = true
 	
 end function
-
 
 function afGetKingakuData
 '************************************************************************
@@ -954,6 +998,58 @@ Dim xRecCont		'処理レコード数
 	
 end function
 
+function afGetMFcData
+'************************************************************************
+'*  関数名      : function afGetMFcData()
+'*  版数        : 001
+'*  機能概要    : 
+'*  引数        : 無し
+'*  戻り値      : True:成功、False:エラー発生
+'*  備考        :
+'*  更新履歴    : TODO
+'************************************************************************
+Dim xIdx			'一時INDEX
+Dim xSeikyuNo		'請求書番号
+Dim xStrZeeKigyoCd  '請求先企業CDのカンマ区切り保持用
+Dim xSql
+Dim xRecCont        '処理レコード数
+	
+	afGetMFcData = false
+
+    '請求先企業CDをすべて取得
+    for xIdx=0 to UBound(agZeeData,2)
+		xStrZeeKigyoCd = xStrZeeKigyoCd & agKingakuData(KINGAKU_ZEECD, xIdx) & ","
+	next
+
+    '最終文字のカット
+	xStrZeeKigyoCd = left(xStrZeeKigyoCd,len(xStrZeeKigyoCd)-1)
+
+    'M_FC管理2023から必要な情報を取得
+    xSql = "SELECT 残高管理区分 ,請求書出力方法 ,請求消費税計算方法 ,仕入分消費税計算単位 ,伝票単位"
+    xSql = xSql & " ,合計出力単位_日付 ,合計出力単位_仕入先 ,合計出力単位_店舗"
+    xSql = xSql & " ,改頁条件_仕入先 ,改頁条件_店舗 ,改頁条件_最終計"
+    xSql = xSql & " ,[2行目以降のヘッダ表示],FCｵｰﾅｰ企業CD"
+	xSql = xSql & " FROM M_FC管理2023"
+	xSql = xSql & " "
+	xSql = xSql & "WHERE 企業CD = " & Session("wk_ComCD")
+	xSql = xSql & " AND FCｵｰﾅｰ企業CD IN(" & xStrZeeKigyoCd & ")"
+
+    select case cfMkArraySearchData(xSql,xRecCont,agMFcTbl,False)
+	case SQL_NG
+	'エラー時の処理
+	    asHTMLComment(xSql)
+	    call asDisplayMsg(1010)
+	    call csOutputLogTxt(err.number, "afCreateWkSeikyuNo(crw.asp):" & err.Description & "【SQL】" & xSql, "Error","gor015")
+	    exit function
+	case SQL_DATA_NONE
+	'データ無し処理
+	    call asDisplayMsg(2010)
+	    exit function
+	end select   
+
+	afGetMFcData = true
+	
+end function
 
 function afCreateWkData
 '************************************************************************
@@ -1110,6 +1206,7 @@ Dim xSeikyuTaxCalcMethod '請求消費税計算方法
 	apZenSimebi = agKingakuData(KINGAKU_ZENSIMEBI,xKingakuIdx)
 	apFCShime = CInt(agKingakuData(KINGAKU_FCSIMEBI,xKingakuIdx))
 	
+    'TODO ★後で削除し、グローバル変数に格納したほうを使用に変更
     'M_FC管理2023から必要な情報を取得
     xSql = "SELECT 残高管理区分 ,請求書出力方法 ,請求消費税計算方法 ,仕入分消費税計算単位 ,伝票単位"
     xSql = xSql & " ,合計出力単位_日付 ,合計出力単位_仕入先 ,合計出力単位_店舗"
@@ -1169,7 +1266,7 @@ Dim xSeikyuTaxCalcMethod '請求消費税計算方法
         xGokeiTenpo = 0
     End If
 
-    'TODO 出力単位
+    '出力単位
     agSyuturyokuTani = xGokeiHiduke + xGokeiShiire + xGokeiTenpo + (agintDenpyoTani * 8)
 
 	'ロイヤリティ出力対象か？
@@ -1588,9 +1685,6 @@ Dim xSeikyuTaxCalcMethod '請求消費税計算方法
 				xSql = xSql & " GROUP BY O_FC請求書明細2023.対象店舗企業CD,請求書番号,請求項目,明細区分,O_FC請求書明細2023.店舗CD,店舗名称,日付"
 			End Select
             If apStartReducedTaxRateFlg Then
-                'TODO 旧税率ﾌﾗｸﾞがNULLだったら0、これは何に使っている？
-                'xSql = xSql & ",ISNULL(O_FC請求書明細2023.旧税率ﾌﾗｸﾞ, 0)"
-                xSql = xSql & ",0"
                 xSql = xSql & ",CASE WHEN ISNULL(O_FC請求書明細2023.税率区分, 0) = 0 THEN 0"
                 xSql = xSql & "      WHEN O_FC請求書明細2023.税率区分 = 1 THEN CASE WHEN O_FC請求書明細2023.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
                 xSql = xSql & "                                                      THEN M_ｺﾝﾄﾛｰﾙ.新消費税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧消費税率"
@@ -3086,6 +3180,8 @@ Dim xTempFlg
 		'日付仕入計挿入
 		Call asGetShiireShohizei(xZeeIdx,xBakTenpoCd,xBakShiireCd,xBakHiduke,IRE_HIDUKE)
 		apKingaku(KEY_HIDUKE) = apKingaku(IRE_HIDUKE)
+
+        'TODO ここ？
 		apShohizei(KEY_HIDUKE) = apShohizei(IRE_HIDUKE)
 		If apKingaku(IRE_HIDUKE) <> 0 Then
 			If Right(xBakHiduke, 2) = "99" Then
