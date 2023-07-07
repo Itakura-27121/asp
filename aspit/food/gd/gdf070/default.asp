@@ -17,10 +17,11 @@
 '*          　    : 2009/05/25 Ver 9.5.25 アスピット請求改善  by 北原
 '*          　    : 2017/04/06 Ver 17.4.6 DL件数チェック追加 by 樋野
 '*          　    : Rev 22.6.13  V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153）by 横尾
+'*          　    : Rev 23.7.6   V2A9-467 アスピットからの請求書におけるレイアウト変更（s-1211） by 山下
 '************************************************************************
 %>
 <html>
-<!-- Revision 22.6.13 -->
+<!-- Revision 23.7.6 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
