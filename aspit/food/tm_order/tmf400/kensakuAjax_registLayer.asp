@@ -1501,7 +1501,7 @@ Dim xintShokuchiToriatukaiKubun
             </td>
             <td class="cell_field" nowrap>
                 <select id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y" aspitdate="true">
-                    <% Call csMakeNumberList(cfYear(apstrTekikakuSeikyuStartDate), LEFT(cfSetDatetime(),4) + 1, 4, cfYear(apstrTekikakuSeikyuStartDate), NULL) %>
+                    <% Call csMakeNumberList(cfYear(apstrTekikakuSeikyuStartDate), cfYear(cfSetDatetime) + 1, 4, cfYear(apstrTekikakuSeikyuStartDate), NULL) %>
                 </select>”N
                 <select id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_M" aspitdate="true">
                     <% Call csMakeNumberList(1, 12, 2, cfMonth(apstrTekikakuSeikyuStartDate), NULL) %>
