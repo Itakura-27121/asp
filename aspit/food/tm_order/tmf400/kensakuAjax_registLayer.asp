@@ -1500,8 +1500,9 @@ Dim xintShokuchiToriatukaiKubun
                 企業発行適格請求書_事業者登録番号出力適用日
             </td>
             <td class="cell_field" nowrap>
-                <input type="text" id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y" name="selYear" class="txtNum4" value="<%=cfYear(apstrTekikakuSeikyuStartDate)%>" maxlength="4" onchange="afGetYoubi();" style="vertical-align: middle;">                
-                年
+                <select id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y" aspitdate="true">
+                    <% Call csMakeNumberList(cfYear(apstrTekikakuSeikyuStartDate), cfYear(cfSetDatetime) + 1, 4, cfYear(apstrTekikakuSeikyuStartDate), NULL) %>
+                </select>年
                 <select id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_M" aspitdate="true">
                     <% Call csMakeNumberList(1, 12, 2, cfMonth(apstrTekikakuSeikyuStartDate), NULL) %>
                 </select>月
