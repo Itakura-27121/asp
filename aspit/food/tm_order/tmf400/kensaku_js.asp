@@ -137,8 +137,8 @@ $(function(){
         case "imgSetting_Insert":    <%'『登録』（企業仕入先設定レイヤ・ボタン） '%>
             asOnClickKigyoShiiresakiUpdate(xName);
             break;
-        case "imgKigyoTekikakuSeikyusho_DateZigyosyaNo_Calender":    <%' 『企業発行適格請求書_事業者登録番号出力適用日』（企業仕入先設定レイヤ・カレンダー） '%>  
-            apKigyoTekikakuSeikyusho_DateZigyosyaNo = cfCreateDateObj("lngKigyoTekikakuSeikyusho_DateZigyosyaNo", "企業発行適格請求書_事業者登録番号出力適用日", "", $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y").val(), $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y").val(), ($("#selKigyoTekikakuSeikyusho_ZigyosyaKubun").offset().top) - <% cwStr(P_CON_TOP_KIGYO_TEKIKAKU_SEIKYUSYO_DATE_ZIGYOSYA_TOUROKU_NUM_CALENDER) %>);
+        case "imgKigyoTekikakuSeikyusho_DateZigyosyaNo_Calender":    <%' 『企業発行適格請求書_事業者登録番号出力適用日』（企業仕入先設定レイヤ・カレンダー） '%>
+            apKigyoTekikakuSeikyusho_DateZigyosyaNo = cfCreateDateObj("lngKigyoTekikakuSeikyusho_DateZigyosyaNo", "企業発行適格請求書_事業者登録番号出力適用日", "", $("#hidTekikakuSeikyuStartDate").val().substr(0,4), Number($("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y").val()) + 1, ($("#selKigyoTekikakuSeikyusho_ZigyosyaKubun").offset().top) - <% cwStr(P_CON_TOP_KIGYO_TEKIKAKU_SEIKYUSYO_DATE_ZIGYOSYA_TOUROKU_NUM_CALENDER) %>);
             apKigyoTekikakuSeikyusho_DateZigyosyaNo.showCalendar();
             break;
         case "imgSetting_Delete":    <%'『削除』（企業仕入先設定レイヤ・ボタン） '%>
@@ -1842,7 +1842,6 @@ function afValidateInput_Setting() {
                 var $xKigyoTekikakuSeikyushoDateZigyosyaNoD = $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_D");
                 if ($xKigyoTekikakuSeikyushoDateZigyosyaNoY.val() != "" && $xKigyoTekikakuSeikyushoDateZigyosyaNoM.val() != "" && $xKigyoTekikakuSeikyushoDateZigyosyaNoD.val() != "") {
                     if (!cfValidateIsDate_jQueryObj($xKigyoTekikakuSeikyushoDateZigyosyaNoY, $xKigyoTekikakuSeikyushoDateZigyosyaNoM, $xKigyoTekikakuSeikyushoDateZigyosyaNoD)) {
-                        $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_D").focus();
                         return false;
                     }
                 }
