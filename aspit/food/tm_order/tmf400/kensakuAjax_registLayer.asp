@@ -1513,6 +1513,7 @@ Dim xintShokuchiToriatukaiKubun
                 <img id="imgKigyoTekikakuSeikyusho_DateZigyosyaNo_Calender" name="imgKigyoTekikakuSeikyusho_DateZigyosyaNo_Calender" src="<% cwStr(G_CON_IMG_CALENDER) %>" class="point imgCalender img_button" alt="カレンダー" title="カレンダーを表示します" />
                 <input type="hidden" id="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateZigyosyaNo" name="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateZigyosyaNo" value="1" />
                 <input type="hidden" id="hidTekikakuSeikyuStartDate" value="<%=apstrTekikakuSeikyuStartDate%>" />
+                <input type="hidden" id="hidKigyoTekikakuSeikyusho_DateZigyosyaNo_MaxYear" value="<%=cfYear(cfSetDatetime) + 1%>" />
             </td>
         </tr>
         <% Case Else %>
