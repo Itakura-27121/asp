@@ -322,7 +322,7 @@ $(function(){
                 break;
                 
             case "imgDateZigyosyaNo_Calender":    <%' 『事業者登録番号出力適用日』（基本設定レイヤ・カレンダー） '%>
-                apDateZigyosyaNo = cfCreateDateObj("lngKigyoTekikakuSeikyusho_DateZigyosyaNo", "企業発行適格請求書_事業者登録番号出力適用日", "", $("#dateZigyosyaNo_Y").val(), $("#dateZigyosyaNo_Y").val());            
+                apDateZigyosyaNo = cfCreateDateObj("dateZigyosyaNo", "企業発行適格請求書_事業者登録番号出力適用日", "", $("#hidDateZigyosyaNo_MinYear").val(), $("#hidDateZigyosyaNo_MaxYear").val(), ($("#idZigyosyaKubun_Base").offset().top) - <% cwStr(P_CON_TOP_ZIGYOSYA_TOUROKU_NUM_CALENDER) %>);            
                 apDateZigyosyaNo.showCalendar();
                 break;
 

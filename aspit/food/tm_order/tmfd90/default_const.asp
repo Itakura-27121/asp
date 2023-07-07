@@ -187,6 +187,9 @@ Const P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_MENZEI = 2    '免税事業者
 Const P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL = 0    '一般課税
 Const P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_SIMPLE = 1     '簡易課税
     
+'事業者登録番号出力適用日カレンダー垂直位置
+Const P_CON_TOP_ZIGYOSYA_TOUROKU_NUM_CALENDER = 160
+
 '【取引設定レイヤ】
 ' 取引設定ﾏｽﾀの選択企業の有無
 Const P_CON_KIGYO_SETTING_DATA_EXIST = 1     ' 取引設定に存在する

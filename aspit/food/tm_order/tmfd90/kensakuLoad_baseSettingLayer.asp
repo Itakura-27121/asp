@@ -15,6 +15,7 @@ Response.Clear()
 '*  備考        : 
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) by 田原
+'*              : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
     
     '--------------------------------------------------------
@@ -496,8 +497,9 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
                 事業者登録番号出力適用日
             </td>
             <td class="cell_field" nowrap>
-                <input type="text" id="dateZigyosyaNo_Y" name="selYear" class="txtNum4" value="<%=cfYear(apstrTekikakuSeikyuStartDate)%>" maxlength="4" onchange="afGetYoubi();" style="vertical-align: middle;">
-                年
+                <select id="dateZigyosyaNo_Y" aspitdate="true">
+                    <% Call csMakeNumberList(cfYear(apstrTekikakuSeikyuStartDate), cfYear(cfSetDatetime) + 1, 4, cfYear(apstrTekikakuSeikyuStartDate), NULL) %>
+                </select>年
                 <select id="dateZigyosyaNo_M" aspitdate="true">
                     <% Call csMakeNumberList(1, 12, 2, cfMonth(apstrTekikakuSeikyuStartDate), NULL) %>
                 </select>月
@@ -506,6 +508,8 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
                 </select>日
                 <span id="dateZigyosyaNo_W"></span>
                 <img name="imgDateZigyosyaNo_Calender" src="<% cwStr(G_CON_IMG_CALENDER) %>" class="point imgCalender img_button" alt="カレンダー" title="カレンダーを表示します" />
+                <input type="hidden" id="hidDateZigyosyaNo_MinYear" value="<%=cfYear(apstrTekikakuSeikyuStartDate)%>" />
+                <input type="hidden" id="hidDateZigyosyaNo_MaxYear" value="<%=cfYear(cfSetDatetime) + 1%>" />
             </td>
         </tr>
     </table>
