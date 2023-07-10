@@ -63,6 +63,7 @@ Const ZER_BOLDFLG1	= 11'項目太字ﾌﾗｸﾞ1(0:太字なし, 1:太字あり)
 Const ZER_BOLDFLG2	= 12'項目太字ﾌﾗｸﾞ2(0:太字なし, 1:太字あり)
 Const ZER_BOLDFLG3	= 13'項目太字ﾌﾗｸﾞ3(0:太字なし, 1:太字あり)
 Const ZER_INPUTFLG	= 14'項目入力ﾌﾗｸﾞ(0:入力なし, 1:入力あり)
+Const ZER_INVOICENUMBER	= 15'適格請求書発行事業者登録番号
 ' agZeeData用INDEX
 Const ZEE_SEIKYUCD		    = 0	'請求書番号
 Const ZEE_YUUBIN		    = 1	'請求先郵便番号
@@ -71,9 +72,7 @@ Const ZEE_SHOZAI2		    = 3	'請求先住所２
 Const ZEE_TEL			    = 4	'請求先電話番号
 Const ZEE_FAX			    = 5	'請求先FAX番号
 Const ZEE_MEISHOU		    = 6	'請求先名称
-Const ZEE_SHIIREZEITANI	    = 7	'仕入消費税単位
-Const ZEE_SEIKYUZEITANI	    = 8	'請求消費税単位
-Const ZEE_SEIKYU_SHIMEBI	= 9	'請求締日
+Const ZEE_SEIKYU_SHIMEBI	= 7	'請求締日
 ' agKingakuData用INDEX
 Const KINGAKU_SEIKYUCD	= 0		'請求書番号
 Const KINGAKU_SIMEBI	= 1		'請求締日
@@ -84,7 +83,7 @@ Const KINGAKU_CHOSEI	= 5		'調整額
 Const KINGAKU_KONKAI	= 6		'今回請求額
 Const KINGAKU_KONZEI	= 7		'今回請求消費税額
 Const KINGAKU_ZENSIMEBI	= 8		'前回締日
-Const KINGAKU_FCSIMEBI	= 9		'M_FC管理.締日
+Const KINGAKU_FCSIMEBI	= 9		'M_FC管理2023.締日
 Const KINGAKU_SIMEBIRPT	= 10	'請求締日レポート用文字列
 Const KINGAKU_SABIKI	= 11	'差引繰越金額
 Const KINGAKU_SEIKYUKEI	= 12	'今回請求額
@@ -123,6 +122,7 @@ Dim agstrSystemDate		'システム日時
 Dim agSeikyuNoList()	'請求書番号リスト
 Dim agSeikyuYMList()	'請求年月リスト
 Dim agstrSeikyuNo		'請求書番号リスト
+Dim agFCZeeList()	    'FCｼﾞｰ企業CDリスト 'TODO
 Dim agstrSeikyuYM		'請求年月
 Dim agSyuturyokuTani	'出力単位
 Dim agintDenpyoTani		'伝票出力単位
@@ -144,9 +144,11 @@ Dim agShiireZeiData()	'仕入消費税データ格納テーブル(OUT)
 Dim agSeikyuGokeiData()	'請求合計データ格納テーブル(OUT)
 Dim agShiireZeiCount	'仕入消費税データ件数
 
+Dim agMFcTbl()          'M_FC管理2023データ格納テーブル
+
 '請求書レポート発行用のワーク作成で使用する定数・変数
 '(afCreateWkData,afInsertGokeiData,afInsertBlankData,afInsertBlankLine等)
-Const MAX_GYOSUU = 44	'レポート1ページでの行数
+Const MAX_GYOSUU = 43	'レポート1ページでの行数
 Const MAX_GYOSUU2 = 61	'レポート1ページでの行数(2ページ目以降※ヘッダなしの場合)
 Const KEY_DENPYO = 0
 Const KEY_HIDUKE = 1
@@ -171,7 +173,6 @@ Dim apZeikomi(13)		'税込金額
 Dim apCommonSql			'SQL文（共通部分）
 Dim apintRoyalFlg       'ロイヤリティ出力ﾌﾗｸﾞ（0:出力しない 1:出力する）
 
-Dim apintPageNyukin		'入金改頁
 Dim apintPageTenpo		'店舗改頁
 Dim apintPageSiiresaki	'仕入先改頁
 Dim apintPageSaisyukei	'最終計改頁
@@ -184,6 +185,7 @@ Dim apstrTaxRateOld                 '旧消費税率
 Dim apstrTaxRateNew                 '新消費税率
 Dim apstrReducedTaxRateOld          '旧軽減税率
 Dim apstrReducedTaxRateNew          '新軽減税率
+Dim apstrInvoiceStartDate           '適格請求書開始日
 
 	call asMain()
 	
@@ -281,7 +283,8 @@ function afPreview()
 	if PG_KANSHI="ON" then
 		call cfSrchWriteLog(False,agstrSystemDate)
 	end if
-	' ワークから対象請求番号と、出力単位,改頁Key を取得
+
+	' ワークから対象請求番号、請求書区分 等を取得
 	if Not(afGetWkData) then
 		if PG_KANSHI="ON" then
 			call cfSrchWriteEndLog(False,agstrSystemDate)
@@ -381,6 +384,15 @@ function afPreview()
         Exit Sub
     End If
 
+    'M_FC管理2023データの取得
+    if Not(afGetMFcData) then
+    	if PG_KANSHI="ON" then
+			call cfSrchWriteEndLog(False,agstrSystemDate)
+		end if
+		call cfCloseDatabase
+		exit sub
+	End If
+
 	' ワーク作成
 	if Not(afCreateWkData) then
 		if PG_KANSHI="ON" then
@@ -436,28 +448,17 @@ function afOpenRpt()
 '*  引数        : 無し
 '*  戻り値      : 無し
 '*  備考        :
-'*  更新履歴    : 2006/08/09 Ver 6.8.9 新規作成  by T.Yoshimura
-'*              : 2011/02/24 Rev 11.2.24 FC請求改善対応 by M.Iiduka
-'*              : Rev 19.8.6  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 松尾み
+'*  更新履歴    : 2023/06/27 Ver 23.6.27 適格請求書対応  by 阿部
 '************************************************************************
 Dim xSql
 Dim xobjSvf			'帳票エンジン
+Dim xIdx
+Dim xIdx2
+Dim xMFcIdx
 
 On Error Resume Next
 	
 	afOpenRpt = false
-    If apStartReducedTaxRateFlg Then
-        xSql = "SELECT * FROM SVO_FC請求書発行K WITH (NOLOCK)"
-    Else
-        xSql = "SELECT * FROM SVO_FC請求書発行 WITH (NOLOCK)"
-    End If
-	xSql = xSql & " WHERE SESSIONID = '" & CStr(Session.SessionID) & "'"
-	xSql = xSql & " AND 作成日時 = '" & agstrSystemDate & "'"
-	xSql = xSql & " ORDER BY 請求書番号,表示順"
-'DEBUG用
-'asHTMLComment(xSql)
-'Response.Write vbCRLF & "<br>forReport<textarea name=""xSql"" cols=""120"" rows=""4"">" & xSql & "</textarea>"
-'Response.End
 	
 	'SVF作成
 	'★★★★ここから★★★★★
@@ -466,98 +467,136 @@ On Error Resume Next
 	call csSetPGSTATUS_Bar(1)
 '☆☆☆　Satus表示　☆☆☆☆
 
-	'帳票エンジンのオブジェクト生成
-	Set xobjSvf = New SvfAccessor
-	
-	'XML指定
-    If apStartReducedTaxRateFlg Then
-	    if CStr(agintHeader)="0" then
-	    	select case agintDenpyoTani
-	    		case 0	'伝票出力単位:明細
-	    			xobjSvf.pLayoutFileName =  "gor010k_4.xml"
-	    		case 1	'伝票出力単位:伝票
-	    			xobjSvf.pLayoutFileName =  "gor010k_5.xml"
-	    		case 2	'伝票出力単位:合計
-	    			xobjSvf.pLayoutFileName =  "gor010k_6.xml"
-	    	end select
-	    else
-	    	select case agintDenpyoTani
-	    		case 0	'伝票出力単位:明細
-	    			xobjSvf.pLayoutFileName =  "gor010k_1.xml"
-	    		case 1	'伝票出力単位:伝票
-	    			xobjSvf.pLayoutFileName =  "gor010k_2.xml"
-	    		case 2	'伝票出力単位:合計
-	    			xobjSvf.pLayoutFileName =  "gor010k_3.xml"
-	    	end select
-	    end if
-    Else
-        if CStr(agintHeader)="0" then
-	    	select case agintDenpyoTani
-	    		case 0	'伝票出力単位:明細
-	    			xobjSvf.pLayoutFileName =  "gor010_4.xml"
-	    		case 1	'伝票出力単位:伝票
-	    			xobjSvf.pLayoutFileName =  "gor010_5.xml"
-	    		case 2	'伝票出力単位:合計
-	    			xobjSvf.pLayoutFileName =  "gor010_6.xml"
-	    	end select
-	    else
-	    	select case agintDenpyoTani
-	    		case 0	'伝票出力単位:明細
-	    			xobjSvf.pLayoutFileName =  "gor010_1.xml"
-	    		case 1	'伝票出力単位:伝票
-	    			xobjSvf.pLayoutFileName =  "gor010_2.xml"
-	    		case 2	'伝票出力単位:合計
-	    			xobjSvf.pLayoutFileName =  "gor010_3.xml"
-	    	end select
-	    end if
-    End If
-	'データ抽出SQL
-	xobjSvf.pSql = xSql
-	
-	'出力日時を指定
-	agstrPreview = agstrPreview & right(cfSetDatetime(),9)
-	xobjSvf.SetOutputDateTime(agstrPreview)
-	
-	'出力形式(ページ,日付,時間)
-	xobjSvf.SetFormat Request("hidPage"), Request("hidDate"), Request("hidTime")
-	
-	'帳票出力処理実行
-	fName = xobjSvf.Execute()
-	bRunSuccess = (fName <> "")
-	iWhichRpt = CInt(Request.QueryString("cboReport"))
-	
-	'オブジェクトの破棄
-	Set xobjSvf = Nothing
-	
-	'操作監視履歴(検索終了)
-	If (bRunSuccess And PG_KANSHI="ON") Then
-		Call cfSrchWriteEndLog(True, agstrSystemDate)
-	End If
-	
-'☆☆☆　Satus表示　☆☆☆☆
-	Call csSetPGSTATUS_F()
-	Call csClsPGSTATUS()
-'☆☆☆　Satus表示　☆☆☆☆
-	
+    For xIdx=0 to UBound(agSeikyuNoList,1)
+
+        xSql = "SELECT SVO_FC請求書発行2023.*, M_ｺﾝﾄﾛｰﾙ.適格請求書開始日"
+        xSql = xSql & " FROM SVO_FC請求書発行2023 WITH (NOLOCK)"
+        xSql = xSql & " ,(SELECT 適格請求書開始日 FROM M_ｺﾝﾄﾛｰﾙ) AS M_ｺﾝﾄﾛｰﾙ"
+	    xSql = xSql & " WHERE SESSIONID = '" & CStr(Session.SessionID) & "'"
+	    xSql = xSql & " AND 作成日時 = '" & agstrSystemDate & "'"
+        xSql = xSql & " AND 請求書番号 = " & agSeikyuNoList(xIdx)
+	    xSql = xSql & " ORDER BY 請求書番号,表示順"
+
+'DEBUG用
+'asHTMLComment(xSql)
+'Response.Write vbCRLF & "<br>forReport<textarea name=""xSql"" cols=""120"" rows=""4"">" & xSql & "</textarea>"
+'Response.End
+        
+        For xIdx2=0 to UBound(agMFcTbl,2)
+            'M_FC管理2023の取得結果の中から、処理対象のFCｼﾞｰ企業CDのレコード（のインデックス）を検索
+            If CLng(agMFcTbl(12,xIdx2)) = CLng(agFCZeeList(xIdx)) Then
+                xMFcIdx = xIdx2
+                Exit For
+            End If
+        Next
+
+        '帳票エンジンのオブジェクト生成
+	    Set xobjSvf = New SvfAccessor
+
+        'XML指定
+        'TODO ★テンプレートが完成していないため、ファイル名は未修整
+        '2頁目以降のヘッダ表示＝無し
+	    If CStr(agMFcTbl(11,xMFcIdx))="0" then 
+            '請求書出力方法=一括出力
+            If CStr(agMFcTbl(1,xMFcIdx))="1" Then
+	    	    select case agMFcTbl(4,xMFcIdx) '伝票単位
+	    		    case 0	'伝票単位:明細
+	    			    xobjSvf.pLayoutFileName =  "gor015_4.xml"
+	    		    case 1	'伝票単位:伝票
+	    			    xobjSvf.pLayoutFileName =  "gor010k_5.xml"
+	    		    case 2	'伝票単位:合計
+	    			    xobjSvf.pLayoutFileName =  "gor010k_6.xml"
+	    	    end select
+            '請求書出力方法=仕入分とその他を分割して出力
+            Else 
+                select case agMFcTbl(4,xMFcIdx) '伝票単位
+	    		    case 0	'伝票単位:明細
+	    			    xobjSvf.pLayoutFileName =  "gor010k_4.xml"
+	    		    case 1	'伝票単位:伝票
+	    			    xobjSvf.pLayoutFileName =  "gor010k_5.xml"
+	    		    case 2	'伝票単位:合計
+	    			    xobjSvf.pLayoutFileName =  "gor010k_6.xml"
+	    	    end select      
+            End If
+        '2頁目以降のヘッダ表示＝有り
+	    Else
+            '請求書出力方法=一括出力
+            If CStr(agMFcTbl(1,xMFcIdx))="1" Then
+	    	    select case agMFcTbl(4,xMFcIdx) '伝票単位
+	    		    case 0	'伝票単位:明細
+	    			    xobjSvf.pLayoutFileName =  "gor015_1.xml"
+	    		    case 1	'伝票単位:伝票
+	    			    xobjSvf.pLayoutFileName =  "gor015_2.xml"
+	    		    case 2	'伝票単位:合計
+	    			    xobjSvf.pLayoutFileName =  "gor010k_3.xml"
+	    	    end select
+            '請求書出力方法=仕入分とその他を分割して出力
+            Else 
+                select case agMFcTbl(4,xMFcIdx) '伝票単位
+	    		    case 0	'伝票単位:明細
+	    			    xobjSvf.pLayoutFileName =  "gor010k_1.xml"
+	    		    case 1	'伝票単位:伝票
+	    			    xobjSvf.pLayoutFileName =  "gor010k_2.xml"
+	    		    case 2	'伝票単位:合計
+	    			    xobjSvf.pLayoutFileName =  "gor010k_3.xml"
+	    	    end select
+            End If
+	    End if
+	    'データ抽出SQL
+	    xobjSvf.pSql = xSql
+	    
+	    '出力日時を指定
+	    agstrPreview = agstrPreview & right(cfSetDatetime(),9)
+	    xobjSvf.SetOutputDateTime(agstrPreview)
+	    
+	    '出力形式(ページ,日付,時間)
+	    xobjSvf.SetFormat Request("hidPage"), Request("hidDate"), Request("hidTime")
+	    
+	    '帳票出力処理実行
+	    fName = xobjSvf.Execute()
+	    bRunSuccess = (fName <> "")
+	    iWhichRpt = CInt(Request.QueryString("cboReport"))
+	    
+	    'オブジェクトの破棄
+	    Set xobjSvf = Nothing
+        
+        Response.Write "</span>"
+
+    'TODO ↓HTML未精査
 %>
 <script language="javascript">
 <!--
-	asEnableButtons();
-	frmPreview.hidDenpyoTani.value = <% =agintDenpyoTani %>;
-	frmPreview.hidHeader.value = <% =agintHeader %>;
-	frmPreview.hidPreview.value = "<% =agstrPreview %>";
-//-->
+    asEnableButtons();
+    frmPreview.hidDenpyoTani.value = <% =agintDenpyoTani %>;
+    frmPreview.hidHeader.value = <% =agintHeader %>;
+    frmPreview.hidPreview.value = "<% =agstrPreview %>";
+    //-->
 </script>
 <%
-	
-	'帳票表示HTMLの生成
-	If bRunSuccess Then
-		Call SendActiveXHTML_PDF(True,"afPreview();")
-	Else
-		Call SendRunReportError()
+
+        '帳票表示HTMLの生成
+	    If bRunSuccess Then
+            If xIdx = 0 then  
+	    	    Call SendActiveXHTML_PDF(True,"afPreview();")
+            Else
+                Call SendActiveXHTML_PDF(False,"")
+            End If
+	    Else
+	    	Call SendRunReportError()
+	    End If  
+	Next
+
+    '☆☆☆　Satus表示　☆☆☆☆
+    Call csSetPGSTATUS_F()
+    Call csClsPGSTATUS()
+    '☆☆☆　Satus表示　☆☆☆☆
+
+    '操作監視履歴(検索終了)
+	If (bRunSuccess And PG_KANSHI="ON") Then
+		Call cfSrchWriteEndLog(True, agstrSystemDate)
 	End If
-	Call CloseAndCleanup()
-	'★★★★ここまで★★★★★
+ 	
+    Call CloseAndCleanup()
 	
 	afOpenRpt = true
 	
@@ -572,8 +611,7 @@ function afGetWkData
 '*  引数        : 無し
 '*  戻り値      : True:成功、False:エラー発生
 '*  備考        :
-'*  更新履歴    : 2006/08/09 Ver 6.8.9 新規作成  by T.Yoshimura
-'*              : 2011/02/24 Rev 11.2.24 FC請求改善対応 by M.Iiduka
+'*  更新履歴    : 2023/06/27 Ver 23.6.27 適格請求書対応  by 阿部
 '************************************************************************
 Dim aplngSeikyuNoTbl()	'請求書番号格納テーブル(OUT)
 Dim xSql		'SQL文
@@ -582,8 +620,8 @@ Dim xIdx		'一時INDEX
 	
 	afGetWkData = false
 	
-	xSql = "SELECT 請求書番号,出力単位,改頁Key,請求年月,ﾍｯﾀﾞ表示切替,発行日"
-	xSql = xSql & " FROM SVO_FC請求書再発行"
+	xSql = "SELECT 請求書番号,請求年月,発行日,請求書区分,FCｼﾞｰ企業CD"
+	xSql = xSql & " FROM SVO_FC請求書再発行2023"
 	xSql = xSql & " WHERE SESSIONID='" & Session.SessionID & "'"
 	xSql = xSql & " AND 作成日時='" & agstrHidDateTime & "'"
 	xSql = xSql & " AND 出力区分=1"
@@ -604,30 +642,21 @@ Dim xIdx		'一時INDEX
 	
 	ReDim agSeikyuNoList(UBound(aplngSeikyuNoTbl,2))
 	ReDim agSeikyuYMList(UBound(aplngSeikyuNoTbl,2))
+
+    ReDim agFCZeeList(UBound(aplngSeikyuNoTbl,2))
+
 	for xIdx=0 to UBound(aplngSeikyuNoTbl,2)
 		agstrSeikyuNo = agstrSeikyuNo & aplngSeikyuNoTbl(0,xIdx) & ","
 		agSeikyuNoList(xIdx) = aplngSeikyuNoTbl(0,xIdx)
-		agSeikyuYMList(xIdx) = aplngSeikyuNoTbl(3,xIdx)
+		agSeikyuYMList(xIdx) = aplngSeikyuNoTbl(1,xIdx)
+        agFCZeeList(xIdx) = aplngSeikyuNoTbl(4,xIdx)
 	next
+
 	'最終文字のカット
 	agstrSeikyuNo = left(agstrSeikyuNo,len(agstrSeikyuNo)-1)
 	
-	'出力単位
-	agSyuturyokuTani = CInt(aplngSeikyuNoTbl(1,0))
-	'合計出力単位（日付）
-	agintGokeiHiduke = agSyuturyokuTani Mod 2
-	'合計出力単位（仕入先）
-	agintGokeiShiire = agSyuturyokuTani \ 2 Mod 2
-	'合計出力単位（店舗）
-	agintGokeiTenpo = agSyuturyokuTani \ 4 Mod 2
-	'伝票出力単位
-	agintDenpyoTani = agSyuturyokuTani \ 8 Mod 3
-	'改頁Key
-	agPageKey = CInt(aplngSeikyuNoTbl(2,0))
-	'2頁目以降のﾍｯﾀﾞｰ
-	agintHeader = aplngSeikyuNoTbl(4,0)
 	'発行日
-	agstrPreview = aplngSeikyuNoTbl(5,0)
+	agstrPreview = aplngSeikyuNoTbl(2,0)
 	
 	afGetWkData = true
 	
@@ -642,9 +671,7 @@ function afGetZerData
 '*  引数        : 無し
 '*  戻り値      : True:成功、False:エラー発生
 '*  備考        :
-'*  更新履歴    : 2006/08/09 Ver 6.8.9 新規作成  by T.Yoshimura
-'*              : 2011/02/24 Rev 11.2.24 FC請求改善対応 by M.Iiduka
-'*              : 2011/04/22 Rev 11.4.22 請求元ﾍｯﾀﾞｰ項目可変対応 by 神田
+'*  更新履歴    : 2023/06/27 Ver 23.6.27 適格請求書対応  by 阿部
 '************************************************************************
 Dim xSql		'SQL文
 Dim xRecCont	'処理レコード数
@@ -662,42 +689,46 @@ Dim xRecCont	'処理レコード数
 	xSql = ""
 	xSql = xSql & " SELECT"
 	xSql = xSql & " 所在地郵便番号"
-	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理.項目1,'')='' AND ISNULL(M_FC管理.項目2,'')='' AND ISNULL(M_FC管理.項目3,'')='')"
+	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理2023.項目1,'')='' AND ISNULL(M_FC管理2023.項目2,'')='' AND ISNULL(M_FC管理2023.項目3,'')='')"
 	xSql = xSql & "           THEN 所在地1"
-	xSql = xSql & "           ELSE ISNULL(M_FC管理.項目1,'') END AS 所在地1"
-	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理.項目1,'')='' AND ISNULL(M_FC管理.項目2,'')='' AND ISNULL(M_FC管理.項目3,'')='')"
+	xSql = xSql & "           ELSE ISNULL(M_FC管理2023.項目1,'') END AS 所在地1"
+	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理2023.項目1,'')='' AND ISNULL(M_FC管理2023.項目2,'')='' AND ISNULL(M_FC管理2023.項目3,'')='')"
 	xSql = xSql & "           THEN 所在地2"
-	xSql = xSql & "           ELSE ISNULL(M_FC管理.項目2,'') END AS 所在地2"
+	xSql = xSql & "           ELSE ISNULL(M_FC管理2023.項目2,'') END AS 所在地2"
 	xSql = xSql & ",電話番号"
 	xSql = xSql & ",FAX番号"
-	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理.項目1,'')='' AND ISNULL(M_FC管理.項目2,'')='' AND ISNULL(M_FC管理.項目3,'')='')"
+	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理2023.項目1,'')='' AND ISNULL(M_FC管理2023.項目2,'')='' AND ISNULL(M_FC管理2023.項目3,'')='')"
 	xSql = xSql & "           THEN 企業名称"
-	xSql = xSql & "           ELSE ISNULL(M_FC管理.項目3,'') END AS 企業名称"
+	xSql = xSql & "           ELSE ISNULL(M_FC管理2023.項目3,'') END AS 企業名称"
 	xSql = xSql & ",銀行名"
 	xSql = xSql & ",支店名"
 	xSql = xSql & ",M_企業.預金種別"
 	xSql = xSql & ",M_企業.口座番号"
-	xSql = xSql & ",M_FC管理.FCｵｰﾅｰ企業CD"
-	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理.項目1,'')='' AND ISNULL(M_FC管理.項目2,'')='' AND ISNULL(M_FC管理.項目3,'')='')"
+	xSql = xSql & ",M_FC管理2023.FCｵｰﾅｰ企業CD"
+	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理2023.項目1,'')='' AND ISNULL(M_FC管理2023.項目2,'')='' AND ISNULL(M_FC管理2023.項目3,'')='')"
 	xSql = xSql & "           THEN 0"
-	xSql = xSql & "           ELSE M_FC管理.項目太字ﾌﾗｸﾞ1 END AS 項目太字ﾌﾗｸﾞ1"
-	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理.項目1,'')='' AND ISNULL(M_FC管理.項目2,'')='' AND ISNULL(M_FC管理.項目3,'')='')"
+	xSql = xSql & "           ELSE M_FC管理2023.項目太字ﾌﾗｸﾞ1 END AS 項目太字ﾌﾗｸﾞ1"
+	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理2023.項目1,'')='' AND ISNULL(M_FC管理2023.項目2,'')='' AND ISNULL(M_FC管理2023.項目3,'')='')"
 	xSql = xSql & "           THEN 0"
-	xSql = xSql & "           ELSE M_FC管理.項目太字ﾌﾗｸﾞ2 END AS 項目太字ﾌﾗｸﾞ2"
-	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理.項目1,'')='' AND ISNULL(M_FC管理.項目2,'')='' AND ISNULL(M_FC管理.項目3,'')='')"
+	xSql = xSql & "           ELSE M_FC管理2023.項目太字ﾌﾗｸﾞ2 END AS 項目太字ﾌﾗｸﾞ2"
+	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理2023.項目1,'')='' AND ISNULL(M_FC管理2023.項目2,'')='' AND ISNULL(M_FC管理2023.項目3,'')='')"
 	xSql = xSql & "           THEN 1"
-	xSql = xSql & "           ELSE M_FC管理.項目太字ﾌﾗｸﾞ3 END AS 項目太字ﾌﾗｸﾞ3"
-	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理.項目1,'')='' AND ISNULL(M_FC管理.項目2,'')='' AND ISNULL(M_FC管理.項目3,'')='')"
+	xSql = xSql & "           ELSE M_FC管理2023.項目太字ﾌﾗｸﾞ3 END AS 項目太字ﾌﾗｸﾞ3"
+	xSql = xSql & ",CASE WHEN (ISNULL(M_FC管理2023.項目1,'')='' AND ISNULL(M_FC管理2023.項目2,'')='' AND ISNULL(M_FC管理2023.項目3,'')='')"
 	xSql = xSql & "           THEN 0"
 	xSql = xSql & "           ELSE 1 END AS 項目入力ﾌﾗｸﾞ"
+    xSql = xSql & ",M_企業修正.適格請求書発行事業者登録番号"
 	xSql = xSql & " FROM M_企業"
 	xSql = xSql & " LEFT JOIN M_銀行"
 	xSql = xSql & " ON M_企業.取引銀行CD = M_銀行.銀行CD"
 	xSql = xSql & " LEFT JOIN M_銀行支店"
 	xSql = xSql & " ON M_企業.取引銀行CD = M_銀行支店.銀行CD"
 	xSql = xSql & " AND M_企業.取引銀行支店CD = M_銀行支店.銀行支店CD"
-	xSql = xSql & " LEFT JOIN M_FC管理"
-	xSql = xSql & " ON M_FC管理.企業CD = M_企業.企業CD"
+	xSql = xSql & " LEFT JOIN M_FC管理2023"
+	xSql = xSql & " ON M_FC管理2023.企業CD = M_企業.企業CD"
+    xSql = xSql & " LEFT JOIN ( "
+    xSql = xSql & "      SELECT 企業CD,適格請求書発行事業者登録番号 FROM M_企業修正 "
+    xSql = xSql & "      ) AS M_企業修正 ON M_企業修正.企業CD = M_企業.企業CD"
 	xSql = xSql & " WHERE M_企業.企業CD = " & Session("wk_ComCD")
 	
 'DEBUG用
@@ -731,26 +762,24 @@ function afGetZeeData
 '*  引数        : 無し
 '*  戻り値      : True:成功、False:エラー発生
 '*  備考        :
-'*  更新履歴    : 2006/08/09 Ver 6.8.9 新規作成  by T.Yoshimura
+'*  更新履歴    : 2023/06/27 Ver 23.6.27 適格請求書対応  by 阿部
 '************************************************************************
 Dim xSql		'SQL文
 Dim xRecCont	'処理レコード数
 	
 	afGetZeeData = false
 	
-	xSql = "SELECT O_FC請求書.請求書番号"
+	xSql = "SELECT O_FC請求書2023.請求書番号"
 	xSql = xSql & ",ISNULL(W_FC管理.請求先郵便番号, W_企業.所在地郵便番号) AS 請求先郵便番号"
 	xSql = xSql & ",CASE WHEN W_FC管理.請求先郵便番号 IS NULL THEN W_企業.所在地1 ELSE W_FC管理.請求先住所１ END AS 請求先住所１"
 	xSql = xSql & ",CASE WHEN W_FC管理.請求先郵便番号 IS NULL THEN W_企業.所在地2 ELSE W_FC管理.請求先住所２ END AS 請求先住所２"
 	xSql = xSql & ",ISNULL(W_FC管理.請求先電話番号, W_企業.電話番号) AS 請求先電話番号"
 	xSql = xSql & ",CASE WHEN W_FC管理.請求先電話番号 IS NULL THEN W_企業.FAX番号 ELSE W_FC管理.請求先FAX END AS 請求先FAX番号"
 	xSql = xSql & ",ISNULL(W_FC管理.請求書名称, W_企業.企業名称) AS 請求先名称"
-	xSql = xSql & ",ISNULL(W_FC管理.仕入消費税単位, 0)"
-	xSql = xSql & ",ISNULL(W_FC管理.請求消費税単位, 0)"
-    xSql = xSql & ",ISNULL(RIGHT(dbo.fn_GetGetsudoHanni2(LEFT(O_FC請求書.請求締日, 7), RIGHT(O_FC請求書.請求締日, 2), 1), 10), '') AS 請求締日"
-	xSql = xSql & " FROM O_FC請求書"
+    xSql = xSql & ",ISNULL(RIGHT(dbo.fn_GetGetsudoHanni2(LEFT(O_FC請求書2023.請求締日, 7), RIGHT(O_FC請求書2023.請求締日, 2), 1), 10), '') AS 請求締日"
+	xSql = xSql & " FROM O_FC請求書2023"
 	xSql = xSql & " LEFT JOIN (SELECT 企業CD,所在地郵便番号,所在地1,所在地2,電話番号,FAX番号,企業名称 FROM M_企業) W_企業"
-	xSql = xSql & " ON O_FC請求書.[FCｵｰﾅｰ企業CD] = W_企業.企業CD"
+	xSql = xSql & " ON O_FC請求書2023.[FCｵｰﾅｰ企業CD] = W_企業.企業CD"
 	xSql = xSql & " LEFT JOIN (SELECT [FCｵｰﾅｰ企業CD]"
 	xSql = xSql & ",CASE 請求先郵便番号 WHEN '' THEN NULL ELSE 請求先郵便番号 END AS 請求先郵便番号"
 	xSql = xSql & ",CASE 請求先住所１ WHEN '' THEN NULL ELSE 請求先住所１ END AS 請求先住所１"
@@ -758,14 +787,12 @@ Dim xRecCont	'処理レコード数
 	xSql = xSql & ",CASE 請求先電話番号 WHEN '' THEN NULL ELSE 請求先電話番号 END AS 請求先電話番号"
 	xSql = xSql & ",CASE 請求先FAX番号 WHEN '' THEN NULL ELSE 請求先FAX番号 END AS 請求先FAX"
 	xSql = xSql & ",CASE 請求書名称 WHEN '' THEN NULL ELSE 請求書名称 END AS 請求書名称"
-	xSql = xSql & ",仕入消費税単位"
-	xSql = xSql & ",請求消費税単位"
-	xSql = xSql & " FROM M_FC管理 WHERE 企業CD = " & Session("wk_ComCD")
+	xSql = xSql & " FROM M_FC管理2023 WHERE 企業CD = " & Session("wk_ComCD")
 	xSql = xSql & ") W_FC管理"
-	xSql = xSql & " ON O_FC請求書.[FCｵｰﾅｰ企業CD] = W_FC管理.[FCｵｰﾅｰ企業CD]"
+	xSql = xSql & " ON O_FC請求書2023.[FCｵｰﾅｰ企業CD] = W_FC管理.[FCｵｰﾅｰ企業CD]"
 	xSql = xSql & " "
-	xSql = xSql & "WHERE O_FC請求書.企業CD = " & Session("wk_ComCD")
-	xSql = xSql & " AND (O_FC請求書.請求書番号 IN (" & agstrSeikyuNo & "))"
+	xSql = xSql & "WHERE O_FC請求書2023.企業CD = " & Session("wk_ComCD")
+	xSql = xSql & " AND (O_FC請求書2023.請求書番号 IN (" & agstrSeikyuNo & "))"
 	
 'DEBUG用
 'Response.Write vbCRLF & "ZeeData<textarea name=""xSql"" cols=""120"" rows=""14"">" & xSql & "</textarea>"
@@ -788,7 +815,6 @@ Dim xRecCont	'処理レコード数
 	afGetZeeData = true
 	
 end function
-
 
 function afGetKingakuData
 '************************************************************************
@@ -815,15 +841,15 @@ Dim xEndDay
 	
 	afGetKingakuData = false
 	
-	xSql = "SELECT 請求書番号,請求締日,O_FC請求書.[FCｵｰﾅｰ企業CD],前回残高,今回請求金額,今回請求消費税額,FC締日,支払期日"
-	xSql = xSql & " FROM O_FC請求書"
-	xSql = xSql & " LEFT JOIN (SELECT [FCｵｰﾅｰ企業CD],締日 AS FC締日 FROM M_FC管理 WHERE 企業CD = " & Session("wk_ComCD")
+	xSql = "SELECT 請求書番号,請求締日,O_FC請求書2023.[FCｵｰﾅｰ企業CD],前回残高,今回請求金額,今回請求消費税額,FC締日,支払期日"
+	xSql = xSql & " FROM O_FC請求書2023"
+	xSql = xSql & " LEFT JOIN (SELECT [FCｵｰﾅｰ企業CD],締日 AS FC締日 FROM M_FC管理2023 WHERE 企業CD = " & Session("wk_ComCD")
 	xSql = xSql & ") AS W_FC管理"
-	xSql = xSql & " ON O_FC請求書.[FCｵｰﾅｰ企業CD] = W_FC管理.[FCｵｰﾅｰ企業CD]"
+	xSql = xSql & " ON O_FC請求書2023.[FCｵｰﾅｰ企業CD] = W_FC管理.[FCｵｰﾅｰ企業CD]"
 	xSql = xSql & " "
-	xSql = xSql & "WHERE O_FC請求書.企業CD = " & Session("wk_ComCD")
-	xSql = xSql & " AND O_FC請求書.請求書番号 IN (" & agstrSeikyuNo & ")"
-	xSql = xSql & " GROUP BY 請求書番号,請求締日,O_FC請求書.[FCｵｰﾅｰ企業CD],前回残高,今回請求金額,今回請求消費税額,FC締日,支払期日"
+	xSql = xSql & "WHERE O_FC請求書2023.企業CD = " & Session("wk_ComCD")
+	xSql = xSql & " AND O_FC請求書2023.請求書番号 IN (" & agstrSeikyuNo & ")"
+	xSql = xSql & " GROUP BY 請求書番号,請求締日,O_FC請求書2023.[FCｵｰﾅｰ企業CD],前回残高,今回請求金額,今回請求消費税額,FC締日,支払期日"
 'DEBUG用
 'Response.Write vbCRLF & "Kingaku<textarea name=""xSql"" cols=""120"" rows=""5"">" & xSql & "</textarea>"
 'Response.End
@@ -868,7 +894,7 @@ Dim xEndDay
 				exit function
 			case SQL_SUCCESS
 			end select
-			'差引繰越金額=前回請求金額-入金額-調整額
+			'差引繰越金額=前回残高-入金額-調整額
 			xSabikiKurikosi = CLng(xTempTbl1(3,xIdx2)) - CLng(xTempTbl2(0,0)) - CLng(xTempTbl2(1,0)) - CLng(xTempTbl2(2,0))
 			'今回請求額=差引繰越金額+今回税抜請求金額+今回消費税額
 			xSeikyuGokei = xSabikiKurikosi + CLng(xTempTbl1(4,xIdx2)) + CLng(xTempTbl1(5,xIdx2))
@@ -884,7 +910,7 @@ Dim xEndDay
 			agKingakuData(KINGAKU_KONKAI, xIdx2) = xTempTbl1(4,xIdx2)								'今回請求額
 			agKingakuData(KINGAKU_KONZEI, xIdx2) = xTempTbl1(5,xIdx2)								'今回請求消費税額
 			agKingakuData(KINGAKU_ZENSIMEBI, xIdx2) = xStartDay										'前回締日
-			agKingakuData(KINGAKU_FCSIMEBI, xIdx2) = xTempTbl1(6,xIdx2)								'M_FC管理.締日
+			agKingakuData(KINGAKU_FCSIMEBI, xIdx2) = xTempTbl1(6,xIdx2)								'M_FC管理2023.締日
 																									'請求締日レポート用文字列
 			agKingakuData(KINGAKU_SIMEBIRPT,xIdx2) _
 				= "（御請求締日：" & Left(xEndDay,4) & "年" & Mid(xEndDay,6,2) & "月" & Right(xEndDay,2) & "日）"
@@ -921,12 +947,12 @@ Dim xRecCont		'処理レコード数
 	afGetGokeiData = False
 	
 	xSql = "SELECT 請求書番号,店舗CD,仕入先CD,日付,行番号,請求金額,消費税,明細区分"
-	xSql = xSql & " FROM O_FC請求書明細"
+	xSql = xSql & " FROM O_FC請求書明細2023"
 	xSql = xSql & " "
-	xSql = xSql & "WHERE O_FC請求書明細.企業CD = " & Session("wk_ComCD")
+	xSql = xSql & "WHERE O_FC請求書明細2023.企業CD = " & Session("wk_ComCD")
 	xSql = xSql & " AND 請求書番号 IN (" & agstrSeikyuNo & ")"
 	xSql = xSql & " AND 合計区分 = 1 AND 請求区分=0"
-	xSql = xSql & " ORDER BY O_FC請求書明細.店舗CD,日付"
+	xSql = xSql & " ORDER BY O_FC請求書明細2023.店舗CD,日付"
 	
 'DEBUG用
 'Response.Write vbCRLF & "仕入消費税<textarea name=""xSql"" cols=""120"" rows=""4"">" & xSql & "</textarea>"
@@ -948,12 +974,12 @@ Dim xRecCont		'処理レコード数
 	end select
 	
 	xSql = "SELECT 請求書番号,店舗CD,日付,行番号,請求項目,請求金額,消費税,明細区分"
-	xSql = xSql & " FROM O_FC請求書明細"
+	xSql = xSql & " FROM O_FC請求書明細2023"
 	xSql = xSql & " "
-	xSql = xSql & "WHERE O_FC請求書明細.企業CD = " & Session("wk_ComCD")
+	xSql = xSql & "WHERE O_FC請求書明細2023.企業CD = " & Session("wk_ComCD")
 	xSql = xSql & " AND 請求書番号 IN (" & agstrSeikyuNo & ")"
 	xSql = xSql & " AND 合計区分 = 1 AND 請求区分=1"
-	xSql = xSql & " ORDER BY O_FC請求書明細.店舗CD,日付"
+	xSql = xSql & " ORDER BY O_FC請求書明細2023.店舗CD,日付"
 	
 'DEBUG用
 'Response.Write vbCRLF & "請求合計<textarea name=""xSql"" cols=""120"" rows=""4"">" & xSql & "</textarea>"
@@ -977,6 +1003,58 @@ Dim xRecCont		'処理レコード数
 	
 end function
 
+function afGetMFcData
+'************************************************************************
+'*  関数名      : function afGetMFcData()
+'*  版数        : 001
+'*  機能概要    : 
+'*  引数        : 無し
+'*  戻り値      : True:成功、False:エラー発生
+'*  備考        :
+'*  更新履歴    : TODO
+'************************************************************************
+Dim xIdx			'一時INDEX
+Dim xSeikyuNo		'請求書番号
+Dim xStrZeeKigyoCd  '請求先企業CDのカンマ区切り保持用
+Dim xSql
+Dim xRecCont        '処理レコード数
+	
+	afGetMFcData = false
+
+    '請求先企業CDをすべて取得
+    for xIdx=0 to UBound(agZeeData,2)
+		xStrZeeKigyoCd = xStrZeeKigyoCd & agKingakuData(KINGAKU_ZEECD, xIdx) & ","
+	next
+
+    '最終文字のカット
+	xStrZeeKigyoCd = left(xStrZeeKigyoCd,len(xStrZeeKigyoCd)-1)
+
+    'M_FC管理2023から必要な情報を取得
+    xSql = "SELECT 残高管理区分 ,請求書出力方法 ,請求消費税計算方法 ,仕入分消費税計算単位 ,伝票単位"
+    xSql = xSql & " ,合計出力単位_日付 ,合計出力単位_仕入先 ,合計出力単位_店舗"
+    xSql = xSql & " ,改頁条件_仕入先 ,改頁条件_店舗 ,改頁条件_最終計"
+    xSql = xSql & " ,[2行目以降のヘッダ表示],FCｵｰﾅｰ企業CD"
+	xSql = xSql & " FROM M_FC管理2023"
+	xSql = xSql & " "
+	xSql = xSql & "WHERE 企業CD = " & Session("wk_ComCD")
+	xSql = xSql & " AND FCｵｰﾅｰ企業CD IN(" & xStrZeeKigyoCd & ")"
+
+    select case cfMkArraySearchData(xSql,xRecCont,agMFcTbl,False)
+	case SQL_NG
+	'エラー時の処理
+	    asHTMLComment(xSql)
+	    call asDisplayMsg(1010)
+	    call csOutputLogTxt(err.number, "afCreateWkSeikyuNo(crw.asp):" & err.Description & "【SQL】" & xSql, "Error","gor015")
+	    exit function
+	case SQL_DATA_NONE
+	'データ無し処理
+	    call asDisplayMsg(2010)
+	    exit function
+	end select   
+
+	afGetMFcData = true
+	
+end function
 
 function afCreateWkData
 '************************************************************************
@@ -1019,11 +1097,7 @@ Function afCreateWkSeikyuNo(apSeikyuNo)
 '*  引数        : apSeikyuNo : 請求書番号
 '*  戻り値      : True:成功、False:エラー発生
 '*  備考        :
-'*  更新履歴    : 2006/08/09 Ver 6.8.9 新規作成  by T.Yoshimura
-'*              : 2008/07/23 Ver 8.7.23 ﾛｲﾔﾘﾃｨ計算機能追加/仕入ﾃﾞｰﾀがなかった場合のﾊﾞｸﾞ修正　by 大庭
-'*              : 2010/04/08 Rev 10.4.8 SVF対応 by tamura
-'*              : 2011/02/24 Rev 11.2.24 FC請求改善対応 by M.Iiduka
-'*              : Rev 18.10.9  出力対象としていない仕入先、店舗合計ヘッダーが表示される不具合対応 (help-3226) by tamura
+'*  更新履歴    : 2023/06/27 Ver 23.6.27 適格請求書対応  by 阿部
 '************************************************************************
 Dim apFCZerCd	'請求元企業CD
 Dim apFCZeeCd	'FCｵｰﾅｰ企業CD
@@ -1062,6 +1136,8 @@ Dim xZeeIdx			'一時INDEX
 Dim xKingakuIdx		'一時INDEX
 Dim xMeisaiIdx		'一時INDEX
 Dim xZerIdx			'一時INDEX
+Dim xIdx2			'一時INDEX
+Dim xMFcIdx			'一時INDEX
 Dim xShiireSimebi	'一時仕入締日
 Dim xDate		'一時値
 Dim xFlg		'一時値
@@ -1098,6 +1174,10 @@ Dim xUriageDateFr
 Dim xUriageDateTo
 Dim xTaisyoM
 Dim xTempTbl()
+Dim xZandakaManage      'TODO 残高管理区分
+Dim xInvoiceOutMethod   'TODO 請求書出力方法
+Dim xShiireTaxCalcUnit  'TODO 仕入分消費税計算単位
+Dim xSeikyuTaxCalcMethod '請求消費税計算方法
 
 	afCreateWkSeikyuNo = False
 
@@ -1131,14 +1211,80 @@ Dim xTempTbl()
 	apYYYYMM = Left(apSimebi,7)
 	apZenSimebi = agKingakuData(KINGAKU_ZENSIMEBI,xKingakuIdx)
 	apFCShime = CInt(agKingakuData(KINGAKU_FCSIMEBI,xKingakuIdx))
-	apintPageNyukin = agPageKey Mod 2
-	apintPageTenpo = agPageKey \ 2 Mod 2
-	apintPageSiiresaki = agPageKey \ 4 Mod 2
-	apintPageSaisyukei = agPageKey \ 8 Mod 2
-	
-	
+
+    For xIdx2=0 to UBound(agMFcTbl,2)
+        'M_FC管理2023の取得結果の中から、処理対象のFCｼﾞｰ企業CDのレコード（のインデックス）を検索
+        If CLng(agMFcTbl(12,xIdx2)) = CLng(apFCZeeCd) Then
+            xMFcIdx = xIdx2
+            Exit For
+        End If
+    Next
+
+    xZandakaManage = agMFcTbl(0,xMFcIdx) '残高管理区分
+    xInvoiceOutMethod = agMFcTbl(1,xMFcIdx) '請求書出力方法
+    xSeikyuTaxCalcMethod = agMFcTbl(2,xMFcIdx) '請求消費税計算方法
+    xShiireTaxCalcUnit = agMFcTbl(3,xMFcIdx) '仕入分消費税計算単位
+    agintDenpyoTani = agMFcTbl(4,xMFcIdx) '伝票単位
+    agintGokeiHiduke = agMFcTbl(5,xMFcIdx) '合計出力単位_日付
+    agintGokeiShiire = agMFcTbl(6,xMFcIdx) '合計出力単位_仕入先
+    agintGokeiTenpo = agMFcTbl(7,xMFcIdx) '合計出力単位_店舗
+	apintPageSiiresaki = agMFcTbl(8,xMFcIdx) '改頁条件_仕入先
+	apintPageTenpo = agMFcTbl(9,xMFcIdx) '改頁条件_店舗
+	apintPageSaisyukei = agMFcTbl(10,xMFcIdx) '改頁条件_最終計
+    agintHeader = agMFcTbl(11,xMFcIdx)'2行目以降のヘッダ表示 
+    
+    '出力単位計算用
+    Dim xGokeiHiduke
+    Dim xGokeiShiire
+    Dim xGokeiTenpo
+    
+    If agintGokeiHiduke = 1 then '合計出力単位_日付
+        xGokeiHiduke = 1
+    Else 
+        xGokeiHiduke = 0
+    End If
+    If agintGokeiShiire = 1 then'合計出力単位_仕入先
+        xGokeiShiire = 2
+    Else 
+        xGokeiShiire = 0
+    End If
+    If agintGokeiTenpo = 1 then'合計出力単位_店舗
+        xGokeiTenpo = 4
+    Else 
+        xGokeiTenpo = 0
+    End If
+
+    '出力単位
+    agSyuturyokuTani = xGokeiHiduke + xGokeiShiire + xGokeiTenpo + (agintDenpyoTani * 8)
+
+    '改頁Key計算用
+    'TODO agPageKey
+    Dim xPageTenpo
+    Dim xPageSiiresaki
+    Dim xPageSaisyukei
+
+    if apintPageTenpo = 1 then
+		xPageTenpo = 2
+	else
+		xPageTenpo = 0
+	end if
+	if apintPageSiiresaki = 1 then
+		xPageSiiresaki = 4
+	else
+		xPageSiiresaki = 0
+	end if
+	if apintPageSaisyukei = 1 then
+		xPageSaisyukei = 8
+	else
+		xPageSaisyukei = 0
+	end if
+
+    '改頁Key
+	agPageKey = xPageTenpo + xPageSiiresaki + xPageSaisyukei
+
+
 	'ロイヤリティ出力対象か？
-	xSql = "select 請求項目 from O_FC請求書明細 "
+	xSql = "select 請求項目 from O_FC請求書明細2023 "
 	xSql = xSql & " WHERE 企業CD=" & apFCZerCd
 	xSql = xSql & " AND 請求書番号=" & apSeikyuNo
 	xSql = xSql & " AND 合計区分=1"
@@ -1161,7 +1307,7 @@ Dim xTempTbl()
 	if apintRoyalFlg = 1 then
 		
 		'マスタ情報取得
-		xSql = "select ﾛｲﾔﾘﾃｨ対象売上,ﾛｲﾔﾘﾃｨ対象月度,締日 from M_FC管理 "
+		xSql = "select ﾛｲﾔﾘﾃｨ対象売上,ﾛｲﾔﾘﾃｨ対象月度,締日 from M_FC管理2023 "
 		xSql = xSql & " where 企業CD=" & apFCZerCd
 		xSql = xSql & "   and FCｵｰﾅｰ企業CD=" & apFCZeeCd
 
@@ -1185,10 +1331,6 @@ Dim xTempTbl()
 	
 	end if
 	
-	'★★★★★★★★★★
-	'★SQL共通部分
-	Call asGetCommonInsertSql(apSeikyuNo,xZeeIdx,xKingakuIdx,xZerIdx)
-	'★★★★★★★★★★
 	'★変数初期化
 	for xIdx = 0 to 13
 		apDenpyoNum(xIdx) = 0
@@ -1221,92 +1363,99 @@ Dim xTempTbl()
 	
 	apGokeiHidukeNoneFlg = false
 	
-	'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-	'☆　　　　　　　　　　　　　入金明細データ　　　　　　　　　　　　　☆
-	'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
-	xSql = "SELECT [FCｵｰﾅｰ企業CD],入金日付,入金金額,振込手数料,調整金額"
-	xSql = xSql & " FROM O_入金"
-	xSql = xSql & " "
-	xSql = xSql & "WHERE O_入金.企業CD = " & apFCZerCd
-	xSql = xSql & " AND [FCｵｰﾅｰ企業CD] = " & apFCZeeCd
-	xSql = xSql & " AND 入金日付 BETWEEN '" & apZenSimebi & "' AND '" & apSimebi & "'"
-'DEBUG用
-'Response.Write vbCRLF & "入金明細データ<textarea name=""xSql"" cols=""120"" rows=""3"">" & xSql & "</textarea>"
-'Response.End
+    If xZandakaManage = 0 Then
+        'ヘッダの入金データを無視する
+        agKingakuData(KINGAKU_ZENKAI, xKingakuIdx) = "NULL" '前回請求額
+        agKingakuData(KINGAKU_NYUKIN, xKingakuIdx) = "NULL" '入金額
+        agKingakuData(KINGAKU_TESUURYO, xKingakuIdx) = "NULL" '振込手数料
+        agKingakuData(KINGAKU_CHOSEI, xKingakuIdx) = "NULL" '調整額
+        agKingakuData(KINGAKU_SABIKI,xKingakuIdx) = "NULL" '差引繰越金額
+        '今回御請求額 = 今回請求金額 + 今回請求消費税額
+        agKingakuData(KINGAKU_SEIKYUKEI,xKingakuIdx) = CLng(agKingakuData(KINGAKU_KONKAI, xKingakuIdx)) _
+                                                        + CLng(agKingakuData(KINGAKU_KONZEI, xKingakuIdx))
+    End If
+
+    '★★★★★★★★★★
+	'★SQL共通部分
+	Call asGetCommonInsertSql(apSeikyuNo,xZeeIdx,xKingakuIdx,xZerIdx,xSeikyuTaxCalcMethod)
+	'★★★★★★★★★★
+
+    '残高管理=1（する）かつ請求書出力方法=1（一括出力）の時のみ入金データを取得
+    If xZandakaManage = 1 And xInvoiceOutMethod = 1 Then
+
+	    '☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
+	    '☆　　　　　　　　　　　　　入金明細データ　　　　　　　　　　　　　☆
+	    '☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
+	    xSql = "SELECT [FCｵｰﾅｰ企業CD],入金日付,入金金額,振込手数料,調整金額"
+	    xSql = xSql & " FROM O_入金"
+	    xSql = xSql & " "
+	    xSql = xSql & "WHERE O_入金.企業CD = " & apFCZerCd
+	    xSql = xSql & " AND [FCｵｰﾅｰ企業CD] = " & apFCZeeCd
+	    xSql = xSql & " AND 入金日付 BETWEEN '" & apZenSimebi & "' AND '" & apSimebi & "'"
+    'DEBUG用
+    'Response.Write vbCRLF & "入金明細データ<textarea name=""xSql"" cols=""120"" rows=""3"">" & xSql & "</textarea>"
+    'Response.End
 	
-	Select Case cfMkArraySearchData(xSql,xRecCont,xNyukinData,False)
-	Case SQL_NG
-	'エラー時の処理
-		asHTMLComment(xSql)
-		Call asDisplayMsg(1011)
-		call csOutputLogTxt(err.number, "afCreateWkSeikyuNo(crw.asp):" & err.Description & "【SQL】" & xSql, "Error","gor015")
-		Exit Function
-	Case SQL_DATA_NONE
-	'データ無し処理
-		'asHTMLComment(xSql)
-		'Call asDisplayMsg(2011)
-		'Exit Function
-	Case SQL_SUCCESS
-		For xIdx = 0 To UBound(xNyukinData,2)
-			'日付
-			xHiduke	= xNyukinData(1,xIdx)
-			'入金金額=金額+振込手数料+調整金額
-			xKingaku	= CLng(xNyukinData(2,xIdx)) + CLng(xNyukinData(3,xIdx)) + CLng(xNyukinData(4,xIdx))
-			apKingaku(KEY_NYUKIN) = apKingaku(KEY_NYUKIN) + xKingaku
-			xSql = afGetNyukinInsertSql(xHiduke,xKingaku,xGyosuu)
-'DEBUG用
-'Response.Write vbCRLF & "入金データ挿入<textarea name=""xSql"" cols=""120"" rows=""4"">" & xSql & "</textarea>"
-'Response.End
-			On Error Resume Next
-			objConn.EXECUTE xSql,xRecCont
-			If err<>0 Then
-				asHTMLComment(xSql)
-				Call asDisplayMsg(1012)
-				Exit Function
-			End If
-			On Error Goto 0
-			xGyosuu = xGyosuu + 1
-		Next
-		'☆☆☆　Satus表示　☆☆☆☆
-			call csSetPGSTATUS_Bar(1)
-		'☆☆☆　Satus表示　☆☆☆☆
-		'★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★
-		'★　　　　　　　　　　　　　入金合計　　　　　　　　　　　　　　★
-		'★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★
-		if Not(afInsertGokeiData(0,-1,"",0,"",xGyosuu,"【入金合計】",KEY_NYUKIN,xHiduke)) Then
-			Call asDisplayMsg(1013)
-			Exit Function
-		End If
+	    Select Case cfMkArraySearchData(xSql,xRecCont,xNyukinData,False)
+	    Case SQL_NG
+	    'エラー時の処理
+		    asHTMLComment(xSql)
+		    Call asDisplayMsg(1011)
+		    call csOutputLogTxt(err.number, "afCreateWkSeikyuNo(crw.asp):" & err.Description & "【SQL】" & xSql, "Error","gor015")
+		    Exit Function
+	    Case SQL_DATA_NONE
+	    'データ無し処理
+		    'asHTMLComment(xSql)
+		    'Call asDisplayMsg(2011)
+		    'Exit Function
+	    Case SQL_SUCCESS
+		    For xIdx = 0 To UBound(xNyukinData,2)
+			    '日付
+			    xHiduke	= xNyukinData(1,xIdx)
+			    '入金金額=金額+振込手数料+調整金額
+			    xKingaku	= CLng(xNyukinData(2,xIdx)) + CLng(xNyukinData(3,xIdx)) + CLng(xNyukinData(4,xIdx))
+			    apKingaku(KEY_NYUKIN) = apKingaku(KEY_NYUKIN) + xKingaku
+			    xSql = afGetNyukinInsertSql(xHiduke,xKingaku,xGyosuu)
+    'DEBUG用
+    'Response.Write vbCRLF & "入金データ挿入<textarea name=""xSql"" cols=""120"" rows=""4"">" & xSql & "</textarea>"
+    'Response.End
+			    On Error Resume Next
+			    objConn.EXECUTE xSql,xRecCont
+			    If err<>0 Then
+				    asHTMLComment(xSql)
+				    Call asDisplayMsg(1012)
+				    Exit Function
+			    End If
+			    On Error Goto 0
+			    xGyosuu = xGyosuu + 1
+		    Next
+		    '☆☆☆　Satus表示　☆☆☆☆
+			    call csSetPGSTATUS_Bar(1)
+		    '☆☆☆　Satus表示　☆☆☆☆
+		    '★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★
+		    '★　　　　　　　　　　　　　入金合計　　　　　　　　　　　　　　★
+		    '★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★
+		    if Not(afInsertGokeiData(0,-1,"",0,"",xGyosuu,"【入金合計】",KEY_NYUKIN,xHiduke)) Then
+			    Call asDisplayMsg(1013)
+			    Exit Function
+		    End If
 		
-		If apintPageNyukin = 1 Then
-			'入金改頁
-			If Not(afInsertBlankData(0,-1,0,xGyosuu)) Then
-				Call asDisplayMsg(1014)
-				Exit Function
-			End If
-			
-			
-			'合計出力単位：店舗ﾁｪｯｸ無、仕入先ﾁｪｯｸ有
-			'改頁条件：入金ﾁｪｯｸ、最終計ﾁｪｯｸ
-			'時、調整用
-			Dim maeDataNyukinFlg '入金ﾃﾞｰﾀ有時で入金ﾃﾞｰﾀの次の場合は行数調整をしない判別ﾌﾗｸﾞ
-			maeDataNyukinFlg = 1
-		else
-			If Not(afInsertBlankLine(0,-1,0,xGyosuu)) Then
-				Call asDisplayMsg(1015)
-				Exit Function
-			End If
-		End If
-		'☆☆☆　Satus表示　☆☆☆☆
-			call csSetPGSTATUS_Bar(1)
-		'☆☆☆　Satus表示　☆☆☆☆
-	End Select
-	
-	
+		    If Not(afInsertBlankLine(0,-1,0,xGyosuu)) Then
+			    Call asDisplayMsg(1015)
+			    Exit Function
+		    End If
+		    '☆☆☆　Satus表示　☆☆☆☆
+			    call csSetPGSTATUS_Bar(1)
+		    '☆☆☆　Satus表示　☆☆☆☆
+	    End Select       
+    End If
+
 	'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
 	'☆　　　　　　　　　仕入明細データと請求明細データ　　　　　　　　　☆
 	'☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
 	'@@@@@@@@@@@@@@@@@@@@@@@@@@ 対象店舗と仕入先データ取得
+    'TODO 請求書出力方法：2 仕入分とその他を分割して出力（請求書区分：3）の時、仕入データ取得の処理は通らないようにする
+    'TODO 請求書出力方法：2 仕入分とその他を分割して出力（請求書区分：2）の時、請求データ取得の処理は通らないようにする
 	'SQL文作成
 	xSql = "SELECT W_対象店舗.企業CD,W_対象店舗.店舗CD,TenpoType,M_企業仕入先.仕入先CD,IsNull(締日,0)"
 	xSql = xSql & " FROM ("
@@ -1379,7 +1528,7 @@ Dim xTempTbl()
 		xSql = xSql & "       (SELECT DISTINCT 対象店舗企業CD"
 		xSql = xSql & "             , 仕入先CD"
 		xSql = xSql & "             , 店舗CD"
-		xSql = xSql & "          FROM O_FC請求書明細"
+		xSql = xSql & "          FROM O_FC請求書明細2023"
 		xSql = xSql & "         WHERE 企業CD = " & apFCZerCd
 		xSql = xSql & "           AND 請求書番号 = " & apSeikyuNo
 		'xSql = xSql & "           AND 仕入先CD <> 0"
@@ -1447,22 +1596,22 @@ Dim xTempTbl()
 			xSql = ""
 		end if
 		
-	'☆O_FC請求書明細
+	'☆O_FC請求書明細2023
 		Select Case agintDenpyoTani
 		Case 0,1	'伝票出力単位：明細,伝票
-			xSql = xSql & "SELECT 2 AS MeisaiType,O_FC請求書明細.対象店舗企業CD AS PKey1,請求書番号 AS PKey2,行番号 AS PKey3"
-			xSql = xSql & ",O_FC請求書明細.店舗CD AS 店舗CD,999999999 AS 仕入先CD,日付,明細区分 AS 区分"
+			xSql = xSql & "SELECT 2 AS MeisaiType,O_FC請求書明細2023.対象店舗企業CD AS PKey1,請求書番号 AS PKey2,行番号 AS PKey3"
+			xSql = xSql & ",O_FC請求書明細2023.店舗CD AS 店舗CD,999999999 AS 仕入先CD,日付,明細区分 AS 区分"
 			xSql = xSql & ",店舗名称,'' AS 仕入先名称"
 			xSql = xSql & ",請求金額,消費税,0"
             If apStartReducedTaxRateFlg Then
-                xSql = xSql & ",請求項目 + CASE WHEN ISNULL(O_FC請求書明細.旧税率ﾌﾗｸﾞ, 0) = 1 THEN ' (旧税率)' ELSE '' END"
+                xSql = xSql & ",請求項目"
                 xSql = xSql & ",'' AS 返品元年月"
                 xSql = xSql & ",'' AS 精算年月日"
-                xSql = xSql & ",CASE WHEN ISNULL(O_FC請求書明細.税率区分, 0) = 0 THEN 0"
-                xSql = xSql & "      WHEN O_FC請求書明細.旧税率ﾌﾗｸﾞ = 1 OR O_FC請求書明細.税率区分 = 1 THEN CASE WHEN O_FC請求書明細.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
-                xSql = xSql & "                                                                                  THEN M_ｺﾝﾄﾛｰﾙ.新消費税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧消費税率"
+                xSql = xSql & ",CASE WHEN ISNULL(O_FC請求書明細2023.税率区分, 0) = 0 THEN 0"
+                xSql = xSql & "      WHEN O_FC請求書明細2023.税率区分 = 1 THEN CASE WHEN O_FC請求書明細2023.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+                xSql = xSql & "                                                      THEN M_ｺﾝﾄﾛｰﾙ.新消費税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧消費税率"
                 xSql = xSql & "                                                                             END "
-                xSql = xSql & "      ELSE CASE WHEN O_FC請求書明細.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+                xSql = xSql & "      ELSE CASE WHEN O_FC請求書明細2023.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
                 xSql = xSql & "                THEN M_ｺﾝﾄﾛｰﾙ.新軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧軽減税率"
                 xSql = xSql & "           END"
                 xSql = xSql & " END AS 消費税率"
@@ -1470,7 +1619,7 @@ Dim xTempTbl()
                 xSql = xSql & ",請求項目"
             End If 
 		Case 2	'伝票出力単位：合計のみ
-			'xSql = xSql & "SELECT 2 AS MeisaiType,O_FC請求書明細.企業CD AS PKey1,請求書番号 AS PKey2,請求項目 AS PKey3"
+			'xSql = xSql & "SELECT 2 AS MeisaiType,O_FC請求書明細2023.企業CD AS PKey1,請求書番号 AS PKey2,請求項目 AS PKey3"
 			Select Case agSyuturyokuTani Mod 8
 			Case 0,2	'日付合計:OFF	店舗合計:OFF
 				xSql = xSql & "SELECT 2 AS MeisaiType,99999999 AS PKey1,請求書番号 AS PKey2,請求項目 AS PKey3"
@@ -1481,24 +1630,24 @@ Dim xTempTbl()
 				xSql = xSql & ",99999 AS 店舗CD,999999999 AS 仕入先CD,日付,明細区分 AS 区分"
 				xSql = xSql & ",'' AS 店舗名称,'' AS 仕入先名称"
 			Case 4,6	'日付合計:OFF	店舗合計:ON
-				xSql = xSql & "SELECT 2 AS MeisaiType,O_FC請求書明細.対象店舗企業CD AS PKey1,請求書番号 AS PKey2,請求項目 AS PKey3"
-				xSql = xSql & ",O_FC請求書明細.店舗CD AS 店舗CD,999999999 AS 仕入先CD,'' AS 日付,明細区分 AS 区分"
+				xSql = xSql & "SELECT 2 AS MeisaiType,O_FC請求書明細2023.対象店舗企業CD AS PKey1,請求書番号 AS PKey2,請求項目 AS PKey3"
+				xSql = xSql & ",O_FC請求書明細2023.店舗CD AS 店舗CD,999999999 AS 仕入先CD,'' AS 日付,明細区分 AS 区分"
 				xSql = xSql & ",店舗名称,'' AS 仕入先名称"
 			Case 5,7	'日付合計:ON	店舗合計:ON
-				xSql = xSql & "SELECT 2 AS MeisaiType,O_FC請求書明細.対象店舗企業CD AS PKey1,請求書番号 AS PKey2,請求項目 AS PKey3"
-				xSql = xSql & ",O_FC請求書明細.店舗CD AS 店舗CD,999999999 AS 仕入先CD,日付,明細区分 AS 区分"
+				xSql = xSql & "SELECT 2 AS MeisaiType,O_FC請求書明細2023.対象店舗企業CD AS PKey1,請求書番号 AS PKey2,請求項目 AS PKey3"
+				xSql = xSql & ",O_FC請求書明細2023.店舗CD AS 店舗CD,999999999 AS 仕入先CD,日付,明細区分 AS 区分"
 				xSql = xSql & ",店舗名称,'' AS 仕入先名称"
 			End Select
 			xSql = xSql & ",SUM(請求金額),SUM(消費税),0"
             If apStartReducedTaxRateFlg Then
-                xSql = xSql & ",請求項目 + CASE WHEN ISNULL(O_FC請求書明細.旧税率ﾌﾗｸﾞ, 0) = 1 THEN ' (旧税率)' ELSE '' END"
+                xSql = xSql & ",請求項目"
                 xSql = xSql & ",'' AS 返品元年月"
                 xSql = xSql & ",'' AS 精算年月日"
-                xSql = xSql & ",CASE WHEN ISNULL(O_FC請求書明細.税率区分, 0) = 0 THEN 0"
-                xSql = xSql & "      WHEN O_FC請求書明細.旧税率ﾌﾗｸﾞ = 1 OR O_FC請求書明細.税率区分 = 1 THEN CASE WHEN O_FC請求書明細.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
-                xSql = xSql & "                                                                                  THEN M_ｺﾝﾄﾛｰﾙ.新消費税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧消費税率"
+                xSql = xSql & ",CASE WHEN ISNULL(O_FC請求書明細2023.税率区分, 0) = 0 THEN 0"
+                xSql = xSql & "      WHEN O_FC請求書明細2023.税率区分 = 1 THEN CASE WHEN O_FC請求書明細2023.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+                xSql = xSql & "                                                      THEN M_ｺﾝﾄﾛｰﾙ.新消費税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧消費税率"
                 xSql = xSql & "                                                                             END "
-                xSql = xSql & "      ELSE CASE WHEN O_FC請求書明細.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+                xSql = xSql & "      ELSE CASE WHEN O_FC請求書明細2023.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
                 xSql = xSql & "                THEN M_ｺﾝﾄﾛｰﾙ.新軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧軽減税率"
                 xSql = xSql & "           END"
                 xSql = xSql & " END AS 消費税率"
@@ -1506,12 +1655,12 @@ Dim xTempTbl()
                 xSql = xSql & ",請求項目"
             End If
 		End Select
-		xSql = xSql & " FROM O_FC請求書明細"
+		xSql = xSql & " FROM O_FC請求書明細2023"
         xSql = xSql & " INNER JOIN M_ｺﾝﾄﾛｰﾙ"
         xSql = xSql & " ON M_ｺﾝﾄﾛｰﾙ.ID = 1"
 		xSql = xSql & " LEFT JOIN M_店舗"
-		xSql = xSql & " ON M_店舗.店舗CD=(CASE WHEN O_FC請求書明細.店舗CD>9999 THEN 0 ELSE O_FC請求書明細.店舗CD END)"
-		xSql = xSql & " WHERE O_FC請求書明細.企業CD=" & apFCZerCd
+		xSql = xSql & " ON M_店舗.店舗CD=(CASE WHEN O_FC請求書明細2023.店舗CD>9999 THEN 0 ELSE O_FC請求書明細2023.店舗CD END)"
+		xSql = xSql & " WHERE O_FC請求書明細2023.企業CD=" & apFCZerCd
 		
 		xOldKigyo = 0
 		xOldTenpo = 0
@@ -1532,8 +1681,8 @@ Dim xTempTbl()
 				
 			end if				
 			If xIdx = UBound(xTenpoShiireData,2) Then
-			xSql = xSql & " OR (O_FC請求書明細.店舗CD>9999))"
-		End If
+			    xSql = xSql & " OR (O_FC請求書明細2023.店舗CD>9999))"
+		    End If
 		Next
 
 		xSql = xSql & " AND 請求書番号=" & apSeikyuNo
@@ -1541,23 +1690,20 @@ Dim xTempTbl()
 		If agintDenpyoTani = 2 Then
 			Select Case agSyuturyokuTani Mod 8
 			Case 0,2	'日付合計:OFF	店舗合計:OFF
-				'xSql = xSql & " GROUP BY O_FC請求書明細.企業CD,請求書番号,請求項目,明細区分"
 				xSql = xSql & " GROUP BY 請求書番号,請求項目,明細区分"
 			Case 1,3	'日付合計:ON	店舗合計:OFF
-				'xSql = xSql & " GROUP BY O_FC請求書明細.企業CD,請求書番号,請求項目,明細区分,日付"
 				xSql = xSql & " GROUP BY 請求書番号,請求項目,明細区分,日付"
 			Case 4,6	'日付合計:OFF	店舗合計:ON
-				xSql = xSql & " GROUP BY O_FC請求書明細.対象店舗企業CD,請求書番号,請求項目,明細区分,O_FC請求書明細.店舗CD,店舗名称"
+				xSql = xSql & " GROUP BY O_FC請求書明細2023.対象店舗企業CD,請求書番号,請求項目,明細区分,O_FC請求書明細2023.店舗CD,店舗名称"
 			Case 5,7	'日付合計:ON	店舗合計:ON
-				xSql = xSql & " GROUP BY O_FC請求書明細.対象店舗企業CD,請求書番号,請求項目,明細区分,O_FC請求書明細.店舗CD,店舗名称,日付"
+				xSql = xSql & " GROUP BY O_FC請求書明細2023.対象店舗企業CD,請求書番号,請求項目,明細区分,O_FC請求書明細2023.店舗CD,店舗名称,日付"
 			End Select
             If apStartReducedTaxRateFlg Then
-                xSql = xSql & ",ISNULL(O_FC請求書明細.旧税率ﾌﾗｸﾞ, 0)"
-                xSql = xSql & ",CASE WHEN ISNULL(O_FC請求書明細.税率区分, 0) = 0 THEN 0"
-                xSql = xSql & "      WHEN O_FC請求書明細.旧税率ﾌﾗｸﾞ = 1 OR O_FC請求書明細.税率区分 = 1 THEN CASE WHEN O_FC請求書明細.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
-                xSql = xSql & "                                                                                  THEN M_ｺﾝﾄﾛｰﾙ.新消費税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧消費税率"
+                xSql = xSql & ",CASE WHEN ISNULL(O_FC請求書明細2023.税率区分, 0) = 0 THEN 0"
+                xSql = xSql & "      WHEN O_FC請求書明細2023.税率区分 = 1 THEN CASE WHEN O_FC請求書明細2023.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+                xSql = xSql & "                                                      THEN M_ｺﾝﾄﾛｰﾙ.新消費税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧消費税率"
                 xSql = xSql & "                                                                             END "
-                xSql = xSql & "      ELSE CASE WHEN O_FC請求書明細.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+                xSql = xSql & "      ELSE CASE WHEN O_FC請求書明細2023.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
                 xSql = xSql & "                THEN M_ｺﾝﾄﾛｰﾙ.新軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧軽減税率"
                 xSql = xSql & "           END"
                 xSql = xSql & " END"
@@ -1648,20 +1794,18 @@ Dim xTempTbl()
 			gyoTyosei = 0
 			
 			For xIdx = 0 To UBound(xMeisaiKeyData,2)
-							
-				if maeDataNyukinFlg = 0 then
+						
 				'入金ﾃﾞｰﾀ有時で入金ﾃﾞｰﾀの次の場合は行数調整をしない。
 				'合計出力単位：店舗ﾁｪｯｸ無、仕入先ﾁｪｯｸ有
 				'改頁条件：入金ﾁｪｯｸ、最終計ﾁｪｯｸ
 				'時、調整用
-					if gyoTyosei = 0 then
-					'1回目だけこの処理を行う。
-					'売上金額のヘッダー表示分のため (ただし、合計出力単位の店舗にチェックがなく、
-					'売上金額のヘッダー表示する場合((店舗ﾁｪｯｸ無 かつ 最終計にﾁｪｯｸ有 かつ ﾛｲﾔﾘﾃｨ出力ﾌﾗｸﾞON) または (店舗ﾁｪｯｸ無 かつ ﾛｲﾔﾘﾃｨ出力ﾌﾗｸﾞON)
-						if (agintGokeiTenpo = 0 and apintPageSaisyukei = 0 and apintRoyalFlg = 1) or (agintGokeiTenpo = 0 and apintRoyalFlg = 1) then
-							xGyosuu = xGyosuu + 1
-							gyoTyosei = 1
-						end if
+				if gyoTyosei = 0 then
+				'1回目だけこの処理を行う。
+				'売上金額のヘッダー表示分のため (ただし、合計出力単位の店舗にチェックがなく、
+				'売上金額のヘッダー表示する場合((店舗ﾁｪｯｸ無 かつ 最終計にﾁｪｯｸ有 かつ ﾛｲﾔﾘﾃｨ出力ﾌﾗｸﾞON) または (店舗ﾁｪｯｸ無 かつ ﾛｲﾔﾘﾃｨ出力ﾌﾗｸﾞON)
+					if (agintGokeiTenpo = 0 and apintPageSaisyukei = 0 and apintRoyalFlg = 1) or (agintGokeiTenpo = 0 and apintRoyalFlg = 1) then
+						xGyosuu = xGyosuu + 1
+						gyoTyosei = 1
 					end if
 				end if
 								
@@ -1823,22 +1967,19 @@ Dim xTempTbl()
 					
 					Select Case agintDenpyoTani
 					Case 0	'伝票出力単位：明細
-                        If apStartReducedTaxRateFlg Then
-                            xSql = "INSERT INTO SVO_FC請求書発行K "
-                        Else 
-                            xSql = "INSERT INTO SVO_FC請求書発行 "
-                        End If
+                        xSql = "INSERT INTO SVO_FC請求書発行2023 "
 						xSql = xSql & " (SESSIONID,作成日時,請求書番号,請求元郵便番号,請求元住所１"
 						xSql = xSql & ",請求元住所２,請求元電話番号,請求元FAX番号,請求元名称,振込先銀行,振込先支店"
 						xSql = xSql & ",項目太字ﾌﾗｸﾞ1,項目太字ﾌﾗｸﾞ2,項目太字ﾌﾗｸﾞ3,項目入力ﾌﾗｸﾞ"
 						xSql = xSql & ",振込口座,請求先郵便番号,請求先住所１,請求先住所２,請求先電話番号,請求先FAX番号"
 						xSql = xSql & ",請求先名称,請求締日,請求先企業CD,前回請求額,入金額,振込手数料,調整額,差引繰越金額,今回請求額"
 						xSql = xSql & ",今回請求消費税額,今回請求額合計,店舗CD,店舗名称,仕入先CD,仕入先名称,伝票番号"
-						xSql = xSql & ",日付,行番号,項目,数量,単価単位,単価,明細金額,金額,消費税,伝票枚数,表示順,種別"
+						xSql = xSql & ",日付,行番号,項目,数量,単価単位,単価,税抜金額,税込金額,消費税,伝票枚数,表示順,種別"
 						xSql = xSql & ",改頁Key,企業CD,企業食材CD,業者食材CD,売上金額,ﾛｲﾔﾘﾃｨ出力区分,支払期日 "
                         If apStartReducedTaxRateFlg Then
                             xSql = xSql & ",返品元年月 ,仕入日, 消費税率 , 伝票補足 "
                         End If
+                        xSql = xSql & ",適格請求書発行事業者登録番号,請求消費税計算方法 "
                         xSql = xSql & ") "
 						xSql = xSql & " SELECT '" & CStr(Session.SessionID) & "','" & agstrSystemDate & "'," & apSeikyuNo
 						xSql = xSql & ",'" & agZerData(ZER_YUUBIN,xZerIdx) & "'"
@@ -1906,6 +2047,7 @@ Dim xTempTbl()
                             xSql = xSql & "           END "
                             xSql = xSql & "      ELSE CASE WHEN 消費税計算方法区分 = 1 "
                             xSql = xSql & "                THEN CASE WHEN 消費税区分 = 1 "
+                            'TODO 端数処理
                             xSql = xSql & "                          THEN dbo.fn_金額計算_整数端数処理(店舗税抜単価 * 仕入数量,合計端数桁数,合計端数処理区分) "
                             xSql = xSql & "                          ELSE 店舗仕入金額 "
                             xSql = xSql & "                     END "
@@ -1920,7 +2062,8 @@ Dim xTempTbl()
 						        xSql = xSql & ",       店舗仕入金額"
                             End If
                         End If
-						xSql = xSql & ",0"						'金額
+                        'TODO 仕入データの税込金額は？
+						xSql = xSql & ",0"						'税込金額
 						xSql = xSql & ",0"						'消費税
 						xSql = xSql & ",0"						'伝票枚数
                         If apStartReducedTaxRateFlg Then
@@ -1940,6 +2083,11 @@ Dim xTempTbl()
                             xSql = xSql & ",'" & xSeisanYMD & "'"       '精算年月日
                             xSql = xSql & ",消費税率,伝票補足"
                         End If
+                           
+                        'TODO 締日入っている変数 apSimebi case when?     
+                        xSql = xSql & ",'" & agZerData(ZER_INVOICENUMBER,xZerIdx) & "'"
+                        xSql = xSql & "," & xSeikyuTaxCalcMethod	'請求消費税計算方法
+                        
 						xSql = xSql & " FROM "
 						xSql = xSql & "(SELECT HF.企業CD, "
 						xSql = xSql & "        CASE WHEN wk_伝票ヘッダ.行番号 = 0 THEN NULL ELSE MF.仕入数量     END AS 仕入数量 , "
@@ -1990,7 +2138,7 @@ Dim xTempTbl()
                             xSql = xSql & "     SELECT 0 AS 行番号 "
                         End If
                         xSql = xSql & ") AS wk_伝票ヘッダ "
-                        xSql = xSql & "  ON MF.行番号 = 1 "
+                        xSql = xSql & "  ON MF.行番号 = 1 "              
 						xSql = xSql & " WHERE HF.企業CD=" & xMeisaiKeyData(1, xIdx)
 						xSql = xSql & " AND HF.企業伝票番号=" & xMeisaiKeyData(2, xIdx)
 						xSql = xSql & ") AS S_仕入伝票MF"
@@ -2301,7 +2449,11 @@ Dim xTempTbl()
 						xSql = xSql & ",'" & xKoumoku & "'"	'請求項目
 						xSql = xSql & ",-1"					'仕入数量
 						xSql = xSql & ",''"					'単価単位名称
-						xSql = xSql & "," & xShohizei		'消費税
+
+                        'TODO 個別請求データの消費税は出力しない
+						'xSql = xSql & "," & xShohizei		'消費税
+                        xSql = xSql & ",NULL"		        '消費税
+
 						xSql = xSql & "," & xKingaku		'請求金額
 						xSql = xSql & "," & xZeikomi		'金額
 						xSql = xSql & "," & xShohizei		'消費税
@@ -2362,7 +2514,11 @@ Dim xTempTbl()
 						xSql = xSql & ",'" & xKoumoku & "'"	'請求項目
 						xSql = xSql & ",-1"					'仕入数量
 						xSql = xSql & ",''"					'単価単位名称
-						xSql = xSql & "," & xShohizei		'消費税
+
+                        'TODO 個別請求データの消費税は出力しない
+						'xSql = xSql & "," & xShohizei		'消費税
+                        xSql = xSql & ",NULL"		        '消費税
+
 						xSql = xSql & "," & xKingaku		'請求金額
 						xSql = xSql & "," & xZeikomi		'金額
 						xSql = xSql & "," & xShohizei		'消費税
@@ -2396,10 +2552,6 @@ Dim xTempTbl()
 				'バックアップ
 				xBakMeisaiType = CInt(xMeisaiKeyData(0, xIdx))
 				
-				'合計出力単位：店舗ﾁｪｯｸ無、仕入先ﾁｪｯｸ有
-				'改頁条件：入金ﾁｪｯｸ、最終計ﾁｪｯｸ
-				'時、調整用
-				maeDataNyukinFlg = 0
 			Next
 			'☆☆☆　Satus表示　☆☆☆☆
 				call csSetPGSTATUS_Bar(3)
@@ -2407,29 +2559,17 @@ Dim xTempTbl()
 			
 			'明細表示の場合に、項目と単価単位をデータ格納
 			If agintDenpyoTani=0 Then
-                If apStartReducedTaxRateFlg Then
-				    xSql = "UPDATE SVO_FC請求書発行K SET 項目=(SELECT 企業食材名称 FROM M_企業食材"
-				    xSql = xSql & " WHERE M_企業食材.企業CD=SVO_FC請求書発行K.企業CD"
-				    xSql = xSql & " AND M_企業食材.企業食材CD=SVO_FC請求書発行K.企業食材CD"
-				    xSql = xSql & ")"
-				    xSql = xSql & ",単価単位=(SELECT 単位名称 FROM M_単位"
-				    xSql = xSql & " WHERE M_単位.単位CD=(SELECT 単価単位 FROM M_業者企業食材"
-				    xSql = xSql & " WHERE M_業者企業食材.企業CD=SVO_FC請求書発行K.企業CD"
-				    xSql = xSql & " AND M_業者企業食材.業者食材CD=SVO_FC請求書発行K.業者食材CD"
-				    xSql = xSql & " AND M_業者企業食材.業者CD=SVO_FC請求書発行K.仕入先CD)"
-				    xSql = xSql & ")"
-                Else
-                    xSql = "UPDATE SVO_FC請求書発行 SET 項目=(SELECT 企業食材名称 FROM M_企業食材"
-				    xSql = xSql & " WHERE M_企業食材.企業CD=SVO_FC請求書発行.企業CD"
-				    xSql = xSql & " AND M_企業食材.企業食材CD=SVO_FC請求書発行.企業食材CD"
-				    xSql = xSql & ")"
-				    xSql = xSql & ",単価単位=(SELECT 単位名称 FROM M_単位"
-				    xSql = xSql & " WHERE M_単位.単位CD=(SELECT 単価単位 FROM M_業者企業食材"
-				    xSql = xSql & " WHERE M_業者企業食材.企業CD=SVO_FC請求書発行.企業CD"
-				    xSql = xSql & " AND M_業者企業食材.業者食材CD=SVO_FC請求書発行.業者食材CD"
-				    xSql = xSql & " AND M_業者企業食材.業者CD=SVO_FC請求書発行.仕入先CD)"
-				    xSql = xSql & ")"
-                End If
+
+				xSql = "UPDATE SVO_FC請求書発行2023 SET 項目=(SELECT 企業食材名称 FROM M_企業食材"
+				xSql = xSql & " WHERE M_企業食材.企業CD=SVO_FC請求書発行2023.企業CD"
+				xSql = xSql & " AND M_企業食材.企業食材CD=SVO_FC請求書発行2023.企業食材CD"
+				xSql = xSql & ")"
+				xSql = xSql & ",単価単位=(SELECT 単位名称 FROM M_単位"
+				xSql = xSql & " WHERE M_単位.単位CD=(SELECT 単価単位 FROM M_業者企業食材"
+				xSql = xSql & " WHERE M_業者企業食材.企業CD=SVO_FC請求書発行2023.企業CD"
+				xSql = xSql & " AND M_業者企業食材.業者食材CD=SVO_FC請求書発行2023.業者食材CD"
+				xSql = xSql & " AND M_業者企業食材.業者CD=SVO_FC請求書発行2023.仕入先CD)"
+				xSql = xSql & ")"
                 
 				xSql = xSql & " WHERE SESSIONID='" & CStr(Session.SessionID) & "'"
 				xSql = xSql & " AND 作成日時='" & agstrSystemDate & "'"
@@ -2451,30 +2591,18 @@ Dim xTempTbl()
 			'合計に合わせて更新
 			If agintGokeiTenpo = 0 Then
 				If agintGokeiShiire = 0 Then
-                    If apStartReducedTaxRateFlg Then
-					    xSql = "UPDATE SVO_FC請求書発行K "
-                    Else
-                        xSql = "UPDATE SVO_FC請求書発行 "
-                    End If
+					xSql = "UPDATE SVO_FC請求書発行2023 "
                     xSql = xSql & "  SET 店舗CD=0,仕入先CD=0"
 					xBakShiireCd = 0
 					xBakTenpoCd = 0
 				Else
-					If apStartReducedTaxRateFlg Then
-					    xSql = "UPDATE SVO_FC請求書発行K "
-                    Else
-                        xSql = "UPDATE SVO_FC請求書発行 "
-                    End If
+					xSql = "UPDATE SVO_FC請求書発行2023 "
                     xSql = xSql & " SET 店舗CD=0"
 					xBakTenpoCd = 0
 				End If
 			Else
 				If agintGokeiShiire = 0 Then
-                    If apStartReducedTaxRateFlg Then
-					    xSql = "UPDATE SVO_FC請求書発行K "
-                    Else
-                        xSql = "UPDATE SVO_FC請求書発行 "
-                    End If
+					xSql = "UPDATE SVO_FC請求書発行2023 "
 					xSql = xSql & "  SET 仕入先CD=0"
 					xBakShiireCd = 0
 				Else
@@ -2572,7 +2700,7 @@ Dim xTempTbl()
 				call csSetPGSTATUS_Bar(1)
 			'☆☆☆　Satus表示　☆☆☆☆
 		End Select
-		xSql = "SELECT 行番号,請求項目,請求金額,消費税 FROM O_FC請求書明細"
+		xSql = "SELECT 行番号,請求項目,請求金額,消費税 FROM O_FC請求書明細2023"
 		xSql = xSql & " "
 		xSql = xSql & "WHERE 企業CD=" & apFCZerCd
 		xSql = xSql & " AND 請求書番号=" & apSeikyuNo
@@ -2805,6 +2933,23 @@ Dim xTempTbl()
 			    End If
 		    End If
 	    Next
+        
+        'TODO 不課税対象合計の追加 出力未確認
+        For xIdx = 0 to UBound(agSeikyuGokeiData,2)
+		    If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+			    If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "【不課税対象合計】" And CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) <> 0 Then
+				    xKoumoku = agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx)
+				    apKingaku(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+				    apShohizei(KEY_SEIKYU) = 0
+				    apZeikomi(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+				    If Not(afInsertGokeiData(0,0,"",0,"",xGyosuu,xKoumoku,KEY_SEIKYU,xBakHiduke)) Then
+					    Call asDisplayMsg(1073)
+					    Exit Function
+				    End If
+				    Exit For
+			    End If
+		    End If
+	    Next
     End If
 	
 	For xIdx = 0 to UBound(agSeikyuGokeiData,2)
@@ -2861,11 +3006,7 @@ Dim xTempTbl()
 		Dim xSqlGokei
 		
 		for xIdx = 0 to ubound(xTempTbl,2)
-            If apStartReducedTaxRateFlg Then
-                xSql = "Update SVO_FC請求書発行K set "
-            Else
-                xSql = "Update SVO_FC請求書発行 set "
-            End If
+            xSql = "Update SVO_FC請求書発行2023 set "
 			xSql = xSql & "売上金額=(select "
 			if cint(xUriageKbn) = 0 then 
 				xSql = xSql & " isnull(sum(総売上),0) "
@@ -2901,11 +3042,7 @@ Dim xTempTbl()
 		next
 
 		'対象店舗合計
-		If apStartReducedTaxRateFlg Then
-			    xSql = "Update SVO_FC請求書発行K set "
-            Else
-                xSql = "Update SVO_FC請求書発行 set "
-            End If
+	    xSql = "Update SVO_FC請求書発行2023 set "
 		xSql = xSql & "売上金額=(select "
 		if cint(xUriageKbn) = 0 then 
 			xSql = xSql & " isnull(sum(総売上),0) "
@@ -2929,11 +3066,7 @@ Dim xTempTbl()
 			exit function
 		End If
         
-        If apStartReducedTaxRateFlg Then
-			    xSql = "Update SVO_FC請求書発行K  "
-            Else
-                xSql = "Update SVO_FC請求書発行  "
-            End If
+	    xSql = "Update SVO_FC請求書発行2023  "
 		xSql = xSql & " set ﾛｲﾔﾘﾃｨ出力区分=1"		
 		xSql = xSql & "where SESSIONID='" & CStr(Session.SessionID) & "'"
 		xSql = xSql & "  and 作成日時='" & agstrSystemDate & "'"
@@ -2954,25 +3087,23 @@ Dim xTempTbl()
 End Function
 
 
-Sub asGetCommonInsertSql(xSeikyuNo,xZeeIdx,xKingakuIdx,xZerIdx)
+Sub asGetCommonInsertSql(xSeikyuNo,xZeeIdx,xKingakuIdx,xZerIdx,xSeikyuTaxCalcMethod)
 '************************************************************************
 '*  関数名      : Sub asGetCommonInsertSql()
 '*  版数        : 001
 '*  機能概要    : 共通SQL取得
-'*              : 2011/02/24 Rev 11.2.24 FC請求改善対応 by M.Iiduka
+'*              : 2023/06/27 Ver 23.6.27 適格請求書対応  by 阿部
 '************************************************************************
-    If apStartReducedTaxRateFlg Then
-        apCommonSql = "INSERT INTO SVO_FC請求書発行K "
-    Else
-        apCommonSql = "INSERT INTO SVO_FC請求書発行 "
-    End If
+
+    apCommonSql = "INSERT INTO SVO_FC請求書発行2023 "
 	apCommonSql = apCommonSql & " (SESSIONID,作成日時,請求書番号,請求元郵便番号,請求元住所１"
 	apCommonSql = apCommonSql & ",請求元住所２,請求元電話番号,請求元FAX番号,請求元名称,振込先銀行,振込先支店"
 	apCommonSql = apCommonSql & ",項目太字ﾌﾗｸﾞ1,項目太字ﾌﾗｸﾞ2,項目太字ﾌﾗｸﾞ3,項目入力ﾌﾗｸﾞ"
 	apCommonSql = apCommonSql & ",振込口座,請求先郵便番号,請求先住所１,請求先住所２,請求先電話番号,請求先FAX番号"
 	apCommonSql = apCommonSql & ",請求先名称,請求締日,請求先企業CD,前回請求額,入金額,振込手数料,調整額,差引繰越金額,今回請求額"
-	apCommonSql = apCommonSql & ",今回請求消費税額,今回請求額合計,支払期日,店舗CD,店舗名称,仕入先CD,仕入先名称,伝票番号"
-	apCommonSql = apCommonSql & ",日付,行番号,項目,数量,単価単位,単価,明細金額,金額,消費税,伝票枚数,表示順,種別"
+    apCommonSql = apCommonSql & ",今回請求消費税額,今回請求額合計,支払期日,請求消費税計算方法,適格請求書発行事業者登録番号"
+    apCommonSql = apCommonSql & ",店舗CD,店舗名称,仕入先CD,仕入先名称,伝票番号"
+	apCommonSql = apCommonSql & ",日付,行番号,項目,数量,単価単位,単価,税抜金額,税込金額,消費税,伝票枚数,表示順,種別"
 	apCommonSql = apCommonSql & ",改頁Key,企業CD,企業食材CD,業者食材CD"
     If apStartReducedTaxRateFlg Then
         apCommonSql = apCommonSql & ",消費税率"
@@ -3017,6 +3148,9 @@ Sub asGetCommonInsertSql(xSeikyuNo,xZeeIdx,xKingakuIdx,xZerIdx)
 	apCommonSql = apCommonSql & "," & agKingakuData(KINGAKU_KONZEI,xKingakuIdx)
 	apCommonSql = apCommonSql & "," & agKingakuData(KINGAKU_SEIKYUKEI,xKingakuIdx)
 	apCommonSql = apCommonSql & ",'" & agKingakuData(KINGAKU_SIHARAIBIRPT,xKingakuIdx) & "'"
+    apCommonSql = apCommonSql & "," & xSeikyuTaxCalcMethod '請求消費税計算方法
+    apCommonSql = apCommonSql & ",'" & agZerData(ZER_INVOICENUMBER,xZerIdx) & "'" '適格請求書発行事業者登録番号
+
 End Sub
 
 
@@ -3082,6 +3216,8 @@ Dim xTempFlg
 		'日付仕入計挿入
 		Call asGetShiireShohizei(xZeeIdx,xBakTenpoCd,xBakShiireCd,xBakHiduke,IRE_HIDUKE)
 		apKingaku(KEY_HIDUKE) = apKingaku(IRE_HIDUKE)
+
+        'TODO ここ？
 		apShohizei(KEY_HIDUKE) = apShohizei(IRE_HIDUKE)
 		If apKingaku(IRE_HIDUKE) <> 0 Then
 			If Right(xBakHiduke, 2) = "99" Then
@@ -3215,7 +3351,7 @@ function afInsertGokeiData(xBakKigyoCd,xBakTenpoCd,xBakTenpoNm,xBakShiireCd,xBak
 '*              : xKey : キー
 '*  戻り値      : True:成功、False:エラー発生
 '*  備考        :
-'*  更新履歴    : 2006/08/09 Ver 6.8.9 新規作成  by T.Yoshimura
+'*  更新履歴    : 2023/06/27 Ver 23.6.27 適格請求書対応  by 阿部
 '************************************************************************
 Dim xDenpyoNum		'伝票枚数
 Dim xKingaku		'消費税対象金額計
@@ -3268,7 +3404,15 @@ On Error Resume Next
 	xSql = xSql & ",-1"		'行番号
 	xSql = xSql & ",'" & xKoumoku & "'"
 	xSql = xSql & ",-1,''"
-	xSql = xSql & "," & xShohizei	'単価（消費税）
+    'TODO 要確認
+	'xSql = xSql & "," & xShohizei	'単価（消費税）
+    If xKey = KEY_KIGYO Or xKey = KEY_ROYAL Or xKey = KEY_SEIKYU Or xKey = KEY_NEBIKI Or xKey = KEY_TOTAL Then
+        '最終合計部の場合
+        xSql = xSql & "," & xShohizei	'単価（消費税）
+    Else
+        xSql = xSql & ",NULL"
+    End If
+
 	xSql = xSql & "," & xKingaku	'明細金額
 	xSql = xSql & "," & xZeikomi	'金額
 	xSql = xSql & "," & xShohizei	'消費税
@@ -3401,7 +3545,7 @@ Dim xRecCont		'処理レコード数
     afInsertBlankLineMain = false
 
 	' SQL文
-	xSql = apCommonSql	'INSERT INTO SVO_FC請求書発行(K) VALUES 後のSESSIONID～今回請求額合計
+	xSql = apCommonSql	'INSERT INTO SVO_FC請求書発行2023 VALUES 後のSESSIONID～今回請求額合計
 	xSql = xSql & "," & xBakTenpoCd & ",''," & xBakShiireCd & ",''"
 	xSql = xSql & ",-1"		'伝票番号
 	xSql = xSql & ",''"		'日付
@@ -3455,11 +3599,7 @@ Function afExistsWorkDataByKigyoTenpoShiiresaki(vKigyoCode,vTenpoCode,vShiireCd)
     afExistsWorkDataByKigyoTenpoShiiresaki = False
 
 	xSql = "SELECT 'X' "
-    If apStartReducedTaxRateFlg Then
-		xSql = xSql & " FROM SVO_FC請求書発行K WITH(NOLOCK) "
-    Else
-        xSql = xSql & " FROM SVO_FC請求書発行 WITH(NOLOCK) "
-    End If
+	xSql = xSql & " FROM SVO_FC請求書発行2023 WITH(NOLOCK) "
 	xSql = xSql & "　WHERE SESSIONID = '" & CStr(Session.SessionID) & "'"
 	xSql = xSql & "    AND 作成日時  = '" & agstrSystemDate & "'"
 	xSql = xSql & "    AND 企業CD    = " & vKigyoCode
@@ -3490,14 +3630,19 @@ Sub asGetShiireShohizeiDenpyo(xZeeIdx,xKubun,xKingaku,xShohizei,xZeikomi)
 '*              : 2008/07/23　内税食材が対象外となるバグ修正 by大庭
 '************************************************************************
 Dim xTempFlg
+    'TODO 伝票計の表示用 
+    'TODO 仕入消費税単位という項目がなくなったためSelectCaseの削除？
+
 	If xKubun = 1 Then	'値引
 		xTempFlg = -1
 	Else
 		xTempFlg = 1
 	End If
-	Select Case CInt(agZeeData(ZEE_SHIIREZEITANI,xZeeIdx))
-	Case 0	'伝票
-	'	apKingaku(KEY_DENPYO) = xTempFlg * xKingaku
+
+    'TODO 請求書区分で分岐？　1：一括 2：仕入分 3：その他（の場合はここには来ない？）
+
+	'Select Case CInt(agZeeData(ZEE_SHIIREZEITANI,xZeeIdx))
+	'Case 0	'伝票
 		apKingaku(KEY_DENPYO) = xTempFlg * xZeikomi
 		apShohizei(KEY_DENPYO) = xTempFlg * xShohizei
 		apZeikomi(KEY_DENPYO) = apKingaku(KEY_DENPYO) + apShohizei(KEY_DENPYO)
@@ -3513,111 +3658,111 @@ Dim xTempFlg
 		apKingaku(IRE_TENPO) = apKingaku(IRE_TENPO) + apKingaku(KEY_DENPYO)
 		apShohizei(IRE_TENPO) = apShohizei(IRE_TENPO) + apShohizei(KEY_DENPYO)
 		apZeikomi(IRE_TENPO) = apZeikomi(IRE_TENPO) + apZeikomi(KEY_DENPYO)
-	Case 1	'仕入先/店舗/日
-		'apKingaku(KEY_DENPYO) = xTempFlg * xKingaku
-		apKingaku(KEY_DENPYO) = xTempFlg * xZeikomi
-		apShohizei(KEY_DENPYO) = 0
-		apZeikomi(KEY_DENPYO) = 0
-	Case 2	'店舗/日
-		'apKingaku(KEY_DENPYO) = xTempFlg * xKingaku
-		apKingaku(KEY_DENPYO) = xTempFlg * xZeikomi
-		apShohizei(KEY_DENPYO) = 0
-		apZeikomi(KEY_DENPYO) = 0
-		'日付計
-		apKingaku(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + apKingaku(KEY_DENPYO)
-		apShohizei(IRE_HIDUKE) = 0
-		apZeikomi(IRE_HIDUKE) = 0
-		'仕入先計
-		apKingaku(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + apKingaku(KEY_DENPYO)
-		apShohizei(KEY_SHIIRE) = 0
-		apZeikomi(KEY_SHIIRE) = 0
-	Case 3	'仕入先/日
-		'apKingaku(KEY_DENPYO) = xTempFlg * xKingaku
-		apKingaku(KEY_DENPYO) = xTempFlg * xZeikomi
-		apShohizei(KEY_DENPYO) = 0
-		apZeikomi(KEY_DENPYO) = 0
-		'日付計
-		apKingaku(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + apKingaku(KEY_DENPYO)
-		apShohizei(IRE_HIDUKE) = 0
-		apZeikomi(IRE_HIDUKE) = 0
-		'店舗計
-		apKingaku(IRE_TENPO) = apKingaku(IRE_TENPO) + apKingaku(KEY_DENPYO)
-		apShohizei(IRE_TENPO) = 0
-		apZeikomi(IRE_TENPO) = 0
-	Case 4	'日
-		'apKingaku(KEY_DENPYO) = xTempFlg * xKingaku
-		apKingaku(KEY_DENPYO) = xTempFlg * xZeikomi
-		apShohizei(KEY_DENPYO) = 0
-		apZeikomi(KEY_DENPYO) = 0
-		'日付計
-		apKingaku(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + apKingaku(KEY_DENPYO)
-		apShohizei(IRE_HIDUKE) = 0
-		apZeikomi(IRE_HIDUKE) = 0
-		'仕入先計
-		apKingaku(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + apKingaku(KEY_DENPYO)
-		apShohizei(KEY_SHIIRE) = 0
-		apZeikomi(KEY_SHIIRE) = 0
-		'店舗計
-		apKingaku(IRE_TENPO) = apKingaku(IRE_TENPO) + apKingaku(KEY_DENPYO)
-		apShohizei(IRE_TENPO) = 0
-		apZeikomi(IRE_TENPO) = 0
-	Case 5	'仕入先/店舗/月
-		'apKingaku(KEY_DENPYO) = xTempFlg * xKingaku
-		apKingaku(KEY_DENPYO) = xTempFlg * xZeikomi
-		apShohizei(KEY_DENPYO) = 0
-		apZeikomi(KEY_DENPYO) = 0
-		'日付計
-		apKingaku(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + apKingaku(KEY_DENPYO)
-		apShohizei(IRE_HIDUKE) = 0
-		apZeikomi(IRE_HIDUKE) = 0
-	Case 6	'店舗/月
-		'apKingaku(KEY_DENPYO) = xTempFlg * xKingaku
-		apKingaku(KEY_DENPYO) = xTempFlg * xZeikomi
-		apShohizei(KEY_DENPYO) = 0
-		apZeikomi(KEY_DENPYO) = 0
-		'日付計
-		apKingaku(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + apKingaku(KEY_DENPYO)
-		apShohizei(IRE_HIDUKE) = 0
-		apZeikomi(IRE_HIDUKE) = 0
-		'仕入先計
-		apKingaku(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + apKingaku(KEY_DENPYO)
-		apShohizei(KEY_SHIIRE) = 0
-		apZeikomi(KEY_SHIIRE) = 0
-	Case 7	'仕入先/月
-		'apKingaku(KEY_DENPYO) = xTempFlg * xKingaku
-		apKingaku(KEY_DENPYO) = xTempFlg * xZeikomi
-		apShohizei(KEY_DENPYO) = 0
-		apZeikomi(KEY_DENPYO) = 0
-		'日付計
-		apKingaku(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + apKingaku(KEY_DENPYO)
-		apShohizei(IRE_HIDUKE) = 0
-		apZeikomi(IRE_HIDUKE) = 0
-		'仕入先計
-		apKingaku(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + apKingaku(KEY_DENPYO)
-		apShohizei(KEY_SHIIRE) = 0
-		apZeikomi(KEY_SHIIRE) = 0
-		'店舗計
-		apKingaku(IRE_TENPO) = apKingaku(IRE_TENPO) + apKingaku(KEY_DENPYO)
-		apShohizei(IRE_TENPO) = 0
-		apZeikomi(IRE_TENPO) = 0
-	Case 8	'月
-		'apKingaku(KEY_DENPYO) = xTempFlg * xKingaku
-		apKingaku(KEY_DENPYO) = xTempFlg * xZeikomi
-		apShohizei(KEY_DENPYO) = 0
-		apZeikomi(KEY_DENPYO) = 0
-		'日付計
-		apKingaku(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + apKingaku(KEY_DENPYO)
-		apShohizei(IRE_HIDUKE) = 0
-		apZeikomi(IRE_HIDUKE) = 0
-		'仕入先計
-		apKingaku(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + apKingaku(KEY_DENPYO)
-		apShohizei(KEY_SHIIRE) = 0
-		apZeikomi(KEY_SHIIRE) = 0
-		'店舗計
-		apKingaku(IRE_TENPO) = apKingaku(IRE_TENPO) + apKingaku(KEY_DENPYO)
-		apShohizei(IRE_TENPO) = 0
-		apZeikomi(IRE_TENPO) = 0
-	End Select
+	'Case 1	'仕入先/店舗/日
+	'	'apKingaku(KEY_DENPYO) = xTempFlg * xKingaku
+	'	apKingaku(KEY_DENPYO) = xTempFlg * xZeikomi
+	'	apShohizei(KEY_DENPYO) = 0
+	'	apZeikomi(KEY_DENPYO) = 0
+	'Case 2	'店舗/日
+	'	'apKingaku(KEY_DENPYO) = xTempFlg * xKingaku
+	'	apKingaku(KEY_DENPYO) = xTempFlg * xZeikomi
+	'	apShohizei(KEY_DENPYO) = 0
+	'	apZeikomi(KEY_DENPYO) = 0
+	'	'日付計
+	'	apKingaku(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + apKingaku(KEY_DENPYO)
+	'	apShohizei(IRE_HIDUKE) = 0
+	'	apZeikomi(IRE_HIDUKE) = 0
+	'	'仕入先計
+	'	apKingaku(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + apKingaku(KEY_DENPYO)
+	'	apShohizei(KEY_SHIIRE) = 0
+	'	apZeikomi(KEY_SHIIRE) = 0
+	'Case 3	'仕入先/日
+	'	'apKingaku(KEY_DENPYO) = xTempFlg * xKingaku
+	'	apKingaku(KEY_DENPYO) = xTempFlg * xZeikomi
+	'	apShohizei(KEY_DENPYO) = 0
+	'	apZeikomi(KEY_DENPYO) = 0
+	'	'日付計
+	'	apKingaku(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + apKingaku(KEY_DENPYO)
+	'	apShohizei(IRE_HIDUKE) = 0
+	'	apZeikomi(IRE_HIDUKE) = 0
+	'	'店舗計
+	'	apKingaku(IRE_TENPO) = apKingaku(IRE_TENPO) + apKingaku(KEY_DENPYO)
+	'	apShohizei(IRE_TENPO) = 0
+	'	apZeikomi(IRE_TENPO) = 0
+	'Case 4	'日
+	'	'apKingaku(KEY_DENPYO) = xTempFlg * xKingaku
+	'	apKingaku(KEY_DENPYO) = xTempFlg * xZeikomi
+	'	apShohizei(KEY_DENPYO) = 0
+	'	apZeikomi(KEY_DENPYO) = 0
+	'	'日付計
+	'	apKingaku(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + apKingaku(KEY_DENPYO)
+	'	apShohizei(IRE_HIDUKE) = 0
+	'	apZeikomi(IRE_HIDUKE) = 0
+	'	'仕入先計
+	'	apKingaku(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + apKingaku(KEY_DENPYO)
+	'	apShohizei(KEY_SHIIRE) = 0
+	'	apZeikomi(KEY_SHIIRE) = 0
+	'	'店舗計
+	'	apKingaku(IRE_TENPO) = apKingaku(IRE_TENPO) + apKingaku(KEY_DENPYO)
+	'	apShohizei(IRE_TENPO) = 0
+	'	apZeikomi(IRE_TENPO) = 0
+	'Case 5	'仕入先/店舗/月
+	'	'apKingaku(KEY_DENPYO) = xTempFlg * xKingaku
+	'	apKingaku(KEY_DENPYO) = xTempFlg * xZeikomi
+	'	apShohizei(KEY_DENPYO) = 0
+	'	apZeikomi(KEY_DENPYO) = 0
+	'	'日付計
+	'	apKingaku(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + apKingaku(KEY_DENPYO)
+	'	apShohizei(IRE_HIDUKE) = 0
+	'	apZeikomi(IRE_HIDUKE) = 0
+	'Case 6	'店舗/月
+	'	'apKingaku(KEY_DENPYO) = xTempFlg * xKingaku
+	'	apKingaku(KEY_DENPYO) = xTempFlg * xZeikomi
+	'	apShohizei(KEY_DENPYO) = 0
+	'	apZeikomi(KEY_DENPYO) = 0
+	'	'日付計
+	'	apKingaku(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + apKingaku(KEY_DENPYO)
+	'	apShohizei(IRE_HIDUKE) = 0
+	'	apZeikomi(IRE_HIDUKE) = 0
+	'	'仕入先計
+	'	apKingaku(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + apKingaku(KEY_DENPYO)
+	'	apShohizei(KEY_SHIIRE) = 0
+	'	apZeikomi(KEY_SHIIRE) = 0
+	'Case 7	'仕入先/月
+	'	'apKingaku(KEY_DENPYO) = xTempFlg * xKingaku
+	'	apKingaku(KEY_DENPYO) = xTempFlg * xZeikomi
+	'	apShohizei(KEY_DENPYO) = 0
+	'	apZeikomi(KEY_DENPYO) = 0
+	'	'日付計
+	'	apKingaku(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + apKingaku(KEY_DENPYO)
+	'	apShohizei(IRE_HIDUKE) = 0
+	'	apZeikomi(IRE_HIDUKE) = 0
+	'	'仕入先計
+	'	apKingaku(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + apKingaku(KEY_DENPYO)
+	'	apShohizei(KEY_SHIIRE) = 0
+	'	apZeikomi(KEY_SHIIRE) = 0
+	'	'店舗計
+	'	apKingaku(IRE_TENPO) = apKingaku(IRE_TENPO) + apKingaku(KEY_DENPYO)
+	'	apShohizei(IRE_TENPO) = 0
+	'	apZeikomi(IRE_TENPO) = 0
+	'Case 8	'月
+	'	'apKingaku(KEY_DENPYO) = xTempFlg * xKingaku
+	'	apKingaku(KEY_DENPYO) = xTempFlg * xZeikomi
+	'	apShohizei(KEY_DENPYO) = 0
+	'	apZeikomi(KEY_DENPYO) = 0
+	'	'日付計
+	'	apKingaku(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + apKingaku(KEY_DENPYO)
+	'	apShohizei(IRE_HIDUKE) = 0
+	'	apZeikomi(IRE_HIDUKE) = 0
+	'	'仕入先計
+	'	apKingaku(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + apKingaku(KEY_DENPYO)
+	'	apShohizei(KEY_SHIIRE) = 0
+	'	apZeikomi(KEY_SHIIRE) = 0
+	'	'店舗計
+	'	apKingaku(IRE_TENPO) = apKingaku(IRE_TENPO) + apKingaku(KEY_DENPYO)
+	'	apShohizei(IRE_TENPO) = 0
+	'	apZeikomi(IRE_TENPO) = 0
+	'End Select
 End Sub
 
 
@@ -3629,272 +3774,343 @@ Sub asGetShiireShohizei(xZeeIdx,xTenpoCd,xShiireCd,xHiduke,xKey)
 Dim xIdx	'一時INDEX
 Dim apSeikyuNo	'請求書番号
 	
-	apSeikyuNo = CLng(agZeeData(ZEE_SEIKYUCD,xZeeIdx))
-	Select Case CInt(agZeeData(ZEE_SHIIREZEITANI,xZeeIdx))
-	Case 0	'伝票
-	Case 1	'仕入先/店舗/日
-		Select Case xKey
-		Case IRE_HIDUKE
-			'@@@@@@@@@@@@@@@@@@@@@@@@@@ 日付計で消費税の表示
-			apKingaku(IRE_HIDUKE) = 0
-			apShohizei(IRE_HIDUKE) = 0
-			apZeikomi(IRE_HIDUKE) = 0
-			For xIdx=0 To agShiireZeiCount - 1
-				If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
-					If CLng(agShiireZeiData(SHIIREZEI_TENPOCD,xIdx)) = xTenpoCd or agintGokeiTenpo = 0 Then
-						If CLng(agShiireZeiData(SHIIREZEI_SHIIRECD,xIdx)) = xShiireCd or agintGokeiShiire = 0 Then
-							If agShiireZeiData(SHIIREZEI_HIDUKE,xIdx) = xHiduke Then
-								'店舗/仕入先/日付が一致
-								apKingaku(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
-								apShohizei(IRE_HIDUKE) = apShohizei(IRE_HIDUKE) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
-							End If
-						End If
-					End If
-				End If
-			Next
-			If apShohizei(IRE_HIDUKE) <> 0 Then
-				apZeikomi(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + apShohizei(IRE_HIDUKE)
-			End If
-		Case KEY_SHIIRE
-			'@@@@@@@@@@@@@@@@@@@@@@@@@@ 仕入先計で消費税の表示
-			apKingaku(KEY_SHIIRE) = 0
-			apShohizei(KEY_SHIIRE) = 0
-			apZeikomi(KEY_SHIIRE) = 0
-			For xIdx=0 To agShiireZeiCount - 1
-				If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
-					If CLng(agShiireZeiData(SHIIREZEI_TENPOCD,xIdx)) = xTenpoCd or agintGokeiTenpo = 0 Then
-						If CLng(agShiireZeiData(SHIIREZEI_SHIIRECD,xIdx)) = xShiireCd Then
-							'店舗/仕入先が一致
-							apKingaku(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
-							apShohizei(KEY_SHIIRE) = apShohizei(KEY_SHIIRE) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
-						End If
-					End If
-				End If
-			Next
-			If apShohizei(KEY_SHIIRE) <> 0 Then
-				apZeikomi(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + apShohizei(KEY_SHIIRE)
-			End If
-		Case IRE_TENPO
-			'@@@@@@@@@@@@@@@@@@@@@@@@@@ 店舗計で消費税の表示
-			apKingaku(IRE_TENPO) = 0
-			apShohizei(IRE_TENPO) = 0
-			apZeikomi(IRE_TENPO) = 0
-			For xIdx=0 To agShiireZeiCount - 1
-				If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
-					If CLng(agShiireZeiData(SHIIREZEI_TENPOCD,xIdx)) = xTenpoCd Then
-						'店舗が一致
-						apKingaku(IRE_TENPO) = apKingaku(IRE_TENPO) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
-						apShohizei(IRE_TENPO) = apShohizei(IRE_TENPO) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
-					End If
-				End If
-			Next
-			If apShohizei(IRE_TENPO) <> 0 Then
-				apZeikomi(IRE_TENPO) = apKingaku(IRE_TENPO) + apShohizei(IRE_TENPO)
-			End If
-		End Select
-	Case 2	'店舗/日
-		Select Case xKey
-		Case IRE_HIDUKE
-			if agintGokeiShiire = 0 Then
-				'@@@@@@@@@@@@@@@@@@@@@@@@@@ 仕入先計がOFFなら日付計で消費税の表示
-				apKingaku(IRE_HIDUKE) = 0
-				apShohizei(IRE_HIDUKE) = 0
-				apZeikomi(IRE_HIDUKE) = 0
-				For xIdx=0 To agShiireZeiCount - 1
-					If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
-						If CLng(agShiireZeiData(SHIIREZEI_TENPOCD,xIdx)) = xTenpoCd or agintGokeiTenpo = 0 Then
-							If agShiireZeiData(SHIIREZEI_HIDUKE,xIdx) = xHiduke Then
-								'店舗/日付が一致
-								apKingaku(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
-								apShohizei(IRE_HIDUKE) = apShohizei(IRE_HIDUKE) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
-							End If
-						End If
-					End If
-				Next
-				If apShohizei(IRE_HIDUKE) <> 0 Then
-					apZeikomi(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + apShohizei(IRE_HIDUKE)
-				End If
-			End If
-		Case KEY_SHIIRE
-		Case IRE_TENPO
-			'@@@@@@@@@@@@@@@@@@@@@@@@@@ 店舗計で消費税の表示
-			apKingaku(IRE_TENPO) = 0
-			apShohizei(IRE_TENPO) = 0
-			apZeikomi(IRE_TENPO) = 0
-			For xIdx=0 To agShiireZeiCount - 1
-				If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
-					If CLng(agShiireZeiData(SHIIREZEI_TENPOCD,xIdx)) = xTenpoCd Then
-						'店舗が一致
-						apKingaku(IRE_TENPO) = apKingaku(IRE_TENPO) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
-						apShohizei(IRE_TENPO) = apShohizei(IRE_TENPO) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
-					End If
-				End If
-			Next
-			If apShohizei(IRE_TENPO) <> 0 Then
-				apZeikomi(IRE_TENPO) = apKingaku(IRE_TENPO) + apShohizei(IRE_TENPO)
-			End If
-		End Select
-	Case 3	'仕入先/日
-		Select Case xKey
-		Case IRE_HIDUKE
-			if agintGokeiTenpo = 0 Then
-				'@@@@@@@@@@@@@@@@@@@@@@@@@@ 店舗計がOFFなら日付計で消費税の表示
-				apKingaku(IRE_HIDUKE) = 0
-				apShohizei(IRE_HIDUKE) = 0
-				apZeikomi(IRE_HIDUKE) = 0
-				For xIdx=0 To agShiireZeiCount - 1
-					If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
-						If CLng(agShiireZeiData(SHIIREZEI_SHIIRECD,xIdx)) = xShiireCd or agintGokeiShiire = 0 Then
-							If agShiireZeiData(SHIIREZEI_HIDUKE,xIdx) = xHiduke Then
-								'仕入先/日付が一致
-								apKingaku(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
-								apShohizei(IRE_HIDUKE) = apShohizei(IRE_HIDUKE) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
-							End If
-						End If
-					End If
-				Next
-				If apShohizei(IRE_HIDUKE) <> 0 Then
-					apZeikomi(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + apShohizei(IRE_HIDUKE)
-				End If
-			End If
-		Case KEY_SHIIRE
-			if agintGokeiTenpo = 0 Then
-				'@@@@@@@@@@@@@@@@@@@@@@@@@@ 店舗計がOFFなら仕入先計で消費税の表示
-				apKingaku(KEY_SHIIRE) = 0
-				apShohizei(KEY_SHIIRE) = 0
-				apZeikomi(KEY_SHIIRE) = 0
-				For xIdx=0 To agShiireZeiCount - 1
-					If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
-						If CLng(agShiireZeiData(SHIIREZEI_SHIIRECD,xIdx)) = xShiireCd Then
-							'仕入先が一致
-							apKingaku(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
-							apShohizei(KEY_SHIIRE) = apShohizei(KEY_SHIIRE) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
-						End If
-					End If
-				Next
-				If apShohizei(KEY_SHIIRE) <> 0 Then
-					apZeikomi(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + apShohizei(KEY_SHIIRE)
-				End If
-			End If
-		Case IRE_TENPO
-		End Select
-	Case 4	'日
-		Select Case xKey
-		Case IRE_HIDUKE
-			if agintGokeiShiire = 0 and agintGokeiTenpo = 0 Then
-				'@@@@@@@@@@@@@@@@@@@@@@@@@@ 仕入先計と店舗計がともにOFFなら日付計で消費税の表示開始
-				apKingaku(IRE_HIDUKE) = 0
-				apShohizei(IRE_HIDUKE) = 0
-				apZeikomi(IRE_HIDUKE) = 0
-				For xIdx=0 To agShiireZeiCount - 1
-					If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
-						If agShiireZeiData(SHIIREZEI_HIDUKE,xIdx) = xHiduke Then
-							'日付が一致
-							apKingaku(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
-							apShohizei(IRE_HIDUKE) = apShohizei(IRE_HIDUKE) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
-						End If
-					End If
-				Next
-				If apShohizei(IRE_HIDUKE) <> 0 Then
-					apZeikomi(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + apShohizei(IRE_HIDUKE)
-				End If
-			End If
-		Case KEY_SHIIRE
-		Case IRE_TENPO
-		End Select
-	Case 5	'仕入先/店舗/月
-		Select Case xKey
-		Case IRE_HIDUKE
-		Case KEY_SHIIRE
-			'@@@@@@@@@@@@@@@@@@@@@@@@@@ 仕入先計で消費税の表示
-			apKingaku(KEY_SHIIRE) = 0
-			apShohizei(KEY_SHIIRE) = 0
-			apZeikomi(KEY_SHIIRE) = 0
-			For xIdx=0 To agShiireZeiCount - 1
-				If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
-					If CLng(agShiireZeiData(SHIIREZEI_TENPOCD,xIdx)) = xTenpoCd or agintGokeiTenpo = 0 Then
-						If CLng(agShiireZeiData(SHIIREZEI_SHIIRECD,xIdx)) = xShiireCd Then
-							'店舗/仕入先が一致
-							apKingaku(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
-							apShohizei(KEY_SHIIRE) = apShohizei(KEY_SHIIRE) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
-						End If
-					End If
-				End If
-			Next
-			If apShohizei(KEY_SHIIRE) <> 0 Then
-				apZeikomi(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + apShohizei(KEY_SHIIRE)
-			End If
-		Case IRE_TENPO
-			'@@@@@@@@@@@@@@@@@@@@@@@@@@ 店舗計で消費税の表示
-			apKingaku(IRE_TENPO) = 0
-			apShohizei(IRE_TENPO) = 0
-			apZeikomi(IRE_TENPO) = 0
-			For xIdx=0 To agShiireZeiCount - 1
-				If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
-					If CLng(agShiireZeiData(SHIIREZEI_TENPOCD,xIdx)) = xTenpoCd Then
-						'店舗が一致
-						apKingaku(IRE_TENPO) = apKingaku(IRE_TENPO) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
-						apShohizei(IRE_TENPO) = apShohizei(IRE_TENPO) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
-					End If
-				End If
-			Next
-			If apShohizei(IRE_TENPO) <> 0 Then
-				apZeikomi(IRE_TENPO) = apKingaku(IRE_TENPO) + apShohizei(IRE_TENPO)
-			End If
-		End Select
-	Case 6	'店舗/月
-		Select Case xKey
-		Case IRE_HIDUKE
-		Case KEY_SHIIRE
-		Case IRE_TENPO
-			'@@@@@@@@@@@@@@@@@@@@@@@@@@ 店舗計で消費税の表示
-			apKingaku(IRE_TENPO) = 0
-			apShohizei(IRE_TENPO) = 0
-			apZeikomi(IRE_TENPO) = 0
-			For xIdx=0 To agShiireZeiCount - 1
-				If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
-					If CLng(agShiireZeiData(SHIIREZEI_TENPOCD,xIdx)) = xTenpoCd Then
-						'店舗が一致
-						apKingaku(IRE_TENPO) = apKingaku(IRE_TENPO) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
-						apShohizei(IRE_TENPO) = apShohizei(IRE_TENPO) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
-					End If
-				End If
-			Next
-			If apShohizei(IRE_TENPO) <> 0 Then
-				apZeikomi(IRE_TENPO) = apKingaku(IRE_TENPO) + apShohizei(IRE_TENPO)
-			End If
-		End Select
-	Case 7	'仕入先/月
-		Select Case xKey
-		Case IRE_HIDUKE
-		Case KEY_SHIIRE
-			if agintGokeiTenpo = 0 Then
-				'@@@@@@@@@@@@@@@@@@@@@@@@@@ 店舗計がOFFなら仕入先計で消費税の表示
-				apKingaku(KEY_SHIIRE) = 0
-				apShohizei(KEY_SHIIRE) = 0
-				apZeikomi(KEY_SHIIRE) = 0
-				For xIdx=0 To agShiireZeiCount - 1
-					If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
-						If CLng(agShiireZeiData(SHIIREZEI_SHIIRECD,xIdx)) = xShiireCd Then
-							'仕入先が一致
-							apKingaku(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
-							apShohizei(KEY_SHIIRE) = apShohizei(KEY_SHIIRE) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
-						End If
-					End If
-				Next
-				If apShohizei(KEY_SHIIRE) <> 0 Then
-					apZeikomi(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + apShohizei(KEY_SHIIRE)
-				End If
-			End If
-		Case IRE_TENPO
-		End Select
-	Case 8	'月
-		Select Case xKey
-		Case IRE_HIDUKE
-		Case KEY_SHIIRE
-		Case IRE_TENPO
-		End Select
-	End Select
+    'TODO 仕入消費税単位という項目がなくなったためSelectCaseの削除？
+    'TODO ここから
+    'TODO 元は仕入消費税単位に当てはまる合計行の金額挿入と不要部分を0にする役割？
+    'TODO 今回は仕入分消費税計算単位に応じた分岐と計算を書くべき？
+
+    'apSeikyuNo = CLng(agZeeData(ZEE_SEIKYUCD,xZeeIdx))
+    '
+    'Select Case xKey
+	'Case IRE_HIDUKE
+	'	'@@@@@@@@@@@@@@@@@@@@@@@@@@ 日付計で消費税の表示
+	'	apKingaku(IRE_HIDUKE) = 0
+	'	apShohizei(IRE_HIDUKE) = 0
+	'	apZeikomi(IRE_HIDUKE) = 0
+	'	For xIdx=0 To agShiireZeiCount - 1
+	'		If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+	'			If CLng(agShiireZeiData(SHIIREZEI_TENPOCD,xIdx)) = xTenpoCd or agintGokeiTenpo = 0 Then
+	'				If CLng(agShiireZeiData(SHIIREZEI_SHIIRECD,xIdx)) = xShiireCd or agintGokeiShiire = 0 Then
+	'					If agShiireZeiData(SHIIREZEI_HIDUKE,xIdx) = xHiduke Then
+	'						'店舗/仕入先/日付が一致
+	'						apKingaku(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
+	'						apShohizei(IRE_HIDUKE) = apShohizei(IRE_HIDUKE) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
+	'					End If
+	'				End If
+	'			End If
+	'		End If
+	'	Next
+	'	If apShohizei(IRE_HIDUKE) <> 0 Then
+	'		apZeikomi(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + apShohizei(IRE_HIDUKE)
+	'	End If
+	'Case KEY_SHIIRE
+	'	'@@@@@@@@@@@@@@@@@@@@@@@@@@ 仕入先計で消費税の表示
+	'	apKingaku(KEY_SHIIRE) = 0
+	'	apShohizei(KEY_SHIIRE) = 0
+	'	apZeikomi(KEY_SHIIRE) = 0
+	'	For xIdx=0 To agShiireZeiCount - 1
+	'		If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+	'			If CLng(agShiireZeiData(SHIIREZEI_TENPOCD,xIdx)) = xTenpoCd or agintGokeiTenpo = 0 Then
+	'				If CLng(agShiireZeiData(SHIIREZEI_SHIIRECD,xIdx)) = xShiireCd Then
+	'					'店舗/仕入先が一致
+	'					apKingaku(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
+	'					apShohizei(KEY_SHIIRE) = apShohizei(KEY_SHIIRE) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
+	'				End If
+	'			End If
+	'		End If
+	'	Next
+	'	If apShohizei(KEY_SHIIRE) <> 0 Then
+	'		apZeikomi(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + apShohizei(KEY_SHIIRE)
+	'	End If
+	'Case IRE_TENPO
+	'	'@@@@@@@@@@@@@@@@@@@@@@@@@@ 店舗計で消費税の表示
+	'	apKingaku(IRE_TENPO) = 0
+	'	apShohizei(IRE_TENPO) = 0
+	'	apZeikomi(IRE_TENPO) = 0
+	'	For xIdx=0 To agShiireZeiCount - 1
+	'		If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+	'			If CLng(agShiireZeiData(SHIIREZEI_TENPOCD,xIdx)) = xTenpoCd Then
+	'				'店舗が一致
+	'				apKingaku(IRE_TENPO) = apKingaku(IRE_TENPO) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
+	'				apShohizei(IRE_TENPO) = apShohizei(IRE_TENPO) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
+	'			End If
+	'		End If
+	'	Next
+	'	If apShohizei(IRE_TENPO) <> 0 Then
+	'		apZeikomi(IRE_TENPO) = apKingaku(IRE_TENPO) + apShohizei(IRE_TENPO)
+	'	End If
+	'End Select
+    'TODO ここまで
+
+
+
+
+	'apSeikyuNo = CLng(agZeeData(ZEE_SEIKYUCD,xZeeIdx))
+	'Select Case CInt(agZeeData(ZEE_SHIIREZEITANI,xZeeIdx))
+	'Case 0	'伝票
+	'Case 1	'仕入先/店舗/日
+	'	Select Case xKey
+	'	Case IRE_HIDUKE
+	'		'@@@@@@@@@@@@@@@@@@@@@@@@@@ 日付計で消費税の表示
+	'		apKingaku(IRE_HIDUKE) = 0
+	'		apShohizei(IRE_HIDUKE) = 0
+	'		apZeikomi(IRE_HIDUKE) = 0
+	'		For xIdx=0 To agShiireZeiCount - 1
+	'			If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+	'				If CLng(agShiireZeiData(SHIIREZEI_TENPOCD,xIdx)) = xTenpoCd or agintGokeiTenpo = 0 Then
+	'					If CLng(agShiireZeiData(SHIIREZEI_SHIIRECD,xIdx)) = xShiireCd or agintGokeiShiire = 0 Then
+	'						If agShiireZeiData(SHIIREZEI_HIDUKE,xIdx) = xHiduke Then
+	'							'店舗/仕入先/日付が一致
+	'							apKingaku(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
+	'							apShohizei(IRE_HIDUKE) = apShohizei(IRE_HIDUKE) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
+	'						End If
+	'					End If
+	'				End If
+	'			End If
+	'		Next
+	'		If apShohizei(IRE_HIDUKE) <> 0 Then
+	'			apZeikomi(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + apShohizei(IRE_HIDUKE)
+	'		End If
+	'	Case KEY_SHIIRE
+	'		'@@@@@@@@@@@@@@@@@@@@@@@@@@ 仕入先計で消費税の表示
+	'		apKingaku(KEY_SHIIRE) = 0
+	'		apShohizei(KEY_SHIIRE) = 0
+	'		apZeikomi(KEY_SHIIRE) = 0
+	'		For xIdx=0 To agShiireZeiCount - 1
+	'			If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+	'				If CLng(agShiireZeiData(SHIIREZEI_TENPOCD,xIdx)) = xTenpoCd or agintGokeiTenpo = 0 Then
+	'					If CLng(agShiireZeiData(SHIIREZEI_SHIIRECD,xIdx)) = xShiireCd Then
+	'						'店舗/仕入先が一致
+	'						apKingaku(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
+	'						apShohizei(KEY_SHIIRE) = apShohizei(KEY_SHIIRE) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
+	'					End If
+	'				End If
+	'			End If
+	'		Next
+	'		If apShohizei(KEY_SHIIRE) <> 0 Then
+	'			apZeikomi(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + apShohizei(KEY_SHIIRE)
+	'		End If
+	'	Case IRE_TENPO
+	'		'@@@@@@@@@@@@@@@@@@@@@@@@@@ 店舗計で消費税の表示
+	'		apKingaku(IRE_TENPO) = 0
+	'		apShohizei(IRE_TENPO) = 0
+	'		apZeikomi(IRE_TENPO) = 0
+	'		For xIdx=0 To agShiireZeiCount - 1
+	'			If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+	'				If CLng(agShiireZeiData(SHIIREZEI_TENPOCD,xIdx)) = xTenpoCd Then
+	'					'店舗が一致
+	'					apKingaku(IRE_TENPO) = apKingaku(IRE_TENPO) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
+	'					apShohizei(IRE_TENPO) = apShohizei(IRE_TENPO) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
+	'				End If
+	'			End If
+	'		Next
+	'		If apShohizei(IRE_TENPO) <> 0 Then
+	'			apZeikomi(IRE_TENPO) = apKingaku(IRE_TENPO) + apShohizei(IRE_TENPO)
+	'		End If
+	'	End Select
+	'Case 2	'店舗/日
+	'	Select Case xKey
+	'	Case IRE_HIDUKE
+	'		if agintGokeiShiire = 0 Then
+	'			'@@@@@@@@@@@@@@@@@@@@@@@@@@ 仕入先計がOFFなら日付計で消費税の表示
+	'			apKingaku(IRE_HIDUKE) = 0
+	'			apShohizei(IRE_HIDUKE) = 0
+	'			apZeikomi(IRE_HIDUKE) = 0
+	'			For xIdx=0 To agShiireZeiCount - 1
+	'				If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+	'					If CLng(agShiireZeiData(SHIIREZEI_TENPOCD,xIdx)) = xTenpoCd or agintGokeiTenpo = 0 Then
+	'						If agShiireZeiData(SHIIREZEI_HIDUKE,xIdx) = xHiduke Then
+	'							'店舗/日付が一致
+	'							apKingaku(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
+	'							apShohizei(IRE_HIDUKE) = apShohizei(IRE_HIDUKE) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
+	'						End If
+	'					End If
+	'				End If
+	'			Next
+	'			If apShohizei(IRE_HIDUKE) <> 0 Then
+	'				apZeikomi(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + apShohizei(IRE_HIDUKE)
+	'			End If
+	'		End If
+	'	Case KEY_SHIIRE
+	'	Case IRE_TENPO
+	'		'@@@@@@@@@@@@@@@@@@@@@@@@@@ 店舗計で消費税の表示
+	'		apKingaku(IRE_TENPO) = 0
+	'		apShohizei(IRE_TENPO) = 0
+	'		apZeikomi(IRE_TENPO) = 0
+	'		For xIdx=0 To agShiireZeiCount - 1
+	'			If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+	'				If CLng(agShiireZeiData(SHIIREZEI_TENPOCD,xIdx)) = xTenpoCd Then
+	'					'店舗が一致
+	'					apKingaku(IRE_TENPO) = apKingaku(IRE_TENPO) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
+	'					apShohizei(IRE_TENPO) = apShohizei(IRE_TENPO) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
+	'				End If
+	'			End If
+	'		Next
+	'		If apShohizei(IRE_TENPO) <> 0 Then
+	'			apZeikomi(IRE_TENPO) = apKingaku(IRE_TENPO) + apShohizei(IRE_TENPO)
+	'		End If
+	'	End Select
+	'Case 3	'仕入先/日
+	'	Select Case xKey
+	'	Case IRE_HIDUKE
+	'		if agintGokeiTenpo = 0 Then
+	'			'@@@@@@@@@@@@@@@@@@@@@@@@@@ 店舗計がOFFなら日付計で消費税の表示
+	'			apKingaku(IRE_HIDUKE) = 0
+	'			apShohizei(IRE_HIDUKE) = 0
+	'			apZeikomi(IRE_HIDUKE) = 0
+	'			For xIdx=0 To agShiireZeiCount - 1
+	'				If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+	'					If CLng(agShiireZeiData(SHIIREZEI_SHIIRECD,xIdx)) = xShiireCd or agintGokeiShiire = 0 Then
+	'						If agShiireZeiData(SHIIREZEI_HIDUKE,xIdx) = xHiduke Then
+	'							'仕入先/日付が一致
+	'							apKingaku(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
+	'							apShohizei(IRE_HIDUKE) = apShohizei(IRE_HIDUKE) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
+	'						End If
+	'					End If
+	'				End If
+	'			Next
+	'			If apShohizei(IRE_HIDUKE) <> 0 Then
+	'				apZeikomi(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + apShohizei(IRE_HIDUKE)
+	'			End If
+	'		End If
+	'	Case KEY_SHIIRE
+	'		if agintGokeiTenpo = 0 Then
+	'			'@@@@@@@@@@@@@@@@@@@@@@@@@@ 店舗計がOFFなら仕入先計で消費税の表示
+	'			apKingaku(KEY_SHIIRE) = 0
+	'			apShohizei(KEY_SHIIRE) = 0
+	'			apZeikomi(KEY_SHIIRE) = 0
+	'			For xIdx=0 To agShiireZeiCount - 1
+	'				If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+	'					If CLng(agShiireZeiData(SHIIREZEI_SHIIRECD,xIdx)) = xShiireCd Then
+	'						'仕入先が一致
+	'						apKingaku(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
+	'						apShohizei(KEY_SHIIRE) = apShohizei(KEY_SHIIRE) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
+	'					End If
+	'				End If
+	'			Next
+	'			If apShohizei(KEY_SHIIRE) <> 0 Then
+	'				apZeikomi(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + apShohizei(KEY_SHIIRE)
+	'			End If
+	'		End If
+	'	Case IRE_TENPO
+	'	End Select
+	'Case 4	'日
+	'	Select Case xKey
+	'	Case IRE_HIDUKE
+	'		if agintGokeiShiire = 0 and agintGokeiTenpo = 0 Then
+	'			'@@@@@@@@@@@@@@@@@@@@@@@@@@ 仕入先計と店舗計がともにOFFなら日付計で消費税の表示開始
+	'			apKingaku(IRE_HIDUKE) = 0
+	'			apShohizei(IRE_HIDUKE) = 0
+	'			apZeikomi(IRE_HIDUKE) = 0
+	'			For xIdx=0 To agShiireZeiCount - 1
+	'				If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+	'					If agShiireZeiData(SHIIREZEI_HIDUKE,xIdx) = xHiduke Then
+	'						'日付が一致
+	'						apKingaku(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
+	'						apShohizei(IRE_HIDUKE) = apShohizei(IRE_HIDUKE) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
+	'					End If
+	'				End If
+	'			Next
+	'			If apShohizei(IRE_HIDUKE) <> 0 Then
+	'				apZeikomi(IRE_HIDUKE) = apKingaku(IRE_HIDUKE) + apShohizei(IRE_HIDUKE)
+	'			End If
+	'		End If
+	'	Case KEY_SHIIRE
+	'	Case IRE_TENPO
+	'	End Select
+	'Case 5	'仕入先/店舗/月
+	'	Select Case xKey
+	'	Case IRE_HIDUKE
+	'	Case KEY_SHIIRE
+	'		'@@@@@@@@@@@@@@@@@@@@@@@@@@ 仕入先計で消費税の表示
+	'		apKingaku(KEY_SHIIRE) = 0
+	'		apShohizei(KEY_SHIIRE) = 0
+	'		apZeikomi(KEY_SHIIRE) = 0
+	'		For xIdx=0 To agShiireZeiCount - 1
+	'			If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+	'				If CLng(agShiireZeiData(SHIIREZEI_TENPOCD,xIdx)) = xTenpoCd or agintGokeiTenpo = 0 Then
+	'					If CLng(agShiireZeiData(SHIIREZEI_SHIIRECD,xIdx)) = xShiireCd Then
+	'						'店舗/仕入先が一致
+	'						apKingaku(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
+	'						apShohizei(KEY_SHIIRE) = apShohizei(KEY_SHIIRE) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
+	'					End If
+	'				End If
+	'			End If
+	'		Next
+	'		If apShohizei(KEY_SHIIRE) <> 0 Then
+	'			apZeikomi(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + apShohizei(KEY_SHIIRE)
+	'		End If
+	'	Case IRE_TENPO
+	'		'@@@@@@@@@@@@@@@@@@@@@@@@@@ 店舗計で消費税の表示
+	'		apKingaku(IRE_TENPO) = 0
+	'		apShohizei(IRE_TENPO) = 0
+	'		apZeikomi(IRE_TENPO) = 0
+	'		For xIdx=0 To agShiireZeiCount - 1
+	'			If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+	'				If CLng(agShiireZeiData(SHIIREZEI_TENPOCD,xIdx)) = xTenpoCd Then
+	'					'店舗が一致
+	'					apKingaku(IRE_TENPO) = apKingaku(IRE_TENPO) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
+	'					apShohizei(IRE_TENPO) = apShohizei(IRE_TENPO) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
+	'				End If
+	'			End If
+	'		Next
+	'		If apShohizei(IRE_TENPO) <> 0 Then
+	'			apZeikomi(IRE_TENPO) = apKingaku(IRE_TENPO) + apShohizei(IRE_TENPO)
+	'		End If
+	'	End Select
+	'Case 6	'店舗/月
+	'	Select Case xKey
+	'	Case IRE_HIDUKE
+	'	Case KEY_SHIIRE
+	'	Case IRE_TENPO
+	'		'@@@@@@@@@@@@@@@@@@@@@@@@@@ 店舗計で消費税の表示
+	'		apKingaku(IRE_TENPO) = 0
+	'		apShohizei(IRE_TENPO) = 0
+	'		apZeikomi(IRE_TENPO) = 0
+	'		For xIdx=0 To agShiireZeiCount - 1
+	'			If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+	'				If CLng(agShiireZeiData(SHIIREZEI_TENPOCD,xIdx)) = xTenpoCd Then
+	'					'店舗が一致
+	'					apKingaku(IRE_TENPO) = apKingaku(IRE_TENPO) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
+	'					apShohizei(IRE_TENPO) = apShohizei(IRE_TENPO) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
+	'				End If
+	'			End If
+	'		Next
+	'		If apShohizei(IRE_TENPO) <> 0 Then
+	'			apZeikomi(IRE_TENPO) = apKingaku(IRE_TENPO) + apShohizei(IRE_TENPO)
+	'		End If
+	'	End Select
+	'Case 7	'仕入先/月
+	'	Select Case xKey
+	'	Case IRE_HIDUKE
+	'	Case KEY_SHIIRE
+	'		if agintGokeiTenpo = 0 Then
+	'			'@@@@@@@@@@@@@@@@@@@@@@@@@@ 店舗計がOFFなら仕入先計で消費税の表示
+	'			apKingaku(KEY_SHIIRE) = 0
+	'			apShohizei(KEY_SHIIRE) = 0
+	'			apZeikomi(KEY_SHIIRE) = 0
+	'			For xIdx=0 To agShiireZeiCount - 1
+	'				If CLng(agShiireZeiData(SHIIREZEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+	'					If CLng(agShiireZeiData(SHIIREZEI_SHIIRECD,xIdx)) = xShiireCd Then
+	'						'仕入先が一致
+	'						apKingaku(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + CLng(agShiireZeiData(SHIIREZEI_KINGAKU,xIdx))
+	'						apShohizei(KEY_SHIIRE) = apShohizei(KEY_SHIIRE) + CLng(agShiireZeiData(SHIIREZEI_SHOHIZEI,xIdx))
+	'					End If
+	'				End If
+	'			Next
+	'			If apShohizei(KEY_SHIIRE) <> 0 Then
+	'				apZeikomi(KEY_SHIIRE) = apKingaku(KEY_SHIIRE) + apShohizei(KEY_SHIIRE)
+	'			End If
+	'		End If
+	'	Case IRE_TENPO
+	'	End Select
+	'Case 8	'月
+	'	Select Case xKey
+	'	Case IRE_HIDUKE
+	'	Case KEY_SHIIRE
+	'	Case IRE_TENPO
+	'	End Select
+	'End Select
 End Sub
 
 
@@ -3904,39 +4120,60 @@ Sub asGetSeikyuShohizeiDenpyo(xZeeIdx,xKubun,xKingaku,xShohizei)
 '*  機能概要    : 明細金額、請求消費税の積み上げ
 '************************************************************************
 Dim xTempFlg
+
+    'TODO 請求消費税単位という項目がなくなったためSelectCaseの削除？
+
 	If xKubun = 1 Then	'値引
 		xTempFlg = -1
 	Else
 		xTempFlg = 1
 	End If
-	Select Case CInt(agZeeData(ZEE_SEIKYUZEITANI,xZeeIdx))
-	Case 0	'明細
-		apKingaku(KEY_DENPYO) = xTempFlg * xKingaku
-'		If apShohizei(KEY_DENPYO) <> 0 Then
-			apShohizei(KEY_DENPYO) = xTempFlg * xShohizei
-			apZeikomi(KEY_DENPYO) = apKingaku(KEY_DENPYO) + apShohizei(KEY_DENPYO)
-'		Else
-'			apShohizei(KEY_DENPYO) = 0
-'			apZeikomi(KEY_DENPYO) = 0
-'		End If
-		'日付計
-		apKingaku(SEI_HIDUKE) = apKingaku(SEI_HIDUKE) + apKingaku(KEY_DENPYO)
-		apShohizei(SEI_HIDUKE) = apShohizei(SEI_HIDUKE) + apShohizei(KEY_DENPYO)
-		apZeikomi(SEI_HIDUKE) = apKingaku(SEI_HIDUKE) + apShohizei(SEI_HIDUKE)
-		'店舗計
-		apKingaku(SEI_TENPO) = apKingaku(SEI_TENPO) + apKingaku(KEY_DENPYO)
-		apShohizei(SEI_TENPO) = apShohizei(SEI_TENPO) + apShohizei(KEY_DENPYO)
-		apZeikomi(SEI_TENPO) = apKingaku(SEI_TENPO) + apShohizei(SEI_TENPO)
-	Case 1,2,3,4	'店舗/日,日,店舗/月,月
-		apKingaku(KEY_DENPYO) = xTempFlg * xKingaku
-		apShohizei(KEY_DENPYO) = 0
-		apZeikomi(KEY_DENPYO) = 0
-		'日付計
-		apKingaku(SEI_HIDUKE) = apKingaku(SEI_HIDUKE) + apKingaku(KEY_DENPYO)
-		'店舗計
-		apKingaku(SEI_TENPO) = apKingaku(SEI_TENPO) + apKingaku(KEY_DENPYO)
-		'※消費税は個別計算。金額は積んでおく。
-	End Select
+
+    'TODO ここから
+
+	apKingaku(KEY_DENPYO) = xTempFlg * xKingaku
+	apShohizei(KEY_DENPYO) = xTempFlg * xShohizei
+	apZeikomi(KEY_DENPYO) = apKingaku(KEY_DENPYO) + apShohizei(KEY_DENPYO)
+	'日付計
+	apKingaku(SEI_HIDUKE) = apKingaku(SEI_HIDUKE) + apKingaku(KEY_DENPYO)
+	apShohizei(SEI_HIDUKE) = apShohizei(SEI_HIDUKE) + apShohizei(KEY_DENPYO)
+	apZeikomi(SEI_HIDUKE) = apKingaku(SEI_HIDUKE) + apShohizei(SEI_HIDUKE)
+	'店舗計
+	apKingaku(SEI_TENPO) = apKingaku(SEI_TENPO) + apKingaku(KEY_DENPYO)
+	apShohizei(SEI_TENPO) = apShohizei(SEI_TENPO) + apShohizei(KEY_DENPYO)
+	apZeikomi(SEI_TENPO) = apKingaku(SEI_TENPO) + apShohizei(SEI_TENPO)
+
+    'TODO ここまで
+
+
+	'Select Case CInt(agZeeData(ZEE_SEIKYUZEITANI,xZeeIdx))
+	'Case 0	'明細
+	'	apKingaku(KEY_DENPYO) = xTempFlg * xKingaku
+'	'	If apShohizei(KEY_DENPYO) <> 0 Then
+	'		apShohizei(KEY_DENPYO) = xTempFlg * xShohizei
+	'		apZeikomi(KEY_DENPYO) = apKingaku(KEY_DENPYO) + apShohizei(KEY_DENPYO)
+'	'	Else
+'	'		apShohizei(KEY_DENPYO) = 0
+'	'		apZeikomi(KEY_DENPYO) = 0
+'	'	End If
+	'	'日付計
+	'	apKingaku(SEI_HIDUKE) = apKingaku(SEI_HIDUKE) + apKingaku(KEY_DENPYO)
+	'	apShohizei(SEI_HIDUKE) = apShohizei(SEI_HIDUKE) + apShohizei(KEY_DENPYO)
+	'	apZeikomi(SEI_HIDUKE) = apKingaku(SEI_HIDUKE) + apShohizei(SEI_HIDUKE)
+	'	'店舗計
+	'	apKingaku(SEI_TENPO) = apKingaku(SEI_TENPO) + apKingaku(KEY_DENPYO)
+	'	apShohizei(SEI_TENPO) = apShohizei(SEI_TENPO) + apShohizei(KEY_DENPYO)
+	'	apZeikomi(SEI_TENPO) = apKingaku(SEI_TENPO) + apShohizei(SEI_TENPO)
+	'Case 1,2,3,4	'店舗/日,日,店舗/月,月
+	'	apKingaku(KEY_DENPYO) = xTempFlg * xKingaku
+	'	apShohizei(KEY_DENPYO) = 0
+	'	apZeikomi(KEY_DENPYO) = 0
+	'	'日付計
+	'	apKingaku(SEI_HIDUKE) = apKingaku(SEI_HIDUKE) + apKingaku(KEY_DENPYO)
+	'	'店舗計
+	'	apKingaku(SEI_TENPO) = apKingaku(SEI_TENPO) + apKingaku(KEY_DENPYO)
+	'	'※消費税は個別計算。金額は積んでおく。
+	'End Select
 End Sub
 
 
@@ -3948,150 +4185,220 @@ Sub asGetSeikyuShohizei(xZeeIdx,xTenpoCd,xHiduke,xKey)
 Dim xIdx		'一時INDEX
 Dim apSeikyuNo	'請求書番号
 Dim xShohizei	'一時消費税額
-	'asHTMLComment("asGetSeikyuShohizei(xZeeIdx," & xTenpoCd & "," & xHiduke & "," & xKey & ")")
-	
-	apSeikyuNo = CLng(agZeeData(ZEE_SEIKYUCD,xZeeIdx))
-	Select Case CInt(agZeeData(ZEE_SEIKYUZEITANI,xZeeIdx))
-	Case 0	'明細
-	Case 1	'店舗/日
-		Select Case xKey
-		Case SEI_HIDUKE
-			'@@@@@@@@@@@@@@@@@@@@@@@@@@ 日付計で消費税の表示
-			apShohizei(SEI_HIDUKE) = 0
-			apZeikomi(SEI_HIDUKE) = 0
-			If agintGokeiTenpo = 0 Then
-				For xIdx=0 To UBound(agSeikyuGokeiData,2)
-					If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
-						If agSeikyuGokeiData(SEIKYUKEI_HIDUKE,xIdx) = xHiduke Then
-							If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "消費税" Then
-								'日付が一致
-								xShohizei = CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
-								apShohizei(SEI_HIDUKE) = apShohizei(SEI_HIDUKE) + xShohizei
-							End If
-						End If
-					End If
-				Next
-			Else
-				If xTenpoCd = 0 Then
-					xTenpoCd = 99999
-				End If
-				For xIdx=0 To UBound(agSeikyuGokeiData,2)
-					If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
-						If CLng(agSeikyuGokeiData(SEIKYUKEI_TENPOCD,xIdx)) = xTenpoCd Then
-							If agSeikyuGokeiData(SEIKYUKEI_HIDUKE,xIdx) = xHiduke Then
-								If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "消費税" Then
-									'店舗/日付が一致
-									xShohizei = CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
-									apShohizei(SEI_HIDUKE) = apShohizei(SEI_HIDUKE) + xShohizei
-								End If
-							End If
-						End If
-					End If
-				Next
-			End If
-			If apShohizei(SEI_HIDUKE) <> 0 Then
-				apZeikomi(SEI_HIDUKE) = apKingaku(SEI_HIDUKE) + apShohizei(SEI_HIDUKE)
-			End If
-		Case SEI_TENPO
-			'@@@@@@@@@@@@@@@@@@@@@@@@@@ 店舗計で消費税の表示
-			apShohizei(SEI_TENPO) = 0
-			apZeikomi(SEI_TENPO) = 0
-			If xTenpoCd = 0 Then
-				xTenpoCd = 99999
-			End If
-			For xIdx=0 To UBound(agSeikyuGokeiData,2)
-				If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
-					If CLng(agSeikyuGokeiData(SEIKYUKEI_TENPOCD,xIdx)) = xTenpoCd Then
-						If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "消費税" Then
-							'店舗が一致
-							xShohizei = CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
-							apShohizei(SEI_TENPO) = apShohizei(SEI_TENPO) + xShohizei
-						End If
-					End If
-				End If
-			Next
-			If apShohizei(SEI_TENPO) <> 0 Then
-				apZeikomi(SEI_TENPO) = apKingaku(SEI_TENPO) + apShohizei(SEI_TENPO)
-			End If
-		End Select
-	Case 2	'日
-		Select Case xKey
-		Case SEI_HIDUKE
-			apShohizei(SEI_HIDUKE) = 0
-			apZeikomi(SEI_HIDUKE) = 0
-			If agintGokeiTenpo = 0 Then
-				'@@@@@@@@@@@@@@@@@@@@@@@@@@ 店舗計がOFFなら日付計で消費税の表示
-				For xIdx=0 To UBound(agSeikyuGokeiData,2)
-					If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
-						If agSeikyuGokeiData(SEIKYUKEI_HIDUKE,xIdx) = xHiduke Then
-							If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "消費税" Then
-								'日付が一致
-								xShohizei = CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
-								apShohizei(SEI_HIDUKE) = apShohizei(SEI_HIDUKE) + xShohizei
-							End If
-						End If
-					End If
-				Next
-				If apShohizei(SEI_HIDUKE) <> 0 Then
-					apZeikomi(SEI_HIDUKE) = apKingaku(SEI_HIDUKE) + apShohizei(SEI_HIDUKE)
-				End If
-			End If
-		Case SEI_TENPO
-			apShohizei(SEI_TENPO) = 0
-			apZeikomi(SEI_TENPO) = 0
-		End Select
-	Case 3	'店舗/月
-		Select Case xKey
-		Case SEI_HIDUKE
-			apShohizei(SEI_HIDUKE) = 0
-			apZeikomi(SEI_HIDUKE) = 0
-		Case SEI_TENPO
-			apShohizei(SEI_TENPO) = 0
-			apZeikomi(SEI_TENPO) = 0
-			'@@@@@@@@@@@@@@@@@@@@@@@@@@ 店舗計で消費税の表示
-			If xTenpoCd = 0 Then
-				xTenpoCd = 99999
-			End If
-			For xIdx=0 To UBound(agSeikyuGokeiData,2)
-				If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
-					If CLng(agSeikyuGokeiData(SEIKYUKEI_TENPOCD,xIdx)) = xTenpoCd Then
-						If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "消費税" Then
-							'店舗が一致
-							xShohizei = CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
-							apShohizei(SEI_TENPO) = apShohizei(SEI_TENPO) + xShohizei
-						End If
-					End If
-				End If
-			Next
-			If apShohizei(SEI_TENPO) <> 0 Then
-				apZeikomi(SEI_TENPO) = apKingaku(SEI_TENPO) + apShohizei(SEI_TENPO)
-			End If
-		End Select
-	Case 4	'月
-		Select Case xKey
-		Case SEI_HIDUKE
-			apShohizei(SEI_HIDUKE) = 0
-			apZeikomi(SEI_HIDUKE) = 0
-		Case SEI_TENPO
-			apShohizei(SEI_TENPO) = 0
-			apZeikomi(SEI_TENPO) = 0
-		'Case SEI_TSUKI	'現在存在しない表示単位
-		'	apKingaku(SEI_TSUKI) = 0
-		'	apShohizei(SEI_TSUKI) = 0
-		'	apZeikomi(SEI_TSUKI) = 0
-		'	For xIdx=0 To UBound(agSeikyuGokeiData,2)
-		'		If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
-		'			If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "消費税" Then
-		'				apKingaku(SEI_TSUKI) = apKingaku(SEI_TSUKI) + CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
-		'				apShohizei(SEI_TSUKI) = apShohizei(SEI_TSUKI) + CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
-		'			End If
-		'		End If
-		'	Next
-		'	If apShohizei(SEI_TSUKI) <> 0 Then
-		'		apZeikomi(SEI_TSUKI) = apKingaku(SEI_TSUKI) + apShohizei(SEI_TSUKI)
-		'	End If
-		End Select
-	End Select
+
+    'TODO 請求消費税単位という項目がなくなったためSelectCaseの削除？
+    'TODO 請求消費税単位が明細の時はこのロジックは通過してなかった
+    'TODO ここから
+
+    'apSeikyuNo = CLng(agZeeData(ZEE_SEIKYUCD,xZeeIdx))
+	'Select Case xKey
+	'Case SEI_HIDUKE
+	'	'@@@@@@@@@@@@@@@@@@@@@@@@@@ 日付計で消費税の表示
+	'	apShohizei(SEI_HIDUKE) = 0
+	'	apZeikomi(SEI_HIDUKE) = 0
+	'	If agintGokeiTenpo = 0 Then
+	'		For xIdx=0 To UBound(agSeikyuGokeiData,2)
+	'			If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+	'				If agSeikyuGokeiData(SEIKYUKEI_HIDUKE,xIdx) = xHiduke Then
+	'					If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "消費税" Then
+	'						'日付が一致
+	'						xShohizei = CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+	'						apShohizei(SEI_HIDUKE) = apShohizei(SEI_HIDUKE) + xShohizei
+	'					End If
+	'				End If
+	'			End If
+	'		Next
+	'	Else
+	'		If xTenpoCd = 0 Then
+	'			xTenpoCd = 99999
+	'		End If
+	'		For xIdx=0 To UBound(agSeikyuGokeiData,2)
+	'			If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+	'				If CLng(agSeikyuGokeiData(SEIKYUKEI_TENPOCD,xIdx)) = xTenpoCd Then
+	'					If agSeikyuGokeiData(SEIKYUKEI_HIDUKE,xIdx) = xHiduke Then
+	'						If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "消費税" Then
+	'							'店舗/日付が一致
+	'							xShohizei = CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+	'							apShohizei(SEI_HIDUKE) = apShohizei(SEI_HIDUKE) + xShohizei
+	'						End If
+	'					End If
+	'				End If
+	'			End If
+	'		Next
+	'	End If
+	'	If apShohizei(SEI_HIDUKE) <> 0 Then
+	'		apZeikomi(SEI_HIDUKE) = apKingaku(SEI_HIDUKE) + apShohizei(SEI_HIDUKE)
+	'	End If
+	'Case SEI_TENPO
+	'	'@@@@@@@@@@@@@@@@@@@@@@@@@@ 店舗計で消費税の表示
+	'	apShohizei(SEI_TENPO) = 0
+	'	apZeikomi(SEI_TENPO) = 0
+	'	If xTenpoCd = 0 Then
+	'		xTenpoCd = 99999
+	'	End If
+	'	For xIdx=0 To UBound(agSeikyuGokeiData,2)
+	'		If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+	'			If CLng(agSeikyuGokeiData(SEIKYUKEI_TENPOCD,xIdx)) = xTenpoCd Then
+	'				If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "消費税" Then
+	'					'店舗が一致
+	'					xShohizei = CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+	'					apShohizei(SEI_TENPO) = apShohizei(SEI_TENPO) + xShohizei
+	'				End If
+	'			End If
+	'		End If
+	'	Next
+	'	If apShohizei(SEI_TENPO) <> 0 Then
+	'		apZeikomi(SEI_TENPO) = apKingaku(SEI_TENPO) + apShohizei(SEI_TENPO)
+	'	End If
+	'End Select
+
+    'TODO ここまで
+
+
+	''asHTMLComment("asGetSeikyuShohizei(xZeeIdx," & xTenpoCd & "," & xHiduke & "," & xKey & ")")
+	'
+	'apSeikyuNo = CLng(agZeeData(ZEE_SEIKYUCD,xZeeIdx))
+	'Select Case CInt(agZeeData(ZEE_SEIKYUZEITANI,xZeeIdx))
+	'Case 0	'明細
+	'Case 1	'店舗/日
+	'	Select Case xKey
+	'	Case SEI_HIDUKE
+	'		'@@@@@@@@@@@@@@@@@@@@@@@@@@ 日付計で消費税の表示
+	'		apShohizei(SEI_HIDUKE) = 0
+	'		apZeikomi(SEI_HIDUKE) = 0
+	'		If agintGokeiTenpo = 0 Then
+	'			For xIdx=0 To UBound(agSeikyuGokeiData,2)
+	'				If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+	'					If agSeikyuGokeiData(SEIKYUKEI_HIDUKE,xIdx) = xHiduke Then
+	'						If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "消費税" Then
+	'							'日付が一致
+	'							xShohizei = CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+	'							apShohizei(SEI_HIDUKE) = apShohizei(SEI_HIDUKE) + xShohizei
+	'						End If
+	'					End If
+	'				End If
+	'			Next
+	'		Else
+	'			If xTenpoCd = 0 Then
+	'				xTenpoCd = 99999
+	'			End If
+	'			For xIdx=0 To UBound(agSeikyuGokeiData,2)
+	'				If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+	'					If CLng(agSeikyuGokeiData(SEIKYUKEI_TENPOCD,xIdx)) = xTenpoCd Then
+	'						If agSeikyuGokeiData(SEIKYUKEI_HIDUKE,xIdx) = xHiduke Then
+	'							If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "消費税" Then
+	'								'店舗/日付が一致
+	'								xShohizei = CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+	'								apShohizei(SEI_HIDUKE) = apShohizei(SEI_HIDUKE) + xShohizei
+	'							End If
+	'						End If
+	'					End If
+	'				End If
+	'			Next
+	'		End If
+	'		If apShohizei(SEI_HIDUKE) <> 0 Then
+	'			apZeikomi(SEI_HIDUKE) = apKingaku(SEI_HIDUKE) + apShohizei(SEI_HIDUKE)
+	'		End If
+	'	Case SEI_TENPO
+	'		'@@@@@@@@@@@@@@@@@@@@@@@@@@ 店舗計で消費税の表示
+	'		apShohizei(SEI_TENPO) = 0
+	'		apZeikomi(SEI_TENPO) = 0
+	'		If xTenpoCd = 0 Then
+	'			xTenpoCd = 99999
+	'		End If
+	'		For xIdx=0 To UBound(agSeikyuGokeiData,2)
+	'			If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+	'				If CLng(agSeikyuGokeiData(SEIKYUKEI_TENPOCD,xIdx)) = xTenpoCd Then
+	'					If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "消費税" Then
+	'						'店舗が一致
+	'						xShohizei = CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+	'						apShohizei(SEI_TENPO) = apShohizei(SEI_TENPO) + xShohizei
+	'					End If
+	'				End If
+	'			End If
+	'		Next
+	'		If apShohizei(SEI_TENPO) <> 0 Then
+	'			apZeikomi(SEI_TENPO) = apKingaku(SEI_TENPO) + apShohizei(SEI_TENPO)
+	'		End If
+	'	End Select
+	'Case 2	'日
+	'	Select Case xKey
+	'	Case SEI_HIDUKE
+	'		apShohizei(SEI_HIDUKE) = 0
+	'		apZeikomi(SEI_HIDUKE) = 0
+	'		If agintGokeiTenpo = 0 Then
+	'			'@@@@@@@@@@@@@@@@@@@@@@@@@@ 店舗計がOFFなら日付計で消費税の表示
+	'			For xIdx=0 To UBound(agSeikyuGokeiData,2)
+	'				If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+	'					If agSeikyuGokeiData(SEIKYUKEI_HIDUKE,xIdx) = xHiduke Then
+	'						If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "消費税" Then
+	'							'日付が一致
+	'							xShohizei = CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+	'							apShohizei(SEI_HIDUKE) = apShohizei(SEI_HIDUKE) + xShohizei
+	'						End If
+	'					End If
+	'				End If
+	'			Next
+	'			If apShohizei(SEI_HIDUKE) <> 0 Then
+	'				apZeikomi(SEI_HIDUKE) = apKingaku(SEI_HIDUKE) + apShohizei(SEI_HIDUKE)
+	'			End If
+	'		End If
+	'	Case SEI_TENPO
+	'		apShohizei(SEI_TENPO) = 0
+	'		apZeikomi(SEI_TENPO) = 0
+	'	End Select
+	'Case 3	'店舗/月
+	'	Select Case xKey
+	'	Case SEI_HIDUKE
+	'		apShohizei(SEI_HIDUKE) = 0
+	'		apZeikomi(SEI_HIDUKE) = 0
+	'	Case SEI_TENPO
+	'		apShohizei(SEI_TENPO) = 0
+	'		apZeikomi(SEI_TENPO) = 0
+	'		'@@@@@@@@@@@@@@@@@@@@@@@@@@ 店舗計で消費税の表示
+	'		If xTenpoCd = 0 Then
+	'			xTenpoCd = 99999
+	'		End If
+	'		For xIdx=0 To UBound(agSeikyuGokeiData,2)
+	'			If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+	'				If CLng(agSeikyuGokeiData(SEIKYUKEI_TENPOCD,xIdx)) = xTenpoCd Then
+	'					If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "消費税" Then
+	'						'店舗が一致
+	'						xShohizei = CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+	'						apShohizei(SEI_TENPO) = apShohizei(SEI_TENPO) + xShohizei
+	'					End If
+	'				End If
+	'			End If
+	'		Next
+	'		If apShohizei(SEI_TENPO) <> 0 Then
+	'			apZeikomi(SEI_TENPO) = apKingaku(SEI_TENPO) + apShohizei(SEI_TENPO)
+	'		End If
+	'	End Select
+	'Case 4	'月
+	'	Select Case xKey
+	'	Case SEI_HIDUKE
+	'		apShohizei(SEI_HIDUKE) = 0
+	'		apZeikomi(SEI_HIDUKE) = 0
+	'	Case SEI_TENPO
+	'		apShohizei(SEI_TENPO) = 0
+	'		apZeikomi(SEI_TENPO) = 0
+	'	'Case SEI_TSUKI	'現在存在しない表示単位
+	'	'	apKingaku(SEI_TSUKI) = 0
+	'	'	apShohizei(SEI_TSUKI) = 0
+	'	'	apZeikomi(SEI_TSUKI) = 0
+	'	'	For xIdx=0 To UBound(agSeikyuGokeiData,2)
+	'	'		If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+	'	'			If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "消費税" Then
+	'	'				apKingaku(SEI_TSUKI) = apKingaku(SEI_TSUKI) + CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+	'	'				apShohizei(SEI_TSUKI) = apShohizei(SEI_TSUKI) + CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+	'	'			End If
+	'	'		End If
+	'	'	Next
+	'	'	If apShohizei(SEI_TSUKI) <> 0 Then
+	'	'		apZeikomi(SEI_TSUKI) = apKingaku(SEI_TSUKI) + apShohizei(SEI_TSUKI)
+	'	'	End If
+	'	End Select
+	'End Select
 End Sub
 
 
@@ -4116,12 +4423,12 @@ Dim xKouza
 On Error Resume Next
 	
 	xSql = "SELECT FCｵｰﾅｰ企業CD,振込先銀行CD,M_銀行.銀行名,M_銀行支店.支店名,預金種別,口座番号 "
-	xSql = xSql & " FROM M_FC管理"
+	xSql = xSql & " FROM M_FC管理2023"
 	xSql = xSql & " LEFT JOIN M_銀行"
-	xSql = xSql & " ON M_FC管理.振込先銀行CD = M_銀行.銀行CD"
+	xSql = xSql & " ON M_FC管理2023.振込先銀行CD = M_銀行.銀行CD"
 	xSql = xSql & " LEFT JOIN M_銀行支店"
-	xSql = xSql & " ON M_FC管理.振込先銀行CD = M_銀行支店.銀行CD"
-	xSql = xSql & " AND M_FC管理.振込先銀行支店CD = M_銀行支店.銀行支店CD"
+	xSql = xSql & " ON M_FC管理2023.振込先銀行CD = M_銀行支店.銀行CD"
+	xSql = xSql & " AND M_FC管理2023.振込先銀行支店CD = M_銀行支店.銀行支店CD"
 	xSql = xSql & " WHERE 企業CD=" & Session("wk_ComCD")
 	
 	select case cfMkArraySearchData(xSql,xRecCont,xTbl,False)
@@ -4148,11 +4455,8 @@ On Error Resume Next
 				xKouza = xTbl(5,xIdx)
 			end if
 			
-            If apStartReducedTaxRateFlg Then
-			    xSql = "Update SVO_FC請求書発行K "
-            Else
-                xSql = "Update SVO_FC請求書発行 "
-            End If
+
+			xSql = "Update SVO_FC請求書発行2023 "
 			xSql = xSql & "set 振込先銀行 = '" & xTbl(2,xIdx) & "'" 
 			xSql = xSql & ", 振込先支店 = '" & xTbl(3,xIdx) & "'" 
 			xSql = xSql & ", 振込口座 = '" & xKouza & "'" 
@@ -4199,11 +4503,11 @@ On Error Resume Next
 		exit function
 	end if
 	
-	xSql = "UPDATE O_FC請求書 SET 発行区分 = 1"
+	xSql = "UPDATE O_FC請求書2023 SET 発行区分 = 1"
 	xSql = xSql & ",ユーザID = '" & Session("LogonID") & "'"
 	xSql = xSql & ",更新日付 = '" & agstrSystemDate & "'"
-	xSql = xSql & " WHERE O_FC請求書.企業CD = " & Session("wk_ComCD")
-	xSql = xSql & " AND (O_FC請求書.請求書番号 IN (" & agstrSeikyuNo & "))"
+	xSql = xSql & " WHERE O_FC請求書2023.企業CD = " & Session("wk_ComCD")
+	xSql = xSql & " AND (O_FC請求書2023.請求書番号 IN (" & agstrSeikyuNo & "))"
 	
 	objConn.EXECUTE xSql,xRecCont
 	if err<>0 then
@@ -4275,6 +4579,8 @@ Dim xTbl()
     xSql = xSql & "        ,新消費税率"
     xSql = xSql & "        ,旧軽減税率"
     xSql = xSql & "        ,新軽減税率"
+    'TODO 旧税率は使わない？確認 税率を格納した変数、どこでも使われていない（開始日は使われている）
+    xSql = xSql & "        ,適格請求書開始日"
     xSql = xSql & " FROM M_ｺﾝﾄﾛｰﾙ WITH(NOLOCK)"
     xSql = xSql & " WHERE ID = 1"
 	
@@ -4287,6 +4593,8 @@ Dim xTbl()
             apstrTaxRateNew  = xTbl(3,0)
             apstrReducedTaxRateOld = xTbl(4,0)
             apstrReducedTaxRateNew = xTbl(5,0)
+            apstrInvoiceStartDate = xTbl(6,0)
+            
 		Case SQL_NG
             Call csOutputLogTxt(err.number, "afGetMControlData(crw.asp):" & err.Description & "【SQL】" & xSql, "Error","gor015")
 			Exit Function
