@@ -187,6 +187,9 @@ Dim apstrReducedTaxRateOld          '旧軽減税率
 Dim apstrReducedTaxRateNew          '新軽減税率
 Dim apstrInvoiceStartDate           '適格請求書開始日
 
+'TODO 
+Dim apIntSeikyuTaxCalcMethod '請求消費税計算方法
+
 	call asMain()
 	
 sub asMain
@@ -1011,7 +1014,7 @@ function afGetMFcData
 '*  引数        : 無し
 '*  戻り値      : True:成功、False:エラー発生
 '*  備考        :
-'*  更新履歴    : TODO
+'*  更新履歴    : 2023/06/27 Ver 23.6.27 適格請求書対応  by 阿部
 '************************************************************************
 Dim xIdx			'一時INDEX
 Dim xSeikyuNo		'請求書番号
@@ -1177,7 +1180,6 @@ Dim xTempTbl()
 Dim xZandakaManage      'TODO 残高管理区分
 Dim xInvoiceOutMethod   'TODO 請求書出力方法
 Dim xShiireTaxCalcUnit  'TODO 仕入分消費税計算単位
-Dim xSeikyuTaxCalcMethod '請求消費税計算方法
 
 	afCreateWkSeikyuNo = False
 
@@ -1222,7 +1224,7 @@ Dim xSeikyuTaxCalcMethod '請求消費税計算方法
 
     xZandakaManage = agMFcTbl(0,xMFcIdx) '残高管理区分
     xInvoiceOutMethod = agMFcTbl(1,xMFcIdx) '請求書出力方法
-    xSeikyuTaxCalcMethod = agMFcTbl(2,xMFcIdx) '請求消費税計算方法
+    apIntSeikyuTaxCalcMethod = agMFcTbl(2,xMFcIdx) '請求消費税計算方法
     xShiireTaxCalcUnit = agMFcTbl(3,xMFcIdx) '仕入分消費税計算単位
     agintDenpyoTani = agMFcTbl(4,xMFcIdx) '伝票単位
     agintGokeiHiduke = agMFcTbl(5,xMFcIdx) '合計出力単位_日付
@@ -1281,7 +1283,6 @@ Dim xSeikyuTaxCalcMethod '請求消費税計算方法
 
     '改頁Key
 	agPageKey = xPageTenpo + xPageSiiresaki + xPageSaisyukei
-
 
 	'ロイヤリティ出力対象か？
 	xSql = "select 請求項目 from O_FC請求書明細2023 "
@@ -1377,7 +1378,7 @@ Dim xSeikyuTaxCalcMethod '請求消費税計算方法
 
     '★★★★★★★★★★
 	'★SQL共通部分
-	Call asGetCommonInsertSql(apSeikyuNo,xZeeIdx,xKingakuIdx,xZerIdx,xSeikyuTaxCalcMethod)
+	Call asGetCommonInsertSql(apSeikyuNo,xZeeIdx,xKingakuIdx,xZerIdx)
 	'★★★★★★★★★★
 
     '残高管理=1（する）かつ請求書出力方法=1（一括出力）の時のみ入金データを取得
@@ -2086,7 +2087,7 @@ Dim xSeikyuTaxCalcMethod '請求消費税計算方法
                            
                         'TODO 締日入っている変数 apSimebi case when?     
                         xSql = xSql & ",'" & agZerData(ZER_INVOICENUMBER,xZerIdx) & "'"
-                        xSql = xSql & "," & xSeikyuTaxCalcMethod	'請求消費税計算方法
+                        xSql = xSql & "," & apIntSeikyuTaxCalcMethod	'請求消費税計算方法
                         
 						xSql = xSql & " FROM "
 						xSql = xSql & "(SELECT HF.企業CD, "
@@ -2202,9 +2203,18 @@ Dim xSeikyuTaxCalcMethod '請求消費税計算方法
 						xSql = xSql & ",0"					'数量
 						xSql = xSql & ",''"					'単位名称
 						xSql = xSql & ",0"					'単価
-						xSql = xSql & "," & xKingaku		'店舗伝票外税対象金額
-						xSql = xSql & "," & xZeikomi		'店舗伝票合計金額
-						xSql = xSql & "," & xShohizei		'店舗伝票外税消費税金額
+                        If CLng(apIntSeikyuTaxCalcMethod) = 1 Then
+                            '請求消費税計算方法が1:税抜金額の積み上げ の場合
+                            xSql = xSql & "," & xKingaku		'店舗伝票外税対象金額
+						    xSql = xSql & ",0"                  
+						    xSql = xSql & ",0"  		        '店舗伝票外税消費税金額
+                        Else
+                            '請求消費税計算方法が2:税込金額の積み上げ の場合
+                            xSql = xSql & ",0"              	
+						    xSql = xSql & "," & xZeikomi        '店舗伝票合計金額
+						    xSql = xSql & ",0"          		'店舗伝票外税消費税金額
+                        End If
+
 						xSql = xSql & ",0"					'伝票枚数
 						xSql = xSql & "," & xGyosuu			'表示順
 						xSql = xSql & ",0"					'レコード種別（0:明細行）
@@ -2450,13 +2460,20 @@ Dim xSeikyuTaxCalcMethod '請求消費税計算方法
 						xSql = xSql & ",-1"					'仕入数量
 						xSql = xSql & ",''"					'単価単位名称
 
-                        'TODO 個別請求データの消費税は出力しない
-						'xSql = xSql & "," & xShohizei		'消費税
+                        '個別請求データの消費税は出力しない
                         xSql = xSql & ",NULL"		        '消費税
-
-						xSql = xSql & "," & xKingaku		'請求金額
-						xSql = xSql & "," & xZeikomi		'金額
-						xSql = xSql & "," & xShohizei		'消費税
+                        
+                        If CLng(apIntSeikyuTaxCalcMethod) = 1 Then
+                            '請求消費税計算方法が1:税抜金額の積み上げ の場合
+                            xSql = xSql & "," & xKingaku	'税抜金額
+                            xSql = xSql & ",0"              '税込金額
+                        Else
+                            '請求消費税計算方法が2:税込金額の積み上げ の場合
+                            xSql = xSql & ",0"          	'税抜金額
+                            xSql = xSql & "," & xZeikomi    '税込金額
+                        End If				
+                        '個別請求データの消費税は出力しない
+						xSql = xSql & ",0"		            '消費税
 						xSql = xSql & ",0"					'伝票枚数
 						xSql = xSql & "," & xGyosuu			'表示順
 						xSql = xSql & ",3"					'レコード種別（3:請求明細行）
@@ -3036,7 +3053,7 @@ Dim xSeikyuTaxCalcMethod '請求消費税計算方法
 			If xIdx <> 0 Then
 				xSqlGokei = xSqlGokei & " OR "
 			End If
-			xSqlGokei = xSqlGokei & "(企業CD=" & xTempTbl(0, xIdx)
+			xSqlGokei = xSqlGokei & "(企業CD=" & xTempTbl(0, xIdx)afInsertGokeiData
 			xSqlGokei = xSqlGokei & " AND 店舗CD=" & xTempTbl(1, xIdx) & ")"
 			
 		next
@@ -3087,7 +3104,7 @@ Dim xSeikyuTaxCalcMethod '請求消費税計算方法
 End Function
 
 
-Sub asGetCommonInsertSql(xSeikyuNo,xZeeIdx,xKingakuIdx,xZerIdx,xSeikyuTaxCalcMethod)
+Sub asGetCommonInsertSql(xSeikyuNo,xZeeIdx,xKingakuIdx,xZerIdx)
 '************************************************************************
 '*  関数名      : Sub asGetCommonInsertSql()
 '*  版数        : 001
@@ -3148,7 +3165,7 @@ Sub asGetCommonInsertSql(xSeikyuNo,xZeeIdx,xKingakuIdx,xZerIdx,xSeikyuTaxCalcMet
 	apCommonSql = apCommonSql & "," & agKingakuData(KINGAKU_KONZEI,xKingakuIdx)
 	apCommonSql = apCommonSql & "," & agKingakuData(KINGAKU_SEIKYUKEI,xKingakuIdx)
 	apCommonSql = apCommonSql & ",'" & agKingakuData(KINGAKU_SIHARAIBIRPT,xKingakuIdx) & "'"
-    apCommonSql = apCommonSql & "," & xSeikyuTaxCalcMethod '請求消費税計算方法
+    apCommonSql = apCommonSql & "," & apIntSeikyuTaxCalcMethod '請求消費税計算方法
     apCommonSql = apCommonSql & ",'" & agZerData(ZER_INVOICENUMBER,xZerIdx) & "'" '適格請求書発行事業者登録番号
 
 End Sub
@@ -3413,9 +3430,35 @@ On Error Resume Next
         xSql = xSql & ",NULL"
     End If
 
-	xSql = xSql & "," & xKingaku	'明細金額
-	xSql = xSql & "," & xZeikomi	'金額
-	xSql = xSql & "," & xShohizei	'消費税
+    'TODO 要確認
+    'xSql = xSql & "," & xKingaku	'税抜金額
+	'xSql = xSql & "," & xZeikomi	'税込金額
+    If xKey = KEY_KIGYO Or xKey = KEY_ROYAL Or xKey = KEY_SEIKYU Or xKey = KEY_NEBIKI Or xKey = KEY_TOTAL Then
+        '最終合計部の場合
+        xSql = xSql & "," & xKingaku	'税抜金額
+	    xSql = xSql & "," & xZeikomi	'税込金額
+    Else
+        '最終合計部以外の場合
+        If CLng(apIntSeikyuTaxCalcMethod) = 1 Then
+            '請求消費税計算方法が1:税抜金額の積み上げ の場合
+            xSql = xSql & "," & xKingaku	'税抜金額
+	        xSql = xSql & ",0"	            '税込金額
+        Else
+            '請求消費税計算方法が2:税込金額の積み上げ の場合
+            xSql = xSql & ",0"          	'税抜金額
+	        xSql = xSql & "," & xZeikomi	'税込金額
+        End If
+    End If
+
+    'TODO 要確認
+    'xSql = xSql & "," & xShohizei	'消費税
+    If xKey = KEY_KIGYO Or xKey = KEY_ROYAL Or xKey = KEY_SEIKYU Or xKey = KEY_NEBIKI Or xKey = KEY_TOTAL Then
+        '最終合計部の場合
+	    xSql = xSql & "," & xShohizei	'消費税
+    Else
+        xSql = xSql & ",0"
+    End If
+
 	xSql = xSql & "," & xDenpyoNum	'伝票枚数
 	xSql = xSql & "," & xGyosuu		'表示順
 	if agintDenpyoTani = 2 then
