@@ -13,6 +13,7 @@ Response.Charset = "Shift_JIS"
 '*                  : Rev 19.9.11 No.19_024  納品明細書の検索項目追加2(s-1003) by 藤本
 '*                  : Rev 19.10.2  No.19_024  納品明細書の検索項目追加2(s-1003) (2次フェーズ) by 藤本
 '*                  : Rev 23.4.28  V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*                  : Rev 23.6.8  V2A9-72 FC請求の適格請求書対応（s-1017） by 鷺山
 '*                  : Rev 23.7.3  V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
 
@@ -372,6 +373,7 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
 '*              : Rev 19.7.10  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 19.9.11  No.19_024  納品明細書の検索項目追加2(s-1003) by 藤本
 '*              : Rev 23.4.28  V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*              : Rev 23.6.8  V2A9-72 FC請求の適格請求書対応（s-1017） by 鷺山
 '*              : Rev 23.7.3  V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
     Dim xSql
@@ -615,6 +617,8 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
             xSql = xSql & "   , CASE WHEN " & xUriageDate_Column &" >= [M_ｺﾝﾄﾛｰﾙ].[適格請求書開始日] "
             xSql = xSql & "                 AND [M_企業仕入先].[消費税計算区分] = 1 "
             xSql = xSql & "                 AND [M_企業仕入先].[適格請求書発行事業者登録番号出力区分] = 3 "
+            xSql = xSql & "                 AND [M_FC管理].[企業CD] IS NULL AND [M_FC管理].[FCｵｰﾅｰ企業CD] IS NULL "
+            xSql = xSql & "                 AND [M_FC管理2023].[企業CD] IS NULL AND [M_FC管理2023].[FCｵｰﾅｰ企業CD] IS NULL "
             xSql = xSql & "                 AND [M_仕入先].[事業者登録番号出力適用日] <= ? "
             Call rParameterList.AddVarchar(xstrUriagebi_To,19)	'売上日To…Varchar(19)
             xSql = xSql & "          THEN [M_仕入先].[適格請求書発行事業者登録番号] "
@@ -707,6 +711,12 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
     xSql = xSql & "   AND [TBL_MF].[業者食材CD] = [M_業者企業食材].[業者食材CD]"
     xSql = xSql & "   AND [TBL_MF].[企業CD] = [M_業者企業食材].[企業CD]"
     xSql = xSql & "   AND [TBL_MF].[企業食材CD] = [M_業者企業食材].[企業食材CD]"
+    '---M_FC管理
+    xSql = xSql & "  LEFT JOIN [M_FC管理] WITH (NOLOCK)"
+    xSql = xSql & "    ON [TBL_HF].[企業CD] = [M_FC管理].[FCｵｰﾅｰ企業CD]"
+    '---M_FC管理2023
+    xSql = xSql & "  LEFT JOIN [M_FC管理2023] WITH (NOLOCK)"
+    xSql = xSql & "    ON [TBL_HF].[企業CD] = [M_FC管理2023].[FCｵｰﾅｰ企業CD]"
     If vintOutputForm = P_CON_OUTPUT_FORM_MEISAI_SINGLE Then
         '--納品先情報取得
 	    xSql = xSql & "   LEFT JOIN [M_発注基本] WITH (NOLOCK) "
