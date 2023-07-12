@@ -3053,7 +3053,7 @@ Dim xShiireTaxCalcUnit  'TODO d“ü•ªÁ”ïÅŒvZ’PˆÊ
 			If xIdx <> 0 Then
 				xSqlGokei = xSqlGokei & " OR "
 			End If
-			xSqlGokei = xSqlGokei & "(Šé‹ÆCD=" & xTempTbl(0, xIdx)afInsertGokeiData
+			xSqlGokei = xSqlGokei & "(Šé‹ÆCD=" & xTempTbl(0, xIdx)
 			xSqlGokei = xSqlGokei & " AND “X•ÜCD=" & xTempTbl(1, xIdx) & ")"
 			
 		next
