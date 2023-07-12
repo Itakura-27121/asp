@@ -42,11 +42,12 @@
 '*              : Rev 20.8.4 【保守対応】タイムアウト対応 タイムアウト時間変更(help-5844) by tamura
 '*              : Rev 22.6.15　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '*              : Rev 22.11.15 V2A9-455【保守】WEB発行確定について (help-8579) by 松尾
+'*              : Rev 23.7.12　V2A9-467 アスピットからの請求書におけるレイアウト変更（s-1211） by 横尾
 '************************************************************************
 %>
 
 <html>
-<!-- Rev 22.11.15 -->
+<!-- Rev 23.7.12 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
