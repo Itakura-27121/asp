@@ -189,6 +189,7 @@ Dim apstrInvoiceStartDate           '適格請求書開始日
 
 'TODO 
 Dim apIntSeikyuTaxCalcMethod '請求消費税計算方法
+Dim apIntShiireTaxCalcUnit      '仕入分消費税計算単位
 
 	call asMain()
 	
@@ -506,17 +507,17 @@ On Error Resume Next
 	    		    case 0	'伝票単位:明細
 	    			    xobjSvf.pLayoutFileName =  "gor015_4.xml"
 	    		    case 1	'伝票単位:伝票
-	    			    xobjSvf.pLayoutFileName =  "gor010k_5.xml"
+	    			    xobjSvf.pLayoutFileName =  "gor015_5.xml"
 	    		    case 2	'伝票単位:合計
-	    			    xobjSvf.pLayoutFileName =  "gor010k_6.xml"
+	    			    xobjSvf.pLayoutFileName =  "gor015_6.xml"
 	    	    end select
             '請求書出力方法=仕入分とその他を分割して出力
             Else 
                 select case agMFcTbl(4,xMFcIdx) '伝票単位
 	    		    case 0	'伝票単位:明細
-	    			    xobjSvf.pLayoutFileName =  "gor010k_4.xml"
+	    			    xobjSvf.pLayoutFileName =  "gor015_10.xml"
 	    		    case 1	'伝票単位:伝票
-	    			    xobjSvf.pLayoutFileName =  "gor010k_5.xml"
+	    			    xobjSvf.pLayoutFileName =  "gor015_11.xml"
 	    		    case 2	'伝票単位:合計
 	    			    xobjSvf.pLayoutFileName =  "gor010k_6.xml"
 	    	    end select      
@@ -531,15 +532,15 @@ On Error Resume Next
 	    		    case 1	'伝票単位:伝票
 	    			    xobjSvf.pLayoutFileName =  "gor015_2.xml"
 	    		    case 2	'伝票単位:合計
-	    			    xobjSvf.pLayoutFileName =  "gor010k_3.xml"
+	    			    xobjSvf.pLayoutFileName =  "gor015_3.xml"
 	    	    end select
             '請求書出力方法=仕入分とその他を分割して出力
             Else 
                 select case agMFcTbl(4,xMFcIdx) '伝票単位
 	    		    case 0	'伝票単位:明細
-	    			    xobjSvf.pLayoutFileName =  "gor010k_1.xml"
+	    			    xobjSvf.pLayoutFileName =  "gor015_7.xml"
 	    		    case 1	'伝票単位:伝票
-	    			    xobjSvf.pLayoutFileName =  "gor010k_2.xml"
+	    			    xobjSvf.pLayoutFileName =  "gor015_8.xml"
 	    		    case 2	'伝票単位:合計
 	    			    xobjSvf.pLayoutFileName =  "gor010k_3.xml"
 	    	    end select
@@ -1179,7 +1180,7 @@ Dim xTaisyoM
 Dim xTempTbl()
 Dim xZandakaManage      'TODO 残高管理区分
 Dim xInvoiceOutMethod   'TODO 請求書出力方法
-Dim xShiireTaxCalcUnit  'TODO 仕入分消費税計算単位
+
 
 	afCreateWkSeikyuNo = False
 
@@ -1225,7 +1226,7 @@ Dim xShiireTaxCalcUnit  'TODO 仕入分消費税計算単位
     xZandakaManage = agMFcTbl(0,xMFcIdx) '残高管理区分
     xInvoiceOutMethod = agMFcTbl(1,xMFcIdx) '請求書出力方法
     apIntSeikyuTaxCalcMethod = agMFcTbl(2,xMFcIdx) '請求消費税計算方法
-    xShiireTaxCalcUnit = agMFcTbl(3,xMFcIdx) '仕入分消費税計算単位
+    apIntShiireTaxCalcUnit = agMFcTbl(3,xMFcIdx) '仕入分消費税計算単位
     agintDenpyoTani = agMFcTbl(4,xMFcIdx) '伝票単位
     agintGokeiHiduke = agMFcTbl(5,xMFcIdx) '合計出力単位_日付
     agintGokeiShiire = agMFcTbl(6,xMFcIdx) '合計出力単位_仕入先
@@ -2536,9 +2537,21 @@ Dim xShiireTaxCalcUnit  'TODO 仕入分消費税計算単位
 						'xSql = xSql & "," & xShohizei		'消費税
                         xSql = xSql & ",NULL"		        '消費税
 
-						xSql = xSql & "," & xKingaku		'請求金額
-						xSql = xSql & "," & xZeikomi		'金額
-						xSql = xSql & "," & xShohizei		'消費税
+						'xSql = xSql & "," & xKingaku		'請求金額
+						'xSql = xSql & "," & xZeikomi		'金額
+                        
+                        If CLng(apIntSeikyuTaxCalcMethod) = 1 Then
+                            '請求消費税計算方法が1:税抜金額の積み上げ の場合
+                            xSql = xSql & "," & xKingaku	'税抜金額
+                            xSql = xSql & ",0"              '税込金額
+                        Else
+                            '請求消費税計算方法が2:税込金額の積み上げ の場合
+                            xSql = xSql & ",0"          	'税抜金額
+                            xSql = xSql & "," & xZeikomi    '税込金額
+                        End If				
+
+                        '個別請求データの消費税は出力しない
+						xSql = xSql & ",0"          		'消費税
 						xSql = xSql & ",0"					'伝票枚数
 						xSql = xSql & "," & xGyosuu			'表示順
 						xSql = xSql & ",8"					'レコード種別（8:合計のみ：請求明細行）
@@ -3421,42 +3434,55 @@ On Error Resume Next
 	xSql = xSql & ",-1"		'行番号
 	xSql = xSql & ",'" & xKoumoku & "'"
 	xSql = xSql & ",-1,''"
-    'TODO 要確認
-	'xSql = xSql & "," & xShohizei	'単価（消費税）
+
     If xKey = KEY_KIGYO Or xKey = KEY_ROYAL Or xKey = KEY_SEIKYU Or xKey = KEY_NEBIKI Or xKey = KEY_TOTAL Then
         '最終合計部の場合
         xSql = xSql & "," & xShohizei	'単価（消費税）
     Else
-        xSql = xSql & ",NULL"
+        If CLng(apIntShiireTaxCalcUnit) = 1 Then
+            '仕入分消費税計算単位が1:請求単位の場合
+            xSql = xSql & ",NULL"       '単価（消費税）
+        Else
+            '仕入分消費税計算単位が2:伝票単位の場合
+            xSql = xSql & "," & xShohizei	'単価（消費税）
+        End If
     End If
 
-    'TODO 要確認
-    'xSql = xSql & "," & xKingaku	'税抜金額
-	'xSql = xSql & "," & xZeikomi	'税込金額
     If xKey = KEY_KIGYO Or xKey = KEY_ROYAL Or xKey = KEY_SEIKYU Or xKey = KEY_NEBIKI Or xKey = KEY_TOTAL Then
         '最終合計部の場合
         xSql = xSql & "," & xKingaku	'税抜金額
 	    xSql = xSql & "," & xZeikomi	'税込金額
     Else
         '最終合計部以外の場合
-        If CLng(apIntSeikyuTaxCalcMethod) = 1 Then
-            '請求消費税計算方法が1:税抜金額の積み上げ の場合
-            xSql = xSql & "," & xKingaku	'税抜金額
-	        xSql = xSql & ",0"	            '税込金額
+        If CLng(apIntShiireTaxCalcUnit) = 1 Then
+            '仕入分消費税計算単位が1:請求単位の場合
+            If CLng(apIntSeikyuTaxCalcMethod) = 1 Then
+                '請求消費税計算方法が1:税抜金額の積み上げ の場合
+                xSql = xSql & "," & xKingaku	'税抜金額
+	            xSql = xSql & ",0"	            '税込金額
+            Else
+                '請求消費税計算方法が2:税込金額の積み上げ の場合
+                xSql = xSql & ",0"          	'税抜金額
+	            xSql = xSql & "," & xZeikomi	'税込金額
+            End If
         Else
-            '請求消費税計算方法が2:税込金額の積み上げ の場合
-            xSql = xSql & ",0"          	'税抜金額
-	        xSql = xSql & "," & xZeikomi	'税込金額
+            '仕入分消費税計算単位が2:伝票単位の場合
+            xSql = xSql & "," & xKingaku    '税抜金額
+	        xSql = xSql & "," & xZeikomi	'税込金額          
         End If
     End If
 
-    'TODO 要確認
-    'xSql = xSql & "," & xShohizei	'消費税
     If xKey = KEY_KIGYO Or xKey = KEY_ROYAL Or xKey = KEY_SEIKYU Or xKey = KEY_NEBIKI Or xKey = KEY_TOTAL Then
         '最終合計部の場合
 	    xSql = xSql & "," & xShohizei	'消費税
     Else
-        xSql = xSql & ",0"
+        If CLng(apIntShiireTaxCalcUnit) = 1 Then
+            '仕入分消費税計算単位が1:請求単位の場合
+            xSql = xSql & ",0"
+        Else
+            '仕入分消費税計算単位が2:伝票単位の場合
+            xSql = xSql & "," & xShohizei	'消費税
+        End If      
     End If
 
 	xSql = xSql & "," & xDenpyoNum	'伝票枚数
