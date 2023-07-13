@@ -693,6 +693,7 @@ function asOpenPopupSettingLayer(ShiiresakiCode,vSetteiZumiFlg) {
 '*              : Rev 17.3.23  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) by 力久
 '*          　　: Rev 18.11.21 新規作成 No.18_041 食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 藤本
 '*              : Rev 19.3.27  No.18_015 軽減税率対応(s-57) by 藤本
+'*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '************************************************************************
 %>
 function asInitialize_Setting(vResetFlg) {
@@ -706,7 +707,17 @@ function asInitialize_Setting(vResetFlg) {
     }
     
     <%'企業発行適格請求書_税額算定区分、企業発行適格請求書_事業者登録番号出力適用日の表示制御 '%>
-    asToggle_TaxSanteiKubun_DateZigyosyaNo_SelectView(false);
+    switch($("#selKigyoTekikakuSeikyusho_ZigyosyaKubun").val() - 0){
+    case <% cwstr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON) %>:
+    case <% cwstr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_MENZEI) %>:
+        <% '企業発行適格請求書_事業者区分が未設定、免税事業者の場合 %>
+        asToggle_TaxSanteiKubun_DateZigyosyaNo_SelectView(false);
+        break;    
+    case <% cwstr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_KAZEI) %>:
+        <% '企業発行適格請求書_事業者区分が課税事業者の場合 %>
+        asToggle_TaxSanteiKubun_DateZigyosyaNo_SelectView(true);
+        break;
+    }
 
     if (!vResetFlg) {
         <%'閉じる前の確認要求(共通関数を上書き) '%>
@@ -1227,9 +1238,6 @@ function asToggle_TaxSanteiKubun_DateZigyosyaNo_SelectView(vActiveFlag){
     if(vActiveFlag) {
         <% '企業発行適格請求書_税額算定区分の表示制御 %>
         $("input[name='intKigyoTekikakuSeikyusho_TaxSanteiKubun']").prop("disabled",false);
-        if (!$("input[name='intKigyoTekikakuSeikyusho_TaxSanteiKubun']").prop("checked")) {
-            $("#intKigyoTekikakuSeikyusho_TaxSanteiKubun_0").prop("checked",true);
-        }
         <% '企業発行適格請求書_事業者登録番号出力適用日の表示制御 %>
         $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y").prop("disabled",false);
         $("#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_M").prop("disabled",false);
