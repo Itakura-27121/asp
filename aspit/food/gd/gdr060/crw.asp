@@ -1348,31 +1348,31 @@ Dim xWHERE
 				'▽▽▽▽▽▽▽▽▽▽▽▽ 請求情報別ループ処理 ▽▽▽▽▽▽▽▽▽▽▽▽
 				For i = 0 To UBound(agvalSeikyusyoData,2)
 					
-					'レイアウト新旧判断
-                    If apintLayoutFormatType = -1 Then
-                        If CStr(agvalSeikyusyoData(7, i)) >= apstrReducedTaxRateStartDate Then
-                            apintLayoutFormatType = 1
-                        Else
-                            apintLayoutFormatType = 0
-                        End If
-                    Else
-                        If (CStr(agvalSeikyusyoData(7, i)) >= apstrReducedTaxRateStartDate And apintLayoutFormatType = 0) Or _
-                           (CStr(agvalSeikyusyoData(7, i)) < apstrReducedTaxRateStartDate And apintLayoutFormatType = 1) Then
-                            '新旧フォーマット混在エラー
-                            apintErrCd = 20
-                            Call csOutputLogTxt(err.number, "afCreateWk-5(crw.asp):新旧フォーマット混在エラー【SQL】" & xSQL, "Error","gdr060")
-                            Call asDisplayMsg()
-                            Exit Function
-                        End If
-                    End If
-                    
-                    'レイアウト新旧判断(適格請求書)
+					'レイアウト新旧判断(適格請求書)
                     If apintInvoiceLayoutFormatType = -1 Then
                         If CStr(agvalSeikyusyoData(7, i)) >= apstrReducedInvoiceRateStartDate Then
                             apintInvoiceLayoutFormatType = 1
                         Else
                             apintInvoiceLayoutFormatType = 0
-                        End If
+					        
+					        'レイアウト新旧判断
+                            If apintLayoutFormatType = -1 Then
+                                If CStr(agvalSeikyusyoData(7, i)) >= apstrReducedTaxRateStartDate Then
+                                    apintLayoutFormatType = 1
+                                Else
+                                    apintLayoutFormatType = 0
+                                End If
+                            Else                           
+                                If (CStr(agvalSeikyusyoData(7, i)) >= apstrReducedTaxRateStartDate And apintLayoutFormatType = 0) Or _
+                                (CStr(agvalSeikyusyoData(7, i)) < apstrReducedTaxRateStartDate And apintLayoutFormatType = 1) Then
+                                    '新旧フォーマット混在エラー
+                                    apintErrCd = 20
+                                    Call csOutputLogTxt(err.number, "afCreateWk-5(crw.asp):新旧フォーマット混在エラー【SQL】" & xSQL, "Error","gdr060")
+                                    Call asDisplayMsg()
+                                    Exit Function
+                                    End If
+                            End If
+                            
                     Else
                         If (CStr(agvalSeikyusyoData(7, i)) >= apstrReducedInvoiceRateStartDate And apintInvoiceLayoutFormatType = 0) Or _
                            (CStr(agvalSeikyusyoData(7, i)) < apstrReducedInvoiceRateStartDate And apintInvoiceLayoutFormatType = 1) Then
