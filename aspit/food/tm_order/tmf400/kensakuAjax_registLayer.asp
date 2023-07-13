@@ -99,6 +99,13 @@ Sub asMain_registLayer()
     Call csGetGetudoDate(apstrGatsudo, apintKessanDay, apintGatsudoFlg, apstrBumonKitenDay, apstrEndDay)
 
     '--------------------------------------------------------
+    ' データ取得処理(M_ｺﾝﾄﾛｰﾙ)
+    '--------------------------------------------------------
+    If Not afGetTekikakuSeikyuStartDate() Then
+        Exit Sub
+    End If
+
+    '--------------------------------------------------------
     ' データ取得処理(M_企業仕入先 , M_仕入先 , M_企業 , M_ｾﾝﾀｰﾌｨｰ)
     '--------------------------------------------------------
     If Not afGetKigyoShiiresakiInfoList() Then
@@ -113,14 +120,7 @@ Sub asMain_registLayer()
             Exit Sub
         End If
     End If
-    
-    '--------------------------------------------------------
-    ' データ取得処理(M_ｺﾝﾄﾛｰﾙ)
-    '--------------------------------------------------------
-    If Not afGetTekikakuSeikyuStartDate() Then
-        Exit Sub
-    End If
-
+   
     '--------------------------------------------------------
     ' 調整伝票出力店舗用の店舗リストの取得
     '--------------------------------------------------------
@@ -310,6 +310,9 @@ Function afGetKigyoShiiresakiInfoList()
     xSql = xSql & " , ISNULL([M_仕入先].[事業者区分],0) AS 事業者区分 "                                             '99
     xSql = xSql & " , ISNULL([M_仕入先].[税額算定区分],0) AS 税額算定区分 "                                         '100
     xSql = xSql & " , ISNULL([M_仕入先].[事業者登録番号出力適用日],'') AS 事業者登録番号出力適用日 "                '101
+    xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_事業者区分]," & P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON & ") AS 企業発行適格請求書_事業者区分 "                 '102
+    xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_税額算定区分]," & P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL & ") AS 企業発行適格請求書_税額算定区分 "       '103
+    xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_事業者登録番号出力適用日]," & apstrTekikakuSeikyuStartDate & ") AS 企業発行適格請求書_事業者登録番号出力適用日 "                     '104
 
     xSql = xSql & " FROM [M_仕入先] WITH(NOLOCK)"
     xSql = xSql & " INNER JOIN [M_企業選択] WITH(NOLOCK) "
@@ -1466,9 +1469,9 @@ Dim xintShokuchiToriatukaiKubun
             </td>
             <td class="cell_field" nowrap>
                 <select id="selKigyoTekikakuSeikyusho_ZigyosyaKubun" class="selNum10">
-                    <option value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON) %>">未設定</option>
-                    <option value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_KAZEI) %>">課税事業者</option>
-                    <option value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_MENZEI) %>">免税事業者</option>
+                    <option value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_ZIGYOSYA_KUBUN,0), P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON)) %>>未設定</option>
+                    <option value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_KAZEI) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_ZIGYOSYA_KUBUN,0), P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_KAZEI)) %>>課税事業者</option>
+                    <option value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_MENZEI) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_ZIGYOSYA_KUBUN,0), P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_MENZEI)) %>>免税事業者</option>
                 </select>
                 <input type="hidden" id="hidSelecttBoxExistsFlg_KigyoTekikakuSeikyusho_ZigyosyaKubun" name="hidSelecttBoxExistsFlg_KigyoTekikakuSeikyusho_ZigyosyaKubun" value="1" />
             </td>
@@ -1480,15 +1483,17 @@ Dim xintShokuchiToriatukaiKubun
            </td>
            <td class="cell_field" nowrap>
                <label for="intKigyoTekikakuSeikyusho_TaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL) %>">
-                    <input checked="checked" type="radio" name="intKigyoTekikakuSeikyusho_TaxSanteiKubun"
+                    <input type="radio" name="intKigyoTekikakuSeikyusho_TaxSanteiKubun"
                         id="intKigyoTekikakuSeikyusho_TaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL) %>"
                         value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL) %>"
+                        <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_TAX_SANTEI_KUBUN,0), P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL)) %>
                         />一般課税
                </label>
                <label for="intKigyoTekikakuSeikyusho_TaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_SIMPLE) %>">
                     <input type="radio" name="intKigyoTekikakuSeikyusho_TaxSanteiKubun"
                         id="intKigyoTekikakuSeikyusho_TaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_SIMPLE) %>"
                         value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_SIMPLE) %>"
+                        <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_TAX_SANTEI_KUBUN,0), P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_SIMPLE)) %>
                         />簡易課税
                </label>
                 <input type="hidden" id="hidRadioBottunExistsFlg_KigyoTekikakuSeikyusho_TaxSanteiKubun" name="hidRadioBottunExistsFlg_KigyoTekikakuSeikyusho_TaxSanteiKubun" value="1" />
@@ -1501,13 +1506,13 @@ Dim xintShokuchiToriatukaiKubun
             </td>
             <td class="cell_field" nowrap>
                 <select id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y" aspitdate="true">
-                    <% Call csMakeNumberList(cfYear(apstrTekikakuSeikyuStartDate), cfYear(cfSetDatetime) + 1, 4, cfYear(apstrTekikakuSeikyuStartDate), NULL) %>
+                    <% Call csMakeNumberList(cfYear(apstrTekikakuSeikyuStartDate), cfYear(cfSetDatetime) + 1, 4, cfYear(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_DATE_ZIGYOSYA_TOUROKU_NUM,0)), NULL) %>
                 </select>年
                 <select id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_M" aspitdate="true">
-                    <% Call csMakeNumberList(1, 12, 2, cfMonth(apstrTekikakuSeikyuStartDate), NULL) %>
+                    <% Call csMakeNumberList(1, 12, 2, cfMonth(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_DATE_ZIGYOSYA_TOUROKU_NUM,0)), NULL) %>
                 </select>月
                 <select id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_D" aspitdate="true">
-                    <% Call csMakeNumberList(1, 31, 2, cfDay(apstrTekikakuSeikyuStartDate), NULL) %>
+                    <% Call csMakeNumberList(1, 31, 2, cfDay(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_DATE_ZIGYOSYA_TOUROKU_NUM,0)), NULL) %>
                 </select>日
                 <span id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_W"></span>
                 <img id="imgKigyoTekikakuSeikyusho_DateZigyosyaNo_Calender" name="imgKigyoTekikakuSeikyusho_DateZigyosyaNo_Calender" src="<% cwStr(G_CON_IMG_CALENDER) %>" class="point imgCalender img_button" alt="カレンダー" title="カレンダーを表示します" />
