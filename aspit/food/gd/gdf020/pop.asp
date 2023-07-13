@@ -69,17 +69,20 @@ function ajSubmit(){
 		if(csFuncChkLength(frmUpdate.txtChoseiNm[jIdx], 50) == false){return false;}
 	}
 
-	//---「cfChgStrToNum」の戻り値がnullの場合、エラー
-	if (cfChgStrToNum(frmUpdate.txtZengetsuTyouseiSyouhizeigaku.value) == null){
-		//frmUpdate.txtZengetsuTyouseiSyouhizeigaku.value = "0";
-		alert("正しい数値を入力してください");
-		frmUpdate.txtZengetsuTyouseiSyouhizeigaku.focus();
-		return false;
-	}else{
-		frmUpdate.hidZengetsuTyouseiSyouhizeigaku.value = cfChgStrToNum(frmUpdate.txtZengetsuTyouseiSyouhizeigaku.value);
-	}
-	if (csFuncIsNumeric2(frmUpdate.hidZengetsuTyouseiSyouhizeigaku, 9, 0) == false){return false;}
+    //適格請求書開始前の場合
+	if(!frmUpdate.hidAfterTekikaku.value){
 
+	    //---「cfChgStrToNum」の戻り値がnullの場合、エラー
+	    if (cfChgStrToNum(frmUpdate.txtZengetsuTyouseiSyouhizeigaku.value) == null){
+	        //frmUpdate.txtZengetsuTyouseiSyouhizeigaku.value = "0";
+	        alert("正しい数値を入力してください");
+	        frmUpdate.txtZengetsuTyouseiSyouhizeigaku.focus();
+	        return false;
+	    }else{
+	        frmUpdate.hidZengetsuTyouseiSyouhizeigaku.value = cfChgStrToNum(frmUpdate.txtZengetsuTyouseiSyouhizeigaku.value);
+	    }
+	    if (csFuncIsNumeric2(frmUpdate.hidZengetsuTyouseiSyouhizeigaku, 9, 0) == false){return false;}
+	}
 	//---「cfChgStrToNum」の戻り値がnullの場合、エラー
 	if (cfChgStrToNum(frmUpdate.txtMst.value) == null){
 		alert("正しい数値を入力してください");
@@ -137,27 +140,46 @@ function ajKeisan(){
 	frmUpdate.txtGokei.value=jKingaku;
 	cfFormatNumber(frmUpdate.txtGokei,9,0,1,false);
 	idGokei.innerText=frmUpdate.txtGokei.value;
-	// 当月消費税額を計算して設定
-	frmUpdate.txtSyouhizeigaku.value= csRoundNumber(jKingaku * (frmUpdate.hidTaxRateTou.value / 100), 1, 1);
-	cfFormatNumber(frmUpdate.txtSyouhizeigaku, 9, 0, 1, false)
-	idSyouhizeigaku.innerText = frmUpdate.txtSyouhizeigaku.value;
 
-	// 前月課金金額を計算(前月課金金額(初期表示値) - (初期表示時)調整金額 + 調整金額)
-	frmUpdate.txtZenGokei.value = cfChgStrToNum(frmUpdate.hidZenGokei.value) - cfChgStrToNum(frmUpdate.hidDefaultTyouseiKingaku.value) + zKingaku;
-	cfFormatNumber(frmUpdate.txtZenGokei, 9, 0, 1, false);
-	idZenGokei.innerText = frmUpdate.txtZenGokei.value;
+    // 前月課金金額を計算(前月課金金額(初期表示値) - (初期表示時)調整金額 + 調整金額)
+    frmUpdate.txtZenGokei.value = cfChgStrToNum(frmUpdate.hidZenGokei.value) - cfChgStrToNum(frmUpdate.hidDefaultTyouseiKingaku.value) + zKingaku;
+    cfFormatNumber(frmUpdate.txtZenGokei, 9, 0, 1, false);
+    idZenGokei.innerText = frmUpdate.txtZenGokei.value;
 
-	// 前月消費税額を計算(前月課金税差額 - 前月調整金税差額 + 調整金額(税))
-	zDmyKingaku = cfChgStrToNum(frmUpdate.hidZenKakinZeisagaku.value) - cfChgStrToNum(frmUpdate.hidZenChoseiZeisagaku.value);
-	zDmyKingaku = zDmyKingaku + csRoundNumber((zKingaku * (frmUpdate.hidTaxRateZen.value / 100)), 1, 1)
-	frmUpdate.txtZenSyouhizeigaku.value = zDmyKingaku;
-	cfFormatNumber(frmUpdate.txtZenSyouhizeigaku, 9, 0, 1, false);
-	idZenSyouhizeigaku.innerText = frmUpdate.txtZenSyouhizeigaku.value;
+    //適格請求書開始後の場合
+    if(frmUpdate.hidAfterTekikaku.value){
+	
+        //標準税率対象合計を計算して設定
+        frmUpdate.txtHyojunGokei.value = cfChgStrToNum(frmUpdate.txtGokei.value) + cfChgStrToNum(frmUpdate.txtZenGokei.value);
+        cfFormatNumber(frmUpdate.txtHyojunGokei, 9, 0, 1, false);
+        idHyojunGokei.innerText = frmUpdate.txtHyojunGokei.value;
+        
+        //標準税率消費税を計算して設定
+        frmUpdate.txtHyojunZeigaku.value = cfChgStrToNum(frmUpdate.txtHyojunGokei.value) * cfChgStrToNum(frmUpdate.hidTaxRateTou.value) / 100;
+        cfFormatNumber(frmUpdate.txtHyojunZeigaku, 9, 0, 1, false);
+        idHyojunZeigaku.innerText = frmUpdate.txtHyojunZeigaku.value;
+        	   
+    }
+    else{
 
-	frmUpdate.hidZengetsuTyouseiKingaku.value = zKingaku;
-	// 前月調整消費税額を計算
-	frmUpdate.txtZengetsuTyouseiSyouhizeigaku.value = csRoundNumber((zKingaku * (frmUpdate.hidTaxRateZen.value / 100)), 1, 1);
-	cfFormatNumber(frmUpdate.txtZengetsuTyouseiSyouhizeigaku, 9, 0, 1, false);
+        // 当月消費税額を計算して設定
+	    frmUpdate.txtSyouhizeigaku.value= csRoundNumber(jKingaku * (frmUpdate.hidTaxRateTou.value / 100), 1, 1);
+        cfFormatNumber(frmUpdate.txtSyouhizeigaku, 9, 0, 1, false)
+        idSyouhizeigaku.innerText = frmUpdate.txtSyouhizeigaku.value;
+
+	    // 前月消費税額を計算(前月課金税差額 - 前月調整金税差額 + 調整金額(税))
+	    zDmyKingaku = cfChgStrToNum(frmUpdate.hidZenKakinZeisagaku.value) - cfChgStrToNum(frmUpdate.hidZenChoseiZeisagaku.value);
+	    zDmyKingaku = zDmyKingaku + csRoundNumber((zKingaku * (frmUpdate.hidTaxRateZen.value / 100)), 1, 1)
+	    frmUpdate.txtZenSyouhizeigaku.value = zDmyKingaku;
+	    cfFormatNumber(frmUpdate.txtZenSyouhizeigaku, 9, 0, 1, false);
+	    idZenSyouhizeigaku.innerText = frmUpdate.txtZenSyouhizeigaku.value;
+
+	    frmUpdate.hidZengetsuTyouseiKingaku.value = zKingaku;
+	    // 前月調整消費税額を計算
+	    frmUpdate.txtZengetsuTyouseiSyouhizeigaku.value = csRoundNumber((zKingaku * (frmUpdate.hidTaxRateZen.value / 100)), 1, 1);
+	    cfFormatNumber(frmUpdate.txtZengetsuTyouseiSyouhizeigaku, 9, 0, 1, false);
+
+	}
 }
 
 function asChangeZengetsuTyouseiSyouhizeigaku(){
@@ -179,18 +201,38 @@ function asReset() {
 	frmUpdate.txtGokei.value = frmUpdate.hidGokei.value;
 	cfFormatNumber(frmUpdate.txtGokei, 9, 0, 1, false);
 	idGokei.innerText = frmUpdate.txtGokei.value;
-	// 当月消費税額に初期表示時金額を設定
-	frmUpdate.txtSyouhizeigaku.value = csRoundNumber(frmUpdate.hidSyouhizeigaku.value, 1, 1);
-	cfFormatNumber(frmUpdate.txtSyouhizeigaku, 9, 0, 1, false);
-	idSyouhizeigaku.innerText = frmUpdate.txtSyouhizeigaku.value;
-	// 前月課金金額に初期表示時金額を設定
+
+    // 前月課金金額に初期表示時金額を設定
 	frmUpdate.txtZenGokei.value = frmUpdate.hidZenGokei.value;
 	cfFormatNumber(frmUpdate.txtZenGokei, 9, 0, 1, false);
 	idZenGokei.innerText = frmUpdate.txtZenGokei.value;
-	// 前月消費税額に初期表示時金額を設定
-	frmUpdate.txtZenSyouhizeigaku.value = csRoundNumber(frmUpdate.hidZenKakinZeisagaku.value, 1, 1);
-	cfFormatNumber(frmUpdate.txtZenSyouhizeigaku, 9, 0, 1, false);
-	idZenSyouhizeigaku.innerText = frmUpdate.txtZenSyouhizeigaku.value;
+
+    //適格請求書開始後の場合
+	if(frmUpdate.hidAfterTekikaku.value){
+	 
+	    // 標準税率対象合計に初期表示時金額を設定
+	    frmUpdate.txtHyojunGokei.value = csRoundNumber(frmUpdate.hidHyojunGokei.value, 1, 1);
+	    cfFormatNumber(frmUpdate.txtHyojunGokei, 9, 0, 1, false);
+	    idHyojunGokei.innerText = frmUpdate.txtHyojunGokei.value;
+
+	    // 標準税率消費税に初期表示時金額を設定
+	    frmUpdate.txtHyojunZeigaku.value = csRoundNumber(frmUpdate.hidHyojunZeigaku.value, 1, 1);
+	    cfFormatNumber(frmUpdate.txtHyojunZeigaku, 9, 0, 1, false);
+	    idHyojunZeigaku.innerText = frmUpdate.txtHyojunZeigaku.value;
+        
+	}
+    else{
+	    
+	    // 当月消費税額に初期表示時金額を設定
+	    frmUpdate.txtSyouhizeigaku.value = csRoundNumber(frmUpdate.hidSyouhizeigaku.value, 1, 1);
+	    cfFormatNumber(frmUpdate.txtSyouhizeigaku, 9, 0, 1, false);
+	    idSyouhizeigaku.innerText = frmUpdate.txtSyouhizeigaku.value;
+	
+	    // 前月消費税額に初期表示時金額を設定
+	    frmUpdate.txtZenSyouhizeigaku.value = csRoundNumber(frmUpdate.hidZenKakinZeisagaku.value, 1, 1);
+	    cfFormatNumber(frmUpdate.txtZenSyouhizeigaku, 9, 0, 1, false);
+	    idZenSyouhizeigaku.innerText = frmUpdate.txtZenSyouhizeigaku.value;
+	}
 //	ajKeisan();
 }
 
@@ -221,6 +263,7 @@ Dim apMonth
 Dim apcurTaxRateTou     '消費税率（当月分）
 Dim apcurTaxRateZen     '消費税率（前月分）
 Dim apblnAfterReduced   '軽減税率開始後の場合True
+Dim apblnAfterTekikaku  '適格請求開始後の場合True
 
 
 
@@ -301,6 +344,7 @@ Function afGetSetting()
     Dim xstrTaxBaseDateZen
     Dim xintSeikyuKikanKubun
     Dim xstrReducedTaxRateStartDate
+    Dim xTekikakuSeikyuStartDate
     Dim xSql
     Dim xTemp()
     Dim xCnt
@@ -373,6 +417,27 @@ Function afGetSetting()
             '軽減税率開始前
             Call csWriteDebugLog("afGetSetting(pop.asp)", "軽減税率開始前")
             apblnAfterReduced = False
+        End If
+    Case Else
+        'SQL_NG,SQL_DATA_NONE
+        Call csOutputLogTxt(err.number, "afGetSetting(pop.asp):" & err.Description & "【SQL】" & xSQL, "Error", agstrLogName)
+        Call asDisplayMsg(99)
+        Exit Function
+    End Select
+
+
+    xSql = "SELECT [適格請求書開始日] FROM [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) WHERE [ID] = 1"
+    Select Case cfGetSearchData(xSql, xTekikakuSeikyuStartDate, False)
+    Case SQL_SUCCESS
+        'OK
+        If apstrSeikyuYm >= LEFT(xTekikakuSeikyuStartDate, 7) Then
+            '適格請求書開始後
+            Call csWriteDebugLog("afGetSetting(pop.asp)", "適格請求書開始後")
+            apblnAfterTekikaku = True
+        Else
+            '適格請求書開始前
+            Call csWriteDebugLog("afGetSetting(pop.asp)", "適格請求書開始前")
+            apblnAfterTekikaku = False
         End If
     Case Else
         'SQL_NG,SQL_DATA_NONE
@@ -492,7 +557,9 @@ Const CON_ZEI		= 9999   '消費税
 	
 	xSql = " UPDATE D_請求書履歴 SET"
 	xSql = xSql & " 当月請求金額=" & Request("txtGokei")
-	xSql = xSql & ",当月消費税=" & xZei
+    if not apblnAfterTekikaku then
+        xSql = xSql & ",当月消費税=" & xZei
+    end if
 	xSql = xSql & ",ﾏｽﾀ登録料=" & Request("txtMst")
 	xSql = xSql & ",操作指導料=" & Request("txtShido")
 	for xIdx=0 to 9
@@ -509,9 +576,11 @@ Const CON_ZEI		= 9999   '消費税
 	next
 	xSql = xSql & ",前月課金差額=" & Replace(Request("txtZenGokei"),",","")
 	xSql = xSql & ",前月再計算請求金額=前月請求金額+" & Replace(Request("txtZenGokei"),",","")
-	xSql = xSql & ", 前月課金税差額 = " & Replace(Request("txtZenSyouhizeigaku"), ",", "")
-	xSql = xSql & ", 前月調整金差額 = " & Replace(Request("hidZengetsuTyouseiKingaku"), ",", "")
-	xSql = xSql & ", 前月調整金税差額 = " & Replace(Request("txtZengetsuTyouseiSyouhizeigaku"), ",", "")
+    if not apblnAfterTekikaku then
+	    xSql = xSql & ", 前月課金税差額 = " & Replace(Request("txtZenSyouhizeigaku"), ",", "")
+    	xSql = xSql & ", 前月調整金差額 = " & Replace(Request("hidZengetsuTyouseiKingaku"), ",", "")
+        xSql = xSql & ", 前月調整金税差額 = " & Replace(Request("txtZengetsuTyouseiSyouhizeigaku"), ",", "")
+    end if
 	for xIdx=0 to 2
 		xSql = xSql & ",備考" & xIdx+1 & "='" &  LTrim(xBiko(xIdx)) & "'"
 	next
@@ -631,22 +700,25 @@ Const CON_ZEI		= 9999   '消費税
             exit function
         end if
         
-        '税率別消費税前月差額、消費税前月差額
-        xSql = "update D_請求書履歴明細 set "
-        xSql = xSql & " 請求金額 = " & Replace(Request("txtZenSyouhizeigaku"), ",", "")
-        xSql = xSql & ", 更新日付 = '" & xSysDay & "' "
-        xSql = xSql & " where 請求書番号 = '" & Request("hidSeikyuNo") & "' "
-        xSql = xSql & " AND 行番号 IN (10000, 10001)"
-        xSql = xSql & " and 前月ﾌﾗｸﾞ = 1 "
-        Call csWriteDebugLog("afUpdData(pop.asp)", "【SQL】" & xSql)
+        if not apblnAfterTekikaku then
+            '税率別消費税前月差額、消費税前月差額
+            xSql = "update D_請求書履歴明細 set "
+            xSql = xSql & " 請求金額 = " & Replace(Request("txtZenSyouhizeigaku"), ",", "")
+            xSql = xSql & ", 更新日付 = '" & xSysDay & "' "
+            xSql = xSql & " where 請求書番号 = '" & Request("hidSeikyuNo") & "' "
+            xSql = xSql & " AND 行番号 IN (10000, 10001)"
+            xSql = xSql & " and 前月ﾌﾗｸﾞ = 1 "
+            Call csWriteDebugLog("afUpdData(pop.asp)", "【SQL】" & xSql)
         
-        objConn.Execute xSql
-        If Err <> 0 Then
-            objConn.RollBackTrans
-            Call csOutputLogTxt(err.number, "afUpdData(pop.asp):" & err.Description & "【SQL】" & xSQL, "Error", agstrLogName)
-            Call asDisplayMsg(99)
-            Exit Function
-        End If
+            objConn.Execute xSql
+            If Err <> 0 Then
+                objConn.RollBackTrans
+                Call csOutputLogTxt(err.number, "afUpdData(pop.asp):" & err.Description & "【SQL】" & xSQL, "Error", agstrLogName)
+                Call asDisplayMsg(99)
+                Exit Function
+            End If
+        end if
+
     Else
         '消費税
         xSql = " UPDATE D_請求書履歴明細 SET"
@@ -664,22 +736,25 @@ Const CON_ZEI		= 9999   '消費税
             call asDisplayMsg(99)
             exit function
         end if
-        ' 前月消費税
-        xSql = "update D_請求書履歴明細 set "
-        xSql = xSql & " 請求金額 = " & Replace(Request("txtZenSyouhizeigaku"), ",", "")
-        xSql = xSql & ", 更新日付 = '" & xSysDay & "' "
-        xSql = xSql & " where 請求書番号 = '" & Request("hidSeikyuNo") & "' "
-        xSql = xSql & " and 行番号 = " & CON_ZEI
-        xSql = xSql & " and 前月ﾌﾗｸﾞ = 1 "
-        Call csWriteDebugLog("afUpdData(pop.asp)", "【SQL】" & xSql)
+
+        if not apblnAfterTekikaku then
+            ' 前月消費税
+            xSql = "update D_請求書履歴明細 set "
+            xSql = xSql & " 請求金額 = " & Replace(Request("txtZenSyouhizeigaku"), ",", "")
+            xSql = xSql & ", 更新日付 = '" & xSysDay & "' "
+            xSql = xSql & " where 請求書番号 = '" & Request("hidSeikyuNo") & "' "
+            xSql = xSql & " and 行番号 = " & CON_ZEI
+            xSql = xSql & " and 前月ﾌﾗｸﾞ = 1 "
+            Call csWriteDebugLog("afUpdData(pop.asp)", "【SQL】" & xSql)
         
-        objConn.Execute xSql
-        If Err <> 0 Then
-            objConn.RollBackTrans
-            Call csOutputLogTxt(err.number, "afUpdData(pop.asp):" & err.Description & "【SQL】" & xSQL, "Error", agstrLogName)
-            Call asDisplayMsg(99)
-            Exit Function
-        End If
+            objConn.Execute xSql
+            If Err <> 0 Then
+                objConn.RollBackTrans
+                Call csOutputLogTxt(err.number, "afUpdData(pop.asp):" & err.Description & "【SQL】" & xSQL, "Error", agstrLogName)
+                Call asDisplayMsg(99)
+                Exit Function
+            End If
+        end if
     End IF
 
 	objConn.CommitTrans
@@ -884,11 +959,19 @@ Const CON_CHOSEISAGAKU    = 45  ' 前月調整金差額
 			<input type="hidden" name="txtGokei" value="<%=apDenpData(CON_SEIKYU,0)%>">
 			<font color="white" >合計金額</font></td>
 		<td width="30%" bgcolor="Honeydew" align="right" NOWRAP id="idGokei"><%=FormatNumber(apDenpData(CON_SEIKYU,0),0,-1,0,-1)%></td>
-		<td bgcolor="<% = GD_TABLE_TITLE %>" align="left">
-			<input type="hidden" name="hidSyouhizeigaku" value="<%=CCur(apDenpData(CON_SEIKYU,0)) * (CCur(apcurTaxRateTou) / 100)%>">
-			<input type="hidden" name="txtSyouhizeigaku" value="<%=CCur(apDenpData(CON_SEIKYU,0)) * (CCur(apcurTaxRateTou) / 100)%>">
-			<font color="white">当月消費税額</font></td>
-		<td width="30%" bgcolor="Honeydew" align="right" NOWRAP id="idSyouhizeigaku"><%=FormatNumber(CCur(apDenpData(CON_SEIKYU,0)) * (CCur(apcurTaxRateTou) / 100),0,-1,0,-1)%></td></tr>
+		<% If apblnAfterTekikaku Then%>
+            <td bgcolor="<% = GD_TABLE_TITLE %>" align="left">
+			    <input type="hidden" name="hidHyojunGokei" value="<%=CCur(apDenpData(CON_SEIKYU,0)) + CCur(apDenpData(CON_ZENKAKINSAGAKU,0))%>">
+			    <input type="hidden" name="txtHyojunGokei" value="<%=CCur(apDenpData(CON_SEIKYU,0)) + CCur(apDenpData(CON_ZENKAKINSAGAKU,0))%>">
+			    <font color="white"><% =apcurTaxRateTou%>%対象合計</font></td>
+		    <td width="30%" bgcolor="Honeydew" align="right" NOWRAP id="idHyojunGokei"><%=FormatNumber(CCur(apDenpData(CON_SEIKYU,0)) + CCur(apDenpData(CON_ZENKAKINSAGAKU,0)),0,-1,0,-1)%></td></tr>
+        <% Else %>
+		    <td bgcolor="<% = GD_TABLE_TITLE %>" align="left">
+			    <input type="hidden" name="hidSyouhizeigaku" value="<%=CCur(apDenpData(CON_SEIKYU,0)) * (CCur(apcurTaxRateTou) / 100)%>">
+			    <input type="hidden" name="txtSyouhizeigaku" value="<%=CCur(apDenpData(CON_SEIKYU,0)) * (CCur(apcurTaxRateTou) / 100)%>">
+			    <font color="white">当月消費税額</font></td>
+		    <td width="30%" bgcolor="Honeydew" align="right" NOWRAP id="idSyouhizeigaku"><%=FormatNumber(CCur(apDenpData(CON_SEIKYU,0)) * (CCur(apcurTaxRateTou) / 100),0,-1,0,-1)%></td></tr>
+        <% End If %>
 	<tr height="23px">
 		<!-- 前月課金金額 -->
 		<td width="20%" bgcolor="<% = GD_TABLE_TITLE %>" align="left" rowspan="2">
@@ -896,25 +979,32 @@ Const CON_CHOSEISAGAKU    = 45  ' 前月調整金差額
 			<input type="hidden" name="txtZenGokei" value="<%=apDenpData(CON_ZENKAKINSAGAKU,0)%>">
 			<font color="white" >前月課金金額</font></td>
 		<td width="30%" bgcolor="Honeydew" align="right" NOWRAP id="idZenGokei" rowspan="2"><%=FormatNumber(apDenpData(CON_ZENKAKINSAGAKU,0),0,-1,0,-1)%></td>
-		<!-- 前月消費税額 -->
-		<td bgcolor="<% = GD_TABLE_TITLE %>" align="left">
-			<input type="hidden" name="hidZenKakinZeisagaku" value="<%= CCur(apDenpData(CON_KAKINZEISAGAKU, 0)) %>">
-			<input type="hidden" name="hidZenChoseiZeisagaku" value="<%= CCur(apDenpData(CON_CHOSEIZEISAGAKU, 0)) %>">
-			<input type="hidden" name="txtZenSyouhizeigaku" value="<%= CCur(apDenpData(CON_KAKINZEISAGAKU,0)) %>">
-			<font color="white">前月消費税額</font></td>
-			<td width="30%" bgcolor="Honeydew" align="right" NOWRAP id="idZenSyouhizeigaku">
-				<%=FormatNumber(CCur(apDenpData(CON_KAKINZEISAGAKU,0)),0,-1,0,-1)%>
-		</td></tr>
-	<tr height="23px">
-		<!-- 前月調整消費税額 -->
-		<td bgcolor="<% = GD_TABLE_TITLE %>" align="left">
-			<font color="white">前月調整消費税額</font></td>
-		<td bgcolor="<% = GD_TABLE_FIELD %>" align="left">
-			<input type="hidden" name="hidZengetsuTyouseiKingaku" value="<%= CCur(apDenpData(CON_CHOSEISAGAKU, 0)) %>">
-			<input type="hidden" name="hidZengetsuTyouseiSyouhizeigaku" value="<%= CCur(apDenpData(CON_CHOSEIZEISAGAKU, 0)) %>">
-			<input type="text" maxlength="9" style="text-align:right; width:100%" name="txtZengetsuTyouseiSyouhizeigaku" onchange="asChangeZengetsuTyouseiSyouhizeigaku();"
-				value="<%= FormatNumber(CCur(apDenpData(CON_CHOSEIZEISAGAKU, 0)),0,-1,0,-1) %>">
-		</td></tr>
+
+		<% If apblnAfterTekikaku Then%>
+ 		    <td bgcolor="<% = GD_TABLE_TITLE %>" align="left">
+			    <input type="hidden" name="hidHyojunZeigaku" value="<%=(CCur(apDenpData(CON_SEIKYU,0)) + CCur(apDenpData(CON_ZENKAKINSAGAKU,0))) * CCur(apcurTaxRateTou) / 100 %>">
+			    <input type="hidden" name="txtHyojunZeigaku" value="<%=(CCur(apDenpData(CON_SEIKYU,0)) + CCur(apDenpData(CON_ZENKAKINSAGAKU,0))) * CCur(apcurTaxRateTou) / 100 %>">
+			    <font color="white"><% =apcurTaxRateTou%>%消費税額</font></td>
+			<td width="30%" bgcolor="Honeydew" align="right" NOWRAP id="idHyojunZeigaku"><%=FormatNumber((CCur(apDenpData(CON_SEIKYU,0)) + CCur(apDenpData(CON_ZENKAKINSAGAKU,0))) * CCur(apcurTaxRateTou) / 100,0,-1,0,-1) %></td></tr>
+        <% Else %>
+		    <!-- 前月消費税額 -->
+		    <td bgcolor="<% = GD_TABLE_TITLE %>" align="left">
+			    <input type="hidden" name="hidZenKakinZeisagaku" value="<%= CCur(apDenpData(CON_KAKINZEISAGAKU, 0)) %>">
+			    <input type="hidden" name="hidZenChoseiZeisagaku" value="<%= CCur(apDenpData(CON_CHOSEIZEISAGAKU, 0)) %>">
+			    <input type="hidden" name="txtZenSyouhizeigaku" value="<%= CCur(apDenpData(CON_KAKINZEISAGAKU,0)) %>">
+			    <font color="white">前月消費税額</font></td>
+		    <td width="30%" bgcolor="Honeydew" align="right" NOWRAP id="idZenSyouhizeigaku"><%=FormatNumber(CCur(apDenpData(CON_KAKINZEISAGAKU,0)),0,-1,0,-1)%></td></tr>
+	    <tr height="23px">
+		    <!-- 前月調整消費税額 -->
+		    <td bgcolor="<% = GD_TABLE_TITLE %>" align="left">
+			    <font color="white">前月調整消費税額</font></td>
+		    <td bgcolor="<% = GD_TABLE_FIELD %>" align="left">
+			    <input type="hidden" name="hidZengetsuTyouseiKingaku" value="<%= CCur(apDenpData(CON_CHOSEISAGAKU, 0)) %>">
+			    <input type="hidden" name="hidZengetsuTyouseiSyouhizeigaku" value="<%= CCur(apDenpData(CON_CHOSEIZEISAGAKU, 0)) %>">
+			    <input type="text" maxlength="9" style="text-align:right; width:100%" name="txtZengetsuTyouseiSyouhizeigaku" onchange="asChangeZengetsuTyouseiSyouhizeigaku();"
+				    value="<%= FormatNumber(CCur(apDenpData(CON_CHOSEIZEISAGAKU, 0)),0,-1,0,-1) %>"></td></tr>
+        <% End If %>
+
 <!-- add-end 2006/06/22 by Abe -->
 	</table>
 	<br>
@@ -974,6 +1064,8 @@ Const CON_CHOSEISAGAKU    = 45  ' 前月調整金差額
 		<input type="hidden" name="hidTaxRateTou" value="<%= apcurTaxRateTou %>">
 		<input type="hidden" name="hidTaxRateZen" value="<%= apcurTaxRateZen %>">
 		<input type="hidden" name="hidDefaultTyouseiKingaku" value="<%= xTotalChoseiKingaku %>">
+		<input type="hidden" name="hidAfterTekikaku" value="<%= apblnAfterTekikaku %>">
+
 	</center>
 	</form>
 </body>

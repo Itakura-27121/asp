@@ -148,7 +148,7 @@ Sub Main()
 '************************************************************************
 	Dim wshShell
 	Dim xSql
-    Dim xTekikakuSeikyuStartDate '適格請求書開始日
+    Dim xTekikakuSeikyuStartMonth	 '適格請求書開始年月
 
 'On Error Resume Next
 	
@@ -215,8 +215,8 @@ Sub Main()
 		
 		Case "2"	'▼請求締処理実行開始▼
             Call csOutputLogTxt("【請求締処理実行開始】Main(list.asp)",  xSql, "Error", "gdf020_" & Session("LOGONID"))
-            '適格請求書開始日を取得
-            If Not(afGetTekikakuSeikyuStartDate(xTekikakuSeikyuStartDate)) Then	
+            '適格請求書開始年月を取得
+            If Not(afGetTekikakuSeikyuStartMonth(xTekikakuSeikyuStartMonth)) Then	
                 Exit Sub
 	        End If
             '処理対象データの更新
@@ -241,8 +241,8 @@ Sub Main()
 			'請求締EXEを起動
 			Set wshShell = Server.CreateObject("WScript.Shell")
             
-			'請求年月が適格請求書開始日以降かどうかで分岐
-            If xTekikakuSeikyuStartDate <= apMonth Then 
+			'請求年月が適格請求書開始年月以降かどうかで分岐
+            If xTekikakuSeikyuStartMonth <= apMonth Then 
 			    wshShell.Run SERVER_EXEPATH & "gdp031.exe " & apWkTime & "," & Session.SessionID & "," & ASPIT_TYPE
             Else
 			    wshShell.Run SERVER_EXEPATH & "gdp030.exe " & apWkTime & "," & Session.SessionID & "," & ASPIT_TYPE
@@ -3186,11 +3186,11 @@ End Function
 %>
 
 <%
-Function afGetTekikakuSeikyuStartDate(rstrTekikakuSeikyuStartDate)
+Function afGetTekikakuSeikyuStartMonth(rstrTekikakuSeikyuStartMonth)
 '************************************************************************
-'*  関数名      : Function afGetTekikakuSeikyuStartDate
-'*  機能概要    : 適格請求書開始日を取得
-'*  引数        : rstrTekikakuSeikyuStartDate：適格請求書開始日(OUT)
+'*  関数名      : Function afGetTekikakuSeikyuStartMonth
+'*  機能概要    : 適格請求書開始日から適格請求書開始年月を取得
+'*  引数        : rstrTekikakuSeikyuStartMonth：適格請求書開始年月(OUT)
 '*  戻り値      : True:成功、False:失敗
 '*  備考        :
 '*  更新履歴    : Rev 23.7.12   V2A9-467 アスピットからの請求書におけるレイアウト変更（s-1211） by 横尾
@@ -3201,7 +3201,7 @@ Function afGetTekikakuSeikyuStartDate(rstrTekikakuSeikyuStartDate)
 
 On Error Resume Next
 	
-	afGetTekikakuSeikyuStartDate = False
+	afGetTekikakuSeikyuStartMonth = False
 	
 	'SQL作成
     xSql =  " SELECT M_ｺﾝﾄﾛｰﾙ.適格請求書開始日 FROM M_ｺﾝﾄﾛｰﾙ WHERE ID = 1 "
@@ -3213,8 +3213,8 @@ On Error Resume Next
 			Exit Function
 	End Select
 	
-	rstrTekikakuSeikyuStartDate = Mid(xTemp(0,0),1,7)
-    afGetTekikakuSeikyuStartDate = True
+	rstrTekikakuSeikyuStartMonth = Mid(xTemp(0,0),1,7)
+    afGetTekikakuSeikyuStartMonth = True
     
 End Function
 %>
