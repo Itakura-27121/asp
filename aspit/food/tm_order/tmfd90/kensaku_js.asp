@@ -2161,7 +2161,16 @@ function asInitBaseSettingDisplay(){
     }
 
     <%'税額算定区分の表示制御 '%>
-    asToggle_BaseSettingTaxSanteiKubunSelectView(true);
+    switch($("#idZigyosyaKubun_Base").val() - 0){
+    case <% cwstr(P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_MENZEI) %>:
+        <% '企業発行適格請求書_事業者区分が免税事業者の場合 %>
+        asToggle_BaseSettingTaxSanteiKubunSelectView(false);
+        break;
+    default:
+        <% '企業発行適格請求書_事業者区分が免税事業者以外の場合 %>
+        asToggle_BaseSettingTaxSanteiKubunSelectView(true);
+        break;
+    }
 
     <%'閉じる前の確認要求(共通関数を上書き) '%>
     cfConfirmClosePopup = function() {
@@ -2306,9 +2315,6 @@ function asToggle_BaseSettingBankSelectView(vActiveFlag){
 function asToggle_BaseSettingTaxSanteiKubunSelectView(vActiveFlag){
     if(vActiveFlag) {
         $("input[name='intTaxSanteiKubun']").prop("disabled",false);      
-        if (!$("input[name='intKigyoTekikakuSeikyusho_TaxSanteiKubun']").prop("checked")) {
-            $("#intTaxSanteiKubun_0").prop("checked",true);
-        }
     } else {
         $("input[name='intTaxSanteiKubun']").prop("disabled",true);
     }
