@@ -74,8 +74,11 @@ agstrLogName = "gdr060"
     Dim apintBankTransferFlg        '振込のみ
 	Dim agintYusenzyuni		        '優先順位
     Dim apstrReducedTaxRateStartDate'[M_ｺﾝﾄﾛｰﾙ].[軽減税率開始日]
+    Dim apstrReducedInvoiceRateStartDate'[M_ｺﾝﾄﾛｰﾙ].[適格請求書開始日]
     Dim apintLayoutFormatType       'レイアウト新旧情報（-1:未判定、0:旧フォーマット、1:軽減税率対応の新フォーマット）
     apintLayoutFormatType = -1
+    Dim apintInvoiceLayoutFormatType'レイアウト新旧情報（-1:未判定、0:軽減税率対応フォーマット、1:teの新フォーマット）
+    apintInvoiceLayoutFormatType = -1
 
 
 %>
@@ -145,6 +148,7 @@ Sub asMain()
 '*            : Rev 15.7.22 請求業務改善対応 by 森川
 '*            : Rev 15.8.19 請求業務改善（二次）検索条件追加、請求マスタ履歴保持対応 by 森川
 '*            : Rev 19.9.24 No.18_015 軽減税率対応(s-57)  by 吉村
+'*            : Rev 23.7.13 V2A9-467 アスピットからの請求書におけるレイアウト変更(s-1211) 適格請求書開始日取得 by 山下
 '************************************************************************
 
 	'セッションチェック
@@ -242,6 +246,13 @@ ajButtonOn2();
         Call cfCloseDataBase
         Exit Sub
     End If
+    
+    '[M_ｺﾝﾄﾛｰﾙ].[適格請求書開始日]を取得
+    If Not afGetReducedInvoiceStartDate() Then
+        Call asDisplayMsg()
+        Call cfCloseDataBase
+        Exit Sub
+    End If
 
 	'******* 進捗バー +1 *******
 	Call csSetPGSTATUS_Bar(1)
@@ -291,6 +302,40 @@ Function afGetReducedTaxRateStartDate()
     End Select
     
     afGetReducedTaxRateStartDate = True
+    
+End Function
+%>
+
+<%
+Function afGetReducedInvoiceStartDate()
+'************************************************************************
+'*  関数名    : Function afGetReducedInVoiceStartDate() 
+'*  機能概要  : [M_ｺﾝﾄﾛｰﾙ].[適格請求書開始日]を取得
+'*  引数      : 無し
+'*  戻り値    : True:成功 False:失敗
+'*  備考      : 無し
+'*  更新履歴  : Rev 23.7.13 V2A9-467 アスピットからの請求書におけるレイアウト変更(s-1211) by 山下
+'************************************************************************
+    Dim xSql
+    
+    afGetReducedInvoiceStartDate = False
+    
+    xSql = "SELECT [適格請求書開始日] FROM [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) WHERE [ID] = 1"
+    Call csWriteDebugLog("afGetReducedInvoiceStartDate(crw.asp)", "【SQL】" & xSql)
+    
+    'SQL実行
+    Select Case cfGetSearchData(xSql, apstrReducedInvoiceRateStartDate, False)
+    Case SQL_SUCCESS
+        'OK
+        apstrReducedInvoiceRateStartDate = CStr(apstrReducedInvoiceRateStartDate)
+    Case Else
+        'SQL_DATA_NONE,SQL_NG
+        apintErrCd = 99
+        Call csOutputLogTxt(err.number, "afGetReducedInvoiceStartDate(crw.asp):" & err.Description & "【SQL】" & xSql, "Error", "gdr060")
+        Exit Function
+    End Select
+    
+    afGetReducedInvoiceStartDate = True
     
 End Function
 %>
@@ -564,6 +609,7 @@ Dim xWHERE
         xSQL = ""
         xSQL = xSQL & "SELECT"
         xSQL = xSQL & " DISTINCT CASE WHEN [締日] >= '" & apstrReducedTaxRateStartDate & "' THEN 1 ELSE 0 END AS レイアウト新旧情報"
+        xSQL = xSQL & " ,CASE WHEN [締日] >= '" & apstrReducedInvoiceRateStartDate & "' THEN 1 ELSE 0 END AS レイアウト新旧情報_適格請求書"
         xSQL = xSQL & " FROM [D_請求書履歴] WITH(NOLOCK)"
         xSQL = xSQL & " WHERE [請求書番号] IN (" & apstrSeiNo & ")"
         Call csWriteDebugLog("afCreateWk-2(crw.asp)", "【SQL】" & xSQL)
@@ -586,6 +632,17 @@ Dim xWHERE
                 If apintLayoutFormatType <> CInt(xTempArray(0,idx)) Then
                     '新旧フォーマット混在エラー
                     apintErrCd = 20
+                    Call csOutputLogTxt(err.number, "afCreateWk-3(crw.asp):新旧フォーマット混在エラー【SQL】" & xSQL, "Error","gdr060")
+                    Call asDisplayMsg
+                    Exit Function
+                End If
+            End If
+            If apintInvoiceLayoutFormatType = -1 Then
+                apintInvoiceLayoutFormatType = CInt(xTempArray(1,idx))
+            Else
+                If apintInvoiceLayoutFormatType <> CInt(xTempArray(1,idx)) Then
+                    '新旧フォーマット混在エラー(適格請求書)
+                    apintErrCd = 21
                     Call csOutputLogTxt(err.number, "afCreateWk-3(crw.asp):新旧フォーマット混在エラー【SQL】" & xSQL, "Error","gdr060")
                     Call asDisplayMsg
                     Exit Function
@@ -1308,6 +1365,25 @@ Dim xWHERE
                             Exit Function
                         End If
                     End If
+                    
+                    'レイアウト新旧判断(適格請求書)
+                    If apintInvoiceLayoutFormatType = -1 Then
+                        If CStr(agvalSeikyusyoData(7, i)) >= apstrReducedInvoiceRateStartDate Then
+                            apintInvoiceLayoutFormatType = 1
+                        Else
+                            apintInvoiceLayoutFormatType = 0
+                        End If
+                    Else
+                        If (CStr(agvalSeikyusyoData(7, i)) >= apstrReducedInvoiceRateStartDate And apintInvoiceLayoutFormatType = 0) Or _
+                           (CStr(agvalSeikyusyoData(7, i)) < apstrReducedInvoiceRateStartDate And apintInvoiceLayoutFormatType = 1) Then
+                            '新旧フォーマット混在エラー
+                            apintErrCd = 21
+                            Call csOutputLogTxt(err.number, "afCreateWk-5(crw.asp):新旧フォーマット混在エラー【SQL】" & xSQL, "Error","gdr060")
+                            Call asDisplayMsg()
+                            Exit Function
+                        End If
+                    End If
+                    
 					
                     Dim xZenSaikeisan
                     Dim xDiffTukaMoney
@@ -1479,10 +1555,14 @@ Dim xWHERE
 		                Call asDisplayMsg()
 		                Exit Function
 	                End If
-                    If apintLayoutFormatType = 1 Then
-                        xSQL = "INSERT INTO [SVD_請求書k] "
+                    If apintInvoiceLayoutFormatType = 1 Then
+                        xSQL = "INSERT INTO [SVD_請求書t] "
                     Else
-                        xSQL = "INSERT INTO SVD_請求書 "
+                        If apintLayoutFormatType = 1 Then
+                            xSQL = "INSERT INTO [SVD_請求書k] "
+                        Else
+                            xSQL = "INSERT INTO SVD_請求書 "
+                        End If
                     End If
                     xSQL = xSQL & "(SESSIONID"
                     xSQL = xSQL & ",作成日時"
@@ -1527,8 +1607,10 @@ Dim xWHERE
                     xSQL = xSQL & ",明細名称"
                     xSQL = xSQL & ",請求期間自"
                     xSQL = xSQL & ",請求期間至"
-                    If apintLayoutFormatType = 1 Then
-                        xSQL = xSQL & ",旧税率識別"
+                    If apintInvoiceLayoutFormatType <> 1 Then
+                        If apintLayoutFormatType = 1 Then
+                            xSQL = xSQL & ",旧税率識別"
+                        End If
                     End If
                     xSQL = xSQL & ",明細金額"
                     xSQL = xSQL & ",請求金額"
@@ -1543,6 +1625,11 @@ Dim xWHERE
                     xSQL = xSQL & ",前月ﾌﾗｸﾞ"
                     xSQL = xSQL & ",個別明細"
                     xSQL = xSQL & ",発行日"
+                    If apintInvoiceLayoutFormatType = 1 Then
+                        xSQL = xSQL & ",登録番号"
+                        xSQL = xSQL & ",10%対象合計"
+                        xSQL = xSQL & ",10%消費税額"
+                    End If
                     xSQL = xSQL & ") "
                     xSQL = xSQL & "SELECT"
                     xSQL = xSQL & " '" & apstrSessionID & "' AS SESSIONID"
@@ -1627,6 +1714,11 @@ Dim xWHERE
                     xSQL = xSQL & ",D_請求書履歴明細.前月ﾌﾗｸﾞ "
                     xSQL = xSQL & ",D_請求書履歴明細.個別明細"
                     xSQL = xSQL & ",'" & agvalSeikyusyoData(28, i) & "' AS 発行日"
+                    If apintInvoiceLayoutFormatType = 1 Then
+                        xSQL = xSQL & ",登録番号"
+                        xSQL = xSQL & ",D_請求書履歴.計算列_標準税率対象合計 AS 10%対象合計"
+                        xSQL = xSQL & ",D_請求書履歴.計算列_標準税率消費税 AS 10%消費税額"
+                    End If
                     xSQL = xSQL & " FROM (SELECT * FROM D_請求書履歴明細 WHERE 請求書番号 ='" & agvalSeikyusyoData(6, i) & "')"
                     xSQL = xSQL & " AS D_請求書履歴明細 "
                     xSQL = xSQL & " LEFT JOIN (SELECT * FROM D_請求書履歴 WHERE 請求書番号 ='" & agvalSeikyusyoData(6, i) & "')"
@@ -2106,6 +2198,8 @@ Sub asDisplayMsg()
 			xMsg = "請求コントロールマスタに設定がありませんでした"
 		Case 20
 			xMsg = "軽減税率開始前と後の帳票が指定されているため出力できません。再度条件を指定してください。"
+		Case 21
+			xMsg = "適格請求書開始前と後の帳票が指定されているため出力できません。再度条件を指定してください。"
 		Case 99
 			xMsg = "処理がタイムアウトになりました</br>時間をおいて再度実行してください"
 	End Select	
