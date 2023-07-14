@@ -34,6 +34,7 @@
 '*                  : Rev 20.1.10 No.76【保守】請求処理操作ログ追加 by 西野
 '*                  : Rev 20.8.4 【保守対応】タイムアウト対応 タイムアウト時間変更(help-5844) by tamura
 '*                  : Rev 22.6.20　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
+'*                  : Rev 23.7.12　V2A9-467 アスピットからの請求書におけるレイアウト変更（s-1211） by 横尾
 '************************************************************************
 %>
 
@@ -147,6 +148,7 @@ Sub Main()
 '************************************************************************
 	Dim wshShell
 	Dim xSql
+    Dim xTekikakuSeikyuStartMonth	 '適格請求書開始年月
 
 'On Error Resume Next
 	
@@ -213,7 +215,11 @@ Sub Main()
 		
 		Case "2"	'▼請求締処理実行開始▼
             Call csOutputLogTxt("【請求締処理実行開始】Main(list.asp)",  xSql, "Error", "gdf020_" & Session("LOGONID"))
-			'処理対象データの更新
+            '適格請求書開始年月を取得
+            If Not(afGetTekikakuSeikyuStartMonth(xTekikakuSeikyuStartMonth)) Then	
+                Exit Sub
+	        End If
+            '処理対象データの更新
 			If Not(afUpdData) Then
 				Exit Sub
 			End If
@@ -234,7 +240,14 @@ Sub Main()
 			
 			'請求締EXEを起動
 			Set wshShell = Server.CreateObject("WScript.Shell")
-			wshShell.Run SERVER_EXEPATH & "gdp030.exe " & apWkTime & "," & Session.SessionID & "," & ASPIT_TYPE
+            
+			'請求年月が適格請求書開始年月以降かどうかで分岐
+            If xTekikakuSeikyuStartMonth <= apMonth Then 
+			    wshShell.Run SERVER_EXEPATH & "gdp031.exe " & apWkTime & "," & Session.SessionID & "," & ASPIT_TYPE
+            Else
+			    wshShell.Run SERVER_EXEPATH & "gdp030.exe " & apWkTime & "," & Session.SessionID & "," & ASPIT_TYPE
+            End If
+
 			Set wshShell=Nothing
 			'処理中ﾃﾞｰﾀ取得
 			Call asGetSyoriData
@@ -3169,6 +3182,40 @@ On Error Resume Next
 	'正常終了
 	afGetData = True
 	
+End Function
+%>
+
+<%
+Function afGetTekikakuSeikyuStartMonth(rstrTekikakuSeikyuStartMonth)
+'************************************************************************
+'*  関数名      : Function afGetTekikakuSeikyuStartMonth
+'*  機能概要    : 適格請求書開始日から適格請求書開始年月を取得
+'*  引数        : rstrTekikakuSeikyuStartMonth：適格請求書開始年月(OUT)
+'*  戻り値      : True:成功、False:失敗
+'*  備考        :
+'*  更新履歴    : Rev 23.7.12   V2A9-467 アスピットからの請求書におけるレイアウト変更（s-1211） by 横尾
+'************************************************************************
+	Dim xSql
+	Dim xTemp()
+	Dim xCnt
+
+On Error Resume Next
+	
+	afGetTekikakuSeikyuStartMonth = False
+	
+	'SQL作成
+    xSql =  " SELECT M_ｺﾝﾄﾛｰﾙ.適格請求書開始日 FROM M_ｺﾝﾄﾛｰﾙ WHERE ID = 1 "
+
+	'SQL実行
+	Select Case cfMkArraySearchData(xSql, xCnt, xTemp, False)
+		Case SQL_DATA_NONE,SQL_DATA_DEL,SQL_NG
+			'データ無し処理
+			Exit Function
+	End Select
+	
+	rstrTekikakuSeikyuStartMonth = Mid(xTemp(0,0),1,7)
+    afGetTekikakuSeikyuStartMonth = True
+    
 End Function
 %>
 
