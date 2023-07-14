@@ -122,7 +122,9 @@ Dim agstrSystemDate		'僔僗僥儉擔帪
 Dim agSeikyuNoList()	'惪媮彂斣崋儕僗僩
 Dim agSeikyuYMList()	'惪媮擭寧儕僗僩
 Dim agstrSeikyuNo		'惪媮彂斣崋儕僗僩
-Dim agFCZeeList()	    'FC嫁皧閶艭D儕僗僩 'TODO
+Dim agFCZeeList()	    'FC嫁皧閶艭D儕僗僩
+Dim agSeikyusyoKbnList()'惪媮彂嬫暘儕僗僩
+Dim agintSeikyusyoKbn   '惪媮彂嬫暘
 Dim agstrSeikyuYM		'惪媮擭寧
 Dim agSyuturyokuTani	'弌椡扨埵
 Dim agintDenpyoTani		'揱昜弌椡扨埵
@@ -186,10 +188,10 @@ Dim apstrTaxRateNew                 '怴徚旓惻棪
 Dim apstrReducedTaxRateOld          '媽寉尭惻棪
 Dim apstrReducedTaxRateNew          '怴寉尭惻棪
 Dim apstrInvoiceStartDate           '揔奿惪媮彂奐巒擔
-
-'TODO 
+ 
 Dim apIntSeikyuTaxCalcMethod '惪媮徚旓惻寁嶼曽朄
-Dim apIntShiireTaxCalcUnit      '巇擖暘徚旓惻寁嶼扨埵
+Dim apIntShiireTaxCalcUnit   '巇擖暘徚旓惻寁嶼扨埵
+Dim apSeikyuShimebi          '惪媮掲擔
 
 	call asMain()
 	
@@ -472,10 +474,8 @@ On Error Resume Next
 '仚仚仚丂Satus昞帵丂仚仚仚仚
 
     For xIdx=0 to UBound(agSeikyuNoList,1)
-
-        xSql = "SELECT SVO_FC惪媮彂敪峴2023.*, M_狠嫩百.揔奿惪媮彂奐巒擔"
+        xSql = "SELECT SVO_FC惪媮彂敪峴2023.*"
         xSql = xSql & " FROM SVO_FC惪媮彂敪峴2023 WITH (NOLOCK)"
-        xSql = xSql & " ,(SELECT 揔奿惪媮彂奐巒擔 FROM M_狠嫩百) AS M_狠嫩百"
 	    xSql = xSql & " WHERE SESSIONID = '" & CStr(Session.SessionID) & "'"
 	    xSql = xSql & " AND 嶌惉擔帪 = '" & agstrSystemDate & "'"
         xSql = xSql & " AND 惪媮彂斣崋 = " & agSeikyuNoList(xIdx)
@@ -498,11 +498,10 @@ On Error Resume Next
 	    Set xobjSvf = New SvfAccessor
 
         'XML巜掕
-        'TODO 仛僥儞僾儗乕僩偑姰惉偟偰偄側偄偨傔丄僼傽僀儖柤偼枹廋惍
         '2暸栚埲崀偺僿僢僟昞帵亖柍偟
-	    If CStr(agMFcTbl(11,xMFcIdx))="0" then 
-            '惪媮彂弌椡曽朄=堦妵弌椡
-            If CStr(agMFcTbl(1,xMFcIdx))="1" Then
+	    If CStr(agMFcTbl(11,xMFcIdx))="0" then
+            '惪媮彂嬫暘 = 1:堦妵
+            If CLng(agSeikyusyoKbnList(xIdx)) = 1 Then
 	    	    select case agMFcTbl(4,xMFcIdx) '揱昜扨埵
 	    		    case 0	'揱昜扨埵:柧嵶
 	    			    xobjSvf.pLayoutFileName =  "gor015_4.xml"
@@ -511,7 +510,7 @@ On Error Resume Next
 	    		    case 2	'揱昜扨埵:崌寁
 	    			    xobjSvf.pLayoutFileName =  "gor015_6.xml"
 	    	    end select
-            '惪媮彂弌椡曽朄=巇擖暘偲偦偺懠傪暘妱偟偰弌椡
+            '惪媮彂嬫暘 = 2:巇擖暘偺傒 3:巇擖暘埲奜偺傒
             Else 
                 select case agMFcTbl(4,xMFcIdx) '揱昜扨埵
 	    		    case 0	'揱昜扨埵:柧嵶
@@ -519,13 +518,19 @@ On Error Resume Next
 	    		    case 1	'揱昜扨埵:揱昜
 	    			    xobjSvf.pLayoutFileName =  "gor015_11.xml"
 	    		    case 2	'揱昜扨埵:崌寁
-	    			    xobjSvf.pLayoutFileName =  "gor010k_6.xml"
+                        If CLng(agSeikyusyoKbnList(xIdx)) = 2 Then
+                            '惪媮彂嬫暘丗2:巇擖暘偺傒
+	    			        xobjSvf.pLayoutFileName =  "gor015_12.xml"
+                        Else
+                            '惪媮彂嬫暘丗3:巇擖暘埲奜偺傒
+                            xobjSvf.pLayoutFileName =  "gor015_14.xml"
+                        End If
 	    	    end select      
             End If
         '2暸栚埲崀偺僿僢僟昞帵亖桳傝
 	    Else
-            '惪媮彂弌椡曽朄=堦妵弌椡
-            If CStr(agMFcTbl(1,xMFcIdx))="1" Then
+            '惪媮彂嬫暘 = 1:堦妵
+            If CLng(agSeikyusyoKbnList(xIdx)) = 1 Then
 	    	    select case agMFcTbl(4,xMFcIdx) '揱昜扨埵
 	    		    case 0	'揱昜扨埵:柧嵶
 	    			    xobjSvf.pLayoutFileName =  "gor015_1.xml"
@@ -534,7 +539,7 @@ On Error Resume Next
 	    		    case 2	'揱昜扨埵:崌寁
 	    			    xobjSvf.pLayoutFileName =  "gor015_3.xml"
 	    	    end select
-            '惪媮彂弌椡曽朄=巇擖暘偲偦偺懠傪暘妱偟偰弌椡
+            '惪媮彂嬫暘 = 2:巇擖暘偺傒 3:巇擖暘埲奜偺傒
             Else 
                 select case agMFcTbl(4,xMFcIdx) '揱昜扨埵
 	    		    case 0	'揱昜扨埵:柧嵶
@@ -542,7 +547,13 @@ On Error Resume Next
 	    		    case 1	'揱昜扨埵:揱昜
 	    			    xobjSvf.pLayoutFileName =  "gor015_8.xml"
 	    		    case 2	'揱昜扨埵:崌寁
-	    			    xobjSvf.pLayoutFileName =  "gor010k_3.xml"
+                        If CLng(agSeikyusyoKbnList(xIdx)) = 2 Then
+                            '惪媮彂嬫暘丗2:巇擖暘偺傒
+	    			        xobjSvf.pLayoutFileName =  "gor015_9.xml"
+                        Else
+                            '惪媮彂嬫暘丗3:巇擖暘埲奜偺傒
+                            xobjSvf.pLayoutFileName =  "gor015_13.xml"
+                        End If
 	    	    end select
             End If
 	    End if
@@ -648,11 +659,13 @@ Dim xIdx		'堦帪INDEX
 	ReDim agSeikyuYMList(UBound(aplngSeikyuNoTbl,2))
 
     ReDim agFCZeeList(UBound(aplngSeikyuNoTbl,2))
+    ReDim agSeikyusyoKbnList(UBound(aplngSeikyuNoTbl,2))
 
 	for xIdx=0 to UBound(aplngSeikyuNoTbl,2)
 		agstrSeikyuNo = agstrSeikyuNo & aplngSeikyuNoTbl(0,xIdx) & ","
 		agSeikyuNoList(xIdx) = aplngSeikyuNoTbl(0,xIdx)
 		agSeikyuYMList(xIdx) = aplngSeikyuNoTbl(1,xIdx)
+        agSeikyusyoKbnList(xIdx) = aplngSeikyuNoTbl(3,xIdx)
         agFCZeeList(xIdx) = aplngSeikyuNoTbl(4,xIdx)
 	next
 
@@ -1083,6 +1096,7 @@ Dim xSql
 		agstrSeikyuYM = agSeikyuYMList(xIdx)	'惪媮擭寧		
 		agIntHeaderNoneFlg = 0
 		agIntMaxGyosuu = MAX_GYOSUU
+        agintSeikyusyoKbn = agSeikyusyoKbnList(xIdx)	'惪媮彂嬫暘
 		if Not(afCreateWkSeikyuNo(xSeikyuNo)) then
 			exit function
 		end if
@@ -1178,8 +1192,8 @@ Dim xUriageDateFr
 Dim xUriageDateTo
 Dim xTaisyoM
 Dim xTempTbl()
-Dim xZandakaManage      'TODO 巆崅娗棟嬫暘
-Dim xInvoiceOutMethod   'TODO 惪媮彂弌椡曽朄
+Dim xZandakaManage
+Dim xInvoiceOutMethod
 
 
 	afCreateWkSeikyuNo = False
@@ -1214,6 +1228,9 @@ Dim xInvoiceOutMethod   'TODO 惪媮彂弌椡曽朄
 	apYYYYMM = Left(apSimebi,7)
 	apZenSimebi = agKingakuData(KINGAKU_ZENSIMEBI,xKingakuIdx)
 	apFCShime = CInt(agKingakuData(KINGAKU_FCSIMEBI,xKingakuIdx))
+
+    Call csGetGetudoDate(Left(agKingakuData(KINGAKU_SIMEBI, xKingakuIdx),7), agKingakuData(KINGAKU_FCSIMEBI, xKingakuIdx), 1, xStartDay, xEndDay)              
+    apSeikyuShimebi = xEndDay '惪媮掲擔
 
     For xIdx2=0 to UBound(agMFcTbl,2)
         'M_FC娗棟2023偺庢摼寢壥偺拞偐傜丄張棟懳徾偺FC嫁皧閶艭D偺儗僐乕僪乮偺僀儞僨僢僋僗乯傪専嶕
@@ -1261,7 +1278,6 @@ Dim xInvoiceOutMethod   'TODO 惪媮彂弌椡曽朄
     agSyuturyokuTani = xGokeiHiduke + xGokeiShiire + xGokeiTenpo + (agintDenpyoTani * 8)
 
     '夵暸Key寁嶼梡
-    'TODO agPageKey
     Dim xPageTenpo
     Dim xPageSiiresaki
     Dim xPageSaisyukei
@@ -1382,8 +1398,8 @@ Dim xInvoiceOutMethod   'TODO 惪媮彂弌椡曽朄
 	Call asGetCommonInsertSql(apSeikyuNo,xZeeIdx,xKingakuIdx,xZerIdx)
 	'仛仛仛仛仛仛仛仛仛仛
 
-    '巆崅娗棟=1乮偡傞乯偐偮惪媮彂弌椡曽朄=1乮堦妵弌椡乯偺帪偺傒擖嬥僨乕僞傪庢摼
-    If xZandakaManage = 1 And xInvoiceOutMethod = 1 Then
+    '巆崅娗棟=1乮偡傞乯惪媮彂嬫暘=1:堦妵偺帪偺傒擖嬥僨乕僞傪庢摼 
+    If xZandakaManage = 1 And CLng(agintSeikyusyoKbn) = 1 Then
 
 	    '仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚
 	    '仚丂丂丂丂丂丂丂丂丂丂丂丂丂擖嬥柧嵶僨乕僞丂丂丂丂丂丂丂丂丂丂丂丂丂仚
@@ -1456,8 +1472,7 @@ Dim xInvoiceOutMethod   'TODO 惪媮彂弌椡曽朄
 	'仚丂丂丂丂丂丂丂丂丂巇擖柧嵶僨乕僞偲惪媮柧嵶僨乕僞丂丂丂丂丂丂丂丂丂仚
 	'仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚仚
 	'@@@@@@@@@@@@@@@@@@@@@@@@@@ 懳徾揦曑偲巇擖愭僨乕僞庢摼
-    'TODO 惪媮彂弌椡曽朄丗2 巇擖暘偲偦偺懠傪暘妱偟偰弌椡乮惪媮彂嬫暘丗3乯偺帪丄巇擖僨乕僞庢摼偺張棟偼捠傜側偄傛偆偵偡傞
-    'TODO 惪媮彂弌椡曽朄丗2 巇擖暘偲偦偺懠傪暘妱偟偰弌椡乮惪媮彂嬫暘丗2乯偺帪丄惪媮僨乕僞庢摼偺張棟偼捠傜側偄傛偆偵偡傞
+    
 	'SQL暥嶌惉
 	xSql = "SELECT W_懳徾揦曑.婇嬈CD,W_懳徾揦曑.揦曑CD,TenpoType,M_婇嬈巇擖愭.巇擖愭CD,IsNull(掲擔,0)"
 	xSql = xSql & " FROM ("
@@ -1495,116 +1510,122 @@ Dim xInvoiceOutMethod   'TODO 惪媮彂弌椡曽朄
 			call csSetPGSTATUS_Bar(1)
 		'仚仚仚丂Satus昞帵丂仚仚仚仚
 		'@@@@@@@@@@@@@@@@@@@@@@@@@@ 懳徾柧嵶僨乕僞偺弴彉偲僉乕庢摼
-	'仚S_巇擖揱昜HF
-		Select Case agintDenpyoTani
-		Case 0,1	'揱昜弌椡扨埵丗柧嵶,揱昜
-			xSql = "SELECT 1 AS MeisaiType,S_巇擖揱昜HF.婇嬈CD AS PKey1,S_巇擖揱昜HF.婇嬈揱昜斣崋 AS PKey2,0 AS PKey3"
-		'DEBUG梡
-		'	xSql = "SELECT TOP 1000 1 AS MeisaiType,S_巇擖揱昜HF.婇嬈CD AS PKey1,婇嬈揱昜斣崋 AS PKey2,0 AS PKey3"
-		Case 2	'揱昜弌椡扨埵丗崌寁偺傒
-			xSql = "SELECT 1 AS MeisaiType,S_巇擖揱昜HF.婇嬈CD AS PKey1,S_巇擖揱昜HF.婇嬈揱昜斣崋 AS PKey2,'' AS PKey3"
-		End Select
-		xSql = xSql & ",S_巇擖揱昜HF.揦曑CD AS 揦曑CD,S_巇擖揱昜HF.巇擖愭CD AS 巇擖愭CD,惛嶼巇擖擔 AS 擔晅,揱昜嬫暘 AS 嬫暘"
-		xSql = xSql & ",揦曑柤徧,巇擖愭柤徧"
-		xSql = xSql & ",揦曑揱昜奜惻懳徾嬥妟"
-        If apStartReducedTaxRateFlg Then
-            xSql = xSql & ",揦曑揱昜奜惻徚旓惻嬥妟 + 揦曑揱昜撪惻徚旓惻嬥妟 AS 徚旓惻"
-            xSql = xSql & ",揦曑揱昜崌寁嬥妟 - 揦曑揱昜撪惻徚旓惻嬥妟 AS 崌寁嬥妟"
-        Else
-            xSql = xSql & ",揦曑揱昜奜惻徚旓惻嬥妟 AS 徚旓惻"
-            xSql = xSql & ",揦曑揱昜崌寁嬥妟 AS 崌寁嬥妟"
-        End If
-        xSql = xSql & ",'亂揱昜寁亃'as 揱昜寁"
-        If apStartReducedTaxRateFlg Then
-            xSql = xSql & ",S_巇擖揱昜HF.曉昳尦擭寧 "
-            xSql = xSql & ",S_巇擖揱昜HF.惛嶼巇擖擔 "
-            xSql = xSql & ",NULL AS 徚旓惻棪"
-        End If
-		xSql = xSql & "  FROM S_巇擖揱昜HF"
-        If apStartReducedTaxRateFlg Then
-            xSql = xSql & " INNER JOIN S_巇擖揱昜惶轍F"
-            xSql = xSql & "    ON S_巇擖揱昜惶轍F.婇嬈CD       = S_巇擖揱昜HF.婇嬈CD"
-            xSql = xSql & "   AND S_巇擖揱昜惶轍F.婇嬈揱昜斣崋 = S_巇擖揱昜HF.婇嬈揱昜斣崋"
-        End If
-		xSql = xSql & " INNER JOIN"
-		xSql = xSql & "       (SELECT DISTINCT 懳徾揦曑婇嬈CD"
-		xSql = xSql & "             , 巇擖愭CD"
-		xSql = xSql & "             , 揦曑CD"
-		xSql = xSql & "          FROM O_FC惪媮彂柧嵶2023"
-		xSql = xSql & "         WHERE 婇嬈CD = " & apFCZerCd
-		xSql = xSql & "           AND 惪媮彂斣崋 = " & apSeikyuNo
-		'xSql = xSql & "           AND 巇擖愭CD <> 0"
-		xSql = xSql & "       ) WK_FC惪媮彂柧嵶"
-		xSql = xSql & "    ON CASE WHEN WK_FC惪媮彂柧嵶.懳徾揦曑婇嬈CD = 0"
-		xSql = xSql & "            THEN S_巇擖揱昜HF.婇嬈CD"
-		xSql = xSql & "            ELSE WK_FC惪媮彂柧嵶.懳徾揦曑婇嬈CD"
-		xSql = xSql & "        END = S_巇擖揱昜HF.婇嬈CD"
-		xSql = xSql & "   AND CASE WHEN WK_FC惪媮彂柧嵶.揦曑CD = 99999"
-		xSql = xSql & "            THEN S_巇擖揱昜HF.揦曑CD"
-		xSql = xSql & "            ELSE WK_FC惪媮彂柧嵶.揦曑CD"
-		xSql = xSql & "        END = S_巇擖揱昜HF.揦曑CD"
-		xSql = xSql & "   AND CASE WHEN WK_FC惪媮彂柧嵶.巇擖愭CD = 0"
-		xSql = xSql & "            THEN S_巇擖揱昜HF.巇擖愭CD"
-		xSql = xSql & "            ELSE WK_FC惪媮彂柧嵶.巇擖愭CD"
-		xSql = xSql & "        END = S_巇擖揱昜HF.巇擖愭CD"
-		xSql = xSql & "  LEFT JOIN"
-		xSql = xSql & "       M_揦曑"
-		xSql = xSql & "    ON M_揦曑.婇嬈CD = S_巇擖揱昜HF.婇嬈CD"
-		xSql = xSql & "   AND M_揦曑.揦曑CD = S_巇擖揱昜HF.揦曑CD"
-		xSql = xSql & "  LEFT JOIN"
-		xSql = xSql & "       M_巇擖愭"
-		xSql = xSql & "    ON M_巇擖愭.巇擖愭CD = S_巇擖揱昜HF.巇擖愭CD"
-		xSql = xSql & " WHERE S_巇擖揱昜HF.揱昜嬫暘 <> 2"
-		xSql = xSql & "   AND S_巇擖揱昜HF.巟暐嬫暘 = 0"
-		xTempFlg = False
-		For xIdx = 0 To UBound(xTenpoShiireData,2)
-			xShiireSimebi = CInt(xTenpoShiireData(4, xIdx))
-			If xShiireSimebi <> 0 Then
-		'DEBUG梡
-		'	If xShiireSimebi = 0 Then
-				xDate = Left(DateAdd("m", -1, agstrSeikyuYM),7)
-				If xShiireSimebi = 99 Then
-					If apFCShime = 99 Then
-						xDate = agstrSeikyuYM
-					End If
-				Else
-					If xShiireSimebi <= apFCShime Then
-						xFlg = 0
-					Else
-						xFlg = 1
-					End If
-				End If
-				Call csGetGetudoDate(xDate, xShiireSimebi, xFlg, xStartDay, xEndDay)
-				If xTempFlg Then
-					xSql = xSql & " OR "
-				Else
-					xSql = xSql & " AND ("
-					xTempFlg = True
-				End If
-				xSql = xSql & "(S_巇擖揱昜HF.婇嬈CD=" & xTenpoShiireData(0, xIdx)
-				xSql = xSql & " AND S_巇擖揱昜HF.揦曑CD=" & xTenpoShiireData(1, xIdx)
-				xSql = xSql & " AND S_巇擖揱昜HF.巇擖愭CD=" & xTenpoShiireData(3, xIdx)
-				xSql = xSql & " AND 惛嶼巇擖擔 BETWEEN '" & xStartDay & "' AND '" & xEndDay & "')"
-			End If
-		Next
-		If xTempFlg Then
-			xSql = xSql & ")"
-		End If
-	'仚UNION
-		xSql = xSql & " UNION "
+
+        xSql = ""
+        '惪媮彂嬫暘丗3乮巇擖暘埲奜偺傒乯偺帪丄巇擖僨乕僞庢摼偺張棟偼捠傜側偄傛偆偵偡傞
+        If CLng(agintSeikyusyoKbn) <> 3 Then
+	    '仚S_巇擖揱昜HF
+		    Select Case agintDenpyoTani
+		    Case 0,1	'揱昜弌椡扨埵丗柧嵶,揱昜
+			    xSql = "SELECT 1 AS MeisaiType,S_巇擖揱昜HF.婇嬈CD AS PKey1,S_巇擖揱昜HF.婇嬈揱昜斣崋 AS PKey2,0 AS PKey3"
+		    'DEBUG梡
+		    '	xSql = "SELECT TOP 1000 1 AS MeisaiType,S_巇擖揱昜HF.婇嬈CD AS PKey1,婇嬈揱昜斣崋 AS PKey2,0 AS PKey3"
+		    Case 2	'揱昜弌椡扨埵丗崌寁偺傒
+			    xSql = "SELECT 1 AS MeisaiType,S_巇擖揱昜HF.婇嬈CD AS PKey1,S_巇擖揱昜HF.婇嬈揱昜斣崋 AS PKey2,'' AS PKey3"
+		    End Select
+		    xSql = xSql & ",S_巇擖揱昜HF.揦曑CD AS 揦曑CD,S_巇擖揱昜HF.巇擖愭CD AS 巇擖愭CD,惛嶼巇擖擔 AS 擔晅,揱昜嬫暘 AS 嬫暘"
+		    xSql = xSql & ",揦曑柤徧,巇擖愭柤徧"
+		    xSql = xSql & ",揦曑揱昜奜惻懳徾嬥妟"
+            If apStartReducedTaxRateFlg Then
+                xSql = xSql & ",揦曑揱昜奜惻徚旓惻嬥妟 + 揦曑揱昜撪惻徚旓惻嬥妟 AS 徚旓惻"
+                xSql = xSql & ",揦曑揱昜崌寁嬥妟 - 揦曑揱昜撪惻徚旓惻嬥妟 AS 崌寁嬥妟"
+            Else
+                xSql = xSql & ",揦曑揱昜奜惻徚旓惻嬥妟 AS 徚旓惻"
+                xSql = xSql & ",揦曑揱昜崌寁嬥妟 AS 崌寁嬥妟"
+            End If
+            xSql = xSql & ",'亂揱昜寁亃'as 揱昜寁"
+            If apStartReducedTaxRateFlg Then
+                xSql = xSql & ",S_巇擖揱昜HF.曉昳尦擭寧 "
+                xSql = xSql & ",S_巇擖揱昜HF.惛嶼巇擖擔 "
+                xSql = xSql & ",NULL AS 徚旓惻棪"
+            End If
+		    xSql = xSql & "  FROM S_巇擖揱昜HF"
+            If apStartReducedTaxRateFlg Then
+                xSql = xSql & " INNER JOIN S_巇擖揱昜惶轍F"
+                xSql = xSql & "    ON S_巇擖揱昜惶轍F.婇嬈CD       = S_巇擖揱昜HF.婇嬈CD"
+                xSql = xSql & "   AND S_巇擖揱昜惶轍F.婇嬈揱昜斣崋 = S_巇擖揱昜HF.婇嬈揱昜斣崋"
+            End If
+		    xSql = xSql & " INNER JOIN"
+		    xSql = xSql & "       (SELECT DISTINCT 懳徾揦曑婇嬈CD"
+		    xSql = xSql & "             , 巇擖愭CD"
+		    xSql = xSql & "             , 揦曑CD"
+		    xSql = xSql & "          FROM O_FC惪媮彂柧嵶2023"
+		    xSql = xSql & "         WHERE 婇嬈CD = " & apFCZerCd
+		    xSql = xSql & "           AND 惪媮彂斣崋 = " & apSeikyuNo
+		    'xSql = xSql & "           AND 巇擖愭CD <> 0"
+		    xSql = xSql & "       ) WK_FC惪媮彂柧嵶"
+		    xSql = xSql & "    ON CASE WHEN WK_FC惪媮彂柧嵶.懳徾揦曑婇嬈CD = 0"
+		    xSql = xSql & "            THEN S_巇擖揱昜HF.婇嬈CD"
+		    xSql = xSql & "            ELSE WK_FC惪媮彂柧嵶.懳徾揦曑婇嬈CD"
+		    xSql = xSql & "        END = S_巇擖揱昜HF.婇嬈CD"
+		    xSql = xSql & "   AND CASE WHEN WK_FC惪媮彂柧嵶.揦曑CD = 99999"
+		    xSql = xSql & "            THEN S_巇擖揱昜HF.揦曑CD"
+		    xSql = xSql & "            ELSE WK_FC惪媮彂柧嵶.揦曑CD"
+		    xSql = xSql & "        END = S_巇擖揱昜HF.揦曑CD"
+		    xSql = xSql & "   AND CASE WHEN WK_FC惪媮彂柧嵶.巇擖愭CD = 0"
+		    xSql = xSql & "            THEN S_巇擖揱昜HF.巇擖愭CD"
+		    xSql = xSql & "            ELSE WK_FC惪媮彂柧嵶.巇擖愭CD"
+		    xSql = xSql & "        END = S_巇擖揱昜HF.巇擖愭CD"
+		    xSql = xSql & "  LEFT JOIN"
+		    xSql = xSql & "       M_揦曑"
+		    xSql = xSql & "    ON M_揦曑.婇嬈CD = S_巇擖揱昜HF.婇嬈CD"
+		    xSql = xSql & "   AND M_揦曑.揦曑CD = S_巇擖揱昜HF.揦曑CD"
+		    xSql = xSql & "  LEFT JOIN"
+		    xSql = xSql & "       M_巇擖愭"
+		    xSql = xSql & "    ON M_巇擖愭.巇擖愭CD = S_巇擖揱昜HF.巇擖愭CD"
+		    xSql = xSql & " WHERE S_巇擖揱昜HF.揱昜嬫暘 <> 2"
+		    xSql = xSql & "   AND S_巇擖揱昜HF.巟暐嬫暘 = 0"
+		    xTempFlg = False
+		    For xIdx = 0 To UBound(xTenpoShiireData,2)
+			    xShiireSimebi = CInt(xTenpoShiireData(4, xIdx))
+			    If xShiireSimebi <> 0 Then
+		    'DEBUG梡
+		    '	If xShiireSimebi = 0 Then
+				    xDate = Left(DateAdd("m", -1, agstrSeikyuYM),7)
+				    If xShiireSimebi = 99 Then
+					    If apFCShime = 99 Then
+						    xDate = agstrSeikyuYM
+					    End If
+				    Else
+					    If xShiireSimebi <= apFCShime Then
+						    xFlg = 0
+					    Else
+						    xFlg = 1
+					    End If
+				    End If
+				    Call csGetGetudoDate(xDate, xShiireSimebi, xFlg, xStartDay, xEndDay)
+				    If xTempFlg Then
+					    xSql = xSql & " OR "
+				    Else
+					    xSql = xSql & " AND ("
+					    xTempFlg = True
+				    End If
+				    xSql = xSql & "(S_巇擖揱昜HF.婇嬈CD=" & xTenpoShiireData(0, xIdx)
+				    xSql = xSql & " AND S_巇擖揱昜HF.揦曑CD=" & xTenpoShiireData(1, xIdx)
+				    xSql = xSql & " AND S_巇擖揱昜HF.巇擖愭CD=" & xTenpoShiireData(3, xIdx)
+				    xSql = xSql & " AND 惛嶼巇擖擔 BETWEEN '" & xStartDay & "' AND '" & xEndDay & "')"
+			    End If
+		    Next
+		    If xTempFlg Then
+			    xSql = xSql & ")"
+		    End If
+	    '仚UNION
+		    xSql = xSql & " UNION "
 		
-		'巇擖僨乕僞偑堦審傕側偐偭偨応崌
-		if xTempFlg = False then
-			xSql = ""
-		end if
-		
+		    '巇擖僨乕僞偑堦審傕側偐偭偨応崌
+		    if xTempFlg = False then
+			    xSql = ""
+		    end if
+        End If
+
+
 	'仚O_FC惪媮彂柧嵶2023
 		Select Case agintDenpyoTani
 		Case 0,1	'揱昜弌椡扨埵丗柧嵶,揱昜
 			xSql = xSql & "SELECT 2 AS MeisaiType,O_FC惪媮彂柧嵶2023.懳徾揦曑婇嬈CD AS PKey1,惪媮彂斣崋 AS PKey2,峴斣崋 AS PKey3"
 			xSql = xSql & ",O_FC惪媮彂柧嵶2023.揦曑CD AS 揦曑CD,999999999 AS 巇擖愭CD,擔晅,柧嵶嬫暘 AS 嬫暘"
 			xSql = xSql & ",揦曑柤徧,'' AS 巇擖愭柤徧"
-			xSql = xSql & ",惪媮嬥妟,徚旓惻,0"
+			xSql = xSql & ",惪媮嬥妟,徚旓惻,0 AS 揱昜寁"
             If apStartReducedTaxRateFlg Then
                 xSql = xSql & ",惪媮崁栚"
                 xSql = xSql & ",'' AS 曉昳尦擭寧"
@@ -1640,7 +1661,7 @@ Dim xInvoiceOutMethod   'TODO 惪媮彂弌椡曽朄
 				xSql = xSql & ",O_FC惪媮彂柧嵶2023.揦曑CD AS 揦曑CD,999999999 AS 巇擖愭CD,擔晅,柧嵶嬫暘 AS 嬫暘"
 				xSql = xSql & ",揦曑柤徧,'' AS 巇擖愭柤徧"
 			End Select
-			xSql = xSql & ",SUM(惪媮嬥妟),SUM(徚旓惻),0"
+			xSql = xSql & ",SUM(惪媮嬥妟) AS 惪媮嬥妟,SUM(徚旓惻) AS 徚旓惻,0 AS 揱昜寁"
             If apStartReducedTaxRateFlg Then
                 xSql = xSql & ",惪媮崁栚"
                 xSql = xSql & ",'' AS 曉昳尦擭寧"
@@ -1981,7 +2002,7 @@ Dim xInvoiceOutMethod   'TODO 惪媮彂弌椡曽朄
                         If apStartReducedTaxRateFlg Then
                             xSql = xSql & ",曉昳尦擭寧 ,巇擖擔, 徚旓惻棪 , 揱昜曗懌 "
                         End If
-                        xSql = xSql & ",揔奿惪媮彂敪峴帠嬈幰搊榐斣崋,惪媮徚旓惻寁嶼曽朄 "
+                        xSql = xSql & ",揔奿惪媮彂敪峴帠嬈幰搊榐斣崋,惪媮徚旓惻寁嶼曽朄,草无步棙梡壜斲爷景嫁嬫暘 "
                         xSql = xSql & ") "
 						xSql = xSql & " SELECT '" & CStr(Session.SessionID) & "','" & agstrSystemDate & "'," & apSeikyuNo
 						xSql = xSql & ",'" & agZerData(ZER_YUUBIN,xZerIdx) & "'"
@@ -2049,7 +2070,6 @@ Dim xInvoiceOutMethod   'TODO 惪媮彂弌椡曽朄
                             xSql = xSql & "           END "
                             xSql = xSql & "      ELSE CASE WHEN 徚旓惻寁嶼曽朄嬫暘 = 1 "
                             xSql = xSql & "                THEN CASE WHEN 徚旓惻嬫暘 = 1 "
-                            'TODO 抂悢張棟
                             xSql = xSql & "                          THEN dbo.fn_嬥妟寁嶼_惍悢抂悢張棟(揦曑惻敳扨壙 * 巇擖悢検,崌寁抂悢寘悢,崌寁抂悢張棟嬫暘) "
                             xSql = xSql & "                          ELSE 揦曑巇擖嬥妟 "
                             xSql = xSql & "                     END "
@@ -2064,7 +2084,6 @@ Dim xInvoiceOutMethod   'TODO 惪媮彂弌椡曽朄
 						        xSql = xSql & ",       揦曑巇擖嬥妟"
                             End If
                         End If
-                        'TODO 巇擖僨乕僞偺惻崬嬥妟偼丠
 						xSql = xSql & ",0"						'惻崬嬥妟
 						xSql = xSql & ",0"						'徚旓惻
 						xSql = xSql & ",0"						'揱昜枃悢
@@ -2085,11 +2104,50 @@ Dim xInvoiceOutMethod   'TODO 惪媮彂弌椡曽朄
                             xSql = xSql & ",'" & xSeisanYMD & "'"       '惛嶼擭寧擔
                             xSql = xSql & ",徚旓惻棪,揱昜曗懌"
                         End If
-                           
-                        'TODO 掲擔擖偭偰偄傞曄悢 apSimebi case when?     
-                        xSql = xSql & ",'" & agZerData(ZER_INVOICENUMBER,xZerIdx) & "'"
+
+                        '惪媮掲擔偑M_狠嫩百丏揔奿惪媮彂奐巒擔埲崀側傜儚乕僋僥乕僽儖偵揔奿惪媮彂敪峴帠嬈幰搊榐斣崋傪搊榐
+                        If CDate(apSeikyuShimebi) >= CDate(apstrInvoiceStartDate) Then 
+                            xSql = xSql & ",'" & agZerData(ZER_INVOICENUMBER,xZerIdx) & "'" '揔奿惪媮彂敪峴帠嬈幰搊榐斣崋
+                        Else
+                            xSql = xSql & ",''"
+                        End If                  
+                        
                         xSql = xSql & "," & apIntSeikyuTaxCalcMethod	'惪媮徚旓惻寁嶼曽朄
                         
+                        '草无步棙梡壜斲爷景嫁嬫暘搊榐敾掕
+                        Select Case CLng(agintSeikyusyoKbn) '惪媮彂嬫暘
+                            Case 1 '堦妵
+                                If CDate(apSeikyuShimebi) >= CDate(apstrInvoiceStartDate) Then
+                                '惪媮掲擔偑揔奿惪媮彂奐巒擔埲崀偺応崌
+                                    If agZerData(ZER_INVOICENUMBER,xZerIdx) = "" Then
+                                    '揔奿惪媮彂敪峴帠嬈幰搊榐斣崋偑庢摼偱偒側偄応崌
+                                        xSql = xSql & ",1" '草无步棙梡壜斲爷景嫁嬫暘 1:晄壜儊僢僙乕僕
+                                    Else 
+                                        xSql = xSql & ",0" '草无步棙梡壜斲爷景嫁嬫暘 0:弌椡偟側偄   
+                                    End If
+                                Else
+                                '惪媮掲擔偑揔奿惪媮彂奐巒擔傛傝慜偺応崌
+                                    xSql = xSql & ",0" '草无步棙梡壜斲爷景嫁嬫暘 0:弌椡偟側偄   
+                                End If
+
+                            Case 2 '巇擖暘偺傒
+                                If CDate(apSeikyuShimebi) >= CDate(apstrInvoiceStartDate) Then
+                                    If agZerData(ZER_INVOICENUMBER,xZerIdx) = "" Then
+                                    '揔奿惪媮彂敪峴帠嬈幰搊榐斣崋偑庢摼偱偒側偄応崌
+                                        xSql = xSql & ",1" '草无步棙梡壜斲爷景嫁嬫暘 1:晄壜儊僢僙乕僕
+                                    Else                  
+                                        If CLng(apIntShiireTaxCalcUnit) = 1 Then '巇擖暘徚旓惻寁嶼扨埵偑1:惪媮扨埵偺応崌                       
+                                            xSql = xSql & ",2" '草无步棙梡壜斲爷景嫁嬫暘 2:巇擖暘徚旓惻寁嶼扨埵偑惪媮偺儊僢僙乕僕
+                                        Else  '巇擖暘徚旓惻寁嶼扨埵偑2:揱昜扨埵偺応崌
+                                            xSql = xSql & ",3" '草无步棙梡壜斲爷景嫁嬫暘 3:巇擖暘徚旓惻寁嶼扨埵偑揱昜偺儊僢僙乕僕
+                                        End If  
+                                    End If
+                                Else
+                                    '惪媮掲擔偑揔奿惪媮彂奐巒擔傛傝慜偺応崌
+                                    xSql = xSql & ",0" '草无步棙梡壜斲爷景嫁嬫暘 0:弌椡偟側偄   
+                                End If
+                        End Select
+
 						xSql = xSql & " FROM "
 						xSql = xSql & "(SELECT HF.婇嬈CD, "
 						xSql = xSql & "        CASE WHEN wk_揱昜僿僢僟.峴斣崋 = 0 THEN NULL ELSE MF.巇擖悢検     END AS 巇擖悢検 , "
@@ -2533,13 +2591,9 @@ Dim xInvoiceOutMethod   'TODO 惪媮彂弌椡曽朄
 						xSql = xSql & ",-1"					'巇擖悢検
 						xSql = xSql & ",''"					'扨壙扨埵柤徧
 
-                        'TODO 屄暿惪媮僨乕僞偺徚旓惻偼弌椡偟側偄
-						'xSql = xSql & "," & xShohizei		'徚旓惻
+                        '屄暿惪媮僨乕僞偺徚旓惻偼弌椡偟側偄
                         xSql = xSql & ",NULL"		        '徚旓惻
-
-						'xSql = xSql & "," & xKingaku		'惪媮嬥妟
-						'xSql = xSql & "," & xZeikomi		'嬥妟
-                        
+                      
                         If CLng(apIntSeikyuTaxCalcMethod) = 1 Then
                             '惪媮徚旓惻寁嶼曽朄偑1:惻敳嬥妟偺愊傒忋偘 偺応崌
                             xSql = xSql & "," & xKingaku	'惻敳嬥妟
@@ -2964,7 +3018,7 @@ Dim xInvoiceOutMethod   'TODO 惪媮彂弌椡曽朄
 		    End If
 	    Next
         
-        'TODO 晄壽惻懳徾崌寁偺捛壛 弌椡枹妋擣
+        '晄壽惻懳徾崌寁偺捛壛
         For xIdx = 0 to UBound(agSeikyuGokeiData,2)
 		    If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
 			    If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "亂晄壽惻懳徾崌寁亃" And CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) <> 0 Then
@@ -3132,7 +3186,7 @@ Sub asGetCommonInsertSql(xSeikyuNo,xZeeIdx,xKingakuIdx,xZerIdx)
 	apCommonSql = apCommonSql & ",怳崬岥嵗,惪媮愭梄曋斣崋,惪媮愭廧強侾,惪媮愭廧強俀,惪媮愭揹榖斣崋,惪媮愭FAX斣崋"
 	apCommonSql = apCommonSql & ",惪媮愭柤徧,惪媮掲擔,惪媮愭婇嬈CD,慜夞惪媮妟,擖嬥妟,怳崬庤悢椏,挷惍妟,嵎堷孞墇嬥妟,崱夞惪媮妟"
     apCommonSql = apCommonSql & ",崱夞惪媮徚旓惻妟,崱夞惪媮妟崌寁,巟暐婜擔,惪媮徚旓惻寁嶼曽朄,揔奿惪媮彂敪峴帠嬈幰搊榐斣崋"
-    apCommonSql = apCommonSql & ",揦曑CD,揦曑柤徧,巇擖愭CD,巇擖愭柤徧,揱昜斣崋"
+    apCommonSql = apCommonSql & ",草无步棙梡壜斲爷景嫁嬫暘,揦曑CD,揦曑柤徧,巇擖愭CD,巇擖愭柤徧,揱昜斣崋"
 	apCommonSql = apCommonSql & ",擔晅,峴斣崋,崁栚,悢検,扨壙扨埵,扨壙,惻敳嬥妟,惻崬嬥妟,徚旓惻,揱昜枃悢,昞帵弴,庬暿"
 	apCommonSql = apCommonSql & ",夵暸Key,婇嬈CD,婇嬈怘嵽CD,嬈幰怘嵽CD"
     If apStartReducedTaxRateFlg Then
@@ -3179,7 +3233,59 @@ Sub asGetCommonInsertSql(xSeikyuNo,xZeeIdx,xKingakuIdx,xZerIdx)
 	apCommonSql = apCommonSql & "," & agKingakuData(KINGAKU_SEIKYUKEI,xKingakuIdx)
 	apCommonSql = apCommonSql & ",'" & agKingakuData(KINGAKU_SIHARAIBIRPT,xKingakuIdx) & "'"
     apCommonSql = apCommonSql & "," & apIntSeikyuTaxCalcMethod '惪媮徚旓惻寁嶼曽朄
-    apCommonSql = apCommonSql & ",'" & agZerData(ZER_INVOICENUMBER,xZerIdx) & "'" '揔奿惪媮彂敪峴帠嬈幰搊榐斣崋
+
+    '惪媮掲擔偑M_狠嫩百丏揔奿惪媮彂奐巒擔埲崀側傜儚乕僋僥乕僽儖偵揔奿惪媮彂敪峴帠嬈幰搊榐斣崋傪搊榐
+    If CDate(apSeikyuShimebi) >= CDate(apstrInvoiceStartDate) Then 
+        apCommonSql = apCommonSql & ",'" & agZerData(ZER_INVOICENUMBER,xZerIdx) & "'" '揔奿惪媮彂敪峴帠嬈幰搊榐斣崋
+    Else
+        apCommonSql = apCommonSql &  ",''"
+    End If
+    
+    Select Case CLng(agintSeikyusyoKbn) '惪媮彂嬫暘
+        Case 1 '堦妵
+            If CDate(apSeikyuShimebi) >= CDate(apstrInvoiceStartDate) Then
+            '惪媮掲擔偑揔奿惪媮彂奐巒擔埲崀偺応崌
+                If agZerData(ZER_INVOICENUMBER,xZerIdx) = "" Or CLng(agintDenpyoTani) = 2 Then
+                '揔奿惪媮彂敪峴帠嬈幰搊榐斣崋偑庢摼偱偒側偄丄傑偨偼揱昜扨埵丗崌寁偺傒
+                    apCommonSql = apCommonSql & ",1" '草无步棙梡壜斲爷景嫁嬫暘 1:晄壜儊僢僙乕僕
+                Else 
+                    apCommonSql = apCommonSql & ",0" '草无步棙梡壜斲爷景嫁嬫暘 0:弌椡偟側偄   
+                End If
+            Else
+            '惪媮掲擔偑揔奿惪媮彂奐巒擔傛傝慜偺応崌
+                apCommonSql = apCommonSql & ",0" '草无步棙梡壜斲爷景嫁嬫暘 0:弌椡偟側偄   
+            End If
+
+        Case 2 '巇擖暘偺傒
+            If CDate(apSeikyuShimebi) >= CDate(apstrInvoiceStartDate) Then
+                If agZerData(ZER_INVOICENUMBER,xZerIdx) = "" Or CLng(agintDenpyoTani) = 2  Then
+                '揔奿惪媮彂敪峴帠嬈幰搊榐斣崋偑庢摼偱偒側偄丄傑偨偼揱昜扨埵丗崌寁偺傒
+                    apCommonSql = apCommonSql & ",1" '草无步棙梡壜斲爷景嫁嬫暘 1:晄壜儊僢僙乕僕
+                Else                  
+                    If CLng(apIntShiireTaxCalcUnit) = 1 Then '巇擖暘徚旓惻寁嶼扨埵偑1:惪媮扨埵偺応崌                       
+                        apCommonSql = apCommonSql & ",2" '草无步棙梡壜斲爷景嫁嬫暘 2:巇擖暘徚旓惻寁嶼扨埵偑惪媮偺儊僢僙乕僕
+                    Else  '巇擖暘徚旓惻寁嶼扨埵偑2:揱昜扨埵偺応崌
+                        apCommonSql = apCommonSql & ",3" '草无步棙梡壜斲爷景嫁嬫暘 3:巇擖暘徚旓惻寁嶼扨埵偑揱昜偺儊僢僙乕僕
+                    End If  
+                End If
+            Else
+                '惪媮掲擔偑揔奿惪媮彂奐巒擔傛傝慜偺応崌
+                apCommonSql = apCommonSql & ",0" '草无步棙梡壜斲爷景嫁嬫暘 0:弌椡偟側偄   
+            End If         
+
+        Case 3 '巇擖暘埲奜偺傒
+            If CDate(apSeikyuShimebi) >= CDate(apstrInvoiceStartDate) Then
+                If agZerData(ZER_INVOICENUMBER,xZerIdx) = "" Then
+                '揔奿惪媮彂敪峴帠嬈幰搊榐斣崋偑庢摼偱偒側偄応崌
+                    apCommonSql = apCommonSql & ",1" '草无步棙梡壜斲爷景嫁嬫暘 1:晄壜儊僢僙乕僕
+                Else 
+                    apCommonSql = apCommonSql & ",0" '草无步棙梡壜斲爷景嫁嬫暘 0:弌椡偟側偄   
+                End If
+            Else
+            '惪媮掲擔偑揔奿惪媮彂奐巒擔傛傝慜偺応崌
+                apCommonSql = apCommonSql & ",0" '草无步棙梡壜斲爷景嫁嬫暘 0:弌椡偟側偄   
+            End If
+    End Select
 
 End Sub
 
@@ -3247,7 +3353,6 @@ Dim xTempFlg
 		Call asGetShiireShohizei(xZeeIdx,xBakTenpoCd,xBakShiireCd,xBakHiduke,IRE_HIDUKE)
 		apKingaku(KEY_HIDUKE) = apKingaku(IRE_HIDUKE)
 
-        'TODO 偙偙丠
 		apShohizei(KEY_HIDUKE) = apShohizei(IRE_HIDUKE)
 		If apKingaku(IRE_HIDUKE) <> 0 Then
 			If Right(xBakHiduke, 2) = "99" Then
