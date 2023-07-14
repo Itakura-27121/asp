@@ -23,6 +23,7 @@
 '*              : Rev 17.2.27  当月請求金額の計算ﾁｪｯｸ処理追加 by 末永
 '*              : Rev 19.10.3  No.18_015 軽減税率対応(s-57)  by 吉村
 '*              : Rev 22.6.15　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
+'*              : Rev 23.7.12　V2A9-467 アスピットからの請求書におけるレイアウト変更（s-1211） by 横尾
 '************************************************************************
 'デバッグログ用
 agblnDebugMode = False
@@ -70,7 +71,7 @@ function ajSubmit(){
 	}
 
     //適格請求書開始前の場合
-	if(!frmUpdate.hidAfterTekikaku.value){
+	if(frmUpdate.hidAfterTekikaku.value == "False"){
 
 	    //---「cfChgStrToNum」の戻り値がnullの場合、エラー
 	    if (cfChgStrToNum(frmUpdate.txtZengetsuTyouseiSyouhizeigaku.value) == null){
@@ -147,7 +148,7 @@ function ajKeisan(){
     idZenGokei.innerText = frmUpdate.txtZenGokei.value;
 
     //適格請求書開始後の場合
-    if(frmUpdate.hidAfterTekikaku.value){
+    if(frmUpdate.hidAfterTekikaku.value == "True"){
 	
         //標準税率対象合計を計算して設定
         frmUpdate.txtHyojunGokei.value = cfChgStrToNum(frmUpdate.txtGokei.value) + cfChgStrToNum(frmUpdate.txtZenGokei.value);
@@ -155,7 +156,7 @@ function ajKeisan(){
         idHyojunGokei.innerText = frmUpdate.txtHyojunGokei.value;
         
         //標準税率消費税を計算して設定
-        frmUpdate.txtHyojunZeigaku.value = cfChgStrToNum(frmUpdate.txtHyojunGokei.value) * cfChgStrToNum(frmUpdate.hidTaxRateTou.value) / 100;
+        frmUpdate.txtHyojunZeigaku.value = csRoundNumber(cfChgStrToNum(frmUpdate.txtHyojunGokei.value) * cfChgStrToNum(frmUpdate.hidTaxRateTou.value) / 100, 1, 1);
         cfFormatNumber(frmUpdate.txtHyojunZeigaku, 9, 0, 1, false);
         idHyojunZeigaku.innerText = frmUpdate.txtHyojunZeigaku.value;
         	   
@@ -208,7 +209,7 @@ function asReset() {
 	idZenGokei.innerText = frmUpdate.txtZenGokei.value;
 
     //適格請求書開始後の場合
-	if(frmUpdate.hidAfterTekikaku.value){
+	if(frmUpdate.hidAfterTekikaku.value == "True"){
 	 
 	    // 標準税率対象合計に初期表示時金額を設定
 	    frmUpdate.txtHyojunGokei.value = csRoundNumber(frmUpdate.hidHyojunGokei.value, 1, 1);
