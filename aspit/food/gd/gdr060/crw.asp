@@ -598,7 +598,11 @@ Dim xWHERE
             Else
                 If apintLayoutFormatType <> CInt(xTempArray(0,idx)) Then
                     '新旧フォーマット混在エラー
-                    apintErrCd = 20
+                    If CInt(xTempArray(0,idx)) = 2 Then
+                        apintErrCd = 21
+                    Else
+                        apintErrCd = 20
+                    End If
                     Call csOutputLogTxt(err.number, "afCreateWk-3(crw.asp):新旧フォーマット混在エラー【SQL】" & xSQL, "Error","gdr060")
                     Call asDisplayMsg
                     Exit Function
@@ -1330,9 +1334,13 @@ Dim xWHERE
                        ((CStr(agvalSeikyusyoData(7, i)) >= apstrInvoiceStartDate        And apintLayoutFormatType = 0)  Or _
                         (CStr(agvalSeikyusyoData(7, i)) <  apstrInvoiceStartDate         And apintLayoutFormatType = 2)) Then
                         '新旧フォーマット混在エラー
-                        apintErrCd = 20
-                        Call csOutputLogTxt(err.number, "afCreateWk-5(crw.asp):新旧フォーマット混在エラー【SQL】" & xSQL, "Error","gdr060")
-                        Call asDisplayMsg()
+                        If apintLayoutFormatType = 2 Then
+                            apintErrCd = 21
+                        Else
+                            apintErrCd = 20
+                        End If
+                        Call csOutputLogTxt(err.number, "afCreateWk-3(crw.asp):新旧フォーマット混在エラー【SQL】" & xSQL, "Error","gdr060")
+                        Call asDisplayMsg
                         Exit Function
                     End If
                 End If
@@ -2085,32 +2093,43 @@ On Error Resume Next
 	If aglngKigyoKbn = "3" Then	'企業
 		'企業請求の場合
 		if CStr(Request("hidWebFlg")) = "1" then 'ﾕｰｻﾞ機能
-            If apintLayoutFormatType = 1 Then
+            Select Case apintLayoutFormatType
+            Case 2
+                xobjSvf.pLayoutFileName = "gdr100t_1.xml"
+            Case 1
                 xobjSvf.pLayoutFileName = "gdr100k_1.xml"
-            Else
+            Case Else
                 xobjSvf.pLayoutFileName = "gdr100_1.xml"
-            End If
+            End Select
 		else
-            If apintLayoutFormatType = 1 Then
+            Select Case apintLayoutFormatType
+            Case 2
+                xobjSvf.pLayoutFileName = "gdr060t_1.xml"
+            Case 1
                 xobjSvf.pLayoutFileName = "gdr060k_1.xml"
-            Else
+            Case Else
                 xobjSvf.pLayoutFileName = "gdr060_1.xml"
-            End If
-		end if
+            End Select
 	Else
 		'仕入先、メーカー請求の場合
 		if CStr(Request("hidWebFlg")) = "1" then 'ﾕｰｻﾞ機能
-            If apintLayoutFormatType = 1 Then
+            Select Case apintLayoutFormatType
+            Case 2
+                xobjSvf.pLayoutFileName = "gdr100t_2.xml"
+            Case 1
                 xobjSvf.pLayoutFileName = "gdr100k_2.xml"
-            Else
+            Case Else
                 xobjSvf.pLayoutFileName = "gdr100_2.xml"
-            End If
+            End Select
 		else
-            If apintLayoutFormatType = 1 Then
+            Select Case apintLayoutFormatType
+            Case 2
+                xobjSvf.pLayoutFileName = "gdr060t_2.xml"
+            Case 1
                 xobjSvf.pLayoutFileName = "gdr060k_2.xml"
-            Else
+            Case Else
                 xobjSvf.pLayoutFileName = "gdr060_2.xml"
-            End If
+            End Select
 		end if
 	End If
 	'データ抽出SQL
