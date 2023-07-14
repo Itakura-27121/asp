@@ -2059,10 +2059,11 @@ On Error Resume Next
 	    xSql = xSql & ", 前月残高 AS 前回請求額"
 	If apintLayoutFormatType = 2 Then
 	    xSql = xSql & ", '10%対象合計'+'10%消費税' AS 今回請求額"
+	    xSql = xSql & ", 前月残高-(入金金額+値引金額+振込手数料金額)+'10%対象合計'+'10%消費税' AS 合計請求額"
 	Else
 	    xSql = xSql & ", 当月請求額 AS 今回請求額"
+	    xSql = xSql & ", 前月残高+前月課金差額-(入金金額+値引金額+振込手数料金額)+当月請求額 AS 合計請求額"
 	End If
-	xSql = xSql & ", 前月残高+前月課金差額-(入金金額+値引金額+振込手数料金額)+当月請求額 AS 合計請求額"
 	Select Case apintLayoutFormatType
     Case 2
         xSQL = xSQL & " FROM [SVD_請求書t] WITH(NOLOCK) "
