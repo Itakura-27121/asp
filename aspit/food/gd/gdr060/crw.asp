@@ -1678,8 +1678,8 @@ Dim xWHERE
                     xSQL = xSQL & ",'" & agvalSeikyusyoData(28, i) & "' AS 発行日"
                     If apintLayoutFormatType = 2 Then
                         xSQL = xSQL & ",'" & apstrOrderNum & "'"
-                        xSQL = xSQL & ",'" & agvalSeikyusyoData(30, i) & "'"
-                        xSQL = xSQL & ",'" & agvalSeikyusyoData(31, i) & "'"
+                        xSQL = xSQL & "," & agvalSeikyusyoData(30, i) & "
+                        xSQL = xSQL & "," & agvalSeikyusyoData(31, i) & "
                     End If
                     xSQL = xSQL & " FROM (SELECT * FROM D_請求書履歴明細 WHERE 請求書番号 ='" & agvalSeikyusyoData(6, i) & "')"
                     xSQL = xSQL & " AS D_請求書履歴明細 "
@@ -1771,7 +1771,7 @@ Dim xWHERE
 							xSQL = xSQL & "," & 99999 - Clng(idx)	'予約行番号(システム明細項目1：9974)から添字値を引いて行番号とする
 							xSQL = xSQL & ",0," & apstrValue & ",1,0,0,'" & agvalSeikyusyoData(28, i) & "'" 
 							If apintLayoutFormatType = 2 Then
-							    xSQL = xSQL & ",'" & apstrOrderNum & "','" & agvalSeikyusyoData(30, i) & "','" & agvalSeikyusyoData(31, i) & "' "
+							    xSQL = xSQL & ",'" & apstrOrderNum & "'," & agvalSeikyusyoData(30, i) & "," & agvalSeikyusyoData(31, i) & "
 							End If
 							xSQL = xSQL & ") "
                             Call csWriteDebugLog("afCreateWk-10(crw.asp)", "【SQL】" & xSQL)
@@ -2033,6 +2033,7 @@ Function afOpenRpt()
 '*  更新履歴	: 2006/01/17 Ver 001 版数を001とする  by toho大森
 '*				: 2010/04/09 Ver 002 SVF化 by 鈴木
 '*              : Rev 19.9.24 No.18_015 軽減税率対応(s-57)  by 吉村
+'*              : Rev 23.7.13 V2A9-467 アスピットからの請求書におけるレイアウト変更(s-1211) by 山下
 '************************************************************************
 	Dim xSql
 	Dim xobjSvf
@@ -2058,8 +2059,8 @@ On Error Resume Next
 	End If
 	    xSql = xSql & ", 前月残高 AS 前回請求額"
 	If apintLayoutFormatType = 2 Then
-	    xSql = xSql & ", '10%対象合計'+'10%消費税' AS 今回請求額"
-	    xSql = xSql & ", 前月残高-(入金金額+値引金額+振込手数料金額)+'10%対象合計'+'10%消費税' AS 合計請求額"
+	    xSql = xSql & ", [10%対象合計]+[10%消費税] AS 今回請求額"
+	    xSql = xSql & ", 前月残高-(入金金額+値引金額+振込手数料金額)+[10%対象合計]+[10%消費税] AS 合計請求額"
 	Else
 	    xSql = xSql & ", 当月請求額 AS 今回請求額"
 	    xSql = xSql & ", 前月残高+前月課金差額-(入金金額+値引金額+振込手数料金額)+当月請求額 AS 合計請求額"
@@ -2111,6 +2112,7 @@ On Error Resume Next
             Case Else
                 xobjSvf.pLayoutFileName = "gdr060_1.xml"
             End Select
+        End If
 	Else
 		'仕入先、メーカー請求の場合
 		if CStr(Request("hidWebFlg")) = "1" then 'ﾕｰｻﾞ機能
