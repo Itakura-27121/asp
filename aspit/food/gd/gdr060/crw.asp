@@ -1384,7 +1384,12 @@ Dim xWHERE
                         xWHERE = xWHERE & " ("
                         '                          ▽▽▽ 当月明細 ▽▽▽
                         xWHERE = xWHERE & "     (    D_請求書履歴明細.明細名称 <> ''"
-                        xWHERE = xWHERE & "      AND D_請求書履歴明細.行番号 < 9974"
+                        '適格請求書対応フォーマットでは行番号:9971(食の安心情報値引き)を表示する
+                        If apintLayoutFormatType = 2 Then
+                            xWHERE = xWHERE & "      AND D_請求書履歴明細.行番号 < 9974"
+                        Else
+                            xWHERE = xWHERE & "      AND (D_請求書履歴明細.行番号 < 9974 AND D_請求書履歴明細.行番号 <> 9971) "
+                        End If
                         xWHERE = xWHERE & "      AND D_請求書履歴明細.前月ﾌﾗｸﾞ = 0"
                         xWHERE = xWHERE & "      AND ( (D_請求書履歴明細.課金区分 NOT IN (0, 9) AND IsNull(D_請求書履歴明細.元請求金額, 0) <> 0) OR D_請求書履歴明細.課金区分 IN (0, 9) )"
                         xWHERE = xWHERE & "     )"
@@ -1392,7 +1397,12 @@ Dim xWHERE
                         xWHERE = xWHERE & "     OR "
                         '                          ▼▼▼ 前月明細 ▼▼▼
                         xWHERE = xWHERE & "     (    D_請求書履歴明細.明細名称 <> ''"
-                        xWHERE = xWHERE & "      AND D_請求書履歴明細.行番号 < 9974"
+                        '適格請求書対応フォーマットでは行番号:9971(食の安心情報値引き)を表示する
+                        If apintLayoutFormatType = 2 Then
+                            xWHERE = xWHERE & "      AND D_請求書履歴明細.行番号 < 9974"
+                        Else
+                            xWHERE = xWHERE & "      AND (D_請求書履歴明細.行番号 < 9974 AND D_請求書履歴明細.行番号 <> 9971) "
+                        End If
                         xWHERE = xWHERE & "      AND D_請求書履歴明細.前月ﾌﾗｸﾞ = 1"
                         If xZenSaikeisan = 0 Then
                             If xDiffTukaMoney = 0 Then
@@ -1662,11 +1672,14 @@ Dim xWHERE
                     xSQL = xSQL & ",D_請求書履歴明細.調整ﾌﾗｸﾞ"
                     xSQL = xSQL & ",CASE"
                     xSQL = xSQL & " WHEN D_請求書履歴明細.前月ﾌﾗｸﾞ=1 AND D_請求書履歴明細.明細名称=''"
-                    '追加まだ07/13
-                    If apintLayoutFormatType = 1 Then
-                        xSQL = xSQL & " THEN 90000"
+                    If apintLayoutFormatType = 2 Then
+                        xSQL = xSQL & " THEN 80000"
                     Else
-                        xSQL = xSQL & " THEN 10000"
+                        If apintLayoutFormatType = 1 Then
+                            xSQL = xSQL & " THEN 90000"
+                        Else
+                            xSQL = xSQL & " THEN 10000"
+                        End If
                     End If
                     xSQL = xSQL & " ELSE D_請求書履歴明細.行番号"
                     xSQL = xSQL & " END AS 行番号"
@@ -1678,8 +1691,8 @@ Dim xWHERE
                     xSQL = xSQL & ",'" & agvalSeikyusyoData(28, i) & "' AS 発行日"
                     If apintLayoutFormatType = 2 Then
                         xSQL = xSQL & ",'" & apstrOrderNum & "'"
-                        xSQL = xSQL & "," & agvalSeikyusyoData(30, i) & "
-                        xSQL = xSQL & "," & agvalSeikyusyoData(31, i) & "
+                        xSQL = xSQL & "," & agvalSeikyusyoData(30, i) & " AS [10%対象合計]"
+                        xSQL = xSQL & "," & agvalSeikyusyoData(31, i) & " AS [10%消費税]"
                     End If
                     xSQL = xSQL & " FROM (SELECT * FROM D_請求書履歴明細 WHERE 請求書番号 ='" & agvalSeikyusyoData(6, i) & "')"
                     xSQL = xSQL & " AS D_請求書履歴明細 "
@@ -1771,7 +1784,7 @@ Dim xWHERE
 							xSQL = xSQL & "," & 99999 - Clng(idx)	'予約行番号(システム明細項目1：9974)から添字値を引いて行番号とする
 							xSQL = xSQL & ",0," & apstrValue & ",1,0,0,'" & agvalSeikyusyoData(28, i) & "'" 
 							If apintLayoutFormatType = 2 Then
-							    xSQL = xSQL & ",'" & apstrOrderNum & "'," & agvalSeikyusyoData(30, i) & "," & agvalSeikyusyoData(31, i) & "
+							    xSQL = xSQL & ",'" & apstrOrderNum & "'," & agvalSeikyusyoData(30, i) & "," & agvalSeikyusyoData(31, i) & " "
 							End If
 							xSQL = xSQL & ") "
                             Call csWriteDebugLog("afCreateWk-10(crw.asp)", "【SQL】" & xSQL)
