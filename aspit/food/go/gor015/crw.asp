@@ -265,8 +265,60 @@ function afPreview()
 	
 	' 再プレビュー時はワークを流用する
 	if xFlgReView then
+    	
+        '再プレビュー時に必要な情報の取得
+        ' DB接続
+	    if Not(cfConnectDatabase) then
+		    call asDisplayMsg(200)
+		    exit sub
+	    end if
+        
+        '操作監視履歴(検索開始)
+	    if PG_KANSHI="ON" then
+		    call cfSrchWriteLog(False,agstrSystemDate)
+	    end if
+
+        ' ワークから対象請求番号、請求書区分 等を取得
+	    if Not(afGetWkData) then
+		    if PG_KANSHI="ON" then
+			    call cfSrchWriteEndLog(False,agstrSystemDate)
+		    end if
+		    call cfCloseDatabase
+		    exit sub
+	    end if
+        
+        ' 請求先企業情報を取得
+	    if Not(afGetZeeData) then
+		    if PG_KANSHI="ON" then
+			    call cfSrchWriteEndLog(False,agstrSystemDate)
+		    end if
+		    call cfCloseDatabase
+		    exit sub
+	    end if    
+
+        ' 請求書金額データを取得
+	    if Not(afGetKingakuData) then
+		    if PG_KANSHI="ON" then
+			    call cfSrchWriteEndLog(False,agstrSystemDate)
+		    end if
+		    call cfCloseDatabase
+		    exit sub
+	    end if
+
+        'M_FC管理2023データの取得
+        if Not(afGetMFcData) then
+    	    if PG_KANSHI="ON" then
+			    call cfSrchWriteEndLog(False,agstrSystemDate)
+		    end if
+		    call cfCloseDatabase
+		    exit sub
+	    End If
+
+        call cfCloseDatabase
+
 		' レポート表示
-		call afOpenRpt
+		call afOpenRpt      
+
 		exit sub
 	end if
 	
@@ -492,7 +544,6 @@ On Error Resume Next
         '帳票エンジンのオブジェクト生成
 	    Set xobjSvf = New SvfAccessor
 
-        'TODO 再出力を行った場合、各データの格納テーブルは空となり、以下のCase文を通らなくなる
         'XML指定
         '2頁目以降のヘッダ表示＝無し
 	    If CStr(agMFcTbl(11,xMFcIdx))="0" then
