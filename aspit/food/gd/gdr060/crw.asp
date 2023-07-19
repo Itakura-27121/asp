@@ -1384,12 +1384,7 @@ Dim xWHERE
                         xWHERE = xWHERE & " ("
                         '                          ▽▽▽ 当月明細 ▽▽▽
                         xWHERE = xWHERE & "     (    D_請求書履歴明細.明細名称 <> ''"
-                        '適格請求書対応フォーマットでは行番号:9971(食の安心情報値引き)を表示する
-                        If apintLayoutFormatType = 2 Then
-                            xWHERE = xWHERE & "      AND D_請求書履歴明細.行番号 < 9974"
-                        Else
-                            xWHERE = xWHERE & "      AND (D_請求書履歴明細.行番号 < 9974 AND D_請求書履歴明細.行番号 <> 9971) "
-                        End If
+                        xWHERE = xWHERE & "      AND D_請求書履歴明細.行番号 < 9974"
                         xWHERE = xWHERE & "      AND D_請求書履歴明細.前月ﾌﾗｸﾞ = 0"
                         xWHERE = xWHERE & "      AND ( (D_請求書履歴明細.課金区分 NOT IN (0, 9) AND IsNull(D_請求書履歴明細.元請求金額, 0) <> 0) OR D_請求書履歴明細.課金区分 IN (0, 9) )"
                         xWHERE = xWHERE & "     )"
@@ -1397,12 +1392,7 @@ Dim xWHERE
                         xWHERE = xWHERE & "     OR "
                         '                          ▼▼▼ 前月明細 ▼▼▼
                         xWHERE = xWHERE & "     (    D_請求書履歴明細.明細名称 <> ''"
-                        '適格請求書対応フォーマットでは行番号:9971(食の安心情報値引き)を表示する
-                        If apintLayoutFormatType = 2 Then
-                            xWHERE = xWHERE & "      AND D_請求書履歴明細.行番号 < 9974"
-                        Else
-                            xWHERE = xWHERE & "      AND (D_請求書履歴明細.行番号 < 9974 AND D_請求書履歴明細.行番号 <> 9971) "
-                        End If
+                        xWHERE = xWHERE & "      AND D_請求書履歴明細.行番号 < 9974"
                         xWHERE = xWHERE & "      AND D_請求書履歴明細.前月ﾌﾗｸﾞ = 1"
                         If xZenSaikeisan = 0 Then
                             If xDiffTukaMoney = 0 Then
@@ -1672,14 +1662,10 @@ Dim xWHERE
                     xSQL = xSQL & ",D_請求書履歴明細.調整ﾌﾗｸﾞ"
                     xSQL = xSQL & ",CASE"
                     xSQL = xSQL & " WHEN D_請求書履歴明細.前月ﾌﾗｸﾞ=1 AND D_請求書履歴明細.明細名称=''"
-                    If apintLayoutFormatType = 2 Then
-                        xSQL = xSQL & " THEN 80000"
+                    If apintLayoutFormatType = 1 Or apintLayoutFormatType = 2 Then
+                        xSQL = xSQL & " THEN 90000"
                     Else
-                        If apintLayoutFormatType = 1 Then
-                            xSQL = xSQL & " THEN 90000"
-                        Else
-                            xSQL = xSQL & " THEN 10000"
-                        End If
+                        xSQL = xSQL & " THEN 10000"
                     End If
                     xSQL = xSQL & " ELSE D_請求書履歴明細.行番号"
                     xSQL = xSQL & " END AS 行番号"
