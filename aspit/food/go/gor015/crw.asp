@@ -15,13 +15,7 @@
 '*  版数            : 001
 '*  機能概要        : 請求書のプレビュー画面を表示
 '*  備考            :
-'*  更新履歴        : 2006/08/09 Ver 6.8.9 新規作成  by T.Yoshimura
-'*                  : 2008/07/23 Ver 8.7.23 ﾛｲﾔﾘﾃｨ計算機能追加 by 大庭
-'*                  : 2008/04/08 Rev 10.4.8 SVF対応 by tamura
-'*                  : 2011/02/24 Rev 11.2.24 FC請求改善対応 by M.Iiduka
-'*                  : 2011/04/22 Rev 11.4.22 請求元ﾍｯﾀﾞｰ項目可変対応 by 神田
-'*                  : Rev 18.10.9  出力対象としていない仕入先、店舗合計ヘッダーが表示される不具合対応 (help-3226) by tamura
-'*                  : Rev 19.8.6  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 松尾み
+'*  更新履歴        : 2023/06/27 Ver 23.6.27 適格請求書対応  by 阿部
 '************************************************************************
 %>
 <html>
@@ -185,6 +179,7 @@ Dim apGokeiHidukeNoneFlg	'合計行日付表示不要ﾌﾗｸﾞ
 Dim apStartReducedTaxRateFlg        '軽減税率開始ﾌﾗｸﾞ
 Dim apstrStartDateReducedTaxRate    '軽減税率開始日
 Dim apstrInvoiceStartDate           '適格請求書開始日
+Dim apstrStandardTaxRate            '新消費税率（標準税率）
  
 Dim apIntSeikyuTaxCalcMethod '請求消費税計算方法
 Dim apIntShiireTaxCalcUnit   '仕入分消費税計算単位
@@ -957,7 +952,7 @@ Dim xEndDay
 			end select
 			'差引繰越金額=前回残高-入金額-調整額
 			xSabikiKurikosi = CLng(xTempTbl1(3,xIdx2)) - CLng(xTempTbl2(0,0)) - CLng(xTempTbl2(1,0)) - CLng(xTempTbl2(2,0))
-			'今回請求額=差引繰越金額+今回税抜請求金額+今回消費税額
+			'今回請求額=差引繰越金額+今回請求金額+今回請求消費税額
 			xSeikyuGokei = xSabikiKurikosi + CLng(xTempTbl1(4,xIdx2)) + CLng(xTempTbl1(5,xIdx2))
 			
 			'agKingakuDataに格納
@@ -996,11 +991,11 @@ function afGetGokeiData
 '************************************************************************
 '*  関数名      : function afGetGokeiData()
 '*  版数        : 001
-'*  機能概要    : O_FC請求書明細から合計データを取得
+'*  機能概要    : O_FC請求書明細2023から合計データを取得
 '*  引数        : 無し
 '*  戻り値      : True:成功、False:エラー発生
 '*  備考        :
-'*  更新履歴    : 2006/08/26 Ver 6.8.9 新規作成  by T.Yoshimura
+'*  更新履歴    : 2023/06/27 Ver 23.6.27 適格請求書対応  by 阿部
 '************************************************************************
 Dim xSql			'SQL文
 Dim xRecCont		'処理レコード数
@@ -1191,6 +1186,8 @@ Dim xKeigenKingaku      '店舗伝票外税対象金額_軽減税率対象
 Dim xHikazeiKingaku     '店舗伝票非課税対象金額
 Dim xHyoujunShohizei    '店舗伝票外税消費税金額_標準税率対象
 Dim xKeigenShohizei     '店舗伝票外税消費税金額_軽減税率対象
+Dim xSimebiYm   '請求締日一時保持
+Dim xEndOfMonth '請求締日一時保持から請求締日の月の末日を取得し格納
 
 Dim xSql				'SQL文
 Dim xRecCont			'処理レコード数
@@ -1351,8 +1348,11 @@ Dim xInvoiceOutMethod
 	agPageKey = xPageTenpo + xPageSiiresaki + xPageSaisyukei
 
 	'ロイヤリティ出力対象か？
-	xSql = "select 請求項目 from O_FC請求書明細2023 "
-	xSql = xSql & " WHERE 企業CD=" & apFCZerCd
+	xSql = "SELECT 請求項目"
+    xSql = xSql & " ,請求金額 "
+    xSql = xSql & " ,消費税 "
+	xSql = xSql & " FROM O_FC請求書明細2023 "
+    xSql = xSql & " WHERE 企業CD=" & apFCZerCd
 	xSql = xSql & " AND 請求書番号=" & apSeikyuNo
 	xSql = xSql & " AND 合計区分=1"
 	xSql = xSql & " AND 請求項目 like '【ロイヤリティ%'"
@@ -2649,7 +2649,10 @@ Dim xInvoiceOutMethod
 						xSql = xSql & ",''"					'仕入先名称
 						xSql = xSql & ",-1"					'伝票番号
 						If Right(xHiduke, 2) = "99" Then
-							xSql = xSql & ",''"						'日付
+                            '請求年月の月末日を取得し、日付としてINSERT
+                            xSimebiYm = CDate(LEFT(agKingakuData(KINGAKU_SIMEBI, xKingakuIdx),7))
+                            xEndOfMonth = DateSerial(Year(xSimebiYm), Month(xSimebiYm) + 1, 0) 
+                            xSql = xSql & ",'" & xEndOfMonth & "'"		'日付
 						Else
 							xSql = xSql & ",'" & xHiduke & "'"		'日付
 						End If
@@ -2721,7 +2724,10 @@ Dim xInvoiceOutMethod
 						xSql = xSql & ",''"					'仕入先名称
 						xSql = xSql & ",-1"					'伝票番号
 						If Right(xHiduke, 2) = "99" Then
-							xSql = xSql & ",''"			'日付
+                            '請求年月の月末日を取得し、日付としてINSERT
+                            xSimebiYm = CDate(LEFT(agKingakuData(KINGAKU_SIMEBI, xKingakuIdx),7))
+                            xEndOfMonth = DateSerial(Year(xSimebiYm), Month(xSimebiYm) + 1, 0) 
+                            xSql = xSql & ",'" & xEndOfMonth & "'"		'日付
 						Else
 							xSql = xSql & ",'" & xHiduke & "'"	'日付
 						End If
@@ -2771,11 +2777,82 @@ Dim xInvoiceOutMethod
 						xGyosuu = xGyosuu + 1
 					End Select
 
-			end select
+			    end select
 				'バックアップ
 				xBakMeisaiType = CInt(xMeisaiKeyData(0, xIdx))
-				
+
 			Next
+            
+            'ロイヤリティ出力対象の場合
+            If apintRoyalFlg = 1 then
+                'O_FC請求書明細2023からは取得できないロイヤリティの明細をロイヤリティ合計のデータを基に生成
+			    xKoumoku = "ロイヤリティ"			'請求項目
+			    xKingaku = CLng(xRoyalTbl(1, 0))	'請求金額
+			    xShohizei = CLng(xRoyalTbl(2, 0))	'消費税
+
+			    '金額、消費税積み上げ
+			    Call asGetSeikyuShohizeiDenpyo(xZeeIdx,0,xKingaku,xShohizei)
+
+				If apShohizei(KEY_DENPYO) = 0 Then
+				    xShohizei = 0
+				    xZeikomi = 0
+				Else
+				    xZeikomi = xKingaku + xShohizei
+				End If
+
+			    xSql = apCommonSql
+                xSql = xSql & ",0"		            '店舗CD
+			    xSql = xSql & ",''"           	    '店舗名称
+			    xSql = xSql & ",0"			        '仕入先CD
+			    xSql = xSql & ",''"					'仕入先名称
+			    xSql = xSql & ",-1"					'伝票番号
+                
+                '請求年月の月末日を取得し、日付としてINSERT
+                xSimebiYm = CDate(LEFT(agKingakuData(KINGAKU_SIMEBI, xKingakuIdx),7))
+                xEndOfMonth = DateSerial(Year(xSimebiYm), Month(xSimebiYm) + 1, 0) 
+                xSql = xSql & ",'" & xEndOfMonth & "'"		'日付
+
+			    xSql = xSql & "," & xGyoNo			'行番号
+			    xSql = xSql & ",'" & xKoumoku & "'"	'請求項目
+			    xSql = xSql & ",-1"					'仕入数量
+			    xSql = xSql & ",''"					'単価単位名称
+
+                '個別請求データの消費税は出力しない
+                xSql = xSql & ",NULL"		        '消費税
+            
+                If CLng(apIntSeikyuTaxCalcMethod) = 1 Then
+                    '請求消費税計算方法が1:税抜金額の積み上げ の場合
+                    xSql = xSql & "," & xKingaku	'税抜金額
+                    xSql = xSql & ",0"              '税込金額
+                Else
+                    '請求消費税計算方法が2:税込金額の積み上げ の場合
+                    xSql = xSql & ",0"          	'税抜金額
+                    xSql = xSql & "," & xZeikomi    '税込金額
+                End If				
+                '個別請求データの消費税は出力しない
+			    xSql = xSql & ",0"		            '消費税
+			    xSql = xSql & ",0"					'伝票枚数
+			    xSql = xSql & "," & xGyosuu			'表示順
+			    xSql = xSql & ",3"					'レコード種別（3:請求明細行）
+			    xSql = xSql & "," & MAX_GYOSUU		'改頁KEY
+			    xSql = xSql & ",0"                  '企業CD
+			    xSql = xSql & ",''"
+			    xSql = xSql & ",''"
+                xSql = xSql & "," & apstrStandardTaxRate   '消費税率
+			    xSql = xSql & ")"
+
+			    On Error Resume Next
+			    objConn.EXECUTE xSql,xRecCont
+			    If err<>0 Then
+				    asHTMLComment(xSql)
+				    call asDisplayMsg(1055)
+				    call csOutputLogTxt(err.number, "afCreateWkSeikyuNo(crw.asp):" & err.Description & "【SQL】" & xSql, "Error","gor015")
+				    exit function
+			    End If
+			    On Error Goto 0
+			    xGyosuu = xGyosuu + 1
+            End If
+
 			'☆☆☆　Satus表示　☆☆☆☆
 				call csSetPGSTATUS_Bar(3)
 			'☆☆☆　Satus表示　☆☆☆☆
@@ -4229,6 +4306,7 @@ Dim xTbl()
 	xSql = ""
     xSql = xSql & " SELECT 軽減税率開始日"
     xSql = xSql & "        ,適格請求書開始日"
+    xSql = xSql & "        ,新消費税率"
     xSql = xSql & " FROM M_ｺﾝﾄﾛｰﾙ WITH(NOLOCK)"
     xSql = xSql & " WHERE ID = 1"
 	
@@ -4237,6 +4315,7 @@ Dim xTbl()
         Case SQL_SUCCESS
             apstrStartDateReducedTaxRate = xTbl(0,0) 
             apstrInvoiceStartDate = xTbl(1,0)
+            apstrStandardTaxRate = xTbl(2,0)
             
 		Case SQL_NG
             Call csOutputLogTxt(err.number, "afGetMControlData(crw.asp):" & err.Description & "【SQL】" & xSql, "Error","gor015")
