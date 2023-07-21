@@ -1700,6 +1700,24 @@ Dim xWHERE
 						Exit Function
 					End If
 					
+					'食の安心情報値引き(9971)を商品数の次に表示
+					xSQL = "UPDATE [SVD_請求書t] "
+					xSQL = xSQL & " SET 行番号 = ("
+					xSQL = xSQL & " SELECT MAX(SVD_請求書t.行番号) + 0.5"
+					xSQL = xSQL & " FROM SVD_請求書t"
+					xSQL = xSQL & " WHERE 明細課金区分 = 5 AND 明細名称 = '商品数' AND SESSIONID = '" & apstrSessionID & "' AND 作成日時 = '" & apstrSysDate & "')"
+					xSQL = xSQL & " WHERE 行番号 = 9971.0 AND SESSIONID = '" & apstrSessionID & "' AND 作成日時 = '" & apstrSysDate & "'"
+					 Call csWriteDebugLog("afCreateWk-9(crw.asp)", "【SQL】" & xSQL)
+					 'SQL実行
+					objConn.execute xSQL,lngKensuu
+					If err<>0 Then
+						apintErrCd = 99
+						Call asDisplayMsg
+						Call csOutputLogTxt(err.number, "afCreateWk-9(crw.asp):" & err.Description & "【SQL】" & xSQL, "Error","gdr060")
+						Exit Function
+					End If
+
+
 					'空白行の生成：明細表示件数の不足分をINSERT
 			        If aglngKigyoKbn = "3" Then
 						lngMeisaiCnt = clngKMeisaiCnt	'企業請求書明細表示件数
