@@ -1705,8 +1705,8 @@ Dim xWHERE
 					xSQL = xSQL & " SET 行番号 = ("
 					xSQL = xSQL & " SELECT MAX(SVD_請求書t.行番号) + 0.5"
 					xSQL = xSQL & " FROM SVD_請求書t"
-					xSQL = xSQL & " WHERE SVD_請求書t.明細課金区分 = 5 AND SVD_請求書t.明細名称 = '商品数' AND SESSIONID = '" & apstrSessionID & "')"
-					xSQL = xSQL & " WHERE 行番号 = 9971.0 AND SESSIONID = '" & apstrSessionID & "'"
+					xSQL = xSQL & " WHERE 明細課金区分 = 5 AND 明細名称 = '商品数' AND SESSIONID = '" & apstrSessionID & "' AND 作成日時 = '" & apstrSysDate & "')"
+					xSQL = xSQL & " WHERE 行番号 = 9971.0 AND SESSIONID = '" & apstrSessionID & "' AND 作成日時 = '" & apstrSysDate & "'"
 					 Call csWriteDebugLog("afCreateWk-9(crw.asp)", "【SQL】" & xSQL)
 					 'SQL実行
 					objConn.execute xSQL,lngKensuu
@@ -1806,8 +1806,8 @@ Dim xWHERE
 							xSQL = xSQL & " SET 行番号 = ("
 							xSQL = xSQL & " SELECT MAX(SVD_請求書t.行番号) + 0.5"
 							xSQL = xSQL & " FROM SVD_請求書t"
-							xSQL = xSQL & " WHERE SVD_請求書t.明細課金区分 = 5 AND SVD_請求書t.明細名称 = '商品数' AND SESSIONID = '" & apstrSessionID & "')"
-							xSQL = xSQL & " WHERE 行番号 = 9971.0 AND SESSIONID = '" & apstrSessionID & "'"
+							xSQL = xSQL & " WHERE 明細課金区分 = 5 AND 明細名称 = '商品数' AND SESSIONID = '" & apstrSessionID & "' AND 作成日時 = '" & apstrSysDate & "')"
+							xSQL = xSQL & " WHERE 行番号 = 9971.0 AND SESSIONID = '" & apstrSessionID & "' AND 作成日時 = '" & apstrSysDate & "'"
 							Call csWriteDebugLog("afCreateWk-10(crw.asp)", "【SQL】" & xSQL)
 							'SQL実行
 							objConn.execute xSQL
