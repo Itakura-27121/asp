@@ -2654,12 +2654,7 @@ Dim xInvoiceOutMethod
 							xShohizei = 0
 							xZeikomi = 0
 						Else
-							If apShohizei(KEY_DENPYO) = 0 Then
-								xShohizei = 0
-								xZeikomi = 0
-							Else
-								xZeikomi = xKingaku + xShohizei
-							End If
+							xZeikomi = xKingaku + xShohizei
 						End If
 						xSql = apCommonSql
 						xSql = xSql & "," & xTenpoCd		'“X•ÜCD
@@ -2729,12 +2724,7 @@ Dim xInvoiceOutMethod
 							xShohizei = 0
 							xZeikomi = 0
 						Else
-							If apShohizei(KEY_DENPYO) = 0 Then
-								xShohizei = 0
-								xZeikomi = 0
-							Else
-								xZeikomi = xKingaku + xShohizei
-							End If
+						    xZeikomi = xKingaku + xShohizei
 						End If
 						xSql = apCommonSql
 						xSql = xSql & "," & xTenpoCd		'“X•ÜCD
