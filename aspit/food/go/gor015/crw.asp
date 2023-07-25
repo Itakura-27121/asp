@@ -3666,14 +3666,8 @@ Dim xTempFlg
 		End If
 	Case SEI_TENPO
 		'店舗請求合計挿入
-		If apKingaku(KEY_TENPO) <> 0 Then
-			apKingaku(KEY_TENPO) = apKingaku(KEY_TENPO) + apKingaku(SEI_TENPO)
-			If apShohizei(KEY_TENPO) <> 0 AND apShohizei(SEI_TENPO) <> 0 Then
-				apShohizei(KEY_TENPO) = apShohizei(KEY_TENPO) + apShohizei(SEI_TENPO)
-			Else
-				apShohizei(KEY_TENPO) = 0
-			End If
-		End If
+		apKingaku(KEY_TENPO) = apKingaku(KEY_TENPO) + apKingaku(SEI_TENPO)
+		apShohizei(KEY_TENPO) = apShohizei(KEY_TENPO) + apShohizei(SEI_TENPO)
 		If apKingaku(SEI_TENPO) <> 0 Then
 			If IsNull(xBakTenpoNm) Then
 				xKoumoku = "《請求合計》"
@@ -3687,13 +3681,10 @@ Dim xTempFlg
 	Case KEY_TENPO
 		'店舗計挿入
 		If apKingaku(KEY_TENPO) <> 0 Then
-			If apShohizei(KEY_TENPO) <> 0 Then
-				apZeikomi(KEY_TENPO) = apKingaku(KEY_TENPO) + apShohizei(KEY_TENPO)
-			Else
-				apZeikomi(KEY_TENPO) = 0
-			End If
+			apZeikomi(KEY_TENPO) = apKingaku(KEY_TENPO) + apShohizei(KEY_TENPO)
 			If IsNull(xBakTenpoNm) Then
-				xKoumoku = "【合計】"
+                '店舗名称が入っていない場合、企業への請求合計の出力になるが、請求合計と内容が被るため何も出力しない
+                Exit Function
 			Else
 				xKoumoku = "【" & xBakTenpoNm & "　合計】"
 			End If
