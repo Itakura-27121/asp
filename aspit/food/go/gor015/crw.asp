@@ -3144,7 +3144,7 @@ Dim xInvoiceOutMethod
 				apShohizei(KEY_KIGYO) = 0           
                 If apIntSeikyuTaxCalcMethod = 2 Then
                     'M_FC管理2023.請求消費税計算方法が2:税込金額の積み上げの場合、請求金額(税抜)+消費税
-                    apZeikomi(KEY_KIGYO) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) + CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+                    apZeikomi(KEY_KIGYO) = CCur(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) + CCur(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
                 Else
                     'M_FC管理2023.請求消費税計算方法が1:税抜金額の積み上げの場合、税込金額は使用しないので0
 				    apZeikomi(KEY_KIGYO) = 0
@@ -3166,7 +3166,7 @@ Dim xInvoiceOutMethod
 				apShohizei(KEY_ROYAL) = 0
                 If apIntSeikyuTaxCalcMethod = 2 Then
                     'M_FC管理2023.請求消費税計算方法が2:税込金額の積み上げの場合、請求金額(税抜)+消費税
-                    apZeikomi(KEY_ROYAL) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) + CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+                    apZeikomi(KEY_ROYAL) = CCur(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) + CCur(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
                 Else
                     'M_FC管理2023.請求消費税計算方法が1:税抜金額の積み上げの場合、税込金額は使用しないので0
 				    apZeikomi(KEY_ROYAL) = 0
@@ -3188,7 +3188,7 @@ Dim xInvoiceOutMethod
 				apShohizei(KEY_SEIKYU) = 0
                 If apIntSeikyuTaxCalcMethod = 2 Then
                     'M_FC管理2023.請求消費税計算方法が2:税込金額の積み上げの場合、請求金額(税抜)+消費税
-                    apZeikomi(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) + CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+                    apZeikomi(KEY_SEIKYU) = CCur(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) + CCur(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
                 Else
                     'M_FC管理2023.請求消費税計算方法が1:税抜金額の積み上げの場合、税込金額は使用しないので0
 				    apZeikomi(KEY_SEIKYU) = 0
@@ -3210,7 +3210,7 @@ Dim xInvoiceOutMethod
 				apShohizei(KEY_NEBIKI) = 0
                 If apIntSeikyuTaxCalcMethod = 2 Then
                     'M_FC管理2023.請求消費税計算方法が2:税込金額の積み上げの場合、請求金額(税抜)+消費税
-                    apZeikomi(KEY_NEBIKI) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) + CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+                    apZeikomi(KEY_NEBIKI) = CCur(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) + CCur(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
                 Else
                     'M_FC管理2023.請求消費税計算方法が1:税抜金額の積み上げの場合、税込金額は使用しないので0
 				    apZeikomi(KEY_NEBIKI) = 0
