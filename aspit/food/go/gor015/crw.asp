@@ -1479,6 +1479,7 @@ Dim xInvoiceOutMethod
 			    '入金金額=金額+振込手数料+調整金額
 			    xKingaku	= CLng(xNyukinData(2,xIdx)) + CLng(xNyukinData(3,xIdx)) + CLng(xNyukinData(4,xIdx))
 			    apKingaku(KEY_NYUKIN) = apKingaku(KEY_NYUKIN) + xKingaku
+                apZeikomi(KEY_NYUKIN) = apZeikomi(KEY_NYUKIN) + xKingaku
 			    xSql = afGetNyukinInsertSql(xHiduke,xKingaku,xGyosuu)
     'DEBUG用
     'Response.Write vbCRLF & "入金データ挿入<textarea name=""xSql"" cols=""120"" rows=""4"">" & xSql & "</textarea>"
@@ -1689,9 +1690,10 @@ Dim xInvoiceOutMethod
                 xSql = xSql & "      WHEN O_FC請求書明細2023.税率区分 = 1 THEN CASE WHEN O_FC請求書明細2023.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
                 xSql = xSql & "                                                      THEN M_ｺﾝﾄﾛｰﾙ.新消費税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧消費税率"
                 xSql = xSql & "                                                                             END "
-                xSql = xSql & "      ELSE CASE WHEN O_FC請求書明細2023.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
-                xSql = xSql & "                THEN M_ｺﾝﾄﾛｰﾙ.新軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧軽減税率"
-                xSql = xSql & "           END"
+                xSql = xSql & "      WHEN O_FC請求書明細2023.税率区分 = 2 THEN CASE WHEN O_FC請求書明細2023.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+                xSql = xSql & "                                                      THEN M_ｺﾝﾄﾛｰﾙ.新軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧軽減税率"
+                xSql = xSql & "                                                                             END "
+                xSql = xSql & "      ELSE 0"
                 xSql = xSql & " END AS 消費税率"
             Else
                 xSql = xSql & ",請求項目"
@@ -1731,9 +1733,10 @@ Dim xInvoiceOutMethod
                 xSql = xSql & "      WHEN O_FC請求書明細2023.税率区分 = 1 THEN CASE WHEN O_FC請求書明細2023.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
                 xSql = xSql & "                                                      THEN M_ｺﾝﾄﾛｰﾙ.新消費税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧消費税率"
                 xSql = xSql & "                                                                             END "
-                xSql = xSql & "      ELSE CASE WHEN O_FC請求書明細2023.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
-                xSql = xSql & "                THEN M_ｺﾝﾄﾛｰﾙ.新軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧軽減税率"
-                xSql = xSql & "           END"
+                xSql = xSql & "      WHEN O_FC請求書明細2023.税率区分 = 2 THEN CASE WHEN O_FC請求書明細2023.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+                xSql = xSql & "                                                      THEN M_ｺﾝﾄﾛｰﾙ.新軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧軽減税率"
+                xSql = xSql & "                                                                             END "
+                xSql = xSql & "      ELSE 0"
                 xSql = xSql & " END AS 消費税率"
             Else
                 xSql = xSql & ",請求項目"
@@ -1792,9 +1795,10 @@ Dim xInvoiceOutMethod
                 xSql = xSql & "      WHEN O_FC請求書明細2023.税率区分 = 1 THEN CASE WHEN O_FC請求書明細2023.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
                 xSql = xSql & "                                                      THEN M_ｺﾝﾄﾛｰﾙ.新消費税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧消費税率"
                 xSql = xSql & "                                                                             END "
-                xSql = xSql & "      ELSE CASE WHEN O_FC請求書明細2023.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
-                xSql = xSql & "                THEN M_ｺﾝﾄﾛｰﾙ.新軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧軽減税率"
-                xSql = xSql & "           END"
+                xSql = xSql & "      WHEN O_FC請求書明細2023.税率区分 = 2 THEN CASE WHEN O_FC請求書明細2023.日付 >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+                xSql = xSql & "                                                      THEN M_ｺﾝﾄﾛｰﾙ.新軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧軽減税率"
+                xSql = xSql & "                                                                             END "
+                xSql = xSql & "      ELSE 0"
                 xSql = xSql & " END"
             End If
 		End If
@@ -3553,7 +3557,7 @@ Function afGetNyukinInsertSql(xHiduke,xKingaku,xGyosuu)
 '************************************************************************
 Dim xSql
 	
-	xSql = apCommonSql	'INSERT INTO SVO_FC請求書発行(K) VALUES 後のSESSIONID～今回請求額合計
+	xSql = apCommonSql	'INSERT INTO SVO_FC請求書発行2023 VALUES 後のSESSIONID～今回請求額合計
 	xSql = xSql & ",-1,'',0,''"	'店舗CD,店舗名称,仕入先CD,仕入先
 	xSql = xSql & ",-1"			'伝票番号
 	if Right(xHiduke, 2) = "99" then
@@ -3568,8 +3572,9 @@ Dim xSql
         xSql = xSql & ",'入金'"	'項目
     End If
 	xSql = xSql & ",-1,'',0"	'数量,単価単位,単価
-	xSql = xSql & "," & xKingaku
-	xSql = xSql & ",0,0"		'税込金額,消費税
+	xSql = xSql & "," & xKingaku'税込金額（入金データなので税額は関係なし）
+	xSql = xSql & "," & xKingaku'税込金額（入金データなので税額は関係なし）
+	xSql = xSql & ",0"		    '消費税
 	xSql = xSql & ",0"			'伝票枚数
 	xSql = xSql & "," & xGyosuu
 	if agintDenpyoTani = 2 then
