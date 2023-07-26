@@ -2805,19 +2805,20 @@ Dim xInvoiceOutMethod
             'ロイヤリティ出力対象の場合
             If apintRoyalFlg = 1 then
                 'O_FC請求書明細2023からは取得できないロイヤリティの明細をロイヤリティ合計のデータを基に生成
-			    xKoumoku = "ロイヤリティ"			'請求項目
-			    xKingaku = CLng(xRoyalTbl(1, 0))	'請求金額
-			    xShohizei = CLng(xRoyalTbl(2, 0))	'消費税
+                For xIdx = 0 to UBound(agSeikyuGokeiData,2)
+		            If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+			            If left(agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx),7) = "【ロイヤリティ" Then
+                            xKingaku = CCur(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))  '請求金額
+				            Exit For
+			            End If
+		            End If
+	            Next	
+                
+                xKoumoku = "ロイヤリティ"			'請求項目
+			    xShohizei = 0	                    '消費税
 
 			    '金額、消費税積み上げ
 			    Call asGetSeikyuShohizeiDenpyo(xZeeIdx,0,xKingaku,xShohizei)
-
-				If apShohizei(KEY_DENPYO) = 0 Then
-				    xShohizei = 0
-				    xZeikomi = 0
-				Else
-				    xZeikomi = xKingaku + xShohizei
-				End If
 
 			    xSql = apCommonSql
                 xSql = xSql & ",0"		            '店舗CD
@@ -2846,7 +2847,7 @@ Dim xInvoiceOutMethod
                 Else
                     '請求消費税計算方法が2:税込金額の積み上げ の場合
                     xSql = xSql & ",0"          	'税抜金額
-                    xSql = xSql & "," & xZeikomi    '税込金額
+                    xSql = xSql & "," & xKingaku    '税込金額（ロイヤリティの場合、O_FC請求書明細2023.請求金額でOK）
                 End If				
                 '個別請求データの消費税は出力しない
 			    xSql = xSql & ",0"		            '消費税
