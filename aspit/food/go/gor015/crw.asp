@@ -1478,8 +1478,14 @@ Dim xInvoiceOutMethod
 			    xHiduke	= xNyukinData(1,xIdx)
 			    '入金金額=金額+振込手数料+調整金額
 			    xKingaku	= CLng(xNyukinData(2,xIdx)) + CLng(xNyukinData(3,xIdx)) + CLng(xNyukinData(4,xIdx))
-			    apKingaku(KEY_NYUKIN) = apKingaku(KEY_NYUKIN) + xKingaku
-                apZeikomi(KEY_NYUKIN) = apZeikomi(KEY_NYUKIN) + xKingaku
+                If apIntSeikyuTaxCalcMethod = 1 Then
+                    'M_FC管理2023.請求消費税計算方法が1:税抜金額の積み上げの場合
+			        apKingaku(KEY_NYUKIN) = apKingaku(KEY_NYUKIN) + xKingaku
+                Else
+                    'M_FC管理2023.請求消費税計算方法が2:税込金額の積み上げの場合
+                    apZeikomi(KEY_NYUKIN) = apZeikomi(KEY_NYUKIN) + xKingaku
+                End If
+
 			    xSql = afGetNyukinInsertSql(xHiduke,xKingaku,xGyosuu)
     'DEBUG用
     'Response.Write vbCRLF & "入金データ挿入<textarea name=""xSql"" cols=""120"" rows=""4"">" & xSql & "</textarea>"
@@ -3143,14 +3149,17 @@ Dim xInvoiceOutMethod
 	For xIdx = 0 to UBound(agSeikyuGokeiData,2)
 		If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
 			If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "【仕入額合計】" Then
-				xKoumoku = agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx)
-				apKingaku(KEY_KIGYO) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+				xKoumoku = agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx)			
 				apShohizei(KEY_KIGYO) = 0           
                 If apIntSeikyuTaxCalcMethod = 2 Then
-                    'M_FC管理2023.請求消費税計算方法が2:税込金額の積み上げの場合、請求金額(税抜)+消費税
-                    apZeikomi(KEY_KIGYO) = CCur(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) + CCur(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+                    'M_FC管理2023.請求消費税計算方法が2:税込金額の積み上げの場合、請求金額には税込金額が入っている
+                    apZeikomi(KEY_KIGYO) = CCur(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+                    '税抜金額は使用しないので0
+                    apKingaku(KEY_KIGYO) = 0
                 Else
-                    'M_FC管理2023.請求消費税計算方法が1:税抜金額の積み上げの場合、税込金額は使用しないので0
+                    'M_FC管理2023.請求消費税計算方法が1:税抜金額の積み上げの場合
+                    apKingaku(KEY_KIGYO) = CCur(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+                    '税込金額は使用しないので0
 				    apZeikomi(KEY_KIGYO) = 0
                 End If
 				If Not(afInsertGokeiData(0,0,"",0,"",xGyosuu,xKoumoku,KEY_KIGYO,xBakHiduke)) Then
@@ -3165,14 +3174,17 @@ Dim xInvoiceOutMethod
 	For xIdx = 0 to UBound(agSeikyuGokeiData,2)
 		If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
 			If left(agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx),7) = "【ロイヤリティ" Then
-				xKoumoku = agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx)
-				apKingaku(KEY_ROYAL) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+				xKoumoku = agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx)			
 				apShohizei(KEY_ROYAL) = 0
                 If apIntSeikyuTaxCalcMethod = 2 Then
-                    'M_FC管理2023.請求消費税計算方法が2:税込金額の積み上げの場合、請求金額(税抜)+消費税
-                    apZeikomi(KEY_ROYAL) = CCur(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) + CCur(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+                    'M_FC管理2023.請求消費税計算方法が2:税込金額の積み上げの場合、請求金額には税込金額が入っている
+                    apZeikomi(KEY_ROYAL) = CCur(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+                    '税抜金額は使用しないので0
+                    apKingaku(KEY_ROYAL) = 0
                 Else
-                    'M_FC管理2023.請求消費税計算方法が1:税抜金額の積み上げの場合、税込金額は使用しないので0
+                    'M_FC管理2023.請求消費税計算方法が1:税抜金額の積み上げの場合
+                    apKingaku(KEY_ROYAL) = CCur(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+                    '税込金額は使用しないので0
 				    apZeikomi(KEY_ROYAL) = 0
                 End If
 				If Not(afInsertGokeiData(0,0,"",0,"",xGyosuu,xKoumoku,KEY_ROYAL,xBakHiduke)) Then
@@ -3187,14 +3199,17 @@ Dim xInvoiceOutMethod
 	For xIdx = 0 to UBound(agSeikyuGokeiData,2)
 		If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
 			If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "【その他請求額合計】" Then
-				xKoumoku = agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx)
-				apKingaku(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+				xKoumoku = agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx)		
 				apShohizei(KEY_SEIKYU) = 0
                 If apIntSeikyuTaxCalcMethod = 2 Then
-                    'M_FC管理2023.請求消費税計算方法が2:税込金額の積み上げの場合、請求金額(税抜)+消費税
-                    apZeikomi(KEY_SEIKYU) = CCur(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) + CCur(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+                    'M_FC管理2023.請求消費税計算方法が2:税込金額の積み上げの場合、請求金額には税込金額が入っている
+                    apZeikomi(KEY_SEIKYU) = CCur(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+                    '税抜金額は使用しないので0
+                    apKingaku(KEY_SEIKYU) = 0
                 Else
-                    'M_FC管理2023.請求消費税計算方法が1:税抜金額の積み上げの場合、税込金額は使用しないので0
+                    'M_FC管理2023.請求消費税計算方法が1:税抜金額の積み上げの場合
+                    apKingaku(KEY_SEIKYU) = CCur(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+                    '税込金額は使用しないので0
 				    apZeikomi(KEY_SEIKYU) = 0
                 End If
 				If Not(afInsertGokeiData(0,0,"",0,"",xGyosuu,xKoumoku,KEY_SEIKYU,xBakHiduke)) Then
@@ -3209,14 +3224,17 @@ Dim xInvoiceOutMethod
     For xIdx = 0 to UBound(agSeikyuGokeiData,2)
 		If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
 			If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "【値引合計】" Then
-				xKoumoku = agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx)
-				apKingaku(KEY_NEBIKI) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+				xKoumoku = agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx)		
 				apShohizei(KEY_NEBIKI) = 0
                 If apIntSeikyuTaxCalcMethod = 2 Then
-                    'M_FC管理2023.請求消費税計算方法が2:税込金額の積み上げの場合、請求金額(税抜)+消費税
-                    apZeikomi(KEY_NEBIKI) = CCur(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) + CCur(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+                    'M_FC管理2023.請求消費税計算方法が2:税込金額の積み上げの場合、請求金額には税込金額が入っている
+                    apZeikomi(KEY_NEBIKI) = CCur(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+                    '税抜金額は使用しないので0
+                    apKingaku(KEY_NEBIKI) = 0
                 Else
-                    'M_FC管理2023.請求消費税計算方法が1:税抜金額の積み上げの場合、税込金額は使用しないので0
+                    'M_FC管理2023.請求消費税計算方法が1:税抜金額の積み上げの場合
+                    apKingaku(KEY_NEBIKI) = CCur(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+                    '税込金額は使用しないので0
 				    apZeikomi(KEY_NEBIKI) = 0
                 End If
 				If Not(afInsertGokeiData(0,0,"",0,"",xGyosuu,xKoumoku,KEY_NEBIKI,xBakHiduke)) Then
@@ -3572,8 +3590,17 @@ Dim xSql
         xSql = xSql & ",'入金'"	'項目
     End If
 	xSql = xSql & ",-1,'',0"	'数量,単価単位,単価
-	xSql = xSql & "," & xKingaku'税込金額（入金データなので税額は関係なし）
-	xSql = xSql & "," & xKingaku'税込金額（入金データなので税額は関係なし）
+
+    If apIntSeikyuTaxCalcMethod = 1 Then
+        'M_FC管理2023.請求消費税計算方法が1:税抜金額の積み上げの場合
+	    xSql = xSql & "," & xKingaku'税抜金額（※入金データなので税額は関係なし。SVF表示の都合上）
+	    xSql = xSql & ",0"       '税込金額
+    Else
+        'M_FC管理2023.請求消費税計算方法が2:税込金額の積み上げの場合
+        xSql = xSql & ",0"       '税抜金額
+	    xSql = xSql & "," & xKingaku'税込金額（※入金データなので税額は関係なし。SVF表示の都合上）
+    End If
+
 	xSql = xSql & ",0"		    '消費税
 	xSql = xSql & ",0"			'伝票枚数
 	xSql = xSql & "," & xGyosuu
