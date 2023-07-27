@@ -20,6 +20,7 @@
 '*              : Rev 15.8.19 No.15_024 請求業務改善(二次) 検索条件追加、請求マスタ履歴保持対応 by 森川
 '*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '*              : Rev 22.6.16  V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153）by 横尾
+'*              : Rev 23.07.26 V2A9-467 アスピットからの請求書におけるレイアウト変更(s-1211) by 山下
 '************************************************************************
 
     Dim apintErrCd		'エラーコード
@@ -51,6 +52,7 @@
     Dim apstrMstChangeKikan_From    '請求マスタ変更期間(From)
     Dim apstrMstChangeKikan_To      '請求マスタ変更期間(To)
 	Dim apintYusenzyuni		        '優先順位
+	Dim apstrInvoiceStartDate       '[M_ｺﾝﾄﾛｰﾙ].[適格請求書開始日]
 	
 	
 	Dim apWkTime
@@ -369,6 +371,7 @@ Function afSetData()
 '*  　　　　　: 2011/05/30 Rev 11.5.30 Web発行ﾁｪｯｸ時に個別設定が加味されていなかったﾊﾞｸﾞ修正 by 土井
 '*            : Rev 15.7.22 請求業務改善対応 by 森川
 '*            : Rev 15.8.19 請求業務改善（二次）検索条件追加、請求マスタ履歴保持対応 by 森川
+'*            : Rev 23.07.26 適格請求書対応 by 山下
 '************************************************************************
 	Dim xSql
     Dim apstrSeiYMDF		'開始請求対象月末日
@@ -384,6 +387,9 @@ Function afSetData()
 On Error Resume Next
 	
 	afSetData = False
+	
+	'M_コントロール.適格請求書開始日取得
+	Call afGetInvoiceStartDate()
 	
 	apstrSeiYMDF = cstr(DATEADD("d",-1,cstr(DATEADD("m",1,apstrSelYM_From & "/01"))))	'開始請求対象月末日
 	apstrSeiYMDT = cstr(DATEADD("d",-1,cstr(DATEADD("m",1,apstrSelYM_To & "/01"))))	'終了請求対象月末日
@@ -434,14 +440,27 @@ On Error Resume Next
 			    xSql=xSql & "     , ﾒｰｶｰ略称"
 			    xSql=xSql & "     , ''"
         End Select
-		    xSql=xSql & ",D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税 "
+            xSql=xSql & ",CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
+            xSql=xSql & "     D_請求書履歴.計算列_標準税率対象合計+D_請求書履歴.計算列_標準税率消費税 "
+            xSql=xSql & " ELSE "
+		    xSql=xSql & "     D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税 "
+		    xSql=xSql & " End AS 請求金額 "
 		    xSql=xSql & ",0 "
-	        xSql=xSql & ",IsNull(WK_請求書履歴.前月残高,0)-IsNull(D_入金前回.入金金額,0)-IsNull(D_入金前回.値引金額,0)-IsNull(D_入金前回.振込手数料金額,0)"
+		    xSql=xSql & ",CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
+		    xSql=xSql & "     IsNull(WK_請求書履歴.前月残高,0)-IsNull(D_入金前回.入金金額,0)-IsNull(D_入金前回.値引金額,0)-IsNull(D_入金前回.振込手数料金額,0)"
+	        xSql=xSql & "- (IsNull(D_入金.入金金額,0) +"
+	        xSql=xSql & " IsNull(D_入金.値引金額,0) +"
+	        xSql=xSql & " IsNull(D_入金.振込手数料金額,0))"
+	        xSql=xSql & " + D_請求書履歴.計算列_標準税率対象合計 "
+	        xSql=xSql & " + D_請求書履歴.計算列_標準税率消費税"
+		    xSql=xSql & " ELSE "
+	        xSql=xSql & "     IsNull(WK_請求書履歴.前月残高,0)-IsNull(D_入金前回.入金金額,0)-IsNull(D_入金前回.値引金額,0)-IsNull(D_入金前回.振込手数料金額,0)"
 	        xSql=xSql & "+ D_請求書履歴.前月課金差額 + D_請求書履歴.前月課金税差額 "
 	        xSql=xSql & "- (IsNull(D_入金.入金金額,0) +"
 	        xSql=xSql & "IsNull(D_入金.値引金額,0) +"
 	        xSql=xSql & "IsNull(D_入金.振込手数料金額,0))"
 	        xSql=xSql & " + D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税"
+	        xSql=xSql & " End AS 残高 "
 		    xSql=xSql & "     , D_請求書履歴.WEB発行済ﾌﾗｸﾞ"
     	    
 	        xSql=xSql & " FROM D_請求"
@@ -681,6 +700,8 @@ On Error Resume Next
 				    xSql=xSql & "     , ﾒｰｶｰ略称"
 		    End Select
 		    xSql=xSql & "     , WEB発行済ﾌﾗｸﾞ"
+		    xSql=xSql & "     , D_請求書履歴.計算列_標準税率対象合計"
+		    xSql=xSql & "     , D_請求書履歴.計算列_標準税率消費税"
         End If
         If ((apstrTenpoCd_From = "" And  apstrTenpoCd_To = "") _
             Or (apstrTenpoCd_From = "0" And apstrTenpoCd_To <> "0")) Then
@@ -981,6 +1002,8 @@ On Error Resume Next
 				    xSql=xSql & "     , ﾒｰｶｰ略称"
 		    End Select
 		    xSql=xSql & "     , WEB発行済ﾌﾗｸﾞ"
+		    xSql=xSql & "     , D_請求書履歴.計算列_標準税率対象合計"
+		    xSql=xSql & "     , D_請求書履歴.計算列_標準税率消費税"
         End If
 	    xSql=xSql & " ORDER BY 7"
 	
@@ -1354,6 +1377,40 @@ function Sentaku()
 	Call csChkChgVal("frmMeisai.chkSentaku")
 
 End Sub
+%>
+
+<%
+Function afGetInvoiceStartDate()
+'************************************************************************
+'*  関数名    : Function afGetInvoiceStartDate() 
+'*  機能概要  : [M_ｺﾝﾄﾛｰﾙ].[適格請求書開始日]を取得
+'*  引数      : 無し
+'*  戻り値    : True:成功 False:失敗
+'*  備考      : 無し
+'*  更新履歴  : Rev 23.07.26 V2A9-467 アスピットからの請求書におけるレイアウト変更(s-1211) by 山下
+'************************************************************************
+    Dim xSql
+    
+    afGetInvoiceStartDate = False
+    
+    xSql = "SELECT [適格請求書開始日] FROM [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) WHERE [ID] = 1"
+    Call csWriteDebugLog("afGetInvoiceStartDate(meisai.asp)", "【SQL】" & xSql)
+    
+    'SQL実行
+    Select Case cfGetSearchData(xSql, apstrInvoiceStartDate, False)
+    Case SQL_SUCCESS
+        'OK
+        apstrInvoiceStartDate = CStr(apstrInvoiceStartDate)
+    Case Else
+        'SQL_DATA_NONE,SQL_NG
+        apintErrCd = 99
+        Call csOutputLogTxt(err.number, "afGetInvoiceStartDate(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error", "gdr060")
+        Exit Function
+    End Select
+    
+    afGetInvoiceStartDate = True
+    
+End Function
 %>
 
 <%
