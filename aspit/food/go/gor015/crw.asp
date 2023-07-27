@@ -3252,9 +3252,24 @@ Dim xInvoiceOutMethod
 		    If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
 			    If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "y10%‘ÎÛ‡Œvz" And CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) <> 0 Then
 				    xKoumoku = agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx)
-				    apKingaku(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+
+                    If apIntSeikyuTaxCalcMethod = 2 Then
+                        'M_FCŠÇ—2023.¿‹Á”ïÅŒvZ•û–@‚ª2:Å‹àŠz‚ÌÏ‚İã‚°‚Ìê‡
+                        'Å‹àŠz = ¿‹‹àŠz
+                        apZeikomi(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+                        'Å”²‹àŠz = ¿‹‹àŠz - Á”ïÅ
+                        apKingaku(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) - CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+                    Else
+                        'M_FCŠÇ—2023.¿‹Á”ïÅŒvZ•û–@‚ª1:Å”²‹àŠz‚ÌÏ‚İã‚°‚Ìê‡             
+                        'Å‹àŠz = ¿‹‹àŠz + Á”ïÅ
+                        apZeikomi(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) + CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+                        'Å”²‹àŠz = ¿‹‹àŠz
+                        apKingaku(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+                    End If
+
+                    'Á”ïÅ
 				    apShohizei(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
-				    apZeikomi(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) + CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+
 				    If Not(afInsertGokeiData(0,0,"",0,"",xGyosuu,xKoumoku,KEY_SEIKYU,xBakHiduke)) Then
 					    Call asDisplayMsg(1073)
 					    Exit Function
@@ -3268,9 +3283,24 @@ Dim xInvoiceOutMethod
 		    If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
 			    If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "y8%‘ÎÛ‡Œvz" And CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) <> 0 Then
 				    xKoumoku = agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx)
-				    apKingaku(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+
+                    If apIntSeikyuTaxCalcMethod = 2 Then
+                        'M_FCŠÇ—2023.¿‹Á”ïÅŒvZ•û–@‚ª2:Å‹àŠz‚ÌÏ‚İã‚°‚Ìê‡
+                        'Å‹àŠz = ¿‹‹àŠz
+                        apZeikomi(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+                        'Å”²‹àŠz = ¿‹‹àŠz - Á”ïÅ
+                        apKingaku(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) - CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))                 
+                    Else
+                        'M_FCŠÇ—2023.¿‹Á”ïÅŒvZ•û–@‚ª1:Å”²‹àŠz‚ÌÏ‚İã‚°‚Ìê‡             
+                        'Å‹àŠz = ¿‹‹àŠz + Á”ïÅ
+                        apZeikomi(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) + CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+                        'Å”²‹àŠz = ¿‹‹àŠz
+                        apKingaku(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+                    End If
+
+                    'Á”ïÅ
 				    apShohizei(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
-				    apZeikomi(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) + CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+
 				    If Not(afInsertGokeiData(0,0,"",0,"",xGyosuu,xKoumoku,KEY_SEIKYU,xBakHiduke)) Then
 					    Call asDisplayMsg(1073)
 					    Exit Function
@@ -3318,9 +3348,24 @@ Dim xInvoiceOutMethod
 		If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
 			If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "yŒä¿‹‡Œvz" Then
 				xKoumoku = agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx)
-				apKingaku(KEY_TOTAL) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+
+                If apIntSeikyuTaxCalcMethod = 2 Then
+                    'M_FCŠÇ—2023.¿‹Á”ïÅŒvZ•û–@‚ª2:Å‹àŠz‚ÌÏ‚İã‚°‚Ìê‡
+                    'Å‹àŠz = ¿‹‹àŠz
+                    apZeikomi(KEY_TOTAL) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+                    'Å”²‹àŠz = ¿‹‹àŠz - Á”ïÅ
+                    apKingaku(KEY_TOTAL) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) - CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+                Else
+                    'M_FCŠÇ—2023.¿‹Á”ïÅŒvZ•û–@‚ª1:Å”²‹àŠz‚ÌÏ‚İã‚°‚Ìê‡             
+                    'Å‹àŠz = ¿‹‹àŠz + Á”ïÅ
+                    apZeikomi(KEY_TOTAL) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) + CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+                    'Å”²‹àŠz = ¿‹‹àŠz
+                    apKingaku(KEY_TOTAL) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+                End If
+
+                'Á”ïÅ
 				apShohizei(KEY_TOTAL) = CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
-				apZeikomi(KEY_TOTAL) = apKingaku(KEY_TOTAL) + apShohizei(KEY_TOTAL)
+
 				If Not(afInsertGokeiData(0,0,"",0,"",xGyosuu,xKoumoku,KEY_TOTAL,xBakHiduke)) Then
 					Call asDisplayMsg(1075)
 					Exit Function
