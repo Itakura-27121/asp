@@ -2805,19 +2805,20 @@ Dim xInvoiceOutMethod
             'ロイヤリティ出力対象の場合
             If apintRoyalFlg = 1 then
                 'O_FC請求書明細2023からは取得できないロイヤリティの明細をロイヤリティ合計のデータを基に生成
-			    xKoumoku = "ロイヤリティ"			'請求項目
-			    xKingaku = CLng(xRoyalTbl(1, 0))	'請求金額
-			    xShohizei = CLng(xRoyalTbl(2, 0))	'消費税
+                For xIdx = 0 to UBound(agSeikyuGokeiData,2)
+		            If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
+			            If left(agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx),7) = "【ロイヤリティ" Then
+                            xKingaku = CCur(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))  '請求金額
+				            Exit For
+			            End If
+		            End If
+	            Next	
+                
+                xKoumoku = "ロイヤリティ"			'請求項目
+			    xShohizei = 0	                    '消費税
 
 			    '金額、消費税積み上げ
 			    Call asGetSeikyuShohizeiDenpyo(xZeeIdx,0,xKingaku,xShohizei)
-
-				If apShohizei(KEY_DENPYO) = 0 Then
-				    xShohizei = 0
-				    xZeikomi = 0
-				Else
-				    xZeikomi = xKingaku + xShohizei
-				End If
 
 			    xSql = apCommonSql
                 xSql = xSql & ",0"		            '店舗CD
@@ -2846,7 +2847,7 @@ Dim xInvoiceOutMethod
                 Else
                     '請求消費税計算方法が2:税込金額の積み上げ の場合
                     xSql = xSql & ",0"          	'税抜金額
-                    xSql = xSql & "," & xZeikomi    '税込金額
+                    xSql = xSql & "," & xKingaku    '税込金額（ロイヤリティの場合、O_FC請求書明細2023.請求金額でOK）
                 End If				
                 '個別請求データの消費税は出力しない
 			    xSql = xSql & ",0"		            '消費税
@@ -3251,9 +3252,24 @@ Dim xInvoiceOutMethod
 		    If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
 			    If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "【10%対象合計】" And CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) <> 0 Then
 				    xKoumoku = agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx)
-				    apKingaku(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+
+                    If apIntSeikyuTaxCalcMethod = 2 Then
+                        'M_FC管理2023.請求消費税計算方法が2:税込金額の積み上げの場合
+                        '税込金額 = 請求金額
+                        apZeikomi(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+                        '税抜金額 = 請求金額 - 消費税
+                        apKingaku(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) - CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+                    Else
+                        'M_FC管理2023.請求消費税計算方法が1:税抜金額の積み上げの場合             
+                        '税込金額 = 請求金額 + 消費税
+                        apZeikomi(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) + CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+                        '税抜金額 = 請求金額
+                        apKingaku(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+                    End If
+
+                    '消費税
 				    apShohizei(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
-				    apZeikomi(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) + CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+
 				    If Not(afInsertGokeiData(0,0,"",0,"",xGyosuu,xKoumoku,KEY_SEIKYU,xBakHiduke)) Then
 					    Call asDisplayMsg(1073)
 					    Exit Function
@@ -3267,9 +3283,24 @@ Dim xInvoiceOutMethod
 		    If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
 			    If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "【8%対象合計】" And CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) <> 0 Then
 				    xKoumoku = agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx)
-				    apKingaku(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+
+                    If apIntSeikyuTaxCalcMethod = 2 Then
+                        'M_FC管理2023.請求消費税計算方法が2:税込金額の積み上げの場合
+                        '税込金額 = 請求金額
+                        apZeikomi(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+                        '税抜金額 = 請求金額 - 消費税
+                        apKingaku(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) - CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))                 
+                    Else
+                        'M_FC管理2023.請求消費税計算方法が1:税抜金額の積み上げの場合             
+                        '税込金額 = 請求金額 + 消費税
+                        apZeikomi(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) + CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+                        '税抜金額 = 請求金額
+                        apKingaku(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+                    End If
+
+                    '消費税
 				    apShohizei(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
-				    apZeikomi(KEY_SEIKYU) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) + CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+
 				    If Not(afInsertGokeiData(0,0,"",0,"",xGyosuu,xKoumoku,KEY_SEIKYU,xBakHiduke)) Then
 					    Call asDisplayMsg(1073)
 					    Exit Function
@@ -3317,9 +3348,24 @@ Dim xInvoiceOutMethod
 		If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
 			If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "【御請求合計】" Then
 				xKoumoku = agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx)
-				apKingaku(KEY_TOTAL) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+
+                If apIntSeikyuTaxCalcMethod = 2 Then
+                    'M_FC管理2023.請求消費税計算方法が2:税込金額の積み上げの場合
+                    '税込金額 = 請求金額
+                    apZeikomi(KEY_TOTAL) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+                    '税抜金額 = 請求金額 - 消費税
+                    apKingaku(KEY_TOTAL) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) - CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+                Else
+                    'M_FC管理2023.請求消費税計算方法が1:税抜金額の積み上げの場合             
+                    '税込金額 = 請求金額 + 消費税
+                    apZeikomi(KEY_TOTAL) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx)) + CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
+                    '税抜金額 = 請求金額
+                    apKingaku(KEY_TOTAL) = CLng(agSeikyuGokeiData(SEIKYUKEI_KINGAKU,xIdx))
+                End If
+
+                '消費税
 				apShohizei(KEY_TOTAL) = CLng(agSeikyuGokeiData(SEIKYUKEI_SHOHIZEI,xIdx))
-				apZeikomi(KEY_TOTAL) = apKingaku(KEY_TOTAL) + apShohizei(KEY_TOTAL)
+
 				If Not(afInsertGokeiData(0,0,"",0,"",xGyosuu,xKoumoku,KEY_TOTAL,xBakHiduke)) Then
 					Call asDisplayMsg(1075)
 					Exit Function
