@@ -15,6 +15,7 @@
 '*  ”õl        :
 '*  XV—š—ð    : 2010/10/26 Rev 10.10.26 V‹Kì¬(gdr060—¬—p) by M.Iiduka
 '*              : Rev 22.1.6   No.266 ASPITH‚ÌˆÀSEFCE‚»‚Ì‘¼‹@”\‚Ìƒ}ƒ‹ƒ`ƒuƒ‰ƒEƒU‘Î‰ži—Dæ“xF’ájis-1138j by ‹g‘º
+'*              : Rev 23.07.26 V2A9-467 ƒAƒXƒsƒbƒg‚©‚ç‚Ì¿‹‘‚É‚¨‚¯‚éƒŒƒCƒAƒEƒg•ÏX(s-1211) by ŽR‰º
 '************************************************************************
 	Dim apintErrCd		'ƒGƒ‰[ƒR[ƒh
 	
@@ -36,6 +37,7 @@
 	Dim apintWebFukumuFlg	'WEB”­sŠÜ‚Þ
 	Dim apintWebNomiFlg		'WEB”­s‚Ì‚Ý
 	Dim apintYusenzyuni		'—Dæ‡ˆÊ
+	Dim apstrInvoiceStartDate'[M_ºÝÄÛ°Ù].[“KŠi¿‹‘ŠJŽn“ú]
 	
 	Dim apWkTime
 	Dim apRcdNum
@@ -265,6 +267,9 @@ On Error Resume Next
 	
 	afSetData = False
 	
+	'M_ƒRƒ“ƒgƒ[ƒ‹.“KŠi¿‹‘ŠJŽn“úŽæ“¾
+	Call afGetInvoiceStartDate()
+	
 	apstrSeiYMDF = cstr(DATEADD("d",-1,cstr(DATEADD("m",1,apstrSelYM_From & "/01"))))	'ŠJŽn¿‹‘ÎÛŒŽ––“ú
 	apstrSeiYMDT = cstr(DATEADD("d",-1,cstr(DATEADD("m",1,apstrSelYM_To & "/01"))))	'I—¹¿‹‘ÎÛŒŽ––“ú
 	aplngSeiMonths = DATEDIFF("m",apstrSeiYMDF,apstrSeiYMDT)
@@ -304,14 +309,27 @@ On Error Resume Next
 		xSql=xSql & "     , LEFT(D_¿‹‘—š—ð.’÷–¼Ì,10)"
 		xSql=xSql & "     ," & SESSION("wk_BrcCD") 
 		xSql=xSql & "     , ''"
-        xSql=xSql & "     , D_¿‹‘—š—ð.“–ŒŽ¿‹‹àŠz+D_¿‹‘—š—ð.“–ŒŽÁ”ïÅ "
+		xSql=xSql & ",CASE WHEN D_¿‹‘—š—ð.’÷“ú >= '" & apstrInvoiceStartDate & "' Then "
+		xSql=xSql & "     D_¿‹‘—š—ð.ŒvŽZ—ñ_•W€Å—¦‘ÎÛ‡Œv+D_¿‹‘—š—ð.ŒvŽZ—ñ_•W€Å—¦Á”ïÅ "
+		xSql=xSql & " ELSE "
+        xSql=xSql & "     D_¿‹‘—š—ð.“–ŒŽ¿‹‹àŠz+D_¿‹‘—š—ð.“–ŒŽÁ”ïÅ "
+        xSql=xSql & " End AS ¿‹‹àŠz "
 		xSql=xSql & "     ,0 "
-	    xSql=xSql & ",IsNull(WK_¿‹‘—š—ð.‘OŒŽŽc‚,0)-IsNull(D_“ü‹à‘O‰ñ.“ü‹à‹àŠz,0)-IsNull(D_“ü‹à‘O‰ñ.’lˆø‹àŠz,0)-IsNull(D_“ü‹à‘O‰ñ.UžŽè”—¿‹àŠz,0)"
+		xSql=xSql & ",CASE WHEN D_¿‹‘—š—ð.’÷“ú >= '" & apstrInvoiceStartDate & "' Then "
+		xSql=xSql & "     IsNull(WK_¿‹‘—š—ð.‘OŒŽŽc‚,0)-IsNull(D_“ü‹à‘O‰ñ.“ü‹à‹àŠz,0)-IsNull(D_“ü‹à‘O‰ñ.’lˆø‹àŠz,0)-IsNull(D_“ü‹à‘O‰ñ.UžŽè”—¿‹àŠz,0)"
+        xSql=xSql & "- (IsNull(D_“ü‹à.“ü‹à‹àŠz,0) +"
+        xSql=xSql & " IsNull(D_“ü‹à.’lˆø‹àŠz,0) +"
+        xSql=xSql & " IsNull(D_“ü‹à.UžŽè”—¿‹àŠz,0))"
+        xSql=xSql & " + D_¿‹‘—š—ð.ŒvŽZ—ñ_•W€Å—¦‘ÎÛ‡Œv "
+        xSql=xSql & " + D_¿‹‘—š—ð.ŒvŽZ—ñ_•W€Å—¦Á”ïÅ"
+	    xSql=xSql & " ELSE "
+	    xSql=xSql & "     IsNull(WK_¿‹‘—š—ð.‘OŒŽŽc‚,0)-IsNull(D_“ü‹à‘O‰ñ.“ü‹à‹àŠz,0)-IsNull(D_“ü‹à‘O‰ñ.’lˆø‹àŠz,0)-IsNull(D_“ü‹à‘O‰ñ.UžŽè”—¿‹àŠz,0)"
 	    xSql=xSql & "+ D_¿‹‘—š—ð.‘OŒŽ‰Û‹à·Šz + D_¿‹‘—š—ð.‘OŒŽ‰Û‹àÅ·Šz "
 	    xSql=xSql & "- (IsNull(D_“ü‹à.“ü‹à‹àŠz,0) +"
 	    xSql=xSql & "IsNull(D_“ü‹à.’lˆø‹àŠz,0) +"
 	    xSql=xSql & "IsNull(D_“ü‹à.UžŽè”—¿‹àŠz,0))"
 	    xSql=xSql & " + D_¿‹‘—š—ð.“–ŒŽ¿‹‹àŠz+D_¿‹‘—š—ð.“–ŒŽÁ”ïÅ"
+	    xSql=xSql & " End AS Žc‚ "
 		xSql=xSql & "     , D_¿‹‘—š—ð.WEB”­sÏÌ×¸Þ"		
 		xSql=xSql & "  FROM (SELECT WEB”­s•s‰Â”NŒŽ FROM D_¿‹ºÝÄÛ°Ù WHERE ID=0 ) D_ºÝÄÛ°Ù ,D_¿‹ŒÂ•Ê"
 		xSql=xSql & " INNER JOIN"
@@ -378,7 +396,8 @@ On Error Resume Next
 		xSql=xSql & " D_¿‹‘—š—ð.¿‹‘”Ô†,D_¿‹‘—š—ð.’÷ID,D_¿‹‘—š—ð.“–ŒŽ¿‹‹àŠz,D_¿‹‘—š—ð.“–ŒŽÁ”ïÅ,D_¿‹‘—š—ð.’÷–¼Ì"
 	    xSql=xSql & ",WK_¿‹‘—š—ð.‘OŒŽŽc‚,D_“ü‹à‘O‰ñ.“ü‹à‹àŠz,D_“ü‹à‘O‰ñ.’lˆø‹àŠz,D_“ü‹à‘O‰ñ.UžŽè”—¿‹àŠz"
 		xSql=xSql & ",D_¿‹‘—š—ð.‘OŒŽ‰Û‹à·Šz,D_¿‹‘—š—ð.‘OŒŽ‰Û‹àÅ·Šz,D_“ü‹à.“ü‹à‹àŠz"
-		xSql=xSql & ",D_“ü‹à.’lˆø‹àŠz,D_“ü‹à.UžŽè”—¿‹àŠz,D_¿‹‘—š—ð.WEB”­sÏÌ×¸Þ "
+		xSql=xSql & ",D_“ü‹à.’lˆø‹àŠz,D_“ü‹à.UžŽè”—¿‹àŠz,D_¿‹‘—š—ð.WEB”­sÏÌ×¸Þ"
+		xSql=xSql & ",D_¿‹‘—š—ð.’÷“ú,D_¿‹‘—š—ð.ŒvŽZ—ñ_•W€Å—¦‘ÎÛ‡Œv, D_¿‹‘—š—ð.ŒvŽZ—ñ_•W€Å—¦Á”ïÅ "
 	else
 	'Šé‹Æ(–{•”) or Žd“üæ(‰c‹ÆŠ‚È‚µ) or Ò°¶° Ë ¿‹ƒ}ƒXƒ^‚©‚ç
 		xSql=xSql & "SELECT '" & Session.SessionID & "' "
@@ -389,14 +408,27 @@ On Error Resume Next
 		xSql=xSql & "     , LEFT(D_¿‹‘—š—ð.’÷–¼Ì,10)"
 		xSql=xSql & "     ," & SESSION("wk_BrcCD") 
 		xSql=xSql & "     , ''"
-		xSql=xSql & "     , D_¿‹‘—š—ð.“–ŒŽ¿‹‹àŠz+D_¿‹‘—š—ð.“–ŒŽÁ”ïÅ "
+		xSql=xSql & ",CASE WHEN D_¿‹‘—š—ð.’÷“ú >= '" & apstrInvoiceStartDate & "' Then "
+		xSql=xSql & "     D_¿‹‘—š—ð.ŒvŽZ—ñ_•W€Å—¦‘ÎÛ‡Œv+D_¿‹‘—š—ð.ŒvŽZ—ñ_•W€Å—¦Á”ïÅ "
+		xSql=xSql & " ELSE "
+		xSql=xSql & "     D_¿‹‘—š—ð.“–ŒŽ¿‹‹àŠz+D_¿‹‘—š—ð.“–ŒŽÁ”ïÅ "
+		xSql=xSql & " End AS ¿‹‹àŠz "
 		xSql=xSql & "     , 0 "
-	    xSql=xSql & ",IsNull(WK_¿‹‘—š—ð.‘OŒŽŽc‚,0)-IsNull(D_“ü‹à‘O‰ñ.“ü‹à‹àŠz,0)-IsNull(D_“ü‹à‘O‰ñ.’lˆø‹àŠz,0)-IsNull(D_“ü‹à‘O‰ñ.UžŽè”—¿‹àŠz,0)"
+		xSql=xSql & ",CASE WHEN D_¿‹‘—š—ð.’÷“ú >= '" & apstrInvoiceStartDate & "' Then "
+		xSql=xSql & "     IsNull(WK_¿‹‘—š—ð.‘OŒŽŽc‚,0)-IsNull(D_“ü‹à‘O‰ñ.“ü‹à‹àŠz,0)-IsNull(D_“ü‹à‘O‰ñ.’lˆø‹àŠz,0)-IsNull(D_“ü‹à‘O‰ñ.UžŽè”—¿‹àŠz,0)"
+        xSql=xSql & "- (IsNull(D_“ü‹à.“ü‹à‹àŠz,0) +"
+        xSql=xSql & " IsNull(D_“ü‹à.’lˆø‹àŠz,0) +"
+        xSql=xSql & " IsNull(D_“ü‹à.UžŽè”—¿‹àŠz,0))"
+        xSql=xSql & " + D_¿‹‘—š—ð.ŒvŽZ—ñ_•W€Å—¦‘ÎÛ‡Œv "
+        xSql=xSql & " + D_¿‹‘—š—ð.ŒvŽZ—ñ_•W€Å—¦Á”ïÅ"
+	    xSql=xSql & " ELSE "
+	    xSql=xSql & "IsNull(WK_¿‹‘—š—ð.‘OŒŽŽc‚,0)-IsNull(D_“ü‹à‘O‰ñ.“ü‹à‹àŠz,0)-IsNull(D_“ü‹à‘O‰ñ.’lˆø‹àŠz,0)-IsNull(D_“ü‹à‘O‰ñ.UžŽè”—¿‹àŠz,0)"
 	    xSql=xSql & "+ D_¿‹‘—š—ð.‘OŒŽ‰Û‹à·Šz + D_¿‹‘—š—ð.‘OŒŽ‰Û‹àÅ·Šz "
 	    xSql=xSql & "- (IsNull(D_“ü‹à.“ü‹à‹àŠz,0) +"
 	    xSql=xSql & "IsNull(D_“ü‹à.’lˆø‹àŠz,0) +"
 	    xSql=xSql & "IsNull(D_“ü‹à.UžŽè”—¿‹àŠz,0))"
 	    xSql=xSql & " + D_¿‹‘—š—ð.“–ŒŽ¿‹‹àŠz+D_¿‹‘—š—ð.“–ŒŽÁ”ïÅ"
+	    xSql=xSql & " End AS Žc‚ "
 		xSql=xSql & "     , D_¿‹‘—š—ð.WEB”­sÏÌ×¸Þ"
 		xSql=xSql & " FROM (SELECT WEB”­s•s‰Â”NŒŽ FROM D_¿‹ºÝÄÛ°Ù WHERE ID=0 ) D_ºÝÄÛ°Ù ,D_¿‹"
 		xSql=xSql & " LEFT JOIN (SELECT * FROM D_¿‹‘—š—ð "
@@ -451,7 +483,8 @@ On Error Resume Next
 		xSql=xSql & " D_¿‹‘—š—ð.¿‹‘”Ô†,D_¿‹‘—š—ð.’÷ID,D_¿‹‘—š—ð.“–ŒŽ¿‹‹àŠz,D_¿‹‘—š—ð.“–ŒŽÁ”ïÅ,D_¿‹‘—š—ð.’÷–¼Ì"
 	    xSql=xSql & ",WK_¿‹‘—š—ð.‘OŒŽŽc‚,D_“ü‹à‘O‰ñ.“ü‹à‹àŠz,D_“ü‹à‘O‰ñ.’lˆø‹àŠz,D_“ü‹à‘O‰ñ.UžŽè”—¿‹àŠz"
 		xSql=xSql & ",D_¿‹‘—š—ð.‘OŒŽ‰Û‹à·Šz,D_¿‹‘—š—ð.‘OŒŽ‰Û‹àÅ·Šz,D_“ü‹à.“ü‹à‹àŠz"
-		xSql=xSql & ",D_“ü‹à.’lˆø‹àŠz,D_“ü‹à.UžŽè”—¿‹àŠz,D_¿‹‘—š—ð.WEB”­sÏÌ×¸Þ "
+		xSql=xSql & ",D_“ü‹à.’lˆø‹àŠz,D_“ü‹à.UžŽè”—¿‹àŠz,D_¿‹‘—š—ð.WEB”­sÏÌ×¸Þ"
+		xSql=xSql & ",D_¿‹‘—š—ð.’÷“ú,D_¿‹‘—š—ð.ŒvŽZ—ñ_•W€Å—¦‘ÎÛ‡Œv, D_¿‹‘—š—ð.ŒvŽZ—ñ_•W€Å—¦Á”ïÅ "
 	end if
 	
 	xSql=xSql & " ORDER BY RIGHT('00000000000' + D_¿‹‘—š—ð.¿‹‘”Ô†,11) DESC"
@@ -796,6 +829,40 @@ function Sentaku()
 	Call csChkChgVal("frmMeisai.chkSentaku")
 
 End Sub
+%>
+
+<%
+Function afGetInvoiceStartDate()
+'************************************************************************
+'*  ŠÖ”–¼    : Function afGetInvoiceStartDate() 
+'*  ‹@”\ŠT—v  : [M_ºÝÄÛ°Ù].[“KŠi¿‹‘ŠJŽn“ú]‚ðŽæ“¾
+'*  ˆø”      : –³‚µ
+'*  –ß‚è’l    : True:¬Œ÷ False:Ž¸”s
+'*  ”õl      : –³‚µ
+'*  XV—š—ð  : Rev 23.07.26 V2A9-467 ƒAƒXƒsƒbƒg‚©‚ç‚Ì¿‹‘‚É‚¨‚¯‚éƒŒƒCƒAƒEƒg•ÏX(s-1211) by ŽR‰º
+'************************************************************************
+    Dim xSql
+    
+    afGetInvoiceStartDate = False
+    
+    xSql = "SELECT [“KŠi¿‹‘ŠJŽn“ú] FROM [M_ºÝÄÛ°Ù] WITH(NOLOCK) WHERE [ID] = 1"
+    Call csWriteDebugLog("afGetInvoiceStartDate(meisai.asp)", "ySQLz" & xSql)
+    
+    'SQLŽÀs
+    Select Case cfGetSearchData(xSql, apstrInvoiceStartDate, False)
+    Case SQL_SUCCESS
+        'OK
+        apstrInvoiceStartDate = CStr(apstrInvoiceStartDate)
+    Case Else
+        'SQL_DATA_NONE,SQL_NG
+        apintErrCd = 99
+        Call csOutputLogTxt(err.number, "afGetInvoiceStartDate(meisai.asp):" & err.Description & "ySQLz" & xSql, "Error", "gdr060")
+        Exit Function
+    End Select
+    
+    afGetInvoiceStartDate = True
+    
+End Function
 %>
 
 <%
