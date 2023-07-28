@@ -998,7 +998,7 @@ Dim xSql			'SQL•¶
 Dim xRecCont		'ˆ—ƒŒƒR[ƒh”
 	
 	afGetGokeiData = False
-	
+
 	xSql = "SELECT ¿‹‘”Ô†,“X•ÜCD,d“üæCD,“ú•t,s”Ô†,¿‹‹àŠz,Á”ïÅ,–¾×‹æ•ª"
 	xSql = xSql & " FROM O_FC¿‹‘–¾×2023"
 	xSql = xSql & " "
@@ -1178,11 +1178,7 @@ Dim xZeikomi	'Å‹àŠz
 Dim xGyosuu		's”
 Dim xReturnsYM  '•Ô•iŒ³”NŒ
 Dim xSeisanYMD  '¸Z”NŒ“ú
-Dim xHyoujunKingaku     '“X•Ü“`•[ŠOÅ‘ÎÛ‹àŠz_•W€Å—¦‘ÎÛ
-Dim xKeigenKingaku      '“X•Ü“`•[ŠOÅ‘ÎÛ‹àŠz_ŒyŒ¸Å—¦‘ÎÛ
-Dim xHikazeiKingaku     '“X•Ü“`•[”ñ‰ÛÅ‘ÎÛ‹àŠz
-Dim xHyoujunShohizei    '“X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz_•W€Å—¦‘ÎÛ
-Dim xKeigenShohizei     '“X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz_ŒyŒ¸Å—¦‘ÎÛ
+
 Dim xSimebiYm   '¿‹’÷“úˆê•Û
 Dim xEndOfMonth '¿‹’÷“úˆê•Û‚©‚ç¿‹’÷“ú‚ÌŒ‚Ì––“ú‚ğæ“¾‚µŠi”[
 
@@ -1225,6 +1221,7 @@ Dim xIntCheck			'ƒOƒ‹[ƒvƒwƒbƒ_sˆÊ’uŠm”F
 Dim xTemp()
 Dim xTempCnt	
 Dim xRoyalTbl()
+Dim xTenpoZeiritsubetsuTbl() '“X•Ü–ˆ‚ÌÅ—¦•Ê‚Ì‡Œvƒf[ƒ^Ši”[—p
 
 Dim xOldTenpo
 Dim xOldKigyo
@@ -1592,15 +1589,7 @@ Dim xInvoiceOutMethod
                 xSql = xSql & ",S_d“ü“`•[HF.•Ô•iŒ³”NŒ "
                 xSql = xSql & ",S_d“ü“`•[HF.¸Zd“ü“ú "
                 xSql = xSql & ",NULL AS Á”ïÅ—¦"
-            End If
-            
-            'd“ü•ªÁ”ïÅŒvZ’PˆÊ=2:“`•[’PˆÊ ‚©‚Â ¿‹‘‹æ•ª=2(d“ü•ª‚Ì‚İ)‚Ìê‡‚É“X•Ü‚²‚Æ‚ÌÅ—¦•Ê‚Ì‡Œv‹àŠzo—Í‚Ì‚½‚ß‚Éæ“¾
-            xSql = xSql & ",“X•Ü“`•[ŠOÅ‘ÎÛ‹àŠz_•W€Å—¦‘ÎÛ"
-            xSql = xSql & ",“X•Ü“`•[ŠOÅ‘ÎÛ‹àŠz_ŒyŒ¸Å—¦‘ÎÛ"
-            xSql = xSql & ",“X•Ü“`•[”ñ‰ÛÅ‘ÎÛ‹àŠz"
-            xSql = xSql & ",“X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz_•W€Å—¦‘ÎÛ"
-            xSql = xSql & ",“X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz_ŒyŒ¸Å—¦‘ÎÛ"
-            
+            End If      
 		    xSql = xSql & "  FROM S_d“ü“`•[HF"
             If apStartReducedTaxRateFlg Then
                 xSql = xSql & " INNER JOIN S_d“ü“`•[»ÌŞHF"
@@ -1704,12 +1693,7 @@ Dim xInvoiceOutMethod
             Else
                 xSql = xSql & ",¿‹€–Ú"
             End If 
-            xSql = xSql & ",0 AS “X•Ü“`•[ŠOÅ‘ÎÛ‹àŠz_•W€Å—¦‘ÎÛ"
-            xSql = xSql & ",0 AS “X•Ü“`•[ŠOÅ‘ÎÛ‹àŠz_ŒyŒ¸Å—¦‘ÎÛ"
-            xSql = xSql & ",0 AS “X•Ü“`•[”ñ‰ÛÅ‘ÎÛ‹àŠz"
-            xSql = xSql & ",0 AS “X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz_•W€Å—¦‘ÎÛ"
-            xSql = xSql & ",0 AS “X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz_ŒyŒ¸Å—¦‘ÎÛ"
-
+            
 		Case 2	'“`•[o—Í’PˆÊF‡Œv‚Ì‚İ
 			'xSql = xSql & "SELECT 2 AS MeisaiType,O_FC¿‹‘–¾×2023.Šé‹ÆCD AS PKey1,¿‹‘”Ô† AS PKey2,¿‹€–Ú AS PKey3"
 			Select Case agSyuturyokuTani Mod 8
@@ -1747,11 +1731,6 @@ Dim xInvoiceOutMethod
             Else
                 xSql = xSql & ",¿‹€–Ú"
             End If
-            xSql = xSql & ",0 AS “X•Ü“`•[ŠOÅ‘ÎÛ‹àŠz_•W€Å—¦‘ÎÛ"
-            xSql = xSql & ",0 AS “X•Ü“`•[ŠOÅ‘ÎÛ‹àŠz_ŒyŒ¸Å—¦‘ÎÛ"
-            xSql = xSql & ",0 AS “X•Ü“`•[”ñ‰ÛÅ‘ÎÛ‹àŠz"
-            xSql = xSql & ",0 AS “X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz_•W€Å—¦‘ÎÛ"
-            xSql = xSql & ",0 AS “X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz_ŒyŒ¸Å—¦‘ÎÛ"
 		End Select
 		xSql = xSql & " FROM O_FC¿‹‘–¾×2023"
         xSql = xSql & " INNER JOIN M_ºİÄÛ°Ù"
@@ -1824,11 +1803,6 @@ Dim xInvoiceOutMethod
             If apStartReducedTaxRateFlg Then
                 xTempSql = xTempSql & " ,'','',0"
             End If
-            xTempSql = xTempSql & ",0 AS “X•Ü“`•[ŠOÅ‘ÎÛ‹àŠz_•W€Å—¦‘ÎÛ"
-            xTempSql = xTempSql & ",0 AS “X•Ü“`•[ŠOÅ‘ÎÛ‹àŠz_ŒyŒ¸Å—¦‘ÎÛ"
-            xTempSql = xTempSql & ",0 AS “X•Ü“`•[”ñ‰ÛÅ‘ÎÛ‹àŠz"
-            xTempSql = xTempSql & ",0 AS “X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz_•W€Å—¦‘ÎÛ"
-            xTempSql = xTempSql & ",0 AS “X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz_ŒyŒ¸Å—¦‘ÎÛ"
 
 			xTempSql = xTempSql & " FROM ("
 			xTempSql = xTempSql & "  SELECT Šé‹ÆCD,0 AS TenpoType,“X•ÜCD,“X•Ü–¼Ì FROM M_“X•Ü"
@@ -2026,24 +2000,48 @@ Dim xInvoiceOutMethod
                             
                             '¿‹‘‹æ•ªF2id“ü•ª‚Ì‚İj‚©‚Âd“ü•ªÁ”ïÅŒvZ’PˆÊ‚ª2:“`•[’PˆÊ
                             If CLng(agintSeikyusyoKbn) = 2 And CLng(apIntShiireTaxCalcUnit) = 2 Then
-                                '“X•Ü10%‘ÎÛ‡Œv‘}“ü
-                                If Not(afInsertGokei(xZeeIdx,xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xBakHiduke, _
-									    xBakTenpoNm,xBakShiireNm,xGyosuu,IRE_TENPOHYOUJUN)) then
-								    Call asDisplayMsg(1032)
-								    Exit Function
-							    End If
-                                '“X•Ü8%‘ÎÛ‡Œv‘}“ü
-                                If Not(afInsertGokei(xZeeIdx,xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xBakHiduke, _
-									    xBakTenpoNm,xBakShiireNm,xGyosuu,IRE_TENPOKEIGEN)) then
-								    Call asDisplayMsg(1032)
-								    Exit Function
-							    End If
-                                '“X•Ü”ñ‰ÛÅ‘ÎÛ‡Œv‘}“ü
-                                If Not(afInsertGokei(xZeeIdx,xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xBakHiduke, _
-									    xBakTenpoNm,xBakShiireNm,xGyosuu,IRE_TENPOHIKAZEI)) then
-								    Call asDisplayMsg(1032)
-								    Exit Function
-							    End If
+                                '“X•Ü–ˆ‚ÌÅ—¦•Ê‚Ì‡Œv‚ğæ“¾
+                                xSql = "SELECT “X•ÜCD"
+						        xSql = xSql & " ,SUM(•W€Å—¦‘ÎÛ‹àŠz) AS •W€Å—¦‘ÎÛ‹àŠz"
+                                xSql = xSql & " ,SUM(ŒyŒ¸Å—¦‘ÎÛ‹àŠz) AS ŒyŒ¸Å—¦‘ÎÛ‹àŠz"
+                                xSql = xSql & " ,SUM(”ñ‰ÛÅ‘ÎÛ‹àŠz) AS ”ñ‰ÛÅ‘ÎÛ‹àŠz"
+                                xSql = xSql & " FROM O_FC¿‹‘–¾×2023"
+                                xSql = xSql & " WHERE Šé‹ÆCD = " & apFCZerCd
+                                xSql = xSql & " AND ¿‹‘”Ô† = " & apSeikyuNo
+                                xSql = xSql & " AND ‡Œv‹æ•ª = 1"
+                                xSql = xSql & " AND ¿‹‹æ•ª = 0"
+                                xSql = xSql & " AND “X•ÜCD = " & xBakTenpoCd
+                                xSql = xSql & " GROUP BY “X•ÜCD"
+
+                                Select Case cfMkArraySearchData(xSql,xRecCont,xTenpoZeiritsubetsuTbl,False)
+		                        Case SQL_NG
+		                        'ƒGƒ‰[‚Ìˆ—
+			                        asHTMLComment(xSql)
+			                        Call asDisplayMsg(1021)
+			                        call csOutputLogTxt(err.number, "afCreateWkSeikyuNo(crw.asp):" & err.Description & "ySQLz" & xSql, "Error","gor015")
+			                        Exit Function
+		                        Case SQL_DATA_NONE
+		                        'ƒf[ƒ^–³‚µˆ— ‚È‚µ
+		                        Case SQL_SUCCESS
+                                    '“X•Ü10%‘ÎÛ‡Œv‘}“ü
+                                    If Not(afInsertGokeiTenpoZeiritsu(xTenpoZeiritsubetsuTbl,xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xBakHiduke, _
+									        xBakTenpoNm,xBakShiireNm,xGyosuu,IRE_TENPOHYOUJUN)) then
+								        Call asDisplayMsg(1032)
+								        Exit Function
+							        End If
+                                    '“X•Ü8%‘ÎÛ‡Œv‘}“ü
+                                    If Not(afInsertGokeiTenpoZeiritsu(xTenpoZeiritsubetsuTbl,xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xBakHiduke, _
+									        xBakTenpoNm,xBakShiireNm,xGyosuu,IRE_TENPOKEIGEN)) then
+								        Call asDisplayMsg(1032)
+								        Exit Function
+							        End If
+                                    '“X•Ü”ñ‰ÛÅ‘ÎÛ‡Œv‘}“ü
+                                    If Not(afInsertGokeiTenpoZeiritsu(xTenpoZeiritsubetsuTbl,xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xBakHiduke, _
+									        xBakTenpoNm,xBakShiireNm,xGyosuu,IRE_TENPOHIKAZEI)) then
+								        Call asDisplayMsg(1032)
+								        Exit Function
+							        End If
+                                End Select
                             End If
                             
 						ElseIf agintGokeiShiire = 0 AND agintGokeiHiduke = 1 Then
@@ -2360,36 +2358,12 @@ Dim xInvoiceOutMethod
 								Call asDisplayMsg(1037)
 								Exit Function
 							End If
-                            
-                            '¿‹‘‹æ•ªF2id“ü•ª‚Ì‚İj‚©‚Âd“ü•ªÁ”ïÅŒvZ’PˆÊ‚ª2:“`•[’PˆÊ
-                            If CLng(agintSeikyusyoKbn) = 2 And CLng(apIntShiireTaxCalcUnit) = 2 Then
-                                xHyoujunKingaku = CLng(xMeisaiKeyData(17, xIdx))    '“X•Ü“`•[ŠOÅ‘ÎÛ‹àŠz_•W€Å—¦‘ÎÛ
-                                xKeigenKingaku = CLng(xMeisaiKeyData(18, xIdx))     '“X•Ü“`•[ŠOÅ‘ÎÛ‹àŠz_ŒyŒ¸Å—¦‘ÎÛ
-                                xHikazeiKingaku = CLng(xMeisaiKeyData(19, xIdx))    '“X•Ü“`•[”ñ‰ÛÅ‘ÎÛ‹àŠz
-                                xHyoujunShohizei = CLng(xMeisaiKeyData(20, xIdx))   '“X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz_•W€Å—¦‘ÎÛ
-                                xKeigenShohizei = CLng(xMeisaiKeyData(21, xIdx))    '“X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz_ŒyŒ¸Å—¦‘ÎÛ
-                                
-                                '“X•Ü–ˆ‚ÌÅ—¦•Ê‡Œv‹àŠz‚ÌÏ‚İã‚°
-							    Call asGetShiireShohizeiDenpyoZeiritsu(xZeeIdx,xKubun,xHyoujunKingaku,xKeigenKingaku,xHikazeiKingaku,xHyoujunShohizei,xKeigenShohizei)
-                            End If
 						End If
 					Case 1	'“`•[o—Í’PˆÊF“`•[
 						xKingaku = CLng(xMeisaiKeyData(10, xIdx))	'“X•Ü“`•[ŠOÅ‘ÎÛ‹àŠz
 						xShohizei = CLng(xMeisaiKeyData(11, xIdx))	'“X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz
 						xZeikomi = CLng(xMeisaiKeyData(12, xIdx))	'“X•Ü“`•[‡Œv‹àŠz
 						Call asGetShiireShohizeiDenpyo(xZeeIdx,xKubun,xKingaku,xShohizei,xZeikomi)
-                        
-                        '¿‹‘‹æ•ªF2id“ü•ª‚Ì‚İj‚©‚Âd“ü•ªÁ”ïÅŒvZ’PˆÊ‚ª2:“`•[’PˆÊ
-                        If CLng(agintSeikyusyoKbn) = 2 And CLng(apIntShiireTaxCalcUnit) = 2 Then
-                            xHyoujunKingaku = CLng(xMeisaiKeyData(17, xIdx))    '“X•Ü“`•[ŠOÅ‘ÎÛ‹àŠz_•W€Å—¦‘ÎÛ
-                            xKeigenKingaku = CLng(xMeisaiKeyData(18, xIdx))     '“X•Ü“`•[ŠOÅ‘ÎÛ‹àŠz_ŒyŒ¸Å—¦‘ÎÛ
-                            xHikazeiKingaku = CLng(xMeisaiKeyData(19, xIdx))    '“X•Ü“`•[”ñ‰ÛÅ‘ÎÛ‹àŠz
-                            xHyoujunShohizei = CLng(xMeisaiKeyData(20, xIdx))   '“X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz_•W€Å—¦‘ÎÛ
-                            xKeigenShohizei = CLng(xMeisaiKeyData(21, xIdx))    '“X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz_ŒyŒ¸Å—¦‘ÎÛ
-                            
-                            '“X•Ü–ˆ‚ÌÅ—¦•Ê‡Œv‹àŠz‚ÌÏ‚İã‚°
-						    Call asGetShiireShohizeiDenpyoZeiritsu(xZeeIdx,xKubun,xHyoujunKingaku,xKeigenKingaku,xHikazeiKingaku,xHyoujunShohizei,xKeigenShohizei)
-                        End If
 
 						xKingaku = apKingaku(KEY_DENPYO)
 						xShohizei = apShohizei(KEY_DENPYO)
@@ -2461,18 +2435,6 @@ Dim xInvoiceOutMethod
 						xShohizei = CLng(xMeisaiKeyData(11, xIdx))	'“X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz
 						xZeikomi = CLng(xMeisaiKeyData(12, xIdx))	'“X•Ü“`•[‡Œv‹àŠz
 						Call asGetShiireShohizeiDenpyo(xZeeIdx,xKubun,xKingaku,xShohizei,xZeikomi)
-                        
-                        '¿‹‘‹æ•ªF2id“ü•ª‚Ì‚İj‚©‚Âd“ü•ªÁ”ïÅŒvZ’PˆÊ‚ª2:“`•[’PˆÊ
-                        If CLng(agintSeikyusyoKbn) = 2 And CLng(apIntShiireTaxCalcUnit) = 2 Then
-                            xHyoujunKingaku = CLng(xMeisaiKeyData(17, xIdx))    '“X•Ü“`•[ŠOÅ‘ÎÛ‹àŠz_•W€Å—¦‘ÎÛ
-                            xKeigenKingaku = CLng(xMeisaiKeyData(18, xIdx))     '“X•Ü“`•[ŠOÅ‘ÎÛ‹àŠz_ŒyŒ¸Å—¦‘ÎÛ
-                            xHikazeiKingaku = CLng(xMeisaiKeyData(19, xIdx))    '“X•Ü“`•[”ñ‰ÛÅ‘ÎÛ‹àŠz
-                            xHyoujunShohizei = CLng(xMeisaiKeyData(20, xIdx))   '“X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz_•W€Å—¦‘ÎÛ
-                            xKeigenShohizei = CLng(xMeisaiKeyData(21, xIdx))    '“X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz_ŒyŒ¸Å—¦‘ÎÛ
-                            
-                            '“X•Ü–ˆ‚ÌÅ—¦•Ê‡Œv‹àŠz‚ÌÏ‚İã‚°
-						    Call asGetShiireShohizeiDenpyoZeiritsu(xZeeIdx,xKubun,xHyoujunKingaku,xKeigenKingaku,xHikazeiKingaku,xHyoujunShohizei,xKeigenShohizei)
-                        End If
 
 						If xKubun <> 2 Then
 							'Á”ïÅ’²®ˆÈŠO
@@ -2996,24 +2958,48 @@ Dim xInvoiceOutMethod
                     
                     '¿‹‘‹æ•ªF2id“ü•ª‚Ì‚İj‚©‚Âd“ü•ªÁ”ïÅŒvZ’PˆÊ‚ª2:“`•[’PˆÊ
                     If CLng(agintSeikyusyoKbn) = 2 And CLng(apIntShiireTaxCalcUnit) = 2 Then
-                        '“X•Ü10%‘ÎÛ‡Œv‘}“ü
-                        If Not(afInsertGokei(xZeeIdx,xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xBakHiduke, _
-							    xBakTenpoNm,xBakShiireNm,xGyosuu,IRE_TENPOHYOUJUN)) then
-						    Call asDisplayMsg(1062)
-						    Exit Function
-					    End If
-                        '“X•Ü8%‘ÎÛ‡Œv‘}“ü
-                        If Not(afInsertGokei(xZeeIdx,xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xBakHiduke, _
-							    xBakTenpoNm,xBakShiireNm,xGyosuu,IRE_TENPOKEIGEN)) then
-						    Call asDisplayMsg(1062)
-						    Exit Function
-					    End If
-                        '“X•Ü”ñ‰ÛÅ‘ÎÛ‡Œv‘}“ü
-                        If Not(afInsertGokei(xZeeIdx,xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xBakHiduke, _
-							    xBakTenpoNm,xBakShiireNm,xGyosuu,IRE_TENPOHIKAZEI)) then
-						    Call asDisplayMsg(1062)
-						    Exit Function
-					    End If
+                        '“X•Ü–ˆ‚ÌÅ—¦•Ê‚Ì‡Œv‚ğæ“¾
+                        xSql = "SELECT “X•ÜCD"
+					    xSql = xSql & " ,SUM(•W€Å—¦‘ÎÛ‹àŠz) AS •W€Å—¦‘ÎÛ‹àŠz"
+                        xSql = xSql & " ,SUM(ŒyŒ¸Å—¦‘ÎÛ‹àŠz) AS ŒyŒ¸Å—¦‘ÎÛ‹àŠz"
+                        xSql = xSql & " ,SUM(”ñ‰ÛÅ‘ÎÛ‹àŠz) AS ”ñ‰ÛÅ‘ÎÛ‹àŠz"
+                        xSql = xSql & " FROM O_FC¿‹‘–¾×2023"
+                        xSql = xSql & " WHERE Šé‹ÆCD = " & apFCZerCd
+                        xSql = xSql & " AND ¿‹‘”Ô† = " & apSeikyuNo
+                        xSql = xSql & " AND ‡Œv‹æ•ª = 1"
+                        xSql = xSql & " AND ¿‹‹æ•ª = 0"
+                        xSql = xSql & " AND “X•ÜCD = " & xBakTenpoCd
+                        xSql = xSql & " GROUP BY “X•ÜCD"
+
+                        Select Case cfMkArraySearchData(xSql,xRecCont,xTenpoZeiritsubetsuTbl,False)
+		                Case SQL_NG
+		                'ƒGƒ‰[‚Ìˆ—
+			                asHTMLComment(xSql)
+			                Call asDisplayMsg(1021)
+			                call csOutputLogTxt(err.number, "afCreateWkSeikyuNo(crw.asp):" & err.Description & "ySQLz" & xSql, "Error","gor015")
+			                Exit Function
+		                Case SQL_DATA_NONE
+		                'ƒf[ƒ^–³‚µˆ— ‚È‚µ
+		                Case SQL_SUCCESS
+                            '“X•Ü10%‘ÎÛ‡Œv‘}“ü
+                            If Not(afInsertGokeiTenpoZeiritsu(xTenpoZeiritsubetsuTbl,xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xBakHiduke, _
+							        xBakTenpoNm,xBakShiireNm,xGyosuu,IRE_TENPOHYOUJUN)) then
+						        Call asDisplayMsg(1062)
+						        Exit Function
+					        End If
+                            '“X•Ü8%‘ÎÛ‡Œv‘}“ü
+                            If Not(afInsertGokeiTenpoZeiritsu(xTenpoZeiritsubetsuTbl,xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xBakHiduke, _
+							        xBakTenpoNm,xBakShiireNm,xGyosuu,IRE_TENPOKEIGEN)) then
+						        Call asDisplayMsg(1062)
+						        Exit Function
+					        End If
+                            '“X•Ü”ñ‰ÛÅ‘ÎÛ‡Œv‘}“ü
+                            If Not(afInsertGokeiTenpoZeiritsu(xTenpoZeiritsubetsuTbl,xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xBakHiduke, _
+							        xBakTenpoNm,xBakShiireNm,xGyosuu,IRE_TENPOHIKAZEI)) then
+						        Call asDisplayMsg(1062)
+						        Exit Function
+					        End If
+                        End Select
                     End If
 				Else
 					If agintGokeiShiire = 0 AND agintGokeiHiduke = 1 Then
@@ -3674,7 +3660,7 @@ Function afInsertGokei(xZeeIdx,xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xBakHiduke,x
 '*  ŠÖ”–¼      : function afInsertGokei()
 '*  ‹@”\ŠT—v    : ¿‹‘ƒŒƒ|[ƒg”­s—pƒ[ƒN‚É‡Œvs‚ğ‘}“ü‚·‚éi“ú•tŒvAd“üæŒvA“X•ÜŒvê—pj
 '*  –ß‚è’l      : True:¬Œ÷AFalse:ƒGƒ‰[”­¶
-'*              : 2008/07/23@“ú•tŒv‚ªŠÔˆá‚Á‚Ä‚éƒoƒOC³ by‘å’ë
+'*              : 2023/06/27 Ver 23.6.27 V2A9-72 FC¿‹‚Ì“KŠi¿‹‘‘Î‰is-1017j by ˆ¢•”
 '************************************************************************
 Dim xKoumoku
 Dim xTempFlg
@@ -3770,45 +3756,83 @@ Dim xTempFlg
 				afInsertGokei = False
 			End If
 		End If
+	End Select
+End Function
+
+Function afInsertGokeiTenpoZeiritsu(xTenpoZeiritsubetsuTbl,xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xBakHiduke,xBakTenpoNm,xBakShiireNm,ByRef xGyosuu,xKey)
+'************************************************************************
+'*  ŠÖ”–¼      : function afInsertGokeiTenpoZeiritsu()
+'*  ‹@”\ŠT—v    : ¿‹‘ƒŒƒ|[ƒg”­s—pƒ[ƒN‚É“X•Ü–ˆ‚ÌÅ—¦•Ê‡Œvs‚ğ‘}“ü‚·‚é
+'*  –ß‚è’l      : True:¬Œ÷AFalse:ƒGƒ‰[”­¶
+'*              : 2023/06/27 Ver 23.6.27 V2A9-72 FC¿‹‚Ì“KŠi¿‹‘‘Î‰is-1017j by ˆ¢•”
+'************************************************************************
+Dim xKoumoku
+Dim xTempFlg
+
+	afInsertGokeiTenpoZeiritsu = True
+	Select Case xKey
     Case IRE_TENPOHYOUJUN
 		'“X•Ü–ˆ‚Ìd“ü•ª•W€Å—¦Œv‘}“ü
-		If apKingaku(IRE_TENPOHYOUJUN) <> 0 Then
+        If CLng(xTenpoZeiritsubetsuTbl(1,0)) <> 0 Then
+            If CLng(apIntSeikyuTaxCalcMethod) = 1 Then
+                '¿‹Á”ïÅŒvZ•û–@‚ª1:Å”²‹àŠz‚ÌÏ‚İã‚° ‚Ìê‡
+                apKingaku(IRE_TENPOHYOUJUN) = CLng(xTenpoZeiritsubetsuTbl(1,0))
+            Else
+                '¿‹Á”ïÅŒvZ•û–@‚ª2:Å‹àŠz‚ÌÏ‚İã‚° ‚Ìê‡
+                apZeikomi(IRE_TENPOHYOUJUN) = CLng(xTenpoZeiritsubetsuTbl(1,0))
+            End If
+
 			If IsNull(xBakTenpoNm) Then
 				xKoumoku = "y“X•Ü10%‘ÎÛ‡Œvz"
 			Else
 				xKoumoku = "y" & xBakTenpoNm & "@10%‘ÎÛ‡Œvz"
 			End If
 			If Not(afInsertGokeiData(xBakKigyoCd,xBakTenpoCd,xBakTenpoNm,xBakShiireCd,xBakShiireNm,xGyosuu,xKoumoku,IRE_TENPOHYOUJUN,xBakHiduke)) Then
-				afInsertGokei = False
+				afInsertGokeiTenpoZeiritsu = False
 			End If
 		End If
     Case IRE_TENPOKEIGEN
 		'“X•Ü–ˆ‚Ìd“ü•ªŒyŒ¸Å—¦Œv‘}“ü
-		If apKingaku(IRE_TENPOKEIGEN) <> 0 Then
+        If CLng(xTenpoZeiritsubetsuTbl(2,0)) <> 0 Then
+            If CLng(apIntSeikyuTaxCalcMethod) = 1 Then
+                '¿‹Á”ïÅŒvZ•û–@‚ª1:Å”²‹àŠz‚ÌÏ‚İã‚° ‚Ìê‡
+                apKingaku(IRE_TENPOKEIGEN) = CLng(xTenpoZeiritsubetsuTbl(2,0))
+            Else
+                '¿‹Á”ïÅŒvZ•û–@‚ª2:Å‹àŠz‚ÌÏ‚İã‚° ‚Ìê‡
+                apZeikomi(IRE_TENPOKEIGEN) = CLng(xTenpoZeiritsubetsuTbl(2,0))
+            End If
+
     		If IsNull(xBakTenpoNm) Then
 				xKoumoku = "y“X•Ü8%‘ÎÛ‡Œvz"
 			Else
 				xKoumoku = "y" & xBakTenpoNm & "@8%‘ÎÛ‡Œvz"
 			End If
 			If Not(afInsertGokeiData(xBakKigyoCd,xBakTenpoCd,xBakTenpoNm,xBakShiireCd,xBakShiireNm,xGyosuu,xKoumoku,IRE_TENPOKEIGEN,xBakHiduke)) Then
-				afInsertGokei = False
+				afInsertGokeiTenpoZeiritsu = False
 			End If
 		End If
     Case IRE_TENPOHIKAZEI
 		'“X•Ü–ˆ‚Ìd“ü•ª”ñ‰ÛÅŒv‘}“ü
-		If apKingaku(IRE_TENPOHIKAZEI) <> 0 Then
+        If CLng(xTenpoZeiritsubetsuTbl(3,0)) <> 0 Then
+            If CLng(apIntSeikyuTaxCalcMethod) = 1 Then
+                '¿‹Á”ïÅŒvZ•û–@‚ª1:Å”²‹àŠz‚ÌÏ‚İã‚° ‚Ìê‡
+                apKingaku(IRE_TENPOHIKAZEI) = CLng(xTenpoZeiritsubetsuTbl(3,0))
+            Else
+                '¿‹Á”ïÅŒvZ•û–@‚ª2:Å‹àŠz‚ÌÏ‚İã‚° ‚Ìê‡
+                apZeikomi(IRE_TENPOHIKAZEI) = CLng(xTenpoZeiritsubetsuTbl(3,0))
+            End If
+
     		If IsNull(xBakTenpoNm) Then
 				xKoumoku = "y“X•Ü”ñ‰ÛÅ‘ÎÛ‡Œvz"
 			Else
 				xKoumoku = "y" & xBakTenpoNm & "@”ñ‰ÛÅ‘ÎÛ‡Œvz"
 			End If
 			If Not(afInsertGokeiData(xBakKigyoCd,xBakTenpoCd,xBakTenpoNm,xBakShiireCd,xBakShiireNm,xGyosuu,xKoumoku,IRE_TENPOHIKAZEI,xBakHiduke)) Then
-				afInsertGokei = False
+				afInsertGokeiTenpoZeiritsu = False
 			End If
 		End If
 	End Select
 End Function
-
 
 function afInsertGokeiData(xBakKigyoCd,xBakTenpoCd,xBakTenpoNm,xBakShiireCd,xBakShiireNm,ByRef xGyosuu,xKoumoku,xKey,xBakHizuke)
 '************************************************************************
@@ -4130,34 +4154,6 @@ Function afExistsWorkDataByKigyoTenpoShiiresaki(vKigyoCode,vTenpoCode,vShiireCd)
     afExistsWorkDataByKigyoTenpoShiiresaki = True
 
 End Function
-
-
-Sub asGetShiireShohizeiDenpyoZeiritsu(xZeeIdx,xKubun,xHyoujunKingaku,xKeigenKingaku,xHikazeiKingaku,xHyoujunShohizei,xKeigenShohizei)
-'************************************************************************
-'*  ŠÖ”–¼      : Sub asGetShiireShohizeiDenpyoZeiritsu()
-'*  ‹@”\ŠT—v    : “X•Ü–ˆ‚ÌÅ—¦•Ê‡Œv‹àŠz‚ÌÏ‚İã‚°
-'*              : 
-'************************************************************************
-Dim xTempFlg
-	If xKubun = 1 Then	'’lˆø
-		xTempFlg = -1
-	Else
-		xTempFlg = 1
-	End If
-
-    '“X•Ü–ˆ‚Ì•W€Å—¦EŒyŒ¸Å—¦E”ñ‰ÛÅ‚ÌÅ”²‹àŠz‚ÌÏ‚İã‚°
-    apKingaku(IRE_TENPOHYOUJUN) = apKingaku(IRE_TENPOHYOUJUN) + (xTempFlg * xHyoujunKingaku)
-	apKingaku(IRE_TENPOKEIGEN) = apKingaku(IRE_TENPOKEIGEN) + (xTempFlg * xKeigenKingaku)
-	apKingaku(IRE_TENPOHIKAZEI) = apKingaku(IRE_TENPOHIKAZEI) + (xTempFlg * xHikazeiKingaku)
-
-    If CInt(apIntSeikyuTaxCalcMethod) = 2 Then
-        '¿‹Á”ïÅŒvZ•û–@ = 2:Å‹àŠz‚ÌÏ‚İã‚° ‚Ìê‡AÅ‹àŠz‚ğÏ‚İã‚°‚é
-        apZeikomi(IRE_TENPOHYOUJUN) = apZeikomi(IRE_TENPOHYOUJUN) + (xTempFlg * (xHyoujunKingaku + xHyoujunShohizei))
-        apZeikomi(IRE_TENPOKEIGEN) = apZeikomi(IRE_TENPOKEIGEN) + (xTempFlg * (xKeigenKingaku + xKeigenShohizei))
-        '”ñ‰ÛÅ‚ÉÅ‚Í‘¶İ‚µ‚È‚¢‚ªAƒ[ƒNƒe[ƒuƒ‹ì¬‚Ì“s‡ã
-        apZeikomi(IRE_TENPOHIKAZEI) = apZeikomi(IRE_TENPOHIKAZEI) + (xTempFlg * xHikazeiKingaku)
-    End If
-End Sub
 
 Sub asGetShiireShohizeiDenpyo(xZeeIdx,xKubun,xKingaku,xShohizei,xZeikomi)
 '************************************************************************
