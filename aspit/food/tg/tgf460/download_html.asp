@@ -152,6 +152,9 @@ Sub asCreateHtml_DownloadMeisai()
 	<tr><td class="cell_field"><div class="left" style="width:140px;">食材コード			</div>： <% = Request("hidShokuzaiCode") %></td></tr>
 	<tr><td class="cell_field"><div class="left" style="width:140px;">食材名				</div>： <% = Request("hidShokuzaiName") %></td></tr>
 	<tr><td class="cell_field"><div class="left" style="width:140px;">半製品区分			</div>： <% = Request("hidHanSeihinKbn") %></td></tr>
+	<%If apintDataType = P_CON_DATA_MODE_ZAIKO Then %>
+	<tr><td class="cell_field"><div class="left" style="width:140px;">実績ゼロデータ		</div>： <% = Request("hidJissekiZero") %></td></tr>
+	<%End If %>
 	</table>
 	
 	<input type="hidden" name="hidShoriMode" value="0">

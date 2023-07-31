@@ -306,6 +306,7 @@ Function afInsertWorkPatternSearchData()
 	xStr = xStr & ",[食材コードTo]"
 	xStr = xStr & ",[食材名称]"
 	xStr = xStr & ",[半製品区分]"
+	xStr = xStr & ",[実績ゼロデータ除外フラグ]"
 	xStr = xStr & ") VALUES ("
 	xStr = xStr & " '" & Session.SessionID & "'"
 	xStr = xStr & ",'" & apstrCreateDate & "'"
@@ -360,7 +361,8 @@ Function afInsertWorkPatternSearchData()
 	xStr = xStr & ",'" & cfNullToDefault(Request("txtShokuzaiCodeFrom"),"") & "'"	
 	xStr = xStr & ",'" & cfNullToDefault(Request("txtShokuzaiCodeTo"),"") & "'"
 	xStr = xStr & ",'" & cfNullToDefault(Request("txtShokuzaiName"),"") & "'"
-	xStr = xStr & ", " & cfNullToZero(Request("rdoHanSeihinKubun"))	
+	xStr = xStr & ", " & cfNullToZero(Request("rdoHanSeihinKubun")) 
+	xStr = xStr & ", " & cfNullToZero(Request("chkSelectJissekizero_except"))	
 	xStr = xStr & ")"
 	
     'INSERT実行
@@ -1249,6 +1251,7 @@ Function afInsertPatternSearchData(ByVal vPatternCd)
 	xStr = xStr & ",[食材コードTo]"
 	xStr = xStr & ",[食材名称]"
 	xStr = xStr & ",[半製品区分]"
+	xStr = xStr & ",[実績ゼロデータ除外フラグ]"
 	xStr = xStr & ",[ﾕｰｻﾞID]"
 	xStr = xStr & ",[更新日付]"
 	xStr = xStr & ") SELECT "
@@ -1270,6 +1273,7 @@ Function afInsertPatternSearchData(ByVal vPatternCd)
 	xStr = xStr & ",[食材コードTo]"
 	xStr = xStr & ",[食材名称]"
 	xStr = xStr & ",[半製品区分]"
+	xStr = xStr & ",[実績ゼロデータ除外フラグ]"
 	xStr = xStr & ",'" & apstrLogonUserId & "'"
 	xStr = xStr & ",'" & xstrUpdateDate & "'"
 	xStr = xStr & " FROM WG_在庫DL_検索条件 "
@@ -1831,6 +1835,7 @@ Function afGetSearchConfigList(ByRef rListTbl(), ByRef rListFlg)
 	xStr = xStr & "		AND [M_在庫DL_検索条件_入力コード].[コード区分] = 2 FOR XML PATH('')"	
 	xStr = xStr & "		)),' ', ',') AS 食材入力コード_CSV"	
 	xStr = xStr & ",[M_在庫DL_検索条件].[対象企業CD]"
+	xStr = xStr & ",[M_在庫DL_検索条件].[実績ゼロデータ除外フラグ]"
 	xStr = xStr & " FROM [M_在庫DL_検索条件] "
 	
 	xStr = xStr & " WHERE [ﾊﾟﾀｰﾝCD] = ?"
@@ -2134,6 +2139,7 @@ Function afGetWorkSearchConfigList(ByRef rListTbl(), ByRef rListFlg)
 	xStr = xStr & "		AND [WG_在庫DL_検索条件_入力コード].[コード区分] = 2 FOR XML PATH('')"	
 	xStr = xStr & "		)),' ', ',') AS 食材入力コード_CSV"
 	xStr = xStr & ",[WG_在庫DL_検索条件].[対象企業CD]"
+	xStr = xStr & ",[WG_在庫DL_検索条件].[実績ゼロデータ除外フラグ]"
 	xStr = xStr & " FROM [WG_在庫DL_検索条件] "
 	
 	xStr = xStr & " WHERE [SESSIONID] = ?"

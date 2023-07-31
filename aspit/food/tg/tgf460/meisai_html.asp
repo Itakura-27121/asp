@@ -238,6 +238,7 @@ Sub asCreateChushutsuConfigHtml(ByVal vDisplayMode)
 	Dim xShokuzaiCodeMulti	
 	Dim xShokuzaiName
 	Dim xHanseihinKubun
+	Dim xJissekiZeroExcept
 	Dim xIdx
 	If apintDataType = Empty Then
 		apintDataType = Cint(Request("hidDataType"))
@@ -300,6 +301,7 @@ Sub asCreateChushutsuConfigHtml(ByVal vDisplayMode)
 		xShokuzaiCodeTo				= ""
 		xShokuzaiName				= ""
 		xHanseihinKubun				= 0
+		xJissekiZeroExcept			= 0
 
 	Else
 		If vDisplayMode = P_CON_DISPLAY_PERIOD_ON Then
@@ -353,6 +355,7 @@ Sub asCreateChushutsuConfigHtml(ByVal vDisplayMode)
 		xMenuCodeMulti				= cfNullToDefault(apSearchConfigListTbl(35,0),"")
 		xShokuzaiCodeMulti			= cfNullToDefault(apSearchConfigListTbl(36,0),"")
 		xSelectKigyo				= cfNullToZero(apSearchConfigListTbl(37,0))
+		xJissekiZeroExcept			= cfNullToZero(apSearchConfigListTbl(38,0))
 		
 	End If
 		
@@ -901,6 +904,17 @@ Sub asCreateChushutsuConfigHtml(ByVal vDisplayMode)
                 Åñ<input type="text" id="txtShokuzaiName" name="txtShokuzaiName" size ="60" maxlength="50" value="<% = xShokuzaiName%>"/>Åñ
 	        </td>
 	    </tr>		
+        <%If apintDataType = P_CON_DATA_MODE_ZAIKO Then %>
+            <tr>
+	        <td class="cell_header">
+	            
+	        </td>
+	        <td class="cell_field" colspan ="3">
+                <label for="chkSelectJissekizero_except" >é¿ê—É[ÉçÉfÅ[É^Çä‹Çﬁ</label>
+                <input type="checkbox" id="chkSelectJissekizero_except" name="chkSelectJissekizero_except" value="1" <% =cfCompareToChecked(1,xJissekiZeroExcept)%> checked>
+	        </td>
+	    </tr>	
+        <%End If %>
 	
 	</table>
 	
@@ -994,6 +1008,9 @@ Sub asCreateChushutsuConfigHtml(ByVal vDisplayMode)
 		<input type="hidden" name="hidShokuzaiCode" id="hidShokuzaiCode"/>
 		<input type="hidden" name="hidShokuzaiName" id="hidShokuzaiName"/>
 		<input type="hidden" name="hidHanSeihinKbn" id="hidHanSeihinKbn"/>
+		<%If apintDataType = P_CON_DATA_MODE_ZAIKO Then%>
+		<input type="hidden" name="hidJissekiZero" id="hidJissekiZero"/>
+		<%End If %>
     <%End If %>
     </div>
 </div>
