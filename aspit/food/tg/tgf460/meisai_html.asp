@@ -911,7 +911,7 @@ Sub asCreateChushutsuConfigHtml(ByVal vDisplayMode)
 	        </td>
 	        <td class="cell_field" colspan ="3">
                 <label for="chkSelectJissekizero_except" >é¿ê—É[ÉçÉfÅ[É^Çä‹Çﬁ</label>
-                <input type="checkbox" id="Checkbox1" name="chkSelectJissekizero_except" value="1" <% =cfCompareToChecked(1,xJissekiZeroExcept)%> checked>
+                <input type="checkbox" id="chkSelectJissekizero_except" name="chkSelectJissekizero_except" value="1" <% =cfCompareToChecked(1,xJissekiZeroExcept)%> checked>
 	        </td>
 	    </tr>	
         <%End If %>
@@ -1008,6 +1008,9 @@ Sub asCreateChushutsuConfigHtml(ByVal vDisplayMode)
 		<input type="hidden" name="hidShokuzaiCode" id="hidShokuzaiCode"/>
 		<input type="hidden" name="hidShokuzaiName" id="hidShokuzaiName"/>
 		<input type="hidden" name="hidHanSeihinKbn" id="hidHanSeihinKbn"/>
+		<%If apintDataType = P_CON_DATA_MODE_ZAIKO Then%>
+		<input type="hidden" name="hidJissekiZero" id="hidJissekiZero"/>
+		<%End If %>
     <%End If %>
     </div>
 </div>

@@ -306,6 +306,7 @@ Function afInsertWorkPatternSearchData()
 	xStr = xStr & ",[食材コードTo]"
 	xStr = xStr & ",[食材名称]"
 	xStr = xStr & ",[半製品区分]"
+	xStr = xStr & ",[実績ゼロデータ除外フラグ]"
 	xStr = xStr & ") VALUES ("
 	xStr = xStr & " '" & Session.SessionID & "'"
 	xStr = xStr & ",'" & apstrCreateDate & "'"
@@ -360,7 +361,8 @@ Function afInsertWorkPatternSearchData()
 	xStr = xStr & ",'" & cfNullToDefault(Request("txtShokuzaiCodeFrom"),"") & "'"	
 	xStr = xStr & ",'" & cfNullToDefault(Request("txtShokuzaiCodeTo"),"") & "'"
 	xStr = xStr & ",'" & cfNullToDefault(Request("txtShokuzaiName"),"") & "'"
-	xStr = xStr & ", " & cfNullToZero(Request("rdoHanSeihinKubun"))	
+	xStr = xStr & ", " & cfNullToZero(Request("rdoHanSeihinKubun")) 
+	xStr = xStr & ", " & cfNullToZero(Request("chkSelectJissekizero_except"))	
 	xStr = xStr & ")"
 	
     'INSERT実行
