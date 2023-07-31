@@ -113,6 +113,7 @@ function ajCommandNo()
 	Dim apZeroNo            '0円含まない
 	Dim apZeroOnly          '0円のみ
 	Dim apYuusenjyuni		'優先順位（０：選択無し　１：高　２：中　３：低）
+    Dim apTekikakuSeikyuStartMonth	'適格請求書開始年月
 	
 	Dim apHurikomi			'--- 表示条件(振込)
 	
@@ -149,7 +150,6 @@ Sub Main()
 '************************************************************************
 	Dim wshShell
 	Dim xSql
-    Dim xTekikakuSeikyuStartMonth	 '適格請求書開始年月
 
 'On Error Resume Next
 	
@@ -191,7 +191,11 @@ Sub Main()
 	apHurikomi		  = Request("chkHurikomi")
 	
 	apStrMailSendErr = ""
-	
+    '適格請求書開始年月を取得
+    If Not(afGetTekikakuSeikyuStartMonth(apTekikakuSeikyuStartMonth)) Then	
+        Exit Sub
+    End If
+
 	'処理分岐
 	Select Case CStr(Request("hidPhase"))
 		Case "0"	'▼検索結果取得▼
@@ -216,10 +220,6 @@ Sub Main()
 		
 		Case "2"	'▼請求締処理実行開始▼
             Call csOutputLogTxt("【請求締処理実行開始】Main(list.asp)",  xSql, "Error", "gdf020_" & Session("LOGONID"))
-            '適格請求書開始年月を取得
-            If Not(afGetTekikakuSeikyuStartMonth(xTekikakuSeikyuStartMonth)) Then	
-                Exit Sub
-	        End If
             '処理対象データの更新
 			If Not(afUpdData) Then
 				Exit Sub
@@ -243,7 +243,7 @@ Sub Main()
 			Set wshShell = Server.CreateObject("WScript.Shell")
             
 			'請求年月が適格請求書開始年月以降かどうかで分岐
-            If xTekikakuSeikyuStartMonth <= apMonth Then 
+            If apTekikakuSeikyuStartMonth <= apMonth Then 
 			    wshShell.Run SERVER_EXEPATH & "gdp031.exe " & apWkTime & "," & Session.SessionID & "," & ASPIT_TYPE
             Else
 			    wshShell.Run SERVER_EXEPATH & "gdp030.exe " & apWkTime & "," & Session.SessionID & "," & ASPIT_TYPE
@@ -1092,7 +1092,12 @@ Function afSetData()
 			xSql = xSql & "     , TBL_請求.企業CD"
 			xSql = xSql & "     , M_企業.企業名称 + IsNull('　【' + M_店舗.店舗名称 + '】','')"
 			xSql = xSql & "     , CASE WHEN TBL_履歴.店舗CD <> 0 THEN 1 ELSE TBL_請求.現店舗数 + IsNull(TBL_店舗数.件数, 0) END"
-			xSql = xSql & "     , 当月請求金額 + 当月消費税"
+			'請求年月が適格請求書開始年月以降かどうかで分岐
+            If apTekikakuSeikyuStartMonth <= apMonth Then 
+                xSql = xSql & "     , 計算列_標準税率対象合計 + 計算列_標準税率消費税"
+			Else
+                xSql = xSql & "     , 当月請求金額 + 当月消費税"
+			End If     
 			xSql = xSql & "     , 9"
 			If CInt(apDispFlg) = 0 Then
 				'未処理分で検索
@@ -1502,7 +1507,12 @@ Function afSetData()
 			xSql = ""
 			xSql = xSql & "SELECT TBL_請求.企業CD"
 			xSql = xSql & "     , M_仕入先.仕入先名称 + IsNull('　【' + M_仕入先営業所.営業所名称 + '】','')"
-			xSql = xSql & "     , TBL_履歴.当月請求金額 + TBL_履歴.当月消費税"
+			'請求年月が適格請求書開始年月以降かどうかで分岐
+            If apTekikakuSeikyuStartMonth <= apMonth Then 
+                xSql = xSql & "     , TBL_履歴.計算列_標準税率対象合計 + TBL_履歴.計算列_標準税率消費税"
+			Else
+			    xSql = xSql & "     , TBL_履歴.当月請求金額 + TBL_履歴.当月消費税"
+			End If  
 			xSql = xSql & "     , 0"
 			If CInt(apDispFlg) = 0 Then
 				'未処理分で検索
@@ -2436,7 +2446,12 @@ Function afSetData()
 			xSql = xSql & "     , M_ﾒｰｶｰ.ﾒｰｶｰ名称"
 			xSql = xSql & "     , ISNULL(TBL_商品数.商品数, 0)"
 			xSql = xSql & "     , ISNULL(TBL_前月商品数.商品数, 0)"
-			xSql = xSql & "     , 当月請求金額 + 当月消費税"
+			'請求年月が適格請求書開始年月以降かどうかで分岐
+            If apTekikakuSeikyuStartMonth <= apMonth Then 
+                xSql = xSql & "     , 計算列_標準税率対象合計 + 計算列_標準税率消費税"
+			Else
+                xSql = xSql & "     , 当月請求金額 + 当月消費税"
+			End If  
 			xSql = xSql & "     , 9"
 			If CInt(apDispFlg) = 0 Then
 				'未処理分で検索
