@@ -426,12 +426,13 @@ function asDownloadMeisai() {
 		$("#hidShokuzaiName").val($("#txtShokuzaiName").val());
 	}	
 	$("#hidHanSeihinKbn").val($("#lblHanSeihinKbn_" + $("*[name=rdoHanSeihinKubun]:checked").val()).text());		
-    switch ($("#chkSelectJissekizero_except").val()) {
-    case "0":
+	
+    if ($("#chkSelectJissekizero_except").val() == "0") {
 		$("#hidJissekiZero").val("ŠÜ‚Þ");
-    case "1":
+    } else {
 		$("#hidJissekiZero").val("ŠÜ‚Ü‚È‚¢");
     }	
+    
 	frmConfig.submit();
 }
 
