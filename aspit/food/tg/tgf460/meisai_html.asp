@@ -911,7 +911,8 @@ Sub asCreateChushutsuConfigHtml(ByVal vDisplayMode)
 	        </td>
 	        <td class="cell_field" colspan ="3">
                 <label for="chkSelectJissekizero_except" >é¿ê—É[ÉçÉfÅ[É^Çä‹Çﬁ</label>
-                <input type="checkbox" id="chkSelectJissekizero_except" name="chkSelectJissekizero_except" value="1" <% =cfCompareToChecked(1,xJissekiZeroExcept)%> checked>
+                <input type=checkbox onClick="this.form.chkSelectJissekizero_except.value=((this.checked) ? 1:0)" <% =cfCompareToChecked(False,xJissekiZeroExcept)%> >
+                <input type=hidden value="1" name="chkSelectJissekizero_except" id="chkSelectJissekizero_except">
 	        </td>
 	    </tr>	
         <%End If %>
