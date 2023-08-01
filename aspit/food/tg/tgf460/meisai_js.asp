@@ -425,13 +425,13 @@ function asDownloadMeisai() {
 	} else {
 		$("#hidShokuzaiName").val($("#txtShokuzaiName").val());
 	}	
-	$("#hidHanSeihinKbn").val($("#lblHanSeihinKbn_" + $("*[name=rdoHanSeihinKubun]:checked").val()).text());			
-	switch ($("*[name=chkSelectJissekizero_except]:checked").val()) {
-	case "0":
+	$("#hidHanSeihinKbn").val($("#lblHanSeihinKbn_" + $("*[name=rdoHanSeihinKubun]:checked").val()).text());		
+    switch ($("#chkSelectJissekizero_except").val()) {
+    case "0":
 		$("#hidJissekiZero").val("ŠÜ‚Þ");
-	case "1":
+    case "1":
 		$("#hidJissekiZero").val("ŠÜ‚Ü‚È‚¢");
-	}
+    }	
 	frmConfig.submit();
 }
 
