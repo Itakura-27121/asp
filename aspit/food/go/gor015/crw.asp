@@ -2393,14 +2393,30 @@ Dim xInvoiceOutMethod
 						xSql = xSql & ",0"					'’P‰¿
                         If CLng(apIntSeikyuTaxCalcMethod) = 1 Then
                             '¿‹Á”ïÅŒvZ•û–@‚ª1:Å”²‹àŠz‚ÌÏ‚İã‚° ‚Ìê‡
-                            xSql = xSql & "," & xKingaku		'“X•Ü“`•[ŠOÅ‘ÎÛ‹àŠz
-						    xSql = xSql & ",0"                  
-						    xSql = xSql & ",0"  		        '“X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz
+                            If CLng(apIntShiireTaxCalcUnit) = 2 Then 
+                                'd“ü•ªÁ”ïÅŒvZ’PˆÊ‚ª2:“`•[’PˆÊ‚Ìê‡                       
+                                xSql = xSql & "," & xKingaku		'“X•Ü“`•[ŠOÅ‘ÎÛ‹àŠz
+						        xSql = xSql & "," & xZeikomi        '“X•Ü“`•[‡Œv‹àŠz
+						        xSql = xSql & "," & xShohizei 		'“X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz
+                            Else  
+                                'd“ü•ªÁ”ïÅŒvZ’PˆÊ‚ª1:¿‹’PˆÊ‚Ìê‡
+                                xSql = xSql & "," & xKingaku		'“X•Ü“`•[ŠOÅ‘ÎÛ‹àŠz
+						        xSql = xSql & ",0"                  
+						        xSql = xSql & ",0"  		        '“X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz
+                            End If
                         Else
                             '¿‹Á”ïÅŒvZ•û–@‚ª2:Å‹àŠz‚ÌÏ‚İã‚° ‚Ìê‡
-                            xSql = xSql & ",0"              	
-						    xSql = xSql & "," & xZeikomi        '“X•Ü“`•[‡Œv‹àŠz
-						    xSql = xSql & ",0"          		'“X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz
+                            If CLng(apIntShiireTaxCalcUnit) = 2 Then 
+                                'd“ü•ªÁ”ïÅŒvZ’PˆÊ‚ª2:“`•[’PˆÊ‚Ìê‡                       
+                                xSql = xSql & "," & xKingaku		'“X•Ü“`•[ŠOÅ‘ÎÛ‹àŠz
+						        xSql = xSql & "," & xZeikomi        '“X•Ü“`•[‡Œv‹àŠz
+						        xSql = xSql & "," & xShohizei 		'“X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz
+                            Else  
+                                'd“ü•ªÁ”ïÅŒvZ’PˆÊ‚ª1:¿‹’PˆÊ‚Ìê‡
+                                xSql = xSql & ",0"              	
+						        xSql = xSql & "," & xZeikomi        '“X•Ü“`•[‡Œv‹àŠz
+						        xSql = xSql & ",0"          		'“X•Ü“`•[ŠOÅÁ”ïÅ‹àŠz
+                            End If
                         End If
 
 						xSql = xSql & ",0"					'“`•[–‡”
@@ -3934,8 +3950,21 @@ On Error Resume Next
             End If
         Else
             'd“ü•ªÁ”ïÅŒvZ’PˆÊ‚ª2:“`•[’PˆÊ‚Ìê‡
-            xSql = xSql & "," & xKingaku    'Å”²‹àŠz
-	        xSql = xSql & "," & xZeikomi	'Å‹àŠz          
+            '¿‹‘‹æ•ª=2(d“ü•ª‚Ì‚İ)‚Ìê‡
+            If CLng(agintSeikyusyoKbn) = 2 Then
+                xSql = xSql & "," & xKingaku    'Å”²‹àŠz
+	            xSql = xSql & "," & xZeikomi	'Å‹àŠz     
+            Else
+                If CLng(apIntSeikyuTaxCalcMethod) = 1 Then
+                    '¿‹Á”ïÅŒvZ•û–@‚ª1:Å”²‹àŠz‚ÌÏ‚İã‚° ‚Ìê‡
+                    xSql = xSql & "," & xKingaku	'Å”²‹àŠz
+	                xSql = xSql & ",0"	            'Å‹àŠz
+                Else
+                    '¿‹Á”ïÅŒvZ•û–@‚ª2:Å‹àŠz‚ÌÏ‚İã‚° ‚Ìê‡
+                    xSql = xSql & ",0"          	'Å”²‹àŠz
+	                xSql = xSql & "," & xZeikomi	'Å‹àŠz
+                End If       
+            End If     
         End If
     End If
 
