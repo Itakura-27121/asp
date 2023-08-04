@@ -1709,7 +1709,7 @@ Dim xWHERE
 					xSQL = xSQL & " WHERE çsî‘çÜ = 9971.0 AND SESSIONID = '" & apstrSessionID & "' AND çÏê¨ì˙éû = '" & apstrSysDate & "'"
 					 Call csWriteDebugLog("afCreateWk-9(crw.asp)", "ÅySQLÅz" & xSQL)
 					 'SQLé¿çs
-					objConn.execute xSQL,lngKensuu
+					objConn.execute xSQL
 					If err<>0 Then
 						apintErrCd = 99
 						Call asDisplayMsg
