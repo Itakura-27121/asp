@@ -1217,6 +1217,7 @@ Dim xHeaderline			'一時行数(グループヘッダ用)
 Dim xFlgNewLine			'行挿入フラグ
 Dim xFlgNewPage			'改頁フラグ
 Dim xIntCheck			'グループヘッダ行位置確認
+Dim xSyuturyokuTani     '合計出力単位計算用
 
 Dim xTemp()
 Dim xTempCnt	
@@ -1731,6 +1732,17 @@ Dim xInvoiceOutMethod
             Else
                 xSql = xSql & ",請求項目"
             End If
+
+            xSyuturyokuTani = agSyuturyokuTani Mod 8
+            If CLng(agintSeikyusyoKbn) = 3 And agintDenpyoTani = 2 And _
+             (xSyuturyokuTani = 1 Or xSyuturyokuTani = 3) Then
+                '請求書区分：3（仕入分以外のみ）かつ伝票単位=合計のみかつ合計出力単位_店舗がOFFの場合、
+                'ORDER BYで順番を制御するための列を追加
+                xSql = xSql & ",CASE WHEN MIN(O_FC請求書明細2023.店舗CD) = 99999 THEN 1"
+                xSql = xSql & " ELSE 2"
+                xSql = xSql & " END AS 店舗CDSort"
+            End If
+            
 		End Select
 		xSql = xSql & " FROM O_FC請求書明細2023"
         xSql = xSql & " INNER JOIN M_ｺﾝﾄﾛｰﾙ"
@@ -1791,7 +1803,7 @@ Dim xInvoiceOutMethod
 		'ﾛｲﾔﾘﾃｨ出力時時
 		if apintRoyalFlg = 1 then
 			'仕入、請求で取得されなかった店舗を追加
-			
+             
 			xTempSql = xTempSql & " union"
 			xTempSql = xTempSql & " select 3 as MeisaiType,Tbl_対象店舗.企業CD as PKey1,0 as PKey2," 
 			if agintDenpyoTani = 2 then
@@ -1803,6 +1815,14 @@ Dim xInvoiceOutMethod
             If apStartReducedTaxRateFlg Then
                 xTempSql = xTempSql & " ,'','',0"
             End If
+            
+            xSyuturyokuTani = agSyuturyokuTani Mod 8
+            If CLng(agintSeikyusyoKbn) = 3 And agintDenpyoTani = 2 And _
+             (xSyuturyokuTani = 1 Or xSyuturyokuTani = 3) Then
+                '請求書区分：3（仕入分以外のみ）かつ伝票単位=合計のみかつ合計出力単位_店舗がOFFの場合、
+                'ORDER BYで順番を制御するための列を追加
+                xTempSql = xTempSql & ", 2 AS 店舗CDSort"
+            End If
 
 			xTempSql = xTempSql & " FROM ("
 			xTempSql = xTempSql & "  SELECT 企業CD,0 AS TenpoType,店舗CD,店舗名称 FROM M_店舗"
@@ -1810,8 +1830,21 @@ Dim xInvoiceOutMethod
 			xTempSql = xTempSql & "  UNION"
 			xTempSql = xTempSql & "  SELECT 企業CD,1 AS TenpoType,店舗CD,店舗名称 FROM M_店舗"
 			xTempSql = xTempSql & "  WHERE FCｻﾞｰ企業CD=" & apFCZerCd & " AND 企業CD = " & apFCZeeCd
-			xTempSql = xTempSql & ") AS Tbl_対象店舗"
-			xTempSql = xTempSql & " left join (select distinct PKey1,店舗CD from (" & xSql & ") WTBL_取得店舗 ) WTBL_取得店舗"
+			xTempSql = xTempSql & ") AS Tbl_対象店舗"  
+           
+            If CLng(agintSeikyusyoKbn) = 3 And agintDenpyoTani = 2 And _
+             (xSyuturyokuTani = 0 Or xSyuturyokuTani = 2 Or xSyuturyokuTani = 1 Or xSyuturyokuTani = 3) Then
+                '請求書区分：3（仕入分以外のみ）かつ伝票単位=合計のみかつ合計出力単位_店舗がOFFの場合、
+                '請求で取得されなかった店舗を検索するため取得済みの店舗を取得する必要があるため、取得用SQLを作成
+                '（請求明細で取得された店舗を除き、不正レコードを出力させないため）
+                Dim xGetTenpoSql
+                xGetTenpoSql =  afGetSeikyuTenpoSql(apFCZerCd,apSeikyuNo)
+
+                xTempSql = xTempSql & " left join (select distinct PKey1,店舗CD from (" & xGetTenpoSql & ") WTBL_取得店舗 ) WTBL_取得店舗"
+            Else
+                xTempSql = xTempSql & " left join (select distinct PKey1,店舗CD from (" & xSql & ") WTBL_取得店舗 ) WTBL_取得店舗"
+            End If
+
 			xTempSql = xTempSql & "   on  Tbl_対象店舗.企業CD = WTBL_取得店舗.PKey1 "
 			xTempSql = xTempSql & "   and Tbl_対象店舗.店舗CD = WTBL_取得店舗.店舗CD "
 			if xUriageKbn = 0 then
@@ -1826,7 +1859,7 @@ Dim xInvoiceOutMethod
 			xTempSql = xTempSql & " where WTBL_取得店舗.店舗CD is null "
 			xTempSql = xTempSql & "   and A_日別売上F.売上 is not null "
 
-			xSql = xSql & xTempSql				
+			xSql = xSql & xTempSql	
 		end if
 		
 	'☆ORDER BY
@@ -1835,10 +1868,18 @@ Dim xInvoiceOutMethod
 			xSql = xSql & " ORDER BY MeisaiType,日付,PKey2"
 		Case 1	'日付合計:ON	仕入先合計:OFF	店舗合計:OFF
 			xSql = xSql & " ORDER BY 日付,MeisaiType,PKey2"
+            If CLng(agintSeikyusyoKbn) = 3 And agintDenpyoTani = 2 Then
+                '請求書区分：3（仕入分以外のみ）かつ伝票単位=合計のみ
+                xSql = xSql & " ,店舗CDSort"
+            End If
 		Case 2	'日付合計:OFF	仕入先合計:ON	店舗合計:OFF
 			xSql = xSql & " ORDER BY 仕入先CD,MeisaiType,日付,PKey2"
 		Case 3	'日付合計:ON	仕入先合計:ON	店舗合計:OFF
 			xSql = xSql & " ORDER BY 仕入先CD,日付,MeisaiType,PKey2"
+            If CLng(agintSeikyusyoKbn) = 3 And agintDenpyoTani = 2 Then
+                '請求書区分：3（仕入分以外のみ）かつ伝票単位=合計のみ
+                xSql = xSql & " ,店舗CDSort"
+            End If
 		Case 4	'日付合計:OFF	仕入先合計:OFF	店舗合計:ON
 			xSql = xSql & " ORDER BY 店舗CD,MeisaiType,日付,PKey2"
 		Case 5	'日付合計:ON	仕入先合計:OFF	店舗合計:ON
@@ -2794,10 +2835,10 @@ Dim xInvoiceOutMethod
                 
                 xKoumoku = "ロイヤリティ"			'請求項目
 			    xShohizei = 0	                    '消費税
-
+            
 			    '金額、消費税積み上げ
 			    Call asGetSeikyuShohizeiDenpyo(xZeeIdx,0,xKingaku,xShohizei)
-
+            
 			    xSql = apCommonSql
                 xSql = xSql & ",0"		            '店舗CD
 			    xSql = xSql & ",''"           	    '店舗名称
@@ -2809,12 +2850,12 @@ Dim xInvoiceOutMethod
                 xSimebiYm = CDate(LEFT(agKingakuData(KINGAKU_SIMEBI, xKingakuIdx),7))
                 xEndOfMonth = DateSerial(Year(xSimebiYm), Month(xSimebiYm) + 1, 0) 
                 xSql = xSql & ",'" & xEndOfMonth & "'"		'日付
-
+            
 			    xSql = xSql & "," & xGyoNo			'行番号
 			    xSql = xSql & ",'" & xKoumoku & "'"	'請求項目
 			    xSql = xSql & ",-1"					'仕入数量
 			    xSql = xSql & ",''"					'単価単位名称
-
+            
                 '個別請求データの消費税は出力しない
                 xSql = xSql & ",NULL"		        '消費税
             
@@ -2838,7 +2879,7 @@ Dim xInvoiceOutMethod
 			    xSql = xSql & ",''"
                 xSql = xSql & "," & apstrStandardTaxRate   '消費税率
 			    xSql = xSql & ")"
-
+            
 			    On Error Resume Next
 			    objConn.EXECUTE xSql,xRecCont
 			    If err<>0 Then
@@ -3670,6 +3711,27 @@ Dim xSql
 	
 End Function
 
+Function afGetSeikyuTenpoSql(xFCZerCd,xSeikyuNo)
+'************************************************************************
+'*  関数名      : Function afGetNotGetTenpoSql()
+'*  版数        : 001
+'*  機能概要    : '請求書区分：3（仕入分以外のみ）かつ伝票単位=合計のみかつ合計出力単位_店舗がOFFの場合
+'*                ロイヤリティ出力時にO_FC請求書明細2023から未取得の店舗をSQL上で取得できないため、このSQLで取得
+'************************************************************************
+Dim xSql
+	
+	xSql = "SELECT"	
+	xSql = xSql & " O_FC請求書明細2023.対象店舗企業CD AS PKey1"	
+    xSql = xSql & " ,O_FC請求書明細2023.店舗CD AS 店舗CD"	
+    xSql = xSql & " FROM O_FC請求書明細2023"
+    xSql = xSql & " WHERE O_FC請求書明細2023.企業CD = " & xFCZerCd
+    xSql = xSql & " AND 請求書番号 = " & xSeikyuNo
+    xSql = xSql & " AND 合計区分 = 0"
+    xSql = xSql & " AND 請求区分 = 1"
+
+	afGetSeikyuTenpoSql = xSql
+	
+End Function
 
 Function afInsertGokei(xZeeIdx,xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xBakHiduke,xBakTenpoNm,xBakShiireNm,ByRef xGyosuu,xKey)
 '************************************************************************
