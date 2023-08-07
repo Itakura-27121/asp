@@ -36,6 +36,7 @@ Class ZaikoCtl
     Public blnUseTanaoroshiTani                     '棚卸単位使用可否（棚卸単位使用区分＝1か否か）
     Public blnUseChoriTani                          '調理単位使用可否（調理単位使用区分＝1か否か）
     Public intBunruiBetsuTanaKubun                  '分類別棚卸区分（0:食材単位、1:発注分類単位、2:ロケーション単位）
+    Public intTanaMoneyCalcKubun                  '棚卸金額計算方法区分（1:全単位分の数量集計後に棚卸単価を乗算、2:中間棚卸の金額を集計）
     Public intKeihiKamokuZaikoKeijouKubun           '経費科目在庫計上区分（0:計上しない、1:計上する）
     Public intTankaCalcKubunBT                      '単価計算区分2（0:部門単位、1:店舗単位）
     Public intTanaRironUseKubun                     '棚卸理論値使用区分（0:棚卸数=0とする、1:棚卸数=理論数とする）
@@ -349,6 +350,7 @@ Class ZaikoCtl
         xTmp = xTmp & "," & afWrapStr("lngHacchuBunrui_EnableNotIncluded")  & ":" & afWrapVal(lngHacchuBunrui_EnableNotIncluded)
         xTmp = xTmp & "," & afWrapStr("lngHacchuBunrui_EnableIncludedAny")  & ":" & afWrapVal(lngHacchuBunrui_EnableIncludedAny)
         xTmp = xTmp & "," & afWrapStr("intBunruiBetsuTanaKubun")            & ":" & afWrapVal(intBunruiBetsuTanaKubun)
+        xTmp = xTmp & "," & afWrapStr("intTanaMoneyCalcKubun")              & ":" & afWrapVal(intTanaMoneyCalcKubun)
         xTmp = xTmp & "," & afWrapStr("intWeekTanaExecKubun")               & ":" & afWrapVal(intWeekTanaExecKubun)
         xTmp = xTmp & "," & afWrapStr("intDefaultTanaDayKubun")             & ":" & afWrapVal(intDefaultTanaDayKubun)
         xTmp = xTmp & "," & afWrapStr("blnShow_idUseTanaoroshiCalendar")    & ":" & cfIIf(blnShow_idUseTanaoroshiCalendar, "true", "false")

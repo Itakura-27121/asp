@@ -134,6 +134,7 @@ Function afGetZaikoCtl(ByVal vlngKigyo, ByRef robjZaikoCtl)
     xSql = xSql & ",[“–ŒŽ––’I‰µ–¢—ˆ“ú‹–‰ÂÌ×¸Þ]"     '34
     xSql = xSql & ",[’P‰¿ŒvŽZ‹æ•ª_”¼»•i]"          '35
     xSql = xSql & ",CONVERT(nvarchar,SYSDATETIME(),111) AS 'SysDate'"     '36
+    xSql = xSql & ",[’I‰µ‹àŠzŒvŽZ•û–@‹æ•ª]"          '37
     xSql = xSql & " FROM [M_ÝŒÉºÝÄÛ°Ù] WITH(NOLOCK)"
     If vlngKigyo > 0 Then
         xSql = xSql & " WHERE [Šé‹ÆCD] = ?"
@@ -191,6 +192,7 @@ Function afGetZaikoCtl(ByVal vlngKigyo, ByRef robjZaikoCtl)
         robjZaikoCtl.blnTanaorosiEndMonthFutureDayPermission = CLng(xTempTbl(34,0))
         robjZaikoCtl.intTankaCalcKubun_Han                   = CLng(xTempTbl(35,0))
         robjZaikoCtl.strSystemDate                           = CStr(xTempTbl(36,0))
+        robjZaikoCtl.intTanaMoneyCalcKubun                   = CStr(xTempTbl(37,0))
 
     Case SQL_DATA_NONE
         apintResultCode = G_CON_RESULT_CODE_NO_DATA

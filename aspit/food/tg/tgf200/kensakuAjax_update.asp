@@ -220,6 +220,14 @@ Function afMainTransLogic()
         Exit Function
     End If
     
+    '    If apobjZaikoCtl.intTanaMoneyCalcKubun = P_CON_TANA_MONEY_CALC_KUBUN_GTYUKAN_ADD Then
+'       '’I‰µŒvZ•û–@‹æ•ª=2(’†ŠÔ’I‰µ‚Ì‹àŠz‚ğWŒv)‚Ìê‡
+'       'EG_’I‰µF‚ÌUPDATE
+'       If Not afUpdateGChukanBunruiTanaoroshi_FromGChukanTanaoroshi() Then
+'           Exit Function
+'       End If
+'   End If
+    
     If apobjZaikoCtl.intBunruiBetsuTanaKubun = P_CON_BUNRUI_BETSU_TANA_KUBUN_HACCHU_BUNRUI Then
         '”­’•ª—Ş•Ê’I‰µ‚Ìê‡
         'EG_’†ŠÔ•ª—Ş’I‰µF‚ÌDELETE-INSERT
