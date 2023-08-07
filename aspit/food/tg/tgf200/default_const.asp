@@ -139,7 +139,7 @@ Const P_CON_BUNRUI_BETSU_TANA_KUBUN_LOCATION        = 2     'ロケーション単位
 
 'M_在庫ｺﾝﾄﾛｰﾙ.棚卸金額計算方法区分
 Const P_CON_TANA_MONEY_CALC_KUBUN_NORMAL            = 1     '全単位分の数量集計後に棚卸単価を乗算
-Const P_CON_TANA_MONEY_CALC_KUBUN_GTYUKAN_ADD       = 2     'G_中間棚卸F.棚卸金額を集計
+Const P_CON_TANA_MONEY_CALC_KUBUN_GCYUKAN_ADD       = 2     'G_中間棚卸F.棚卸金額を集計
 
 'M_在庫ｺﾝﾄﾛｰﾙ.経費科目在庫計上区分
 Const P_CON_KEIHI_KAMOKU_ZAIKO_KEIJOU_KUBUN_NONE    = 0     '計上しない

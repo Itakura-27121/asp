@@ -200,6 +200,7 @@ Function afMainTransLogic()
 '*  更新履歴    : Rev 16.2.3   トランザクション範囲の見直し by 吉村
 '*              : Rev.16.5.19  No.16_007 ホンダ開発  by 末永
 '*              : Rev 16.8.9   No.16_017 棚卸入力ユーザレスポンス対応 by 末永   
+'*              : Rev 23.8.7   G_棚卸F.棚卸金額の値をUPDATE by 山下
 '************************************************************************
     Dim xExistsJidouSeisanBefore    '前回自動生産有無
     
@@ -220,13 +221,13 @@ Function afMainTransLogic()
         Exit Function
     End If
     
-    '    If apobjZaikoCtl.intTanaMoneyCalcKubun = P_CON_TANA_MONEY_CALC_KUBUN_GTYUKAN_ADD Then
-'       '棚卸計算方法区分=2(中間棚卸の金額を集計)の場合
-'       '・G_棚卸FのUPDATE
-'       If Not afUpdateGChukanBunruiTanaoroshi_FromGChukanTanaoroshi() Then
-'           Exit Function
-'       End If
-'   End If
+    If apobjZaikoCtl.intTanaMoneyCalcKubun = P_CON_TANA_MONEY_CALC_KUBUN_GCYUKAN_ADD Then
+        '棚卸計算方法区分=2(中間棚卸の金額を集計)の場合
+        '・G_棚卸FのUPDATE
+        If Not afUpdateGChukanBunruiTanaoroshi_FromGChukanTanaoroshi() Then
+            Exit Function
+        End If
+    End If
     
     If apobjZaikoCtl.intBunruiBetsuTanaKubun = P_CON_BUNRUI_BETSU_TANA_KUBUN_HACCHU_BUNRUI Then
         '発注分類別棚卸の場合
@@ -793,6 +794,38 @@ Function afUpdateGChukanTanaoroshi_FromWork()
     
 End Function
 
+Function afUpdateGChukanBunruiTanaoroshi_FromGChukanTanaoroshi()
+'************************************************************************
+'*  関数名      : Function afUpdateGChukanBunruiTanaoroshi_FromGChukanTanaoroshi
+'*  機能概要    : [G_棚卸F]のUPDATE
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 23.08.07 V2A9-482 棚卸関連機能の改修（s-1172）※２次着手分 新規作成 by 山下
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xResultCode
+    Dim xRcdCount
+    
+    afUpdateGChukanBunruiTanaoroshi_FromGChukanTanaoroshi = False
+    
+    Set xParameterList = New ParameterList
+    
+    'SQL文(UPDATE・G_棚卸F.棚卸金額=G_中間棚卸F.棚卸金額にする)
+    xSql = ""
+    xSql = xSql & "UPDATE [G_棚卸F] SET"
+    xSql = xSql & "  棚卸金額 = 1"    
+    xSql = xSql & " FROM [G_中間棚卸F] "
+    xSql = xSql & " WHERE [WG_棚卸入力2015].[作成日時] = ?"
+    xSql = xSql & " AND [WG_棚卸入力2015].[AspitID] = ?"
+    xSql = xSql & " AND [WG_棚卸入力2015].[更新要否フラグ] = 1"
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
+    
+    afUpdateGChukanBunruiTanaoroshi_FromGChukanTanaoroshi = True
+    
+End Function
 
 Function afUpdateGChukanBunruiTanaoroshi_FromWork()
 '************************************************************************
