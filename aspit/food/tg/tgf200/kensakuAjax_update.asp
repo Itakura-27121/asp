@@ -813,15 +813,15 @@ Function afUpdateGChukanBunruiTanaoroshi_FromGChukanTanaoroshi()
     Set xParameterList = New ParameterList
     
     'SQL•¶(UPDATEEG_’I‰µF.’I‰µ‹àŠz=G_’†ŠÔ’I‰µF.’I‰µ‹àŠz‚É‚·‚é)
-    xSql = ""
-    xSql = xSql & "UPDATE [G_’I‰µF] SET"
-    xSql = xSql & "  ’I‰µ‹àŠz = 1"    
-    xSql = xSql & " FROM [G_’†ŠÔ’I‰µF] "
-    xSql = xSql & " WHERE [WG_’I‰µ“ü—Í2015].[ì¬“ú] = ?"
-    xSql = xSql & " AND [WG_’I‰µ“ü—Í2015].[AspitID] = ?"
-    xSql = xSql & " AND [WG_’I‰µ“ü—Í2015].[XV—v”Ûƒtƒ‰ƒO] = 1"
-    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) 'ì¬“ú:Varchar(19)
-    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
+'    xSql = ""
+'    xSql = xSql & "UPDATE [G_’I‰µF] SET"
+'    xSql = xSql & "  ’I‰µ‹àŠz = 1"    
+'    xSql = xSql & " FROM [G_’†ŠÔ’I‰µF] "
+'    xSql = xSql & " WHERE [WG_’I‰µ“ü—Í2015].[ì¬“ú] = ?"
+'    xSql = xSql & " AND [WG_’I‰µ“ü—Í2015].[AspitID] = ?"
+'    xSql = xSql & " AND [WG_’I‰µ“ü—Í2015].[XV—v”Ûƒtƒ‰ƒO] = 1"
+'    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) 'ì¬“ú:Varchar(19)
+'    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
     
     afUpdateGChukanBunruiTanaoroshi_FromGChukanTanaoroshi = True
     
