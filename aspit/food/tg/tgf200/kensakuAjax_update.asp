@@ -495,6 +495,22 @@ Function afUpdateGTanaoroshiF_FromWork()
     xSql = xSql & ",[Õ°»ŞID]"
     xSql = xSql & ",[XV“ú•t]"
     xSql = xSql & ") "
+    If apobjZaikoCtl.intTanaMoneyCalcKubun = P_CON_TANA_MONEY_CALC_KUBUN_GCYUKAN_ADD Then
+        xSql = xSql & "SELECT"
+        xSql = xSql & " ’†ŠÔ’I‰µŒvZ.[Šé‹ÆCD]"
+        xSql = xSql & ",’†ŠÔ’I‰µŒvZ.[“X•ÜCD]"
+        xSql = xSql & ",’†ŠÔ’I‰µŒvZ.[•”–åCD]"
+        xSql = xSql & ",’†ŠÔ’I‰µŒvZ.[”NŒ“ú]"
+        xSql = xSql & ",’†ŠÔ’I‰µŒvZ.[Šé‹ÆHŞCD]"
+        xSql = xSql & ",SUM(’†ŠÔ’I‰µŒvZ.’I‰µ”) AS [’I‰µ”]"
+        xSql = xSql & ",SUM(’†ŠÔ’I‰µŒvZ.’I‰µ‹àŠz) AS [’I‰µ‹àŠz]"
+        xSql = xSql & ",’†ŠÔ’I‰µŒvZ.[’I‰µ’P‰¿]"
+        xSql = xSql & ",? AS [Õ°»ŞID]"
+        xSql = xSql & ",? AS [XV“ú•t]"
+        Call xParameterList.AddVarchar(apstrLogonUserId, 8) 'Õ°»ŞID:Varchar(8)
+        Call xParameterList.AddVarchar(apstrUpdateDate, 19) 'XV“ú•t:Varchar(19)
+        xSql = xSql & " FROM ("
+    End If
     xSql = xSql & "SELECT"
     xSql = xSql & " ’†ŠÔ’I‰µ.[Šé‹ÆCD]"
     xSql = xSql & ",’†ŠÔ’I‰µ.[“X•ÜCD]"
@@ -510,10 +526,12 @@ Function afUpdateGTanaoroshiF_FromWork()
     xSql = xSql & " ELSE NULL"
     xSql = xSql & " END AS ’I‰µ‹àŠz"
     xSql = xSql & ",’†ŠÔ’I‰µ.[’I‰µ’P‰¿]"
-    xSql = xSql & ",? AS [Õ°»ŞID]"
-    xSql = xSql & ",? AS [XV“ú•t]"
-    Call xParameterList.AddVarchar(apstrLogonUserId, 8) 'Õ°»ŞID:Varchar(8)
-    Call xParameterList.AddVarchar(apstrUpdateDate, 19) 'XV“ú•t:Varchar(19)
+    If apobjZaikoCtl.intTanaMoneyCalcKubun <> P_CON_TANA_MONEY_CALC_KUBUN_GCYUKAN_ADD Then
+        xSql = xSql & ",? AS [Õ°»ŞID]"
+        xSql = xSql & ",? AS [XV“ú•t]"
+        Call xParameterList.AddVarchar(apstrLogonUserId, 8) 'Õ°»ŞID:Varchar(8)
+        Call xParameterList.AddVarchar(apstrUpdateDate, 19) 'XV“ú•t:Varchar(19)
+    End If
     xSql = xSql & " FROM"
     xSql = xSql & "(SELECT"
     xSql = xSql & " [WG_’I‰µ“ü—Í2015].[Šé‹ÆCD]"
@@ -524,8 +542,14 @@ Function afUpdateGTanaoroshiF_FromWork()
     xSql = xSql & ",[WG_’I‰µ“ü—Í2015].[’I‰µ’P‰¿]"
     xSql = xSql & ",[WG_’†ŠÔ’I‰µ2015].[’I‰µ”] / [WG_’†ŠÔ’I‰µ2015].[•ÏŠ·”{—¦] AS ’P‰¿’PˆÊ’I‰µ”"
     xSql = xSql & ",CASE WHEN [WG_’†ŠÔ’I‰µ2015].[’I‰µ”] IS NULL THEN 0 ELSE 1 END AS “ü—Í—L–³ƒtƒ‰ƒO"
-    xSql = xSql & " FROM [WG_’I‰µ“ü—Í2015]"
-    xSql = xSql & " LEFT JOIN [WG_’†ŠÔ’I‰µ2015]"
+    If apobjZaikoCtl.intTanaMoneyCalcKubun = P_CON_TANA_MONEY_CALC_KUBUN_GCYUKAN_ADD Then
+        xSql = xSql & ",[WG_’†ŠÔ’I‰µ2015].[•ÏŠ·”{—¦]"
+        xSql = xSql & " FROM [WG_’I‰µ“ü—Í2015]"
+        xSql = xSql & " INNER JOIN [WG_’†ŠÔ’I‰µ2015]"
+    Else
+        xSql = xSql & " FROM [WG_’I‰µ“ü—Í2015]"
+        xSql = xSql & " LEFT JOIN [WG_’†ŠÔ’I‰µ2015]"
+    End If
     xSql = xSql & " ON [WG_’†ŠÔ’I‰µ2015].[ì¬“ú] = [WG_’I‰µ“ü—Í2015].[ì¬“ú]"
     xSql = xSql & " AND [WG_’†ŠÔ’I‰µ2015].[AspitID] = [WG_’I‰µ“ü—Í2015].[AspitID]"
     xSql = xSql & " AND [WG_’†ŠÔ’I‰µ2015].[Šé‹ÆCD] = [WG_’I‰µ“ü—Í2015].[Šé‹ÆCD]"
@@ -549,8 +573,14 @@ Function afUpdateGTanaoroshiF_FromWork()
         xSql = xSql & ",[WG_’I‰µ“ü—Í2015].[’I‰µ’P‰¿]"
         xSql = xSql & ",[G_’†ŠÔ•ª—Ş’I‰µF].[’I‰µ”] / [G_’†ŠÔ•ª—Ş’I‰µF].[•ÏŠ·”{—¦] AS ’P‰¿’PˆÊ’I‰µ”"
         xSql = xSql & ",CASE WHEN [G_’†ŠÔ•ª—Ş’I‰µF].[’I‰µ”] IS NULL THEN 0 ELSE 1 END AS “ü—Í—L–³ƒtƒ‰ƒO"
-        xSql = xSql & " FROM [WG_’I‰µ“ü—Í2015]"
-        xSql = xSql & " LEFT JOIN [G_’†ŠÔ•ª—Ş’I‰µF]"
+        If apobjZaikoCtl.intTanaMoneyCalcKubun = P_CON_TANA_MONEY_CALC_KUBUN_GCYUKAN_ADD Then
+            xSql = xSql & ",[G_’†ŠÔ•ª—Ş’I‰µF].[•ÏŠ·”{—¦]"
+            xSql = xSql & " FROM [WG_’I‰µ“ü—Í2015]"
+            xSql = xSql & " INNER JOIN [G_’†ŠÔ•ª—Ş’I‰µF]"
+        Else
+            xSql = xSql & " FROM [WG_’I‰µ“ü—Í2015]"
+            xSql = xSql & " LEFT JOIN [G_’†ŠÔ•ª—Ş’I‰µF]"
+        End If
         xSql = xSql & " ON [G_’†ŠÔ•ª—Ş’I‰µF].[Šé‹ÆCD] = [WG_’I‰µ“ü—Í2015].[Šé‹ÆCD]"
         xSql = xSql & " AND [G_’†ŠÔ•ª—Ş’I‰µF].[“X•ÜCD] = [WG_’I‰µ“ü—Í2015].[“X•ÜCD]"
         xSql = xSql & " AND [G_’†ŠÔ•ª—Ş’I‰µF].[•”–åCD] = [WG_’I‰µ“ü—Í2015].[•”–åCD]"
@@ -582,6 +612,17 @@ Function afUpdateGTanaoroshiF_FromWork()
     xSql = xSql & ",’†ŠÔ’I‰µ.[”NŒ“ú]"
     xSql = xSql & ",’†ŠÔ’I‰µ.[Šé‹ÆHŞCD]"
     xSql = xSql & ",’†ŠÔ’I‰µ.[’I‰µ’P‰¿]"
+    If apobjZaikoCtl.intTanaMoneyCalcKubun = P_CON_TANA_MONEY_CALC_KUBUN_GCYUKAN_ADD Then
+        xSql = xSql & ",’†ŠÔ’I‰µ.[•ÏŠ·”{—¦]"
+        xSql = xSql & ") AS ’†ŠÔ’I‰µŒvZ"
+        xSql = xSql & " GROUP BY"
+        xSql = xSql & " ’†ŠÔ’I‰µŒvZ.[Šé‹ÆCD]"
+        xSql = xSql & ",’†ŠÔ’I‰µŒvZ.[“X•ÜCD]"
+        xSql = xSql & ",’†ŠÔ’I‰µŒvZ.[•”–åCD]"
+        xSql = xSql & ",’†ŠÔ’I‰µŒvZ.[”NŒ“ú]"
+        xSql = xSql & ",’†ŠÔ’I‰µŒvZ.[Šé‹ÆHŞCD]"
+        xSql = xSql & ",’†ŠÔ’I‰µŒvZ.[’I‰µ’P‰¿]"
+    End If
     xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
     'INSERTÀs
     Call csMonitorLog("kensakuAjax_update.asp", "afUpdateGTanaoroshiF_FromWork")
