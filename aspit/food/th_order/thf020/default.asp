@@ -1,7 +1,7 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
 
-<!-- Rev 23.3.31 default.asp -->
+<!-- Rev 23.8.8 default.asp -->
 
 <%
 Response.Charset = "Shift_JIS"
@@ -54,6 +54,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '*              : Rev 23.3.3   V2A9-447 発注支援システムにおける発注入力自動更新機能（s-1204） by 吉村
 '*              : Rev 23.3.31  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
+'*              : Rev 23.8.8  【保守対応】V2A9-872 発注入力　タイムアウトエラー（help-9959） by 松尾
 '************************************************************************
 
 %>
