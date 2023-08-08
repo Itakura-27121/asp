@@ -59,6 +59,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 22.4.7   No.321 発注支援機能の強化（s-1149） by 川上
 '*              : Rev 23.3.3   V2A9-447 発注支援システムにおける発注入力自動更新機能（s-1204） by 吉村
 '*              : Rev 23.3.31  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
+'*              : Rev 23.8.8  【保守対応】V2A9-872 発注入力　タイムアウトエラー（help-9959） by 松尾
 '************************************************************************
 	'■変数宣言
 	Dim apProcessingResult	                                    '処理結果(P_CON_AJAX_RESULT_～～が格納される)
@@ -2595,10 +2596,19 @@ Function afUpdateHatchuSupportColumn()
     xSql = xSql & "    SELECT"
     xSql = xSql & "      TMP_発注入力.[食材CD]"
     xSql = xSql & "      , TMP_発注入力.[納品日]"
-    xSql = xSql & "      , IsNull(TMP_食材管理設定.[発注支援計算方法], 0) AS 発注支援計算方法"
-    xSql = xSql & "      , IsNull(TMP_食材管理設定.[発注点], 0) AS 発注点"
-    xSql = xSql & "      , IsNull(TMP_食材管理設定.[適正在庫数], 0) AS 適正在庫数"
-    xSql = xSql & "      , IsNull(TMP_食材管理設定.[発注定量], 0) AS 定量数"
+    If apintHatchuSupportCompositeKubun = 1 Then
+        '[M_発注ｺﾝﾄﾛｰﾙ].[発注支援複合設定区分] = 1 の場合、店舗設定、業態設定の両方を参照
+        xSql = xSql & "      , IsNull(TMP_店舗_食材管理設定.[発注支援計算方法] , IsNull(TMP_業態_食材管理設定.[発注支援計算方法] , 0)) AS 発注支援計算方法"
+        xSql = xSql & "      , IsNull(TMP_店舗_食材管理設定.[発注点]           , IsNull(TMP_業態_食材管理設定.[発注点]           , 0)) AS 発注点"
+        xSql = xSql & "      , IsNull(TMP_店舗_食材管理設定.[適正在庫数]       , IsNull(TMP_業態_食材管理設定.[適正在庫数]       , 0)) AS 適正在庫数"
+        xSql = xSql & "      , IsNull(TMP_店舗_食材管理設定.[発注定量_単価単位], IsNull(TMP_業態_食材管理設定.[発注定量_単価単位], 0)) AS 定量数"
+    Else
+        '上記以外の場合、店舗設定、または業態設定のどちらかを参照
+        xSql = xSql & "      , IsNull(TMP_食材管理設定.[発注支援計算方法] , 0) AS 発注支援計算方法"
+        xSql = xSql & "      , IsNull(TMP_食材管理設定.[発注点]           , 0) AS 発注点"
+        xSql = xSql & "      , IsNull(TMP_食材管理設定.[適正在庫数]       , 0) AS 適正在庫数"
+        xSql = xSql & "      , IsNull(TMP_食材管理設定.[発注定量_単価単位], 0) AS 定量数"
+    End If
     xSql = xSql & "      , TMP_棚卸.[棚卸数] "
     If apintHatchuSupportFloorFlag = 1 Then
         xSql = xSql & "      , FLOOR(TMP_在庫.[理論在庫数]) AS 理論在庫数_発注要否判定用 "
@@ -2621,61 +2631,57 @@ Function afUpdateHatchuSupportColumn()
     xSql = xSql & "    FROM [WH_発注入力更新2014] AS TMP_発注入力 WITH(NOLOCK)"
     
     'TMP_食材管理設定
-    xSql = xSql & "      LEFT JOIN ( "
-    xSql = xSql & "        SELECT"
-    xSql = xSql & "           CASE WHEN [M_食材管理設定].[店舗CD] <> 0 THEN 1 ELSE 0 END AS 店舗設定フラグ"
-    xSql = xSql & "          ,[M_食材管理設定].[企業CD]"
-    xSql = xSql & "          ,[M_食材管理設定].[部門CD]"
-    xSql = xSql & "          ,[M_食材管理設定].[発注点数量ﾊﾟﾀｰﾝCD]"
-    xSql = xSql & "          ,[M_食材管理設定].[企業食材CD]"
-    xSql = xSql & "          ,[M_食材管理設定].[発注支援計算方法]"
-    xSql = xSql & "          ,[M_食材管理設定].[発注点]"
-    xSql = xSql & "          ,[M_食材管理設定].[適正在庫数] "
-    xSql = xSql & "          ,[M_食材管理設定].[発注定量_単価単位] AS 発注定量"
-    xSql = xSql & "        FROM [M_食材管理設定] WITH(NOLOCK) "
-    xSql = xSql & "        WHERE"
-    xSql = xSql & "          [M_食材管理設定].[企業CD] = ? "
-    Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)           '企業CD
-
     If apintHatchuSupportCompositeKubun = 1 Then
-        '[M_発注ｺﾝﾄﾛｰﾙ].[発注支援複合設定区分] = 1 の場合、店舗設定、業態設定の両方を抽出したうえで、ON句でさらに絞り込む
-        xSql = xSql & "          AND ([M_食材管理設定].[業態CD] = ( SELECT [業態CD] FROM [M_店舗] WHERE [企業CD] = ? AND [店舗CD] = ?) "
-        xSql = xSql & "               OR [M_食材管理設定].[店舗CD] = ?) "
+        '[M_発注ｺﾝﾄﾛｰﾙ].[発注支援複合設定区分] = 1 の場合、店舗設定、業態設定の両方を参照
+        xSql = xSql & "    LEFT JOIN [M_食材管理設定] AS TMP_業態_食材管理設定 WITH(NOLOCK) "
+        xSql = xSql & "      ON TMP_業態_食材管理設定.[企業CD] = ? "
+        Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)           '企業CD
+        xSql = xSql & "     AND TMP_業態_食材管理設定.[業態CD] = ( SELECT [業態CD] FROM [M_店舗] WHERE [企業CD] = ? AND [店舗CD] = ? ) "
         Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)           '企業CD
         Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)         '店舗CD
+        xSql = xSql & "     AND TMP_業態_食材管理設定.[店舗CD] = 0 "
+        xSql = xSql & "     AND TMP_業態_食材管理設定.[部門CD] = 0 "
+        xSql = xSql & "     AND TMP_業態_食材管理設定.[企業食材CD] = TMP_発注入力.[食材CD] "
+        xSql = xSql & "     AND TMP_業態_食材管理設定.[発注点数量ﾊﾟﾀｰﾝCD] = ? "
+        Call xParameterList.AddNumeric(apintHatchuAmountPatternCD, 4, 0)     '発注点数量ﾊﾟﾀｰﾝCD
+
+        xSql = xSql & "    LEFT JOIN [M_食材管理設定] AS TMP_店舗_食材管理設定 WITH(NOLOCK) "
+        xSql = xSql & "      ON TMP_店舗_食材管理設定.[企業CD] = TMP_発注入力.[企業CD] "
+        xSql = xSql & "     AND TMP_店舗_食材管理設定.[業態CD] = 0 "
+        xSql = xSql & "     AND TMP_店舗_食材管理設定.[店舗CD] = ? "
         Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)         '店舗CD
+        xSql = xSql & "     AND TMP_店舗_食材管理設定.[部門CD] = 0 "
+        xSql = xSql & "     AND TMP_店舗_食材管理設定.[企業食材CD] = TMP_発注入力.[食材CD] "
+        xSql = xSql & "     AND TMP_店舗_食材管理設定.[発注点数量ﾊﾟﾀｰﾝCD] = ? "
+        Call xParameterList.AddNumeric(apintHatchuAmountPatternCD, 4, 0)     '発注点数量ﾊﾟﾀｰﾝCD
     Else
+        '上記以外の場合、店舗設定、または業態設定のどちらかを参照
         Select Case apintHatchuAmountPatternKubun
         Case P_CON_HATCHU_AMOUNT_PATTERN_KUBUN_GYOTAI
             '業態設定を使用する場合
-            xSql = xSql & "          AND [M_食材管理設定].[業態CD] = ( SELECT [業態CD] FROM [M_店舗] WHERE [企業CD] = ? AND [店舗CD] = ?) "
-            xSql = xSql & "          AND [M_食材管理設定].[店舗CD] = 0"
+            xSql = xSql & "    LEFT JOIN [M_食材管理設定] AS TMP_食材管理設定 WITH(NOLOCK) "
+            xSql = xSql & "      ON TMP_食材管理設定.[企業CD] = ? "
+            Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)           '企業CD
+            xSql = xSql & "     AND TMP_食材管理設定.[業態CD] = ( SELECT [業態CD] FROM [M_店舗] WHERE [企業CD] = ? AND [店舗CD] = ? ) "
             Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)           '企業CD
             Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)         '店舗CD
+            xSql = xSql & "     AND TMP_食材管理設定.[店舗CD] = 0 "
+            xSql = xSql & "     AND TMP_食材管理設定.[部門CD] = 0 "
+            xSql = xSql & "     AND TMP_食材管理設定.[企業食材CD] = TMP_発注入力.[食材CD] "
+            xSql = xSql & "     AND TMP_食材管理設定.[発注点数量ﾊﾟﾀｰﾝCD] = ? "
+            Call xParameterList.AddNumeric(apintHatchuAmountPatternCD, 4, 0)     '発注点数量ﾊﾟﾀｰﾝCD
         Case P_CON_HATCHU_AMOUNT_PATTERN_KUBUN_TENPO
             '店舗設定を使用する場合
-            xSql = xSql & "          AND [M_食材管理設定].[業態CD] = 0 "
-            xSql = xSql & "          AND [M_食材管理設定].[店舗CD] = ?"
+            xSql = xSql & "    LEFT JOIN [M_食材管理設定] AS TMP_食材管理設定 WITH(NOLOCK) "
+            xSql = xSql & "      ON TMP_食材管理設定.[企業CD] = TMP_発注入力.[企業CD] "
+            xSql = xSql & "     AND TMP_食材管理設定.[業態CD] = 0 "
+            xSql = xSql & "     AND TMP_食材管理設定.[店舗CD] = ? "
             Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)         '店舗CD
+            xSql = xSql & "     AND TMP_食材管理設定.[部門CD] = 0 "
+            xSql = xSql & "     AND TMP_食材管理設定.[企業食材CD] = TMP_発注入力.[食材CD] "
+            xSql = xSql & "     AND TMP_食材管理設定.[発注点数量ﾊﾟﾀｰﾝCD] = ? "
+            Call xParameterList.AddNumeric(apintHatchuAmountPatternCD, 4, 0)     '発注点数量ﾊﾟﾀｰﾝCD
         End Select
-    End If
-
-    xSql = xSql & "          AND [M_食材管理設定].[発注点数量ﾊﾟﾀｰﾝCD] = ? "
-    Call xParameterList.AddNumeric(apintHatchuAmountPatternCD, 4, 0)     '発注点数量ﾊﾟﾀｰﾝCD
-    xSql = xSql & "      ) AS TMP_食材管理設定 "
-    xSql = xSql & "        ON TMP_食材管理設定.[企業食材CD] = TMP_発注入力.[食材CD] "
-    If apintHatchuSupportCompositeKubun = 1 Then
-        '[M_発注ｺﾝﾄﾛｰﾙ].[発注支援複合設定区分] = 1 の場合、店舗設定があれば店舗設定、無ければ業態設定を使用する
-        xSql = xSql & "   AND TMP_食材管理設定.店舗設定フラグ = "
-        xSql = xSql & "           CASE WHEN EXISTS (SELECT * FROM [M_食材管理設定] WITH(NOLOCK) "
-        xSql = xSql & "                              WHERE [M_食材管理設定].[企業CD]            = TMP_食材管理設定.[企業CD] "
-        xSql = xSql & "                                AND [M_食材管理設定].[部門CD]            = TMP_食材管理設定.[部門CD] "
-        xSql = xSql & "                                AND [M_食材管理設定].[企業食材CD]        = TMP_発注入力.[食材CD] "
-        xSql = xSql & "                                AND [M_食材管理設定].[発注点数量ﾊﾟﾀｰﾝCD] = TMP_食材管理設定.[発注点数量ﾊﾟﾀｰﾝCD] "
-        xSql = xSql & "                                AND [M_食材管理設定].[業態CD]            = 0 "
-        xSql = xSql & "                                AND [M_食材管理設定].[店舗CD]            = ?) "
-        Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)         '店舗CD
-        xSql = xSql & "                THEN 1 ELSE 0 END "
     End If
     
     'TMP_棚卸
