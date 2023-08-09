@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '*              : Rev 23.6.8   V2A9-72 FC請求の適格請求書対応（s-1017） by 鷺山
+'*              : Rev 23.7.26  【保守対応】納品/返品明細書 タイムアウトエラー対応(help-9895) by 末永
 '************************************************************************
 
 Function afGetMessage(ByVal vErrorCode)
@@ -218,6 +219,7 @@ Function afInsertWork_MeisaiSearch()
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '*              : Rev 23.6.8   V2A9-72 FC請求の適格請求書対応（s-1017） by 鷺山
+'*              : Rev 23.7.26  【保守対応】納品/返品明細書 タイムアウトエラー対応(help-9895) by 末永
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -487,7 +489,7 @@ Function afInsertWork_MeisaiSearch()
         xSql = xSql & " LEFT JOIN [M_仕入先営業所] WITH(NOLOCK)"
         xSql = xSql & " ON [M_仕入先営業所].[仕入先CD] = [仕入伝票].[仕入先CD]"
         xSql = xSql & " AND [M_仕入先営業所].[営業所CD] = [仕入伝票].[仕入先営業所CD]"
-        xSql = xSql & " LEFT JOIN [M_業者企業食材] WITH(NOLOCK)" 
+        xSql = xSql & " LEFT LOOP JOIN [M_業者企業食材] WITH(NOLOCK)" 
         xSql = xSql & " ON [M_業者企業食材].[企業CD] = [仕入伝票].[企業CD]"
         xSql = xSql & " AND [M_業者企業食材].[業者CD] = [仕入伝票].[仕入先CD]"
         xSql = xSql & " AND [M_業者企業食材].[業者食材CD] = [S_仕入伝票MF].[業者食材CD]"

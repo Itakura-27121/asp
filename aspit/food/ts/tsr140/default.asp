@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 23.4.12 default.asp -->
+<!-- Rev 23.7.26 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -14,6 +14,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
 '*              : Rev 23.4.12  V2A9-453 ”[•i–¾×‘‚Ì•ÛŽŠúŠÔ‚Ì‰„’·‘Î‰žis-1207j by ‹g“c
 '*              : Rev 23.6.8   V2A9-72 FC¿‹‚Ì“KŠi¿‹‘‘Î‰žis-1017j by ëŽR
+'*              : Rev 23.7.26  y•ÛŽç‘Î‰žz”[•i/•Ô•i–¾×‘ ƒ^ƒCƒ€ƒAƒEƒgƒGƒ‰[‘Î‰ž(help-9895) by ––‰i
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tsr140/include_default.asp"-->
