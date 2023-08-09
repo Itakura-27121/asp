@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '*              : Rev 22.2.18  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
+'*              : Rev 23.8.07  V2A9-482 棚卸関連機能の改修（s-1172）※２次着手分 by 山下
 '************************************************************************
 
 '【ポータルシステムID】
@@ -136,6 +137,10 @@ Const P_CON_TANKA_TANI_USE_KUBUN_TANA_PRIORITY      = 2     '棚卸単位優先
 Const P_CON_BUNRUI_BETSU_TANA_KUBUN_SHOKUZAI        = 0     '食材単位
 Const P_CON_BUNRUI_BETSU_TANA_KUBUN_HACCHU_BUNRUI   = 1     '発注分類単位
 Const P_CON_BUNRUI_BETSU_TANA_KUBUN_LOCATION        = 2     'ロケーション単位
+
+'M_在庫ｺﾝﾄﾛｰﾙ.棚卸金額計算方法区分
+Const P_CON_TANA_MONEY_CALC_KUBUN_NORMAL            = 1     '全単位分の数量集計後に棚卸単価を乗算
+Const P_CON_TANA_MONEY_CALC_KUBUN_GCYUKAN_ADD       = 2     'G_中間棚卸F.棚卸金額を集計
 
 'M_在庫ｺﾝﾄﾛｰﾙ.経費科目在庫計上区分
 Const P_CON_KEIHI_KAMOKU_ZAIKO_KEIJOU_KUBUN_NONE    = 0     '計上しない

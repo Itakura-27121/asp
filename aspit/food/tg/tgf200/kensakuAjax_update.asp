@@ -24,6 +24,7 @@ Response.Clear()
 '*              : Rev.17.12.4  No.17_078 食材検索クエリの参照先テーブル変更 by 矢俣
 '*              : Rev 18.11.14 No.18_006 同一食材の棚卸入力同時更新(s-784) by 石川
 '*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
+'*              : Rev 23.8.07  V2A9-482 棚卸関連機能の改修（s-1172）※２次着手分 by 山下
 '************************************************************************
     
     '--------------------------------------------------------
@@ -200,6 +201,7 @@ Function afMainTransLogic()
 '*  更新履歴    : Rev 16.2.3   トランザクション範囲の見直し by 吉村
 '*              : Rev.16.5.19  No.16_007 ホンダ開発  by 末永
 '*              : Rev 16.8.9   No.16_017 棚卸入力ユーザレスポンス対応 by 末永   
+'*              : Rev 23.8.7   G_棚卸F.棚卸金額の値をG_中間棚卸F.棚卸金額の値に変更 by 山下
 '************************************************************************
     Dim xExistsJidouSeisanBefore    '前回自動生産有無
     
@@ -210,15 +212,6 @@ Function afMainTransLogic()
     '--------------------------------------------------------
     ' 実テーブルの登録・更新
     '--------------------------------------------------------
-    '・G_棚卸FのDELETE-INSERT
-    If Not afUpdateGTanaoroshiF_FromWork() Then
-        Exit Function
-    End If
-    
-    '・G_中間棚卸FのDELETE-INSERT
-    If Not afUpdateGChukanTanaoroshi_FromWork() Then
-        Exit Function
-    End If
     
     If apobjZaikoCtl.intBunruiBetsuTanaKubun = P_CON_BUNRUI_BETSU_TANA_KUBUN_HACCHU_BUNRUI Then
         '発注分類別棚卸の場合
@@ -226,6 +219,16 @@ Function afMainTransLogic()
         If Not afUpdateGChukanBunruiTanaoroshi_FromWork() Then
             Exit Function
         End If
+    End If
+
+    '・G_中間棚卸FのDELETE-INSERT
+    If Not afUpdateGChukanTanaoroshi_FromWork() Then
+        Exit Function
+    End If
+
+    '・G_棚卸FのDELETE-INSERT
+    If Not afUpdateGTanaoroshiF_FromWork() Then
+        Exit Function
     End If
 
     '在庫計算処理用テーブルのDELETE-INSERT
@@ -496,7 +499,11 @@ Function afUpdateGTanaoroshiF_FromWork()
     xSql = xSql & " ELSE NULL"
     xSql = xSql & " END AS 棚卸数"
     xSql = xSql & ",CASE WHEN MAX(中間棚卸.入力有無フラグ) = 1"
-    xSql = xSql & " THEN ROUND(ROUND(SUM(中間棚卸.単価単位棚卸数), 3) * 中間棚卸.[棚卸単価], 0)"
+    If apobjZaikoCtl.intTanaMoneyCalcKubun = P_CON_TANA_MONEY_CALC_KUBUN_GCYUKAN_ADD Then
+        xSql = xSql & " THEN SUM(中間棚卸.棚卸金額)"
+    Else
+        xSql = xSql & " THEN ROUND(ROUND(SUM(中間棚卸.単価単位棚卸数), 3) * 中間棚卸.[棚卸単価], 0)"
+    End If
     xSql = xSql & " ELSE NULL"
     xSql = xSql & " END AS 棚卸金額"
     xSql = xSql & ",中間棚卸.[棚卸単価]"
@@ -512,14 +519,25 @@ Function afUpdateGTanaoroshiF_FromWork()
     xSql = xSql & ",[WG_棚卸入力2015].[年月日]"
     xSql = xSql & ",[WG_棚卸入力2015].[企業食材CD]"
     xSql = xSql & ",[WG_棚卸入力2015].[棚卸単価]"
-    xSql = xSql & ",[WG_中間棚卸2015].[棚卸数] / [WG_中間棚卸2015].[変換倍率] AS 単価単位棚卸数"
-    xSql = xSql & ",CASE WHEN [WG_中間棚卸2015].[棚卸数] IS NULL THEN 0 ELSE 1 END AS 入力有無フラグ"
-    xSql = xSql & " FROM [WG_棚卸入力2015]"
-    xSql = xSql & " LEFT JOIN [WG_中間棚卸2015]"
-    xSql = xSql & " ON [WG_中間棚卸2015].[作成日時] = [WG_棚卸入力2015].[作成日時]"
-    xSql = xSql & " AND [WG_中間棚卸2015].[AspitID] = [WG_棚卸入力2015].[AspitID]"
-    xSql = xSql & " AND [WG_中間棚卸2015].[企業CD] = [WG_棚卸入力2015].[企業CD]"
-    xSql = xSql & " AND [WG_中間棚卸2015].[企業食材CD] = [WG_棚卸入力2015].[企業食材CD]"
+    xSql = xSql & ",[中間棚卸金額].[棚卸数] / [中間棚卸金額].[変換倍率] AS 単価単位棚卸数"
+    xSql = xSql & ",CASE WHEN [中間棚卸金額].[棚卸数] IS NULL THEN 0 ELSE 1 END AS 入力有無フラグ"
+    If apobjZaikoCtl.intTanaMoneyCalcKubun = P_CON_TANA_MONEY_CALC_KUBUN_GCYUKAN_ADD Then
+        xSql = xSql & ",[G_中間棚卸F].[棚卸金額]"
+        xSql = xSql & " FROM [WG_棚卸入力2015]"
+        xSql = xSql & " LEFT JOIN [G_中間棚卸F] AS [中間棚卸金額]"
+        xSql = xSql & " ON [G_中間棚卸F].[企業CD]      = [WG_棚卸入力2015].[企業CD]"
+        xSql = xSql & " AND [G_中間棚卸F].[店舗CD]     = [WG_棚卸入力2015].[店舗CD]"
+        xSql = xSql & " AND [G_中間棚卸F].[部門CD]     = [WG_棚卸入力2015].[部門CD]"
+        xSql = xSql & " AND [G_中間棚卸F].[年月日]     = [WG_棚卸入力2015].[年月日]"
+        xSql = xSql & " AND [G_中間棚卸F].[企業食材CD] = [WG_棚卸入力2015].[企業食材CD]"
+    Else
+        xSql = xSql & " FROM [WG_棚卸入力2015]"
+        xSql = xSql & " LEFT JOIN [WG_中間棚卸2015] AS [中間棚卸金額]"
+        xSql = xSql & " ON [WG_中間棚卸2015].[作成日時] = [WG_棚卸入力2015].[作成日時]"
+        xSql = xSql & " AND [WG_中間棚卸2015].[AspitID] = [WG_棚卸入力2015].[AspitID]"
+        xSql = xSql & " AND [WG_中間棚卸2015].[企業CD] = [WG_棚卸入力2015].[企業CD]"
+        xSql = xSql & " AND [WG_中間棚卸2015].[企業食材CD] = [WG_棚卸入力2015].[企業食材CD]"
+    End If
     xSql = xSql & " WHERE [WG_棚卸入力2015].[作成日時] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[AspitID] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[更新要否フラグ] = 1"
@@ -539,6 +557,9 @@ Function afUpdateGTanaoroshiF_FromWork()
         xSql = xSql & ",[WG_棚卸入力2015].[棚卸単価]"
         xSql = xSql & ",[G_中間分類棚卸F].[棚卸数] / [G_中間分類棚卸F].[変換倍率] AS 単価単位棚卸数"
         xSql = xSql & ",CASE WHEN [G_中間分類棚卸F].[棚卸数] IS NULL THEN 0 ELSE 1 END AS 入力有無フラグ"
+        If apobjZaikoCtl.intTanaMoneyCalcKubun = P_CON_TANA_MONEY_CALC_KUBUN_GCYUKAN_ADD Then
+            xSql = xSql & ",[G_中間分類棚卸F].[棚卸金額]"
+        End If
         xSql = xSql & " FROM [WG_棚卸入力2015]"
         xSql = xSql & " LEFT JOIN [G_中間分類棚卸F]"
         xSql = xSql & " ON [G_中間分類棚卸F].[企業CD] = [WG_棚卸入力2015].[企業CD]"
@@ -784,7 +805,6 @@ Function afUpdateGChukanTanaoroshi_FromWork()
     afUpdateGChukanTanaoroshi_FromWork = True
     
 End Function
-
 
 Function afUpdateGChukanBunruiTanaoroshi_FromWork()
 '************************************************************************

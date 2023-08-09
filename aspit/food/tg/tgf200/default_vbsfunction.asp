@@ -19,6 +19,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 22.2.18  No.240 ’I‰µ“ü—Í‚É‚¨‚¯‚é”¼»•i‚Ì•]‰¿’P‰¿Ž©“®XVis-1100j by —é–Ø
 '*              : Rev 22.6.7   V2A9-390 ’I‰µ“ü—Í‰æ–Ê ‹àŠz‚ªŠJ‚­‚½‚Ñ‚É•Ï‚í‚é(help-7937) by —é–Ø
 '*              : Rev 23.4.06  V2A9-419 iOS16EAndroid12‘Î‰žis-1161j by ƒ[ƒ_[ƒ”ƒB
+'*              : Rev 23.8.07  V2A9-482 ’I‰µŠÖ˜A‹@”\‚Ì‰üCis-1172j¦‚QŽŸ’…Žè•ª by ŽR‰º
 '************************************************************************
 
 Function afGetMessage(ByVal vErrorCode)
@@ -134,6 +135,7 @@ Function afGetZaikoCtl(ByVal vlngKigyo, ByRef robjZaikoCtl)
     xSql = xSql & ",[“–ŒŽ––’I‰µ–¢—ˆ“ú‹–‰ÂÌ×¸Þ]"     '34
     xSql = xSql & ",[’P‰¿ŒvŽZ‹æ•ª_”¼»•i]"          '35
     xSql = xSql & ",CONVERT(nvarchar,SYSDATETIME(),111) AS 'SysDate'"     '36
+    xSql = xSql & ",[’I‰µ‹àŠzŒvŽZ•û–@‹æ•ª]"         '37
     xSql = xSql & " FROM [M_ÝŒÉºÝÄÛ°Ù] WITH(NOLOCK)"
     If vlngKigyo > 0 Then
         xSql = xSql & " WHERE [Šé‹ÆCD] = ?"
@@ -191,6 +193,7 @@ Function afGetZaikoCtl(ByVal vlngKigyo, ByRef robjZaikoCtl)
         robjZaikoCtl.blnTanaorosiEndMonthFutureDayPermission = CLng(xTempTbl(34,0))
         robjZaikoCtl.intTankaCalcKubun_Han                   = CLng(xTempTbl(35,0))
         robjZaikoCtl.strSystemDate                           = CStr(xTempTbl(36,0))
+        robjZaikoCtl.intTanaMoneyCalcKubun                   = CStr(xTempTbl(37,0))
 
     Case SQL_DATA_NONE
         apintResultCode = G_CON_RESULT_CODE_NO_DATA

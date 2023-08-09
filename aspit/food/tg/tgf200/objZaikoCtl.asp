@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 18.9.19 No.18_048  【ウオクニ様対応含】棚卸入力画面の発注分類表示制御(s-880) 新規作成 by 藤本
 '*              : Rev 19.9.10 No.19_018  月末棚卸を行う際の未来日チェックに関する改修の件(s-958) by 田中(瑞)
 '*              : Rev 22.2.18  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
+'*              : Rev 23.8.07  V2A9-482 棚卸関連機能の改修（s-1172）※２次着手分 by 山下
 '************************************************************************
 
 Class ZaikoCtl
@@ -36,6 +37,7 @@ Class ZaikoCtl
     Public blnUseTanaoroshiTani                     '棚卸単位使用可否（棚卸単位使用区分＝1か否か）
     Public blnUseChoriTani                          '調理単位使用可否（調理単位使用区分＝1か否か）
     Public intBunruiBetsuTanaKubun                  '分類別棚卸区分（0:食材単位、1:発注分類単位、2:ロケーション単位）
+    Public intTanaMoneyCalcKubun                    '棚卸金額計算方法区分（1:全単位分の数量集計後に棚卸単価を乗算、2:中間棚卸の金額を集計）
     Public intKeihiKamokuZaikoKeijouKubun           '経費科目在庫計上区分（0:計上しない、1:計上する）
     Public intTankaCalcKubunBT                      '単価計算区分2（0:部門単位、1:店舗単位）
     Public intTanaRironUseKubun                     '棚卸理論値使用区分（0:棚卸数=0とする、1:棚卸数=理論数とする）
@@ -349,6 +351,7 @@ Class ZaikoCtl
         xTmp = xTmp & "," & afWrapStr("lngHacchuBunrui_EnableNotIncluded")  & ":" & afWrapVal(lngHacchuBunrui_EnableNotIncluded)
         xTmp = xTmp & "," & afWrapStr("lngHacchuBunrui_EnableIncludedAny")  & ":" & afWrapVal(lngHacchuBunrui_EnableIncludedAny)
         xTmp = xTmp & "," & afWrapStr("intBunruiBetsuTanaKubun")            & ":" & afWrapVal(intBunruiBetsuTanaKubun)
+        xTmp = xTmp & "," & afWrapStr("intTanaMoneyCalcKubun")              & ":" & afWrapVal(intTanaMoneyCalcKubun)
         xTmp = xTmp & "," & afWrapStr("intWeekTanaExecKubun")               & ":" & afWrapVal(intWeekTanaExecKubun)
         xTmp = xTmp & "," & afWrapStr("intDefaultTanaDayKubun")             & ":" & afWrapVal(intDefaultTanaDayKubun)
         xTmp = xTmp & "," & afWrapStr("blnShow_idUseTanaoroshiCalendar")    & ":" & cfIIf(blnShow_idUseTanaoroshiCalendar, "true", "false")
