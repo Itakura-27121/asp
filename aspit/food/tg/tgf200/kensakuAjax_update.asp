@@ -212,15 +212,6 @@ Function afMainTransLogic()
     '--------------------------------------------------------
     ' ŽÀƒe[ƒuƒ‹‚Ì“o˜^EXV
     '--------------------------------------------------------
-    'EG_’I‰µF‚ÌDELETE-INSERT
-    If Not afUpdateGTanaoroshiF_FromWork() Then
-        Exit Function
-    End If
-    
-    'EG_’†ŠÔ’I‰µF‚ÌDELETE-INSERT
-    If Not afUpdateGChukanTanaoroshi_FromWork() Then
-        Exit Function
-    End If
     
     If apobjZaikoCtl.intBunruiBetsuTanaKubun = P_CON_BUNRUI_BETSU_TANA_KUBUN_HACCHU_BUNRUI Then
         '”­’•ª—Þ•Ê’I‰µ‚Ìê‡
@@ -228,6 +219,16 @@ Function afMainTransLogic()
         If Not afUpdateGChukanBunruiTanaoroshi_FromWork() Then
             Exit Function
         End If
+    End If
+
+    'EG_’†ŠÔ’I‰µF‚ÌDELETE-INSERT
+    If Not afUpdateGChukanTanaoroshi_FromWork() Then
+        Exit Function
+    End If
+
+    'EG_’I‰µF‚ÌDELETE-INSERT
+    If Not afUpdateGTanaoroshiF_FromWork() Then
+        Exit Function
     End If
 
     'ÝŒÉŒvŽZˆ——pƒe[ƒuƒ‹‚ÌDELETE-INSERT
@@ -497,14 +498,14 @@ Function afUpdateGTanaoroshiF_FromWork()
     xSql = xSql & " THEN ROUND(SUM(’†ŠÔ’I‰µ.’P‰¿’PˆÊ’I‰µ”), 3)"
     xSql = xSql & " ELSE NULL"
     xSql = xSql & " END AS ’I‰µ”"
+    xSql = xSql & ",CASE WHEN MAX(’†ŠÔ’I‰µ.“ü—Í—L–³ƒtƒ‰ƒO) = 1"
     If apobjZaikoCtl.intTanaMoneyCalcKubun = P_CON_TANA_MONEY_CALC_KUBUN_GCYUKAN_ADD Then
-        xSql = xSql & ",SUM(’†ŠÔ’I‰µ.’I‰µ‹àŠz) AS ’I‰µ‹àŠz"
+        xSql = xSql & " THEN SUM(’†ŠÔ’I‰µ.’I‰µ‹àŠz)"
     Else
-        xSql = xSql & ",CASE WHEN MAX(’†ŠÔ’I‰µ.“ü—Í—L–³ƒtƒ‰ƒO) = 1"
         xSql = xSql & " THEN ROUND(ROUND(SUM(’†ŠÔ’I‰µ.’P‰¿’PˆÊ’I‰µ”), 3) * ’†ŠÔ’I‰µ.[’I‰µ’P‰¿], 0)"
-        xSql = xSql & " ELSE NULL"
-        xSql = xSql & " END AS ’I‰µ‹àŠz"
     End If
+    xSql = xSql & " ELSE NULL"
+    xSql = xSql & " END AS ’I‰µ‹àŠz"
     xSql = xSql & ",’†ŠÔ’I‰µ.[’I‰µ’P‰¿]"
     xSql = xSql & ",? AS [Õ°»ÞID]"
     xSql = xSql & ",? AS [XV“ú•t]"
@@ -518,20 +519,27 @@ Function afUpdateGTanaoroshiF_FromWork()
     xSql = xSql & ",[WG_’I‰µ“ü—Í2015].[”NŒŽ“ú]"
     xSql = xSql & ",[WG_’I‰µ“ü—Í2015].[Šé‹ÆHÞCD]"
     xSql = xSql & ",[WG_’I‰µ“ü—Í2015].[’I‰µ’P‰¿]"
-    xSql = xSql & ",[WG_’†ŠÔ’I‰µ2015].[’I‰µ”] / [WG_’†ŠÔ’I‰µ2015].[•ÏŠ·”{—¦] AS ’P‰¿’PˆÊ’I‰µ”"
-    xSql = xSql & ",CASE WHEN [WG_’†ŠÔ’I‰µ2015].[’I‰µ”] IS NULL THEN 0 ELSE 1 END AS “ü—Í—L–³ƒtƒ‰ƒO"
     If apobjZaikoCtl.intTanaMoneyCalcKubun = P_CON_TANA_MONEY_CALC_KUBUN_GCYUKAN_ADD Then
-        xSql = xSql & ",CASE WHEN [WG_’†ŠÔ’I‰µ2015].[’I‰µ”] IS NULL "
-        xSql = xSql & " THEN 0 "
-        xSql = xSql & " ELSE ROUND(ROUND([WG_’†ŠÔ’I‰µ2015].[’I‰µ”] / [WG_’†ŠÔ’I‰µ2015].[•ÏŠ·”{—¦], 3) * [WG_’I‰µ“ü—Í2015].[’I‰µ’P‰¿], 0)"
-        xSql = xSql & " END AS ’I‰µ‹àŠz"
+        xSql = xSql & ",[G_’†ŠÔ’I‰µF].[’I‰µ”] / [G_’†ŠÔ’I‰µF].[•ÏŠ·”{—¦] AS ’P‰¿’PˆÊ’I‰µ”"
+        xSql = xSql & ",CASE WHEN [G_’†ŠÔ’I‰µF].[’I‰µ”] IS NULL THEN 0 ELSE 1 END AS “ü—Í—L–³ƒtƒ‰ƒO"
+        xSql = xSql & ",[G_’†ŠÔ’I‰µF].[’I‰µ‹àŠz]"
+        xSql = xSql & " FROM [WG_’I‰µ“ü—Í2015]"
+        xSql = xSql & " LEFT JOIN [G_’†ŠÔ’I‰µF]"
+        xSql = xSql & " ON [G_’†ŠÔ’I‰µF].[Šé‹ÆCD]      = [WG_’I‰µ“ü—Í2015].[Šé‹ÆCD]"
+        xSql = xSql & " AND [G_’†ŠÔ’I‰µF].[“X•ÜCD]     = [WG_’I‰µ“ü—Í2015].[“X•ÜCD]"
+        xSql = xSql & " AND [G_’†ŠÔ’I‰µF].[•”–åCD]     = [WG_’I‰µ“ü—Í2015].[•”–åCD]"
+        xSql = xSql & " AND [G_’†ŠÔ’I‰µF].[”NŒŽ“ú]     = [WG_’I‰µ“ü—Í2015].[”NŒŽ“ú]"
+        xSql = xSql & " AND [G_’†ŠÔ’I‰µF].[Šé‹ÆHÞCD] = [WG_’I‰µ“ü—Í2015].[Šé‹ÆHÞCD]"
+    Else
+        xSql = xSql & ",[WG_’†ŠÔ’I‰µ2015].[’I‰µ”] / [WG_’†ŠÔ’I‰µ2015].[•ÏŠ·”{—¦] AS ’P‰¿’PˆÊ’I‰µ”"
+        xSql = xSql & ",CASE WHEN [WG_’†ŠÔ’I‰µ2015].[’I‰µ”] IS NULL THEN 0 ELSE 1 END AS “ü—Í—L–³ƒtƒ‰ƒO"
+        xSql = xSql & " FROM [WG_’I‰µ“ü—Í2015]"
+        xSql = xSql & " LEFT JOIN [WG_’†ŠÔ’I‰µ2015]"
+        xSql = xSql & " ON [WG_’†ŠÔ’I‰µ2015].[ì¬“úŽž] = [WG_’I‰µ“ü—Í2015].[ì¬“úŽž]"
+        xSql = xSql & " AND [WG_’†ŠÔ’I‰µ2015].[AspitID] = [WG_’I‰µ“ü—Í2015].[AspitID]"
+        xSql = xSql & " AND [WG_’†ŠÔ’I‰µ2015].[Šé‹ÆCD] = [WG_’I‰µ“ü—Í2015].[Šé‹ÆCD]"
+        xSql = xSql & " AND [WG_’†ŠÔ’I‰µ2015].[Šé‹ÆHÞCD] = [WG_’I‰µ“ü—Í2015].[Šé‹ÆHÞCD]"
     End If
-    xSql = xSql & " FROM [WG_’I‰µ“ü—Í2015]"
-    xSql = xSql & " LEFT JOIN [WG_’†ŠÔ’I‰µ2015]"
-    xSql = xSql & " ON [WG_’†ŠÔ’I‰µ2015].[ì¬“úŽž] = [WG_’I‰µ“ü—Í2015].[ì¬“úŽž]"
-    xSql = xSql & " AND [WG_’†ŠÔ’I‰µ2015].[AspitID] = [WG_’I‰µ“ü—Í2015].[AspitID]"
-    xSql = xSql & " AND [WG_’†ŠÔ’I‰µ2015].[Šé‹ÆCD] = [WG_’I‰µ“ü—Í2015].[Šé‹ÆCD]"
-    xSql = xSql & " AND [WG_’†ŠÔ’I‰µ2015].[Šé‹ÆHÞCD] = [WG_’I‰µ“ü—Í2015].[Šé‹ÆHÞCD]"
     xSql = xSql & " WHERE [WG_’I‰µ“ü—Í2015].[ì¬“úŽž] = ?"
     xSql = xSql & " AND [WG_’I‰µ“ü—Í2015].[AspitID] = ?"
     xSql = xSql & " AND [WG_’I‰µ“ü—Í2015].[XV—v”Ûƒtƒ‰ƒO] = 1"
@@ -552,10 +560,7 @@ Function afUpdateGTanaoroshiF_FromWork()
         xSql = xSql & ",[G_’†ŠÔ•ª—Þ’I‰µF].[’I‰µ”] / [G_’†ŠÔ•ª—Þ’I‰µF].[•ÏŠ·”{—¦] AS ’P‰¿’PˆÊ’I‰µ”"
         xSql = xSql & ",CASE WHEN [G_’†ŠÔ•ª—Þ’I‰µF].[’I‰µ”] IS NULL THEN 0 ELSE 1 END AS “ü—Í—L–³ƒtƒ‰ƒO"
         If apobjZaikoCtl.intTanaMoneyCalcKubun = P_CON_TANA_MONEY_CALC_KUBUN_GCYUKAN_ADD Then
-            xSql = xSql & ",CASE WHEN [WG_’†ŠÔ’I‰µ2015].[’I‰µ”] IS NULL "
-            xSql = xSql & " THEN 0 "
-            xSql = xSql & " ELSE ROUND(ROUND([WG_’†ŠÔ’I‰µ2015].[’I‰µ”] / [WG_’†ŠÔ’I‰µ2015].[•ÏŠ·”{—¦], 3) * [WG_’I‰µ“ü—Í2015].[’I‰µ’P‰¿], 0)"
-            xSql = xSql & " END AS ’I‰µ‹àŠz"
+            xSql = xSql & ",[G_’†ŠÔ•ª—Þ’I‰µF].[’I‰µ‹àŠz]"
         End If
         xSql = xSql & " FROM [WG_’I‰µ“ü—Í2015]"
         xSql = xSql & " LEFT JOIN [G_’†ŠÔ•ª—Þ’I‰µF]"
