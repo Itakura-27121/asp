@@ -3739,7 +3739,7 @@ function afKensakuUpdate_CallBack(text, status) {
 	    if ($("#hidExecuteAlert").val() === 'true') {
 	        // ajaxWait画面非表示化
 	        afAjaxWaitHide();
-		    // アラート表示時点で画面表示が切り替わっているようにするための待機
+	        // アラート表示時点で画面表示が切り替わっているようにするための待機
 	        setTimeout(function(){
 	            asCreateAlertMessage();
 	        }, 10);
