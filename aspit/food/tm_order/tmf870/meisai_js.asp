@@ -1520,9 +1520,13 @@ function asHaiso_ShimejikanUpdate_CallBack(text, status) {
 		default:
 		    if (text.substr(0, 7) === "data_NG") {
 		        // ﾘｰﾄﾞﾀｲﾑと締時間の組み合わせが不正の場合
-		        $(afCreateLayerPrefix()).show();	        
-		        asCreateAlertMessage();
-		        $(afCreateLayerPrefix() + "_Message").html("");
+		        $(afCreateLayerPrefix()).show();
+		        $(afCreateLayerPrefix() + "_Message").hide();
+		        // アラート表示時点で画面表示が切り替わっているようにするための待機
+		        setTimeout(function(){
+		            asCreateAlertMessage();
+		            $(afCreateLayerPrefix() + "_Message").html("");
+		        }, 10);
 		    } else {
 		        // 正常終了
 		        $(afCreateLayerPrefix() + "_Message").show();
@@ -1905,8 +1909,12 @@ function asHaiso_ShimejikanDelete_CallBack(text, status) {
 		    if (text.substr(0, 7) === "data_NG") {
 		        // ﾘｰﾄﾞﾀｲﾑと締時間の組み合わせが不正の場合
 		        $(afCreateLayerPrefix()).show();
-		        asCreateAlertMessage();
-		        $(afCreateLayerPrefix() + "_Message").html("");
+		        $(afCreateLayerPrefix() + "_Message").hide();
+		        // アラート表示時点で画面表示が切り替わっているようにするための待機
+		        setTimeout(function(){
+		            asCreateAlertMessage();
+		            $(afCreateLayerPrefix() + "_Message").html("");
+		        }, 10);
 		    } else {
 		        // 正常終了
 		        $(afCreateLayerPrefix() + "_Message").show();
