@@ -3717,6 +3717,10 @@ function afKensakuUpdate(){
 		, xNowtime      : "<% = apstrSysDateTime %>"
 	}
 	asDebugShowMap(xDataMap)
+	
+	//ajaxWait画像を表示
+	afAjaxWaitShow();
+	
 	$("#idLayer3").load
 		(  "../tmf880/meisai_ajax_kensaku_crud.asp"
 		  , xDataMap
@@ -3733,7 +3737,12 @@ function afKensakuUpdate_CallBack(text, status) {
 	if (status == "success") {
 
 	    if ($("#hidExecuteAlert").val() === 'true') {
-	        asCreateAlertMessage();
+	        // ajaxWait画面非表示化
+	        afAjaxWaitHide();
+		    // アラート表示時点で画面表示が切り替わっているようにするための待機
+	        setTimeout(function(){
+	            asCreateAlertMessage();
+	        }, 10);
 	    } else {
 	        // レイヤーを表示
 	        $(window).scrollTop(0);
