@@ -868,9 +868,12 @@ function asInsert_Update_CallBack(text, status) {
 			break;
 
 		    case 10:
-		        asCreateAlertMessage();
 		        $("#divInsertMeisai").show();
-		        $("#hidInputMeisaiModify").val('true');
+		        // アラート表示時点で画面表示が切り替わっているようにするための待機
+		        setTimeout(function(){
+		            asCreateAlertMessage();
+		            $("#hidInputMeisaiModify").val('true');
+		        }, 10);
 		    break;
 
 		default:
