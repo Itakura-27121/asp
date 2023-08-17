@@ -35,7 +35,6 @@
 '*                  : Rev 20.8.4 【保守対応】タイムアウト対応 タイムアウト時間変更(help-5844) by tamura
 '*                  : Rev 22.6.20　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '*                  : Rev 23.7.12　V2A9-467 アスピットからの請求書におけるレイアウト変更（s-1211） by 横尾
-'*                  : Rev 23.7.19　V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 松尾
 '************************************************************************
 %>
 
@@ -2536,7 +2535,7 @@ Function afSetData()
 			xSql = xSql & "                     , メーカーコード"
 			xSql = xSql & "                     , メーカープライベートコード"
 			xSql = xSql & "                     , 共通商品コード"
-			xSql = xSql & "                  FROM VM_FDBﾒｰｶｰ登録商品"
+			xSql = xSql & "                  FROM M_FDBﾒｰｶｰ登録商品"
 			xSql = xSql & "               ) TBL_ﾒｰｶｰ登録商品"
 			xSql = xSql & "            ON TBL_請求.企業CD = TBL_ﾒｰｶｰ登録商品.ASPITﾒｰｶｰCD"
 			xSql = xSql & "          LEFT JOIN"
@@ -2611,7 +2610,7 @@ Function afSetData()
 			xSql = xSql & "                     , メーカーコード"
 			xSql = xSql & "                     , メーカープライベートコード"
 			xSql = xSql & "                     , 共通商品コード"
-			xSql = xSql & "                  FROM VM_FDBﾒｰｶｰ登録商品"
+			xSql = xSql & "                  FROM M_FDBﾒｰｶｰ登録商品"
 			xSql = xSql & "               ) TBL_ﾒｰｶｰ登録商品"
 			xSql = xSql & "            ON TBL_請求.企業CD = TBL_ﾒｰｶｰ登録商品.ASPITﾒｰｶｰCD"
 			xSql = xSql & "          LEFT JOIN"
