@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*  　　　　    : Rev 16.05.30 No.16_007 ホンダ開発(病院給食) 備考追加 by 佐藤
 '*              : Rev 19.9.4 No.19_018  月末棚卸を行う際の未来日チェックに関する改修の件(s-958) by 田中(瑞)
 '*              : Rev 22.2.22 No.240  棚卸入力における半製品の評価単価自動更新（s-1100） by 川上
+'*              : Rev 22.2.22 No.281  在庫単価計算方法に年別総平均法を追加（s-1110）by 鷺山
 '************************************************************************
 
 '【ポータルシステムID】
@@ -83,6 +84,7 @@ Const G_CON_TANKA_TENPO_VALUE = 1
 Const G_CON_TANKA_LAST_SHIIRE_VALUE = 0
 Const G_CON_TANKA_MONTH_AVG_VALUE = 1
 Const G_CON_TANKA_MASTER_VALUE = 2
+Const G_CON_TANKA_SAKIIRE_SAKIDASHI_VALUE = 3
 
 '【単価計算区分(半製品)】
 Const G_CON_TANKA_HANSEIHIN_SYOKUZAI_VALUE = 1

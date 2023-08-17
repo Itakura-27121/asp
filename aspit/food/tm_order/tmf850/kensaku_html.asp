@@ -17,6 +17,7 @@ Sub asCreateHtml_Zaiko()
 '*              : Rev 18.6.27 【ASPIT要望】項目の文言変更（help-2554） by 末永
 '*              : Rev 19.9.4 No.19_018  月末棚卸を行う際の未来日チェックに関する改修の件(s-958) by 田中(瑞)
 '*              : Rev 22.2.22 No.240  棚卸入力における半製品の評価単価自動更新（s-1100） by 川上
+'*              : Rev 22.2.22 No.281  在庫単価計算方法に年別総平均法を追加（s-1110）by 鷺山
 '************************************************************************
     Dim xIdx
     xIdx = 0
@@ -187,6 +188,13 @@ Sub asCreateHtml_Zaiko()
                  value="<% cwStr(G_CON_TANKA_MONTH_AVG_VALUE) %>"
                  <% cwStr(cfCompareToChecked(apintTankaCalcKubunMethod, G_CON_TANKA_MONTH_AVG_VALUE)) %>
                  />月別総平均単価
+            </label>
+            <label for="intTankaCalcKubunMethod_<% cwStr(G_CON_TANKA_SAKIIRE_SAKIDASHI_VALUE) %>">
+                <input type="radio" name="intTankaCalcKubunMethod"
+                 id="intTankaCalcKubunMethod_<% cwStr(G_CON_TANKA_SAKIIRE_SAKIDASHI_VALUE) %>"
+                 value="<% cwStr(G_CON_TANKA_SAKIIRE_SAKIDASHI_VALUE) %>"
+                 <% cwStr(cfCompareToChecked(apintTankaCalcKubunMethod, G_CON_TANKA_SAKIIRE_SAKIDASHI_VALUE)) %>
+                 />先入先出法
             </label>
             <label for="intTankaCalcKubunMethod_<% cwStr(G_CON_TANKA_MASTER_VALUE) %>">
                 <input type="radio" name="intTankaCalcKubunMethod"
