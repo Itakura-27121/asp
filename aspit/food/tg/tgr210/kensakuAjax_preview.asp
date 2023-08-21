@@ -115,10 +115,10 @@ Sub asMain_Preview()
         
     xstrWorkCreateDate = cfSetDatetime()
     
-    '操作監視履歴に開始を記録
+    '操作監視履歴(検索開始)
     '・在庫単価計算共通バッチ実行直前に実施済みなのでスキップ
     'If PG_KANSHI = "ON" Then
-    '    Call cfSrchWriteLog_Param(apstrExeKickDateTime)
+    '    Call cfSrchWriteLog_Param(xstrWorkCreateDate)
     'End If
     
     '--------------------------------------------------------
@@ -289,7 +289,7 @@ Sub asMain_Preview()
     
     '操作監視履歴(検索終了)
     If PG_KANSHI="ON" Then
-        Call cfSrchWriteEndLog_Param(apstrExeKickDateTime)
+        Call cfSrchWriteEndLog_Param(Left(apstrExeKickDateTime, 19))
     End If
     
     If apstrPdfName = "" Then

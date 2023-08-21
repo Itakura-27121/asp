@@ -135,8 +135,8 @@ Sub asMain_MeisaiSearch()
 
 	'操作監視履歴(検索開始)
     '・在庫単価計算共通バッチ実行直前に実施済みなのでスキップ
-	'If PG_KANSHI="ON" Then
-	'	Call cfSrchWriteLog_Param(xstrWorkCreateDate)
+	'If PG_KANSHI = "ON" Then
+	'	 Call cfSrchWriteLog_Param(xstrWorkCreateDate)
 	'End If
     
     If apstrSourceId = "" Then
@@ -237,7 +237,7 @@ Sub asMain_MeisaiSearch()
     
 	'操作監視履歴(検索終了)
 	If PG_KANSHI="ON" Then
-		Call cfSrchWriteEndLog_Param(apstrExeKickDateTime)
+		Call cfSrchWriteEndLog_Param(Left(apstrExeKickDateTime, 19))
 	End If
     
 End Sub

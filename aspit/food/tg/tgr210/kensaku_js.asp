@@ -851,7 +851,7 @@ function asKickZaikoTankaBatch(vObj, vExeKickDateTime, vCallBack) {
                     break;
                 default:
                     <%'エラーメッセージ表示'%>
-                    afShowMessage(xResult.strResultMessage);
+                    asShowMessage(xResult.strResultMessage);
                     asToggleDivKensaku(false);
                     <%'ajaxWait画面非表示化'%>
                     afAjaxWaitHide();
