@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 18.2.22 No.17_082 未検品一覧、棚卸一覧表、棚卸記入表のタイムアウトエラー改善 (s-814) By 矢俣
 '*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by 川上
 '*              : Rev 23.3.20 V2A9-419 iOS16-Android12対応(s-1161) by 鷺山
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 
 
@@ -118,7 +119,7 @@ $(function(){
             apKensakuParameter.saveCookie();
             
             <%'検索実行 '%>
-            asMeisaiSearch();
+            asMeisaiSearch(this);
             break;
         case "imgBtnSearchLayer":    <%' 『検索条件開閉ボタン』（ボタン） '%>
             asChangeKensakuDisplay();
@@ -535,45 +536,53 @@ function asHacchubunruiBumonRendoSetting(){
 '************************************************************************
 '*  JS関数名    : asMeisaiSearch
 '*  機能概要    : 検索実行(ajax)
-'*  引数        : 無し
+'*  引数        : vObj : イベント発生元オブジェクト
 '*  備考        : 無し
 '*  更新履歴    : Rev 15.2.4 新規作成 by 藤本
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 18.2.22 No.17_082 未検品一覧、棚卸一覧表、棚卸記入表のタイムアウトエラー改善 (s-814) By 矢俣
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 %>
-function asMeisaiSearch() {
+function asMeisaiSearch(vObj) {
     <%' 明細Div・コマンドボタンを非表示 '%>
     $("#divMeisai").hide();
     <%' ajaxWait画像を表示 '%>
     afAjaxWaitShow()
-	<%' 発注セレクト内の値を全て取得する %>
-    var xIdx;
-    var xHacchuBunruiAllList = "";
-    for( xIdx=0 ; xIdx < $("#lngHacchuBunrui").children().length ; xIdx++ ){
-        if( xIdx == 0 ){
-            xHacchuBunruiAllList = xHacchuBunruiAllList + $("#lngHacchuBunrui").children()[xIdx].value;
-        }else{
-            xHacchuBunruiAllList = xHacchuBunruiAllList + "," + $("#lngHacchuBunrui").children()[xIdx].value;
+
+    <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に明細を表示する '%>
+    var xCallBack = function (vObjName) {
+        <%' 発注セレクト内の値を全て取得する %>
+        var xIdx;
+        var xHacchuBunruiAllList = "";
+        for( xIdx=0 ; xIdx < $("#lngHacchuBunrui").children().length ; xIdx++ ){
+            if( xIdx == 0 ){
+                xHacchuBunruiAllList = xHacchuBunruiAllList + $("#lngHacchuBunrui").children()[xIdx].value;
+            }else{
+                xHacchuBunruiAllList = xHacchuBunruiAllList + "," + $("#lngHacchuBunrui").children()[xIdx].value;
+            }
         }
+        <%'パラメータ取得 '%>
+        var xDataMap = apKensakuParameter.getDataMap();
+        xDataMap["strShuturyokuTanniMeisho"] = afAjaxSearch_EscapeSJIS($("label[for=" + $("input[name=intShuturyokuTanni]:checked").attr("id") + "]").text().trim());
+        asDebugShowMap(xDataMap, "asMeisaiSearch")
+        <%' 明細Divをクリア '%>
+        $("#divMeisai").html("");
+        <%' Ajax実行 '%>
+        csAspitLoad({
+            selector   : "#divMeisai"
+            ,name       : "asMeisaiSearch"
+            ,procid     : "<%=SESSION("PROCID")%>"
+            ,url        : afIncludeAjaxShokuzai_TenpoShokuzai("asMeisaiSearch")
+            ,data       : xDataMap
+            ,success    : asMeisaiSearch_success
+            ,error      : asMeisaiSearch_error
+            ,complete   : asMeisaiSearch_complete
+        });
     }
-    <%'パラメータ取得 '%>
-    var xDataMap = apKensakuParameter.getDataMap();
-    xDataMap["strShuturyokuTanniMeisho"] = afAjaxSearch_EscapeSJIS($("label[for=" + $("input[name=intShuturyokuTanni]:checked").attr("id") + "]").text().trim());
-    asDebugShowMap(xDataMap, "asMeisaiSearch")
-    <%' 明細Divをクリア '%>
-    $("#divMeisai").html("");
-    <%' Ajax実行 '%>
-    csAspitLoad({
-        selector   : "#divMeisai"
-        ,name       : "asMeisaiSearch"
-        ,procid     : "<%=SESSION("PROCID")%>"
-        ,url        : afIncludeAjaxShokuzai_TenpoShokuzai("asMeisaiSearch")
-        ,data       : xDataMap
-        ,success    : asMeisaiSearch_success
-        ,error      : asMeisaiSearch_error
-        ,complete   : asMeisaiSearch_complete
-    });
+
+    <%' 在庫単価計算共通バッチ実行 '%>
+    asKickZaikoTankaBatch(vObj, 1, xCallBack);
 }
 
 function asMeisaiSearch_success(text, status) {
@@ -657,6 +666,7 @@ function asMeisaiSearch_complete(text, status) {
 '*  更新履歴    : Rev 15.2.4 新規作成 by 藤本
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 18.2.22 No.17_082 未検品一覧、棚卸一覧表、棚卸記入表のタイムアウトエラー改善 (s-814) By 矢俣
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 %>
 function asPreview(vObj) {
@@ -665,73 +675,78 @@ function asPreview(vObj) {
     afAjaxWaitShow()
 
     $("#strSourceId").val(vObj.name);
-    switch (vObj.name) {
-    case "imgCmdPreview":    <%'プレビューボタン(コマンド)'%>
-	    <%'帳票設定 '%>
-	    $("#hidPage").val(csLoadCookie('hidPage'));
-	    $("#hidDate").val(csLoadCookie('hidDate'));
-	    $("#hidTime").val(csLoadCookie('hidTime'));
-	    <%'パラメータ取得 '%>
-	    var xDataMap = apKensakuParameter.getDataMap();
-	    asDebugShowMap(xDataMap, "asPreview")
-	    <%' 明細Divをクリア '%>
-	    $("#divMeisai").html("");
-        break;
-    case "imgAllDataPdf":    <%'全データ出力'%>
-    case "imgDataPdf":       <%'データ出力'%>
-    case "imgSelectDataPdf": <%'選択データ出力'%>
-	    <%'パラメータ取得 '%>
-	    var xDataMap = apMeisaiParameter.getDataMap();
-        xDataMap["hidPage"] = csLoadCookie('hidPage');
-        xDataMap["hidDate"] = csLoadCookie('hidDate');
-        xDataMap["hidTime"] = csLoadCookie('hidTime');
-	    asDebugShowMap(xDataMap, "asPreview");
-    	break;
-    } 
-    <%' Ajax実行 '%>
-    csAspitAjaxJSON({
-        name       : "asPreview"
-        ,procid     : "<%=SESSION("PROCID")%>"
-        ,url        : afIncludeAjaxShokuzai_TenpoShokuzai("asPreview")
-        ,data       : xDataMap
-        ,success    : function(xResult, textStatus, xhr) { // 正常系処理
-            if (xResult.intResultCode == <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>) {
-                <%' 帳票表示 '%>
-                var xUrl = "";
-                xUrl = xUrl + "../tgr210/pop_pdf.asp";
-                xUrl = xUrl + "?hidPdfFileName=" + xResult.strPdfName;
-                xUrl = xUrl + "&hidPdfType=" + xResult.strPdfType;
-                var xOption = ""
-                xOption = xOption + "width=900,height=600,left=50,top=50";
-                xOption = xOption + ",menubar=no,toolbar=no,location=no,status=no,resizable=yes,scrollbars=no";
-                window.open(xUrl, "", xOption)
-            } else {
-                <%'エラーメッセージ表示'%>
-                asShowMessage(xResult.strMessage);
-                asToggleDivKensaku(false);
+
+    <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に帳票を表示する '%>
+    var xCallBack = function (vObjName) {
+        switch (vObjName) {
+        case "imgCmdPreview":    <%'プレビューボタン(コマンド)'%>
+	        <%'帳票設定 '%>
+	        $("#hidPage").val(csLoadCookie('hidPage'));
+	        $("#hidDate").val(csLoadCookie('hidDate'));
+	        $("#hidTime").val(csLoadCookie('hidTime'));
+	        <%'パラメータ取得 '%>
+	        var xDataMap = apKensakuParameter.getDataMap();
+	        asDebugShowMap(xDataMap, "asPreview")
+	        <%' 明細Divをクリア '%>
+	        $("#divMeisai").html("");
+            break;
+        case "imgAllDataPdf":    <%'全データ出力'%>
+        case "imgDataPdf":       <%'データ出力'%>
+        case "imgSelectDataPdf": <%'選択データ出力'%>
+	        <%'パラメータ取得 '%>
+	        var xDataMap = apMeisaiParameter.getDataMap();
+            xDataMap["hidPage"] = csLoadCookie('hidPage');
+            xDataMap["hidDate"] = csLoadCookie('hidDate');
+            xDataMap["hidTime"] = csLoadCookie('hidTime');
+	        asDebugShowMap(xDataMap, "asPreview");
+    	    break;
+        } 
+        <%' Ajax実行 '%>
+        csAspitAjaxJSON({
+            name       : "asPreview"
+            ,procid     : "<%=SESSION("PROCID")%>"
+            ,url        : afIncludeAjaxShokuzai_TenpoShokuzai("asPreview")
+            ,data       : xDataMap
+            ,success    : function(xResult, textStatus, xhr) { // 正常系処理
+                if (xResult.intResultCode == <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>) {
+                    <%' 帳票表示 '%>
+                    var xUrl = "";
+                    xUrl = xUrl + "../tgr210/pop_pdf.asp";
+                    xUrl = xUrl + "?hidPdfFileName=" + xResult.strPdfName;
+                    xUrl = xUrl + "&hidPdfType=" + xResult.strPdfType;
+                    var xOption = ""
+                    xOption = xOption + "width=900,height=600,left=50,top=50";
+                    xOption = xOption + ",menubar=no,toolbar=no,location=no,status=no,resizable=yes,scrollbars=no";
+                    window.open(xUrl, "", xOption)
+                } else {
+                    <%'エラーメッセージ表示'%>
+                    asShowMessage(xResult.strMessage);
+                    asToggleDivKensaku(false);
+                }
             }
-        }
-        ,error      : function(xhr, textStatus, errorThrown) { // 通信タイムアウト時処理
-            <%' ajaxエラー '%>
-            asShowMessage("<% Response.Write MSG_ERR057 %>");
-            asToggleDivKensaku(false);
-            <%If apblnConst_DebugMode Then%>
-		        <%'エラー内容を明細部に表示 '%>
-		        $("#divMeisai").html(xhr.responseText);
-            $("#divMeisai").show();
-            <%End If%>
-            <%'F12開発者ツールのコンソールにエラー内容を出力 '%>
-            asConsoleLog(xhr.responseText);
-            asConsoleLog(errorThrown);
-        }
-        ,complete   : function(xhr, textStatus) { // 共通後処理
-            csSessionCheck_Ajax(xhr.responseText);
-            <%'ajaxWait画面非表示化'%>
-            afAjaxWaitHide();
-        }
-    });
+            ,error      : function(xhr, textStatus, errorThrown) { // 通信タイムアウト時処理
+                <%' ajaxエラー '%>
+                asShowMessage("<% Response.Write MSG_ERR057 %>");
+                asToggleDivKensaku(false);
+                <%If apblnConst_DebugMode Then%>
+		            <%'エラー内容を明細部に表示 '%>
+		            $("#divMeisai").html(xhr.responseText);
+                $("#divMeisai").show();
+                <%End If%>
+                <%'F12開発者ツールのコンソールにエラー内容を出力 '%>
+                asConsoleLog(xhr.responseText);
+                asConsoleLog(errorThrown);
+            }
+            ,complete   : function(xhr, textStatus) { // 共通後処理
+                csSessionCheck_Ajax(xhr.responseText);
+                <%'ajaxWait画面非表示化'%>
+                afAjaxWaitHide();
+            }
+        });
+    }
 
-
+    <%' 在庫単価計算共通バッチ実行 '%>
+    asKickZaikoTankaBatch(vObj, 1, xCallBack);
 }
 
 <%'
@@ -791,8 +806,69 @@ function asReDisplay_MeisaiSearch(vObj) {
         ,error      : asMeisaiSearch_error
         ,complete   : asMeisaiSearch_complete
     });
+}
 
-    }
+
+<%
+'************************************************************************
+'*  JS関数名    : asKickZaikoTankaBatch
+'*  機能概要    : 在庫単価計算共通バッチ実行(ajax)
+'*  引数        : vObj       : イベント発生元オブジェクト
+'*              : vblnIsKick : バッチ実行フラグ
+'*              : vCallBack  : コールバック関数
+'*  備考        : 無し
+'*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
+'************************************************************************
+%>
+function asKickZaikoTankaBatch(vObj, vblnIsKick, vCallBack) {
+    var xRecursiveCallMilliSeconds = 3000;
+
+    var xDataMap = apKensakuParameter.getDataMap();
+    xDataMap["blnIsKick"] = vblnIsKick;
+    asDebugShowMap(xDataMap, "asKickZaikoTankaBatch");
+    <%' Ajax実行 '%>
+    csAspitAjaxJSON({
+        name       : "asKickZaikoTankaBatch"
+        ,procid     : "<%=SESSION("PROCID")%>"
+        ,url        : afIncludeAjaxShokuzai_TenpoShokuzai("asKickZaikoTankaBatch")
+        ,data       : xDataMap
+        ,success    : function(xResult, textStatus, xhr) { // 正常系処理
+            switch (xResult.intResultCode) {
+                case <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>:
+                    <%' コールバック処理 '%>
+                    vCallBack(vObj.name);
+                    break;
+                case <% cwStr(P_CON_RESULT_CODE_BATCH_PROCESSING_WAIT) %>:
+                    <%' 処理中の場合は3秒後にもう1度再帰呼び出しを行う '%>
+                    setTimeout(function(){
+                        asKickZaikoTankaBatch(vObj, 0, vCallBack);
+                    }, xRecursiveCallMilliSeconds);
+                    break;
+                default:
+                    <%'エラーメッセージ表示'%>
+                    afShowMessage(xResult.strResultMessage);
+                    asToggleDivKensaku(false);
+                    <%'ajaxWait画面非表示化'%>
+                    afAjaxWaitHide();
+                    break;
+            }
+        }
+        ,error      : function(xhr, textStatus, errorThrown) { // 通信タイムアウト時処理
+            <%' ajaxエラー '%>
+            asShowMessage("<% Response.Write MSG_ERR057 %>");
+            asToggleDivKensaku(false);
+            <%If apblnConst_DebugMode Then%>
+		        <%'エラー内容を明細部に表示 '%>
+		        $("#divMeisai").html(xhr.responseText);
+                $("#divMeisai").show();
+            <%End If%>
+            <%'F12開発者ツールのコンソールにエラー内容を出力 '%>
+            asConsoleLog(xhr.responseText);
+            asConsoleLog(errorThrown);
+        }
+    });
+}
+
 
 <%'
 '************************************************************************
@@ -802,13 +878,17 @@ function asReDisplay_MeisaiSearch(vObj) {
 '*  戻り値      : xSeniCode：使用するインクルードファイルurl 
 '*  備考        : 無し
 '*  更新履歴    : Rev 18.2.22 No.17_082 未検品一覧、棚卸一覧表、棚卸記入表のタイムアウトエラー改善 (s-814) By 矢俣
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 %>
 function afIncludeAjaxShokuzai_TenpoShokuzai(vName) {
     var xSeniCode
 
     if ($("input[name=intShuturyokuTanni]:checked").val() != <% = P_CON_SHUTURYOKU_TANNI_KIGYO %> && $("#intTenpo").val() != "0"){
-        if (vName == "asPreview"){
+        if (vName == "asKickZaikoTankaBatch"){
+            //新共通を使用
+            xSeniCode = "../tgr210/include_ajax_tenposhokuzai_kick_zaikoTankaBatch.asp";
+        }else if (vName == "asPreview"){
             //新共通を使用
             xSeniCode = "../tgr210/include_ajax_tenposhokuzai_preview.asp";
         }else{
@@ -816,7 +896,10 @@ function afIncludeAjaxShokuzai_TenpoShokuzai(vName) {
             xSeniCode = "../tgr210/include_ajax_tenposhokuzai_meisai.asp";
         }
     }else{
-        if (vName == "asPreview"){
+        if (vName == "asKickZaikoTankaBatch"){
+            //旧共通を使用
+            xSeniCode = "../tgr210/include_ajax_shokuzai_kick_zaikoTankaBatch.asp";
+        }else if (vName == "asPreview"){
             //旧共通を使用
             xSeniCode = "../tgr210/include_ajax_shokuzai_preview.asp";
         }else{
