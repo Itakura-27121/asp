@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 15.2.4 新規作成 by 藤本
 '*              : Rev 15.6.11 店舗ﾛｸﾞｲﾝ時に発注分類セレクトが動かなくなるバグの修正 by 藤本
 '*      		: Rev 15.10.6 発注分類の開始日終了日の絞り込み判断を修正 by 森川
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 
 '【デバッグモードフラグ】
@@ -54,6 +55,7 @@ Dim apstrEndDay                 '月度終了日
 Dim apintDisplayCount           '表示件数
 Dim apintResultCode             '結果コード
 Dim apstrWorkCreateDate         'ワーク作成日時
+Dim apstrExeKickDateTime        'バッチ実行日時
 Dim apstrUpdateDate             '更新日付
 Dim aplngDataCount              'データ件数
 Dim aplngMeisaiSelListCnt       '明細部 企業or店舗セレクトリスト件数

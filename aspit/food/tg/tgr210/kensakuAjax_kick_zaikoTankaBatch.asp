@@ -34,7 +34,7 @@ Response.Clear()
     '--------------------------------------------------------
     Set apRequestDataMap = New RequestDataMap
     apstrLogName            = apRequestDataMap.GetStr("strLogName")
-    apstrWorkCreateDate     = apRequestDataMap.GetStrNullToDefault("strWorkCreateDate", cfSetDatetime())
+    apstrExeKickDateTime    = apRequestDataMap.GetStrNullToDefault("strExeKickDateTime", cfSetDatetime())
  
     apintResultCode = G_CON_RESULT_CODE_SUCCESSFUL
 
@@ -84,14 +84,9 @@ Sub asAjaxMain()
         'バッチ実行
    
 	    '操作監視履歴(開始)
-	    'If PG_KANSHI="ON" Then
-
-        ' TODO : 作成日付は、バッチ実行.asp ～ 明細or帳票.asp まで一致する事
-        ' TODO : '操作監視履歴(終了)は、 明細or帳票.asp にて実行
-
-		'    Call cfSrchWriteLog_Param(apstrWorkCreateDate)
-	    'End If
-    
+	    If PG_KANSHI="ON" Then
+		    Call cfSrchWriteLog_Param(apstrExeKickDateTime)
+	    End If
 
         '--------------------------------------------------------
         ' W_在庫単価計算対象 登録
@@ -123,6 +118,11 @@ Sub asAjaxMain()
         '    Exit Sub
         'End If
         
+        '操作監視履歴(終了)は、 明細表示終了時 or 帳票表示終了時 にて実施
+	    'If PG_KANSHI="ON" Then
+		'   Call cfSrchWriteEndLog_Param(apstrExeKickDateTime)
+	    'End If
+
         apintResultCode = P_CON_RESULT_CODE_BATCH_PROCESSING_WAIT
     
     Else
@@ -168,8 +168,9 @@ Sub asCreateJSON()
     Response.Charset = "Shift_JIS"
 %>
 {
- "intResultCode"    : <% cwStr(apintResultCode) %>
-,"strResultMessage" : "<% Response.Write xMessage %>"
+ "intResultCode"      : <% cwStr(apintResultCode) %>
+,"strResultMessage"   : "<% Response.Write xMessage %>"
+,"strExeKickDateTime" : "<% cwStr(apstrExeKickDateTime) %>"
 }
 <%
 End Sub

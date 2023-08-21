@@ -18,6 +18,7 @@ Response.Clear()
 '*      		: Rev 15.10.6 発注分類の開始日終了日の絞り込み判断を修正 by 森川
 '*              : Rev.16.6.9 No.16_007 ホンダ開発  by 末永
 '*              : Rev 18.2.22 No.17_082 未検品一覧、棚卸一覧表、棚卸記入表のタイムアウトエラー改善 (s-814) By 矢俣
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 Dim apstrMessage		'結果メッセージ（正常時は空文字）
     
@@ -36,6 +37,7 @@ Dim apstrMessage		'結果メッセージ（正常時は空文字）
     apstrLogName                     = apRequestDataMap.GetStr("strLogName")
     apstrPdfName                     = ""
     apstrWorkCreateDate              = apRequestDataMap.GetStrNullToDefault("strWorkCreateDate", cfSetDatetime())
+    apstrExeKickDateTime             = apRequestDataMap.GetStr("strExeKickDateTime")
     apstrSourceId                    = apRequestDataMap.GetStr("strSourceId")
     apintFcMode                      = apRequestDataMap.GetInt("idSelect_Common_Mode", G_CON_FC_MODE_NORMAL)
 	apstrKitenDay                    = apRequestDataMap.GetStr("idSelect_Common_KitenDay")
@@ -102,6 +104,7 @@ Sub asMain_Preview()
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev.16.6.9 No.16_007 ホンダ開発  by 末永
 '*              : Rev 21.10.26 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 	Dim xstrWorkCreateDate  '操作監視履歴 記録用 日時
     Dim xSql
@@ -113,9 +116,10 @@ Sub asMain_Preview()
     xstrWorkCreateDate = cfSetDatetime()
     
     '操作監視履歴に開始を記録
-    If PG_KANSHI = "ON" Then
-        Call cfSrchWriteLog_Param(xstrWorkCreateDate)
-    End If
+    '・在庫単価計算共通バッチ実行直前に実施済みなのでスキップ
+    'If PG_KANSHI = "ON" Then
+    '    Call cfSrchWriteLog_Param(apstrExeKickDateTime)
+    'End If
     
     '--------------------------------------------------------
     ' pdfの出力タイプを決定
@@ -285,7 +289,7 @@ Sub asMain_Preview()
     
     '操作監視履歴(検索終了)
     If PG_KANSHI="ON" Then
-        Call cfSrchWriteEndLog_Param(xstrWorkCreateDate)
+        Call cfSrchWriteEndLog_Param(apstrExeKickDateTime)
     End If
     
     If apstrPdfName = "" Then

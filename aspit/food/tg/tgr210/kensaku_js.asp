@@ -551,7 +551,7 @@ function asMeisaiSearch(vObj) {
     afAjaxWaitShow()
 
     <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に明細を表示する '%>
-    var xCallBack = function (vObjName) {
+    var xCallBack = function (vObjName, vExeKickDateTime) {
         <%' 発注セレクト内の値を全て取得する %>
         var xIdx;
         var xHacchuBunruiAllList = "";
@@ -565,6 +565,7 @@ function asMeisaiSearch(vObj) {
         <%'パラメータ取得 '%>
         var xDataMap = apKensakuParameter.getDataMap();
         xDataMap["strShuturyokuTanniMeisho"] = afAjaxSearch_EscapeSJIS($("label[for=" + $("input[name=intShuturyokuTanni]:checked").attr("id") + "]").text().trim());
+        xDataMap["strExeKickDateTime"] = vExeKickDateTime;  <%' バッチ実行日時は在庫単価計算ワーク取得に必要 '%>
         asDebugShowMap(xDataMap, "asMeisaiSearch")
         <%' 明細Divをクリア '%>
         $("#divMeisai").html("");
@@ -582,7 +583,7 @@ function asMeisaiSearch(vObj) {
     }
 
     <%' 在庫単価計算共通バッチ実行 '%>
-    asKickZaikoTankaBatch(vObj, 1, xCallBack);
+    asKickZaikoTankaBatch(vObj, null, xCallBack);
 }
 
 function asMeisaiSearch_success(text, status) {
@@ -677,7 +678,7 @@ function asPreview(vObj) {
     $("#strSourceId").val(vObj.name);
 
     <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に帳票を表示する '%>
-    var xCallBack = function (vObjName) {
+    var xCallBack = function (vObjName, vExeKickDateTime) {
         switch (vObjName) {
         case "imgCmdPreview":    <%'プレビューボタン(コマンド)'%>
 	        <%'帳票設定 '%>
@@ -686,6 +687,7 @@ function asPreview(vObj) {
 	        $("#hidTime").val(csLoadCookie('hidTime'));
 	        <%'パラメータ取得 '%>
 	        var xDataMap = apKensakuParameter.getDataMap();
+	        xDataMap["strExeKickDateTime"] = vExeKickDateTime;  <%' バッチ実行日時は在庫単価計算ワーク取得に必要 '%>
 	        asDebugShowMap(xDataMap, "asPreview")
 	        <%' 明細Divをクリア '%>
 	        $("#divMeisai").html("");
@@ -698,9 +700,11 @@ function asPreview(vObj) {
             xDataMap["hidPage"] = csLoadCookie('hidPage');
             xDataMap["hidDate"] = csLoadCookie('hidDate');
             xDataMap["hidTime"] = csLoadCookie('hidTime');
+            xDataMap["strExeKickDateTime"] = vExeKickDateTime;  <%' バッチ実行日時は在庫単価計算ワーク取得に必要 '%>
 	        asDebugShowMap(xDataMap, "asPreview");
     	    break;
-        } 
+        }
+
         <%' Ajax実行 '%>
         csAspitAjaxJSON({
             name       : "asPreview"
@@ -746,7 +750,7 @@ function asPreview(vObj) {
     }
 
     <%' 在庫単価計算共通バッチ実行 '%>
-    asKickZaikoTankaBatch(vObj, 1, xCallBack);
+    asKickZaikoTankaBatch(vObj, null, xCallBack);
 }
 
 <%'
@@ -813,18 +817,19 @@ function asReDisplay_MeisaiSearch(vObj) {
 '************************************************************************
 '*  JS関数名    : asKickZaikoTankaBatch
 '*  機能概要    : 在庫単価計算共通バッチ実行(ajax)
-'*  引数        : vObj       : イベント発生元オブジェクト
-'*              : vblnIsKick : バッチ実行フラグ
-'*              : vCallBack  : コールバック関数
+'*  引数        : vObj             : イベント発生元オブジェクト
+'*              : vExeKickDateTime : バッチ実行日時（null指定時、バッチを実行する）
+'*              : vCallBack        : コールバック関数
 '*  備考        : 無し
 '*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 %>
-function asKickZaikoTankaBatch(vObj, vblnIsKick, vCallBack) {
+function asKickZaikoTankaBatch(vObj, vExeKickDateTime, vCallBack) {
     var xRecursiveCallMilliSeconds = 3000;
 
     var xDataMap = apKensakuParameter.getDataMap();
-    xDataMap["blnIsKick"] = vblnIsKick;
+    xDataMap["blnIsKick"] = vExeKickDateTime ? 0 : 1;
+    xDataMap["strExeKickDateTime"] = vExeKickDateTime;
     asDebugShowMap(xDataMap, "asKickZaikoTankaBatch");
     <%' Ajax実行 '%>
     csAspitAjaxJSON({
@@ -836,12 +841,12 @@ function asKickZaikoTankaBatch(vObj, vblnIsKick, vCallBack) {
             switch (xResult.intResultCode) {
                 case <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>:
                     <%' コールバック処理 '%>
-                    vCallBack(vObj.name);
+                    vCallBack(vObj.name, xResult.strExeKickDateTime);
                     break;
                 case <% cwStr(P_CON_RESULT_CODE_BATCH_PROCESSING_WAIT) %>:
-                    <%' 処理中の場合は3秒後にもう1度再帰呼び出しを行う '%>
+                    <%' 処理中の場合は再帰呼び出し '%>
                     setTimeout(function(){
-                        asKickZaikoTankaBatch(vObj, 0, vCallBack);
+                        asKickZaikoTankaBatch(vObj, xResult.strExeKickDateTime, vCallBack);
                     }, xRecursiveCallMilliSeconds);
                     break;
                 default:
