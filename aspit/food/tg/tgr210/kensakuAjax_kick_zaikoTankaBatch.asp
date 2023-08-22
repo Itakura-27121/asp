@@ -37,8 +37,8 @@ Response.Clear()
     apstrExeKickDateTime             = apRequestDataMap.GetStrNullToDefault("strExeKickDateTime", cfSetDatetimeMilliSec())
     apstrSourceId                    = apRequestDataMap.GetStr("strSourceId")
     apintFcMode                      = apRequestDataMap.GetInt("idSelect_Common_Mode", G_CON_FC_MODE_NORMAL)
-	apstrKitenDay                    = apRequestDataMap.GetStr("idSelect_Common_KitenDay")
-    
+    apstrKitenDay                    = apRequestDataMap.GetStr("idSelect_Common_KitenDay")
+
     apstrdateTanaoroshiDate          = cfIIf( apRequestDataMap.GetStr("selTanaoroshiDate") <> "0" , apRequestDataMap.GetStr("selTanaoroshiDate") , apRequestDataMap.GetStr("dateTanaoroshiDate") )
     apintHyojijun                    = apRequestDataMap.GetInt("hidHyojijun", apRequestDataMap.GetInt("intHyojijun", P_CON_HYOJIJUN_SHOKUZAI_CODE))
     apintShuturyokuTanni             = apRequestDataMap.GetInt("hidShuturyokuTanni", apRequestDataMap.GetInt("intShuturyokuTanni", P_CON_SHUTURYOKU_TANNI_KIGYO))
@@ -54,16 +54,16 @@ Response.Clear()
     apintJittanaMinyuryokuHyojiKubun = apRequestDataMap.GetInt("hidJittanaMinyuryokuHyojiKubun", apRequestDataMap.GetInt("intJittanaMinyuryokuHyojiKubun", P_CON_JITTANA_MINYURYOKU_HYOJI_KUBUN_NO))
     
     aplngMeisaiSelListCnt            = apRequestDataMap.GetLng("hidlngMeisaiSelListCnt",0)
-    
+
     If( apintShuturyokuTanni = P_CON_SHUTURYOKU_TANNI_KIGYO )Then
-		aplngMeisaiSelCd             = apRequestDataMap.GetStrNullToDefault("lngKigyo_meisai", "")
-	Else
-		If( apintBumonListExistFlg = 1 AND apstrSourceId = "lngBumon_meisai")Then
-			aplngMeisaiSelCd         = apRequestDataMap.GetStrNullToDefault("lngBumon_meisai", "")
-		Else
-			aplngMeisaiSelCd         = apRequestDataMap.GetStrNullToDefault("lngTenpo_meisai", "")
-		End If
-	End If
+        aplngMeisaiSelCd             = apRequestDataMap.GetStrNullToDefault("lngKigyo_meisai", "")
+    Else
+        If( apintBumonListExistFlg = 1 AND apstrSourceId = "lngBumon_meisai")Then
+            aplngMeisaiSelCd         = apRequestDataMap.GetStrNullToDefault("lngBumon_meisai", "")
+        Else
+            aplngMeisaiSelCd         = apRequestDataMap.GetStrNullToDefault("lngTenpo_meisai", "")
+        End If
+    End If
 
     apintResultCode = G_CON_RESULT_CODE_SUCCESSFUL
 
@@ -111,10 +111,10 @@ Sub asAjaxMain()
     If xblnIsKick Then
         'バッチ実行
    
-	    '操作監視履歴(開始)
-	    If PG_KANSHI="ON" Then
-		    Call cfSrchWriteLog_Param(Left(apstrExeKickDateTime, 19))
-	    End If
+        '操作監視履歴(開始)
+        If PG_KANSHI="ON" Then
+            Call cfSrchWriteLog_Param(Left(apstrExeKickDateTime, 19))
+        End If
 
         '--------------------------------------------------------
         ' W_在庫単価計算対象 登録
@@ -139,9 +139,9 @@ Sub asAjaxMain()
         
         '操作監視履歴(終了)
         '・明細表示終了時 or 帳票表示終了時 にて実施するのでスキップ
-	    'If PG_KANSHI="ON" Then
-		'   Call cfSrchWriteEndLog_Param(Left(apstrExeKickDateTime, 19))
-	    'End If
+        'If PG_KANSHI="ON" Then
+        '   Call cfSrchWriteEndLog_Param(Left(apstrExeKickDateTime, 19))
+        'End If
 
         apintResultCode = P_CON_RESULT_CODE_BATCH_PROCESSING_WAIT
     
@@ -158,6 +158,209 @@ Sub asAjaxMain()
     End If
 
 End Sub
+
+
+Function afInsertWork_ZaikoTankaBatch()
+'************************************************************************
+'*  関数名      : Function afInsertWork_ZaikoTankaBatch
+'*  機能概要    : 検索結果を[W_在庫単価計算対象]に登録
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        : ★処理のおおまかな流れは、afInsertWork_MeisaiSearch() と同じ。（登録先ワークが異なる）
+'*              : ★登録対象となる企業食材に afInsertWork_MeisaiSearch() と差異が無いようにすること。
+'*              : 
+'*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
+'************************************************************************
+    Dim xIdx
+    
+    '--企業毎にセットする値--
+    Dim xWorkCreateConfigCnt
+    Dim xWorkCreateConfigTbl()
+    '企業関連情報
+    Dim xTempKigyoCd         '企業CD
+    Dim xTempKessanDay       '決算日
+    Dim xTempGatsudoFlg      '月度フラグ
+    '在庫関連情報
+    Dim xTempTankaCalcKubun           '単価計算区分
+    Dim xTempTankaCalcKubun2          '単価計算区分2
+    Dim xTempRironchiUseFlg           '棚卸理論値使用区分
+    Dim xTempShimeYM                  '締年月
+    Dim xTempKeihiCheckKubun          '経費科目在庫計上区分
+    Dim xTempGetumatuTanaoroshiKubun  '月末棚卸区分
+    Dim xTempTankaCalcKubunHanseihin  '単価計算区分_半製品
+    Dim xTempHacchuBunruiUseDateFrom  '発注分類使用期間(From)
+    Dim xTempHacchuBunruiUseDateTo    '発注分類使用期間(To)
+    '発注関連情報
+    Dim xTempBumonHacchuBunruiControlFlg   '部門ごとに発注分類表示を制御するかどうかのﾌﾗｸﾞ
+    
+    Dim xintRironchiInsertFlg         '理論値データをINSERTするかどうかのﾌﾗｸﾞ
+    Dim xintKigyoGetumatuFlg          '各企業における、その日が企業にとっての月末かどうかの判断ﾌﾗｸﾞ
+
+    afInsertWork_ZaikoTankaBatch = False
+    
+
+    '①[M_企業]・[M_在庫ｺﾝﾄﾛｰﾙ]・[M_発注ｺﾝﾄﾛｰﾙ]のデータ取得
+    If Not afGet_KigyoZaikoData(xWorkCreateConfigCnt, xWorkCreateConfigTbl) Then
+        Exit Function
+    End If
+    
+    '②．①の取得企業ごとに食材単位の棚卸情報をワークに登録する。（企業単位でループ）
+    For xIdx = 0 to xWorkCreateConfigCnt - 1
+        
+        '理論値INSERTﾌﾗｸﾞ・月末日指定ﾌﾗｸﾞを初期化
+        xintRironchiInsertFlg = 0
+        xintKigyoGetumatuFlg  = 0
+        
+        xTempKigyoCd                     = cfTryCLng(xWorkCreateConfigTbl(0,xIdx),0)
+        xTempKessanDay                   = cfTryCLng(xWorkCreateConfigTbl(1,xIdx),99)
+        xTempGatsudoFlg                  = cfTryCLng(xWorkCreateConfigTbl(2,xIdx),0)
+        xTempShimeYM                     = cfTryCStr(xWorkCreateConfigTbl(3,xIdx))
+        xTempTankaCalcKubun              = cfTryCLng(xWorkCreateConfigTbl(4,xIdx),P_CON_TANKA_CALC_LAST_SHIIRE)
+        xTempTankaCalcKubun2             = cfTryCLng(xWorkCreateConfigTbl(5,xIdx),P_CON_TANKA_CALC2_TENPO_TANNI)
+        xTempRironchiUseFlg              = cfTryCLng(xWorkCreateConfigTbl(6,xIdx),0)
+        xTempKeihiCheckKubun             = cfTryCLng(xWorkCreateConfigTbl(7,xIdx),0)
+        xTempGetumatuTanaoroshiKubun     = cfTryCLng(xWorkCreateConfigTbl(8,xIdx),0)
+        xTempTankaCalcKubunHanseihin     = cfTryCLng(xWorkCreateConfigTbl(9,xIdx),P_CON_TANKA_CALC_KUBUN_HAN_NORMAL)
+        xTempBumonHacchuBunruiControlFlg = cfTryCLng(xWorkCreateConfigTbl(10,xIdx),0)
+        
+        ' 単価計算区分＝月別総平均 or 先入先出法 の企業が対象
+        If xTempTankaCalcKubun = P_CON_TANKA_CALC_ALL_AVERAGE OR xTempTankaCalcKubun = P_CON_TANKA_CALC_FIRST_IO Then
+
+
+            ' TODO : ワーク登録に必要な各種値の取得
+
+
+            ' TODO : 棚卸実施済みデータの取得
+            'If Not afGetSVGTanaoroshiItiranhyo2014_Jittana()
+            '    Exit Function
+            'End If
+
+            ' TODO : 以下以外の場合の企業が対象
+            ' TODO : ・ループ企業.月末棚卸を実施する(月末棚卸区分 <> 0) かつ 棚卸実施日がループ企業.月末日と一致
+            ' TODO : ・②－１でデータ有り かつ 検索部．実棚未入力食材区分＝1（理論値で表示） かつ ループ企業．棚卸理論値表示区分＝1(理論値使用する） 
+            'If True Then
+
+                ' TODO : 棚卸未実施データを登録
+                'If Not afCreateWZaikoTankaCalculateTarget_Rironchi()
+                '    Exit Function
+                'End If
+
+            'End If
+        End If
+    Next
+    
+    afInsertWork_ZaikoTankaBatch = True
+    
+End Function
+
+
+Function afGetSVGTanaoroshiItiranhyo2014_Jittana(  vKigyoCd,vstrJoinSql _
+                                                     ,vstrItemKigyoCD_L _
+                                                     ,vstrItemKigyoNM_L _
+                                                     ,vstrItemKigyoDisp_R _
+                                                     ,vstrItemTenpoNM _
+                                                     ,vChukanBunruiTanaoroshiUseFlg _
+                                                     ,vTempBumonHacchuBunruiControlFlg _
+                                                     ,vstrHacchuBunruiUseDateFrom _
+                                                     ,vstrHacchuBunruiUseDateTo _
+                                                     ,vintJittanaRecordCnt)
+'************************************************************************
+'*  関数名      : Function afGetSVGTanaoroshiItiranhyo2014_Jittana
+'*  機能概要    : SVG_棚卸一覧表2015へ登録予定の棚卸実施済みデータを取得
+'*  引数        : vintKigyoCd                      : ループ企業CD
+'*              : vstrJoinSql                      : 帳票表示設定 JOIN句SQL
+'*              : vstrItemKigyoCD_L                : 企業CDLの項目
+'*              : vstrItemKigyoNM_L                : 企業名称Lの項目
+'*              : vstrItemKigyoDisp_R              : 企業Rの項目
+'*              : vstrItemTenpoNM                  : 店舗名称の項目
+'*              : vChukanBunruiTanaoroshiUseFlg    : 中間分類棚卸使用フラグ
+'*              : vTempBumonHacchuBunruiControlFlg : 部門ごとに発注分類表示を制御するかどうかのﾌﾗｸﾞ
+'*              : vstrHacchuBunruiUseDateFrom      : 発注分類使用期間開始日
+'*              : vstrHacchuBunruiUseDateTo        : 発注分類使用期間終了日
+'*              : vintJittanaRecordCnt             : レコード件数
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        : ★ コピー元：afCreateSVGTanaoroshiItiranhyo2014_Jittana
+'*              : ★ 取得結果がコピー元のワーク登録対象と差異がないこと！！
+'*              : 
+'*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
+'************************************************************************
+Dim xSql
+Dim xParameterList
+Dim xIdx
+Dim xObjArgument
+Dim xResultCode
+Dim xintTenpoCd
+Dim xTempCount  'SQL処理件数の一時退避用
+
+afGetSVGTanaoroshiItiranhyo2014_Jittana = False
+    
+' TODO:後で
+
+afGetSVGTanaoroshiItiranhyo2014_Jittana = True
+
+End Function
+
+
+Function afCreateWZaikoTankaCalculateTarget_Rironchi(vKigyoCd _
+                                                   , vstrJoinSql _
+                                                   , vstrItemKigyoCD_L _
+                                                   , vstrItemKigyoNM_L _
+                                                   , vstrItemKigyoDisp_R _
+                                                   , vstrItemTenpoNM _
+                                                   , vintDateDiff_JisshiGatudo_ShimeGatudo _
+                                                   , vStrShimeYMD _
+                                                   , vTempKeihiCheckKubun _
+                                                   , vTanaoroshiJisshiGatsudo _
+                                                   , vStrRironchiTanaoroshiTanka _
+                                                   , vTempTankaCalcKubun _
+                                                   , vTempBumonHacchuBunruiControlFlg _
+                                                   , vstrHacchuBunruiUseDateFrom _
+                                                   , vstrHacchuBunruiUseDateTo _
+                                                   , vintKigyoGetumatuFlg _
+                                                   , vstrHanseihinKubun)
+'************************************************************************
+'*  関数名      : Function afCreateWZaikoTankaCalculateTarget_Rironchi
+'*  機能概要    : W_在庫単価計算対象へ、棚卸未実施データを登録
+'*  引数        : vintKigyoCd                           : ループ企業CD
+'*              : vstrJoinSql                           : 帳票表示設定 JOIN句SQL
+'*              : vstrItemKigyoCD_L                     : 企業CDLの項目
+'*              : vstrItemKigyoNM_L                     : 企業名称Lの項目
+'*              : vstrItemKigyoDisp_R                   : 企業Rの項目
+'*              : vstrItemTenpoNM                       : 店舗名称の項目
+'*              : vintDateDiff_JisshiGatudo_ShimeGatudo : 棚卸実施月度と締年月度の差(棚卸実施月度-締月度)
+'*              : vStrShimeYMD                          : 在庫の締年月日
+'*              : vTempKeihiCheckKubun                  : 経費科目在庫計上区分
+'*              : vTanaoroshiJisshiGatsudo              : 棚卸実施日の月度(どの在庫テーブルを見るかを判断する際に使用)
+'*              : vStrRironchiTanaoroshiTanka           : 理論値の場合に使用する棚卸単価の項目名
+'*              : vTempTankaCalcKubun                   : 理論値の場合に使用する棚卸単価の区分(P_CON_TANKA_CALC_LAST_SHIIRE , P_CON_TANKA_CALC_ALL_AVERAGE , P_CON_TANKA_CALC_MASTER)
+'*              : vTempBumonHacchuBunruiControlFlg      : 部門ごとに発注分類表示を制御するかどうかのﾌﾗｸﾞ
+'*              : vstrHacchuBunruiUseDateFrom           : 発注分類使用期間開始日
+'*              : vstrHacchuBunruiUseDateTo             : 発注分類使用期間終了日
+'*              : vintKigyoGetumatuFlg                  : 指定した棚卸実施日がその企業にとっての月末であるかどうかの判断ﾌﾗｸﾞ
+'*              : vstrHanseihinKubun                    : 登録対象の半製品区分（空欄：一括、"0"：通常食材、"1"：半製品）
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        : ★ コピー元：afCreateSVGTanaoroshiItiranhyo2014_Rironchi
+'*              : ★ ワークへの登録対象がコピー元と差異がないこと！！
+'*              : 
+'*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
+'************************************************************************
+Dim xSql
+Dim xParameterList
+Dim xRcdCount
+Dim xIdx
+Dim xObjArgument
+Dim xResultCode
+Dim xFromDate
+Dim xintTenpoCd
+
+afCreateWZaikoTankaCalculateTarget_Rironchi = False
+    
+    ' TODO: 後で
+
+afCreateWZaikoTankaCalculateTarget_Rironchi = True
+
+End Function
+
 
 Function afInsertWBatchExecutionProgress()
 '************************************************************************
@@ -191,7 +394,7 @@ Function afInsertWBatchExecutionProgress()
     xSql = xSql & " , ? "
     Call xParameterList.AddVarchar(SESSION("LogonId"), 8)       '実行ユーザID, varchar(8)
     xSql = xSql & " , ? "
-    Call xParameterList.AddNumeric(SESSION("ComType"), 1, 0)	'ログオン利用者区分, numeric(1,0)
+    Call xParameterList.AddNumeric(SESSION("ComType"), 1, 0)    'ログオン利用者区分, numeric(1,0)
     xSql = xSql & " , ? "
     Call xParameterList.AddNumeric(SESSION("WK_ComCD"), 8, 0)   '作業ユーザ企業CD, numeric(8,0)
     xSql = xSql & " , ? "
@@ -218,6 +421,7 @@ Function afInsertWBatchExecutionProgress()
     afInsertWBatchExecutionProgress = True
 
 End Function
+
 
 Function afGetShoriStatus()
 '************************************************************************
@@ -271,6 +475,7 @@ Function afGetShoriStatus()
     afGetShoriStatus = True
     
 End Function
+
 
 Function afKickZaikoTankaBatch()
 '************************************************************************
