@@ -14,6 +14,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 22.2.18  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
 '*              : Rev 22.5.13  V2A9-375 棚卸一覧表 企業単位と店舗単位の相違について（help-7817） by 鈴木
 '*              : Rev 23.2.8 V2A9-398 棚卸関連機能の改修（先行着手分） by 村山
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 
 Function afGetMessage(ByVal vErrorCode)
@@ -277,6 +278,99 @@ Function afInsertWork_MeisaiSearch()
 End Function
 
 
+Function afInsertWork_ZaikoTankaBatch()
+'************************************************************************
+'*  関数名      : Function afInsertWork_ZaikoTankaBatch
+'*  機能概要    : 検索結果を[W_在庫単価計算対象]に登録
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        : ・在庫単価計算共通バッチ起動前に呼ばれる想定。
+'*              : ・処理のおおまかな流れは、afInsertWork_MeisaiSearch() と同じ。（登録先ワークは異なる）
+'*              : ・登録対象となる企業食材に afInsertWork_MeisaiSearch() と差異が無いようにすること。
+'*              : 
+'*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
+'************************************************************************
+    Dim xIdx
+    
+    '--企業毎にセットする値--
+    Dim xWorkCreateConfigCnt
+    Dim xWorkCreateConfigTbl()
+    '企業関連情報
+    Dim xTempKigyoCd         '企業CD
+    Dim xTempKessanDay       '決算日
+    Dim xTempGatsudoFlg      '月度フラグ
+    '在庫関連情報
+    Dim xTempTankaCalcKubun           '単価計算区分
+    Dim xTempTankaCalcKubun2          '単価計算区分2
+    Dim xTempRironchiUseFlg           '棚卸理論値使用区分
+	Dim xTempShimeYM                  '締年月
+	Dim xTempKeihiCheckKubun          '経費科目在庫計上区分
+	Dim xTempGetumatuTanaoroshiKubun  '月末棚卸区分
+    Dim xTempTankaCalcKubunHanseihin  '単価計算区分_半製品
+    Dim xTempHacchuBunruiUseDateFrom  '発注分類使用期間(From)
+    Dim xTempHacchuBunruiUseDateTo    '発注分類使用期間(To)
+	'発注関連情報
+	Dim xTempBumonHacchuBunruiControlFlg   '部門ごとに発注分類表示を制御するかどうかのﾌﾗｸﾞ
+    
+	Dim xintRironchiInsertFlg         '理論値データをINSERTするかどうかのﾌﾗｸﾞ
+	Dim xintKigyoGetumatuFlg          '各企業における、その日が企業にとっての月末かどうかの判断ﾌﾗｸﾞ
+
+    afInsertWork_ZaikoTankaBatch = False
+    
+
+    '①[M_企業]・[M_在庫ｺﾝﾄﾛｰﾙ]・[M_発注ｺﾝﾄﾛｰﾙ]のデータ取得
+	If Not afGet_KigyoZaikoData(xWorkCreateConfigCnt, xWorkCreateConfigTbl) Then
+        Exit Function
+    End If
+	
+    '②．①の取得企業ごとに食材単位の棚卸情報をワークに登録する。（企業単位でループ）
+    For xIdx = 0 to xWorkCreateConfigCnt - 1
+    	
+    	'理論値INSERTﾌﾗｸﾞ・月末日指定ﾌﾗｸﾞを初期化
+	    xintRironchiInsertFlg = 0
+	    xintKigyoGetumatuFlg  = 0
+	    
+		xTempKigyoCd                     = cfTryCLng(xWorkCreateConfigTbl(0,xIdx),0)
+		xTempKessanDay                   = cfTryCLng(xWorkCreateConfigTbl(1,xIdx),99)
+		xTempGatsudoFlg                  = cfTryCLng(xWorkCreateConfigTbl(2,xIdx),0)
+		xTempShimeYM                     = cfTryCStr(xWorkCreateConfigTbl(3,xIdx))
+		xTempTankaCalcKubun              = cfTryCLng(xWorkCreateConfigTbl(4,xIdx),P_CON_TANKA_CALC_LAST_SHIIRE)
+		xTempTankaCalcKubun2             = cfTryCLng(xWorkCreateConfigTbl(5,xIdx),P_CON_TANKA_CALC2_TENPO_TANNI)
+		xTempRironchiUseFlg              = cfTryCLng(xWorkCreateConfigTbl(6,xIdx),0)
+		xTempKeihiCheckKubun             = cfTryCLng(xWorkCreateConfigTbl(7,xIdx),0)
+		xTempGetumatuTanaoroshiKubun     = cfTryCLng(xWorkCreateConfigTbl(8,xIdx),0)
+		xTempTankaCalcKubunHanseihin     = cfTryCLng(xWorkCreateConfigTbl(9,xIdx),P_CON_TANKA_CALC_KUBUN_HAN_NORMAL)
+		xTempBumonHacchuBunruiControlFlg = cfTryCLng(xWorkCreateConfigTbl(10,xIdx),0)
+        
+        ' 単価計算区分＝月別総平均 or 先入先出法 の企業が対象
+        If xTempTankaCalcKubun = P_CON_TANKA_CALC_ALL_AVERAGE OR xTempTankaCalcKubun = P_CON_TANKA_CALC_FIRST_IO Then
+
+
+            ' TODO : ワーク登録に必要な各種値の取得
+
+
+            ' TODO : 棚卸実施済みデータの取得
+            'If Not afGetSVGTanaoroshiItiranhyo2014_Jittana()
+            '    Exit Function
+            'End If
+
+            ' TODO : 以下以外の場合の企業が対象
+            ' TODO : ・ループ企業.月末棚卸を実施する(月末棚卸区分 <> 0) かつ 棚卸実施日がループ企業.月末日と一致
+            ' TODO : ・②－１でデータ有り かつ 検索部．実棚未入力食材区分＝1（理論値で表示） かつ ループ企業．棚卸理論値表示区分＝1(理論値使用する） 
+            'If True Then
+
+                ' TODO : 棚卸未実施データを登録
+                'If Not afCreateWZaikoTankaCalculateTarget_Rironchi()
+                '    Exit Function
+                'End If
+
+            'End If
+        End If
+    Next
+    
+    afInsertWork_ZaikoTankaBatch = True
+    
+End Function
 
 
 Function afGet_KigyoZaikoData(ByRef rKigyoCnt , ByRef rKigyoData())
@@ -338,7 +432,6 @@ Function afGet_KigyoZaikoData(ByRef rKigyoCnt , ByRef rKigyoData())
 	    End Select
 	End If
 	
-
     xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, rKigyoCnt, rKigyoData, "afGet_KigyoZaikoData(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
@@ -445,7 +538,9 @@ Function afCreateSVGTanaoroshiItiranhyo2014_Jittana(  vKigyoCd,vstrJoinSql _
 '*              : vstrHacchuBunruiUseDateTo        : 発注分類使用期間終了日
 '*              : vintJittanaRecordCnt             : レコード件数
 '*  戻り値      : True:正常時、False:異常時
-'*  備考        :
+'*  備考        : ★ コピー先：afGetSVGTanaoroshiItiranhyo2014_Jittana
+'*              : ★ ワークへの登録対象がコピー先の取得結果と差異がないこと！！
+'*              : 
 '*  更新履歴    : Rev 15.2.4 新規作成 by 藤本
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*      		: Rev 15.10.6 発注分類の開始日終了日の絞り込み判断を修正 by 森川
@@ -1153,7 +1248,9 @@ Function afCreateSVGTanaoroshiItiranhyo2014_Rironchi(vKigyoCd _
 '*              : vintKigyoGetumatuFlg                  : 指定した棚卸実施日がその企業にとっての月末であるかどうかの判断ﾌﾗｸﾞ
 '*              : vstrHanseihinKubun                    : 登録対象の半製品区分（空欄：一括、"0"：通常食材、"1"：半製品）
 '*  戻り値      : True:正常時、False:異常時
-'*  備考        : 
+'*  備考        : ★ コピー先：afCreateWZaikoTankaCalculateTarget_Rironchi
+'*              : ★ ワークへの登録対象がコピー先と差異がないこと！！
+'*              : 
 '************************************************************************
 Dim xSql
 Dim xParameterList
@@ -2474,6 +2571,113 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = True
 
 End Function
 
+
+Function afGetSVGTanaoroshiItiranhyo2014_Jittana(  vKigyoCd,vstrJoinSql _
+                                                     ,vstrItemKigyoCD_L _
+                                                     ,vstrItemKigyoNM_L _
+                                                     ,vstrItemKigyoDisp_R _
+                                                     ,vstrItemTenpoNM _
+                                                     ,vChukanBunruiTanaoroshiUseFlg _
+                                                     ,vTempBumonHacchuBunruiControlFlg _
+                                                     ,vstrHacchuBunruiUseDateFrom _
+                                                     ,vstrHacchuBunruiUseDateTo _
+                                                     ,vintJittanaRecordCnt)
+'************************************************************************
+'*  関数名      : Function afGetSVGTanaoroshiItiranhyo2014_Jittana
+'*  機能概要    : SVG_棚卸一覧表2015へ登録予定の棚卸実施済みデータを取得
+'*  引数        : vintKigyoCd                      : ループ企業CD
+'*              : vstrJoinSql                      : 帳票表示設定 JOIN句SQL
+'*              : vstrItemKigyoCD_L                : 企業CDLの項目
+'*              : vstrItemKigyoNM_L                : 企業名称Lの項目
+'*              : vstrItemKigyoDisp_R              : 企業Rの項目
+'*              : vstrItemTenpoNM                  : 店舗名称の項目
+'*              : vChukanBunruiTanaoroshiUseFlg    : 中間分類棚卸使用フラグ
+'*              : vTempBumonHacchuBunruiControlFlg : 部門ごとに発注分類表示を制御するかどうかのﾌﾗｸﾞ
+'*              : vstrHacchuBunruiUseDateFrom      : 発注分類使用期間開始日
+'*              : vstrHacchuBunruiUseDateTo        : 発注分類使用期間終了日
+'*              : vintJittanaRecordCnt             : レコード件数
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        : ★ コピー元：afCreateSVGTanaoroshiItiranhyo2014_Jittana
+'*              : ★ 取得結果がコピー元のワーク登録対象と差異がないこと！！
+'*              : 
+'*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
+'************************************************************************
+Dim xSql
+Dim xParameterList
+Dim xIdx
+Dim xObjArgument
+Dim xResultCode
+Dim xintTenpoCd
+Dim xTempCount  'SQL処理件数の一時退避用
+
+afGetSVGTanaoroshiItiranhyo2014_Jittana = False
+    
+' TODO:後で
+
+afGetSVGTanaoroshiItiranhyo2014_Jittana = True
+
+End Function
+
+
+Function afCreateWZaikoTankaCalculateTarget_Rironchi(vKigyoCd _
+                                                   , vstrJoinSql _
+                                                   , vstrItemKigyoCD_L _
+                                                   , vstrItemKigyoNM_L _
+                                                   , vstrItemKigyoDisp_R _
+                                                   , vstrItemTenpoNM _
+                                                   , vintDateDiff_JisshiGatudo_ShimeGatudo _
+                                                   , vStrShimeYMD _
+                                                   , vTempKeihiCheckKubun _
+                                                   , vTanaoroshiJisshiGatsudo _
+                                                   , vStrRironchiTanaoroshiTanka _
+                                                   , vTempTankaCalcKubun _
+                                                   , vTempBumonHacchuBunruiControlFlg _
+                                                   , vstrHacchuBunruiUseDateFrom _
+                                                   , vstrHacchuBunruiUseDateTo _
+                                                   , vintKigyoGetumatuFlg _
+                                                   , vstrHanseihinKubun)
+'************************************************************************
+'*  関数名      : Function afCreateWZaikoTankaCalculateTarget_Rironchi
+'*  機能概要    : W_在庫単価計算対象へ、棚卸未実施データを登録
+'*  引数        : vintKigyoCd                           : ループ企業CD
+'*              : vstrJoinSql                           : 帳票表示設定 JOIN句SQL
+'*              : vstrItemKigyoCD_L                     : 企業CDLの項目
+'*              : vstrItemKigyoNM_L                     : 企業名称Lの項目
+'*              : vstrItemKigyoDisp_R                   : 企業Rの項目
+'*              : vstrItemTenpoNM                       : 店舗名称の項目
+'*              : vintDateDiff_JisshiGatudo_ShimeGatudo : 棚卸実施月度と締年月度の差(棚卸実施月度-締月度)
+'*              : vStrShimeYMD                          : 在庫の締年月日
+'*              : vTempKeihiCheckKubun                  : 経費科目在庫計上区分
+'*              : vTanaoroshiJisshiGatsudo              : 棚卸実施日の月度(どの在庫テーブルを見るかを判断する際に使用)
+'*              : vStrRironchiTanaoroshiTanka           : 理論値の場合に使用する棚卸単価の項目名
+'*              : vTempTankaCalcKubun                   : 理論値の場合に使用する棚卸単価の区分(P_CON_TANKA_CALC_LAST_SHIIRE , P_CON_TANKA_CALC_ALL_AVERAGE , P_CON_TANKA_CALC_MASTER)
+'*              : vTempBumonHacchuBunruiControlFlg      : 部門ごとに発注分類表示を制御するかどうかのﾌﾗｸﾞ
+'*              : vstrHacchuBunruiUseDateFrom           : 発注分類使用期間開始日
+'*              : vstrHacchuBunruiUseDateTo             : 発注分類使用期間終了日
+'*              : vintKigyoGetumatuFlg                  : 指定した棚卸実施日がその企業にとっての月末であるかどうかの判断ﾌﾗｸﾞ
+'*              : vstrHanseihinKubun                    : 登録対象の半製品区分（空欄：一括、"0"：通常食材、"1"：半製品）
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        : ★ コピー元：afCreateSVGTanaoroshiItiranhyo2014_Rironchi
+'*              : ★ ワークへの登録対象がコピー元と差異がないこと！！
+'*              : 
+'*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
+'************************************************************************
+Dim xSql
+Dim xParameterList
+Dim xRcdCount
+Dim xIdx
+Dim xObjArgument
+Dim xResultCode
+Dim xFromDate
+Dim xintTenpoCd
+
+afCreateWZaikoTankaCalculateTarget_Rironchi = False
+    
+    ' TODO: 後で
+
+afCreateWZaikoTankaCalculateTarget_Rironchi = True
+
+End Function
 
 
 Function afGetSqlSaishuTanaoroshiBiJoin(ByRef rParameterList , ByVal vStrShimeYMD )

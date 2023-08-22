@@ -33,10 +33,40 @@ Response.Clear()
     ' POSTされた値を取得
     '--------------------------------------------------------
     Set apRequestDataMap = New RequestDataMap
-    apstrLogName            = apRequestDataMap.GetStr("strLogName")
-    apstrExeKickDateTime    = apRequestDataMap.GetStrNullToDefault("strExeKickDateTime", cfSetDatetimeMilliSec())
- 
+    apstrLogName                     = apRequestDataMap.GetStr("strLogName")
+    apstrExeKickDateTime             = apRequestDataMap.GetStrNullToDefault("strExeKickDateTime", cfSetDatetimeMilliSec())
+    apstrSourceId                    = apRequestDataMap.GetStr("strSourceId")
+    apintFcMode                      = apRequestDataMap.GetInt("idSelect_Common_Mode", G_CON_FC_MODE_NORMAL)
+	apstrKitenDay                    = apRequestDataMap.GetStr("idSelect_Common_KitenDay")
+    
+    apstrdateTanaoroshiDate          = cfIIf( apRequestDataMap.GetStr("selTanaoroshiDate") <> "0" , apRequestDataMap.GetStr("selTanaoroshiDate") , apRequestDataMap.GetStr("dateTanaoroshiDate") )
+    apintHyojijun                    = apRequestDataMap.GetInt("hidHyojijun", apRequestDataMap.GetInt("intHyojijun", P_CON_HYOJIJUN_SHOKUZAI_CODE))
+    apintShuturyokuTanni             = apRequestDataMap.GetInt("hidShuturyokuTanni", apRequestDataMap.GetInt("intShuturyokuTanni", P_CON_SHUTURYOKU_TANNI_KIGYO))
+    aplngKigyoCd                     = apRequestDataMap.GetLng("lngKigyo", 0)
+    apintTenpoCd                     = apRequestDataMap.GetInt("intTenpo", apintLogonTenpoCd)
+    apintBumonCd                     = apRequestDataMap.GetLng("intBumon", 0)
+    apstrHacchuBunrui                = apRequestDataMap.GetStr("lngHacchuBunrui")
+    apintDaiBunrui                   = apRequestDataMap.GetInt("intDaiBunrui", 0)
+    apintChuBunrui                   = apRequestDataMap.GetInt("intChuBunrui", 0)
+    
+    apintBumonListExistFlg           = apRequestDataMap.GetInt("hidBumonListExistFlg",0)
+    apintJittanaHyojiKubun           = apRequestDataMap.GetInt("intJittanaHyojiKubun", P_CON_JITTANA_HYOJI_KUBUN_NO)
+    apintJittanaMinyuryokuHyojiKubun = apRequestDataMap.GetInt("hidJittanaMinyuryokuHyojiKubun", apRequestDataMap.GetInt("intJittanaMinyuryokuHyojiKubun", P_CON_JITTANA_MINYURYOKU_HYOJI_KUBUN_NO))
+    
+    aplngMeisaiSelListCnt            = apRequestDataMap.GetLng("hidlngMeisaiSelListCnt",0)
+    
+    If( apintShuturyokuTanni = P_CON_SHUTURYOKU_TANNI_KIGYO )Then
+		aplngMeisaiSelCd             = apRequestDataMap.GetStrNullToDefault("lngKigyo_meisai", "")
+	Else
+		If( apintBumonListExistFlg = 1 AND apstrSourceId = "lngBumon_meisai")Then
+			aplngMeisaiSelCd         = apRequestDataMap.GetStrNullToDefault("lngBumon_meisai", "")
+		Else
+			aplngMeisaiSelCd         = apRequestDataMap.GetStrNullToDefault("lngTenpo_meisai", "")
+		End If
+	End If
+
     apintResultCode = G_CON_RESULT_CODE_SUCCESSFUL
+
 
     '--------------------------------------------------
     ' メイン処理
@@ -76,7 +106,7 @@ Sub asAjaxMain()
     '--------------------------------------------------------
     ' 引継値取得
     '--------------------------------------------------------
-    xblnIsKick            = apRequestDataMap.GetBool("blnIsKick")
+    xblnIsKick         = apRequestDataMap.GetBool("blnIsKick")
     
     If xblnIsKick Then
         'バッチ実行
@@ -89,12 +119,9 @@ Sub asAjaxMain()
         '--------------------------------------------------------
         ' W_在庫単価計算対象 登録
         '--------------------------------------------------------
-
-        ' TODO : default_vbsfunction.asp に実装
-
-        'If Not afDeleteWork_MeisaiSearch() Then
-        '    Exit Sub
-        'End If
+        If Not afInsertWork_ZaikoTankaBatch() Then
+            Exit Sub
+        End If
 
         '--------------------------------------------------------
         ' W_バッチ実行経過 登録

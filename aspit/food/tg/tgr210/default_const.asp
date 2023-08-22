@@ -111,6 +111,7 @@ Const P_CON_SELECTMODE_BUMON = 3     '部門単位のセレクトリスト生成
 Const P_CON_TANKA_CALC_LAST_SHIIRE  = 0    '最終仕入単価
 Const P_CON_TANKA_CALC_ALL_AVERAGE  = 1    '月別総平均単価
 Const P_CON_TANKA_CALC_MASTER       = 2    'マスタ単価
+Const P_CON_TANKA_CALC_FIRST_IO     = 3    '先入先出法
 '【単価計算区分2】
 Const P_CON_TANKA_CALC2_BUMON_TANNI = 0    '部門単位
 Const P_CON_TANKA_CALC2_TENPO_TANNI = 1    '店舗単位
