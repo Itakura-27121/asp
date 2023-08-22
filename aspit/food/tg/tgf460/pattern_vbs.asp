@@ -12,7 +12,7 @@ Response.Charset = "Shift_JIS"
 	Dim apColumnMotoListCnt			'選択元項目数
 	Dim apPatternDetailListTbl()	'パターン詳細リスト
 	Dim apPatternDetailListCnt		'パターン詳細数
-    Dim apBlnSakiireSakidashiExist  '先入先出法確認用
+    Dim apblnSakiireSakidashiFlg    '先入先出法確認用フラグ
 	Dim apOutputConfigListTbl()		'定期出力設定リスト
 	Dim apOutputConfigListFlg		'定期出力設定存在フラグ
 
@@ -167,6 +167,11 @@ Sub asMainLogic_ChoiceColumn()
     	
 	End If
 
+    '先入先出法の存在確認
+    If Not(afChkSakiireSakidashiExist()) Then
+	    Exit Sub
+    End If
+
     'パターン情報の取得
     If Not(afGetPatternInfoData(apPatternInfoTbl, apPatternInfoCnt,apViewName)) Then
 	    Exit Sub
@@ -181,11 +186,6 @@ Sub asMainLogic_ChoiceColumn()
 	If Not(afGetWorkPatternDetailList(apPatternDetailListTbl, apPatternDetailListCnt)) Then
 		Exit Sub
 	End If
-        	
-    '先入先出法の存在確認
-    If Not(afChkSakiireSakidashiExist(apblnSakiireSakidashiExist)) Then
-	    Exit Sub
-    End If
 	
 End Sub
 
@@ -228,6 +228,11 @@ Sub asMainLogic_ConfigDetail()
 		End If	
 	
 	End If
+    
+    '先入先出法の存在確認
+    If Not(afChkSakiireSakidashiExist()) Then
+	    Exit Sub
+    End If
 
     'パターン情報の取得
     If Not(afGetPatternInfoData(apPatternInfoTbl, apPatternInfoCnt,apViewName)) Then
@@ -252,11 +257,6 @@ Sub asMainLogic_ConfigDetail()
 	If Not(afGetFormatTextList(apFormatTextList5Tbl, apFormatTextList5Cnt, 5)) Then
 		Exit Sub
 	End If
-        	
-    '先入先出法の存在確認
-    If Not(afChkSakiireSakidashiExist(apblnSakiireSakidashiExist)) Then
-	    Exit Sub
-    End If
 	
 End Sub
 
@@ -1375,11 +1375,11 @@ Function afGetPatternInfoData(ByRef rListTbl(), ByRef rListCnt, ByRef rViewName)
 	
 End Function
 
-Function afChkSakiireSakidashiExist(ByVal vExistSakiireSakidashi)
+Function afChkSakiireSakidashiExist()
 '************************************************************************
 '*	関数名			: Function afGetTankaKubun
 '*	機能概要		: M_在庫ｺﾝﾄﾛｰﾙ.単価計算区分=3のデータの存在確認処理
-'*	引数			: vExistSakiireSakidashi：true／false
+'*	引数			: なし
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 23.8.21  新規作成 by 鷺山
@@ -1404,10 +1404,10 @@ Dim xParameterList
 		    apstrMessage = MSG_ERR001
 		    Exit Function
 	    Case SQL_DATA_NONE
-	        apblnSakiireSakidashiExist = false
+	        apblnSakiireSakidashiFlg = false
 	    Case Else
 		    'SQL_SUCCESS
-            apblnSakiireSakidashiExist = True
+            apblnSakiireSakidashiFlg = True
 	End Select
 	
 	afChkSakiireSakidashiExist = True
@@ -1425,6 +1425,7 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName)
 '*	備考			:
 '*	更新履歴		: Rev 14.10.22 新規作成 by 末永
 '*	        		: Rev 19.11.7  No.19_029 棚卸ダウンロードの項目追加(s-929) by 川村
+'*                  : Rev 23.8.17   No.281  在庫単価計算方法に年別総平均法を追加（s-1110）by 鷺山
 '************************************************************************
 	Dim xParameterList
 	afGetColumnMotoList = False
@@ -1454,7 +1455,11 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName)
 	xStr = xStr & " UNION"
 	xStr = xStr & " SELECT"
 	xStr = xStr & " 0 AS 固定値区分"
-	xStr = xStr & ",sys.columns.name AS 項目名"
+    If apblnSakiireSakidashiFlg = True Then
+	    xStr = xStr & ",REPLACE(sys.columns.name, '月別総平均', '先入先出法') AS 項目名"
+    ELSE
+        xStr = xStr & ",sys.columns.name AS 項目名"
+    End If
 	xStr = xStr & ",(CASE sys.columns.system_type_id WHEN 60 THEN 0 WHEN 108 THEN 0 ELSE 1 END) AS 項目型" '型情報詳細はsys.types参照
 	xStr = xStr & ",sys.columns.column_id"
 	xStr = xStr & ",M_DL項目設定.項目型 AS ﾌｫｰﾏｯﾄ対象"
@@ -1512,6 +1517,7 @@ Function afGetWorkPatternDetailList(ByRef rListTbl(), ByRef rListCnt)
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 14.10.22  新規作成 by 末永
+'*                  : Rev 23.8.17   No.281  在庫単価計算方法に年別総平均法を追加（s-1110）by 鷺山
 '************************************************************************
 	Dim xParameterList
 	
@@ -1523,7 +1529,11 @@ Function afGetWorkPatternDetailList(ByRef rListTbl(), ByRef rListCnt)
 	xStr = xStr & " [項目CD]"
 	xStr = xStr & ",[wk項目順]"
 	xStr = xStr & ",[ﾍｯﾀﾞ項目名]"
-	xStr = xStr & ",[対象View項目名]"
+    If apblnSakiireSakidashiFlg = True Then
+	    xStr = xStr & ",REPLACE([対象View項目名], '月別総平均', '先入先出法') AS [対象View項目名]"
+    ELSE
+        xStr = xStr & ",[対象View項目名]"
+    End If
 	xStr = xStr & ",[項目型]"
 	xStr = xStr & ",[ｼｽﾃﾑ項目型]"
 	xStr = xStr & ",[固定出力区分]"
