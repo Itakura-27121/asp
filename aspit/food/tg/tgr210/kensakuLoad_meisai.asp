@@ -17,6 +17,7 @@ Response.Clear()
 '*      		: Rev 15.10.6 発注分類の開始日終了日の絞り込み判断を修正 by 森川
 '*              : Rev 18.2.22 No.17_082 未検品一覧、棚卸一覧表、棚卸記入表のタイムアウトエラー改善 (s-814) By 矢俣
 '*              : Rev 23.2.8 V2A9-398 棚卸関連機能の改修（先行着手分） by 村山
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 	Dim aplngTanaoroshiKinSum_DaiBunrui
 	Dim aplngTanaoroshiKinSum_ChuBunrui
@@ -41,6 +42,7 @@ Response.Clear()
     apstrLogName                     = apRequestDataMap.GetStr("strLogName")
     apintDisplayCount                = apRequestDataMap.GetInt("intDisplayCount", P_CON_MAX_COUNT_DEFAULT)
     apstrWorkCreateDate              = apRequestDataMap.GetStrNullToDefault("strWorkCreateDate", cfSetDatetime())
+    apstrExeKickDateTime             = apRequestDataMap.GetStr("strExeKickDateTime")
     apintCurrentPage                 = apRequestDataMap.GetInt("intCurrentPage", 1)
     apstrSourceId                    = apRequestDataMap.GetStr("strSourceId")
     apintFcMode                      = apRequestDataMap.GetInt("idSelect_Common_Mode", G_CON_FC_MODE_NORMAL)
@@ -126,14 +128,16 @@ Sub asMain_MeisaiSearch()
 '*  更新履歴    : Rev 15.2.4 新規作成 by 藤本
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev18.9.14 No.18_037 レスポンス改善(s-867) 操作監視履歴の終了ログが登録されない件に対応 By 松尾
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
     Dim xstrWorkCreateDate  '操作監視履歴 記録用 日時
     xstrWorkCreateDate = cfSetDatetime()
 
 	'操作監視履歴(検索開始)
-	If PG_KANSHI="ON" Then
-		Call cfSrchWriteLog_Param(xstrWorkCreateDate)
-	End If
+    '・在庫単価計算共通バッチ実行直前に実施済みなのでスキップ
+	'If PG_KANSHI = "ON" Then
+	'	 Call cfSrchWriteLog_Param(xstrWorkCreateDate)
+	'End If
     
     If apstrSourceId = "" Then
         Call csCollectOperationLog("検索実行")
@@ -233,7 +237,7 @@ Sub asMain_MeisaiSearch()
     
 	'操作監視履歴(検索終了)
 	If PG_KANSHI="ON" Then
-		Call cfSrchWriteEndLog_Param(xstrWorkCreateDate)
+		Call cfSrchWriteEndLog_Param(Left(apstrExeKickDateTime, 19))
 	End If
     
 End Sub

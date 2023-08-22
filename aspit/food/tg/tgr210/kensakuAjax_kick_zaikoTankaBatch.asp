@@ -33,10 +33,40 @@ Response.Clear()
     ' POSTされた値を取得
     '--------------------------------------------------------
     Set apRequestDataMap = New RequestDataMap
-    apstrLogName            = apRequestDataMap.GetStr("strLogName")
-    apstrWorkCreateDate     = apRequestDataMap.GetStrNullToDefault("strWorkCreateDate", cfSetDatetime())
- 
+    apstrLogName                     = apRequestDataMap.GetStr("strLogName")
+    apstrExeKickDateTime             = apRequestDataMap.GetStrNullToDefault("strExeKickDateTime", cfSetDatetimeMilliSec())
+    apstrSourceId                    = apRequestDataMap.GetStr("strSourceId")
+    apintFcMode                      = apRequestDataMap.GetInt("idSelect_Common_Mode", G_CON_FC_MODE_NORMAL)
+	apstrKitenDay                    = apRequestDataMap.GetStr("idSelect_Common_KitenDay")
+    
+    apstrdateTanaoroshiDate          = cfIIf( apRequestDataMap.GetStr("selTanaoroshiDate") <> "0" , apRequestDataMap.GetStr("selTanaoroshiDate") , apRequestDataMap.GetStr("dateTanaoroshiDate") )
+    apintHyojijun                    = apRequestDataMap.GetInt("hidHyojijun", apRequestDataMap.GetInt("intHyojijun", P_CON_HYOJIJUN_SHOKUZAI_CODE))
+    apintShuturyokuTanni             = apRequestDataMap.GetInt("hidShuturyokuTanni", apRequestDataMap.GetInt("intShuturyokuTanni", P_CON_SHUTURYOKU_TANNI_KIGYO))
+    aplngKigyoCd                     = apRequestDataMap.GetLng("lngKigyo", 0)
+    apintTenpoCd                     = apRequestDataMap.GetInt("intTenpo", apintLogonTenpoCd)
+    apintBumonCd                     = apRequestDataMap.GetLng("intBumon", 0)
+    apstrHacchuBunrui                = apRequestDataMap.GetStr("lngHacchuBunrui")
+    apintDaiBunrui                   = apRequestDataMap.GetInt("intDaiBunrui", 0)
+    apintChuBunrui                   = apRequestDataMap.GetInt("intChuBunrui", 0)
+    
+    apintBumonListExistFlg           = apRequestDataMap.GetInt("hidBumonListExistFlg",0)
+    apintJittanaHyojiKubun           = apRequestDataMap.GetInt("intJittanaHyojiKubun", P_CON_JITTANA_HYOJI_KUBUN_NO)
+    apintJittanaMinyuryokuHyojiKubun = apRequestDataMap.GetInt("hidJittanaMinyuryokuHyojiKubun", apRequestDataMap.GetInt("intJittanaMinyuryokuHyojiKubun", P_CON_JITTANA_MINYURYOKU_HYOJI_KUBUN_NO))
+    
+    aplngMeisaiSelListCnt            = apRequestDataMap.GetLng("hidlngMeisaiSelListCnt",0)
+    
+    If( apintShuturyokuTanni = P_CON_SHUTURYOKU_TANNI_KIGYO )Then
+		aplngMeisaiSelCd             = apRequestDataMap.GetStrNullToDefault("lngKigyo_meisai", "")
+	Else
+		If( apintBumonListExistFlg = 1 AND apstrSourceId = "lngBumon_meisai")Then
+			aplngMeisaiSelCd         = apRequestDataMap.GetStrNullToDefault("lngBumon_meisai", "")
+		Else
+			aplngMeisaiSelCd         = apRequestDataMap.GetStrNullToDefault("lngTenpo_meisai", "")
+		End If
+	End If
+
     apintResultCode = G_CON_RESULT_CODE_SUCCESSFUL
+
 
     '--------------------------------------------------
     ' メイン処理
@@ -76,53 +106,43 @@ Sub asAjaxMain()
     '--------------------------------------------------------
     ' 引継値取得
     '--------------------------------------------------------
-    xblnIsKick            = apRequestDataMap.GetBool("blnIsKick")
+    xblnIsKick         = apRequestDataMap.GetBool("blnIsKick")
     
-
-    ' TODO : あとで実装
     If xblnIsKick Then
         'バッチ実行
    
 	    '操作監視履歴(開始)
-	    'If PG_KANSHI="ON" Then
-
-        ' TODO : 作成日付は、バッチ実行.asp ～ 明細or帳票.asp まで一致する事
-        ' TODO : '操作監視履歴(終了)は、 明細or帳票.asp にて実行
-
-		'    Call cfSrchWriteLog_Param(apstrWorkCreateDate)
-	    'End If
-    
+	    If PG_KANSHI="ON" Then
+		    Call cfSrchWriteLog_Param(Left(apstrExeKickDateTime, 19))
+	    End If
 
         '--------------------------------------------------------
         ' W_在庫単価計算対象 登録
         '--------------------------------------------------------
-
-        ' TODO : default_vbsfunction.asp に実装
-
-        'If Not afDeleteWork_MeisaiSearch() Then
-        '    Exit Sub
-        'End If
+        If Not afInsertWork_ZaikoTankaBatch() Then
+            Exit Sub
+        End If
 
         '--------------------------------------------------------
         ' W_バッチ実行経過 登録
         '--------------------------------------------------------
-    
-        ' TODO : このファイル に実装
-
-        'If Not afDeleteWork_MeisaiSearch() Then
-        '    Exit Sub
-        'End If
+        If Not afInsertWBatchExecutionProgress() Then
+            Exit Sub
+        End If
         
         '--------------------------------------------------------
         ' バッチ起動
         '--------------------------------------------------------
-    
-        ' TODO : このファイル に実装
-
-        'If Not afInsertWork_MeisaiSearch() Then
-        '    Exit Sub
-        'End If
+        If Not afKickZaikoTankaBatch() Then
+            Exit Sub
+        End If
         
+        '操作監視履歴(終了)
+        '・明細表示終了時 or 帳票表示終了時 にて実施するのでスキップ
+	    'If PG_KANSHI="ON" Then
+		'   Call cfSrchWriteEndLog_Param(Left(apstrExeKickDateTime, 19))
+	    'End If
+
         apintResultCode = P_CON_RESULT_CODE_BATCH_PROCESSING_WAIT
     
     Else
@@ -131,16 +151,165 @@ Sub asAjaxMain()
         '--------------------------------------------------------
         ' W_バッチ実行経過 取得
         '--------------------------------------------------------
-
-        ' TODO : このファイル に実装
-
-        'If Not afDeleteWork_MeisaiSearch() Then
-        '    Exit Sub
-        'End If
+        If Not afGetShoriStatus() Then
+            Exit Sub
+        End If
 
     End If
 
 End Sub
+
+Function afInsertWBatchExecutionProgress()
+'************************************************************************
+'*  関数名      : Function afInsertWBatchExecutionProgress()
+'*  機能概要    : [W_バッチ実行経過]登録処理
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+    
+    afInsertWBatchExecutionProgress = False
+
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "INSERT INTO [W_バッチ実行経過] ("
+    xSql = xSql & "  [作成日時]"
+    xSql = xSql & " ,[AspitId]"
+    xSql = xSql & " ,[実行ユーザID]"
+    xSql = xSql & " ,[ログオン利用者区分]"
+    xSql = xSql & " ,[作業ユーザ企業CD]"
+    xSql = xSql & " ,[作業ユーザ店舗CD]"
+    xSql = xSql & ") VALUES ( "
+    xSql = xSql & "   ? "
+    Call xParameterList.AddVarchar(apstrExeKickDateTime, 26)    '作成日時, varchar(26)
+    xSql = xSql & " , ? "
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID, varchar(60)
+    xSql = xSql & " , ? "
+    Call xParameterList.AddVarchar(SESSION("LogonId"), 8)       '実行ユーザID, varchar(8)
+    xSql = xSql & " , ? "
+    Call xParameterList.AddNumeric(SESSION("ComType"), 1, 0)	'ログオン利用者区分, numeric(1,0)
+    xSql = xSql & " , ? "
+    Call xParameterList.AddNumeric(SESSION("WK_ComCD"), 8, 0)   '作業ユーザ企業CD, numeric(8,0)
+    xSql = xSql & " , ? "
+    Call xParameterList.AddNumeric(SESSION("WK_BrcCD"), 4, 0)   '作業ユーザ店舗CD, numeric(4,0)
+    xSql = xSql & " )"
+        
+    'INSERT実行
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWBatchExecutionProgress(kensakuAjax_kick_zaikoTankaBatch.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+    Case Else
+        'SQL_NG
+        If xDBResult.IsSystemRetryPossible() Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+
+    Set xParameterList = Nothing
+
+    afInsertWBatchExecutionProgress = True
+
+End Function
+
+Function afGetShoriStatus()
+'************************************************************************
+'*  関数名      : Function afGetShoriStatus()
+'*  機能概要    : W_バッチ実行経過の[処理ステータス]を取得
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+    Dim xlngShoriStatus
+    
+    afGetShoriStatus = False
+
+    Set xParameterList = New ParameterList
+    xSql = ""
+    xSql = xSql & "SELECT 処理ステータス "
+    xSql = xSql & " FROM [W_バッチ実行経過] WITH(NOLOCK)"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & "   AND [AspitId] = ?"
+    Call xParameterList.AddVarchar(apstrExeKickDateTime, 26)    '作成日時, varchar(26)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID , varchar(60)
+    
+    Set xDBResult = cfSelectFirstData(xSql, xParameterList, "afGetShoriStatus(kensakuAjax_kick_zaikoTankaBatch.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        '[バッチ処理進捗率]よりメッセージの判断を行う
+        xlngShoriStatus = CLng(xDBResult.FirstData)
+        If xlngShoriStatus < 100 Then
+            apintResultCode = P_CON_RESULT_CODE_BATCH_PROCESSING_WAIT
+        ElseIf xlngShoriStatus = 100 Then
+            apintResultCode = G_CON_RESULT_CODE_SUCCESSFUL
+        Else
+            apintResultCode = G_CON_RESULT_CODE_NG
+        End If
+    Case Else
+        'SQL_NG
+        If xDBResult.IsSystemRetryPossible() Then
+            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            apintResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+
+    Set xParameterList = Nothing
+
+    afGetShoriStatus = True
+    
+End Function
+
+Function afKickZaikoTankaBatch()
+'************************************************************************
+'*  関数名      : Sub afKickZaikoTankaBatch()
+'*  機能概要    : 在庫単価計算共通バッチ起動処理
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
+'************************************************************************
+    Dim xExe        '実行するバッチコマンドのフルパス＋引数
+    Dim xWshShell   'WScript.Shellオブジェクト
+    
+    afKickZaikoTankaBatch = False
+
+    'ZaikoTanka_Batch.exe (作成日時) (AspitId)
+    xExe = ""
+    xExe = xExe & SERVER_EXEPATH & "\BATCH\ZaikoTanka_Batch\ZaikoTanka_Batch.exe"
+    xExe = xExe & " """ & apstrExeKickDateTime & """"
+    xExe = xExe & " """ & SESSION("AspitID") & """"
+    If agblnDebugMode Then
+        Call csWriteDebugLog("afKickZaikoTankaBatch(kensakuAjax_kick_zaikoTankaBatch.asp)", "xExe=" & xExe)
+    End If
+    
+On Error Resume Next 'Require For ExecuteBatch : バッチ起動の為に必要
+    
+    'EXE実行
+    Set xWshShell = Server.CreateObject("WScript.Shell")
+    xWshShell.Run xExe
+    Set xWshShell = Nothing
+    If err <> 0 Then
+        Call csWriteErrorLog("afKickZaikoTankaBatch(kensakuAjax_kick_zaikoTankaBatch.asp)", "バッチ起動エラー:" & err.Description)
+        Exit Function
+    End If
+
+On Error GoTo 0
+
+    afKickZaikoTankaBatch = True
+
+End Function 
 
 
 Sub asCreateJSON()
@@ -159,7 +328,7 @@ Sub asCreateJSON()
         '"現在アクセスが集中しているか、処理に時間がかかっている可能性があります。<br>大変申し訳ありませんが、 しばらく時間をあけてから再度実行してください。<br>※検索条件がある場合は項目を絞り込んでから再度実行してください。"
         xMessage = MSG_ERR001
     Case Else
-        '"内部的なエラーが発生しているため<br>データベースサーバーに接続できません。<br>大変申し訳ありませんが、しばらく時間をあけて頂くか<br>ヘルプデスク（0120-453-016）までご連絡ください。"
+        '"データの取得に失敗しました。<br>再度実行してください。<br>問題が解決しない場合は、お手数ですがアスピットまでお問い合わせください。"
         xMessage = MSG_ERR057
     End Select
     
@@ -168,8 +337,9 @@ Sub asCreateJSON()
     Response.Charset = "Shift_JIS"
 %>
 {
- "intResultCode"    : <% cwStr(apintResultCode) %>
-,"strResultMessage" : "<% Response.Write xMessage %>"
+ "intResultCode"      : <% cwStr(apintResultCode) %>
+,"strResultMessage"   : "<% Response.Write xMessage %>"
+,"strExeKickDateTime" : "<% cwStr(apstrExeKickDateTime) %>"
 }
 <%
 End Sub
