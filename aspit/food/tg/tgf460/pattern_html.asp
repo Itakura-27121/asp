@@ -9,6 +9,7 @@ Sub asCreateHtml_Pattern(ByVal vStep)
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 14.10.22  新規作成 by 末永
+'*              : Rev 23.8.17   No.281  在庫単価計算方法に年別総平均法を追加（s-1110）by 鷺山
 '************************************************************************
 
 	Select Case vStep
@@ -177,6 +178,7 @@ Sub asCreatePatternHtml_2()
 '*	引数			: なし
 '*	備考			:
 '*	更新履歴		: Rev 14.10.22 新規作成 by 末永
+'*                  : Rev 23.8.17  No.281  在庫単価計算方法に年別総平均法を追加（s-1110）by 鷺山
 '************************************************************************
 Dim xDLPatternName		'[M_在庫DLﾊﾟﾀｰﾝ].[ﾊﾟﾀｰﾝ名称]
 Dim xOutputType			'[M_在庫DLﾊﾟﾀｰﾝ].[出力形式]
@@ -204,6 +206,8 @@ Dim xDetailConvertKbn   '[WM_在庫DLﾊﾟﾀｰﾝ詳細].[変換区分]
 Dim xDetailFractionFlg  '[WM_在庫DLﾊﾟﾀｰﾝ詳細].[端数処理表示ﾌﾗｸﾞ]
 Dim xDetailFractionKeta '[WM_在庫DLﾊﾟﾀｰﾝ詳細].[端数処理桁数]
 Dim xDetailFractionKbn  '[WM_在庫DLﾊﾟﾀｰﾝ詳細].[端数処理区分]
+
+Dim xItemName           '[M_在庫DLﾊﾟﾀｰﾝ].[項目名]
 
 Dim xIdx
 
@@ -263,9 +267,14 @@ Call asCreateHtml_StepStatus(2)
 	If apColumnMotoListCnt > 0 Then
 		For xIdx = 0 To UBound(apColumnMotoListTbl, 2)
 %>
+<%          xItemName = apColumnMotoListTbl(1, xIdx)
+            If (apblnSakiireSakidashiExist) Then
+                xItemName = Replace(xItemName,"月別総平均","先入先出法")
+	        End If
+%>
 			<tr>
 				<td class="cell_field">
-					<% = apColumnMotoListTbl(1, xIdx) %>
+					<% = xItemName %>
 				</td>
 				<td class="cell_field cell_button">
 					<img src="<% = G_CON_IMG_BTN_SUB_ADD %>" alt="追加" class="img_button" onclick="asjChoiceColumn(<% = xIdx %>);" />
@@ -304,7 +313,10 @@ Call asCreateHtml_StepStatus(2)
 			xDetailColCd		= apPatternDetailListTbl(0, xIdx)
 			xDetailWkOrder		= apPatternDetailListTbl(1, xIdx)
 			xDetailHeadColName	= apPatternDetailListTbl(2, xIdx)
-			xDetailViewColName	= apPatternDetailListTbl(3, xIdx)
+            xDetailViewColName	= apPatternDetailListTbl(3, xIdx)
+            If (apblnSakiireSakidashiExist) Then
+                xDetailViewColName = Replace(xDetailViewColName,"月別総平均","先入先出法")
+	        End If
 			xDetailColType		= apPatternDetailListTbl(4, xIdx)
 			xDetailColSysType	= apPatternDetailListTbl(5, xIdx)
 			xDetailColFixType	= apPatternDetailListTbl(6, xIdx)
@@ -426,6 +438,7 @@ Sub asCreatePatternHtml_3()
 '*	引数			: なし
 '*	備考			:
 '*	更新履歴		: Rev 14.10.22 新規作成 by 末永
+'*                  : Rev 23.8.17  No.281  在庫単価計算方法に年別総平均法を追加（s-1110）by 鷺山
 '************************************************************************
 Dim xDLPatternName		'[M_在庫DLﾊﾟﾀｰﾝ].[ﾊﾟﾀｰﾝ名称]
 Dim xOutputType			'[M_在庫DLﾊﾟﾀｰﾝ].[出力形式]
@@ -601,7 +614,10 @@ Call asCreateHtml_StepStatus(3)
 			xDetailColCd		= apPatternDetailListTbl(0, xIdx)
 			xDetailWkOrder		= apPatternDetailListTbl(1, xIdx)
 			xDetailHeadColName	= apPatternDetailListTbl(2, xIdx)
-			xDetailViewColName	= apPatternDetailListTbl(3, xIdx)
+            xDetailViewColName	= apPatternDetailListTbl(3, xIdx)
+            If (apblnSakiireSakidashiExist) Then
+                xDetailViewColName = Replace(xDetailViewColName,"月別総平均","先入先出法")
+	        End If
 			xDetailColType		= apPatternDetailListTbl(4, xIdx)
 			xDetailColSysType	= apPatternDetailListTbl(5, xIdx)
 			xDetailColFixType	= apPatternDetailListTbl(6, xIdx)

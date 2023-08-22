@@ -12,6 +12,7 @@ Response.Charset = "Shift_JIS"
 	Dim apColumnMotoListCnt			'選択元項目数
 	Dim apPatternDetailListTbl()	'パターン詳細リスト
 	Dim apPatternDetailListCnt		'パターン詳細数
+    Dim apBlnSakiireSakidashiExist  '先入先出法確認用
 	Dim apOutputConfigListTbl()		'定期出力設定リスト
 	Dim apOutputConfigListFlg		'定期出力設定存在フラグ
 
@@ -135,6 +136,7 @@ Sub asMainLogic_ChoiceColumn()
 '*	引数			: 無し
 '*	備考			:
 '*	更新履歴		: Rev 14.10.22  新規作成 by 末永
+'*                  : Rev 23.8.17   No.281  在庫単価計算方法に年別総平均法を追加（s-1110）by 鷺山
 '************************************************************************
 
 	apPatternCd = Request("hidPatternCd")
@@ -179,7 +181,11 @@ Sub asMainLogic_ChoiceColumn()
 	If Not(afGetWorkPatternDetailList(apPatternDetailListTbl, apPatternDetailListCnt)) Then
 		Exit Sub
 	End If
-
+        	
+    '先入先出法の存在確認
+    If Not(afChkSakiireSakidashiExist(apblnSakiireSakidashiExist)) Then
+	    Exit Sub
+    End If
 	
 End Sub
 
@@ -190,6 +196,7 @@ Sub asMainLogic_ConfigDetail()
 '*	引数			: 無し
 '*	備考			:
 '*	更新履歴		: Rev 14.10.22  新規作成 by 末永
+'*                  : Rev 23.8.17   No.281  在庫単価計算方法に年別総平均法を追加（s-1110）by 鷺山
 '************************************************************************
 
 	apstrSessionId = Session.SessionId
@@ -245,6 +252,11 @@ Sub asMainLogic_ConfigDetail()
 	If Not(afGetFormatTextList(apFormatTextList5Tbl, apFormatTextList5Cnt, 5)) Then
 		Exit Sub
 	End If
+        	
+    '先入先出法の存在確認
+    If Not(afChkSakiireSakidashiExist(apblnSakiireSakidashiExist)) Then
+	    Exit Sub
+    End If
 	
 End Sub
 
@@ -1360,6 +1372,45 @@ Function afGetPatternInfoData(ByRef rListTbl(), ByRef rListCnt, ByRef rViewName)
 	
 	Set xParameterList = Nothing
 	afGetPatternInfoData = True
+	
+End Function
+
+Function afChkSakiireSakidashiExist(ByVal vExistSakiireSakidashi)
+'************************************************************************
+'*	関数名			: Function afGetTankaKubun
+'*	機能概要		: M_在庫ｺﾝﾄﾛｰﾙ.単価計算区分=3のデータの存在確認処理
+'*	引数			: vExistSakiireSakidashi：true／false
+'*	戻り値			: True:正常時、False:異常時
+'*	備考			:
+'*	更新履歴		: Rev 23.8.21  新規作成 by 鷺山
+'************************************************************************
+Dim xStr
+Dim xParameterList
+
+	afChkSakiireSakidashiExist = False
+	
+	Set xParameterList = New ParameterList
+	'SQL文
+	xStr = "SELECT"
+	xStr = xStr & " 1"
+	xStr = xStr & " FROM"
+	xStr = xStr & " M_在庫ｺﾝﾄﾛｰﾙ WITH(ROWLOCK)"
+	xStr = xStr & " WHERE 企業CD = ?"
+    xStr = xStr & " AND 単価計算区分 = 3"
+    Call xParameterList.AddNumeric(aplngLogonKigyoCd,8,0)   '企業CD
+
+	Select Case cfIsExistData_CPT(xStr, xParameterList, "afChkSakiireSakidashiExist(pattern_vbs.asp)", apstrLogName, apblnConst_DebugMode)
+	    Case SQL_NG
+		    apstrMessage = MSG_ERR001
+		    Exit Function
+	    Case SQL_DATA_NONE
+	        apblnSakiireSakidashiExist = false
+	    Case Else
+		    'SQL_SUCCESS
+            apblnSakiireSakidashiExist = True
+	End Select
+	
+	afChkSakiireSakidashiExist = True
 	
 End Function
 
