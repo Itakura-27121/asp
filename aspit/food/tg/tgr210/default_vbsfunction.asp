@@ -303,44 +303,44 @@ Function afInsertWork_ZaikoTankaBatch()
     Dim xTempTankaCalcKubun           '単価計算区分
     Dim xTempTankaCalcKubun2          '単価計算区分2
     Dim xTempRironchiUseFlg           '棚卸理論値使用区分
-	Dim xTempShimeYM                  '締年月
-	Dim xTempKeihiCheckKubun          '経費科目在庫計上区分
-	Dim xTempGetumatuTanaoroshiKubun  '月末棚卸区分
+    Dim xTempShimeYM                  '締年月
+    Dim xTempKeihiCheckKubun          '経費科目在庫計上区分
+    Dim xTempGetumatuTanaoroshiKubun  '月末棚卸区分
     Dim xTempTankaCalcKubunHanseihin  '単価計算区分_半製品
     Dim xTempHacchuBunruiUseDateFrom  '発注分類使用期間(From)
     Dim xTempHacchuBunruiUseDateTo    '発注分類使用期間(To)
-	'発注関連情報
-	Dim xTempBumonHacchuBunruiControlFlg   '部門ごとに発注分類表示を制御するかどうかのﾌﾗｸﾞ
+    '発注関連情報
+    Dim xTempBumonHacchuBunruiControlFlg   '部門ごとに発注分類表示を制御するかどうかのﾌﾗｸﾞ
     
-	Dim xintRironchiInsertFlg         '理論値データをINSERTするかどうかのﾌﾗｸﾞ
-	Dim xintKigyoGetumatuFlg          '各企業における、その日が企業にとっての月末かどうかの判断ﾌﾗｸﾞ
+    Dim xintRironchiInsertFlg         '理論値データをINSERTするかどうかのﾌﾗｸﾞ
+    Dim xintKigyoGetumatuFlg          '各企業における、その日が企業にとっての月末かどうかの判断ﾌﾗｸﾞ
 
     afInsertWork_ZaikoTankaBatch = False
     
 
     '①[M_企業]・[M_在庫ｺﾝﾄﾛｰﾙ]・[M_発注ｺﾝﾄﾛｰﾙ]のデータ取得
-	If Not afGet_KigyoZaikoData(xWorkCreateConfigCnt, xWorkCreateConfigTbl) Then
+    If Not afGet_KigyoZaikoData(xWorkCreateConfigCnt, xWorkCreateConfigTbl) Then
         Exit Function
     End If
 	
     '②．①の取得企業ごとに食材単位の棚卸情報をワークに登録する。（企業単位でループ）
     For xIdx = 0 to xWorkCreateConfigCnt - 1
     	
-    	'理論値INSERTﾌﾗｸﾞ・月末日指定ﾌﾗｸﾞを初期化
-	    xintRironchiInsertFlg = 0
-	    xintKigyoGetumatuFlg  = 0
+        '理論値INSERTﾌﾗｸﾞ・月末日指定ﾌﾗｸﾞを初期化
+        xintRironchiInsertFlg = 0
+        xintKigyoGetumatuFlg  = 0
 	    
-		xTempKigyoCd                     = cfTryCLng(xWorkCreateConfigTbl(0,xIdx),0)
-		xTempKessanDay                   = cfTryCLng(xWorkCreateConfigTbl(1,xIdx),99)
-		xTempGatsudoFlg                  = cfTryCLng(xWorkCreateConfigTbl(2,xIdx),0)
-		xTempShimeYM                     = cfTryCStr(xWorkCreateConfigTbl(3,xIdx))
-		xTempTankaCalcKubun              = cfTryCLng(xWorkCreateConfigTbl(4,xIdx),P_CON_TANKA_CALC_LAST_SHIIRE)
-		xTempTankaCalcKubun2             = cfTryCLng(xWorkCreateConfigTbl(5,xIdx),P_CON_TANKA_CALC2_TENPO_TANNI)
-		xTempRironchiUseFlg              = cfTryCLng(xWorkCreateConfigTbl(6,xIdx),0)
-		xTempKeihiCheckKubun             = cfTryCLng(xWorkCreateConfigTbl(7,xIdx),0)
-		xTempGetumatuTanaoroshiKubun     = cfTryCLng(xWorkCreateConfigTbl(8,xIdx),0)
-		xTempTankaCalcKubunHanseihin     = cfTryCLng(xWorkCreateConfigTbl(9,xIdx),P_CON_TANKA_CALC_KUBUN_HAN_NORMAL)
-		xTempBumonHacchuBunruiControlFlg = cfTryCLng(xWorkCreateConfigTbl(10,xIdx),0)
+        xTempKigyoCd                     = cfTryCLng(xWorkCreateConfigTbl(0,xIdx),0)
+        xTempKessanDay                   = cfTryCLng(xWorkCreateConfigTbl(1,xIdx),99)
+        xTempGatsudoFlg                  = cfTryCLng(xWorkCreateConfigTbl(2,xIdx),0)
+        xTempShimeYM                     = cfTryCStr(xWorkCreateConfigTbl(3,xIdx))
+        xTempTankaCalcKubun              = cfTryCLng(xWorkCreateConfigTbl(4,xIdx),P_CON_TANKA_CALC_LAST_SHIIRE)
+        xTempTankaCalcKubun2             = cfTryCLng(xWorkCreateConfigTbl(5,xIdx),P_CON_TANKA_CALC2_TENPO_TANNI)
+        xTempRironchiUseFlg              = cfTryCLng(xWorkCreateConfigTbl(6,xIdx),0)
+        xTempKeihiCheckKubun             = cfTryCLng(xWorkCreateConfigTbl(7,xIdx),0)
+        xTempGetumatuTanaoroshiKubun     = cfTryCLng(xWorkCreateConfigTbl(8,xIdx),0)
+        xTempTankaCalcKubunHanseihin     = cfTryCLng(xWorkCreateConfigTbl(9,xIdx),P_CON_TANKA_CALC_KUBUN_HAN_NORMAL)
+        xTempBumonHacchuBunruiControlFlg = cfTryCLng(xWorkCreateConfigTbl(10,xIdx),0)
         
         ' 単価計算区分＝月別総平均 or 先入先出法 の企業が対象
         If xTempTankaCalcKubun = P_CON_TANKA_CALC_ALL_AVERAGE OR xTempTankaCalcKubun = P_CON_TANKA_CALC_FIRST_IO Then
