@@ -12,7 +12,7 @@ Response.Charset = "Shift_JIS"
 	Dim apColumnMotoListCnt			'選択元項目数
 	Dim apPatternDetailListTbl()	'パターン詳細リスト
 	Dim apPatternDetailListCnt		'パターン詳細数
-    Dim apblnSakiireSakidashiFlg    '先入先出法確認用フラグ
+    Dim apblnSakiireSakidashiExist  '先入先出法存在有無
 	Dim apOutputConfigListTbl()		'定期出力設定リスト
 	Dim apOutputConfigListFlg		'定期出力設定存在フラグ
 
@@ -169,7 +169,7 @@ Sub asMainLogic_ChoiceColumn()
 
     '先入先出法の存在確認
     If Not(afChkSakiireSakidashiExist()) Then
-	    Exit Sub
+        Exit Sub
     End If
 
     'パターン情報の取得
@@ -231,7 +231,7 @@ Sub asMainLogic_ConfigDetail()
     
     '先入先出法の存在確認
     If Not(afChkSakiireSakidashiExist()) Then
-	    Exit Sub
+        Exit Sub
     End If
 
     'パターン情報の取得
@@ -1377,40 +1377,45 @@ End Function
 
 Function afChkSakiireSakidashiExist()
 '************************************************************************
-'*	関数名			: Function afGetTankaKubun
+'*	関数名			: Function afChkSakiireSakidashiExist
 '*	機能概要		: M_在庫ｺﾝﾄﾛｰﾙ.単価計算区分=3のデータの存在確認処理
 '*	引数			: なし
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
-'*	更新履歴		: Rev 23.8.21  新規作成 by 鷺山
+'*	更新履歴        : Rev 23.8.21  新規作成 by 鷺山
 '************************************************************************
 Dim xStr
 Dim xParameterList
 
-	afChkSakiireSakidashiExist = False
-	
-	Set xParameterList = New ParameterList
-	'SQL文
-	xStr = "SELECT"
-	xStr = xStr & " 1"
-	xStr = xStr & " FROM"
-	xStr = xStr & " M_在庫ｺﾝﾄﾛｰﾙ WITH(ROWLOCK)"
-	xStr = xStr & " WHERE 企業CD = ?"
-    xStr = xStr & " AND 単価計算区分 = 3"
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd,8,0)   '企業CD
+    afChkSakiireSakidashiExist = False
 
-	Select Case cfIsExistData_CPT(xStr, xParameterList, "afChkSakiireSakidashiExist(pattern_vbs.asp)", apstrLogName, apblnConst_DebugMode)
-	    Case SQL_NG
-		    apstrMessage = MSG_ERR001
-		    Exit Function
-	    Case SQL_DATA_NONE
-	        apblnSakiireSakidashiFlg = false
-	    Case Else
-		    'SQL_SUCCESS
-            apblnSakiireSakidashiFlg = True
-	End Select
+    If Request("rdoDataType") = 1 Then    'ﾃﾞｰﾀ種別:在庫の場合、存在確認
 	
-	afChkSakiireSakidashiExist = True
+        Set xParameterList = New ParameterList
+        'SQL文
+        xStr = "SELECT"
+        xStr = xStr & " 1"
+        xStr = xStr & " FROM"
+        xStr = xStr & " M_在庫ｺﾝﾄﾛｰﾙ WITH(ROWLOCK)"
+        xStr = xStr & " WHERE 企業CD = ?"
+        xStr = xStr & " AND 単価計算区分 = 3"
+        Call xParameterList.AddNumeric(aplngLogonKigyoCd,8,0)   '企業CD
+
+        Select Case cfIsExistData_CPT(xStr, xParameterList, "afChkSakiireSakidashiExist(pattern_vbs.asp)", apstrLogName, apblnConst_DebugMode)
+            Case SQL_NG
+                apstrMessage = MSG_ERR001
+            Exit Function
+            Case SQL_DATA_NONE
+                apblnSakiireSakidashiExist = false
+            Case Else
+                'SQL_SUCCESS
+                apblnSakiireSakidashiExist = True
+        End Select
+	Else    'ﾃﾞｰﾀ種別:在庫でない場合、false(存在しない)
+        apblnSakiireSakidashiExist = false
+    End If
+    
+    afChkSakiireSakidashiExist = True
 	
 End Function
 
@@ -1425,7 +1430,6 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName)
 '*	備考			:
 '*	更新履歴		: Rev 14.10.22 新規作成 by 末永
 '*	        		: Rev 19.11.7  No.19_029 棚卸ダウンロードの項目追加(s-929) by 川村
-'*                  : Rev 23.8.17   No.281  在庫単価計算方法に年別総平均法を追加（s-1110）by 鷺山
 '************************************************************************
 	Dim xParameterList
 	afGetColumnMotoList = False
@@ -1455,11 +1459,7 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName)
 	xStr = xStr & " UNION"
 	xStr = xStr & " SELECT"
 	xStr = xStr & " 0 AS 固定値区分"
-    If apblnSakiireSakidashiFlg = True Then
-	    xStr = xStr & ",REPLACE(sys.columns.name, '月別総平均', '先入先出法') AS 項目名"
-    ELSE
-        xStr = xStr & ",sys.columns.name AS 項目名"
-    End If
+    xStr = xStr & ",sys.columns.name AS 項目名"
 	xStr = xStr & ",(CASE sys.columns.system_type_id WHEN 60 THEN 0 WHEN 108 THEN 0 ELSE 1 END) AS 項目型" '型情報詳細はsys.types参照
 	xStr = xStr & ",sys.columns.column_id"
 	xStr = xStr & ",M_DL項目設定.項目型 AS ﾌｫｰﾏｯﾄ対象"
@@ -1517,7 +1517,6 @@ Function afGetWorkPatternDetailList(ByRef rListTbl(), ByRef rListCnt)
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 14.10.22  新規作成 by 末永
-'*                  : Rev 23.8.17   No.281  在庫単価計算方法に年別総平均法を追加（s-1110）by 鷺山
 '************************************************************************
 	Dim xParameterList
 	
@@ -1529,11 +1528,7 @@ Function afGetWorkPatternDetailList(ByRef rListTbl(), ByRef rListCnt)
 	xStr = xStr & " [項目CD]"
 	xStr = xStr & ",[wk項目順]"
 	xStr = xStr & ",[ﾍｯﾀﾞ項目名]"
-    If apblnSakiireSakidashiFlg = True Then
-	    xStr = xStr & ",REPLACE([対象View項目名], '月別総平均', '先入先出法') AS [対象View項目名]"
-    ELSE
-        xStr = xStr & ",[対象View項目名]"
-    End If
+    xStr = xStr & ",[対象View項目名]"
 	xStr = xStr & ",[項目型]"
 	xStr = xStr & ",[ｼｽﾃﾑ項目型]"
 	xStr = xStr & ",[固定出力区分]"
