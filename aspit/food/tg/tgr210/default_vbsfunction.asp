@@ -189,15 +189,23 @@ Function afInsertWork_MeisaiSearch()
 	    		xZaikoRirekiTblUseFlg = 0   'G_在庫Fを使用
 	    		If( xintDateDiff_JisshiGatudo_ShimeGatudo <= 1 )Then
 	    			Select Case xTempTankaCalcKubun
-	    			Case P_CON_TANKA_CALC_LAST_SHIIRE , P_CON_TANKA_CALC_ALL_AVERAGE
+	    			Case P_CON_TANKA_CALC_LAST_SHIIRE
 		    			xStrRironchiTanaoroshiTanka = "VG_在庫評価単価_当月.単価"
+	    			Case P_CON_TANKA_CALC_ALL_AVERAGE
+		    			xStrRironchiTanaoroshiTanka = "W_在庫単価計算対象.月別総平均単価"
+	    			Case P_CON_TANKA_CALC_FIRST_IO
+		    			xStrRironchiTanaoroshiTanka = "TMP_在庫先入先出法単価.先入先出法単価"
 	    			Case Else
 		    			xStrRironchiTanaoroshiTanka = ""
 	    			End Select
 	    		Else
 	    			Select Case xTempTankaCalcKubun
-	    			Case P_CON_TANKA_CALC_LAST_SHIIRE , P_CON_TANKA_CALC_ALL_AVERAGE
+	    			Case P_CON_TANKA_CALC_LAST_SHIIRE
 		    			xStrRironchiTanaoroshiTanka = "VG_在庫評価単価_翌月.単価"
+	    			Case P_CON_TANKA_CALC_ALL_AVERAGE
+		    			xStrRironchiTanaoroshiTanka = "W_在庫単価計算対象.月別総平均単価"
+	    			Case P_CON_TANKA_CALC_FIRST_IO
+		    			xStrRironchiTanaoroshiTanka = "TMP_在庫先入先出法単価.先入先出法単価"
 	    			Case Else
 		    			xStrRironchiTanaoroshiTanka = ""
 	    			End Select
@@ -1302,15 +1310,14 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
 	xSql = xSql & "      ,ISNULL(TMP_最終棚卸数.棚卸数,TMP_在庫F.前月末棚卸数) AS 棚卸数 "
 	xSql = xSql & "      ,                1 AS [理論値ﾌﾗｸﾞ]"
 
-    ' TODO : 月別総平均単価 → W_在庫単価計算対象.月別総平均単価、先入先出法 → TMP_在庫先入先出法単価.先入先出法単価
 	If( vTempTankaCalcKubun = P_CON_TANKA_CALC_MASTER )Then
 		xSql = xSql & "      , ROUND( (" & afGetSqlRironchiTanaoroshiTanka_MasterTanka(xParameterList) & ") * ISNULL(TMP_最終棚卸数.棚卸数,TMP_在庫F.前月末棚卸数) , 0) AS 棚卸金額 "
 		xSql = xSql & "      , 0 AS 実棚卸金額 "
 		xSql = xSql & "      ,    " & afGetSqlRironchiTanaoroshiTanka_MasterTanka(xParameterList) & " AS 棚卸単価 "
 	Else
-		xSql = xSql & "      , ROUND(" & vStrRironchiTanaoroshiTanka & " * ISNULL(TMP_最終棚卸数.棚卸数,TMP_在庫F.前月末棚卸数), 0) AS 棚卸金額 "
+		xSql = xSql & "      , ROUND(ISNULL(" & vStrRironchiTanaoroshiTanka & ", 0) * ISNULL(TMP_最終棚卸数.棚卸数,TMP_在庫F.前月末棚卸数), 0) AS 棚卸金額 "
 		xSql = xSql & "      , 0 AS 実棚卸金額 "
-		xSql = xSql & "      ,    " &  vStrRironchiTanaoroshiTanka & " AS 棚卸単価 "
+		xSql = xSql & "      , ISNULL(" & vStrRironchiTanaoroshiTanka & ", 0) AS 棚卸単価 "
 	End If
 	xSql = xSql & "      , CASE WHEN TMP_企業店舗食材一覧.半製品区分 = 0 "
 	xSql = xSql & "        THEN TMP_企業店舗食材一覧.[単価単位] "
@@ -1422,9 +1429,9 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
     xSql = xSql & "         ON TMP_企業店舗食材一覧.[企業CD] = M_企業仕入先.[企業CD] "
     xSql = xSql & "         AND TMP_企業店舗食材一覧.[仕入先CD] = M_企業仕入先.[仕入先CD] "
     
-    ' TODO : 月別総平均単価 → W_在庫単価計算対象.月別総平均単価、先入先出法 → TMP_在庫先入先出法単価.先入先出法単価
-    '単価について、マスタ単価以外(月別総平均単価と最終仕入単価)に関しては、ビューを使用する
-    If( vTempTankaCalcKubun <> P_CON_TANKA_CALC_MASTER )Then
+    '単価について、単価計算区分（マスタ単価以外）により取得元を変更する
+    Select Case vTempTankaCalcKubun
+	Case P_CON_TANKA_CALC_LAST_SHIIRE
     	If( vintDateDiff_JisshiGatudo_ShimeGatudo > 1 )Then
 		    xSql = xSql & " LEFT JOIN VG_在庫評価単価_翌月 "
 		    xSql = xSql & "    ON  VG_在庫評価単価_翌月.企業CD     = TMP_在庫F.[企業CD] "
@@ -1438,8 +1445,30 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
 		    xSql = xSql & "    AND VG_在庫評価単価_当月.部門CD     = TMP_在庫F.[部門CD]  "
 		    xSql = xSql & "    AND VG_在庫評価単価_当月.企業食材CD = TMP_在庫F.[企業食材CD] "
 		End If
-	End If
-    
+	Case P_CON_TANKA_CALC_ALL_AVERAGE
+		    xSql = xSql & " LEFT JOIN W_在庫単価計算対象 "
+		    xSql = xSql & "    ON  W_在庫単価計算対象.作成日時   = ? "
+		    xSql = xSql & "    AND W_在庫単価計算対象.AspitID    = ? "
+            Call xParameterList.AddVarchar(apstrExeKickDateTime, 26)    '作成日時, varchar(26)
+            Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID, varchar(60)
+            xSql = xSql & "    AND W_在庫単価計算対象.企業CD     = TMP_在庫F.[企業CD] "
+		    xSql = xSql & "    AND W_在庫単価計算対象.店舗CD     = TMP_在庫F.[店舗CD]  "
+		    xSql = xSql & "    AND W_在庫単価計算対象.部門CD     = TMP_在庫F.[部門CD]  "
+		    xSql = xSql & "    AND W_在庫単価計算対象.企業食材CD = TMP_在庫F.[企業食材CD] "
+	Case P_CON_TANKA_CALC_FIRST_IO
+		    xSql = xSql & " LEFT JOIN TMP_在庫先入先出法単価 "
+		    xSql = xSql & "    ON  TMP_在庫先入先出法単価.企業CD         = TMP_在庫F.[企業CD] "
+		    xSql = xSql & "    AND TMP_在庫先入先出法単価.店舗CD         = TMP_在庫F.[店舗CD]  "
+		    xSql = xSql & "    AND TMP_在庫先入先出法単価.部門CD         = TMP_在庫F.[部門CD]  "
+		    xSql = xSql & "    AND TMP_在庫先入先出法単価.企業食材CD     = TMP_在庫F.[企業食材CD] "
+    	    If( vintDateDiff_JisshiGatudo_ShimeGatudo > 1 )Then
+		        xSql = xSql & "   AND TMP_在庫先入先出法単価.当月翌月フラグ = 1 "
+		    Else
+		        xSql = xSql & "   AND TMP_在庫先入先出法単価.当月翌月フラグ = 0 "
+		    End If
+	Case Else
+	End Select
+
     '発注分類セレクトが使用可能な時( 表示順：食材コード順 かつ 出力単位：店舗単位(食材単位) )で、発注分類セレクトで選択なし以外の項目が選ばれていた時
     'または、[M_発注ｺﾝﾄﾛｰﾙ].[発注分類表示制御使用ﾌﾗｸﾞ_部門]が１だったとき
     If ( apintShuturyokuTanni = P_CON_SHUTURYOKU_TANNI_TENPO_SHOKUZAI AND apintHyojijun = P_CON_HYOJIJUN_SHOKUZAI_CODE AND Left(apstrHacchuBunrui,1) <> "0" ) OR ( vTempBumonHacchuBunruiControlFlg = 1 ) Then

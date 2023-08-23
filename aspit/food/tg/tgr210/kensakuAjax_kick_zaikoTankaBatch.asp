@@ -299,27 +299,16 @@ Function afInsertWork_ZaikoTankaBatch()
             xintDateDiff_JisshiGatudo_ShimeGatudo = DateDiff("m",xTempShimeYM,xTanaoroshiJisshiGatsudo)
             If( xintDateDiff_JisshiGatudo_ShimeGatudo <= 0  )Then
                 xZaikoRirekiTblUseFlg = 1   'G_在庫履歴Fを使用
-                xStrRironchiTanaoroshiTanka = " 当月末棚卸単価 "
+                '★コピー元差分★ xStrRironchiTanaoroshiTanka は使わない。
 
             'd) 決算日、月度フラグから、[[指定棚卸実施日月度]]の前月最終日を算出
                 Call csGetGetudoDate(Left(CStr(DateAdd("m","-1",xTanaoroshiJisshiGatsudo)),7), xTempKessanDay, xTempGatsudoFlg, xStrStartDay , xStrShimeYMD)
             Else
                 xZaikoRirekiTblUseFlg = 0   'G_在庫Fを使用
                 If( xintDateDiff_JisshiGatudo_ShimeGatudo <= 1 )Then
-                    Select Case xTempTankaCalcKubun
-                    Case P_CON_TANKA_CALC_LAST_SHIIRE , P_CON_TANKA_CALC_ALL_AVERAGE
-                        xStrRironchiTanaoroshiTanka = "VG_在庫評価単価_当月.単価"
-                    Case Else
-                        xStrRironchiTanaoroshiTanka = ""
-                    End Select
+                    '★コピー元差分★ xStrRironchiTanaoroshiTanka は使わない。
                 Else
-                    Select Case xTempTankaCalcKubun
-                    Case P_CON_TANKA_CALC_LAST_SHIIRE , P_CON_TANKA_CALC_ALL_AVERAGE
-                        xStrRironchiTanaoroshiTanka = "VG_在庫評価単価_翌月.単価"
-                    Case Else
-                        xStrRironchiTanaoroshiTanka = ""
-                    End Select
-                    
+                    '★コピー元差分★ xStrRironchiTanaoroshiTanka は使わない。
                     '棚卸実施日の月度 > 締年月 + 1ヶ月 (締年月の翌々月以降)だった場合、棚卸実施日の月度 ＝ 棚卸実施日の月度 － 1ヶ月 をセット
                     xTanaoroshiJisshiGatsudo = Left(CStr(DateAdd("m",-1,xTanaoroshiJisshiGatsudo)),7)
                 End If
@@ -333,7 +322,7 @@ Function afInsertWork_ZaikoTankaBatch()
                 Exit Function
             End If
 
-            ' ★コピー元差分★ ②－３．棚卸実施済みデータの取得（実棚データ）
+        ' ★コピー元差分★ ②－３．棚卸実施済みデータの取得（実棚データ）
             If Not afGetSVGTanaoroshiItiranhyo2014_Jittana(xTempKigyoCd ,xstrJoinSql ,xstrItemKigyoCD_L ,xstrItemKigyoNM_L ,xstrItemKigyoDisp_R _
                                                          , xstrItemTenpoNM ,xChukanBunruiTanaoroshiUseFlg ,xTempBumonHacchuBunruiControlFlg _
                                                          , xTempHacchuBunruiUseDateFrom ,xTempHacchuBunruiUseDateTo ,xintJittanaRecordCnt) Then
@@ -347,7 +336,7 @@ Function afInsertWork_ZaikoTankaBatch()
                 End If
             End If
 
-            ' ②－４．棚卸未実施データを[W_在庫単価計算対象]に登録（理論値データ）
+        ' ②－４．棚卸未実施データを[W_在庫単価計算対象]に登録（理論値データ）
             If( xintRironchiInsertFlg = 1 )Then
                 'ループ企業の帳票表示設定を取得
                 If Not cfGetRptDispConf(aplngLogonKigyoCd, apintLogonTenpoCd, Session("Wk_ComType"),"TMP_在庫F", "企業CD", "店舗CD" _
@@ -1167,9 +1156,6 @@ Function afCreateWZaikoTankaCalculateTarget_Rironchi(vKigyoCd _
     If( vintDateDiff_JisshiGatudo_ShimeGatudo > 0  )Then
         xSql = xSql & "      FROM [G_在庫F] " 
     Else
-        If( vTempTankaCalcKubun <> P_CON_TANKA_CALC_MASTER )Then
-            xSql = xSql & "        , " & vStrRironchiTanaoroshiTanka
-        End If
         xSql = xSql & "      FROM [G_在庫履歴F] " 
     End If
     xSql = xSql & "     ) AS TMP_在庫F "
@@ -1554,8 +1540,6 @@ Function afCreateWZaikoTankaCalculateTarget_Rironchi(vKigyoCd _
         xSql = xSql & ", 半製品原価"
         xSql = xSql & ", 新半製品開始日"
         xSql = xSql & ", 半製品区分"
-    Else
-        xSql = xSql & "      , " & vStrRironchiTanaoroshiTanka
     End If
     xSql = xSql & "      , TMP_最終棚卸日.[最終棚卸日] "
 
