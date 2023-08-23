@@ -413,6 +413,7 @@ Function afGetSVGTanaoroshiItiranhyo2014_Jittana(vKigyoCd,vstrJoinSql _
 '*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
     Dim xSql
+    DIm xTempSql
     Dim xParameterList
     Dim xDBResult
 
@@ -457,253 +458,461 @@ Function afGetSVGTanaoroshiItiranhyo2014_Jittana(vKigyoCd,vstrJoinSql _
     Next 
 
     'SQL文（SVG_棚卸一覧表2015へ登録予定の棚卸実施済みデータを取得）
-    xSql = ""
-    xSql = xSql & " SELECT "
-    xSql = xSql & "       [G_棚卸F].[企業CD]"
-    xSql = xSql & "      , " & vstrItemKigyoCD_L & " AS [企業CDL]"
-    xSql = xSql & "      , " & vstrItemKigyoNM_L & " AS [企業名称L]"
+    xTempSql = ""
+    xTempSql = xTempSql & " SELECT "
+    xTempSql = xTempSql & "       [G_棚卸F].[企業CD]"
+    xTempSql = xTempSql & "      , " & vstrItemKigyoCD_L & " AS [企業CDL]"
+    xTempSql = xTempSql & "      , " & vstrItemKigyoNM_L & " AS [企業名称L]"
     If( apintFcMode = G_CON_FC_MODE_SVR )Then
-        xSql = xSql & "      , WK_企業_R.企業略称 AS [企業名称SVR]"
+        xTempSql = xTempSql & "  , WK_企業_R.企業略称 AS [企業名称SVR]"
     End If
-    xSql = xSql & "      , " & vstrItemKigyoDisp_R & " AS [企業名称R]"
-    xSql = xSql & "      ,G_棚卸F.[店舗CD]"
-    xSql = xSql & "      , " & vstrItemTenpoNM & " AS [店舗名称] "
-    xSql = xSql & "      ,G_棚卸F.[部門CD]"
-    xSql = xSql & "      ,CASE WHEN G_棚卸F.[部門CD] <> 0 THEN M_部門.[部門名称] ELSE '未設定' END "
-    xSql = xSql & "      ,   ? AS [棚卸実施日]"
+    xTempSql = xTempSql & "      , " & vstrItemKigyoDisp_R & " AS [企業名称R]"
+    xTempSql = xTempSql & "      , G_棚卸F.[店舗CD]"
+    xTempSql = xTempSql & "      , " & vstrItemTenpoNM & " AS [店舗名称] "
+    xTempSql = xTempSql & "      , G_棚卸F.[部門CD]"
+    xTempSql = xTempSql & "      , CASE WHEN G_棚卸F.[部門CD] <> 0 THEN M_部門.[部門名称] ELSE '未設定' END AS [部門名称]"
+    xTempSql = xTempSql & "      , ? AS [棚卸実施日]"
     Call xParameterList.AddVarchar( Format(apstrdateTanaoroshiDate,"yyyy年mm月dd日") & "(" & Format(apstrdateTanaoroshiDate,"aaa") & ")",20)  '棚卸実施日  , varchar(20)
 
     If apintShuturyokuTanni <> P_CON_SHUTURYOKU_TANNI_TENPO_HACCHU Then
-        xSql = xSql & "      , 99999 AS [発注分類CD]"
+        xTempSql = xTempSql & "  , 99999 AS [発注分類CD]"
         If apintHyojijun = P_CON_HYOJIJUN_SHOKUZAI_DAI_CHU Then
-            xSql = xSql & "  ,ISNULL([M_大分類].[大分類CD],0)"
-            xSql = xSql & "  ,ISNULL([M_大分類].[大分類名称], '未設定')"
-            xSql = xSql & "  ,ISNULL([M_中分類].[中分類CD],0)"
-            xSql = xSql & "  ,ISNULL([M_中分類].[中分類名称], '未設定')"
+            xTempSql = xTempSql & "  ,ISNULL([M_大分類].[大分類CD],0) AS [大分類CD]"
+            xTempSql = xTempSql & "  ,ISNULL([M_大分類].[大分類名称], '未設定') AS [大分類名称]"
+            xTempSql = xTempSql & "  ,ISNULL([M_中分類].[中分類CD],0) AS [中分類CD]"
+            xTempSql = xTempSql & "  ,ISNULL([M_中分類].[中分類名称], '未設定') AS [中分類名称]"
         End If
     Else
         'もし業態の発注分類なら、発注分類CD（4桁0埋め）で先頭に"1"をつける
-        xSql = xSql & "      ,  ISNULL( CASE WHEN VM_発注分類.登録区分 = 0 THEN CONVERT(Numeric,VM_発注分類.[発注分類CD]) ELSE '1' + RIGHT('0000' + CONVERT(Varchar, VM_発注分類.[発注分類CD]), 4) END , 99999) AS 発注分類CD "
-        xSql = xSql & "      ,IsNull(CASE WHEN VM_発注分類.登録区分 = 1 THEN '(業態)' + VM_発注分類.[発注分類名称] ELSE VM_発注分類.[発注分類名称] END, '未設定')"
+        xTempSql = xTempSql & "      ,ISNULL( CASE WHEN VM_発注分類.登録区分 = 0 THEN CONVERT(Numeric,VM_発注分類.[発注分類CD]) ELSE '1' + RIGHT('0000' + CONVERT(Varchar, VM_発注分類.[発注分類CD]), 4) END , 99999) AS [発注分類CD] "
+        xTempSql = xTempSql & "      ,ISNULL(CASE WHEN VM_発注分類.登録区分 = 1 THEN '(業態)' + VM_発注分類.[発注分類名称] ELSE VM_発注分類.[発注分類名称] END, '未設定') AS [発注分類名称] "
         If apintHyojijun = P_CON_HYOJIJUN_HACCHUBUNRUI Then
-            xSql = xSql & "      ,IsNull(VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.[優先順位], 9999)"
+            xTempSql = xTempSql & "  ,ISNULL(VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.[優先順位], 9999) AS [優先順位] "
         End If
     End If
-    xSql = xSql & "      ,             G_棚卸F.[企業食材CD]"
-    xSql = xSql & "      ,''"   '企業食材名称（後からUPDATE）
-    xSql = xSql & "      ,''"   '規格（後からUPDATE）
-    xSql = xSql & "      ,         VM_中間棚卸.[棚卸数]"
-    xSql = xSql & "      ,                0 AS [理論値ﾌﾗｸﾞ]"
+    xTempSql = xTempSql & "      , G_棚卸F.[企業食材CD]"
+    xTempSql = xTempSql & "      , '' AS [企業食材名称]"   
+    xTempSql = xTempSql & "      , '' AS [規格]"   
+    xTempSql = xTempSql & "      , VM_中間棚卸.[棚卸数]"
+    xTempSql = xTempSql & "      , 0 AS [理論値ﾌﾗｸﾞ]"
     If apintShuturyokuTanni <> P_CON_SHUTURYOKU_TANNI_TENPO_HACCHU Then
-        xSql = xSql & "      ,      ISNULL(G_棚卸F.[棚卸金額] , 0)"
-        xSql = xSql & "      ,      ISNULL(G_棚卸F.[棚卸金額] , 0)"
-        xSql = xSql & "      ,  ISNULL(VM_中間棚卸.[棚卸単価] , 0)"
+        xTempSql = xTempSql & "  , ISNULL(G_棚卸F.[棚卸金額] , 0) AS [棚卸金額]"
+        xTempSql = xTempSql & "  , ISNULL(G_棚卸F.[棚卸金額] , 0) AS [実棚卸金額]"
+        xTempSql = xTempSql & "  , ISNULL(VM_中間棚卸.[棚卸単価] , 0) AS [棚卸単価]"
     Else
-        xSql = xSql & "      ,  ISNULL(食材単位棚卸金額 , 0)"
-        xSql = xSql & "      ,  ISNULL(食材単位棚卸金額 , 0)"
-        xSql = xSql & "      ,  ISNULL(VM_中間棚卸.[棚卸単価] , 0)"
+        xTempSql = xTempSql & "  , ISNULL(食材単位棚卸金額 , 0) AS [棚卸金額]"
+        xTempSql = xTempSql & "  , ISNULL(食材単位棚卸金額 , 0) AS [実棚卸金額]"
+        xTempSql = xTempSql & "  , ISNULL(VM_中間棚卸.[棚卸単価] , 0) AS [棚卸単価]"
     End If
-    xSql = xSql & "      ,         VM_中間棚卸.[単位CD]"
-    xSql = xSql & "      ,              M_単位.[単位名称]"
-    xSql = xSql & "      ,         VM_中間棚卸.[変換倍率]"
-    xSql = xSql & "      ,          0 AS [棚卸単価_出力用]"
-    xSql = xSql & "      ,          0 AS [棚卸金額_出力用]"
-    xSql = xSql & "      ,          0 AS [実棚卸金額_出力用]"
+    xTempSql = xTempSql & "      , VM_中間棚卸.[単位CD]"
+    xTempSql = xTempSql & "      , M_単位.[単位名称]"
+    xTempSql = xTempSql & "      , VM_中間棚卸.[変換倍率]"
+    xTempSql = xTempSql & "      , 0 AS [棚卸単価_出力用]"
+    xTempSql = xTempSql & "      , 0 AS [棚卸金額_出力用]"
+    xTempSql = xTempSql & "      , 0 AS [実棚卸金額_出力用]"
     
-    xSql = xSql & "  FROM [G_棚卸F] WITH(NOLOCK) " 
-    
-    xSql = xSql & " INNER JOIN [M_企業食材] WITH(NOLOCK) "
-    xSql = xSql & "    ON [M_企業食材].[企業CD]     = [G_棚卸F].[企業CD] "
-    xSql = xSql & "   AND [M_企業食材].[企業食材CD] = [G_棚卸F].[企業食材CD] "
+    ' ★コピー元差分★ ワークに登録できないので一時テーブル利用する
+    xTempSql = xTempSql & "  INTO #一時テーブル_棚卸実施済み "
 
-    xSql = xSql & "  LEFT JOIN [M_大分類] WITH(NOLOCK) "
-    xSql = xSql & "    ON [M_大分類].[企業CD]   = [M_企業食材].[企業CD] "
-    xSql = xSql & "   AND [M_大分類].[大分類CD] = [M_企業食材].[大分類CD]  "
+    xTempSql = xTempSql & "  FROM [G_棚卸F] WITH(NOLOCK) " 
     
-    xSql = xSql & "  LEFT JOIN [M_中分類] WITH(NOLOCK) "
-    xSql = xSql & "    ON [M_中分類].[企業CD]   = [M_企業食材].[企業CD] "
-    xSql = xSql & "   AND [M_中分類].[大分類CD] = [M_企業食材].[大分類CD]  "
-    xSql = xSql & "   AND [M_中分類].[中分類CD] = [M_企業食材].[中分類CD]  "
+    xTempSql = xTempSql & " INNER JOIN [M_企業食材] WITH(NOLOCK) "
+    xTempSql = xTempSql & "    ON [M_企業食材].[企業CD]     = [G_棚卸F].[企業CD] "
+    xTempSql = xTempSql & "   AND [M_企業食材].[企業食材CD] = [G_棚卸F].[企業食材CD] "
+
+    xTempSql = xTempSql & "  LEFT JOIN [M_大分類] WITH(NOLOCK) "
+    xTempSql = xTempSql & "    ON [M_大分類].[企業CD]   = [M_企業食材].[企業CD] "
+    xTempSql = xTempSql & "   AND [M_大分類].[大分類CD] = [M_企業食材].[大分類CD]  "
+    
+    xTempSql = xTempSql & "  LEFT JOIN [M_中分類] WITH(NOLOCK) "
+    xTempSql = xTempSql & "    ON [M_中分類].[企業CD]   = [M_企業食材].[企業CD] "
+    xTempSql = xTempSql & "   AND [M_中分類].[大分類CD] = [M_企業食材].[大分類CD]  "
+    xTempSql = xTempSql & "   AND [M_中分類].[中分類CD] = [M_企業食材].[中分類CD]  "
 
     '店舗情報のSQL(店舗ログイン時以外)
     If Not apblnIsTenpo Then
-        xSql = xSql & " INNER JOIN ( "
-        xSql = xSql &       cfGetSelectedTenpoSubQuery_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, vKigyoCd, apintTenpoCd, xParameterList)
-        xSql = xSql & "     ) AS WK_選択店舗"
-        xSql = xSql & "     ON WK_選択店舗.企業CD = [G_棚卸F].[企業CD]"
-        xSql = xSql & "     AND WK_選択店舗.店舗CD = [G_棚卸F].[店舗CD]"
+        xTempSql = xTempSql & " INNER JOIN ( "
+        xTempSql = xTempSql &       cfGetSelectedTenpoSubQuery_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, vKigyoCd, apintTenpoCd, xParameterList)
+        xTempSql = xTempSql & "     ) AS WK_選択店舗"
+        xTempSql = xTempSql & "     ON WK_選択店舗.企業CD = [G_棚卸F].[企業CD]"
+        xTempSql = xTempSql & "     AND WK_選択店舗.店舗CD = [G_棚卸F].[店舗CD]"
     End If
     
     '帳票表示設定情報のJOIN
-    xSql = xSql & vstrJoinSql
+    xTempSql = xTempSql & vstrJoinSql
     
     If apintShuturyokuTanni = P_CON_SHUTURYOKU_TANNI_TENPO_HACCHU AND vChukanBunruiTanaoroshiUseFlg = 1 Then
-        xSql = xSql & "    INNER JOIN G_中間分類棚卸F VM_中間棚卸 WITH(NOLOCK) "
+        xTempSql = xTempSql & "    INNER JOIN G_中間分類棚卸F VM_中間棚卸 WITH(NOLOCK) "
     Else
-        xSql = xSql & "    INNER JOIN G_中間棚卸F VM_中間棚卸 WITH(NOLOCK) "
+        xTempSql = xTempSql & "    INNER JOIN G_中間棚卸F VM_中間棚卸 WITH(NOLOCK) "
     End If
-    xSql = xSql & "    ON  VM_中間棚卸.年月日     = G_棚卸F.[年月日] "
-    xSql = xSql & "    AND VM_中間棚卸.企業CD     = G_棚卸F.[企業CD] "
-    xSql = xSql & "    AND VM_中間棚卸.店舗CD     = G_棚卸F.[店舗CD]  "
-    xSql = xSql & "    AND VM_中間棚卸.部門CD     = G_棚卸F.[部門CD]  "
-    xSql = xSql & "    AND VM_中間棚卸.企業食材CD = G_棚卸F.[企業食材CD] "
+    xTempSql = xTempSql & "    ON  VM_中間棚卸.年月日     = G_棚卸F.[年月日] "
+    xTempSql = xTempSql & "    AND VM_中間棚卸.企業CD     = G_棚卸F.[企業CD] "
+    xTempSql = xTempSql & "    AND VM_中間棚卸.店舗CD     = G_棚卸F.[店舗CD]  "
+    xTempSql = xTempSql & "    AND VM_中間棚卸.部門CD     = G_棚卸F.[部門CD]  "
+    xTempSql = xTempSql & "    AND VM_中間棚卸.企業食材CD = G_棚卸F.[企業食材CD] "
     
     If apintShuturyokuTanni <> P_CON_SHUTURYOKU_TANNI_KIGYO OR ( vTempBumonHacchuBunruiControlFlg = 1 ) Then
         If (apintShuturyokuTanni = P_CON_SHUTURYOKU_TANNI_TENPO_HACCHU) _
             OR ( apintHyojijun <> P_CON_HYOJIJUN_SHOKUZAI_DAI_CHU AND Left(apstrHacchuBunrui,1) <> "0" ) _
                OR ( vTempBumonHacchuBunruiControlFlg = 1 ) Then
-            xSql = xSql & "    LEFT JOIN ( "
-            xSql = xSql & "    SELECT  M_ｵｰﾀﾞﾌﾞｯｸ.企業CD "
-            xSql = xSql & "           ,M_ｵｰﾀﾞﾌﾞｯｸ.店舗CD "
-            xSql = xSql & "           ,M_ｵｰﾀﾞﾌﾞｯｸ.食材CD "
-            xSql = xSql & "           , 0 AS 登録区分 "
+            xTempSql = xTempSql & "    LEFT JOIN ( "
+            xTempSql = xTempSql & "    SELECT  M_ｵｰﾀﾞﾌﾞｯｸ.企業CD "
+            xTempSql = xTempSql & "           ,M_ｵｰﾀﾞﾌﾞｯｸ.店舗CD "
+            xTempSql = xTempSql & "           ,M_ｵｰﾀﾞﾌﾞｯｸ.食材CD "
+            xTempSql = xTempSql & "           , 0 AS 登録区分 "
             If (apintShuturyokuTanni = P_CON_SHUTURYOKU_TANNI_TENPO_HACCHU) _
                 OR ( apintHyojijun <> P_CON_HYOJIJUN_SHOKUZAI_DAI_CHU AND Left(apstrHacchuBunrui,1) <> "0" )Then
-                xSql = xSql & "           ,M_ｵｰﾀﾞﾌﾞｯｸ.発注分類CD "
-                xSql = xSql & "           ,M_ｵｰﾀﾞﾌﾞｯｸ.優先順位 "
+                xTempSql = xTempSql & "           ,M_ｵｰﾀﾞﾌﾞｯｸ.発注分類CD "
+                xTempSql = xTempSql & "           ,M_ｵｰﾀﾞﾌﾞｯｸ.優先順位 "
             End If
-            xSql = xSql & "    FROM M_ｵｰﾀﾞﾌﾞｯｸ WITH(NOLOCK) "
+            xTempSql = xTempSql & "    FROM M_ｵｰﾀﾞﾌﾞｯｸ WITH(NOLOCK) "
             '<< ここでは発注分類の使用開始日、使用終了日は加味しない >>
-            xSql = xSql & "    INNER JOIN M_発注分類 WITH(NOLOCK) "
-            xSql = xSql & "        ON M_ｵｰﾀﾞﾌﾞｯｸ.企業CD     = M_発注分類.企業CD"
-            xSql = xSql & "       AND M_ｵｰﾀﾞﾌﾞｯｸ.店舗CD     = M_発注分類.店舗CD"
-            xSql = xSql & "       AND M_ｵｰﾀﾞﾌﾞｯｸ.発注分類CD = M_発注分類.発注分類CD "
+            xTempSql = xTempSql & "    INNER JOIN M_発注分類 WITH(NOLOCK) "
+            xTempSql = xTempSql & "        ON M_ｵｰﾀﾞﾌﾞｯｸ.企業CD     = M_発注分類.企業CD"
+            xTempSql = xTempSql & "       AND M_ｵｰﾀﾞﾌﾞｯｸ.店舗CD     = M_発注分類.店舗CD"
+            xTempSql = xTempSql & "       AND M_ｵｰﾀﾞﾌﾞｯｸ.発注分類CD = M_発注分類.発注分類CD "
             
             '<< 使用区分が0or2(0:在庫・発注で表示,2:在庫でのみ表示)のものに絞り込む >>
-            xSql = xSql & "       AND ( M_発注分類.[使用区分] = 0 OR M_発注分類.[使用区分] = 2 ) "
-            xSql = xSql & "    UNION "
-            xSql = xSql & "    SELECT  M_業態ｵｰﾀﾞﾌﾞｯｸ.企業CD "
-            xSql = xSql & "           ,M_店舗.店舗CD "
-            xSql = xSql & "           ,食材CD "
-            xSql = xSql & "           , 1 AS 登録区分 "
+            xTempSql = xTempSql & "       AND ( M_発注分類.[使用区分] = 0 OR M_発注分類.[使用区分] = 2 ) "
+            xTempSql = xTempSql & "    UNION "
+            xTempSql = xTempSql & "    SELECT  M_業態ｵｰﾀﾞﾌﾞｯｸ.企業CD "
+            xTempSql = xTempSql & "           ,M_店舗.店舗CD "
+            xTempSql = xTempSql & "           ,食材CD "
+            xTempSql = xTempSql & "           , 1 AS 登録区分 "
             If (apintShuturyokuTanni = P_CON_SHUTURYOKU_TANNI_TENPO_HACCHU) _
                 OR ( apintHyojijun <> P_CON_HYOJIJUN_SHOKUZAI_DAI_CHU AND Left(apstrHacchuBunrui,1) <> "0" )Then
-                xSql = xSql & "           ,M_業態ｵｰﾀﾞﾌﾞｯｸ.発注分類CD "
-                xSql = xSql & "           ,M_業態ｵｰﾀﾞﾌﾞｯｸ.優先順位 "
+                xTempSql = xTempSql & "           ,M_業態ｵｰﾀﾞﾌﾞｯｸ.発注分類CD "
+                xTempSql = xTempSql & "           ,M_業態ｵｰﾀﾞﾌﾞｯｸ.優先順位 "
             End If
-            xSql = xSql & "    FROM M_業態ｵｰﾀﾞﾌﾞｯｸ WITH(NOLOCK) "
-            xSql = xSql & "    INNER JOIN M_店舗 WITH(NOLOCK)"
-            xSql = xSql & "        ON M_業態ｵｰﾀﾞﾌﾞｯｸ.企業CD = M_店舗.企業CD"
-            xSql = xSql & "       AND M_業態ｵｰﾀﾞﾌﾞｯｸ.業態CD = M_店舗.業態CD"
+            xTempSql = xTempSql & "    FROM M_業態ｵｰﾀﾞﾌﾞｯｸ WITH(NOLOCK) "
+            xTempSql = xTempSql & "    INNER JOIN M_店舗 WITH(NOLOCK)"
+            xTempSql = xTempSql & "        ON M_業態ｵｰﾀﾞﾌﾞｯｸ.企業CD = M_店舗.企業CD"
+            xTempSql = xTempSql & "       AND M_業態ｵｰﾀﾞﾌﾞｯｸ.業態CD = M_店舗.業態CD"
             '<< ここでは発注分類の使用開始日、使用終了日は加味しない >>
-            xSql = xSql & "    INNER JOIN M_業態発注分類 WITH(NOLOCK) "
-            xSql = xSql & "        ON M_業態ｵｰﾀﾞﾌﾞｯｸ.企業CD     = M_業態発注分類.企業CD"
-            xSql = xSql & "       AND M_業態ｵｰﾀﾞﾌﾞｯｸ.業態CD     = M_業態発注分類.業態CD"
-            xSql = xSql & "       AND M_業態ｵｰﾀﾞﾌﾞｯｸ.発注分類CD = M_業態発注分類.発注分類CD "
+            xTempSql = xTempSql & "    INNER JOIN M_業態発注分類 WITH(NOLOCK) "
+            xTempSql = xTempSql & "        ON M_業態ｵｰﾀﾞﾌﾞｯｸ.企業CD     = M_業態発注分類.企業CD"
+            xTempSql = xTempSql & "       AND M_業態ｵｰﾀﾞﾌﾞｯｸ.業態CD     = M_業態発注分類.業態CD"
+            xTempSql = xTempSql & "       AND M_業態ｵｰﾀﾞﾌﾞｯｸ.発注分類CD = M_業態発注分類.発注分類CD "
             
             '<< 使用区分が0or2(0:在庫・発注で表示,2:在庫でのみ表示)のものに絞り込む >>
-            xSql = xSql & "       AND ( M_業態発注分類.[使用区分] = 0 OR M_業態発注分類.[使用区分] = 2 ) "
-            xSql = xSql & "    ) AS VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ "
-            xSql = xSql & "    ON  VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.企業CD = G_棚卸F.[企業CD] "
-            xSql = xSql & "    AND VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.店舗CD = G_棚卸F.[店舗CD]  "
-            xSql = xSql & "    AND VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.食材CD = G_棚卸F.[企業食材CD] "
+            xTempSql = xTempSql & "       AND ( M_業態発注分類.[使用区分] = 0 OR M_業態発注分類.[使用区分] = 2 ) "
+            xTempSql = xTempSql & "    ) AS VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ "
+            xTempSql = xTempSql & "    ON  VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.企業CD = G_棚卸F.[企業CD] "
+            xTempSql = xTempSql & "    AND VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.店舗CD = G_棚卸F.[店舗CD]  "
+            xTempSql = xTempSql & "    AND VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.食材CD = G_棚卸F.[企業食材CD] "
             '中間分類棚卸を見ている際は、中間分類棚卸の発注分類CDと紐付ける。
             If apintShuturyokuTanni = P_CON_SHUTURYOKU_TANNI_TENPO_HACCHU AND vChukanBunruiTanaoroshiUseFlg = 1 Then
-                xSql = xSql & "    AND VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.発注分類CD = VM_中間棚卸.発注分類CD "
-                xSql = xSql & "    AND VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.登録区分   = VM_中間棚卸.登録区分 "
+                xTempSql = xTempSql & "    AND VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.発注分類CD = VM_中間棚卸.発注分類CD "
+                xTempSql = xTempSql & "    AND VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.登録区分   = VM_中間棚卸.登録区分 "
             End If
         End If
     End If
     
     '発注分類単位の場合、発注分類ごとの食材単位の棚卸金額のサブクエリを生成し、INNER JOINする
     If apintShuturyokuTanni = P_CON_SHUTURYOKU_TANNI_TENPO_HACCHU Then
-        xSql = xSql & "    INNER JOIN ( "
-        xSql = xSql & "            SELECT "
-        xSql = xSql & "                年月日 "
-        xSql = xSql & "               ,企業CD "
-        xSql = xSql & "               ,店舗CD "
-        xSql = xSql & "               ,部門CD "
+        xTempSql = xTempSql & "    INNER JOIN ( "
+        xTempSql = xTempSql & "            SELECT "
+        xTempSql = xTempSql & "                年月日 "
+        xTempSql = xTempSql & "               ,企業CD "
+        xTempSql = xTempSql & "               ,店舗CD "
+        xTempSql = xTempSql & "               ,部門CD "
         If vChukanBunruiTanaoroshiUseFlg = 1 Then
-            xSql = xSql & "           ,発注分類CD "
+            xTempSql = xTempSql & "           ,発注分類CD "
         End If
-        xSql = xSql & "               ,企業食材CD "
-        xSql = xSql & "               ,SUM(棚卸金額)  AS 食材単位棚卸金額 "
+        xTempSql = xTempSql & "               ,企業食材CD "
+        xTempSql = xTempSql & "               ,SUM(棚卸金額)  AS 食材単位棚卸金額 "
         If vChukanBunruiTanaoroshiUseFlg = 1 Then
-            xSql = xSql & "        FROM G_中間分類棚卸F WITH(NOLOCK) "
+            xTempSql = xTempSql & "        FROM G_中間分類棚卸F WITH(NOLOCK) "
         Else
-            xSql = xSql & "        FROM G_中間棚卸F WITH(NOLOCK) "
+            xTempSql = xTempSql & "        FROM G_中間棚卸F WITH(NOLOCK) "
         End If
-        xSql = xSql & "            GROUP BY "
-        xSql = xSql & "                年月日 "
-        xSql = xSql & "               ,企業CD "
-        xSql = xSql & "               ,店舗CD "
-        xSql = xSql & "               ,部門CD "
+        xTempSql = xTempSql & "            GROUP BY "
+        xTempSql = xTempSql & "                年月日 "
+        xTempSql = xTempSql & "               ,企業CD "
+        xTempSql = xTempSql & "               ,店舗CD "
+        xTempSql = xTempSql & "               ,部門CD "
         If vChukanBunruiTanaoroshiUseFlg = 1 Then
-            xSql = xSql & "           ,発注分類CD "
+            xTempSql = xTempSql & "           ,発注分類CD "
         End If
-        xSql = xSql & "               ,企業食材CD "
-        xSql = xSql & "    ) VM_中間棚卸_食材単位集計 "
-        xSql = xSql & "    ON  VM_中間棚卸_食材単位集計.年月日     = G_棚卸F.[年月日] "
-        xSql = xSql & "    AND VM_中間棚卸_食材単位集計.企業CD     = G_棚卸F.[企業CD] "
-        xSql = xSql & "    AND VM_中間棚卸_食材単位集計.店舗CD     = G_棚卸F.[店舗CD]  "
-        xSql = xSql & "    AND VM_中間棚卸_食材単位集計.部門CD     = G_棚卸F.[部門CD]  "
+        xTempSql = xTempSql & "               ,企業食材CD "
+        xTempSql = xTempSql & "    ) VM_中間棚卸_食材単位集計 "
+        xTempSql = xTempSql & "    ON  VM_中間棚卸_食材単位集計.年月日     = G_棚卸F.[年月日] "
+        xTempSql = xTempSql & "    AND VM_中間棚卸_食材単位集計.企業CD     = G_棚卸F.[企業CD] "
+        xTempSql = xTempSql & "    AND VM_中間棚卸_食材単位集計.店舗CD     = G_棚卸F.[店舗CD]  "
+        xTempSql = xTempSql & "    AND VM_中間棚卸_食材単位集計.部門CD     = G_棚卸F.[部門CD]  "
         If vChukanBunruiTanaoroshiUseFlg = 1 Then
-            xSql = xSql & " AND VM_中間棚卸_食材単位集計.発注分類CD = VM_中間棚卸.[発注分類CD]   "
+            xTempSql = xTempSql & " AND VM_中間棚卸_食材単位集計.発注分類CD = VM_中間棚卸.[発注分類CD]   "
         End If
-        xSql = xSql & "    AND VM_中間棚卸_食材単位集計.企業食材CD = G_棚卸F.[企業食材CD] "
+        xTempSql = xTempSql & "    AND VM_中間棚卸_食材単位集計.企業食材CD = G_棚卸F.[企業食材CD] "
     End If
     
     If apintShuturyokuTanni = P_CON_SHUTURYOKU_TANNI_TENPO_HACCHU Then
-        xSql = xSql & "    LEFT JOIN ( "
-        xSql = xSql & "    SELECT "
-        xSql = xSql & "       M_発注分類.企業CD "
-        xSql = xSql & "      ,M_発注分類.店舗CD "
-        xSql = xSql & "      ,M_発注分類.発注分類CD "
-        xSql = xSql & "      ,M_発注分類.発注分類名称 "
-        xSql = xSql & "      ,M_発注分類.使用開始日 "
-        xSql = xSql & "      ,M_発注分類.使用終了日 "
-        xSql = xSql & "      ,0 AS 登録区分 "
-        xSql = xSql & "    FROM M_発注分類 WITH(NOLOCK) "
-        xSql = xSql & "    UNION "
-        xSql = xSql & "    SELECT "
-        xSql = xSql & "       M_業態発注分類.企業CD "
-        xSql = xSql & "      ,M_店舗.店舗CD "
-        xSql = xSql & "      ,M_業態発注分類.発注分類CD "
-        xSql = xSql & "      ,M_業態発注分類.発注分類名称 "
-        xSql = xSql & "      ,M_業態発注分類.使用開始日 "
-        xSql = xSql & "      ,M_業態発注分類.使用終了日 "
-        xSql = xSql & "      ,1 AS 登録区分 "
-        xSql = xSql & "    FROM M_業態発注分類 WITH(NOLOCK) "
-        xSql = xSql & "    INNER JOIN M_店舗 WITH(NOLOCK)"
-        xSql = xSql & "        ON M_業態発注分類.企業CD  = M_店舗.企業CD"
-        xSql = xSql & "       AND M_業態発注分類.業態CD  = M_店舗.業態CD"
-        xSql = xSql & "    ) AS VM_発注分類 "
-        xSql = xSql & "    ON  VM_発注分類.企業CD     = G_棚卸F.[企業CD] "
-        xSql = xSql & "    AND VM_発注分類.店舗CD     = G_棚卸F.[店舗CD]  "
+        xTempSql = xTempSql & "    LEFT JOIN ( "
+        xTempSql = xTempSql & "    SELECT "
+        xTempSql = xTempSql & "       M_発注分類.企業CD "
+        xTempSql = xTempSql & "      ,M_発注分類.店舗CD "
+        xTempSql = xTempSql & "      ,M_発注分類.発注分類CD "
+        xTempSql = xTempSql & "      ,M_発注分類.発注分類名称 "
+        xTempSql = xTempSql & "      ,M_発注分類.使用開始日 "
+        xTempSql = xTempSql & "      ,M_発注分類.使用終了日 "
+        xTempSql = xTempSql & "      ,0 AS 登録区分 "
+        xTempSql = xTempSql & "    FROM M_発注分類 WITH(NOLOCK) "
+        xTempSql = xTempSql & "    UNION "
+        xTempSql = xTempSql & "    SELECT "
+        xTempSql = xTempSql & "       M_業態発注分類.企業CD "
+        xTempSql = xTempSql & "      ,M_店舗.店舗CD "
+        xTempSql = xTempSql & "      ,M_業態発注分類.発注分類CD "
+        xTempSql = xTempSql & "      ,M_業態発注分類.発注分類名称 "
+        xTempSql = xTempSql & "      ,M_業態発注分類.使用開始日 "
+        xTempSql = xTempSql & "      ,M_業態発注分類.使用終了日 "
+        xTempSql = xTempSql & "      ,1 AS 登録区分 "
+        xTempSql = xTempSql & "    FROM M_業態発注分類 WITH(NOLOCK) "
+        xTempSql = xTempSql & "    INNER JOIN M_店舗 WITH(NOLOCK)"
+        xTempSql = xTempSql & "        ON M_業態発注分類.企業CD  = M_店舗.企業CD"
+        xTempSql = xTempSql & "       AND M_業態発注分類.業態CD  = M_店舗.業態CD"
+        xTempSql = xTempSql & "    ) AS VM_発注分類 "
+        xTempSql = xTempSql & "    ON  VM_発注分類.企業CD     = G_棚卸F.[企業CD] "
+        xTempSql = xTempSql & "    AND VM_発注分類.店舗CD     = G_棚卸F.[店舗CD]  "
         '中間分類棚卸を見ている際は、中間分類棚卸の発注分類CDと紐付ける。それ以外は店舗ｵｰﾀﾞﾌﾞｯｸと紐付ける
         If apintShuturyokuTanni = P_CON_SHUTURYOKU_TANNI_TENPO_HACCHU AND vChukanBunruiTanaoroshiUseFlg = 1 Then
-            xSql = xSql & "    AND VM_発注分類.発注分類CD = VM_中間棚卸.発注分類CD "
-            xSql = xSql & "    AND VM_発注分類.登録区分   = VM_中間棚卸.登録区分 "
+            xTempSql = xTempSql & "    AND VM_発注分類.発注分類CD = VM_中間棚卸.発注分類CD "
+            xTempSql = xTempSql & "    AND VM_発注分類.登録区分   = VM_中間棚卸.登録区分 "
         Else
-            xSql = xSql & "    AND VM_発注分類.発注分類CD = VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.発注分類CD "
-            xSql = xSql & "    AND VM_発注分類.登録区分   = VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.登録区分 "
+            xTempSql = xTempSql & "    AND VM_発注分類.発注分類CD = VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.発注分類CD "
+            xTempSql = xTempSql & "    AND VM_発注分類.登録区分   = VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.登録区分 "
         End If
     End If
     
-    xSql = xSql & "    LEFT JOIN M_部門 WITH(NOLOCK) "
-    xSql = xSql & "    ON  M_部門.企業CD = G_棚卸F.[企業CD] "
-    xSql = xSql & "    AND M_部門.店舗CD = G_棚卸F.[店舗CD]  "
-    xSql = xSql & "    AND M_部門.部門CD = G_棚卸F.[部門CD]  "
+    xTempSql = xTempSql & "    LEFT JOIN M_部門 WITH(NOLOCK) "
+    xTempSql = xTempSql & "    ON  M_部門.企業CD = G_棚卸F.[企業CD] "
+    xTempSql = xTempSql & "    AND M_部門.店舗CD = G_棚卸F.[店舗CD]  "
+    xTempSql = xTempSql & "    AND M_部門.部門CD = G_棚卸F.[部門CD]  "
     
     If( vTempBumonHacchuBunruiControlFlg = 1 )Then
-        xSql = xSql & "    LEFT JOIN M_部門発注分類選択 WITH(NOLOCK) "
-        xSql = xSql & "    ON  M_部門発注分類選択.企業CD = G_棚卸F.[企業CD]  "
-        xSql = xSql & "    AND M_部門発注分類選択.店舗CD = G_棚卸F.[店舗CD]  "
-        xSql = xSql & "    AND M_部門発注分類選択.部門CD = G_棚卸F.[部門CD]  "
+        xTempSql = xTempSql & "    LEFT JOIN M_部門発注分類選択 WITH(NOLOCK) "
+        xTempSql = xTempSql & "    ON  M_部門発注分類選択.企業CD = G_棚卸F.[企業CD]  "
+        xTempSql = xTempSql & "    AND M_部門発注分類選択.店舗CD = G_棚卸F.[店舗CD]  "
+        xTempSql = xTempSql & "    AND M_部門発注分類選択.部門CD = G_棚卸F.[部門CD]  "
         If (apintShuturyokuTanni = P_CON_SHUTURYOKU_TANNI_TENPO_HACCHU) _
             OR ( apintHyojijun <> P_CON_HYOJIJUN_SHOKUZAI_DAI_CHU AND Left(apstrHacchuBunrui,1) <> "0" )Then
-           xSql = xSql & "    AND M_部門発注分類選択.発注分類CD = VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.[発注分類CD]  "
+           xTempSql = xTempSql & "    AND M_部門発注分類選択.発注分類CD = VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.[発注分類CD]  "
         End If
-        xSql = xSql & "    AND M_部門発注分類選択.業店判断ﾌﾗｸﾞ "
-        xSql = xSql & "            = ( CASE WHEN VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.登録区分 = 0 "
-        xSql = xSql & "                     THEN 1 "
-        xSql = xSql & "                     ELSE 0 END ) "
+        xTempSql = xTempSql & "    AND M_部門発注分類選択.業店判断ﾌﾗｸﾞ "
+        xTempSql = xTempSql & "            = ( CASE WHEN VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.登録区分 = 0 "
+        xTempSql = xTempSql & "                     THEN 1 "
+        xTempSql = xTempSql & "                     ELSE 0 END ) "
     End If
 
-    xSql = xSql & "    LEFT JOIN M_単位 WITH(NOLOCK) "
-    xSql = xSql & "    ON  M_単位.単位CD = VM_中間棚卸.[単位CD] "
+    xTempSql = xTempSql & "    LEFT JOIN M_単位 WITH(NOLOCK) "
+    xTempSql = xTempSql & "    ON  M_単位.単位CD = VM_中間棚卸.[単位CD] "
     
-    ' ★コピー元差分★ TMP_企業店舗食材一覧による更新はせず予め結合して、存在しない食材を除外する
+    xTempSql = xTempSql & "    WHERE "
+    xTempSql = xTempSql & "          G_棚卸F.企業CD = ? "
+    Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  '【企業CD】                ,numeric(8,0)
+    
+    If apblnIsTenpo Then
+    '店舗ログイン時は、条件を追加
+        xTempSql = xTempSql & "  AND G_棚卸F.店舗CD = ? "
+        Call xParameterList.AddNumeric(apintLogonTenpoCd, 4, 0)     '【店舗CD】                ,numeric(4,0)
+    End If
+    
+    xTempSql = xTempSql & "      AND G_棚卸F.年月日 = ? "
+    Call xParameterList.AddVarchar(apstrdateTanaoroshiDate, 10)     '【検索部．棚卸実施日】    ,varchar(10)
+    
+    If( apintJittanaHyojiKubun = P_CON_JITTANA_HYOJI_KUBUN_NO )Then
+        xTempSql = xTempSql & "  AND VM_中間棚卸.棚卸数 <> 0 "             '【検索部．実棚表示区分】
+    End If
+    
+    If( apintBumonCd <> 0 )Then
+        If( apintBumonCd = -1 )Then
+            xTempSql = xTempSql & " AND G_棚卸F.部門CD = 0 "
+        Else
+            xTempSql = xTempSql & " AND G_棚卸F.部門CD = ? "
+            Call xParameterList.AddNumeric(apintBumonCd, 4, 0)      '【検索部．選択部門CD】    ,numeric(4,0)
+        End If
+    End If
+    
+    If( apintDaiBunrui <> 0 )Then
+        xTempSql = xTempSql & "  AND [M_大分類].大分類CD = ? "
+        Call xParameterList.AddNumeric(apintDaiBunrui, 4, 0)        '【検索部．大分類CD】      ,numeric(4,0)
+    End If
+    
+    If( apintChuBunrui <> 0 )Then
+        xTempSql = xTempSql & "  AND [M_中分類].中分類CD = ? "
+        Call xParameterList.AddNumeric(apintChuBunrui, 4, 0)        '【検索部．中分類CD】      ,numeric(4,0)
+    End If
+
+    If apintHyojijun <> P_CON_HYOJIJUN_SHOKUZAI_DAI_CHU AND Left(apstrHacchuBunrui,1) <> "0" Then
+        
+        If( apstrHacchuBunrui_tenpo <> "" OR apstrHacchuBunrui_gyotai <> "" OR apintHacchuBunrui_NotIncludedFlg = 1 )Then
+            xTempSql = xTempSql & " AND ( "
+
+            '店舗発注分類が含まれていた場合の条件指定
+            If( apstrHacchuBunrui_tenpo <> "" )Then
+                For xIdx = 0 to UBound(Split(apstrHacchuBunrui_tenpo,","))
+                    If( xIdx = 0 )Then
+                        xTempSql = xTempSql & "  ( VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.発注分類CD IN ( ? "
+                        Call xParameterList.AddNumeric(Split(apstrHacchuBunrui_tenpo,",")(xIdx), 4, 0)   '発注分類CD  ,numeric(4,0)
+                    Else
+                        xTempSql = xTempSql & "  , ? "
+                        Call xParameterList.AddNumeric(Split(apstrHacchuBunrui_tenpo,",")(xIdx), 4, 0)   '発注分類CD   ,numeric(4,0)
+                    End If
+                Next
+                xTempSql = xTempSql & " ) AND VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.登録区分 = 0 "
+                
+                '発注分類表示制御使用ﾌﾗｸﾞ_部門が１で、部門指定が"選択なし"でも"未設定"でもない場合は、M_部門発注分類選択に登録されている部門が対象になる
+                If( vTempBumonHacchuBunruiControlFlg = 1 AND apintBumonCd <> 0 AND apintBumonCd <> -1 )Then
+                    xTempSql = xTempSql & "  AND M_部門発注分類選択.部門CD IS NOT NULL "
+                End If
+                xTempSql = xTempSql & " ) "
+            End If
+            
+            '業態発注分類が含まれていた場合の条件指定
+            If( apstrHacchuBunrui_gyotai <> "" )Then
+                For xIdx = 0 to UBound(Split(apstrHacchuBunrui_gyotai,","))
+                    If( xIdx = 0 )Then
+                        If( apstrHacchuBunrui_tenpo <> "" )Then
+                            xTempSql = xTempSql & " OR "
+                        End If
+                        xTempSql = xTempSql & "  ( VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.発注分類CD IN ( ? "
+                        Call xParameterList.AddNumeric(Split(apstrHacchuBunrui_gyotai,",")(xIdx), 4, 0)   '発注分類CD  ,numeric(4,0)
+                    Else
+                    	xTempSql = xTempSql & "  , ? "
+						Call xParameterList.AddNumeric(Split(apstrHacchuBunrui_gyotai,",")(xIdx), 4, 0)   '発注分類CD   ,numeric(4,0)
+					End If
+				Next
+				xTempSql = xTempSql & " ) AND VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.登録区分 = 1 "
+				
+				'発注分類表示制御使用ﾌﾗｸﾞ_部門が１で、部門指定が"選択なし"でも"未設定"でもない場合は、M_部門発注分類選択に登録されている部門が対象になる
+				If( vTempBumonHacchuBunruiControlFlg = 1 AND apintBumonCd <> 0 AND apintBumonCd <> -1 )Then
+					xTempSql = xTempSql & "  AND M_部門発注分類選択.部門CD IS NOT NULL "
+				End If
+				xTempSql = xTempSql & " ) "
+			End If
+			
+			'「いずれの発注分類にも含まれない食材」が選択されていた場合の条件指定（発注分類の使用期間も加味する）
+			If( apintHacchuBunrui_NotIncludedFlg = 1 )Then
+				If( apstrHacchuBunrui_tenpo <> "" OR apstrHacchuBunrui_gyotai <> "" )Then
+					xTempSql = xTempSql & " OR "
+				End If
+			    xTempSql = xTempSql & "  NOT (EXISTS "
+			    xTempSql = xTempSql & "(SELECT * FROM [M_ｵｰﾀﾞﾌﾞｯｸ] WITH(NOLOCK)"
+			    xTempSql = xTempSql & " INNER JOIN [M_発注分類] WITH(NOLOCK)"
+			    xTempSql = xTempSql & " ON [M_発注分類].[企業CD] = [M_ｵｰﾀﾞﾌﾞｯｸ].[企業CD]"
+			    xTempSql = xTempSql & " AND [M_発注分類].[店舗CD] = [M_ｵｰﾀﾞﾌﾞｯｸ].[店舗CD]"
+			    xTempSql = xTempSql & " AND [M_発注分類].[発注分類CD] = [M_ｵｰﾀﾞﾌﾞｯｸ].[発注分類CD]"
+			    xTempSql = xTempSql & " AND [M_発注分類].[使用開始日] <= ?"
+			    xTempSql = xTempSql & " AND [M_発注分類].[使用終了日] >= ?"
+			    xTempSql = xTempSql & " AND [M_発注分類].[使用区分] IN (0, 2)"
+			    Call xParameterList.AddVarchar(vstrHacchuBunruiUseDateTo, 10)     '使用開始日…Varchar(10)
+			    Call xParameterList.AddVarchar(vstrHacchuBunruiUseDateFrom, 10)     '使用終了日…Varchar(10)
+				If( vTempBumonHacchuBunruiControlFlg = 1 )Then
+			        xTempSql = xTempSql & " INNER JOIN [M_部門発注分類選択] WITH(NOLOCK)"
+			        xTempSql = xTempSql & " ON [M_部門発注分類選択].[企業CD] = [M_ｵｰﾀﾞﾌﾞｯｸ].[企業CD]"
+			        xTempSql = xTempSql & " AND [M_部門発注分類選択].[店舗CD] = [M_ｵｰﾀﾞﾌﾞｯｸ].[店舗CD]"
+			        xTempSql = xTempSql & " AND [M_部門発注分類選択].[発注分類CD] = [M_ｵｰﾀﾞﾌﾞｯｸ].[発注分類CD]"
+			        xTempSql = xTempSql & " AND [M_部門発注分類選択].[部門CD] = G_棚卸F.[部門CD] "
+			        xTempSql = xTempSql & " AND [M_部門発注分類選択].[業店判断ﾌﾗｸﾞ] = 1"    '1：店舗発注分類
+			    End If
+			    xTempSql = xTempSql & " WHERE [M_ｵｰﾀﾞﾌﾞｯｸ].[企業CD] = [G_棚卸F].[企業CD]"
+			    xTempSql = xTempSql & " AND [M_ｵｰﾀﾞﾌﾞｯｸ].[店舗CD] = [G_棚卸F].[店舗CD]"
+			    xTempSql = xTempSql & " AND [M_ｵｰﾀﾞﾌﾞｯｸ].[食材CD] = [G_棚卸F].[企業食材CD]"
+			    xTempSql = xTempSql & " AND [M_ｵｰﾀﾞﾌﾞｯｸ].[発注分類CD] > 0"
+			    xTempSql = xTempSql & ")"
+			    xTempSql = xTempSql & " OR EXISTS "
+			    xTempSql = xTempSql & "(SELECT * FROM [M_業態ｵｰﾀﾞﾌﾞｯｸ] WITH(NOLOCK)"
+			    xTempSql = xTempSql & " INNER JOIN [M_店舗] WITH(NOLOCK)"
+			    xTempSql = xTempSql & " ON [M_店舗].[企業CD] = [M_業態ｵｰﾀﾞﾌﾞｯｸ].[企業CD]"
+			    xTempSql = xTempSql & " AND [M_店舗].[業態CD] = [M_業態ｵｰﾀﾞﾌﾞｯｸ].[業態CD]"
+			    xTempSql = xTempSql & " INNER JOIN [M_業態発注分類] WITH(NOLOCK)"
+			    xTempSql = xTempSql & " ON [M_業態発注分類].[企業CD] = [M_業態ｵｰﾀﾞﾌﾞｯｸ].[企業CD]"
+			    xTempSql = xTempSql & " AND [M_業態発注分類].[業態CD] = [M_業態ｵｰﾀﾞﾌﾞｯｸ].[業態CD]"
+			    xTempSql = xTempSql & " AND [M_業態発注分類].[発注分類CD] = [M_業態ｵｰﾀﾞﾌﾞｯｸ].[発注分類CD]"
+			    xTempSql = xTempSql & " AND [M_業態発注分類].[使用開始日] <= ?"
+			    xTempSql = xTempSql & " AND [M_業態発注分類].[使用終了日] >= ?"
+			    xTempSql = xTempSql & " AND [M_業態発注分類].[使用区分] IN (0, 2)"
+			    Call xParameterList.AddVarchar(vstrHacchuBunruiUseDateTo, 10)     '使用開始日…Varchar(10)
+			    Call xParameterList.AddVarchar(vstrHacchuBunruiUseDateFrom, 10)     '使用終了日…Varchar(10)
+			    If( vTempBumonHacchuBunruiControlFlg = 1 )Then
+			        xTempSql = xTempSql & " INNER JOIN [M_部門発注分類選択] WITH(NOLOCK)"
+			        xTempSql = xTempSql & " ON [M_部門発注分類選択].[企業CD] = [M_店舗].[企業CD]"
+			        xTempSql = xTempSql & " AND [M_部門発注分類選択].[店舗CD] = [M_店舗].[店舗CD]"
+			        xTempSql = xTempSql & " AND [M_部門発注分類選択].[発注分類CD] = [M_業態ｵｰﾀﾞﾌﾞｯｸ].[発注分類CD]"
+			        xTempSql = xTempSql & " AND [M_部門発注分類選択].[部門CD] = G_棚卸F.[部門CD] "
+			        xTempSql = xTempSql & " AND [M_部門発注分類選択].[業店判断ﾌﾗｸﾞ] = 0"    '0：業態発注分類
+			    End If
+			    xTempSql = xTempSql & " WHERE [M_店舗].[企業CD] = [G_棚卸F].[企業CD]"
+			    xTempSql = xTempSql & " AND [M_店舗].[店舗CD] = [G_棚卸F].[店舗CD]"
+			    xTempSql = xTempSql & " AND [M_業態ｵｰﾀﾞﾌﾞｯｸ].[食材CD] = [G_棚卸F].[企業食材CD]"
+			    xTempSql = xTempSql & " AND [M_業態ｵｰﾀﾞﾌﾞｯｸ].[発注分類CD] > 0"
+			    xTempSql = xTempSql & ")"
+			    xTempSql = xTempSql & ")"
+			End If
+			xTempSql = xTempSql & "  ) "
+		End If
+	End If
+	
+	'発注単位以外であれば、食材単位でGROUP化する、
+	If apintShuturyokuTanni <> P_CON_SHUTURYOKU_TANNI_TENPO_HACCHU Then
+		xTempSql = xTempSql & "  GROUP BY"
+		xTempSql = xTempSql & "       [G_棚卸F].[企業CD]"
+				
+		If( vstrItemKigyoCD_L <> "NULL" )Then
+			xTempSql = xTempSql & "      , " & vstrItemKigyoCD_L 
+		End If
+		
+		If( vstrItemKigyoNM_L <> "NULL" )Then
+			xTempSql = xTempSql & "      , " & vstrItemKigyoNM_L
+		End If
+		
+		If( apintFcMode = G_CON_FC_MODE_SVR )Then
+			xTempSql = xTempSql & "      , WK_企業_R.企業略称"
+		End If
+		
+		If( vstrItemKigyoDisp_R <> "NULL" )Then
+			xTempSql = xTempSql & "      , " & vstrItemKigyoDisp_R 
+		End If
+		
+		xTempSql = xTempSql & "     , G_棚卸F.[店舗CD]"
+		
+		If( vstrItemTenpoNM <> "NULL")Then
+			xTempSql = xTempSql & "     , " & vstrItemTenpoNM
+		End If
+		
+		xTempSql = xTempSql & "     , G_棚卸F.[部門CD]"
+		xTempSql = xTempSql & "     , CASE"
+		xTempSql = xTempSql & "       WHEN G_棚卸F.[部門CD] <> 0"
+		xTempSql = xTempSql & "       THEN M_部門.[部門名称]"
+		xTempSql = xTempSql & "       ELSE '未設定'"
+		xTempSql = xTempSql & "       END"
+		xTempSql = xTempSql & "     , G_棚卸F.[企業食材CD]"
+		xTempSql = xTempSql & "     , VM_中間棚卸.[棚卸数]"
+		If apintShuturyokuTanni <> P_CON_SHUTURYOKU_TANNI_TENPO_HACCHU Then
+			xTempSql = xTempSql & "      ,      ISNULL(G_棚卸F.[棚卸金額] , 0)"
+			xTempSql = xTempSql & "      ,      ISNULL(G_棚卸F.[棚卸金額] , 0)"
+			xTempSql = xTempSql & "      ,  ISNULL(VM_中間棚卸.[棚卸単価] , 0)"
+		Else
+			xTempSql = xTempSql & "      ,  ISNULL(VM_中間棚卸.[棚卸金額] , 0)"
+			xTempSql = xTempSql & "      ,  ISNULL(VM_中間棚卸.[棚卸金額] , 0)"
+			xTempSql = xTempSql & "      ,  ISNULL(VM_中間棚卸.[棚卸単価] , 0)"
+		End If
+		xTempSql = xTempSql & "     , VM_中間棚卸.[単位CD]"
+		xTempSql = xTempSql & "     , M_単位.[単位名称]"
+		xTempSql = xTempSql & "     , VM_中間棚卸.[変換倍率]"
+        If apintHyojijun = P_CON_HYOJIJUN_SHOKUZAI_DAI_CHU Then
+			xTempSql = xTempSql & "      ,[M_大分類].[大分類CD]"
+			xTempSql = xTempSql & "      ,[M_大分類].[大分類名称]"
+			xTempSql = xTempSql & "      ,[M_中分類].[中分類CD]"
+			xTempSql = xTempSql & "      ,[M_中分類].[中分類名称]"
+        End If
+	End If
+	
+    ' ★コピー元差分★ ワークに登録できないので一時テーブル利用する
+    xSql = ""
+    xSql = xSql & "SELECT * "
+    xSql = xSql & "  FROM #一時テーブル_棚卸実施済み AS temp_tbl "
+
     If xObjArgument.IsUseTmpTable Then
         xObjArgument.Hint_LoopJoinAdd = True
         '新共通（中間テーブル利用する）
@@ -717,222 +926,22 @@ Function afGetSVGTanaoroshiItiranhyo2014_Jittana(vKigyoCd,vstrJoinSql _
         End If
     Else
         '旧共通（中間テーブル利用しない）
-        xSql = xSql & "LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS TMP_企業店舗食材一覧 "
-    End If     
-    xSql = xSql & "    ON TMP_企業店舗食材一覧.[企業CD]     = G_棚卸F.[企業CD] "
-    xSql = xSql & "   AND TMP_企業店舗食材一覧.[店舗CD]     = G_棚卸F.[店舗CD] "
-    xSql = xSql & "   AND TMP_企業店舗食材一覧.[企業食材CD] = G_棚卸F.[企業食材CD] "
+        xSql = xSql & " LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS TMP_企業店舗食材一覧 "
+    End If 	
+    xSql = xSql & "    ON TMP_企業店舗食材一覧.[企業CD]     = temp_tbl.[企業CD] "
+    xSql = xSql & "   AND TMP_企業店舗食材一覧.[店舗CD]     = temp_tbl.[店舗CD]  "
+    xSql = xSql & "   AND TMP_企業店舗食材一覧.[企業食材CD] = temp_tbl.[企業食材CD] "
     xSql = xSql & "   AND TMP_企業店舗食材一覧.[開始日]     <= ? "
     Call xParameterList.AddVarchar(apstrdateTanaoroshiDate, 10)  '棚卸実施日 ,varchar(10)
     xSql = xSql & "   AND TMP_企業店舗食材一覧.[終了日]     > ? "
     Call xParameterList.AddVarchar(apstrdateTanaoroshiDate, 10)  '棚卸実施日 ,varchar(10)
     
-    xSql = xSql & "    WHERE "
-    xSql = xSql & "          G_棚卸F.企業CD = ? "
-    Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  '【企業CD】                ,numeric(8,0)
-    
-    If apblnIsTenpo Then
-    '店舗ログイン時は、条件を追加
-        xSql = xSql & "  AND G_棚卸F.店舗CD = ? "
-        Call xParameterList.AddNumeric(apintLogonTenpoCd, 4, 0)     '【店舗CD】                ,numeric(4,0)
-    End If
-    
-    xSql = xSql & "      AND G_棚卸F.年月日 = ? "
-    Call xParameterList.AddVarchar(apstrdateTanaoroshiDate, 10)     '【検索部．棚卸実施日】    ,varchar(10)
-    
-    If( apintJittanaHyojiKubun = P_CON_JITTANA_HYOJI_KUBUN_NO )Then
-        xSql = xSql & "  AND VM_中間棚卸.棚卸数 <> 0 "             '【検索部．実棚表示区分】
-    End If
-    
-    If( apintBumonCd <> 0 )Then
-        If( apintBumonCd = -1 )Then
-            xSql = xSql & " AND G_棚卸F.部門CD = 0 "
-        Else
-            xSql = xSql & " AND G_棚卸F.部門CD = ? "
-            Call xParameterList.AddNumeric(apintBumonCd, 4, 0)      '【検索部．選択部門CD】    ,numeric(4,0)
-        End If
-    End If
-    
-    If( apintDaiBunrui <> 0 )Then
-        xSql = xSql & "  AND [M_大分類].大分類CD = ? "
-        Call xParameterList.AddNumeric(apintDaiBunrui, 4, 0)        '【検索部．大分類CD】      ,numeric(4,0)
-    End If
-    
-    If( apintChuBunrui <> 0 )Then
-        xSql = xSql & "  AND [M_中分類].中分類CD = ? "
-        Call xParameterList.AddNumeric(apintChuBunrui, 4, 0)        '【検索部．中分類CD】      ,numeric(4,0)
-    End If
-
-    If apintHyojijun <> P_CON_HYOJIJUN_SHOKUZAI_DAI_CHU AND Left(apstrHacchuBunrui,1) <> "0" Then
-        
-        If( apstrHacchuBunrui_tenpo <> "" OR apstrHacchuBunrui_gyotai <> "" OR apintHacchuBunrui_NotIncludedFlg = 1 )Then
-            xSql = xSql & " AND ( "
-
-            '店舗発注分類が含まれていた場合の条件指定
-            If( apstrHacchuBunrui_tenpo <> "" )Then
-                For xIdx = 0 to UBound(Split(apstrHacchuBunrui_tenpo,","))
-                    If( xIdx = 0 )Then
-                        xSql = xSql & "  ( VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.発注分類CD IN ( ? "
-                        Call xParameterList.AddNumeric(Split(apstrHacchuBunrui_tenpo,",")(xIdx), 4, 0)   '発注分類CD  ,numeric(4,0)
-                    Else
-                        xSql = xSql & "  , ? "
-                        Call xParameterList.AddNumeric(Split(apstrHacchuBunrui_tenpo,",")(xIdx), 4, 0)   '発注分類CD   ,numeric(4,0)
-                    End If
-                Next
-                xSql = xSql & " ) AND VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.登録区分 = 0 "
-                
-                '発注分類表示制御使用ﾌﾗｸﾞ_部門が１で、部門指定が"選択なし"でも"未設定"でもない場合は、M_部門発注分類選択に登録されている部門が対象になる
-                If( vTempBumonHacchuBunruiControlFlg = 1 AND apintBumonCd <> 0 AND apintBumonCd <> -1 )Then
-                    xSql = xSql & "  AND M_部門発注分類選択.部門CD IS NOT NULL "
-                End If
-                xSql = xSql & " ) "
-            End If
-            
-            '業態発注分類が含まれていた場合の条件指定
-            If( apstrHacchuBunrui_gyotai <> "" )Then
-                For xIdx = 0 to UBound(Split(apstrHacchuBunrui_gyotai,","))
-                    If( xIdx = 0 )Then
-                        If( apstrHacchuBunrui_tenpo <> "" )Then
-                            xSql = xSql & " OR "
-                        End If
-                        xSql = xSql & "  ( VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.発注分類CD IN ( ? "
-                        Call xParameterList.AddNumeric(Split(apstrHacchuBunrui_gyotai,",")(xIdx), 4, 0)   '発注分類CD  ,numeric(4,0)
-                    Else
-                    	xSql = xSql & "  , ? "
-						Call xParameterList.AddNumeric(Split(apstrHacchuBunrui_gyotai,",")(xIdx), 4, 0)   '発注分類CD   ,numeric(4,0)
-					End If
-				Next
-				xSql = xSql & " ) AND VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.登録区分 = 1 "
-				
-				'発注分類表示制御使用ﾌﾗｸﾞ_部門が１で、部門指定が"選択なし"でも"未設定"でもない場合は、M_部門発注分類選択に登録されている部門が対象になる
-				If( vTempBumonHacchuBunruiControlFlg = 1 AND apintBumonCd <> 0 AND apintBumonCd <> -1 )Then
-					xSql = xSql & "  AND M_部門発注分類選択.部門CD IS NOT NULL "
-				End If
-				xSql = xSql & " ) "
-			End If
-			
-			'「いずれの発注分類にも含まれない食材」が選択されていた場合の条件指定（発注分類の使用期間も加味する）
-			If( apintHacchuBunrui_NotIncludedFlg = 1 )Then
-				If( apstrHacchuBunrui_tenpo <> "" OR apstrHacchuBunrui_gyotai <> "" )Then
-					xSql = xSql & " OR "
-				End If
-			    xSql = xSql & "  NOT (EXISTS "
-			    xSql = xSql & "(SELECT * FROM [M_ｵｰﾀﾞﾌﾞｯｸ] WITH(NOLOCK)"
-			    xSql = xSql & " INNER JOIN [M_発注分類] WITH(NOLOCK)"
-			    xSql = xSql & " ON [M_発注分類].[企業CD] = [M_ｵｰﾀﾞﾌﾞｯｸ].[企業CD]"
-			    xSql = xSql & " AND [M_発注分類].[店舗CD] = [M_ｵｰﾀﾞﾌﾞｯｸ].[店舗CD]"
-			    xSql = xSql & " AND [M_発注分類].[発注分類CD] = [M_ｵｰﾀﾞﾌﾞｯｸ].[発注分類CD]"
-			    xSql = xSql & " AND [M_発注分類].[使用開始日] <= ?"
-			    xSql = xSql & " AND [M_発注分類].[使用終了日] >= ?"
-			    xSql = xSql & " AND [M_発注分類].[使用区分] IN (0, 2)"
-			    Call xParameterList.AddVarchar(vstrHacchuBunruiUseDateTo, 10)     '使用開始日…Varchar(10)
-			    Call xParameterList.AddVarchar(vstrHacchuBunruiUseDateFrom, 10)     '使用終了日…Varchar(10)
-				If( vTempBumonHacchuBunruiControlFlg = 1 )Then
-			        xSql = xSql & " INNER JOIN [M_部門発注分類選択] WITH(NOLOCK)"
-			        xSql = xSql & " ON [M_部門発注分類選択].[企業CD] = [M_ｵｰﾀﾞﾌﾞｯｸ].[企業CD]"
-			        xSql = xSql & " AND [M_部門発注分類選択].[店舗CD] = [M_ｵｰﾀﾞﾌﾞｯｸ].[店舗CD]"
-			        xSql = xSql & " AND [M_部門発注分類選択].[発注分類CD] = [M_ｵｰﾀﾞﾌﾞｯｸ].[発注分類CD]"
-			        xSql = xSql & " AND [M_部門発注分類選択].[部門CD] = G_棚卸F.[部門CD] "
-			        xSql = xSql & " AND [M_部門発注分類選択].[業店判断ﾌﾗｸﾞ] = 1"    '1：店舗発注分類
-			    End If
-			    xSql = xSql & " WHERE [M_ｵｰﾀﾞﾌﾞｯｸ].[企業CD] = [G_棚卸F].[企業CD]"
-			    xSql = xSql & " AND [M_ｵｰﾀﾞﾌﾞｯｸ].[店舗CD] = [G_棚卸F].[店舗CD]"
-			    xSql = xSql & " AND [M_ｵｰﾀﾞﾌﾞｯｸ].[食材CD] = [G_棚卸F].[企業食材CD]"
-			    xSql = xSql & " AND [M_ｵｰﾀﾞﾌﾞｯｸ].[発注分類CD] > 0"
-			    xSql = xSql & ")"
-			    xSql = xSql & " OR EXISTS "
-			    xSql = xSql & "(SELECT * FROM [M_業態ｵｰﾀﾞﾌﾞｯｸ] WITH(NOLOCK)"
-			    xSql = xSql & " INNER JOIN [M_店舗] WITH(NOLOCK)"
-			    xSql = xSql & " ON [M_店舗].[企業CD] = [M_業態ｵｰﾀﾞﾌﾞｯｸ].[企業CD]"
-			    xSql = xSql & " AND [M_店舗].[業態CD] = [M_業態ｵｰﾀﾞﾌﾞｯｸ].[業態CD]"
-			    xSql = xSql & " INNER JOIN [M_業態発注分類] WITH(NOLOCK)"
-			    xSql = xSql & " ON [M_業態発注分類].[企業CD] = [M_業態ｵｰﾀﾞﾌﾞｯｸ].[企業CD]"
-			    xSql = xSql & " AND [M_業態発注分類].[業態CD] = [M_業態ｵｰﾀﾞﾌﾞｯｸ].[業態CD]"
-			    xSql = xSql & " AND [M_業態発注分類].[発注分類CD] = [M_業態ｵｰﾀﾞﾌﾞｯｸ].[発注分類CD]"
-			    xSql = xSql & " AND [M_業態発注分類].[使用開始日] <= ?"
-			    xSql = xSql & " AND [M_業態発注分類].[使用終了日] >= ?"
-			    xSql = xSql & " AND [M_業態発注分類].[使用区分] IN (0, 2)"
-			    Call xParameterList.AddVarchar(vstrHacchuBunruiUseDateTo, 10)     '使用開始日…Varchar(10)
-			    Call xParameterList.AddVarchar(vstrHacchuBunruiUseDateFrom, 10)     '使用終了日…Varchar(10)
-			    If( vTempBumonHacchuBunruiControlFlg = 1 )Then
-			        xSql = xSql & " INNER JOIN [M_部門発注分類選択] WITH(NOLOCK)"
-			        xSql = xSql & " ON [M_部門発注分類選択].[企業CD] = [M_店舗].[企業CD]"
-			        xSql = xSql & " AND [M_部門発注分類選択].[店舗CD] = [M_店舗].[店舗CD]"
-			        xSql = xSql & " AND [M_部門発注分類選択].[発注分類CD] = [M_業態ｵｰﾀﾞﾌﾞｯｸ].[発注分類CD]"
-			        xSql = xSql & " AND [M_部門発注分類選択].[部門CD] = G_棚卸F.[部門CD] "
-			        xSql = xSql & " AND [M_部門発注分類選択].[業店判断ﾌﾗｸﾞ] = 0"    '0：業態発注分類
-			    End If
-			    xSql = xSql & " WHERE [M_店舗].[企業CD] = [G_棚卸F].[企業CD]"
-			    xSql = xSql & " AND [M_店舗].[店舗CD] = [G_棚卸F].[店舗CD]"
-			    xSql = xSql & " AND [M_業態ｵｰﾀﾞﾌﾞｯｸ].[食材CD] = [G_棚卸F].[企業食材CD]"
-			    xSql = xSql & " AND [M_業態ｵｰﾀﾞﾌﾞｯｸ].[発注分類CD] > 0"
-			    xSql = xSql & ")"
-			    xSql = xSql & ")"
-			End If
-			xSql = xSql & "  ) "
-		End If
-	End If
-	
-    ' ★コピー元差分★ TMP_企業店舗食材一覧による更新はせず予め結合して、存在しない食材を除外する
-    xSql = xSql & "   AND ISNULL(TMP_企業店舗食材一覧.[企業食材CD], '') <> '' "
-
-	'発注単位以外であれば、食材単位でGROUP化する、
-	If apintShuturyokuTanni <> P_CON_SHUTURYOKU_TANNI_TENPO_HACCHU Then
-		xSql = xSql & "  GROUP BY"
-		xSql = xSql & "       [G_棚卸F].[企業CD]"
-				
-		If( vstrItemKigyoCD_L <> "NULL" )Then
-			xSql = xSql & "      , " & vstrItemKigyoCD_L 
-		End If
-		
-		If( vstrItemKigyoNM_L <> "NULL" )Then
-			xSql = xSql & "      , " & vstrItemKigyoNM_L
-		End If
-		
-		If( apintFcMode = G_CON_FC_MODE_SVR )Then
-			xSql = xSql & "      , WK_企業_R.企業略称"
-		End If
-		
-		If( vstrItemKigyoDisp_R <> "NULL" )Then
-			xSql = xSql & "      , " & vstrItemKigyoDisp_R 
-		End If
-		
-		xSql = xSql & "     , G_棚卸F.[店舗CD]"
-		
-		If( vstrItemTenpoNM <> "NULL")Then
-			xSql = xSql & "     , " & vstrItemTenpoNM
-		End If
-		
-		xSql = xSql & "     , G_棚卸F.[部門CD]"
-		xSql = xSql & "     , CASE"
-		xSql = xSql & "       WHEN G_棚卸F.[部門CD] <> 0"
-		xSql = xSql & "       THEN M_部門.[部門名称]"
-		xSql = xSql & "       ELSE '未設定'"
-		xSql = xSql & "       END"
-		xSql = xSql & "     , G_棚卸F.[企業食材CD]"
-		xSql = xSql & "     , VM_中間棚卸.[棚卸数]"
-		If apintShuturyokuTanni <> P_CON_SHUTURYOKU_TANNI_TENPO_HACCHU Then
-			xSql = xSql & "      ,      ISNULL(G_棚卸F.[棚卸金額] , 0)"
-			xSql = xSql & "      ,      ISNULL(G_棚卸F.[棚卸金額] , 0)"
-			xSql = xSql & "      ,  ISNULL(VM_中間棚卸.[棚卸単価] , 0)"
-		Else
-			xSql = xSql & "      ,  ISNULL(VM_中間棚卸.[棚卸金額] , 0)"
-			xSql = xSql & "      ,  ISNULL(VM_中間棚卸.[棚卸金額] , 0)"
-			xSql = xSql & "      ,  ISNULL(VM_中間棚卸.[棚卸単価] , 0)"
-		End If
-		xSql = xSql & "     , VM_中間棚卸.[単位CD]"
-		xSql = xSql & "     , M_単位.[単位名称]"
-		xSql = xSql & "     , VM_中間棚卸.[変換倍率]"
-        If apintHyojijun = P_CON_HYOJIJUN_SHOKUZAI_DAI_CHU Then
-			xSql = xSql & "      ,[M_大分類].[大分類CD]"
-			xSql = xSql & "      ,[M_大分類].[大分類名称]"
-			xSql = xSql & "      ,[M_中分類].[中分類CD]"
-			xSql = xSql & "      ,[M_中分類].[中分類名称]"
-        End If
-	End If
-	
     xParameterList.CommandTimeout = 120
-
+    
+    ' ★コピー元差分★ ワークに登録できないので一時テーブル利用する
+    '一時テーブル作成のSQLと作成した一時テーブルを使用するSQLを関数で実行できる形に生成
+    xSql = cfTwoSqlToOneSql(xTempSql, xSql, xParameterList)
+    
     'SELECT実行
     Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afGetSVGTanaoroshiItiranhyo2014_Jittana(kensakuAjax_kick_zaikoTankaBatch.asp)")
     Select Case xDBResult.Code
@@ -957,7 +966,7 @@ Function afGetSVGTanaoroshiItiranhyo2014_Jittana(vKigyoCd,vstrJoinSql _
     Set xParameterList = Nothing
     Set xObjArgument = Nothing
 
-afGetSVGTanaoroshiItiranhyo2014_Jittana = True
+    afGetSVGTanaoroshiItiranhyo2014_Jittana = True
 
 End Function
 
