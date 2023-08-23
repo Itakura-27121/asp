@@ -1301,6 +1301,8 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
 	xSql = xSql & "      ,TMP_企業店舗食材一覧.[規格]"
 	xSql = xSql & "      ,ISNULL(TMP_最終棚卸数.棚卸数,TMP_在庫F.前月末棚卸数) AS 棚卸数 "
 	xSql = xSql & "      ,                1 AS [理論値ﾌﾗｸﾞ]"
+
+    ' TODO : 月別総平均単価 → W_在庫単価計算対象.月別総平均単価、先入先出法 → TMP_在庫先入先出法単価.先入先出法単価
 	If( vTempTankaCalcKubun = P_CON_TANKA_CALC_MASTER )Then
 		xSql = xSql & "      , ROUND( (" & afGetSqlRironchiTanaoroshiTanka_MasterTanka(xParameterList) & ") * ISNULL(TMP_最終棚卸数.棚卸数,TMP_在庫F.前月末棚卸数) , 0) AS 棚卸金額 "
 		xSql = xSql & "      , 0 AS 実棚卸金額 "
@@ -1420,6 +1422,7 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
     xSql = xSql & "         ON TMP_企業店舗食材一覧.[企業CD] = M_企業仕入先.[企業CD] "
     xSql = xSql & "         AND TMP_企業店舗食材一覧.[仕入先CD] = M_企業仕入先.[仕入先CD] "
     
+    ' TODO : 月別総平均単価 → W_在庫単価計算対象.月別総平均単価、先入先出法 → TMP_在庫先入先出法単価.先入先出法単価
     '単価について、マスタ単価以外(月別総平均単価と最終仕入単価)に関しては、ビューを使用する
     If( vTempTankaCalcKubun <> P_CON_TANKA_CALC_MASTER )Then
     	If( vintDateDiff_JisshiGatudo_ShimeGatudo > 1 )Then
