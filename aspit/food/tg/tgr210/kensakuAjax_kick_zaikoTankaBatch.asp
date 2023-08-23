@@ -226,7 +226,7 @@ Function afInsertWork_ZaikoTankaBatch()
     afInsertWork_ZaikoTankaBatch = False
 
     
-    ' [W_在庫単価計算対象] 事前削除
+    ' [W_在庫単価計算対象] ワーク事前削除
     If Not afDeleteWZaikoTankaCalculateTarget() Then
         Exit Function
     End If
@@ -1100,7 +1100,7 @@ Function afInsertWBatchExecutionProgress()
     
     afInsertWBatchExecutionProgress = False
 
-    ' 事前削除
+    ' ワーク事前削除
     If Not afDeleteWBatchExecutionProgress() Then
         Exit Function
     End If
