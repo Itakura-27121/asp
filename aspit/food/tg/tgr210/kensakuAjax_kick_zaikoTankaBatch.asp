@@ -225,7 +225,11 @@ Function afInsertWork_ZaikoTankaBatch()
 
     afInsertWork_ZaikoTankaBatch = False
 
-    ' TODO : ワーク[W_在庫単価計算対象]の事前削除
+    
+    ' [W_在庫単価計算対象] 事前削除
+    If Not afDeleteWZaikoTankaCalculateTarget() Then
+        Exit Function
+    End If
 
     '①[M_企業]・[M_在庫ｺﾝﾄﾛｰﾙ]・[M_発注ｺﾝﾄﾛｰﾙ]のデータ取得
     If Not afGet_KigyoZaikoData(xWorkCreateConfigCnt, xWorkCreateConfigTbl) Then
@@ -379,6 +383,51 @@ Function afInsertWork_ZaikoTankaBatch()
     
     afInsertWork_ZaikoTankaBatch = True
     
+End Function
+
+
+Function afDeleteWZaikoTankaCalculateTarget()
+'************************************************************************
+'*  関数名      : Function afDeleteWZaikoTankaCalculateTarget()
+'*  機能概要    : [W_在庫単価計算対象]事前削除処理
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+    
+    afDeleteWZaikoTankaCalculateTarget = False
+
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "DELETE FROM [W_在庫単価計算対象]"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
+    Call xParameterList.AddVarchar(apstrExeKickDateTime, 26)    '作成日時, varchar(26)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID, varchar(60)
+    
+    'DELETE実行
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afDeleteWZaikoTankaCalculateTarget(kensakuAjax_kick_zaikoTankaBatch.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+    Case Else
+        'SQL_NG
+        If xDBResult.IsSystemRetryPossible() Then
+            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            apintResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+
+    Set xParameterList = Nothing
+    
+    afDeleteWZaikoTankaCalculateTarget = True
+
 End Function
 
 
@@ -1046,9 +1095,10 @@ Function afInsertWBatchExecutionProgress()
     
     afInsertWBatchExecutionProgress = False
 
-    
-    ' TODO : ワーク[W_バッチ実行経過]の事前削除
-
+    ' 事前削除
+    If Not afDeleteWBatchExecutionProgress() Then
+        Exit Function
+    End If
 
     Set xParameterList = New ParameterList
     'SQL文
@@ -1082,9 +1132,9 @@ Function afInsertWBatchExecutionProgress()
     Case Else
         'SQL_NG
         If xDBResult.IsSystemRetryPossible() Then
-            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
         Else
-            aplngResultCode = G_CON_RESULT_CODE_NG
+            apintResultCode = G_CON_RESULT_CODE_NG
         End If
         Set xParameterList = Nothing
         Exit Function
@@ -1093,6 +1143,51 @@ Function afInsertWBatchExecutionProgress()
     Set xParameterList = Nothing
 
     afInsertWBatchExecutionProgress = True
+
+End Function
+
+
+Function afDeleteWBatchExecutionProgress()
+'************************************************************************
+'*  関数名      : Function afDeleteWBatchExecutionProgress()
+'*  機能概要    : [W_バッチ実行経過]事前削除処理
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+    
+    afDeleteWBatchExecutionProgress = False
+
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "DELETE FROM [W_バッチ実行経過]"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
+    Call xParameterList.AddVarchar(apstrExeKickDateTime, 26)    '作成日時, varchar(26)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID, varchar(60)
+    
+    'DELETE実行
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afDeleteWBatchExecutionProgress(kensakuAjax_kick_zaikoTankaBatch.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+    Case Else
+        'SQL_NG
+        If xDBResult.IsSystemRetryPossible() Then
+            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            apintResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+
+    Set xParameterList = Nothing
+    
+    afDeleteWBatchExecutionProgress = True
 
 End Function
 
