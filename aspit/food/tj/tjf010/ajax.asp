@@ -4373,7 +4373,8 @@ Function afInsertWorkPreview()
 '*              : Rev 14.12.4  発注区分対象追加対応 by 藤本
 '*              : Rev 16.2.5   明細表示時（食材単位）の総合計の不具合修正 by 森川
 '*              : Rev 19.6.11 【保守対応】食材の開始終了日の判断間違いを修正  by tamura
-'*            : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*              : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*              : Rev 23.8.23 V2A9-861トーホー様買掛システム（2次フェーズ）（s-1263） by 山下
 '************************************************************************
 	Dim xSql
 	Dim xDateFrom
@@ -4522,7 +4523,12 @@ On Error Resume Next
 	xSql = xSql & "                    THEN -1 * " & xSuuryoSql
 	xSql = xSql & "                    ELSE " & xSuuryoSql
 	xSql = xSql & "               END ,0) AS 数量 "
-	xSql = xSql & "     , ISNULL( M_単位.単位名称, '') AS 発注単位"
+    Select Case CInt(Request("rdoShokuzaiTanni"))
+		Case P_CON_SHOKUZAITANNI_TANKA
+			xSql = xSql & "     , ISNULL( M_単位.単位名称, '') AS 発注単位"
+		Case P_CON_SHOKUZAITANNI_HACCHU
+			xSql = xSql & "     , COALESCE(RTRIM(LTRIM(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位)), M_単位.単位名称, '') AS 発注単位"
+	End Select
 	Select Case CInt(Request("rdoJuchuShuturyokuTanni"))
 		Case P_CON_SHUTURYOKUTANNI_DENPYO
 			xSql = xSql & "     , ISNULL(S_入出荷予定伝票HF.部門CD,0) AS 部門CD "
@@ -4628,6 +4634,11 @@ On Error Resume Next
 		Case P_CON_SHOKUZAITANNI_HACCHU
 			xSql = xSql & "  LEFT JOIN M_単位"
 			xSql = xSql & "    ON VM_企業店舗食材.発注単位 = M_単位.単位CD"
+			xSql = xSql & "  LEFT JOIN S_ﾄｰﾎｰ発注伝票付加情報MF"
+			xSql = xSql & "    ON S_入出荷予定伝票HF.企業伝票番号 = S_ﾄｰﾎｰ発注伝票付加情報MF.企業伝票番号"
+			xSql = xSql & "   AND S_入出荷予定伝票HF.企業CD = S_ﾄｰﾎｰ発注伝票付加情報MF.企業CD"
+			xSql = xSql & "   AND S_入出荷予定伝票MF.行番号 = S_ﾄｰﾎｰ発注伝票付加情報MF.行番号"
+			xSql = xSql & "   AND RTRIM(LTRIM(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位)) <> '' "
 	End Select
 	xSql = xSql & "  LEFT JOIN"
 	xSql = xSql & "       M_部門"
@@ -5488,6 +5499,7 @@ Function afDownLoad()
 '*            : Rev 19.4.11 【保守対応】ダウンロード時タイムアウト対応(OPTION(RECOMPILE) 追加)  by tamura
 '*            : Rev 19.6.11 【保守対応】ダウンロード時タイムアウト対応(VJ_受注データDL2廃止 食材共通関数使用)  by tamura
 '*            : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*            : Rev 23.8.23 V2A9-861トーホー様買掛システム（2次フェーズ）（s-1263） by 山下
 '************************************************************************
 	Dim xIdx
 	Dim xSql
@@ -5937,7 +5949,7 @@ Function afDownLoad()
 	xSql = xSql & "     , 規格 "
 	xSql = xSql & "     , 発注入数 AS 発注単位数 "
 	xSql = xSql & "     , S_入出荷予定伝票MF.発注数量 AS 発注ロット数 "
-	xSql = xSql & "     , W_発注単位.単位名称 AS 発注単位 "
+	xSql = xSql & "     , IsNull(RTRIM(LTRIM(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位)), W_発注単位.単位名称) AS 発注単位 "
 	xSql = xSql & "     , S_入出荷予定伝票MF.出荷数量 AS 数量 "
 	xSql = xSql & "     , S_入出荷予定伝票MF.仕入単価 AS 原単価 "
 	xSql = xSql & "     , S_入出荷予定伝票MF.仕入金額 AS 原価金額  "
@@ -6004,6 +6016,11 @@ Function afDownLoad()
 	xSql = xSql & "         AND S_入出荷予定伝票HF.仕入日 < VM_企業店舗食材.終了日 "
 	xSql = xSql & "     LEFT JOIN M_単位 W_発注単位  WITH(NOLOCK) "
 	xSql = xSql & "         ON VM_企業店舗食材.発注単位 = W_発注単位.単位CD  "
+	xSql = xSql & "     LEFT JOIN S_ﾄｰﾎｰ発注伝票付加情報MF"
+	xSql = xSql & "         ON S_入出荷予定伝票HF.企業伝票番号 = S_ﾄｰﾎｰ発注伝票付加情報MF.企業伝票番号"
+	xSql = xSql & "        AND S_入出荷予定伝票HF.企業CD = S_ﾄｰﾎｰ発注伝票付加情報MF.企業CD"
+	xSql = xSql & "        AND S_入出荷予定伝票MF.行番号 = S_ﾄｰﾎｰ発注伝票付加情報MF.行番号"
+	xSql = xSql & "        AND RTRIM(LTRIM(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位)) <> '' "
 	xSql = xSql & " ) AS VJ_受注データDL2 "
 	
 	'**** JOIN **********************
