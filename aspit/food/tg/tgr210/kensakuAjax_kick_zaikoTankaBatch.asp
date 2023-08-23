@@ -984,7 +984,12 @@ Function afGetSVGTanaoroshiItiranhyo2014_Jittana(vKigyoCd,vstrJoinSql _
     Call xParameterList.AddVarchar(apstrdateTanaoroshiDate, 10)  '棚卸実施日 ,varchar(10)
     xSql = xSql & "   AND TMP_企業店舗食材一覧.[終了日]     > ? "
     Call xParameterList.AddVarchar(apstrdateTanaoroshiDate, 10)  '棚卸実施日 ,varchar(10)
-    
+    ' ★コピー元差分★ 
+    '   コピー元：ISNULL(TMP_企業店舗食材一覧.[企業食材CD], '') ⇒ 行番号をNULLで更新 ⇒ 行番号がNULLのレコードをDELETE
+    '   コピー先：ISNULL(TMP_企業店舗食材一覧.[企業食材CD], '') 以外を取得
+    xSql = xSql & "   AND ISNULL(TMP_企業店舗食材一覧.[企業食材CD], '') <> '' "
+
+
     xParameterList.CommandTimeout = 120
     
     ' ★コピー元差分★ ワークに登録できないので一時テーブル利用する
