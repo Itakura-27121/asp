@@ -122,6 +122,9 @@ Sub asAjaxMain()
         If Not afInsertWork_ZaikoTankaBatch() Then
             Exit Sub
         End If
+        
+        ' TODO : W_バッチ実行経過 登録件数 0 なら W_バッチ実行経過登録 と バッチ実行 をスキップ
+        ' TODO : If [W_在庫単価計算対象]->登録件数 > 0  Then
 
         '--------------------------------------------------------
         ' W_バッチ実行経過 登録
@@ -142,9 +145,12 @@ Sub asAjaxMain()
         'If PG_KANSHI="ON" Then
         '   Call cfSrchWriteEndLog_Param(Left(apstrExeKickDateTime, 19))
         'End If
-
+        
         apintResultCode = P_CON_RESULT_CODE_BATCH_PROCESSING_WAIT
     
+        ' TODO : W_バッチ実行経過 登録件数 0 なら W_バッチ実行経過登録 と バッチ実行 をスキップ
+        ' TODO : End If
+
     Else
         '待ち合わせ
     
