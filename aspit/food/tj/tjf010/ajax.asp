@@ -4634,11 +4634,11 @@ On Error Resume Next
 		Case P_CON_SHOKUZAITANNI_HACCHU
 			xSql = xSql & "  LEFT JOIN M_単位"
 			xSql = xSql & "    ON VM_企業店舗食材.発注単位 = M_単位.単位CD"
-            xSql = xSql & "  LEFT JOIN S_ﾄｰﾎｰ発注伝票付加情報MF"
+			xSql = xSql & "  LEFT JOIN S_ﾄｰﾎｰ発注伝票付加情報MF"
 			xSql = xSql & "    ON S_入出荷予定伝票HF.企業伝票番号 = S_ﾄｰﾎｰ発注伝票付加情報MF.企業伝票番号"
-	        xSql = xSql & "   AND S_入出荷予定伝票HF.企業CD = S_ﾄｰﾎｰ発注伝票付加情報MF.企業CD"
-            xSql = xSql & "   AND S_入出荷予定伝票MF.行番号 = S_ﾄｰﾎｰ発注伝票付加情報MF.行番号"
-            xSql = xSql & "   AND RTRIM(LTRIM(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位)) <> '' "
+			xSql = xSql & "   AND S_入出荷予定伝票HF.企業CD = S_ﾄｰﾎｰ発注伝票付加情報MF.企業CD"
+			xSql = xSql & "   AND S_入出荷予定伝票MF.行番号 = S_ﾄｰﾎｰ発注伝票付加情報MF.行番号"
+			xSql = xSql & "   AND RTRIM(LTRIM(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位)) <> '' "
 	End Select
 	xSql = xSql & "  LEFT JOIN"
 	xSql = xSql & "       M_部門"
@@ -6016,11 +6016,11 @@ Function afDownLoad()
 	xSql = xSql & "         AND S_入出荷予定伝票HF.仕入日 < VM_企業店舗食材.終了日 "
 	xSql = xSql & "     LEFT JOIN M_単位 W_発注単位  WITH(NOLOCK) "
 	xSql = xSql & "         ON VM_企業店舗食材.発注単位 = W_発注単位.単位CD  "
-    xSql = xSql & "     LEFT JOIN S_ﾄｰﾎｰ発注伝票付加情報MF"
+	xSql = xSql & "     LEFT JOIN S_ﾄｰﾎｰ発注伝票付加情報MF"
 	xSql = xSql & "         ON S_入出荷予定伝票HF.企業伝票番号 = S_ﾄｰﾎｰ発注伝票付加情報MF.企業伝票番号"
-    xSql = xSql & "        AND S_入出荷予定伝票HF.企業CD = S_ﾄｰﾎｰ発注伝票付加情報MF.企業CD"
-    xSql = xSql & "        AND S_入出荷予定伝票MF.行番号 = S_ﾄｰﾎｰ発注伝票付加情報MF.行番号"
-    xSql = xSql & "        AND RTRIM(LTRIM(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位)) <> '' "
+	xSql = xSql & "        AND S_入出荷予定伝票HF.企業CD = S_ﾄｰﾎｰ発注伝票付加情報MF.企業CD"
+	xSql = xSql & "        AND S_入出荷予定伝票MF.行番号 = S_ﾄｰﾎｰ発注伝票付加情報MF.行番号"
+	xSql = xSql & "        AND RTRIM(LTRIM(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位)) <> '' "
 	xSql = xSql & " ) AS VJ_受注データDL2 "
 	
 	'**** JOIN **********************
