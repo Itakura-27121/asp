@@ -9,7 +9,7 @@ Sub asCreateHtml_Pattern(ByVal vStep)
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 14.10.22  新規作成 by 末永
-'*              : Rev 23.8.17   No.281  在庫単価計算方法に年別総平均法を追加（s-1110）by 鷺山
+'*              : Rev 23.8.17    No.281  在庫単価計算方法に年別総平均法を追加（s-1110）by 鷺山
 '************************************************************************
 
 	Select Case vStep
@@ -275,10 +275,7 @@ Call asCreateHtml_StepStatus(2)
 			<tr>
 				<td class="cell_field">
 					<% = xItemName %>
-			<tr>
-				<td class="cell_field">
-					<% = apColumnMotoListTbl(1, xIdx) %>
-				</td>
+                </td>
 				<td class="cell_field cell_button">
 					<img src="<% = G_CON_IMG_BTN_SUB_ADD %>" alt="追加" class="img_button" onclick="asjChoiceColumn(<% = xIdx %>);" />
 					<input type="hidden" id="hidColFixType_<% = xIdx %>" value="<% = apColumnMotoListTbl(0, xIdx) %>"  />

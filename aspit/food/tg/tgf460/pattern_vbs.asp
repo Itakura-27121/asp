@@ -1388,28 +1388,33 @@ Dim xStr
 Dim xParameterList
 
     afChkSakiireSakidashiExist = False
-	
-    Set xParameterList = New ParameterList
-    'SQL文
-    xStr = "SELECT"
-    xStr = xStr & " 1"
-    xStr = xStr & " FROM"
-    xStr = xStr & " M_在庫ｺﾝﾄﾛｰﾙ WITH(ROWLOCK)"
-    xStr = xStr & " WHERE 企業CD = ?"
-    xStr = xStr & " AND 単価計算区分 = 3"
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd,8,0)   '企業CD
 
-    Select Case cfIsExistData_CPT(xStr, xParameterList, "afChkSakiireSakidashiExist(pattern_vbs.asp)", apstrLogName, apblnConst_DebugMode)
-        Case SQL_NG
-            apstrMessage = MSG_ERR001
-        Exit Function
-        Case SQL_DATA_NONE
-            apblnSakiireSakidashiExist = false
-        Case Else
-            'SQL_SUCCESS
-            apblnSakiireSakidashiExist = True
-    End Select
+    If Request("rdoDataType") = 1 Then    'ﾃﾞｰﾀ種別:在庫の場合、存在確認
 	
+        Set xParameterList = New ParameterList
+        'SQL文
+        xStr = "SELECT"
+        xStr = xStr & " 1"
+        xStr = xStr & " FROM"
+        xStr = xStr & " M_在庫ｺﾝﾄﾛｰﾙ WITH(ROWLOCK)"
+        xStr = xStr & " WHERE 企業CD = ?"
+        xStr = xStr & " AND 単価計算区分 = 3"
+        Call xParameterList.AddNumeric(aplngLogonKigyoCd,8,0)   '企業CD
+
+        Select Case cfIsExistData_CPT(xStr, xParameterList, "afChkSakiireSakidashiExist(pattern_vbs.asp)", apstrLogName, apblnConst_DebugMode)
+            Case SQL_NG
+                apstrMessage = MSG_ERR001
+            Exit Function
+            Case SQL_DATA_NONE
+                apblnSakiireSakidashiExist = false
+            Case Else
+                'SQL_SUCCESS
+                apblnSakiireSakidashiExist = True
+        End Select
+	Else    'ﾃﾞｰﾀ種別:在庫でない場合、false(存在しない)
+        apblnSakiireSakidashiExist = false
+    End If
+    
     afChkSakiireSakidashiExist = True
 	
 End Function
