@@ -150,15 +150,15 @@ Sub asAjaxMain()
                 Exit Sub
             End If
         
-            '操作監視履歴(終了)
-            '・明細表示終了時 or 帳票表示終了時 にて実施するのでスキップ
-            'If PG_KANSHI="ON" Then
-            '   Call cfSrchWriteEndLog_Param(Left(apstrExeKickDateTime, 19))
-            'End If
-        
             apintResultCode = P_CON_RESULT_CODE_BATCH_PROCESSING_WAIT
     
         End If
+        
+        '操作監視履歴(終了)
+        '・明細表示終了時 or 帳票表示終了時 にて実施するのでスキップ
+        'If PG_KANSHI="ON" Then
+        '   Call cfSrchWriteEndLog_Param(Left(apstrExeKickDateTime, 19))
+        'End If
 
     Else
         '待ち合わせ
