@@ -100,14 +100,23 @@ Sub asAjaxMain()
 '*  備考        : 
 '*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
+    Dim xCount          'W_在庫単価計算対象 登録件数
+    
     '・引継パラメータ
     Dim xblnIsKick     'true：バッチ実行、false：待ち合わせ
+    
+    '--------------------------------------------------------
+    ' 初期値
+    '--------------------------------------------------------
+    xCount = 0
+
 
     '--------------------------------------------------------
     ' 引継値取得
     '--------------------------------------------------------
     xblnIsKick         = apRequestDataMap.GetBool("blnIsKick")
-    
+
+
     If xblnIsKick Then
         'バッチ実行
    
@@ -119,37 +128,37 @@ Sub asAjaxMain()
         '--------------------------------------------------------
         ' W_在庫単価計算対象 登録
         '--------------------------------------------------------
-        If Not afInsertWork_ZaikoTankaBatch() Then
+        If Not afInsertWork_ZaikoTankaBatch(xCount) Then
             Exit Sub
         End If
         
-        ' TODO : W_バッチ実行経過 登録件数 0 なら W_バッチ実行経過登録 と バッチ実行 をスキップ
-        ' TODO : If [W_在庫単価計算対象]->登録件数 > 0  Then
-
-        '--------------------------------------------------------
-        ' W_バッチ実行経過 登録
-        '--------------------------------------------------------
-        If Not afInsertWBatchExecutionProgress() Then
-            Exit Sub
-        End If
-        
-        '--------------------------------------------------------
-        ' バッチ起動
-        '--------------------------------------------------------
-        If Not afKickZaikoTankaBatch() Then
-            Exit Sub
-        End If
-        
-        '操作監視履歴(終了)
-        '・明細表示終了時 or 帳票表示終了時 にて実施するのでスキップ
-        'If PG_KANSHI="ON" Then
-        '   Call cfSrchWriteEndLog_Param(Left(apstrExeKickDateTime, 19))
-        'End If
-        
-        apintResultCode = P_CON_RESULT_CODE_BATCH_PROCESSING_WAIT
+	    Call csMonitorLog("kensakuAjax_kick_zaikoTankaBatch.asp", "W_在庫単価計算対象 登録件数 -> " & xCount)
     
-        ' TODO : W_バッチ実行経過 登録件数 0 なら W_バッチ実行経過登録 と バッチ実行 をスキップ
-        ' TODO : End If
+        If xCount > 0  Then
+
+            '--------------------------------------------------------
+            ' W_バッチ実行経過 登録
+            '--------------------------------------------------------
+            If Not afInsertWBatchExecutionProgress() Then
+                Exit Sub
+            End If
+        
+            '--------------------------------------------------------
+            ' バッチ起動
+            '--------------------------------------------------------
+            If Not afKickZaikoTankaBatch() Then
+                Exit Sub
+            End If
+        
+            '操作監視履歴(終了)
+            '・明細表示終了時 or 帳票表示終了時 にて実施するのでスキップ
+            'If PG_KANSHI="ON" Then
+            '   Call cfSrchWriteEndLog_Param(Left(apstrExeKickDateTime, 19))
+            'End If
+        
+            apintResultCode = P_CON_RESULT_CODE_BATCH_PROCESSING_WAIT
+    
+        End If
 
     Else
         '待ち合わせ
@@ -166,11 +175,11 @@ Sub asAjaxMain()
 End Sub
 
 
-Function afInsertWork_ZaikoTankaBatch()
+Function afInsertWork_ZaikoTankaBatch(ByRef rWorkCount)
 '************************************************************************
 '*  関数名      : Function afInsertWork_ZaikoTankaBatch
 '*  機能概要    : 検索結果を[W_在庫単価計算対象]に登録
-'*  引数        : 無し
+'*  引数        : ByRef rWorkCount [W_在庫単価計算対象]登録件数(OUT)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : ★ コピー元：afInsertWork_MeisaiSearch
 '*              : ★ 以下の点以外、コピー元とロジックが変わらないこと！！
@@ -353,14 +362,14 @@ Function afInsertWork_ZaikoTankaBatch()
                     '★コピー元差分★ ①通常食材の登録（単価計算区分そのままで）
                     If Not afCreateWZaikoTankaCalculateTarget_Rironchi(xTempKigyoCd ,xstrJoinSql ,xstrItemKigyoCD_L ,xstrItemKigyoNM_L ,xstrItemKigyoDisp_R ,xstrItemTenpoNM _
                                                                      , xintDateDiff_JisshiGatudo_ShimeGatudo ,xStrShimeYMD ,xTempKeihiCheckKubun ,xTanaoroshiJisshiGatsudo ,xStrRironchiTanaoroshiTanka ,xTempTankaCalcKubun _
-                                                                     , xTempBumonHacchuBunruiControlFlg ,xTempHacchuBunruiUseDateFrom ,xTempHacchuBunruiUseDateTo ,xintKigyoGetumatuFlg, "0") Then
+                                                                     , xTempBumonHacchuBunruiControlFlg ,xTempHacchuBunruiUseDateFrom ,xTempHacchuBunruiUseDateTo ,xintKigyoGetumatuFlg, "0", rWorkCount) Then
                         Exit Function
                     End If
                 
                     '★コピー元差分★ ②半製品食材の登録（単価計算区分はマスタ単価で）
                     If Not afCreateWZaikoTankaCalculateTarget_Rironchi(xTempKigyoCd ,xstrJoinSql ,xstrItemKigyoCD_L ,xstrItemKigyoNM_L ,xstrItemKigyoDisp_R ,xstrItemTenpoNM _
                                                                      , xintDateDiff_JisshiGatudo_ShimeGatudo ,xStrShimeYMD ,xTempKeihiCheckKubun ,xTanaoroshiJisshiGatsudo ,"" ,P_CON_TANKA_CALC_MASTER _
-                                                                     , xTempBumonHacchuBunruiControlFlg ,xTempHacchuBunruiUseDateFrom ,xTempHacchuBunruiUseDateTo ,xintKigyoGetumatuFlg, "1") Then
+                                                                     , xTempBumonHacchuBunruiControlFlg ,xTempHacchuBunruiUseDateFrom ,xTempHacchuBunruiUseDateTo ,xintKigyoGetumatuFlg, "1", rWorkCount) Then
                         Exit Function
                     End If
                 
@@ -368,7 +377,7 @@ Function afInsertWork_ZaikoTankaBatch()
                     '★コピー元差分★ 通常食材と半製品で単価計算区分が一致するので、一括で登録を行う。
                     If Not afCreateWZaikoTankaCalculateTarget_Rironchi(xTempKigyoCd ,xstrJoinSql ,xstrItemKigyoCD_L ,xstrItemKigyoNM_L ,xstrItemKigyoDisp_R ,xstrItemTenpoNM _
                                                                      , xintDateDiff_JisshiGatudo_ShimeGatudo ,xStrShimeYMD ,xTempKeihiCheckKubun ,xTanaoroshiJisshiGatsudo ,xStrRironchiTanaoroshiTanka ,xTempTankaCalcKubun _
-                                                                     , xTempBumonHacchuBunruiControlFlg ,xTempHacchuBunruiUseDateFrom ,xTempHacchuBunruiUseDateTo ,xintKigyoGetumatuFlg, "") Then
+                                                                     , xTempBumonHacchuBunruiControlFlg ,xTempHacchuBunruiUseDateFrom ,xTempHacchuBunruiUseDateTo ,xintKigyoGetumatuFlg, "", rWorkCount) Then
                         Exit Function
                     End If
                 End If
@@ -1036,7 +1045,8 @@ Function afCreateWZaikoTankaCalculateTarget_Rironchi(vKigyoCd _
                                                    , vstrHacchuBunruiUseDateFrom _
                                                    , vstrHacchuBunruiUseDateTo _
                                                    , vintKigyoGetumatuFlg _
-                                                   , vstrHanseihinKubun)
+                                                   , vstrHanseihinKubun _
+                                                   , ByRef rWorkCount)
 '************************************************************************
 '*  関数名      : Function afCreateWZaikoTankaCalculateTarget_Rironchi
 '*  機能概要    : W_在庫単価計算対象へ、棚卸未実施データを登録
@@ -1057,6 +1067,7 @@ Function afCreateWZaikoTankaCalculateTarget_Rironchi(vKigyoCd _
 '*              : vstrHacchuBunruiUseDateTo             : 発注分類使用期間終了日
 '*              : vintKigyoGetumatuFlg                  : 指定した棚卸実施日がその企業にとっての月末であるかどうかの判断ﾌﾗｸﾞ
 '*              : vstrHanseihinKubun                    : 登録対象の半製品区分（空欄：一括、"0"：通常食材、"1"：半製品）
+'*  引数        : ByRef rWorkCount                      : [W_在庫単価計算対象] 登録件数(OUT)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : ★ コピー元：afCreateSVGTanaoroshiItiranhyo2014_Rironchi
 '*              : ★ ワークへの登録対象がコピー元と差異がないこと！！
@@ -1455,11 +1466,12 @@ Function afCreateWZaikoTankaCalculateTarget_Rironchi(vKigyoCd _
 
     
     xParameterList.CommandTimeout = 120 'タイムアウト時間延長
-    
+
     'INSERT実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afCreateWZaikoTankaCalculateTarget_Rironchi(kensakuAjax_kick_zaikoTankaBatch.asp)")
     Select Case xDBResult.Code
     Case SQL_SUCCESS
+        rWorkCount = xDBResult.RecordCnt
     Case Else
         'SQL_NG
         If xDBResult.IsSystemRetryPossible() Then
