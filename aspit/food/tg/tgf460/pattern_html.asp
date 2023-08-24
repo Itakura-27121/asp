@@ -208,6 +208,7 @@ Dim xDetailFractionKeta '[WM_在庫DLﾊﾟﾀｰﾝ詳細].[端数処理桁数]
 Dim xDetailFractionKbn  '[WM_在庫DLﾊﾟﾀｰﾝ詳細].[端数処理区分]
 
 Dim xItemName           '[M_在庫DLﾊﾟﾀｰﾝ].[項目名]
+Dim xDetailItemName     '置換後の[WM_在庫DLﾊﾟﾀｰﾝ詳細].[対象View項目名]
 
 Dim xIdx
 
@@ -314,8 +315,9 @@ Call asCreateHtml_StepStatus(2)
 			xDetailWkOrder		= apPatternDetailListTbl(1, xIdx)
 			xDetailHeadColName	= apPatternDetailListTbl(2, xIdx)
             xDetailViewColName	= apPatternDetailListTbl(3, xIdx)
+            xDetailItemName     = apPatternDetailListTbl(3, xIdx)
             If (apblnSakiireSakidashiExist) Then
-                xDetailViewColName = Replace(xDetailViewColName,"月別総平均","先入先出法")
+                xDetailItemName = Replace(xDetailViewColName,"月別総平均","先入先出法")
 	        End If
 			xDetailColType		= apPatternDetailListTbl(4, xIdx)
 			xDetailColSysType	= apPatternDetailListTbl(5, xIdx)
@@ -338,7 +340,7 @@ Call asCreateHtml_StepStatus(2)
 					 value="<% = CInt(xDetailWkOrder) * 10 %>" />
 				</td>
 				<td class="cell_field">
-					<% = xDetailViewColName %>
+					<% = xDetailItemName %>
 				</td>
 				<td class="cell_field cell_button">
 					<img src="<% = G_CON_IMG_BTN_SUB_REMOVE %>" alt="解除" class="img_button" onclick="asjDeletePatternMeisai(<% = xIdx %>);" />
@@ -615,8 +617,9 @@ Call asCreateHtml_StepStatus(3)
 			xDetailWkOrder		= apPatternDetailListTbl(1, xIdx)
 			xDetailHeadColName	= apPatternDetailListTbl(2, xIdx)
             xDetailViewColName	= apPatternDetailListTbl(3, xIdx)
+            xDetailItemName  	= apPatternDetailListTbl(3, xIdx)
             If (apblnSakiireSakidashiExist) Then
-                xDetailViewColName = Replace(xDetailViewColName,"月別総平均","先入先出法")
+                xDetailItemName = Replace(xDetailViewColName,"月別総平均","先入先出法")
             End If
 			xDetailColType		= apPatternDetailListTbl(4, xIdx)
 			xDetailColSysType	= apPatternDetailListTbl(5, xIdx)
@@ -651,7 +654,7 @@ Call asCreateHtml_StepStatus(3)
 				 value="<% = xDetailHeadColName %>" />
 			</td>
 			<td class="cell_field" nowrap>
-				<% = xDetailViewColName %>
+				<% = xDetailItemName %>
 				<input type="hidden" name="hidViewColName_<% = xIdx %>" id="hidViewColName_<% = xIdx %>" value="<% = xDetailViewColName %>" />
 			</td>
 			<td class="cell_field" nowrap>
