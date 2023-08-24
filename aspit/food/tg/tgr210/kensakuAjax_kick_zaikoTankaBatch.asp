@@ -1067,7 +1067,7 @@ Function afCreateWZaikoTankaCalculateTarget_Rironchi(vKigyoCd _
 '*              : vstrHacchuBunruiUseDateTo             : 発注分類使用期間終了日
 '*              : vintKigyoGetumatuFlg                  : 指定した棚卸実施日がその企業にとっての月末であるかどうかの判断ﾌﾗｸﾞ
 '*              : vstrHanseihinKubun                    : 登録対象の半製品区分（空欄：一括、"0"：通常食材、"1"：半製品）
-'*  引数        : ByRef rWorkCount                      : [W_在庫単価計算対象] 登録件数(OUT)
+'*              : ByRef rWorkCount                      : [W_在庫単価計算対象] 登録件数(OUT)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : ★ コピー元：afCreateSVGTanaoroshiItiranhyo2014_Rironchi
 '*              : ★ ワークへの登録対象がコピー元と差異がないこと！！
