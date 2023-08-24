@@ -358,9 +358,6 @@ On Error Resume Next
 	xSql = xSql & "     , 受注金額"
 	xSql = xSql & "     , 受注ﾌﾗｸﾞ"
 	xSql = xSql & "     , 最終締時間"
-	If apintEigyoshoCD <> 9999 Then
-		xSql = xSql & "     , ﾁｪｯｸﾌﾗｸﾞ  "
-	End If
 	'発注コメント使用可能時のみ
 	If CStr(Request("chkHattyuComment")) Then
 		xSql = xSql & "     , 発注コメント表示区分  "
@@ -421,9 +418,6 @@ On Error Resume Next
 	Case P_CON_HIDUKESITEI_NOUHINBI, P_CON_HIDUKESITEI_PICKINGBI
 		xSql = xSql & "     , '' AS 最終締時間"
 	End Select
-	If apintEigyoshoCD <> 9999 Then
-		xSql = xSql & "     , IsNull(chk_Cd, 0)"
-	End If
 	'発注コメント使用可能時のみ
 	If CStr(Request("chkHattyuComment")) Then
 		xSql = xSql & "     , (CASE WHEN M_取引設定.発注時ｺﾒﾝﾄ使用区分 IS NULL THEN 0 ELSE (CASE WHEN H_発注コメントF.企業CD IS NULL THEN 1 ELSE 2 END) END) AS 発注ｺﾒﾝﾄ表示区分 "
