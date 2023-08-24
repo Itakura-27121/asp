@@ -358,7 +358,6 @@ On Error Resume Next
 	xSql = xSql & "     , 受注金額"
 	xSql = xSql & "     , 受注ﾌﾗｸﾞ"
 	xSql = xSql & "     , 最終締時間"
-	xSql = xSql & "     , ﾁｪｯｸﾌﾗｸﾞ  "
 	'発注コメント使用可能時のみ
 	If CStr(Request("chkHattyuComment")) Then
 		xSql = xSql & "     , 発注コメント表示区分  "
@@ -419,7 +418,6 @@ On Error Resume Next
 	Case P_CON_HIDUKESITEI_NOUHINBI, P_CON_HIDUKESITEI_PICKINGBI
 		xSql = xSql & "     , '' AS 最終締時間"
 	End Select
-	xSql = xSql & "     , IsNull(chk_Cd, 0)"
 	'発注コメント使用可能時のみ
 	If CStr(Request("chkHattyuComment")) Then
 		xSql = xSql & "     , (CASE WHEN M_取引設定.発注時ｺﾒﾝﾄ使用区分 IS NULL THEN 0 ELSE (CASE WHEN H_発注コメントF.企業CD IS NULL THEN 1 ELSE 2 END) END) AS 発注ｺﾒﾝﾄ表示区分 "
@@ -484,79 +482,78 @@ On Error Resume Next
 	xSql = xSql & "    ON M_企業仕入先.企業CD = H_発注締管理F.企業CD"
 	xSql = xSql & "   AND M_企業仕入先.仕入先CD = H_発注締管理F.仕入先CD"
 	xSql = xSql & "   AND 日付範囲.日付 = H_発注締管理F.発注締日"
-	xSql = xSql & "     LEFT JOIN ( "
-	xSql = xSql & "         SELECT"
-	xSql = xSql & "             企業CD"
-	xSql = xSql & "             , 店舗CD"
-	xSql = xSql & "             , 仕入先CD"
-	xSql = xSql & "             , 営業所CD"
-	xSql = xSql & "             , 0 AS CHK_CD"
-	xSql = xSql & "             , 日付"
-	xSql = xSql & "         FROM"
-	xSql = xSql & "             M_仕入先営業所設定 "
-	xSql = xSql & "              CROSS JOIN"
-	xSql = xSql & "                  (SELECT 年月日 AS 日付 FROM Z_年月日 WITH(NOLOCK) WHERE 年月日 BETWEEN '" & xHidukeHaniFrom & "' AND '" & xHidukeHaniTo & "') 日付範囲 "
-	xSql = xSql & "         WHERE"
-	xSql = xSql & "             仕入先CD = " & Session("wk_ComCD")
-	xSql = xSql & "         UNION "
-	xSql = xSql & "         SELECT DISTINCT"
-	xSql = xSql & "             S_入出荷予定伝票HF.企業CD"
-	xSql = xSql & "             , S_入出荷予定伝票HF.店舗CD"
-	xSql = xSql & "             , S_入出荷予定伝票HF.仕入先CD"
-	xSql = xSql & "             , 仕入先営業所CD AS 営業所CD"
-	xSql = xSql & "             , 1 AS CHK_CD "
-	Select Case Cint(Request("rdoHidukeSitei"))
-	Case P_CON_HIDUKESITEI_JUTYUBI
-		xSql = xSql & "              , S_入出荷予定伝票HF.発注日 日付"
-	Case P_CON_HIDUKESITEI_NOUHINBI, P_CON_HIDUKESITEI_PICKINGBI
-		xSql = xSql & "              , S_入出荷予定伝票HF.仕入日 日付"
-	End Select
-	xSql = xSql & "         FROM"
-	xSql = xSql & "             S_入出荷予定伝票HF"
-	xSql = xSql & "             , M_仕入先営業所設定 "
-    If Not CStr(Request("chkHaisoSyuyakuFlg")) or Cint(Request("rdoHidukeSitei")) = P_CON_HIDUKESITEI_PICKINGBI _
-    											 or ( apintHacchuKbnFlg = 1 AND CDbl(cfNullToDefault(Request("hidHacchuKbn"),0)) <> P_CON_HATTYU_KBN_ALL ) Then
-        '配送パターン集約OFFまたはﾋﾟｯｷﾝｸﾞ日検索の場合 または、発注区分対象が"全て"以外の場合
-    	xSql = xSql & "             ,S_入出荷予定伝票ｻﾌﾞHF "
-	End If
-	xSql = xSql & "         WHERE"
-	xSql = xSql & "             S_入出荷予定伝票HF.仕入先CD = " & Session("wk_ComCD")
-	Select Case Cint(Request("rdoHidukeSitei"))
-	Case P_CON_HIDUKESITEI_JUTYUBI
-		xSql = xSql & "             AND 発注日 BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
-	Case P_CON_HIDUKESITEI_NOUHINBI
-		xSql = xSql & "             AND 仕入日 BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
-		If Not CStr(Request("chkDenpyo")) Then
-			xSql = xSql & "             AND 発注日 <> '' "
-		End If
-	Case P_CON_HIDUKESITEI_PICKINGBI
-		xSql = xSql & "             AND ISNULL(ﾋﾟｯｷﾝｸﾞ日, 仕入日) BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
-		If Not CStr(Request("chkDenpyo")) Then
-			xSql = xSql & "             AND 発注日 <> '' "
-		End If
-	End Select
-	xSql = xSql & "             AND 発注日 IS NOT NULL "
-    If CStr(Request("SHaisoPatternSelector")) <> "-999" Then
-    	xSql = xSql & "             AND S_入出荷予定伝票ｻﾌﾞHF.配送ﾊﾟﾀｰﾝCD IN (" & Request("SHaisoPatternSelector") & ")"
-    End If
 	If apintEigyoshoCD <> 9999 Then
+		xSql = xSql & "     LEFT JOIN ( "
+		xSql = xSql & "         SELECT"
+		xSql = xSql & "             企業CD"
+		xSql = xSql & "             , 店舗CD"
+		xSql = xSql & "             , 仕入先CD"
+		xSql = xSql & "             , 営業所CD"
+		xSql = xSql & "             , 0 AS CHK_CD"
+		xSql = xSql & "             , 日付"
+		xSql = xSql & "         FROM"
+		xSql = xSql & "             M_仕入先営業所設定 "
+		xSql = xSql & "              CROSS JOIN"
+		xSql = xSql & "                  (SELECT 年月日 AS 日付 FROM Z_年月日 WITH(NOLOCK) WHERE 年月日 BETWEEN '" & xHidukeHaniFrom & "' AND '" & xHidukeHaniTo & "') 日付範囲 "
+		xSql = xSql & "         WHERE"
+		xSql = xSql & "             仕入先CD = " & Session("wk_ComCD")
+		xSql = xSql & "         UNION "
+		xSql = xSql & "         SELECT DISTINCT"
+		xSql = xSql & "             S_入出荷予定伝票HF.企業CD"
+		xSql = xSql & "             , S_入出荷予定伝票HF.店舗CD"
+		xSql = xSql & "             , S_入出荷予定伝票HF.仕入先CD"
+		xSql = xSql & "             , 仕入先営業所CD AS 営業所CD"
+		xSql = xSql & "             , 1 AS CHK_CD "
+		Select Case Cint(Request("rdoHidukeSitei"))
+		Case P_CON_HIDUKESITEI_JUTYUBI
+			xSql = xSql & "              , S_入出荷予定伝票HF.発注日 日付"
+		Case P_CON_HIDUKESITEI_NOUHINBI, P_CON_HIDUKESITEI_PICKINGBI
+			xSql = xSql & "              , S_入出荷予定伝票HF.仕入日 日付"
+		End Select
+		xSql = xSql & "         FROM"
+		xSql = xSql & "             S_入出荷予定伝票HF"
+		xSql = xSql & "             , M_仕入先営業所設定 "
+		If Not CStr(Request("chkHaisoSyuyakuFlg")) or Cint(Request("rdoHidukeSitei")) = P_CON_HIDUKESITEI_PICKINGBI _
+													or ( apintHacchuKbnFlg = 1 AND CDbl(cfNullToDefault(Request("hidHacchuKbn"),0)) <> P_CON_HATTYU_KBN_ALL ) Then
+			'配送パターン集約OFFまたはﾋﾟｯｷﾝｸﾞ日検索の場合 または、発注区分対象が"全て"以外の場合
+			xSql = xSql & "             ,S_入出荷予定伝票ｻﾌﾞHF "
+		End If
+		xSql = xSql & "         WHERE"
+		xSql = xSql & "             S_入出荷予定伝票HF.仕入先CD = " & Session("wk_ComCD")
+		Select Case Cint(Request("rdoHidukeSitei"))
+		Case P_CON_HIDUKESITEI_JUTYUBI
+			xSql = xSql & "             AND 発注日 BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
+		Case P_CON_HIDUKESITEI_NOUHINBI
+			xSql = xSql & "             AND 仕入日 BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
+			If Not CStr(Request("chkDenpyo")) Then
+				xSql = xSql & "             AND 発注日 <> '' "
+			End If
+		Case P_CON_HIDUKESITEI_PICKINGBI
+			xSql = xSql & "             AND ISNULL(ﾋﾟｯｷﾝｸﾞ日, 仕入日) BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
+			If Not CStr(Request("chkDenpyo")) Then
+				xSql = xSql & "             AND 発注日 <> '' "
+			End If
+		End Select
+		xSql = xSql & "             AND 発注日 IS NOT NULL "
+		If CStr(Request("SHaisoPatternSelector")) <> "-999" Then
+			xSql = xSql & "             AND S_入出荷予定伝票ｻﾌﾞHF.配送ﾊﾟﾀｰﾝCD IN (" & Request("SHaisoPatternSelector") & ")"
+		End If
 		xSql = xSql & "             AND 仕入先営業所CD = " & apintEigyoshoCD
+		xSql = xSql & "             AND S_入出荷予定伝票HF.企業CD = M_仕入先営業所設定.企業CD "
+		xSql = xSql & "             AND S_入出荷予定伝票HF.店舗CD = M_仕入先営業所設定.店舗CD "
+		xSql = xSql & "             AND S_入出荷予定伝票HF.仕入先CD = M_仕入先営業所設定.仕入先CD "
+		xSql = xSql & "             AND S_入出荷予定伝票HF.仕入先営業所CD <> M_仕入先営業所設定.営業所CD"
+		If Not CStr(Request("chkHaisoSyuyakuFlg")) or Cint(Request("rdoHidukeSitei")) = P_CON_HIDUKESITEI_PICKINGBI Then
+			'配送パターン集約OFFまたはﾋﾟｯｷﾝｸﾞ日検索の場合
+			xSql = xSql & "             AND S_入出荷予定伝票HF.企業CD = S_入出荷予定伝票ｻﾌﾞHF.企業CD "
+			xSql = xSql & "             AND S_入出荷予定伝票HF.企業伝票番号 = S_入出荷予定伝票ｻﾌﾞHF.企業伝票番号 "
+		End If
+		xSql = xSql & "     ) TMP_営業所 "
+		xSql = xSql & "         ON M_店舗仕入先選択.企業CD = TMP_営業所.企業CD "
+		xSql = xSql & "         AND M_店舗仕入先選択.店舗CD = TMP_営業所.店舗CD "
+		xSql = xSql & "         AND M_店舗仕入先選択.仕入先CD = TMP_営業所.仕入先CD"
+		xSql = xSql & "         AND 日付範囲.日付 = TMP_営業所.日付"
 	End If
-	xSql = xSql & "             AND S_入出荷予定伝票HF.企業CD = M_仕入先営業所設定.企業CD "
-	xSql = xSql & "             AND S_入出荷予定伝票HF.店舗CD = M_仕入先営業所設定.店舗CD "
-	xSql = xSql & "             AND S_入出荷予定伝票HF.仕入先CD = M_仕入先営業所設定.仕入先CD "
-	xSql = xSql & "             AND S_入出荷予定伝票HF.仕入先営業所CD <> M_仕入先営業所設定.営業所CD"
-    If Not CStr(Request("chkHaisoSyuyakuFlg")) or Cint(Request("rdoHidukeSitei")) = P_CON_HIDUKESITEI_PICKINGBI Then
-        '配送パターン集約OFFまたはﾋﾟｯｷﾝｸﾞ日検索の場合
-	    xSql = xSql & "             AND S_入出荷予定伝票HF.企業CD = S_入出荷予定伝票ｻﾌﾞHF.企業CD "
-	    xSql = xSql & "             AND S_入出荷予定伝票HF.企業伝票番号 = S_入出荷予定伝票ｻﾌﾞHF.企業伝票番号 "
-    End If
-	xSql = xSql & "     ) TMP_営業所 "
-	xSql = xSql & "         ON M_店舗仕入先選択.企業CD = TMP_営業所.企業CD "
-	xSql = xSql & "         AND M_店舗仕入先選択.店舗CD = TMP_営業所.店舗CD "
-	xSql = xSql & "         AND M_店舗仕入先選択.仕入先CD = TMP_営業所.仕入先CD"
-	xSql = xSql & "         AND 日付範囲.日付 = TMP_営業所.日付"
-
 	xSql = xSql & "  LEFT JOIN"
 	xSql = xSql & "       ("
 	xSql = xSql & "         SELECT"
@@ -4648,55 +4645,54 @@ On Error Resume Next
 	xSql = xSql & "  LEFT JOIN"
 	xSql = xSql & "       M_企業"
 	xSql = xSql & "    ON S_入出荷予定伝票HF.企業CD = M_企業.企業CD"
-	xSql = xSql & "  LEFT JOIN"
-	xSql = xSql & "       (SELECT 企業CD,店舗CD,仕入先CD,営業所CD,0 as chk_Cd FROM M_仕入先営業所設定 WHERE 仕入先CD =" & Session("wk_ComCD")
-	xSql = xSql & "            UNION"
-	xSql = xSql & "        SELECT S_入出荷予定伝票HF.企業CD,S_入出荷予定伝票HF.店舗CD,S_入出荷予定伝票HF.仕入先CD,仕入先営業所CD as 営業所CD,1 as chk_Cd "
-	xSql = xSql & " 		 FROM S_入出荷予定伝票HF ,M_仕入先営業所設定"
-    If Cint(Request("rdoHidukeSitei")) = P_CON_HIDUKESITEI_PICKINGBI Then
-	    xSql = xSql & " 		    , S_入出荷予定伝票ｻﾌﾞHF"
-    End If
-	xSql = xSql & " 		WHERE S_入出荷予定伝票HF.仕入先CD =" & Session("wk_ComCD")
-	Select Case Cint(Request("rdoHidukeSitei"))
-		Case P_CON_HIDUKESITEI_JUTYUBI
-		'受注日
-			If Cint(Request("Phase")) = P_CON_PHASE_PREVIEW Then
-				xSql = xSql & "       AND 発注日 BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
-			End If
-
-		Case P_CON_HIDUKESITEI_NOUHINBI
-		'納品日
-			If Cint(Request("Phase")) = P_CON_PHASE_PREVIEW Then
-				xSql = xSql & "       AND 仕入日 BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
-			End If
-			If Not CStr(Request("chkDenpyo")) Then
-				xSql = xSql & "       AND 発注日 <> '' AND 発注日 IS NOT NULL"
-			End If
-		Case P_CON_HIDUKESITEI_PICKINGBI
-		'ﾋﾟｯｷﾝｸﾞ日
-			If Cint(Request("Phase")) = P_CON_PHASE_PREVIEW Then
-				xSql = xSql & "       AND ISNULL(ﾋﾟｯｷﾝｸﾞ日, 仕入日) BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
-			End If
-			If Not CStr(Request("chkDenpyo")) Then
-				xSql = xSql & "       AND 発注日 <> '' AND 発注日 IS NOT NULL"
-			End If
-	End Select
 	If apintEigyoshoCD <> 9999 Then
-		xSql = xSql & "           AND 仕入先営業所CD =" & apintEigyoshoCD
-	End If
-	xSql = xSql & "           AND S_入出荷予定伝票HF.企業CD = M_仕入先営業所設定.企業CD"
-	xSql = xSql & "           AND S_入出荷予定伝票HF.店舗CD = M_仕入先営業所設定.店舗CD"
-	xSql = xSql & "           AND S_入出荷予定伝票HF.仕入先CD = M_仕入先営業所設定.仕入先CD"
-	xSql = xSql & "           AND S_入出荷予定伝票HF.仕入先営業所CD <> M_仕入先営業所設定.営業所CD"
-    If Cint(Request("rdoHidukeSitei")) = P_CON_HIDUKESITEI_PICKINGBI Then
-	    xSql = xSql & "             AND S_入出荷予定伝票HF.企業CD = S_入出荷予定伝票ｻﾌﾞHF.企業CD "
-	    xSql = xSql & "             AND S_入出荷予定伝票HF.企業伝票番号 = S_入出荷予定伝票ｻﾌﾞHF.企業伝票番号 "
-    End If
-	xSql = xSql & "       ) TMP_営業所"
-	xSql = xSql & "    ON S_入出荷予定伝票HF.企業CD = TMP_営業所.企業CD"
-	xSql = xSql & "   AND S_入出荷予定伝票HF.店舗CD = TMP_営業所.店舗CD"
-	xSql = xSql & "   AND S_入出荷予定伝票HF.仕入先CD = TMP_営業所.仕入先CD"
+		xSql = xSql & "  LEFT JOIN"
+		xSql = xSql & "       (SELECT 企業CD,店舗CD,仕入先CD,営業所CD,0 as chk_Cd FROM M_仕入先営業所設定 WHERE 仕入先CD =" & Session("wk_ComCD")
+		xSql = xSql & "            UNION"
+		xSql = xSql & "        SELECT S_入出荷予定伝票HF.企業CD,S_入出荷予定伝票HF.店舗CD,S_入出荷予定伝票HF.仕入先CD,仕入先営業所CD as 営業所CD,1 as chk_Cd "
+		xSql = xSql & " 		 FROM S_入出荷予定伝票HF ,M_仕入先営業所設定"
+		If Cint(Request("rdoHidukeSitei")) = P_CON_HIDUKESITEI_PICKINGBI Then
+			xSql = xSql & " 		    , S_入出荷予定伝票ｻﾌﾞHF"
+		End If
+		xSql = xSql & " 		WHERE S_入出荷予定伝票HF.仕入先CD =" & Session("wk_ComCD")
+		Select Case Cint(Request("rdoHidukeSitei"))
+			Case P_CON_HIDUKESITEI_JUTYUBI
+			'受注日
+				If Cint(Request("Phase")) = P_CON_PHASE_PREVIEW Then
+					xSql = xSql & "       AND 発注日 BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
+				End If
 
+			Case P_CON_HIDUKESITEI_NOUHINBI
+			'納品日
+				If Cint(Request("Phase")) = P_CON_PHASE_PREVIEW Then
+					xSql = xSql & "       AND 仕入日 BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
+				End If
+				If Not CStr(Request("chkDenpyo")) Then
+					xSql = xSql & "       AND 発注日 <> '' AND 発注日 IS NOT NULL"
+				End If
+			Case P_CON_HIDUKESITEI_PICKINGBI
+			'ﾋﾟｯｷﾝｸﾞ日
+				If Cint(Request("Phase")) = P_CON_PHASE_PREVIEW Then
+					xSql = xSql & "       AND ISNULL(ﾋﾟｯｷﾝｸﾞ日, 仕入日) BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
+				End If
+				If Not CStr(Request("chkDenpyo")) Then
+					xSql = xSql & "       AND 発注日 <> '' AND 発注日 IS NOT NULL"
+				End If
+		End Select
+		xSql = xSql & "           AND 仕入先営業所CD =" & apintEigyoshoCD
+		xSql = xSql & "           AND S_入出荷予定伝票HF.企業CD = M_仕入先営業所設定.企業CD"
+		xSql = xSql & "           AND S_入出荷予定伝票HF.店舗CD = M_仕入先営業所設定.店舗CD"
+		xSql = xSql & "           AND S_入出荷予定伝票HF.仕入先CD = M_仕入先営業所設定.仕入先CD"
+		xSql = xSql & "           AND S_入出荷予定伝票HF.仕入先営業所CD <> M_仕入先営業所設定.営業所CD"
+		If Cint(Request("rdoHidukeSitei")) = P_CON_HIDUKESITEI_PICKINGBI Then
+			xSql = xSql & "             AND S_入出荷予定伝票HF.企業CD = S_入出荷予定伝票ｻﾌﾞHF.企業CD "
+			xSql = xSql & "             AND S_入出荷予定伝票HF.企業伝票番号 = S_入出荷予定伝票ｻﾌﾞHF.企業伝票番号 "
+		End If
+		xSql = xSql & "       ) TMP_営業所"
+		xSql = xSql & "    ON S_入出荷予定伝票HF.企業CD = TMP_営業所.企業CD"
+		xSql = xSql & "   AND S_入出荷予定伝票HF.店舗CD = TMP_営業所.店舗CD"
+		xSql = xSql & "   AND S_入出荷予定伝票HF.仕入先CD = TMP_営業所.仕入先CD"
+	End If
 	'**** WHERE ************************
 	xSql = xSql & " WHERE S_入出荷予定伝票HF.仕入先CD = " & Session("wk_ComCd")
 	If apintEigyoshoCD <> 9999 Then
@@ -6024,38 +6020,38 @@ Function afDownLoad()
 	xSql = xSql & " ) AS VJ_受注データDL2 "
 	
 	'**** JOIN **********************
-	xSql = xSql & "  LEFT JOIN"
-	xSql = xSql & "       (SELECT 企業CD,店舗CD,仕入先CD,営業所CD,0 as chk_Cd FROM M_仕入先営業所設定 WITH(NOLOCK) WHERE 仕入先CD =" & Session("wk_ComCD")
-	xSql = xSql & "            UNION"
-	xSql = xSql & "        SELECT S_入出荷予定伝票HF.企業CD,S_入出荷予定伝票HF.店舗CD,S_入出荷予定伝票HF.仕入先CD,仕入先営業所CD AS 営業所CD,1 AS chk_Cd "
-	xSql = xSql & "          FROM S_入出荷予定伝票HF WITH(NOLOCK) ,M_仕入先営業所設定 WITH(NOLOCK)"
-	xSql = xSql & "         WHERE S_入出荷予定伝票HF.仕入先CD =" & Session("wk_ComCD")
-	Select Case Cint(Request("hidrdoHidukeSitei"))
-	Case P_CON_HIDUKESITEI_JUTYUBI
-		Select Case Cint(Request("Phase"))
-		Case P_CON_PHASE_PREVIEW
-			xSql = xSql & "       AND 発注日 BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
-		End Select
-	Case P_CON_HIDUKESITEI_NOUHINBI
-		Select Case Cint(Request("Phase"))
-		Case P_CON_PHASE_PREVIEW
-			xSql = xSql & "       AND 仕入日 BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
-		End Select
-		If Not CStr(Request("hidchkDenpyo")) Then
-			xSql = xSql & "   AND 発注日 <> ''"
-		End If
-	End Select
 	If apintEigyoshoCD <> 9999 Then
+		xSql = xSql & "  LEFT JOIN"
+		xSql = xSql & "       (SELECT 企業CD,店舗CD,仕入先CD,営業所CD,0 as chk_Cd FROM M_仕入先営業所設定 WITH(NOLOCK) WHERE 仕入先CD =" & Session("wk_ComCD")
+		xSql = xSql & "            UNION"
+		xSql = xSql & "        SELECT S_入出荷予定伝票HF.企業CD,S_入出荷予定伝票HF.店舗CD,S_入出荷予定伝票HF.仕入先CD,仕入先営業所CD AS 営業所CD,1 AS chk_Cd "
+		xSql = xSql & "          FROM S_入出荷予定伝票HF WITH(NOLOCK) ,M_仕入先営業所設定 WITH(NOLOCK)"
+		xSql = xSql & "         WHERE S_入出荷予定伝票HF.仕入先CD =" & Session("wk_ComCD")
+		Select Case Cint(Request("hidrdoHidukeSitei"))
+		Case P_CON_HIDUKESITEI_JUTYUBI
+			Select Case Cint(Request("Phase"))
+			Case P_CON_PHASE_PREVIEW
+				xSql = xSql & "       AND 発注日 BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
+			End Select
+		Case P_CON_HIDUKESITEI_NOUHINBI
+			Select Case Cint(Request("Phase"))
+			Case P_CON_PHASE_PREVIEW
+				xSql = xSql & "       AND 仕入日 BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
+			End Select
+			If Not CStr(Request("hidchkDenpyo")) Then
+				xSql = xSql & "   AND 発注日 <> ''"
+			End If
+		End Select
 		xSql = xSql & "           AND 仕入先営業所CD =" & apintEigyoshoCD
+		xSql = xSql & "           AND S_入出荷予定伝票HF.企業CD = M_仕入先営業所設定.企業CD"
+		xSql = xSql & "           AND S_入出荷予定伝票HF.店舗CD = M_仕入先営業所設定.店舗CD"
+		xSql = xSql & "           AND S_入出荷予定伝票HF.仕入先CD = M_仕入先営業所設定.仕入先CD"
+		xSql = xSql & "           AND S_入出荷予定伝票HF.仕入先営業所CD <> M_仕入先営業所設定.営業所CD"
+		xSql = xSql & "       ) TMP_営業所"
+		xSql = xSql & "    ON VJ_受注データDL2.発注企業コード = TMP_営業所.企業CD"
+		xSql = xSql & "   AND VJ_受注データDL2.店舗コード = TMP_営業所.店舗CD"
+		xSql = xSql & "   AND VJ_受注データDL2.受注企業コード = TMP_営業所.仕入先CD"
 	End If
-	xSql = xSql & "           AND S_入出荷予定伝票HF.企業CD = M_仕入先営業所設定.企業CD"
-	xSql = xSql & "           AND S_入出荷予定伝票HF.店舗CD = M_仕入先営業所設定.店舗CD"
-	xSql = xSql & "           AND S_入出荷予定伝票HF.仕入先CD = M_仕入先営業所設定.仕入先CD"
-	xSql = xSql & "           AND S_入出荷予定伝票HF.仕入先営業所CD <> M_仕入先営業所設定.営業所CD"
-	xSql = xSql & "       ) TMP_営業所"
-	xSql = xSql & "    ON VJ_受注データDL2.発注企業コード = TMP_営業所.企業CD"
-	xSql = xSql & "   AND VJ_受注データDL2.店舗コード = TMP_営業所.店舗CD"
-	xSql = xSql & "   AND VJ_受注データDL2.受注企業コード = TMP_営業所.仕入先CD"
 	'**** WHERE **********************
 	xSql = xSql & " WHERE 受注企業コード = " & CLng(Session("WK_ComCD"))
 	If apintEigyoshoCD <> 9999 Then
