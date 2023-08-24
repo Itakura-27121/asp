@@ -553,6 +553,9 @@ function asMeisaiSearch() {
     <%' ajaxWait画像を表示 '%>
     afAjaxWaitShow()
 
+    <%' 明細Divをクリア '%>
+    $("#divMeisai").html("");
+
     <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に明細を表示する '%>
     var xCallBack = function (vExeKickDateTime) {
         <%' 発注セレクト内の値を全て取得する %>
@@ -570,8 +573,6 @@ function asMeisaiSearch() {
         xDataMap["strShuturyokuTanniMeisho"] = afAjaxSearch_EscapeSJIS($("label[for=" + $("input[name=intShuturyokuTanni]:checked").attr("id") + "]").text().trim());
         xDataMap["strExeKickDateTime"] = vExeKickDateTime;  <%' バッチ実行日時は在庫単価計算ワーク取得に必要 '%>
         asDebugShowMap(xDataMap, "asMeisaiSearch")
-        <%' 明細Divをクリア '%>
-        $("#divMeisai").html("");
 
         <%' Ajax実行 '%>
         csAspitLoad({
@@ -678,19 +679,21 @@ function asPreview() {
 	
     <%' ajaxWait画像を表示 '%>
     afAjaxWaitShow()
+    
+    <%'帳票設定 '%>
+	$("#hidPage").val(csLoadCookie('hidPage'));
+    $("#hidDate").val(csLoadCookie('hidDate'));
+    $("#hidTime").val(csLoadCookie('hidTime'));
+    
+    <%' 明細Divをクリア '%>
+    $("#divMeisai").html("");
 
     <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に帳票を表示する '%>
     var xCallBack = function (vExeKickDateTime) {
-        <%'帳票設定 '%>
-	    $("#hidPage").val(csLoadCookie('hidPage'));
-	    $("#hidDate").val(csLoadCookie('hidDate'));
-	    $("#hidTime").val(csLoadCookie('hidTime'));
 	    <%'パラメータ取得 '%>
 	    var xDataMap = apKensakuParameter.getDataMap();
 	    xDataMap["strExeKickDateTime"] = vExeKickDateTime;  <%' バッチ実行日時は在庫単価計算ワーク取得に必要 '%>
 	    asDebugShowMap(xDataMap, "asPreview")
-	    <%' 明細Divをクリア '%>
-	    $("#divMeisai").html("");
         
 	    <%' Ajax実行 '%>
         as_Ajax_Preview("asPreview", xDataMap);
