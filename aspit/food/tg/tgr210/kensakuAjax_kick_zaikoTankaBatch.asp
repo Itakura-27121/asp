@@ -366,12 +366,12 @@ Function afInsertWork_ZaikoTankaBatch(ByRef rWorkCount)
                         Exit Function
                     End If
                 
-                    '★コピー元差分★ ②半製品食材の登録（単価計算区分はマスタ単価で）
-                    If Not afCreateWZaikoTankaCalculateTarget_Rironchi(xTempKigyoCd ,xstrJoinSql ,xstrItemKigyoCD_L ,xstrItemKigyoNM_L ,xstrItemKigyoDisp_R ,xstrItemTenpoNM _
-                                                                     , xintDateDiff_JisshiGatudo_ShimeGatudo ,xStrShimeYMD ,xTempKeihiCheckKubun ,xTanaoroshiJisshiGatsudo ,"" ,P_CON_TANKA_CALC_MASTER _
-                                                                     , xTempBumonHacchuBunruiControlFlg ,xTempHacchuBunruiUseDateFrom ,xTempHacchuBunruiUseDateTo ,xintKigyoGetumatuFlg, "1", rWorkCount) Then
-                        Exit Function
-                    End If
+                    '★コピー元差分★ ②半製品食材の登録は不要（単価計算区分は マスタ単価 固定のため）
+                    'If Not afCreateWZaikoTankaCalculateTarget_Rironchi(xTempKigyoCd ,xstrJoinSql ,xstrItemKigyoCD_L ,xstrItemKigyoNM_L ,xstrItemKigyoDisp_R ,xstrItemTenpoNM _
+                    '                                                 , xintDateDiff_JisshiGatudo_ShimeGatudo ,xStrShimeYMD ,xTempKeihiCheckKubun ,xTanaoroshiJisshiGatsudo ,"" ,P_CON_TANKA_CALC_MASTER _
+                    '                                                 , xTempBumonHacchuBunruiControlFlg ,xTempHacchuBunruiUseDateFrom ,xTempHacchuBunruiUseDateTo ,xintKigyoGetumatuFlg, "1", rWorkCount) Then
+                    '    Exit Function
+                    'End If
                 
                 Else
                     '★コピー元差分★ 通常食材と半製品で単価計算区分が一致するので、一括で登録を行う。
