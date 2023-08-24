@@ -131,13 +131,10 @@ Sub asMain_MeisaiSearch()
 '*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
     Dim xstrWorkCreateDate  '操作監視履歴 記録用 日時
-    xstrWorkCreateDate = cfSetDatetime()
-
-	'操作監視履歴(検索開始)
-    '・在庫単価計算共通バッチ実行直前に実施済みなのでスキップ
-	'If PG_KANSHI = "ON" Then
-	'	 Call cfSrchWriteLog_Param(xstrWorkCreateDate)
-	'End If
+    
+    '直前で在庫単価計算共通バッチが実行された場合、apstrExeKickDateTime で操作監視履歴が開始済み
+    xstrWorkCreateDate = cfIIf(apstrExeKickDateTime <> "", Left(apstrExeKickDateTime, 19), cfSetDatetime())
+    
     
     If apstrSourceId = "" Then
         Call csCollectOperationLog("検索実行")
@@ -213,6 +210,14 @@ Sub asMain_MeisaiSearch()
     	' 検索ボタン押下時モニターログ出力(END)
         '--------------------------------------------------------
 	    Call csMonitorLog("kensakuLoad_meisai.asp", "END")
+    Else
+        '前ページに戻る、次ページに進む
+   
+        '操作監視履歴(検索開始)
+        If PG_KANSHI="ON" Then
+            Call cfSrchWriteLog_Param(xstrWorkCreateDate)
+        End If
+
     End If
     
     '--------------------------------------------------------
@@ -237,7 +242,7 @@ Sub asMain_MeisaiSearch()
     
 	'操作監視履歴(検索終了)
 	If PG_KANSHI="ON" Then
-		Call cfSrchWriteEndLog_Param(Left(apstrExeKickDateTime, 19))
+		Call cfSrchWriteEndLog_Param(xstrWorkCreateDate)
 	End If
     
 End Sub

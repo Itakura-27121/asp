@@ -112,14 +112,9 @@ Sub asMain_Preview()
     Dim xWhichRpt
     Dim xobjSvfAccessor
     Dim xResultCode
-        
-    xstrWorkCreateDate = cfSetDatetime()
     
-    '操作監視履歴(検索開始)
-    '・在庫単価計算共通バッチ実行直前に実施済みなのでスキップ
-    'If PG_KANSHI = "ON" Then
-    '    Call cfSrchWriteLog_Param(xstrWorkCreateDate)
-    'End If
+    '直前で在庫単価計算共通バッチが実行された場合、apstrExeKickDateTime で操作監視履歴が開始済み
+    xstrWorkCreateDate = cfIIf(apstrExeKickDateTime <> "", Left(apstrExeKickDateTime, 19), cfSetDatetime())
     
     '--------------------------------------------------------
     ' pdfの出力タイプを決定
@@ -184,6 +179,14 @@ Sub asMain_Preview()
     	' プレビューボタン押下時モニターログ出力(END)
         '--------------------------------------------------------
 	    Call csMonitorLog("kensakuAjax_preview.asp", "END")
+    Else
+        '全データ出力、選択データ出力、データ出力
+
+        '操作監視履歴に開始を記録
+        If PG_KANSHI = "ON" Then
+            Call cfSrchWriteLog_Param(xstrWorkCreateDate)
+        End If
+
 	End If
 	
     '--------------------------------------------------------
@@ -289,7 +292,7 @@ Sub asMain_Preview()
     
     '操作監視履歴(検索終了)
     If PG_KANSHI="ON" Then
-        Call cfSrchWriteEndLog_Param(Left(apstrExeKickDateTime, 19))
+        Call cfSrchWriteEndLog_Param(xstrWorkCreateDate)
     End If
     
     If apstrPdfName = "" Then
