@@ -1495,6 +1495,51 @@ Function afCreateWZaikoTankaCalculateTarget_Rironchi(vKigyoCd _
 End Function
 
 
+Function afDeleteWBatchExecutionProgress()
+'************************************************************************
+'*  関数名      : Function afDeleteWBatchExecutionProgress()
+'*  機能概要    : [W_バッチ実行経過]事前削除処理
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+    
+    afDeleteWBatchExecutionProgress = False
+
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "DELETE FROM [W_バッチ実行経過]"
+    xSql = xSql & " WHERE [作成日時] = ?"
+    xSql = xSql & " AND [AspitID] = ?"
+    Call xParameterList.AddVarchar(apstrExeKickDateTime, 26)    '作成日時, varchar(26)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID, varchar(60)
+    
+    'DELETE実行
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afDeleteWBatchExecutionProgress(kensakuAjax_kick_zaikoTankaBatch.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+    Case Else
+        'SQL_NG
+        If xDBResult.IsSystemRetryPossible() Then
+            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            apintResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+
+    Set xParameterList = Nothing
+    
+    afDeleteWBatchExecutionProgress = True
+
+End Function
+
+
 Function afInsertWBatchExecutionProgress()
 '************************************************************************
 '*  関数名      : Function afInsertWBatchExecutionProgress()
@@ -1557,51 +1602,6 @@ Function afInsertWBatchExecutionProgress()
     Set xParameterList = Nothing
 
     afInsertWBatchExecutionProgress = True
-
-End Function
-
-
-Function afDeleteWBatchExecutionProgress()
-'************************************************************************
-'*  関数名      : Function afDeleteWBatchExecutionProgress()
-'*  機能概要    : [W_バッチ実行経過]事前削除処理
-'*  引数        : 無し
-'*  備考        : 
-'*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
-'************************************************************************
-    Dim xSql
-    Dim xParameterList
-    Dim xDBResult
-    
-    afDeleteWBatchExecutionProgress = False
-
-    Set xParameterList = New ParameterList
-    'SQL文
-    xSql = ""
-    xSql = xSql & "DELETE FROM [W_バッチ実行経過]"
-    xSql = xSql & " WHERE [作成日時] = ?"
-    xSql = xSql & " AND [AspitID] = ?"
-    Call xParameterList.AddVarchar(apstrExeKickDateTime, 26)    '作成日時, varchar(26)
-    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID, varchar(60)
-    
-    'DELETE実行
-    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afDeleteWBatchExecutionProgress(kensakuAjax_kick_zaikoTankaBatch.asp)")
-    Select Case xDBResult.Code
-    Case SQL_SUCCESS
-    Case Else
-        'SQL_NG
-        If xDBResult.IsSystemRetryPossible() Then
-            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-        Else
-            apintResultCode = G_CON_RESULT_CODE_NG
-        End If
-        Set xParameterList = Nothing
-        Exit Function
-    End Select
-
-    Set xParameterList = Nothing
-    
-    afDeleteWBatchExecutionProgress = True
 
 End Function
 
