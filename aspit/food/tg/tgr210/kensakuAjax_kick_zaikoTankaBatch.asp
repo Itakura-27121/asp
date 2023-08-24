@@ -1225,31 +1225,17 @@ Function afCreateWZaikoTankaCalculateTarget_Rironchi(vKigyoCd _
     Call xParameterList.AddVarchar(apstrdateTanaoroshiDate, 10)  '棚卸実施日 ,varchar(10)
     xSql = xSql & "    AND TMP_企業店舗食材一覧.終了日 > ? "
     Call xParameterList.AddVarchar(apstrdateTanaoroshiDate, 10)  '棚卸実施日 ,varchar(10)
-
-    xSql = xSql & "     LEFT JOIN M_在庫ｺﾝﾄﾛｰﾙ WITH (NOLOCK) "
-    xSql = xSql & "         ON TMP_在庫F.[企業CD] = M_在庫ｺﾝﾄﾛｰﾙ.[企業CD] "
-
-    xSql = xSql & "     LEFT JOIN M_企業仕入先 WITH (NOLOCK) "
-    xSql = xSql & "         ON TMP_企業店舗食材一覧.[企業CD] = M_企業仕入先.[企業CD] "
-    xSql = xSql & "         AND TMP_企業店舗食材一覧.[仕入先CD] = M_企業仕入先.[仕入先CD] "
     
-    '単価について、マスタ単価以外(月別総平均単価と最終仕入単価)に関しては、ビューを使用する
-    If( vTempTankaCalcKubun <> P_CON_TANKA_CALC_MASTER )Then
-        If( vintDateDiff_JisshiGatudo_ShimeGatudo > 1 )Then
-            xSql = xSql & " LEFT JOIN VG_在庫評価単価_翌月 "
-            xSql = xSql & "    ON  VG_在庫評価単価_翌月.企業CD     = TMP_在庫F.[企業CD] "
-            xSql = xSql & "    AND VG_在庫評価単価_翌月.店舗CD     = TMP_在庫F.[店舗CD]  "
-            xSql = xSql & "    AND VG_在庫評価単価_翌月.部門CD     = TMP_在庫F.[部門CD]  "
-            xSql = xSql & "    AND VG_在庫評価単価_翌月.企業食材CD = TMP_在庫F.[企業食材CD] "
-        Else
-            xSql = xSql & " LEFT JOIN VG_在庫評価単価_当月 "
-            xSql = xSql & "    ON  VG_在庫評価単価_当月.企業CD     = TMP_在庫F.[企業CD] "
-            xSql = xSql & "    AND VG_在庫評価単価_当月.店舗CD     = TMP_在庫F.[店舗CD]  "
-            xSql = xSql & "    AND VG_在庫評価単価_当月.部門CD     = TMP_在庫F.[部門CD]  "
-            xSql = xSql & "    AND VG_在庫評価単価_当月.企業食材CD = TMP_在庫F.[企業食材CD] "
-        End If
-    End If
-    
+    ' ★コピー元差分★ WHERE句に含まれない不要な「LEFT JOIN テーブル」を削除
+    '    LEFT JOIN M_在庫ｺﾝﾄﾛｰﾙ
+    '    LEFT JOIN M_企業仕入先
+    '    LEFT JOIN VG_在庫評価単価_翌月
+    '    LEFT JOIN VG_在庫評価単価_当月
+    '    LEFT JOIN M_部門
+    '    LEFT JOIN M_大分類
+    '    LEFT JOIN M_中分類
+    '    LEFT JOIN M_単位
+
     '発注分類セレクトが使用可能な時( 表示順：食材コード順 かつ 出力単位：店舗単位(食材単位) )で、発注分類セレクトで選択なし以外の項目が選ばれていた時
     'または、[M_発注ｺﾝﾄﾛｰﾙ].[発注分類表示制御使用ﾌﾗｸﾞ_部門]が１だったとき
     If ( apintShuturyokuTanni = P_CON_SHUTURYOKU_TANNI_TENPO_SHOKUZAI AND apintHyojijun = P_CON_HYOJIJUN_SHOKUZAI_CODE AND Left(apstrHacchuBunrui,1) <> "0" ) OR ( vTempBumonHacchuBunruiControlFlg = 1 ) Then
@@ -1310,11 +1296,6 @@ Function afCreateWZaikoTankaCalculateTarget_Rironchi(vKigyoCd _
         xSql = xSql & "    AND VM_店舗ｵｰﾀﾞｰﾌﾞｯｸ.食材CD = TMP_在庫F.[企業食材CD] "
     End If
     
-    xSql = xSql & "    LEFT JOIN M_部門 "
-    xSql = xSql & "    ON  M_部門.企業CD = TMP_在庫F.[企業CD] "
-    xSql = xSql & "    AND M_部門.店舗CD = TMP_在庫F.[店舗CD]  "
-    xSql = xSql & "    AND M_部門.部門CD = TMP_在庫F.[部門CD]  "
-    
     If( vTempBumonHacchuBunruiControlFlg = 1 )Then
         xSql = xSql & "    LEFT JOIN M_部門発注分類選択 "
         xSql = xSql & "    ON  M_部門発注分類選択.企業CD = TMP_在庫F.[企業CD]  "
@@ -1330,20 +1311,6 @@ Function afCreateWZaikoTankaCalculateTarget_Rironchi(vKigyoCd _
         xSql = xSql & "                     ELSE 0 END ) "
     End If
     
-    xSql = xSql & "    LEFT JOIN M_大分類 "
-    xSql = xSql & "    ON  M_大分類.企業CD = TMP_企業店舗食材一覧.[企業CD] "
-    xSql = xSql & "    AND M_大分類.大分類CD = TMP_企業店舗食材一覧.[大分類CD]  "
-    
-    xSql = xSql & "    LEFT JOIN M_中分類 "
-    xSql = xSql & "    ON  M_中分類.企業CD = TMP_企業店舗食材一覧.[企業CD] "
-    xSql = xSql & "    AND M_中分類.大分類CD = TMP_企業店舗食材一覧.[大分類CD]  "
-    xSql = xSql & "    AND M_中分類.中分類CD = TMP_企業店舗食材一覧.[中分類CD]  "
-    
-    xSql = xSql & "    LEFT JOIN M_単位 "
-    xSql = xSql & "    ON  M_単位.単位CD = "
-    xSql = xSql & "      CASE WHEN TMP_企業店舗食材一覧.半製品区分 = 0 "
-    xSql = xSql & "        THEN TMP_企業店舗食材一覧.[単価単位] "
-    xSql = xSql & "        ELSE TMP_企業店舗食材一覧.本部在庫単位 END "
     
     xSql = xSql & "    WHERE "
     xSql = xSql & "          TMP_在庫F.企業CD = ? "
@@ -1479,76 +1446,13 @@ Function afCreateWZaikoTankaCalculateTarget_Rironchi(vKigyoCd _
         xSql = xSql & " AND TMP_企業店舗食材一覧.半製品区分 = " & vstrHanseihinKubun
     End If
     
+    ' ★コピー元差分★ W_在庫単価計算対象 に必要な項目のみ
     xSql = xSql & " GROUP BY "
     xSql = xSql & "        [TMP_在庫F].[企業CD]"
-    
-    If( vstrItemKigyoCD_L <> "NULL" )Then
-        xSql = xSql & "      , " & vstrItemKigyoCD_L 
-    End If
-    
-    If( vstrItemKigyoNM_L <> "NULL" )Then
-        xSql = xSql & "      , " & vstrItemKigyoNM_L 
-    End If
-    
-    If( apintFcMode = G_CON_FC_MODE_SVR )Then
-        xSql = xSql & "      , WK_企業_R.企業略称 "
-    End If
-    
-    If( vstrItemKigyoDisp_R <> "NULL" )Then
-        xSql = xSql & "      , " & vstrItemKigyoDisp_R 
-    End If
-    
     xSql = xSql & "      , [TMP_在庫F].[店舗CD]"
-    
-    If( vstrItemTenpoNM <> "NULL" )Then
-        xSql = xSql & "      , " & vstrItemTenpoNM 
-    End If
-    
     xSql = xSql & "      , [TMP_在庫F].[部門CD]"
-    xSql = xSql & "      , CASE"
-    xSql = xSql & "        WHEN [TMP_在庫F].[部門CD] <> 0"
-    xSql = xSql & "        THEN M_部門.[部門名称]"
-    xSql = xSql & "        ELSE '未設定'"
-    xSql = xSql & "        END"
     xSql = xSql & "      , [TMP_在庫F].[企業食材CD]"
-    xSql = xSql & "      , TMP_企業店舗食材一覧.[企業食材名称]"
-    xSql = xSql & "      , TMP_企業店舗食材一覧.[規格]"
-    If apintHyojijun = P_CON_HYOJIJUN_SHOKUZAI_DAI_CHU Then
-        xSql = xSql & "      ,TMP_企業店舗食材一覧.[大分類CD]"
-        xSql = xSql & "      ,              ISNULL([大分類名称], '未設定')"
-        xSql = xSql & "      ,TMP_企業店舗食材一覧.[中分類CD]"
-        xSql = xSql & "      ,              ISNULL([中分類名称], '未設定')"
-    End If
-    xSql = xSql & "      , CASE WHEN TMP_企業店舗食材一覧.半製品区分 = 0 "
-    xSql = xSql & "        THEN TMP_企業店舗食材一覧.[単価単位] "
-    xSql = xSql & "        ELSE TMP_企業店舗食材一覧.本部在庫単位 END "
-    xSql = xSql & "      , M_単位.[単位名称]"
-    xSql = xSql & "      , 棚卸数"
-    xSql = xSql & "      , 前月末棚卸数"
-    
-    'マスタ単価使用の際は、SELECTのCASE文中に出てきた項目についてもGROUP化を行う
-    If( vTempTankaCalcKubun = P_CON_TANKA_CALC_MASTER )Then
-        xSql = xSql & ", 新振替単価"
-        xSql = xSql & ", 新振替単価適用区分"
-        xSql = xSql & ", 店舗売価"
-        xSql = xSql & ", 振替単価"
-        xSql = xSql & ", 振替単価適用区分"
-        xSql = xSql & ", 新振替単価開始日"
-        xSql = xSql & ", 配送部門CD"
-        xSql = xSql & ", 新半製品原価"
-        xSql = xSql & ", 新振替単価適用区分"
-        xSql = xSql & ", 半製品原価"
-        xSql = xSql & ", 新半製品開始日"
-        xSql = xSql & ", 半製品区分"
-    End If
-    xSql = xSql & "      , TMP_最終棚卸日.[最終棚卸日] "
 
-    xSql = xSql & "      , TMP_企業店舗食材一覧.[新消費税区分開始日]"
-    xSql = xSql & "      , TMP_企業店舗食材一覧.[消費税区分]"
-    xSql = xSql & "      , TMP_企業店舗食材一覧.[新消費税区分]"
-    xSql = xSql & "      , TMP_企業店舗食材一覧.[消費税率区分]"
-    xSql = xSql & "      , M_在庫ｺﾝﾄﾛｰﾙ.[税込食材単価金額表示区分]"
-    xSql = xSql & "      , M_企業仕入先.[消費税端数処理区分]"
     
     xParameterList.CommandTimeout = 120 'タイムアウト時間延長
     
