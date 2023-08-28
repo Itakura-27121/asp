@@ -127,7 +127,8 @@ Const P_CON_TANACALENDER_USE_TENPO  = 2    '使用する（店舗単位）
 '単価計算区分
 Const P_CON_TANKA_CALC_LAST_SHIIRE  = 0    '最終仕入単価
 Const P_CON_TANKA_CALC_ALL_AVERAGE  = 1    '月別総平均単価
-Const P_CON_TANKA_CALC_MASTER       = 2   'マスタ単価
+Const P_CON_TANKA_CALC_MASTER       = 2    'マスタ単価
+Const P_CON_TANKA_CALC_FIRST_IO     = 3    '先入先出法
 
 '単価計算区分2
 Const P_CON_TANKA_CALC_2_BUMON     = 0   '部門単位

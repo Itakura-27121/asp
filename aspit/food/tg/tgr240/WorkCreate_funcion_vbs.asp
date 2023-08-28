@@ -99,7 +99,9 @@ Function afMake_WorkData()
 '*  機能概要    : ワークテーブル[SVG_棚卸集計表2014]の作成
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
-'*  備考        :
+'*  備考        : ★ コピー先：afMake_ZaikoTankaWorkData
+'*              : ★ 以下の点以外、コピー元とロジックが変わらないこと！！
+'*              :    ・ワーク登録先   ：[SVG_棚卸集計表2014]
 '*  更新履歴    : Rev 14.8.6 新規作成 by森川
 '************************************************************************
     Dim xKigyoData()    '企業データ格納用
@@ -337,7 +339,8 @@ Function afCreateSVGWorkTanaoroshiShukeihyo(ByVal vlngKigyoCd, ByVal vintKessanD
 '*              : ByVal vintKeihiCheckKubun    : 経費科目在庫計上区分(IN)
 '*              : ByVal vintTankaCalcKubun_Han : 単価計算区分_半製品(IN)
 '*  戻り値      : True:正常時、False:異常時
-'*  備考        : 
+'*  備考        : ★ コピー元：afCreateWZaikoTankaCalculateTarget
+'*              : ★ ワークへの登録対象がコピー先と差異がないこと！！
 '************************************************************************
     Dim xSql
     Dim xParameterList
