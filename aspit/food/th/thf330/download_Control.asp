@@ -483,6 +483,7 @@ On Error Resume Next
 	' バッチ処理EXEを実行
 	'--------------------------------------------------
 	xExe = ""
+	'★exeをSRC直下から個別フォルダに移動させ、以下の呼び出しパスを修正すること★
 	xExe = xExe & SERVER_EXEPATH & "THP340.exe"
 	xExe = xExe & " """ & agstrDownload_SessionId & """"
 	xExe = xExe & " """ & agstrDownload_CreateDate & """"

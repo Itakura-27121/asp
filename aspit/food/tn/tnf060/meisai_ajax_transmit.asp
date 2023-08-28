@@ -547,6 +547,7 @@ On Error Resume Next
 	'   引数６．明細履歴保存フラグ（固定：1）
 	'--------------------------------------------------
 	xExe = ""
+	'★exeをSRC直下から個別フォルダに移動させ、以下の呼び出しパスを修正すること★
 	xExe = xExe & SERVER_EXEPATH & "TNP030.exe"
 	xExe = xExe & " """ & Session.SessionID & """"
 	xExe = xExe & " """ & apstrTransmitDate & """"

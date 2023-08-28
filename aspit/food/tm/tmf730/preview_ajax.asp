@@ -154,6 +154,7 @@ On Error Resume Next
 	objFSO.MoveFile RPT_OUTPUT_PATH & "\" & xstrPdfName2, xstrPdfPath2
 
 	xExe = ""
+	'★exeをSRC直下から個別フォルダに移動させ、以下の呼び出しパスを修正すること★
 	xExe = xExe & SERVER_EXEPATH & "TWP290.exe"
 	xExe = xExe & " """ & xstrZipPath & """"
 	xExe = xExe & " """ & xstrPdfPath1 & """"
