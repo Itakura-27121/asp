@@ -642,6 +642,7 @@ function asOnChangeKigyoSelect_CallBack(text, status) {
 '*  引数        : 無し
 '*  備考        : 無し
 '*  更新履歴    : Rev 15.3.6 新在庫棚卸管理システム対応 新規作成 by 森川
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 %>
 function asMeisaiSearch() {
@@ -649,20 +650,26 @@ function asMeisaiSearch() {
     $("#divMeisai").hide();
     <%' ajaxWait画像を表示 '%>
     afAjaxWaitShow()
-    <%'パラメータ取得 '%>
-    var xDataMap = apKensakuParameter.getDataMap();
-    asDebugShowMap(xDataMap, "asMeisaiSearch")
     <%'明細Divをクリア' %>
     $("#divMeisai").html("");
-    <%' Ajax実行 '%>
-    $.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
-    $("#divMeisai").load
-        (  "../tgr240/meisai_ajax_search.asp"
-          , xDataMap
-          , function(text, status) {asMeisaiSearch_CallBack(text, status);}
-        );
     
+    <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に明細を表示する '%>
+    var xCallback = function (vExeKickDateTime) {
+        <%'パラメータ取得 '%>
+        var xDataMap = apKensakuParameter.getDataMap();
+        xDataMap["strExeKickDateTime"] = vExeKickDateTime;  <%' バッチ実行日時は在庫単価計算ワーク取得に必要 '%>
+        asDebugShowMap(xDataMap, "asMeisaiSearch")
+        <%' Ajax実行 '%>
+        $.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
+        $("#divMeisai").load
+            (  "../tgr240/meisai_ajax_search.asp"
+              , xDataMap
+              , function(text, status) {asMeisaiSearch_CallBack(text, status);}
+            );
+    };
     
+    <%' 在庫単価計算共通バッチ実行 '%>
+    asKickZaikoTankaBatch(null, xCallback);
 }
 function asMeisaiSearch_CallBack(text, status) {
      <%' セッション切れチェック '%>
@@ -977,6 +984,7 @@ function asReDisplay_MeisaiSearch_CallBack(text, status) {
 '*  引数        : 無し
 '*  備考        : 無し
 '*  更新履歴    : Rev 14.8.6 新規作成 by森川
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 %>
 function asPreview() {
@@ -986,22 +994,31 @@ function asPreview() {
     <%' 帳票Divをクリア・非表示 '%>
     $("#divReport").html("");
     $("#divReport").hide();
-    <%' ajaxWait画像を表示 '%>
-    afAjaxWaitShow()
-    <%' Ajax実行 '%>
-    $.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
     <%'帳票設定 '%>
     $("#hidPage").val(csLoadCookie('hidPage'));
     $("#hidDate").val(csLoadCookie('hidDate'));
     $("#hidTime").val(csLoadCookie('hidTime'));
-    <%'パラメータ取得 '%>
-    var xDataMap = apKensakuParameter.getDataMap();
-    asDebugShowMap(xDataMap, "asPreview")
-    $("#divReport").load
-        (  "../tgr240/preview_ajax.asp"
-          , xDataMap
-          , function(text, status) {asPreview_CallBack(text, status);}
-        );
+
+    <%' ajaxWait画像を表示 '%>
+    afAjaxWaitShow()
+    
+    <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に帳票を表示する '%>
+    var xCallback = function (vExeKickDateTime) {
+        <%'パラメータ取得 '%>
+        var xDataMap = apKensakuParameter.getDataMap();
+        xDataMap["strExeKickDateTime"] = vExeKickDateTime;  <%' バッチ実行日時は在庫単価計算ワーク取得に必要 '%>
+        asDebugShowMap(xDataMap, "asPreview")
+        <%' Ajax実行 '%>
+        $.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
+        $("#divReport").load
+            (  "../tgr240/preview_ajax.asp"
+              , xDataMap
+              , function(text, status) {asPreview_CallBack(text, status);}
+            );
+    };
+    
+    <%' 在庫単価計算共通バッチ実行 '%>
+    asKickZaikoTankaBatch(null, xCallback);
 }
 
 
@@ -1062,6 +1079,66 @@ function asPreview_CallBack(text, status) {
     afAjaxWaitHide();
 }
 
+<%
+'************************************************************************
+'*  JS関数名    : asKickZaikoTankaBatch
+'*  機能概要    : 在庫単価計算共通バッチ実行(ajax)
+'*  引数        : vExeKickDateTime : バッチ実行日時（null指定時、バッチを実行する）
+'*              : vCallBack        : コールバック関数
+'*  備考        : 無し
+'*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
+'************************************************************************
+%>
+function asKickZaikoTankaBatch(vExeKickDateTime, vCallBack) {
+    var xRecursiveCallMilliSeconds = 3000;
+
+    var xDataMap = apKensakuParameter.getDataMap();
+    xDataMap["blnIsKick"] = vExeKickDateTime ? 0 : 1;
+    xDataMap["strExeKickDateTime"] = vExeKickDateTime;
+    asDebugShowMap(xDataMap, "asKickZaikoTankaBatch");
+    <%' Ajax実行 '%>
+    csAspitAjaxJSON({
+        name       : "asKickZaikoTankaBatch"
+        ,procid     : "<%=SESSION("PROCID")%>"
+        ,url        : "../tgr240/ajax_kick_zaikoTankaBatch.asp"
+        ,data       : xDataMap
+        ,success    : function(xResult, textStatus, xhr) { // 正常系処理
+            switch (xResult.intResultCode) {
+                case <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>:
+                    <%' コールバック処理 '%>
+                    vCallBack(xResult.strExeKickDateTime);
+                    break;
+                case <% cwStr(P_CON_RESULT_CODE_BATCH_PROCESSING_WAIT) %>:
+                    <%' 処理中の場合は再帰呼び出し '%>
+                    setTimeout(function(){
+                        asKickZaikoTankaBatch(xResult.strExeKickDateTime, vCallBack);
+                    }, xRecursiveCallMilliSeconds);
+                    break;
+                default:
+                    <%'エラーメッセージ表示'%>
+                    afShowMessage(xResult.strResultMessage);
+                    <%' 検索条件入力部非表示化・ajaxWait画面非表示化 '%>
+                    asToggleDivKensaku(false);
+                    afAjaxWaitHide();
+                    break;
+            }
+        }
+        ,error      : function(xhr, textStatus, errorThrown) { // 通信タイムアウト時処理
+            <%' ajaxエラー '%>
+            afShowMessage("<%= MSG_ERR001%>");
+            asToggleDivKensaku(false);
+            <%If apblnConst_DebugMode Then%>
+            <%'エラー内容をメッセージ部に表示 '%>
+            $("#divReport").html(text);
+            $("#divReport").show();
+            <%End If%>
+            <%'F12開発者ツールのコンソールにエラー内容を出力 '%>
+            if (window.console) {
+                window.console.log(text);
+            }
+        }
+    });
+}
 
 // -->
 </script>

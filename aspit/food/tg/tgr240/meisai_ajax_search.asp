@@ -27,6 +27,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : ワークテーブルの作成関数は"WorkCreate_funcion_vbs.asp"に記載
 '*  更新履歴    : Rev 15.3.6 新在庫棚卸管理システム対応 新規作成 by 森川
 '*              : Rev 23.3.2 V2A9-398 棚卸関連機能の改修（先行着手分） by 村山
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
     '■変数宣言
     Dim bHeaderAdded        'SendHTMLHeader内で使用するグローバル変数・
@@ -78,7 +79,8 @@ Response.Charset = "Shift_JIS"
     apintNotInputDisplay        = apRequestDataMap.GetInt("intNotInputDisplay", P_CON_NOTINPUT_IGNORE)
     apintOutputFormat           = apRequestDataMap.GetInt("intOutputFormat", P_CON_OUTPUT_FORMAT_YOKO)
     apblnIsKaiPage              = apRequestDataMap.GetBool("blnIsKaiPage")
-    apstrWorkCreateDate            = apRequestDataMap.GetStrNullToDefault("strWorkCreateDate", cfSetDatetime())
+    apstrWorkCreateDate         = apRequestDataMap.GetStrNullToDefault("strWorkCreateDate", cfSetDatetime())
+    apstrExeKickDateTime        = apRequestDataMap.GetStr("strExeKickDateTime")
     apstrSourceId               = apRequestDataMap.GetStr("strSourceId")
     aplngMeisaiSelKigyo         = apRequestDataMap.GetLng("hidMeisaiSelKigyo", P_CON_MEISAI_NO_SELECT)
     apstrSelKeyCD               = apRequestDataMap.GetStrNullToDefault("hidMeisaiSelHeaderKey", CStr(P_CON_MEISAI_NO_SELECT))

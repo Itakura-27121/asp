@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 15.4.3 レスポンス対応(ワーク作成処理を分割) by 福岡
 '*              : Rev 18.2.28 No.18_007 棚卸集計表のタイムアウトエラー改善(s-825) by 西野
 '*              : Rev 22.2.18  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 
 '【デバッグモードフラグ】
@@ -126,7 +127,8 @@ Const P_CON_TANACALENDER_USE_TENPO  = 2    '使用する（店舗単位）
 '単価計算区分
 Const P_CON_TANKA_CALC_LAST_SHIIRE  = 0    '最終仕入単価
 Const P_CON_TANKA_CALC_ALL_AVERAGE  = 1    '月別総平均単価
-Const P_CON_TANKA_CALC_MASTER       = 2   'マスタ単価
+Const P_CON_TANKA_CALC_MASTER       = 2    'マスタ単価
+Const P_CON_TANKA_CALC_FIRST_IO     = 3    '先入先出法
 
 '単価計算区分2
 Const P_CON_TANKA_CALC_2_BUMON     = 0   '部門単位
@@ -213,5 +215,8 @@ aparrMaxCount(6) = 100
 '【画像パス】
 
 
+
+'【結果コード定数】
+Const P_CON_RESULT_CODE_BATCH_PROCESSING_WAIT = 6   'バッチが処理中である場合
 
 %>
