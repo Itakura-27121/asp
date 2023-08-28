@@ -179,6 +179,7 @@ Function afMake_ZaikoTankaWorkData(ByRef rWorkCount)
     afMake_ZaikoTankaWorkData = False
 
     'TODOÅFå„Ç≈
+    rWorkCount = 1
     
     afMake_ZaikoTankaWorkData = True
     

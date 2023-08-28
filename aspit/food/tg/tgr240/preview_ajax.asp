@@ -32,6 +32,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 14.11.07 ログインユーザーがアメイズの場合、翌月棚卸単価計算時の不具合を修正 by 佐藤
 '*              : Rev 15.3.6 新在庫棚卸管理システム対応 by 森川
 '*              : Rev 20.3.2 棚卸集計表にて「プレビュー」と「全データ出力」で表示される帳票に差異がある不具合対応 by 廣瀬
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
     '■変数宣言
     Dim bHeaderAdded        'SendHTMLHeader内で使用するグローバル変数・
@@ -68,7 +69,8 @@ Response.Charset = "Shift_JIS"
     apintNotInputDisplay        = apRequestDataMap.GetInt("intNotInputDisplay", P_CON_NOTINPUT_IGNORE)
     apintOutputFormat           = apRequestDataMap.GetInt("intOutputFormat", P_CON_OUTPUT_FORMAT_YOKO)
     apblnIsKaiPage              = apRequestDataMap.GetBool("blnIsKaiPage")
-    apstrWorkCreateDate            = apRequestDataMap.GetStrNullToDefault("strWorkCreateDate", cfSetDatetime())
+    apstrWorkCreateDate         = apRequestDataMap.GetStrNullToDefault("strWorkCreateDate", cfSetDatetime())
+    apstrExeKickDateTime        = apRequestDataMap.GetStr("strExeKickDateTime")
     apstrSourceId               = apRequestDataMap.GetStr("strSourceId")
     aplngMeisaiSelKigyo         = apRequestDataMap.GetLng("hidMeisaiSelKigyo", P_CON_MEISAI_NO_SELECT)
     apstrSelKeyCD               = apRequestDataMap.GetStrNullToDefault("hidMeisaiSelHeaderKey", CStr(P_CON_MEISAI_NO_SELECT))
