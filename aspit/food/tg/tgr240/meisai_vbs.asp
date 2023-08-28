@@ -1,7 +1,14 @@
 <!-- meisai_vbs.asp -->
 <%
 Response.Charset = "Shift_JIS"
-    
+'************************************************************************
+'*  ファイル名  : maisai_vbs.asp
+'*  機能概要    : 
+'*  備考        : 更新履歴コメント部追記（Rev 23.8.18）
+'*  更新履歴    : Rev 14.8.6 新規作成 by森川
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
+'************************************************************************
+
     '■変数宣言(セレクト・レイヤ向け)
     ' ⇒企業ログイン時の共通セレクトボックスで使用する変数
     ' ⇒不要な場合は削除してください
@@ -39,6 +46,7 @@ Response.Charset = "Shift_JIS"
     '■変数宣言(ajax処理用)
     Dim apintResultCode             '結果コード
     Dim apstrWorkCreateDate         'ワーク作成日時
+    Dim apstrExeKickDateTime        'バッチ実行日時
     Dim apstrServerName             'ｻｰﾊﾞｰ名
     Dim apstrUpdateDate             '更新日付
     Dim aplngDataCount              'データ件数
