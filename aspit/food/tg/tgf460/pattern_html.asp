@@ -468,6 +468,9 @@ Dim xDetailConvertKbn   '[WM_在庫DLﾊﾟﾀｰﾝ詳細].[変換区分]
 Dim xDetailFractionFlg  '[WM_在庫DLﾊﾟﾀｰﾝ詳細].[端数処理表示ﾌﾗｸﾞ]
 Dim xDetailFractionKeta '[WM_在庫DLﾊﾟﾀｰﾝ詳細].[端数処理桁数]
 Dim xDetailFractionKbn  '[WM_在庫DLﾊﾟﾀｰﾝ詳細].[端数処理区分]
+
+Dim xDetailItemName     '置換後の[WM_在庫DLﾊﾟﾀｰﾝ詳細].[対象View項目名]
+
 Dim xIdx
 Dim xIdx2
 	xDLPatternName		= Request("txtDLPatternName")
