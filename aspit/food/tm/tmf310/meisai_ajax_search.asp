@@ -5440,6 +5440,7 @@ Function afExecuteTWP320(ByVal vExeMode())
 	
 	        'バッチ起動
 	        Set wshShell = Server.CreateObject("WScript.Shell")
+			'★exeをSRC直下から個別フォルダに移動させ、以下の呼び出しパスを修正すること★
 	        If wshShell.Run(SERVER_EXEPATH & xExe) <> 0 Then
                 '起動失敗
                 Response.Write("err_bat")

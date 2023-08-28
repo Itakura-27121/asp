@@ -322,6 +322,7 @@ Dim xstrJICode
 	' EXE実行引数の設定
 	'--------------------------------------------------
 	xExe = ""
+	'★exeをSRC直下から個別フォルダに移動させ、以下の呼び出しパスを修正すること★
 	xExe = xExe & SERVER_EXEPATH & "SFP050.exe"
 	xExe = xExe & " """ & apstrSessionId & """"
 	xExe = xExe & " """ & apstrWkCreateDate & """"

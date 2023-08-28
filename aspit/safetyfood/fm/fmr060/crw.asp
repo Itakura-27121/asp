@@ -828,6 +828,7 @@ On Error Resume Next
 		Dim xExeTwp320
         Dim xWshShell
 	    xExeTwp320 = ""
+		'★exeをSRC直下から個別フォルダに移動させ、以下の呼び出しパスを修正すること★
 	    xExeTwp320 = xExeTwp320 & SERVER_EXEPATH & "TWP320.exe"
 	    xExeTwp320 = xExeTwp320 & " ""ExpandRecipe_Menu"""                      '実行区分文字列
 	    xExeTwp320 = xExeTwp320 & " """ & agstrSessionID & """"                 'SessionId

@@ -269,6 +269,7 @@ On Error Resume Next
 	'   引数３．SessionID
 	'--------------------------------------------------
 	xExe = ""
+	'★exeをSRC直下から個別フォルダに移動させ、以下の呼び出しパスを修正すること★
 	xExe = xExe & SERVER_EXEPATH & "TMPH30.exe"
 	xExe = xExe & " """ & apstrFilePath & """"
 	xExe = xExe & " """ & apstrShoriId & """"

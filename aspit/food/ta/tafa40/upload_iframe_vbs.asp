@@ -301,6 +301,7 @@ On Error Resume Next
 	'５．企業CD
 
 	xExe = ""
+	'★exeをSRC直下から個別フォルダに移動させ、以下の呼び出しパスを修正すること★
 	xExe = xExe & SERVER_EXEPATH & "TAPA40.exe"
 	xExe = xExe & " """ & apstrTempPath & """"
 	xExe = xExe & " """ & apIntSyoriId & """"

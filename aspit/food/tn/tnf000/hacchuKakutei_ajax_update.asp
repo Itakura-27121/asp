@@ -211,6 +211,7 @@ On Error Resume Next
 	'   引数３．SessionID
 	'--------------------------------------------------
 	xExe = ""
+	'★exeをSRC直下から個別フォルダに移動させ、以下の呼び出しパスを修正すること★
 	xExe = xExe & SERVER_EXEPATH & "TNP000.exe"
 	xExe = xExe & " """ & Session.SessionID & """"
 	xExe = xExe & " """ & apstrCreateDate & """"

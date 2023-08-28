@@ -113,6 +113,7 @@ Dim xstrExecDate
 		'【tmfe00】作成支援バッチの実行
 		'--------------------------------------------------
 		xstrExe = ""
+		'★exeをSRC直下から個別フォルダに移動させ、以下の呼び出しパスを修正すること★
 		xstrExe = xstrExe & SERVER_EXEPATH & "tmpi80.exe"
 		xstrExe = xstrExe & " ""0"""
 		xstrExe = xstrExe & " """ & aplngLogonKigyoCd & """"

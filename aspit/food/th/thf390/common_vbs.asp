@@ -315,8 +315,10 @@ Function afGetServerExePath()
 '*  更新履歴    : Rev 14.7.2   新規作成 by 吉村
 '************************************************************************
 	If True Then
+		'★exeをSRC直下から個別フォルダに移動させ、以下の呼び出しパスを修正すること★
 		afGetServerExePath = SERVER_EXEPATH
 	Else
+		'★exeをSRC直下から個別フォルダに移動させ、以下の呼び出しパスを修正すること★
 		afGetServerExePath = SERVER_EXEPATH
 	End If
 End Function
