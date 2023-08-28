@@ -13,24 +13,24 @@ Sub asCreateJavascriptHtml_Meisai()
 '*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by 川上
 '*              : Rev 23.3.20 V2A9-419 iOS16-Android12対応(s-1161) by 鷺山
 '************************************************************************
-	
-	'--------------------------------------------------
-	' 明細画面JS関数
-	' (必要な関数を追加・削除してください)
-	'--------------------------------------------------
-	If apintFcMode = G_CON_FC_MODE_SEE Or apintFcMode = G_CON_FC_MODE_SER Then
-		'企業セレクトを使用
-		Call csIncludeKigyoSelectHeader_Param("idKigyoSelector", apblnConst_DebugMode)
-		'企業検索レイヤーを利用
-	    Call csIncludeKigyoSearchHeader_Param(False, apblnConst_DebugMode)
-	End If
-	If apintFcMode <> G_CON_FC_MODE_NORMAL Or apintLogonKubun = P_CON_LOGON_KUBUN_HONBU Then
-	    '店舗セレクトボックスを利用
-		Call csIncludeTenpoSelectHeader_Param("idTenpoSelector", apblnConst_DebugMode)
-		'店舗検索レイヤーを利用
-	    Call csIncludeTenpoSearchHeader_Param(False, apblnConst_DebugMode)
-	End If
-	
+    
+    '--------------------------------------------------
+    ' 明細画面JS関数
+    ' (必要な関数を追加・削除してください)
+    '--------------------------------------------------
+    If apintFcMode = G_CON_FC_MODE_SEE Or apintFcMode = G_CON_FC_MODE_SER Then
+        '企業セレクトを使用
+        Call csIncludeKigyoSelectHeader_Param("idKigyoSelector", apblnConst_DebugMode)
+        '企業検索レイヤーを利用
+        Call csIncludeKigyoSearchHeader_Param(False, apblnConst_DebugMode)
+    End If
+    If apintFcMode <> G_CON_FC_MODE_NORMAL Or apintLogonKubun = P_CON_LOGON_KUBUN_HONBU Then
+        '店舗セレクトボックスを利用
+        Call csIncludeTenpoSelectHeader_Param("idTenpoSelector", apblnConst_DebugMode)
+        '店舗検索レイヤーを利用
+        Call csIncludeTenpoSearchHeader_Param(False, apblnConst_DebugMode)
+    End If
+    
 %>
 
 <script type="text/javascript">
@@ -46,20 +46,20 @@ var apThisTanaoroshiDate;
 var apTanaCal;
 
 $(function(){
-	<%'ParameterObj取得 '%>
-	apKensakuParameter = cfCreateParameterObj("frmKensaku");
-	apKensakuParameter.addCookieDef("intHeaderKey1");
-	apKensakuParameter.addCookieDef("intHeaderKey2");
-	apKensakuParameter.addCookieDef("intHeaderKey3");
-	apKensakuParameter.addCookieDef("blnIsKaiPage");
-	apKensakuParameter.addCookieDef("intKikanShiteiKubun");
-	apKensakuParameter.addCookieDef("intOutputFormat");
-	apMeisaiParameter = cfCreateParameterObj();
-	<%'DateObj取得 '%>
-	apPrevTanaoroshiDate = cfCreateDateObj("datePrevTanaoroshiDate", "前回棚卸日");
-	apThisTanaoroshiDate = cfCreateDateObj("dateThisTanaoroshiDate", "今回棚卸日");
-	<%'カレンダー初期化処理 '%>
-	apTanaCal = cfGetTgCalenderObj(G_CON_TG_TANAOROSHI_COUNT);
+    <%'ParameterObj取得 '%>
+    apKensakuParameter = cfCreateParameterObj("frmKensaku");
+    apKensakuParameter.addCookieDef("intHeaderKey1");
+    apKensakuParameter.addCookieDef("intHeaderKey2");
+    apKensakuParameter.addCookieDef("intHeaderKey3");
+    apKensakuParameter.addCookieDef("blnIsKaiPage");
+    apKensakuParameter.addCookieDef("intKikanShiteiKubun");
+    apKensakuParameter.addCookieDef("intOutputFormat");
+    apMeisaiParameter = cfCreateParameterObj();
+    <%'DateObj取得 '%>
+    apPrevTanaoroshiDate = cfCreateDateObj("datePrevTanaoroshiDate", "前回棚卸日");
+    apThisTanaoroshiDate = cfCreateDateObj("dateThisTanaoroshiDate", "今回棚卸日");
+    <%'カレンダー初期化処理 '%>
+    apTanaCal = cfGetTgCalenderObj(G_CON_TG_TANAOROSHI_COUNT);
     apTanaCal.strCalenderId  = "idTanaoroshiCount"; // 省略可
     apTanaCal.intFcMode      = $("#idSelect_Common_Mode").val();
     apTanaCal.intTenpoKbn    = $("#idSelect_Common_TenpoKubun").val();
@@ -81,88 +81,88 @@ $(function(){
     apTanaCal.intMaxYearTo   = <% = cfIIf(apstrComType = CON_ASPIT, 2999, P_CON_MAX_YEAR) %>;
     apTanaCal.callbackTo     = apThisTanaoroshiDate.setWeekName;
 
-	
-	//---------------------------------------------------
-	// 画像ボタン押下イベントに処理をバインド
-	//---------------------------------------------------
-	$(document).on("click", "img.img_button", function() {
-		
-		<%'全画像ボタンをdisabled化 '%>
-		$(".img_button").prop("disabled", true);
-		
-		<%'name属性からどの画像ボタンが押下されたかを判断 '%>
-		var xName = $(this).attr("name");
-		switch (xName) {
-			case "imgCmdSearch":	<%'『検索』（コマンド） '%>
-			    <%'一番上にスクロールさせる '%>
-				$(window).scrollTop(0);
-				
-				<%'入力検索条件を検証する '%>
-				if (!afValidateInput()) {
-					break;
-				}
-				
-				<%'クッキー値保存 '%>
-				apKensakuParameter.saveCookie();
-				
-				<%'検索実行 '%>
-				asMeisaiSearch();
-				break;
-			
-			case "imgCmdPreview":	<%'『プレビュー』（コマンド） '%>
-				<%'一番上にスクロールさせる '%>
-				$(window).scrollTop(0);
-				
-				<%'入力検索条件を検証する '%>
-				if (!afValidateInput()) {
-					break;
-				}
-				
-				<%'クッキー値保存 '%>
-				apKensakuParameter.saveCookie();
-				
-				<%'プレビュー実行 '%>
-				asPreview();
-				break;
+    
+    //---------------------------------------------------
+    // 画像ボタン押下イベントに処理をバインド
+    //---------------------------------------------------
+    $(document).on("click", "img.img_button", function() {
+        
+        <%'全画像ボタンをdisabled化 '%>
+        $(".img_button").prop("disabled", true);
+        
+        <%'name属性からどの画像ボタンが押下されたかを判断 '%>
+        var xName = $(this).attr("name");
+        switch (xName) {
+            case "imgCmdSearch":    <%'『検索』（コマンド） '%>
+                <%'一番上にスクロールさせる '%>
+                $(window).scrollTop(0);
+                
+                <%'入力検索条件を検証する '%>
+                if (!afValidateInput()) {
+                    break;
+                }
+                
+                <%'クッキー値保存 '%>
+                apKensakuParameter.saveCookie();
+                
+                <%'検索実行 '%>
+                asMeisaiSearch();
+                break;
+            
+            case "imgCmdPreview":    <%'『プレビュー』（コマンド） '%>
+                <%'一番上にスクロールさせる '%>
+                $(window).scrollTop(0);
+                
+                <%'入力検索条件を検証する '%>
+                if (!afValidateInput()) {
+                    break;
+                }
+                
+                <%'クッキー値保存 '%>
+                apKensakuParameter.saveCookie();
+                
+                <%'プレビュー実行 '%>
+                asPreview();
+                break;
 
-			case "imgPrevTanaoroshiDate_Calender":	<%' 『更新日付(From)』（カレンダー） '%>
-				apTanaCal.showFrom();
-				break;
-			case "imgThisTanaoroshiDate_Calender":	<%' 『更新日付(To)』（カレンダー） '%>
-				apTanaCal.showTo();
-				break;
-			case "imgReset":	<%' 『入力リセット』（ボタン） '%>
-				if (confirm(MSG_COMF016)) {
-					asInitialize(true);
-				}
-				break;
-		}
-		
-		<%'全画像ボタンのDisabled解除 '%>
-		$(".img_button").prop("disabled", false);
-		
-	});
-	
-	<%'第一キー変更時 '%>
+            case "imgPrevTanaoroshiDate_Calender": <%' 『更新日付(From)』（カレンダー） '%>
+                apTanaCal.showFrom();
+                break;
+            case "imgThisTanaoroshiDate_Calender": <%' 『更新日付(To)』（カレンダー） '%>
+                apTanaCal.showTo();
+                break;
+            case "imgReset":    <%' 『入力リセット』（ボタン） '%>
+                if (confirm(MSG_COMF016)) {
+                    asInitialize(true);
+                }
+                break;
+        }
+        
+        <%'全画像ボタンのDisabled解除 '%>
+        $(".img_button").prop("disabled", false);
+        
+    });
+    
+    <%'第一キー変更時 '%>
     $("input[name = intHeaderKey1]").change(function (){
-	    asOnchangeHeaderKey1(this.value);
-	});
-	
-	<%'第二キー変更時 '%>
+        asOnchangeHeaderKey1(this.value);
+    });
+    
+    <%'第二キー変更時 '%>
     $("input[name = intHeaderKey2]").change(function (){
-	    asOnchangeHeaderKey2(this.value);
-	});
+        asOnchangeHeaderKey2(this.value);
+    });
 
     <%'月度指定／日付範囲指定 %>
-	$("input[name = intKikanShiteiKubun]").change(function (){
-	    asOnchangeKikanShiteiRadio(this.value);
-	});
-	<%'カレンダーの設定 '%>
-	$("#datePrevTanaoroshiDate_Y, #datePrevTanaoroshiDate_M, #datePrevTanaoroshiDate_D").change(apPrevTanaoroshiDate.setWeekName);
-	$("#dateThisTanaoroshiDate_Y, #dateThisTanaoroshiDate_M, #dateThisTanaoroshiDate_D").change(apThisTanaoroshiDate.setWeekName);
-	
-	<%'表示初期化処理 '%>
-	asInitialize(false);
+    $("input[name = intKikanShiteiKubun]").change(function (){
+        asOnchangeKikanShiteiRadio(this.value);
+    });
+    <%'カレンダーの設定 '%>
+    $("#datePrevTanaoroshiDate_Y, #datePrevTanaoroshiDate_M, #datePrevTanaoroshiDate_D").change(apPrevTanaoroshiDate.setWeekName);
+    $("#dateThisTanaoroshiDate_Y, #dateThisTanaoroshiDate_M, #dateThisTanaoroshiDate_D").change(apThisTanaoroshiDate.setWeekName);
+    
+    <%'表示初期化処理 '%>
+    asInitialize(false);
 })
 
 <%'▲▲▲▲▲ 画面表示時に自動で実行する処理はここに記載して下さい ▲▲▲▲▲'%>
@@ -182,58 +182,58 @@ function asInitialize(vResetFlg) {
     var xHeaderKey2 = csLoadCookie("intHeaderKey2", "<% = apintHeaderKey_2 %>");
     var xHeaderKey3 = csLoadCookie("intHeaderKey3", "<% = apintHeaderKey_3 %>");
     
-	if (vResetFlg) {
-		<%'フォームコンポーネントの初期化(セレクト共通部品も初期化) '%>
-		frmKensaku.reset();
-	}
-	<%'クッキー値の適用 '%>
-	$("input[name='intKikanShiteiKubun']").val([csLoadCookie("intKikanShiteiKubun", <% = apintKikanShiteiKubun %>)]);
-	$("input[name='intOutputFormat']").val([csLoadCookie("intOutputFormat", <% = apintOutputFormat %>)]);
-	
-	<%'**第一～第三キーの制御（クッキー値のものが無ければ初期値表示） %>
-	if ($("#intHeaderKey1_" + xHeaderKey1).length == 1){
-	    $("input[name='intHeaderKey1']").val([xHeaderKey1]);
-	}else{
-	    $("input[name='intHeaderKey1']").val(["<% = apintHeaderKey_1 %>"]);
-	}
-	asOnchangeHeaderKey1($("input[name='intHeaderKey1']:checked").val());
-	if ($("#intHeaderKey2_" + xHeaderKey2).length == 1){
-	    $("input[name='intHeaderKey2']").val([xHeaderKey2]);
-	}else{
-	    $("input[name='intHeaderKey2']").val(["<% = apintHeaderKey_2 %>"]);
-	}
-	asOnchangeHeaderKey2($("input[name='intHeaderKey2']:checked").val());
-	if ($("#intHeaderKey3_" + xHeaderKey3).length == 1){
-	    $("input[name='intHeaderKey3']").val([xHeaderKey3]);
-	}else{
-	    $("input[name='intHeaderKey3']").val(["<% = apintHeaderKey_3 %>"]);
-	}
-	if ($("#blnIsKaiPage").prop("disabled") == false){
-	    $("#blnIsKaiPage").val([csLoadCookie("blnIsKaiPage", "<% = apblnIsKaiPage %>")]);
-	}
+    if (vResetFlg) {
+        <%'フォームコンポーネントの初期化(セレクト共通部品も初期化) '%>
+        frmKensaku.reset();
+    }
+    <%'クッキー値の適用 '%>
+    $("input[name='intKikanShiteiKubun']").val([csLoadCookie("intKikanShiteiKubun", <% = apintKikanShiteiKubun %>)]);
+    $("input[name='intOutputFormat']").val([csLoadCookie("intOutputFormat", <% = apintOutputFormat %>)]);
+    
+    <%'**第一～第三キーの制御（クッキー値のものが無ければ初期値表示） %>
+    if ($("#intHeaderKey1_" + xHeaderKey1).length == 1){
+        $("input[name='intHeaderKey1']").val([xHeaderKey1]);
+    }else{
+        $("input[name='intHeaderKey1']").val(["<% = apintHeaderKey_1 %>"]);
+    }
+    asOnchangeHeaderKey1($("input[name='intHeaderKey1']:checked").val());
+    if ($("#intHeaderKey2_" + xHeaderKey2).length == 1){
+        $("input[name='intHeaderKey2']").val([xHeaderKey2]);
+    }else{
+        $("input[name='intHeaderKey2']").val(["<% = apintHeaderKey_2 %>"]);
+    }
+    asOnchangeHeaderKey2($("input[name='intHeaderKey2']:checked").val());
+    if ($("#intHeaderKey3_" + xHeaderKey3).length == 1){
+        $("input[name='intHeaderKey3']").val([xHeaderKey3]);
+    }else{
+        $("input[name='intHeaderKey3']").val(["<% = apintHeaderKey_3 %>"]);
+    }
+    if ($("#blnIsKaiPage").prop("disabled") == false){
+        $("#blnIsKaiPage").val([csLoadCookie("blnIsKaiPage", "<% = apblnIsKaiPage %>")]);
+    }
 
-	<%'表示制御 '%>
-	apPrevTanaoroshiDate.setWeekName();
-	apThisTanaoroshiDate.setWeekName();
-	asToggleDivKensaku(true);
-	asOnchangeKikanShiteiRadio($("input[name='intKikanShiteiKubun']:checked").val());
-	
-	if (!vResetFlg) {
-		<%'コマンドボタンの表示制御 '%>
-		$("img[name=imgCmdSearch]").show();
-		$("img[name=imgCmdPreview]").show();
-				
-		<%'コマンド部の横幅調整 '%>
-		csSetCommandWidth();
-	}
+    <%'表示制御 '%>
+    apPrevTanaoroshiDate.setWeekName();
+    apThisTanaoroshiDate.setWeekName();
+    asToggleDivKensaku(true);
+    asOnchangeKikanShiteiRadio($("input[name='intKikanShiteiKubun']:checked").val());
+    
+    if (!vResetFlg) {
+        <%'コマンドボタンの表示制御 '%>
+        $("img[name=imgCmdSearch]").show();
+        $("img[name=imgCmdPreview]").show();
+
+        <%'コマンド部の横幅調整 '%>
+        csSetCommandWidth();
+    }
 }
 
 <%
 '************************************************************************
-'*	JS関数名    : asOnchangeHeaderKey1
-'*	機能概要    : 第一キー変更時の処理（第二キーの表示制御）
-'*	引数        : 第一キー選択値
-'*	備考        : 
+'*  JS関数名    : asOnchangeHeaderKey1
+'*  機能概要    : 第一キー変更時の処理（第二キーの表示制御）
+'*  引数        : 第一キー選択値
+'*  備考        : 
 '*  更新履歴    : Rev14.8.6　新規作成 by 森川
 '************************************************************************
 %>
@@ -322,10 +322,10 @@ function asOnchangeHeaderKey1(vValue) {
 
 <%
 '************************************************************************
-'*	JS関数名    : asOnchangeHeaderKey2
-'*	機能概要    : 第二キー変更時の処理（第三キーの表示制御）
-'*	引数        : 第二キー選択値
-'*	備考        : 
+'*  JS関数名    : asOnchangeHeaderKey2
+'*  機能概要    : 第二キー変更時の処理（第三キーの表示制御）
+'*  引数        : 第二キー選択値
+'*  備考        : 
 '*  更新履歴    : Rev14.8.6　新規作成 by 森川
 '************************************************************************
 %>
@@ -369,10 +369,10 @@ function asOnchangeHeaderKey2(vValue) {
 }
 <%
 '************************************************************************
-'*	JS関数名    : asOnchangeKikanShiteiRadio
-'*	機能概要    : 対象期間指定変更時の処理
-'*	引数        : 1:月度選択時　1以外:日付範囲選択時
-'*	備考        : 
+'*  JS関数名    : asOnchangeKikanShiteiRadio
+'*  機能概要    : 対象期間指定変更時の処理
+'*  引数        : 1:月度選択時　1以外:日付範囲選択時
+'*  備考        : 
 '*  更新履歴    : Rev14.8.6　新規作成 by 森川
 '************************************************************************
 %>
@@ -418,91 +418,91 @@ function afValidateInput(){
     var xShimeCheckMsg = '';
     
     xShimeCheckMsg = $("#hidZaikoShimeYM_Next").val() + "度の在庫締が行われていないため、\n"
-	xShimeCheckMsg = xShimeCheckMsg + $("#hidZaikoShimeYM_CheckMsg").val() + "度までしか選択できません";
-	
-	if ($("input[name='intKikanShiteiKubun']:checked").val() == "<%=P_CON_KIKANSHITEI_KUBUN_GATSUDO %>"){
-	    <%'対象期間(月度指定)：必須チェック '%>
-	    var $xGatsudoY = $("#idTaishoGatsudo_Y");
-	    var $xGatsudoM = $("#idTaishoGatsudo_M");
-	    <%if apstrComType = CON_ASPIT Then %>
+    xShimeCheckMsg = xShimeCheckMsg + $("#hidZaikoShimeYM_CheckMsg").val() + "度までしか選択できません";
+    
+    if ($("input[name='intKikanShiteiKubun']:checked").val() == "<%=P_CON_KIKANSHITEI_KUBUN_GATSUDO %>"){
+        <%'対象期間(月度指定)：必須チェック '%>
+        var $xGatsudoY = $("#idTaishoGatsudo_Y");
+        var $xGatsudoM = $("#idTaishoGatsudo_M");
+        <%if apstrComType = CON_ASPIT Then %>
             <%'From年・数値チェック %>
-	        if (!cfValidateIsNumeric_jQueryObj($xGatsudoY)) {
-		        return false;
-	        }
-	        <%'From年・範囲チェック %>
-	        if (!cfValidateYearRange_jQueryObj($xGatsudoY)) {
-		        return false;
-	        }
-	    <%End If %>
-	    <%'締年月チェック'%>
-	    if (eval($xGatsudoY.val() + $xGatsudoM.val()) >= eval($("#hidZaikoShimeYM_third").val())){
-	        alert(xShimeCheckMsg);
-	        csFocus($xGatsudoY);
-		    return false;
-	    }
-	    
-	} else {
-	    <%'対象期間(日付範囲)：日付妥当性チェック・大小比較チェック '%>
-	    var $xFromY = $("#datePrevTanaoroshiDate_Y");
-	    var $xFromM = $("#datePrevTanaoroshiDate_M");
-	    var $xFromD = $("#datePrevTanaoroshiDate_D");
-	    var $xToY = $("#dateThisTanaoroshiDate_Y");
-	    var $xToM = $("#dateThisTanaoroshiDate_M");
-	    var $xToD = $("#dateThisTanaoroshiDate_D");
-	    var xFromDate;
-		var xToDate;
-	    <%if apstrComType = CON_ASPIT Then %>
+            if (!cfValidateIsNumeric_jQueryObj($xGatsudoY)) {
+                return false;
+            }
+            <%'From年・範囲チェック %>
+            if (!cfValidateYearRange_jQueryObj($xGatsudoY)) {
+                return false;
+            }
+        <%End If %>
+        <%'締年月チェック'%>
+        if (eval($xGatsudoY.val() + $xGatsudoM.val()) >= eval($("#hidZaikoShimeYM_third").val())){
+            alert(xShimeCheckMsg);
+            csFocus($xGatsudoY);
+            return false;
+        }
+        
+    } else {
+        <%'対象期間(日付範囲)：日付妥当性チェック・大小比較チェック '%>
+        var $xFromY = $("#datePrevTanaoroshiDate_Y");
+        var $xFromM = $("#datePrevTanaoroshiDate_M");
+        var $xFromD = $("#datePrevTanaoroshiDate_D");
+        var $xToY = $("#dateThisTanaoroshiDate_Y");
+        var $xToM = $("#dateThisTanaoroshiDate_M");
+        var $xToD = $("#dateThisTanaoroshiDate_D");
+        var xFromDate;
+        var xToDate;
+        <%if apstrComType = CON_ASPIT Then %>
             <%'From年・数値チェック %>
-	        if (!cfValidateIsNumeric_jQueryObj($xFromY)) {
-		        return false;
-	        }
-	        <%'From年・範囲チェック %>
-	        if (!cfValidateYearRange_jQueryObj($xFromY)) {
-		        return false;
-	        }
-	        <%'To年・数値チェック %>
-	        if (!cfValidateIsNumeric_jQueryObj($xToY)) {
-		        return false;
-	        }
-	        <%'To年・範囲チェック %>
-	        if (!cfValidateYearRange_jQueryObj($xToY)) {
-		        return false;
-	        }
-	    <%End If %>
-		<%'From・妥当性チェック %>
-		if (!cfValidateIsDate_jQueryObj($xFromY, $xFromM, $xFromD)) {
-		    return false;
-		}
-		<%'To・妥当性チェック %>
-		if (!cfValidateIsDate_jQueryObj($xToY, $xToM, $xToD)) {
-		    return false;
-		}
-		<%'日付大小チェック (同一日も不可とする)%>
-		if (!cfValidateDateCompare_jQueryObj($xFromY,$xFromM,$xFromD,$xToY,$xToM,$xToD)) {
-		    return false;
-		}
-		xFromDate = $xFromY.val() + $xFromM.val() + $xFromD.val();
-		xToDate = $xToY.val() + $xToM.val() + $xToD.val();
-		if (xFromDate == xToDate){
-		    alert("日付の範囲指定が誤っています");
-		    csFocus($xFromY);
-		    return false;
-		}
-		
-		<%'締年月チェック'%>
-	    if (eval($xFromY.val() + $xFromM.val() + $xFromD.val()) >= eval($("#hidZaikoShimeYM_third_F").val())){
-	        alert(xShimeCheckMsg);
-	        csFocus($xFromY);
-		    return false;
-	    }
-	    if (eval($xToY.val() + $xToM.val() + $xToD.val()) >= eval($("#hidZaikoShimeYM_third_F").val())){
-	        alert(xShimeCheckMsg);
-	        csFocus($xToY);
-		    return false;
-	    }
-	    
-	}
-	return true;
+            if (!cfValidateIsNumeric_jQueryObj($xFromY)) {
+                return false;
+            }
+            <%'From年・範囲チェック %>
+            if (!cfValidateYearRange_jQueryObj($xFromY)) {
+                return false;
+            }
+            <%'To年・数値チェック %>
+            if (!cfValidateIsNumeric_jQueryObj($xToY)) {
+                return false;
+            }
+            <%'To年・範囲チェック %>
+            if (!cfValidateYearRange_jQueryObj($xToY)) {
+                return false;
+            }
+        <%End If %>
+        <%'From・妥当性チェック %>
+        if (!cfValidateIsDate_jQueryObj($xFromY, $xFromM, $xFromD)) {
+            return false;
+        }
+        <%'To・妥当性チェック %>
+        if (!cfValidateIsDate_jQueryObj($xToY, $xToM, $xToD)) {
+            return false;
+        }
+        <%'日付大小チェック (同一日も不可とする)%>
+        if (!cfValidateDateCompare_jQueryObj($xFromY,$xFromM,$xFromD,$xToY,$xToM,$xToD)) {
+            return false;
+        }
+        xFromDate = $xFromY.val() + $xFromM.val() + $xFromD.val();
+        xToDate = $xToY.val() + $xToM.val() + $xToD.val();
+        if (xFromDate == xToDate){
+            alert("日付の範囲指定が誤っています");
+            csFocus($xFromY);
+            return false;
+        }
+        
+        <%'締年月チェック'%>
+        if (eval($xFromY.val() + $xFromM.val() + $xFromD.val()) >= eval($("#hidZaikoShimeYM_third_F").val())){
+            alert(xShimeCheckMsg);
+            csFocus($xFromY);
+            return false;
+        }
+        if (eval($xToY.val() + $xToM.val() + $xToD.val()) >= eval($("#hidZaikoShimeYM_third_F").val())){
+            alert(xShimeCheckMsg);
+            csFocus($xToY);
+            return false;
+        }
+        
+    }
+    return true;
 }
 
 
@@ -516,7 +516,7 @@ function afValidateInput(){
 '************************************************************************
 %>
 function asChangeKensakuDisplay() {
-	asToggleDivKensaku($("#divKensaku").css("display") !== "block");
+    asToggleDivKensaku($("#divKensaku").css("display") !== "block");
 }
 <%'
 '************************************************************************
@@ -528,18 +528,18 @@ function asChangeKensakuDisplay() {
 '************************************************************************
 %>
 function asToggleDivKensaku(vFlg) {
-	$("#divKensaku").toggle(vFlg);
-	<%'画像を変更 '%>
-	if (vFlg) {
-		$("#idSearchLayer").attr("title","検索条件を閉じる")
-						   .attr("alt","検索条件を閉じる")
-						   .attr("src","<%=G_CON_IMG_BTN_CLOSE_SEARCH_LAYER_TG%>");
-						   
-	} else {
-		$("#idSearchLayer").attr("title","検索条件を開く")
-						   .attr("alt","検索条件を開く")
-						   .attr("src","<%=G_CON_IMG_BTN_OPEN_SEARCH_LAYER_TG%>");
-	}
+    $("#divKensaku").toggle(vFlg);
+    <%'画像を変更 '%>
+    if (vFlg) {
+        $("#idSearchLayer").attr("title","検索条件を閉じる")
+                           .attr("alt","検索条件を閉じる")
+                           .attr("src","<%=G_CON_IMG_BTN_CLOSE_SEARCH_LAYER_TG%>");
+                           
+    } else {
+        $("#idSearchLayer").attr("title","検索条件を開く")
+                           .attr("alt","検索条件を開く")
+                           .attr("src","<%=G_CON_IMG_BTN_OPEN_SEARCH_LAYER_TG%>");
+    }
 }
 <%'
 '************************************************************************
@@ -552,87 +552,87 @@ function asToggleDivKensaku(vFlg) {
 %>
 function asOnChangeKigyoSelect() {
     
- 	<%'パラメータ取得 '%>
-	var xDataMap = apKensakuParameter.getDataMap();
-	asDebugShowMap(xDataMap, "asOnChangeKigyoSelect")
-	  
-	<%' 対象期間Divをクリア '%>
-	$("#TaishoKikan").html("");
-	
-	<%' Ajax実行 '%>
-	$.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
-	
-	$("#TaishoKikan").load
-		(  "../tgr240/kigyochange_ajax.asp"
-		  , xDataMap
-		  , function(text, status) {asOnChangeKigyoSelect_CallBack(text, status);}
-		);    
+    <%'パラメータ取得 '%>
+    var xDataMap = apKensakuParameter.getDataMap();
+    asDebugShowMap(xDataMap, "asOnChangeKigyoSelect")
+      
+    <%' 対象期間Divをクリア '%>
+    $("#TaishoKikan").html("");
+    
+    <%' Ajax実行 '%>
+    $.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
+    
+    $("#TaishoKikan").load
+        (  "../tgr240/kigyochange_ajax.asp"
+          , xDataMap
+          , function(text, status) {asOnChangeKigyoSelect_CallBack(text, status);}
+        );    
 
 }
 
 //対象期間取得(コールバック)
 function asOnChangeKigyoSelect_CallBack(text, status) {
-	if (!csSessionCheck_Ajax(text)) {
-		return;
-	} else {
-		if (status == "success") {
+    if (!csSessionCheck_Ajax(text)) {
+        return;
+    } else {
+        if (status == "success") {
              if ($("#hidKigyoChangeResult").val() - 0 == <% = G_CON_RESULT_CODE_NG %>) {
             //NG
                  afShowMessage("<%= MSG_ERR001 %>");
              }else{
-	            <%'カレンダーの設定 '%>
-	            $("#datePrevTanaoroshiDate_Y, #datePrevTanaoroshiDate_M, #datePrevTanaoroshiDate_D").change(apPrevTanaoroshiDate.setWeekName);
-	            $("#dateThisTanaoroshiDate_Y, #dateThisTanaoroshiDate_M, #dateThisTanaoroshiDate_D").change(apThisTanaoroshiDate.setWeekName);
-	            <%'曜日セット' %>
-	            apPrevTanaoroshiDate.setWeekName();
-	            apThisTanaoroshiDate.setWeekName();
-	            <%'対象期間表示制御' %>
-	            asOnchangeKikanShiteiRadio($("input[name='intKikanShiteiKubun']:checked").val());
-	            <%'検索項目活性制御' %>
-	            <%if apblnTheoreticalValueFlg Then %>
-	            if($("#hidTheoreticalValueFlg").val()==1 && $("input[name='intKikanShiteiKubun']:checked").val() == "<%=P_CON_KIKANSHITEI_KUBUN_GATSUDO %>" ){
-	                $("#intNotInputDisplay_<%=P_CON_NOTINPUT_THEORETICAL_VALUE%>").prop("disabled",false);
+                <%'カレンダーの設定 '%>
+                $("#datePrevTanaoroshiDate_Y, #datePrevTanaoroshiDate_M, #datePrevTanaoroshiDate_D").change(apPrevTanaoroshiDate.setWeekName);
+                $("#dateThisTanaoroshiDate_Y, #dateThisTanaoroshiDate_M, #dateThisTanaoroshiDate_D").change(apThisTanaoroshiDate.setWeekName);
+                <%'曜日セット' %>
+                apPrevTanaoroshiDate.setWeekName();
+                apThisTanaoroshiDate.setWeekName();
+                <%'対象期間表示制御' %>
+                asOnchangeKikanShiteiRadio($("input[name='intKikanShiteiKubun']:checked").val());
+                <%'検索項目活性制御' %>
+                <%if apblnTheoreticalValueFlg Then %>
+                if($("#hidTheoreticalValueFlg").val()==1 && $("input[name='intKikanShiteiKubun']:checked").val() == "<%=P_CON_KIKANSHITEI_KUBUN_GATSUDO %>" ){
+                    $("#intNotInputDisplay_<%=P_CON_NOTINPUT_THEORETICAL_VALUE%>").prop("disabled",false);
                     $("#intNotInputDisplay_<%=P_CON_NOTINPUT_IGNORE%>").prop("disabled",false);
-	            }else{
-	                $("#intNotInputDisplay_<%=P_CON_NOTINPUT_THEORETICAL_VALUE%>").prop("checked",false).prop("disabled",true);
+                }else{
+                    $("#intNotInputDisplay_<%=P_CON_NOTINPUT_THEORETICAL_VALUE%>").prop("checked",false).prop("disabled",true);
                     $("#intNotInputDisplay_<%=P_CON_NOTINPUT_IGNORE%>").prop("checked",true).prop("disabled",true);   
-	            }
-	            <%End If %>
-	            <%if apblnBumonExist Then %>
-	            if($("#hidBumonExist").val()==1){
-	                $("#intHeaderKey1_<%=P_CON_HEADER_KEY_TENPOBUMON%>").prop("disabled",false);
-	                $("#intHeaderKey2_<%=P_CON_HEADER_KEY_BUMON%>").prop("disabled",false);
-	                $("#intHeaderKey2_<%=P_CON_HEADER_KEY_TENPOBUMON%>").prop("disabled",false);
-	                $("#intHeaderKey3_<%=P_CON_HEADER_KEY_TENPOBUMON%>").prop("disabled",false);
-	            }else{
-	                <%'現在部門がキーに選択されている場合⇒キーから外す' %>
-	                if ($("#intHeaderKey1_<%=P_CON_HEADER_KEY_TENPOBUMON%>").prop("checked")){
-	                    $("#intHeaderKey1_<%=P_CON_HEADER_KEY_TENPO%>").prop("checked",true);
-	                    asOnchangeHeaderKey1(<%= P_CON_HEADER_KEY_TENPO%>);
-	                }else if($("#intHeaderKey2_<%=P_CON_HEADER_KEY_BUMON%>").prop("checked") || $("#intHeaderKey2_<%=P_CON_HEADER_KEY_TENPOBUMON%>").prop("checked")){
-	                    $("#intHeaderKey2_<%=P_CON_HEADER_KEY_NONE%>").prop("checked",true);
-	                    asOnchangeHeaderKey2(<%= P_CON_HEADER_KEY_NONE%>);
-	                }else if($("#intHeaderKey3_<%=P_CON_HEADER_KEY_TENPOBUMON%>").prop("checked")){
-	                    $("#intHeaderKey3_<%=P_CON_HEADER_KEY_NONE%>").prop("checked",true);
-	                }
-	                <%'部門項目の非活性化' %>
-	                $("#intHeaderKey1_<%=P_CON_HEADER_KEY_TENPOBUMON%>").prop("disabled",true);
-	                $("#intHeaderKey2_<%=P_CON_HEADER_KEY_BUMON%>").prop("disabled",true);
-	                $("#intHeaderKey2_<%=P_CON_HEADER_KEY_TENPOBUMON%>").prop("disabled",true);
-	                $("#intHeaderKey3_<%=P_CON_HEADER_KEY_TENPOBUMON%>").prop("disabled",true);
-	            }
-	            <%End If %>
-	            
+                }
+                <%End If %>
+                <%if apblnBumonExist Then %>
+                if($("#hidBumonExist").val()==1){
+                    $("#intHeaderKey1_<%=P_CON_HEADER_KEY_TENPOBUMON%>").prop("disabled",false);
+                    $("#intHeaderKey2_<%=P_CON_HEADER_KEY_BUMON%>").prop("disabled",false);
+                    $("#intHeaderKey2_<%=P_CON_HEADER_KEY_TENPOBUMON%>").prop("disabled",false);
+                    $("#intHeaderKey3_<%=P_CON_HEADER_KEY_TENPOBUMON%>").prop("disabled",false);
+                }else{
+                    <%'現在部門がキーに選択されている場合⇒キーから外す' %>
+                    if ($("#intHeaderKey1_<%=P_CON_HEADER_KEY_TENPOBUMON%>").prop("checked")){
+                        $("#intHeaderKey1_<%=P_CON_HEADER_KEY_TENPO%>").prop("checked",true);
+                        asOnchangeHeaderKey1(<%= P_CON_HEADER_KEY_TENPO%>);
+                    }else if($("#intHeaderKey2_<%=P_CON_HEADER_KEY_BUMON%>").prop("checked") || $("#intHeaderKey2_<%=P_CON_HEADER_KEY_TENPOBUMON%>").prop("checked")){
+                        $("#intHeaderKey2_<%=P_CON_HEADER_KEY_NONE%>").prop("checked",true);
+                        asOnchangeHeaderKey2(<%= P_CON_HEADER_KEY_NONE%>);
+                    }else if($("#intHeaderKey3_<%=P_CON_HEADER_KEY_TENPOBUMON%>").prop("checked")){
+                        $("#intHeaderKey3_<%=P_CON_HEADER_KEY_NONE%>").prop("checked",true);
+                    }
+                    <%'部門項目の非活性化' %>
+                    $("#intHeaderKey1_<%=P_CON_HEADER_KEY_TENPOBUMON%>").prop("disabled",true);
+                    $("#intHeaderKey2_<%=P_CON_HEADER_KEY_BUMON%>").prop("disabled",true);
+                    $("#intHeaderKey2_<%=P_CON_HEADER_KEY_TENPOBUMON%>").prop("disabled",true);
+                    $("#intHeaderKey3_<%=P_CON_HEADER_KEY_TENPOBUMON%>").prop("disabled",true);
+                }
+                <%End If %>
+                
              }
-		}else{
-		    <%' ajaxエラー '%>
-		    afShowMessage("<%= MSG_ERR001%>");
-		
-			if (window.console) {
-			    window.console.log(text);
-		    }
-		}
-	}
+        }else{
+            <%' ajaxエラー '%>
+            afShowMessage("<%= MSG_ERR001%>");
+        
+            if (window.console) {
+                window.console.log(text);
+            }
+        }
+    }
 }
 
 <%
@@ -646,23 +646,23 @@ function asOnChangeKigyoSelect_CallBack(text, status) {
 %>
 function asMeisaiSearch() {
     <%'明細Divを非表示' %>
-	$("#divMeisai").hide();
-	<%' ajaxWait画像を表示 '%>
-	afAjaxWaitShow()
-	<%'パラメータ取得 '%>
-	var xDataMap = apKensakuParameter.getDataMap();
-	asDebugShowMap(xDataMap, "asMeisaiSearch")
-	<%'明細Divをクリア' %>
-	$("#divMeisai").html("");
-	<%' Ajax実行 '%>
-	$.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
-	$("#divMeisai").load
-		(  "../tgr240/meisai_ajax_search.asp"
-		  , xDataMap
-		  , function(text, status) {asMeisaiSearch_CallBack(text, status);}
-		);
-	
-	
+    $("#divMeisai").hide();
+    <%' ajaxWait画像を表示 '%>
+    afAjaxWaitShow()
+    <%'パラメータ取得 '%>
+    var xDataMap = apKensakuParameter.getDataMap();
+    asDebugShowMap(xDataMap, "asMeisaiSearch")
+    <%'明細Divをクリア' %>
+    $("#divMeisai").html("");
+    <%' Ajax実行 '%>
+    $.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
+    $("#divMeisai").load
+        (  "../tgr240/meisai_ajax_search.asp"
+          , xDataMap
+          , function(text, status) {asMeisaiSearch_CallBack(text, status);}
+        );
+    
+    
 }
 function asMeisaiSearch_CallBack(text, status) {
      <%' セッション切れチェック '%>
@@ -980,28 +980,28 @@ function asReDisplay_MeisaiSearch_CallBack(text, status) {
 '************************************************************************
 %>
 function asPreview() {
-	<%'明細Divをクリア・非表示' %>
-	$("#divMeisai").html("");
-	$("#divMeisai").hide();
-	<%' 帳票Divをクリア・非表示 '%>
-	$("#divReport").html("");
-	$("#divReport").hide();
-	<%' ajaxWait画像を表示 '%>
-	afAjaxWaitShow()
-	<%' Ajax実行 '%>
-	$.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
+    <%'明細Divをクリア・非表示' %>
+    $("#divMeisai").html("");
+    $("#divMeisai").hide();
+    <%' 帳票Divをクリア・非表示 '%>
+    $("#divReport").html("");
+    $("#divReport").hide();
+    <%' ajaxWait画像を表示 '%>
+    afAjaxWaitShow()
+    <%' Ajax実行 '%>
+    $.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
     <%'帳票設定 '%>
     $("#hidPage").val(csLoadCookie('hidPage'));
     $("#hidDate").val(csLoadCookie('hidDate'));
     $("#hidTime").val(csLoadCookie('hidTime'));
-	<%'パラメータ取得 '%>
-	var xDataMap = apKensakuParameter.getDataMap();
-	asDebugShowMap(xDataMap, "asPreview")
-	$("#divReport").load
-		(  "../tgr240/preview_ajax.asp"
-		  , xDataMap
-		  , function(text, status) {asPreview_CallBack(text, status);}
-		);
+    <%'パラメータ取得 '%>
+    var xDataMap = apKensakuParameter.getDataMap();
+    asDebugShowMap(xDataMap, "asPreview")
+    $("#divReport").load
+        (  "../tgr240/preview_ajax.asp"
+          , xDataMap
+          , function(text, status) {asPreview_CallBack(text, status);}
+        );
 }
 
 
@@ -1016,50 +1016,50 @@ function asPreview() {
 '************************************************************************
 %>
 function asPreview_CallBack(text, status) {
-	<%' セッション切れチェック '%>
-	if (!csSessionCheck_Ajax(text)) {return;}
-	<%' 処理結果確認 '%>
-	if (status === "success") {
-		try {
-			var xResult = $.parseJSON(text);
-			if (xResult.strMessage === "") {
-				<%' 帳票表示 '%>
-				var xUrl = "";
-				xUrl = xUrl + "../tgr240/pop_pdf.asp";
-				xUrl = xUrl + "?hidPdfFileName=" + xResult.strPdfName;
-				xUrl = xUrl + "&hidPdfType=" + xResult.strPdfType;
-				var xOption = ""
-				xOption = xOption + "width=900,height=600,left=50,top=50";
-				xOption = xOption + ",menubar=no,toolbar=no,location=no,status=no,resizable=yes,scrollbars=no";
-				window.open(xUrl, "", xOption)
-			} else {
-				<%' エラーメッセージ表示 '%>
-				afShowMessage(xResult.strMessage);
-				asToggleDivKensaku(false);
-			}
-		} catch (e) {
-			afShowMessage("<%= MSG_ERR001%>");
-			asToggleDivKensaku(false);
-			if (window.console) {
-				window.console.log(e);
-			}
-		}
-	} else {
-		<%' ajaxエラー '%>
-		afShowMessage("<%= MSG_ERR001%>");
-		asToggleDivKensaku(false);
-		<%If apblnConst_DebugMode Then%>
-		<%'エラー内容をメッセージ部に表示 '%>
-		$("#divReport").html(text);
-		$("#divReport").show();
-		<%End If%>
-		<%'F12開発者ツールのコンソールにエラー内容を出力 '%>
-		if (window.console) {
-			window.console.log(text);
-		}
-	}
-	<%' ajaxWait画面非表示化 '%>
-	afAjaxWaitHide();
+    <%' セッション切れチェック '%>
+    if (!csSessionCheck_Ajax(text)) {return;}
+    <%' 処理結果確認 '%>
+    if (status === "success") {
+        try {
+            var xResult = $.parseJSON(text);
+            if (xResult.strMessage === "") {
+                <%' 帳票表示 '%>
+                var xUrl = "";
+                xUrl = xUrl + "../tgr240/pop_pdf.asp";
+                xUrl = xUrl + "?hidPdfFileName=" + xResult.strPdfName;
+                xUrl = xUrl + "&hidPdfType=" + xResult.strPdfType;
+                var xOption = ""
+                xOption = xOption + "width=900,height=600,left=50,top=50";
+                xOption = xOption + ",menubar=no,toolbar=no,location=no,status=no,resizable=yes,scrollbars=no";
+                window.open(xUrl, "", xOption)
+            } else {
+                <%' エラーメッセージ表示 '%>
+                afShowMessage(xResult.strMessage);
+                asToggleDivKensaku(false);
+            }
+        } catch (e) {
+            afShowMessage("<%= MSG_ERR001%>");
+            asToggleDivKensaku(false);
+            if (window.console) {
+                window.console.log(e);
+            }
+        }
+    } else {
+        <%' ajaxエラー '%>
+        afShowMessage("<%= MSG_ERR001%>");
+        asToggleDivKensaku(false);
+        <%If apblnConst_DebugMode Then%>
+        <%'エラー内容をメッセージ部に表示 '%>
+        $("#divReport").html(text);
+        $("#divReport").show();
+        <%End If%>
+        <%'F12開発者ツールのコンソールにエラー内容を出力 '%>
+        if (window.console) {
+            window.console.log(text);
+        }
+    }
+    <%' ajaxWait画面非表示化 '%>
+    afAjaxWaitHide();
 }
 
 
