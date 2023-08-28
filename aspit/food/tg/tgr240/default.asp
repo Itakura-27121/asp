@@ -27,11 +27,11 @@ Response.Charset = "Shift_JIS"
 %>
 <%'共通系INCLUDE'%>
 <!--#INCLUDE FILE="../../../food/common_t/include_core.asp"-->
-<!--#INCLUDE FILE="../../../food/common/svfAccessor.asp"-->			<% 'SVF帳票操作クラスファイル %>
-<!--#INCLUDE FILE="../../../food/common_t/vbs_html.asp"-->			<% '共通HTML定義ファイル %>
-<!--#INCLUDE FILE="../../../food/common_t/vbs_vbscript_view.asp"-->	<% 'VBScript標準関数ファイル（HTML用機能） %>
+<!--#INCLUDE FILE="../../../food/common/svfAccessor.asp"-->         <% 'SVF帳票操作クラスファイル %>
+<!--#INCLUDE FILE="../../../food/common_t/vbs_html.asp"-->          <% '共通HTML定義ファイル %>
+<!--#INCLUDE FILE="../../../food/common_t/vbs_vbscript_view.asp"--> <% 'VBScript標準関数ファイル（HTML用機能） %>
 <!--#INCLUDE FILE="../../../food/common_t/vbs_vbscript_print.asp"--><% 'VBScript標準関数ファイル（帳票用機能） %>
-<!--#INCLUDE FILE="../../../food/common_t/vbs_vbscript_sub.asp"-->	<% 'VBScript標準関数ファイル（任意追加機能） %>
+<!--#INCLUDE FILE="../../../food/common_t/vbs_vbscript_sub.asp"-->  <% 'VBScript標準関数ファイル（任意追加機能） %>
 <!--#INCLUDE FILE="../../../food/common/format.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/vbs_multidevice.asp"-->
 
@@ -68,11 +68,11 @@ Response.Charset = "Shift_JIS"
 
 
 <%
-SESSION("PROCID") = "tgr240"		'値はTXX990のような形式のプログラムID
+SESSION("PROCID") = "tgr240"        '値はTXX990のような形式のプログラムID
 If apblnConst_DebugMode Then
-	apstrLogName = SESSION("PROCID") & "_DebugMode"
+    apstrLogName = SESSION("PROCID") & "_DebugMode"
 Else
-	apstrLogName = SESSION("PROCID")
+    apstrLogName = SESSION("PROCID")
 End If
 apintFcMode = G_CON_FC_MODE_NORMAL
 
