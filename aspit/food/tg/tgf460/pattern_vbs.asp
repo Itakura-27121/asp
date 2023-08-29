@@ -1389,7 +1389,7 @@ Dim xParameterList
 
     afChkSakiireSakidashiExist = False
 
-    If Request("rdoDataType") = 1 Then    'ﾃﾞｰﾀ種別:在庫の場合、存在確認
+    If Request("hidDataType") = 1 Then    'ﾃﾞｰﾀ種別:在庫の場合、存在確認
 	
         Set xParameterList = New ParameterList
         'SQL文
