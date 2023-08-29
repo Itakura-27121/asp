@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../../../food/common_t/include_core.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/common.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/vbs_vbscript_view.asp"-->
 <!--#INCLUDE FILE="../../../food/common/format.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/vbs_multidevice.asp"-->
@@ -175,6 +176,7 @@ Function afMake_ZaikoTankaWorkData(ByRef rWorkCount)
 '*  備考        : ★ コピー元：afMake_WorkData
 '*              : ★ 以下の点以外、コピー元とロジックが変わらないこと！！
 '*              :    ・ワーク登録先   ：[W_在庫単価計算対象]
+'*              :    ・ワーク登録対象 ：M_在庫ｺﾝﾄﾛｰﾙ.単価計算区分 が 月別総平均単価 or 先入先出法 の企業
 '*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
     
@@ -231,45 +233,50 @@ Function afMake_ZaikoTankaWorkData(ByRef rWorkCount)
         apTempTankaCalcKubun_Han    = cfTryCInt(xKigyoData(8,xKigyoDataIdx),P_CON_TANKA_CALC_KUBUN_HAN_NORMAL)
         apTempZeikomiTankaDispKbn   = cfTryCInt(xKigyoData(9,xKigyoDataIdx),0)
         
-        If apTempShimeYM = "" Then
-        '締年月が空の場合はエラーとする
-            apintResultCode = P_CON_ERROR_CODE_ZAIKOKIHON_NONE
-            apstrMessage = MSG_INF030
-            Exit Function
-        End If
-                
-       
-        '----------------------------------------------
-        '前回棚卸日・今回棚卸日の取得（月度指定の場合）
-        '----------------------------------------------
-        If apintKikanShiteiKubun = P_CON_KIKANSHITEI_KUBUN_GATSUDO Then
-            Call csGetGetudoDate(apstrTaishoMonth, apTempKessanDay, apTempGatsudoFlg, apTempKitenDay, apTempEndDay)
-            apdateThisTanaoroshiDate = apTempEndDay
-            apdatePrevTanaoroshiDate = Format(DateAdd("d",-1,apTempKitenDay),"yyyy/mm/dd")
+        ' ★コピー元差分★ 単価計算区分＝月別総平均単価 or 先入先出法 の企業が対象
+        If apTempTankaCalcKubun = P_CON_TANKA_CALC_ALL_AVERAGE OR apTempTankaCalcKubun = P_CON_TANKA_CALC_FIRST_IO Then
+
+            If apTempShimeYM = "" Then
+            '締年月が空の場合はエラーとする
+                apintResultCode = P_CON_ERROR_CODE_ZAIKOKIHON_NONE
+                apstrMessage = MSG_INF030
+                Exit Function
+            End If
+
+
+            '----------------------------------------------
+            '前回棚卸日・今回棚卸日の取得（月度指定の場合）
+            '----------------------------------------------
+            If apintKikanShiteiKubun = P_CON_KIKANSHITEI_KUBUN_GATSUDO Then
+                Call csGetGetudoDate(apstrTaishoMonth, apTempKessanDay, apTempGatsudoFlg, apTempKitenDay, apTempEndDay)
+                apdateThisTanaoroshiDate = apTempEndDay
+                apdatePrevTanaoroshiDate = Format(DateAdd("d",-1,apTempKitenDay),"yyyy/mm/dd")
             
-        End If
+            End If
         
-        If apintFcMode = G_CON_FC_MODE_SVR And apTempKigyoCd = aplngLogonKigyoCd Then
-        '*SVRログイン時は自企業のデータから並ぶように自企業の棚卸日を保持する
-            OwnKigyoThisTanaoroshidate = apdateThisTanaoroshiDate
-        End If
+            If apintFcMode = G_CON_FC_MODE_SVR And apTempKigyoCd = aplngLogonKigyoCd Then
+            '*SVRログイン時は自企業のデータから並ぶように自企業の棚卸日を保持する
+                OwnKigyoThisTanaoroshidate = apdateThisTanaoroshiDate
+            End If
         
-        '----------------------------------------------
-        ' 帳票表示設定を取得
-        '----------------------------------------------
-        If Not cfGetRptDispConf( Session("wk_ComCD"), Session("wk_BrcCD"), Session("wk_ComType"), "WK_TBL", "企業CD", "店舗CD" _
-                            , xstrJoinSql, xstrItemKigyoCD_L, xstrItemKigyoNM_L, xstrItemKigyoDisp_R _
-                            , xstrItemTenpoNM, False) Then
-            Exit Function
-        End If
+            '----------------------------------------------
+            ' 帳票表示設定を取得
+            '----------------------------------------------
+            If Not cfGetRptDispConf( Session("wk_ComCD"), Session("wk_BrcCD"), Session("wk_ComType"), "WK_TBL", "企業CD", "店舗CD" _
+                                , xstrJoinSql, xstrItemKigyoCD_L, xstrItemKigyoNM_L, xstrItemKigyoDisp_R _
+                                , xstrItemTenpoNM, False) Then
+                Exit Function
+            End If
         
-        '----------------------------------------------
-        'ワーク登録
-        '----------------------------------------------
-        If Not afCreateWZaikoTankaCalculateTarget(apTempKigyoCd, apTempKessanDay, apTempGatsudoFlg, apTempShimeYM, apTempTankaCalcKubun, apTempKeihiCheckKubun, apTempTankaCalcKubun_Han) Then
-            Exit Function
+            '----------------------------------------------
+            'ワーク登録
+            '----------------------------------------------
+            If Not afCreateWZaikoTankaCalculateTarget(apTempKigyoCd, apTempKessanDay, apTempGatsudoFlg, apTempShimeYM, apTempTankaCalcKubun, apTempKeihiCheckKubun, apTempTankaCalcKubun_Han, rWorkCount) Then
+                Exit Function
+            End If
+
         End If
-        
+
     Next
 
     
@@ -324,7 +331,8 @@ End Function
 
 
 Function afCreateWZaikoTankaCalculateTarget(ByVal vlngKigyoCd, ByVal vintKessanDay, ByVal vintGatsudoFlg, _
-                                             ByVal vstrShimeYM, ByVal vintTankaCalcKubun, ByVal vintKeihiCheckKubun, vintTankaCalcKubun_Han)
+                                            ByVal vstrShimeYM, ByVal vintTankaCalcKubun, ByVal vintKeihiCheckKubun, vintTankaCalcKubun_Han, _
+                                            ByRef rWorkCount)
 '************************************************************************
 '*  関数名      : Function afCreateWZaikoTankaCalculateTarget
 '*  機能概要    : [W_在庫単価計算対象]作成
@@ -335,13 +343,14 @@ Function afCreateWZaikoTankaCalculateTarget(ByVal vlngKigyoCd, ByVal vintKessanD
 '*              : ByVal vintTankaCalcKubun     : 単価計算区分(IN)
 '*              : ByVal vintKeihiCheckKubun    : 経費科目在庫計上区分(IN)
 '*              : ByVal vintTankaCalcKubun_Han : 単価計算区分_半製品(IN)
+'*              : ByRef rWorkCount             : [W_在庫単価計算対象] 登録件数(OUT)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : ★ コピー元：afCreateSVGWorkTanaoroshiShukeihyo
 '*              : ★ ワークへの登録対象がコピー元と差異がないこと！！
 '************************************************************************
     Dim xSql
     Dim xParameterList
-    Dim xRcdCount
+    Dim xDBResult
     Dim xTemp
     Dim xTempKeyCD              '改ページキー（SVRﾛｸﾞｲﾝ時の改ページ制御用）
     
@@ -363,8 +372,6 @@ Function afCreateWZaikoTankaCalculateTarget(ByVal vlngKigyoCd, ByVal vintKessanD
     ' ★コピー元差分★ afCreate_TanaoroshiInfoSubQuery() 参照
     Dim xstrZaikoShimeNextYM    '在庫締年月の翌月（在庫Fの年月）
 
-
-    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget1")
     
     afCreateWZaikoTankaCalculateTarget = False
     
@@ -462,10 +469,10 @@ Function afCreateWZaikoTankaCalculateTarget(ByVal vlngKigyoCd, ByVal vintKessanD
     Call xParameterList.AddVarchar(apstrExeKickDateTime, 26)    '作成日時, varchar(26)
     xSql = xSql & ",? AS AspitID"
     Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID, varchar(60)
-    xSql = xSql & ",WK_TBL.[企業CD]"
-    xSql = xSql & ",WK_TBL.[店舗CD]"
-    xSql = xSql & ",WK_TBL.[部門CD]"　 ' TODO : 部門は在庫Fから取得か？
-    xSql = xSql & ",WK_TBL.[企業食材CD]"
+    xSql = xSql & ",G_在庫F.[企業CD]"
+    xSql = xSql & ",G_在庫F.[店舗CD]"
+    xSql = xSql & ",G_在庫F.[部門CD]"
+    xSql = xSql & ",G_在庫F.[企業食材CD]"
     
     ' afCreate_TanaoroshiInfoSubQuery() 参照
     If (xThisTanaGatsudo > xstrZaikoShimeNextYM) Then
@@ -566,27 +573,41 @@ Function afCreateWZaikoTankaCalculateTarget(ByVal vlngKigyoCd, ByVal vintKessanD
     '==*帳票表示設定情報のJoin==
     xSql = xSql & xstrJoinSql
     
+
+    ' ★コピー元差分★ 在庫計算する企業食材をG_在庫Fより取得
+    xSql = xSql & " INNER JOIN [G_在庫F] WITH(NOLOCK)"
+    xSql = xSql & " ON G_在庫F.企業CD = WK_TBL.企業CD"
+    xSql = xSql & " AND G_在庫F.店舗CD = WK_TBL.店舗CD"
+    xSql = xSql & " AND G_在庫F.部門CD = WK_TBL.部門CD"
     
     
     '***GROUP BY******************************************************************
     ' ★コピー元差分★ W_在庫単価計算対象 に必要な項目のみ
     xSql = xSql & " GROUP BY"
-    xSql = xSql & " WK_TBL.[企業CD]"
-    xSql = xSql & ",WK_TBL.[店舗CD]"
-    xSql = xSql & ",WK_TBL.[部門CD]"
-    xSql = xSql & ",WK_TBL.[企業食材CD]"
+    xSql = xSql & " G_在庫F.[企業CD]"
+    xSql = xSql & ",G_在庫F.[店舗CD]"
+    xSql = xSql & ",G_在庫F.[部門CD]"
+    xSql = xSql & ",G_在庫F.[企業食材CD]"
     
-    
-    Call csSQLMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget", xSql, xParameterList)
     'INSERT実行
-    If Not cfExecSql_Param(xSql, xParameterList, xRcdCount, "afCreateWZaikoTankaCalculateTarget(WorkCreate_funcion_vbs.asp)", apstrLogName, apblnConst_DebugMode) Then
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afCreateWZaikoTankaCalculateTarget(ajax_kick_zaikoTankaBatch.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        rWorkCount = xDBResult.RecordCnt
+    Case Else
+        'SQL_NG
+        If xDBResult.IsSystemRetryPossible() Then
+            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            apintResultCode = G_CON_RESULT_CODE_NG
+        End If
         Set xParameterList = Nothing
+        Set xObjArgument = Nothing
         Exit Function
-    End If
+    End Select
 
     ' ★コピー元差分★ 今回棚卸金額～廃棄出庫金額 の更新処理は不要
 
-    Set xParameterList = Nothing
     
     afCreateWZaikoTankaCalculateTarget = True
 
