@@ -2634,36 +2634,41 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
         '--*単価計算区分が【月別総平均単価】の場合
 
             xSql = xSql & ",ROUND("
-            '●【棚卸指定月度】=【在庫F.年月】
-            xSql = xSql & " (CASE WHEN ? = TEMP_在庫_単価.年月 THEN"
-            Call rParameterList.AddVarchar(vstrTanaoroshiGatsudo, 7)
-            '              ** W_在庫単価計算対象.[月別総平均単価] ×【棚卸F.棚卸数】
-            xSql = xSql & "     ISNULL(W_在庫単価計算対象.[月別総平均単価],0) * " & xSql_Tanaoroshi_ThisMonth
-            '●【棚卸指定月度】>【在庫F.年月】※この場合の指定月度は必ず【在庫F.年月】+ 1ヶ月になる(それ以降が指定された場合は棚卸データが取れないため)    
-            xSql = xSql & "       ELSE "
-            '              **【在庫F.翌月入庫数】> 0 AND 【在庫F.当月入庫数】> 0 ⇒ [[翌月月別総平均単価（計算値）（※前月棚卸金額を求めるための月別総平均単価も計算で求める）]]×【棚卸F.棚卸数】
-            xSql = xSql & "            (CASE WHEN TEMP_在庫_単価.[翌月入庫数] > 0 AND TEMP_在庫_単価.[当月入庫数] > 0"
             If vblnTheoreticalValueFlg Then
-                '--理論値を使用する場合は、前月棚卸金額も理論値で計算する
-                xSql = xSql & "                THEN ISNULL(W_在庫単価計算対象.[月別総平均単価],0) * " & xSql_Tanaoroshi_NextMonth
+                '●【棚卸指定月度】=【在庫F.年月】
+                xSql = xSql & " (CASE WHEN ? = TEMP_在庫_単価.年月 THEN"
+                Call rParameterList.AddVarchar(vstrTanaoroshiGatsudo, 7)
+                xSql = xSql & "        ISNULL(W_在庫単価計算対象.[月別総平均単価],0) * " & xSql_Tanaoroshi_ThisMonth
+                '●【棚卸指定月度】>【在庫F.年月】  
+                xSql = xSql & "   ELSE ISNULL(W_在庫単価計算対象.[月別総平均単価],0) * " & xSql_Tanaoroshi_NextMonth
+                xSql = xSql & "    END)"
                 Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreate_TanaoroshiInfoSubQuery5")
             Else
+                '●【棚卸指定月度】=【在庫F.年月】
+                xSql = xSql & " (CASE WHEN ? = TEMP_在庫_単価.年月 THEN"
+                Call rParameterList.AddVarchar(vstrTanaoroshiGatsudo, 7)
+                '              **【在庫F.当月入庫数】> 0 ⇒ [[当月月別総平均単価（計算値）]]×【棚卸F.棚卸数】
+                xSql = xSql & "     (CASE WHEN TEMP_在庫_単価.[当月入庫数] > 0 or ISNULL(TEMP_在庫_単価.前月末月別総平均単価,0) = 0"
+                xSql = xSql & "           THEN ISNULL((TEMP_在庫_単価.[前月末棚卸金額] + TEMP_在庫_単価.[当月入庫金額])/NULLIF((TEMP_在庫_単価.[前月末棚卸数] + TEMP_在庫_単価.[当月入庫数]),0),0) * " & xSql_Tanaoroshi_ThisMonth
+                '              **【在庫F.当月入庫数】<= 0 ⇒ IsNull(【在庫F.前月末月別総平均単価】,0)×【棚卸F.棚卸数】
+                '                  ※当月入庫数がﾏｲﾅｽになるのは返品の場合なので前月の単価で計算する
+                xSql = xSql & "           ELSE ISNULL(TEMP_在庫_単価.[前月末月別総平均単価],0) * " & xSql_Tanaoroshi_ThisMonth & " END)"
+                '●【棚卸指定月度】>【在庫F.年月】※この場合の指定月度は必ず【在庫F.年月】+ 1ヶ月になる(それ以降が指定された場合は棚卸データが取れないため)    
+                xSql = xSql & "       ELSE "
+                '              **【在庫F.翌月入庫数】> 0 AND 【在庫F.当月入庫数】> 0 ⇒ [[翌月月別総平均単価（計算値）（※前月棚卸金額を求めるための月別総平均単価も計算で求める）]]×【棚卸F.棚卸数】
+                xSql = xSql & "            (CASE WHEN TEMP_在庫_単価.[翌月入庫数] > 0 AND TEMP_在庫_単価.[当月入庫数] > 0"
                 xSql = xSql & "                THEN ISNULL((ROUND(ISNULL((TEMP_在庫_単価.[前月末棚卸金額] + TEMP_在庫_単価.[当月入庫金額])/NULLIF((TEMP_在庫_単価.[前月末棚卸数] + TEMP_在庫_単価.[当月入庫数]),0), 0)* TEMP_在庫_単価.[当月末棚卸数], 0)  + TEMP_在庫_単価.[翌月入庫金額]) / NULLIF((TEMP_在庫_単価.[当月末棚卸数] + TEMP_在庫_単価.[翌月入庫数]),0),0) * " & xSql_Tanaoroshi_NextMonth
+                '              **【在庫F.翌月入庫数】> 0 AND 【在庫F.当月入庫数】<= 0 ⇒ [[当月月別総平均単価（計算値）]]×【棚卸F.棚卸数】
+                xSql = xSql & "                  WHEN TEMP_在庫_単価.[翌月入庫数] > 0 AND TEMP_在庫_単価.[当月入庫数] <= 0"
+                xSql = xSql & "                THEN ISNULL((ROUND(ISNULL(TEMP_在庫_単価.[前月末月別総平均単価], 0) * TEMP_在庫_単価.[当月末棚卸数],0) + TEMP_在庫_単価.[翌月入庫金額]) / NULLIF((TEMP_在庫_単価.[当月末棚卸数] + TEMP_在庫_単価.[翌月入庫数]),0), 0) * " & xSql_Tanaoroshi_NextMonth
+                '              **【在庫F.翌月入庫数】<= 0 AND 【在庫F.当月入庫数】> 0 ⇒ [[翌月月別総平均単価（計算値）（※前月棚卸金額を求めるための月別総平均単価は在庫Fから取得する）]]×【棚卸F.棚卸数】
+                xSql = xSql & "                  WHEN (TEMP_在庫_単価.[翌月入庫数] <= 0 AND TEMP_在庫_単価.[当月入庫数] > 0) OR ISNULL(TEMP_在庫_単価.[前月末月別総平均単価],0)=0"
+                xSql = xSql & "                    THEN ISNULL((TEMP_在庫_単価.[前月末棚卸金額] + TEMP_在庫_単価.[当月入庫金額])/NULLIF((TEMP_在庫_単価.[前月末棚卸数] + TEMP_在庫_単価.[当月入庫数]),0),0) * " & xSql_Tanaoroshi_NextMonth
+                '              ** その他のﾊﾟﾀｰﾝ ⇒ IsNull(【在庫F.前月末月別総平均単価】,0)×【棚卸F.棚卸数】
+                xSql = xSql & "                  ELSE ISNULL(TEMP_在庫_単価.[前月末月別総平均単価],0) * " & xSql_Tanaoroshi_NextMonth & " END)"
+                xSql = xSql & "    END)"
                 Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreate_TanaoroshiInfoSubQuery6")
             End If
-            '              **【在庫F.翌月入庫数】> 0 AND 【在庫F.当月入庫数】<= 0 ⇒ [[当月月別総平均単価（計算値）]]×【棚卸F.棚卸数】
-            xSql = xSql & "                  WHEN TEMP_在庫_単価.[翌月入庫数] > 0 AND TEMP_在庫_単価.[当月入庫数] <= 0"
-            If vblnTheoreticalValueFlg Then
-                '--理論値を使用する場合は、前月棚卸金額も理論値で計算する
-                xSql = xSql & "                THEN ISNULL(W_在庫単価計算対象.[月別総平均単価],0) * " & xSql_Tanaoroshi_NextMonth
-                Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreate_TanaoroshiInfoSubQuery7")
-            Else
-                xSql = xSql & "                THEN ISNULL((ROUND(ISNULL(TEMP_在庫_単価.[前月末月別総平均単価], 0) * TEMP_在庫_単価.[当月末棚卸数],0) + TEMP_在庫_単価.[翌月入庫金額]) / NULLIF((TEMP_在庫_単価.[当月末棚卸数] + TEMP_在庫_単価.[翌月入庫数]),0), 0) * " & xSql_Tanaoroshi_NextMonth
-                Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreate_TanaoroshiInfoSubQuery8")
-            End If
-            '              ** W_在庫単価計算対象.[月別総平均単価] ×【棚卸F.棚卸数】
-            xSql = xSql & "                  ELSE ISNULL(W_在庫単価計算対象.[月別総平均単価],0) * " & xSql_Tanaoroshi_NextMonth & " END)"
-            xSql = xSql & "    END)"
             xSql = xSql & "     ,0)"
             xSql = xSql & " AS 棚卸金額"
         
