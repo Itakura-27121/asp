@@ -4426,7 +4426,7 @@ On Error Resume Next
 			Case P_CON_SHOKUZAITANNI_HACCHU
 				'発注数量 / 発注入数 [小数第2位四捨五入]
 				xSuuryoSql = xSuuryoSql & " ROUND( "
-				xSuuryoSql = xSuuryoSql & "        S_入出荷予定伝票MF.出荷数量 / ISNULL(発注入数, 1) "
+				xSuuryoSql = xSuuryoSql & "        S_入出荷予定伝票MF.出荷数量 / COALESCE(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位数, 発注入数, 1) "
 				xSuuryoSql = xSuuryoSql & "      , 1 ) "
 		End  Select
 	End If
@@ -4517,7 +4517,7 @@ On Error Resume Next
 	xSql = xSql & "     , S_入出荷予定伝票MF.業者食材CD"
 	xSql = xSql & "     , ISNULL( 業者食材名称, '') AS 業者食材名称"
 	xSql = xSql & "     , ISNULL( 規格, '') AS 規格"
-	xSql = xSql & "     , ISNULL( 発注入数, 0) AS 発注入数"
+	xSql = xSql & "     , COALESCE(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位数, 発注入数, 0) AS 発注入数"
 	'数量
 	xSql = xSql & "     , ISNULL( CASE WHEN S_入出荷予定伝票HF.伝票区分 = 1 "
 	xSql = xSql & "                    THEN -1 * " & xSuuryoSql
@@ -5947,7 +5947,7 @@ Function afDownLoad()
 	xSql = xSql & "     , S_入出荷予定伝票MF.業者食材CD AS 仕入先商品コード "
 	xSql = xSql & "     , 業者食材名称 AS 商品名 "
 	xSql = xSql & "     , 規格 "
-	xSql = xSql & "     , 発注入数 AS 発注単位数 "
+	xSql = xSql & "     , IsNull(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位数,発注入数) AS 発注単位数 "
 	xSql = xSql & "     , S_入出荷予定伝票MF.発注数量 AS 発注ロット数 "
 	xSql = xSql & "     , IsNull(RTRIM(LTRIM(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位)), W_発注単位.単位名称) AS 発注単位 "
 	xSql = xSql & "     , S_入出荷予定伝票MF.出荷数量 AS 数量 "
