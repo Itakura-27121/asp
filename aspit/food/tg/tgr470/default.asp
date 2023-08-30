@@ -70,9 +70,9 @@
 <%
 SESSION("PROCID") = "TGR470"
 If apblnConst_DebugMode Then
-	apstrLogName = SESSION("PROCID") & "_DebugMode"
+    apstrLogName = SESSION("PROCID") & "_DebugMode"
 Else
-	apstrLogName = SESSION("PROCID")
+    apstrLogName = SESSION("PROCID")
 End If
 apintFcMode = G_CON_FC_MODE_NORMAL
 
