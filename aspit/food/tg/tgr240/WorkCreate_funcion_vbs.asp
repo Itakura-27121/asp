@@ -2633,7 +2633,7 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
         Case P_CON_TANKA_CALC_ALL_AVERAGE
         '--*単価計算区分が【月別総平均単価】の場合
             '==*在庫単価計算ワーク を利用する
-                xSql = xSql & ",ROUND("
+            xSql = xSql & ",ROUND("
             '●【棚卸指定月度】=【在庫F.年月】
             xSql = xSql & " (CASE WHEN ? = TEMP_在庫_単価.年月 THEN"
             Call rParameterList.AddVarchar(vstrTanaoroshiGatsudo, 7)
