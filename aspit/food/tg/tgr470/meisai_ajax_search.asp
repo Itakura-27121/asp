@@ -301,7 +301,9 @@ Sub asMain_MeisaiSearch()
 '*  関数名      : Sub asMain_MeisaiSearch()
 '*  機能概要    : メイン処理
 '*  引数        : 無し
-'*  備考        : 
+'*  備考        : ★ コピー先：afInsertWork_ZaikoTankaWorkData
+'*              : ★ 以下の点以外、コピー元とロジックが変わらないこと！！
+'*              :    ・ワーク登録先   ：[SVG_棚卸分析比較表]
 '*  更新履歴    : Rev 15.2.6   新在庫棚卸管理システム対応 新規作成 by 森川
 '*              : Rev 23.1.26  V2A9-398 棚卸関連機能の改修（s-1172）※先行着手分 吉村
 '************************************************************************
@@ -1019,7 +1021,8 @@ Function afMakeWk_Meisai(ByVal pKigyoCd, ByVal pTenpoCd, ByVal vstrKessanD, ByVa
 '*              : ByVal vintTankaCalcKbn : 単価計算区分
 '*              : ByVal vstrHanseihinKbn : 半製品区分
 '*  戻り値      : True:成功 False:失敗
-'*  備考        : 
+'*  備考        : ★ コピー先：afCreateWZaikoTankaCalculateTarget
+'*              : ★ ワークへの登録対象がコピー先と差異がないこと！！
 '*  更新履歴    : Rev ??.??.??
 '*              : Rev 23.1.26  V2A9-398 棚卸関連機能の改修（s-1172）※先行着手分 吉村
 '************************************************************************
