@@ -717,7 +717,8 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
     xSql = xSql & "    ON [TBL_HF].[企業CD] = [S_ﾄｰﾎｰ発注伝票付加情報MF].[企業CD]"
     xSql = xSql & "   AND [TBL_HF].[企業伝票番号] = [S_ﾄｰﾎｰ発注伝票付加情報MF].[企業伝票番号]"
     xSql = xSql & "   AND [TBL_MF].[行番号] = [S_ﾄｰﾎｰ発注伝票付加情報MF].[行番号]"
-    xSql = xSql & "   AND RTRIM(LTRIM([S_ﾄｰﾎｰ発注伝票付加情報MF].[発注単位])) <> '' "
+    xSql = xSql & "   AND (RTRIM(LTRIM([S_ﾄｰﾎｰ発注伝票付加情報MF].[発注単位])) <> '' "
+    xSql = xSql & "   OR   RTRIM(LTRIM([S_ﾄｰﾎｰ発注伝票付加情報MF].[発注単位数])) <> '') "
     '---M_FC管理
     xSql = xSql & "  LEFT JOIN [M_FC管理] WITH (NOLOCK)"
     xSql = xSql & "    ON [TBL_HF].[企業CD] = [M_FC管理].[FCｵｰﾅｰ企業CD]"
