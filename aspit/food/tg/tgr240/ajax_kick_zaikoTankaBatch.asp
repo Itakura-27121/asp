@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../../../food/common_t/include_core.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/common.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/vbs_vbscript_view.asp"-->
 <!--#INCLUDE FILE="../../../food/common/format.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/vbs_multidevice.asp"-->
@@ -175,6 +176,7 @@ Function afMake_ZaikoTankaWorkData(ByRef rWorkCount)
 '*  備考        : ★ コピー元：afMake_WorkData
 '*              : ★ 以下の点以外、コピー元とロジックが変わらないこと！！
 '*              :    ・ワーク登録先   ：[W_在庫単価計算対象]
+'*              :    ・ワーク登録対象 ：M_在庫ｺﾝﾄﾛｰﾙ.単価計算区分 が 月別総平均単価 or 先入先出法 の企業
 '*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
     
@@ -187,13 +189,10 @@ Function afMake_ZaikoTankaWorkData(ByRef rWorkCount)
     afMake_ZaikoTankaWorkData = False
 
 
-    '事前削除処理
+    '[W_在庫単価計算対象] 事前削除
     If Not afDeleteWZaikoTankaCalculateTarget() Then
         Exit Function
     End If
-
-    'TODO : 一旦コピー
-
 
     '----------------------------------------------
     '検索条件から、キー項目を判断する
@@ -234,50 +233,51 @@ Function afMake_ZaikoTankaWorkData(ByRef rWorkCount)
         apTempTankaCalcKubun_Han    = cfTryCInt(xKigyoData(8,xKigyoDataIdx),P_CON_TANKA_CALC_KUBUN_HAN_NORMAL)
         apTempZeikomiTankaDispKbn   = cfTryCInt(xKigyoData(9,xKigyoDataIdx),0)
         
-        If apTempShimeYM = "" Then
-        '締年月が空の場合はエラーとする
-            apintResultCode = P_CON_ERROR_CODE_ZAIKOKIHON_NONE
-            apstrMessage = MSG_INF030
-            Exit Function
-        End If
-                
-       
-        '----------------------------------------------
-        '前回棚卸日・今回棚卸日の取得（月度指定の場合）
-        '----------------------------------------------
-        If apintKikanShiteiKubun = P_CON_KIKANSHITEI_KUBUN_GATSUDO Then
-            Call csGetGetudoDate(apstrTaishoMonth, apTempKessanDay, apTempGatsudoFlg, apTempKitenDay, apTempEndDay)
-            apdateThisTanaoroshiDate = apTempEndDay
-            apdatePrevTanaoroshiDate = Format(DateAdd("d",-1,apTempKitenDay),"yyyy/mm/dd")
+        ' ★コピー元差分★ 単価計算区分＝月別総平均単価 or 先入先出法 の企業が対象
+        If apTempTankaCalcKubun = P_CON_TANKA_CALC_ALL_AVERAGE OR apTempTankaCalcKubun = P_CON_TANKA_CALC_FIRST_IO Then
+
+            If apTempShimeYM = "" Then
+            '締年月が空の場合はエラーとする
+                apintResultCode = P_CON_ERROR_CODE_ZAIKOKIHON_NONE
+                apstrMessage = MSG_INF030
+                Exit Function
+            End If
+
+
+            '----------------------------------------------
+            '前回棚卸日・今回棚卸日の取得（月度指定の場合）
+            '----------------------------------------------
+            If apintKikanShiteiKubun = P_CON_KIKANSHITEI_KUBUN_GATSUDO Then
+                Call csGetGetudoDate(apstrTaishoMonth, apTempKessanDay, apTempGatsudoFlg, apTempKitenDay, apTempEndDay)
+                apdateThisTanaoroshiDate = apTempEndDay
+                apdatePrevTanaoroshiDate = Format(DateAdd("d",-1,apTempKitenDay),"yyyy/mm/dd")
             
+            End If
+        
+            If apintFcMode = G_CON_FC_MODE_SVR And apTempKigyoCd = aplngLogonKigyoCd Then
+            '*SVRログイン時は自企業のデータから並ぶように自企業の棚卸日を保持する
+                OwnKigyoThisTanaoroshidate = apdateThisTanaoroshiDate
+            End If
+        
+            '----------------------------------------------
+            ' 帳票表示設定を取得
+            '----------------------------------------------
+            If Not cfGetRptDispConf( Session("wk_ComCD"), Session("wk_BrcCD"), Session("wk_ComType"), "WK_TBL", "企業CD", "店舗CD" _
+                                , xstrJoinSql, xstrItemKigyoCD_L, xstrItemKigyoNM_L, xstrItemKigyoDisp_R _
+                                , xstrItemTenpoNM, False) Then
+                Exit Function
+            End If
+        
+            '----------------------------------------------
+            'ワーク登録
+            '----------------------------------------------
+            If Not afCreateWZaikoTankaCalculateTarget(apTempKigyoCd, apTempKessanDay, apTempGatsudoFlg, apTempShimeYM, apTempTankaCalcKubun, apTempKeihiCheckKubun, apTempTankaCalcKubun_Han, rWorkCount) Then
+                Exit Function
+            End If
+
         End If
-        
-        If apintFcMode = G_CON_FC_MODE_SVR And apTempKigyoCd = aplngLogonKigyoCd Then
-        '*SVRログイン時は自企業のデータから並ぶように自企業の棚卸日を保持する
-            OwnKigyoThisTanaoroshidate = apdateThisTanaoroshiDate
-        End If
-        
-        '----------------------------------------------
-        ' 帳票表示設定を取得
-        '----------------------------------------------
-        If Not cfGetRptDispConf( Session("wk_ComCD"), Session("wk_BrcCD"), Session("wk_ComType"), "WK_TBL", "企業CD", "店舗CD" _
-                            , xstrJoinSql, xstrItemKigyoCD_L, xstrItemKigyoNM_L, xstrItemKigyoDisp_R _
-                            , xstrItemTenpoNM, False) Then
-            Exit Function
-        End If
-        
-        '----------------------------------------------
-        'ワーク登録
-        '----------------------------------------------
-        'If Not afCreateWZaikoTankaCalculateTarget(apTempKigyoCd, apTempKessanDay, apTempGatsudoFlg, apTempShimeYM, apTempTankaCalcKubun, apTempKeihiCheckKubun, apTempTankaCalcKubun_Han) Then
-        '    Exit Function
-        'End If
-        
+
     Next
-
-
-    ' TODO : 仮
-    rWorkCount = 1
 
     
     afMake_ZaikoTankaWorkData = True
@@ -331,7 +331,8 @@ End Function
 
 
 Function afCreateWZaikoTankaCalculateTarget(ByVal vlngKigyoCd, ByVal vintKessanDay, ByVal vintGatsudoFlg, _
-                                             ByVal vstrShimeYM, ByVal vintTankaCalcKubun, ByVal vintKeihiCheckKubun, vintTankaCalcKubun_Han)
+                                            ByVal vstrShimeYM, ByVal vintTankaCalcKubun, ByVal vintKeihiCheckKubun, vintTankaCalcKubun_Han, _
+                                            ByRef rWorkCount)
 '************************************************************************
 '*  関数名      : Function afCreateWZaikoTankaCalculateTarget
 '*  機能概要    : [W_在庫単価計算対象]作成
@@ -342,16 +343,14 @@ Function afCreateWZaikoTankaCalculateTarget(ByVal vlngKigyoCd, ByVal vintKessanD
 '*              : ByVal vintTankaCalcKubun     : 単価計算区分(IN)
 '*              : ByVal vintKeihiCheckKubun    : 経費科目在庫計上区分(IN)
 '*              : ByVal vintTankaCalcKubun_Han : 単価計算区分_半製品(IN)
+'*              : ByRef rWorkCount             : [W_在庫単価計算対象] 登録件数(OUT)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : ★ コピー元：afCreateSVGWorkTanaoroshiShukeihyo
 '*              : ★ ワークへの登録対象がコピー元と差異がないこと！！
 '************************************************************************
-
-'TODO : 一旦コピー
-
     Dim xSql
     Dim xParameterList
-    Dim xRcdCount
+    Dim xDBResult
     Dim xTemp
     Dim xTempKeyCD              '改ページキー（SVRﾛｸﾞｲﾝ時の改ページ制御用）
     
@@ -370,7 +369,9 @@ Function afCreateWZaikoTankaCalculateTarget(ByVal vlngKigyoCd, ByVal vintKessanD
 
     Dim xObjArgument 
     
-    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget1")
+    ' ★コピー元差分★ afCreate_TanaoroshiInfoSubQuery() 参照
+    Dim xstrZaikoShimeNextYM    '在庫締年月の翌月（在庫Fの年月）
+
     
     afCreateWZaikoTankaCalculateTarget = False
     
@@ -440,6 +441,10 @@ Function afCreateWZaikoTankaCalculateTarget(ByVal vlngKigyoCd, ByVal vintKessanD
         xblnTheoreticalValueFlg = (apTempTheoreticalValueKubun = 1) 
     End If
     
+    ' ★コピー元差分★ afCreate_TanaoroshiInfoSubQuery() 参照
+    '在庫締年月の翌月（在庫Fの年月）
+    xstrZaikoShimeNextYM = Left(cfFormatDateYMD(DateAdd("m", 1, apTempShimeYM & "/01")), 7)
+    
     
     Set xParameterList = New ParameterList
     
@@ -448,526 +453,39 @@ Function afCreateWZaikoTankaCalculateTarget(ByVal vlngKigyoCd, ByVal vintKessanD
 
     'SQL文
     xSql = ""
-    xSql = xSql & "INSERT INTO [SVG_棚卸集計表2014] ("
+    xSql = xSql & "INSERT INTO [W_在庫単価計算対象] ("
     xSql = xSql & " [作成日時]"
     xSql = xSql & ",[AspitID]"
     xSql = xSql & ",[企業CD]"
-    xSql = xSql & ",[企業CDL]"
-    xSql = xSql & ",[企業名称L]"
-    xSql = xSql & ",[年月日]"       
     xSql = xSql & ",[店舗CD]"
-    xSql = xSql & ",[店舗名称]"
-    xSql = xSql & ",[企業名称R]"
     xSql = xSql & ",[部門CD]"
-    xSql = xSql & ",[部門名称]"
-    If apdatePrev_PrevTanaoroshidate <> "" Then
-        xSql = xSql & ",[前々回棚卸日]"
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget2")
-    End If
-    xSql = xSql & ",[前回棚卸日]"
-    xSql = xSql & ",[今回棚卸日]"
-    xSql = xSql & ",[大分類CD]"
-    xSql = xSql & ",[大分類名称]"
-    '※金額の集計は更新処理で行う(Rev 15.4.3)
-'   xSql = xSql & ",[前々回棚卸金額]"
-'   xSql = xSql & ",[前回棚卸金額]"
-'   xSql = xSql & ",[今回棚卸金額]"
-'   xSql = xSql & ",[仕入入庫金額]"
-'   xSql = xSql & ",[振替入庫金額]"
-'   xSql = xSql & ",[売上出庫金額]"
-    '※入力出庫は現在使われていない機能なので登録を行わない(Rev 15.3.6)
-'   xSql = xSql & ",[入力出庫金額]"
-'   xSql = xSql & ",[振替出庫金額]"
-'   xSql = xSql & ",[廃棄出庫金額]"
-'   xSql = xSql & ",[生産入庫金額]"
-'   xSql = xSql & ",[生産出庫金額]"
-    xSql = xSql & ",[科目CD]"
-    xSql = xSql & ",[科目名称]"
-    '※罫線フラグ,棚卸計はUpdateで入れる
-'   xSql = xSql & ",[明細罫線フラグ]"
-    xSql = xSql & ",[在庫締表示]"
-    xSql = xSql & ",[改ページキー]"
-    xSql = xSql & ",[グループヘッダー1]"
-    xSql = xSql & ",[グループヘッダー2]"
-    xSql = xSql & ",[明細項目]"
-    xSql = xSql & ",[グループタイトル1]"
-    xSql = xSql & ",[グループタイトル2]"
-    xSql = xSql & ",[明細項目タイトル]"
-'   xSql = xSql & ",[棚卸計_企業]"
-'   xSql = xSql & ",[棚卸計_グループ1]"
-'   xSql = xSql & ",[棚卸計_グループ2]"
-    If apintFcMode = G_CON_FC_MODE_SVR Then
-        '※SVRログイン時の並べ替え用の項目
-        xSql = xSql & ",[ORDERBY用企業CD]"
-        xSql = xSql & ",[自企業棚卸日フラグ]"
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget3")
-    End If
-    '※理論在庫使用ﾌﾗｸﾞは更新処理で行う(Rev 15.4.3)
-'   xSql = xSql & ",[理論在庫使用ﾌﾗｸﾞ]"
+    xSql = xSql & ",[企業食材CD]"
+    xSql = xSql & ",[当月翌月フラグ]"
+    xSql = xSql & ",[計算対象区分]"
     xSql = xSql & ")"
+    ' ★コピー元差分★ W_在庫単価計算対象 に必要な項目のみ
     xSql = xSql & " SELECT"
     xSql = xSql & " ? AS 作成日時"
-    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)
+    Call xParameterList.AddVarchar(apstrExeKickDateTime, 26)    '作成日時, varchar(26)
     xSql = xSql & ",? AS AspitID"
-    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      
-    xSql = xSql & ",WK_TBL.[企業CD]"
-    xSql = xSql & "," & xstrItemKigyoCD_L   & " AS 企業CDL"
-    xSql = xSql & "," & xstrItemKigyoNM_L   & " AS 企業名称L"
-    xSql = xSql & ",? AS 年月日"
-    Call xParameterList.AddVarchar(xstrYMD, 55)
-    If (apblnIsKey_Tenpo) Then
-        xSql = xSql & ",WK_TBL.[店舗CD]"
-        xSql = xSql & "," & xstrItemTenpoNM     & " AS 店舗名称"
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget4")
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID, varchar(60)
+    xSql = xSql & ",G_在庫F.[企業CD]"
+    xSql = xSql & ",G_在庫F.[店舗CD]"
+    xSql = xSql & ",G_在庫F.[部門CD]"
+    xSql = xSql & ",G_在庫F.[企業食材CD]"
+    
+    ' afCreate_TanaoroshiInfoSubQuery() 参照
+    If (xThisTanaGatsudo > xstrZaikoShimeNextYM) Then
+        xSql = xSql & ",1 AS [当月翌月フラグ]"
     Else
-        xSql = xSql & ",0 AS 店舗CD"
-        xSql = xSql & ",'' AS 店舗名称"
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget5")
+        xSql = xSql & ",0 AS [当月翌月フラグ]"
     End If
-    xSql = xSql & "," & xstrItemKigyoDisp_R & " AS 企業名称R"
-    
-    If (apblnIsKey_Bumon) Then
-        xSql = xSql & ",WK_TBL.[部門CD]"
-        xSql = xSql & ",IsNull(WK_TBL.[部門名称],'') AS 部門名称"
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget6")
+
+    If ( vintTankaCalcKubun = P_CON_TANKA_CALC_ALL_AVERAGE ) Then
+        xSql = xSql & ",1 AS [計算対象区分]"
     Else
-        xSql = xSql & ",9999 AS 部門CD"
-        xSql = xSql & ",'' AS 部門名称"
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget7")
+        xSql = xSql & ",2 AS [計算対象区分]"
     End If
-    If apdatePrev_PrevTanaoroshidate <> "" Then
-        xSql = xSql & ",? AS 前々回棚卸日"
-        Call xParameterList.AddVarchar(apdatePrev_PrevTanaoroshidate, 10)
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget8")
-    End If
-    xSql = xSql & ",? AS 前回棚卸日"
-    Call xParameterList.AddVarchar(apdatePrevTanaoroshiDate, 10)
-    xSql = xSql & ",? AS 今回棚卸日"
-    Call xParameterList.AddVarchar(apdateThisTanaoroshiDate, 10)
-    If (apblnIsKey_Daibunrui) Then
-        xSql = xSql & ",WK_TBL.[大分類CD]"
-        xSql = xSql & ",IsNull(WK_TBL.[大分類名称],'') AS 大分類名称"
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget9")
-    Else
-        xSql = xSql & ",0 AS 大分類CD"
-        xSql = xSql & ",'' AS 大分類名称"
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget10")
-    End If
-    
-    If (apblnIsKey_Kamoku) Then
-        xSql = xSql & ",IsNull(WK_TBL.[科目CD],0) AS 科目CD"    
-        xSql = xSql & ",IsNull(WK_TBL.[科目名称],'') AS 科目名称"
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget13")
-    Else
-        xSql = xSql & ",0 AS 科目CD"
-        xSql = xSql & ",'' AS 科目名称"
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget14")
-    End If
-    If apintFcMode = G_CON_FC_MODE_SVR Then
-        'SVRの時は企業によって締済かどうかが異なる場合があるため表示しない
-        xSql = xSql & ",'' AS 在庫締表示"
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget15")
-    Else
-    
-        If apdateThisTanaoroshiDate <= xLastShimeDate Then
-            xSql = xSql & ",'在庫締済' AS 在庫締表示"
-            Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget16")
-        Else
-            xSql = xSql & ",'在庫締前' AS 在庫締表示"
-            Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget17")
-        End If
-    End If
-    
-    Select Case apintHeaderKey_1
-    Case P_CON_HEADER_KEY_TENPO
-    '*第一キー【店舗】
-        '--改ページキー
-        xSql = xSql & ", ? + RIGHT('00000000'+ CONVERT(VARCHAR, " & cfIIf(apintFcMode = G_CON_FC_MODE_SVR And Not apblnIsKaiPage, xstrItemKigyoCD_L,"WK_TBL.[企業CD]") & "),8) "
-        Call xParameterList.AddVarchar(xTempKeyCD, 16)
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget18")
-        If (apblnIsKaiPage) Then
-            xSql = xSql & "+ RIGHT('0000' + CONVERT(Varchar,WK_TBL.[店舗CD]), 4)"
-            Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget19")
-        End If
-        xSql = xSql & " AS 改ページキー"
-        '--ヘッダー名等
-        Select Case apintHeaderKey_2
-        Case P_CON_HEADER_KEY_NONE
-            xSql = xSql & ", '' AS グループヘッダー1"
-            xSql = xSql & ", '' AS グループヘッダー2"
-            xSql = xSql & ", CONVERT(VARCHAR, WK_TBL.[店舗CD]) + ' ' + " & xstrItemTenpoNM & " AS 明細項目"
-            xSql = xSql & ", '' AS グループタイトル1"
-            xSql = xSql & ", '' AS グループタイトル2"
-            xSql = xSql & ", '店舗' AS 明細項目タイトル"
-            Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget20")
-        Case P_CON_HEADER_KEY_BUMON
-            If apintLogonKubun = P_CON_LOGON_KUBUN_HONBU Then
-                '**本部ログイン時
-                xSql = xSql & ", '店舗：' + CONVERT(VARCHAR, WK_TBL.[店舗CD]) + ' ' + " & xstrItemTenpoNM & " AS グループヘッダー1"
-                xSql = xSql & ", '' AS グループヘッダー2"
-                xSql = xSql & ", '  ' + CONVERT(VARCHAR, WK_TBL.[部門CD]) + ' ' + IsNull(WK_TBL.[部門名称],'') AS 明細項目"
-                xSql = xSql & ", '店舗' AS グループタイトル1"
-                xSql = xSql & ", '' AS グループタイトル2"
-                xSql = xSql & ", '部門' AS 明細項目タイトル"
-                Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget21")
-            Else
-                '**店舗ログイン時
-                xSql = xSql & ", '' AS グループヘッダー1"
-                xSql = xSql & ", '' AS グループヘッダー2"
-                xSql = xSql & ", CONVERT(VARCHAR, WK_TBL.[部門CD]) + ' ' + IsNull(WK_TBL.[部門名称],'') AS 明細項目"
-                xSql = xSql & ", '' AS グループタイトル1"
-                xSql = xSql & ", '' AS グループタイトル2"
-                xSql = xSql & ", '部門' AS 明細項目タイトル"
-                Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget22")
-            End If
-        Case P_CON_HEADER_KEY_KAMOKU
-            If apintLogonKubun = P_CON_LOGON_KUBUN_HONBU Then
-                '**本部ログイン時
-                If apintHeaderKey_3 = P_CON_HEADER_KEY_DAIBUNRUI Then
-                    xSql = xSql & ",'店舗：' + CONVERT(VARCHAR, WK_TBL.[店舗CD]) + ' ' + " & xstrItemTenpoNM & " AS グループヘッダー1"
-                    xSql = xSql & ",'科目：' + CONVERT(VARCHAR, WK_TBL.[科目CD]) + ' ' + IsNull(WK_TBL.[科目名称],'') AS グループヘッダー2"
-                    xSql = xSql & ",'    ' + CONVERT(VARCHAR, WK_TBL.[大分類CD]) + ' ' + IsNull(WK_TBL.[大分類名称],'') AS 明細項目"
-                    xSql = xSql & ", '店舗' AS グループタイトル1"
-                    xSql = xSql & ", '科目' AS グループタイトル2"
-                    xSql = xSql & ", '大分類' AS 明細項目タイトル"
-                    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget23")
-                Else
-                    xSql = xSql & ",'店舗：' +  CONVERT(VARCHAR, WK_TBL.[店舗CD]) + ' ' + " & xstrItemTenpoNM & " AS グループヘッダー1"
-                    xSql = xSql & ", '' AS グループヘッダー2"
-                    xSql = xSql & ",'  ' +  CONVERT(VARCHAR, WK_TBL.[科目CD]) + ' ' + IsNull(WK_TBL.[科目名称],'') AS 明細項目"
-                    xSql = xSql & ", '店舗' AS グループタイトル1"
-                    xSql = xSql & ", '' AS グループタイトル2"
-                    xSql = xSql & ", '科目' AS 明細項目タイトル"
-                    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget24")
-                End If
-            Else
-                '**店舗ログイン時
-                If apintHeaderKey_3 = P_CON_HEADER_KEY_DAIBUNRUI Then
-                    xSql = xSql & ", '科目：' + CONVERT(VARCHAR, WK_TBL.[科目CD]) + ' ' + IsNull(WK_TBL.[科目名称],'') AS グループヘッダーキー1"
-                    xSql = xSql & ", '' AS グループヘッダー2"
-                    xSql = xSql & ", '  ' + CONVERT(VARCHAR, WK_TBL.[大分類CD]) + ' ' + IsNull(WK_TBL.[大分類名称],'') AS 明細項目"
-                    xSql = xSql & ", '科目' AS グループタイトル1"
-                    xSql = xSql & ", '' AS グループタイトル2"
-                    xSql = xSql & ", '大分類' AS 明細項目タイトル"
-                    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget25")
-                Else
-                    xSql = xSql & ", '' AS グループヘッダー1"
-                    xSql = xSql & ", '' AS グループヘッダー2"
-                    xSql = xSql & ", CONVERT(VARCHAR, WK_TBL.[科目CD]) + ' ' + IsNull(WK_TBL.[科目名称],'') AS 明細項目"
-                    xSql = xSql & ", '' AS グループタイトル1"
-                    xSql = xSql & ", '' AS グループタイトル2"
-                    xSql = xSql & ", '科目' AS 明細項目タイトル"
-                    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget26")
-                End If
-            End If
-        Case P_CON_HEADER_KEY_DAIBUNRUI
-            If apintLogonKubun = P_CON_LOGON_KUBUN_HONBU Then
-                '**本部ログイン時
-                xSql = xSql & ",'店舗：' +  CONVERT(VARCHAR, WK_TBL.[店舗CD]) + ' ' + " & xstrItemTenpoNM & " AS グループヘッダー1"
-                xSql = xSql & ", '' AS グループヘッダー2"
-                xSql = xSql & ", '  ' + CONVERT(VARCHAR, WK_TBL.[大分類CD]) + ' ' + IsNull(WK_TBL.[大分類名称],'') AS 明細項目"
-                xSql = xSql & ", '店舗' AS グループタイトル1"
-                xSql = xSql & ", '' AS グループタイトル2"
-                xSql = xSql & ", '大分類' AS 明細項目タイトル"
-                Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget27")
-            Else
-                '**店舗ログイン時
-                xSql = xSql & ", '' AS グループヘッダー1"
-                xSql = xSql & ", '' AS グループヘッダー2"
-                xSql = xSql & ", CONVERT(VARCHAR, WK_TBL.[大分類CD]) + ' ' + IsNull(WK_TBL.[大分類名称],'') AS 明細項目"
-                xSql = xSql & ", '' AS グループタイトル1"
-                xSql = xSql & ", '' AS グループタイトル2"
-                xSql = xSql & ", '大分類' AS 明細項目タイトル"
-                Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget28")
-            End If
-        End Select
-    Case P_CON_HEADER_KEY_TENPOBUMON
-    '*第一キー【店舗部門】
-        '--改ページキー
-        xSql = xSql & ", ? + RIGHT('00000000'+ CONVERT(VARCHAR, " & cfIIf(apintFcMode = G_CON_FC_MODE_SVR And Not apblnIsKaiPage, xstrItemKigyoCD_L,"WK_TBL.[企業CD]") & "),8) "
-        Call xParameterList.AddVarchar(xTempKeyCD, 16)
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget29")
-        If (apblnIsKaiPage) Then
-            xSql = xSql & "+ RIGHT('0000' + CONVERT(Varchar,WK_TBL.[店舗CD]), 4) + RIGHT('0000' + CONVERT(Varchar,WK_TBL.[部門CD]), 4)"
-            Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget30")
-        End If
-        xSql = xSql & " AS 改ページキー"
-       
-        '--ヘッダー名等
-        Select Case apintHeaderKey_2
-        Case P_CON_HEADER_KEY_NONE
-            If apintLogonKubun = P_CON_LOGON_KUBUN_TENPO Then
-                xSql = xSql & ", '' AS グループヘッダー1"
-                xSql = xSql & ", '' AS グループヘッダー2"
-                xSql = xSql & ", CONVERT(VARCHAR, WK_TBL.[部門CD]) + ' ' + IsNull(WK_TBL.[部門名称],'') AS 明細項目"
-                xSql = xSql & ", '' AS グループタイトル1"
-                xSql = xSql & ", '' AS グループタイトル2"
-                Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget31")
-            Else
-                xSql = xSql & ", '店舗：' + CONVERT(VARCHAR, WK_TBL.[店舗CD]) + ' ' + " & xstrItemTenpoNM & " AS グループヘッダー1"
-                xSql = xSql & ", '' AS グループヘッダー2"
-                xSql = xSql & ", '  ' + CONVERT(VARCHAR, WK_TBL.[部門CD]) + ' ' + IsNull(WK_TBL.[部門名称],'') AS 明細項目"
-                xSql = xSql & ", '店舗' AS グループタイトル1"
-                xSql = xSql & ", '' AS グループタイトル2"
-                Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget32")
-            End If           
-            xSql = xSql & ", '部門' AS 明細項目タイトル"
-        Case P_CON_HEADER_KEY_KAMOKU
-            If apintHeaderKey_3 = P_CON_HEADER_KEY_DAIBUNRUI Then
-                If apintLogonKubun = P_CON_LOGON_KUBUN_HONBU Then
-                    '**本部ログイン時
-                    xSql = xSql & ", '店舗／部門：' + CONVERT(VARCHAR, WK_TBL.[店舗CD]) + ' ' + " & xstrItemTenpoNM & " + ' ' + CONVERT(VARCHAR, WK_TBL.[部門CD]) + ' ' + IsNull(WK_TBL.[部門名称],'') AS グループヘッダー1"
-                    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget33")
-                Else
-                    '**店舗ログイン時
-                    xSql = xSql & ", '部門：' + CONVERT(VARCHAR, WK_TBL.[部門CD]) + ' ' + IsNull(WK_TBL.[部門名称],'') AS グループヘッダー1"
-                    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget34")
-                End If
-                xSql = xSql & ", '科目：' + CONVERT(VARCHAR, WK_TBL.[科目CD]) + ' ' + IsNull(WK_TBL.[科目名称],'') AS グループヘッダー2"
-                xSql = xSql & ", '    ' + CONVERT(VARCHAR, WK_TBL.[大分類CD]) + ' ' + IsNull(WK_TBL.[大分類名称],'') AS 明細項目"
-                xSql = xSql & ", '部門' AS グループタイトル1"
-                xSql = xSql & ", '科目' AS グループタイトル2"
-                xSql = xSql & ", '大分類' AS 明細項目タイトル"
-            Else
-                If apintLogonKubun = P_CON_LOGON_KUBUN_HONBU Then
-                    '**本部ログイン時
-                    xSql = xSql & ", '店舗／部門：' + CONVERT(VARCHAR, WK_TBL.[店舗CD]) + ' ' + " & xstrItemTenpoNM & " + ' ' + CONVERT(VARCHAR, WK_TBL.[部門CD]) + ' ' + IsNull(WK_TBL.[部門名称],'') AS グループヘッダー1"
-                    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget35")
-                Else
-                    '**店舗ログイン時
-                    xSql = xSql & ", '部門：' + CONVERT(VARCHAR, WK_TBL.[部門CD]) + ' ' + IsNull(WK_TBL.[部門名称],'') AS グループヘッダー1"
-                    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget36")
-                End If
-                xSql = xSql & ", '' AS グループヘッダー2"
-                xSql = xSql & ", '  ' + CONVERT(VARCHAR, WK_TBL.[科目CD]) + ' ' + IsNull(WK_TBL.[科目名称],'') AS 明細項目"
-                xSql = xSql & ", '部門' AS グループタイトル1"
-                xSql = xSql & ", '' AS グループタイトル2"
-                xSql = xSql & ", '科目' AS 明細項目タイトル"
-            End If
-        Case P_CON_HEADER_KEY_DAIBUNRUI
-            If apintLogonKubun = P_CON_LOGON_KUBUN_HONBU Then
-                '**本部ログイン時
-                xSql = xSql & ", '店舗／部門：' + CONVERT(VARCHAR, WK_TBL.[店舗CD]) + ' ' + " & xstrItemTenpoNM & " + ' ' + CONVERT(VARCHAR, WK_TBL.[部門CD]) + ' ' + IsNull(WK_TBL.[部門名称],'') AS グループヘッダー1"
-                Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget37")
-            Else
-                '**店舗ログイン時
-                xSql = xSql & ", '部門：' + CONVERT(VARCHAR, WK_TBL.[部門CD]) + ' ' + IsNull(WK_TBL.[部門名称],'') AS グループヘッダー1"
-                Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget38")
-            End If
-            xSql = xSql & ", '' AS グループヘッダー2"
-            xSql = xSql & ", '  ' + CONVERT(VARCHAR, WK_TBL.[大分類CD]) + ' ' + IsNull(WK_TBL.[大分類名称],'') AS 明細項目"
-            xSql = xSql & ", '部門' AS グループタイトル1"
-            xSql = xSql & ", '' AS グループタイトル2"
-            xSql = xSql & ", '大分類' AS 明細項目タイトル"
-        End Select
-    Case P_CON_HEADER_KEY_KAMOKU
-    '*第一キー【科目】
-        '--改ページキー
-        xSql = xSql & ", ? + RIGHT('00000000'+ CONVERT(VARCHAR, " & cfIIf(apintFcMode = G_CON_FC_MODE_SVR And Not apblnIsKaiPage, xstrItemKigyoCD_L,"WK_TBL.[企業CD]") & "),8) "
-        Call xParameterList.AddVarchar(xTempKeyCD, 16)
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget39")
-        If (apblnIsKaiPage) Then
-            xSql = xSql & "+ RIGHT('0000' + CONVERT(Varchar,WK_TBL.[科目CD]), 4)"
-            Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget40")
-        End If
-        xSql = xSql & " AS 改ページキー"
-        
-        '--ヘッダー名等
-        Select Case apintHeaderKey_2
-        Case P_CON_HEADER_KEY_NONE
-            xSql = xSql & ", '' AS グループヘッダー1"
-            xSql = xSql & ", '' AS グループヘッダー2"
-            xSql = xSql & ", CONVERT(VARCHAR, WK_TBL.[科目CD]) + ' ' + IsNull(WK_TBL.[科目名称],'')"
-            If apintFcMode = G_CON_FC_MODE_SVR Then
-                'SVRﾛｸﾞｲﾝ時は企業略称を表示する(自企業の場合は空白)
-                xSql = xSql & " + WK_TBL.[企業略称]"
-            End If
-            xSql = xSql & " AS 明細項目"
-            xSql = xSql & ", '' AS グループタイトル1"
-            xSql = xSql & ", '' AS グループタイトル2"
-            xSql = xSql & ", '科目' AS 明細項目タイトル"
-            Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget41")
-        Case P_CON_HEADER_KEY_TENPO
-            xSql = xSql & ", '科目：' + CONVERT(VARCHAR, WK_TBL.[科目CD]) + ' ' + IsNull(WK_TBL.[科目名称],'')"
-            If apintFcMode = G_CON_FC_MODE_SVR Then
-                'SVRﾛｸﾞｲﾝ時は企業略称を表示する(自企業の場合は空白)
-                xSql = xSql & " + WK_TBL.[企業略称]"
-            End If
-            xSql = xSql & " AS グループヘッダー1"
-            xSql = xSql & ", '' AS グループヘッダー2"
-            xSql = xSql & ", '  ' + CONVERT(VARCHAR, WK_TBL.[店舗CD]) + ' ' + " & xstrItemTenpoNM & " AS 明細項目"
-            xSql = xSql & ", '科目' AS グループタイトル1"
-            xSql = xSql & ", '' AS グループタイトル2"
-            xSql = xSql & ", '店舗' AS 明細項目タイトル"
-            Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget42")
-        Case P_CON_HEADER_KEY_TENPOBUMON
-            xSql = xSql & ", '科目：' + CONVERT(VARCHAR, WK_TBL.[科目CD]) + ' ' + IsNull(WK_TBL.[科目名称],'')"
-            If apintFcMode = G_CON_FC_MODE_SVR Then
-                'SVRﾛｸﾞｲﾝ時は企業略称を表示する(自企業の場合は空白)
-                xSql = xSql & " + WK_TBL.[企業略称]"
-            End If
-            xSql = xSql & " AS グループヘッダー1"
-            xSql = xSql & ", '' AS グループヘッダー2"
-            If apintLogonKubun = P_CON_LOGON_KUBUN_HONBU Then
-                '**本部ログイン時
-                xSql = xSql & ", '  ' + CONVERT(VARCHAR, WK_TBL.[店舗CD]) + ' ' + " & xstrItemTenpoNM & " + ' ' + CONVERT(VARCHAR, WK_TBL.[部門CD]) + ' ' + IsNull(WK_TBL.[部門名称],'') AS 明細項目"
-                Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget43")
-            Else
-                '**店舗ログイン時
-                xSql = xSql & ", '  ' + CONVERT(VARCHAR, WK_TBL.[部門CD]) + ' ' + IsNull(WK_TBL.[部門名称],'') AS 明細項目"
-                Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget44")
-            End If
-            xSql = xSql & ", '科目' AS グループタイトル1"
-            xSql = xSql & ", '' AS グループタイトル2"
-            If apintLogonKubun = P_CON_LOGON_KUBUN_HONBU Then
-                '**本部ログイン時
-                xSql = xSql & ", '店舗／部門' AS 明細項目タイトル"
-                Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget45")
-            Else
-                '**店舗ログイン時
-                xSql = xSql & ", '部門' AS 明細項目タイトル"
-                Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget46")
-            End If
-        Case P_CON_HEADER_KEY_DAIBUNRUI            
-            Select Case apintHeaderKey_3
-            Case P_CON_HEADER_KEY_TENPO
-                xSql = xSql & ", '科目：' + CONVERT(VARCHAR, WK_TBL.[科目CD]) + ' ' + IsNull(WK_TBL.[科目名称],'')"
-                If apintFcMode = G_CON_FC_MODE_SVR Then
-                    'SVRﾛｸﾞｲﾝ時は企業略称を表示する(自企業の場合は空白)
-                    xSql = xSql & " + WK_TBL.[企業略称]"
-                End If
-                xSql = xSql & " AS グループヘッダー1"
-                xSql = xSql & ", '大分類：' + CONVERT(VARCHAR, WK_TBL.[大分類CD]) + ' ' + IsNull(WK_TBL.[大分類名称],'') AS グループヘッダー2"
-                xSql = xSql & ", '    ' + CONVERT(VARCHAR, WK_TBL.[店舗CD]) + ' ' + " & xstrItemTenpoNM & " AS 明細項目"
-                xSql = xSql & ", '科目' AS グループタイトル1"
-                xSql = xSql & ", '大分類' AS グループタイトル2"
-                xSql = xSql & ", '店舗' AS 明細項目タイトル"
-                Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget47")
-            Case P_CON_HEADER_KEY_TENPOBUMON
-                xSql = xSql & ", '科目：' + CONVERT(VARCHAR, WK_TBL.[科目CD]) + ' ' + IsNull(WK_TBL.[科目名称],'')"
-                If apintFcMode = G_CON_FC_MODE_SVR Then
-                    'SVRﾛｸﾞｲﾝ時は企業略称を表示する(自企業の場合は空白)
-                    xSql = xSql & " + WK_TBL.[企業略称]"
-                End If
-                xSql = xSql & " AS グループヘッダー1"
-                xSql = xSql & ", '大分類：' + CONVERT(VARCHAR, WK_TBL.[大分類CD]) + ' ' + IsNull(WK_TBL.[大分類名称],'') AS グループヘッダー2"
-                If apintLogonKubun = P_CON_LOGON_KUBUN_HONBU Then
-                    '**本部ログイン時
-                    xSql = xSql & ", '  ' + CONVERT(VARCHAR, WK_TBL.[店舗CD]) + ' ' + " & xstrItemTenpoNM & " + ' ' + CONVERT(VARCHAR, WK_TBL.[部門CD]) + ' ' + IsNull(WK_TBL.[部門名称],'') AS 明細項目"
-                    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget48")
-                Else
-                    '**店舗ログイン時
-                    xSql = xSql & ", '  ' + CONVERT(VARCHAR, WK_TBL.[部門CD]) + ' ' + IsNull(WK_TBL.[部門名称],'') AS 明細項目"
-                    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget49")
-                End If
-                xSql = xSql & ", '科目' AS グループタイトル1"
-                xSql = xSql & ", '大分類' AS グループタイトル2"
-                If apintLogonKubun = P_CON_LOGON_KUBUN_HONBU Then
-                    '**本部ログイン時
-                    xSql = xSql & ", '店舗／部門' AS 明細項目タイトル"
-                    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget50")
-                Else
-                    '**店舗ログイン時
-                    xSql = xSql & ", '部門' AS 明細項目タイトル"
-                    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget51")
-                End If
-            Case Else
-                xSql = xSql & ", '科目：' + CONVERT(VARCHAR, WK_TBL.[科目CD]) + ' ' + IsNull(WK_TBL.[科目名称],'')"
-                If apintFcMode = G_CON_FC_MODE_SVR Then
-                    'SVRﾛｸﾞｲﾝ時は企業略称を表示する(自企業の場合は空白)
-                    xSql = xSql & " + WK_TBL.[企業略称]"
-                End If
-                xSql = xSql & " AS グループヘッダー1"
-                xSql = xSql & ", '' AS グループヘッダー2"
-                xSql = xSql & ", '  ' + CONVERT(VARCHAR, WK_TBL.[大分類CD]) + ' ' + IsNull(WK_TBL.[大分類名称],'') AS 明細項目"
-                xSql = xSql & ", '科目' AS グループタイトル1"
-                xSql = xSql & ", '' AS グループタイトル2"
-                xSql = xSql & ", '大分類' AS 明細項目タイトル"
-                Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget52")
-            End Select
-        End Select
-    Case P_CON_HEADER_KEY_DAIBUNRUI
-    '*第一キー【大分類】
-        '--改ページキー
-        xSql = xSql & ", ? + RIGHT('00000000'+ CONVERT(VARCHAR, " & cfIIf(apintFcMode = G_CON_FC_MODE_SVR And Not apblnIsKaiPage, xstrItemKigyoCD_L,"WK_TBL.[企業CD]") & "),8) "
-        Call xParameterList.AddVarchar(xTempKeyCD, 16)
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget53")
-        If (apblnIsKaiPage) Then
-            xSql = xSql & "+ RIGHT('0000' + CONVERT(Varchar,WK_TBL.[大分類CD]), 4)"
-            Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget54")
-        End If
-        xSql = xSql & " AS 改ページキー"
-        
-        '--ヘッダー名等
-        Select Case apintHeaderKey_2
-        Case P_CON_HEADER_KEY_NONE
-            xSql = xSql & ", '' AS グループヘッダー1"
-            xSql = xSql & ", '' AS グループヘッダー2"
-            xSql = xSql & ", CONVERT(VARCHAR, WK_TBL.[大分類CD]) + ' ' + IsNull(WK_TBL.[大分類名称],'')"
-            If apintFcMode = G_CON_FC_MODE_SVR Then
-                'SVRﾛｸﾞｲﾝ時は企業略称を表示する(自企業の場合は空白)
-                xSql = xSql & " + WK_TBL.[企業略称]"
-            End If
-            xSql = xSql & "  AS 明細項目"
-            xSql = xSql & ", '' AS グループタイトル1"
-            xSql = xSql & ", '' AS グループタイトル2"
-            xSql = xSql & ", '大分類' AS 明細項目タイトル"
-            Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget55")
-        Case P_CON_HEADER_KEY_TENPO
-            xSql = xSql & ", '大分類：' + CONVERT(VARCHAR, WK_TBL.[大分類CD]) + ' ' + IsNull(WK_TBL.[大分類名称],'')"
-            If apintFcMode = G_CON_FC_MODE_SVR Then
-                'SVRﾛｸﾞｲﾝ時は企業略称を表示する(自企業の場合は空白)
-                xSql = xSql & " + WK_TBL.[企業略称]"
-            End If
-            xSql = xSql & " AS グループヘッダー1"
-            xSql = xSql & ", '' AS グループヘッダー2"
-            xSql = xSql & ", '  ' + CONVERT(VARCHAR, WK_TBL.[店舗CD]) + ' ' + " & xstrItemTenpoNM & " AS 明細項目"
-            xSql = xSql & ", '大分類' AS グループタイトル1"
-            xSql = xSql & ", '' AS グループタイトル2"
-            xSql = xSql & ", '店舗' AS 明細項目タイトル"
-            Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget56")
-        Case P_CON_HEADER_KEY_TENPOBUMON
-            
-            xSql = xSql & ", '大分類：' + CONVERT(VARCHAR, WK_TBL.[大分類CD]) + ' ' + IsNull(WK_TBL.[大分類名称],'')"
-            If apintFcMode = G_CON_FC_MODE_SVR Then
-                'SVRﾛｸﾞｲﾝ時は企業略称を表示する(自企業の場合は空白)
-                xSql = xSql & " + WK_TBL.[企業略称]"
-            End If
-            xSql = xSql & " AS グループヘッダー1"
-            xSql = xSql & ", '' AS グループヘッダー2"
-            If apintLogonKubun = P_CON_LOGON_KUBUN_HONBU Then
-                '**本部ログイン時
-                xSql = xSql & ", '  ' + CONVERT(VARCHAR, WK_TBL.[店舗CD]) + ' ' + " & xstrItemTenpoNM & " + ' ' + CONVERT(VARCHAR, WK_TBL.[部門CD]) + ' ' + IsNull(WK_TBL.[部門名称],'') AS 明細項目"
-                Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget57")
-            Else
-                '**店舗ログイン時
-                xSql = xSql & ", '  ' + CONVERT(VARCHAR, WK_TBL.[部門CD]) + ' ' + IsNull(WK_TBL.[部門名称],'') AS 明細項目"
-                Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget58")
-            End If
-            xSql = xSql & ", '大分類' AS グループタイトル1"
-            xSql = xSql & ", '' AS グループタイトル2"
-            If apintLogonKubun = P_CON_LOGON_KUBUN_HONBU Then
-                '**本部ログイン時
-                xSql = xSql & ", '店舗／部門' AS 明細項目タイトル"
-                Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget59")
-            Else
-                '**店舗ログイン時
-                xSql = xSql & ", '部門' AS 明細項目タイトル"
-                Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget60")
-            End If
-        End Select
-    End Select
-    
-    
-    If apintFcMode = G_CON_FC_MODE_SVR Then
-        xSql = xSql & ", ? AS [ORDERBY用企業CD]"
-        Call xParameterList.AddNumeric(cfIIf(vlngKigyoCd = aplngLogonKigyoCd, 0, vlngKigyoCd), 8, 0)
-        xSql = xSql & ", ? AS [自企業棚卸日フラグ]"
-        Call xParameterList.AddNumeric(cfIIf(apdateThisTanaoroshiDate = OwnKigyoThisTanaoroshidate, 0, 1), 1, 0)
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget61")
-    End If
-    
-    
     xSql = xSql & " FROM ("
     '===元となるテーブル(WK_TBL)=========================================================
     xSql = xSql & " SELECT"
@@ -1055,958 +573,41 @@ Function afCreateWZaikoTankaCalculateTarget(ByVal vlngKigyoCd, ByVal vintKessanD
     '==*帳票表示設定情報のJoin==
     xSql = xSql & xstrJoinSql
     
+
+    ' ★コピー元差分★ 在庫計算する企業食材をG_在庫Fより取得
+    xSql = xSql & " INNER JOIN [G_在庫F] WITH(NOLOCK)"
+    xSql = xSql & " ON G_在庫F.企業CD = WK_TBL.企業CD"
+    xSql = xSql & " AND G_在庫F.店舗CD = WK_TBL.店舗CD"
+    xSql = xSql & " AND G_在庫F.部門CD = WK_TBL.部門CD"
     
     
     '***GROUP BY******************************************************************
-    
+    ' ★コピー元差分★ W_在庫単価計算対象 に必要な項目のみ
     xSql = xSql & " GROUP BY"
-    xSql = xSql & " WK_TBL.[企業CD]"
-    If apintFcMode = G_CON_FC_MODE_SVR Then
-        xSql = xSql & ",WK_TBL.[企業略称]"
-    End If
-    If (apblnIsKey_Tenpo) Then
-        xSql = xSql & ",WK_TBL.[店舗CD]"
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget95")
-        if CStr(xstrItemTenpoNM) <> "NULL" then
-            xSql = xSql & "," & xstrItemTenpoNM
-            Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget96")
-        end if
-    End If
-    if CStr(xstrItemKigyoCD_L) <> "NULL" then
-        xSql = xSql & "," & xstrItemKigyoCD_L
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget97")
-    end if
-    if CStr(xstrItemKigyoNM_L) <> "NULL" then
-        xSql = xSql & "," & xstrItemKigyoNM_L
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget98")
-    end if
+    xSql = xSql & " G_在庫F.[企業CD]"
+    xSql = xSql & ",G_在庫F.[店舗CD]"
+    xSql = xSql & ",G_在庫F.[部門CD]"
+    xSql = xSql & ",G_在庫F.[企業食材CD]"
     
-    if CStr(xstrItemKigyoDisp_R) <> "NULL" then
-        xSql = xSql & "," & xstrItemKigyoDisp_R
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget99")
-    end if
-    If (apblnIsKey_Daibunrui) Then
-        xSql = xSql & ",WK_TBL.[大分類CD]"
-        xSql = xSql & ",WK_TBL.[大分類名称]"
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget100")
-    End If
-    If (apblnIsKey_Bumon) Then
-        xSql = xSql & ",WK_TBL.[部門CD]"
-        xSql = xSql & ",WK_TBL.[部門名称]"
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget101")
-    End If
-    
-    If (apblnIsKey_Kamoku) Then
-        xSql = xSql & ",WK_TBL.[科目CD]"
-        xSql = xSql & ",WK_TBL.[科目名称]"
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget102")
-    End If
-    
-    Call csSQLMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget", xSql, xParameterList)
     'INSERT実行
-    If Not cfExecSql_Param(xSql, xParameterList, xRcdCount, "afCreateWZaikoTankaCalculateTarget(WorkCreate_funcion_vbs.asp)", apstrLogName, apblnConst_DebugMode) Then
-        Set xParameterList = Nothing
-        Exit Function
-    End If
-
-    '==*今回棚卸情報の更新【TBL_今回棚卸】==
-    xParameterList.Clear()
-    xstrUpdColumn = ""
-    xstrUpdColumn = xstrUpdColumn & " UPD_TBL.[今回棚卸金額] = TMP.今回棚卸"
-    xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[理論在庫使用ﾌﾗｸﾞ] = CASE WHEN ISNULL(UPD_TBL.[理論在庫使用ﾌﾗｸﾞ], 0) = 0 THEN ISNULL(TMP.理論値ﾌﾗｸﾞ, 0) ELSE UPD_TBL.[理論在庫使用ﾌﾗｸﾞ] END"
-    
-    xstrRefColumn = ""
-    xstrRefColumn = xstrRefColumn & " SUM(TBL_今回棚卸.[棚卸金額]) AS 今回棚卸"
-    xstrRefColumn = xstrRefColumn & ",MAX(TBL_今回棚卸.[理論値ﾌﾗｸﾞ]) AS 理論値ﾌﾗｸﾞ"
-    xstrJoinOn = ""
-    If apTempZeikomiTankaDispKbn = "2" Then
-        xstrJoinOn = xstrJoinOn & " LEFT HASH JOIN ("
-    Else
-        xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
-    End If
-    If (vintTankaCalcKubun <> P_CON_TANKA_CALC_MASTER) And (vintTankaCalcKubun_Han = P_CON_TANKA_CALC_KUBUN_HAN_MASTER) Then
-        '通常食材と半製品の単価計算区分は一致しない ⇒ 別々に取得してUNION
-        '①通常食材分
-        xstrJoinOn = xstrJoinOn & afCreate_TanaoroshiInfoSubQuery(vlngKigyoCd, apdateThisTanaoroshiDate, xThisTanaGatsudo, xLastShimeDate, vintTankaCalcKubun, xblnTheoreticalValueFlg, "0", xParameterList)
-        xstrJoinOn = xstrJoinOn & " UNION ALL "
-        '②半製品分
-        xstrJoinOn = xstrJoinOn & afCreate_TanaoroshiInfoSubQuery(vlngKigyoCd, apdateThisTanaoroshiDate, xThisTanaGatsudo, xLastShimeDate, P_CON_TANKA_CALC_MASTER, xblnTheoreticalValueFlg, "1", xParameterList)
-    Else
-        '食材と半製品の単価計算区分は一致する ⇒ 一括で取得
-        xstrJoinOn = xstrJoinOn & afCreate_TanaoroshiInfoSubQuery(vlngKigyoCd, apdateThisTanaoroshiDate, xThisTanaGatsudo, xLastShimeDate, vintTankaCalcKubun, xblnTheoreticalValueFlg, "", xParameterList)
-    End If
-    xstrJoinOn = xstrJoinOn & " ) AS TBL_今回棚卸"
-    xstrJoinOn = xstrJoinOn & " ON  [SVG_棚卸集計表2014].[企業CD] = TBL_今回棚卸.[企業CD]"
-    If (apblnIsKey_Tenpo) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[店舗CD] = TBL_今回棚卸.[店舗CD]"
-    End If
-    If (apblnIsKey_Bumon) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[部門CD] = TBL_今回棚卸.[部門CD]"
-    End If
-    If (apblnIsKey_Kamoku) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[科目CD] = TBL_今回棚卸.[科目CD]"
-    End If
-    If (apblnIsKey_Daibunrui) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[大分類CD] = TBL_今回棚卸.[大分類CD]"
-    End If
-    
-    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "TBL_今回棚卸")
-    If Not afUpdateSVGWorkTanaoroshiShukeihyo(vlngKigyoCd, xstrUpdColumn, xstrRefColumn, xstrJoinOn, xParameterList) Then
-        Set xParameterList = Nothing
-        Exit Function
-    End If
-
-    '==*前回棚卸情報の更新【TBL_前回棚卸】==
-    xParameterList.Clear()
-    xstrUpdColumn = ""
-    xstrUpdColumn = xstrUpdColumn & " UPD_TBL.[前回棚卸金額] = TMP.前回棚卸"
-    xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[理論在庫使用ﾌﾗｸﾞ] = CASE WHEN ISNULL(UPD_TBL.[理論在庫使用ﾌﾗｸﾞ], 0) = 0 THEN ISNULL(TMP.理論値ﾌﾗｸﾞ, 0) ELSE UPD_TBL.[理論在庫使用ﾌﾗｸﾞ] END"
-    xstrRefColumn = ""
-    xstrRefColumn = xstrRefColumn & " SUM(TBL_前回棚卸.[棚卸金額]) AS 前回棚卸"
-    xstrRefColumn = xstrRefColumn & ",MAX(TBL_前回棚卸.[理論値ﾌﾗｸﾞ]) AS 理論値ﾌﾗｸﾞ"
-    xstrJoinOn = ""
-    If apTempZeikomiTankaDispKbn = "2" Then
-        xstrJoinOn = xstrJoinOn & " LEFT HASH JOIN ("
-    Else
-        xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
-    End If
-    If (vintTankaCalcKubun <> P_CON_TANKA_CALC_MASTER) And (vintTankaCalcKubun_Han = P_CON_TANKA_CALC_KUBUN_HAN_MASTER) Then
-        '通常食材と半製品の単価計算区分は一致しない ⇒ 別々に取得してUNION
-        '①通常食材分
-        xstrJoinOn = xstrJoinOn & afCreate_TanaoroshiInfoSubQuery(vlngKigyoCd, apdatePrevTanaoroshiDate, xPrevTanaGatsudo, xLastShimeDate, vintTankaCalcKubun, xblnTheoreticalValueFlg, "0", xParameterList)
-        xstrJoinOn = xstrJoinOn & " UNION ALL "
-        '②半製品分
-        xstrJoinOn = xstrJoinOn & afCreate_TanaoroshiInfoSubQuery(vlngKigyoCd, apdatePrevTanaoroshiDate, xPrevTanaGatsudo, xLastShimeDate, P_CON_TANKA_CALC_MASTER, xblnTheoreticalValueFlg, "1", xParameterList)
-    Else
-        '食材と半製品の単価計算区分は一致する ⇒ 一括で取得
-        xstrJoinOn = xstrJoinOn & afCreate_TanaoroshiInfoSubQuery(vlngKigyoCd, apdatePrevTanaoroshiDate, xPrevTanaGatsudo, xLastShimeDate, vintTankaCalcKubun, xblnTheoreticalValueFlg, "", xParameterList)
-    End If
-    xstrJoinOn = xstrJoinOn & " ) AS TBL_前回棚卸"
-    xstrJoinOn = xstrJoinOn & " ON  [SVG_棚卸集計表2014].[企業CD] = TBL_前回棚卸.[企業CD]"
-    If (apblnIsKey_Tenpo) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[店舗CD] = TBL_前回棚卸.[店舗CD]"
-    End If
-    If (apblnIsKey_Bumon) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[部門CD] = TBL_前回棚卸.[部門CD]"
-    End If
-    If (apblnIsKey_Kamoku) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[科目CD] = TBL_前回棚卸.[科目CD]"
-    End If
-    If (apblnIsKey_Daibunrui) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[大分類CD] = TBL_前回棚卸.[大分類CD]"
-    End If
-    
-    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "TBL_前回棚卸")
-    If Not afUpdateSVGWorkTanaoroshiShukeihyo(vlngKigyoCd, xstrUpdColumn, xstrRefColumn, xstrJoinOn, xParameterList) Then
-        Set xParameterList = Nothing
-        Exit Function
-    End If
-
-    '==*前々回棚卸情報の更新【TBL_前々回棚卸】==
-    If apdatePrev_PrevTanaoroshidate <> "" Then
-        xParameterList.Clear()
-        xstrUpdColumn = ""
-        xstrUpdColumn = xstrUpdColumn & " UPD_TBL.[前々回棚卸金額] = TMP.前々回棚卸"
-        xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[理論在庫使用ﾌﾗｸﾞ] = CASE WHEN ISNULL(UPD_TBL.[理論在庫使用ﾌﾗｸﾞ], 0) = 0 THEN ISNULL(TMP.理論値ﾌﾗｸﾞ, 0) ELSE UPD_TBL.[理論在庫使用ﾌﾗｸﾞ] END"
-        xstrRefColumn = ""
-        xstrRefColumn = xstrRefColumn & " SUM(TBL_前々回棚卸.[棚卸金額]) AS 前々回棚卸"
-        xstrRefColumn = xstrRefColumn & ",MAX(TBL_前々回棚卸.[理論値ﾌﾗｸﾞ]) AS 理論値ﾌﾗｸﾞ"
-        xstrJoinOn = ""
-            If apTempZeikomiTankaDispKbn = "2" Then
-            xstrJoinOn = xstrJoinOn & " LEFT HASH JOIN ("
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afCreateWZaikoTankaCalculateTarget(ajax_kick_zaikoTankaBatch.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        rWorkCount = xDBResult.RecordCnt
+    Case Else
+        'SQL_NG
+        If xDBResult.IsSystemRetryPossible() Then
+            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
         Else
-            xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
+            apintResultCode = G_CON_RESULT_CODE_NG
         End If
-        If (vintTankaCalcKubun <> P_CON_TANKA_CALC_MASTER) And (vintTankaCalcKubun_Han = P_CON_TANKA_CALC_KUBUN_HAN_MASTER) Then
-            '通常食材と半製品の単価計算区分は一致しない ⇒ 別々に取得してUNION
-            '①通常食材分
-            xstrJoinOn = xstrJoinOn & afCreate_TanaoroshiInfoSubQuery(vlngKigyoCd, apdatePrev_PrevTanaoroshidate, xPrev_PrevTanaGatsudo, xLastShimeDate, vintTankaCalcKubun, xblnTheoreticalValueFlg, "0", xParameterList)
-            xstrJoinOn = xstrJoinOn & " UNION ALL "
-            '②半製品分
-            xstrJoinOn = xstrJoinOn & afCreate_TanaoroshiInfoSubQuery(vlngKigyoCd, apdatePrev_PrevTanaoroshidate, xPrev_PrevTanaGatsudo, xLastShimeDate, P_CON_TANKA_CALC_MASTER, xblnTheoreticalValueFlg, "1", xParameterList)
-        Else
-            '食材と半製品の単価計算区分は一致する ⇒ 一括で取得
-            xstrJoinOn = xstrJoinOn & afCreate_TanaoroshiInfoSubQuery(vlngKigyoCd, apdatePrev_PrevTanaoroshidate, xPrev_PrevTanaGatsudo, xLastShimeDate, vintTankaCalcKubun, xblnTheoreticalValueFlg, "", xParameterList)
-        End If
-        xstrJoinOn = xstrJoinOn & " ) AS TBL_前々回棚卸"
-        xstrJoinOn = xstrJoinOn & " ON  [SVG_棚卸集計表2014].[企業CD] = TBL_前々回棚卸.[企業CD]"
-        If (apblnIsKey_Tenpo) Then
-            xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[店舗CD] = TBL_前々回棚卸.[店舗CD]"
-        End If
-        If (apblnIsKey_Bumon) Then
-            xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[部門CD] = TBL_前々回棚卸.[部門CD]"
-        End If
-        If (apblnIsKey_Kamoku) Then
-            xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[科目CD] = TBL_前々回棚卸.[科目CD]"
-        End If
-        If (apblnIsKey_Daibunrui) Then
-            xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[大分類CD] = TBL_前々回棚卸.[大分類CD]"
-        End If
-        
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "TBL_前々回棚卸")
-        If Not afUpdateSVGWorkTanaoroshiShukeihyo(vlngKigyoCd, xstrUpdColumn, xstrRefColumn, xstrJoinOn, xParameterList) Then
-            Set xParameterList = Nothing
-            Exit Function
-        End If
-    End If
-
-    '==*仕入入庫情報の更新【TBL_仕入入庫】==
-    xParameterList.Clear()
-    xstrUpdColumn = ""
-    xstrUpdColumn = xstrUpdColumn & " UPD_TBL.[仕入入庫金額] = TMP.仕入入庫金額"
-    xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[仕入入庫金額_出力用] = TMP.仕入金額_出力用"
-    xstrRefColumn = ""
-    xstrRefColumn = xstrRefColumn & " SUM(IsNull(TBL_仕入入庫.[仕入金額],0)) AS 仕入入庫金額"
-    If apTempZeikomiTankaDispKbn = "2" Then
-        xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_仕入入庫.[出力用仕入金額],0)) AS 仕入金額_出力用"
-    Else
-        xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_仕入入庫.[仕入金額],0)) AS 仕入金額_出力用"
-    End If
-    xstrJoinOn = ""
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
-    xstrJoinOn = xstrJoinOn & " SELECT"
-    xstrJoinOn = xstrJoinOn & " TEMP_仕入伝票HF.[企業CD]"
-    xstrJoinOn = xstrJoinOn & ",TEMP_仕入伝票HF.[店舗CD]"
-    xstrJoinOn = xstrJoinOn & ",[M_企業食材].[大分類CD]"
-    xstrJoinOn = xstrJoinOn & ",TEMP_仕入伝票HF.[部門CD]"
-    xstrJoinOn = xstrJoinOn & ",[M_大分類].[科目CD]"
-    xstrJoinOn = xstrJoinOn & ",[S_仕入伝票MF].[企業食材CD]"
-    xstrJoinOn = xstrJoinOn & ",SUM(CASE WHEN TEMP_仕入伝票HF.[伝票区分] = 1 THEN -[S_仕入伝票MF].[店舗仕入金額]"
-    xstrJoinOn = xstrJoinOn & "          ELSE [S_仕入伝票MF].[店舗仕入金額] END) AS 仕入金額"
-    
-    If apTempZeikomiTankaDispKbn = "2" Then
-        xstrJoinOn = xstrJoinOn & ",SUM( ( CASE WHEN TEMP_仕入伝票HF.[伝票区分] = 1 THEN - 1 ELSE 1 END ) "
-        xstrJoinOn = xstrJoinOn & "       * "
-        xstrJoinOn = xstrJoinOn & "      ( CASE WHEN [S_仕入伝票MF].[消費税区分] = 1 "
-        xstrJoinOn = xstrJoinOn & "        THEN dbo.fn_金額計算_整数端数処理([S_仕入伝票MF].[店舗税抜単価] * [S_仕入伝票MF].[仕入数量],[M_企業仕入先].[合計端数桁数],[M_企業仕入先].[合計端数処理区分]) "
-        xstrJoinOn = xstrJoinOn & "        ELSE [S_仕入伝票MF].[店舗仕入金額] "
-        xstrJoinOn = xstrJoinOn & "        END )"
-        xstrJoinOn = xstrJoinOn & " ) AS 出力用仕入金額 "
-    End If
-    
-    xstrJoinOn = xstrJoinOn & " FROM ("
-    xstrJoinOn = xstrJoinOn & "     SELECT"
-    xstrJoinOn = xstrJoinOn & "      [S_仕入伝票HF].[企業CD]"
-    xstrJoinOn = xstrJoinOn & "     ,[S_仕入伝票HF].[企業伝票番号]"
-    xstrJoinOn = xstrJoinOn & "     ,[S_仕入伝票HF].[店舗CD]"
-    xstrJoinOn = xstrJoinOn & "     ,[S_仕入伝票HF].[部門CD]"
-    xstrJoinOn = xstrJoinOn & "     ,[S_仕入伝票HF].[仕入先CD]"
-    xstrJoinOn = xstrJoinOn & "     ,[S_仕入伝票HF].[科目CD]"
-    xstrJoinOn = xstrJoinOn & "     ,[S_仕入伝票HF].[精算仕入日]"
-    xstrJoinOn = xstrJoinOn & "     ,[S_仕入伝票HF].[伝票区分]"
-    xstrJoinOn = xstrJoinOn & "     FROM [S_仕入伝票HF] WITH(NOLOCK)"
-    xstrJoinOn = xstrJoinOn & "     INNER JOIN ("
-    xstrJoinOn = xstrJoinOn &           cfGetSelectedTenpoSubQuery_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, vlngKigyoCd, apintTenpoIndex, xParameterList)
-    xstrJoinOn = xstrJoinOn & "     ) AS WK_選択店舗"
-    xstrJoinOn = xstrJoinOn & " ON WK_選択店舗.企業CD = [S_仕入伝票HF].[企業CD]"
-    xstrJoinOn = xstrJoinOn & " AND WK_選択店舗.店舗CD = [S_仕入伝票HF].[店舗CD]"
-    xstrJoinOn = xstrJoinOn & "     WHERE [S_仕入伝票HF].[企業CD] = ?"
-    Call xParameterList.AddNumeric(vlngKigyoCd, 8, 0)
-    xstrJoinOn = xstrJoinOn & "       AND [S_仕入伝票HF].[精算仕入日] > ? AND [S_仕入伝票HF].[精算仕入日] <= ?"
-    Call xParameterList.AddVarchar(apdatePrevTanaoroshiDate, 10)
-    Call xParameterList.AddVarchar(apdateThisTanaoroshiDate, 10)
-    xstrJoinOn = xstrJoinOn & ") AS TEMP_仕入伝票HF"
-    xstrJoinOn = xstrJoinOn & " INNER JOIN [S_仕入伝票MF] WITH(NOLOCK)"
-    xstrJoinOn = xstrJoinOn & " ON TEMP_仕入伝票HF.[企業CD] = [S_仕入伝票MF].[企業CD]"
-    xstrJoinOn = xstrJoinOn & " AND TEMP_仕入伝票HF.[企業伝票番号] = [S_仕入伝票MF].[企業伝票番号]"
-    If vintKeihiCheckKubun = 0 Then
-        xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_科目] WITH(NOLOCK)"
-        xstrJoinOn = xstrJoinOn & " ON [M_科目].[企業CD] = TEMP_仕入伝票HF.[企業CD]"
-        xstrJoinOn = xstrJoinOn & " AND [M_科目].[科目CD] = TEMP_仕入伝票HF.[科目CD]"
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget70")
-    End If
-    xstrJoinOn = xstrJoinOn & " INNER JOIN [M_企業食材] WITH(NOLOCK)"
-    xstrJoinOn = xstrJoinOn & " ON [S_仕入伝票MF].[企業CD] = [M_企業食材].[企業CD]"
-    xstrJoinOn = xstrJoinOn & " AND [S_仕入伝票MF].[企業食材CD] = [M_企業食材].[企業食材CD]"
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_大分類] WITH(NOLOCK)"
-    xstrJoinOn = xstrJoinOn & " ON [M_企業食材].[企業CD] = [M_大分類].[企業CD]"
-    xstrJoinOn = xstrJoinOn & " AND [M_企業食材].[大分類CD] = [M_大分類].[大分類CD]"
-    
-    If apTempZeikomiTankaDispKbn = "2" Then
-        xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_企業仕入先] WITH (NOLOCK) "
-        xstrJoinOn = xstrJoinOn & " ON [M_企業仕入先].[企業CD] = [TEMP_仕入伝票HF].[企業CD] "
-        xstrJoinOn = xstrJoinOn & " AND [M_企業仕入先].[仕入先CD] = [TEMP_仕入伝票HF].[仕入先CD] "
-    End If
-    
-    If vintKeihiCheckKubun = 0 Then
-        xstrJoinOn = xstrJoinOn & " WHERE [M_科目].[経費区分] <>" & P_CON_KAMOKU_KEIHIKUBUN_KEIHI
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget71")
-    End If
-    xstrJoinOn = xstrJoinOn & " GROUP BY"
-    xstrJoinOn = xstrJoinOn & " TEMP_仕入伝票HF.[企業CD]"
-    xstrJoinOn = xstrJoinOn & ",TEMP_仕入伝票HF.[店舗CD]"
-    xstrJoinOn = xstrJoinOn & ",[M_企業食材].[大分類CD]"
-    xstrJoinOn = xstrJoinOn & ",TEMP_仕入伝票HF.[部門CD]"
-    xstrJoinOn = xstrJoinOn & ",[M_大分類].[科目CD]"
-    xstrJoinOn = xstrJoinOn & ",[S_仕入伝票MF].[企業食材CD]"
-    xstrJoinOn = xstrJoinOn & ") TBL_仕入入庫"
-    xstrJoinOn = xstrJoinOn & " ON  [SVG_棚卸集計表2014].[企業CD] = TBL_仕入入庫.[企業CD]"
-    If (apblnIsKey_Tenpo) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[店舗CD] = TBL_仕入入庫.[店舗CD]"
-    End If
-    If (apblnIsKey_Bumon) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[部門CD] = TBL_仕入入庫.[部門CD]"
-    End If
-    If (apblnIsKey_Kamoku) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[科目CD] = TBL_仕入入庫.[科目CD]"
-    End If
-    If (apblnIsKey_Daibunrui) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[大分類CD] = TBL_仕入入庫.[大分類CD]"
-    End If
-    
-    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "TBL_仕入入庫")
-    If Not afUpdateSVGWorkTanaoroshiShukeihyo(vlngKigyoCd, xstrUpdColumn, xstrRefColumn, xstrJoinOn, xParameterList) Then
         Set xParameterList = Nothing
-        Exit Function
-    End If
-
-    '==*振替入庫情報の更新【TBL_振替入庫】==
-    xParameterList.Clear()
-    xstrUpdColumn = ""
-    xstrUpdColumn = xstrUpdColumn & " UPD_TBL.[振替入庫金額] = TMP.振替入庫金額"
-    xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[振替出庫金額] = TMP.振替出庫金額"
-    xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[振替入庫金額_出力用] = TMP.振替入庫金額_出力用"
-    xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[振替出庫金額_出力用] = TMP.振替出庫金額_出力用"
-    xstrRefColumn = ""
-    xstrRefColumn = xstrRefColumn & " SUM(IsNull(TBL_振替入庫.[振替入庫金額],0)) AS 振替入庫金額"
-    xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_振替入庫.[振替出庫金額],0)) AS 振替出庫金額"
-    If apTempZeikomiTankaDispKbn = "2" Then
-        xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_振替入庫.[出力用振替入庫金額],0)) AS 振替入庫金額_出力用"
-        xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_振替入庫.[出力用振替出庫金額],0)) AS 振替出庫金額_出力用"
-    Else
-        xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_振替入庫.[振替入庫金額],0)) AS 振替入庫金額_出力用"
-        xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_振替入庫.[振替出庫金額],0)) AS 振替出庫金額_出力用"
-    End If
-    xstrJoinOn = ""
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
-    xstrJoinOn = xstrJoinOn & " SELECT"
-    xstrJoinOn = xstrJoinOn & " [G_振替F].[企業CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_振替F].[振替先店舗CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_振替F].[企業食材CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_振替F].[振替先部門CD]"
-    xstrJoinOn = xstrJoinOn & ",[M_大分類].[科目CD]"
-    xstrJoinOn = xstrJoinOn & ",[M_大分類].[大分類CD]"
-    xstrJoinOn = xstrJoinOn & ",     SUM(CASE WHEN [M_振替元店舗].[店舗区分] <> 0 OR  [M_振替先店舗].[店舗区分] =  0 THEN [G_振替F].[振替金額] ELSE 0 END) AS 振替入庫金額"
-    xstrJoinOn = xstrJoinOn & ",-1 * SUM(CASE WHEN [M_振替元店舗].[店舗区分] =  0 AND [M_振替先店舗].[店舗区分] <> 0 THEN [G_振替F].[振替金額] ELSE 0 END) AS 振替出庫金額"
-    
-    If apTempZeikomiTankaDispKbn = "2" Then
-        xstrJoinOn = xstrJoinOn & ",     SUM( "
-        xstrJoinOn = xstrJoinOn & "        CASE WHEN [M_振替元店舗].[店舗区分] <> 0 OR [M_振替先店舗].[店舗区分] = 0 "
-        xstrJoinOn = xstrJoinOn & "            THEN CASE WHEN [M_在庫ｺﾝﾄﾛｰﾙ].[税込食材単価金額表示区分] = 2 "
-        xstrJoinOn = xstrJoinOn & "                AND (CASE WHEN [G_振替F].[振替日] >= 店舗使用食材.[新消費税区分開始日] "
-        xstrJoinOn = xstrJoinOn & "                    THEN ISNULL(店舗使用食材.[新消費税区分], 0) "
-        xstrJoinOn = xstrJoinOn & "                    ELSE ISNULL(店舗使用食材.[消費税区分], 0) "
-        xstrJoinOn = xstrJoinOn & "                    END) = 1 "
-        xstrJoinOn = xstrJoinOn & "                THEN ROUND( "
-        xstrJoinOn = xstrJoinOn & "                    CASE WHEN 店舗使用食材.[消費税率区分] = 1 "
-        xstrJoinOn = xstrJoinOn & "                    THEN dbo.fn_金額計算_小数端数処理(([G_振替F].[振替単価] * 100) / (100 + (CASE WHEN [G_振替F].[振替日] >= [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] THEN [M_ｺﾝﾄﾛｰﾙ].[新消費税率] ELSE [M_ｺﾝﾄﾛｰﾙ].[旧消費税率] END)), 3, [M_企業仕入先].[消費税端数処理区分]) "
-        xstrJoinOn = xstrJoinOn & "                    ELSE dbo.fn_金額計算_小数端数処理(([G_振替F].[振替単価] * 100) / (100 + (CASE WHEN [G_振替F].[振替日] >= [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] THEN [M_ｺﾝﾄﾛｰﾙ].[新軽減税率] ELSE [M_ｺﾝﾄﾛｰﾙ].[旧軽減税率] END)), 3, [M_企業仕入先].[消費税端数処理区分]) "
-        xstrJoinOn = xstrJoinOn & "                    END * [G_振替F].[振替数量] "
-        xstrJoinOn = xstrJoinOn & "                    , 0) "
-        xstrJoinOn = xstrJoinOn & "                ELSE [G_振替F].[振替金額] "
-        xstrJoinOn = xstrJoinOn & "                END "
-        xstrJoinOn = xstrJoinOn & "            ELSE 0 "
-        xstrJoinOn = xstrJoinOn & "            END "
-        xstrJoinOn = xstrJoinOn & "        ) AS 出力用振替入庫金額 "
-        xstrJoinOn = xstrJoinOn & ",-1 * SUM( "
-        xstrJoinOn = xstrJoinOn & "        CASE WHEN [M_振替元店舗].[店舗区分] = 0 AND [M_振替先店舗].[店舗区分] <> 0 "
-        xstrJoinOn = xstrJoinOn & "            THEN CASE WHEN [M_在庫ｺﾝﾄﾛｰﾙ].[税込食材単価金額表示区分] = 2 "
-        xstrJoinOn = xstrJoinOn & "                AND (CASE WHEN [G_振替F].[振替日] >= 店舗使用食材.[新消費税区分開始日] "
-        xstrJoinOn = xstrJoinOn & "                    THEN ISNULL(店舗使用食材.[新消費税区分], 0) "
-        xstrJoinOn = xstrJoinOn & "                    ELSE ISNULL(店舗使用食材.[消費税区分], 0) "
-        xstrJoinOn = xstrJoinOn & "                    END) = 1 "
-        xstrJoinOn = xstrJoinOn & "                THEN ROUND( "
-        xstrJoinOn = xstrJoinOn & "                    CASE WHEN 店舗使用食材.[消費税率区分] = 1 "
-        xstrJoinOn = xstrJoinOn & "                    THEN dbo.fn_金額計算_小数端数処理(([G_振替F].[振替単価] * 100) / (100 + (CASE WHEN [G_振替F].[振替日] >= [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] THEN [M_ｺﾝﾄﾛｰﾙ].[新消費税率] ELSE [M_ｺﾝﾄﾛｰﾙ].[旧消費税率] END)), 3, [M_企業仕入先].[消費税端数処理区分]) "
-        xstrJoinOn = xstrJoinOn & "                    ELSE dbo.fn_金額計算_小数端数処理(([G_振替F].[振替単価] * 100) / (100 + (CASE WHEN [G_振替F].[振替日] >= [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] THEN [M_ｺﾝﾄﾛｰﾙ].[新軽減税率] ELSE [M_ｺﾝﾄﾛｰﾙ].[旧軽減税率] END)), 3, [M_企業仕入先].[消費税端数処理区分]) "
-        xstrJoinOn = xstrJoinOn & "                    END * [G_振替F].[振替数量] "
-        xstrJoinOn = xstrJoinOn & "                    , 0) "
-        xstrJoinOn = xstrJoinOn & "                ELSE [G_振替F].[振替金額] "
-        xstrJoinOn = xstrJoinOn & "                END "
-        xstrJoinOn = xstrJoinOn & "            ELSE 0 "
-        xstrJoinOn = xstrJoinOn & "            END "
-        xstrJoinOn = xstrJoinOn & " ) AS 出力用振替出庫金額 "
-    End If
-    
-    xstrJoinOn = xstrJoinOn & " FROM [G_振替F] WITH(NOLOCK)"
-    xstrJoinOn = xstrJoinOn & " INNER JOIN ("
-    xstrJoinOn = xstrJoinOn &   cfGetSelectedTenpoSubQuery_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, vlngKigyoCd, apintTenpoIndex, xParameterList)
-    xstrJoinOn = xstrJoinOn & " ) AS WK_選択店舗"
-    xstrJoinOn = xstrJoinOn & " ON WK_選択店舗.企業CD = [G_振替F].[企業CD]"
-    xstrJoinOn = xstrJoinOn & " AND WK_選択店舗.店舗CD = [G_振替F].[振替先店舗CD]"
-    If apintOutputFormat = P_CON_OUTPUT_FORMAT_TATE Then
-        '出力フォーマット：使用金額一覧の場合→配送部門の入庫金額に振替入庫が加味されないようにする
-        xstrJoinOn = xstrJoinOn & " AND WK_選択店舗.店舗区分 <> 2"
-    End If
-    If vintKeihiCheckKubun = 0 Then
-        xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_科目] WITH(NOLOCK)"
-        xstrJoinOn = xstrJoinOn & " ON [M_科目].[企業CD] = [G_振替F].[企業CD]"
-        xstrJoinOn = xstrJoinOn & " AND [M_科目].[科目CD] = [G_振替F].[科目CD]"
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget75")
-    End If
-    xstrJoinOn = xstrJoinOn & " INNER JOIN [M_企業食材] WITH(NOLOCK)"
-    xstrJoinOn = xstrJoinOn & "   ON [G_振替F].企業CD = [M_企業食材].企業CD"
-    xstrJoinOn = xstrJoinOn & "  AND [G_振替F].企業食材CD = [M_企業食材].企業食材CD"
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_大分類] WITH(NOLOCK)"
-    xstrJoinOn = xstrJoinOn & "   ON [M_企業食材].企業CD = [M_大分類].企業CD"
-    xstrJoinOn = xstrJoinOn & "  AND [M_企業食材].大分類CD = [M_大分類].大分類CD"
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_店舗] [M_振替元店舗] WITH(NOLOCK)"
-    xstrJoinOn = xstrJoinOn & "   ON [G_振替F].[企業CD] = [M_振替元店舗].[企業CD]"
-    xstrJoinOn = xstrJoinOn & "  AND [G_振替F].[振替元店舗CD] = [M_振替元店舗].[店舗CD]"
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_店舗] [M_振替先店舗] WITH(NOLOCK)"
-    xstrJoinOn = xstrJoinOn & "   ON [G_振替F].[企業CD] = [M_振替先店舗].[企業CD]"
-    xstrJoinOn = xstrJoinOn & "  AND [G_振替F].[振替先店舗CD] = [M_振替先店舗].[店舗CD]"
-    
-    If apTempZeikomiTankaDispKbn = "2" Then
-        Set xObjArgument = New Argument_TenpoShiyoShokuzai 
-        xObjArgument.Select_ShiiresakiItem = True
-        xstrJoinOn = xstrJoinOn & " LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS 店舗使用食材"
         Set xObjArgument = Nothing
-        xstrJoinOn = xstrJoinOn & "     ON 店舗使用食材.[企業CD] = [G_振替F].[企業CD]"
-        xstrJoinOn = xstrJoinOn & "     AND 店舗使用食材.[店舗CD] = [G_振替F].[振替先店舗CD]"
-        xstrJoinOn = xstrJoinOn & "     AND 店舗使用食材.[企業食材CD] = [G_振替F].[企業食材CD]"
-        xstrJoinOn = xstrJoinOn & "     AND 店舗使用食材.[開始日] <= [G_振替F].[振替日] "
-        xstrJoinOn = xstrJoinOn & "     AND 店舗使用食材.[終了日] > [G_振替F].[振替日] "
-        xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_在庫ｺﾝﾄﾛｰﾙ] WITH (NOLOCK) "
-        xstrJoinOn = xstrJoinOn & "     ON [M_在庫ｺﾝﾄﾛｰﾙ].[企業CD] = [G_振替F].[企業CD] "
-        xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_企業仕入先] WITH (NOLOCK) "
-        xstrJoinOn = xstrJoinOn & "     ON  [M_企業仕入先].[企業CD] = [G_振替F].[企業CD] "
-        xstrJoinOn = xstrJoinOn & "     AND [M_企業仕入先].[仕入先CD] = 店舗使用食材.[仕入先CD] "
-        xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_ｺﾝﾄﾛｰﾙ] WITH (NOLOCK) "
-        xstrJoinOn = xstrJoinOn & "     ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
-    End If
-    
-    xstrJoinOn = xstrJoinOn & " WHERE [G_振替F].[企業CD]= ?"
-    Call xParameterList.AddNumeric(vlngKigyoCd, 8, 0)
-    xstrJoinOn = xstrJoinOn & " AND [G_振替F].[振替日] > ? AND [G_振替F].[振替日] <= ? "
-    Call xParameterList.AddVarchar(apdatePrevTanaoroshiDate, 10)
-    Call xParameterList.AddVarchar(apdateThisTanaoroshiDate, 10)
-    If vintKeihiCheckKubun = 0 Then
-        xstrJoinOn = xstrJoinOn & " AND [M_科目].[経費区分] <>" & P_CON_KAMOKU_KEIHIKUBUN_KEIHI
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget76")
-    End If
-    xstrJoinOn = xstrJoinOn & " GROUP BY"
-    xstrJoinOn = xstrJoinOn & " [G_振替F].[企業CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_振替F].[振替先店舗CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_振替F].[企業食材CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_振替F].[振替先部門CD]"
-    xstrJoinOn = xstrJoinOn & ",[M_大分類].[科目CD]"
-    xstrJoinOn = xstrJoinOn & ",[M_大分類].[大分類CD]"
-    xstrJoinOn = xstrJoinOn & " ) AS TBL_振替入庫"
-    xstrJoinOn = xstrJoinOn & " ON  [SVG_棚卸集計表2014].[企業CD] = TBL_振替入庫.[企業CD]"
-    If (apblnIsKey_Tenpo) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[店舗CD] = TBL_振替入庫.[振替先店舗CD]"
-    End If
-    If (apblnIsKey_Bumon) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[部門CD] = TBL_振替入庫.[振替先部門CD]"
-    End If
-    If (apblnIsKey_Kamoku) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[科目CD] = TBL_振替入庫.[科目CD]"
-    End If
-    If (apblnIsKey_Daibunrui) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[大分類CD] = TBL_振替入庫.[大分類CD]"
-    End If
-    
-    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "TBL_振替入庫")
-    If Not afUpdateSVGWorkTanaoroshiShukeihyo(vlngKigyoCd, xstrUpdColumn, xstrRefColumn, xstrJoinOn, xParameterList) Then
-        Set xParameterList = Nothing
         Exit Function
-    End If
+    End Select
 
-    '==*生産入庫情報の更新【TBL_生産入庫】==
-    xParameterList.Clear()
-    xstrUpdColumn = ""
-    xstrUpdColumn = xstrUpdColumn & " UPD_TBL.[生産入庫金額] = TMP.生産入庫金額"
-    xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[生産入庫金額_出力用] = TMP.生産入庫金額_出力用"
-    xstrRefColumn = ""
-    xstrRefColumn = xstrRefColumn & " SUM(IsNull(TBL_生産入庫.[生産入庫金額],0)) AS 生産入庫金額"
-    If apTempZeikomiTankaDispKbn = "2" Then
-        xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_生産入庫.[出力用生産入庫金額],0)) AS 生産入庫金額_出力用"
-    Else
-        xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_生産入庫.[生産入庫金額],0)) AS 生産入庫金額_出力用"
-    End If
-    xstrJoinOn = ""
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
-    xstrJoinOn = xstrJoinOn & " SELECT"
-    xstrJoinOn = xstrJoinOn & " [G_生産入庫F].[企業CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_生産入庫F].[店舗CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_生産入庫F].[企業食材CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_生産入庫F].[部門CD]"
-    xstrJoinOn = xstrJoinOn & ",[M_大分類].[科目CD]"
-    xstrJoinOn = xstrJoinOn & ",[M_大分類].[大分類CD]"
-    xstrJoinOn = xstrJoinOn & " ,SUM([G_生産入庫F].[入庫金額]) AS 生産入庫金額"
-    
-    If apTempZeikomiTankaDispKbn = "2" Then
-        xstrJoinOn = xstrJoinOn & " ,SUM( "
-        xstrJoinOn = xstrJoinOn & "     CASE WHEN [M_在庫ｺﾝﾄﾛｰﾙ].[税込食材単価金額表示区分] = 2 "
-        xstrJoinOn = xstrJoinOn & "         AND ( CASE WHEN [G_生産入庫F].[生産日] >= 店舗使用食材.[新消費税区分開始日] THEN ISNULL(店舗使用食材.[新消費税区分], 0) ELSE ISNULL(店舗使用食材.[消費税区分], 0) END ) = 1 "
-        xstrJoinOn = xstrJoinOn & "         THEN ROUND( "
-        xstrJoinOn = xstrJoinOn & "             CASE WHEN 店舗使用食材.[消費税率区分] = 1 "
-        xstrJoinOn = xstrJoinOn & "             THEN dbo.fn_金額計算_小数端数処理(([G_生産入庫F].[入庫単価] * 100) / (100 + (CASE WHEN [G_生産入庫F].[生産日] >= [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] THEN [M_ｺﾝﾄﾛｰﾙ].[新消費税率] ELSE [M_ｺﾝﾄﾛｰﾙ].[旧消費税率] END)), 3, [M_企業仕入先].[消費税端数処理区分]) "
-        xstrJoinOn = xstrJoinOn & "             ELSE dbo.fn_金額計算_小数端数処理(([G_生産入庫F].[入庫単価] * 100) / (100 + (CASE WHEN [G_生産入庫F].[生産日] >= [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] THEN [M_ｺﾝﾄﾛｰﾙ].[新軽減税率] ELSE [M_ｺﾝﾄﾛｰﾙ].[旧軽減税率] END)), 3, [M_企業仕入先].[消費税端数処理区分]) "
-        xstrJoinOn = xstrJoinOn & "             END * [G_生産入庫F].[入庫数量], 0) "
-        xstrJoinOn = xstrJoinOn & "     ELSE [G_生産入庫F].[入庫金額] "
-        xstrJoinOn = xstrJoinOn & "     END "
-        xstrJoinOn = xstrJoinOn & " ) AS 出力用生産入庫金額 "
-    End If
-    
-    xstrJoinOn = xstrJoinOn & " FROM [G_生産入庫F] WITH(NOLOCK)"
-    xstrJoinOn = xstrJoinOn & " INNER JOIN ("
-    xstrJoinOn = xstrJoinOn &   cfGetSelectedTenpoSubQuery_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, vlngKigyoCd, apintTenpoIndex, xParameterList)
-    xstrJoinOn = xstrJoinOn & " ) AS WK_選択店舗"
-    xstrJoinOn = xstrJoinOn & " ON WK_選択店舗.企業CD = [G_生産入庫F].[企業CD]"
-    xstrJoinOn = xstrJoinOn & " AND WK_選択店舗.店舗CD = [G_生産入庫F].[店舗CD]"
-    xstrJoinOn = xstrJoinOn & " INNER JOIN [M_企業食材] WITH(NOLOCK)"
-    xstrJoinOn = xstrJoinOn & "   ON [G_生産入庫F].企業CD = [M_企業食材].企業CD"
-    xstrJoinOn = xstrJoinOn & "  AND [G_生産入庫F].企業食材CD = [M_企業食材].企業食材CD"
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_大分類] WITH(NOLOCK)"
-    xstrJoinOn = xstrJoinOn & "   ON [M_企業食材].企業CD = [M_大分類].企業CD"
-    xstrJoinOn = xstrJoinOn & "  AND [M_企業食材].大分類CD = [M_大分類].大分類CD"
-    
-    If apTempZeikomiTankaDispKbn = "2" Then
-        Set xObjArgument = New Argument_TenpoShiyoShokuzai 
-        xObjArgument.Select_ShiiresakiItem = True
-        xstrJoinOn = xstrJoinOn & " LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS 店舗使用食材"
-        Set xObjArgument = Nothing
-        xstrJoinOn = xstrJoinOn & "     ON 店舗使用食材.[企業CD] = [G_生産入庫F].[企業CD]"
-        xstrJoinOn = xstrJoinOn & "     AND 店舗使用食材.[店舗CD] = [G_生産入庫F].[店舗CD]"
-        xstrJoinOn = xstrJoinOn & "     AND 店舗使用食材.[企業食材CD] = [G_生産入庫F].[企業食材CD]"
-        xstrJoinOn = xstrJoinOn & "     AND 店舗使用食材.[開始日] <= [G_生産入庫F].[生産日] "
-        xstrJoinOn = xstrJoinOn & "     AND 店舗使用食材.[終了日] > [G_生産入庫F].[生産日] "
-        xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_在庫ｺﾝﾄﾛｰﾙ] WITH (NOLOCK) "
-        xstrJoinOn = xstrJoinOn & "     ON [M_在庫ｺﾝﾄﾛｰﾙ].[企業CD] = [G_生産入庫F].[企業CD] "
-        xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_企業仕入先] WITH (NOLOCK) "
-        xstrJoinOn = xstrJoinOn & "     ON  [M_企業仕入先].[企業CD] = [G_生産入庫F].[企業CD] "
-        xstrJoinOn = xstrJoinOn & "     AND [M_企業仕入先].[仕入先CD] = 店舗使用食材.[仕入先CD] "
-        xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_ｺﾝﾄﾛｰﾙ] WITH (NOLOCK) "
-        xstrJoinOn = xstrJoinOn & "     ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
-    End If
-    
-    xstrJoinOn = xstrJoinOn & " WHERE [G_生産入庫F].[企業CD]= ?"
-    Call xParameterList.AddNumeric(vlngKigyoCd, 8, 0)
-    xstrJoinOn = xstrJoinOn & " AND [G_生産入庫F].[生産日] > ? AND [G_生産入庫F].[生産日] <= ? "
-    Call xParameterList.AddVarchar(apdatePrevTanaoroshiDate, 10)
-    Call xParameterList.AddVarchar(apdateThisTanaoroshiDate, 10)
+    ' ★コピー元差分★ 今回棚卸金額～廃棄出庫金額 の更新処理は不要
 
-    xstrJoinOn = xstrJoinOn & " GROUP BY"
-    xstrJoinOn = xstrJoinOn & " [G_生産入庫F].[企業CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_生産入庫F].[店舗CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_生産入庫F].[企業食材CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_生産入庫F].[部門CD]"
-    xstrJoinOn = xstrJoinOn & ",[M_大分類].[科目CD]"
-    xstrJoinOn = xstrJoinOn & ",[M_大分類].[大分類CD]"
-    xstrJoinOn = xstrJoinOn & " ) AS TBL_生産入庫"
-    xstrJoinOn = xstrJoinOn & " ON  [SVG_棚卸集計表2014].[企業CD] = TBL_生産入庫.[企業CD]"
-    If (apblnIsKey_Tenpo) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[店舗CD] = TBL_生産入庫.[店舗CD]"
-    End If
-    If (apblnIsKey_Bumon) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[部門CD] = TBL_生産入庫.[部門CD]"
-    End If
-    If (apblnIsKey_Kamoku) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[科目CD] = TBL_生産入庫.[科目CD]"
-    End If
-    If (apblnIsKey_Daibunrui) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[大分類CD] = TBL_生産入庫.[大分類CD]"
-    End If
-    
-    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "TBL_生産入庫")
-    If Not afUpdateSVGWorkTanaoroshiShukeihyo(vlngKigyoCd, xstrUpdColumn, xstrRefColumn, xstrJoinOn, xParameterList) Then
-        Set xParameterList = Nothing
-        Exit Function
-    End If
-
-    '==*売上出庫・生産出庫情報の更新【TBL_出庫】==
-    xParameterList.Clear()
-    xstrUpdColumn = ""
-    xstrUpdColumn = xstrUpdColumn & " UPD_TBL.[売上出庫金額] = TMP.売上出庫金額"
-    xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[生産出庫金額] = TMP.生産出庫金額"
-    xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[売上出庫金額_出力用] = TMP.売上出庫金額_出力用"
-    xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[生産出庫金額_出力用] = TMP.生産出庫金額_出力用"
-    xstrRefColumn = ""
-    xstrRefColumn = xstrRefColumn & " SUM(IsNull(TBL_出庫.[売上出庫金額],0)) AS 売上出庫金額"
-    xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_出庫.[生産出庫金額],0)) AS 生産出庫金額"
-    If apTempZeikomiTankaDispKbn = "2" Then
-        xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_出庫.[出力用売上出庫金額],0)) AS 売上出庫金額_出力用"
-        xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_出庫.[出力用生産出庫金額],0)) AS 生産出庫金額_出力用"
-    Else
-        xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_出庫.[売上出庫金額],0)) AS 売上出庫金額_出力用"
-        xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_出庫.[生産出庫金額],0)) AS 生産出庫金額_出力用"
-    End If
-    xstrJoinOn = ""
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
-    xstrJoinOn = xstrJoinOn & " SELECT"
-    xstrJoinOn = xstrJoinOn & " [G_出庫F].[企業CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_出庫F].[店舗CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_出庫F].[企業食材CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_出庫F].[部門CD]"
-    xstrJoinOn = xstrJoinOn & ",[M_大分類].[科目CD]"
-    xstrJoinOn = xstrJoinOn & ",[M_大分類].[大分類CD]"
-    xstrJoinOn = xstrJoinOn & " ,SUM(CASE WHEN [G_出庫F].[出庫区分]= " & P_CON_SHUKKO_KUBUN_URIAGE   & " THEN [G_出庫F].[出庫金額] ELSE 0 END) AS 売上出庫金額"
-    xstrJoinOn = xstrJoinOn & " ,SUM(CASE WHEN [G_出庫F].[出庫区分]= " & P_CON_SHUKKO_KUBUN_PURODUCE & " THEN [G_出庫F].[出庫金額] ELSE 0 END) AS 生産出庫金額"
-    
-    If apTempZeikomiTankaDispKbn = "2" Then
-        xstrJoinOn = xstrJoinOn & " ,SUM( "
-        xstrJoinOn = xstrJoinOn & "     CASE WHEN [G_出庫F].[出庫区分] = " & P_CON_SHUKKO_KUBUN_URIAGE
-        xstrJoinOn = xstrJoinOn & "     THEN CASE WHEN [M_在庫ｺﾝﾄﾛｰﾙ].[税込食材単価金額表示区分] = 2 "
-        xstrJoinOn = xstrJoinOn & "         AND ( CASE WHEN [G_出庫F].[出庫日] >= 店舗使用食材.[新消費税区分開始日] THEN ISNULL(店舗使用食材.[新消費税区分], 0) ELSE ISNULL(店舗使用食材.[消費税区分], 0) END ) = 1 "
-        xstrJoinOn = xstrJoinOn & "         THEN ROUND( "
-        xstrJoinOn = xstrJoinOn & "             CASE WHEN 店舗使用食材.[消費税率区分] = 1 "
-        xstrJoinOn = xstrJoinOn & "             THEN dbo.fn_金額計算_小数端数処理(([G_出庫F].[出庫単価] * 100) / (100 + (CASE WHEN [G_出庫F].[出庫日] >= [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] THEN [M_ｺﾝﾄﾛｰﾙ].[新消費税率] ELSE [M_ｺﾝﾄﾛｰﾙ].[旧消費税率] END)), 3, [M_企業仕入先].[消費税端数処理区分]) "
-        xstrJoinOn = xstrJoinOn & "             ELSE dbo.fn_金額計算_小数端数処理(([G_出庫F].[出庫単価] * 100) / (100 + (CASE WHEN [G_出庫F].[出庫日] >= [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] THEN [M_ｺﾝﾄﾛｰﾙ].[新軽減税率] ELSE [M_ｺﾝﾄﾛｰﾙ].[旧軽減税率] END)), 3, [M_企業仕入先].[消費税端数処理区分]) "
-        xstrJoinOn = xstrJoinOn & "             END * [G_出庫F].[出庫数量], 0) "
-        xstrJoinOn = xstrJoinOn & "         ELSE [G_出庫F].[出庫金額] "
-        xstrJoinOn = xstrJoinOn & "         END "
-        xstrJoinOn = xstrJoinOn & "     ELSE 0 "
-        xstrJoinOn = xstrJoinOn & "     END "
-        xstrJoinOn = xstrJoinOn & " ) AS 出力用売上出庫金額 "
-        xstrJoinOn = xstrJoinOn & " , SUM( "
-        xstrJoinOn = xstrJoinOn & "     CASE WHEN [G_出庫F].[出庫区分] = " & P_CON_SHUKKO_KUBUN_PURODUCE
-        xstrJoinOn = xstrJoinOn & "     THEN CASE WHEN [M_在庫ｺﾝﾄﾛｰﾙ].[税込食材単価金額表示区分] = 2 "
-        xstrJoinOn = xstrJoinOn & "          AND ( CASE WHEN [G_出庫F].[出庫日] >= 店舗使用食材.[新消費税区分開始日] THEN ISNULL(店舗使用食材.[新消費税区分], 0) ELSE ISNULL(店舗使用食材.[消費税区分], 0) END) = 1 "
-        xstrJoinOn = xstrJoinOn & "          THEN ROUND( "
-        xstrJoinOn = xstrJoinOn & "                CASE WHEN 店舗使用食材.[消費税率区分] = 1 "
-        xstrJoinOn = xstrJoinOn & "                THEN dbo.fn_金額計算_小数端数処理(([G_出庫F].[出庫単価] * 100) / (100 + (CASE WHEN [G_出庫F].[出庫日] >= [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] THEN [M_ｺﾝﾄﾛｰﾙ].[新消費税率] ELSE [M_ｺﾝﾄﾛｰﾙ].[旧消費税率] END)), 3, [M_企業仕入先].[消費税端数処理区分]) "
-        xstrJoinOn = xstrJoinOn & "                ELSE dbo.fn_金額計算_小数端数処理(([G_出庫F].[出庫単価] * 100) / (100 + (CASE WHEN [G_出庫F].[出庫日] >= [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] THEN [M_ｺﾝﾄﾛｰﾙ].[新軽減税率] ELSE [M_ｺﾝﾄﾛｰﾙ].[旧軽減税率] END)), 3, [M_企業仕入先].[消費税端数処理区分]) "
-        xstrJoinOn = xstrJoinOn & "                END * [G_出庫F].[出庫数量], 0) "
-        xstrJoinOn = xstrJoinOn & "          ELSE [G_出庫F].[出庫金額] "
-        xstrJoinOn = xstrJoinOn & "          END "
-        xstrJoinOn = xstrJoinOn & "     ELSE 0 "
-        xstrJoinOn = xstrJoinOn & "     END "
-        xstrJoinOn = xstrJoinOn & " ) AS 出力用生産出庫金額 "
-    End If
-    
-    xstrJoinOn = xstrJoinOn & " FROM [G_出庫F] WITH(NOLOCK)"
-    xstrJoinOn = xstrJoinOn & " INNER JOIN ("
-    xstrJoinOn = xstrJoinOn &   cfGetSelectedTenpoSubQuery_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, vlngKigyoCd, apintTenpoIndex, xParameterList)
-    xstrJoinOn = xstrJoinOn & " ) AS WK_選択店舗"
-    xstrJoinOn = xstrJoinOn & " ON WK_選択店舗.企業CD = [G_出庫F].[企業CD]"
-    xstrJoinOn = xstrJoinOn & " AND WK_選択店舗.店舗CD = [G_出庫F].[店舗CD]"
-    xstrJoinOn = xstrJoinOn & " INNER JOIN [M_企業食材] WITH(NOLOCK)"
-    xstrJoinOn = xstrJoinOn & "   ON [G_出庫F].企業CD = [M_企業食材].企業CD"
-    xstrJoinOn = xstrJoinOn & "  AND [G_出庫F].企業食材CD = [M_企業食材].企業食材CD"
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_大分類] WITH(NOLOCK)"
-    xstrJoinOn = xstrJoinOn & "   ON [M_企業食材].企業CD = [M_大分類].企業CD"
-    xstrJoinOn = xstrJoinOn & "  AND [M_企業食材].大分類CD = [M_大分類].大分類CD"
-    
-    If apTempZeikomiTankaDispKbn = "2" Then
-        Set xObjArgument = New Argument_TenpoShiyoShokuzai 
-        xObjArgument.Select_ShiiresakiItem = True
-        xstrJoinOn = xstrJoinOn & " LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS 店舗使用食材"
-        Set xObjArgument = Nothing
-        xstrJoinOn = xstrJoinOn & "     ON 店舗使用食材.[企業CD] = [G_出庫F].[企業CD]"
-        xstrJoinOn = xstrJoinOn & "     AND 店舗使用食材.[店舗CD] = [G_出庫F].[店舗CD]"
-        xstrJoinOn = xstrJoinOn & "     AND 店舗使用食材.[企業食材CD] = [G_出庫F].[企業食材CD]"
-        xstrJoinOn = xstrJoinOn & "     AND 店舗使用食材.[開始日] <= [G_出庫F].[出庫日] "
-        xstrJoinOn = xstrJoinOn & "     AND 店舗使用食材.[終了日] > [G_出庫F].[出庫日] "
-        xstrJoinOn = xstrJoinOn & " LEFT JOIN M_在庫ｺﾝﾄﾛｰﾙ WITH (NOLOCK) "
-        xstrJoinOn = xstrJoinOn & "     ON [M_在庫ｺﾝﾄﾛｰﾙ].[企業CD] = [G_出庫F].[企業CD] "
-        xstrJoinOn = xstrJoinOn & " LEFT JOIN M_企業仕入先 WITH (NOLOCK) "
-        xstrJoinOn = xstrJoinOn & "     ON  [M_企業仕入先].[企業CD] = [G_出庫F].[企業CD] "
-        xstrJoinOn = xstrJoinOn & "     AND [M_企業仕入先].[仕入先CD] = 店舗使用食材.[仕入先CD] "
-        xstrJoinOn = xstrJoinOn & " LEFT JOIN M_ｺﾝﾄﾛｰﾙ WITH (NOLOCK) "
-        xstrJoinOn = xstrJoinOn & "     ON M_ｺﾝﾄﾛｰﾙ.[ID] = 1 "
-    End If
-    
-    xstrJoinOn = xstrJoinOn & " WHERE [G_出庫F].[企業CD]= ?"
-    Call xParameterList.AddNumeric(vlngKigyoCd, 8, 0)
-    xstrJoinOn = xstrJoinOn & " AND [G_出庫F].[出庫日] > ? AND [G_出庫F].[出庫日] <= ? "
-    Call xParameterList.AddVarchar(apdatePrevTanaoroshiDate, 10)
-    Call xParameterList.AddVarchar(apdateThisTanaoroshiDate, 10)
-
-    xstrJoinOn = xstrJoinOn & " GROUP BY"
-    xstrJoinOn = xstrJoinOn & " [G_出庫F].[企業CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_出庫F].[店舗CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_出庫F].[企業食材CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_出庫F].[部門CD]"
-    xstrJoinOn = xstrJoinOn & ",[M_大分類].[科目CD]"
-    xstrJoinOn = xstrJoinOn & ",[M_大分類].[大分類CD]"
-    xstrJoinOn = xstrJoinOn & " ) AS TBL_出庫"
-    xstrJoinOn = xstrJoinOn & " ON  [SVG_棚卸集計表2014].[企業CD] = TBL_出庫.[企業CD]"
-    If (apblnIsKey_Tenpo) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[店舗CD] = TBL_出庫.[店舗CD]"
-    End If
-    If (apblnIsKey_Bumon) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[部門CD] = TBL_出庫.[部門CD]"
-    End If
-    If (apblnIsKey_Kamoku) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[科目CD] = TBL_出庫.[科目CD]"
-    End If
-    If (apblnIsKey_Daibunrui) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[大分類CD] = TBL_出庫.[大分類CD]"
-    End If
-    
-    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "TBL_出庫")
-    If Not afUpdateSVGWorkTanaoroshiShukeihyo(vlngKigyoCd, xstrUpdColumn, xstrRefColumn, xstrJoinOn, xParameterList) Then
-        Set xParameterList = Nothing
-        Exit Function
-    End If
-
-    '==*振替出庫情報の更新【TBL_振替出庫】==
-    xParameterList.Clear()
-    xstrUpdColumn = ""
-    xstrUpdColumn = xstrUpdColumn & " UPD_TBL.[振替入庫金額] = UPD_TBL.[振替入庫金額] + TMP.振替入庫金額"
-    xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[振替出庫金額] = UPD_TBL.[振替出庫金額] + TMP.振替出庫金額"
-    xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[振替入庫金額_出力用] = ISNULL(UPD_TBL.[振替入庫金額_出力用], 0) + TMP.[振替入庫金額_出力用]"
-    xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[振替出庫金額_出力用] = ISNULL(UPD_TBL.[振替出庫金額_出力用], 0) + TMP.[振替出庫金額_出力用]"
-    xstrRefColumn = ""
-    xstrRefColumn = xstrRefColumn & " SUM(IsNull(TBL_振替出庫.[振替入庫金額],0)) AS 振替入庫金額"
-    xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_振替出庫.[振替出庫金額],0)) AS 振替出庫金額"
-    If apTempZeikomiTankaDispKbn = "2" Then
-        xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_振替出庫.[出力用振替入庫金額],0)) AS 振替入庫金額_出力用"
-        xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_振替出庫.[出力用振替出庫金額],0)) AS 振替出庫金額_出力用"
-    Else
-        xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_振替出庫.[振替入庫金額],0)) AS 振替入庫金額_出力用"
-        xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_振替出庫.[振替出庫金額],0)) AS 振替出庫金額_出力用"
-    End If
-    xstrJoinOn = ""
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
-    xstrJoinOn = xstrJoinOn & " SELECT"
-    xstrJoinOn = xstrJoinOn & " [G_振替F].[企業CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_振替F].[振替元店舗CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_振替F].[企業食材CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_振替F].[振替元部門CD]"
-    xstrJoinOn = xstrJoinOn & ",[M_大分類].[科目CD]"
-    xstrJoinOn = xstrJoinOn & ",[M_大分類].[大分類CD]"
-    xstrJoinOn = xstrJoinOn & ",-1 * SUM(CASE WHEN [M_振替元店舗].[店舗区分] =  0 AND [M_振替先店舗].[店舗区分] <> 0 THEN [G_振替F].[振替金額] ELSE 0 END) AS 振替入庫金額"
-    xstrJoinOn = xstrJoinOn & ",     SUM(CASE WHEN [M_振替元店舗].[店舗区分] <> 0 OR  [M_振替先店舗].[店舗区分] =  0 THEN [G_振替F].[振替金額] ELSE 0 END) AS 振替出庫金額"
-
-    If apTempZeikomiTankaDispKbn = "2" Then
-        xstrJoinOn = xstrJoinOn & ",-1 * SUM(CASE WHEN [M_振替元店舗].[店舗区分] = 0 AND [M_振替先店舗].[店舗区分] <> 0 "
-        xstrJoinOn = xstrJoinOn & "     THEN CASE WHEN M_在庫ｺﾝﾄﾛｰﾙ.[税込食材単価金額表示区分] = 2 "
-        xstrJoinOn = xstrJoinOn & "         AND (CASE WHEN G_振替F.[振替日] >= 店舗使用食材.[新消費税区分開始日]"
-        xstrJoinOn = xstrJoinOn & "         THEN ISNULL(店舗使用食材.[新消費税区分], 0) "
-        xstrJoinOn = xstrJoinOn & "         ELSE ISNULL(店舗使用食材.[消費税区分], 0) "
-        xstrJoinOn = xstrJoinOn & "     END ) = 1 "
-        xstrJoinOn = xstrJoinOn & "         THEN ROUND( "
-        xstrJoinOn = xstrJoinOn & "             CASE WHEN 店舗使用食材.[消費税率区分] = 1 "
-        xstrJoinOn = xstrJoinOn & "             THEN dbo.fn_金額計算_小数端数処理( (G_振替F.[振替単価] * 100 ) / ( 100 + ( CASE WHEN G_振替F.[振替日] >= M_ｺﾝﾄﾛｰﾙ.[新消費税開始日] THEN M_ｺﾝﾄﾛｰﾙ.[新消費税率] ELSE M_ｺﾝﾄﾛｰﾙ.[旧消費税率] END ) ), 3, M_企業仕入先.[消費税端数処理区分] ) "
-        xstrJoinOn = xstrJoinOn & "             ELSE dbo.fn_金額計算_小数端数処理( (G_振替F.[振替単価] * 100 ) / ( 100 + ( CASE WHEN G_振替F.[振替日] >= M_ｺﾝﾄﾛｰﾙ.[新消費税開始日] THEN M_ｺﾝﾄﾛｰﾙ.[新軽減税率] ELSE M_ｺﾝﾄﾛｰﾙ.[旧軽減税率] END ) ), 3, M_企業仕入先.[消費税端数処理区分] ) "
-        xstrJoinOn = xstrJoinOn & "             END * ISNULL(G_振替F.[振替数量], 0), 0 ) "
-        xstrJoinOn = xstrJoinOn & "     ELSE ISNULL(G_振替F.[振替金額], 0) "
-        xstrJoinOn = xstrJoinOn & "     END "
-        xstrJoinOn = xstrJoinOn & " ELSE 0 END) AS 出力用振替入庫金額"
-        xstrJoinOn = xstrJoinOn & ",SUM(CASE WHEN [M_振替元店舗].[店舗区分] <> 0 OR [M_振替先店舗].[店舗区分] =  0 "
-        xstrJoinOn = xstrJoinOn & "     THEN CASE WHEN M_在庫ｺﾝﾄﾛｰﾙ.[税込食材単価金額表示区分] = 2 "
-        xstrJoinOn = xstrJoinOn & "         AND ( CASE WHEN G_振替F.[振替日] >= 店舗使用食材.[新消費税区分開始日]"
-        xstrJoinOn = xstrJoinOn & "         THEN ISNULL(店舗使用食材.[新消費税区分], 0) "
-        xstrJoinOn = xstrJoinOn & "         ELSE ISNULL(店舗使用食材.[消費税区分], 0) "
-        xstrJoinOn = xstrJoinOn & "     END ) = 1 "
-        xstrJoinOn = xstrJoinOn & "         THEN ROUND( "
-        xstrJoinOn = xstrJoinOn & "             CASE WHEN 店舗使用食材.[消費税率区分] = 1 "
-        xstrJoinOn = xstrJoinOn & "             THEN dbo.fn_金額計算_小数端数処理( (G_振替F.[振替単価] * 100 ) / ( 100 + ( CASE WHEN G_振替F.[振替日] >= M_ｺﾝﾄﾛｰﾙ.[新消費税開始日] THEN M_ｺﾝﾄﾛｰﾙ.[新消費税率] ELSE M_ｺﾝﾄﾛｰﾙ.[旧消費税率] END ) ), 3, M_企業仕入先.[消費税端数処理区分] ) "
-        xstrJoinOn = xstrJoinOn & "             ELSE dbo.fn_金額計算_小数端数処理( (G_振替F.[振替単価] * 100 ) / ( 100 + ( CASE WHEN G_振替F.[振替日] >= M_ｺﾝﾄﾛｰﾙ.[新消費税開始日] THEN M_ｺﾝﾄﾛｰﾙ.[新軽減税率] ELSE M_ｺﾝﾄﾛｰﾙ.[旧軽減税率] END ) ), 3, M_企業仕入先.[消費税端数処理区分] ) "
-        xstrJoinOn = xstrJoinOn & "             END * ISNULL(G_振替F.[振替数量], 0), 0 ) "
-        xstrJoinOn = xstrJoinOn & "         ELSE ISNULL(G_振替F.[振替金額], 0) "
-        xstrJoinOn = xstrJoinOn & "     END "
-        xstrJoinOn = xstrJoinOn & " ELSE 0 END) AS 出力用振替出庫金額"
-    End If
-
-    xstrJoinOn = xstrJoinOn & " FROM [G_振替F] WITH(NOLOCK)"
-    xstrJoinOn = xstrJoinOn & " INNER JOIN ("
-    xstrJoinOn = xstrJoinOn &   cfGetSelectedTenpoSubQuery_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, vlngKigyoCd, apintTenpoIndex, xParameterList)
-    xstrJoinOn = xstrJoinOn & " ) AS WK_選択店舗"
-    xstrJoinOn = xstrJoinOn & " ON WK_選択店舗.企業CD = [G_振替F].[企業CD]"
-    xstrJoinOn = xstrJoinOn & " AND WK_選択店舗.店舗CD = [G_振替F].[振替元店舗CD]"
-    xstrJoinOn = xstrJoinOn & " INNER JOIN [M_企業食材] WITH(NOLOCK)"
-    xstrJoinOn = xstrJoinOn & "   ON [G_振替F].企業CD = [M_企業食材].企業CD"
-    xstrJoinOn = xstrJoinOn & "  AND [G_振替F].企業食材CD = [M_企業食材].企業食材CD"
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_大分類] WITH(NOLOCK)"
-    xstrJoinOn = xstrJoinOn & "   ON [M_企業食材].企業CD = [M_大分類].企業CD"
-    xstrJoinOn = xstrJoinOn & "  AND [M_企業食材].大分類CD = [M_大分類].大分類CD"
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_店舗] [M_振替元店舗] WITH(NOLOCK)"
-    xstrJoinOn = xstrJoinOn & "   ON [G_振替F].[企業CD] = [M_振替元店舗].[企業CD]"
-    xstrJoinOn = xstrJoinOn & "  AND [G_振替F].[振替元店舗CD] = [M_振替元店舗].[店舗CD]"
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_店舗] [M_振替先店舗] WITH(NOLOCK)"
-    xstrJoinOn = xstrJoinOn & "   ON [G_振替F].[企業CD] = [M_振替先店舗].[企業CD]"
-    xstrJoinOn = xstrJoinOn & "  AND [G_振替F].[振替先店舗CD] = [M_振替先店舗].[店舗CD]"
-    
-    If apTempZeikomiTankaDispKbn = "2" Then
-        Set xObjArgument = New Argument_TenpoShiyoShokuzai 
-        xObjArgument.Select_ShiiresakiItem = True
-        xstrJoinOn = xstrJoinOn & "  LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS 店舗使用食材"
-        Set xObjArgument = Nothing
-        xstrJoinOn = xstrJoinOn & "     ON 店舗使用食材.[企業CD] = G_振替F.[企業CD]"
-        xstrJoinOn = xstrJoinOn & "     AND 店舗使用食材.[店舗CD] = G_振替F.[振替元店舗CD]"
-        xstrJoinOn = xstrJoinOn & "     AND 店舗使用食材.[企業食材CD] = G_振替F.[企業食材CD]"
-        xstrJoinOn = xstrJoinOn & "     AND 店舗使用食材.[開始日] <= G_振替F.[振替日] "
-        xstrJoinOn = xstrJoinOn & "     AND 店舗使用食材.[終了日] > G_振替F.[振替日] "
-        xstrJoinOn = xstrJoinOn & "  LEFT JOIN M_在庫ｺﾝﾄﾛｰﾙ WITH (NOLOCK) "
-        xstrJoinOn = xstrJoinOn & "     ON G_振替F.[企業CD] = M_在庫ｺﾝﾄﾛｰﾙ.[企業CD] "
-        xstrJoinOn = xstrJoinOn & "  LEFT JOIN M_企業仕入先 WITH (NOLOCK) "
-        xstrJoinOn = xstrJoinOn & "     ON G_振替F.[企業CD] = M_企業仕入先.[企業CD] "
-        xstrJoinOn = xstrJoinOn & "     AND 店舗使用食材.[仕入先CD] = M_企業仕入先.[仕入先CD] "
-        xstrJoinOn = xstrJoinOn & "  LEFT JOIN M_ｺﾝﾄﾛｰﾙ WITH (NOLOCK) "
-        xstrJoinOn = xstrJoinOn & "     ON M_ｺﾝﾄﾛｰﾙ.[ID] = 1 "
-    End If
-    
-    If vintKeihiCheckKubun = 0 Then
-        xstrJoinOn = xstrJoinOn & " LEFT JOIN [S_振替伝票HF] WITH (NOLOCK) "
-        xstrJoinOn = xstrJoinOn & " ON   [G_振替F].[企業CD] = [S_振替伝票HF].[企業CD] "
-        xstrJoinOn = xstrJoinOn & " AND  [G_振替F].[振替伝票番号] = [S_振替伝票HF].[振替伝票番号] "
-        xstrJoinOn = xstrJoinOn & " LEFT JOIN [VM_食材分類別科目] "
-        xstrJoinOn = xstrJoinOn & " ON   [VM_食材分類別科目].[企業CD] = [S_振替伝票HF].[企業CD] "
-        xstrJoinOn = xstrJoinOn & " AND  [VM_食材分類別科目].[店舗CD] = [S_振替伝票HF].[振替元店舗CD] "
-        xstrJoinOn = xstrJoinOn & " AND  [VM_食材分類別科目].[部門CD] = [S_振替伝票HF].[振替元部門CD] "
-        xstrJoinOn = xstrJoinOn & " AND  [VM_食材分類別科目].[大分類CD] = [M_企業食材].[大分類CD] "
-        xstrJoinOn = xstrJoinOn & " AND  [VM_食材分類別科目].[中分類CD] = [M_企業食材].[中分類CD] "
-        xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_科目] WITH(NOLOCK)"
-        xstrJoinOn = xstrJoinOn & " ON [M_科目].[企業CD] = [G_振替F].[企業CD]"
-        xstrJoinOn = xstrJoinOn & " AND CASE WHEN IsNull([S_振替伝票HF].[振替元科目CD], [G_振替F].[科目CD]) <> 0"
-        xstrJoinOn = xstrJoinOn & "      THEN IsNull([S_振替伝票HF].[振替元科目CD], [G_振替F].[科目CD])"
-        xstrJoinOn = xstrJoinOn & "      ELSE IsNull([VM_食材分類別科目].[科目CD], [M_大分類].[科目CD])"
-        xstrJoinOn = xstrJoinOn & " END = [M_科目].[科目CD]"
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget88")
-    End If
-    xstrJoinOn = xstrJoinOn & " WHERE [G_振替F].[企業CD] =?"
-    Call xParameterList.AddNumeric(vlngKigyoCd, 8, 0)
-    xstrJoinOn = xstrJoinOn & " AND [G_振替F].[振替日] > ? AND [G_振替F].[振替日] <= ? "
-    Call xParameterList.AddVarchar(apdatePrevTanaoroshiDate, 10)
-    Call xParameterList.AddVarchar(apdateThisTanaoroshiDate, 10)
-    If vintKeihiCheckKubun = 0 Then
-        xstrJoinOn = xstrJoinOn & " AND [M_科目].[経費区分] <>" & P_CON_KAMOKU_KEIHIKUBUN_KEIHI
-        Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreateWZaikoTankaCalculateTarget89")
-    End If
-    xstrJoinOn = xstrJoinOn & " GROUP BY"
-    xstrJoinOn = xstrJoinOn & " [G_振替F].[企業CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_振替F].[振替元店舗CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_振替F].[企業食材CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_振替F].[振替元部門CD]"
-    xstrJoinOn = xstrJoinOn & ",[M_大分類].[科目CD]"
-    xstrJoinOn = xstrJoinOn & ",[M_大分類].[大分類CD]"
-    xstrJoinOn = xstrJoinOn & " ) TBL_振替出庫"
-    xstrJoinOn = xstrJoinOn & " ON  [SVG_棚卸集計表2014].[企業CD] = TBL_振替出庫.[企業CD]"
-    If (apblnIsKey_Tenpo) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[店舗CD] = TBL_振替出庫.[振替元店舗CD]"
-    End If
-    If (apblnIsKey_Bumon) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[部門CD] = TBL_振替出庫.[振替元部門CD]"
-    End If
-    If (apblnIsKey_Kamoku) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[科目CD] = TBL_振替出庫.[科目CD]"
-    End If
-    If (apblnIsKey_Daibunrui) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[大分類CD] = TBL_振替出庫.[大分類CD]"
-    End If
-    
-    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "TBL_振替出庫")
-    If Not afUpdateSVGWorkTanaoroshiShukeihyo(vlngKigyoCd, xstrUpdColumn, xstrRefColumn, xstrJoinOn, xParameterList) Then
-        Set xParameterList = Nothing
-        Exit Function
-    End If
-
-    '==*廃棄出庫情報の更新【TBL_廃棄出庫】==
-    xParameterList.Clear()
-    xstrUpdColumn = ""
-    xstrUpdColumn = xstrUpdColumn & " UPD_TBL.[廃棄出庫金額] = TMP.廃棄出庫金額"
-    xstrUpdColumn = xstrUpdColumn & ",UPD_TBL.[廃棄出庫金額_出力用] = TMP.廃棄出庫金額_出力用"
-    xstrRefColumn = ""
-    xstrRefColumn = xstrRefColumn & " SUM(IsNull(TBL_廃棄出庫.[廃棄金額],0)) AS 廃棄出庫金額"
-    If apTempZeikomiTankaDispKbn = "2" Then
-        xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_廃棄出庫.[出力用廃棄金額],0)) AS 廃棄出庫金額_出力用"
-    Else
-        xstrRefColumn = xstrRefColumn & ",SUM(IsNull(TBL_廃棄出庫.[廃棄金額],0)) AS 廃棄出庫金額_出力用"
-    End If
-    xstrJoinOn = ""
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN ("
-    xstrJoinOn = xstrJoinOn & " SELECT"
-    xstrJoinOn = xstrJoinOn & " [G_食材廃棄F].[企業CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_食材廃棄F].[店舗CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_食材廃棄F].[企業食材CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_食材廃棄F].[部門CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_食材廃棄F].[廃棄日]"
-    xstrJoinOn = xstrJoinOn & ",[M_大分類].[科目CD]"
-    xstrJoinOn = xstrJoinOn & ",[M_大分類].[大分類CD]"
-    xstrJoinOn = xstrJoinOn & ",SUM([G_食材廃棄F].[廃棄金額]) AS 廃棄金額"
-    
-    If apTempZeikomiTankaDispKbn = "2" Then
-        xstrJoinOn = xstrJoinOn & ",SUM("
-        xstrJoinOn = xstrJoinOn & "     CASE "
-        xstrJoinOn = xstrJoinOn & "       WHEN M_在庫ｺﾝﾄﾛｰﾙ.[税込食材単価金額表示区分] = 2 AND "
-        xstrJoinOn = xstrJoinOn & "       ( CASE WHEN G_食材廃棄F.[廃棄日] >= 店舗使用食材.[新消費税区分開始日]"
-        xstrJoinOn = xstrJoinOn & "         THEN ISNULL(店舗使用食材.[新消費税区分], 0) "
-        xstrJoinOn = xstrJoinOn & "         ELSE ISNULL(店舗使用食材.[消費税区分], 0) "
-        xstrJoinOn = xstrJoinOn & "         END ) = 1 "
-        xstrJoinOn = xstrJoinOn & "       THEN ROUND( "
-        xstrJoinOn = xstrJoinOn & "           CASE WHEN 店舗使用食材.[消費税率区分] = 1 "
-        xstrJoinOn = xstrJoinOn & "           THEN dbo.fn_金額計算_小数端数処理( (G_食材廃棄F.[廃棄単価] * 100 ) / "
-        xstrJoinOn = xstrJoinOn & "               ( 100 + ( CASE WHEN G_食材廃棄F.[廃棄日] >= M_ｺﾝﾄﾛｰﾙ.[新消費税開始日] THEN M_ｺﾝﾄﾛｰﾙ.[新消費税率] ELSE M_ｺﾝﾄﾛｰﾙ.[旧消費税率] END ) ), 3, M_企業仕入先.[消費税端数処理区分] ) "
-        xstrJoinOn = xstrJoinOn & "           ELSE dbo.fn_金額計算_小数端数処理( (G_食材廃棄F.[廃棄単価] * 100 ) / "
-        xstrJoinOn = xstrJoinOn & "               ( 100 + ( CASE WHEN G_食材廃棄F.[廃棄日] >= M_ｺﾝﾄﾛｰﾙ.[新消費税開始日] THEN M_ｺﾝﾄﾛｰﾙ.[新軽減税率] ELSE M_ｺﾝﾄﾛｰﾙ.[旧軽減税率] END ) ), 3, M_企業仕入先.[消費税端数処理区分] ) "
-        xstrJoinOn = xstrJoinOn & "           END * ISNULL(G_食材廃棄F.[廃棄数量], 0), 0 ) "
-        xstrJoinOn = xstrJoinOn & "       ELSE ISNULL(G_食材廃棄F.[廃棄金額], 0) "
-        xstrJoinOn = xstrJoinOn & "       END "
-        xstrJoinOn = xstrJoinOn & "     ) AS 出力用廃棄金額"
-    End If
-    
-    xstrJoinOn = xstrJoinOn & " FROM [G_食材廃棄F] WITH(NOLOCK)"
-    xstrJoinOn = xstrJoinOn & " INNER JOIN ("
-    xstrJoinOn = xstrJoinOn &   cfGetSelectedTenpoSubQuery_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, vlngKigyoCd, apintTenpoIndex, xParameterList)
-    xstrJoinOn = xstrJoinOn & " ) AS WK_選択店舗"
-    xstrJoinOn = xstrJoinOn & " ON WK_選択店舗.企業CD = [G_食材廃棄F].[企業CD]"
-    xstrJoinOn = xstrJoinOn & " AND WK_選択店舗.店舗CD = [G_食材廃棄F].[店舗CD]"
-    xstrJoinOn = xstrJoinOn & " INNER JOIN [M_企業食材] WITH(NOLOCK)"
-    xstrJoinOn = xstrJoinOn & "   ON [G_食材廃棄F].企業CD = [M_企業食材].企業CD"
-    xstrJoinOn = xstrJoinOn & "  AND [G_食材廃棄F].企業食材CD = [M_企業食材].企業食材CD"
-    xstrJoinOn = xstrJoinOn & " LEFT JOIN [M_大分類] WITH(NOLOCK)"
-    xstrJoinOn = xstrJoinOn & "   ON [M_企業食材].企業CD = [M_大分類].企業CD"
-    xstrJoinOn = xstrJoinOn & "  AND [M_企業食材].大分類CD = [M_大分類].大分類CD"
-    
-    If apTempZeikomiTankaDispKbn = "2" Then
-        Set xObjArgument = New Argument_TenpoShiyoShokuzai 
-        xObjArgument.Select_ShiiresakiItem = True
-        xstrJoinOn = xstrJoinOn & "  LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS 店舗使用食材"
-        Set xObjArgument = Nothing
-        xstrJoinOn = xstrJoinOn & "      ON 店舗使用食材.[企業CD] = G_食材廃棄F.[企業CD]"
-        xstrJoinOn = xstrJoinOn & "      AND 店舗使用食材.[店舗CD] =G_食材廃棄F.[店舗CD]"
-        xstrJoinOn = xstrJoinOn & "      AND 店舗使用食材.[企業食材CD] = G_食材廃棄F.[企業食材CD]"
-        xstrJoinOn = xstrJoinOn & "      AND 店舗使用食材.[開始日] <= G_食材廃棄F.[廃棄日] "
-        xstrJoinOn = xstrJoinOn & "      AND 店舗使用食材.[終了日] > G_食材廃棄F.[廃棄日] "
-        xstrJoinOn = xstrJoinOn & "  LEFT JOIN M_在庫ｺﾝﾄﾛｰﾙ WITH (NOLOCK) "
-        xstrJoinOn = xstrJoinOn & "      ON G_食材廃棄F.[企業CD] = M_在庫ｺﾝﾄﾛｰﾙ.[企業CD] "
-        xstrJoinOn = xstrJoinOn & "  LEFT JOIN M_企業仕入先 WITH (NOLOCK) "
-        xstrJoinOn = xstrJoinOn & "      ON G_食材廃棄F.[企業CD] = M_企業仕入先.[企業CD] "
-        xstrJoinOn = xstrJoinOn & "      AND 店舗使用食材.[仕入先CD] = M_企業仕入先.[仕入先CD] "
-        xstrJoinOn = xstrJoinOn & "  LEFT JOIN M_ｺﾝﾄﾛｰﾙ WITH (NOLOCK) "
-        xstrJoinOn = xstrJoinOn & "      ON M_ｺﾝﾄﾛｰﾙ.[ID] = 1 "
-    End If
-
-    xstrJoinOn = xstrJoinOn & " WHERE [G_食材廃棄F].[企業CD]= ?"
-    Call xParameterList.AddNumeric(vlngKigyoCd, 8, 0)
-    xstrJoinOn = xstrJoinOn & " AND [G_食材廃棄F].[廃棄日] > ? AND [G_食材廃棄F].[廃棄日] <= ? "
-    Call xParameterList.AddVarchar(apdatePrevTanaoroshiDate, 10)
-    Call xParameterList.AddVarchar(apdateThisTanaoroshiDate, 10)
-
-    xstrJoinOn = xstrJoinOn & " GROUP BY"
-    xstrJoinOn = xstrJoinOn & " [G_食材廃棄F].[企業CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_食材廃棄F].[店舗CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_食材廃棄F].[企業食材CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_食材廃棄F].[部門CD]"
-    xstrJoinOn = xstrJoinOn & ",[G_食材廃棄F].[廃棄日]"
-    xstrJoinOn = xstrJoinOn & ",[M_大分類].[科目CD]"
-    xstrJoinOn = xstrJoinOn & ",[M_大分類].[大分類CD]"
-    xstrJoinOn = xstrJoinOn & " ) AS TBL_廃棄出庫"
-    xstrJoinOn = xstrJoinOn & " ON  [SVG_棚卸集計表2014].[企業CD] = TBL_廃棄出庫.[企業CD]"
-    If (apblnIsKey_Tenpo) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[店舗CD] = TBL_廃棄出庫.[店舗CD]"
-    End If
-    If (apblnIsKey_Bumon) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[部門CD] = TBL_廃棄出庫.[部門CD]"
-    End If
-    If (apblnIsKey_Kamoku) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[科目CD] = TBL_廃棄出庫.[科目CD]"
-    End If
-    If (apblnIsKey_Daibunrui) Then
-        xstrJoinOn = xstrJoinOn & " AND [SVG_棚卸集計表2014].[大分類CD] = TBL_廃棄出庫.[大分類CD]"
-    End If
-    
-    Call csMonitorLog("WorkCreate_funcion_vbs.asp", "TBL_廃棄出庫")
-    If Not afUpdateSVGWorkTanaoroshiShukeihyo(vlngKigyoCd, xstrUpdColumn, xstrRefColumn, xstrJoinOn, xParameterList) Then
-        Set xParameterList = Nothing
-        Exit Function
-    End If
-
-    Set xParameterList = Nothing
     
     afCreateWZaikoTankaCalculateTarget = True
 
