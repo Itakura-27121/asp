@@ -486,7 +486,12 @@ Function afCreateWZaikoTankaCalculateTarget(ByVal vlngKigyoCd, ByVal vintKessanD
     Else
         xSql = xSql & ",2 AS [計算対象区分]"
     End If
-    xSql = xSql & " FROM ("
+
+    ' ★コピー元差分★ 在庫計算する企業食材をG_在庫Fより取得
+    xSql = xSql & " FROM [G_在庫F] WITH(NOLOCK)"
+
+    ' ★コピー元差分★ WK_TBLはG_在庫Fに結合
+    xSql = xSql & " INNER JOIN ("
     '===元となるテーブル(WK_TBL)=========================================================
     xSql = xSql & " SELECT"
     xSql = xSql & " [M_企業食材].[企業CD]"
@@ -569,17 +574,15 @@ Function afCreateWZaikoTankaCalculateTarget(ByVal vlngKigyoCd, ByVal vintKessanD
     
     '=============================================================================
     xSql = xSql & " ) AS WK_TBL"
-    
-    '==*帳票表示設定情報のJoin==
-    xSql = xSql & xstrJoinSql
-    
-
-    ' ★コピー元差分★ 在庫計算する企業食材をG_在庫Fより取得
-    xSql = xSql & " INNER JOIN [G_在庫F] WITH(NOLOCK)"
+    ' ★コピー元差分★ WK_TBLはG_在庫Fに結合
     xSql = xSql & " ON G_在庫F.企業CD = WK_TBL.企業CD"
     xSql = xSql & " AND G_在庫F.店舗CD = WK_TBL.店舗CD"
     xSql = xSql & " AND G_在庫F.部門CD = WK_TBL.部門CD"
     
+    ' ★コピー元差分★ 帳票表示設定情報は不要
+    '==*帳票表示設定情報のJoin==
+    'xSql = xSql & xstrJoinSql
+
     
     '***GROUP BY******************************************************************
     ' ★コピー元差分★ W_在庫単価計算対象 に必要な項目のみ
