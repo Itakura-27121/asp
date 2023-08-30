@@ -590,6 +590,68 @@ function asMeisaiSearch_CallBack(text, status) {
     afAjaxWaitHide();
 }
 
+<%
+'************************************************************************
+'*  JS関数名    : asKickZaikoTankaBatch
+'*  機能概要    : 在庫単価計算共通バッチ実行(ajax)
+'*  引数        : vDataMap         : 送信データ
+'*  引数        : vExeKickDateTime : バッチ実行日時（null指定時、バッチを実行する）
+'*              : vCallBack        : コールバック関数
+'*  備考        : 無し
+'*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
+'************************************************************************
+%>
+function asKickZaikoTankaBatch(vDataMap, vExeKickDateTime, vCallBack) {
+    var xRecursiveCallMilliSeconds = 3000;
+
+    var xDataMap = vDataMap ? vDataMap : {};
+    xDataMap["blnIsKick"] = vExeKickDateTime ? 0 : 1;
+    xDataMap["strExeKickDateTime"] = vExeKickDateTime;
+    asDebugShowMap(xDataMap, "asKickZaikoTankaBatch");
+    <%' Ajax実行 '%>
+    csAspitAjaxJSON({
+        name       : "asKickZaikoTankaBatch"
+        ,procid     : "<%=SESSION("PROCID")%>"
+        ,url        : "../tgr470/ajax_kick_zaikoTankaBatch.asp"
+        ,data       : xDataMap
+        ,success    : function(xResult, textStatus, xhr) { // 正常系処理
+            switch (xResult.intResultCode) {
+                case <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>:
+                    <%' コールバック処理 '%>
+                    vCallBack(xResult.strExeKickDateTime);
+                    break;
+                case <% cwStr(P_CON_RESULT_CODE_BATCH_PROCESSING_WAIT) %>:
+                    <%' 処理中の場合は再帰呼び出し '%>
+                    setTimeout(function(){
+                        asKickZaikoTankaBatch(vDataMap, xResult.strExeKickDateTime, vCallBack);
+                    }, xRecursiveCallMilliSeconds);
+                    break;
+                default:
+                    <%'エラーメッセージ表示'%>
+                    afShowMessage(xResult.strResultMessage);
+                    // 検索条件入力部非表示化
+                    asSetKensakuDisplay(0);
+                    // ajaxWait画面非表示化
+                    afAjaxWaitHide();
+                    break;
+            }
+        }
+        ,error      : function(xhr, textStatus, errorThrown) { // 通信タイムアウト時処理
+            <%' ajaxエラー '%>
+            afShowMessage("<%= MSG_ERR001%>");
+            <%If apblnConst_DebugMode Then%>
+            <%'エラー内容を明細部に表示 '%>
+            $("#divMeisai").html(text);
+            $("#divMeisai").show();
+            <%End If%>
+            <%'F12開発者ツールのコンソールにエラー内容を出力 '%>
+            if (window.console) {
+                window.console.log(text);
+            }
+        }
+    });
+}
+
 
 <%
 '************************************************************************

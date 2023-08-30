@@ -6,6 +6,7 @@
 '*  備考        :
 '*  更新履歴    : Rev 15.2.6 新在庫棚卸管理システム対応 新規作成 by 森川
 '*              : Rev 22.2.21  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 Response.Charset = "Shift_JIS"
 
@@ -95,6 +96,7 @@ Const P_CON_DIRECTION_DESC = 2 '降順
 Const P_CON_TANKA_CALC_LAST_SHIIRE = 0   '最終仕入単価
 Const P_CON_TANKA_CALC_MONTH_AVG   = 1   '月別総平均単価
 Const P_CON_TANKA_CALC_MASTER      = 2   'マスタ単価
+Const P_CON_TANKA_CALC_FIRST_IO    = 3   '先入先出法
 
 '単価計算区分2
 Const P_CON_TANKA_CALC_2_BUMON     = 0   '部門単位
@@ -161,5 +163,8 @@ Const P_CON_COL_KONTANA_IS_BLANK    = 27    '今回棚卸未入力
 '【食材コード複数指定時最大数】
 Const P_CON_MAX_JYOKEN_MULTI = 500
 
+
+'【結果コード定数】
+Const P_CON_RESULT_CODE_BATCH_PROCESSING_WAIT = 6   'バッチが処理中である場合
 
 %>
