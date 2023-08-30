@@ -454,7 +454,7 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
 	xSql = xSql & ",[TBL_MF].[業者食材CD]"
 	xSql = xSql & ",[M_業者企業食材].[業者食材名称] "
 	xSql = xSql & ",[M_業者企業食材].[規格]"
-	xSql = xSql & ",[M_業者企業食材].[発注入数] AS 入数"
+	xSql = xSql & ",IsNull(RTRIM(LTRIM(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位数)), [M_業者企業食材].[発注入数]) AS 入数"
 	xSql = xSql & ",[TBL_MF].[発注数量]"
 	xSql = xSql & ",IsNull(RTRIM(LTRIM(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位)), (SELECT 単位名称 FROM M_単位 WHERE 単位CD=M_業者企業食材.発注単位)) AS 発注単位"
 	xSql = xSql & ",(SELECT 単位名称 FROM M_単位 WHERE 単位CD=M_業者企業食材.単価単位) AS 単位"
@@ -554,7 +554,7 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
 	    xSql = xSql & ","& P_CON_WK_NOHINMEISAI_DISPFLG_MEISAI & " AS 表示ﾌﾗｸﾞ"
 	    xSql = xSql & ",0 AS 控ﾌﾗｸﾞ"
 	    xSql = xSql & ",0 AS ﾍﾟｰｼﾞ数"
-	    xSql = xSql & ",CASE WHEN M_業者企業食材.発注入数*[TBL_MF].発注数量=[TBL_MF].出荷数量 THEN 0 ELSE 1 END AS 違算ﾌﾗｸﾞ"
+	    xSql = xSql & ",CASE WHEN IsNull(RTRIM(LTRIM(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位数)), M_業者企業食材.発注入数)*[TBL_MF].発注数量=[TBL_MF].出荷数量 THEN 0 ELSE 1 END AS 違算ﾌﾗｸﾞ"
 	    xSql = xSql & ",0 AS 会社名表示ﾌﾗｸﾞ"
 	    xSql = xSql & ",[M_企業仕入先].[消費税計算区分]"
 	    '**
