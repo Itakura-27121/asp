@@ -410,6 +410,7 @@ function asOnChangeKigyo_CallBack(text, status) {
 '*              : jBumonMode   : 0:部門セレクト変更なし 1:部門セレクト変更時
 '*  備考        : 無し
 '*  更新履歴    : Rev 15.2.6 新在庫棚卸管理システム対応 新規作成 by 森川
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 %>
 
@@ -541,14 +542,28 @@ var xShokuzaiF = '';        // 食材CD
         , hidTenpoKbn           : frmKensaku.hidTenpoKbn.value
         , hidKitenDay           : frmKensaku.hidKitenDay.value
        };
-    asDebugShowMap(xDataMap, "asMeisaiSearch")
-    <%' Ajax実行 '%>
-    $.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
-    $(xDivTargetId).load
-        (  "../tgr470/meisai_ajax_search.asp"
-          , xDataMap
-          , function(text, status) {asMeisaiSearch_CallBack(text, status);}
-        );
+
+    <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に明細を表示する '%>
+    var xCallback = function (vExeKickDateTime) {
+        <%'パラメータ取得 '%>
+        xDataMap["strExeKickDateTime"] = vExeKickDateTime;  <%' バッチ実行日時は在庫単価計算ワーク取得に必要 '%>
+        asDebugShowMap(xDataMap, "asMeisaiSearch");
+        <%' Ajax実行 '%>
+        $.ajaxSetup({timeout:<%= P_CON_AJAX_TIMEOUT%>, type:"POST"});
+        $(xDivTargetId).load
+            (  "../tgr470/meisai_ajax_search.asp"
+              , xDataMap
+              , function(text, status) {asMeisaiSearch_CallBack(text, status);}
+            );
+    };
+
+    if (jWkCreateFlg == 1) {
+        <%' 在庫単価計算共通バッチ実行 '%>
+        asKickZaikoTankaBatch(xDataMap, null, xCallback);
+    } else {
+        <%' 在庫単価計算共通バッチは実行不要 '%>
+        xCallback(null);
+    }
 }
 
 function asMeisaiSearch_CallBack(text, status) {
@@ -588,6 +603,68 @@ function asMeisaiSearch_CallBack(text, status) {
     
     // ajaxWait画面非表示化
     afAjaxWaitHide();
+}
+
+<%
+'************************************************************************
+'*  JS関数名    : asKickZaikoTankaBatch
+'*  機能概要    : 在庫単価計算共通バッチ実行(ajax)
+'*  引数        : vDataMap         : 送信データ
+'*  引数        : vExeKickDateTime : バッチ実行日時（null指定時、バッチを実行する）
+'*              : vCallBack        : コールバック関数
+'*  備考        : 無し
+'*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
+'************************************************************************
+%>
+function asKickZaikoTankaBatch(vDataMap, vExeKickDateTime, vCallBack) {
+    var xRecursiveCallMilliSeconds = 3000;
+
+    var xDataMap = vDataMap ? Object.assign({}, vDataMap) : {}; // 送信データを複製
+    xDataMap["blnIsKick"] = vExeKickDateTime ? 0 : 1;
+    xDataMap["strExeKickDateTime"] = vExeKickDateTime;
+    asDebugShowMap(xDataMap, "asKickZaikoTankaBatch");
+    <%' Ajax実行 '%>
+    csAspitAjaxJSON({
+        name       : "asKickZaikoTankaBatch"
+        ,procid     : "<%=SESSION("PROCID")%>"
+        ,url        : "../tgr470/ajax_kick_zaikoTankaBatch.asp"
+        ,data       : xDataMap
+        ,success    : function(xResult, textStatus, xhr) { // 正常系処理
+            switch (xResult.intResultCode) {
+                case <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>:
+                    <%' コールバック処理 '%>
+                    vCallBack(xResult.strExeKickDateTime);
+                    break;
+                case <% cwStr(P_CON_RESULT_CODE_BATCH_PROCESSING_WAIT) %>:
+                    <%' 処理中の場合は再帰呼び出し '%>
+                    setTimeout(function(){
+                        asKickZaikoTankaBatch(vDataMap, xResult.strExeKickDateTime, vCallBack);
+                    }, xRecursiveCallMilliSeconds);
+                    break;
+                default:
+                    <%'エラーメッセージ表示'%>
+                    afShowMessage(xResult.strResultMessage);
+                    // 検索条件入力部非表示化
+                    asSetKensakuDisplay(0);
+                    // ajaxWait画面非表示化
+                    afAjaxWaitHide();
+                    break;
+            }
+        }
+        ,error      : function(xhr, textStatus, errorThrown) { // 通信タイムアウト時処理
+            <%' ajaxエラー '%>
+            afShowMessage("<%= MSG_ERR001%>");
+            <%If apblnConst_DebugMode Then%>
+            <%'エラー内容を明細部に表示 '%>
+            $("#divMeisai").html(text);
+            $("#divMeisai").show();
+            <%End If%>
+            <%'F12開発者ツールのコンソールにエラー内容を出力 '%>
+            if (window.console) {
+                window.console.log(text);
+            }
+        }
+    });
 }
 
 
