@@ -375,6 +375,7 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
 '*              : Rev 23.4.28  V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '*              : Rev 23.6.8  V2A9-72 FC請求の適格請求書対応（s-1017） by 鷺山
 '*              : Rev 23.7.3  V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
+'*              : Rev 23.8.28 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263）by 山下
 '************************************************************************
     Dim xSql
     Dim xTemp
@@ -453,9 +454,9 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
 	xSql = xSql & ",[TBL_MF].[業者食材CD]"
 	xSql = xSql & ",[M_業者企業食材].[業者食材名称] "
 	xSql = xSql & ",[M_業者企業食材].[規格]"
-	xSql = xSql & ",[M_業者企業食材].[発注入数] AS 入数"
+	xSql = xSql & ",IsNull(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位数, [M_業者企業食材].[発注入数]) AS 入数"
 	xSql = xSql & ",[TBL_MF].[発注数量]"
-	xSql = xSql & ",(SELECT 単位名称 FROM M_単位 WHERE 単位CD=M_業者企業食材.発注単位) AS 発注単位"
+	xSql = xSql & ",IsNull(RTRIM(LTRIM(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位)), (SELECT 単位名称 FROM M_単位 WHERE 単位CD=M_業者企業食材.発注単位)) AS 発注単位"
 	xSql = xSql & ",(SELECT 単位名称 FROM M_単位 WHERE 単位CD=M_業者企業食材.単価単位) AS 単位"
 	xSql = xSql & ",CASE WHEN [TBL_HF].[伝票区分] = 1 THEN -[TBL_MF].[出荷数量] ELSE [TBL_MF].[出荷数量] END AS 納品数量"
     If vTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Then '[SVJ_納品明細書k_通常伝票][SVJ_納品明細書k]の場合に登録
@@ -553,7 +554,7 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
 	    xSql = xSql & ","& P_CON_WK_NOHINMEISAI_DISPFLG_MEISAI & " AS 表示ﾌﾗｸﾞ"
 	    xSql = xSql & ",0 AS 控ﾌﾗｸﾞ"
 	    xSql = xSql & ",0 AS ﾍﾟｰｼﾞ数"
-	    xSql = xSql & ",CASE WHEN M_業者企業食材.発注入数*[TBL_MF].発注数量=[TBL_MF].出荷数量 THEN 0 ELSE 1 END AS 違算ﾌﾗｸﾞ"
+	    xSql = xSql & ",CASE WHEN IsNull(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位数, M_業者企業食材.発注入数)*[TBL_MF].発注数量=[TBL_MF].出荷数量 THEN 0 ELSE 1 END AS 違算ﾌﾗｸﾞ"
 	    xSql = xSql & ",0 AS 会社名表示ﾌﾗｸﾞ"
 	    xSql = xSql & ",[M_企業仕入先].[消費税計算区分]"
 	    '**
@@ -711,6 +712,12 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
     xSql = xSql & "   AND [TBL_MF].[業者食材CD] = [M_業者企業食材].[業者食材CD]"
     xSql = xSql & "   AND [TBL_MF].[企業CD] = [M_業者企業食材].[企業CD]"
     xSql = xSql & "   AND [TBL_MF].[企業食材CD] = [M_業者企業食材].[企業食材CD]"
+    '---S_ﾄｰﾎｰ発注伝票付加情報MF
+    xSql = xSql & "  LEFT JOIN [S_ﾄｰﾎｰ発注伝票付加情報MF] WITH (NOLOCK)"
+    xSql = xSql & "    ON [TBL_HF].[企業CD] = [S_ﾄｰﾎｰ発注伝票付加情報MF].[企業CD]"
+    xSql = xSql & "   AND [TBL_HF].[企業伝票番号] = [S_ﾄｰﾎｰ発注伝票付加情報MF].[企業伝票番号]"
+    xSql = xSql & "   AND [TBL_MF].[行番号] = [S_ﾄｰﾎｰ発注伝票付加情報MF].[行番号]"
+    xSql = xSql & "   AND RTRIM(LTRIM([S_ﾄｰﾎｰ発注伝票付加情報MF].[発注単位])) <> '' "
     '---M_FC管理
     xSql = xSql & "  LEFT JOIN [M_FC管理] WITH (NOLOCK)"
     xSql = xSql & "    ON [TBL_HF].[企業CD] = [M_FC管理].[FCｵｰﾅｰ企業CD]"
