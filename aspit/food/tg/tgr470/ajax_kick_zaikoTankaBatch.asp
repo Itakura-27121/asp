@@ -500,24 +500,24 @@ Dim xObjArgument
     
     
     ' ★コピー元差分★ 当月翌月フラグ用のテーブルを作成
-    If xZenTanaZenYM < xShimeNextYM And xKonTanaZenYM < xShimeNextYM Then
-
-        '前回棚卸日・今回棚卸日どちらも締済を参照する場合、ワーク登録不要
-        afCreateWZaikoTankaCalculateTarget = true
-        Exit Function
-
-    ElseIf xZenTanaZenYM > xShimeNextYM And xKonTanaZenYM > xShimeNextYM Then
-        '翌月を参照する場合
-        xFromSql = " SELECT 1 AS フラグ "
-    ElseIf xZenTanaZenYM = xShimeNextYM And xKonTanaZenYM = xShimeNextYM Then
+    xFromSql = ""
+    If xZenTanaYM = xShimeNextYM Or xKonTanaYM = xShimeNextYM Then
         '当月を参照する場合
-        xFromSql = " SELECT 0 AS フラグ "
-    Else
-        '翌月・当月を参照する場合
-        xFromSql = ""   
-        xFromSql = xFromSql & " SELECT 0 AS フラグ "
-        xFromSql = xFromSql & " UNION "
-        xFromSql = xFromSql & " SELECT 1 AS フラグ "
+        xFromSql = xFromSql & " SELECT 0 AS [フラグ] "
+    End If
+    If xZenTanaYM > xShimeNextYM Or xKonTanaYM > xShimeNextYM Then
+        '翌月を参照する場合
+        If xFromSql <> "" Then
+            xFromSql = xFromSql & " UNION "
+        End If
+        xFromSql = xFromSql & " SELECT 1 AS [フラグ] "
+    End If
+    If xFromSql = "" Then
+        '前回棚卸日・今回棚卸日どちらも締済を参照する場合、ワーク登録不要
+        Set xParameterList = Nothing
+        Set xObjArgument = Nothing
+        afCreateWZaikoTankaCalculateTarget = True
+        Exit Function
     End If
     
 
