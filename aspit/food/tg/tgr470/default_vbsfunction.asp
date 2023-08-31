@@ -14,7 +14,7 @@ Sub asGetParameters_MeisaiSearch()
 '*  関数名      : Sub asGetParameters_MeisaiSearch()
 '*  機能概要    : パラメータ取得処理処理
 '*  引数        : 無し
-'*  備考        : 
+'*  備考        : Rev 23.8.18でmeisai_ajax_search.aspから移動
 '*  更新履歴    : Rev 15.2.6 新在庫棚卸管理システム対応 新規作成 by 森川
 '************************************************************************
 Dim objBASP
@@ -112,7 +112,7 @@ Function afSetOutputKigyoTenpo()
 '*  機能概要    : 出力対象企業/店舗の設定
 '*  引数        : 無し
 '*  戻り値      : True:成功 False:失敗
-'*  備考        : 
+'*  備考        : Rev 23.8.18でmeisai_ajax_search.aspから移動
 '*  更新履歴    : Rev 15.2.6 新在庫棚卸管理システム対応 新規作成 by 森川
 '************************************************************************
     Dim xSql
@@ -206,7 +206,7 @@ Function afGetZaikoCtlM(pKigyoCd)
 '*  機能概要    : 在庫コントロールマスタからデータを取得する
 '*  引数        : pKigyoCd:企業コード
 '*  戻り値      : True:成功 False:失敗
-'*  備考        : 
+'*  備考        : Rev 23.8.18でmeisai_ajax_search.aspから移動
 '*  更新履歴    : Rev 15.2.6 新在庫棚卸管理システム対応 新規作成 by 森川
 '*              : Rev 19.10.30 No.19_037 棚卸変換倍率の計算式変更(s-957) by 力久 
 '*              : Rev 23.1.26  V2A9-398 棚卸関連機能の改修（s-1172）※先行着手分 吉村
