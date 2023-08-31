@@ -4517,7 +4517,12 @@ On Error Resume Next
 	xSql = xSql & "     , S_“üo‰×—\’è“`•[MF.‹ÆŽÒHÞCD"
 	xSql = xSql & "     , ISNULL( ‹ÆŽÒHÞ–¼Ì, '') AS ‹ÆŽÒHÞ–¼Ì"
 	xSql = xSql & "     , ISNULL( ‹KŠi, '') AS ‹KŠi"
-	xSql = xSql & "     , COALESCE(S_Ä°Î°”­’“`•[•t‰Áî•ñMF.”­’’PˆÊ”, ”­’“ü”, 0) AS ”­’“ü”"
+	Select Case CInt(Request("rdoShokuzaiTanni"))
+		Case P_CON_SHOKUZAITANNI_TANKA
+			xSql = xSql & "     , ISNULL(”­’“ü”, 0) AS ”­’“ü”"
+		Case P_CON_SHOKUZAITANNI_HACCHU
+			xSql = xSql & "     , COALESCE(S_Ä°Î°”­’“`•[•t‰Áî•ñMF.”­’’PˆÊ”, ”­’“ü”, 0) AS ”­’“ü”"
+	End Select
 	'”—Ê
 	xSql = xSql & "     , ISNULL( CASE WHEN S_“üo‰×—\’è“`•[HF.“`•[‹æ•ª = 1 "
 	xSql = xSql & "                    THEN -1 * " & xSuuryoSql
