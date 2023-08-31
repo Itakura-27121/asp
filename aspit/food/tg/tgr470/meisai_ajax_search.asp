@@ -1017,8 +1017,8 @@ Dim xObjArgument
         End If
         xSql = xSql & ",2) AS 前回単価"
     
-        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai12")
-        
+        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai13-0")
+
     Case P_CON_TANKA_CALC_MONTH_AVG     '◆単価計算区分＝月別総平均単価◆
         xSql = xSql & ",ROUND(CASE"
         '【締済み】
@@ -1034,46 +1034,18 @@ Dim xObjArgument
         xSql = xSql & "                  ELSE IsNull(在庫履歴_前回.当月末月別総平均単価,0)"
         xSql = xSql & "             END"
         xSql = xSql & "      END"
-        '【当月】
-        xSql = xSql & " WHEN ? = ?"
-        Call xParameterList.AddVarchar(xZenTanaYM, 7)   '前回棚卸日の年月
-        Call xParameterList.AddVarchar(xShimeNextYM, 7) '締年月の翌月([G_在庫F].[年月])
-        xSql = xSql & " THEN "
-        xSql = xSql & "(CASE WHEN GZ.当月入庫数 > 0 or ISNULL(GZ.前月末月別総平均単価,0) = 0"
-        xSql = xSql & " THEN ISNULL((GZ.前月末棚卸金額 + GZ.当月入庫金額) / NULLIF((GZ.前月末棚卸数 + GZ.当月入庫数), 0), 0)"
-        xSql = xSql & " ELSE ISNULL(GZ.前月末月別総平均単価,0)"
-        xSql = xSql & " END)"
+        '【締前】
         xSql = xSql & " ELSE "
-        '※翌月以降パターンここから
-        xSql = xSql & "(CASE"
-        xSql = xSql & " WHEN GZ.翌月入庫数 > 0 AND GZ.当月入庫数 > 0"
-        If apintNotInputDisplay = P_CON_DISPLAY_THEORETICAL_VALUE Then
-            '<未入力食材を理論値で表示する場合>
-            xSql = xSql & " THEN ISNULL((ROUND(ISNULL((GZ.前月末棚卸金額 + GZ.当月入庫金額) / NULLIF((GZ.前月末棚卸数 + GZ.当月入庫数), 0), 0) * GZ.当月末理論在庫数, 0) + GZ.翌月入庫金額) / NULLIF((GZ.当月末理論在庫数 + GZ.翌月入庫数), 0), 0)"
-        Else
-            xSql = xSql & " THEN ISNULL((ROUND(ISNULL((GZ.前月末棚卸金額 + GZ.当月入庫金額) / NULLIF((GZ.前月末棚卸数 + GZ.当月入庫数), 0), 0) * GZ.当月末棚卸数, 0) + GZ.翌月入庫金額) / NULLIF((GZ.当月末棚卸数 + GZ.翌月入庫数), 0), 0)"
-        End If
-        xSql = xSql & " WHEN GZ.翌月入庫数 > 0 AND GZ.当月入庫数 <= 0"  '※ちょっと考えにくいパターン
-        If apintNotInputDisplay = P_CON_DISPLAY_THEORETICAL_VALUE Then
-            '<未入力食材を理論値で表示する場合>
-            xSql = xSql & " THEN ISNULL((ROUND(ISNULL(GZ.前月末月別総平均単価,0) * GZ.当月末理論在庫数, 0) + GZ.翌月入庫金額) / NULLIF((GZ.当月末理論在庫数 + GZ.翌月入庫数), 0), 0)"
-        Else
-            xSql = xSql & " THEN ISNULL((ROUND(ISNULL(GZ.前月末月別総平均単価,0) * GZ.当月末棚卸数, 0) + GZ.翌月入庫金額) / NULLIF((GZ.当月末棚卸数 + GZ.翌月入庫数), 0), 0)"
-        End If
-        xSql = xSql & " WHEN GZ.翌月入庫数 <= 0 AND GZ.当月入庫数 > 0"
-        xSql = xSql & " THEN ISNULL((GZ.前月末棚卸金額 + GZ.当月入庫金額) / NULLIF((GZ.前月末棚卸数 + GZ.当月入庫数), 0), 0)"
-        xSql = xSql & " ELSE ISNULL(GZ.前月末月別総平均単価,0)"
-        xSql = xSql & " END)"
-        '※翌月以降パターンここまで
+        xSql = xSql & "      ISNULL(在庫単価計算対象_前回単価.月別総平均単価,0)"
         xSql = xSql & " END"
         If (apintTankaTani = 2) Then    '単価単位使用区分＝2:(棚卸単位優先)
             xSql = xSql & " / CASE WHEN ISNULL(MTTH.変換倍率, 0) = 0 THEN 1 ELSE MTTH.変換倍率 END"
         End If
         xSql = xSql & ",2) AS 前回単価"
         
-        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai13")
+        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai13-1")
+
     Case P_CON_TANKA_CALC_MASTER    '◆単価計算区分＝マスタ単価◆
-        
         xSql = xSql & ",ROUND(CASE"
         '【締済み】
         xSql = xSql & " WHEN ? < ?"
@@ -1100,20 +1072,45 @@ Dim xObjArgument
         xSql = xSql & "           END"
         xSql = xSql & " ,0)"
         xSql = xSql & " END"
-        
         If (apintTankaTani = 2) Then    '単価単位使用区分＝2:(棚卸単位優先)
             xSql = xSql & " / CASE WHEN ISNULL(MTTH.変換倍率, 0) = 0 THEN 1 ELSE MTTH.変換倍率 END"
         End If
         xSql = xSql & ",2) AS 前回単価"
-        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai14")
+
+        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai13-2")
+
+    Case P_CON_TANKA_CALC_FIRST_IO    '◆単価計算区分＝先入先出法単価◆
+        xSql = xSql & ",ROUND(CASE"
+        '【締済み】
+        xSql = xSql & " WHEN ? < ?"
+        Call xParameterList.AddVarchar(xZenTanaYM, 7)   '前回棚卸日の年月
+        Call xParameterList.AddVarchar(xShimeNextYM, 7) '締年月の翌月([G_在庫F].[年月])
+        xSql = xSql & " THEN "
+        xSql = xSql & "      CASE WHEN TMP_前回棚卸.棚卸単価 IS NOT NULL THEN TMP_前回棚卸.棚卸単価"
+        xSql = xSql & "           WHEN IsNUll(在庫履歴_前回.当月末棚卸単価,0) <> 0 THEN 在庫履歴_前回.当月末棚卸単価"
+        xSql = xSql & "           ELSE "
+        xSql = xSql & "             CASE WHEN IsNUll(在庫履歴_前回.当月末棚卸数,0) <> 0 "
+        xSql = xSql & "                  THEN ROUND(在庫履歴_前回.当月末棚卸金額/在庫履歴_前回.当月末棚卸数,2)"
+        xSql = xSql & "                  ELSE 0"
+        xSql = xSql & "             END"
+        xSql = xSql & "      END"
+        '【締前】
+        xSql = xSql & " ELSE "
+        xSql = xSql & "      ISNULL(在庫先入先出法単価_前回単価.先入先出法単価,0)"
+        xSql = xSql & " END"
+        If (apintTankaTani = 2) Then    '単価単位使用区分＝2:(棚卸単位優先)
+            xSql = xSql & " / CASE WHEN ISNULL(MTTH.変換倍率, 0) = 0 THEN 1 ELSE MTTH.変換倍率 END"
+        End If
+        xSql = xSql & ",2) AS 前回単価"
+
+        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai13-3")
+
     End Select
     
     
     '<今回単価>
     Select Case vintTankaCalcKbn
     Case P_CON_TANKA_CALC_LAST_SHIIRE    '◆単価計算区分＝最終仕入単価◆
-        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai15")
-        
         xSql = xSql & ",ROUND(CASE"
         '【締済み】
         xSql = xSql & " WHEN ? < ?"
@@ -1138,14 +1135,12 @@ Dim xObjArgument
         xSql = xSql & " END"
         If (apintTankaTani = 2) Then    '単価単位使用区分＝2:(棚卸単位優先)
             xSql = xSql & " / CASE WHEN ISNULL(MTTH.変換倍率, 0) = 0 THEN 1 ELSE MTTH.変換倍率 END"
-            Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai16")
         End If
         xSql = xSql & ",2) AS 今回単価"
         
+        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai16-0")
 
     Case P_CON_TANKA_CALC_MONTH_AVG '◆単価計算区分＝月別総平均単価◆
-        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai17")
-        
         xSql = xSql & ",ROUND(CASE"
         '【締済み】
         xSql = xSql & " WHEN ? < ?"
@@ -1160,47 +1155,18 @@ Dim xObjArgument
         xSql = xSql & "                  ELSE IsNull(在庫履歴_今回.当月末月別総平均単価,0)"
         xSql = xSql & "             END"
         xSql = xSql & "      END"
-        '【当月】
-        xSql = xSql & " WHEN ? = ?"
-        Call xParameterList.AddVarchar(xKonTanaYM, 7)   '今回棚卸日の年月
-        Call xParameterList.AddVarchar(xShimeNextYM, 7) '締年月の翌月([G_在庫F].[年月])
-        xSql = xSql & " THEN "
-        xSql = xSql & "(CASE WHEN GZ.当月入庫数 > 0 or ISNULL(GZ.前月末月別総平均単価,0) = 0"
-        xSql = xSql & " THEN ISNULL((GZ.前月末棚卸金額 + GZ.当月入庫金額) / NULLIF((GZ.前月末棚卸数 + GZ.当月入庫数), 0), 0)"
-        xSql = xSql & " ELSE ISNULL(GZ.前月末月別総平均単価,0)"
-        xSql = xSql & " END)"
+        '【締前】
         xSql = xSql & " ELSE "
-        '※翌月以降パターンここから
-        xSql = xSql & "(CASE"
-        xSql = xSql & " WHEN GZ.翌月入庫数 > 0 AND GZ.当月入庫数 > 0"
-        If apintNotInputDisplay = P_CON_DISPLAY_THEORETICAL_VALUE Then
-            '<未入力食材を理論値で表示する場合>
-            xSql = xSql & " THEN ISNULL((ROUND(ISNULL((GZ.前月末棚卸金額 + GZ.当月入庫金額) / NULLIF((GZ.前月末棚卸数 + GZ.当月入庫数), 0), 0) * GZ.当月末理論在庫数, 0) + GZ.翌月入庫金額) / NULLIF((GZ.当月末理論在庫数 + GZ.翌月入庫数), 0), 0)"
-        Else
-            xSql = xSql & " THEN ISNULL((ROUND(ISNULL((GZ.前月末棚卸金額 + GZ.当月入庫金額) / NULLIF((GZ.前月末棚卸数 + GZ.当月入庫数), 0), 0) * GZ.当月末棚卸数, 0) + GZ.翌月入庫金額) / NULLIF((GZ.当月末棚卸数 + GZ.翌月入庫数), 0), 0)"
-        End If
-        xSql = xSql & " WHEN GZ.翌月入庫数 > 0 AND GZ.当月入庫数 <= 0"    '※ちょっと考えにくいパターン
-        If apintNotInputDisplay = P_CON_DISPLAY_THEORETICAL_VALUE Then
-            '<未入力食材を理論値で表示する場合>
-            xSql = xSql & " THEN ISNULL((ROUND(ISNULL(GZ.前月末月別総平均単価,0) * GZ.当月末理論在庫数, 0) + GZ.翌月入庫金額) / NULLIF((GZ.当月末理論在庫数 + GZ.翌月入庫数), 0), 0)"
-        Else
-            xSql = xSql & " THEN ISNULL((ROUND(ISNULL(GZ.前月末月別総平均単価,0) * GZ.当月末棚卸数, 0) + GZ.翌月入庫金額) / NULLIF((GZ.当月末棚卸数 + GZ.翌月入庫数), 0), 0)"
-        End If
-        xSql = xSql & " WHEN (GZ.翌月入庫数 <= 0 AND GZ.当月入庫数 > 0) OR ISNULL(GZ.前月末月別総平均単価,0)=0"
-        xSql = xSql & " THEN ISNULL((GZ.前月末棚卸金額 + GZ.当月入庫金額) / NULLIF((GZ.前月末棚卸数 + GZ.当月入庫数), 0), 0)"
-        xSql = xSql & " ELSE ISNULL(GZ.前月末月別総平均単価,0)"
-        xSql = xSql & " END)"
-        '※翌月以降パターンここまで
+        xSql = xSql & "      ISNULL(在庫単価計算対象_今回単価.月別総平均単価,0)"
         xSql = xSql & " END"
         If (apintTankaTani = 2) Then    '単価単位使用区分＝2:(棚卸単位優先)
             xSql = xSql & " / CASE WHEN ISNULL(MTTH.変換倍率, 0) = 0 THEN 1 ELSE MTTH.変換倍率 END"
-            Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai18")
         End If
         xSql = xSql & ",2) AS 今回単価"
+
+        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai16-1")
         
     Case P_CON_TANKA_CALC_MASTER    '◆単価計算区分＝マスタ単価◆
-        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai19")
-        
         xSql = xSql & ",ROUND(CASE"
         '【締済み】
         xSql = xSql & " WHEN ? < ?"
@@ -1229,10 +1195,37 @@ Dim xObjArgument
         xSql = xSql & " END"
         If (apintTankaTani = 2) Then    '単価単位使用区分＝2:(棚卸単位優先)
             xSql = xSql & " / CASE WHEN ISNULL(MTTH.変換倍率, 0) = 0 THEN 1 ELSE MTTH.変換倍率 END"
-            Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai20")
+        End If
+        xSql = xSql & ",2) AS 今回単価"
+
+        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai16-2")
+        
+    Case P_CON_TANKA_CALC_FIRST_IO    '◆単価計算区分＝先入先出法単価◆
+        xSql = xSql & ",ROUND(CASE"
+        '【締済み】
+        xSql = xSql & " WHEN ? < ?"
+        Call xParameterList.AddVarchar(xKonTanaYM, 7)   '今回棚卸日の年月
+        Call xParameterList.AddVarchar(xShimeNextYM, 7) '締年月の翌月([G_在庫F].[年月])
+        xSql = xSql & " THEN "
+        xSql = xSql & "      CASE WHEN TMP_今回棚卸.棚卸単価 IS NOT NULL THEN TMP_今回棚卸.棚卸単価"
+        xSql = xSql & "           WHEN IsNUll(在庫履歴_今回.当月末棚卸単価,0) <> 0  THEN 在庫履歴_今回.当月末棚卸単価"
+        xSql = xSql & "           ELSE "
+        xSql = xSql & "             CASE WHEN IsNUll(在庫履歴_今回.当月末棚卸数,0) <> 0 "
+        xSql = xSql & "                  THEN ROUND(在庫履歴_今回.当月末棚卸金額/在庫履歴_今回.当月末棚卸数,2)"
+        xSql = xSql & "                  ELSE 0"
+        xSql = xSql & "             END"
+        xSql = xSql & "      END"
+        '【締前】
+        xSql = xSql & " ELSE "
+        xSql = xSql & "      ISNULL(在庫先入先出法単価_今回単価.先入先出法単価,0)"
+        xSql = xSql & " END"
+        If (apintTankaTani = 2) Then    '単価単位使用区分＝2:(棚卸単位優先)
+            xSql = xSql & " / CASE WHEN ISNULL(MTTH.変換倍率, 0) = 0 THEN 1 ELSE MTTH.変換倍率 END"
         End If
         xSql = xSql & ",2) AS 今回単価"
         
+        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai16-3")
+
     End Select
     '●※単価の計算結果が0だった場合用の棚卸Fの単価情報
     xSql = xSql & ",ROUND(ISNULL(TMP_前回棚卸.棚卸単価,0)"
@@ -1896,7 +1889,69 @@ Dim xObjArgument
     xSql = xSql & " AND 在庫履歴_今回.[年月] = ?"
     Call xParameterList.AddVarchar(xKonTanaYM, 7)    '今回棚卸日の年月
     
+    If vintTankaCalcKbn = P_CON_TANKA_CALC_MONTH_AVG Then
+        '◆単価計算区分＝月別総平均単価の場合のみ
+
+        '【W_在庫単価計算対象(在庫単価計算対象_前回単価)】
+        xSql = xSql & " LEFT JOIN [W_在庫単価計算対象] AS 在庫単価計算対象_前回単価 WITH(NOLOCK)"
+        xSql = xSql & " ON 在庫単価計算対象_前回単価.作成日時 = ?"
+        xSql = xSql & " AND 在庫単価計算対象_前回単価.AspitID = ?"
+        Call xParameterList.AddVarchar(apstrExeKickDateTime, 26)    '作成日時, varchar(26)
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID, varchar(60)
+        xSql = xSql & " AND 在庫単価計算対象_前回単価.企業CD = TBL_食材情報.企業CD"
+        xSql = xSql & " AND 在庫単価計算対象_前回単価.店舗CD = TBL_食材情報.店舗CD"
+        xSql = xSql & " AND 在庫単価計算対象_前回単価.部門CD = TBL_食材情報.部門CD"
+        xSql = xSql & " AND 在庫単価計算対象_前回単価.企業食材CD = TBL_食材情報.企業食材CD"
+        If xZenTanaYM > xShimeNextYM Then
+            xSql = xSql & " AND 在庫単価計算対象_前回単価.当月翌月フラグ = 1"
+        Else
+            xSql = xSql & " AND 在庫単価計算対象_前回単価.当月翌月フラグ = 0"
+        End If
+        
+        '【W_在庫単価計算対象(在庫単価計算対象_今回単価)】
+        xSql = xSql & " LEFT JOIN [W_在庫単価計算対象] AS 在庫単価計算対象_今回単価 WITH(NOLOCK)"
+        xSql = xSql & " ON 在庫単価計算対象_今回単価.作成日時 = ?"
+        xSql = xSql & " AND 在庫単価計算対象_今回単価.AspitID = ?"
+        Call xParameterList.AddVarchar(apstrExeKickDateTime, 26)    '作成日時, varchar(26)
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID, varchar(60)
+        xSql = xSql & " AND 在庫単価計算対象_今回単価.企業CD = TBL_食材情報.企業CD"
+        xSql = xSql & " AND 在庫単価計算対象_今回単価.店舗CD = TBL_食材情報.店舗CD"
+        xSql = xSql & " AND 在庫単価計算対象_今回単価.部門CD = TBL_食材情報.部門CD"
+        xSql = xSql & " AND 在庫単価計算対象_今回単価.企業食材CD = TBL_食材情報.企業食材CD"
+        If xKonTanaYM > xShimeNextYM Then
+            xSql = xSql & " AND 在庫単価計算対象_今回単価.当月翌月フラグ = 1"
+        Else
+            xSql = xSql & " AND 在庫単価計算対象_今回単価.当月翌月フラグ = 0"
+        End If
+    End If
     
+    If vintTankaCalcKbn = P_CON_TANKA_CALC_FIRST_IO Then
+        '◆単価計算区分＝先入先出法の場合のみ
+
+        '【TMP_在庫先入先出法単価(在庫先入先出法単価_前回単価)】
+        xSql = xSql & " LEFT JOIN [TMP_在庫先入先出法単価] AS 在庫先入先出法単価_前回単価 WITH(NOLOCK)"
+        xSql = xSql & "  ON 在庫先入先出法単価_前回単価.企業CD = TBL_食材情報.企業CD"
+        xSql = xSql & " AND 在庫先入先出法単価_前回単価.店舗CD = TBL_食材情報.店舗CD"
+        xSql = xSql & " AND 在庫先入先出法単価_前回単価.部門CD = TBL_食材情報.部門CD"
+        xSql = xSql & " AND 在庫先入先出法単価_前回単価.企業食材CD = TBL_食材情報.企業食材CD"
+        If xZenTanaYM > xShimeNextYM Then
+            xSql = xSql & " AND 在庫先入先出法単価_前回単価.当月翌月フラグ = 1"
+        Else
+            xSql = xSql & " AND 在庫先入先出法単価_前回単価.当月翌月フラグ = 0"
+        End If
+        
+        '【TMP_在庫先入先出法単価(在庫先入先出法単価_今回単価)】
+        xSql = xSql & " LEFT JOIN [TMP_在庫先入先出法単価] AS 在庫先入先出法単価_今回単価 WITH(NOLOCK)"
+        xSql = xSql & "  ON 在庫先入先出法単価_今回単価.企業CD = TBL_食材情報.企業CD"
+        xSql = xSql & " AND 在庫先入先出法単価_今回単価.店舗CD = TBL_食材情報.店舗CD"
+        xSql = xSql & " AND 在庫先入先出法単価_今回単価.部門CD = TBL_食材情報.部門CD"
+        xSql = xSql & " AND 在庫先入先出法単価_今回単価.企業食材CD = TBL_食材情報.企業食材CD"
+        If xKonTanaYM > xShimeNextYM Then
+            xSql = xSql & " AND 在庫先入先出法単価_今回単価.当月翌月フラグ = 1"
+        Else
+            xSql = xSql & " AND 在庫先入先出法単価_今回単価.当月翌月フラグ = 0"
+        End If
+    End If
     
     
     '○WHERE句
