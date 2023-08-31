@@ -480,7 +480,7 @@ Dim xTmpSql
 Dim xIdx
 Dim xSql_TogetsuTanka_Chk
 Dim xSql_YokugetsuTanka_Chk
-
+Dim xFromSql
 
 '共通SQL関数用
 Dim xObjArgument
@@ -498,6 +498,29 @@ Dim xObjArgument
     '締年月の翌月([G_在庫F].[年月])
     xShimeNextYM = Left(cfFormatDateYMD(DateAdd("m", 1, apstrShimeYM & "/01")), 7)
     
+    
+    ' ★コピー元差分★ 当月翌月フラグ用のテーブルを作成
+    If xZenTanaZenYM < xShimeNextYM And xKonTanaZenYM < xShimeNextYM Then
+
+        '前回棚卸日・今回棚卸日どちらも締済を参照する場合、ワーク登録不要
+        afCreateWZaikoTankaCalculateTarget = true
+        Exit Function
+
+    ElseIf xZenTanaZenYM > xShimeNextYM And xKonTanaZenYM > xShimeNextYM Then
+        '翌月を参照する場合
+        xFromSql = " SELECT 1 AS フラグ "
+    ElseIf xZenTanaZenYM = xShimeNextYM And xKonTanaZenYM = xShimeNextYM Then
+        '当月を参照する場合
+        xFromSql = " SELECT 0 AS フラグ "
+    Else
+        '翌月・当月を参照する場合
+        xFromSql = ""   
+        xFromSql = xFromSql & " SELECT 0 AS フラグ "
+        xFromSql = xFromSql & " UNION "
+        xFromSql = xFromSql & " SELECT 1 AS フラグ "
+    End If
+    
+
     Set xParameterList = New ParameterList
     xSql = ""
     xSql = xSql & "INSERT INTO W_在庫単価計算対象 "
@@ -520,27 +543,19 @@ Dim xObjArgument
     xSql = xSql & ",BASE_TABLE.店舗CD"
     xSql = xSql & ",BASE_TABLE.部門CD"
     xSql = xSql & ",BASE_TABLE.企業食材CD"
-    
-    ' TODO : ①前回棚卸日の年月 = 締年月の翌月 → true：当月／false：翌月
-    ' TODO : （前回棚卸日の年月 < 締年月の翌月 の場合、登録対象外）
-    ' TODO : ②今回棚卸日の年月 = 締年月の翌月 → true：当月／false：翌月
-    ' TODO : （今回棚卸日の年月 < 締年月の翌月 の場合、登録対象外）
-    ' TODO : case ①②どちらもtrue  ：当月翌月フラグ=0 
-    ' TODO : case ①②どちらもfalse ：当月翌月フラグ=1 
-    ' TODO : case ①②が異なる      ：当月翌月フラグ=0,1 両方
-    If (xZenTanaYM > xShimeNextYM) Then
-        xSql = xSql & ",1 AS 当月翌月フラグ"
-    Else
-        xSql = xSql & ",0 AS 当月翌月フラグ"
-    End If
-
+    xSql = xSql & ",当月翌月.フラグ AS 当月翌月フラグ"
     If ( vintTankaCalcKbn = P_CON_TANKA_CALC_MONTH_AVG ) Then
         xSql = xSql & ",1 AS 計算対象区分"
     Else
         xSql = xSql & ",2 AS 計算対象区分"
     End If
     
+    ' ★コピー元差分★ 当月翌月フラグ用のテーブルを作成
     xSql = xSql & " FROM ("
+    xSql = xSql & xFromSql
+    xSql = xSql & " ) AS 当月翌月 "
+    
+    xSql = xSql & " CROSS JOIN ("
     
     '○SELECT句
     ' ★コピー元差分★ W_在庫単価計算対象 に必要な項目のみ
@@ -753,6 +768,7 @@ Dim xObjArgument
     xSql = xSql & ",BASE_TABLE.店舗CD"
     xSql = xSql & ",BASE_TABLE.部門CD"
     xSql = xSql & ",BASE_TABLE.企業食材CD"
+    xSql = xSql & ",当月翌月.フラグ"
     
     '○HAVING句
     ' ★コピー元差分★ HAVING句不要
