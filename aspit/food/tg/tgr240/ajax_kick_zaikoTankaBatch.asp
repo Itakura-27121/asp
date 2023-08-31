@@ -353,7 +353,8 @@ Function afCreateWZaikoTankaCalculateTarget(ByVal vlngKigyoCd, ByVal vintKessanD
     Dim xDBResult
     Dim xTemp
     Dim xTempKeyCD              '改ページキー（SVRﾛｸﾞｲﾝ時の改ページ制御用）
-    
+    Dim xFromSql
+
     Dim xstrYMD                 '年月日フォーマット用
     Dim xstrYMD_FromDate        '年月日のFromの日付（前回棚卸日の翌日）
     Dim xPrev_PrevTanaGatsudo   '前々回棚卸日の月度
@@ -398,6 +399,10 @@ Function afCreateWZaikoTankaCalculateTarget(ByVal vlngKigyoCd, ByVal vintKessanD
     '最終在庫締日を取得
     Call csGetGetudoDate(vstrShimeYM,vintKessanDay,vintGatsudoFlg,xTemp,xLastShimeDate)
     
+    ' ★コピー元差分★ afCreate_TanaoroshiInfoSubQuery() 参照
+    '在庫締年月の翌月（在庫Fの年月）
+    xstrZaikoShimeNextYM = Left(cfFormatDateYMD(DateAdd("m", 1, vstrShimeYM & "/01")), 7)
+    
     '----------------------------------------------
     '前々回棚卸日の取得
     '----------------------------------------------    
@@ -440,10 +445,27 @@ Function afCreateWZaikoTankaCalculateTarget(ByVal vlngKigyoCd, ByVal vintKessanD
     '集計値に含む(理論値で表示)→棚卸理論値使用区分=1の企業ならTrue
         xblnTheoreticalValueFlg = (apTempTheoreticalValueKubun = 1) 
     End If
-    
-    ' ★コピー元差分★ afCreate_TanaoroshiInfoSubQuery() 参照
-    '在庫締年月の翌月（在庫Fの年月）
-    xstrZaikoShimeNextYM = Left(cfFormatDateYMD(DateAdd("m", 1, apTempShimeYM & "/01")), 7)
+
+    ' ★コピー元差分★ 当月翌月フラグ用のテーブルを作成
+    xFromSql = ""
+    If xPrevTanaGatsudo = xstrZaikoShimeNextYM Or xThisTanaGatsudo = xstrZaikoShimeNextYM Then
+        '当月を参照する場合
+        xFromSql = xFromSql & " SELECT 0 AS [フラグ] "
+    End If
+    If xPrevTanaGatsudo > xstrZaikoShimeNextYM Or xThisTanaGatsudo > xstrZaikoShimeNextYM Then
+        '翌月を参照する場合
+        If xFromSql <> "" Then
+            xFromSql = xFromSql & " UNION "
+        End If
+        xFromSql = xFromSql & " SELECT 1 AS [フラグ] "
+    End If
+    If xFromSql = "" Then
+        '前回棚卸日・今回棚卸日どちらも締済を参照する場合、ワーク登録不要
+        Set xParameterList = Nothing
+        Set xObjArgument = Nothing
+        afCreateWZaikoTankaCalculateTarget = True
+        Exit Function
+    End If
     
     
     Set xParameterList = New ParameterList
@@ -473,22 +495,20 @@ Function afCreateWZaikoTankaCalculateTarget(ByVal vlngKigyoCd, ByVal vintKessanD
     xSql = xSql & ",G_在庫F.[店舗CD]"
     xSql = xSql & ",G_在庫F.[部門CD]"
     xSql = xSql & ",G_在庫F.[企業食材CD]"
-    
-    ' afCreate_TanaoroshiInfoSubQuery() 参照
-    If (xThisTanaGatsudo > xstrZaikoShimeNextYM) Then
-        xSql = xSql & ",1 AS [当月翌月フラグ]"
-    Else
-        xSql = xSql & ",0 AS [当月翌月フラグ]"
-    End If
-
+    xSql = xSql & ",当月翌月.[フラグ] AS 当月翌月フラグ"
     If ( vintTankaCalcKubun = P_CON_TANKA_CALC_ALL_AVERAGE ) Then
         xSql = xSql & ",1 AS [計算対象区分]"
     Else
         xSql = xSql & ",2 AS [計算対象区分]"
     End If
-
+    
+    ' ★コピー元差分★ 当月翌月フラグ用のテーブルを作成
+    xSql = xSql & " FROM ("
+    xSql = xSql & xFromSql
+    xSql = xSql & " ) AS 当月翌月 "
+    
     ' ★コピー元差分★ 在庫計算する企業食材をG_在庫Fより取得
-    xSql = xSql & " FROM [G_在庫F] WITH(NOLOCK)"
+    xSql = xSql & " CROSS JOIN [G_在庫F] WITH(NOLOCK)"
 
     ' ★コピー元差分★ WK_TBLはG_在庫Fに結合
     xSql = xSql & " INNER JOIN ("
@@ -591,7 +611,10 @@ Function afCreateWZaikoTankaCalculateTarget(ByVal vlngKigyoCd, ByVal vintKessanD
     xSql = xSql & ",G_在庫F.[店舗CD]"
     xSql = xSql & ",G_在庫F.[部門CD]"
     xSql = xSql & ",G_在庫F.[企業食材CD]"
+    xSql = xSql & ",当月翌月.[フラグ]"
     
+    Call csSQLMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget", xSql, xParameterList)
+
     'INSERT実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afCreateWZaikoTankaCalculateTarget(ajax_kick_zaikoTankaBatch.asp)")
     Select Case xDBResult.Code
@@ -610,7 +633,10 @@ Function afCreateWZaikoTankaCalculateTarget(ByVal vlngKigyoCd, ByVal vintKessanD
     End Select
 
     ' ★コピー元差分★ 今回棚卸金額～廃棄出庫金額 の更新処理は不要
+    
 
+    Set xParameterList = Nothing
+    Set xObjArgument = Nothing
     
     afCreateWZaikoTankaCalculateTarget = True
 
