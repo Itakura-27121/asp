@@ -378,18 +378,18 @@ Dim xTempDate
                 If apintTankaCalcKbn <> P_CON_TANKA_CALC_MASTER And apintTankaCalcKbn_Hanseihin = P_CON_TANKA_CALC_KUBUN_HAN_MASTER Then
                     '通常食材と半製品で単価計算区分が異なるため、別々にワークINSERT
                     '①通常食材
-    '                If Not afCreateWZaikoTankaCalculateTarget(xlngLoopKigyoCd, xstrLoopTenpoCd, xstrKessanD, xintGetudoFlg, apintTankaCalcKbn, "0") Then
-    '                    Exit Function
-    '                End If
-                    '②半製品
-    '                If Not afCreateWZaikoTankaCalculateTarget(xlngLoopKigyoCd, xstrLoopTenpoCd, xstrKessanD, xintGetudoFlg, P_CON_TANKA_CALC_MASTER, "1") Then
-    '                    Exit Function
-    '                End If
+                    If Not afCreateWZaikoTankaCalculateTarget(xlngLoopKigyoCd, xstrLoopTenpoCd, xstrKessanD, xintGetudoFlg, apintTankaCalcKbn, "0", rWorkCount) Then
+                        Exit Function
+                    End If
+                    '★コピー元差分★ ②半製品の登録は不要（単価計算区分は マスタ単価 固定のため）
+                    'If Not afCreateWZaikoTankaCalculateTarget(xlngLoopKigyoCd, xstrLoopTenpoCd, xstrKessanD, xintGetudoFlg, P_CON_TANKA_CALC_MASTER, "1", rWorkCount) Then
+                    '    Exit Function
+                    'End If
                 Else
                     '通常食材と半製品を一括でワークINSERT
-    '                If Not afCreateWZaikoTankaCalculateTarget(xlngLoopKigyoCd, xstrLoopTenpoCd, xstrKessanD, xintGetudoFlg, apintTankaCalcKbn, "") Then
-    '                    Exit Function
-    '                End If
+                    If Not afCreateWZaikoTankaCalculateTarget(xlngLoopKigyoCd, xstrLoopTenpoCd, xstrKessanD, xintGetudoFlg, apintTankaCalcKbn, "", rWorkCount) Then
+                        Exit Function
+                    End If
                 End If
             End If
 
@@ -448,7 +448,7 @@ Function afDeleteWZaikoTankaCalculateTarget()
 End Function
 
 
-Function afCreateWZaikoTankaCalculateTarget(ByVal pKigyoCd, ByVal pTenpoCd, ByVal vstrKessanD, ByVal vintGetudoFlg, ByVal vintTankaCalcKbn, ByVal vstrHanseihinKbn)
+Function afCreateWZaikoTankaCalculateTarget(ByVal pKigyoCd, ByVal pTenpoCd, ByVal vstrKessanD, ByVal vintGetudoFlg, ByVal vintTankaCalcKbn, ByVal vstrHanseihinKbn, ByRef rWorkCount)
 '************************************************************************
 '*  関数名      : Function afCreateWZaikoTankaCalculateTarget()
 '*  機能概要    : ワークテーブル作成
@@ -458,14 +458,12 @@ Function afCreateWZaikoTankaCalculateTarget(ByVal pKigyoCd, ByVal pTenpoCd, ByVa
 '*              : ByVal vintGetudoFlg    : 月度フラグ
 '*              : ByVal vintTankaCalcKbn : 単価計算区分
 '*              : ByVal vstrHanseihinKbn : 半製品区分
+'*              : ByRef rWorkCount       : [W_在庫単価計算対象] 登録件数(OUT)
 '*  戻り値      : True:成功 False:失敗
 '*  備考        : ★ コピー元：afMakeWk_Meisai
 '*              : ★ ワークへの登録対象がコピー元と差異がないこと！！
 '*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
-
-' TODO : 一旦コピーのまま
-
 Dim xZenTanaYM      '前回棚卸日の年月
 Dim xKonTanaYM      '今回棚卸日の年月
 Dim xZenTanaZenYM   '前回棚卸日の年月の前月
@@ -474,6 +472,7 @@ Dim xZaikoRirekiFromYM   'G_在庫履歴Fを参照する期間のFromの年月(単価計算区分詳細
 Dim xShimeNextYM    '締年月の翌月([G_在庫F]の年月)
 Dim xSql
 Dim xParameterList
+Dim xDBResult
 Dim xRcdCount
 Dim xTmpArray
 Dim xTemp
@@ -501,585 +500,55 @@ Dim xObjArgument
     
     Set xParameterList = New ParameterList
     xSql = ""
-    xSql = xSql & "INSERT INTO SVG_棚卸分析比較表 "
+    xSql = xSql & "INSERT INTO W_在庫単価計算対象 "
     xSql = xSql & "(作成日時"
     xSql = xSql & ",AspitID"
     xSql = xSql & ",企業CD"
-    xSql = xSql & ",対象期間"
     xSql = xSql & ",店舗CD"
     xSql = xSql & ",部門CD"
-    xSql = xSql & ",前回棚卸日"
-    xSql = xSql & ",今回棚卸日"
-    xSql = xSql & ",大分類CD"
-    xSql = xSql & ",中分類CD"
     xSql = xSql & ",企業食材CD"
-    xSql = xSql & ",部門名称"
-    xSql = xSql & ",大分類名称"
-    xSql = xSql & ",中分類名称"
-    xSql = xSql & ",企業食材名称"
-    xSql = xSql & ",前回単価"
-    xSql = xSql & ",前回棚卸金額"
-    xSql = xSql & ",今回単価"
-    xSql = xSql & ",今回棚卸金額"
-    xSql = xSql & ",単位名称"
-    xSql = xSql & ",前回棚卸数"
-    xSql = xSql & ",対象期間入荷"
-    xSql = xSql & ",対象期間入荷金額"
-    xSql = xSql & ",今回棚卸数"
-    xSql = xSql & ",実際使用量"
-    xSql = xSql & ",実際使用金額"
-    xSql = xSql & ",回転数"
-    xSql = xSql & ",実績"
-    xSql = xSql & ",中分類計フラグ"
-    xSql = xSql & ",大分類計フラグ"
-    xSql = xSql & ",合計フラグ"
-    xSql = xSql & ",在庫締表示"
-    xSql = xSql & ",前回棚卸未入力"
-    xSql = xSql & ",今回棚卸未入力"
-    xSql = xSql & ",消費税区分"
-    xSql = xSql & ",新消費税区分"
-    xSql = xSql & ",新消費税区分開始日"
-    xSql = xSql & ",消費税率区分"
-    xSql = xSql & ",消費税端数処理区分"
+    xSql = xSql & ",当月翌月フラグ"
+    xSql = xSql & ",計算対象区分"
     xSql = xSql & ") "
+    ' ★コピー元差分★ W_在庫単価計算対象 に必要な項目のみ
     xSql = xSql & "SELECT"
     xSql = xSql & " ? AS 作成日時"
-    Call xParameterList.AddVarchar(apstrSysDate, 19)
+    Call xParameterList.AddVarchar(apstrExeKickDateTime, 26)    '作成日時, varchar(26)
     xSql = xSql & ",? AS AspitID"
-     Call xParameterList.AddVarchar(SESSION("AspitID"), 60)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID, varchar(60)
     xSql = xSql & ",BASE_TABLE.企業CD"
-    
-    xSql = xSql & ",? AS 対象期間"
-    Call xParameterList.AddVarchar(apstrTaishoKikan, 55)
     xSql = xSql & ",BASE_TABLE.店舗CD"
-    If apblnOutputBumon Then
-        xSql = xSql & ",BASE_TABLE.部門CD"
-    Else
-        xSql = xSql & ",0 AS 部門CD"
-    End If
-    xSql = xSql & ",? AS 前回棚卸日"
-    Call xParameterList.AddVarchar(apstrZenTanaDate, 10)
-    xSql = xSql & ",? AS 今回棚卸日"
-    Call xParameterList.AddVarchar(apstrKonTanaDate, 10)
-    xSql = xSql & ",BASE_TABLE.大分類CD"
-    xSql = xSql & ",BASE_TABLE.中分類CD"
+    xSql = xSql & ",BASE_TABLE.部門CD"
     xSql = xSql & ",BASE_TABLE.企業食材CD"
-    If apblnOutputBumon Then
-        xSql = xSql & ",BASE_TABLE.部門名称"
+    
+    ' TODO : ①前回棚卸日の年月 = 締年月の翌月 → true：当月／false：翌月
+    ' TODO : （前回棚卸日の年月 < 締年月の翌月 の場合、登録対象外）
+    ' TODO : ②今回棚卸日の年月 = 締年月の翌月 → true：当月／false：翌月
+    ' TODO : （今回棚卸日の年月 < 締年月の翌月 の場合、登録対象外）
+    ' TODO : case ①②どちらもtrue  ：当月翌月フラグ=0 
+    ' TODO : case ①②どちらもfalse ：当月翌月フラグ=1 
+    ' TODO : case ①②が異なる      ：当月翌月フラグ=0,1 両方
+    If (xZenTanaYM > xShimeNextYM) Then
+        xSql = xSql & ",1 AS 当月翌月フラグ"
     Else
-        xSql = xSql & ",'' AS 部門名称"
+        xSql = xSql & ",0 AS 当月翌月フラグ"
     End If
-    xSql = xSql & ",BASE_TABLE.大分類名称"
-    xSql = xSql & ",BASE_TABLE.中分類名称"
-    xSql = xSql & ",BASE_TABLE.企業食材名称"
-    xSql = xSql & ",MAX(" & afCreateSQL_GetBaseTableTanka("前回単価",xZenTanaYM,xShimeNextYM,xParameterList) & ") AS 前回単価"
-    xSql = xSql & ",SUM(ROUND(" & afCreateSQL_GetBaseTableTanka("前回単価",xZenTanaYM,xShimeNextYM,xParameterList) & " * BASE_TABLE.前回棚卸数, 0)) AS 前回棚卸金額"
-    xSql = xSql & ",MAX(" & afCreateSQL_GetBaseTableTanka("今回単価",xKonTanaYM,xShimeNextYM,xParameterList) & ") AS 今回単価"
-    xSql = xSql & ",SUM(ROUND(" & afCreateSQL_GetBaseTableTanka("今回単価",xKonTanaYM,xShimeNextYM,xParameterList) & " * BASE_TABLE.今回棚卸数, 0)) AS 今回棚卸金額"
-    xSql = xSql & ",BASE_TABLE.単位名称"
-    xSql = xSql & ",SUM(BASE_TABLE.前回棚卸数) AS 前回棚卸数"
-    xSql = xSql & ",SUM(BASE_TABLE.対象期間入荷) AS 対象期間入荷"
-    xSql = xSql & ",SUM(BASE_TABLE.対象期間入荷金額) AS 対象期間入荷金額"
-    xSql = xSql & ",SUM(BASE_TABLE.今回棚卸数) AS 今回棚卸数"
-    xSql = xSql & ",SUM(ROUND(BASE_TABLE.前回棚卸数 + BASE_TABLE.対象期間入荷 - BASE_TABLE.今回棚卸数,3)) AS 実際使用量"
-    xSql = xSql & ",SUM(ROUND(" & afCreateSQL_GetBaseTableTanka("前回単価",xZenTanaYM,xShimeNextYM,xParameterList) & " * BASE_TABLE.前回棚卸数, 0)"
-    xSql = xSql & "   + BASE_TABLE.対象期間入荷金額"
-    xSql = xSql & "   - ROUND(" & afCreateSQL_GetBaseTableTanka("今回単価",xKonTanaYM,xShimeNextYM,xParameterList) & " * BASE_TABLE.今回棚卸数, 0)"
-    xSql = xSql & ") AS 実際使用金額"
-    xSql = xSql & ",SUM(CASE WHEN ISNULL(BASE_TABLE.今回棚卸数, 0) = 0 THEN 0"
-    xSql = xSql & "      ELSE ROUND(ROUND((BASE_TABLE.前回棚卸数 + BASE_TABLE.対象期間入荷 - BASE_TABLE.今回棚卸数),2) / BASE_TABLE.今回棚卸数,1)"
-    xSql = xSql & "      END) AS 回転数"
-    If apintNotInputDisplay = P_CON_DISPLAY_THEORETICAL_VALUE Then
-        '※複数部門のデータを集計する場合、1件でも未入力のデータがあれば「理」が表示される
-        xSql = xSql & ",CASE WHEN SUM(BASE_TABLE.前回棚卸数 + BASE_TABLE.対象期間入荷 - BASE_TABLE.今回棚卸数) < 0"
-        xSql = xSql & "      THEN CASE WHEN (MAX(BASE_TABLE.前回棚卸未入力) = 1 OR MAX(BASE_TABLE.今回棚卸未入力) = 1) THEN '？理' ELSE '？' END"
-        xSql = xSql & "      WHEN (MAX(BASE_TABLE.前回棚卸未入力) = 1 OR MAX(BASE_TABLE.今回棚卸未入力) = 1) THEN '理'"
-        Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget3")
+
+    If ( vintTankaCalcKbn = P_CON_TANKA_CALC_MONTH_AVG ) Then
+        xSql = xSql & ",1 AS 計算対象区分"
     Else
-        '※複数部門のデータを集計する場合、全ての部門で未入力の場合に「未」が表示される
-        xSql = xSql & ",CASE WHEN SUM(BASE_TABLE.前回棚卸数 + BASE_TABLE.対象期間入荷 - BASE_TABLE.今回棚卸数) < 0 THEN '？'"
-        xSql = xSql & "      WHEN MIN(BASE_TABLE.今回棚卸未入力) = 1 THEN '未'"
-        Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget4")
+        xSql = xSql & ",2 AS 計算対象区分"
     End If
-    xSql = xSql & "      ELSE ''"
-    xSql = xSql & "      END AS 実績"
-    xSql = xSql & ",0 AS 中分類計フラグ"
-    xSql = xSql & ",0 AS 大分類計フラグ"
-    xSql = xSql & ",0 AS 合計フラグ"
-    xSql = xSql & ",? 在庫締表示"
-    Call xParameterList.AddVarchar(cfIIf(apblnIsShimeZumi, "在庫締済", "在庫締前"), 8)
-    xSql = xSql & ",MIN(BASE_TABLE.前回棚卸未入力) AS 前回棚卸未入力"
-    xSql = xSql & ",MIN(BASE_TABLE.今回棚卸未入力) AS 今回棚卸未入力"
-    xSql = xSql & ",BASE_TABLE.消費税区分"
-    xSql = xSql & ",BASE_TABLE.新消費税区分"
-    xSql = xSql & ",BASE_TABLE.新消費税区分開始日"
-    xSql = xSql & ",BASE_TABLE.消費税率区分"
-    xSql = xSql & ",BASE_TABLE.消費税端数処理区分"
     
     xSql = xSql & " FROM ("
     
     '○SELECT句
-    '**********************************************************************
-    '*●単価を計算する際に店舗で集計した値(AVG(〇〇単価)等)を使うと正しい値が計算できないので
-    '*  部門計を出力する/しないに関わらず部門単位の食材の情報を取得し、
-    '*  金額、数量等はあとで集計する
-    '**********************************************************************
+    ' ★コピー元差分★ W_在庫単価計算対象 に必要な項目のみ
     xSql = xSql & "SELECT"
     xSql = xSql & " TBL_食材情報.企業CD"
     xSql = xSql & ",TBL_食材情報.店舗CD"
     xSql = xSql & ",TBL_食材情報.部門CD"
-    xSql = xSql & ",TBL_食材情報.部門名称"
-    
-    If apblnOutputDaiBunrui Then    '大分類計を出力
-        xSql = xSql & ",TBL_食材情報.大分類CD"
-        xSql = xSql & ",MD.大分類名称 AS 大分類名称"
-        Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget8")
-    Else
-        xSql = xSql & ",0 AS 大分類CD"
-        xSql = xSql & ", '' AS 大分類名称"
-        Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget9")
-    End If
-    If apblnOutputChuBunrui Then    '中分類計を出力
-        xSql = xSql & ",TBL_食材情報.中分類CD"
-        xSql = xSql & ",MC.中分類名称 AS 中分類名称"
-        Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget10")
-    Else
-        xSql = xSql & ",0 AS 中分類CD"
-        xSql = xSql & ",'' AS 中分類名称"
-        Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget11")
-    End If
     xSql = xSql & ",TBL_食材情報.企業食材CD"
-    xSql = xSql & ",CONVERT(VARCHAR(50), TBL_食材情報.企業食材名称 + CASE WHEN MG.規格 IS NULL OR MG.規格 = '' THEN '' ELSE '【' + MG.規格 + '】' END) AS 企業食材名称"
-    
-    xSql = xSql & ",MG.消費税区分"
-    xSql = xSql & ",MG.新消費税区分"
-    xSql = xSql & ",MG.新消費税区分開始日"
-    xSql = xSql & ",MG.消費税率区分"
-    xSql = xSql & ",[M_企業仕入先].消費税端数処理区分"
-    
-    '判別用
-    xSql = xSql & ",CASE WHEN TMP_前回棚卸.棚卸数 IS NULL THEN 1 ELSE 0 END AS 前回棚卸未入力"
-    xSql = xSql & ",CASE WHEN TMP_今回棚卸.棚卸数 IS NULL THEN 1 ELSE 0 END AS 今回棚卸未入力"
-    
-    '前回単価・今回単価（詳細設計書の補足資料参照）
-    
-    '***締済時の単価取得方法**********************************************
-    '*①：[G_棚卸F].[棚卸単価]
-    '*②：①が存在しない場合→[G_在庫履歴F].[当月末棚卸単価]
-    '*③：②=0の場合→[G_在庫履歴F].[当月末棚卸金額]/[G_在庫履歴F].[当月末棚卸数](小数第三位で四捨五入)
-    '*④：③で当月末棚卸数=0の場合→単価計算区分に従って[G_在庫履歴F].[当月末最終仕入単価 or 当月末月別総平均単価]
-    '*　　（マスタ単価の場合は0）
-    '*********************************************************************
-    
-    '<前回単価>
-    Select Case vintTankaCalcKbn
-    Case P_CON_TANKA_CALC_LAST_SHIIRE   '◆単価計算区分＝最終仕入単価◆
-        xSql = xSql & ",ROUND(CASE"
-        '【締済み】
-        xSql = xSql & " WHEN ? < ?"
-        Call xParameterList.AddVarchar(xZenTanaYM, 7)   '前回棚卸日の年月
-        Call xParameterList.AddVarchar(xShimeNextYM, 7) '締年月の翌月([G_在庫F].[年月])
-        xSql = xSql & " THEN "
-        xSql = xSql & "      CASE WHEN TMP_前回棚卸.棚卸単価 IS NOT NULL THEN TMP_前回棚卸.棚卸単価"
-        xSql = xSql & "           WHEN IsNUll(在庫履歴_前回.当月末棚卸単価,0) <> 0  THEN 在庫履歴_前回.当月末棚卸単価"
-        xSql = xSql & "           ELSE "
-        xSql = xSql & "             CASE WHEN IsNUll(在庫履歴_前回.当月末棚卸数,0) <> 0 "
-        xSql = xSql & "                  THEN ROUND(在庫履歴_前回.当月末棚卸金額/在庫履歴_前回.当月末棚卸数,2)"
-        xSql = xSql & "                  ELSE IsNull(在庫履歴_前回.当月末最終仕入単価,0)"
-        xSql = xSql & "             END"
-        xSql = xSql & "      END"
-        '【当月】
-        xSql = xSql & " WHEN ? = ?"
-        Call xParameterList.AddVarchar(xZenTanaYM, 7)   '前回棚卸日の年月
-        Call xParameterList.AddVarchar(xShimeNextYM, 7) '締年月の翌月([G_在庫F].[年月])
-        xSql = xSql & " THEN ISNULL(GZ.当月末最終仕入単価, 0)"
-        '【翌月以降】 
-        xSql = xSql & " ELSE ISNULL(GZ.翌月末最終仕入単価, 0)"
-        xSql = xSql & " END"
-        If (apintTankaTani = 2) Then    '単価単位使用区分＝2:(棚卸単位優先)
-            xSql = xSql & " / CASE WHEN ISNULL(MTTH.変換倍率, 0) = 0 THEN 1 ELSE MTTH.変換倍率 END"
-        End If
-        xSql = xSql & ",2) AS 前回単価"
-    
-        Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget12")
-        
-    Case P_CON_TANKA_CALC_MONTH_AVG     '◆単価計算区分＝月別総平均単価◆
-        xSql = xSql & ",ROUND(CASE"
-        '【締済み】
-        xSql = xSql & " WHEN ? < ?"
-        Call xParameterList.AddVarchar(xZenTanaYM, 7)   '前回棚卸日の年月
-        Call xParameterList.AddVarchar(xShimeNextYM, 7) '締年月の翌月([G_在庫F].[年月])
-        xSql = xSql & " THEN "
-        xSql = xSql & "      CASE WHEN TMP_前回棚卸.棚卸単価 IS NOT NULL THEN TMP_前回棚卸.棚卸単価"
-        xSql = xSql & "           WHEN IsNUll(在庫履歴_前回.当月末棚卸単価,0) <> 0  THEN 在庫履歴_前回.当月末棚卸単価"
-        xSql = xSql & "           ELSE "
-        xSql = xSql & "             CASE WHEN IsNUll(在庫履歴_前回.当月末棚卸数,0) <> 0 "
-        xSql = xSql & "                  THEN ROUND(在庫履歴_前回.当月末棚卸金額/在庫履歴_前回.当月末棚卸数,2)"
-        xSql = xSql & "                  ELSE IsNull(在庫履歴_前回.当月末月別総平均単価,0)"
-        xSql = xSql & "             END"
-        xSql = xSql & "      END"
-        '【当月】
-        xSql = xSql & " WHEN ? = ?"
-        Call xParameterList.AddVarchar(xZenTanaYM, 7)   '前回棚卸日の年月
-        Call xParameterList.AddVarchar(xShimeNextYM, 7) '締年月の翌月([G_在庫F].[年月])
-        xSql = xSql & " THEN "
-        xSql = xSql & "(CASE WHEN GZ.当月入庫数 > 0 or ISNULL(GZ.前月末月別総平均単価,0) = 0"
-        xSql = xSql & " THEN ISNULL((GZ.前月末棚卸金額 + GZ.当月入庫金額) / NULLIF((GZ.前月末棚卸数 + GZ.当月入庫数), 0), 0)"
-        xSql = xSql & " ELSE ISNULL(GZ.前月末月別総平均単価,0)"
-        xSql = xSql & " END)"
-        xSql = xSql & " ELSE "
-        '※翌月以降パターンここから
-        xSql = xSql & "(CASE"
-        xSql = xSql & " WHEN GZ.翌月入庫数 > 0 AND GZ.当月入庫数 > 0"
-        If apintNotInputDisplay = P_CON_DISPLAY_THEORETICAL_VALUE Then
-            '<未入力食材を理論値で表示する場合>
-            xSql = xSql & " THEN ISNULL((ROUND(ISNULL((GZ.前月末棚卸金額 + GZ.当月入庫金額) / NULLIF((GZ.前月末棚卸数 + GZ.当月入庫数), 0), 0) * GZ.当月末理論在庫数, 0) + GZ.翌月入庫金額) / NULLIF((GZ.当月末理論在庫数 + GZ.翌月入庫数), 0), 0)"
-        Else
-            xSql = xSql & " THEN ISNULL((ROUND(ISNULL((GZ.前月末棚卸金額 + GZ.当月入庫金額) / NULLIF((GZ.前月末棚卸数 + GZ.当月入庫数), 0), 0) * GZ.当月末棚卸数, 0) + GZ.翌月入庫金額) / NULLIF((GZ.当月末棚卸数 + GZ.翌月入庫数), 0), 0)"
-        End If
-        xSql = xSql & " WHEN GZ.翌月入庫数 > 0 AND GZ.当月入庫数 <= 0"  '※ちょっと考えにくいパターン
-        If apintNotInputDisplay = P_CON_DISPLAY_THEORETICAL_VALUE Then
-            '<未入力食材を理論値で表示する場合>
-            xSql = xSql & " THEN ISNULL((ROUND(ISNULL(GZ.前月末月別総平均単価,0) * GZ.当月末理論在庫数, 0) + GZ.翌月入庫金額) / NULLIF((GZ.当月末理論在庫数 + GZ.翌月入庫数), 0), 0)"
-        Else
-            xSql = xSql & " THEN ISNULL((ROUND(ISNULL(GZ.前月末月別総平均単価,0) * GZ.当月末棚卸数, 0) + GZ.翌月入庫金額) / NULLIF((GZ.当月末棚卸数 + GZ.翌月入庫数), 0), 0)"
-        End If
-        xSql = xSql & " WHEN GZ.翌月入庫数 <= 0 AND GZ.当月入庫数 > 0"
-        xSql = xSql & " THEN ISNULL((GZ.前月末棚卸金額 + GZ.当月入庫金額) / NULLIF((GZ.前月末棚卸数 + GZ.当月入庫数), 0), 0)"
-        xSql = xSql & " ELSE ISNULL(GZ.前月末月別総平均単価,0)"
-        xSql = xSql & " END)"
-        '※翌月以降パターンここまで
-        xSql = xSql & " END"
-        If (apintTankaTani = 2) Then    '単価単位使用区分＝2:(棚卸単位優先)
-            xSql = xSql & " / CASE WHEN ISNULL(MTTH.変換倍率, 0) = 0 THEN 1 ELSE MTTH.変換倍率 END"
-        End If
-        xSql = xSql & ",2) AS 前回単価"
-        
-        Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget13")
-    Case P_CON_TANKA_CALC_MASTER    '◆単価計算区分＝マスタ単価◆
-        
-        xSql = xSql & ",ROUND(CASE"
-        '【締済み】
-        xSql = xSql & " WHEN ? < ?"
-        Call xParameterList.AddVarchar(xZenTanaYM, 7)   '前回棚卸日の年月
-        Call xParameterList.AddVarchar(xShimeNextYM, 7) '締年月の翌月([G_在庫F].[年月])
-        xSql = xSql & " THEN "
-        xSql = xSql & "      CASE WHEN TMP_前回棚卸.棚卸単価 IS NOT NULL THEN TMP_前回棚卸.棚卸単価"
-        xSql = xSql & "           WHEN IsNUll(在庫履歴_前回.当月末棚卸単価,0) <> 0 THEN 在庫履歴_前回.当月末棚卸単価"
-        xSql = xSql & "           ELSE "
-        xSql = xSql & "             CASE WHEN IsNUll(在庫履歴_前回.当月末棚卸数,0) <> 0 "
-        xSql = xSql & "                  THEN ROUND(在庫履歴_前回.当月末棚卸金額/在庫履歴_前回.当月末棚卸数,2)"
-        xSql = xSql & "                  ELSE 0"
-        xSql = xSql & "             END"
-        xSql = xSql & "      END"
-        '【締前】
-        xSql = xSql & " ELSE ISNULL("
-        xSql = xSql & "     CASE WHEN TBL_食材情報.半製品区分 = 1"
-        '◆半製品の場合◆
-        xSql = xSql & "           THEN"
-        xSql = xSql & afCreateSQL_HanseihinMasterTanka("TEMP_前回棚卸日マスタ単価", apstrZenTanaDate, xParameterList)
-        '◆食材の場合◆
-        xSql = xSql & "           ELSE"
-        xSql = xSql & afCreateSQL_ShokuzaiMasterTanka("TEMP_前回棚卸日マスタ単価", apstrZenTanaDate, xParameterList)
-        xSql = xSql & "           END"
-        xSql = xSql & " ,0)"
-        xSql = xSql & " END"
-        
-        If (apintTankaTani = 2) Then    '単価単位使用区分＝2:(棚卸単位優先)
-            xSql = xSql & " / CASE WHEN ISNULL(MTTH.変換倍率, 0) = 0 THEN 1 ELSE MTTH.変換倍率 END"
-        End If
-        xSql = xSql & ",2) AS 前回単価"
-        Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget14")
-    End Select
-    
-    
-    '<今回単価>
-    Select Case vintTankaCalcKbn
-    Case P_CON_TANKA_CALC_LAST_SHIIRE    '◆単価計算区分＝最終仕入単価◆
-        Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget15")
-        
-        xSql = xSql & ",ROUND(CASE"
-        '【締済み】
-        xSql = xSql & " WHEN ? < ?"
-        Call xParameterList.AddVarchar(xKonTanaYM, 7)   '今回棚卸日の年月
-        Call xParameterList.AddVarchar(xShimeNextYM, 7) '締年月の翌月([G_在庫F].[年月])
-        xSql = xSql & " THEN "
-        xSql = xSql & "      CASE WHEN TMP_今回棚卸.棚卸単価 IS NOT NULL THEN TMP_今回棚卸.棚卸単価"
-        xSql = xSql & "           WHEN IsNUll(在庫履歴_今回.当月末棚卸単価,0) <> 0  THEN 在庫履歴_今回.当月末棚卸単価"
-        xSql = xSql & "           ELSE "
-        xSql = xSql & "             CASE WHEN IsNUll(在庫履歴_今回.当月末棚卸数,0) <> 0 "
-        xSql = xSql & "                  THEN ROUND(在庫履歴_今回.当月末棚卸金額/在庫履歴_今回.当月末棚卸数,2)"
-        xSql = xSql & "                  ELSE IsNull(在庫履歴_今回.当月末最終仕入単価,0)"
-        xSql = xSql & "             END"
-        xSql = xSql & "      END"
-        '【当月】
-        xSql = xSql & " WHEN ? = ?"
-        Call xParameterList.AddVarchar(xKonTanaYM, 7)   '今回棚卸日の年月
-        Call xParameterList.AddVarchar(xShimeNextYM, 7) '締年月の翌月([G_在庫F].[年月])
-        xSql = xSql & " THEN ISNULL(GZ.当月末最終仕入単価, 0)"
-        '【翌月以降】 
-        xSql = xSql & " ELSE ISNULL(GZ.翌月末最終仕入単価, 0)"
-        xSql = xSql & " END"
-        If (apintTankaTani = 2) Then    '単価単位使用区分＝2:(棚卸単位優先)
-            xSql = xSql & " / CASE WHEN ISNULL(MTTH.変換倍率, 0) = 0 THEN 1 ELSE MTTH.変換倍率 END"
-            Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget16")
-        End If
-        xSql = xSql & ",2) AS 今回単価"
-        
-
-    Case P_CON_TANKA_CALC_MONTH_AVG '◆単価計算区分＝月別総平均単価◆
-        Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget17")
-        
-        xSql = xSql & ",ROUND(CASE"
-        '【締済み】
-        xSql = xSql & " WHEN ? < ?"
-        Call xParameterList.AddVarchar(xKonTanaYM, 7)   '今回棚卸日の年月
-        Call xParameterList.AddVarchar(xShimeNextYM, 7) '締年月の翌月([G_在庫F].[年月])
-        xSql = xSql & " THEN "
-        xSql = xSql & "      CASE WHEN TMP_今回棚卸.棚卸単価 IS NOT NULL THEN TMP_今回棚卸.棚卸単価"
-        xSql = xSql & "           WHEN IsNUll(在庫履歴_今回.当月末棚卸単価,0) <> 0  THEN 在庫履歴_今回.当月末棚卸単価"
-        xSql = xSql & "           ELSE "
-        xSql = xSql & "             CASE WHEN IsNUll(在庫履歴_今回.当月末棚卸数,0) <> 0 "
-        xSql = xSql & "                  THEN ROUND(在庫履歴_今回.当月末棚卸金額/在庫履歴_今回.当月末棚卸数,2)"
-        xSql = xSql & "                  ELSE IsNull(在庫履歴_今回.当月末月別総平均単価,0)"
-        xSql = xSql & "             END"
-        xSql = xSql & "      END"
-        '【当月】
-        xSql = xSql & " WHEN ? = ?"
-        Call xParameterList.AddVarchar(xKonTanaYM, 7)   '今回棚卸日の年月
-        Call xParameterList.AddVarchar(xShimeNextYM, 7) '締年月の翌月([G_在庫F].[年月])
-        xSql = xSql & " THEN "
-        xSql = xSql & "(CASE WHEN GZ.当月入庫数 > 0 or ISNULL(GZ.前月末月別総平均単価,0) = 0"
-        xSql = xSql & " THEN ISNULL((GZ.前月末棚卸金額 + GZ.当月入庫金額) / NULLIF((GZ.前月末棚卸数 + GZ.当月入庫数), 0), 0)"
-        xSql = xSql & " ELSE ISNULL(GZ.前月末月別総平均単価,0)"
-        xSql = xSql & " END)"
-        xSql = xSql & " ELSE "
-        '※翌月以降パターンここから
-        xSql = xSql & "(CASE"
-        xSql = xSql & " WHEN GZ.翌月入庫数 > 0 AND GZ.当月入庫数 > 0"
-        If apintNotInputDisplay = P_CON_DISPLAY_THEORETICAL_VALUE Then
-            '<未入力食材を理論値で表示する場合>
-            xSql = xSql & " THEN ISNULL((ROUND(ISNULL((GZ.前月末棚卸金額 + GZ.当月入庫金額) / NULLIF((GZ.前月末棚卸数 + GZ.当月入庫数), 0), 0) * GZ.当月末理論在庫数, 0) + GZ.翌月入庫金額) / NULLIF((GZ.当月末理論在庫数 + GZ.翌月入庫数), 0), 0)"
-        Else
-            xSql = xSql & " THEN ISNULL((ROUND(ISNULL((GZ.前月末棚卸金額 + GZ.当月入庫金額) / NULLIF((GZ.前月末棚卸数 + GZ.当月入庫数), 0), 0) * GZ.当月末棚卸数, 0) + GZ.翌月入庫金額) / NULLIF((GZ.当月末棚卸数 + GZ.翌月入庫数), 0), 0)"
-        End If
-        xSql = xSql & " WHEN GZ.翌月入庫数 > 0 AND GZ.当月入庫数 <= 0"    '※ちょっと考えにくいパターン
-        If apintNotInputDisplay = P_CON_DISPLAY_THEORETICAL_VALUE Then
-            '<未入力食材を理論値で表示する場合>
-            xSql = xSql & " THEN ISNULL((ROUND(ISNULL(GZ.前月末月別総平均単価,0) * GZ.当月末理論在庫数, 0) + GZ.翌月入庫金額) / NULLIF((GZ.当月末理論在庫数 + GZ.翌月入庫数), 0), 0)"
-        Else
-            xSql = xSql & " THEN ISNULL((ROUND(ISNULL(GZ.前月末月別総平均単価,0) * GZ.当月末棚卸数, 0) + GZ.翌月入庫金額) / NULLIF((GZ.当月末棚卸数 + GZ.翌月入庫数), 0), 0)"
-        End If
-        xSql = xSql & " WHEN (GZ.翌月入庫数 <= 0 AND GZ.当月入庫数 > 0) OR ISNULL(GZ.前月末月別総平均単価,0)=0"
-        xSql = xSql & " THEN ISNULL((GZ.前月末棚卸金額 + GZ.当月入庫金額) / NULLIF((GZ.前月末棚卸数 + GZ.当月入庫数), 0), 0)"
-        xSql = xSql & " ELSE ISNULL(GZ.前月末月別総平均単価,0)"
-        xSql = xSql & " END)"
-        '※翌月以降パターンここまで
-        xSql = xSql & " END"
-        If (apintTankaTani = 2) Then    '単価単位使用区分＝2:(棚卸単位優先)
-            xSql = xSql & " / CASE WHEN ISNULL(MTTH.変換倍率, 0) = 0 THEN 1 ELSE MTTH.変換倍率 END"
-            Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget18")
-        End If
-        xSql = xSql & ",2) AS 今回単価"
-        
-    Case P_CON_TANKA_CALC_MASTER    '◆単価計算区分＝マスタ単価◆
-        Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget19")
-        
-        xSql = xSql & ",ROUND(CASE"
-        '【締済み】
-        xSql = xSql & " WHEN ? < ?"
-        Call xParameterList.AddVarchar(xKonTanaYM, 7)   '今回棚卸日の年月
-        Call xParameterList.AddVarchar(xShimeNextYM, 7) '締年月の翌月([G_在庫F].[年月])
-        xSql = xSql & " THEN "
-        xSql = xSql & "      CASE WHEN TMP_今回棚卸.棚卸単価 IS NOT NULL THEN TMP_今回棚卸.棚卸単価"
-        xSql = xSql & "           WHEN IsNUll(在庫履歴_今回.当月末棚卸単価,0) <> 0  THEN 在庫履歴_今回.当月末棚卸単価"
-        xSql = xSql & "           ELSE "
-        xSql = xSql & "             CASE WHEN IsNUll(在庫履歴_今回.当月末棚卸数,0) <> 0 "
-        xSql = xSql & "                  THEN ROUND(在庫履歴_今回.当月末棚卸金額/在庫履歴_今回.当月末棚卸数,2)"
-        xSql = xSql & "                  ELSE 0"
-        xSql = xSql & "             END"
-        xSql = xSql & "      END"
-        '【締前】
-        xSql = xSql & " ELSE ISNULL("
-        xSql = xSql & "     CASE WHEN TBL_食材情報.半製品区分 = 1"
-        '◆半製品の場合◆
-        xSql = xSql & "           THEN"
-        xSql = xSql & afCreateSQL_HanseihinMasterTanka("TEMP_今回棚卸日マスタ単価", apstrKonTanaDate, xParameterList)
-        '◆食材の場合◆
-        xSql = xSql & "           ELSE"
-        xSql = xSql & afCreateSQL_ShokuzaiMasterTanka("TEMP_今回棚卸日マスタ単価", apstrKonTanaDate, xParameterList)
-        xSql = xSql & "           END"
-        xSql = xSql & " ,0)"
-        xSql = xSql & " END"
-        If (apintTankaTani = 2) Then    '単価単位使用区分＝2:(棚卸単位優先)
-            xSql = xSql & " / CASE WHEN ISNULL(MTTH.変換倍率, 0) = 0 THEN 1 ELSE MTTH.変換倍率 END"
-            Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget20")
-        End If
-        xSql = xSql & ",2) AS 今回単価"
-        
-    End Select
-    '●※単価の計算結果が0だった場合用の棚卸Fの単価情報
-    xSql = xSql & ",ROUND(ISNULL(TMP_前回棚卸.棚卸単価,0)"
-    If (apintTankaTani = 2) Then    '単価単位使用区分＝2:(棚卸単位優先)
-        xSql = xSql & " / CASE WHEN ISNULL(MTTH.変換倍率, 0) = 0 THEN 1 ELSE MTTH.変換倍率 END"
-    End If
-    xSql = xSql & ",2) AS 前回単価_棚卸F"
-    xSql = xSql & ",ROUND(ISNULL(TMP_今回棚卸.棚卸単価,0)"
-    If (apintTankaTani = 2) Then    '単価単位使用区分＝2:(棚卸単位優先)
-        xSql = xSql & " / CASE WHEN ISNULL(MTTH.変換倍率, 0) = 0 THEN 1 ELSE MTTH.変換倍率 END"
-    End If
-    xSql = xSql & ",2) AS 今回単価_棚卸F"
-    
-    
-    If (apintTankaTani = 1) Then
-        '単価単位使用区分＝1:(単価単位使用)
-        Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget22")
-        
-        '--単位
-        xSql = xSql & ",ISNULL(TMP_単価単位.単位名称,TMP_半製品単位.単位名称) AS 単位名称"
-        '--前回棚卸数
-        If apintNotInputDisplay = P_CON_DISPLAY_THEORETICAL_VALUE Then
-            '<未入力食材を理論値で表示する場合>
-            xSql = xSql & "," & afCreateSQL_TheoreticalValue(0, xShimeNextYM, xZenTanaYM, xParameterList) & " AS 前回棚卸数"
-            Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget23")
-        Else
-            xSql = xSql & ",ROUND(ISNULL(TMP_前回棚卸.棚卸数,0),3) AS 前回棚卸数"
-        End If
-        '--対象期間入荷
-        xSql = xSql & ",ROUND("
-        xSql = xSql & "ISNULL(仕入伝票.仕入数量,0)"
-        xSql = xSql & "+ISNULL(TMP_振替入庫.振替数量,0)"
-        xSql = xSql & "-ISNULL(TMP_振替出庫.振替数量,0)"
-        If apblnChkHaiki Then
-            xSql = xSql & "-ISNULL(GS.廃棄数量,0)"
-            Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget24")
-        End If
-        xSql = xSql & ",3) AS 対象期間入荷"
-        '--対象期間入荷金額
-        xSql = xSql & ",ISNULL(仕入伝票.店舗仕入金額,0)" 
-        xSql = xSql & "+ISNULL(TMP_振替入庫.振替金額,0)"
-        xSql = xSql & "-ISNULL(TMP_振替出庫.振替金額,0)"
-        If apblnChkHaiki Then
-            xSql = xSql & "-ISNULL(GS.廃棄金額,0) "
-            Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget25")
-        End If
-        xSql = xSql & " AS 対象期間入荷金額"
-        '--今回棚卸数
-        If apintNotInputDisplay = P_CON_DISPLAY_THEORETICAL_VALUE Then
-            '<未入力食材を理論値で表示する場合>
-            xSql = xSql & "," & afCreateSQL_TheoreticalValue(1, xShimeNextYM, xKonTanaYM, xParameterList) & " AS 今回棚卸数"
-            Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget26")
-        Else
-            xSql = xSql & ",ROUND(ISNULL(TMP_今回棚卸.棚卸数,0),3) AS 今回棚卸数"
-            Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget27")
-        End If
-
-    Else
-        '単価単位使用区分＝2:(棚卸単位優先)
-        Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget28")
-        
-        '--単位
-        xSql = xSql & ",ISNULL(TMP_棚卸単位.単位名称, ISNULL(TMP_単価単位.単位名称, TMP_半製品単位.単位名称)) AS 単位名称"
-        '--前回棚卸数
-        If aplngHacchuTaniUseKubun = 1 Or aplngCookTaniUseKubun = 1 Then
-            '※棚卸単位優先かつ発注単位使用区分または調理単位使用区分にチェックがある場合、
-            '※棚卸入力([G_中間棚卸F])で入力された数量は、棚卸単位ではない可能性があるので、
-            '※[G_棚卸F]と[M_棚卸単位変換]から計算する必要がある
-            '※※入力数量と変換倍率が割り切れない場合、入力数量と変わる可能性あり
-            If apintNotInputDisplay = P_CON_DISPLAY_THEORETICAL_VALUE Then
-                '<未入力食材を理論値で表示する場合>
-                xSql = xSql & ",ROUND("
-                xSql = xSql & afCreateSQL_TheoreticalValue(0, xShimeNextYM, xZenTanaYM, xParameterList)
-                xSql = xSql & " * ISNULL(MTTH.変換倍率,1)"
-                xSql = xSql & " ,3) AS 前回棚卸数"
-                Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget29")
-            Else
-                xSql = xSql & ",ROUND(ISNULL(ISNULL(TMP_前回棚卸.棚卸数 * MTTH.変換倍率, TMP_前回棚卸.棚卸数), 0), 3) AS 前回棚卸数"
-                Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget30")
-            End If
-        Else
-            '※[G_棚卸F]から棚卸数を参照する場合（件数 > 1）があるので、真のほうの分岐と同じように計算する必要がある
-            If apintNotInputDisplay = P_CON_DISPLAY_THEORETICAL_VALUE Then
-                '<未入力食材を理論値で表示する場合>
-                xSql = xSql & ",CASE WHEN TMP_前回棚卸.中間棚卸件数 > 1 THEN"
-                xSql = xSql & "  ROUND("
-                xSql = xSql & afCreateSQL_TheoreticalValue(0, xShimeNextYM, xZenTanaYM, xParameterList)
-                xSql = xSql & " * ISNULL(MTTH.変換倍率,1)"
-                xSql = xSql & " ,3)"
-                xSql = xSql & " ELSE "
-                xSql = xSql & afCreateSQL_TheoreticalValue(0, xShimeNextYM, xZenTanaYM, xParameterList)
-                xSql = xSql & " END AS 前回棚卸数"
-                Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget29")
-            Else
-                xSql = xSql & ",CASE WHEN TMP_前回棚卸.中間棚卸件数 > 1 THEN"
-                xSql = xSql & "  ROUND(ISNULL(ISNULL(TMP_前回棚卸.棚卸数 * MTTH.変換倍率, TMP_前回棚卸.棚卸数), 0), 3) "
-                xSql = xSql & " ELSE "
-                xSql = xSql & "  ROUND(ISNULL(TMP_前回棚卸.棚卸数,0),3)"
-                xSql = xSql & " END AS 前回棚卸数"
-                Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget30")
-            End If
-        End If
-        '--対象期間入荷
-        xSql = xSql & ",ROUND("
-        xSql = xSql & "(ISNULL(仕入伝票.仕入数量,0)"
-        xSql = xSql & "+ISNULL(TMP_振替入庫.振替数量,0)"
-        xSql = xSql & "-ISNULL(TMP_振替出庫.振替数量,0)"
-        If apblnChkHaiki Then
-            xSql = xSql & "-ISNULL(GS.廃棄数量,0) "
-            Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget31")
-        End If
-        xSql = xSql & ") * ISNULL(MTTH.変換倍率,1) "
-        xSql = xSql & ",3) AS 対象期間入荷"
-        '--対象期間入荷金額
-        xSql = xSql & ",ISNULL(仕入伝票.店舗仕入金額,0)"
-        xSql = xSql & "+ISNULL(TMP_振替入庫.振替金額,0)"
-        xSql = xSql & "-ISNULL(TMP_振替出庫.振替金額,0)"
-        If apblnChkHaiki Then
-            xSql = xSql & "-ISNULL(GS.廃棄金額,0) "
-            Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget33")
-        End If
-        xSql = xSql & " AS 対象期間入荷金額"
-        '--今回棚卸数
-        If aplngHacchuTaniUseKubun = 1 Or aplngCookTaniUseKubun = 1 Then
-            '※棚卸単位優先かつ発注単位使用区分または調理単位使用区分にチェックがある場合、
-            '※棚卸入力([G_中間棚卸F])で入力された数量は、棚卸単位ではない可能性があるので、
-            '※[G_棚卸F]と[M_棚卸単位変換]から計算する必要がある
-            '※※入力数量と変換倍率が割り切れない場合、入力数量と変わる可能性あり
-            If apintNotInputDisplay = P_CON_DISPLAY_THEORETICAL_VALUE Then
-                '<未入力食材を理論値で表示する場合>
-                xSql = xSql & ",ROUND("
-                xSql = xSql & afCreateSQL_TheoreticalValue(1, xShimeNextYM, xKonTanaYM, xParameterList)
-                xSql = xSql & " * ISNULL(MTTH.変換倍率,1)"
-                xSql = xSql & " ,3) AS 今回棚卸数"
-                Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget34")
-            Else
-                xSql = xSql & ",ROUND(ISNULL(ISNULL(TMP_今回棚卸.棚卸数 * MTTH.変換倍率, TMP_今回棚卸.棚卸数),0),3) AS 今回棚卸数"
-                Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget35")
-            End If
-        Else
-            '※[G_棚卸F]から棚卸数を参照する場合（件数 > 1）があるので、真のほうの分岐と同じように計算する必要がある
-            If apintNotInputDisplay = P_CON_DISPLAY_THEORETICAL_VALUE Then
-                '<未入力食材を理論値で表示する場合>
-                xSql = xSql & ",CASE WHEN TMP_今回棚卸.中間棚卸件数 > 1 THEN"
-                xSql = xSql & "  ROUND("
-                xSql = xSql & afCreateSQL_TheoreticalValue(1, xShimeNextYM, xKonTanaYM, xParameterList)
-                xSql = xSql & " * ISNULL(MTTH.変換倍率,1)"
-                xSql = xSql & " ,3)"
-                xSql = xSql & " ELSE "
-                xSql = xSql & afCreateSQL_TheoreticalValue(1, xShimeNextYM, xKonTanaYM, xParameterList)
-                xSql = xSql & " END AS 今回棚卸数"
-                Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget34")
-            Else
-                xSql = xSql & ",CASE WHEN TMP_今回棚卸.中間棚卸件数 > 1 THEN"
-                xSql = xSql & "  ROUND(ISNULL(ISNULL(TMP_今回棚卸.棚卸数 * MTTH.変換倍率, TMP_今回棚卸.棚卸数),0),3)"
-                xSql = xSql & " ELSE "
-                xSql = xSql & "  ROUND(ISNULL(TMP_今回棚卸.棚卸数,0),3)"
-                xSql = xSql & " END AS 今回棚卸数"
-                Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget35")
-            End If
-        End If
-
-    End If
     
     '○FROM句
     '【M_企業食材】
@@ -1108,39 +577,11 @@ Dim xObjArgument
     xSql = xSql & "     ,[店舗CD]"
     xSql = xSql & "     ,[部門CD]"
     xSql = xSql & "     ,[企業食材CD]"
-    If xZenTanaYM < xShimeNextYM Then
-        '[前回棚卸の年月] < [G_在庫].[年月]→前回分の在庫情報は在庫履歴F
-        xSql = xSql & "     FROM [G_在庫履歴F] WITH(NOLOCK)"
-        xSql = xSql & "     WHERE [企業CD] = ?"
-        xSql = xSql & "     AND [年月] = ?"
-        Call xParameterList.AddNumeric(pKigyoCd, 8, 0)  
-        Call xParameterList.AddVarchar(xZenTanaYM, 7)    '前回棚卸日の年月
-        xSql = xSql & "     UNION"
-        xSql = xSql & "     SELECT"
-        xSql = xSql & "      [企業CD]"
-        xSql = xSql & "     ,[店舗CD]"
-        xSql = xSql & "     ,[部門CD]"
-        xSql = xSql & "     ,[企業食材CD]"
-        If xKonTanaYM < xShimeNextYM Then
-            '[今回棚卸の年月] < [G_在庫].[年月]→今回分の在庫情報も在庫履歴F
-            xSql = xSql & "     FROM [G_在庫履歴F] WITH(NOLOCK)"
-            xSql = xSql & "     WHERE [企業CD] = ?"
-            xSql = xSql & "     AND [年月] = ?"
-            Call xParameterList.AddNumeric(pKigyoCd, 8, 0)  
-            Call xParameterList.AddVarchar(xKonTanaYM, 7)  '今回棚卸日の年月
-        Else
-            '[今回棚卸の年月] >= [G_在庫].[年月]→今回分の在庫情報は在庫F
-            xSql = xSql & "     FROM [G_在庫F] WITH(NOLOCK)"
-            xSql = xSql & "     WHERE [企業CD] = ?"
-            Call xParameterList.AddNumeric(pKigyoCd, 8, 0)  
-        End If
-
-    Else
-        '[前回棚卸の年月] >= [G_在庫].[年月]→前回分、今回分ともに在庫情報は在庫F
-        xSql = xSql & "     FROM [G_在庫F] WITH(NOLOCK)"
-        xSql = xSql & "     WHERE [企業CD] = ?"
-        Call xParameterList.AddNumeric(pKigyoCd, 8, 0)  
-    End If
+    ' ★コピー元差分★ 当月翌月が登録対象なので G_在庫F 固定
+    '[前回棚卸の年月] >= [G_在庫].[年月]→前回分、今回分ともに在庫情報は在庫F
+    xSql = xSql & "     FROM [G_在庫F] WITH(NOLOCK)"
+    xSql = xSql & "     WHERE [企業CD] = ?"
+    Call xParameterList.AddNumeric(pKigyoCd, 8, 0)  
     xSql = xSql & "     ) AS MAIN_TABLE"
     '--[M_企業食材]
     xSql = xSql & "     LEFT JOIN [M_企業食材] AS MK WITH(NOLOCK)"
@@ -1160,308 +601,9 @@ Dim xObjArgument
     Call xParameterList.AddNumeric(pKigyoCd, 8, 0)
     xSql = xSql & " ) AS TBL_食材情報"
     
-    
-    '【G_在庫F(単価取得に使用)】
-    If vintTankaCalcKbn = P_CON_TANKA_CALC_MONTH_AVG And apintTankaCalcKbn_2 = P_CON_TANKA_CALC_2_TENPO Then
-        '単価計算区分 = 1(月別総平均単価) And 単価計算区分2=1(店舗単位)の場合
-        xSql = xSql & " LEFT JOIN [VG_在庫_店舗単位] AS GZ WITH(NOLOCK)"
-        xSql = xSql & " ON GZ.企業CD = TBL_食材情報.企業CD"
-        xSql = xSql & " AND GZ.企業食材CD = TBL_食材情報.企業食材CD"
-        xSql = xSql & " AND GZ.店舗CD = TBL_食材情報.店舗CD"
-    Else
-        '単価計算区分 <> 1(最終仕入単価 or マスタ単価) or 単価計算区分2=0(部門単位)の場合
-        xSql = xSql & " LEFT JOIN [VG_在庫] AS GZ WITH(NOLOCK)"
-        xSql = xSql & " ON GZ.企業CD = TBL_食材情報.企業CD"
-        xSql = xSql & " AND GZ.企業食材CD = TBL_食材情報.企業食材CD"
-        xSql = xSql & " AND GZ.店舗CD = TBL_食材情報.店舗CD"
-        xSql = xSql & " AND GZ.部門CD = TBL_食材情報.部門CD"
-    End If
-    
-    '【G_在庫F(理論在庫数の取得に使用)】
-    xSql = xSql & " LEFT JOIN [VG_在庫] AS GZ_数量 WITH(NOLOCK)"
-    xSql = xSql & " ON GZ_数量.企業CD = TBL_食材情報.企業CD"
-    xSql = xSql & " AND GZ_数量.企業食材CD = TBL_食材情報.企業食材CD"
-    xSql = xSql & " AND GZ_数量.店舗CD = TBL_食材情報.店舗CD"
-    xSql = xSql & " AND GZ_数量.部門CD = TBL_食材情報.部門CD"
-    
-    
-    '【M_大分類】
-    xSql = xSql & " LEFT JOIN [M_大分類] AS MD WITH(NOLOCK)"
-    xSql = xSql & " ON TBL_食材情報.企業CD   = MD.企業CD"
-    xSql = xSql & " AND TBL_食材情報.大分類CD = MD.大分類CD"
-    
-    '【M_中分類】
-    xSql = xSql & " LEFT JOIN [M_中分類] AS MC WITH(NOLOCK)"
-    xSql = xSql & " ON TBL_食材情報.企業CD   = MC.企業CD"
-    xSql = xSql & " AND TBL_食材情報.大分類CD = MC.大分類CD"
-    xSql = xSql & " AND TBL_食材情報.中分類CD = MC.中分類CD"
-    
-    If (apintKeihiKbn = 0) Then    '経費科目在庫計上区分＝0:(計上しない)
-        '【M_科目】
-        xSql = xSql & " LEFT JOIN [M_科目] AS MDK WITH(NOLOCK)"
-        xSql = xSql & " ON MD.企業CD = MDK.企業CD"
-        xSql = xSql & " AND MD.科目CD = MDK.科目CD"
-        Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget36")
-    End If
-    
-    
-    '【G_棚卸F(TMP_前回棚卸)】
-    xSql = xSql & " LEFT JOIN ("
-    xSql = xSql & " SELECT"
-    xSql = xSql & " [G_棚卸F].企業CD"
-    xSql = xSql & ",[G_棚卸F].店舗CD"
-    xSql = xSql & ",[G_棚卸F].企業食材CD"
-    xSql = xSql & ",[G_棚卸F].部門CD"
-    xSql = xSql & ",ISNULL([G_棚卸F].棚卸単価,0)   AS 棚卸単価"
-    If (apintTankaTani = 1) OR (apintTankaTani = 2 AND (aplngHacchuTaniUseKubun = 1 Or aplngCookTaniUseKubun = 1)) Then
-        '単価単位使用区分＝1:(単価単位使用) または 単価単位使用区分＝2:(棚卸単位優先) かつ 発注単位使用区分=1または調理単位使用区分=1
-        xSql = xSql & ",ISNULL([G_棚卸F].棚卸数,0)     AS 棚卸数"
-        xSql = xSql & ",ISNULL([G_棚卸F].棚卸金額,0)   AS 棚卸金額"
-        xSql = xSql & " FROM [G_棚卸F] WITH(NOLOCK)"
-        xSql = xSql & " WHERE [G_棚卸F].年月日 = ? "     '前回棚卸日
-        Call xParameterList.AddVarchar(apstrZenTanaDate, 10)
-    Else
-        '単価単位使用区分＝2:(棚卸単位優先)
-        '棚卸数：[G_中間棚卸F]にレコードが2件以上ある場合は[G_棚卸F]、1件の場合は[G_中間棚卸F]を参照する。
-        xSql = xSql & ",ISNULL(CASE WHEN TMP_中間棚卸.件数 > 1 THEN [G_棚卸F].棚卸数 ELSE TMP_中間棚卸.棚卸数 END,0) AS 棚卸数"
-        xSql = xSql & ",ISNULL([G_棚卸F].棚卸金額,0) AS 棚卸金額"
-        xSql = xSql & ",件数 AS 中間棚卸件数"
-        xSql = xSql & " FROM [G_棚卸F] WITH(NOLOCK)"
-        xSql = xSql & " LEFT JOIN ( " 
-        xSql = xSql & "     SELECT " 
-        xSql = xSql & "     COUNT(*) AS 件数 " 
-        xSql = xSql & "    ,MAX(ISNULL([棚卸数],0)) AS 棚卸数 " 
-        xSql = xSql & "    ,[企業CD] " 
-        xSql = xSql & "    ,[店舗CD] " 
-        xSql = xSql & "    ,[部門CD] " 
-        xSql = xSql & "    ,[年月日] " 
-        xSql = xSql & "    ,[企業食材CD] " 
-        xSql = xSql & "     FROM [G_中間棚卸F] WITH(NOLOCK) " 
-        xSql = xSql & "     GROUP BY " 
-        xSql = xSql & "     [企業CD] " 
-        xSql = xSql & "    ,[店舗CD] " 
-        xSql = xSql & "    ,[部門CD] " 
-        xSql = xSql & "    ,[年月日] " 
-        xSql = xSql & "    ,[企業食材CD] " 
-        xSql = xSql & "   ) AS TMP_中間棚卸 "
-        xSql = xSql & "    ON  TMP_中間棚卸.企業CD     = G_棚卸F.[企業CD] "
-        xSql = xSql & "    AND TMP_中間棚卸.店舗CD     = G_棚卸F.[店舗CD] "
-        xSql = xSql & "    AND TMP_中間棚卸.部門CD     = G_棚卸F.[部門CD] "
-        xSql = xSql & "    AND TMP_中間棚卸.年月日     = G_棚卸F.[年月日] "
-        xSql = xSql & "    AND TMP_中間棚卸.企業食材CD = G_棚卸F.[企業食材CD] "
-        xSql = xSql & " WHERE [G_棚卸F].年月日 = ? "     '前回棚卸日
-        Call xParameterList.AddVarchar(apstrZenTanaDate, 10)
-        xSql = xSql & "   AND TMP_中間棚卸.件数 > 0 "    'INNER JOINと同じ動きをしたいため、[G_中間棚卸F]が無いものは除外。
-    End If
-    xSql = xSql & ") AS TMP_前回棚卸"
-    xSql = xSql & "  ON TBL_食材情報.企業CD = TMP_前回棚卸.企業CD"
-    xSql = xSql & " AND TBL_食材情報.店舗CD = TMP_前回棚卸.店舗CD"
-    xSql = xSql & " AND TBL_食材情報.企業食材CD = TMP_前回棚卸.企業食材CD"
-    xSql = xSql & " AND TBL_食材情報.部門CD = TMP_前回棚卸.部門CD "
-    
-    
-    '【G_棚卸F(TMP_今回棚卸)】
-    xSql = xSql & " LEFT JOIN ("
-    xSql = xSql & " SELECT"
-    xSql = xSql & " [G_棚卸F].企業CD"
-    xSql = xSql & ",[G_棚卸F].店舗CD"
-    xSql = xSql & ",[G_棚卸F].企業食材CD"
-    xSql = xSql & ",[G_棚卸F].部門CD"
-    xSql = xSql & ",ISNULL([G_棚卸F].棚卸単価,0)   AS 棚卸単価"
-    If (apintTankaTani = 1) OR (apintTankaTani = 2 AND (aplngHacchuTaniUseKubun = 1 Or aplngCookTaniUseKubun = 1)) Then
-        '単価単位使用区分＝1:(単価単位使用) または 単価単位使用区分＝2:(棚卸単位優先) かつ 発注単位使用区分=1または調理単位使用区分=1
-        xSql = xSql & ",ISNULL([G_棚卸F].棚卸数,0)     AS 棚卸数"
-        xSql = xSql & ",ISNULL([G_棚卸F].棚卸金額,0)   AS 棚卸金額"
-        xSql = xSql & " FROM G_棚卸F WITH(NOLOCK)"
-        xSql = xSql & " WHERE [G_棚卸F].年月日 = ? "     '今回棚卸日
-        Call xParameterList.AddVarchar(apstrKonTanaDate, 10)
-    Else
-        '単価単位使用区分＝2:(棚卸単位優先)
-        '棚卸数：[G_中間棚卸F]にレコードが2件以上ある場合は[G_棚卸F]、1件の場合は[G_中間棚卸F]を参照する。
-        xSql = xSql & ",ISNULL(CASE WHEN TMP_中間棚卸.件数 > 1 THEN [G_棚卸F].棚卸数 ELSE TMP_中間棚卸.棚卸数 END,0) AS 棚卸数"
-        xSql = xSql & ",ISNULL([G_棚卸F].棚卸金額,0) AS 棚卸金額"
-        xSql = xSql & ",件数 AS 中間棚卸件数"
-        xSql = xSql & " FROM [G_棚卸F] WITH(NOLOCK)"
-        xSql = xSql & " LEFT JOIN ( " 
-        xSql = xSql & "     SELECT " 
-        xSql = xSql & "     COUNT(*) AS 件数 " 
-        xSql = xSql & "    ,MAX(ISNULL([棚卸数],0)) AS 棚卸数 " 
-        xSql = xSql & "    ,[企業CD] " 
-        xSql = xSql & "    ,[店舗CD] " 
-        xSql = xSql & "    ,[部門CD] " 
-        xSql = xSql & "    ,[年月日] " 
-        xSql = xSql & "    ,[企業食材CD] " 
-        xSql = xSql & "     FROM [G_中間棚卸F] WITH(NOLOCK) " 
-        xSql = xSql & "     GROUP BY " 
-        xSql = xSql & "     [企業CD] " 
-        xSql = xSql & "    ,[店舗CD] " 
-        xSql = xSql & "    ,[部門CD] " 
-        xSql = xSql & "    ,[年月日] " 
-        xSql = xSql & "    ,[企業食材CD] " 
-        xSql = xSql & "   ) AS TMP_中間棚卸 "
-        xSql = xSql & "    ON  TMP_中間棚卸.企業CD     = G_棚卸F.[企業CD] "
-        xSql = xSql & "    AND TMP_中間棚卸.店舗CD     = G_棚卸F.[店舗CD] "
-        xSql = xSql & "    AND TMP_中間棚卸.部門CD     = G_棚卸F.[部門CD] "
-        xSql = xSql & "    AND TMP_中間棚卸.年月日     = G_棚卸F.[年月日] "
-        xSql = xSql & "    AND TMP_中間棚卸.企業食材CD = G_棚卸F.[企業食材CD] "
-        xSql = xSql & " WHERE [G_棚卸F].年月日 = ? "     '今回棚卸日
-        Call xParameterList.AddVarchar(apstrKonTanaDate, 10)
-        xSql = xSql & "   AND TMP_中間棚卸.件数 > 0 "    'INNER JOINと同じ動きをしたいため、[G_中間棚卸F]が無いものは除外。
-    End If
-    xSql = xSql & ") AS TMP_今回棚卸"
-    xSql = xSql & "  ON TBL_食材情報.企業CD = TMP_今回棚卸.企業CD"
-    xSql = xSql & " AND TBL_食材情報.店舗CD = TMP_今回棚卸.店舗CD"
-    xSql = xSql & " AND TBL_食材情報.企業食材CD = TMP_今回棚卸.企業食材CD"
-    xSql = xSql & " AND TBL_食材情報.部門CD = TMP_今回棚卸.部門CD "
+    ' ★コピー元差分★ WHERE句に含まれない不要な「LEFT JOIN テーブル」を削除
 
-    
-    '【SVG_棚卸分析比較表2015_仕入(仕入伝票)】
-    xSql = xSql & " LEFT JOIN SVG_棚卸分析比較表2015_仕入 AS 仕入伝票 WITH(NOLOCK)"
-    xSql = xSql & "  ON 仕入伝票.作成日時 = ?"
-    xSql = xSql & " AND 仕入伝票.AspitID = ?"
-    Call xParameterList.AddVarchar(apstrSysDate, 19)
-    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)
-    xSql = xSql & " AND TBL_食材情報.企業CD = 仕入伝票.企業CD "
-    xSql = xSql & " AND TBL_食材情報.店舗CD = 仕入伝票.店舗CD "
-    xSql = xSql & " AND TBL_食材情報.部門CD = 仕入伝票.部門CD "
-    xSql = xSql & " AND TBL_食材情報.企業食材CD = 仕入伝票.企業食材CD "
-    
-    '【G_振替F(TMP_振替入庫)】
-    xSql = xSql & " LEFT JOIN ("
-    xSql = xSql & " SELECT"
-    xSql = xSql & " G_振替F.企業CD"
-    xSql = xSql & ",G_振替F.振替先店舗CD"
-    xSql = xSql & ",G_振替F.振替先部門CD"
-    xSql = xSql & ",G_振替F.企業食材CD"
-    xSql = xSql & ",SUM(ISNULL(G_振替F.振替数量,0)) as 振替数量"
-    xSql = xSql & ",SUM(ISNULL(G_振替F.振替金額,0)) as 振替金額"
-    xSql = xSql & " FROM G_振替F "
-    If (apintKeihiKbn = 0) Then    '経費科目在庫計上区分＝0:(計上しない)
-        xSql = xSql & " LEFT JOIN M_科目 WITH (NOLOCK) "
-        xSql = xSql & " ON  G_振替F.企業CD = M_科目.企業CD "
-        xSql = xSql & " AND G_振替F.科目CD = M_科目.科目CD "
-        xSql = xSql & " LEFT JOIN M_企業食材 WITH (NOLOCK) "
-        xSql = xSql & " ON  G_振替F.企業CD =  M_企業食材.企業CD "
-        xSql = xSql & " AND G_振替F.企業食材CD = M_企業食材.企業食材CD "
-        xSql = xSql & " LEFT JOIN M_大分類 WITH (NOLOCK) "
-        xSql = xSql & " ON  G_振替F.企業CD   = M_大分類.企業CD "
-        xSql = xSql & " AND M_企業食材.大分類CD = M_大分類.大分類CD "
-        xSql = xSql & " LEFT JOIN M_科目 AS MDK WITH (NOLOCK) "
-        xSql = xSql & " ON  M_大分類.企業CD   = MDK.企業CD "
-        xSql = xSql & " AND M_大分類.科目CD = MDK.科目CD "
-        Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget42")
-    End If
-    xSql = xSql & " WHERE G_振替F.振替日 BETWEEN ? AND ? "
-    Call xParameterList.AddVarchar(apstrKikanFr, 10)
-    Call xParameterList.AddVarchar(apstrKikanTo, 10)
-    If (apintKeihiKbn = 0) Then    '経費科目在庫計上区分＝0:(計上しない)
-        xSql = xSql & "AND ISNULL(M_科目.経費区分, MDK.経費区分) <> 1 "
-    End If
-    '--※配送部門は振替入庫を加味しない
-    xSql = xSql & "AND NOT EXISTS ("
-    xSql = xSql & "     SELECT * FROM M_店舗"
-    xSql = xSql & "     WHERE M_店舗.企業CD = G_振替F.企業CD"
-    xSql = xSql & "     AND M_店舗.店舗CD = G_振替F.振替先店舗CD"
-    xSql = xSql & "     AND M_店舗.店舗区分 = 2"
-    xSql = xSql & "    )"
-    xSql = xSql & " GROUP BY"
-    xSql = xSql & " G_振替F.企業CD"
-    xSql = xSql & ",G_振替F.振替先店舗CD"
-    xSql = xSql & ",G_振替F.振替先部門CD"
-    xSql = xSql & ",G_振替F.企業食材CD"
-    xSql = xSql & ") AS TMP_振替入庫 "
-    xSql = xSql & " ON   TBL_食材情報.企業CD = TMP_振替入庫.企業CD "
-    xSql = xSql & " AND  TBL_食材情報.店舗CD = TMP_振替入庫.振替先店舗CD "
-    xSql = xSql & " AND  TBL_食材情報.部門CD = TMP_振替入庫.振替先部門CD "
-    xSql = xSql & " AND  TBL_食材情報.企業食材CD = TMP_振替入庫.企業食材CD "
-    
-    '【G_振替F(TMP_振替出庫)】
-    xSql = xSql & " LEFT JOIN ("
-    xSql = xSql & " SELECT"
-    xSql = xSql & " G_振替F.企業CD"
-    xSql = xSql & ",G_振替F.振替元店舗CD"
-    xSql = xSql & ",G_振替F.振替元部門CD"
-    xSql = xSql & ",G_振替F.企業食材CD"
-    xSql = xSql & ",SUM(ISNULL(G_振替F.振替数量,0)) as 振替数量"
-    xSql = xSql & ",SUM(ISNULL(G_振替F.振替金額,0)) as 振替金額"
-    xSql = xSql & " FROM G_振替F "
-    If (apintKeihiKbn = 0) Then    '経費科目在庫計上区分＝0:(計上しない)
 
-        xSql = xSql & " LEFT JOIN S_振替伝票HF WITH (NOLOCK) "
-        xSql = xSql & " ON   G_振替F.企業CD = S_振替伝票HF.企業CD "
-        xSql = xSql & " AND  G_振替F.振替伝票番号 = S_振替伝票HF.振替伝票番号 "
-        xSql = xSql & " LEFT JOIN M_企業食材 WITH (NOLOCK) "
-        xSql = xSql & " ON  G_振替F.企業CD =  M_企業食材.企業CD "
-        xSql = xSql & " AND G_振替F.企業食材CD = M_企業食材.企業食材CD "
-        xSql = xSql & " LEFT JOIN M_大分類 WITH (NOLOCK) "
-        xSql = xSql & " ON  M_企業食材.企業CD =  M_大分類.企業CD "
-        xSql = xSql & " AND M_企業食材.大分類CD = M_大分類.大分類CD "
-        xSql = xSql & " LEFT JOIN VM_食材分類別科目 "
-        xSql = xSql & " ON   VM_食材分類別科目.企業CD = S_振替伝票HF.企業CD "
-        xSql = xSql & " AND  VM_食材分類別科目.店舗CD = S_振替伝票HF.振替元店舗CD "
-        xSql = xSql & " AND  VM_食材分類別科目.部門CD = S_振替伝票HF.振替元部門CD "
-        xSql = xSql & " AND  VM_食材分類別科目.大分類CD = M_企業食材.大分類CD "
-        xSql = xSql & " AND  VM_食材分類別科目.中分類CD = M_企業食材.中分類CD "
-        xSql = xSql & " LEFT JOIN M_科目 WITH (NOLOCK) "
-        xSql = xSql & " ON   M_科目.企業CD = G_振替F.企業CD "
-        xSql = xSql & " AND CASE WHEN IsNull(S_振替伝票HF.振替元科目CD, G_振替F.科目CD) <> 0"
-        xSql = xSql & "          THEN IsNull(S_振替伝票HF.振替元科目CD, G_振替F.科目CD)"
-        xSql = xSql & "          ELSE IsNull(VM_食材分類別科目.科目CD, M_大分類.科目CD)"
-        xSql = xSql & "     END = M_科目.科目CD"
-        Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget44")
-    End If
-    xSql = xSql & " WHERE G_振替F.振替日 BETWEEN ? AND ? "
-    Call xParameterList.AddVarchar(apstrKikanFr, 10)
-    Call xParameterList.AddVarchar(apstrKikanTo, 10)
-    If (apintKeihiKbn = 0) Then    '経費科目在庫計上区分＝0:(計上しない)
-        xSql = xSql & "AND M_科目.経費区分 <> 1 "
-    End If
-    '--※配送部門は振替出庫を加味しない
-    xSql = xSql & "AND NOT EXISTS ("
-    xSql = xSql & "     SELECT * FROM M_店舗"
-    xSql = xSql & "     WHERE M_店舗.企業CD = G_振替F.企業CD"
-    xSql = xSql & "     AND M_店舗.店舗CD = G_振替F.振替元店舗CD"
-    xSql = xSql & "     AND M_店舗.店舗区分 = 2"
-    xSql = xSql & "    )"
-    xSql = xSql & " GROUP BY"
-    xSql = xSql & " G_振替F.企業CD"
-    xSql = xSql & ",G_振替F.振替元店舗CD"
-    xSql = xSql & ",G_振替F.振替元部門CD"
-    xSql = xSql & ",G_振替F.企業食材CD"
-    xSql = xSql & ") AS TMP_振替出庫 "
-    xSql = xSql & " ON  TBL_食材情報.企業CD = TMP_振替出庫.企業CD "
-    xSql = xSql & " AND TBL_食材情報.店舗CD = TMP_振替出庫.振替元店舗CD "
-    xSql = xSql & " AND TBL_食材情報.部門CD = TMP_振替出庫.振替元部門CD "
-    xSql = xSql & " AND TBL_食材情報.企業食材CD = TMP_振替出庫.企業食材CD "
-    
-    If apblnChkHaiki Then    '入出庫数量から廃棄数量を差し引く
-        '【G_食材廃棄F(GS)】
-        xSql = xSql & " LEFT JOIN ("
-        xSql = xSql & " SELECT"
-        xSql = xSql & " 企業CD "
-        xSql = xSql & ",店舗CD "
-        xSql = xSql & ",部門CD "
-        xSql = xSql & ",企業食材CD "
-        xSql = xSql & ",SUM(ISNULL(廃棄数量,0)) AS 廃棄数量 "
-        xSql = xSql & ",SUM(ISNULL(廃棄金額,0)) AS 廃棄金額 "
-        xSql = xSql & " FROM [G_食材廃棄F] WITH (NOLOCK) "
-        xSql = xSql & " WHERE 廃棄日 BETWEEN ? AND ? "
-        Call xParameterList.AddVarchar(apstrKikanFr, 10)
-        Call xParameterList.AddVarchar(apstrKikanTo, 10)
-        xSql = xSql & " GROUP BY "
-        xSql = xSql & " 企業CD "
-        xSql = xSql & ",店舗CD "
-        xSql = xSql & ",部門CD "
-        xSql = xSql & " ,企業食材CD "
-        xSql = xSql & " ) AS GS "
-        xSql = xSql & " ON TBL_食材情報.企業CD = GS.企業CD "
-        xSql = xSql & " AND TBL_食材情報.店舗CD = GS.店舗CD "
-        xSql = xSql & " AND TBL_食材情報.部門CD = GS.部門CD "
-        xSql = xSql & "AND TBL_食材情報.企業食材CD = GS.企業食材CD "
-    End If
-    
-    
-    
     '【M_業者企業食材(MG)】
     xSql = xSql & " LEFT JOIN ("
     xSql = xSql & " SELECT DISTINCT"
@@ -1503,86 +645,12 @@ Dim xObjArgument
     Call xParameterList.AddVarchar(apstrKonTanaDate, 10)    '今回棚卸日
     xSql = xSql & " LEFT JOIN M_業者企業食材 AS MG WITH (NOLOCK)"
     xSql = xSql & " ON MG.食材ID = WK_食材単価.食材ID"
-    xSql = xSql & " LEFT JOIN [M_企業仕入先] WITH(NOLOCK)"
-    xSql = xSql & " ON [M_企業仕入先].[企業CD] = TBL_食材情報.[企業CD]"
-    xSql = xSql & " AND [M_企業仕入先].[仕入先CD] = MG.[業者CD]"
-    
-    If vintTankaCalcKbn = P_CON_TANKA_CALC_MASTER Then
-    '◆単価計算区分＝マスタ単価の場合のみ
-        
-        '共通SQL関数用オブジェクト生成
-        Set xObjArgument = New Argument_TenpoShiyoShokuzai
-        xObjArgument.Select_KigyoItem = True
-        xObjArgument.Select_ShiiresakiItem = True
-        xObjArgument.Select_BaikaItem = True
-        
-        xSql = xSql & " LEFT JOIN ( " & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS TEMP_前回棚卸日マスタ単価"
-        xSql = xSql & " ON  TEMP_前回棚卸日マスタ単価.企業CD = TBL_食材情報.[企業CD] "
-        xSql = xSql & " AND TEMP_前回棚卸日マスタ単価.店舗CD = TBL_食材情報.[店舗CD]  "
-        xSql = xSql & " AND TEMP_前回棚卸日マスタ単価.企業食材CD = TBL_食材情報.[企業食材CD] " 
-        xSql = xSql & " AND TEMP_前回棚卸日マスタ単価.[開始日] <= ? "   
-        xSql = xSql & " AND TEMP_前回棚卸日マスタ単価.[終了日] > ? "
-        Call xParameterList.AddVarchar(apstrZenTanaDate, 10)    '前回棚卸日
-        Call xParameterList.AddVarchar(apstrZenTanaDate, 10)    '前回棚卸日
-        
-        xSql = xSql & " LEFT JOIN ( " & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS TEMP_今回棚卸日マスタ単価"
-        xSql = xSql & " ON  TEMP_今回棚卸日マスタ単価.企業CD = TBL_食材情報.[企業CD] "
-        xSql = xSql & " AND TEMP_今回棚卸日マスタ単価.店舗CD = TBL_食材情報.[店舗CD]  "
-        xSql = xSql & " AND TEMP_今回棚卸日マスタ単価.企業食材CD = TBL_食材情報.[企業食材CD] " 
-        xSql = xSql & " AND TEMP_今回棚卸日マスタ単価.[開始日] <= ? "   
-        xSql = xSql & " AND TEMP_今回棚卸日マスタ単価.[終了日] > ? "
-        
-        Call xParameterList.AddVarchar(apstrKonTanaDate, 10)    '今回棚卸日
-        Call xParameterList.AddVarchar(apstrKonTanaDate, 10)    '今回棚卸日
-        
-        
-        Set xObjArgument = Nothing
-        Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget46")
-    End If
-    
-    
+
     '【M_単位(TMP_単価単位)】
     xSql = xSql & " LEFT JOIN M_単位 AS TMP_単価単位 WITH (NOLOCK) "
     xSql = xSql & " ON MG.単価単位 = TMP_単価単位.単位CD "
-    '【M_単位(TMP_半製品単位)】
-    xSql = xSql & " LEFT JOIN M_単位 AS TMP_半製品単位 WITH (NOLOCK) "
-    xSql = xSql & " ON TBL_食材情報.本部在庫単位 = TMP_半製品単位.単位CD "
     
-    
-    If (apintTankaTani = 2) Then        '単価単位使用区分＝2:(棚卸単位優先)
-        '【M_棚卸単位変換(MTTH)】
-        xSql = xSql & " LEFT JOIN M_棚卸単位変換 AS MTTH WITH (NOLOCK)"
-        xSql = xSql & " ON   TBL_食材情報.企業CD = MTTH.企業CD "
-        xSql = xSql & " AND  TBL_食材情報.企業食材CD = MTTH.企業食材CD "
-        xSql = xSql & " AND  IsNull(MG.業者CD, 0) = MTTH.仕入先CD "
-        xSql = xSql & " AND  TBL_食材情報.配送部門CD = MTTH.配送部門CD "
-        xSql = xSql & " AND  IsNull(MG.業者食材CD, '') = MTTH.業者食材CD "
-        '【M_単位(TMP_棚卸単位)】
-        xSql = xSql & " LEFT JOIN M_単位 AS TMP_棚卸単位 WITH (NOLOCK) "
-        xSql = xSql & " ON TMP_棚卸単位.単位CD = MTTH.変換後単価単位  "
-        Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget47")
-    End If
-    
-    '【G_在庫履歴F(在庫履歴_前回)】
-    xSql = xSql & " LEFT JOIN [G_在庫履歴F] AS 在庫履歴_前回 WITH(NOLOCK)"
-    xSql = xSql & " ON 在庫履歴_前回.[企業CD] = TBL_食材情報.[企業CD]"
-    xSql = xSql & " AND 在庫履歴_前回.[店舗CD] = TBL_食材情報.[店舗CD]"
-    xSql = xSql & " AND 在庫履歴_前回.[部門CD] = TBL_食材情報.[部門CD]"
-    xSql = xSql & " AND 在庫履歴_前回.[企業食材CD] = TBL_食材情報.[企業食材CD]"
-    xSql = xSql & " AND 在庫履歴_前回.[年月] = ?"
-    Call xParameterList.AddVarchar(xZenTanaYM, 7)    '前回棚卸日の年月
-    '【G_在庫履歴F(在庫履歴_今回)】
-    xSql = xSql & " LEFT JOIN [G_在庫履歴F] AS 在庫履歴_今回 WITH(NOLOCK)"
-    xSql = xSql & " ON 在庫履歴_今回.[企業CD] = TBL_食材情報.[企業CD]"
-    xSql = xSql & " AND 在庫履歴_今回.[店舗CD] = TBL_食材情報.[店舗CD]"
-    xSql = xSql & " AND 在庫履歴_今回.[部門CD] = TBL_食材情報.[部門CD]"
-    xSql = xSql & " AND 在庫履歴_今回.[企業食材CD] = TBL_食材情報.[企業食材CD]"
-    xSql = xSql & " AND 在庫履歴_今回.[年月] = ?"
-    Call xParameterList.AddVarchar(xKonTanaYM, 7)    '今回棚卸日の年月
-    
-    
-    
-    
+
     '○WHERE句
     xSql = xSql & " WHERE TBL_食材情報.企業CD = ?"
     Call xParameterList.AddNumeric(pKigyoCd, 8, 0)
@@ -1679,79 +747,42 @@ Dim xObjArgument
     xSql = xSql & ") AS BASE_TABLE"
     
     '○GROUP BY句
-    '*********************************************
-    '*●ここで、部門計を出力するかどうかで集計を行う
-    '*********************************************
+    ' ★コピー元差分★ W_在庫単価計算対象 に必要な項目のみ
     xSql = xSql & " GROUP BY"
     xSql = xSql & " BASE_TABLE.企業CD"
     xSql = xSql & ",BASE_TABLE.店舗CD"
-    If apblnOutputBumon Then
-        xSql = xSql & ",BASE_TABLE.部門CD"
-        xSql = xSql & ",BASE_TABLE.部門名称"
-    End If
-    xSql = xSql & ",BASE_TABLE.大分類CD"
-    xSql = xSql & ",BASE_TABLE.大分類名称"
-    xSql = xSql & ",BASE_TABLE.中分類CD"
-    xSql = xSql & ",BASE_TABLE.中分類名称"
+    xSql = xSql & ",BASE_TABLE.部門CD"
     xSql = xSql & ",BASE_TABLE.企業食材CD"
-    xSql = xSql & ",BASE_TABLE.企業食材名称"
-    xSql = xSql & ",BASE_TABLE.単位名称"
-    xSql = xSql & ",BASE_TABLE.消費税区分"
-    xSql = xSql & ",BASE_TABLE.新消費税区分"
-    xSql = xSql & ",BASE_TABLE.新消費税区分開始日"
-    xSql = xSql & ",BASE_TABLE.消費税率区分"
-    xSql = xSql & ",BASE_TABLE.消費税端数処理区分"
     
     '○HAVING句
-    xSql = xSql & " HAVING ("
-    xSql = xSql & "     SUM(BASE_TABLE.前回棚卸数) <> 0"
-    xSql = xSql & "  OR SUM(BASE_TABLE.今回棚卸数) <> 0"
-    xSql = xSql & "  OR SUM(BASE_TABLE.前回棚卸数 + BASE_TABLE.対象期間入荷 - BASE_TABLE.今回棚卸数) <> 0"
-    xSql = xSql & ")"
-    If apblnShowOnlyNotInput Then       '今回棚卸未入力の食材のみ表示
-        xSql = xSql & " AND MIN(BASE_TABLE.今回棚卸未入力) = 1"
-        Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget67")
-    End If
-    If apblnShowOnlyInputted Then       '今回未入力の食材を含まない
-        xSql = xSql & " AND MIN(BASE_TABLE.今回棚卸未入力) <> 1"
-        Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget68")
-    End If
-    If apblnShowOnlyNumMinus Then       '使用数量がマイナスの食材のみ表示
-        xSql = xSql & " AND SUM(BASE_TABLE.前回棚卸数 + BASE_TABLE.対象期間入荷 - BASE_TABLE.今回棚卸数) < 0"
-        Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget69")
-    End If
-    If apblnShowOnlyDiffTanka Then      '前回単価と今回単価の差が？？％より大きい食材のみ表示
-        '今回単価 > 前回単価の場合：前回単価=0 or (今回単価/前回単価) - 1 > apintDiffRate / 100
-        '今回単価 <= 前回単価の場合：今回単価=0 or (前回単価/今回単価) - 1 > apintDiffRate / 100
-        xSql = xSql & " AND (CASE WHEN MAX(" & afCreateSQL_GetBaseTableTanka("今回単価",xKonTanaYM,xShimeNextYM,xParameterList) & ") > MAX(" & afCreateSQL_GetBaseTableTanka("前回単価",xZenTanaYM,xShimeNextYM,xParameterList) & ")"
-        xSql = xSql & "          THEN CASE WHEN MAX(" & afCreateSQL_GetBaseTableTanka("前回単価",xZenTanaYM,xShimeNextYM,xParameterList) & ") = 0 THEN ?"
-        Call xParameterList.AddInteger(apintDiffRate +1)   '指定％+1(前回単価=0の場合は必ず対象に含まれるようにする)
-        xSql = xSql & "                    ELSE (MAX(" & afCreateSQL_GetBaseTableTanka("今回単価",xKonTanaYM,xShimeNextYM,xParameterList) & ")/MAX(" & afCreateSQL_GetBaseTableTanka("前回単価",xZenTanaYM,xShimeNextYM,xParameterList) & ")) - 1"
-        xSql = xSql & "                    END"
-        '今回、前回ともに単価0の場合は対象外
-        xSql = xSql & "          ELSE CASE WHEN MAX(" & afCreateSQL_GetBaseTableTanka("今回単価",xKonTanaYM,xShimeNextYM,xParameterList) & ") = 0 AND MAX(" & afCreateSQL_GetBaseTableTanka("前回単価",xZenTanaYM,xShimeNextYM,xParameterList) & ") = 0 THEN 0"
-        xSql = xSql & "                    WHEN MAX(" & afCreateSQL_GetBaseTableTanka("今回単価",xKonTanaYM,xShimeNextYM,xParameterList) & ") = 0 AND MAX(" & afCreateSQL_GetBaseTableTanka("前回単価",xZenTanaYM,xShimeNextYM,xParameterList) & ") > 0 THEN ?"
-        Call xParameterList.AddInteger(apintDiffRate +1)   '指定％+1(前回単価>0かつ今回単価=0の場合は必ず対象に含まれるようにする)
-        xSql = xSql & "                    ELSE (MAX(" & afCreateSQL_GetBaseTableTanka("前回単価",xZenTanaYM,xShimeNextYM,xParameterList) & ")/MAX(" & afCreateSQL_GetBaseTableTanka("今回単価",xKonTanaYM,xShimeNextYM,xParameterList) & ")) - 1"
-        xSql = xSql & "                    END"
-        xSql = xSql & "          END) > ?"
-        Call xParameterList.AddMoney(apintDiffRate/100)    '指定％/100
-        Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget70")
-    End If
+    ' ★コピー元差分★ HAVING句不要
     
-    Call csSQLMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget1", xSql, xParameterList)
+    
+    Call csSQLMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afCreateWZaikoTankaCalculateTarget", xSql, xParameterList)
     
     xParameterList.CommandTimeout = 120 'タイムアウト時間延長
+    
     'INSERT実行
-    If Not(cfExecSql_Param(xSql, xParameterList, xRcdCount, "afCreateWZaikoTankaCalculateTarget(ajax_kick_zaikoTankaBatch.asp)", apstrLogName, apblnConst_DebugMode)) Then
-        'DBアクセスエラー
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afCreateWZaikoTankaCalculateTarget(ajax_kick_zaikoTankaBatch.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        rWorkCount = xDBResult.RecordCnt
+    Case Else
+        'SQL_NG
+        If xDBResult.IsSystemRetryPossible() Then
+            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            apintResultCode = G_CON_RESULT_CODE_NG
+        End If
         Set xParameterList = Nothing
-        apintResult = SQL_NG
+        Set xObjArgument = Nothing
         Exit Function
-    End If
+    End Select
     
     Set xParameterList = Nothing
+    Set xObjArgument = Nothing
     
+
     afCreateWZaikoTankaCalculateTarget = True
     
 End Function
