@@ -240,13 +240,8 @@ Dim xTempDate
         xTemp = xTemp & ",apintBumonMode=" & apintBumonMode
         Call csOutputLogDebug("asMain_MeisaiSearch(meisai_ajax_search.asp)", xTemp, apblnConst_DebugMode)
     End If
-    xCreateDateTime = cfFormatDateTime(Now)
-    
-    '操作監視履歴(検索開始)
-    If PG_KANSHI="ON" Then
-        Call cfSrchWriteLog_Param(xCreateDateTime)
-    End If
-    
+    '直前で在庫単価計算共通バッチが実行された場合、apstrExeKickDateTime で操作監視履歴が開始済み
+    xCreateDateTime = cfIIf(apstrExeKickDateTime <> "", Left(apstrExeKickDateTime, 19), cfFormatDateTime(Now))
     
     'Wk作成ﾌﾗｸﾞがONの場合のみWk作成処理を実施
     If apintWkCreate = 1 Then
@@ -387,6 +382,13 @@ Dim xTempDate
         If Not(afMakeWk_Gokei()) Then
             Call asErrEnd()
         End If
+    Else
+        
+        '操作監視履歴(検索開始)
+        If PG_KANSHI="ON" Then
+            Call cfSrchWriteLog_Param(xCreateDateTime)
+        End If
+
     End If
     
     '--------------------------------------------------------

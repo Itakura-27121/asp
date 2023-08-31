@@ -226,6 +226,11 @@ Sub asAjaxMain()
     If xblnIsKick Then
         'バッチ実行
 
+        '操作監視履歴(開始)
+        If PG_KANSHI="ON" Then
+            Call cfSrchWriteLog_Param(Left(apstrExeKickDateTime, 19))
+        End If
+
         '--------------------------------------------------------
         ' W_在庫単価計算対象 登録
         '--------------------------------------------------------
