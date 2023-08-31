@@ -4410,7 +4410,7 @@ On Error Resume Next
 			Case P_CON_SHOKUZAITANNI_TANKA
 				'”­’”—Ê * ”­’“ü” [¬”‘æ4ˆÊŽlŽÌŒÜ“ü]
 				xSuuryoSql = xSuuryoSql & " ROUND( "
-				xSuuryoSql = xSuuryoSql & "         S_“üo‰×—\’è“`•[MF.”­’”—Ê * ISNULL(”­’“ü”, 1) "
+				xSuuryoSql = xSuuryoSql & "         S_“üo‰×—\’è“`•[MF.”­’”—Ê * COALESCE(S_Ä°Î°”­’“`•[•t‰Áî•ñMF.”­’’PˆÊ”, ”­’“ü”, 1) "
 				xSuuryoSql = xSuuryoSql & "      , 3 ) "
 			Case P_CON_SHOKUZAITANNI_HACCHU
 				'[¬”‘æ2ˆÊŽlŽÌŒÜ“ü]
@@ -4639,12 +4639,12 @@ On Error Resume Next
 		Case P_CON_SHOKUZAITANNI_HACCHU
 			xSql = xSql & "  LEFT JOIN M_’PˆÊ"
 			xSql = xSql & "    ON VM_Šé‹Æ“X•ÜHÞ.”­’’PˆÊ = M_’PˆÊ.’PˆÊCD"
-			xSql = xSql & "  LEFT JOIN S_Ä°Î°”­’“`•[•t‰Áî•ñMF"
-			xSql = xSql & "    ON S_“üo‰×—\’è“`•[HF.Šé‹Æ“`•[”Ô† = S_Ä°Î°”­’“`•[•t‰Áî•ñMF.Šé‹Æ“`•[”Ô†"
-			xSql = xSql & "   AND S_“üo‰×—\’è“`•[HF.Šé‹ÆCD = S_Ä°Î°”­’“`•[•t‰Áî•ñMF.Šé‹ÆCD"
-			xSql = xSql & "   AND S_“üo‰×—\’è“`•[MF.s”Ô† = S_Ä°Î°”­’“`•[•t‰Áî•ñMF.s”Ô†"
-			xSql = xSql & "   AND RTRIM(LTRIM(S_Ä°Î°”­’“`•[•t‰Áî•ñMF.”­’’PˆÊ)) <> '' "
 	End Select
+    xSql = xSql & "  LEFT JOIN S_Ä°Î°”­’“`•[•t‰Áî•ñMF"
+	xSql = xSql & "    ON S_“üo‰×—\’è“`•[HF.Šé‹Æ“`•[”Ô† = S_Ä°Î°”­’“`•[•t‰Áî•ñMF.Šé‹Æ“`•[”Ô†"
+	xSql = xSql & "   AND S_“üo‰×—\’è“`•[HF.Šé‹ÆCD = S_Ä°Î°”­’“`•[•t‰Áî•ñMF.Šé‹ÆCD"
+	xSql = xSql & "   AND S_“üo‰×—\’è“`•[MF.s”Ô† = S_Ä°Î°”­’“`•[•t‰Áî•ñMF.s”Ô†"
+	xSql = xSql & "   AND RTRIM(LTRIM(S_Ä°Î°”­’“`•[•t‰Áî•ñMF.”­’’PˆÊ)) <> '' "
 	xSql = xSql & "  LEFT JOIN"
 	xSql = xSql & "       M_•”–å"
 	xSql = xSql & "    ON S_“üo‰×—\’è“`•[HF.Šé‹ÆCD = M_•”–å.Šé‹ÆCD"
