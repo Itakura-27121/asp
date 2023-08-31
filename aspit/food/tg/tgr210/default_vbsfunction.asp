@@ -1455,6 +1455,11 @@ afCreateSVGTanaoroshiItiranhyo2014_Rironchi = False
 		    xSql = xSql & "    AND W_在庫単価計算対象.店舗CD     = TMP_在庫F.[店舗CD]  "
 		    xSql = xSql & "    AND W_在庫単価計算対象.部門CD     = TMP_在庫F.[部門CD]  "
 		    xSql = xSql & "    AND W_在庫単価計算対象.企業食材CD = TMP_在庫F.[企業食材CD] "
+    	    If( vintDateDiff_JisshiGatudo_ShimeGatudo > 1 )Then
+		        xSql = xSql & " AND W_在庫単価計算対象.当月翌月フラグ = 1 "
+		    Else
+		        xSql = xSql & " AND W_在庫単価計算対象.当月翌月フラグ = 0 "
+		    End If
 	Case P_CON_TANKA_CALC_FIRST_IO
 		    xSql = xSql & " LEFT JOIN TMP_在庫先入先出法単価 "
 		    xSql = xSql & "    ON  TMP_在庫先入先出法単価.企業CD         = TMP_在庫F.[企業CD] "

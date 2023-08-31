@@ -1122,6 +1122,15 @@ Function afCreateWZaikoTankaCalculateTarget_Rironchi(vKigyoCd _
 
     '棚卸日-2か月の日付をFromとして設定（実績データ取得の条件を絞る）
     xFromDate = Format(DateAdd("m",-2,apstrdateTanaoroshiDate),"yyyy/mm/dd")
+    
+    ' ★コピー元差分★ 締済を参照する場合、ワーク登録不要
+    If( vintDateDiff_JisshiGatudo_ShimeGatudo <= 0  )Then 
+        Set xParameterList = Nothing
+        Set xObjArgument = Nothing
+        afCreateWZaikoTankaCalculateTarget_Rironchi = True
+        Exit Function
+    End If
+
 
     'SQL文
     xSql = ""
