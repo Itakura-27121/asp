@@ -2860,6 +2860,11 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
         xSql = xSql & " AND W_在庫単価計算対象.企業食材CD = TEMP_在庫.企業食材CD"
         xSql = xSql & " AND W_在庫単価計算対象.店舗CD = TEMP_在庫.店舗CD"
         xSql = xSql & " AND W_在庫単価計算対象.部門CD = TEMP_在庫.部門CD"
+        If vstrTanaoroshiGatsudo > xstrZaikoShimeNextYM Then
+            xSql = xSql & " AND W_在庫単価計算対象.当月翌月フラグ = 1"
+        Else
+            xSql = xSql & " AND W_在庫単価計算対象.当月翌月フラグ = 0"
+        End If
     End If
     
     If vintTankaCalcKubun = P_CON_TANKA_CALC_FIRST_IO Then

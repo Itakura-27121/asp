@@ -112,8 +112,9 @@ Sub asMain_Preview()
 '*  更新履歴    : Rev 14.8.6 新規作成 by森川
 '*              : Rev 20.3.2 棚卸集計表にて「プレビュー」と「全データ出力」で表示される帳票に差異がある不具合対応 by 廣瀬
 '*              : Rev 21.10.27 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
-    Dim xstrWorkCreateDate            'ワーク作成日時
+    Dim xstrWorkCreateDate          '操作監視履歴 記録用 日時
     Dim xintHeaderType              'ﾍｯﾀﾞｰﾀｲﾌﾟ
     Dim xintPrevPrevTanaMessageFlg  '前々回棚卸注意書きﾌﾗｸﾞ
     
@@ -126,12 +127,9 @@ Sub asMain_Preview()
     'フラグ初期化
     xintPrevPrevTanaMessageFlg = 0
     
-    xstrWorkCreateDate = cfSetDatetime()
-    
-    '操作監視履歴に開始を記録
-    If PG_KANSHI = "ON" Then
-        Call cfSrchWriteLog(False, xstrWorkCreateDate)
-    End If
+    '直前で在庫単価計算共通バッチが実行された場合、apstrExeKickDateTime で操作監視履歴が開始済み
+    xstrWorkCreateDate = cfIIf(apstrExeKickDateTime <> "", Left(apstrExeKickDateTime, 19), cfSetDatetime())
+
     
     If apstrSourceId ="" Then
     
@@ -151,7 +149,13 @@ Sub asMain_Preview()
             
             Exit Sub
         End If
-    
+    Else
+
+        '操作監視履歴(検索開始)
+        If PG_KANSHI = "ON" Then
+            Call cfSrchWriteLog_Param(xstrWorkCreateDate)
+        End If
+
     End If
     
     
@@ -248,7 +252,7 @@ Sub asMain_Preview()
     
     '操作監視履歴(検索終了)
     If PG_KANSHI="ON" Then
-        Call cfSrchWriteEndLog(False, xstrWorkCreateDate)
+        Call cfSrchWriteEndLog_Param(xstrWorkCreateDate)
     End If
     
     If apstrPdfName = "" Then
