@@ -68,6 +68,7 @@ Function afInsertWork_MeisaiSearch()
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*      		: Rev 15.10.6 発注分類の開始日終了日の絞り込み判断を修正 by 森川
 '*              : Rev 23.2.8 V2A9-398 棚卸関連機能の改修（先行着手分） by 村山
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
     Dim xArray
     Dim xIdx
@@ -1162,6 +1163,9 @@ Function afCreateSVGTanaoroshiItiranhyo2014_Rironchi(vKigyoCd _
 '*  備考        : ★ コピー先：afCreateWZaikoTankaCalculateTarget_Rironchi
 '*              : ★ ワークへの登録対象がコピー先と差異がないこと！！
 '*              : 
+'*  更新履歴    : Rev 15.2.4 新規作成 by 藤本
+'*              : Rev ??.??.?? by ??
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 Dim xSql
 Dim xParameterList
