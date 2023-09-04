@@ -18,6 +18,7 @@
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/common.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/vbs_sql_shokuzai.asp"-->
 <!--#INCLUDE FILE="../tgr470/const.asp"-->
+<!--#INCLUDE FILE="../tgr470/default_vbsfunction.asp"-->
 
 <%
 '************************************************************************
@@ -34,8 +35,10 @@
 '*              : Rev 21.10.28 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID削除 AspitID追加 by 横尾
 '*              : Rev 22.2.21  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
 '*              : Rev 23.1.26  V2A9-398 棚卸関連機能の改修（s-1172）※先行着手分 吉村
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 
+Dim apRequestDataMap    'POSTデータ格納
 
 Dim aplngTenpoCd        'ﾛｸﾞｵﾝ店舗CD
 Dim apstrSysDate        'システム日付(帳票作成日付)
@@ -146,7 +149,10 @@ Dim bRunSuccess         '結果成否
 Dim apstrPdfName        'PDFファイル名
 
 Dim apstrSql            'データ抽出SQL
-    
+
+'■在庫単価計算ワーク
+Dim apstrExeKickDateTime    'バッチ実行日時
+
     Call csMonitorLog("meisai_ajax_search.asp", "START")
     
     '--------------------------------------------------------
@@ -171,6 +177,8 @@ Dim apstrSql            'データ抽出SQL
     '--------------------------------------------------------
     Call asGetParameters_MeisaiSearch()
     
+    Set apRequestDataMap = New RequestDataMap
+    apstrExeKickDateTime = apRequestDataMap.GetStr("strExeKickDateTime")
     
     '--------------------------------------------------
     ' DB接続
@@ -198,112 +206,18 @@ Dim apstrSql            'データ抽出SQL
     
     Call csMonitorLog("meisai_ajax_search.asp", "END" & vbCrLf)
     
-    
-Sub asGetParameters_MeisaiSearch()
-'************************************************************************
-'*  関数名      : Sub asGetParameters_MeisaiSearch()
-'*  機能概要    : パラメータ取得処理処理
-'*  引数        : 無し
-'*  備考        : 
-'*  更新履歴    : Rev 15.2.6 新在庫棚卸管理システム対応 新規作成 by 森川
-'************************************************************************
-Dim objBASP
-    
-    Call csMonitorLog("meisai_ajax_search.asp", "asGetParameters_MeisaiSearch")
-    
-    apstrLogName  = cfRequestToCStr("strLogName")
-    
-    '--------------------------------------------------------
-    ' 検索時条件
-    '--------------------------------------------------------
-    '対象期間
-    apintRdoKikan = cfRequestToCInt("hidrdoKikan",0)
-    Select Case apintRdoKikan
-    Case P_CON_KIKAN_GATSUDO
-        '月度
-        apstrGatsudo = cfRequestToCStr("hidselYearF") & "/" & cfRequestToCStr("hidselMonthF")
-    Case P_CON_KIKAN_DATE_RANGE
-        '日付範囲
-        apstrZenTanaDate = cfRequestToCStr("hidselYearF") & "/" & cfRequestToCStr("hidselMonthF") & "/" & cfRequestToCStr("hidselDayF")
-        apstrKonTanaDate = cfRequestToCStr("hidselYearT") & "/" & cfRequestToCStr("hidselMonthT") & "/" & cfRequestToCStr("hidselDayT")
-    End Select
-    
-    '企業・店舗
-    aplngSelKigyo        = cfRequestToCLng("hidSelKigyo",0)                     '選択企業CD
-    apstrSelTenpo        = cfRequestToCStr("hidSelTenpo")                       '選択店舗INDEXのカンマ区切り文字列
-    apstrArrTenpo        = Split(apstrSelTenpo, ",")                            '選択店舗INDEX配列
-    
-    '仕入先・大分類・中分類・食材コード・食材名称
-    aplngSelShiire       = cfRequestToCLng("hidSelSiire",0)                     '選択仕入先CD
-    aplngSelDaibunrui    = Cint(right(cfRequestToCStr("hidSelDaibunrui"),4))    '選択大分類CD
-    aplngSelChubunrui    = Cint(right(cfRequestToCStr("hidSelChubunrui"),4))    '選択中分類CD
-    apintRdoShokuzai     = cfRequestToCInt("hidrdoShokuzai",0)                  '食材(0:値指定, 1:複数指定, 2:前方一致, 3:範囲指定)
-    aplngShokuzaiCdF     = cfRequestToCStr("hidShokuzaiCdF")                    '食材コードFROM
-    aplngShokuzaiCdT     = cfRequestToCStr("hidShokuzaiCdT")                    '食材コードTO
-On Error Resume Next
-    Set objBASP  = Server.CreateObject("BASP21")
-    aplngShokuzaiNm      = cfRequestToCStrWithBASP("hidShokuzaiNm", objBASP)    '食材名称
-    Set objBASP  = Nothing
-On Error GoTo 0
-    
-    '絞込条件・出力条件・出力明細・表示順
-    apblnShowOnlyNotInput    = (cfRequestToCInt("blnShowOnlyNotInput", 0) = 1)  '絞込条件（今回棚卸未入力の食材のみ表示）
-    apblnShowOnlyInputted    = (cfRequestToCInt("blnShowOnlyInputted", 0) = 1)  '絞込条件（今回未入力の食材を含まない）
-    apblnShowOnlyNumMinus    = (cfRequestToCInt("blnShowOnlyNumMinus", 0) = 1)  '絞込条件（使用数量がマイナスの食材のみ表示）
-    apblnShowOnlyDiffTanka   = (cfRequestToCInt("blnShowOnlyDiffTanka", 0) = 1) '絞込条件（前回単価と今回単価の差が？？％より大きい食材のみ表示）
-    apintNotInputDisplay     = cfRequestToCInt("hidrdoNotInputDisplay", 1)      '絞込条件（未入力の食材を 1:未入力として表示, 2:理論値で表示）
-    apintDiffRate            = cfRequestToCInt("intDiffRate", 0)                '絞込条件（単価差の基準パーセンテージ）
-    apblnChkHaiki            = (cfRequestToCInt("hidchkHaiki", 0) = 1)          '出力条件（入出庫数量から廃棄数量を差し引く）
-    apblnOutputBumon         = (cfRequestToCInt("blnOutputBumon", 0) = 1)       '出力明細（部門計を出力）
-    apblnOutputDaiBunrui     = (cfRequestToCInt("blnOutputDaiBunrui", 0) = 1)   '出力明細（大分類計を出力）
-    apblnOutputChuBunrui     = (cfRequestToCInt("blnOutputChuBunrui", 0) = 1)   '出力明細（中分類計を出力）
-    apblnOutputMeisai        = (cfRequestToCInt("blnOutputMeisai", 0) = 1)      '出力明細（食材明細を出力）
-    apintRdoOrder            = cfRequestToCInt("hidrdoOrder", 0)                '表示順(0:食材コード, 1:使用量(金額), 2:回転数, 3:今回棚卸金額, 4:今回単価)
-    apintDirection           = cfRequestToCInt("hidrdoDirection", 0)            '表示順(1:昇順, 2:降順)
-    If Not apblnOutputDaiBunrui Then
-        apblnOutputChuBunrui = False
-    End If
-    
-    '--------------------------------------------------------
-    ' 処理判断フラグ関連
-    '--------------------------------------------------------
-    apintDispMode         = cfRequestToCInt("hidDispMode",0)         '表示モード【1:明細表示 2:プレビュー】
-    apintWkCreate         = cfRequestToCInt("hidwkCreateFlg",0)      'Wk作成ﾌﾗｸﾞ【0:作成しない 1:作成する】
-    apintAddJyoken        = cfRequestToCInt("hidAddJyokenTenpo",0)   '検索条件追加(店舗CD)【0:追加しない/1:追加する】
-    apintBumonMode        = cfRequestToCInt("hidBumonMode",0)        '検索条件追加(部門CD)【0:追加しない/1:追加する】
-    
-    '--------------------------------------------------------
-    ' 明細画面からのパラメータ
-    '--------------------------------------------------------
-    apstrSelectSysDate    = cfRequestToCStr("hidwkCreateDate")       'Wk作成日付
-    apstrSelectTenpoCd    = cfRequestToCStr("hidsearchTenpoCd")      '検索対象店舗CD(明細HTML表示時のみ)
-    apstrSelectBumonCd    = cfRequestToCStr("hidsearchBumonCd")      '検索対象部門CD(明細HTML表示時のみ)
-    
-    If apstrSelectSysDate <> "" Then
-        '引継時は引継日付を入れる
-        apstrSysDate = apstrSelectSysDate
-    End If
-    
-    apintFcMode   = cfRequestToCInt("intFcMode", G_CON_FC_MODE_NORMAL) '0:G_CON_FC_MODE_NORMAL、1:G_CON_FC_MODE_SEE、2:G_CON_FC_MODE_SER、3:G_CON_FC_MODE_SVR
-    apintTenpoKbn = cfRequestToCInt("hidTenpoKbn",0)                   '0:店舗ログイン,1:本部ログイン
-    If (apstrSelTenpo = "0") Or apintTenpoKbn = 0 Then
-        '店舗選択なしまたは店舗ログインの場合は基点日は条件に入れない（閉店店舗も表示できるように）
-        apstrKitenDay = ""
-    Else
-        apstrKitenDay = cfRequestToCStr("hidKitenDay")
-    End If
-    
-End Sub
-
 
 Sub asMain_MeisaiSearch()
 '************************************************************************
 '*  関数名      : Sub asMain_MeisaiSearch()
 '*  機能概要    : メイン処理
 '*  引数        : 無し
-'*  備考        : 
+'*  備考        : ★ コピー先：afInsertWork_ZaikoTankaWorkData
+'*              : ★ 以下の点以外、コピー元とロジックが変わらないこと！！
+'*              :    ・ワーク登録先   ：[SVG_棚卸分析比較表]
 '*  更新履歴    : Rev 15.2.6   新在庫棚卸管理システム対応 新規作成 by 森川
 '*              : Rev 23.1.26  V2A9-398 棚卸関連機能の改修（s-1172）※先行着手分 吉村
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 Dim xCreateDateTime     '操作監視履歴用日時
 Dim xlngLoopKigyoCd     '企業CD
@@ -328,13 +242,8 @@ Dim xTempDate
         xTemp = xTemp & ",apintBumonMode=" & apintBumonMode
         Call csOutputLogDebug("asMain_MeisaiSearch(meisai_ajax_search.asp)", xTemp, apblnConst_DebugMode)
     End If
-    xCreateDateTime = cfFormatDateTime(Now)
-    
-    '操作監視履歴(検索開始)
-    If PG_KANSHI="ON" Then
-        Call cfSrchWriteLog_Param(xCreateDateTime)
-    End If
-    
+    '直前で在庫単価計算共通バッチが実行された場合、apstrExeKickDateTime で操作監視履歴が開始済み
+    xCreateDateTime = cfIIf(apstrExeKickDateTime <> "", Left(apstrExeKickDateTime, 19), cfFormatDateTime(Now))
     
     'Wk作成ﾌﾗｸﾞがONの場合のみWk作成処理を実施
     If apintWkCreate = 1 Then
@@ -475,6 +384,13 @@ Dim xTempDate
         If Not(afMakeWk_Gokei()) Then
             Call asErrEnd()
         End If
+    Else
+        
+        '操作監視履歴(検索開始)
+        If PG_KANSHI="ON" Then
+            Call cfSrchWriteLog_Param(xCreateDateTime)
+        End If
+
     End If
     
     '--------------------------------------------------------
@@ -598,100 +514,6 @@ End Sub
 '*----- メイン処理用サブルーチン
 '******
 
-Function afSetOutputKigyoTenpo()
-'************************************************************************
-'*  関数名      : Function afSetOutputKigyoTenpo()
-'*  機能概要    : 出力対象企業/店舗の設定
-'*  引数        : 無し
-'*  戻り値      : True:成功 False:失敗
-'*  備考        : 
-'*  更新履歴    : Rev 15.2.6 新在庫棚卸管理システム対応 新規作成 by 森川
-'************************************************************************
-    Dim xSql
-    Dim xParameterList
-    Dim xSelectListCnt
-    Dim xSelectListTbl()
-    Dim xIndex
-    Dim xIdx
-    
-    afSetOutputKigyoTenpo = False
-    
-    Call csMonitorLog("meisai_ajax_search.asp", "afSetOutputKigyoTenpo")
-    
-    Set xParameterList = New ParameterList
-    
-    '決算月・決算日を抽出
-    xSql = ""
-    xSql = xSql & "SELECT WK_選択店舗.企業CD"
-    xSql = xSql & "     , WK_選択店舗.店舗CD"
-    xSql = xSql & "     , M_企業.決算月"
-    xSql = xSql & "     , M_企業.決算日"
-    xSql = xSql & "     , M_企業.年度ﾌﾗｸﾞ"
-    xSql = xSql & "     , M_企業.月度ﾌﾗｸﾞ"
-    xSql = xSql & "  FROM M_企業"
-    xSql = xSql & "  INNER JOIN M_店舗 ON M_企業.企業CD = M_店舗.企業CD "
-    '店舗絞り込みSQL
-    xSql = xSql & " INNER JOIN ("
-    xSql = xSql & cfGetSelectedTenpoSubQuery_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, P_CON_TENPO_ALL, apstrKitenDay, aplngSelKigyo, apstrSelTenpo, xParameterList)
-    xSql = xSql & " ) WK_選択店舗 "
-    xSql = xSql & "ON "
-    xSql = xSql & " M_店舗.企業CD = WK_選択店舗.企業CD AND M_店舗.店舗CD = WK_選択店舗.店舗CD "
-    xSql = xSql & " GROUP BY WK_選択店舗.企業CD,WK_選択店舗.店舗CD,M_企業.決算月, M_企業.決算日, M_企業.年度ﾌﾗｸﾞ, M_企業.月度ﾌﾗｸﾞ "
-    xSql = xSql & " ORDER BY WK_選択店舗.企業CD"
-    
-    
-    apintResult = cfMkArraySearchData_Param(xSql, xParameterList, xSelectListCnt, xSelectListTbl, "afSetOutputKigyoTenpo(meisai_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
-    Set xParameterList = Nothing
-    
-    
-    If (apintResult = SQL_SUCCESS) Then
-        '取得データを企業別に分類しながら配列にセット
-        apintKigyoCdLoopCnt = 0
-        Redim aparrKigyoLoopDataTbl_Flg(xSelectListCnt - 1, 3)
-        For xIdx = 0 To (xSelectListCnt - 1)
-            If xIdx = 0 Then
-                '初回時、データセット
-                ReDim aparrKigyoLoopDataTbl(0)
-                ReDim aparrTenpoLoopDataTbl(0)
-                
-                
-                apintKigyoCdLoopCnt = 1
-                aparrKigyoLoopDataTbl(0) = Trim(CStr(xSelectListTbl(0, 0)))
-                aparrTenpoLoopDataTbl(0) = Trim(CStr(xSelectListTbl(1, 0)))
-                
-                aparrKigyoLoopDataTbl_Flg(0,0) = Trim(CStr(xSelectListTbl(2, 0))) '決算月
-                aparrKigyoLoopDataTbl_Flg(0,1) = Trim(CStr(xSelectListTbl(3, 0))) '決算日
-                aparrKigyoLoopDataTbl_Flg(0,2) = Trim(CStr(xSelectListTbl(4, 0))) '年度ﾌﾗｸﾞ
-                aparrKigyoLoopDataTbl_Flg(0,3) = Trim(CStr(xSelectListTbl(5, 0))) '月度ﾌﾗｸﾞ
-                
-            Else
-                '２回目以降、企業ブレイクを監視
-                If Trim(CStr(xSelectListTbl(0, xIdx - 1))) <> Trim(CStr(xSelectListTbl(0, xIdx))) Then
-                    '企業か業態のブレイク時、新たな配列を確保
-                    ReDim Preserve aparrKigyoLoopDataTbl(apintKigyoCdLoopCnt)
-                    ReDim Preserve aparrTenpoLoopDataTbl(apintKigyoCdLoopCnt)
-                    
-                    aparrKigyoLoopDataTbl(apintKigyoCdLoopCnt) = Trim(CStr(xSelectListTbl(0, xIdx)))
-                    aparrTenpoLoopDataTbl(apintKigyoCdLoopCnt) = Trim(CStr(xSelectListTbl(1, xIdx)))
-                    
-                    aparrKigyoLoopDataTbl_Flg(apintKigyoCdLoopCnt,0) = Trim(CStr(xSelectListTbl(2, xIdx)))
-                    aparrKigyoLoopDataTbl_Flg(apintKigyoCdLoopCnt,1) = Trim(CStr(xSelectListTbl(3, xIdx)))
-                    aparrKigyoLoopDataTbl_Flg(apintKigyoCdLoopCnt,2) = Trim(CStr(xSelectListTbl(4, xIdx)))
-                    aparrKigyoLoopDataTbl_Flg(apintKigyoCdLoopCnt,3) = Trim(CStr(xSelectListTbl(5, xIdx)))
-                    
-                    apintKigyoCdLoopCnt = apintKigyoCdLoopCnt + 1
-                Else
-                    '同一企業の場合、店舗CDを追加
-                    aparrTenpoLoopDataTbl(apintKigyoCdLoopCnt - 1) = aparrTenpoLoopDataTbl(apintKigyoCdLoopCnt - 1) & "," & Trim(CStr(xSelectListTbl(1, xIdx)))
-                End If
-            End If
-        Next
-        afSetOutputKigyoTenpo = True
-    End If
-    
-End Function
-
-
 Function afGetControlM()
 '************************************************************************
 '*  関数名      : Function afGetControlM()
@@ -736,66 +558,6 @@ Dim xResultCode
 
 End Function
 
-
-Function afGetZaikoCtlM(pKigyoCd)
-'************************************************************************
-'*  関数名      : Function afGetZaikoCtlM
-'*  機能概要    : 在庫コントロールマスタからデータを取得する
-'*  引数        : pKigyoCd:企業コード
-'*  戻り値      : True:成功 False:失敗
-'*  備考        : 
-'*  更新履歴    : Rev 15.2.6 新在庫棚卸管理システム対応 新規作成 by 森川
-'*              : Rev 19.10.30 No.19_037 棚卸変換倍率の計算式変更(s-957) by 力久 
-'*              : Rev 23.1.26  V2A9-398 棚卸関連機能の改修（s-1172）※先行着手分 吉村
-'************************************************************************
-Dim xSql
-Dim xSelectListCnt
-Dim xSelectList()
-
-Dim xParameterList
-
-    afGetZaikoCtlM = False
-    
-    Call csMonitorLog("meisai_ajax_search.asp", "afGetZaikoCtlM")
-    
-    'SQL作成
-    Set xParameterList = New ParameterList
-    xSql = ""
-    xSql = xSql & "SELECT"
-    xSql = xSql & " 単価単位使用区分"
-    xSql = xSql & ",経費科目在庫計上区分"
-    xSql = xSql & ",単価計算区分"
-    xSql = xSql & ",単価計算区分2"
-    xSql = xSql & ",締年月"
-    xSql = xSql & ",単価計算区分詳細"
-    xSql = xSql & ",発注単位使用区分"
-    xSql = xSql & ",調理単位使用区分"
-    xSql = xSql & ",単価計算区分_半製品"
-    xSql = xSql & ",税込食材単価金額表示区分"
-    xSql = xSql & " FROM M_在庫ｺﾝﾄﾛｰﾙ WITH(NOLOCK) "
-    xSql = xSql & " WHERE 企業CD = ? "
-    Call xParameterList.AddNumeric(pKigyoCd, 8, 0)
-    xSql = xSql & " AND ﾃﾞｰﾀ移行済ﾌﾗｸﾞ = 1 "
-    
-    apintResult = cfMkArraySearchData_Param(xSql, xParameterList, xSelectListCnt, xSelectList, "afGetZaikoCtlM(meisai_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
-    Set xParameterList = Nothing
-    
-    If (apintResult = SQL_SUCCESS) Then
-        apintTankaTani              = Cint(xSelectList(0,0))    '単価単位使用区分(1:使用、2:使用(棚卸単位優先))
-        apintKeihiKbn               = Cint(xSelectList(1,0))    '経費科目在庫計上区分(0:計上しない、1:計上する)
-        apintTankaCalcKbn           = Cint(xSelectList(2,0))    '単価計算区分(0:最終仕入単価、1:月別総平均単価 2:マスタ単価)
-        apintTankaCalcKbn_2         = Cint(xSelectList(3,0))    '単価計算区分2(0:部門単位、1:店舗単位)
-        apstrShimeYM                = CStr(xSelectList(4,0))    '締年月
-        apintTankaCalcKbn_Detail    = Cint(xSelectList(5,0))    '単価計算区分詳細(0:設定無し 1～12:引継期間)
-        aplngHacchuTaniUseKubun     = CLng(xSelectList(6,0))    '発注単位使用区分(0:使用しない、1:使用する)
-        aplngCookTaniUseKubun       = CLng(xSelectList(7,0))    '調理単位使用区分(0:使用しない、1:使用する)
-        apintTankaCalcKbn_Hanseihin = CLng(xSelectList(8,0))    '単価計算区分_半製品(1:食材の設定に準拠する、2:マスタ単価)
-        apintTaxIncludedDisplay     = Cint(xSelectList(9,0))    '税込食材単価金額表示区分(1:税込のまま表示 2:税抜にして表示)
-        
-        afGetZaikoCtlM = True
-    End If
-    
-End Function
 
 Function afMakeWk_ShiireData(ByVal vKigyoCd, ByVal vTenpoCd) 
 '************************************************************************
@@ -1019,9 +781,11 @@ Function afMakeWk_Meisai(ByVal pKigyoCd, ByVal pTenpoCd, ByVal vstrKessanD, ByVa
 '*              : ByVal vintTankaCalcKbn : 単価計算区分
 '*              : ByVal vstrHanseihinKbn : 半製品区分
 '*  戻り値      : True:成功 False:失敗
-'*  備考        : 
+'*  備考        : ★ コピー先：afCreateWZaikoTankaCalculateTarget
+'*              : ★ ワークへの登録対象がコピー先と差異がないこと！！
 '*  更新履歴    : Rev ??.??.??
 '*              : Rev 23.1.26  V2A9-398 棚卸関連機能の改修（s-1172）※先行着手分 吉村
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 Dim xZenTanaYM      '前回棚卸日の年月
 Dim xKonTanaYM      '今回棚卸日の年月
@@ -1258,8 +1022,8 @@ Dim xObjArgument
         End If
         xSql = xSql & ",2) AS 前回単価"
     
-        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai12")
-        
+        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai13-0")
+
     Case P_CON_TANKA_CALC_MONTH_AVG     '◆単価計算区分＝月別総平均単価◆
         xSql = xSql & ",ROUND(CASE"
         '【締済み】
@@ -1275,46 +1039,18 @@ Dim xObjArgument
         xSql = xSql & "                  ELSE IsNull(在庫履歴_前回.当月末月別総平均単価,0)"
         xSql = xSql & "             END"
         xSql = xSql & "      END"
-        '【当月】
-        xSql = xSql & " WHEN ? = ?"
-        Call xParameterList.AddVarchar(xZenTanaYM, 7)   '前回棚卸日の年月
-        Call xParameterList.AddVarchar(xShimeNextYM, 7) '締年月の翌月([G_在庫F].[年月])
-        xSql = xSql & " THEN "
-        xSql = xSql & "(CASE WHEN GZ.当月入庫数 > 0 or ISNULL(GZ.前月末月別総平均単価,0) = 0"
-        xSql = xSql & " THEN ISNULL((GZ.前月末棚卸金額 + GZ.当月入庫金額) / NULLIF((GZ.前月末棚卸数 + GZ.当月入庫数), 0), 0)"
-        xSql = xSql & " ELSE ISNULL(GZ.前月末月別総平均単価,0)"
-        xSql = xSql & " END)"
+        '【締前】
         xSql = xSql & " ELSE "
-        '※翌月以降パターンここから
-        xSql = xSql & "(CASE"
-        xSql = xSql & " WHEN GZ.翌月入庫数 > 0 AND GZ.当月入庫数 > 0"
-        If apintNotInputDisplay = P_CON_DISPLAY_THEORETICAL_VALUE Then
-            '<未入力食材を理論値で表示する場合>
-            xSql = xSql & " THEN ISNULL((ROUND(ISNULL((GZ.前月末棚卸金額 + GZ.当月入庫金額) / NULLIF((GZ.前月末棚卸数 + GZ.当月入庫数), 0), 0) * GZ.当月末理論在庫数, 0) + GZ.翌月入庫金額) / NULLIF((GZ.当月末理論在庫数 + GZ.翌月入庫数), 0), 0)"
-        Else
-            xSql = xSql & " THEN ISNULL((ROUND(ISNULL((GZ.前月末棚卸金額 + GZ.当月入庫金額) / NULLIF((GZ.前月末棚卸数 + GZ.当月入庫数), 0), 0) * GZ.当月末棚卸数, 0) + GZ.翌月入庫金額) / NULLIF((GZ.当月末棚卸数 + GZ.翌月入庫数), 0), 0)"
-        End If
-        xSql = xSql & " WHEN GZ.翌月入庫数 > 0 AND GZ.当月入庫数 <= 0"  '※ちょっと考えにくいパターン
-        If apintNotInputDisplay = P_CON_DISPLAY_THEORETICAL_VALUE Then
-            '<未入力食材を理論値で表示する場合>
-            xSql = xSql & " THEN ISNULL((ROUND(ISNULL(GZ.前月末月別総平均単価,0) * GZ.当月末理論在庫数, 0) + GZ.翌月入庫金額) / NULLIF((GZ.当月末理論在庫数 + GZ.翌月入庫数), 0), 0)"
-        Else
-            xSql = xSql & " THEN ISNULL((ROUND(ISNULL(GZ.前月末月別総平均単価,0) * GZ.当月末棚卸数, 0) + GZ.翌月入庫金額) / NULLIF((GZ.当月末棚卸数 + GZ.翌月入庫数), 0), 0)"
-        End If
-        xSql = xSql & " WHEN GZ.翌月入庫数 <= 0 AND GZ.当月入庫数 > 0"
-        xSql = xSql & " THEN ISNULL((GZ.前月末棚卸金額 + GZ.当月入庫金額) / NULLIF((GZ.前月末棚卸数 + GZ.当月入庫数), 0), 0)"
-        xSql = xSql & " ELSE ISNULL(GZ.前月末月別総平均単価,0)"
-        xSql = xSql & " END)"
-        '※翌月以降パターンここまで
+        xSql = xSql & "      ISNULL(在庫単価計算対象_前回単価.月別総平均単価,0)"
         xSql = xSql & " END"
         If (apintTankaTani = 2) Then    '単価単位使用区分＝2:(棚卸単位優先)
             xSql = xSql & " / CASE WHEN ISNULL(MTTH.変換倍率, 0) = 0 THEN 1 ELSE MTTH.変換倍率 END"
         End If
         xSql = xSql & ",2) AS 前回単価"
         
-        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai13")
+        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai13-1")
+
     Case P_CON_TANKA_CALC_MASTER    '◆単価計算区分＝マスタ単価◆
-        
         xSql = xSql & ",ROUND(CASE"
         '【締済み】
         xSql = xSql & " WHEN ? < ?"
@@ -1341,20 +1077,45 @@ Dim xObjArgument
         xSql = xSql & "           END"
         xSql = xSql & " ,0)"
         xSql = xSql & " END"
-        
         If (apintTankaTani = 2) Then    '単価単位使用区分＝2:(棚卸単位優先)
             xSql = xSql & " / CASE WHEN ISNULL(MTTH.変換倍率, 0) = 0 THEN 1 ELSE MTTH.変換倍率 END"
         End If
         xSql = xSql & ",2) AS 前回単価"
-        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai14")
+
+        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai13-2")
+
+    Case P_CON_TANKA_CALC_FIRST_IO    '◆単価計算区分＝先入先出法単価◆
+        xSql = xSql & ",ROUND(CASE"
+        '【締済み】
+        xSql = xSql & " WHEN ? < ?"
+        Call xParameterList.AddVarchar(xZenTanaYM, 7)   '前回棚卸日の年月
+        Call xParameterList.AddVarchar(xShimeNextYM, 7) '締年月の翌月([G_在庫F].[年月])
+        xSql = xSql & " THEN "
+        xSql = xSql & "      CASE WHEN TMP_前回棚卸.棚卸単価 IS NOT NULL THEN TMP_前回棚卸.棚卸単価"
+        xSql = xSql & "           WHEN IsNUll(在庫履歴_前回.当月末棚卸単価,0) <> 0 THEN 在庫履歴_前回.当月末棚卸単価"
+        xSql = xSql & "           ELSE "
+        xSql = xSql & "             CASE WHEN IsNUll(在庫履歴_前回.当月末棚卸数,0) <> 0 "
+        xSql = xSql & "                  THEN ROUND(在庫履歴_前回.当月末棚卸金額/在庫履歴_前回.当月末棚卸数,2)"
+        xSql = xSql & "                  ELSE 0"
+        xSql = xSql & "             END"
+        xSql = xSql & "      END"
+        '【締前】
+        xSql = xSql & " ELSE "
+        xSql = xSql & "      ISNULL(在庫先入先出法単価_前回単価.先入先出法単価,0)"
+        xSql = xSql & " END"
+        If (apintTankaTani = 2) Then    '単価単位使用区分＝2:(棚卸単位優先)
+            xSql = xSql & " / CASE WHEN ISNULL(MTTH.変換倍率, 0) = 0 THEN 1 ELSE MTTH.変換倍率 END"
+        End If
+        xSql = xSql & ",2) AS 前回単価"
+
+        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai13-3")
+
     End Select
     
     
     '<今回単価>
     Select Case vintTankaCalcKbn
     Case P_CON_TANKA_CALC_LAST_SHIIRE    '◆単価計算区分＝最終仕入単価◆
-        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai15")
-        
         xSql = xSql & ",ROUND(CASE"
         '【締済み】
         xSql = xSql & " WHEN ? < ?"
@@ -1379,14 +1140,12 @@ Dim xObjArgument
         xSql = xSql & " END"
         If (apintTankaTani = 2) Then    '単価単位使用区分＝2:(棚卸単位優先)
             xSql = xSql & " / CASE WHEN ISNULL(MTTH.変換倍率, 0) = 0 THEN 1 ELSE MTTH.変換倍率 END"
-            Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai16")
         End If
         xSql = xSql & ",2) AS 今回単価"
         
+        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai16-0")
 
     Case P_CON_TANKA_CALC_MONTH_AVG '◆単価計算区分＝月別総平均単価◆
-        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai17")
-        
         xSql = xSql & ",ROUND(CASE"
         '【締済み】
         xSql = xSql & " WHEN ? < ?"
@@ -1401,47 +1160,18 @@ Dim xObjArgument
         xSql = xSql & "                  ELSE IsNull(在庫履歴_今回.当月末月別総平均単価,0)"
         xSql = xSql & "             END"
         xSql = xSql & "      END"
-        '【当月】
-        xSql = xSql & " WHEN ? = ?"
-        Call xParameterList.AddVarchar(xKonTanaYM, 7)   '今回棚卸日の年月
-        Call xParameterList.AddVarchar(xShimeNextYM, 7) '締年月の翌月([G_在庫F].[年月])
-        xSql = xSql & " THEN "
-        xSql = xSql & "(CASE WHEN GZ.当月入庫数 > 0 or ISNULL(GZ.前月末月別総平均単価,0) = 0"
-        xSql = xSql & " THEN ISNULL((GZ.前月末棚卸金額 + GZ.当月入庫金額) / NULLIF((GZ.前月末棚卸数 + GZ.当月入庫数), 0), 0)"
-        xSql = xSql & " ELSE ISNULL(GZ.前月末月別総平均単価,0)"
-        xSql = xSql & " END)"
+        '【締前】
         xSql = xSql & " ELSE "
-        '※翌月以降パターンここから
-        xSql = xSql & "(CASE"
-        xSql = xSql & " WHEN GZ.翌月入庫数 > 0 AND GZ.当月入庫数 > 0"
-        If apintNotInputDisplay = P_CON_DISPLAY_THEORETICAL_VALUE Then
-            '<未入力食材を理論値で表示する場合>
-            xSql = xSql & " THEN ISNULL((ROUND(ISNULL((GZ.前月末棚卸金額 + GZ.当月入庫金額) / NULLIF((GZ.前月末棚卸数 + GZ.当月入庫数), 0), 0) * GZ.当月末理論在庫数, 0) + GZ.翌月入庫金額) / NULLIF((GZ.当月末理論在庫数 + GZ.翌月入庫数), 0), 0)"
-        Else
-            xSql = xSql & " THEN ISNULL((ROUND(ISNULL((GZ.前月末棚卸金額 + GZ.当月入庫金額) / NULLIF((GZ.前月末棚卸数 + GZ.当月入庫数), 0), 0) * GZ.当月末棚卸数, 0) + GZ.翌月入庫金額) / NULLIF((GZ.当月末棚卸数 + GZ.翌月入庫数), 0), 0)"
-        End If
-        xSql = xSql & " WHEN GZ.翌月入庫数 > 0 AND GZ.当月入庫数 <= 0"    '※ちょっと考えにくいパターン
-        If apintNotInputDisplay = P_CON_DISPLAY_THEORETICAL_VALUE Then
-            '<未入力食材を理論値で表示する場合>
-            xSql = xSql & " THEN ISNULL((ROUND(ISNULL(GZ.前月末月別総平均単価,0) * GZ.当月末理論在庫数, 0) + GZ.翌月入庫金額) / NULLIF((GZ.当月末理論在庫数 + GZ.翌月入庫数), 0), 0)"
-        Else
-            xSql = xSql & " THEN ISNULL((ROUND(ISNULL(GZ.前月末月別総平均単価,0) * GZ.当月末棚卸数, 0) + GZ.翌月入庫金額) / NULLIF((GZ.当月末棚卸数 + GZ.翌月入庫数), 0), 0)"
-        End If
-        xSql = xSql & " WHEN (GZ.翌月入庫数 <= 0 AND GZ.当月入庫数 > 0) OR ISNULL(GZ.前月末月別総平均単価,0)=0"
-        xSql = xSql & " THEN ISNULL((GZ.前月末棚卸金額 + GZ.当月入庫金額) / NULLIF((GZ.前月末棚卸数 + GZ.当月入庫数), 0), 0)"
-        xSql = xSql & " ELSE ISNULL(GZ.前月末月別総平均単価,0)"
-        xSql = xSql & " END)"
-        '※翌月以降パターンここまで
+        xSql = xSql & "      ISNULL(在庫単価計算対象_今回単価.月別総平均単価,0)"
         xSql = xSql & " END"
         If (apintTankaTani = 2) Then    '単価単位使用区分＝2:(棚卸単位優先)
             xSql = xSql & " / CASE WHEN ISNULL(MTTH.変換倍率, 0) = 0 THEN 1 ELSE MTTH.変換倍率 END"
-            Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai18")
         End If
         xSql = xSql & ",2) AS 今回単価"
+
+        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai16-1")
         
     Case P_CON_TANKA_CALC_MASTER    '◆単価計算区分＝マスタ単価◆
-        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai19")
-        
         xSql = xSql & ",ROUND(CASE"
         '【締済み】
         xSql = xSql & " WHEN ? < ?"
@@ -1470,10 +1200,37 @@ Dim xObjArgument
         xSql = xSql & " END"
         If (apintTankaTani = 2) Then    '単価単位使用区分＝2:(棚卸単位優先)
             xSql = xSql & " / CASE WHEN ISNULL(MTTH.変換倍率, 0) = 0 THEN 1 ELSE MTTH.変換倍率 END"
-            Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai20")
+        End If
+        xSql = xSql & ",2) AS 今回単価"
+
+        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai16-2")
+        
+    Case P_CON_TANKA_CALC_FIRST_IO    '◆単価計算区分＝先入先出法単価◆
+        xSql = xSql & ",ROUND(CASE"
+        '【締済み】
+        xSql = xSql & " WHEN ? < ?"
+        Call xParameterList.AddVarchar(xKonTanaYM, 7)   '今回棚卸日の年月
+        Call xParameterList.AddVarchar(xShimeNextYM, 7) '締年月の翌月([G_在庫F].[年月])
+        xSql = xSql & " THEN "
+        xSql = xSql & "      CASE WHEN TMP_今回棚卸.棚卸単価 IS NOT NULL THEN TMP_今回棚卸.棚卸単価"
+        xSql = xSql & "           WHEN IsNUll(在庫履歴_今回.当月末棚卸単価,0) <> 0  THEN 在庫履歴_今回.当月末棚卸単価"
+        xSql = xSql & "           ELSE "
+        xSql = xSql & "             CASE WHEN IsNUll(在庫履歴_今回.当月末棚卸数,0) <> 0 "
+        xSql = xSql & "                  THEN ROUND(在庫履歴_今回.当月末棚卸金額/在庫履歴_今回.当月末棚卸数,2)"
+        xSql = xSql & "                  ELSE 0"
+        xSql = xSql & "             END"
+        xSql = xSql & "      END"
+        '【締前】
+        xSql = xSql & " ELSE "
+        xSql = xSql & "      ISNULL(在庫先入先出法単価_今回単価.先入先出法単価,0)"
+        xSql = xSql & " END"
+        If (apintTankaTani = 2) Then    '単価単位使用区分＝2:(棚卸単位優先)
+            xSql = xSql & " / CASE WHEN ISNULL(MTTH.変換倍率, 0) = 0 THEN 1 ELSE MTTH.変換倍率 END"
         End If
         xSql = xSql & ",2) AS 今回単価"
         
+        Call csMonitorLog("meisai_ajax_search.asp", "afMakeWk_Meisai16-3")
+
     End Select
     '●※単価の計算結果が0だった場合用の棚卸Fの単価情報
     xSql = xSql & ",ROUND(ISNULL(TMP_前回棚卸.棚卸単価,0)"
@@ -2137,7 +1894,69 @@ Dim xObjArgument
     xSql = xSql & " AND 在庫履歴_今回.[年月] = ?"
     Call xParameterList.AddVarchar(xKonTanaYM, 7)    '今回棚卸日の年月
     
+    If vintTankaCalcKbn = P_CON_TANKA_CALC_MONTH_AVG Then
+        '◆単価計算区分＝月別総平均単価の場合のみ
+
+        '【W_在庫単価計算対象(在庫単価計算対象_前回単価)】
+        xSql = xSql & " LEFT JOIN [W_在庫単価計算対象] AS 在庫単価計算対象_前回単価 WITH(NOLOCK)"
+        xSql = xSql & " ON 在庫単価計算対象_前回単価.作成日時 = ?"
+        xSql = xSql & " AND 在庫単価計算対象_前回単価.AspitID = ?"
+        Call xParameterList.AddVarchar(apstrExeKickDateTime, 26)    '作成日時, varchar(26)
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID, varchar(60)
+        xSql = xSql & " AND 在庫単価計算対象_前回単価.企業CD = TBL_食材情報.企業CD"
+        xSql = xSql & " AND 在庫単価計算対象_前回単価.店舗CD = TBL_食材情報.店舗CD"
+        xSql = xSql & " AND 在庫単価計算対象_前回単価.部門CD = TBL_食材情報.部門CD"
+        xSql = xSql & " AND 在庫単価計算対象_前回単価.企業食材CD = TBL_食材情報.企業食材CD"
+        If xZenTanaYM > xShimeNextYM Then
+            xSql = xSql & " AND 在庫単価計算対象_前回単価.当月翌月フラグ = 1"
+        Else
+            xSql = xSql & " AND 在庫単価計算対象_前回単価.当月翌月フラグ = 0"
+        End If
+        
+        '【W_在庫単価計算対象(在庫単価計算対象_今回単価)】
+        xSql = xSql & " LEFT JOIN [W_在庫単価計算対象] AS 在庫単価計算対象_今回単価 WITH(NOLOCK)"
+        xSql = xSql & " ON 在庫単価計算対象_今回単価.作成日時 = ?"
+        xSql = xSql & " AND 在庫単価計算対象_今回単価.AspitID = ?"
+        Call xParameterList.AddVarchar(apstrExeKickDateTime, 26)    '作成日時, varchar(26)
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID, varchar(60)
+        xSql = xSql & " AND 在庫単価計算対象_今回単価.企業CD = TBL_食材情報.企業CD"
+        xSql = xSql & " AND 在庫単価計算対象_今回単価.店舗CD = TBL_食材情報.店舗CD"
+        xSql = xSql & " AND 在庫単価計算対象_今回単価.部門CD = TBL_食材情報.部門CD"
+        xSql = xSql & " AND 在庫単価計算対象_今回単価.企業食材CD = TBL_食材情報.企業食材CD"
+        If xKonTanaYM > xShimeNextYM Then
+            xSql = xSql & " AND 在庫単価計算対象_今回単価.当月翌月フラグ = 1"
+        Else
+            xSql = xSql & " AND 在庫単価計算対象_今回単価.当月翌月フラグ = 0"
+        End If
+    End If
     
+    If vintTankaCalcKbn = P_CON_TANKA_CALC_FIRST_IO Then
+        '◆単価計算区分＝先入先出法の場合のみ
+
+        '【TMP_在庫先入先出法単価(在庫先入先出法単価_前回単価)】
+        xSql = xSql & " LEFT JOIN [TMP_在庫先入先出法単価] AS 在庫先入先出法単価_前回単価 WITH(NOLOCK)"
+        xSql = xSql & "  ON 在庫先入先出法単価_前回単価.企業CD = TBL_食材情報.企業CD"
+        xSql = xSql & " AND 在庫先入先出法単価_前回単価.店舗CD = TBL_食材情報.店舗CD"
+        xSql = xSql & " AND 在庫先入先出法単価_前回単価.部門CD = TBL_食材情報.部門CD"
+        xSql = xSql & " AND 在庫先入先出法単価_前回単価.企業食材CD = TBL_食材情報.企業食材CD"
+        If xZenTanaYM > xShimeNextYM Then
+            xSql = xSql & " AND 在庫先入先出法単価_前回単価.当月翌月フラグ = 1"
+        Else
+            xSql = xSql & " AND 在庫先入先出法単価_前回単価.当月翌月フラグ = 0"
+        End If
+        
+        '【TMP_在庫先入先出法単価(在庫先入先出法単価_今回単価)】
+        xSql = xSql & " LEFT JOIN [TMP_在庫先入先出法単価] AS 在庫先入先出法単価_今回単価 WITH(NOLOCK)"
+        xSql = xSql & "  ON 在庫先入先出法単価_今回単価.企業CD = TBL_食材情報.企業CD"
+        xSql = xSql & " AND 在庫先入先出法単価_今回単価.店舗CD = TBL_食材情報.店舗CD"
+        xSql = xSql & " AND 在庫先入先出法単価_今回単価.部門CD = TBL_食材情報.部門CD"
+        xSql = xSql & " AND 在庫先入先出法単価_今回単価.企業食材CD = TBL_食材情報.企業食材CD"
+        If xKonTanaYM > xShimeNextYM Then
+            xSql = xSql & " AND 在庫先入先出法単価_今回単価.当月翌月フラグ = 1"
+        Else
+            xSql = xSql & " AND 在庫先入先出法単価_今回単価.当月翌月フラグ = 0"
+        End If
+    End If
     
     
     '○WHERE句
