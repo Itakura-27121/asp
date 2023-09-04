@@ -1813,7 +1813,7 @@ Dim xInvoiceOutMethod
 			end if				
 			xTempSql = xTempSql & " Tbl_対象店舗.店舗CD,99999999 as 仕入先CD,'9999/99/99' as 日付,0 as 区分,Tbl_対象店舗.店舗名称 as 店舗名称,'' as 仕入先名称,0,0,0,''"
             If apStartReducedTaxRateFlg Then
-                xTempSql = xTempSql & " ,'','',0"
+                xTempSql = xTempSql & " ,'','',''"
             End If
             
             xSyuturyokuTani = agSyuturyokuTani Mod 8
@@ -2692,10 +2692,15 @@ Dim xInvoiceOutMethod
 						xSql = xSql & ",''"					'仕入先名称
 						xSql = xSql & ",-1"					'伝票番号
 						If Right(xHiduke, 2) = "99" Then
-                            '請求年月の月末日を取得し、日付としてINSERT
-                            xSimebiYm = CDate(LEFT(agKingakuData(KINGAKU_SIMEBI, xKingakuIdx),7))
-                            xEndOfMonth = DateSerial(Year(xSimebiYm), Month(xSimebiYm) + 1, 0) 
-                            xSql = xSql & ",'" & xEndOfMonth & "'"		'日付
+                            'MeisaiTypeが3（個別請求データが無いが売上がある店舗）の場合
+                            If CInt(xMeisaiKeyData(0, xIdx)) = 3 Then
+                                xSql = xSql & ",''"
+                            Else
+                                '請求年月の月末日を取得し、日付としてINSERT
+                                xSimebiYm = CDate(LEFT(agKingakuData(KINGAKU_SIMEBI, xKingakuIdx),7))
+                                xEndOfMonth = DateSerial(Year(xSimebiYm), Month(xSimebiYm) + 1, 0) 
+                                xSql = xSql & ",'" & xEndOfMonth & "'"		'日付
+                            End If
 						Else
 							xSql = xSql & ",'" & xHiduke & "'"		'日付
 						End If
@@ -2726,7 +2731,12 @@ Dim xInvoiceOutMethod
 						xSql = xSql & ",''"
 						xSql = xSql & ",''"
                         If apStartReducedTaxRateFlg Then
-                            xSql = xSql & "," & xMeisaiKeyData(16, xIdx)    '消費税率
+                            'MeisaiTypeが3（個別請求データが無いが売上がある店舗）の場合
+                            If CInt(xMeisaiKeyData(0, xIdx)) = 3 Then
+                                xSql = xSql & ",NULL"    '消費税率
+                            Else
+                                xSql = xSql & "," & xMeisaiKeyData(16, xIdx)    '消費税率
+                            End If
                         End If
 						xSql = xSql & ")"
 'DEBUG用
@@ -2762,10 +2772,15 @@ Dim xInvoiceOutMethod
 						xSql = xSql & ",''"					'仕入先名称
 						xSql = xSql & ",-1"					'伝票番号
 						If Right(xHiduke, 2) = "99" Then
-                            '請求年月の月末日を取得し、日付としてINSERT
-                            xSimebiYm = CDate(LEFT(agKingakuData(KINGAKU_SIMEBI, xKingakuIdx),7))
-                            xEndOfMonth = DateSerial(Year(xSimebiYm), Month(xSimebiYm) + 1, 0) 
-                            xSql = xSql & ",'" & xEndOfMonth & "'"		'日付
+                            'MeisaiTypeが3（個別請求データが無いが売上がある店舗）の場合
+                            If CInt(xMeisaiKeyData(0, xIdx)) = 3 Then
+                                xSql = xSql & ",''"
+                            Else
+                                '請求年月の月末日を取得し、日付としてINSERT
+                                xSimebiYm = CDate(LEFT(agKingakuData(KINGAKU_SIMEBI, xKingakuIdx),7))
+                                xEndOfMonth = DateSerial(Year(xSimebiYm), Month(xSimebiYm) + 1, 0) 
+                                xSql = xSql & ",'" & xEndOfMonth & "'"		'日付
+                            End If
 						Else
 							xSql = xSql & ",'" & xHiduke & "'"	'日付
 						End If
@@ -2797,7 +2812,12 @@ Dim xInvoiceOutMethod
 						xSql = xSql & ",''"
 						xSql = xSql & ",''"
                         If apStartReducedTaxRateFlg Then
-                            xSql = xSql & "," & xMeisaiKeyData(16, xIdx)    '消費税率
+                            'MeisaiTypeが3（個別請求データが無いが売上がある店舗）の場合
+                            If CInt(xMeisaiKeyData(0, xIdx)) = 3 Then
+                                xSql = xSql & ",NULL"    '消費税率
+                            Else
+                                xSql = xSql & "," & xMeisaiKeyData(16, xIdx)    '消費税率
+                            End If
                         End If
 						xSql = xSql & ")"
 'DEBUG用
@@ -2823,6 +2843,155 @@ Dim xInvoiceOutMethod
             
             'ロイヤリティ出力対象の場合
             If apintRoyalFlg = 1 then
+                xTenpoCd = 0	'店舗CD
+                '請求年月の月末日を取得
+                xSimebiYm = CDate(LEFT(agKingakuData(KINGAKU_SIMEBI, xKingakuIdx),7))
+                xEndOfMonth = DateSerial(Year(xSimebiYm), Month(xSimebiYm) + 1, 0) 
+
+                '99日とすることで、月単位の個別請求と同じ扱いにする
+				xHiduke = Replace(CStr(xEndOfMonth),Right(CStr(xEndOfMonth), 2),"99")    '請求計で使用する日付
+
+				xTenpoNm = Null			'店舗名称
+
+    			'合計行等判定
+				xFlgUpdateHiduke = False
+				xFlgUpdateShiireCd = False
+				xFlgUpdateTenpoCd = False
+				xFlgNewPage = False
+				xFlgNewLine = False
+				xHeaderline = 0
+				If xBakTenpoCd <> xTenpoCd Then
+					If agintGokeiTenpo = 1 Then
+						If xIdx <> 0 Then
+							xFlgUpdateTenpoCd = True
+							If agintGokeiShiire = 1 Then
+								xFlgUpdateShiireCd = True
+							End If
+							If agintGokeiHiduke = 1 Then
+								xFlgUpdateHiduke = True
+							End If
+						End If
+						If apintPageTenpo = 1 Then
+							xFlgNewPage = True
+						End If
+						If xTenpoCd = 0 Then
+							xFlgNewLine = True
+							xHeaderline = xHeaderline +  apintRoyalFlg
+						Else
+							xHeaderline = xHeaderline + 1 + apintRoyalFlg	'店舗ヘッダの行数加算
+						End If
+					End If
+				End If
+				If xBakShiireCd <> 0 Then
+					If agintGokeiShiire = 1 Then
+						If xIdx <> 0 AND xBakShiireCd <> 0 Then
+							xFlgUpdateShiireCd = True
+							If agintGokeiHiduke = 1 Then
+								xFlgUpdateHiduke = True
+							End If
+						End If
+						xFlgNewLine = True
+						If apintPageSiiresaki = 1 Then
+							xFlgNewPage = True
+						End If
+					End If
+				End If
+				If xBakHiduke <> xHiduke Then
+					If agintGokeiHiduke = 1 Then
+						If xIdx <> 0 Then
+							xFlgUpdateHiduke = True
+						End If
+					End If
+				End If
+				If agintGokeiHiduke = 1 Then
+					If xBakMeisaiType = 1 Then
+						'日付仕入計挿入
+						If Not(afInsertGokei(xZeeIdx,xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xBakHiduke, _
+								xBakTenpoNm,xBakShiireNm,xGyosuu,IRE_HIDUKE)) then
+							Call asDisplayMsg(1050)
+							Exit Function
+						End If
+					End If
+				End If
+				If xFlgUpdateHiduke Then
+					If xBakMeisaiType <> 1 Then
+						'日付請求計挿入
+						If Not(afInsertGokei(xZeeIdx,xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xBakHiduke, _
+								xBakTenpoNm,xBakShiireNm,xGyosuu,SEI_HIDUKE)) then
+							Call asDisplayMsg(1050)
+							Exit Function
+						End If
+					End If
+				End If
+				If xFlgUpdateShiireCd Then
+					'仕入先計挿入
+					If Not(afInsertGokei(xZeeIdx,xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xBakHiduke, _
+							xBakTenpoNm,xBakShiireNm,xGyosuu,KEY_SHIIRE)) then
+						Call asDisplayMsg(1051)
+						Exit Function
+					End If
+				End If
+				If xFlgUpdateTenpoCd Then
+					If xBakMeisaiType = 1 Then
+						'店舗仕入合計挿入
+						If Not(afInsertGokei(xZeeIdx,xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xBakHiduke, _
+								xBakTenpoNm,xBakShiireNm,xGyosuu,IRE_TENPO)) then
+							Call asDisplayMsg(1052)
+							Exit Function
+						End If
+					End If
+					'店舗請求合計挿入
+					If Not(afInsertGokei(xZeeIdx,xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xBakHiduke, _
+							xBakTenpoNm,xBakShiireNm,xGyosuu,SEI_TENPO)) then
+						Call asDisplayMsg(1052)
+						Exit Function
+					End If
+					'店舗計挿入
+					If Not(afInsertGokei(xZeeIdx,xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xBakHiduke, _
+							xBakTenpoNm,xBakShiireNm,xGyosuu,KEY_TENPO)) then
+						Call asDisplayMsg(1052)
+						Exit Function
+					End If
+				Else
+					If xBakMeisaiType = 1 AND agintGokeiTenpo = 1 Then
+						If agintGokeiShiire = 1 or agintGokeiHiduke = 0 Then
+							'店舗仕入合計挿入
+							If Not(afInsertGokei(xZeeIdx,xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xBakHiduke, _
+									xBakTenpoNm,xBakShiireNm,xGyosuu,IRE_TENPO)) then
+								Call asDisplayMsg(1052)
+								Exit Function
+							End If
+						End If
+					End If
+				End If
+				If xFlgNewPage Then
+					'改頁
+					If Not(afInsertBlankData(xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xGyosuu)) Then
+						Call asDisplayMsg(1053)
+						Exit Function
+					End If
+				ElseIf xFlgNewLine Then
+					Call afInsertBlankLine(xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xGyosuu)
+				End If
+
+				'行位置確認
+				If xHeaderline > 0 Then
+					xIntCheck = (xGyosuu + xHeaderline) Mod agIntMaxGyosuu
+					If xIntCheck >= 1 AND xIntCheck <= xHeaderline Then
+						Call afInsertBlankData(xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xGyosuu)
+					End If
+					'ヘッダ行数加算
+					xGyosuu = xGyosuu + xHeaderline
+				End If
+				
+				'バックアップ
+				xBakHiduke = xHiduke
+				xBakShiireCd = 0
+				xBakShiireNm = ""
+				xBakTenpoCd = xTenpoCd
+				xBakTenpoNm = xTenpoNm
+				xBakKigyoCd = xKigyoCd
+
                 'O_FC請求書明細2023からは取得できないロイヤリティの明細をロイヤリティ合計のデータを基に生成
                 For xIdx = 0 to UBound(agSeikyuGokeiData,2)
 		            If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
@@ -2845,12 +3014,10 @@ Dim xInvoiceOutMethod
 			    xSql = xSql & ",0"			        '仕入先CD
 			    xSql = xSql & ",''"					'仕入先名称
 			    xSql = xSql & ",-1"					'伝票番号
-                
-                '請求年月の月末日を取得し、日付としてINSERT
-                xSimebiYm = CDate(LEFT(agKingakuData(KINGAKU_SIMEBI, xKingakuIdx),7))
-                xEndOfMonth = DateSerial(Year(xSimebiYm), Month(xSimebiYm) + 1, 0) 
+
+                '請求年月の月末日
                 xSql = xSql & ",'" & xEndOfMonth & "'"		'日付
-            
+
 			    xSql = xSql & "," & xGyoNo			'行番号
 			    xSql = xSql & ",'" & xKoumoku & "'"	'請求項目
 			    xSql = xSql & ",-1"					'仕入数量
