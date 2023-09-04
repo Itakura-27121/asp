@@ -1655,12 +1655,16 @@ Dim xWHERE
                         xSQL = xSQL & " END AS ‹ŒÅ—¦Ž¯•Ê"
                     End If
                     xSQL = xSQL & ",D_¿‹‘—š—ð–¾×.–¾×‹àŠz"
-                    xSQL = xSQL & ",CASE D_¿‹‘—š—ð–¾×.–¾×–¼Ì"
-                    xSQL = xSQL & " WHEN '10%‘ÎÛ‡Œv'"
-                    xSQL = xSQL & " THEN " & agvalSeikyusyoData(30, i) & ""
-                    xSQL = xSQL & " WHEN '10%Á”ïÅ'"
-                    xSQL = xSQL & " THEN " & agvalSeikyusyoData(31, i) & ""
-                    xSQL = xSQL & " ELSE D_¿‹‘—š—ð–¾×.¿‹‹àŠz END AS ¿‹‹àŠz "
+                    If apintLayoutFormatType = 2 Then
+                        xSQL = xSQL & ",CASE D_¿‹‘—š—ð–¾×.s”Ô†"
+                        xSQL = xSQL & " WHEN 9999 "
+                        xSQL = xSQL & " THEN " & agvalSeikyusyoData(30, i) & ""
+                        xSQL = xSQL & " WHEN 10000 "
+                        xSQL = xSQL & " THEN " & agvalSeikyusyoData(31, i) & ""
+                        xSQL = xSQL & " ELSE D_¿‹‘—š—ð–¾×.¿‹‹àŠz END AS ¿‹‹àŠz "
+                    Else
+                        xSQL = xSQL & " ,D_¿‹‘—š—ð–¾×.¿‹‹àŠz "
+                    End If
                     xSQL = xSQL & ",D_¿‹‘—š—ð–¾×.’P‰¿—¿—¦"
                     xSQL = xSQL & ",D_¿‹‘—š—ð.‰Û‹à‹æ•ª AS —š—ð‰Û‹à‹æ•ª"
                     xSQL = xSQL & ",D_¿‹‘—š—ð–¾×.‰Û‹à‹æ•ª AS –¾×‰Û‹à‹æ•ª"
