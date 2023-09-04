@@ -18,6 +18,7 @@
 '*              : Rev 15.7.22 No.15_024 請求業務改善対応 by 森川
 '*				: Rev 15.8.19 No.15_024 請求業務改善(二次) 検索条件追加、請求マスタ履歴保持対応 by 森川
 '*              : Rev 22.6.13  V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153）by 横尾
+'*              : Rev 23.9.4  V2A9-467 アスピットからの請求書におけるレイアウト変更(s-1211) 適格請求書開始日取得 by 山下
 '************************************************************************
 	'変数宣言
 	Dim apintErrCd	'エラー処理コード
@@ -26,6 +27,7 @@
 	Dim apstrMstSeiYM_Kigyo		'企業請求対象年月
 	Dim apstrMstSeiYM_Gyosya	'業者請求対象年月
 	Dim apstrMstSeiYM_Maker		'メーカー請求対象年月
+	Dim apstrInvoiceStartDate   '適格請求書開始日
 	
 %>
 
@@ -85,6 +87,13 @@ function afTaisyobiChk()
 		frmKensaku.TaishoTo_Year.value   + ymt){
 		alert("日付の範囲指定が誤っています");
 		return false;
+	}
+
+	//適格請求書開始日チェック
+	if (frmKensaku.TaishoFrom_Year.value + ymf < frmKensaku.hidstrInvoiceStartDate.value) {
+	    if(frmKensaku.hidstrInvoiceStartDate.value <= frmKensaku.TaishoTo_Year.value   + ymt){
+	        alert("適格請求書開始前と後の帳票が指定されているため出力できません。再度条件を指定してください");
+	        return false;}
 	}
 	
 	//「コード」数値チェック
@@ -227,6 +236,13 @@ Sub asMain
 		Exit Sub
 	End If
 
+	'M_コントロール.適格請求書開始日取得
+	If Not afGetInvoiceStartDate() Then
+		Call asErrorHTML
+		Exit Sub
+	End If
+	
+
 	'システム日付取得
 	apWkTime = cfSetDatetime()
 	
@@ -276,6 +292,46 @@ Function afGetSeiCtrl()
 	apstrMstSeiYM_Maker  = Trim(CStr(xarrTempDataTbl(2, 0)))
 	
 	afGetSeiCtrl = True
+	
+End Function
+%>
+
+<%
+Function afGetInvoiceStartDate()
+'************************************************************************
+'*  関数名　　: Function afGetInvoiceStartDate() 
+'*  版数　　　: 001
+'*  機能概要　: M_コントロール.適格請求書開始日取得
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: 2023/09/04 Ver 001 版数を001とする  by 山下
+'************************************************************************
+	Dim xSql
+	Dim xintTempDataCnt
+	Dim xarrTempDataTbl()
+	
+	afGetInvoiceStartDate = False
+	
+	'請求コントロールマスタからデータ取得
+	xSql = ""
+	xSql = xSql & "SELECT REPLACE(適格請求書開始日, '/', '') "
+	xSql = xSql & "  FROM M_ｺﾝﾄﾛｰﾙ "
+	'SQL実行
+	Select Case cfMkArraySearchData(xSql, xintTempDataCnt, xarrTempDataTbl, True)
+		Case SQL_NG
+			Call csOutputLogTxt(err.number, "afGetInvoiceStartDate(kensaku.asp):" & err.Description & "【SQL】" & xSql, "Error","gdr060")
+			apintErrCd = 99
+			Exit Function
+		Case SQL_DATA_NONE
+			apintErrCd = 1
+			Exit Function
+	End Select
+	
+	'変数にセット
+	apstrInvoiceStartDate  = CStr(Left(xarrTempDataTbl(0, 0), 6))
+	
+	afGetInvoiceStartDate = True
 	
 End Function
 %>
@@ -489,6 +545,7 @@ Sub asMakeHTML()
 <input type="hidden" name="hidUserId" value="<% = Session("LogonID") %>">
 <input type="hidden" name="hidSessionId" value="<% = session.SessionID %>">
 <input type="hidden" name="hidWkTime" value="<%=apWkTime%>">
+<input type="hidden" name="hidstrInvoiceStartDate" value="<%=apstrInvoiceStartDate%>">
 </form>
 </body>
 </html>

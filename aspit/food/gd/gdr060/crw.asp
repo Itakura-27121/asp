@@ -1717,6 +1717,35 @@ Dim xWHERE
 						Exit Function
 					End If
 
+                    '10%対象合計の値を変更
+					xSQL = "UPDATE [SVD_請求書t] "
+					xSQL = xSQL & " SET 請求金額 = SVD_請求書t.[10%対象合計]"
+					xSQL = xSQL & " FROM SVD_請求書t"
+					xSQL = xSQL & " WHERE 明細名称 = '10%対象合計' AND SESSIONID = '" & apstrSessionID & "' AND 作成日時 = '" & apstrSysDate & "'"
+					 Call csWriteDebugLog("afCreateWk-9(crw.asp)", "【SQL】" & xSQL)
+					 'SQL実行
+					objConn.execute xSQL,lngKensuu
+					If err<>0 Then
+						apintErrCd = 99
+						Call asDisplayMsg
+						Call csOutputLogTxt(err.number, "afCreateWk-9(crw.asp):" & err.Description & "【SQL】" & xSQL, "Error","gdr060")
+						Exit Function
+					End If
+                    
+                    '10%消費税の値を変更
+					xSQL = "UPDATE [SVD_請求書t] "
+					xSQL = xSQL & " SET 請求金額 = SVD_請求書t.[10%消費税]"
+					xSQL = xSQL & " FROM SVD_請求書t"
+					xSQL = xSQL & " WHERE 明細名称 = '10%消費税' AND SESSIONID = '" & apstrSessionID & "' AND 作成日時 = '" & apstrSysDate & "'"
+					 Call csWriteDebugLog("afCreateWk-9(crw.asp)", "【SQL】" & xSQL)
+					 'SQL実行
+					objConn.execute xSQL,lngKensuu
+					If err<>0 Then
+						apintErrCd = 99
+						Call asDisplayMsg
+						Call csOutputLogTxt(err.number, "afCreateWk-9(crw.asp):" & err.Description & "【SQL】" & xSQL, "Error","gdr060")
+						Exit Function
+					End If
 
 					'空白行の生成：明細表示件数の不足分をINSERT
 			        If aglngKigyoKbn = "3" Then
