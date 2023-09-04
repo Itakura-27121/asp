@@ -5641,7 +5641,7 @@ Function afDownLoad()
 	
 	'░H█ч▐Н∙Я┌л█i┌Х█·┌щ
 	'****************************************	
-	xSqlTemp = "SET NOCOUNT ON SELECT VM_┼И▀ф⌠X∙э░H█ч.* INTO #temp_tjf010_Work FROM S_⌠Э▐o┴в≈\▓Х⌠`∙[HF WITH(NOLOCK) "
+	xSqlTemp = "SET NOCOUNT ON SELECT DISTINCT VM_┼И▀ф⌠X∙э░H█ч.* INTO #temp_tjf010_Work FROM S_⌠Э▐o┴в≈\▓Х⌠`∙[HF WITH(NOLOCK) "
 	xSqlTemp = xSqlTemp & " LEFT JOIN S_⌠Э▐o┴в≈\▓Х⌠`∙[╩лчHF WITH(NOLOCK) "
 	xSqlTemp = xSqlTemp & " ON S_⌠Э▐o┴в≈\▓Х⌠`∙[HF.┼И▀фCD=S_⌠Э▐o┴в≈\▓Х⌠`∙[╩лчHF.┼И▀фCD "
 	xSqlTemp = xSqlTemp & " AND S_⌠Э▐o┴в≈\▓Х⌠`∙[HF.┼И▀ф⌠`∙[■т█├=S_⌠Э▐o┴в≈\▓Х⌠`∙[╩лчHF.┼И▀ф⌠`∙[■т█├ "
