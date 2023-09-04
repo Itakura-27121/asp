@@ -513,20 +513,27 @@ On Error Resume Next
 	call csSetPGSTATUS_Bar(1)
 '☆☆☆　Satus表示　☆☆☆☆
 
-    For xIdx=0 to UBound(agSeikyuNoList,1)
-        xSql = "SELECT SVO_FC請求書発行2023.*"
-        xSql = xSql & " FROM SVO_FC請求書発行2023 WITH (NOLOCK)"
-	    xSql = xSql & " WHERE SESSIONID = '" & CStr(Session.SessionID) & "'"
-	    xSql = xSql & " AND 作成日時 = '" & agstrSystemDate & "'"
-        xSql = xSql & " AND 請求書番号 = " & agSeikyuNoList(xIdx)
-	    xSql = xSql & " ORDER BY 請求書番号,表示順"
+    Dim xDictionary
+    Set xDictionary = CreateObject("Scripting.Dictionary")
 
-'DEBUG用
-'asHTMLComment(xSql)
-'Response.Write vbCRLF & "<br>forReport<textarea name=""xSql"" cols=""120"" rows=""4"">" & xSql & "</textarea>"
-'Response.End
-        
-        For xIdx2=0 to UBound(agMFcTbl,2)
+    xDictionary.Add "gor015_1.xml",""
+    xDictionary.Add "gor015_2.xml",""
+    xDictionary.Add "gor015_3.xml",""
+    xDictionary.Add "gor015_4.xml",""
+    xDictionary.Add "gor015_5.xml",""
+    xDictionary.Add "gor015_6.xml",""
+    xDictionary.Add "gor015_7.xml",""
+    xDictionary.Add "gor015_8.xml",""
+    xDictionary.Add "gor015_9.xml",""
+    xDictionary.Add "gor015_10.xml",""
+    xDictionary.Add "gor015_11.xml",""
+    xDictionary.Add "gor015_12.xml",""
+    xDictionary.Add "gor015_13.xml",""
+    xDictionary.Add "gor015_14.xml",""
+
+    '請求書番号毎のSVFレイアウトファイルを決定
+    For xIdx=0 to UBound(agSeikyuNoList,1)
+       For xIdx2=0 to UBound(agMFcTbl,2)
             'M_FC管理2023の取得結果の中から、処理対象のFCｼﾞｰ企業CDのレコード（のインデックス）を検索
             If CLng(agMFcTbl(12,xIdx2)) = CLng(agFCZeeList(xIdx)) Then
                 xMFcIdx = xIdx2
@@ -534,36 +541,33 @@ On Error Resume Next
             End If
         Next
 
-        '帳票エンジンのオブジェクト生成
-	    Set xobjSvf = New SvfAccessor
-
-        'XML指定
+        'SVFレイアウトファイル毎に出力する請求書番号を保持
         '2頁目以降のヘッダ表示＝無し
 	    If CStr(agMFcTbl(11,xMFcIdx))="0" then
             '請求書区分 = 1:一括
             If CLng(agSeikyusyoKbnList(xIdx)) = 1 Then
 	    	    select case agMFcTbl(4,xMFcIdx) '伝票単位
 	    		    case 0	'伝票単位:明細
-	    			    xobjSvf.pLayoutFileName =  "gor015_4.xml"
+	    			    xDictionary("gor015_4.xml") = xDictionary("gor015_4.xml") & agSeikyuNoList(xIdx) & ","
 	    		    case 1	'伝票単位:伝票
-	    			    xobjSvf.pLayoutFileName =  "gor015_5.xml"
+	    			    xDictionary("gor015_5.xml") = xDictionary("gor015_5.xml") & agSeikyuNoList(xIdx) & ","
 	    		    case 2	'伝票単位:合計
-	    			    xobjSvf.pLayoutFileName =  "gor015_6.xml"
+	    			    xDictionary("gor015_6.xml") = xDictionary("gor015_6.xml") & agSeikyuNoList(xIdx) & ","
 	    	    end select
             '請求書区分 = 2:仕入分のみ 3:仕入分以外のみ
             Else 
                 select case agMFcTbl(4,xMFcIdx) '伝票単位
 	    		    case 0	'伝票単位:明細
-	    			    xobjSvf.pLayoutFileName =  "gor015_10.xml"
+	    			    xDictionary("gor015_10.xml") = xDictionary("gor015_10.xml") & agSeikyuNoList(xIdx) & ","
 	    		    case 1	'伝票単位:伝票
-	    			    xobjSvf.pLayoutFileName =  "gor015_11.xml"
+	    			    xDictionary("gor015_11.xml") = xDictionary("gor015_11.xml") & agSeikyuNoList(xIdx) & ","
 	    		    case 2	'伝票単位:合計
                         If CLng(agSeikyusyoKbnList(xIdx)) = 2 Then
                             '請求書区分：2:仕入分のみ
-	    			        xobjSvf.pLayoutFileName =  "gor015_12.xml"
+	    			        xDictionary("gor015_12.xml") = xDictionary("gor015_12.xml") & agSeikyuNoList(xIdx) & ","
                         Else
                             '請求書区分：3:仕入分以外のみ
-                            xobjSvf.pLayoutFileName =  "gor015_14.xml"
+                            xDictionary("gor015_14.xml") = xDictionary("gor015_14.xml") & agSeikyuNoList(xIdx) & ","
                         End If
 	    	    end select      
             End If
@@ -573,49 +577,72 @@ On Error Resume Next
             If CLng(agSeikyusyoKbnList(xIdx)) = 1 Then
 	    	    select case agMFcTbl(4,xMFcIdx) '伝票単位
 	    		    case 0	'伝票単位:明細
-	    			    xobjSvf.pLayoutFileName =  "gor015_1.xml"
+	    			    xDictionary("gor015_1.xml") = xDictionary("gor015_1.xml") & agSeikyuNoList(xIdx) & ","
 	    		    case 1	'伝票単位:伝票
-	    			    xobjSvf.pLayoutFileName =  "gor015_2.xml"
+	    			    xDictionary("gor015_2.xml") = xDictionary("gor015_2.xml") & agSeikyuNoList(xIdx) & ","
 	    		    case 2	'伝票単位:合計
-	    			    xobjSvf.pLayoutFileName =  "gor015_3.xml"
+	    			    xxDictionary("gor015_3.xml") = xDictionary("gor015_3.xml") & agSeikyuNoList(xIdx) & ","
 	    	    end select
             '請求書区分 = 2:仕入分のみ 3:仕入分以外のみ
             Else 
                 select case agMFcTbl(4,xMFcIdx) '伝票単位
 	    		    case 0	'伝票単位:明細
-	    			    xobjSvf.pLayoutFileName =  "gor015_7.xml"
+	    			    xDictionary("gor015_7.xml") = xDictionary("gor015_7.xml") & agSeikyuNoList(xIdx) & ","
 	    		    case 1	'伝票単位:伝票
-	    			    xobjSvf.pLayoutFileName =  "gor015_8.xml"
+	    			    xDictionary("gor015_8.xml") = xDictionary("gor015_8.xml") & agSeikyuNoList(xIdx) & ","
 	    		    case 2	'伝票単位:合計
                         If CLng(agSeikyusyoKbnList(xIdx)) = 2 Then
                             '請求書区分：2:仕入分のみ
-	    			        xobjSvf.pLayoutFileName =  "gor015_9.xml"
+	    			        xDictionary("gor015_9.xml") = xDictionary("gor015_9.xml") & agSeikyuNoList(xIdx) & ","
                         Else
                             '請求書区分：3:仕入分以外のみ
-                            xobjSvf.pLayoutFileName =  "gor015_13.xml"
+                            xDictionary("gor015_13.xml") = xDictionary("gor015_13.xml") & agSeikyuNoList(xIdx) & ","
                         End If
 	    	    end select
             End If
 	    End if
-	    'データ抽出SQL
-	    xobjSvf.pSql = xSql
+    Next
+
+    Dim xDicKey
+    For Each xDicKey In xDictionary
+        '末尾の文字（カンマ）を削除
+        xDictionary(xDicKey) = Left(xDictionary(xDicKey), Len(xDictionary(xDicKey)) - 1)
+    Next
+
+    'SVFレイアウトXML毎に処理
+    For xIdx=0 to xDictionary.Count - 1
+        If xDictionary.Items()(xIdx) <> "" Then
+            'XMLファイル毎に保持された請求書番号を条件にSQLを発行
+            xSql = "SELECT SVO_FC請求書発行2023.*"
+            xSql = xSql & " FROM SVO_FC請求書発行2023 WITH (NOLOCK)"
+	        xSql = xSql & " WHERE SESSIONID = '" & CStr(Session.SessionID) & "'"
+	        xSql = xSql & " AND 作成日時 = '" & agstrSystemDate & "'"
+            xSql = xSql & " AND 請求書番号 IN(" & xDictionary.Items()(xIdx) & ")"
+	        xSql = xSql & " ORDER BY 請求書番号,表示順"
+
+            '帳票エンジンのオブジェクト生成
+	        Set xobjSvf = New SvfAccessor
+            'SVFレイアウトXMLの指定
+            xobjSvf.pLayoutFileName = xDictionary.Keys()(xIdx)
+    	    'データ抽出SQL
+	        xobjSvf.pSql = xSql
 	    
-	    '出力日時を指定
-	    agstrPreview = agstrPreview & right(cfSetDatetime(),9)
-	    xobjSvf.SetOutputDateTime(agstrPreview)
+	        '出力日時を指定
+	        agstrPreview = agstrPreview & right(cfSetDatetime(),9)
+	        xobjSvf.SetOutputDateTime(agstrPreview)
 	    
-	    '出力形式(ページ,日付,時間)
-	    xobjSvf.SetFormat Request("hidPage"), Request("hidDate"), Request("hidTime")
+	        '出力形式(ページ,日付,時間)
+	        xobjSvf.SetFormat Request("hidPage"), Request("hidDate"), Request("hidTime")
 	    
-	    '帳票出力処理実行
-	    fName = xobjSvf.Execute()
-	    bRunSuccess = (fName <> "")
-	    iWhichRpt = CInt(Request.QueryString("cboReport"))
+	        '帳票出力処理実行
+	        fName = xobjSvf.Execute()
+	        bRunSuccess = (fName <> "")
+	        iWhichRpt = CInt(Request.QueryString("cboReport"))
 	    
-	    'オブジェクトの破棄
-	    Set xobjSvf = Nothing
+	        'オブジェクトの破棄
+	        Set xobjSvf = Nothing
         
-        Response.Write "</span>"
+            Response.Write "</span>"
 
 %>
 <script language="javascript">
@@ -626,17 +653,18 @@ On Error Resume Next
 </script>
 <%
 
-        '帳票表示HTMLの生成
-	    If bRunSuccess Then
-            If xIdx = 0 then  
-	    	    Call SendActiveXHTML_PDF(True,"afPreview();")
-            Else
-                Call SendActiveXHTML_PDF(False,"")
-            End If
-	    Else
-	    	Call SendRunReportError()
-	    End If  
-	Next
+            '帳票表示HTMLの生成
+	        If bRunSuccess Then
+                If xIdx = 0 then  
+	    	        Call SendActiveXHTML_PDF(True,"afPreview();")
+                Else
+                    Call SendActiveXHTML_PDF(False,"")
+                End If
+	        Else
+	    	    Call SendRunReportError()
+	        End If  
+        End If
+    Next
 
     '☆☆☆　Satus表示　☆☆☆☆
     Call csSetPGSTATUS_F()
