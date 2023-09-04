@@ -18,71 +18,71 @@ Function afDeleteWork_MeisaiSearch()
 '*  更新履歴    : Rev 15.2.19 新規作成 by末永
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '************************************************************************
-	Dim xSql
-	Dim xParameterList
-	Dim xRcdCount
+    Dim xSql
+    Dim xParameterList
+    Dim xRcdCount
     Dim xResultCode
-	
-	afDeleteWork_MeisaiSearch = False
-	
-	Set xParameterList = New ParameterList
-	'SQL文
-	xSql = ""
-	xSql = xSql & "DELETE FROM [WTG_在庫照会_食材] "
-	xSql = xSql & " WHERE [SESSIONID] = ?"
-	xSql = xSql & " AND [作成日時] = ?"
-	xSql = xSql & " AND [サーバー名] = ?"
-	Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
-	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
-	Call xParameterList.AddVarchar(cfGetServerName(), 20)	'サーバー名, varchar(20)
-	'DELETE実行
+    
+    afDeleteWork_MeisaiSearch = False
+    
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "DELETE FROM [WTG_在庫照会_食材] "
+    xSql = xSql & " WHERE [SESSIONID] = ?"
+    xSql = xSql & " AND [作成日時] = ?"
+    xSql = xSql & " AND [サーバー名] = ?"
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(cfGetServerName(), 20)   'サーバー名, varchar(20)
+    'DELETE実行
     xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCount, "afDeleteWork_MeisaiSearch(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
     If xResultCode <> SQL_SUCCESS Then
         apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
-		Set xParameterList = Nothing
-		Exit Function    
+        Set xParameterList = Nothing
+        Exit Function    
     End If
 
-	xParameterList.Clear
-	
-	'SQL文
-	xSql = ""
-	xSql = xSql & "DELETE FROM [WTG_在庫照会_店舗部門] "
-	xSql = xSql & " WHERE [SESSIONID] = ?"
-	xSql = xSql & " AND [作成日時] = ?"
-	xSql = xSql & " AND [サーバー名] = ?"
-	Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
-	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
-	Call xParameterList.AddVarchar(cfGetServerName(), 20)	'サーバー名, varchar(20)
-	'DELETE実行
+    xParameterList.Clear
+    
+    'SQL文
+    xSql = ""
+    xSql = xSql & "DELETE FROM [WTG_在庫照会_店舗部門] "
+    xSql = xSql & " WHERE [SESSIONID] = ?"
+    xSql = xSql & " AND [作成日時] = ?"
+    xSql = xSql & " AND [サーバー名] = ?"
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(cfGetServerName(), 20)   'サーバー名, varchar(20)
+    'DELETE実行
     xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCount, "afDeleteWork_MeisaiSearch(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
     If xResultCode <> SQL_SUCCESS Then
         apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
-		Set xParameterList = Nothing
-		Exit Function    
+        Set xParameterList = Nothing
+        Exit Function    
     End If
-	xParameterList.Clear
-	
-	'SQL文
-	xSql = ""
-	xSql = xSql & "DELETE FROM [WTG_在庫照会_実績] "
-	xSql = xSql & " WHERE [SESSIONID] = ?"
-	xSql = xSql & " AND [作成日時] = ?"
-	xSql = xSql & " AND [サーバー名] = ?"
-	Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
-	Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
-	Call xParameterList.AddVarchar(cfGetServerName(), 20)	'サーバー名, varchar(20)
-	'DELETE実行
+    xParameterList.Clear
+    
+    'SQL文
+    xSql = ""
+    xSql = xSql & "DELETE FROM [WTG_在庫照会_実績] "
+    xSql = xSql & " WHERE [SESSIONID] = ?"
+    xSql = xSql & " AND [作成日時] = ?"
+    xSql = xSql & " AND [サーバー名] = ?"
+    Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(cfGetServerName(), 20)   'サーバー名, varchar(20)
+    'DELETE実行
     xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCount, "afDeleteWork_MeisaiSearch(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
     If xResultCode <> SQL_SUCCESS Then
         apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
-		Set xParameterList = Nothing
-		Exit Function    
+        Set xParameterList = Nothing
+        Exit Function    
     End If
-	Set xParameterList = Nothing
-	
-	afDeleteWork_MeisaiSearch = True
-	
+    Set xParameterList = Nothing
+    
+    afDeleteWork_MeisaiSearch = True
+    
 End Function
 
 
@@ -103,13 +103,13 @@ Function afInsertWork_MeisaiSearch()
         Exit Function
     End If
     
-	If apintShoriMode = P_CON_SHORI_MODE_ZAIKOKAITEN Then
-		Call csGetGetudo(apdateKijun, apintKessanDay, apintGatsudoFlg, apstrGatsudoDateFrom)
-		Call csGetGetudoDate(apstrGatsudoDateFrom, apintKessanDay, apintGatsudoFlg, apstrDateFromGatsudoFirstDate, apstrDateToGatsudoLastDay)
-		
-		apdateTargetDateFrom = apstrDateFromGatsudoFirstDate
-		apdateTargetDateTo = apdateKijun
-	End If
+    If apintShoriMode = P_CON_SHORI_MODE_ZAIKOKAITEN Then
+        Call csGetGetudo(apdateKijun, apintKessanDay, apintGatsudoFlg, apstrGatsudoDateFrom)
+        Call csGetGetudoDate(apstrGatsudoDateFrom, apintKessanDay, apintGatsudoFlg, apstrDateFromGatsudoFirstDate, apstrDateToGatsudoLastDay)
+        
+        apdateTargetDateFrom = apstrDateFromGatsudoFirstDate
+        apdateTargetDateTo = apdateKijun
+    End If
 
     Call csGetGetudo(apdateTargetDateFrom, apintKessanDay, apintGatsudoFlg, apstrGatsudoDateFrom)
     Call csGetGetudoDate(apstrGatsudoDateFrom, apintKessanDay, apintGatsudoFlg, apstrDateFromGatsudoFirstDate, apstrDateToGatsudoLastDay)
@@ -117,12 +117,12 @@ Function afInsertWork_MeisaiSearch()
     apstrDateFromPreviousDate = FormatDateTime(DateAdd("d", -1, apdateTargetDateFrom))
     apstrDateToPreviousDate = FormatDateTime(DateAdd("d", -1, apdateTargetDateTo))
 
-    apstrDateToGatsudoLastDay	 = Right(apstrDateToGatsudoLastDay,2)
+    apstrDateToGatsudoLastDay    = Right(apstrDateToGatsudoLastDay,2)
     apstrDateFromGatsudoFirstDay = Right(apstrDateFromGatsudoFirstDate,2)
     apstrKijunGatsudoFirstDate = apstrDateFromGatsudoFirstDate
 
     If Not afGetZaikoControlMaster(aplngSelKigyoCd) Then
-		Exit Function
+        Exit Function
     End If
     'WTG_在庫照会_店舗部門に登録
     If Not afInsertWork_MeisaiSearch_TenpoBumon Then
@@ -156,8 +156,8 @@ Function afInsertWork_MeisaiSearch_TenpoBumon()
 '***********************************************************************
     Dim xParameterList
     Dim xSql
-    Dim xarrTenpoBumonTbl	
-    Dim xIdx	
+    Dim xarrTenpoBumonTbl
+    Dim xIdx
     Dim xTenpoBumonCnt1
     Dim xTenpoBumonCnt2
     Dim xSelChikuTbl
@@ -171,7 +171,7 @@ Function afInsertWork_MeisaiSearch_TenpoBumon()
     Dim xResultCode
     afInsertWork_MeisaiSearch_TenpoBumon = False
 
-    xarrTenpoBumonTbl = Split(apstrTargetTenpoBumonList, ",")	
+    xarrTenpoBumonTbl = Split(apstrTargetTenpoBumonList, ",")
 
     Set xParameterList = New ParameterList
 
@@ -230,8 +230,8 @@ Function afInsertWork_MeisaiSearch_TenpoBumon()
             xResultCode = cfExecuteSql_CPT(xSql, xParameterList, apintExistsKijunDataFlg, "afInsertWork_MeisaiSearch_TenpoBumon(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
             If xResultCode <> SQL_SUCCESS Then
                 apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
-		        Set xParameterList = Nothing
-		        Exit Function    
+                Set xParameterList = Nothing
+                Exit Function    
             End If
             xParameterList.Clear()
         
@@ -293,8 +293,8 @@ Function afInsertWork_MeisaiSearch_TenpoBumon()
             xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xTenpoBumonCnt1, "afInsertWork_MeisaiSearch_TenpoBumon(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
             If xResultCode <> SQL_SUCCESS Then
                 apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
-		        Set xParameterList = Nothing
-		        Exit Function    
+                Set xParameterList = Nothing
+                Exit Function    
             End If
             xParameterList.Clear()
             
@@ -336,12 +336,12 @@ Function afInsertWork_MeisaiSearch_TenpoBumon()
             If Ubound(xarrTenpoBumonTbl) <> -1 Then
                 xSql = xSql & "   AND ( ([M_店舗].[店舗CD] = ? "
                 Call xParameterList.AddNumeric(Left(xarrTenpoBumonTbl(0),4), 4, 0)          '店舗CD, numeric(4,0)
-                xSql = xSql & "		AND [M_部門].[部門CD] = ? )"
+                xSql = xSql & "   AND [M_部門].[部門CD] = ? )"
                 Call xParameterList.AddNumeric(Right(xarrTenpoBumonTbl(0),4), 4, 0)         '部門CD, numeric(4,0)
                 For xIdx = 1 To UBound(xarrTenpoBumonTbl)
                     xSql = xSql & " OR ([M_店舗].[店舗CD] = ? "
                     Call xParameterList.AddNumeric(Left(xarrTenpoBumonTbl(xIdx),4), 4, 0)           '店舗CD, numeric(4,0)
-                    xSql = xSql & "		AND [M_部門].[部門CD] = ? )"
+                    xSql = xSql & " AND [M_部門].[部門CD] = ? )"
                     Call xParameterList.AddNumeric(Right(xarrTenpoBumonTbl(xIdx),4), 4, 0)          '部門CD, numeric(4,0)
                 Next
                 xSql = xSql & " ) "
@@ -352,8 +352,8 @@ Function afInsertWork_MeisaiSearch_TenpoBumon()
             xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xTenpoBumonCnt2, "afInsertWork_MeisaiSearch_TenpoBumon(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
             If xResultCode <> SQL_SUCCESS Then
                 apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
-		        Set xParameterList = Nothing
-		        Exit Function    
+                Set xParameterList = Nothing
+                Exit Function    
             End If
 
             Set xParameterList = Nothing
@@ -381,13 +381,13 @@ Function afInsertWork_MeisaiSearch_TenpoBumon()
         xSql = xSql & ", ? AS [サーバー名]"
         Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-        Call xParameterList.AddVarchar(cfGetServerName(), 20)			'サーバー名, varchar(20)
+        Call xParameterList.AddVarchar(cfGetServerName(), 20)           'サーバー名, varchar(20)
         xSql = xSql & ", [TMP_在庫情報].[企業CD]"
         xSql = xSql & ", [TMP_在庫情報].[店舗CD]"
         xSql = xSql & ", IsNull([M_店舗].店舗名称, '')"
         xSql = xSql & ", [TMP_在庫情報].[部門CD]"
         xSql = xSql & ", CASE WHEN [TMP_在庫情報].[部門CD] = 0"
-        xSql = xSql & "		  THEN '未設定'"
+        xSql = xSql & "       THEN '未設定'"
         xSql = xSql & "       ELSE IsNull(部門名称, '') END AS 部門名称"
         xSql = xSql & ", IsNull([M_店舗].店舗区分, 0)"
         If apstrShimeNengetsu >= apstrGatsudoDateFrom Then
@@ -412,8 +412,8 @@ Function afInsertWork_MeisaiSearch_TenpoBumon()
         xSql = xSql & " WHERE TMP_在庫情報.[企業CD] = ?"
         Call xParameterList.AddNumeric(aplngSelKigyoCd, 8, 0)       '企業CD, numeric(8,0)
         If apblnIsTenpo Then
-			xSql = xSql & " AND TMP_在庫情報.[店舗CD] = ?"
-			Call xParameterList.AddNumeric(apintLogonTenpoCd, 4, 0)       '店舗CD, numeric(4,0)
+            xSql = xSql & " AND TMP_在庫情報.[店舗CD] = ?"
+            Call xParameterList.AddNumeric(apintLogonTenpoCd, 4, 0)       '店舗CD, numeric(4,0)
         End If
         '年月
         If apstrShimeNengetsu >= apstrGatsudoDateFrom Then
@@ -541,45 +541,45 @@ Function afInsertWork_MeisaiSearch_TenpoBumon()
         '食材CD
         Select Case apintShokuzaiCodeMethod
         Case G_CON_SHITEI_METHOD_VALUE
-			'値指定
-			If apstrShokuzaiCodeFrom <> "" Then
-				xSql = xSql & " AND [M_企業食材].[企業食材CD] = ?"
-				Call xParameterList.AddVarchar(apstrShokuzaiCodeFrom, 13)         '企業食材CD, Varchar(13)
-			End If
-		Case G_CON_SHITEI_METHOD_MULTIPLE
-			'複数指定
-			If apstrShokuzaiCode <> "" Then
-				apstrShokuzaiCode = Replace(apstrShokuzaiCode, vbLf, ",")
-				xstrArrTemp = Split(apstrShokuzaiCode, ",")
-	            
-				xSql = xSql & " AND   [M_企業食材].[企業食材CD] IN ("
-				For xIdx = 0 To UBound(xstrArrTemp)
-					If xIdx = 0 Then
-						xSql = xSql & "?"
-					Else
-						xSql = xSql & ", ?"
-					End If
-					Call xParameterList.AddVarchar(Trim(xstrArrTemp(xIdx)), 13)		'企業食材CD…Varchar(13)
-				Next
-				xSql = xSql & ") "
-			End If	
-			Case G_CON_SHITEI_METHOD_PREFIX_SEARCH
-				'前方一致
-				If apstrShokuzaiCodeFrom <> "" Then
-					xSql = xSql & " AND [M_企業食材].[企業食材CD] LIKE ?"
-					Call xParameterList.AddVarchar(apstrShokuzaiCodeFrom & "%", 14)         '企業食材CD, Varchar(13)	
-				End If
-			Case G_CON_SHITEI_METHOD_RANGE
-				'範囲指定
-				If apstrShokuzaiCodeFrom <> "" Then
-					xSql = xSql & " AND [M_企業食材].[企業食材CD] >= ?"
-					Call xParameterList.AddVarchar(apstrShokuzaiCodeFrom, 13)         '企業食材CD, Varchar(13)
-				End If
-				If apstrShokuzaiCodeTo <> "" Then
-					xSql = xSql & " AND [M_企業食材].[企業食材CD] <= ?"
-					Call xParameterList.AddVarchar(apstrShokuzaiCodeTo, 13)         '企業食材CD, Varchar(13)
-				End If
-		End Select
+            '値指定
+            If apstrShokuzaiCodeFrom <> "" Then
+                xSql = xSql & " AND [M_企業食材].[企業食材CD] = ?"
+                Call xParameterList.AddVarchar(apstrShokuzaiCodeFrom, 13)         '企業食材CD, Varchar(13)
+            End If
+        Case G_CON_SHITEI_METHOD_MULTIPLE
+            '複数指定
+            If apstrShokuzaiCode <> "" Then
+                apstrShokuzaiCode = Replace(apstrShokuzaiCode, vbLf, ",")
+                xstrArrTemp = Split(apstrShokuzaiCode, ",")
+                
+                xSql = xSql & " AND   [M_企業食材].[企業食材CD] IN ("
+                For xIdx = 0 To UBound(xstrArrTemp)
+                    If xIdx = 0 Then
+                        xSql = xSql & "?"
+                    Else
+                        xSql = xSql & ", ?"
+                    End If
+                    Call xParameterList.AddVarchar(Trim(xstrArrTemp(xIdx)), 13) '企業食材CD…Varchar(13)
+                Next
+                xSql = xSql & ") "
+            End If
+            Case G_CON_SHITEI_METHOD_PREFIX_SEARCH
+                '前方一致
+                If apstrShokuzaiCodeFrom <> "" Then
+                    xSql = xSql & " AND [M_企業食材].[企業食材CD] LIKE ?"
+                    Call xParameterList.AddVarchar(apstrShokuzaiCodeFrom & "%", 14)         '企業食材CD, Varchar(13)
+                End If
+            Case G_CON_SHITEI_METHOD_RANGE
+                '範囲指定
+                If apstrShokuzaiCodeFrom <> "" Then
+                    xSql = xSql & " AND [M_企業食材].[企業食材CD] >= ?"
+                    Call xParameterList.AddVarchar(apstrShokuzaiCodeFrom, 13)         '企業食材CD, Varchar(13)
+                End If
+                If apstrShokuzaiCodeTo <> "" Then
+                    xSql = xSql & " AND [M_企業食材].[企業食材CD] <= ?"
+                    Call xParameterList.AddVarchar(apstrShokuzaiCodeTo, 13)         '企業食材CD, Varchar(13)
+                End If
+        End Select
         '食材名称
         If apstrShokuzaiName <> "" Then
             xSql = xSql & " AND ([M_企業食材].[企業食材名称] LIKE ?"
@@ -603,8 +603,8 @@ Function afInsertWork_MeisaiSearch_TenpoBumon()
         xResultCode = cfExecuteSql_CPT(xSql, xParameterList, apintTenpoBumonCnt, "afInsertWork_MeisaiSearch_TenpoBumon(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
         If xResultCode <> SQL_SUCCESS Then
             apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
-		    Set xParameterList = Nothing
-		    Exit Function    
+            Set xParameterList = Nothing
+            Exit Function    
         End If
         Set xParameterList = Nothing
 
@@ -652,7 +652,7 @@ Function afInsertWork_MeisaiSearch_Shokuzai()
     xSql = xSql & ", ? AS [サーバー名]"
     Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(cfGetServerName(), 20)			'サーバー名, varchar(20)
+    Call xParameterList.AddVarchar(cfGetServerName(), 20)           'サーバー名, varchar(20)
     xSql = xSql & ", [WK_企業食材].[企業CD]"
     xSql = xSql & ", [WK_企業食材].[企業食材CD]"
     xSql = xSql & ", [WK_企業食材].[企業食材名称]"
@@ -797,7 +797,7 @@ Function afInsertWork_MeisaiSearch_Shokuzai()
     Case G_CON_SHITEI_METHOD_MULTIPLE
         '複数指定
         If apstrShokuzaiCode <> "" Then
-			apstrShokuzaiCode = Replace(apstrShokuzaiCode, vbLf, ",")
+            apstrShokuzaiCode = Replace(apstrShokuzaiCode, vbLf, ",")
             xstrArrTemp = Split(apstrShokuzaiCode, ",")
             
             xSql = xSql & " AND   [M_企業食材].[企業食材CD] IN ("
@@ -807,15 +807,15 @@ Function afInsertWork_MeisaiSearch_Shokuzai()
                 Else
                     xSql = xSql & ", ?"
                 End If
-                Call xParameterList.AddVarchar(Trim(xstrArrTemp(xIdx)), 13)		'企業食材CD…Varchar(13)
+                Call xParameterList.AddVarchar(Trim(xstrArrTemp(xIdx)), 13)    '企業食材CD…Varchar(13)
             Next
             xSql = xSql & ") "
-        End If	
+        End If
         Case G_CON_SHITEI_METHOD_PREFIX_SEARCH
             '前方一致
             If apstrShokuzaiCodeFrom <> "" Then
                 xSql = xSql & " AND [M_企業食材].[企業食材CD] LIKE ?"
-                Call xParameterList.AddVarchar(apstrShokuzaiCodeFrom & "%", 14)         '企業食材CD, Varchar(13)	
+                Call xParameterList.AddVarchar(apstrShokuzaiCodeFrom & "%", 14)         '企業食材CD, Varchar(13)
             End If
         Case G_CON_SHITEI_METHOD_RANGE
             '範囲指定
@@ -857,18 +857,18 @@ Function afInsertWork_MeisaiSearch_Shokuzai()
     xResultCode = cfExecuteSql_CPT(xSql, xParameterList, apintShokuzaiCnt, "afInsertWork_MeisaiSearch_Shokuzai(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
     If xResultCode <> SQL_SUCCESS Then
         apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
-		Set xParameterList = Nothing
-		Exit Function    
+        Set xParameterList = Nothing
+        Exit Function    
     End If
     
     Set xParameterList = Nothing
     
     If (apstrSourceId = "MEISAI_PREVIEW" Or apstrSourceId = "MEISAI_DOWNLOAD") And apintMeisaiGyoKbn = P_CON_KBN_MEISAI_GYO_TENPOBUMON And apblnValueAmount And apintShokuzaiCnt > 1 Then
-		'複数食材の数量の集計は出力できません。
-		apintResultCode = P_CON_RESULT_CODE_NOT_OUTPUT
-		Exit Function
-	End If
-	
+        '複数食材の数量の集計は出力できません。
+        apintResultCode = P_CON_RESULT_CODE_NOT_OUTPUT
+        Exit Function
+    End If
+    
     afInsertWork_MeisaiSearch_Shokuzai = True
     
 End Function
@@ -890,18 +890,18 @@ Function afInsertWork_MeisaiSearch_Jisseki()
     If Not cfCalcRironZanRange(Session.SessionID, apstrWorkCreateDate, cfGetServerName(), aplngSelKigyoCd, apdateTargetDateFrom, apdateTargetDateTo, apstrLogName, apblnConst_DebugMode) Then
         apintResultCode = cfIIf(apblnRetryPossible_ZaikoShokai, G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
         Exit Function
-    End If		
+    End If
 
     If apintShoriMode = P_CON_SHORI_MODE_ZAIKOKAITEN Then
-		'在庫回転期間検索実行時のワーク登録
+        '在庫回転期間検索実行時のワーク登録
         If Not afInsertWork_JissekiData_ZaikoKaitenKikan() Then
             Exit Function
-        End If		
-		'在庫回転期間検索実行時のワーク更新
+        End If
+        '在庫回転期間検索実行時のワーク更新
         If Not afUpdateWork_JissekiData_ZaikoKaitenKikan() Then
             Exit Function
-        End If		
-        '在庫回転期間検索実行時の実績更新	
+        End If
+        '在庫回転期間検索実行時の実績更新
         If Not afUpdateWork_MeisaiSearch_ZaikoKaitenKikan() Then
             Exit Function
         End If
@@ -921,12 +921,12 @@ Function afInsertWork_JissekiData_ZaikoKaitenKikan()
 '*  更新履歴    : Rev 15.2.19 新規作成 by末永
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '***********************************************************************
-	Dim xSql
-	Dim xParameterList
-	Dim xResultCode
+    Dim xSql
+    Dim xParameterList
+    Dim xResultCode
 
-	afInsertWork_JissekiData_ZaikoKaitenKikan = False
-	
+    afInsertWork_JissekiData_ZaikoKaitenKikan = False
+    
     apdateTargetDateFrom        = cfFormatDateYMD(apRequestDataMap.GetStr("hidTargetDateFrom"))
     apdateTargetDateTo          = cfFormatDateYMD(apRequestDataMap.GetStr("hidTargetDateTo"))
 
@@ -939,8 +939,8 @@ Function afInsertWork_JissekiData_ZaikoKaitenKikan()
 
 
 
-    apstrGatsudoDateTo	= apstrGatsudoDateFrom
-    apstrDateToGatsudoLastDay	 = Right(apstrDateToGatsudoLastDay,2)
+    apstrGatsudoDateTo = apstrGatsudoDateFrom
+    apstrDateToGatsudoLastDay    = Right(apstrDateToGatsudoLastDay,2)
     apstrDateFromGatsudoFirstDay = Right(apstrDateFromGatsudoFirstDate,2)
     
     '計算フラグをセット
@@ -982,7 +982,7 @@ Function afInsertWork_JissekiData_ZaikoKaitenKikan()
     xSql = xSql & ", ? AS [サーバー名]"
     Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(cfGetServerName(), 20)			'サーバー名, varchar(20)	
+    Call xParameterList.AddVarchar(cfGetServerName(), 20)           'サーバー名, varchar(20)
     xSql = xSql & ", TMP_在庫情報.[企業CD]"
     xSql = xSql & ", TMP_在庫情報.[店舗CD]"
     xSql = xSql & ", TMP_在庫情報.[部門CD]"
@@ -1066,10 +1066,10 @@ Function afInsertWork_JissekiData_ZaikoKaitenKikan()
     xSql = xSql & "   AND [WTG_在庫照会_店舗部門].[サーバー名] = ?"
     Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(cfGetServerName(), 20)			'サーバー名, varchar(20)
+    Call xParameterList.AddVarchar(cfGetServerName(), 20)           'サーバー名, varchar(20)
     xSql = xSql & "   AND [WTG_在庫照会_店舗部門].[企業CD] = [TMP_在庫情報].[企業CD]"
     xSql = xSql & "   AND [WTG_在庫照会_店舗部門].[店舗CD] = [TMP_在庫情報].[店舗CD]"
-    xSql = xSql & "   AND [WTG_在庫照会_店舗部門].[部門CD] = [TMP_在庫情報].[部門CD]"	
+    xSql = xSql & "   AND [WTG_在庫照会_店舗部門].[部門CD] = [TMP_在庫情報].[部門CD]"
     
     'INNER JOIN WTG_在庫照会_食材
     xSql = xSql & " INNER JOIN [WTG_在庫照会_食材] WITH(NOLOCK, INDEX(PK_WTG_在庫照会_食材)) "
@@ -1078,9 +1078,9 @@ Function afInsertWork_JissekiData_ZaikoKaitenKikan()
     xSql = xSql & "   AND [WTG_在庫照会_食材].[サーバー名] = ?"
     Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-    Call xParameterList.AddVarchar(cfGetServerName(), 20)			'サーバー名, varchar(20)
+    Call xParameterList.AddVarchar(cfGetServerName(), 20)           'サーバー名, varchar(20)
     xSql = xSql & "   AND [WTG_在庫照会_食材].[企業CD] = [TMP_在庫情報].[企業CD]"
-    xSql = xSql & "   AND [WTG_在庫照会_食材].[企業食材CD] = [TMP_在庫情報].[企業食材CD]"	
+    xSql = xSql & "   AND [WTG_在庫照会_食材].[企業食材CD] = [TMP_在庫情報].[企業食材CD]"
     
     If Right(apdateTargetDateFrom, 2) <> apstrDateFromGatsudoFirstDay Then
         'LEFT JOIN TMP_棚卸開始日 (開始前直近棚卸情報)
@@ -1092,8 +1092,8 @@ Function afInsertWork_JissekiData_ZaikoKaitenKikan()
         xSql = xSql & "             , MAX([G_棚卸F].[年月日]) AS [年月日]"
         xSql = xSql & "          FROM [G_棚卸F] WITH (NOLOCK, INDEX(PK_G_棚卸F))"
         xSql = xSql & "         WHERE [G_棚卸F].[年月日] BETWEEN ? AND ?"
-        Call xParameterList.AddVarchar(apstrDateFromGatsudoFirstDate, 10)			'指定日付Fromの月度開始日, varchar(10)
-        Call xParameterList.AddVarchar(apstrDateFromPreviousDate, 10)					'指定日付From-1, varchar(10)	
+        Call xParameterList.AddVarchar(apstrDateFromGatsudoFirstDate, 10)        '指定日付Fromの月度開始日, varchar(10)
+        Call xParameterList.AddVarchar(apstrDateFromPreviousDate, 10)            '指定日付From-1, varchar(10)
         xSql = xSql & "         GROUP BY"
         xSql = xSql & "               [G_棚卸F].[企業CD]"
         xSql = xSql & "             , [G_棚卸F].[店舗CD]"
@@ -1121,8 +1121,8 @@ Function afInsertWork_JissekiData_ZaikoKaitenKikan()
     xSql = xSql & "             , MAX([G_棚卸F].[年月日]) AS [年月日]"
     xSql = xSql & "          FROM [G_棚卸F] WITH(NOLOCK, INDEX(PK_G_棚卸F)) "
     xSql = xSql & "         WHERE [G_棚卸F].[年月日] BETWEEN ? AND ?"
-    Call xParameterList.AddVarchar(apstrDateFromGatsudoFirstDate, 10)			'指定日付Fromの月度開始日, varchar(10)
-    Call xParameterList.AddVarchar(apstrDateToPreviousDate, 10)			'指定日付To-1, varchar(10)	
+    Call xParameterList.AddVarchar(apstrDateFromGatsudoFirstDate, 10)     '指定日付Fromの月度開始日, varchar(10)
+    Call xParameterList.AddVarchar(apstrDateToPreviousDate, 10)           '指定日付To-1, varchar(10)
     xSql = xSql & "         GROUP BY"
     xSql = xSql & "               [G_棚卸F].[企業CD]"
     xSql = xSql & "             , [G_棚卸F].[店舗CD]"
@@ -1132,7 +1132,7 @@ Function afInsertWork_JissekiData_ZaikoKaitenKikan()
     xSql = xSql & "    ON TMP_指定期間終了日直近棚卸日.[企業CD] = TMP_在庫情報.[企業CD]"
     xSql = xSql & "   AND TMP_指定期間終了日直近棚卸日.[店舗CD] = TMP_在庫情報.[店舗CD]"
     xSql = xSql & "   AND TMP_指定期間終了日直近棚卸日.[部門CD] = TMP_在庫情報.[部門CD]"
-    xSql = xSql & "   AND TMP_指定期間終了日直近棚卸日.[企業食材CD] = TMP_在庫情報.[企業食材CD]"	
+    xSql = xSql & "   AND TMP_指定期間終了日直近棚卸日.[企業食材CD] = TMP_在庫情報.[企業食材CD]"
     xSql = xSql & "  LEFT JOIN G_棚卸F AS TMP_指定期間終了日直近棚卸 WITH(NOLOCK, INDEX(PK_G_棚卸F)) "
     xSql = xSql & "    ON TMP_指定期間終了日直近棚卸.[企業CD] = TMP_在庫情報.[企業CD]"
     xSql = xSql & "   AND TMP_指定期間終了日直近棚卸.[店舗CD] = TMP_在庫情報.[店舗CD]"
@@ -1162,8 +1162,8 @@ Function afInsertWork_JissekiData_ZaikoKaitenKikan()
     xResultCode = cfExecuteSql_CPT(xSql, xParameterList, apintJissekiCnt, "afInsertWork_MeisaiSearch_Jisseki(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
     If xResultCode <> SQL_SUCCESS Then
         apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
-		Set xParameterList = Nothing
-		Exit Function    
+        Set xParameterList = Nothing
+        Exit Function    
     End If
     Set xParameterList = Nothing
     
@@ -1181,7 +1181,7 @@ Function afUpdateWork_JissekiData_ZaikoKaitenKikan()
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '***********************************************************************
 
-	
+    
     Dim xParameterList
     Dim xSql
     Dim xStrSet
@@ -1192,8 +1192,8 @@ Function afUpdateWork_JissekiData_ZaikoKaitenKikan()
     Dim xstrDateFromZenGetsudoLastDate  '指定日付Fromの前月度終了日
     xstrDateFromZenGetsudoLastDate = cfFormatDateYMD(DateAdd("d", -1, apstrDateFromGatsudoFirstDate))
     
-	afUpdateWork_JissekiData_ZaikoKaitenKikan = False
-	    
+    afUpdateWork_JissekiData_ZaikoKaitenKikan = False
+        
     Set xParameterList = New ParameterList
     
     
@@ -1213,17 +1213,17 @@ Function afUpdateWork_JissekiData_ZaikoKaitenKikan()
         If apblnCalcFlg_Jisseki Then
             xSql = xSql & "             , SUM(CASE WHEN [G_出庫F].[出庫日] >= ? AND [G_出庫F].[出庫区分] = 0 THEN [G_出庫F].[出庫数量] ELSE 0 END) AS 数量_売上"
             xSql = xSql & "             , SUM(CASE WHEN [G_出庫F].[出庫日] >= ? AND [G_出庫F].[出庫区分] = 2 THEN [G_出庫F].[出庫数量] ELSE 0 END) AS 数量_生産"
-            Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)			'指定期間From日, varchar(10)
-            Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)			'指定期間From日, varchar(10)
+            Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)            '指定期間From日, varchar(10)
+            Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)            '指定期間From日, varchar(10)
         End If
         If apblnCalcFlg_MaeRiron Then
             xSql = xSql & "             , SUM(CASE WHEN [G_出庫F].[出庫日] > ISNULL([WTG_在庫照会_実績_在庫回転期間].[指定期間開始日直近棚卸日], ?) AND [G_出庫F].[出庫日] < ? THEN [出庫数量] ELSE 0 END) AS 数量_開始"
-            Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)	'指定日付Fromの月度開始日-1, varchar(10)
-            Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)			'指定期間From日, varchar(10)
+            Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)  '指定日付Fromの月度開始日-1, varchar(10)
+            Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)            '指定期間From日, varchar(10)
         End If
         If apblnCalcFlg_AtoRiron Then
             xSql = xSql & "             , SUM(CASE WHEN [G_出庫F].[出庫日] > ISNULL([WTG_在庫照会_実績_在庫回転期間].[指定期間終了日直近棚卸日], ?) THEN [出庫数量] ELSE 0 END) AS 数量_終了"
-            Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)	'指定日付Fromの月度開始日-1, varchar(10)
+            Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)  '指定日付Fromの月度開始日-1, varchar(10)
         End If
         xSql = xSql & "          FROM [G_出庫F] WITH(NOLOCK, INDEX(IDX_G_出庫F3))"
         xSql = xSql & "         INNER JOIN [WTG_在庫照会_実績_在庫回転期間] WITH(NOLOCK)"
@@ -1240,8 +1240,8 @@ Function afUpdateWork_JissekiData_ZaikoKaitenKikan()
         xSql = xSql & "         WHERE [G_出庫F].[企業CD] = ?"
         xSql = xSql & "           AND [G_出庫F].[出庫日] BETWEEN ? AND ?"
         Call xParameterList.AddNumeric(aplngSelKigyoCd, 8, 0)      '企業CD, numeric(8,0)
-        Call xParameterList.AddVarchar(apstrDateFromGatsudoFirstDate, 10)	'指定期間From日の月度開始日, varchar(10)
-        Call xParameterList.AddVarchar(apdateTargetDateTo, 10)				'指定期間To日, varchar(10)
+        Call xParameterList.AddVarchar(apstrDateFromGatsudoFirstDate, 10)  '指定期間From日の月度開始日, varchar(10)
+        Call xParameterList.AddVarchar(apdateTargetDateTo, 10)             '指定期間To日, varchar(10)
         xSql = xSql & "         GROUP BY"
         xSql = xSql & "               [G_出庫F].[企業CD]"
         xSql = xSql & "             , [G_出庫F].[店舗CD]"
@@ -1274,15 +1274,15 @@ Function afUpdateWork_JissekiData_ZaikoKaitenKikan()
         xSql = xSql & "   AND [WTG_在庫照会_実績_在庫回転期間].[サーバー名] = ?"
         Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-        Call xParameterList.AddVarchar(cfGetServerName(), 20)			'サーバー名, varchar(20)
+        Call xParameterList.AddVarchar(cfGetServerName(), 20)           'サーバー名, varchar(20)
         xSql = xSql & " OPTION(RECOMPILE)"
         xParameterList.CommandTimeout = P_CON_SQL_TIMEOUT
         'UPDATE実行
         xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCnt, "afInsertWork_MeisaiSearch_Jisseki(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
         If xResultCode <> SQL_SUCCESS Then
             apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
-		    Set xParameterList = Nothing
-		    Exit Function    
+            Set xParameterList = Nothing
+            Exit Function    
         End If
 
         xParameterList.Clear
@@ -1313,16 +1313,16 @@ Function afUpdateWork_JissekiData_ZaikoKaitenKikan()
         xSql = xSql & "             , [G_振替F].[企業食材CD]"
         If apblnCalcFlg_Jisseki Then
             xSql = xSql & "             , SUM(CASE WHEN G_振替F.振替日 >= ? THEN [G_振替F].[振替数量] ELSE 0 END) AS 数量"
-            Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)			'指定期間From日, varchar(10)
+            Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)            '指定期間From日, varchar(10)
         End If
         If apblnCalcFlg_MaeRiron Then
             xSql = xSql & "             , SUM(CASE WHEN [G_振替F].[振替日] > ISNULL([WTG_在庫照会_実績_在庫回転期間].[指定期間開始日直近棚卸日], ?) AND [G_振替F].[振替日] < ? THEN [G_振替F].[振替数量] ELSE 0 END) AS 数量_開始"
-            Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)	'指定日付Fromの月度開始日-1, varchar(10)
-            Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)			'指定期間From日, varchar(10)
+            Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)  '指定日付Fromの月度開始日-1, varchar(10)
+            Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)            '指定期間From日, varchar(10)
         End If
         If apblnCalcFlg_AtoRiron Then
             xSql = xSql & "             , SUM(CASE WHEN [G_振替F].[振替日] > ISNULL([WTG_在庫照会_実績_在庫回転期間].[指定期間終了日直近棚卸日], ?) THEN [G_振替F].[振替数量] ELSE 0 END) AS 数量_終了"
-            Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)	'指定日付Fromの月度開始日-1, varchar(10)
+            Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)  '指定日付Fromの月度開始日-1, varchar(10)
         End If
         xSql = xSql & "          FROM [G_振替F] WITH (NOLOCK, INDEX(IDX_G_振替F7))"
         xSql = xSql & "         INNER JOIN [WTG_在庫照会_実績_在庫回転期間] WITH(NOLOCK)"
@@ -1358,10 +1358,10 @@ Function afUpdateWork_JissekiData_ZaikoKaitenKikan()
             xSql = xSql & "           AND [M_科目].[経費区分] = 0"
         End If
         xSql = xSql & "         WHERE [G_振替F].[企業CD] = ?"
-        Call xParameterList.AddNumeric(aplngSelKigyoCd, 8, 0)			'企業CD, numeric(8,0)	
+        Call xParameterList.AddNumeric(aplngSelKigyoCd, 8, 0)             '企業CD, numeric(8,0)
         xSql = xSql & "           AND [G_振替F].[振替日] BETWEEN ? AND ? "
-        Call xParameterList.AddVarchar(apstrDateFromGatsudoFirstDate, 10)	'指定期間From日の月度開始日, varchar(10)
-        Call xParameterList.AddVarchar(apdateTargetDateTo, 10)				'指定期間To日, varchar(10)
+        Call xParameterList.AddVarchar(apstrDateFromGatsudoFirstDate, 10) '指定期間From日の月度開始日, varchar(10)
+        Call xParameterList.AddVarchar(apdateTargetDateTo, 10)            '指定期間To日, varchar(10)
         xSql = xSql & "         GROUP BY"
         xSql = xSql & "               [G_振替F].[企業CD]"
         xSql = xSql & "             , [G_振替F].[振替元店舗CD]"
@@ -1384,8 +1384,8 @@ Function afUpdateWork_JissekiData_ZaikoKaitenKikan()
         xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCnt, "afInsertWork_MeisaiSearch_Jisseki(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
         If xResultCode <> SQL_SUCCESS Then
             apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
-		    Set xParameterList = Nothing
-		    Exit Function    
+            Set xParameterList = Nothing
+            Exit Function    
         End If
 
         xParameterList.Clear
@@ -1417,30 +1417,30 @@ Function afUpdateWork_JissekiData_ZaikoKaitenKikan()
         If apintKeihiKamokuKbn = 0 Then
             If apblnCalcFlg_Jisseki Then
                 xSql = xSql & "             , SUM(CASE WHEN [M_科目].[経費区分] = 0 AND G_振替F.振替日 >= ? THEN G_振替F.振替数量 ELSE 0 END) AS 数量"
-				Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)			'指定期間From日, varchar(10)
+                Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)            '指定期間From日, varchar(10)
             End If
             If apblnCalcFlg_MaeRiron Then
                 xSql = xSql & "             , SUM(CASE WHEN [M_科目].[経費区分] = 0 AND G_振替F.振替日 > ISNULL(WTG_在庫照会_実績_在庫回転期間.指定期間開始日直近棚卸日, ?) AND G_振替F.振替日 < ? THEN G_振替F.振替数量 ELSE 0 END) AS 数量_開始"
-                Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)	'指定日付Fromの月度開始日-1, varchar(10)
-                Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)			'指定期間From日, varchar(10)		
+                Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)  '指定日付Fromの月度開始日-1, varchar(10)
+                Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)            '指定期間From日, varchar(10)
             End If
             If apblnCalcFlg_AtoRiron Then
                 xSql = xSql & "             , SUM(CASE WHEN [M_科目].[経費区分] = 0 AND G_振替F.振替日 > ISNULL(WTG_在庫照会_実績_在庫回転期間.指定期間終了日直近棚卸日, ?) THEN G_振替F.振替数量 ELSE 0 END) AS 数量_終了"
-                Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)	'指定日付Fromの月度開始日-1, varchar(10)
+                Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)  '指定日付Fromの月度開始日-1, varchar(10)
             End If
         Else
             If apblnCalcFlg_Jisseki Then
                 xSql = xSql & "             , SUM(CASE WHEN G_振替F.振替日 >= ? THEN G_振替F.振替数量 ELSE 0 END) AS 数量"
-                Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)			'指定期間From日, varchar(10)
+                Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)            '指定期間From日, varchar(10)
             End if
             If apblnCalcFlg_MaeRiron Then
                 xSql = xSql & "             , SUM(CASE WHEN G_振替F.振替日 > ISNULL(WTG_在庫照会_実績_在庫回転期間.指定期間開始日直近棚卸日, ?) AND G_振替F.振替日 < ? THEN G_振替F.振替数量 ELSE 0 END) AS 数量_開始"
-                Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)	'指定日付Fromの月度開始日-1, varchar(10)
-                Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)			'指定期間From日, varchar(10)		
+                Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)  '指定日付Fromの月度開始日-1, varchar(10)
+                Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)            '指定期間From日, varchar(10)
             End If
             If apblnCalcFlg_AtoRiron Then
                 xSql = xSql & "             , SUM(CASE WHEN G_振替F.振替日 > ISNULL(WTG_在庫照会_実績_在庫回転期間.指定期間終了日直近棚卸日, ?) THEN G_振替F.振替数量 ELSE 0 END) AS 数量_終了"
-                Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)	'指定日付Fromの月度開始日-1, varchar(10)
+                Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)  '指定日付Fromの月度開始日-1, varchar(10)
             End If
         End If
         xSql = xSql & "          FROM [G_振替F] WITH (NOLOCK, INDEX(IDX_G_振替F6))"
@@ -1450,7 +1450,7 @@ Function afUpdateWork_JissekiData_ZaikoKaitenKikan()
         xSql = xSql & "           AND [WTG_在庫照会_実績_在庫回転期間].[サーバー名] = ?"
         Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-        Call xParameterList.AddVarchar(cfGetServerName(), 20)			'サーバー名, varchar(20)
+        Call xParameterList.AddVarchar(cfGetServerName(), 20)           'サーバー名, varchar(20)
         xSql = xSql & "           AND [WTG_在庫照会_実績_在庫回転期間].[企業CD] = [G_振替F].[企業CD]"
         xSql = xSql & "           AND [WTG_在庫照会_実績_在庫回転期間].[店舗CD] = [G_振替F].[振替先店舗CD]"
         xSql = xSql & "           AND [WTG_在庫照会_実績_在庫回転期間].[部門CD] = [G_振替F].[振替先部門CD]"
@@ -1462,9 +1462,9 @@ Function afUpdateWork_JissekiData_ZaikoKaitenKikan()
         End If
         xSql = xSql & "         WHERE [G_振替F].[企業CD] = ?"
         xSql = xSql & "           AND [G_振替F].[振替日] BETWEEN ? AND ?"
-        Call xParameterList.AddNumeric(aplngSelKigyoCd, 8, 0)			'企業CD, numeric(8,0)
-        Call xParameterList.AddVarchar(apstrDateFromGatsudoFirstDate, 10)	'指定期間From日の月度開始日, varchar(10)
-        Call xParameterList.AddVarchar(apdateTargetDateTo, 10)			'指定期間To日, varchar(10)
+        Call xParameterList.AddNumeric(aplngSelKigyoCd, 8, 0)             '企業CD, numeric(8,0)
+        Call xParameterList.AddVarchar(apstrDateFromGatsudoFirstDate, 10) '指定期間From日の月度開始日, varchar(10)
+        Call xParameterList.AddVarchar(apdateTargetDateTo, 10)            '指定期間To日, varchar(10)
         xSql = xSql & "         GROUP BY"
         xSql = xSql & "               [G_振替F].[企業CD]"
         xSql = xSql & "             , [G_振替F].[振替先店舗CD]"
@@ -1487,8 +1487,8 @@ Function afUpdateWork_JissekiData_ZaikoKaitenKikan()
         xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCnt, "afInsertWork_MeisaiSearch_Jisseki(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
         If xResultCode <> SQL_SUCCESS Then
             apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
-		    Set xParameterList = Nothing
-		    Exit Function    
+            Set xParameterList = Nothing
+            Exit Function    
         End If
         xParameterList.Clear
         
@@ -1506,16 +1506,16 @@ Function afUpdateWork_JissekiData_ZaikoKaitenKikan()
         xSql = xSql & "             , [S_仕入伝票MF].[企業食材CD]"
         If apblnCalcFlg_Jisseki Then
             xSql = xSql & "             , SUM(CASE WHEN S_仕入伝票HF.精算仕入日 >= ? THEN 係数 * S_仕入伝票MF.仕入数量     ELSE 0 END) AS 数量"
-            Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)			'指定期間From日, varchar(10)
+            Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)            '指定期間From日, varchar(10)
         End If
         If apblnCalcFlg_MaeRiron Then
             xSql = xSql & "             , SUM(CASE WHEN S_仕入伝票HF.精算仕入日 > ISNULL(WTG_在庫照会_実績_在庫回転期間.指定期間開始日直近棚卸日, ?) AND S_仕入伝票HF.精算仕入日 < ? THEN 係数 * S_仕入伝票MF.仕入数量 ELSE 0 END) AS 数量_開始"
-            Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)	'指定日付Fromの月度開始日-1, varchar(10)
-            Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)			'指定期間From日, varchar(10)		
+            Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)  '指定日付Fromの月度開始日-1, varchar(10)
+            Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)            '指定期間From日, varchar(10)
         End If
         If apblnCalcFlg_AtoRiron Then
             xSql = xSql & "             , SUM(CASE WHEN S_仕入伝票HF.精算仕入日 > ISNULL(WTG_在庫照会_実績_在庫回転期間.指定期間終了日直近棚卸日, ?) THEN 係数 * S_仕入伝票MF.仕入数量 ELSE 0 END) AS 数量_終了"
-            Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)	'指定日付Fromの月度開始日-1, varchar(10)
+            Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)  '指定日付Fromの月度開始日-1, varchar(10)
         End If
         xSql = xSql & "          FROM (SELECT S_仕入伝票HF.企業CD"
         xSql = xSql & "                     , S_仕入伝票HF.店舗CD"
@@ -1542,8 +1542,8 @@ Function afUpdateWork_JissekiData_ZaikoKaitenKikan()
         End If
         xSql = xSql & "                 WHERE S_仕入伝票HF.企業CD = ? "
         xSql = xSql & "                   AND S_仕入伝票HF.精算仕入日 between ? and ? "
-		Call xParameterList.AddNumeric(aplngSelKigyoCd, 8, 0)   '企業CD, numeric(8,0)
-        Call xParameterList.AddVarchar(apstrDateFromGatsudoFirstDate, 10)	'指定期間From日の月度開始日, varchar(10)
+        Call xParameterList.AddNumeric(aplngSelKigyoCd, 8, 0)   '企業CD, numeric(8,0)
+        Call xParameterList.AddVarchar(apstrDateFromGatsudoFirstDate, 10)    '指定期間From日の月度開始日, varchar(10)
         Call xParameterList.AddVarchar(apdateTargetDateTo, 10)    '指定期間To日, varchar(10)
         xSql = xSql & "               ) S_仕入伝票HF"
         xSql = xSql & "          LEFT JOIN [S_仕入伝票MF] WITH (NOLOCK, INDEX(ID_1_S_仕入伝票MF))"
@@ -1568,7 +1568,7 @@ Function afUpdateWork_JissekiData_ZaikoKaitenKikan()
         xSql = xSql & "           AND [WTG_在庫照会_実績_在庫回転期間].[企業CD]     = [S_仕入伝票HF].[企業CD]"
         xSql = xSql & "           AND [WTG_在庫照会_実績_在庫回転期間].[店舗CD]     = [S_仕入伝票HF].[店舗CD]"
         xSql = xSql & "           AND [WTG_在庫照会_実績_在庫回転期間].[部門CD]     = [S_仕入伝票HF].[部門CD]"
-        xSql = xSql & "           AND [WTG_在庫照会_実績_在庫回転期間].[企業食材CD] = [S_仕入伝票MF].[企業食材CD]"	
+        xSql = xSql & "           AND [WTG_在庫照会_実績_在庫回転期間].[企業食材CD] = [S_仕入伝票MF].[企業食材CD]"
         xSql = xSql & "         GROUP BY"
         xSql = xSql & "               [S_仕入伝票HF].[企業CD]"
         xSql = xSql & "             , [S_仕入伝票HF].[店舗CD]"
@@ -1607,8 +1607,8 @@ Function afUpdateWork_JissekiData_ZaikoKaitenKikan()
         xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCnt, "afInsertWork_MeisaiSearch_Jisseki(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
         If xResultCode <> SQL_SUCCESS Then
             apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
-		    Set xParameterList = Nothing
-		    Exit Function    
+            Set xParameterList = Nothing
+            Exit Function    
         End If
         xParameterList.Clear
         
@@ -1626,16 +1626,16 @@ Function afUpdateWork_JissekiData_ZaikoKaitenKikan()
         xSql = xSql & "             , [G_生産入庫F].[企業食材CD]"
         If apblnCalcFlg_Jisseki Then
             xSql = xSql & "             , SUM(CASE WHEN G_生産入庫F.生産日 >= ? THEN G_生産入庫F.入庫数量 ELSE 0 END) AS 数量"
-            Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)			'指定期間From日, varchar(10)
+            Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)            '指定期間From日, varchar(10)
         End If
         If apblnCalcFlg_MaeRiron Then
             xSql = xSql & "             , SUM(CASE WHEN G_生産入庫F.生産日 > ISNULL(WTG_在庫照会_実績_在庫回転期間.指定期間開始日直近棚卸日, ?) AND G_生産入庫F.生産日 < ? THEN G_生産入庫F.入庫数量 ELSE 0 END) AS 数量_開始"
-            Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)	'指定日付Fromの月度開始日-1, varchar(10)
-            Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)			'指定期間From日, varchar(10)		
+            Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)  '指定日付Fromの月度開始日-1, varchar(10)
+            Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)            '指定期間From日, varchar(10)
         End If
         If apblnCalcFlg_AtoRiron Then
             xSql = xSql & "             , SUM(CASE WHEN G_生産入庫F.生産日 > ISNULL(WTG_在庫照会_実績_在庫回転期間.指定期間終了日直近棚卸日, ?) THEN G_生産入庫F.入庫数量 ELSE 0 END) AS 数量_終了"
-            Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)	'指定日付Fromの月度開始日-1, varchar(10)
+            Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)  '指定日付Fromの月度開始日-1, varchar(10)
         End If
         xSql = xSql & "          FROM [G_生産入庫F] WITH (NOLOCK, INDEX(IDX_G_生産入庫F1))"
         xSql = xSql & "         INNER JOIN [WTG_在庫照会_実績_在庫回転期間] WITH(NOLOCK)"
@@ -1644,16 +1644,16 @@ Function afUpdateWork_JissekiData_ZaikoKaitenKikan()
         xSql = xSql & "           AND [WTG_在庫照会_実績_在庫回転期間].[サーバー名] = ?"
         Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-        Call xParameterList.AddVarchar(cfGetServerName(), 20)			'サーバー名, varchar(20)
+        Call xParameterList.AddVarchar(cfGetServerName(), 20)           'サーバー名, varchar(20)
         xSql = xSql & "           AND [WTG_在庫照会_実績_在庫回転期間].[企業CD] = [G_生産入庫F].[企業CD]"
         xSql = xSql & "           AND [WTG_在庫照会_実績_在庫回転期間].[店舗CD] = [G_生産入庫F].[店舗CD]"
         xSql = xSql & "           AND [WTG_在庫照会_実績_在庫回転期間].[部門CD] = [G_生産入庫F].[部門CD]"
         xSql = xSql & "           AND [WTG_在庫照会_実績_在庫回転期間].[企業食材CD] = [G_生産入庫F].[企業食材CD]"
         xSql = xSql & "         WHERE [G_生産入庫F].[企業CD] = ?"
         xSql = xSql & "           AND [G_生産入庫F].[生産日] BETWEEN ? AND ? "
-        Call xParameterList.AddNumeric(aplngSelKigyoCd, 8, 0)			'企業CD, numeric(8,0)
-        Call xParameterList.AddVarchar(apstrDateFromGatsudoFirstDate, 10)	'指定期間From日の月度開始日, varchar(10)
-        Call xParameterList.AddVarchar(apdateTargetDateTo, 10)			'指定期間To日, varchar(10)
+        Call xParameterList.AddNumeric(aplngSelKigyoCd, 8, 0)             '企業CD, numeric(8,0)
+        Call xParameterList.AddVarchar(apstrDateFromGatsudoFirstDate, 10) '指定期間From日の月度開始日, varchar(10)
+        Call xParameterList.AddVarchar(apdateTargetDateTo, 10)            '指定期間To日, varchar(10)
         xSql = xSql & "         GROUP BY"
         xSql = xSql & "               [G_生産入庫F].[企業CD]"
         xSql = xSql & "             , [G_生産入庫F].[店舗CD]"
@@ -1692,8 +1692,8 @@ Function afUpdateWork_JissekiData_ZaikoKaitenKikan()
         xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCnt, "afInsertWork_MeisaiSearch_Jisseki(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
         If xResultCode <> SQL_SUCCESS Then
             apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
-		    Set xParameterList = Nothing
-		    Exit Function    
+            Set xParameterList = Nothing
+            Exit Function    
         End If
         xParameterList.Clear
         
@@ -1722,16 +1722,16 @@ Function afUpdateWork_JissekiData_ZaikoKaitenKikan()
         xSql = xSql & "             , [G_食材廃棄F].[企業食材CD]"
         If apblnCalcFlg_Jisseki Then
             xSql = xSql & "             , SUM(CASE WHEN G_食材廃棄F.廃棄日 >= ? THEN G_食材廃棄F.廃棄数量 ELSE 0 END) AS 数量"
-            Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)			'指定期間From日, varchar(10)
+            Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)            '指定期間From日, varchar(10)
         End If
         If apblnCalcFlg_MaeRiron Then
             xSql = xSql & "             , SUM(CASE WHEN G_食材廃棄F.廃棄日 > ISNULL(WTG_在庫照会_実績_在庫回転期間.指定期間開始日直近棚卸日, ?) AND G_食材廃棄F.廃棄日 < ? THEN G_食材廃棄F.廃棄数量 ELSE 0 END) AS 数量_開始"
-            Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)	'指定日付Fromの月度開始日-1, varchar(10)
-            Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)			'指定期間From日, varchar(10)	
+            Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)  '指定日付Fromの月度開始日-1, varchar(10)
+            Call xParameterList.AddVarchar(apdateTargetDateFrom, 10)            '指定期間From日, varchar(10)
         End If
         If apblnCalcFlg_AtoRiron Then
             xSql = xSql & "             , SUM(CASE WHEN G_食材廃棄F.廃棄日 > ISNULL(WTG_在庫照会_実績_在庫回転期間.指定期間終了日直近棚卸日, ?) THEN G_食材廃棄F.廃棄数量 ELSE 0 END) AS 数量_終了"
-            Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)	'指定日付Fromの月度開始日-1, varchar(10)
+            Call xParameterList.AddVarchar(xstrDateFromZenGetsudoLastDate, 10)  '指定日付Fromの月度開始日-1, varchar(10)
         End If
         xSql = xSql & "          FROM [G_食材廃棄F] WITH(NOLOCK, INDEX(IDX_G_食材廃棄F3))"
         xSql = xSql & "         INNER JOIN [WTG_在庫照会_実績_在庫回転期間] WITH(NOLOCK)"
@@ -1740,16 +1740,16 @@ Function afUpdateWork_JissekiData_ZaikoKaitenKikan()
         xSql = xSql & "           AND [WTG_在庫照会_実績_在庫回転期間].[サーバー名] = ?"
         Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
-        Call xParameterList.AddVarchar(cfGetServerName(), 20)			'サーバー名, varchar(20)
+        Call xParameterList.AddVarchar(cfGetServerName(), 20)           'サーバー名, varchar(20)
         xSql = xSql & "           AND [WTG_在庫照会_実績_在庫回転期間].[企業CD] = [G_食材廃棄F].[企業CD]"
         xSql = xSql & "           AND [WTG_在庫照会_実績_在庫回転期間].[店舗CD] = [G_食材廃棄F].[店舗CD]"
         xSql = xSql & "           AND [WTG_在庫照会_実績_在庫回転期間].[部門CD] = [G_食材廃棄F].[部門CD]"
-        xSql = xSql & "           AND [WTG_在庫照会_実績_在庫回転期間].[企業食材CD] = [G_食材廃棄F].[企業食材CD]"	
+        xSql = xSql & "           AND [WTG_在庫照会_実績_在庫回転期間].[企業食材CD] = [G_食材廃棄F].[企業食材CD]"
         xSql = xSql & "         WHERE [G_食材廃棄F].[企業CD] = ?"
         xSql = xSql & "           AND [G_食材廃棄F].[廃棄日] BETWEEN ? AND ?"
-		Call xParameterList.AddNumeric(aplngSelKigyoCd, 8, 0)			'企業CD, numeric(8,0)
-        Call xParameterList.AddVarchar(apstrDateFromGatsudoFirstDate, 10)	'指定期間From日の月度開始日, varchar(10)
-        Call xParameterList.AddVarchar(apdateTargetDateTo, 10)			'指定期間To日, varchar(10)
+        Call xParameterList.AddNumeric(aplngSelKigyoCd, 8, 0)             '企業CD, numeric(8,0)
+        Call xParameterList.AddVarchar(apstrDateFromGatsudoFirstDate, 10) '指定期間From日の月度開始日, varchar(10)
+        Call xParameterList.AddVarchar(apdateTargetDateTo, 10)            '指定期間To日, varchar(10)
         xSql = xSql & "         GROUP BY"
         xSql = xSql & "               [G_食材廃棄F].[企業CD]"
         xSql = xSql & "             , [G_食材廃棄F].[店舗CD]"
@@ -1772,8 +1772,8 @@ Function afUpdateWork_JissekiData_ZaikoKaitenKikan()
         xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCnt, "afInsertWork_MeisaiSearch_Jisseki(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
         If xResultCode <> SQL_SUCCESS Then
             apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
-		    Set xParameterList = Nothing
-		    Exit Function    
+            Set xParameterList = Nothing
+            Exit Function    
         End If
         xParameterList.Clear        
     End If
@@ -1805,15 +1805,15 @@ Function afUpdateWork_JissekiData_ZaikoKaitenKikan()
         xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCnt, "afInsertWork_MeisaiSearch_Jisseki(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
         If xResultCode <> SQL_SUCCESS Then
             apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
-		    Set xParameterList = Nothing
-		    Exit Function    
+            Set xParameterList = Nothing
+            Exit Function    
         End If
         xParameterList.Clear
     End If
     
-    Set xParameterList = Nothing	
-	
-	afUpdateWork_JissekiData_ZaikoKaitenKikan = True
+    Set xParameterList = Nothing
+    
+    afUpdateWork_JissekiData_ZaikoKaitenKikan = True
 End Function
 
 Function afUpdateWork_MeisaiSearch_ZaikoKaitenKikan()
@@ -1826,37 +1826,37 @@ Function afUpdateWork_MeisaiSearch_ZaikoKaitenKikan()
 '*  更新履歴    : Rev 15.2.19 新規作成 by末永
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '***********************************************************************
-	Dim xSql
-	Dim xParameterList
-	Dim xRcdCnt
+    Dim xSql
+    Dim xParameterList
+    Dim xRcdCnt
     Dim xResultCode
-	Dim xNumOfDays
-	afUpdateWork_MeisaiSearch_ZaikoKaitenKikan = False
-	
-	Set xParameterList = New ParameterList
+    Dim xNumOfDays
+    afUpdateWork_MeisaiSearch_ZaikoKaitenKikan = False
+    
+    Set xParameterList = New ParameterList
     apdateTargetDateFrom        = apRequestDataMap.GetStr("hidTargetDateFrom")
     apdateTargetDateTo          = apRequestDataMap.GetStr("hidTargetDateTo")
 
-	xNumOfDays = DateDiff("d", apdateTargetDateFrom, apdateTargetDateTo) + 1
-	
-	xSql = ""
-	xSql = xSql & " UPDATE [WTG_在庫照会_実績]"
-	xSql = xSql & " SET"
-	xSql = xSql & " 在庫回転期間 = ISNULL( CASE WHEN [WTG_在庫照会_実績].[棚卸数] IS NULL THEN [WTG_在庫照会_実績].[指定期間終了時理論在庫数] ELSE [WTG_在庫照会_実績].[棚卸数] END / NULLIF("
-	xSql = xSql & " (CASE WHEN [WTG_在庫照会_店舗部門].[店舗区分] <> 2"
-	xSql = xSql & " THEN [WTG_在庫照会_実績_在庫回転期間].[売上出庫数]"
-	xSql = xSql & " ELSE [WTG_在庫照会_実績_在庫回転期間].[振替出庫数]"
-	xSql = xSql & " END + [WTG_在庫照会_実績_在庫回転期間].[生産出庫数] +" 
-	xSql = xSql & " CASE WHEN WTG_在庫照会_実績_在庫回転期間.棚卸数 IS NULL"
-	xSql = xSql & "	THEN WTG_在庫照会_実績_在庫回転期間.指定期間前理論在庫数 + WTG_在庫照会_実績_在庫回転期間.仕入入庫数 + WTG_在庫照会_実績_在庫回転期間.振替入庫数 + WTG_在庫照会_実績_在庫回転期間.生産入庫数 - WTG_在庫照会_実績_在庫回転期間.振替出庫数 - WTG_在庫照会_実績_在庫回転期間.売上出庫数 - WTG_在庫照会_実績_在庫回転期間.生産出庫数 - WTG_在庫照会_実績_在庫回転期間.廃棄出庫数 - WTG_在庫照会_実績_在庫回転期間.指定期間終了時理論在庫数"
-	xSql = xSql & "	ELSE WTG_在庫照会_実績_在庫回転期間.指定期間終了時理論在庫数 - WTG_在庫照会_実績_在庫回転期間.棚卸数 END)"
+    xNumOfDays = DateDiff("d", apdateTargetDateFrom, apdateTargetDateTo) + 1
+    
+    xSql = ""
+    xSql = xSql & " UPDATE [WTG_在庫照会_実績]"
+    xSql = xSql & " SET"
+    xSql = xSql & " 在庫回転期間 = ISNULL( CASE WHEN [WTG_在庫照会_実績].[棚卸数] IS NULL THEN [WTG_在庫照会_実績].[指定期間終了時理論在庫数] ELSE [WTG_在庫照会_実績].[棚卸数] END / NULLIF("
+    xSql = xSql & " (CASE WHEN [WTG_在庫照会_店舗部門].[店舗区分] <> 2"
+    xSql = xSql & " THEN [WTG_在庫照会_実績_在庫回転期間].[売上出庫数]"
+    xSql = xSql & " ELSE [WTG_在庫照会_実績_在庫回転期間].[振替出庫数]"
+    xSql = xSql & " END + [WTG_在庫照会_実績_在庫回転期間].[生産出庫数] +" 
+    xSql = xSql & " CASE WHEN WTG_在庫照会_実績_在庫回転期間.棚卸数 IS NULL"
+    xSql = xSql & " THEN WTG_在庫照会_実績_在庫回転期間.指定期間前理論在庫数 + WTG_在庫照会_実績_在庫回転期間.仕入入庫数 + WTG_在庫照会_実績_在庫回転期間.振替入庫数 + WTG_在庫照会_実績_在庫回転期間.生産入庫数 - WTG_在庫照会_実績_在庫回転期間.振替出庫数 - WTG_在庫照会_実績_在庫回転期間.売上出庫数 - WTG_在庫照会_実績_在庫回転期間.生産出庫数 - WTG_在庫照会_実績_在庫回転期間.廃棄出庫数 - WTG_在庫照会_実績_在庫回転期間.指定期間終了時理論在庫数"
+    xSql = xSql & " ELSE WTG_在庫照会_実績_在庫回転期間.指定期間終了時理論在庫数 - WTG_在庫照会_実績_在庫回転期間.棚卸数 END)"
 
-	xSql = xSql & " / " & xNumOfDays & ",0),0)"
+    xSql = xSql & " / " & xNumOfDays & ",0),0)"
 
-	'FROM 
-	xSql = xSql & " FROM [WTG_在庫照会_実績]"
+    'FROM 
+    xSql = xSql & " FROM [WTG_在庫照会_実績]"
 
-	'LEFT JOIN WTG_在庫照会_実績_在庫回転期間
+    'LEFT JOIN WTG_在庫照会_実績_在庫回転期間
     xSql = xSql & " LEFT JOIN WTG_在庫照会_実績_在庫回転期間"
     xSql = xSql & "    ON [WTG_在庫照会_実績_在庫回転期間].[SESSIONID] = [WTG_在庫照会_実績].[SESSIONID]"
     xSql = xSql & "   AND [WTG_在庫照会_実績_在庫回転期間].[作成日時] = [WTG_在庫照会_実績].[作成日時]"
@@ -1875,7 +1875,7 @@ Function afUpdateWork_MeisaiSearch_ZaikoKaitenKikan()
     xSql = xSql & "   AND [WTG_在庫照会_店舗部門].[店舗CD] = [WTG_在庫照会_実績].[店舗CD]"
     xSql = xSql & "   AND [WTG_在庫照会_店舗部門].[部門CD] = [WTG_在庫照会_実績].[部門CD]"
     
-	'WHERE句
+    'WHERE句
     xSql = xSql & " WHERE [WTG_在庫照会_実績].[SESSIONID]  = ?"
     xSql = xSql & " AND [WTG_在庫照会_実績].[作成日時]   = ?"
     xSql = xSql & " AND [WTG_在庫照会_実績].[サーバー名] = ?"
@@ -1883,28 +1883,28 @@ Function afUpdateWork_MeisaiSearch_ZaikoKaitenKikan()
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
     Call xParameterList.AddVarchar(cfGetServerName(), 20)           'サーバー名, varchar(20)
 
-	xParameterList.CommandTimeout = P_CON_SQL_TIMEOUT
-	'UPDATE実行
+    xParameterList.CommandTimeout = P_CON_SQL_TIMEOUT
+    'UPDATE実行
     xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCnt, "afUpdateWork_MeisaiSearch_ZaikoKaitenKikan(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
     If xResultCode <> SQL_SUCCESS Then
         apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
-		Set xParameterList = Nothing
-		Exit Function    
+        Set xParameterList = Nothing
+        Exit Function    
     End If
 
-	Set xParameterList = Nothing
+    Set xParameterList = Nothing
 
-	afUpdateWork_MeisaiSearch_ZaikoKaitenKikan = True
+    afUpdateWork_MeisaiSearch_ZaikoKaitenKikan = True
 End Function
 
 Function afExistZaikoControlMaster(xlngLogonKigyoCd)
 '************************************************************************
-'*  関数名		: Function afExistZaikoControlMaster()
-'*  機能概要	: 在庫ｺﾝﾄﾛｰﾙマスタの存在チェック
-'*  引数		: xlngLogonKigyoCd : ログオン企業CD
-'*  戻り値		: True:存在する False:存在しない
-'*  備考		: ﾃﾞｰﾀ移行済ﾌﾗｸﾞ=0の場合はFalse
-'*  更新履歴	: Rev 15.2.19 新規作成 by末永
+'*  関数名      : Function afExistZaikoControlMaster()
+'*  機能概要    : 在庫ｺﾝﾄﾛｰﾙマスタの存在チェック
+'*  引数        : xlngLogonKigyoCd : ログオン企業CD
+'*  戻り値      : True:存在する False:存在しない
+'*  備考        : ﾃﾞｰﾀ移行済ﾌﾗｸﾞ=0の場合はFalse
+'*  更新履歴    : Rev 15.2.19 新規作成 by末永
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '************************************************************************
     Dim xParameterList
@@ -1921,7 +1921,7 @@ Function afExistZaikoControlMaster(xlngLogonKigyoCd)
     xSql = xSql & "SELECT"
     xSql = xSql & "  [締年月]"
     xSql = xSql & " FROM [M_在庫ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
-	xSql = xSql & " WHERE EXISTS "
+    xSql = xSql & " WHERE EXISTS "
     xSql = xSql & "(SELECT * FROM "
     xSql = xSql & "("
     xSql = xSql & cfGetSelectedTenpoSubQuery_Param(apintFcMode, xlngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, "0", "0", xParameterList)
@@ -1946,29 +1946,29 @@ End Function
 
 Function afGetZaikoControlMaster(vselKigyoCd)
 '************************************************************************
-'*  関数名		: Function afGetZaikoControlMaster()
-'*  機能概要	: 在庫ｺﾝﾄﾛｰﾙマスタの棚卸実施区分取得処理
-'*  引数		: vselKigyoCd : 選択企業CD
-'*  戻り値		: True:存在する False:存在しない
-'*  備考		: ﾃﾞｰﾀ移行済ﾌﾗｸﾞ=0の場合はFalse
-'*  更新履歴	: Rev 15.2.19 新規作成 by末永
+'*  関数名      : Function afGetZaikoControlMaster()
+'*  機能概要    : 在庫ｺﾝﾄﾛｰﾙマスタの棚卸実施区分取得処理
+'*  引数        : vselKigyoCd : 選択企業CD
+'*  戻り値      : True:存在する False:存在しない
+'*  備考        : ﾃﾞｰﾀ移行済ﾌﾗｸﾞ=0の場合はFalse
+'*  更新履歴    : Rev 15.2.19 新規作成 by末永
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '************************************************************************
     Dim xParameterList
     Dim xSql
     Dim xIdx
     Dim xResultCode
-	Dim xFrom
-	Dim xTo
-	Dim xintFcMode
+    Dim xFrom
+    Dim xTo
+    Dim xintFcMode
     afGetZaikoControlMaster = False
 
     Set xParameterList = New ParameterList
-	If vselKigyoCd = aplngLogonKigyoCd Then
-		xintFcMode = apintFcMode
-	Else 
-		xintFcMode = G_CON_FC_MODE_NORMAL
-	End If
+    If vselKigyoCd = aplngLogonKigyoCd Then
+        xintFcMode = apintFcMode
+    Else 
+        xintFcMode = G_CON_FC_MODE_NORMAL
+    End If
     'SQL文
     xSql = ""
     xSql = xSql & "SELECT"
@@ -1979,7 +1979,7 @@ Function afGetZaikoControlMaster(vselKigyoCd)
     xSql = xSql & ", [M_在庫ｺﾝﾄﾛｰﾙ].[企業CD]"
     xSql = xSql & ", [M_企業].[決算日]"
     xSql = xSql & ", [M_企業].[月度ﾌﾗｸﾞ]"
-	xSql = xSql & ",LEFT(CONVERT(varchar, DATEADD(month, 2, [締年月] + '/01'), 111), 10)"
+    xSql = xSql & ",LEFT(CONVERT(varchar, DATEADD(month, 2, [締年月] + '/01'), 111), 10)"
     xSql = xSql & ", MIN([表示順]) AS 表示順"
     xSql = xSql & ", '' AS 開始日"
     xSql = xSql & ", '' AS 終了日"    
@@ -2000,7 +2000,7 @@ Function afGetZaikoControlMaster(vselKigyoCd)
     xSql = xSql & ",[M_企業].[決算日]"
     xSql = xSql & ",[M_企業].[月度ﾌﾗｸﾞ]"
 
-	xSql = xSql & " ORDER BY 表示順"
+    xSql = xSql & " ORDER BY 表示順"
     'SQL実行
     xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, apintZaikoControlCnt, aparrZaikoControlTbl, "afGetZaikoControlMaster(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
     Select Case xResultCode
@@ -2009,14 +2009,14 @@ Function afGetZaikoControlMaster(vselKigyoCd)
             apstrShimeNengetsu       = aparrZaikoControlTbl(0, 0)
             apintTanaoroshiJisshiKbn = CInt(aparrZaikoControlTbl(1, 0))
             apintKeihiKamokuKbn      = CInt(aparrZaikoControlTbl(2, 0))
-			'在庫回転期間From,To日を取得
+            '在庫回転期間From,To日を取得
             For xIdx = 0 To UBound(aparrZaikoControlTbl,2)
-				Call csGetGetudoDate(aparrZaikoControlTbl(7, xIdx), aparrZaikoControlTbl(5, xIdx), aparrZaikoControlTbl(6, xIdx), xFrom, xTo)
-					
-				aparrZaikoControlTbl(9, xIdx) = xFrom
-				aparrZaikoControlTbl(10, xIdx) = xTo
-			Next
-            afGetZaikoControlMaster	= True
+                Call csGetGetudoDate(aparrZaikoControlTbl(7, xIdx), aparrZaikoControlTbl(5, xIdx), aparrZaikoControlTbl(6, xIdx), xFrom, xTo)
+                    
+                aparrZaikoControlTbl(9, xIdx) = xFrom
+                aparrZaikoControlTbl(10, xIdx) = xTo
+            Next
+            afGetZaikoControlMaster = True
         Else
             apintDefault_ErrCd = 6
         End If

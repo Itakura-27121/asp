@@ -42,81 +42,81 @@ Response.Clear()
     End If
     
     '検索画面での指定条件
-    Dim apintShukeiFlg			'集計ﾌﾗｸﾞ
-    Dim apintHyojijun			'表示順 
-    Dim apintSortMode			'ソート順 昇順or降順
-    Dim apintPreMeisaiGyoKbn	'前画面明細行区分
-    Dim apintPreMeisaiValueKbn	'前画面明細値区分
-    Dim apintPreHyojijun		'前画面表示順 
-    Dim apintPreSortMode		'前画面ソート順 昇順or降順
+    Dim apintShukeiFlg          '集計ﾌﾗｸﾞ
+    Dim apintHyojijun           '表示順 
+    Dim apintSortMode           'ソート順 昇順or降順
+    Dim apintPreMeisaiGyoKbn    '前画面明細行区分
+    Dim apintPreMeisaiValueKbn  '前画面明細値区分
+    Dim apintPreHyojijun        '前画面表示順 
+    Dim apintPreSortMode        '前画面ソート順 昇順or降順
 
     '--------------------------------------------------------
     ' POSTされた値を取得
     '--------------------------------------------------------
     Set apRequestDataMap = New RequestDataMap
     apstrLogName                = apRequestDataMap.GetStr("strLogName")
-	apintFcMode					= apRequestDataMap.GetInt("intFcMode", 0)
-	apstrSelKigyoName			= apRequestDataMap.GetStr("selKigyoName")
-    apintMeisaiGyoKbn			= apRequestDataMap.GetInt("intMeisaiGyoKbn", P_CON_KBN_MEISAI_GYO_TENPOBUMON)
-    apintMeisaiValueKbn			= apRequestDataMap.GetInt("intMeisaiValueKbn", 1) + apRequestDataMap.GetInt("chkKetaFlg", 0)
-    apstrShokuzaiCodeFrom		= apRequestDataMap.GetStr("strShokuzaiCodeFrom")
-    apstrShokuzaiCodeTo			= apRequestDataMap.GetStr("strShokuzaiCodeTo")
-    apstrShokuzaiCode			= apRequestDataMap.GetStr("strShokuzaiCode")
-    apintShokuzaiCodeMethod		= apRequestDataMap.GetInt("intShokuzaiCodeShiteiMethod", G_CON_SHITEI_METHOD_VALUE)
-    apstrShokuzaiName			= apRequestDataMap.GetStr("strShokuzaiName")
-    apintTargetDateKbn			= apRequestDataMap.GetInt("rdoDateMode", 1)
+    apintFcMode                 = apRequestDataMap.GetInt("intFcMode", 0)
+    apstrSelKigyoName           = apRequestDataMap.GetStr("selKigyoName")
+    apintMeisaiGyoKbn           = apRequestDataMap.GetInt("intMeisaiGyoKbn", P_CON_KBN_MEISAI_GYO_TENPOBUMON)
+    apintMeisaiValueKbn         = apRequestDataMap.GetInt("intMeisaiValueKbn", 1) + apRequestDataMap.GetInt("chkKetaFlg", 0)
+    apstrShokuzaiCodeFrom       = apRequestDataMap.GetStr("strShokuzaiCodeFrom")
+    apstrShokuzaiCodeTo         = apRequestDataMap.GetStr("strShokuzaiCodeTo")
+    apstrShokuzaiCode           = apRequestDataMap.GetStr("strShokuzaiCode")
+    apintShokuzaiCodeMethod     = apRequestDataMap.GetInt("intShokuzaiCodeShiteiMethod", G_CON_SHITEI_METHOD_VALUE)
+    apstrShokuzaiName           = apRequestDataMap.GetStr("strShokuzaiName")
+    apintTargetDateKbn          = apRequestDataMap.GetInt("rdoDateMode", 1)
     apdateTargetDateFrom        = cfFormatDateYMD(apRequestDataMap.GetStr("hidTargetDateFrom"))
     apdateTargetDateTo          = cfFormatDateYMD(apRequestDataMap.GetStr("hidTargetDateTo"))
-	
-	apstrSelShokuzaiBunrui		= apRequestDataMap.GetStrNullToDefault("idDaiChuBunruiSelector","0")
-    aplngSelKigyoCd				= apRequestDataMap.GetLng("idKigyoSelector", aplngLogonKigyoCd)
-    apstrSelChiku				= apRequestDataMap.GetStrNullToDefault("idChikuSelector","0")
-    apstrSelGyotai				= apRequestDataMap.GetStrNullToDefault("idGyotaiSelector","0")
-    apstrSelTenpo				= apRequestDataMap.GetStrNullToDefault("idTenpoSelector", "0")
-    apstrSelBumon				= apRequestDataMap.GetStrNullToDefault("idBumonSelector", "0")
-    apintLossKbn				= apRequestDataMap.GetInt("rdoLossKubun", 0)
-    apintHanseihinKbn			= apRequestDataMap.GetInt("rdoHanSeihinKubun", P_CON_HANSEIHIN_KBN_ALL)
+    
+    apstrSelShokuzaiBunrui      = apRequestDataMap.GetStrNullToDefault("idDaiChuBunruiSelector","0")
+    aplngSelKigyoCd             = apRequestDataMap.GetLng("idKigyoSelector", aplngLogonKigyoCd)
+    apstrSelChiku               = apRequestDataMap.GetStrNullToDefault("idChikuSelector","0")
+    apstrSelGyotai              = apRequestDataMap.GetStrNullToDefault("idGyotaiSelector","0")
+    apstrSelTenpo               = apRequestDataMap.GetStrNullToDefault("idTenpoSelector", "0")
+    apstrSelBumon               = apRequestDataMap.GetStrNullToDefault("idBumonSelector", "0")
+    apintLossKbn                = apRequestDataMap.GetInt("rdoLossKubun", 0)
+    apintHanseihinKbn           = apRequestDataMap.GetInt("rdoHanSeihinKubun", P_CON_HANSEIHIN_KBN_ALL)
     apintDisplayCount           = apRequestDataMap.GetInt("intDisplayCount", P_CON_MAX_COUNT_DEFAULT)
     apblnIsError                = apRequestDataMap.GetBool("blnIsError")
     apstrWorkCreateDate         = apRequestDataMap.GetStrNullToDefault("strWorkCreateDate", cfSetDatetime())
     apintCurrentPage            = apRequestDataMap.GetInt("intCurrentPage", 1)
     apstrSourceId               = apRequestDataMap.GetStr("strSourceId")
-    apintBackFlg				= apRequestDataMap.GetInt("intBackFlg", 0)
-    apintShukeiFlg				= apRequestDataMap.GetInt("intShukeiFlg", 0)
-    apintHyojijun				= apRequestDataMap.GetInt("intHyojijun", 0)
-    apintSortMode				= apRequestDataMap.GetInt("intSortMode", 0)
-    apstrKigyoShokuzaiCd		= apRequestDataMap.GetStr("strKigyoShokuzaiCd")
-    apintTenpoCd				= apRequestDataMap.GetInt("intTenpoCd", 0)
-    apintBumonCd				= apRequestDataMap.GetInt("intBumonCd", 0)
-    apstrShimeNengetsu			= apRequestDataMap.GetStr("hidZaikoShimeNengetsu")    	
-	If apintShukeiFlg = 1 Then
-		apintPreMeisaiGyoKbn = apintMeisaiGyoKbn
-		apintPreMeisaiValueKbn = apintMeisaiValueKbn
-		apintPreHyojijun = apintHyojijun
-		apintPreSortMode = apintSortMode
-	Else
-		apintPreMeisaiGyoKbn = apRequestDataMap.GetInt("intPreMeisaiGyoKbn", P_CON_KBN_MEISAI_GYO_TENPOBUMON)
-		apintPreMeisaiValueKbn = apRequestDataMap.GetInt("intPreMeisaiValueKbn", 1)
-		apintPreHyojijun = apRequestDataMap.GetInt("intPreHyojijun", 1)
-		apintPreSortMode = apRequestDataMap.GetInt("intPreSortMode", 1)
-	End If
-	apintPreCurrentPage			= apRequestDataMap.GetInt("intPreCurrentPage", 1)
-	apintPrePreCurrentPage		= apRequestDataMap.GetInt("intPrePreCurrentPage", 1)
-	apintPreBackFlg				= apRequestDataMap.GetInt("intPreBackFlg", 0)
-	apintLossRateKbn			= apRequestDataMap.GetInt("selLossRateKbn",0)
-	If apstrSourceId = "" Or apintPreBackFlg = 0 Or apintBackFlg = 0 Then
-		aplngLossRate				= apRequestDataMap.GetLng("lngLossRate",null)
-	Else
-		aplngLossRate				= null
-	End If
-	apintLossRateBorderKbn		= apRequestDataMap.GetInt("selLossRateBorderKbn",0)	
-	apintMinusLossRateFlg       = apRequestDataMap.GetInt("chkMinusLossRateFlg", 1)
-    apstrKitenDay				= apRequestDataMap.GetStr("idSelect_Common_KitenDay")
-	apintShoriMode				= P_CON_SHORI_MODE_LOSSRATE
-	apintResultCode				= G_CON_RESULT_CODE_SUCCESSFUL
+    apintBackFlg                = apRequestDataMap.GetInt("intBackFlg", 0)
+    apintShukeiFlg              = apRequestDataMap.GetInt("intShukeiFlg", 0)
+    apintHyojijun               = apRequestDataMap.GetInt("intHyojijun", 0)
+    apintSortMode               = apRequestDataMap.GetInt("intSortMode", 0)
+    apstrKigyoShokuzaiCd        = apRequestDataMap.GetStr("strKigyoShokuzaiCd")
+    apintTenpoCd                = apRequestDataMap.GetInt("intTenpoCd", 0)
+    apintBumonCd                = apRequestDataMap.GetInt("intBumonCd", 0)
+    apstrShimeNengetsu          = apRequestDataMap.GetStr("hidZaikoShimeNengetsu")
+    If apintShukeiFlg = 1 Then
+        apintPreMeisaiGyoKbn = apintMeisaiGyoKbn
+        apintPreMeisaiValueKbn = apintMeisaiValueKbn
+        apintPreHyojijun = apintHyojijun
+        apintPreSortMode = apintSortMode
+    Else
+        apintPreMeisaiGyoKbn = apRequestDataMap.GetInt("intPreMeisaiGyoKbn", P_CON_KBN_MEISAI_GYO_TENPOBUMON)
+        apintPreMeisaiValueKbn = apRequestDataMap.GetInt("intPreMeisaiValueKbn", 1)
+        apintPreHyojijun = apRequestDataMap.GetInt("intPreHyojijun", 1)
+        apintPreSortMode = apRequestDataMap.GetInt("intPreSortMode", 1)
+    End If
+    apintPreCurrentPage         = apRequestDataMap.GetInt("intPreCurrentPage", 1)
+    apintPrePreCurrentPage      = apRequestDataMap.GetInt("intPrePreCurrentPage", 1)
+    apintPreBackFlg             = apRequestDataMap.GetInt("intPreBackFlg", 0)
+    apintLossRateKbn            = apRequestDataMap.GetInt("selLossRateKbn",0)
+    If apstrSourceId = "" Or apintPreBackFlg = 0 Or apintBackFlg = 0 Then
+        aplngLossRate           = apRequestDataMap.GetLng("lngLossRate",null)
+    Else
+        aplngLossRate           = null
+    End If
+    apintLossRateBorderKbn      = apRequestDataMap.GetInt("selLossRateBorderKbn",0)
+    apintMinusLossRateFlg       = apRequestDataMap.GetInt("chkMinusLossRateFlg", 1)
+    apstrKitenDay               = apRequestDataMap.GetStr("idSelect_Common_KitenDay")
+    apintShoriMode              = P_CON_SHORI_MODE_LOSSRATE
+    apintResultCode             = G_CON_RESULT_CODE_SUCCESSFUL
 
-	apstrShimeMatsubi			= FormatDateTime(DateAdd("m", 1, apstrShimeNengetsu) - 1)
-	apstrShimeNextNengetsu		= Left(FormatDateTime(DateAdd("m", 1, apstrShimeNengetsu)),7)
+    apstrShimeMatsubi           = FormatDateTime(DateAdd("m", 1, apstrShimeNengetsu) - 1)
+    apstrShimeNextNengetsu      = Left(FormatDateTime(DateAdd("m", 1, apstrShimeNengetsu)),7)
        
     '--------------------------------------------------
     ' DB接続
@@ -178,46 +178,46 @@ Sub asMain_MeisaiSearch()
             Exit Sub
         End If
 
-		If apstrKigyoShokuzaiCd = "" And apintTenpoCd = 0 Then    
-			'--------------------------------------------------------
-			' ワーク件数から集計データかどうかを判断
-			'--------------------------------------------------------
-			If apintMeisaiGyoKbn = P_CON_KBN_MEISAI_GYO_SHOKUZAI Then
-				If apintTenpoBumonCnt = 1 Then
-					apintShukeiFlg = 0
-				Else
-					apintShukeiFlg = 1
-				End If
-			Else
-				If apintShokuzaiCnt = 1 Then
-					apintShukeiFlg = 0
-				Else
-					apintShukeiFlg = 1
-				End If
-			End If
-		End If
+        If apstrKigyoShokuzaiCd = "" And apintTenpoCd = 0 Then    
+            '--------------------------------------------------------
+            ' ワーク件数から集計データかどうかを判断
+            '--------------------------------------------------------
+            If apintMeisaiGyoKbn = P_CON_KBN_MEISAI_GYO_SHOKUZAI Then
+                If apintTenpoBumonCnt = 1 Then
+                    apintShukeiFlg = 0
+                Else
+                    apintShukeiFlg = 1
+                End If
+            Else
+                If apintShokuzaiCnt = 1 Then
+                    apintShukeiFlg = 0
+                Else
+                    apintShukeiFlg = 1
+                End If
+            End If
+        End If
 
     End If
 
-	'--------------------------------------------------------
-	' 明細表示用データを取得
-	'--------------------------------------------------------
-	Select Case apintMeisaiGyoKbn
-	Case P_CON_KBN_MEISAI_GYO_SHOKUZAI
-		'対象店舗情報取得処理
-		If Not afGetWorkData_TenpoInfo() Then
-			Exit Sub
-		End If
-	Case P_CON_KBN_MEISAI_GYO_TENPOBUMON
-		'対象食材情報取得処理
-		If Not afGetWorkData_ShokuzaiInfo() Then
-			Exit Sub
-		End If
-	End Select
-	'明細データ取得処理	
-	If Not afGetWorkDataList() Then
-		Exit Sub
-	End If	
+    '--------------------------------------------------------
+    ' 明細表示用データを取得
+    '--------------------------------------------------------
+    Select Case apintMeisaiGyoKbn
+    Case P_CON_KBN_MEISAI_GYO_SHOKUZAI
+        '対象店舗情報取得処理
+        If Not afGetWorkData_TenpoInfo() Then
+            Exit Sub
+        End If
+    Case P_CON_KBN_MEISAI_GYO_TENPOBUMON
+        '対象食材情報取得処理
+        If Not afGetWorkData_ShokuzaiInfo() Then
+            Exit Sub
+        End If
+    End Select
+    '明細データ取得処理
+    If Not afGetWorkDataList() Then
+        Exit Sub
+    End If
     If apstrSourceId = "" And aplngDataCount = 0 Then
         apintResultCode = G_CON_RESULT_CODE_NO_DATA
     End If
@@ -234,31 +234,31 @@ Function afGetWorkDataList()
 '*  備考        :
 '*  更新履歴    : Rev 15.2.19 新規作成 by末永
 '************************************************************************
-	Dim xlngRecordFrom              '検索行番号開始
-	Dim xResultCnt
-	Dim xTempTbl()
-	Dim xSql
-	Dim xParameterList
-	Dim xIdx
-    Dim xPageHoukou	
+    Dim xlngRecordFrom              '検索行番号開始
+    Dim xResultCnt
+    Dim xTempTbl()
+    Dim xSql
+    Dim xParameterList
+    Dim xIdx
+    Dim xPageHoukou
     Dim xResultCode
-	afGetWorkDataList = False
+    afGetWorkDataList = False
 
     Set xParameterList = New ParameterList
 
-	'SQL文(表示用リスト取得)
-	xSql = afGetSqlLossRate(apintMeisaiGyoKbn, apintMeisaiValueKbn, apintShukeiFlg, cfIIf(apintTenpoCd=0,"",apintTenpoCd), cfIIf(apintTenpoCd=0,"",apintBumonCd), apstrKigyoShokuzaiCd, apintHyojijun, apintSortMode, 1, Session.SessionID, apstrWorkCreateDate, cfGetServerName(), xParameterList) 
+    'SQL文(表示用リスト取得)
+    xSql = afGetSqlLossRate(apintMeisaiGyoKbn, apintMeisaiValueKbn, apintShukeiFlg, cfIIf(apintTenpoCd=0,"",apintTenpoCd), cfIIf(apintTenpoCd=0,"",apintBumonCd), apstrKigyoShokuzaiCd, apintHyojijun, apintSortMode, 1, Session.SessionID, apstrWorkCreateDate, cfGetServerName(), xParameterList) 
 
-	xlngRecordFrom = apintDisplayCount * (apintCurrentPage - 2)
-	xPageHoukou = 1			
+    xlngRecordFrom = apintDisplayCount * (apintCurrentPage - 2)
+    xPageHoukou = 1
 
     xResultCode = cfSelectPageData_CPT(xSql, xParameterList, xPageHoukou, apintDisplayCount, xlngRecordFrom, aplngDataCount, aparrRecordTbl, "afGetWorkDataList(kensaku_loss_rateLoad_meisai.asp)", apstrLogName, apblnConst_DebugMode)
     Select Case xResultCode
     Case BUTTON_NONE, BUTTON_BACK, BUTTON_BOTH, BUTTON_NEXT
-		aplngRecordCnt = aplngDataCount - apintDisplayCount * (apintCurrentPage - 1)
-		If apintDisplayCount < aplngRecordCnt Then
-			aplngRecordCnt = apintDisplayCount
-		End If
+        aplngRecordCnt = aplngDataCount - apintDisplayCount * (apintCurrentPage - 1)
+        If apintDisplayCount < aplngRecordCnt Then
+            aplngRecordCnt = apintDisplayCount
+        End If
     Case SQL_DATA_NONE
         Erase aparrRecordTbl
     Case SQL_DATA_DEL
@@ -290,7 +290,7 @@ Sub asCreateHtml_MeisaiSearch()
     Dim xVisibleBtnPrev     '前ページボタン表示スタイル
     Dim xVisibleBtnNext     '次ページボタン表示スタイル
     Dim xIdx
-    Dim xTargetDate			'対象日付（表示用）
+    Dim xTargetDate         '対象日付（表示用）
 
     xTargetDate = afFormatShiteiKikan(apintTargetDateKbn, apdateTargetDateFrom, apdateTargetDateTo)
     
@@ -552,28 +552,28 @@ Sub asCreateHtml_MeisaiSearch_TableHeader()
     <% Else %>
     <col width="80px"><%'部門コード%>
     <col width="100px"><%'部門名%>
-	<% End If %>
+    <% End If %>
     <% If apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY Or apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY_ROUND Then %>
-		<% If apintShukeiFlg = 0 Then %>
-		<col width="70px"><%'評価単価%>
-		<% End If %>
-	<% End If %>
-	<% If (apintMeisaiGyoKbn = P_CON_KBN_MEISAI_GYO_SHOKUZAI Or apintShukeiFlg = 0) And (apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_AMOUNT Or apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_AMOUNT_ROUND) Then %>
-	<col width="70px"><%'単位%>
-	<% End If %>
+        <% If apintShukeiFlg = 0 Then %>
+        <col width="70px"><%'評価単価%>
+        <% End If %>
+    <% End If %>
+    <% If (apintMeisaiGyoKbn = P_CON_KBN_MEISAI_GYO_SHOKUZAI Or apintShukeiFlg = 0) And (apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_AMOUNT Or apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_AMOUNT_ROUND) Then %>
+    <col width="70px"><%'単位%>
+    <% End If %>
     <col width="100px"><%'売上%>
-	<col width="100px"><%'生産%>
-	<col width="100px"><%'廃棄%>
-	<col width="100px"><%'棚卸%>
-	<col width="100px"><%'出庫金額計%>
-	<col width="100px"><%'ロス金額%>
-	<col width="*"><%'ロス率%>
+    <col width="100px"><%'生産%>
+    <col width="100px"><%'廃棄%>
+    <col width="100px"><%'棚卸%>
+    <col width="100px"><%'出庫金額計%>
+    <col width="100px"><%'ロス金額%>
+    <col width="*"><%'ロス率%>
 </colgroup>
 <tr>
 
     <% If apintMeisaiGyoKbn = P_CON_KBN_MEISAI_GYO_SHOKUZAI Then %>
     <td class="cell_header cell_center" rowspan="2" nowrap>食材コード</td>
-    <td class="cell_header cell_center" rowspan="2" nowrap>食材名</td>	
+    <td class="cell_header cell_center" rowspan="2" nowrap>食材名</td>
     <td class="cell_header cell_center" rowspan="2" nowrap>ロス管理区分</td>
     <% Else %>
     <td class="cell_header cell_center" rowspan="2" nowrap>店舗コード</td>
@@ -581,24 +581,24 @@ Sub asCreateHtml_MeisaiSearch_TableHeader()
     <td class="cell_header cell_center" rowspan="2" nowrap>部門コード</td>
     <td class="cell_header cell_center" rowspan="2" nowrap>部門名</td>
     <% End If %>
-	<% If apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY Or apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY_ROUND Then %>
-		<% If apintShukeiFlg = 0 Then %>
-		<td class="cell_header cell_center" rowspan="2" nowrap>評価単価</td>
-		<% End If %>
-	<% End If %>
-	<% If (apintMeisaiGyoKbn = P_CON_KBN_MEISAI_GYO_SHOKUZAI Or apintShukeiFlg = 0) And (apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_AMOUNT Or apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_AMOUNT_ROUND) Then %>
-	<td class="cell_header cell_center" rowspan="2" nowrap>単位</td>
-	<% End If %>    
-	<% If apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY Or apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY_ROUND Then %>
+    <% If apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY Or apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY_ROUND Then %>
+        <% If apintShukeiFlg = 0 Then %>
+        <td class="cell_header cell_center" rowspan="2" nowrap>評価単価</td>
+        <% End If %>
+    <% End If %>
+    <% If (apintMeisaiGyoKbn = P_CON_KBN_MEISAI_GYO_SHOKUZAI Or apintShukeiFlg = 0) And (apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_AMOUNT Or apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_AMOUNT_ROUND) Then %>
+    <td class="cell_header cell_center" rowspan="2" nowrap>単位</td>
+    <% End If %>    
+    <% If apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY Or apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY_ROUND Then %>
     <td class="cell_header cell_center" colspan="4" nowrap>出庫金額</td>
-	<td class="cell_header cell_center" rowspan="2" nowrap>出庫金額計</td>
-	<td class="cell_header cell_center" rowspan="2" nowrap>ロス金額</td>
-	<% Else %>
+    <td class="cell_header cell_center" rowspan="2" nowrap>出庫金額計</td>
+    <td class="cell_header cell_center" rowspan="2" nowrap>ロス金額</td>
+    <% Else %>
     <td class="cell_header cell_center" colspan="4" nowrap>出庫数</td>
-	<td class="cell_header cell_center" rowspan="2" nowrap>出庫数計</td>
-	<td class="cell_header cell_center" rowspan="2" nowrap>ロス数</td>	
-	<% End If %>
-	<td class="cell_header cell_center" rowspan="2" nowrap>ロス率</td>
+    <td class="cell_header cell_center" rowspan="2" nowrap>出庫数計</td>
+    <td class="cell_header cell_center" rowspan="2" nowrap>ロス数</td>
+    <% End If %>
+    <td class="cell_header cell_center" rowspan="2" nowrap>ロス率</td>
 
 
 </tr>
@@ -621,19 +621,19 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
 '*  備考        : 
 '*  更新履歴    : Rev 15.2.19 新規作成 by末永
 '************************************************************************
-    Const IDX_CODE				= 0 '食材CD
-    Const IDX_NAME				= 1 '食材名称
-    Const IDX_BUMON_CODE		= 2 '部門CD
-    Const IDX_BUMON_NAME		= 3 '部門名称
-    Const IDX_TANKA				= 4 '単価
-    Const IDX_KBN_LOSS_KANRI	= 5 'ロス管理対象区分
-    Const IDX_URIAGE_SHUKKO		= 6 '売上出庫計
-    Const IDX_SEISAN_SHUKKO		= 7 '生産出庫計
-    Const IDX_HAIKI_SHUKKO		= 8 '廃棄出庫計
-    Const IDX_TANAOROSHI_SHUKKO	= 9 '棚卸出庫計
-    Const IDX_SUM_SHUKKO		= 10 '出庫計
-    Const IDX_SUM_LOSS			= 11 'ロス計
-    Const IDX_RATE_LOSS			= 12 'ロス率
+    Const IDX_CODE              = 0 '食材CD
+    Const IDX_NAME              = 1 '食材名称
+    Const IDX_BUMON_CODE        = 2 '部門CD
+    Const IDX_BUMON_NAME        = 3 '部門名称
+    Const IDX_TANKA             = 4 '単価
+    Const IDX_KBN_LOSS_KANRI    = 5 'ロス管理対象区分
+    Const IDX_URIAGE_SHUKKO     = 6 '売上出庫計
+    Const IDX_SEISAN_SHUKKO     = 7 '生産出庫計
+    Const IDX_HAIKI_SHUKKO      = 8 '廃棄出庫計
+    Const IDX_TANAOROSHI_SHUKKO = 9 '棚卸出庫計
+    Const IDX_SUM_SHUKKO        = 10 '出庫計
+    Const IDX_SUM_LOSS          = 11 'ロス計
+    Const IDX_RATE_LOSS         = 12 'ロス率
     
     
     Dim xKubun
@@ -641,125 +641,125 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
     Dim xKetaNum
     Dim xScaleNum
     If apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY_ROUND Then
-		xKetaNum = 1000
-	Else
-		xKetaNum = 1
-	End If
-	If apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_AMOUNT Then
-		xScaleNum = 3
-	Else
-		xScaleNum = 0
-	End If	
+        xKetaNum = 1000
+    Else
+        xKetaNum = 1
+    End If
+    If apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_AMOUNT Then
+        xScaleNum = 3
+    Else
+        xScaleNum = 0
+    End If
 %>
 <tr>
 
 
     <% If apintMeisaiGyoKbn = P_CON_KBN_MEISAI_GYO_SHOKUZAI Then %>
     <td class="cell_field cell_left" nowrap>
-		<span class="forLinkText"  onclick="asMoveMeisai_LossRate('<% cwStr(vIdx) %>')">
-			<% cwStr(aparrRecordTbl(IDX_CODE, vIdx)) %>
-		</span>    
+        <span class="forLinkText"  onclick="asMoveMeisai_LossRate('<% cwStr(vIdx) %>')">
+            <% cwStr(aparrRecordTbl(IDX_CODE, vIdx)) %>
+        </span>    
         <input type="hidden" id="strShokuzaiCode_<% cwStr(vIdx) %>" value="<% cwStr(aparrRecordTbl(IDX_CODE, vIdx)) %>" />
     </td>
     <td class="cell_field cell_left" nowrap>
-		<span class="forLinkText" onclick="asMoveMeisai_LossRate('<% cwStr(vIdx) %>')">
-			<% cwStr(aparrRecordTbl(IDX_NAME, vIdx)) %>
-		</span>     
+        <span class="forLinkText" onclick="asMoveMeisai_LossRate('<% cwStr(vIdx) %>')">
+            <% cwStr(aparrRecordTbl(IDX_NAME, vIdx)) %>
+        </span>     
         <input type="hidden" id="strShokuzaiName_<% cwStr(vIdx) %>" style="width: 215px;" maxlength="30"
          value="<% cwStr(aparrRecordTbl(IDX_NAME, vIdx)) %>" />
     </td>
-	<td class="cell_field cell_center" nowrap>
-		<%	Select Case CInt(aparrRecordTbl(IDX_KBN_LOSS_KANRI, vIdx)) %>
-		<% 	Case P_CON_KBN_LOSS_KANRI_HAIKI_TANAOROSHI %>
-			棚卸・廃棄
-		<% 	Case P_CON_KBN_LOSS_KANRI_HAIKI %>
-			廃棄のみ
-		<%	End Select%>
-		
-	</td>
+    <td class="cell_field cell_center" nowrap>
+        <% Select Case CInt(aparrRecordTbl(IDX_KBN_LOSS_KANRI, vIdx)) %>
+        <% Case P_CON_KBN_LOSS_KANRI_HAIKI_TANAOROSHI %>
+           棚卸・廃棄
+        <% Case P_CON_KBN_LOSS_KANRI_HAIKI %>
+           廃棄のみ
+        <% End Select%>
+        
+    </td>
     <% Else %>
     <td class="cell_field cell_right" nowrap>
         <% If 0 < vIdx  Then %>
-			<% If CStr(aparrRecordTbl(IDX_CODE,vIdx-1)) <> CStr(aparrRecordTbl(IDX_CODE,vIdx)) Then %>
-	        <% cwStr(aparrRecordTbl(IDX_CODE,vIdx)) %>
-			<% End If %>
-		<% Else %>
-	    <% cwStr(aparrRecordTbl(IDX_CODE,vIdx)) %>
-		<% End If %>
-		<input type="hidden" id="intTenpoCode_<% cwStr(vIdx) %>" value="<% cwStr(aparrRecordTbl(IDX_CODE,vIdx)) %>" />
+            <% If CStr(aparrRecordTbl(IDX_CODE,vIdx-1)) <> CStr(aparrRecordTbl(IDX_CODE,vIdx)) Then %>
+            <% cwStr(aparrRecordTbl(IDX_CODE,vIdx)) %>
+            <% End If %>
+        <% Else %>
+        <% cwStr(aparrRecordTbl(IDX_CODE,vIdx)) %>
+        <% End If %>
+        <input type="hidden" id="intTenpoCode_<% cwStr(vIdx) %>" value="<% cwStr(aparrRecordTbl(IDX_CODE,vIdx)) %>" />
     </td>
     <td class="cell_field cell_left" nowrap>
         <% If 0 < vIdx  Then %>
-			<% If CStr(aparrRecordTbl(IDX_NAME,vIdx-1)) <> CStr(aparrRecordTbl(IDX_NAME,vIdx)) Then %>
-	        <% cwStr(aparrRecordTbl(IDX_NAME,vIdx)) %>
-			<% End If %>
-		<% Else %>
-	    <% cwStr(aparrRecordTbl(IDX_NAME,vIdx)) %>
-		<% End If %>
+            <% If CStr(aparrRecordTbl(IDX_NAME,vIdx-1)) <> CStr(aparrRecordTbl(IDX_NAME,vIdx)) Then %>
+            <% cwStr(aparrRecordTbl(IDX_NAME,vIdx)) %>
+            <% End If %>
+        <% Else %>
+        <% cwStr(aparrRecordTbl(IDX_NAME,vIdx)) %>
+        <% End If %>
     </td>
-	<td class="cell_field cell_right" nowrap>
-		<span class="forLinkText" onclick="asMoveMeisai_LossRate('<% cwStr(vIdx) %>')">
-			<% cwStr(aparrRecordTbl(IDX_BUMON_CODE,vIdx)) %>
-			<input type="hidden" id="intBumonCode_<% cwStr(vIdx) %>" value="<% cwStr(aparrRecordTbl(IDX_BUMON_CODE,vIdx)) %>" />
-		</span>
+    <td class="cell_field cell_right" nowrap>
+        <span class="forLinkText" onclick="asMoveMeisai_LossRate('<% cwStr(vIdx) %>')">
+            <% cwStr(aparrRecordTbl(IDX_BUMON_CODE,vIdx)) %>
+            <input type="hidden" id="intBumonCode_<% cwStr(vIdx) %>" value="<% cwStr(aparrRecordTbl(IDX_BUMON_CODE,vIdx)) %>" />
+        </span>
     </td>
-	<td class="cell_field cell_left" nowrap>
-		<span class="forLinkText" onclick="asMoveMeisai_LossRate('<% cwStr(vIdx) %>')">
-			<% cwStr(aparrRecordTbl(IDX_BUMON_NAME,vIdx)) %>
-		</span>
+    <td class="cell_field cell_left" nowrap>
+        <span class="forLinkText" onclick="asMoveMeisai_LossRate('<% cwStr(vIdx) %>')">
+            <% cwStr(aparrRecordTbl(IDX_BUMON_NAME,vIdx)) %>
+        </span>
     </td>    
     <% End If %>
     <% If apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY Or apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_MONEY_ROUND Then %>
-		<% If apintShukeiFlg = 0 Then %>
-		<td class="cell_field cell_right" nowrap>
-			<% cwStr(FormatNumber(aparrRecordTbl(IDX_TANKA,vIdx), 2, -1, 0, -1)) %>
-		</td>    			
-		<% End If %>
-	<% End If %>
-	<% If (apintMeisaiGyoKbn = P_CON_KBN_MEISAI_GYO_SHOKUZAI Or apintShukeiFlg = 0) And (apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_AMOUNT Or apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_AMOUNT_ROUND) Then %>
-	<td class="cell_field cell_center" nowrap>
-		<% cwStr(aparrRecordTbl(IDX_TANKA, vIdx)) %>
-	</td>
-	<% End If %>	    
+        <% If apintShukeiFlg = 0 Then %>
+        <td class="cell_field cell_right" nowrap>
+            <% cwStr(FormatNumber(aparrRecordTbl(IDX_TANKA,vIdx), 2, -1, 0, -1)) %>
+        </td>
+        <% End If %>
+    <% End If %>
+    <% If (apintMeisaiGyoKbn = P_CON_KBN_MEISAI_GYO_SHOKUZAI Or apintShukeiFlg = 0) And (apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_AMOUNT Or apintMeisaiValueKbn = P_CON_KBN_MEISAI_VALUE_AMOUNT_ROUND) Then %>
+    <td class="cell_field cell_center" nowrap>
+        <% cwStr(aparrRecordTbl(IDX_TANKA, vIdx)) %>
+    </td>
+    <% End If %>
     <td class="cell_field cell_right" nowrap>
         <label >
-			<% cwStr(FormatNumber(CDbl(aparrRecordTbl(IDX_URIAGE_SHUKKO, vIdx)) / xKetaNum, xScaleNum, -1, 0, -1)) %>
-		</label>
+            <% cwStr(FormatNumber(CDbl(aparrRecordTbl(IDX_URIAGE_SHUKKO, vIdx)) / xKetaNum, xScaleNum, -1, 0, -1)) %>
+        </label>
     </td>
     <td class="cell_field cell_right" nowrap>
         <label >
-			<% If Not IsNull(aparrRecordTbl(IDX_SEISAN_SHUKKO,vIdx)) Then %>
-			<% cwStr(FormatNumber(CDbl(aparrRecordTbl(IDX_SEISAN_SHUKKO, vIdx)) / xKetaNum, xScaleNum, -1, 0, -1)) %>
-			<% End If %>
-		</label>
-	</td>
-	<td class="cell_field cell_right" nowrap>
-		<label >
-			<% cwStr(FormatNumber(CDbl(aparrRecordTbl(IDX_HAIKI_SHUKKO, vIdx)) / xKetaNum, xScaleNum, -1, 0, -1)) %>
-		</label>
+            <% If Not IsNull(aparrRecordTbl(IDX_SEISAN_SHUKKO,vIdx)) Then %>
+            <% cwStr(FormatNumber(CDbl(aparrRecordTbl(IDX_SEISAN_SHUKKO, vIdx)) / xKetaNum, xScaleNum, -1, 0, -1)) %>
+            <% End If %>
+        </label>
     </td>
-	<td class="cell_field cell_right" nowrap>
-		<label >
-			<% cwStr(FormatNumber(CDbl(aparrRecordTbl(IDX_TANAOROSHI_SHUKKO, vIdx)) / xKetaNum, xScaleNum, -1, 0, -1)) %>
-		</label>
+    <td class="cell_field cell_right" nowrap>
+        <label >
+            <% cwStr(FormatNumber(CDbl(aparrRecordTbl(IDX_HAIKI_SHUKKO, vIdx)) / xKetaNum, xScaleNum, -1, 0, -1)) %>
+        </label>
     </td>
-	<td class="cell_field cell_right" nowrap>
-		<label >
-			<% cwStr(FormatNumber(CDbl(aparrRecordTbl(IDX_SUM_SHUKKO, vIdx)) / xKetaNum, xScaleNum, -1, 0, -1)) %>
-		</label>
+    <td class="cell_field cell_right" nowrap>
+        <label >
+            <% cwStr(FormatNumber(CDbl(aparrRecordTbl(IDX_TANAOROSHI_SHUKKO, vIdx)) / xKetaNum, xScaleNum, -1, 0, -1)) %>
+        </label>
     </td>
-	<td class="cell_field cell_right" nowrap>
-		<label >
-			<% cwStr(FormatNumber(CDbl(aparrRecordTbl(IDX_SUM_LOSS, vIdx)) / xKetaNum, xScaleNum, -1, 0, -1)) %>
-		</label>
+    <td class="cell_field cell_right" nowrap>
+        <label >
+            <% cwStr(FormatNumber(CDbl(aparrRecordTbl(IDX_SUM_SHUKKO, vIdx)) / xKetaNum, xScaleNum, -1, 0, -1)) %>
+        </label>
     </td>
-	<td class="cell_field cell_right" nowrap>
-		<label >
-			<% If Not IsNull(aparrRecordTbl(IDX_RATE_LOSS,vIdx)) Then %>
-			<% cwStr(FormatNumber(aparrRecordTbl(IDX_RATE_LOSS, vIdx), 1, -1, 0, -1)) %>
-			％
-			<% End If %>
-		</label>
+    <td class="cell_field cell_right" nowrap>
+        <label >
+            <% cwStr(FormatNumber(CDbl(aparrRecordTbl(IDX_SUM_LOSS, vIdx)) / xKetaNum, xScaleNum, -1, 0, -1)) %>
+        </label>
+    </td>
+    <td class="cell_field cell_right" nowrap>
+        <label >
+            <% If Not IsNull(aparrRecordTbl(IDX_RATE_LOSS,vIdx)) Then %>
+            <% cwStr(FormatNumber(aparrRecordTbl(IDX_RATE_LOSS, vIdx), 1, -1, 0, -1)) %>
+            ％
+            <% End If %>
+        </label>
     </td>
 
 </tr>
