@@ -1655,7 +1655,12 @@ Dim xWHERE
                         xSQL = xSQL & " END AS 旧税率識別"
                     End If
                     xSQL = xSQL & ",D_請求書履歴明細.明細金額"
-                    xSQL = xSQL & ",D_請求書履歴明細.請求金額"
+                    xSQL = xSQL & ",CASE D_請求書履歴明細.明細名称"
+                    xSQL = xSQL & " WHEN '10%対象合計'"
+                    xSQL = xSQL & " THEN " & agvalSeikyusyoData(30, i) & ""
+                    xSQL = xSQL & " WHEN '10%消費税'"
+                    xSQL = xSQL & " THEN " & agvalSeikyusyoData(31, i) & ""
+                    xSQL = xSQL & " ELSE D_請求書履歴明細.請求金額 END AS 請求金額 "
                     xSQL = xSQL & ",D_請求書履歴明細.単価料率"
                     xSQL = xSQL & ",D_請求書履歴.課金区分 AS 履歴課金区分"
                     xSQL = xSQL & ",D_請求書履歴明細.課金区分 AS 明細課金区分"
@@ -1717,35 +1722,6 @@ Dim xWHERE
 						Exit Function
 					End If
 
-                    '10%対象合計の値を変更
-					xSQL = "UPDATE [SVD_請求書t] "
-					xSQL = xSQL & " SET 請求金額 = SVD_請求書t.[10%対象合計]"
-					xSQL = xSQL & " FROM SVD_請求書t"
-					xSQL = xSQL & " WHERE 明細名称 = '10%対象合計' AND SESSIONID = '" & apstrSessionID & "' AND 作成日時 = '" & apstrSysDate & "'"
-					 Call csWriteDebugLog("afCreateWk-9(crw.asp)", "【SQL】" & xSQL)
-					 'SQL実行
-					objConn.execute xSQL,lngKensuu
-					If err<>0 Then
-						apintErrCd = 99
-						Call asDisplayMsg
-						Call csOutputLogTxt(err.number, "afCreateWk-9(crw.asp):" & err.Description & "【SQL】" & xSQL, "Error","gdr060")
-						Exit Function
-					End If
-                    
-                    '10%消費税の値を変更
-					xSQL = "UPDATE [SVD_請求書t] "
-					xSQL = xSQL & " SET 請求金額 = SVD_請求書t.[10%消費税]"
-					xSQL = xSQL & " FROM SVD_請求書t"
-					xSQL = xSQL & " WHERE 明細名称 = '10%消費税' AND SESSIONID = '" & apstrSessionID & "' AND 作成日時 = '" & apstrSysDate & "'"
-					 Call csWriteDebugLog("afCreateWk-9(crw.asp)", "【SQL】" & xSQL)
-					 'SQL実行
-					objConn.execute xSQL,lngKensuu
-					If err<>0 Then
-						apintErrCd = 99
-						Call asDisplayMsg
-						Call csOutputLogTxt(err.number, "afCreateWk-9(crw.asp):" & err.Description & "【SQL】" & xSQL, "Error","gdr060")
-						Exit Function
-					End If
 
 					'空白行の生成：明細表示件数の不足分をINSERT
 			        If aglngKigyoKbn = "3" Then
