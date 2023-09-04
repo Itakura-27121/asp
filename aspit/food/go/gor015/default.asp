@@ -45,7 +45,7 @@ Sub asMain()
 	'使用可能ユーザであるかどうかチェック
 	Call csCheckUseFunction(SESSION("PROCID"))
 %>
-<frameset rows="290px,*" frameborder="YES" border="1" framespacing="1" cols="*">
+<frameset rows="190px,*" frameborder="YES" border="1" framespacing="1" cols="*">
 	<frameset cols="*,440px,120px" frameborder="YES" border="1" framespacing="1" cols="*">
 		<!--タイトル部分のファイル指定(上左)-->
 		<frame name="fraTitle" scrolling="no" src="title.asp" marginheight="5px" marginwidth="5px">
