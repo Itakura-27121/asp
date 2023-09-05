@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  ‹@”\ŠT—v    : ’è”‚¨‚æ‚ÑA’è”“I‚ÉŽg—p‚·‚éƒ‚ƒWƒ…[ƒ‹ƒOƒ[ƒoƒ‹•Ï”‚ÌéŒ¾
 '*  ”õl        : 
 '*  XV—š—ð    : Rev 15.2.19 V‹Kì¬ by––‰i
+'*              : Rev 23.8.18 V2A9-281 ÝŒÉ’P‰¿ŒvŽZ•û–@‚É”N•Ê‘•½‹Ï–@‚ð’Ç‰Áis-1110j by ì‘º
 '************************************************************************
 
 'yƒfƒoƒbƒOƒ‚[ƒhƒtƒ‰ƒOz
@@ -177,4 +178,9 @@ Const P_CON_PDF_NYUSHUKKO_TENPOBUMON_2  = "tgf480_nyushukko_tenpobumon_2"   '‰¡‚
 Const P_CON_RESULT_CODE_NOT_OUTPUT      = 100 '’ •[Eƒ_ƒEƒ“ƒ[ƒho—Í•s‰Â
 'yÝŒÉÆ‰ï—pÒ¯¾°¼Þz
 Const P_CON_RESULT_MSG_NOT_OUTPUT       = "•¡”HÞ‚Ì”—Ê‚ÌWŒv‚Ío—Í‚Å‚«‚Ü‚¹‚ñB"
+
+
+'yŒ‹‰ÊƒR[ƒh’è”z
+Const P_CON_RESULT_CODE_BATCH_PROCESSING_WAIT = 6   'ƒoƒbƒ`‚ªˆ—’†‚Å‚ ‚éê‡
+
 %>
