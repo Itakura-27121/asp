@@ -43,48 +43,48 @@ Response.Clear()
     '--------------------------------------------------------
     Set apRequestDataMap = New RequestDataMap
     apstrLogName                = apRequestDataMap.GetStr("strLogName")
-	apintFcMode					= apRequestDataMap.GetInt("intFcMode", 0)
-	apstrSelKigyoName			= apRequestDataMap.GetStr("selKigyoName")
-    aplngSelKigyoCd				= apRequestDataMap.GetLng("idKigyoSelector",0)
-    apintKijunTenpo				= apRequestDataMap.GetInt("idTenpoSelector",0)
-    apintKijunBumon				= apRequestDataMap.GetInt("idBumonSelector",0)
-    apstrKijunTenpoName			= apRequestDataMap.GetStr("hidSelTenpoName")
-    apstrKijunBumonName			= apRequestDataMap.GetStr("hidSelBumonName")
-    apstrShokuzaiCodeFrom		= apRequestDataMap.GetStr("strShokuzaiCodeFrom")
-    apstrShokuzaiCodeTo			= apRequestDataMap.GetStr("strShokuzaiCodeTo")
-    apstrShokuzaiCode			= Replace(apRequestDataMap.GetStr("strShokuzaiCode"),vbLf,",")
-    apintShokuzaiCodeMethod		= apRequestDataMap.GetInt("intShokuzaiCodeShiteiMethod", G_CON_SHITEI_METHOD_VALUE)
-    apstrShokuzaiName			= apRequestDataMap.GetStr("strShokuzaiName")
-    apdateKijun					= apRequestDataMap.GetStr("hidKijunDate")
+    apintFcMode                 = apRequestDataMap.GetInt("intFcMode", 0)
+    apstrSelKigyoName           = apRequestDataMap.GetStr("selKigyoName")
+    aplngSelKigyoCd             = apRequestDataMap.GetLng("idKigyoSelector",0)
+    apintKijunTenpo             = apRequestDataMap.GetInt("idTenpoSelector",0)
+    apintKijunBumon             = apRequestDataMap.GetInt("idBumonSelector",0)
+    apstrKijunTenpoName         = apRequestDataMap.GetStr("hidSelTenpoName")
+    apstrKijunBumonName         = apRequestDataMap.GetStr("hidSelBumonName")
+    apstrShokuzaiCodeFrom       = apRequestDataMap.GetStr("strShokuzaiCodeFrom")
+    apstrShokuzaiCodeTo         = apRequestDataMap.GetStr("strShokuzaiCodeTo")
+    apstrShokuzaiCode           = Replace(apRequestDataMap.GetStr("strShokuzaiCode"),vbLf,",")
+    apintShokuzaiCodeMethod     = apRequestDataMap.GetInt("intShokuzaiCodeShiteiMethod", G_CON_SHITEI_METHOD_VALUE)
+    apstrShokuzaiName           = apRequestDataMap.GetStr("strShokuzaiName")
+    apdateKijun                 = apRequestDataMap.GetStr("hidKijunDate")
     apstrKijunGatsudoFirstDate  = apRequestDataMap.GetStr("hidKijunFrom")
-    apintTargetDateKbn			= apRequestDataMap.GetInt("rdoDateMode", 1)
+    apintTargetDateKbn          = apRequestDataMap.GetInt("rdoDateMode", 1)
     apdateTargetDateFrom        = apRequestDataMap.GetStr("hidTargetDateFrom")
     apdateTargetDateTo          = apRequestDataMap.GetStr("hidTargetDateTo")
-    apintExistsKijunDataFlg		= apRequestDataMap.GetInt("intExistsKijunDataFlg", 0)
+    apintExistsKijunDataFlg     = apRequestDataMap.GetInt("intExistsKijunDataFlg", 0)
     
-   	apstrSelShokuzaiBunrui		= apRequestDataMap.GetStrNullToDefault("idDaiChuBunruiSelector","0")
+    apstrSelShokuzaiBunrui      = apRequestDataMap.GetStrNullToDefault("idDaiChuBunruiSelector","0")
     apintDisplayCount           = apRequestDataMap.GetInt("intDisplayCount", P_CON_MAX_COUNT_DEFAULT)
     apblnIsError                = apRequestDataMap.GetBool("blnIsError")
     apstrWorkCreateDate         = apRequestDataMap.GetStrNullToDefault("strWorkCreateDate", cfSetDatetime())
     apintCurrentPage            = apRequestDataMap.GetInt("intCurrentPage", 1)
     apstrSourceId               = apRequestDataMap.GetStr("strSourceId")
-    apstrZaikoKanriKikanFrom	= apRequestDataMap.GetStr("hidZaikoKanriKikanFrom")
-	apstrZaikoKanriKikanTo		= apRequestDataMap.GetStr("hidZaikoKanriKikanTo")
-	apintHanseihinKbn			= apRequestDataMap.GetInt("rdoHanSeihinKubun", P_CON_HANSEIHIN_KBN_ALL)
-	apstrShimeNengetsu			= apRequestDataMap.GetStr("hidZaikoShimeNengetsu")
-	apstrTargetTenpoBumonList	= apRequestDataMap.GetStr("strTenpoBumonList")
-	apintChkSaveTenpoBumon		= apRequestDataMap.GetInt("chkSaveKanrenTenpoBumon", 0)
-	apintKeihiKamokuKbn			= apRequestDataMap.GetInt("hidKeihiKamokuKbn", 0)
-	apintChkKetaFlg				= apRequestDataMap.GetInt("chkKetaFlg", 0)
-	If apRequestDataMap.GetInt("hidSenniFlg", 0) = 1 Then
-		apintKijunTenpo = apRequestDataMap.GetInt("hidKijunTenpo",0)
-		apintKijunBumon = apRequestDataMap.GetInt("hidKijunBumon",0)
-	End If
-	apintShoriMode				= P_CON_SHORI_MODE_ZAIKOKAITEN
+    apstrZaikoKanriKikanFrom    = apRequestDataMap.GetStr("hidZaikoKanriKikanFrom")
+    apstrZaikoKanriKikanTo      = apRequestDataMap.GetStr("hidZaikoKanriKikanTo")
+    apintHanseihinKbn           = apRequestDataMap.GetInt("rdoHanSeihinKubun", P_CON_HANSEIHIN_KBN_ALL)
+    apstrShimeNengetsu          = apRequestDataMap.GetStr("hidZaikoShimeNengetsu")
+    apstrTargetTenpoBumonList   = apRequestDataMap.GetStr("strTenpoBumonList")
+    apintChkSaveTenpoBumon      = apRequestDataMap.GetInt("chkSaveKanrenTenpoBumon", 0)
+    apintKeihiKamokuKbn         = apRequestDataMap.GetInt("hidKeihiKamokuKbn", 0)
+    apintChkKetaFlg             = apRequestDataMap.GetInt("chkKetaFlg", 0)
+    If apRequestDataMap.GetInt("hidSenniFlg", 0) = 1 Then
+        apintKijunTenpo = apRequestDataMap.GetInt("hidKijunTenpo",0)
+        apintKijunBumon = apRequestDataMap.GetInt("hidKijunBumon",0)
+    End If
+    apintShoriMode              = P_CON_SHORI_MODE_ZAIKOKAITEN
     apintResultCode = G_CON_RESULT_CODE_SUCCESSFUL
     
-    apstrShimeMatsubi			= FormatDateTime(DateAdd("m", 1, apstrShimeNengetsu) - 1)
-    apstrShimeNextNengetsu		= Left(FormatDateTime(DateAdd("m", 1, apstrShimeNengetsu)),7)
+    apstrShimeMatsubi           = FormatDateTime(DateAdd("m", 1, apstrShimeNengetsu) - 1)
+    apstrShimeNextNengetsu      = Left(FormatDateTime(DateAdd("m", 1, apstrShimeNengetsu)),7)
     
     '--------------------------------------------------
     ' DB接続
@@ -187,7 +187,7 @@ Sub asCreateHtml_MeisaiSearch()
     Dim xVisibleBtnPrev     '前ページボタン表示スタイル
     Dim xVisibleBtnNext     '次ページボタン表示スタイル
     Dim xIdx
-    Dim xTargetDate			'対象日付（表示用）
+    Dim xTargetDate         '対象日付（表示用）
 
     Dim xCurrentShokuzaiCd
     Dim xTemp
@@ -335,27 +335,27 @@ Response.Charset = "Shift_JIS"
 <div style="clear:both;">
 </div>
 
-<input type="hidden" id="hidMeisaiSearchResult"		value="0" />
+<input type="hidden" id="hidMeisaiSearchResult"     value="0" />
 <input type="hidden" id="strLogName" value="<% cwStr(apstrLogName) %>" />
 <input type="hidden" id="intFcMode" value="<% cwStr(apintFcMode) %>" />
-<input type="hidden" id="strWorkCreateDate"			value="<% CwStr(apstrWorkCreateDate) %>" />
-<input type="hidden" id="lngRecordCnt"				value="<% CwStr(aplngRecordCnt) %>" />
-<input type="hidden" id="lngResultCnt"				value="<% CwStr(aplngResultCnt) %>" />
-<input type="hidden" id="hidCurrentPage"			value="<% CwStr(apintCurrentPage) %>" />
-<input type="hidden" id="hidMaxPage"				value="<% CwStr(xMaxPage) %>" />
-<input type="hidden" id="hidKigyoCd"				value="<% CwStr(aplngSelKigyoCd) %>" />
-<input type="hidden" id="selKigyoName"				value="<% cwStr(apstrSelKigyoName) %>"/>
-<input type="hidden" id="strKijunDate"				value="<% CwStr(apdateKijun) %>" />
-<input type="hidden" id="intKijunTenpo"				value="<% CwStr(apintKijunTenpo) %>" />
-<input type="hidden" id="intKijunBumon"				value="<% CwStr(apintKijunBumon) %>" />
-<input type="hidden" id="strKijunTenpoName"			value="<% CwStr(apstrKijunTenpoName) %>" />
-<input type="hidden" id="strKijunBumonName"			value="<% CwStr(apstrKijunBumonName) %>" />
-<input type="hidden" id="strTargetTenpoBumonList"	value="<% CwStr(apstrTargetTenpoBumonList) %>" />
-<input type="hidden" id="intTargetDateKbn"			value="<% CwStr(apintTargetDateKbn) %>" />
-<input type="hidden" id="strTargetDateFrom"			value="<% CwStr(apdateTargetDateFrom) %>" />
-<input type="hidden" id="strTargetDateTo"			value="<% CwStr(apdateTargetDateTo) %>" />
-<input type="hidden" id="hidKijunFrom"				value="<% CwStr(apstrKijunGatsudoFirstDate) %>" />
-<input type="hidden" id="intExistsKijunDataFlg"		value="<% CwStr(apintExistsKijunDataFlg) %>" />
+<input type="hidden" id="strWorkCreateDate"         value="<% CwStr(apstrWorkCreateDate) %>" />
+<input type="hidden" id="lngRecordCnt"              value="<% CwStr(aplngRecordCnt) %>" />
+<input type="hidden" id="lngResultCnt"              value="<% CwStr(aplngResultCnt) %>" />
+<input type="hidden" id="hidCurrentPage"            value="<% CwStr(apintCurrentPage) %>" />
+<input type="hidden" id="hidMaxPage"                value="<% CwStr(xMaxPage) %>" />
+<input type="hidden" id="hidKigyoCd"                value="<% CwStr(aplngSelKigyoCd) %>" />
+<input type="hidden" id="selKigyoName"              value="<% cwStr(apstrSelKigyoName) %>"/>
+<input type="hidden" id="strKijunDate"              value="<% CwStr(apdateKijun) %>" />
+<input type="hidden" id="intKijunTenpo"             value="<% CwStr(apintKijunTenpo) %>" />
+<input type="hidden" id="intKijunBumon"             value="<% CwStr(apintKijunBumon) %>" />
+<input type="hidden" id="strKijunTenpoName"         value="<% CwStr(apstrKijunTenpoName) %>" />
+<input type="hidden" id="strKijunBumonName"         value="<% CwStr(apstrKijunBumonName) %>" />
+<input type="hidden" id="strTargetTenpoBumonList"   value="<% CwStr(apstrTargetTenpoBumonList) %>" />
+<input type="hidden" id="intTargetDateKbn"          value="<% CwStr(apintTargetDateKbn) %>" />
+<input type="hidden" id="strTargetDateFrom"         value="<% CwStr(apdateTargetDateFrom) %>" />
+<input type="hidden" id="strTargetDateTo"           value="<% CwStr(apdateTargetDateTo) %>" />
+<input type="hidden" id="hidKijunFrom"              value="<% CwStr(apstrKijunGatsudoFirstDate) %>" />
+<input type="hidden" id="intExistsKijunDataFlg"     value="<% CwStr(apintExistsKijunDataFlg) %>" />
 
 <input type="hidden" id="strSourceId" />
 
@@ -476,13 +476,13 @@ Sub asCreateHtml_MeisaiSearch_TableField_Kijun(ByVal vIdx)
 '*  備考        : 
 '*  更新履歴    : Rev 15.2.19 新規作成 by末永
 '************************************************************************
-    Const IDX_SHOKUZAI_CODE			= 0 '食材CD
-    Const IDX_SHOKUZAI_NAME			= 1 '食材名称
-	Const IDX_TANNI					= 2 '単位
-	Const IDX_RIRON_ZAIKO_COUNT		= 3 '在庫数
-	Const IDX_ZAIKO_KAITEN_KIKAN	= 4 '在庫回転期間
-	Const IDX_TENPO_CODE			= 5 '店舗CD
-	Const IDX_BUMON_CODE			= 6 '部門CD
+    Const IDX_SHOKUZAI_CODE         = 0 '食材CD
+    Const IDX_SHOKUZAI_NAME         = 1 '食材名称
+    Const IDX_TANNI                 = 2 '単位
+    Const IDX_RIRON_ZAIKO_COUNT     = 3 '在庫数
+    Const IDX_ZAIKO_KAITEN_KIKAN    = 4 '在庫回転期間
+    Const IDX_TENPO_CODE            = 5 '店舗CD
+    Const IDX_BUMON_CODE            = 6 '部門CD
     Dim xKubun
     Dim xIdx
 %>
@@ -532,13 +532,13 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
 '*  備考        : 
 '*  更新履歴    : Rev 15.2.19 新規作成 by末永
 '************************************************************************
-    Const IDX_SHOKUZAI_CODE			= 0 '食材CD
-    Const IDX_SHOKUZAI_NAME			= 1 '食材名称
-    Const IDX_TANNI					= 2 '単位
-    Const IDX_RIRON_ZAIKO_COUNT		= 3 '在庫数
-    Const IDX_ZAIKO_KAITEN_KIKAN	= 4 '在庫回転期間
-    Const IDX_TENPO_CODE			= 5 '店舗CD
-    Const IDX_BUMON_CODE			= 6 '部門CD
+    Const IDX_SHOKUZAI_CODE         = 0 '食材CD
+    Const IDX_SHOKUZAI_NAME         = 1 '食材名称
+    Const IDX_TANNI                 = 2 '単位
+    Const IDX_RIRON_ZAIKO_COUNT     = 3 '在庫数
+    Const IDX_ZAIKO_KAITEN_KIKAN    = 4 '在庫回転期間
+    Const IDX_TENPO_CODE            = 5 '店舗CD
+    Const IDX_BUMON_CODE            = 6 '部門CD
     Dim xKubun
     Dim xIdx
     Dim xCnt
@@ -551,11 +551,11 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
 <tr>
     <% 
     For xIdx = xCnt To aplngTenpoBumonCnt - 1 
-	%>   
+    %>
     <td class="cell_field cell_right" nowrap>
         <% If Not IsNull(aparrResultTbl(3, xIdx + (aplngTenpoBumonCnt) * vIdx)) Then %>
         <label >
-			<% If apblnIsTenpo = False Or apintLogonTenpoCd = CInt(aparrResultTbl(IDX_TENPO_CODE, xIdx)) Then %>
+            <% If apblnIsTenpo = False Or apintLogonTenpoCd = CInt(aparrResultTbl(IDX_TENPO_CODE, xIdx)) Then %>
             <span class="forLinkText" onclick="asMoveNyuShukko(<% cwStr(aparrResultTbl(IDX_TENPO_CODE, xIdx)) %>, <% cwStr(aparrResultTbl(IDX_BUMON_CODE, xIdx)) %>, '<% cwStr(aparrResultTbl(IDX_SHOKUZAI_CODE, xIdx + (aplngTenpoBumonCnt) * vIdx)) %>')">
             <% Else %>
             <span>

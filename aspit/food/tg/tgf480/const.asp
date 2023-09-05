@@ -77,57 +77,57 @@ Dim apintTenpoKbn
 apintTenpoKbn = G_CON_TENPO_KBN_ALL
 
 '【処理モード】
-Const P_CON_SHORI_MODE_ZAIKOKAITEN		= 1		'在庫回転期間画面
-Const P_CON_SHORI_MODE_LOSSRATE			= 2		'ロス率画面
-Const P_CON_SHORI_MODE_NYUSHUKKO		= 3		'入出庫画面
+Const P_CON_SHORI_MODE_ZAIKOKAITEN      = 1   '在庫回転期間画面
+Const P_CON_SHORI_MODE_LOSSRATE         = 2   'ロス率画面
+Const P_CON_SHORI_MODE_NYUSHUKKO        = 3   '入出庫画面
 '【区分値】
 
 '対象期間区分
-Const P_CON_KIKAN_SINGLE_MONTH			= 1		'単月指定
-Const P_CON_KIKAN_SINGLE_DATE			= 2		'単日指定
-Const P_CON_KIKAN_RANGE					= 3		'範囲指定
+Const P_CON_KIKAN_SINGLE_MONTH          = 1   '単月指定
+Const P_CON_KIKAN_SINGLE_DATE           = 2   '単日指定
+Const P_CON_KIKAN_RANGE                 = 3   '範囲指定
 
 '半製品区分
-Const P_CON_HANSEIHIN_KBN_SHOKUZAI		= 0		'食材のみ
-Const P_CON_HANSEIHIN_KBN_HANSEIHIN		= 1		'半製品のみ
-Const P_CON_HANSEIHIN_KBN_ALL			= 99	'全て
+Const P_CON_HANSEIHIN_KBN_SHOKUZAI      = 0   '食材のみ
+Const P_CON_HANSEIHIN_KBN_HANSEIHIN     = 1   '半製品のみ
+Const P_CON_HANSEIHIN_KBN_ALL           = 99  '全て
 
 '明細行区分
-Const P_CON_KBN_MEISAI_GYO_SHOKUZAI		= 1		'食材明細
-Const P_CON_KBN_MEISAI_GYO_TENPOBUMON	= 2		'店舗部門明細
+Const P_CON_KBN_MEISAI_GYO_SHOKUZAI     = 1   '食材明細
+Const P_CON_KBN_MEISAI_GYO_TENPOBUMON   = 2   '店舗部門明細
 
 '明細値区分
-Const P_CON_KBN_MEISAI_VALUE_MONEY			= 1 '金額
-Const P_CON_KBN_MEISAI_VALUE_MONEY_ROUND	= 2 '金額(千円以下四捨五入)
-Const P_CON_KBN_MEISAI_VALUE_AMOUNT			= 3 '数量
-Const P_CON_KBN_MEISAI_VALUE_AMOUNT_ROUND	= 4 '数量(小数点以下四捨五入)
+Const P_CON_KBN_MEISAI_VALUE_MONEY        = 1 '金額
+Const P_CON_KBN_MEISAI_VALUE_MONEY_ROUND  = 2 '金額(千円以下四捨五入)
+Const P_CON_KBN_MEISAI_VALUE_AMOUNT       = 3 '数量
+Const P_CON_KBN_MEISAI_VALUE_AMOUNT_ROUND = 4 '数量(小数点以下四捨五入)
 
 'ロス管理区分
-Const P_CON_KBN_LOSS_KANRI_ALL				= 0 '全て
-Const P_CON_KBN_LOSS_KANRI_HAIKI_TANAOROSHI	= 1 '廃棄＋棚卸ロスのみ
-Const P_CON_KBN_LOSS_KANRI_HAIKI			= 2 '廃棄ロスのみ
+Const P_CON_KBN_LOSS_KANRI_ALL              = 0 '全て
+Const P_CON_KBN_LOSS_KANRI_HAIKI_TANAOROSHI = 1 '廃棄＋棚卸ロスのみ
+Const P_CON_KBN_LOSS_KANRI_HAIKI            = 2 '廃棄ロスのみ
 
 'ロス率区分
-Const P_CON_KBN_LOSS_RATE_KBN_RATE			= 0		'ロス率
-Const P_CON_KBN_LOSS_RATE_KBN_MONEY			= 1		'ロス数(金額)
+Const P_CON_KBN_LOSS_RATE_KBN_RATE      = 0   'ロス率
+Const P_CON_KBN_LOSS_RATE_KBN_MONEY     = 1   'ロス数(金額)
 
 'ロス率条件区分
-Const P_CON_KBN_LOSS_RATE_IJOU		= 0		'以上
-Const P_CON_KBN_LOSS_RATE_IKA		= 1		'以下
-Const P_CON_KBN_LOSS_RATE_YORIUE	= 2		'より上
-Const P_CON_KBN_LOSS_RATE_MIMAN		= 3		'未満
+Const P_CON_KBN_LOSS_RATE_IJOU          = 0   '以上
+Const P_CON_KBN_LOSS_RATE_IKA           = 1   '以下
+Const P_CON_KBN_LOSS_RATE_YORIUE        = 2   'より上
+Const P_CON_KBN_LOSS_RATE_MIMAN         = 3   '未満
 
 'ResultCode値
-Const P_CON_RESULT_CODE_SURYO_SHUKEI_ERROR		= 5
-Const P_CON_RESULT_CODE_LOSSKBN_SHUKEI_ERROR	= 6
+Const P_CON_RESULT_CODE_SURYO_SHUKEI_ERROR   = 5
+Const P_CON_RESULT_CODE_LOSSKBN_SHUKEI_ERROR = 6
 
 '表示順
-Const P_CON_KBN_SORT_SHOKUZAICD			= 0		'食材CD
-Const P_CON_KBN_SORT_LOSS_COUNT			= 1		'ロス金額(数)
-Const P_CON_KBN_SORT_LOSS_RATE			= 2		'ロス率
-Const P_CON_KBN_SORT_SHUKKO_COUNT		= 3		'出庫金額(数)計
-Const P_CON_KBN_SORT_HAIKI_SHUKKO		= 4		'廃棄出庫金額(数)
-Const P_CON_KBN_SORT_TANAOROSHI_SHUKKO	= 5		'棚卸出庫金額(数)
+Const P_CON_KBN_SORT_SHOKUZAICD         = 0   '食材CD
+Const P_CON_KBN_SORT_LOSS_COUNT         = 1   'ロス金額(数)
+Const P_CON_KBN_SORT_LOSS_RATE          = 2   'ロス率
+Const P_CON_KBN_SORT_SHUKKO_COUNT       = 3   '出庫金額(数)計
+Const P_CON_KBN_SORT_HAIKI_SHUKKO       = 4   '廃棄出庫金額(数)
+Const P_CON_KBN_SORT_TANAOROSHI_SHUKKO  = 5   '棚卸出庫金額(数)
 
 '【数値設定】
 'SQLタイムアウト(sec)
