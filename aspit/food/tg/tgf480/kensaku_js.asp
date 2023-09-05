@@ -3099,7 +3099,6 @@ function asKickZaikoTankaBatch(vExeKickDateTime, vCallBack) {
                     <%'エラー内容をメッセージ部に表示 '%>
                     $("#spanJyokenMessage").html(text);
                     <%End If%>
-                    asConsoleLog(e, "asPreview");
                     break;
             }
         }
