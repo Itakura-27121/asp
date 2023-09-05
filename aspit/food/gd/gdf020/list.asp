@@ -3204,7 +3204,7 @@ End Function
 Function afGetTekikakuSeikyuStartMonth(rstrTekikakuSeikyuStartMonth)
 '************************************************************************
 '*  関数名      : Function afGetTekikakuSeikyuStartMonth
-'*  機能概要    : 適格請求書開始日から適格請求書開始年月を取得
+'*  機能概要    : 適格請求書開始日-1か月から適格請求書開始年月を取得
 '*  引数        : rstrTekikakuSeikyuStartMonth：適格請求書開始年月(OUT)
 '*  戻り値      : True:成功、False:失敗
 '*  備考        :
@@ -3219,7 +3219,7 @@ On Error Resume Next
 	afGetTekikakuSeikyuStartMonth = False
 	
 	'SQL作成
-    xSql =  " SELECT M_ｺﾝﾄﾛｰﾙ.適格請求書開始日 FROM M_ｺﾝﾄﾛｰﾙ WHERE ID = 1 "
+    xSql =  " SELECT CONVERT(Varchar, DATEADD(Month, -1, 適格請求書開始日), 111) FROM M_ｺﾝﾄﾛｰﾙ WHERE ID = 1 "
 
 	'SQL実行
 	Select Case cfMkArraySearchData(xSql, xCnt, xTemp, False)
