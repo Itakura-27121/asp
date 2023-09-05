@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 15.2.19 新規作成 by末永
 '*              : Rev 16.12.26 ロス率マイナス表示対応 by 鈴木
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 
 
@@ -2991,6 +2992,67 @@ function asMeisaiDownload_complete(text, status) {
     <%' 検索条件入力部非表示化・ajaxWait画面非表示化 '%>
     asToggleDivKensaku(false);
     afAjaxWaitHide();
+}
+
+<%
+'************************************************************************
+'*  JS関数名    : asKickZaikoTankaBatch
+'*  機能概要    : 在庫単価計算共通バッチ実行(ajax)
+'*  引数        : vExeKickDateTime : バッチ実行日時（null指定時、バッチを実行する）
+'*              : vCallBack        : コールバック関数
+'*  備考        : 無し
+'*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
+'************************************************************************
+%>
+function asKickZaikoTankaBatch(vExeKickDateTime, vCallBack) {
+    var xRecursiveCallMilliSeconds = 3000;
+
+    var xDataMap = apKensakuParameter.getDataMap();
+    xDataMap["blnIsKick"] = vExeKickDateTime ? 0 : 1;
+    xDataMap["strExeKickDateTime"] = vExeKickDateTime;
+    asDebugShowMap(xDataMap, "asKickZaikoTankaBatch");
+    <%' Ajax実行 '%>
+    csAspitAjaxJSON({
+        name       : "asKickZaikoTankaBatch"
+        ,url        : "../tgf480/ajax_kick_zaikoTankaBatch.asp"
+        ,procid     : "<%=SESSION("PROCID")%>"
+        ,data       : xDataMap
+        ,success    : function(xResult, textStatus, xhr) { // 正常系処理
+            switch (xResult.intResultCode) {
+                case <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>:
+                    <%' コールバック処理 '%>
+                    vCallBack(xResult.strExeKickDateTime);
+                    break;
+                case <% cwStr(P_CON_RESULT_CODE_BATCH_PROCESSING_WAIT) %>:
+                    <%' 処理中の場合は再帰呼び出し '%>
+                    setTimeout(function(){
+                        asKickZaikoTankaBatch(xResult.strExeKickDateTime, vCallBack);
+                    }, xRecursiveCallMilliSeconds);
+                    break;
+                default:
+                    afShowMessage("<% Response.Write MSG_ERR001 %>");
+                    asToggleDivKensaku(false);
+                    <%If apblnConst_DebugMode Then%>
+                    <%'エラー内容をメッセージ部に表示 '%>
+                    $("#spanJyokenMessage").html(text);
+                    <%End If%>
+                    asConsoleLog(e, "asPreview");
+                    break;
+            }
+        }
+        ,error      : function(xhr, textStatus, errorThrown) { // 通信タイムアウト時処理
+            <%' ajaxエラー '%>
+            afShowMessage("<% Response.Write MSG_ERR057 %>");
+            asToggleDivKensaku(false);
+            <%If apblnConst_DebugMode Then%>
+            <%'エラー内容をメッセージ部に表示 '%>
+            $("#spanJyokenMessage").html(xhr.responseText);
+            <%End If%>
+            <%'F12開発者ツールのコンソールにエラー内容を出力 '%>
+            asConsoleLog(xhr);
+            asConsoleLog(errorThrown);
+        }
+    });
 }
 
 <%'

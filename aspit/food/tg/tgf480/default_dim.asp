@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 15.2.19 新規作成 by末永
 '*              : Rev 16.12.26 ロス率マイナス表示対応 by 鈴木
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
     
     '■変数宣言
@@ -97,6 +98,7 @@ Response.Charset = "Shift_JIS"
     '■変数宣言(ajax処理用)
     Dim apintResultCode             '結果コード
     Dim apstrWorkCreateDate         'ワーク作成日時
+    Dim apstrExeKickDateTime        'バッチ実行日時
     Dim aplngDataCount              'データ件数
     Dim aplngRecordCnt              '表示レコード件数
     Dim aparrRecordTbl()            '表示レコード配列
