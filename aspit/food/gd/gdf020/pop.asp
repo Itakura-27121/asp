@@ -427,7 +427,7 @@ Function afGetSetting()
     End Select
 
 
-    xSql = "SELECT [適格請求書開始日] FROM [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) WHERE [ID] = 1"
+    xSql = "SELECT CONVERT(Varchar, DATEADD(Month, -1, 適格請求書開始日), 111) FROM [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) WHERE [ID] = 1"
     Select Case cfGetSearchData(xSql, xTekikakuSeikyuStartDate, False)
     Case SQL_SUCCESS
         'OK
