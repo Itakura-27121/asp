@@ -315,7 +315,7 @@ Function afGetInvoiceStartDate()
 	
 	'請求コントロールマスタからデータ取得
 	xSql = ""
-	xSql = xSql & "SELECT REPLACE(適格請求書開始日, '/', '') "
+	xSql = xSql & "SELECT REPLACE(CONVERT(Varchar, DATEADD(Month, -1, 適格請求書開始日), 111), '/', '') "
 	xSql = xSql & "  FROM M_ｺﾝﾄﾛｰﾙ "
 	'SQL実行
 	Select Case cfMkArraySearchData(xSql, xintTempDataCnt, xarrTempDataTbl, True)
