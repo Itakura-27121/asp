@@ -180,7 +180,7 @@ function afChkMaisai()
 	if (apintKousin == 1){
 		apstrRet = confirm("新単価開始日『" + parent.fraKensaku.frmSearch.DataFrom_Year.value + "/" 
 					+ parent.fraKensaku.frmSearch.DataFrom_Month.value + "/"
-					+ parent.fraKensaku.frmSearch.DataFrom_Day.value + "』で更新後、改頁します。" + "\r" + "よろしいですか？");
+					+ parent.fraKensaku.frmSearch.DataFrom_Day.value + "』で更新します。" + "\r" + "よろしいですか？");
 		if (apstrRet == true)
 		{
 			if (KaisibiChk() == false)

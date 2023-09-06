@@ -113,7 +113,7 @@ function afChkTenpoData(){
 		}
 	}
 	if (apintKousin == 1){
-			apstrRet = confirm("新単価開始日『" + document.frmTenpoMeisai.hidTankaFromUpDate.value + "』で更新後、改頁します。" + "\r" + "よろしいですか？");
+			apstrRet = confirm("新単価開始日『" + document.frmTenpoMeisai.hidTankaFromUpDate.value + "』で更新します。" + "\r" + "よろしいですか？");
 			if (apstrRet == true){
 				if (KaisibiChk() == false){
 					return false;
