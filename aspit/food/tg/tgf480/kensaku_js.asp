@@ -2367,7 +2367,7 @@ function asMeisaiPreview_LossRate() {
     xDataMap["hidDate"] = csLoadCookie("hidDate");
     xDataMap["hidTime"] = csLoadCookie("hidTime");
 
-    <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に明細を表示する '%>
+    <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に帳票を表示する '%>
     var xCallback = function (vExeKickDateTime) {
         <%'パラメータ取得 '%>
         xDataMap["strExeKickDateTime"] = vExeKickDateTime;  <%' バッチ実行日時は在庫単価計算ワーク取得に必要 '%>
@@ -2581,7 +2581,7 @@ function asMeisaiPreview_Nyushukko() {
     xDataMap["hidDate"] = csLoadCookie("hidDate");
     xDataMap["hidTime"] = csLoadCookie("hidTime");
 
-    <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に明細を表示する '%>
+    <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に帳票を表示する '%>
     var xCallback = function (vExeKickDateTime) {
         <%'パラメータ取得 '%>
         xDataMap["strExeKickDateTime"] = vExeKickDateTime;  <%' バッチ実行日時は在庫単価計算ワーク取得に必要 '%>
@@ -2867,7 +2867,7 @@ function asMeisaiDownload_ZaikoKaiten() {
     xDataMap["strTenpoBumonList"] = xTenpoBumonList.join(",");
     xDataMap["strSourceId"] = "MEISAI_DOWNLOAD";
 
-    <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に明細を表示する '%>
+    <%' 在庫単価計算共通バッチ実行（待ち合わせ）後にダウンロードする '%>
     var xCallback = function (vExeKickDateTime) {
         <%'パラメータ取得 '%>
         xDataMap["strExeKickDateTime"] = vExeKickDateTime;  <%' バッチ実行日時は在庫単価計算ワーク取得に必要 '%>
@@ -2930,7 +2930,7 @@ function asMeisaiDownload_LossRate() {
     xDataMap["strLogName"] = $("#strLogName").val();
     xDataMap["strSourceId"] = "MEISAI_DOWNLOAD";
 
-    <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に明細を表示する '%>
+    <%' 在庫単価計算共通バッチ実行（待ち合わせ）後にダウンロードする '%>
     var xCallback = function (vExeKickDateTime) {
         <%'パラメータ取得 '%>
         xDataMap["strExeKickDateTime"] = vExeKickDateTime;  <%' バッチ実行日時は在庫単価計算ワーク取得に必要 '%>
@@ -3003,7 +3003,7 @@ function asMeisaiDownload_Nyushukko() {
     }
     xDataMap["strSourceId"] = "MEISAI_DOWNLOAD";
 
-    <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に明細を表示する '%>
+    <%' 在庫単価計算共通バッチ実行（待ち合わせ）後にダウンロードする '%>
     var xCallback = function (vExeKickDateTime) {
         <%'パラメータ取得 '%>
         xDataMap["strExeKickDateTime"] = vExeKickDateTime;  <%' バッチ実行日時は在庫単価計算ワーク取得に必要 '%>
