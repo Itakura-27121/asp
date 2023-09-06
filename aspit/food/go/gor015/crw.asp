@@ -581,7 +581,7 @@ On Error Resume Next
 	    		    case 1	'“`•[’PˆÊ:“`•[
 	    			    xDictionary("gor015_2.xml") = xDictionary("gor015_2.xml") & agSeikyuNoList(xIdx) & ","
 	    		    case 2	'“`•[’PˆÊ:‡Œv
-	    			    xxDictionary("gor015_3.xml") = xDictionary("gor015_3.xml") & agSeikyuNoList(xIdx) & ","
+	    			    xDictionary("gor015_3.xml") = xDictionary("gor015_3.xml") & agSeikyuNoList(xIdx) & ","
 	    	    end select
             '¿‹‘‹æ•ª = 2:d“ü•ª‚Ì‚İ 3:d“ü•ªˆÈŠO‚Ì‚İ
             Else 
