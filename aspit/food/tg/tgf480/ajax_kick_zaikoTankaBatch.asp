@@ -12,7 +12,6 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../../../food/common_t/vbs_sql_shokuzai.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/vbs_multidevice.asp"-->   <% 'マルチデバイス対応 %>
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/common.asp"-->
-<!--#INCLUDE FILE="../common/vbs_vbscript_zaikoshokai.asp"-->
 <!--#INCLUDE FILE="../defaultConnection.asp"-->
 <!--#INCLUDE FILE="../tgf480/const.asp"-->
 <!--#INCLUDE FILE="../tgf480/default_dim.asp"-->
