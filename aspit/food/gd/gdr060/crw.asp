@@ -282,7 +282,7 @@ Function afGetReducedTaxRateStartDate()
     
     afGetReducedTaxRateStartDate = False
     
-    xSql = "SELECT [軽減税率開始日],[適格請求書開始日],[発注登録番号] FROM [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) WHERE [ID] = 1"
+    xSql = "SELECT [軽減税率開始日],CONVERT(Varchar, DATEADD(Month, -1, 適格請求書開始日), 111),[発注登録番号] FROM [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) WHERE [ID] = 1"
     Call csWriteDebugLog("afGetReducedTaxRateStartDate(crw.asp)", "【SQL】" & xSql)
     
     'SQL実行
