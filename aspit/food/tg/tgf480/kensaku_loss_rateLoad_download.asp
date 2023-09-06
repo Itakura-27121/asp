@@ -12,7 +12,6 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../../../food/common_t/vbs_sql_shokuzai.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/vbs_multidevice.asp"-->   <% 'マルチデバイス対応 %>
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/common.asp"-->
-<!--#INCLUDE FILE="../common/vbs_vbscript_zaikoshokai.asp"-->
 <!--#INCLUDE FILE="../defaultConnection.asp"-->
 <!--#INCLUDE FILE="../tgf480/const.asp"-->
 <!--#INCLUDE FILE="../tgf480/default_dim.asp"-->
@@ -20,6 +19,7 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../tgf480/default_vbsfunction.asp"-->
 <!--#INCLUDE FILE="../tgf480/kensaku_zaiko_kaiten_vbs.asp"-->
 <!--#INCLUDE FILE="../tgf480/kensaku_loss_rate_vbs.asp"-->
+<!--#INCLUDE FILE="../tgf480/vbs_vbscript_zaikoshokai.asp"-->
 <%
 '************************************************************************
 '*  ファイル名  : kensaku_loss_rateLoad_download.asp
@@ -28,6 +28,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 15.2.19 新規作成 by 安田
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 16.12.26 ロス率マイナス表示対応 by 鈴木
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
     '検索画面での指定条件
     Dim apintShukeiFlg          '集計ﾌﾗｸﾞ

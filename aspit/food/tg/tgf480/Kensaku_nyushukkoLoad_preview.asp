@@ -15,15 +15,14 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../../../food/common/svfAccessor.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/common.asp"-->
 <!--#INCLUDE FILE="../../../food/common/format.asp"-->
-<!--#INCLUDE FILE="../common/vbs_vbscript_zaikoshokai.asp"-->
 <!--#INCLUDE FILE="../defaultConnection.asp"-->
-
 <!--#INCLUDE FILE="../tgf480/const.asp"-->
 <!--#INCLUDE FILE="../tgf480/default_dim.asp"-->
 <!--#INCLUDE FILE="../tgf480/default_vbs.asp"-->
 <!--#INCLUDE FILE="../tgf480/default_vbsfunction.asp"-->
 <!--#INCLUDE FILE="../tgf480/kensaku_zaiko_kaiten_vbs.asp"-->
 <!--#INCLUDE FILE="../tgf480/kensaku_nyushukko_vbs.asp"-->
+<!--#INCLUDE FILE="../tgf480/vbs_vbscript_zaikoshokai.asp"-->
 <%
 Response.Clear()
 '************************************************************************
@@ -31,6 +30,7 @@ Response.Clear()
 '*  機能概要    : 「入出庫一覧」帳票出力処理のajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 15.2.19 新規作成 by 安田
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
     Dim apintShukeiFlg          '集計ﾌﾗｸﾞ
     Dim apintHyojijun
