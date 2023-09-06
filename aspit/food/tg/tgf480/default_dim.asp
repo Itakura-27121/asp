@@ -56,6 +56,7 @@ Response.Charset = "Shift_JIS"
     Dim apintMeisaiValueKbn             '明細値区分
     Dim apintTanaoroshiJisshiKbn        '棚卸実績区分
     Dim apintKeihiKamokuKbn             '経費科目計上区分
+    Dim apintTankaKeisanKbn             '単価計算区分(0:最終仕入単価、1:月別総平均単価、2:マスタ単価、3:先入先出法単価)
     Dim apintHanseihinKbn               '半製品区分
     Dim apintLossKbn                    'ロス管理対象区分
     Dim apintLossRateKbn                'ロス率区分 1:ロス率 2:ロス金額

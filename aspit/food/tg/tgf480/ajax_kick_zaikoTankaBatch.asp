@@ -16,6 +16,7 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../tgf480/const.asp"-->
 <!--#INCLUDE FILE="../tgf480/default_dim.asp"-->
 <!--#INCLUDE FILE="../tgf480/default_vbs.asp"-->
+<!--#INCLUDE FILE="../tgf480/default_vbsfunction.asp"-->
 <%
 Response.Clear()
 '************************************************************************
@@ -39,14 +40,36 @@ Response.Clear()
     If Not cfValidateSessionConnection() Then
         Response.End
     End If
-
     
     '--------------------------------------------------------
     ' POSTされた値を取得
     '--------------------------------------------------------
     Set apRequestDataMap = New RequestDataMap
-    apstrExeKickDateTime = apRequestDataMap.GetStrNullToDefault("strExeKickDateTime", cfSetDatetimeMilliSec())
+    apstrLogName                = apRequestDataMap.GetStr("strLogName")
+    apintFcMode                 = apRequestDataMap.GetInt("intFcMode", 0)
+    apintShoriMode              = apRequestDataMap.GetLng("intShoriMode", 0)
+    apstrExeKickDateTime        = apRequestDataMap.GetStrNullToDefault("strExeKickDateTime", cfSetDatetimeMilliSec())
+    
+    'TODO : 要精査
+    '処理モード毎に異なる
+    Select Case apintShoriMode
+        Case P_CON_SHORI_MODE_ZAIKOKAITEN  '在庫回転期間画面
+    
 
+        Case P_CON_SHORI_MODE_LOSSRATE     'ロス率画面
+           
+
+        Case P_CON_SHORI_MODE_NYUSHUKKO    '入出庫画面
+            
+
+    End Select
+     
+
+    '--------------------------------------------------------
+    ' 初期値設定
+    '--------------------------------------------------------
+    apstrShimeMatsubi           = FormatDateTime(DateAdd("m", 1, apstrShimeNengetsu) - 1)
+    apstrShimeNextNengetsu      = Left(FormatDateTime(DateAdd("m", 1, apstrShimeNengetsu)),7)
 
     apintResultCode = G_CON_RESULT_CODE_SUCCESSFUL
 
@@ -147,10 +170,11 @@ Function afInsertWork_ZaikoTankaWorkData(ByRef rWorkCount)
 '*  機能概要    : 検索結果を[W_在庫単価計算対象]に登録
 '*  引数        : ByRef rWorkCount [W_在庫単価計算対象]登録件数(OUT)
 '*  戻り値      : True:正常時、False:異常時
-'*  備考        : 
+'*  備考        : ★ コピー元：afInsertWork_MeisaiSearch
+'*              : ★ 以下の点以外、コピー元とロジックが変わらないこと！！
+'*              :    ・ワーク登録先   ：[W_在庫単価計算対象]
 '*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
-
 
     afInsertWork_ZaikoTankaWorkData = False
     
@@ -159,9 +183,52 @@ Function afInsertWork_ZaikoTankaWorkData(ByRef rWorkCount)
         Exit Function
     End If
 
+
+    '決算日＆月度ﾌﾗｸﾞを取得
+    If Not(afGetKessanDayGatsudoFlg(apintKessanDay, apintGatsudoFlg, aplngSelKigyoCd)) Then
+        Exit Function
+    End If
     
-    'TODO : あとで
-    rWorkCount = 1 'TODO
+    If apintShoriMode = P_CON_SHORI_MODE_ZAIKOKAITEN Then
+        Call csGetGetudo(apdateKijun, apintKessanDay, apintGatsudoFlg, apstrGatsudoDateFrom)
+        Call csGetGetudoDate(apstrGatsudoDateFrom, apintKessanDay, apintGatsudoFlg, apstrDateFromGatsudoFirstDate, apstrDateToGatsudoLastDay)
+        
+        apdateTargetDateFrom = apstrDateFromGatsudoFirstDate
+        apdateTargetDateTo = apdateKijun
+    End If
+
+    Call csGetGetudo(apdateTargetDateFrom, apintKessanDay, apintGatsudoFlg, apstrGatsudoDateFrom)
+    Call csGetGetudoDate(apstrGatsudoDateFrom, apintKessanDay, apintGatsudoFlg, apstrDateFromGatsudoFirstDate, apstrDateToGatsudoLastDay)
+
+    apstrDateFromPreviousDate = FormatDateTime(DateAdd("d", -1, apdateTargetDateFrom))
+    apstrDateToPreviousDate = FormatDateTime(DateAdd("d", -1, apdateTargetDateTo))
+
+    apstrDateToGatsudoLastDay    = Right(apstrDateToGatsudoLastDay,2)
+    apstrDateFromGatsudoFirstDay = Right(apstrDateFromGatsudoFirstDate,2)
+    apstrKijunGatsudoFirstDate = apstrDateFromGatsudoFirstDate
+
+    If Not afGetZaikoControlMaster(aplngSelKigyoCd) Then
+        Exit Function
+    End If
+    
+    ' ★コピー元差分★ 単価計算区分＝月別総平均単価 または 先入先出法単価 の場合
+    If apintTankaKeisanKbn = 1 Or apintTankaKeisanKbn = 3 Then 
+    
+        ' ★コピー元差分★ 当月または翌月の参照の場合
+        If apstrShimeNengetsu < apstrGatsudoDateFrom Then 
+
+            '★コピー元差分★ WTG_在庫照会_店舗部門への登録なし
+
+            '★コピー元差分★ WTG_在庫照会_食材への登録なし
+
+            '★コピー元差分★ W_在庫単価計算対象に登録（afInsertWork_MeisaiSearch_Jissekiで参照されるデータを登録）
+            'If Not afInsertWork_ZaikoTankaWorkData_Jisseki(rWorkCount) Then
+            '    Exit Function
+            'End If
+
+        End If
+
+    End If
 
     
     afInsertWork_ZaikoTankaWorkData = True
@@ -214,9 +281,87 @@ Function afDeleteWZaikoTankaCalculateTarget()
 End Function
 
 
+Function afInsertWork_ZaikoTankaWorkData_Jisseki(ByRef rWorkCount)
+'************************************************************************
+'*  関数名      : Function afInsertWork_ZaikoTankaWorkData_Jisseki()
+'*  機能概要    : [W_在庫単価計算対象]登録処理
+'*  引数        : rWorkCount       : [W_在庫単価計算対象]登録件数(OUT)
+'*  備考        : ★ 参考：afInsertWork_MeisaiSearch -> afInsertWork_MeisaiSearch_Jisseki
+'*              :    ・WTG_在庫照会_店舗部門 と WTG_在庫照会_食材 に登録予定の店舗を絞り込む
+'*              :    ・vbs_vbscript_zaikoshokai.asp -> cfCalcRironZanRange にて参照されるG_在庫Fを絞り込む
+'*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
 
-' TODO : W_在庫単価計算対象 登録処理　記述予定地
+    afInsertWork_ZaikoTankaWorkData_Jisseki = False
+    
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "INSERT INTO [W_在庫単価計算対象] ("
+    xSql = xSql & "  [作成日時]"
+    xSql = xSql & "  , [AspitID]"
+    xSql = xSql & "  , [企業CD]"
+    xSql = xSql & "  , [店舗CD]"
+    xSql = xSql & "  , [部門CD]"
+    xSql = xSql & "  , [企業食材CD]"
+    xSql = xSql & "  , [当月翌月フラグ]"
+    xSql = xSql & "  , [計算対象区分]"
+    xSql = xSql & " ) "
+    xSql = xSql & " SELECT ? AS [作成日時] "
+    xSql = xSql & "      , ? AS [AspitID] "
+    Call xParameterList.AddVarchar(apstrExeKickDateTime, 26)    '作成日時, varchar(26)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID, varchar(60)
+    xSql = xSql & "      ,[G_在庫F].[企業CD]"
+    xSql = xSql & "      ,[G_在庫F].[店舗CD]"
+    xSql = xSql & "      ,[G_在庫F].[部門CD]"
+    xSql = xSql & "      ,[G_在庫F].[企業食材CD]"
+    If apstrShimeNextNengetsu >= apstrGatsudoDateFrom Then
+        xSql = xSql & "  ,0 AS [当月翌月フラグ]"
+    Else
+        xSql = xSql & "  ,1 AS [当月翌月フラグ]"
+    End If
+    If apintTankaKeisanKbn = 1 Then
+        xSql = xSql & "  ,1 AS [計算対象区分]"
+    Else
+        xSql = xSql & "  ,2 AS [計算対象区分]"
+    End If
+    xSql = xSql & " FROM [G_在庫F] WITH(NOLOCK) "
+    'WHERE句
+    xSql = xSql & " WHERE [G_在庫F].[企業CD] = ?"
+    Call xParameterList.AddNumeric(aplngSelKigyoCd, 8, 0)   '企業CD, numeric(8,0)
 
+    'TODO
+    ' ・ afInsertWork_MeisaiSearch_TenpoBumon（WTG_在庫照会_店舗部門）の抽出条件
+    '     - 在庫回転期間 検索実行時
+    '        → M_店舗(部門CD=0も含む）を抽出
+    '     - それ以外
+    '        → G_在庫F を抽出
+    ' ・ afInsertWork_MeisaiSearch_Shokuzai（WTG_在庫照会_食材）の抽出条件
+    '    → G_在庫F を抽出
+
+    'INSERT実行
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_ZaikoTankaWorkData_Jisseki(ajax_kick_zaikoTankaBatch.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+    Case Else
+        'SQL_NG
+        If xDBResult.IsSystemRetryPossible() Then
+            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            apintResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+
+    Set xParameterList = Nothing
+
+    afInsertWork_ZaikoTankaWorkData_Jisseki = True
+
+End Function
 
 
 Function afDeleteWBatchExecutionProgress()

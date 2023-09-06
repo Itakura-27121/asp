@@ -93,7 +93,8 @@ Function afInsertWork_MeisaiSearch()
 '*  機能概要    : 検索結果を各ワークテーブルに登録
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
-'*  備考        :
+'*  備考        : ★ 以下の点以外、コピー先とロジックが変わらないこと！！
+'*              :    ・ワーク登録先   ：WTG_在庫照会_店舗部門、WTG_在庫照会_食材、WTG_在庫照会_実績
 '*  更新履歴    : Rev 15.2.19 新規作成 by末永
 '***********************************************************************
 
@@ -1955,6 +1956,7 @@ Function afGetZaikoControlMaster(vselKigyoCd)
 '*  備考        : ﾃﾞｰﾀ移行済ﾌﾗｸﾞ=0の場合はFalse
 '*  更新履歴    : Rev 15.2.19 新規作成 by末永
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
     Dim xParameterList
     Dim xSql
@@ -1984,7 +1986,8 @@ Function afGetZaikoControlMaster(vselKigyoCd)
     xSql = xSql & ",LEFT(CONVERT(varchar, DATEADD(month, 2, [締年月] + '/01'), 111), 10)"
     xSql = xSql & ", MIN([表示順]) AS 表示順"
     xSql = xSql & ", '' AS 開始日"
-    xSql = xSql & ", '' AS 終了日"    
+    xSql = xSql & ", '' AS 終了日"  
+    xSql = xSql & ", [M_在庫ｺﾝﾄﾛｰﾙ].[単価計算区分] "  
     xSql = xSql & " FROM [M_在庫ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
     xSql = xSql & " INNER JOIN M_企業"
     xSql = xSql & " ON M_企業.企業CD = [M_在庫ｺﾝﾄﾛｰﾙ].[企業CD]"
@@ -1998,7 +2001,8 @@ Function afGetZaikoControlMaster(vselKigyoCd)
     xSql = xSql & ",[M_在庫ｺﾝﾄﾛｰﾙ].[締年月]"
     xSql = xSql & ",[M_在庫ｺﾝﾄﾛｰﾙ].[棚卸実施区分]"
     xSql = xSql & ",[M_在庫ｺﾝﾄﾛｰﾙ].[経費科目在庫計上区分]"
-    xSql = xSql & ",[M_在庫ｺﾝﾄﾛｰﾙ].[ﾃﾞｰﾀ移行済ﾌﾗｸﾞ]"     
+    xSql = xSql & ",[M_在庫ｺﾝﾄﾛｰﾙ].[ﾃﾞｰﾀ移行済ﾌﾗｸﾞ]"
+    xSql = xSql & ",[M_在庫ｺﾝﾄﾛｰﾙ].[単価計算区分]"
     xSql = xSql & ",[M_企業].[決算日]"
     xSql = xSql & ",[M_企業].[月度ﾌﾗｸﾞ]"
 
@@ -2018,6 +2022,7 @@ Function afGetZaikoControlMaster(vselKigyoCd)
                 aparrZaikoControlTbl(9, xIdx) = xFrom
                 aparrZaikoControlTbl(10, xIdx) = xTo
             Next
+            apintTankaKeisanKbn      = CInt(aparrZaikoControlTbl(11, 0))
             afGetZaikoControlMaster = True
         Else
             apintDefault_ErrCd = 6
