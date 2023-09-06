@@ -76,6 +76,7 @@ Response.Charset = "Shift_JIS"
     apintDisplayCount           = apRequestDataMap.GetInt("intDisplayCount", P_CON_MAX_COUNT_DEFAULT)
     apblnIsError                = apRequestDataMap.GetBool("blnIsError")
     apstrWorkCreateDate         = apRequestDataMap.GetStrNullToDefault("strWorkCreateDate", cfSetDatetime())
+    apstrExeKickDateTime        = apRequestDataMap.GetStr("strExeKickDateTime")
     apintCurrentPage            = apRequestDataMap.GetInt("intCurrentPage", 1)
     apstrSourceId               = apRequestDataMap.GetStr("strSourceId")
     apintShukeiFlg              = apRequestDataMap.GetInt("intShukeiFlg", 0)

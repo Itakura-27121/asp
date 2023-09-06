@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 「在庫回転期間」検索画面のVBScript
 '*  備考        : 
 '*  更新履歴    : Rev 15.2.19 新規作成 by末永
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 
 Function afDeleteWork_MeisaiSearch()
@@ -881,13 +882,14 @@ Function afInsertWork_MeisaiSearch_Jisseki()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 15.2.19 新規作成 by末永
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '***********************************************************************
 
     afInsertWork_MeisaiSearch_Jisseki = False
 
     'ロス率、入出庫一覧検索実行時の実績登録
 
-    If Not cfCalcRironZanRange(Session.SessionID, apstrWorkCreateDate, cfGetServerName(), aplngSelKigyoCd, apdateTargetDateFrom, apdateTargetDateTo, apstrLogName, apblnConst_DebugMode) Then
+    If Not cfCalcRironZanRange(Session.SessionID, apstrWorkCreateDate, cfGetServerName(), apstrExeKickDateTime, SESSION("AspitID"), aplngSelKigyoCd, apdateTargetDateFrom, apdateTargetDateTo, apstrLogName, apblnConst_DebugMode) Then
         apintResultCode = cfIIf(apblnRetryPossible_ZaikoShokai, G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
         Exit Function
     End If

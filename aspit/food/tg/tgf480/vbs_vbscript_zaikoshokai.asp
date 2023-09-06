@@ -34,27 +34,29 @@ Const G_CON_SQL_TIMEOUT_ZAIKOSHOKAI = 60
 
 <%
 
-Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerName, ByVal vKigyoCode, ByVal vTargetDateFrom, ByVal vTargetDateTo, ByVal vLogName, ByVal vDebugFlg)
+Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerName, ByVal vExeKickDateTime, ByVal vAspitId, ByVal vKigyoCode, ByVal vTargetDateFrom, ByVal vTargetDateTo, ByVal vLogName, ByVal vDebugFlg)
 '************************************************************************
 '*  関数名    : Function cfCalcRironZanRange() 
 '*  機能概要  : 理論残計算処理（対象期間To時点の理論残を算出）
 '*  引数      : vSessionId       ：セッションID
 '*            : vCreateDate      ：作成日時
 '*            : vServerName      ：サーバー名
+'*            : vExeKickDateTime ：バッチ実行日時
+'*            : vAspitId         ：AspitID
 '*            : vKigyoCode       ：企業CD
 '*            : vTargetDateFrom  ：対象期間From(YYYY/MM/DD) ※省略可（指定時は期間Toと同じ月度である必要あり）
 '*            : vTargetDateTo    ：対象期間To(YYYY/MM/DD)
 '*            : vLogName         ：ログファイル名
 '*            : vDebugFlg        ：デバッグフラグ
 '*  戻り値    : True:正常終了、False:異常終了
-'*  備考      : この関数はtgf480から呼ばれる。
-'*            : 在庫データの集計結果を『WTG_在庫照会_実績』テーブルに登録する
+'*  備考      : 在庫データの集計結果を『WTG_在庫照会_実績』テーブルに登録する
 '*            : この関数を呼び出す前に以下のワークテーブルに計算対象の食材・店舗部門を登録しておくこと
 '*            :   ・WTG_在庫照会_食材     ⇒ キー項目の登録必須
 '*            :   ・WTG_在庫照会_店舗部門 ⇒ キー項目+店舗区分の登録必須
 '*            : 対象日月度のG_在庫FまたはG_在庫履歴Fが存在しない店舗部門・食材の場合は実績データは作成されない
 '*  更新履歴  : Rev ??.??.?? ？？？
 '*            : Rev 23.2.1   V2A9-398 棚卸関連機能の改修（s-1172）※先行着手分 by 吉村
+'*            : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
     Dim xParameterList
     Dim xSql
@@ -284,20 +286,10 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
                     xstrTanka = " TMP_在庫情報.[当月末最終仕入単価] "
                 Case 1
                     '仕入総平均単価
-                    If xintTankaKeisanKbn2 = 0 Then
-                        '部門単位
-                        xstrTanka = xstrTanka & "ROUND(CASE WHEN (    (CASE WHEN WTG_在庫照会_店舗部門.店舗区分 <> 2 THEN TMP_在庫情報.当月移動入庫金額 + TMP_在庫情報.当月本部移動入庫金額 ELSE 0 END + TMP_在庫情報.当月仕入入庫金額 + TMP_在庫情報.当月生産入庫金額) > 0"
-                        xstrTanka = xstrTanka & "                 AND (CASE WHEN WTG_在庫照会_店舗部門.店舗区分 <> 2 THEN TMP_在庫情報.当月移動入庫数   + TMP_在庫情報.当月本部移動入庫数   ELSE 0 END + TMP_在庫情報.当月仕入入庫数   + TMP_在庫情報.当月生産入庫数) > 0"
-                        xstrTanka = xstrTanka & "                )"
-                        xstrTanka = xstrTanka & "           THEN   (CASE WHEN TMP_在庫情報.前月末棚卸金額 > 0 THEN TMP_在庫情報.前月末棚卸金額 ELSE 0 END + CASE WHEN WTG_在庫照会_店舗部門.店舗区分 <> 2 THEN TMP_在庫情報.当月移動入庫金額 + TMP_在庫情報.当月本部移動入庫金額 ELSE 0 END + TMP_在庫情報.当月仕入入庫金額 + TMP_在庫情報.当月生産入庫金額)"
-                        xstrTanka = xstrTanka & "                / (CASE WHEN TMP_在庫情報.前月末棚卸数   > 0 THEN TMP_在庫情報.前月末棚卸数   ELSE 0 END + CASE WHEN WTG_在庫照会_店舗部門.店舗区分 <> 2 THEN TMP_在庫情報.当月移動入庫数   + TMP_在庫情報.当月本部移動入庫数   ELSE 0 END + TMP_在庫情報.当月仕入入庫数   + TMP_在庫情報.当月生産入庫数)"
-                        xstrTanka = xstrTanka & "           ELSE TMP_在庫情報.前月末月別総平均単価"
-                        xstrTanka = xstrTanka & "       END"
-                        xstrTanka = xstrTanka & "      , 2)"
-                    Else
-                        '店舗単位
-                        xstrTanka = " TMP_在庫評価単価.[単価] "
-                    End If
+                    xstrTanka = " [W_在庫単価計算対象].[月別総平均単価] "
+                Case 3
+                    '先入先出法単価
+                    xstrTanka = " [TMP_在庫先入先出法単価].[先入先出法単価] "
                 Case Else
                     'マスタ単価
             End Select
@@ -310,55 +302,10 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
                     xstrTanka = " TMP_在庫情報.[翌月末最終仕入単価] "
                 Case 1
                     '仕入総平均単価
-                    If xintTankaKeisanKbn2 = 0 Then
-                        '部門単位
-                        xstrTanka = xstrTanka & "ROUND(CASE WHEN (    (CASE WHEN WTG_在庫照会_店舗部門.店舗区分 <> 2 THEN TMP_在庫情報.翌月移動入庫金額 + TMP_在庫情報.翌月本部移動入庫金額 ELSE 0 END + TMP_在庫情報.翌月仕入入庫金額 + TMP_在庫情報.翌月生産入庫金額) > 0"
-                        xstrTanka = xstrTanka & "                 AND (CASE WHEN WTG_在庫照会_店舗部門.店舗区分 <> 2 THEN TMP_在庫情報.翌月移動入庫数   + TMP_在庫情報.翌月本部移動入庫数 ELSE 0 END   + TMP_在庫情報.翌月仕入入庫数   + TMP_在庫情報.翌月生産入庫数) > 0"
-                        xstrTanka = xstrTanka & "                )"
-                        xstrTanka = xstrTanka & "           THEN "
-                        '                                        ▼▼▼ 分子（金額） ▼▼▼
-                        xstrTanka = xstrTanka & "                ("
-                        '                                         ▽▽▽ 当月末棚卸金額 ▽▽▽
-                        xstrTanka = xstrTanka & "                 ROUND(CASE WHEN (     (CASE WHEN WTG_在庫照会_店舗部門.店舗区分 <> 2 THEN TMP_在庫情報.当月移動入庫金額 + TMP_在庫情報.当月本部移動入庫金額 ELSE 0 END + TMP_在庫情報.当月仕入入庫金額 + TMP_在庫情報.当月生産入庫金額) > 0"
-                        xstrTanka = xstrTanka & "                                   AND (CASE WHEN WTG_在庫照会_店舗部門.店舗区分 <> 2 THEN TMP_在庫情報.当月移動入庫数   + TMP_在庫情報.当月本部移動入庫数   ELSE 0 END + TMP_在庫情報.当月仕入入庫数   + TMP_在庫情報.当月生産入庫数) > 0"
-                        xstrTanka = xstrTanka & "                                 )"
-                        xstrTanka = xstrTanka & "                            THEN   (CASE WHEN TMP_在庫情報.前月末棚卸金額 > 0 THEN TMP_在庫情報.前月末棚卸金額 ELSE 0 END + CASE WHEN WTG_在庫照会_店舗部門.店舗区分 <> 2 THEN TMP_在庫情報.当月移動入庫金額 + TMP_在庫情報.当月本部移動入庫金額 ELSE 0 END + TMP_在庫情報.当月仕入入庫金額 + TMP_在庫情報.当月生産入庫金額)"
-                        xstrTanka = xstrTanka & "                                 / (CASE WHEN TMP_在庫情報.前月末棚卸数   > 0 THEN TMP_在庫情報.前月末棚卸数   ELSE 0 END + CASE WHEN WTG_在庫照会_店舗部門.店舗区分 <> 2 THEN TMP_在庫情報.当月移動入庫数   + TMP_在庫情報.当月本部移動入庫数   ELSE 0 END + TMP_在庫情報.当月仕入入庫数   + TMP_在庫情報.当月生産入庫数)"
-                        xstrTanka = xstrTanka & "                            ELSE TMP_在庫情報.前月末月別総平均単価 END"
-                        xstrTanka = xstrTanka & "                        * "
-                        xstrTanka = xstrTanka & "                      (CASE WHEN (TMP_在庫情報.前月末棚卸数 + (当月仕入入庫数 + 当月本部移動入庫数 + 当月移動入庫数 + 当月生産入庫数) - (当月移動出庫数 + 当月売上出庫数 + 当月入力出庫数 + 当月ﾒﾆｭｰ廃棄数 + 当月食材廃棄数 + 当月棚卸出庫数 + 当月生産出庫数)) > 0"
-                        xstrTanka = xstrTanka & "                            THEN (TMP_在庫情報.前月末棚卸数 + (当月仕入入庫数 + 当月本部移動入庫数 + 当月移動入庫数 + 当月生産入庫数) - (当月移動出庫数 + 当月売上出庫数 + 当月入力出庫数 + 当月ﾒﾆｭｰ廃棄数 + 当月食材廃棄数 + 当月棚卸出庫数 + 当月生産出庫数))"
-                        xstrTanka = xstrTanka & "                            ELSE 0 END"
-                        xstrTanka = xstrTanka & "                       + (CASE WHEN WTG_在庫照会_店舗部門.店舗区分 <> 2 THEN TMP_在庫情報.翌月移動入庫数 + TMP_在庫情報.翌月本部移動入庫数 ELSE 0 END + TMP_在庫情報.翌月仕入入庫数 + TMP_在庫情報.翌月生産入庫数)) "
-                        xstrTanka = xstrTanka & "                      , 0)"
-                        xstrTanka = xstrTanka & "                  + "
-                        '                                         ▽▽▽ 翌月入庫金額 ▽▽▽
-                        xstrTanka = xstrTanka & "                 (CASE WHEN WTG_在庫照会_店舗部門.店舗区分 <> 2 THEN TMP_在庫情報.翌月移動入庫金額 + TMP_在庫情報.翌月本部移動入庫金額 ELSE 0 END + TMP_在庫情報.翌月仕入入庫金額 + TMP_在庫情報.翌月生産入庫金額)"
-                        xstrTanka = xstrTanka & "                ) "
-                        xstrTanka = xstrTanka & "                / "
-                        '                                        ▼▼▼ 分母（数量） ▼▼▼
-                        xstrTanka = xstrTanka & "                ("
-                        '                                         ▽▽▽ 当月末棚卸数 ▽▽▽
-                        xstrTanka = xstrTanka & "                 (CASE WHEN (TMP_在庫情報.前月末棚卸数 + (当月仕入入庫数 + 当月本部移動入庫数 + 当月移動入庫数 + 当月生産入庫数) - (当月移動出庫数 + 当月売上出庫数 + 当月入力出庫数 + 当月ﾒﾆｭｰ廃棄数 + 当月食材廃棄数 + 当月棚卸出庫数 + 当月生産出庫数)) > 0"
-                        xstrTanka = xstrTanka & "                       THEN (TMP_在庫情報.前月末棚卸数 + (当月仕入入庫数 + 当月本部移動入庫数 + 当月移動入庫数 + 当月生産入庫数) - (当月移動出庫数 + 当月売上出庫数 + 当月入力出庫数 + 当月ﾒﾆｭｰ廃棄数 + 当月食材廃棄数 + 当月棚卸出庫数 + 当月生産出庫数))"
-                        xstrTanka = xstrTanka & "                       ELSE 0 END)"
-                        xstrTanka = xstrTanka & "                  + "
-                        '                                         ▽▽▽ 翌月末棚卸数 ▽▽▽
-                        xstrTanka = xstrTanka & "                 (CASE WHEN WTG_在庫照会_店舗部門.店舗区分 <> 2 THEN TMP_在庫情報.翌月移動入庫数 + TMP_在庫情報.翌月本部移動入庫数 ELSE 0 END + TMP_在庫情報.翌月仕入入庫数 + TMP_在庫情報.翌月生産入庫数)"
-                        xstrTanka = xstrTanka & "                )"
-                        xstrTanka = xstrTanka & "           ELSE CASE WHEN (    (CASE WHEN WTG_在庫照会_店舗部門.店舗区分 <> 2 THEN TMP_在庫情報.当月移動入庫金額 + TMP_在庫情報.当月本部移動入庫金額 ELSE 0 END + TMP_在庫情報.当月仕入入庫金額 + TMP_在庫情報.当月生産入庫金額) > 0"
-                        xstrTanka = xstrTanka & "                           AND (CASE WHEN WTG_在庫照会_店舗部門.店舗区分 <> 2 THEN TMP_在庫情報.当月移動入庫数   + TMP_在庫情報.当月本部移動入庫数   ELSE 0 END + TMP_在庫情報.当月仕入入庫数   + TMP_在庫情報.当月生産入庫数) > 0"
-                        xstrTanka = xstrTanka & "                          )"
-                        xstrTanka = xstrTanka & "                     THEN   (CASE WHEN TMP_在庫情報.前月末棚卸金額 > 0 THEN TMP_在庫情報.前月末棚卸金額 ELSE 0 END + CASE WHEN WTG_在庫照会_店舗部門.店舗区分 <> 2 THEN TMP_在庫情報.当月移動入庫金額 + TMP_在庫情報.当月本部移動入庫金額 ELSE 0 END + TMP_在庫情報.当月仕入入庫金額 + TMP_在庫情報.当月生産入庫金額)"
-                        xstrTanka = xstrTanka & "                          / (CASE WHEN TMP_在庫情報.前月末棚卸数   > 0 THEN TMP_在庫情報.前月末棚卸数   ELSE 0 END + CASE WHEN WTG_在庫照会_店舗部門.店舗区分 <> 2 THEN TMP_在庫情報.当月移動入庫数   + TMP_在庫情報.当月本部移動入庫数   ELSE 0 END + TMP_在庫情報.当月仕入入庫数   + TMP_在庫情報.当月生産入庫数)"
-                        xstrTanka = xstrTanka & "                     ELSE TMP_在庫情報.前月末月別総平均単価"
-                        xstrTanka = xstrTanka & "                 END "
-                        xstrTanka = xstrTanka & "             END "
-                        xstrTanka = xstrTanka & "      , 2)"
-                    Else
-                        '店舗単位
-                        xstrTanka = " TMP_在庫評価単価.[単価] "
-                    End If
+                    xstrTanka = " [W_在庫単価計算対象].[月別総平均単価] "
+                Case 3
+                    '先入先出法単価
+                    xstrTanka = " [TMP_在庫先入先出法単価].[先入先出法単価] "
                 Case Else
                     'マスタ単価
             End Select
@@ -615,110 +562,41 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
     xSql = xSql & "   AND TMP_指定期間終了日棚卸.[企業食材CD] = TMP_在庫情報.[企業食材CD]"
     xSql = xSql & "   AND TMP_指定期間終了日棚卸.[年月日] = ?"
     Call xParameterList.AddVarchar(vTargetDateTo, 10)         '指定期間To, varchar(10)
-
-    If (xintGatsdoKbn <> 1) And (xintTankaKeisanKbn = 1) And (xintTankaKeisanKbn2 = 1) Then
-        '未締 かつ 総平均 かつ 店舗単位 の場合、サブクエリでの単価計算が必要
-        xSql = xSql & "  LEFT JOIN ("
-        If xintGatsdoKbn = 2 Then
-            '当月
-            xSql = xSql & "SELECT G_在庫F.企業CD"
-            xSql = xSql & "     , G_在庫F.店舗CD"
-            xSql = xSql & "     , G_在庫F.企業食材CD"
-            xSql = xSql & "     , ROUND(CASE WHEN (   SUM(CASE WHEN M_店舗.店舗区分 <> 2 THEN G_在庫F.当月移動入庫金額 + G_在庫F.当月本部移動入庫金額 ELSE 0 END + G_在庫F.当月仕入入庫金額 + G_在庫F.当月生産入庫金額) > 0"
-            xSql = xSql & "                       AND SUM(CASE WHEN M_店舗.店舗区分 <> 2 THEN G_在庫F.当月移動入庫数 + G_在庫F.当月本部移動入庫数 ELSE 0 END + G_在庫F.当月仕入入庫数 + G_在庫F.当月生産入庫数) > 0"
-            xSql = xSql & "                       )"
-            xSql = xSql & "                  THEN   SUM(CASE WHEN G_在庫F.前月末棚卸金額 > 0 THEN G_在庫F.前月末棚卸金額 ELSE 0 END + CASE WHEN M_店舗.店舗区分 <> 2 THEN G_在庫F.当月移動入庫金額 + G_在庫F.当月本部移動入庫金額 ELSE 0 END + G_在庫F.当月仕入入庫金額 + G_在庫F.当月生産入庫金額)"
-            xSql = xSql & "                       / SUM(CASE WHEN G_在庫F.前月末棚卸数   > 0 THEN G_在庫F.前月末棚卸数   ELSE 0 END + CASE WHEN M_店舗.店舗区分 <> 2 THEN G_在庫F.当月移動入庫数   + G_在庫F.当月本部移動入庫数   ELSE 0 END + G_在庫F.当月仕入入庫数   + G_在庫F.当月生産入庫数)"
-            xSql = xSql & "                  ELSE CASE WHEN MAX(CASE WHEN G_在庫F.前月末棚卸数 > 0 THEN G_在庫F.前月末月別総平均単価 ELSE 0 END) = MIN(CASE WHEN G_在庫F.前月末棚卸数 > 0 THEN G_在庫F.前月末月別総平均単価 ELSE 99999999 END)"
-            xSql = xSql & "                            THEN MAX(CASE WHEN G_在庫F.前月末棚卸数 > 0 THEN G_在庫F.前月末月別総平均単価 ELSE 0 END)"
-            xSql = xSql & "                            WHEN SUM(G_在庫F.前月末棚卸数) > 0 AND SUM(G_在庫F.前月末棚卸金額) >= 0"
-            xSql = xSql & "                            THEN SUM(G_在庫F.前月末棚卸金額) / SUM(G_在庫F.前月末棚卸数)"
-            xSql = xSql & "                            ELSE MAX(G_在庫F.前月末月別総平均単価) END"
-            xSql = xSql & "               END , 2 ) AS 単価"
-            xSql = xSql & "  FROM G_在庫F"
-            xSql = xSql & "  LEFT JOIN M_店舗"
-            xSql = xSql & "    ON M_店舗.企業CD = G_在庫F.企業CD"
-            xSql = xSql & "   AND M_店舗.店舗CD = G_在庫F.店舗CD"
-            xSql = xSql & "  LEFT JOIN M_在庫ｺﾝﾄﾛｰﾙ"
-            xSql = xSql & "    ON M_在庫ｺﾝﾄﾛｰﾙ.企業CD = G_在庫F.企業CD"
-            xSql = xSql & "  GROUP BY"
-            xSql = xSql & "        G_在庫F.企業CD"
-            xSql = xSql & "      , G_在庫F.店舗CD"
-            xSql = xSql & "      , G_在庫F.企業食材CD"
-        ElseIf xintGatsdoKbn = 3 Then
-            '翌月
-            xSql = xSql & "SELECT G_在庫F.企業CD"
-            xSql = xSql & "     , G_在庫F.店舗CD"
-            xSql = xSql & "     , G_在庫F.企業食材CD"
-            xSql = xSql & "     , ROUND(CASE WHEN (    SUM(CASE WHEN M_店舗.店舗区分 <> 2 THEN G_在庫F.翌月移動入庫金額 + G_在庫F.翌月本部移動入庫金額 ELSE 0 END + G_在庫F.翌月仕入入庫金額 + G_在庫F.翌月生産入庫金額) > 0"
-            xSql = xSql & "                        AND SUM(CASE WHEN M_店舗.店舗区分 <> 2 THEN G_在庫F.翌月移動入庫数   + G_在庫F.翌月本部移動入庫数   ELSE 0 END + G_在庫F.翌月仕入入庫数   + G_在庫F.翌月生産入庫数) > 0"
-            xSql = xSql & "                       )"
-            xSql = xSql & "                  THEN "
-            '                                     ▼▼▼ 分子（金額） ▼▼▼
-            xSql = xSql & "                       ("
-            '                                      ▽▽▽ 当月末棚卸金額 ▽▽▽
-            xSql = xSql & "                        ROUND(CASE WHEN (    SUM(CASE WHEN M_店舗.店舗区分 <> 2 THEN G_在庫F.当月移動入庫金額 + G_在庫F.当月本部移動入庫金額 ELSE 0 END + G_在庫F.当月仕入入庫金額 + G_在庫F.当月生産入庫金額) > 0"
-            xSql = xSql & "                                          AND SUM(CASE WHEN M_店舗.店舗区分 <> 2 THEN G_在庫F.当月移動入庫数   + G_在庫F.当月本部移動入庫数   ELSE 0 END + G_在庫F.当月仕入入庫数   + G_在庫F.当月生産入庫数) > 0"
-            xSql = xSql & "                                        )"
-            xSql = xSql & "                                   THEN   SUM(CASE WHEN G_在庫F.前月末棚卸金額 > 0 THEN G_在庫F.前月末棚卸金額 ELSE 0 END + CASE WHEN M_店舗.店舗区分 <> 2 THEN G_在庫F.当月移動入庫金額 + G_在庫F.当月本部移動入庫金額 ELSE 0 END + G_在庫F.当月仕入入庫金額 + G_在庫F.当月生産入庫金額)"
-            xSql = xSql & "                                        / SUM(CASE WHEN G_在庫F.前月末棚卸数   > 0 THEN G_在庫F.前月末棚卸数   ELSE 0 END + CASE WHEN M_店舗.店舗区分 <> 2 THEN G_在庫F.当月移動入庫数   + G_在庫F.当月本部移動入庫数   ELSE 0 END + G_在庫F.当月仕入入庫数   + G_在庫F.当月生産入庫数)"
-            xSql = xSql & "                                   ELSE CASE WHEN MAX(CASE WHEN G_在庫F.前月末棚卸数 > 0 THEN G_在庫F.前月末月別総平均単価 ELSE 0 END) = MIN(CASE WHEN G_在庫F.前月末棚卸数 > 0 THEN G_在庫F.前月末月別総平均単価 ELSE 99999999 END)"
-            xSql = xSql & "                                             THEN MAX(CASE WHEN G_在庫F.前月末棚卸数 > 0 THEN G_在庫F.前月末月別総平均単価 ELSE 0 END)"
-            xSql = xSql & "                                             WHEN SUM(G_在庫F.前月末棚卸数) > 0 AND SUM(G_在庫F.前月末棚卸金額) >= 0"
-            xSql = xSql & "                                             THEN SUM(G_在庫F.前月末棚卸金額) / SUM(G_在庫F.前月末棚卸数)"
-            xSql = xSql & "                                             ELSE MAX(G_在庫F.前月末月別総平均単価)"
-            xSql = xSql & "                                         END "
-            xSql = xSql & "                               END "
-            xSql = xSql & "                                *"
-            xSql = xSql & "                             (CASE WHEN SUM(G_在庫F.前月末棚卸数 + (当月仕入入庫数 + 当月本部移動入庫数 + 当月移動入庫数 + 当月生産入庫数) - (当月移動出庫数 + 当月売上出庫数 + 当月入力出庫数 + 当月ﾒﾆｭｰ廃棄数 + 当月食材廃棄数 + 当月棚卸出庫数 + 当月生産出庫数)) > 0"
-            xSql = xSql & "                                   THEN SUM(G_在庫F.前月末棚卸数 + (当月仕入入庫数 + 当月本部移動入庫数 + 当月移動入庫数 + 当月生産入庫数) - (当月移動出庫数 + 当月売上出庫数 + 当月入力出庫数 + 当月ﾒﾆｭｰ廃棄数 + 当月食材廃棄数 + 当月棚卸出庫数 + 当月生産出庫数))"
-            xSql = xSql & "                                   ELSE 0"
-            xSql = xSql & "                               END "
-            xSql = xSql & "                              + SUM(CASE WHEN M_店舗.店舗区分 <> 2 THEN G_在庫F.翌月移動入庫数   + G_在庫F.翌月本部移動入庫数 ELSE 0 END + G_在庫F.翌月仕入入庫数 + G_在庫F.翌月生産入庫数))"
-            xSql = xSql & "                             , 0)"
-            xSql = xSql & "                         +"
-            '                                      ▽▽▽ 当月末棚卸金額 ▽▽▽
-            xSql = xSql & "                        SUM(CASE WHEN M_店舗.店舗区分 <> 2 THEN G_在庫F.翌月移動入庫金額 + G_在庫F.翌月本部移動入庫金額 ELSE 0 END + G_在庫F.翌月仕入入庫金額 + G_在庫F.翌月生産入庫金額)"
-            xSql = xSql & "                       )"
-            xSql = xSql & "                       /"
-            '                                     ▼▼▼ 分母（数量） ▼▼▼
-            xSql = xSql & "                       ("
-            '                                      ▽▽▽ 当月末棚卸数 ▽▽▽
-            xSql = xSql & "                        (CASE WHEN SUM(G_在庫F.前月末棚卸数 + (当月仕入入庫数 + 当月本部移動入庫数 + 当月移動入庫数 + 当月生産入庫数) - (当月移動出庫数 + 当月売上出庫数 + 当月入力出庫数 + 当月ﾒﾆｭｰ廃棄数 + 当月食材廃棄数 + 当月棚卸出庫数 + 当月生産出庫数)) > 0"
-            xSql = xSql & "                              THEN SUM(G_在庫F.前月末棚卸数 + (当月仕入入庫数 + 当月本部移動入庫数 + 当月移動入庫数 + 当月生産入庫数) - (当月移動出庫数 + 当月売上出庫数 + 当月入力出庫数 + 当月ﾒﾆｭｰ廃棄数 + 当月食材廃棄数 + 当月棚卸出庫数 + 当月生産出庫数))"
-            xSql = xSql & "                              ELSE 0 END )"
-            xSql = xSql & "                         + "
-            '                                      ▽▽▽ 翌月末棚卸数 ▽▽▽
-            xSql = xSql & "                        SUM(CASE WHEN M_店舗.店舗区分 <> 2 THEN G_在庫F.翌月移動入庫数   + G_在庫F.翌月本部移動入庫数 ELSE 0 END + G_在庫F.翌月仕入入庫数 + G_在庫F.翌月生産入庫数)"
-            xSql = xSql & "                       )"
-            xSql = xSql & "                  ELSE CASE WHEN (    SUM(CASE WHEN M_店舗.店舗区分 <> 2 THEN G_在庫F.当月移動入庫金額 + G_在庫F.当月本部移動入庫金額 ELSE 0 END + G_在庫F.当月仕入入庫金額 + G_在庫F.当月生産入庫金額) > 0"
-            xSql = xSql & "                                  AND SUM(CASE WHEN M_店舗.店舗区分 <> 2 THEN G_在庫F.当月移動入庫数   + G_在庫F.当月本部移動入庫数   ELSE 0 END + G_在庫F.当月仕入入庫数   + G_在庫F.当月生産入庫数) > 0"
-            xSql = xSql & "                                 )"
-            xSql = xSql & "                            THEN   SUM(CASE WHEN G_在庫F.前月末棚卸金額 > 0 THEN G_在庫F.前月末棚卸金額 ELSE 0 END + CASE WHEN M_店舗.店舗区分 <> 2 THEN G_在庫F.当月移動入庫金額 + G_在庫F.当月本部移動入庫金額 ELSE 0 END + G_在庫F.当月仕入入庫金額 + G_在庫F.当月生産入庫金額)"
-            xSql = xSql & "                                 / SUM(CASE WHEN G_在庫F.前月末棚卸数   > 0 THEN G_在庫F.前月末棚卸数   ELSE 0 END + CASE WHEN M_店舗.店舗区分 <> 2 THEN G_在庫F.当月移動入庫数   + G_在庫F.当月本部移動入庫数   ELSE 0 END + G_在庫F.当月仕入入庫数   + G_在庫F.当月生産入庫数)"
-            xSql = xSql & "                            ELSE CASE WHEN MAX(CASE WHEN G_在庫F.前月末棚卸数 > 0 THEN G_在庫F.前月末月別総平均単価 ELSE 0 END) = MIN(CASE WHEN G_在庫F.前月末棚卸数 > 0 THEN G_在庫F.前月末月別総平均単価 ELSE 99999999 END)"
-            xSql = xSql & "                                      THEN MAX(CASE WHEN G_在庫F.前月末棚卸数 > 0 THEN G_在庫F.前月末月別総平均単価 ELSE 0 END)"
-            xSql = xSql & "                                      WHEN SUM(G_在庫F.前月末棚卸数) > 0 AND SUM(G_在庫F.前月末棚卸金額) >= 0"
-            xSql = xSql & "                                      THEN SUM(G_在庫F.前月末棚卸金額) / SUM(G_在庫F.前月末棚卸数)"
-            xSql = xSql & "                                      ELSE MAX(G_在庫F.前月末月別総平均単価)"
-            xSql = xSql & "                                  END "
-            xSql = xSql & "                              END "
-            xSql = xSql & "              END , 2) AS 単価"
-            xSql = xSql & "  FROM G_在庫F"
-            xSql = xSql & "  LEFT JOIN M_店舗"
-            xSql = xSql & "    ON M_店舗.企業CD = G_在庫F.企業CD"
-            xSql = xSql & "   AND M_店舗.店舗CD = G_在庫F.店舗CD"
-            xSql = xSql & "  LEFT JOIN M_在庫ｺﾝﾄﾛｰﾙ"
-            xSql = xSql & "    ON M_在庫ｺﾝﾄﾛｰﾙ.企業CD = G_在庫F.企業CD"
-            xSql = xSql & " GROUP BY"
-            xSql = xSql & "       G_在庫F.企業CD"
-            xSql = xSql & "     , G_在庫F.店舗CD"
-            xSql = xSql & "     , G_在庫F.企業食材CD"
-        End If
-        xSql = xSql & "       ) AS TMP_在庫評価単価"
-        xSql = xSql & "    ON [TMP_在庫評価単価].[企業CD] = TMP_在庫情報.[企業CD]"
-        xSql = xSql & "   AND [TMP_在庫評価単価].[店舗CD] = TMP_在庫情報.[店舗CD]"
-        xSql = xSql & "   AND [TMP_在庫評価単価].[企業食材CD] = TMP_在庫情報.[企業食材CD]"
+    
+    '在庫単価計算ワークをJOIN（当月翌月の場合）
+    If xintGatsdoKbn <> 1 Then
+        Select Case xintTankaKeisanKbn
+            Case 1
+                '仕入総平均単価
+                xSql = xSql & " LEFT JOIN [W_在庫単価計算対象] WITH(NOLOCK) "
+                xSql = xSql & "   ON [W_在庫単価計算対象].[作成日時] = ?"
+                xSql = xSql & "  AND [W_在庫単価計算対象].[AspitID] = ?"
+                Call xParameterList.AddVarchar(vExeKickDateTime, 26)    '作成日時 : varchar(26)
+                Call xParameterList.AddVarchar(vAspitId, 60)            'AspitID  : varchar(20)
+                xSql = xSql & "  AND [W_在庫単価計算対象].[企業CD] = TMP_在庫情報.[企業CD]"
+                xSql = xSql & "  AND [W_在庫単価計算対象].[店舗CD] = TMP_在庫情報.[店舗CD]"
+                xSql = xSql & "  AND [W_在庫単価計算対象].[部門CD] = TMP_在庫情報.[部門CD]"
+                xSql = xSql & "  AND [W_在庫単価計算対象].[企業食材CD] = TMP_在庫情報.[企業食材CD]"
+                If xintGatsdoKbn = 2 Then
+                    xSql = xSql & " AND [W_在庫単価計算対象].[当月翌月フラグ] = 0"
+                Else
+                    xSql = xSql & " AND [W_在庫単価計算対象].[当月翌月フラグ] = 1"
+                End If
+            Case 3
+                '先入先出法単価
+                xSql = xSql & " LEFT JOIN [TMP_在庫先入先出法単価] WITH(NOLOCK) "
+                xSql = xSql & "   ON [TMP_在庫先入先出法単価].[企業CD] = TMP_在庫情報.[企業CD]"
+                xSql = xSql & "  AND [TMP_在庫先入先出法単価].[店舗CD] = TMP_在庫情報.[店舗CD]"
+                xSql = xSql & "  AND [TMP_在庫先入先出法単価].[部門CD] = TMP_在庫情報.[部門CD]"
+                xSql = xSql & "  AND [TMP_在庫先入先出法単価].[企業食材CD] = TMP_在庫情報.[企業食材CD]"
+                If xintGatsdoKbn = 2 Then
+                    xSql = xSql & " AND [TMP_在庫先入先出法単価].[当月翌月フラグ] = 0"
+                Else
+                    xSql = xSql & " AND [TMP_在庫先入先出法単価].[当月翌月フラグ] = 1"
+                End If
+            Case Else
+                '最終仕入単価、マスタ単価
+        End Select
     End If
     
     Set xObjArgument = New Argument_TenpoShiyoShokuzai
