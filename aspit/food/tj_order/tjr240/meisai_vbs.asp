@@ -499,12 +499,14 @@ Function afInsertWork_MeisaiSearch()
 	xSql = xSql & ",IsNull( CASE WHEN Wk_企業店舗食材.[新仕入先開始日] > Wk_受注予定情報.[納品日] THEN Wk_企業店舗食材.[業者食材名称] ELSE Wk_企業店舗食材.[新業者食材名称] END , '')"
 	xSql = xSql & ",IsNull( CASE WHEN Wk_企業店舗食材.[新仕入先開始日] > Wk_受注予定情報.[納品日] THEN Wk_企業店舗食材.[規格] ELSE Wk_企業店舗食材.[新規格] END , '')"
 	If apintDisplayTanni = P_CON_DISPLAY_TANNI_TANKA Then
-    	xSql = xSql & ",IsNull( CASE WHEN Wk_企業店舗食材.[新仕入先開始日] > Wk_受注予定情報.[納品日] THEN Wk_企業店舗食材.[発注入数] ELSE Wk_企業店舗食材.[新発注入数] END , 1)"
-    	xSql = xSql & ",SUM(CASE WHEN 発注単位フラグ = 1 THEN IsNull( CASE WHEN Wk_企業店舗食材.[新仕入先開始日] > Wk_受注予定情報.[納品日] THEN Wk_企業店舗食材.[発注入数] ELSE Wk_企業店舗食材.[新発注入数] END , 1) * Wk_受注予定情報.[受注予定数量] ELSE Wk_受注予定情報.[受注予定数量] END) "
+	'単価単位選択時
+		xSql = xSql & ",IsNull( CASE WHEN Wk_企業店舗食材.[新仕入先開始日] > Wk_受注予定情報.[納品日] THEN Wk_企業店舗食材.[発注入数] ELSE Wk_企業店舗食材.[新発注入数] END , 1)"
+		xSql = xSql & ",SUM(CASE WHEN 発注単位フラグ = 1 THEN IsNull( CASE WHEN Wk_企業店舗食材.[新仕入先開始日] > Wk_受注予定情報.[納品日] THEN Wk_企業店舗食材.[発注入数] ELSE Wk_企業店舗食材.[新発注入数] END , 1) * Wk_受注予定情報.[受注予定数量] ELSE Wk_受注予定情報.[受注予定数量] END) "
 		xSql = xSql & ",[M_単位].[単位名称] AS 発注単位"	
-    Else
-    	xSql = xSql & ",COALESCE( Wk_受注予定情報.ﾄｰﾎｰ発注単位数, CASE WHEN Wk_企業店舗食材.[新仕入先開始日] > Wk_受注予定情報.[納品日] THEN Wk_企業店舗食材.[発注入数] ELSE Wk_企業店舗食材.[新発注入数] END , 1)"
-    	xSql = xSql & ",SUM(CASE WHEN 発注単位フラグ = 1 THEN IsNull( CASE WHEN Wk_企業店舗食材.[新仕入先開始日] > Wk_受注予定情報.[納品日] THEN Wk_企業店舗食材.[発注入数] ELSE Wk_企業店舗食材.[新発注入数] END , 1) * Wk_受注予定情報.[受注予定数量] ELSE Wk_受注予定情報.[受注予定数量] END) "
+	Else
+	'発注単位選択時は
+		xSql = xSql & ",COALESCE( Wk_受注予定情報.ﾄｰﾎｰ発注単位数, CASE WHEN Wk_企業店舗食材.[新仕入先開始日] > Wk_受注予定情報.[納品日] THEN Wk_企業店舗食材.[発注入数] ELSE Wk_企業店舗食材.[新発注入数] END , 1)"
+		xSql = xSql & ",SUM(CASE WHEN 発注単位フラグ = 1 THEN IsNull( CASE WHEN Wk_企業店舗食材.[新仕入先開始日] > Wk_受注予定情報.[納品日] THEN Wk_企業店舗食材.[発注入数] ELSE Wk_企業店舗食材.[新発注入数] END , 1) * Wk_受注予定情報.[受注予定数量] ELSE Wk_受注予定情報.[受注予定数量] END) "
 		xSql = xSql & ",IsNull( Wk_受注予定情報.ﾄｰﾎｰ発注単位, [M_単位].[単位名称]) AS 発注単位"
 	End If
 	xSql = xSql & ",SUM(Wk_受注予定情報.[受注予定金額])"
@@ -649,8 +651,8 @@ Function afInsertWork_MeisaiSearch()
 	    xSql = xSql & " ,TMP_受注予定情報.[責任者] "
     End If
 	xSql = xSql & " ,TMP_受注予定情報.発注単位フラグ "
-    xSql = xSql & " ,TMP_受注予定情報.ﾄｰﾎｰ発注単位 "
-    xSql = xSql & " ,TMP_受注予定情報.ﾄｰﾎｰ発注単位数 "
+	xSql = xSql & " ,TMP_受注予定情報.ﾄｰﾎｰ発注単位 "
+	xSql = xSql & " ,TMP_受注予定情報.ﾄｰﾎｰ発注単位数 "
 	
 	'---◆FROM句【TMP_受注予定情報】◆---
 	xSql = xSql & " FROM ("
@@ -865,8 +867,8 @@ Function afInsertWork_MeisaiSearch()
 		    xSql = xSql & " ,[S_入出荷予定伝票ｻﾌﾞMF].[責任者] "
         End If
 		xSql = xSql & " ,CASE WHEN [S_入出荷予定伝票MF].[発注数量] <> 0 THEN 1 ELSE 0 END AS 発注単位フラグ "
-        xSql = xSql & " ,RTRIM(LTRIM([S_ﾄｰﾎｰ発注伝票付加情報MF].[発注単位])) AS ﾄｰﾎｰ発注単位"
-    	xSql = xSql & " ,[S_ﾄｰﾎｰ発注伝票付加情報MF].[発注単位数] AS ﾄｰﾎｰ発注単位数"
+		xSql = xSql & " ,RTRIM(LTRIM([S_ﾄｰﾎｰ発注伝票付加情報MF].[発注単位])) AS ﾄｰﾎｰ発注単位"
+		xSql = xSql & " ,[S_ﾄｰﾎｰ発注伝票付加情報MF].[発注単位数] AS ﾄｰﾎｰ発注単位数"
 	
 	    xSql = xSql & " FROM [S_入出荷予定伝票HF] WITH(NOLOCK)"
 	    
@@ -885,11 +887,11 @@ Function afInsertWork_MeisaiSearch()
 	        xSql = xSql & " AND [S_入出荷予定伝票ｻﾌﾞMF].[行番号] = [S_入出荷予定伝票MF].[行番号]"
         End If
         
-        xSql = xSql & " LEFT JOIN [S_ﾄｰﾎｰ発注伝票付加情報MF] WITH(NOLOCK)"
-        xSql = xSql & "  ON [S_ﾄｰﾎｰ発注伝票付加情報MF].[企業CD] = [S_入出荷予定伝票MF].[企業CD] "
+	    xSql = xSql & " LEFT JOIN [S_ﾄｰﾎｰ発注伝票付加情報MF] WITH(NOLOCK)"
+	    xSql = xSql & "  ON [S_ﾄｰﾎｰ発注伝票付加情報MF].[企業CD] = [S_入出荷予定伝票MF].[企業CD] "
 	    xSql = xSql & " AND [S_ﾄｰﾎｰ発注伝票付加情報MF].[企業伝票番号] = [S_入出荷予定伝票MF].[企業伝票番号]"
 	    xSql = xSql & " AND [S_ﾄｰﾎｰ発注伝票付加情報MF].[行番号] = [S_入出荷予定伝票MF].[行番号]"
-        xSql = xSql & " AND RTRIM(LTRIM([S_ﾄｰﾎｰ発注伝票付加情報MF].[発注単位])) <> '' "
+	    xSql = xSql & " AND RTRIM(LTRIM([S_ﾄｰﾎｰ発注伝票付加情報MF].[発注単位])) <> '' "
 	    
 	    If apstrShokuzaiName <> "" Then
 	        '--INNER JOIN(食材条件の絞込用)--
@@ -1047,8 +1049,8 @@ Function afInsertWork_MeisaiSearch()
 		    xSql = xSql & " ,[S_入出荷予定伝票ｻﾌﾞMF].[責任者] "
         End If
 	    xSql = xSql & " ,CASE WHEN [S_入出荷予定伝票MF].[発注数量] <> 0 THEN 1 ELSE 0 END"
-        xSql = xSql & " ,[S_ﾄｰﾎｰ発注伝票付加情報MF].[発注単位]"
-    	xSql = xSql & " ,[S_ﾄｰﾎｰ発注伝票付加情報MF].[発注単位数]"
+	    xSql = xSql & " ,[S_ﾄｰﾎｰ発注伝票付加情報MF].[発注単位]"
+	    xSql = xSql & " ,[S_ﾄｰﾎｰ発注伝票付加情報MF].[発注単位数]"
 	    Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch50")
 	End If
 	xSql = xSql & " )AS TMP_受注予定情報"
@@ -1072,7 +1074,7 @@ Function afInsertWork_MeisaiSearch()
     End If
 	xSql = xSql & " ,TMP_受注予定情報.発注単位フラグ "
 	xSql = xSql & " ,TMP_受注予定情報.ﾄｰﾎｰ発注単位 "
-    xSql = xSql & " ,TMP_受注予定情報.ﾄｰﾎｰ発注単位数 "
+	xSql = xSql & " ,TMP_受注予定情報.ﾄｰﾎｰ発注単位数 "
 
 	xSql = xSql & " ) AS WK_受注予定情報"
 	xSql = xSql & " ON WK_受注予定情報.[企業CD] = Wk_企業店舗情報.[企業CD]"
@@ -1176,11 +1178,11 @@ Function afInsertWork_MeisaiSearch()
 	xSql = xSql & ",IsNull( CASE WHEN Wk_企業店舗食材.[新仕入先開始日] > Wk_受注予定情報.[納品日] THEN Wk_企業店舗食材.[業者食材CD] ELSE Wk_企業店舗食材.[新業者食材CD] END , '')"
 	xSql = xSql & ",IsNull( CASE WHEN Wk_企業店舗食材.[新仕入先開始日] > Wk_受注予定情報.[納品日] THEN Wk_企業店舗食材.[業者食材名称] ELSE Wk_企業店舗食材.[新業者食材名称] END , '')"
 	xSql = xSql & ",IsNull( CASE WHEN Wk_企業店舗食材.[新仕入先開始日] > Wk_受注予定情報.[納品日] THEN Wk_企業店舗食材.[規格] ELSE Wk_企業店舗食材.[新規格] END , '')"
-    If apintDisplayTanni = P_CON_DISPLAY_TANNI_TANKA Then
-    	xSql = xSql & ",IsNull( CASE WHEN Wk_企業店舗食材.[新仕入先開始日] > Wk_受注予定情報.[納品日] THEN Wk_企業店舗食材.[発注入数] ELSE Wk_企業店舗食材.[新発注入数] END , 1)"
+	If apintDisplayTanni = P_CON_DISPLAY_TANNI_TANKA Then
+		xSql = xSql & ",IsNull( CASE WHEN Wk_企業店舗食材.[新仕入先開始日] > Wk_受注予定情報.[納品日] THEN Wk_企業店舗食材.[発注入数] ELSE Wk_企業店舗食材.[新発注入数] END , 1)"
 		xSql = xSql & ",[M_単位].[単位名称] "	
-    Else
-    	xSql = xSql & ",COALESCE( Wk_受注予定情報.ﾄｰﾎｰ発注単位数, CASE WHEN Wk_企業店舗食材.[新仕入先開始日] > Wk_受注予定情報.[納品日] THEN Wk_企業店舗食材.[発注入数] ELSE Wk_企業店舗食材.[新発注入数] END , 1)"
+	Else
+		xSql = xSql & ",COALESCE( Wk_受注予定情報.ﾄｰﾎｰ発注単位数, CASE WHEN Wk_企業店舗食材.[新仕入先開始日] > Wk_受注予定情報.[納品日] THEN Wk_企業店舗食材.[発注入数] ELSE Wk_企業店舗食材.[新発注入数] END , 1)"
 		xSql = xSql & ",IsNull( Wk_受注予定情報.ﾄｰﾎｰ発注単位, [M_単位].[単位名称]) "
 	End If
 	If apintSpecialFormatFlg = 1 Then
