@@ -67,7 +67,7 @@ Response.Charset = "Shift_JIS"
     Dim apstrShimeNengetsu              '締年月
     Dim apstrShimeMatsubi               '締年月末日
     Dim apstrShimeNextNengetsu          '締年月翌月
-    Dim apstrDateFromGatsudoFirstDay    '指定期間Fromの月度開始日 TODO
+    Dim apstrDateFromGatsudoFirstDay    '指定期間Fromの月度開始日
     Dim apstrDateToGatsudoLastDay       '指定期間Toの月度終了日
     Dim apstrGatsudoDateFrom            '指定期間Fromの月度
     Dim apstrGatsudoDateTo              '指定期間Toの月度

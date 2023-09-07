@@ -45,22 +45,49 @@ Response.Clear()
     ' POSTされた値を取得
     '--------------------------------------------------------
     Set apRequestDataMap = New RequestDataMap
-    apstrLogName                = apRequestDataMap.GetStr("strLogName")
-    apintFcMode                 = apRequestDataMap.GetInt("intFcMode", 0)
-    apintShoriMode              = apRequestDataMap.GetLng("intShoriMode", 0)
-    apstrExeKickDateTime        = apRequestDataMap.GetStrNullToDefault("strExeKickDateTime", cfSetDatetimeMilliSec())
-    
-    'TODO : 要精査
+    apstrLogName              = apRequestDataMap.GetStr("strLogName")
+    apintFcMode               = apRequestDataMap.GetInt("intFcMode", 0)
+    apdateTargetDateFrom      = cfFormatDateYMD(apRequestDataMap.GetStr("hidTargetDateFrom"))
+    apstrShimeNengetsu        = apRequestDataMap.GetStr("hidZaikoShimeNengetsu")
+    apstrSelShokuzaiBunrui    = apRequestDataMap.GetStrNullToDefault("idDaiChuBunruiSelector","0")
+    apintShokuzaiCodeMethod   = apRequestDataMap.GetInt("intShokuzaiCodeShiteiMethod", G_CON_SHITEI_METHOD_VALUE)
+    apstrShokuzaiCode         = apRequestDataMap.GetStr("strShokuzaiCode")
+    apstrShokuzaiCodeFrom     = apRequestDataMap.GetStr("strShokuzaiCodeFrom")
+    apstrShokuzaiCodeTo       = apRequestDataMap.GetStr("strShokuzaiCodeTo")
+    apstrShokuzaiName         = apRequestDataMap.GetStr("strShokuzaiName")
+    apintHanseihinKbn         = apRequestDataMap.GetInt("rdoHanSeihinKubun", P_CON_HANSEIHIN_KBN_ALL)
+    apintLossKbn              = apRequestDataMap.GetInt("rdoLossKubun", 0)
+    apstrExeKickDateTime      = apRequestDataMap.GetStrNullToDefault("strExeKickDateTime", cfSetDatetimeMilliSec())
+
     '処理モード毎に異なる
+    apintShoriMode            = apRequestDataMap.GetLng("intShoriMode", 0)
     Select Case apintShoriMode
-        Case P_CON_SHORI_MODE_ZAIKOKAITEN  '在庫回転期間画面
-    
+    Case P_CON_SHORI_MODE_ZAIKOKAITEN  '在庫回転期間画面
+        aplngSelKigyoCd           = apRequestDataMap.GetLng("idKigyoSelector",0)
+        apstrTargetTenpoBumonList = apRequestDataMap.GetStr("strTenpoBumonList")
+        apdateKijun               = apRequestDataMap.GetStr("hidKijunDate")
+        If apRequestDataMap.GetInt("hidSenniFlg", 0) = 1 Then
+            apintKijunTenpo           = apRequestDataMap.GetInt("hidKijunTenpo",0)
+            apintKijunBumon           = apRequestDataMap.GetInt("hidKijunBumon",0)
+        Else 
+            apintKijunTenpo           = apRequestDataMap.GetInt("idTenpoSelector",0)
+            apintKijunBumon           = apRequestDataMap.GetInt("idBumonSelector",0)
+        End If
 
-        Case P_CON_SHORI_MODE_LOSSRATE     'ロス率画面
-           
+    Case P_CON_SHORI_MODE_LOSSRATE     'ロス率画面
+        aplngSelKigyoCd       = apRequestDataMap.GetLng("idKigyoSelector", aplngLogonKigyoCd)
+        apstrSelBumon         = apRequestDataMap.GetStrNullToDefault("idBumonSelector", "0")
+        apstrSelChiku         = apRequestDataMap.GetStrNullToDefault("idChikuSelector","0")
+        apstrSelGyotai        = apRequestDataMap.GetStrNullToDefault("idGyotaiSelector","0")
+        apstrSelTenpo         = apRequestDataMap.GetStrNullToDefault("idTenpoSelector", "0")
 
-        Case P_CON_SHORI_MODE_NYUSHUKKO    '入出庫画面
-            
+    Case P_CON_SHORI_MODE_NYUSHUKKO    '入出庫画面
+        aplngSelKigyoCd       = apRequestDataMap.GetLng("idKigyoSelector", aplngLogonKigyoCd)
+        apstrSelBumon         = apRequestDataMap.GetStrNullToDefault("idBumonSelector", "0")
+        apstrSelChiku         = apRequestDataMap.GetStrNullToDefault("idChikuSelector","0")
+        apstrSelGyotai        = apRequestDataMap.GetStrNullToDefault("idGyotaiSelector","0")
+        apstrSelTenpo         = apRequestDataMap.GetStrNullToDefault("idTenpoSelector", "0")
+        apintPreShoriMode     = apRequestDataMap.GetInt("intPreShoriMode", 0)
 
     End Select
      
@@ -68,8 +95,7 @@ Response.Clear()
     '--------------------------------------------------------
     ' 初期値設定
     '--------------------------------------------------------
-    apstrShimeMatsubi           = FormatDateTime(DateAdd("m", 1, apstrShimeNengetsu) - 1)
-    apstrShimeNextNengetsu      = Left(FormatDateTime(DateAdd("m", 1, apstrShimeNengetsu)),7)
+    apstrShimeNextNengetsu    = Left(FormatDateTime(DateAdd("m", 1, apstrShimeNengetsu)),7)
 
     apintResultCode = G_CON_RESULT_CODE_SUCCESSFUL
 
@@ -205,7 +231,7 @@ Function afInsertWork_ZaikoTankaWorkData(ByRef rWorkCount)
 
     apstrDateToGatsudoLastDay    = Right(apstrDateToGatsudoLastDay,2)
     apstrDateFromGatsudoFirstDay = Right(apstrDateFromGatsudoFirstDate,2)
-    apstrKijunGatsudoFirstDate = apstrDateFromGatsudoFirstDate
+    apstrKijunGatsudoFirstDate   = apstrDateFromGatsudoFirstDate
 
     If Not afGetZaikoControlMaster(aplngSelKigyoCd) Then
         Exit Function
@@ -222,14 +248,12 @@ Function afInsertWork_ZaikoTankaWorkData(ByRef rWorkCount)
             '★コピー元差分★ WTG_在庫照会_食材への登録なし
 
             '★コピー元差分★ W_在庫単価計算対象に登録（afInsertWork_MeisaiSearch_Jissekiで参照されるデータを登録）
-            'If Not afInsertWork_ZaikoTankaWorkData_Jisseki(rWorkCount) Then
-            '    Exit Function
-            'End If
+            If Not afInsertWork_ZaikoTankaWorkData_Jisseki(rWorkCount) Then
+                Exit Function
+            End If
 
         End If
-
     End If
-
     
     afInsertWork_ZaikoTankaWorkData = True
     
@@ -294,6 +318,19 @@ Function afInsertWork_ZaikoTankaWorkData_Jisseki(ByRef rWorkCount)
     Dim xSql
     Dim xParameterList
     Dim xDBResult
+    
+    Dim xarrTenpoBumonTbl
+    Dim xIdx
+    Dim xSelChikuTbl
+    Dim xSelGyotaiTbl
+    Dim xSelTenpoTbl
+    Dim xSelBumonTbl
+    Dim xSelDaiChuBunruiTbl
+    Dim xTemp
+    Dim xTempTbl
+    Dim xstrArrTemp
+    Dim xTenpoCd
+    Dim xObjArgument
 
     afInsertWork_ZaikoTankaWorkData_Jisseki = False
     
@@ -329,23 +366,539 @@ Function afInsertWork_ZaikoTankaWorkData_Jisseki(ByRef rWorkCount)
         xSql = xSql & "  ,2 AS [計算対象区分]"
     End If
     xSql = xSql & " FROM [G_在庫F] WITH(NOLOCK) "
+
+    '★参考★ INNER JOIN：afInsertWork_MeisaiSearch_TenpoBumon の登録予定データ
+    xSql = xSql & " INNER JOIN ("
+
+    If apintShoriMode = P_CON_SHORI_MODE_ZAIKOKAITEN Then
+        '在庫回転期間検索実行時
+        xarrTenpoBumonTbl = Split(apstrTargetTenpoBumonList, ",")
+ 
+         If apintKijunTenpo <> 0 Then
+            
+            xSql = xSql & "  SELECT DISTINCT"
+            xSql = xSql & "    [M_店舗].[企業CD] "
+            xSql = xSql & "  , [M_店舗].[店舗CD] "
+            If apintKijunBumon > 0 Then
+                xSql = xSql & ", [M_部門].[部門CD]"
+            Else
+                xSql = xSql & ", 0 AS 部門CD"
+            End If
+            xSql = xSql & "  FROM [M_店舗]"
+            xSql = xSql & " INNER JOIN (" & cfGetSelectedTenpoSubQuery_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, "", aplngSelKigyoCd, apintKijunTenpo, xParameterList)
+            xSql = xSql & "       ) AS WK_店舗"
+            xSql = xSql & "    ON WK_店舗.企業CD = [M_店舗].[企業CD]"
+            xSql = xSql & "   AND WK_店舗.店舗CD = [M_店舗].[店舗CD]"
+            If apintKijunBumon > 0 Then
+                xSql = xSql & " INNER JOIN [M_部門] "
+                xSql = xSql & "    ON [M_部門].[企業CD] = [M_店舗].[企業CD] "
+                xSql = xSql & "   AND [M_部門].[店舗CD] = [M_店舗].[店舗CD] "
+                xSql = xSql & "   AND [M_部門].[部門CD] = ?"
+                Call xParameterList.AddNumeric(apintKijunBumon, 4, 0)       '部門CD, numeric(4,0)
+            End If
+            xSql = xSql & " WHERE [M_店舗].[企業CD] = ?"
+            Call xParameterList.AddNumeric(aplngSelKigyoCd, 8, 0)       '企業CD, numeric(8,0)
+            xSql = xSql & " AND [WK_店舗].[表示順] = ?"
+            Call xParameterList.AddNumeric(apintKijunTenpo, 4, 0)       '店舗Index, numeric(4,0)    
+        
+        End If
+        
+        If Ubound(xarrTenpoBumonTbl) <> -1 Then
+            For xIdx = 0 To UBound(xarrTenpoBumonTbl)
+                If Right(xarrTenpoBumonTbl(xIdx),4) = "0000" Then
+                    If xTemp <> "" Then
+                        xTemp = xTemp & ","
+                    End If
+                    xTemp = xTemp & Left(xarrTenpoBumonTbl(xIdx),4)
+                End If
+            Next
+            xTempTbl = Split(xTemp, ",")
+        End If
+        If xTemp <> "" Then
+            If apintKijunTenpo <> 0 Then
+                xSql = xSql & " UNION "
+            End If
+            xSql = xSql & "SELECT DISTINCT"
+            xSql = xSql & "  [M_店舗].[企業CD]"
+            xSql = xSql & ", [M_店舗].[店舗CD]"
+            xSql = xSql & ", 0 AS 部門CD"
+            xSql = xSql & "  FROM [M_店舗]"
+            xSql = xSql & " WHERE [M_店舗].[企業CD] = ?"
+            Call xParameterList.AddNumeric(aplngSelKigyoCd, 8, 0)           '企業CD, numeric(8,0)
+            xSql = xSql & "   AND [M_店舗].[店舗CD] IN (?"
+            Call xParameterList.AddNumeric(Left(xTempTbl(0),4), 4, 0)           '店舗CD, numeric(4,0)
+            For xIdx = 1 To UBound(xTempTbl)
+                xSql = xSql & ",?"
+                Call xParameterList.AddNumeric(Left(xTempTbl(xIdx),4), 4, 0)            '店舗CD, numeric(4,0)
+            Next
+            xSql = xSql & " ) "
+            
+        End If
+
+        If apstrTargetTenpoBumonList <> "" Then
+            If xTemp <> "" Or apintKijunTenpo <> 0 Then
+                xSql = xSql & " UNION "
+            End If
+            xSql = xSql & "SELECT DISTINCT"
+            xSql = xSql & "  [M_部門].[企業CD]"
+            xSql = xSql & ", [M_店舗].[店舗CD]"
+            xSql = xSql & ", [M_部門].[部門CD]"
+            xSql = xSql & "  FROM [M_店舗]"
+            xSql = xSql & "  LEFT JOIN [M_部門]"
+            xSql = xSql & "    ON [M_店舗].[企業CD] = [M_部門].[企業CD]"
+            xSql = xSql & "   AND [M_店舗].[店舗CD] = [M_部門].[店舗CD]"
+            xSql = xSql & " WHERE [M_店舗].[企業CD] = ?"
+            Call xParameterList.AddNumeric(aplngSelKigyoCd, 8, 0)           '企業CD, numeric(8,0)
+
+            If Ubound(xarrTenpoBumonTbl) <> -1 Then
+                xSql = xSql & "   AND ( ([M_店舗].[店舗CD] = ? "
+                Call xParameterList.AddNumeric(Left(xarrTenpoBumonTbl(0),4), 4, 0)          '店舗CD, numeric(4,0)
+                xSql = xSql & "   AND [M_部門].[部門CD] = ? )"
+                Call xParameterList.AddNumeric(Right(xarrTenpoBumonTbl(0),4), 4, 0)         '部門CD, numeric(4,0)
+                For xIdx = 1 To UBound(xarrTenpoBumonTbl)
+                    xSql = xSql & " OR ([M_店舗].[店舗CD] = ? "
+                    Call xParameterList.AddNumeric(Left(xarrTenpoBumonTbl(xIdx),4), 4, 0)           '店舗CD, numeric(4,0)
+                    xSql = xSql & " AND [M_部門].[部門CD] = ? )"
+                    Call xParameterList.AddNumeric(Right(xarrTenpoBumonTbl(xIdx),4), 4, 0)          '部門CD, numeric(4,0)
+                Next
+                xSql = xSql & " ) "
+            End If
+
+        End If
+
+    Else
+
+        'WTG_在庫照会_店舗部門登録(ロス率、入出庫一覧)
+        xSql = xSql & "SELECT DISTINCT"
+        xSql = xSql & "  [TMP_在庫情報].[企業CD]"
+        xSql = xSql & ", [TMP_在庫情報].[店舗CD]"
+        xSql = xSql & ", [TMP_在庫情報].[部門CD]"
+        xSql = xSql & "  FROM [G_在庫F] AS TMP_在庫情報 WITH (NOLOCK)"
+        xSql = xSql & "  LEFT JOIN (" & cfGetSelectedTenpoSubQuery_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, "", aplngSelKigyoCd, apstrSelTenpo, xParameterList)
+        xSql = xSql & "            ) AS WK_店舗"
+        xSql = xSql & "    ON [WK_店舗].[企業CD] = TMP_在庫情報.企業CD"
+        xSql = xSql & "   AND [WK_店舗].[店舗CD] = TMP_在庫情報.店舗CD"
+        xSql = xSql & "  LEFT JOIN [M_店舗] "
+        xSql = xSql & "    ON [M_店舗].[企業CD] = TMP_在庫情報.企業CD"
+        xSql = xSql & "   AND [M_店舗].[店舗CD] = TMP_在庫情報.店舗CD"
+        xSql = xSql & "  LEFT JOIN [M_部門] "
+        xSql = xSql & "    ON [M_部門].[企業CD] = TMP_在庫情報.企業CD"
+        xSql = xSql & "   AND [M_部門].[店舗CD] = TMP_在庫情報.店舗CD"
+        xSql = xSql & "   AND [M_部門].[部門CD] = TMP_在庫情報.部門CD"
+        xSql = xSql & " INNER JOIN M_企業食材 WITH (NOLOCK)"
+        xSql = xSql & "    ON [M_企業食材].[企業CD] = TMP_在庫情報.[企業CD]"
+        xSql = xSql & "   AND [M_企業食材].[企業食材CD] = TMP_在庫情報.[企業食材CD]"
+        xSql = xSql & " WHERE TMP_在庫情報.[企業CD] = ?"
+        Call xParameterList.AddNumeric(aplngSelKigyoCd, 8, 0)       '企業CD, numeric(8,0)
+        If apblnIsTenpo Then
+            xSql = xSql & " AND TMP_在庫情報.[店舗CD] = ?"
+            Call xParameterList.AddNumeric(apintLogonTenpoCd, 4, 0)       '店舗CD, numeric(4,0)
+        End If
+        '動きがあるデータのみ取得
+        If apstrShimeNextNengetsu >= apstrGatsudoDateFrom Then
+            xSql = xSql & "   AND (   TMP_在庫情報.前月末棚卸数 <> 0"
+            xSql = xSql & "        OR TMP_在庫情報.当月仕入入庫数 <> 0"
+            xSql = xSql & "        OR TMP_在庫情報.当月本部移動入庫数 <> 0"
+            xSql = xSql & "        OR TMP_在庫情報.当月移動入庫数 <> 0"
+            xSql = xSql & "        OR TMP_在庫情報.当月生産入庫数 <> 0"
+            xSql = xSql & "        OR TMP_在庫情報.当月移動出庫数 <> 0"
+            xSql = xSql & "        OR TMP_在庫情報.当月売上出庫数 <> 0"
+            xSql = xSql & "        OR TMP_在庫情報.当月入力出庫数 <> 0"
+            xSql = xSql & "        OR TMP_在庫情報.当月ﾒﾆｭｰ廃棄数 <> 0"
+            xSql = xSql & "        OR TMP_在庫情報.当月食材廃棄数 <> 0"
+            xSql = xSql & "        OR TMP_在庫情報.当月棚卸出庫数 <> 0"
+            xSql = xSql & "        OR TMP_在庫情報.当月生産出庫数 <> 0"
+            xSql = xSql & "       )"
+        Else
+            xSql = xSql & "   AND (  (TMP_在庫情報.前月末棚卸数 "
+            xSql = xSql & "           + TMP_在庫情報.当月仕入入庫数 "
+            xSql = xSql & "           + TMP_在庫情報.当月本部移動入庫数 "
+            xSql = xSql & "           + TMP_在庫情報.当月移動入庫数 "
+            xSql = xSql & "           + TMP_在庫情報.当月生産入庫数 "
+            xSql = xSql & "           + TMP_在庫情報.当月移動出庫数 "
+            xSql = xSql & "           + TMP_在庫情報.当月売上出庫数 "
+            xSql = xSql & "           + TMP_在庫情報.当月入力出庫数 "
+            xSql = xSql & "           + TMP_在庫情報.当月ﾒﾆｭｰ廃棄数 "
+            xSql = xSql & "           + TMP_在庫情報.当月食材廃棄数 "
+            xSql = xSql & "           + TMP_在庫情報.当月棚卸出庫数 "
+            xSql = xSql & "           + TMP_在庫情報.当月生産出庫数 ) <> 0"
+            xSql = xSql & "        OR TMP_在庫情報.翌月仕入入庫数 <> 0"
+            xSql = xSql & "        OR TMP_在庫情報.翌月本部移動入庫数 <> 0"
+            xSql = xSql & "        OR TMP_在庫情報.翌月移動入庫数 <> 0"
+            xSql = xSql & "        OR TMP_在庫情報.翌月生産入庫数 <> 0"
+            xSql = xSql & "        OR TMP_在庫情報.翌月移動出庫数 <> 0"
+            xSql = xSql & "        OR TMP_在庫情報.翌月売上出庫数 <> 0"
+            xSql = xSql & "        OR TMP_在庫情報.翌月入力出庫数 <> 0"
+            xSql = xSql & "        OR TMP_在庫情報.翌月ﾒﾆｭｰ廃棄数 <> 0"
+            xSql = xSql & "        OR TMP_在庫情報.翌月食材廃棄数 <> 0"
+            xSql = xSql & "        OR TMP_在庫情報.翌月棚卸出庫数 <> 0"
+            xSql = xSql & "        OR TMP_在庫情報.翌月生産出庫数 <> 0"
+            xSql = xSql & "       )"
+        End If
+        '地区
+        xSelChikuTbl = Split(apstrSelChiku,",",-1,1)
+        If xSelChikuTbl(0) <> "0" Then
+            xSql = xSql & " AND [M_店舗].[地区CD] IN (? "
+            Call xParameterList.AddNumeric(Right(xSelChikuTbl(0),4), 4, 0)      '地区CD, numeric(4,0)
+            For xIdx = 1 To UBound(xSelChikuTbl, 1)
+                xSql = xSql & ", ?"
+                Call xParameterList.AddNumeric(Right(xSelChikuTbl(xIdx),4), 4, 0)       '地区CD, numeric(4,0)
+            Next
+            xSql = xSql & " ) "
+        End If
+        '業態
+        xSelGyotaiTbl = Split(apstrSelGyotai,",",-1,1)
+        If xSelGyotaiTbl(0) <> "0" Then
+            xSql = xSql & " AND [M_店舗].[業態CD] IN (? "
+            Call xParameterList.AddNumeric(Right(xSelGyotaiTbl(0),4), 4, 0)     '業態CD, numeric(4,0)
+            For xIdx = 1 To UBound(xSelGyotaiTbl, 1)
+                xSql = xSql & ", ?"
+                Call xParameterList.AddNumeric(Right(xSelGyotaiTbl(xIdx),4), 4, 0)      '業態CD, numeric(4,0)
+            Next
+            xSql = xSql & " ) "
+        End If
+        '店舗
+        xSelTenpoTbl = Split(apstrSelTenpo,",",-1,1)
+        If xSelTenpoTbl(0) <> "0" Then
+            xSql = xSql & " AND WK_店舗.[表示順] IN (? "
+            Call xParameterList.AddNumeric(xSelTenpoTbl(0), 4, 0)       '店舗CD, numeric(4,0)
+            For xIdx = 1 To UBound(xSelTenpoTbl, 1)
+                xSql = xSql & ", ?"
+                Call xParameterList.AddNumeric(xSelTenpoTbl(xIdx), 4, 0)        '店舗CD, numeric(4,0)
+            Next
+            xSql = xSql & " ) "
+        End If
+        '部門
+        xSelBumonTbl = Split(apstrSelBumon,",",-1,1)
+        If xSelBumonTbl(0) <> "0" Then
+            xSql = xSql & " AND ("
+            For xIdx = 0 To UBound(xSelBumonTbl, 1)
+                If xIdx <> 0 Then
+                    xSql = xSql & " OR "
+                End If
+                If xSelBumonTbl(xIdx) = "-1" Then
+                    xSql = xSql & " TMP_在庫情報.部門CD = 0 "
+                Else
+                    xSql = xSql & " (M_部門.部門CD = ? AND M_部門.部門名称 = ?)"
+                    Call xParameterList.AddNumeric(Left(xSelBumonTbl(xIdx),4), 4, 0)    '部門CD  , numeric(4,0)
+                    Call xParameterList.AddVarchar(Mid(xSelBumonTbl(xIdx),5), 52)       '部門名称, varchar(52)
+                End If
+            Next
+            xSql = xSql & " ) "
+        End If
+        '食材大中分類CD
+        xSelDaiChuBunruiTbl = Split(apstrSelShokuzaiBunrui,",",-1,1)
+        If xSelDaiChuBunruiTbl(0) <> "0" Then
+            xSql = xSql & " AND (([M_企業食材].[大分類CD] = ?"
+            Call xParameterList.AddNumeric(Mid(xSelDaiChuBunruiTbl(0),9,4), 4, 0)       '大分類CD, numeric(4,0)
+            If Cint(Mid(xSelDaiChuBunruiTbl(0),13,4)) <> 0 Then
+                xSql = xSql & " AND [M_企業食材].[中分類CD] = ?"
+                Call xParameterList.AddNumeric(Mid(xSelDaiChuBunruiTbl(0),13,4), 4, 0)      '中分類CD, numeric(4,0)
+            End If
+            xSql = xSql & " )"
+            For xIdx = 1 To UBound(xSelDaiChuBunruiTbl, 1)
+                xSql = xSql & " OR ([M_企業食材].[大分類CD] = ?"
+                Call xParameterList.AddNumeric(Mid(xSelDaiChuBunruiTbl(xIdx),9,4), 4, 0)        '大分類CD, numeric(4,0)
+                If Cint(Mid(xSelDaiChuBunruiTbl(xIdx),13,4)) <> 0 Then
+                    xSql = xSql & " AND [M_企業食材].[中分類CD] = ?"
+                    Call xParameterList.AddNumeric(Mid(xSelDaiChuBunruiTbl(xIdx),13,4), 4, 0)       '中分類CD, numeric(4,0)
+                End If
+                xSql = xSql & " )"
+            Next
+            xSql = xSql & " ) "
+        End If
+        '半製品区分
+        If apintHanseihinKbn <> P_CON_HANSEIHIN_KBN_ALL Then
+            xSql = xSql & " AND [M_企業食材].[半製品区分] = ?"
+            Call xParameterList.AddNumeric(apintHanseihinKbn, 1, 0)         '半製品区分, numeric(1,0)
+        End If
+        '食材CD
+        Select Case apintShokuzaiCodeMethod
+        Case G_CON_SHITEI_METHOD_VALUE
+            '値指定
+            If apstrShokuzaiCodeFrom <> "" Then
+                xSql = xSql & " AND [M_企業食材].[企業食材CD] = ?"
+                Call xParameterList.AddVarchar(apstrShokuzaiCodeFrom, 13)         '企業食材CD, Varchar(13)
+            End If
+        Case G_CON_SHITEI_METHOD_MULTIPLE
+            '複数指定
+            If apstrShokuzaiCode <> "" Then
+                apstrShokuzaiCode = Replace(apstrShokuzaiCode, vbLf, ",")
+                xstrArrTemp = Split(apstrShokuzaiCode, ",")
+                
+                xSql = xSql & " AND   [M_企業食材].[企業食材CD] IN ("
+                For xIdx = 0 To UBound(xstrArrTemp)
+                    If xIdx = 0 Then
+                        xSql = xSql & "?"
+                    Else
+                        xSql = xSql & ", ?"
+                    End If
+                    Call xParameterList.AddVarchar(Trim(xstrArrTemp(xIdx)), 13) '企業食材CD…Varchar(13)
+                Next
+                xSql = xSql & ") "
+            End If
+        Case G_CON_SHITEI_METHOD_PREFIX_SEARCH
+            '前方一致
+            If apstrShokuzaiCodeFrom <> "" Then
+                xSql = xSql & " AND [M_企業食材].[企業食材CD] LIKE ?"
+                Call xParameterList.AddVarchar(apstrShokuzaiCodeFrom & "%", 14)         '企業食材CD, Varchar(13)
+            End If
+        Case G_CON_SHITEI_METHOD_RANGE
+            '範囲指定
+            If apstrShokuzaiCodeFrom <> "" Then
+                xSql = xSql & " AND [M_企業食材].[企業食材CD] >= ?"
+                Call xParameterList.AddVarchar(apstrShokuzaiCodeFrom, 13)         '企業食材CD, Varchar(13)
+            End If
+            If apstrShokuzaiCodeTo <> "" Then
+                xSql = xSql & " AND [M_企業食材].[企業食材CD] <= ?"
+                Call xParameterList.AddVarchar(apstrShokuzaiCodeTo, 13)         '企業食材CD, Varchar(13)
+            End If
+        End Select
+        '食材名称
+        If apstrShokuzaiName <> "" Then
+            xSql = xSql & " AND ([M_企業食材].[企業食材名称] LIKE ?"
+            xSql = xSql & " OR [M_企業食材].[企業食材ｶﾅ名称] LIKE ?)"
+            Call xParameterList.AddVarchar("%" & apstrShokuzaiName & "%", 52)         '企業食材名称, Varchar(50)
+            Call xParameterList.AddVarchar("%" & apstrShokuzaiName & "%", 52)         '企業食材ｶﾅ名称, Varchar(50)
+        End If        
+        'ロス管理区分
+        Select Case apintLossKbn 
+        Case P_CON_KBN_LOSS_KANRI_ALL
+            If apintShoriMode = P_CON_SHORI_MODE_LOSSRATE Then
+                xSql = xSql & "   AND [M_企業食材].[ロス管理対象区分] IN (1,2)"
+            End If
+        Case P_CON_KBN_LOSS_KANRI_HAIKI_TANAOROSHI
+            xSql = xSql & "   AND [M_企業食材].[ロス管理対象区分] = 1"
+        Case P_CON_KBN_LOSS_KANRI_HAIKI
+            xSql = xSql & "   AND [M_企業食材].[ロス管理対象区分] = 2"
+        End Select
+
+    End If
+
+    xSql = xSql & " ) AS 在庫照会_店舗部門"
+    xSql = xSql & "   ON 在庫照会_店舗部門.[企業CD] = [G_在庫F].[企業CD]"
+    xSql = xSql & "  AND 在庫照会_店舗部門.[店舗CD] = [G_在庫F].[店舗CD]"
+    xSql = xSql & "  AND 在庫照会_店舗部門.[部門CD] = [G_在庫F].[部門CD]"
+
+
+    '★参考★ INNER JOIN：afInsertWork_MeisaiSearch_Shokuzai の登録予定データ
+    xSql = xSql & " INNER JOIN ("
+
+    xSql = xSql & "   SELECT DISTINCT"
+    xSql = xSql & "     TMP_在庫情報.[企業CD]"
+    xSql = xSql & "   , TMP_在庫情報.[企業食材CD]"
+    xSql = xSql & "     FROM [G_在庫F] AS TMP_在庫情報 WITH(NOLOCK)"
+    If (apintShoriMode = P_CON_SHORI_MODE_ZAIKOKAITEN) And (apintKijunTenpo <> 0) Then
+        '在庫回転期間 かつ 基準店舗が選択されている場合 ⇒ 基準店舗で利用可能な食材のみを抽出
+        Set xObjArgument = New Argument_TenpoShiyoShokuzai
+        xObjArgument.Select_KigyoItem = True
+        xObjArgument.Select_ShiiresakiItem = True
+        xTenpoCd = cfGetTenpoCd_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, "", aplngSelKigyoCd, apintKijunTenpo, apblnConst_DebugMode)
+        
+        xSql = xSql & "  INNER JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument)
+        xSql = xSql & "      ) AS SHYOKUZAI"
+        xSql = xSql & "     ON SHYOKUZAI.企業CD = TMP_在庫情報.[企業CD]"
+        xSql = xSql & "    AND SHYOKUZAI.店舗CD = ?"
+        xSql = xSql & "    AND SHYOKUZAI.企業食材CD = TMP_在庫情報.[企業食材CD]"
+        xSql = xSql & "    AND SHYOKUZAI.開始日 <= ?"
+        xSql = xSql & "    AND SHYOKUZAI.終了日 > ?"
+        xSql = xSql & "    AND SHYOKUZAI.取扱終了日_在庫 >= ?"
+        Call xParameterList.AddNumeric(xTenpoCd, 4, 0)          '店舗CD, numeric(4,0)
+        Call xParameterList.AddVarchar(apdateKijun, 10)         '基準日, varchar(10)
+        Call xParameterList.AddVarchar(apdateKijun, 10)         '基準日, varchar(10)
+        Call xParameterList.AddVarchar(apdateKijun, 10)         '基準日, varchar(10)
+    End If
+    xSql = xSql & "   INNER JOIN M_企業食材 WITH (NOLOCK)"
+    xSql = xSql & "      ON [M_企業食材].[企業CD] = TMP_在庫情報.[企業CD]"
+    xSql = xSql & "     AND [M_企業食材].[企業食材CD] = TMP_在庫情報.[企業食材CD]"
+    xSql = xSql & "   WHERE TMP_在庫情報.[企業CD] = ? "
+    Call xParameterList.AddNumeric(aplngSelKigyoCd, 8, 0)         '企業CD, numeric(8,0)
+    If (apintShoriMode = P_CON_SHORI_MODE_ZAIKOKAITEN) Then
+        xSql = xSql & " AND NOT ([M_企業食材].[ロス管理対象区分] = 0 AND [M_企業食材].[半製品区分] = 1)"
+    End If
+    '動きがあるデータのみ取得
+    If apstrShimeNextNengetsu >= apstrGatsudoDateFrom Then
+        xSql = xSql & "   AND (   TMP_在庫情報.前月末棚卸数 <> 0"
+        xSql = xSql & "        OR TMP_在庫情報.当月仕入入庫数 <> 0"
+        xSql = xSql & "        OR TMP_在庫情報.当月本部移動入庫数 <> 0"
+        xSql = xSql & "        OR TMP_在庫情報.当月移動入庫数 <> 0"
+        xSql = xSql & "        OR TMP_在庫情報.当月生産入庫数 <> 0"
+        xSql = xSql & "        OR TMP_在庫情報.当月移動出庫数 <> 0"
+        xSql = xSql & "        OR TMP_在庫情報.当月売上出庫数 <> 0"
+        xSql = xSql & "        OR TMP_在庫情報.当月入力出庫数 <> 0"
+        xSql = xSql & "        OR TMP_在庫情報.当月ﾒﾆｭｰ廃棄数 <> 0"
+        xSql = xSql & "        OR TMP_在庫情報.当月食材廃棄数 <> 0"
+        xSql = xSql & "        OR TMP_在庫情報.当月棚卸出庫数 <> 0"
+        xSql = xSql & "        OR TMP_在庫情報.当月生産出庫数 <> 0"
+        xSql = xSql & "       )"
+    Else
+        xSql = xSql & "   AND (  (TMP_在庫情報.前月末棚卸数 "
+        xSql = xSql & "           + TMP_在庫情報.当月仕入入庫数 "
+        xSql = xSql & "           + TMP_在庫情報.当月本部移動入庫数 "
+        xSql = xSql & "           + TMP_在庫情報.当月移動入庫数 "
+        xSql = xSql & "           + TMP_在庫情報.当月生産入庫数 "
+        xSql = xSql & "           + TMP_在庫情報.当月移動出庫数 "
+        xSql = xSql & "           + TMP_在庫情報.当月売上出庫数 "
+        xSql = xSql & "           + TMP_在庫情報.当月入力出庫数 "
+        xSql = xSql & "           + TMP_在庫情報.当月ﾒﾆｭｰ廃棄数 "
+        xSql = xSql & "           + TMP_在庫情報.当月食材廃棄数 "
+        xSql = xSql & "           + TMP_在庫情報.当月棚卸出庫数 "
+        xSql = xSql & "           + TMP_在庫情報.当月生産出庫数 ) <> 0"
+        xSql = xSql & "        OR TMP_在庫情報.翌月仕入入庫数 <> 0"
+        xSql = xSql & "        OR TMP_在庫情報.翌月本部移動入庫数 <> 0"
+        xSql = xSql & "        OR TMP_在庫情報.翌月移動入庫数 <> 0"
+        xSql = xSql & "        OR TMP_在庫情報.翌月生産入庫数 <> 0"
+        xSql = xSql & "        OR TMP_在庫情報.翌月移動出庫数 <> 0"
+        xSql = xSql & "        OR TMP_在庫情報.翌月売上出庫数 <> 0"
+        xSql = xSql & "        OR TMP_在庫情報.翌月入力出庫数 <> 0"
+        xSql = xSql & "        OR TMP_在庫情報.翌月ﾒﾆｭｰ廃棄数 <> 0"
+        xSql = xSql & "        OR TMP_在庫情報.翌月食材廃棄数 <> 0"
+        xSql = xSql & "        OR TMP_在庫情報.翌月棚卸出庫数 <> 0"
+        xSql = xSql & "        OR TMP_在庫情報.翌月生産出庫数 <> 0"
+        xSql = xSql & "       )"
+    End If
+    '【検索条件】
+    '食材大中分類CD
+    xSelDaiChuBunruiTbl = Split(apstrSelShokuzaiBunrui,",",-1,1)
+    If xSelDaiChuBunruiTbl(0) <> "0" Then
+        xSql = xSql & " AND (([M_企業食材].[大分類CD] = ?"
+        Call xParameterList.AddNumeric(Mid(xSelDaiChuBunruiTbl(0),9,4), 4, 0)       '大分類CD, numeric(4,0)
+        If Cint(Mid(xSelDaiChuBunruiTbl(0),13,4)) <> 0 Then
+            xSql = xSql & " AND [M_企業食材].[中分類CD] = ?"
+            Call xParameterList.AddNumeric(Mid(xSelDaiChuBunruiTbl(xIdx),13,4), 4, 0)       '中分類CD, numeric(4,0)
+        End If
+        xSql = xSql & " )"
+        For xIdx = 1 To UBound(xSelDaiChuBunruiTbl, 1)
+            xSql = xSql & " OR ([M_企業食材].[大分類CD] = ?"
+            Call xParameterList.AddNumeric(Mid(xSelDaiChuBunruiTbl(xIdx),9,4), 4, 0)        '大分類CD, numeric(4,0)
+            If Cint(Mid(xSelDaiChuBunruiTbl(xIdx),13,4)) <> 0 Then
+                xSql = xSql & " AND [M_企業食材].[中分類CD] = ?"
+                Call xParameterList.AddNumeric(Mid(xSelDaiChuBunruiTbl(xIdx),13,4), 4, 0)       '中分類CD, numeric(4,0)
+            End If
+            xSql = xSql & " )"
+        Next
+        xSql = xSql & " ) "
+    End If
+    '半製品区分
+    If apintHanseihinKbn <> P_CON_HANSEIHIN_KBN_ALL Then
+        xSql = xSql & " AND [M_企業食材].[半製品区分] = ?"
+        Call xParameterList.AddNumeric(apintHanseihinKbn, 1, 0)         '半製品区分, numeric(1,0)
+    End If
+    '食材CD
+    Select Case apintShokuzaiCodeMethod
+    Case G_CON_SHITEI_METHOD_VALUE
+        '値指定
+        If apstrShokuzaiCodeFrom <> "" Then
+            xSql = xSql & " AND [M_企業食材].[企業食材CD] = ?"
+            Call xParameterList.AddVarchar(apstrShokuzaiCodeFrom, 13)         '企業食材CD, Varchar(13)
+        End If
+    Case G_CON_SHITEI_METHOD_MULTIPLE
+        '複数指定
+        If apstrShokuzaiCode <> "" Then
+            apstrShokuzaiCode = Replace(apstrShokuzaiCode, vbLf, ",")
+            xstrArrTemp = Split(apstrShokuzaiCode, ",")
+            
+            xSql = xSql & " AND   [M_企業食材].[企業食材CD] IN ("
+            For xIdx = 0 To UBound(xstrArrTemp)
+                If xIdx = 0 Then
+                    xSql = xSql & "?"
+                Else
+                    xSql = xSql & ", ?"
+                End If
+                Call xParameterList.AddVarchar(Trim(xstrArrTemp(xIdx)), 13)    '企業食材CD…Varchar(13)
+            Next
+            xSql = xSql & ") "
+        End If
+        Case G_CON_SHITEI_METHOD_PREFIX_SEARCH
+            '前方一致
+            If apstrShokuzaiCodeFrom <> "" Then
+                xSql = xSql & " AND [M_企業食材].[企業食材CD] LIKE ?"
+                Call xParameterList.AddVarchar(apstrShokuzaiCodeFrom & "%", 14)         '企業食材CD, Varchar(13)
+            End If
+        Case G_CON_SHITEI_METHOD_RANGE
+            '範囲指定
+            If apstrShokuzaiCodeFrom <> "" Then
+                xSql = xSql & " AND [M_企業食材].[企業食材CD] >= ?"
+                Call xParameterList.AddVarchar(apstrShokuzaiCodeFrom, 13)         '企業食材CD, Varchar(13)
+            End If
+            If apstrShokuzaiCodeTo <> "" Then
+                xSql = xSql & " AND [M_企業食材].[企業食材CD] <= ?"
+                Call xParameterList.AddVarchar(apstrShokuzaiCodeTo, 13)         '企業食材CD, Varchar(13)
+            End If
+    End Select
+    '食材名称
+    If apstrShokuzaiName <> "" Then
+        xSql = xSql & " AND ([M_企業食材].[企業食材名称] LIKE ?"
+        xSql = xSql & " OR [M_企業食材].[企業食材ｶﾅ名称] LIKE ?)"
+        Call xParameterList.AddVarchar("%" & apstrShokuzaiName & "%", 52)         '企業食材名称, Varchar(50)
+        Call xParameterList.AddVarchar("%" & apstrShokuzaiName & "%", 52)         '企業食材ｶﾅ名称, Varchar(50)
+    End If
+    'ロス管理区分
+    Select Case apintLossKbn 
+        Case P_CON_KBN_LOSS_KANRI_ALL
+            If apintShoriMode = P_CON_SHORI_MODE_LOSSRATE Then
+                xSql = xSql & "   AND [M_企業食材].[ロス管理対象区分] IN (1,2)"
+            End If
+        Case P_CON_KBN_LOSS_KANRI_HAIKI_TANAOROSHI
+            xSql = xSql & "   AND [M_企業食材].[ロス管理対象区分] = 1"
+        Case P_CON_KBN_LOSS_KANRI_HAIKI
+            xSql = xSql & "   AND [M_企業食材].[ロス管理対象区分] = 2"
+    End Select
+
+    xSql = xSql & " ) AS 在庫照会_食材"
+    xSql = xSql & "   ON 在庫照会_食材.[企業CD]     = [G_在庫F].[企業CD]"
+    xSql = xSql & "  AND 在庫照会_食材.[企業食材CD] = [G_在庫F].[企業食材CD]"
+
     'WHERE句
     xSql = xSql & " WHERE [G_在庫F].[企業CD] = ?"
     Call xParameterList.AddNumeric(aplngSelKigyoCd, 8, 0)   '企業CD, numeric(8,0)
-
-    'TODO
-    ' ・ afInsertWork_MeisaiSearch_TenpoBumon（WTG_在庫照会_店舗部門）の抽出条件
-    '     - 在庫回転期間 検索実行時
-    '        → M_店舗(部門CD=0も含む）を抽出
-    '     - それ以外
-    '        → G_在庫F を抽出
-    ' ・ afInsertWork_MeisaiSearch_Shokuzai（WTG_在庫照会_食材）の抽出条件
-    '    → G_在庫F を抽出
+    '動きがあるデータのみ登録
+    If apstrShimeNextNengetsu >= apstrGatsudoDateFrom Then
+        xSql = xSql & "   AND (   [G_在庫F].前月末棚卸数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].当月仕入入庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].当月本部移動入庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].当月移動入庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].当月生産入庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].当月移動出庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].当月売上出庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].当月入力出庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].当月ﾒﾆｭｰ廃棄数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].当月食材廃棄数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].当月棚卸出庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].当月生産出庫数 <> 0"
+        xSql = xSql & "       )"
+    Else
+        xSql = xSql & "   AND (  ([G_在庫F].前月末棚卸数 "
+        xSql = xSql & "           + [G_在庫F].当月仕入入庫数 "
+        xSql = xSql & "           + [G_在庫F].当月本部移動入庫数 "
+        xSql = xSql & "           + [G_在庫F].当月移動入庫数 "
+        xSql = xSql & "           + [G_在庫F].当月生産入庫数 "
+        xSql = xSql & "           + [G_在庫F].当月移動出庫数 "
+        xSql = xSql & "           + [G_在庫F].当月売上出庫数 "
+        xSql = xSql & "           + [G_在庫F].当月入力出庫数 "
+        xSql = xSql & "           + [G_在庫F].当月ﾒﾆｭｰ廃棄数 "
+        xSql = xSql & "           + [G_在庫F].当月食材廃棄数 "
+        xSql = xSql & "           + [G_在庫F].当月棚卸出庫数 "
+        xSql = xSql & "           + [G_在庫F].当月生産出庫数 ) <> 0"
+        xSql = xSql & "        OR [G_在庫F].翌月仕入入庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].翌月本部移動入庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].翌月移動入庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].翌月生産入庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].翌月移動出庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].翌月売上出庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].翌月入力出庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].翌月ﾒﾆｭｰ廃棄数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].翌月食材廃棄数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].翌月棚卸出庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].翌月生産出庫数 <> 0"
+        xSql = xSql & "       )"
+    End If
 
     'INSERT実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_ZaikoTankaWorkData_Jisseki(ajax_kick_zaikoTankaBatch.asp)")
     Select Case xDBResult.Code
     Case SQL_SUCCESS
+        rWorkCount = xDBResult.RecordCnt
     Case Else
         'SQL_NG
         If xDBResult.IsSystemRetryPossible() Then
