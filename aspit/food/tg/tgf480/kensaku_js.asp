@@ -3115,10 +3115,6 @@ function asKickZaikoTankaBatch(vShoriMode, vDataMap, vExeKickDateTime, vCallBack
                 default:
                     afShowMessage("<% Response.Write MSG_ERR001 %>");
                     asToggleDivKensaku(false);
-                    <%If apblnConst_DebugMode Then%>
-                    <%'エラー内容をメッセージ部に表示 '%>
-                    $("#spanJyokenMessage").html(text);
-                    <%End If%>
                     break;
             }
         }
