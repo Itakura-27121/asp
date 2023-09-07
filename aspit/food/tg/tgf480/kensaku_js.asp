@@ -751,22 +751,23 @@ function asMeisaiSearch() {
     $("img[name=imgBackToPreUrl]").hide();
     <%' ajaxWait画像を表示 '%>
     afAjaxWaitShow()
-    <%'パラメータ取得 '%>
     
     switch ($("#hidShoriMode").val()) {
     case "<% = P_CON_SHORI_MODE_ZAIKOKAITEN %>":
+        
+        <%'パラメータ取得 '%>
+        var xDataMap = apKensakuParameter.getDataMap();
+        var xTenpoBumonList = [];
+        $("#idTenpoBumonSelector").children().each(function(){
+            xTenpoBumonList.push($(this).val());
+        });
+        xDataMap["strTenpoBumonList"] = xTenpoBumonList.join(",");
+        xDataMap["selKigyoName"] = afAjaxSearch_EscapeSJIS($("*[name=selKigyo] [value= '"+ $("#idKigyoSelector").val() +"']").text());
+        xDataMap["intFcMode"] = "<% = apintFcMode %>";
 
         <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に明細を表示する '%>
         var xCallback = function (vExeKickDateTime) {
-            var xDataMap = apKensakuParameter.getDataMap();
-
-            var xTenpoBumonList = [];
-            $("#idTenpoBumonSelector").children().each(function(){
-                xTenpoBumonList.push($(this).val());
-            });
-            xDataMap["strTenpoBumonList"] = xTenpoBumonList.join(",");
-            xDataMap["selKigyoName"] = afAjaxSearch_EscapeSJIS($("*[name=selKigyo] [value= '"+ $("#idKigyoSelector").val() +"']").text());
-            xDataMap["intFcMode"] = "<% = apintFcMode %>";
+            <%'パラメータ取得 '%>
             xDataMap["strExeKickDateTime"] = vExeKickDateTime;  <%' バッチ実行日時は在庫単価計算ワーク取得に必要 '%>
             asDebugShowMap(xDataMap, "asMeisaiSearch")
         
@@ -786,21 +787,24 @@ function asMeisaiSearch() {
         };
 
         <%' 在庫単価計算共通バッチ実行 '%>
-        asKickZaikoTankaBatch(null, xCallback);
+        asKickZaikoTankaBatch("<% = P_CON_SHORI_MODE_ZAIKOKAITEN %>", xDataMap, null, xCallback);
         break;
     case "<% = P_CON_SHORI_MODE_LOSSRATE %>":
 
+        <%'パラメータ取得 '%>
+        var xDataMap = apKensakuParameter.getDataMap();
+        xDataMap["intMeisaiGyoKbn"] = $("input[name=rdoMeisaiGyoKbn]:checked").val();
+        xDataMap["intMeisaiValueKbn"] = $("input[name=rdoMeisaiValueKbn]:checked").val();
+        xDataMap["intHyojijun"] = $("#selHyojijun").val();
+        xDataMap["intSortMode"] = $("#selSortMode").val();
+        xDataMap["lngLossRate"] = $("#txtLossRate").val();
+        xDataMap["selKigyoName"] = afAjaxSearch_EscapeSJIS($("*[name=selKigyo] [value= '"+ $("#idKigyoSelector").val() +"']").text());
+        xDataMap["intFcMode"] = "<% = apintFcMode %>";
+        xDataMap["idBumonSelector"] = afAjaxSearch_EscapeSJIS($("#idBumonSelector").val().join());
+
         <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に明細を表示する '%>
         var xCallback = function (vExeKickDateTime) {
-            var xDataMap = apKensakuParameter.getDataMap();
-            xDataMap["intMeisaiGyoKbn"] = $("input[name=rdoMeisaiGyoKbn]:checked").val();
-            xDataMap["intMeisaiValueKbn"] = $("input[name=rdoMeisaiValueKbn]:checked").val();
-            xDataMap["intHyojijun"] = $("#selHyojijun").val();
-            xDataMap["intSortMode"] = $("#selSortMode").val();
-            xDataMap["lngLossRate"] = $("#txtLossRate").val();
-            xDataMap["selKigyoName"] = afAjaxSearch_EscapeSJIS($("*[name=selKigyo] [value= '"+ $("#idKigyoSelector").val() +"']").text());
-            xDataMap["intFcMode"] = "<% = apintFcMode %>";
-            xDataMap["idBumonSelector"] = afAjaxSearch_EscapeSJIS($("#idBumonSelector").val().join());
+            <%'パラメータ取得 '%>
             xDataMap["strExeKickDateTime"] = vExeKickDateTime;  <%' バッチ実行日時は在庫単価計算ワーク取得に必要 '%>
             asDebugShowMap(xDataMap, "asMeisaiSearch");
             <%' 明細Divをクリア '%>
@@ -819,39 +823,42 @@ function asMeisaiSearch() {
         };
     
         <%' 在庫単価計算共通バッチ実行 '%>
-        asKickZaikoTankaBatch(null, xCallback);
+        asKickZaikoTankaBatch("<% = P_CON_SHORI_MODE_LOSSRATE %>", xDataMap, null, xCallback);
         break;
     case "<% = P_CON_SHORI_MODE_NYUSHUKKO %>":
-    
+
+        <%'パラメータ取得 '%>
+        if ($("#hidSenniFlg").val() == 1) {
+            var xDataMap = {};
+            xDataMap["intPreShoriMode"] = $("#hidPreShoriMode").val();
+            xDataMap["intSenniFlg"] = 1;
+            xDataMap["intShukeiFlg"] = 0;
+            xDataMap["intMeisaiGyoKbn"] = $("#hidMeisaiGyoKbn").val();
+            xDataMap["intMeisaiValueKbn"] = $("#hidMeisaiValueKbn").val();  
+            xDataMap["intTenpoCd"] = $("#hidTenpoCd").val(); 
+            xDataMap["intBumonCd"] = $("#hidBumonCd").val();
+            xDataMap["strShokuzaiCd"] = $("#hidShokuzaiCd").val();
+            xDataMap["strKijunDate"] = $("#hidKijunDate").val();
+            xDataMap["intKijunTenpo"] = $("#hidKijunTenpo").val();
+            xDataMap["intKijunBumon"] = $("#hidKijunBumon").val();
+            xDataMap["strKijunTenpoName"] = afAjaxSearch_EscapeSJIS($("#hidKijunTenpoName").val());
+            xDataMap["strKijunBumonName"] = afAjaxSearch_EscapeSJIS($("#hidKijunBumonName").val());
+            xDataMap["rdoDateMode"] = $("#hidTargetDateKbn").val();
+            xDataMap["hidTargetDateFrom"] = $("#hidTargetDateFrom").val();
+            xDataMap["hidTargetDateTo"] = $("#hidTargetDateTo").val();
+        } else {
+            $("img[name=imgBackToPreUrl]").hide();
+            var xDataMap = apKensakuParameter.getDataMap();
+            xDataMap["intMeisaiGyoKbn"] = $("input[name=rdoMeisaiGyoKbn]:checked").val();
+            xDataMap["intMeisaiValueKbn"] = $("input[name=rdoMeisaiValueKbn]:checked").val();
+            xDataMap["idBumonSelector"] = afAjaxSearch_EscapeSJIS($("#idBumonSelector").val().join());
+        }
+        xDataMap["selKigyoName"] = afAjaxSearch_EscapeSJIS($("*[name=selKigyo] [value= '"+ $("#idKigyoSelector").val() +"']").text());
+        xDataMap["intFcMode"] = "<% = apintFcMode %>";
+
         <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に明細を表示する '%>
         var xCallback = function (vExeKickDateTime) {
-            if ($("#hidSenniFlg").val() == 1) {
-                var xDataMap = {};
-                xDataMap["intPreShoriMode"] = $("#hidPreShoriMode").val();
-                xDataMap["intSenniFlg"] = 1;
-                xDataMap["intShukeiFlg"] = 0;
-                xDataMap["intMeisaiGyoKbn"] = $("#hidMeisaiGyoKbn").val();
-                xDataMap["intMeisaiValueKbn"] = $("#hidMeisaiValueKbn").val();  
-                xDataMap["intTenpoCd"] = $("#hidTenpoCd").val(); 
-                xDataMap["intBumonCd"] = $("#hidBumonCd").val();
-                xDataMap["strShokuzaiCd"] = $("#hidShokuzaiCd").val();
-                xDataMap["strKijunDate"] = $("#hidKijunDate").val();
-                xDataMap["intKijunTenpo"] = $("#hidKijunTenpo").val();
-                xDataMap["intKijunBumon"] = $("#hidKijunBumon").val();
-                xDataMap["strKijunTenpoName"] = afAjaxSearch_EscapeSJIS($("#hidKijunTenpoName").val());
-                xDataMap["strKijunBumonName"] = afAjaxSearch_EscapeSJIS($("#hidKijunBumonName").val());
-                xDataMap["rdoDateMode"] = $("#hidTargetDateKbn").val();
-                xDataMap["hidTargetDateFrom"] = $("#hidTargetDateFrom").val();
-                xDataMap["hidTargetDateTo"] = $("#hidTargetDateTo").val();
-            } else {
-                $("img[name=imgBackToPreUrl]").hide();
-                var xDataMap = apKensakuParameter.getDataMap();
-                xDataMap["intMeisaiGyoKbn"] = $("input[name=rdoMeisaiGyoKbn]:checked").val();
-                xDataMap["intMeisaiValueKbn"] = $("input[name=rdoMeisaiValueKbn]:checked").val();
-                xDataMap["idBumonSelector"] = afAjaxSearch_EscapeSJIS($("#idBumonSelector").val().join());
-            }
-            xDataMap["selKigyoName"] = afAjaxSearch_EscapeSJIS($("*[name=selKigyo] [value= '"+ $("#idKigyoSelector").val() +"']").text());
-            xDataMap["intFcMode"] = "<% = apintFcMode %>";
+            <%'パラメータ取得 '%>
             xDataMap["strExeKickDateTime"] = vExeKickDateTime;  <%' バッチ実行日時は在庫単価計算ワーク取得に必要 '%>
             asDebugShowMap(xDataMap, "asMeisaiSearch")
             <%' 明細Divをクリア '%>
@@ -870,7 +877,7 @@ function asMeisaiSearch() {
         };
 
         <%' 在庫単価計算共通バッチ実行 '%>
-        asKickZaikoTankaBatch(null, xCallback);
+        asKickZaikoTankaBatch("<% = P_CON_SHORI_MODE_NYUSHUKKO %>", xDataMap, null, xCallback);
         break;
     }
 }
@@ -2337,30 +2344,32 @@ function asMeisaiPreview_LossRate() {
     $("img[name=imgBackToPreUrl]").hide();
     <%' ajaxWait画像を表示 '%>
     afAjaxWaitShow();
+    
+    <%'パラメータ取得 '%>
+    if ($("#hidSenniFlg") == 1) {
+        var xDataMap = {};
+        xDataMap["intMeisaiGyoKbn"] = $("#intMeisaiGyoKbn").val();
+        xDataMap["intMeisaiValueKbn"] = $("#intMeisaiValueKbn").val();
+        xDataMap["intHyojijun"] = 1;
+        xDataMap["intSortMode"] = 1;
+    } else {
+        var xDataMap = apKensakuParameter.getDataMap();
+        xDataMap["intMeisaiGyoKbn"] = $("input[name=rdoMeisaiGyoKbn]:checked").val();
+        xDataMap["intMeisaiValueKbn"] = $("input[name=rdoMeisaiValueKbn]:checked").val();
+        xDataMap["intHyojijun"] = $("#selHyojijun").val();
+        xDataMap["intSortMode"] = $("#selSortMode").val();
+        xDataMap["idBumonSelector"] = afAjaxSearch_EscapeSJIS($("#idBumonSelector").val().join());
+        xDataMap["lngLossRate"] =  $("#txtLossRate").val();
+    }
+    xDataMap["strLogName"] = $("#strLogName").val();
+    xDataMap["strSourceId"] = "MEISAI_PREVIEW";
+    xDataMap["hidPage"] = csLoadCookie("hidPage");
+    xDataMap["hidDate"] = csLoadCookie("hidDate");
+    xDataMap["hidTime"] = csLoadCookie("hidTime");
 
-    <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に明細を表示する '%>
+    <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に帳票を表示する '%>
     var xCallback = function (vExeKickDateTime) {
         <%'パラメータ取得 '%>
-        if ($("#hidSenniFlg") == 1) {
-            var xDataMap = {};
-            xDataMap["intMeisaiGyoKbn"] = $("#intMeisaiGyoKbn").val();
-            xDataMap["intMeisaiValueKbn"] = $("#intMeisaiValueKbn").val();
-            xDataMap["intHyojijun"] = 1;
-            xDataMap["intSortMode"] = 1;
-        } else {
-            var xDataMap = apKensakuParameter.getDataMap();
-            xDataMap["intMeisaiGyoKbn"] = $("input[name=rdoMeisaiGyoKbn]:checked").val();
-            xDataMap["intMeisaiValueKbn"] = $("input[name=rdoMeisaiValueKbn]:checked").val();
-            xDataMap["intHyojijun"] = $("#selHyojijun").val();
-            xDataMap["intSortMode"] = $("#selSortMode").val();
-            xDataMap["idBumonSelector"] = afAjaxSearch_EscapeSJIS($("#idBumonSelector").val().join());
-            xDataMap["lngLossRate"] =  $("#txtLossRate").val();
-        }
-        xDataMap["strLogName"] = $("#strLogName").val();
-        xDataMap["strSourceId"] = "MEISAI_PREVIEW";
-        xDataMap["hidPage"] = csLoadCookie("hidPage");
-        xDataMap["hidDate"] = csLoadCookie("hidDate");
-        xDataMap["hidTime"] = csLoadCookie("hidTime");
         xDataMap["strExeKickDateTime"] = vExeKickDateTime;  <%' バッチ実行日時は在庫単価計算ワーク取得に必要 '%>
         asDebugShowMap(xDataMap, "asMeisaiPreview");
         <%' 明細Divをクリア '%>
@@ -2419,7 +2428,7 @@ function asMeisaiPreview_LossRate() {
     };
 
     <%' 在庫単価計算共通バッチ実行 '%>
-    asKickZaikoTankaBatch(null, xCallback);
+    asKickZaikoTankaBatch("<% = P_CON_SHORI_MODE_LOSSRATE %>", xDataMap, null, xCallback);
 }
 
 
@@ -2540,39 +2549,41 @@ function asMeisaiPreview_Nyushukko() {
     $("img[name=imgBackToPreUrl]").hide();
     <%' ajaxWait画像を表示 '%>
     afAjaxWaitShow()
+    
+    <%'パラメータ取得 '%>
+    if ($("#hidSenniFlg").val() == 1) {
+        var xDataMap = {};
+        xDataMap["intPreShoriMode"] = $("#hidPreShoriMode").val();
+        xDataMap["intSenniFlg"] = 1;
+        xDataMap["intShukeiFlg"] = 0;
+        xDataMap["intMeisaiGyoKbn"] = $("#hidMeisaiGyoKbn").val();
+        xDataMap["intMeisaiValueKbn"] = $("#hidMeisaiValueKbn").val();  
+        xDataMap["intTenpoCd"] = $("#hidTenpoCd").val(); 
+        xDataMap["intBumonCd"] = $("#hidBumonCd").val();
+        xDataMap["strShokuzaiCd"] = $("#hidShokuzaiCd").val();
+        xDataMap["strKijunDate"] = $("#hidKijunDate").val();
+        xDataMap["intKijunTenpo"] = $("#hidKijunTenpo").val();
+        xDataMap["intKijunBumon"] = $("#hidKijunBumon").val();
+        xDataMap["strKijunTenpoName"] = afAjaxSearch_EscapeSJIS($("#hidKijunTenpoName").val());
+        xDataMap["strKijunBumonName"] = afAjaxSearch_EscapeSJIS($("#hidKijunBumonName").val());
+        xDataMap["rdoDateMode"] = $("#hidTargetDateKbn").val();
+        xDataMap["hidTargetDateFrom"] = $("#hidTargetDateFrom").val();
+        xDataMap["hidTargetDateTo"] = $("#hidTargetDateTo").val();
+    } else {
+        $("img[name=imgBackToPreUrl]").hide();
+        var xDataMap = apKensakuParameter.getDataMap();
+        xDataMap["intMeisaiGyoKbn"] = $("input[name=rdoMeisaiGyoKbn]:checked").val();
+        xDataMap["intMeisaiValueKbn"] = $("input[name=rdoMeisaiValueKbn]:checked").val();
+        xDataMap["idBumonSelector"] = afAjaxSearch_EscapeSJIS($("#idBumonSelector").val().join());
+    }
+    xDataMap["strSourceId"] = "MEISAI_PREVIEW";
+    xDataMap["hidPage"] = csLoadCookie("hidPage");
+    xDataMap["hidDate"] = csLoadCookie("hidDate");
+    xDataMap["hidTime"] = csLoadCookie("hidTime");
 
-    <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に明細を表示する '%>
+    <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に帳票を表示する '%>
     var xCallback = function (vExeKickDateTime) {
         <%'パラメータ取得 '%>
-        if ($("#hidSenniFlg").val() == 1) {
-            var xDataMap = {};
-            xDataMap["intPreShoriMode"] = $("#hidPreShoriMode").val();
-            xDataMap["intSenniFlg"] = 1;
-            xDataMap["intShukeiFlg"] = 0;
-            xDataMap["intMeisaiGyoKbn"] = $("#hidMeisaiGyoKbn").val();
-            xDataMap["intMeisaiValueKbn"] = $("#hidMeisaiValueKbn").val();  
-            xDataMap["intTenpoCd"] = $("#hidTenpoCd").val(); 
-            xDataMap["intBumonCd"] = $("#hidBumonCd").val();
-            xDataMap["strShokuzaiCd"] = $("#hidShokuzaiCd").val();
-            xDataMap["strKijunDate"] = $("#hidKijunDate").val();
-            xDataMap["intKijunTenpo"] = $("#hidKijunTenpo").val();
-            xDataMap["intKijunBumon"] = $("#hidKijunBumon").val();
-            xDataMap["strKijunTenpoName"] = afAjaxSearch_EscapeSJIS($("#hidKijunTenpoName").val());
-            xDataMap["strKijunBumonName"] = afAjaxSearch_EscapeSJIS($("#hidKijunBumonName").val());
-            xDataMap["rdoDateMode"] = $("#hidTargetDateKbn").val();
-            xDataMap["hidTargetDateFrom"] = $("#hidTargetDateFrom").val();
-            xDataMap["hidTargetDateTo"] = $("#hidTargetDateTo").val();
-        } else {
-            $("img[name=imgBackToPreUrl]").hide();
-            var xDataMap = apKensakuParameter.getDataMap();
-            xDataMap["intMeisaiGyoKbn"] = $("input[name=rdoMeisaiGyoKbn]:checked").val();
-            xDataMap["intMeisaiValueKbn"] = $("input[name=rdoMeisaiValueKbn]:checked").val();
-            xDataMap["idBumonSelector"] = afAjaxSearch_EscapeSJIS($("#idBumonSelector").val().join());
-        }
-        xDataMap["strSourceId"] = "MEISAI_PREVIEW";
-        xDataMap["hidPage"] = csLoadCookie("hidPage");
-        xDataMap["hidDate"] = csLoadCookie("hidDate");
-        xDataMap["hidTime"] = csLoadCookie("hidTime");
         xDataMap["strExeKickDateTime"] = vExeKickDateTime;  <%' バッチ実行日時は在庫単価計算ワーク取得に必要 '%>
         asDebugShowMap(xDataMap, "asMeisaiPreview")
         <%' 明細Divをクリア '%>
@@ -2631,7 +2642,7 @@ function asMeisaiPreview_Nyushukko() {
     };
 
     <%' 在庫単価計算共通バッチ実行 '%>
-    asKickZaikoTankaBatch(null, xCallback);
+    asKickZaikoTankaBatch("<% = P_CON_SHORI_MODE_NYUSHUKKO %>", xDataMap, null, xCallback);
 }
 
 <%'
@@ -2847,16 +2858,18 @@ function asMeisaiDownload_ZaikoKaiten() {
     <%' ajaxWait画像を表示 '%>
     afAjaxWaitShow();
 
-    <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に明細を表示する '%>
+    <%'パラメータ取得 '%>
+    var xDataMap = apKensakuParameter.getDataMap();
+    var xTenpoBumonList = [];
+    $("#idTenpoBumonSelector").children().each(function(){
+        xTenpoBumonList.push($(this).val());
+    });
+    xDataMap["strTenpoBumonList"] = xTenpoBumonList.join(",");
+    xDataMap["strSourceId"] = "MEISAI_DOWNLOAD";
+
+    <%' 在庫単価計算共通バッチ実行（待ち合わせ）後にダウンロードする '%>
     var xCallback = function (vExeKickDateTime) {
         <%'パラメータ取得 '%>
-        var xDataMap = apKensakuParameter.getDataMap();
-        var xTenpoBumonList = [];
-        $("#idTenpoBumonSelector").children().each(function(){
-            xTenpoBumonList.push($(this).val());
-        });
-        xDataMap["strTenpoBumonList"] = xTenpoBumonList.join(",");
-        xDataMap["strSourceId"] = "MEISAI_DOWNLOAD";
         xDataMap["strExeKickDateTime"] = vExeKickDateTime;  <%' バッチ実行日時は在庫単価計算ワーク取得に必要 '%>
         asDebugShowMap(xDataMap, "asMeisaiDownload_ZaikoKaiten");
         <%' 明細Div・ダウンロードDivをクリア '%>
@@ -2876,7 +2889,7 @@ function asMeisaiDownload_ZaikoKaiten() {
     };
 
     <%' 在庫単価計算共通バッチ実行 '%>
-    asKickZaikoTankaBatch(null, xCallback);
+    asKickZaikoTankaBatch("<% = P_CON_SHORI_MODE_ZAIKOKAITEN %>", xDataMap, null, xCallback);
 }
 
 <%'
@@ -2898,26 +2911,28 @@ function asMeisaiDownload_LossRate() {
     <%' ajaxWait画像を表示 '%>
     afAjaxWaitShow();
     
-    <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に明細を表示する '%>
+    <%'パラメータ取得 '%>
+    if ($("#hidSenniFlg") == 1) {
+        var xDataMap = {};
+        xDataMap["intMeisaiGyoKbn"] = $("#intMeisaiGyoKbn").val();
+        xDataMap["intMeisaiValueKbn"] = $("#intMeisaiValueKbn").val();
+        xDataMap["intHyojijun"] = 1;
+        xDataMap["intSortMode"] = 1;
+    } else {
+        var xDataMap = apKensakuParameter.getDataMap();
+        xDataMap["intMeisaiGyoKbn"] = $("input[name=rdoMeisaiGyoKbn]:checked").val();
+        xDataMap["intMeisaiValueKbn"] = $("input[name=rdoMeisaiValueKbn]:checked").val();
+        xDataMap["intHyojijun"] = $("#selHyojijun").val();
+        xDataMap["intSortMode"] = $("#selSortMode").val();
+        xDataMap["idBumonSelector"] = afAjaxSearch_EscapeSJIS($("#idBumonSelector").val().join());
+        xDataMap["lngLossRate"] =  $("#txtLossRate").val();
+    }
+    xDataMap["strLogName"] = $("#strLogName").val();
+    xDataMap["strSourceId"] = "MEISAI_DOWNLOAD";
+
+    <%' 在庫単価計算共通バッチ実行（待ち合わせ）後にダウンロードする '%>
     var xCallback = function (vExeKickDateTime) {
         <%'パラメータ取得 '%>
-        if ($("#hidSenniFlg") == 1) {
-            var xDataMap = {};
-            xDataMap["intMeisaiGyoKbn"] = $("#intMeisaiGyoKbn").val();
-            xDataMap["intMeisaiValueKbn"] = $("#intMeisaiValueKbn").val();
-            xDataMap["intHyojijun"] = 1;
-            xDataMap["intSortMode"] = 1;
-        } else {
-            var xDataMap = apKensakuParameter.getDataMap();
-            xDataMap["intMeisaiGyoKbn"] = $("input[name=rdoMeisaiGyoKbn]:checked").val();
-            xDataMap["intMeisaiValueKbn"] = $("input[name=rdoMeisaiValueKbn]:checked").val();
-            xDataMap["intHyojijun"] = $("#selHyojijun").val();
-            xDataMap["intSortMode"] = $("#selSortMode").val();
-            xDataMap["idBumonSelector"] = afAjaxSearch_EscapeSJIS($("#idBumonSelector").val().join());
-            xDataMap["lngLossRate"] =  $("#txtLossRate").val();
-        }
-        xDataMap["strLogName"] = $("#strLogName").val();
-        xDataMap["strSourceId"] = "MEISAI_DOWNLOAD";
         xDataMap["strExeKickDateTime"] = vExeKickDateTime;  <%' バッチ実行日時は在庫単価計算ワーク取得に必要 '%>
         asDebugShowMap(xDataMap, "asMeisaiDownload_LossRate");
         <%' 明細Div・ダウンロードDivをクリア '%>
@@ -2938,7 +2953,7 @@ function asMeisaiDownload_LossRate() {
     };
 
     <%' 在庫単価計算共通バッチ実行 '%>
-    asKickZaikoTankaBatch(null, xCallback);
+    asKickZaikoTankaBatch("<% = P_CON_SHORI_MODE_LOSSRATE %>", xDataMap, null, xCallback);
 }
 
 <%'
@@ -2959,36 +2974,38 @@ function asMeisaiDownload_Nyushukko() {
     $("img[name=imgBackToPreUrl]").hide();
     <%' ajaxWait画像を表示 '%>
     afAjaxWaitShow();
+    
+    <%'パラメータ取得 '%>
+    if ($("#hidSenniFlg").val() == 1) {
+        var xDataMap = {};
+        xDataMap["intPreShoriMode"] = $("#hidPreShoriMode").val();
+        xDataMap["intSenniFlg"] = 1;
+        xDataMap["intShukeiFlg"] = 0;
+        xDataMap["intMeisaiGyoKbn"] = $("#hidMeisaiGyoKbn").val();
+        xDataMap["intMeisaiValueKbn"] = $("#hidMeisaiValueKbn").val();  
+        xDataMap["intTenpoCd"] = $("#hidTenpoCd").val(); 
+        xDataMap["intBumonCd"] = $("#hidBumonCd").val();
+        xDataMap["strShokuzaiCd"] = $("#hidShokuzaiCd").val();
+        xDataMap["strKijunDate"] = $("#hidKijunDate").val();
+        xDataMap["intKijunTenpo"] = $("#hidKijunTenpo").val();
+        xDataMap["intKijunBumon"] = $("#hidKijunBumon").val();
+        xDataMap["strKijunTenpoName"] = afAjaxSearch_EscapeSJIS($("#hidKijunTenpoName").val());
+        xDataMap["strKijunBumonName"] = afAjaxSearch_EscapeSJIS($("#hidKijunBumonName").val());
+        xDataMap["rdoDateMode"] = $("#hidTargetDateKbn").val();
+        xDataMap["hidTargetDateFrom"] = $("#hidTargetDateFrom").val();
+        xDataMap["hidTargetDateTo"] = $("#hidTargetDateTo").val();
+    } else {
+        $("img[name=imgBackToPreUrl]").hide();
+        var xDataMap = apKensakuParameter.getDataMap();
+        xDataMap["intMeisaiGyoKbn"] = $("input[name=rdoMeisaiGyoKbn]:checked").val();
+        xDataMap["intMeisaiValueKbn"] = $("input[name=rdoMeisaiValueKbn]:checked").val();
+        xDataMap["idBumonSelector"] = afAjaxSearch_EscapeSJIS($("#idBumonSelector").val().join());
+    }
+    xDataMap["strSourceId"] = "MEISAI_DOWNLOAD";
 
-    <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に明細を表示する '%>
+    <%' 在庫単価計算共通バッチ実行（待ち合わせ）後にダウンロードする '%>
     var xCallback = function (vExeKickDateTime) {
         <%'パラメータ取得 '%>
-        if ($("#hidSenniFlg").val() == 1) {
-            var xDataMap = {};
-            xDataMap["intPreShoriMode"] = $("#hidPreShoriMode").val();
-            xDataMap["intSenniFlg"] = 1;
-            xDataMap["intShukeiFlg"] = 0;
-            xDataMap["intMeisaiGyoKbn"] = $("#hidMeisaiGyoKbn").val();
-            xDataMap["intMeisaiValueKbn"] = $("#hidMeisaiValueKbn").val();  
-            xDataMap["intTenpoCd"] = $("#hidTenpoCd").val(); 
-            xDataMap["intBumonCd"] = $("#hidBumonCd").val();
-            xDataMap["strShokuzaiCd"] = $("#hidShokuzaiCd").val();
-            xDataMap["strKijunDate"] = $("#hidKijunDate").val();
-            xDataMap["intKijunTenpo"] = $("#hidKijunTenpo").val();
-            xDataMap["intKijunBumon"] = $("#hidKijunBumon").val();
-            xDataMap["strKijunTenpoName"] = afAjaxSearch_EscapeSJIS($("#hidKijunTenpoName").val());
-            xDataMap["strKijunBumonName"] = afAjaxSearch_EscapeSJIS($("#hidKijunBumonName").val());
-            xDataMap["rdoDateMode"] = $("#hidTargetDateKbn").val();
-            xDataMap["hidTargetDateFrom"] = $("#hidTargetDateFrom").val();
-            xDataMap["hidTargetDateTo"] = $("#hidTargetDateTo").val();
-        } else {
-            $("img[name=imgBackToPreUrl]").hide();
-            var xDataMap = apKensakuParameter.getDataMap();
-            xDataMap["intMeisaiGyoKbn"] = $("input[name=rdoMeisaiGyoKbn]:checked").val();
-            xDataMap["intMeisaiValueKbn"] = $("input[name=rdoMeisaiValueKbn]:checked").val();
-            xDataMap["idBumonSelector"] = afAjaxSearch_EscapeSJIS($("#idBumonSelector").val().join());
-        }
-        xDataMap["strSourceId"] = "MEISAI_DOWNLOAD";
         xDataMap["strExeKickDateTime"] = vExeKickDateTime;  <%' バッチ実行日時は在庫単価計算ワーク取得に必要 '%>
         asDebugShowMap(xDataMap, "asMeisaiDownload_Nyushukko");
     
@@ -3010,7 +3027,7 @@ function asMeisaiDownload_Nyushukko() {
     };
 
     <%' 在庫単価計算共通バッチ実行 '%>
-    asKickZaikoTankaBatch(null, xCallback);
+    asKickZaikoTankaBatch("<% = P_CON_SHORI_MODE_NYUSHUKKO %>", xDataMap, null, xCallback);
 }
 
 function asMeisaiDownload_success(text, status) {
@@ -3061,18 +3078,21 @@ function asMeisaiDownload_complete(text, status) {
 '************************************************************************
 '*  JS関数名    : asKickZaikoTankaBatch
 '*  機能概要    : 在庫単価計算共通バッチ実行(ajax)
-'*  引数        : vExeKickDateTime : バッチ実行日時（null指定時、バッチを実行する）
+'*  引数        : vShoriMode       : 処理モード（入出庫一覧／在庫回転期間／ロス率）
+'*              : vDataMap         : 送信データ
+'*              : vExeKickDateTime : バッチ実行日時（null指定時、バッチを実行する）
 '*              : vCallBack        : コールバック関数
 '*  備考        : 無し
 '*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 %>
-function asKickZaikoTankaBatch(vExeKickDateTime, vCallBack) {
+function asKickZaikoTankaBatch(vShoriMode, vDataMap, vExeKickDateTime, vCallBack) {
     var xRecursiveCallMilliSeconds = 3000;
-
-    var xDataMap = apKensakuParameter.getDataMap();
+    
+    var xDataMap = vDataMap ? Object.assign({}, vDataMap) : {}; // 送信データを複製
     xDataMap["blnIsKick"] = vExeKickDateTime ? 0 : 1;
     xDataMap["strExeKickDateTime"] = vExeKickDateTime;
+    xDataMap["intShoriMode"] = vShoriMode;
     asDebugShowMap(xDataMap, "asKickZaikoTankaBatch");
     <%' Ajax実行 '%>
     csAspitAjaxJSON({
@@ -3089,7 +3109,7 @@ function asKickZaikoTankaBatch(vExeKickDateTime, vCallBack) {
                 case <% cwStr(P_CON_RESULT_CODE_BATCH_PROCESSING_WAIT) %>:
                     <%' 処理中の場合は再帰呼び出し '%>
                     setTimeout(function(){
-                        asKickZaikoTankaBatch(xResult.strExeKickDateTime, vCallBack);
+                        asKickZaikoTankaBatch(vShoriMode, vDataMap, xResult.strExeKickDateTime, vCallBack);
                     }, xRecursiveCallMilliSeconds);
                     break;
                 default:
