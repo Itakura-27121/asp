@@ -845,7 +845,7 @@ Function afGetInvoiceStartDate()
     
     afGetInvoiceStartDate = False
     
-    xSql = "SELECT [適格請求書開始日] FROM [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) WHERE [ID] = 1"
+    xSql = "SELECT CONVERT(Varchar, DATEADD(Month, -1, 適格請求書開始日), 111) FROM [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) WHERE [ID] = 1"
     Call csWriteDebugLog("afGetInvoiceStartDate(meisai.asp)", "【SQL】" & xSql)
     
     'SQL実行
