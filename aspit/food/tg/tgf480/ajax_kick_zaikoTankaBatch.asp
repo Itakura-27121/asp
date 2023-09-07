@@ -852,7 +852,47 @@ Function afInsertWork_ZaikoTankaWorkData_Jisseki(ByRef rWorkCount)
     'WHERE句
     xSql = xSql & " WHERE [G_在庫F].[企業CD] = ?"
     Call xParameterList.AddNumeric(aplngSelKigyoCd, 8, 0)   '企業CD, numeric(8,0)
-
+    '動きがあるデータのみ登録
+    If apstrShimeNextNengetsu >= apstrGatsudoDateFrom Then
+        xSql = xSql & "   AND (   [G_在庫F].前月末棚卸数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].当月仕入入庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].当月本部移動入庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].当月移動入庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].当月生産入庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].当月移動出庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].当月売上出庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].当月入力出庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].当月ﾒﾆｭｰ廃棄数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].当月食材廃棄数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].当月棚卸出庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].当月生産出庫数 <> 0"
+        xSql = xSql & "       )"
+    Else
+        xSql = xSql & "   AND (  ([G_在庫F].前月末棚卸数 "
+        xSql = xSql & "           + [G_在庫F].当月仕入入庫数 "
+        xSql = xSql & "           + [G_在庫F].当月本部移動入庫数 "
+        xSql = xSql & "           + [G_在庫F].当月移動入庫数 "
+        xSql = xSql & "           + [G_在庫F].当月生産入庫数 "
+        xSql = xSql & "           + [G_在庫F].当月移動出庫数 "
+        xSql = xSql & "           + [G_在庫F].当月売上出庫数 "
+        xSql = xSql & "           + [G_在庫F].当月入力出庫数 "
+        xSql = xSql & "           + [G_在庫F].当月ﾒﾆｭｰ廃棄数 "
+        xSql = xSql & "           + [G_在庫F].当月食材廃棄数 "
+        xSql = xSql & "           + [G_在庫F].当月棚卸出庫数 "
+        xSql = xSql & "           + [G_在庫F].当月生産出庫数 ) <> 0"
+        xSql = xSql & "        OR [G_在庫F].翌月仕入入庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].翌月本部移動入庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].翌月移動入庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].翌月生産入庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].翌月移動出庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].翌月売上出庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].翌月入力出庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].翌月ﾒﾆｭｰ廃棄数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].翌月食材廃棄数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].翌月棚卸出庫数 <> 0"
+        xSql = xSql & "        OR [G_在庫F].翌月生産出庫数 <> 0"
+        xSql = xSql & "       )"
+    End If
 
     'INSERT実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_ZaikoTankaWorkData_Jisseki(ajax_kick_zaikoTankaBatch.asp)")
