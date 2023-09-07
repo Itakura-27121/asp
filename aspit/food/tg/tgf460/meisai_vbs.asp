@@ -245,6 +245,7 @@ Function afInsertWorkPatternSearchData()
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 14.10.22  新規作成 by 末永
+'*                  : Rev 23.7.31   V2A9-482 棚卸関連機能の改修（s-1172）※２次着手分 by 山下
 '************************************************************************
     Dim xParameterList
     Dim xRcdCount
@@ -1221,6 +1222,7 @@ Function afInsertPatternSearchData(ByVal vPatternCd)
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 14.10.22  新規作成 by 末永
+'*                  : Rev 23.7.31   V2A9-482 棚卸関連機能の改修（s-1172）※２次着手分 by 山下
 '************************************************************************
 	Dim xstrUpdateDate
 	Dim xParameterList
@@ -1616,6 +1618,7 @@ Function afGetSearchConfigList(ByRef rListTbl(), ByRef rListFlg)
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 14.10.22  新規作成 by 末永
+'*                  : Rev 23.7.31   V2A9-482 棚卸関連機能の改修（s-1172）※２次着手分 by 山下
 '************************************************************************
 	Dim xParameterList
 
@@ -1863,6 +1866,7 @@ Function afGetWorkSearchConfigList(ByRef rListTbl(), ByRef rListFlg)
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 14.10.22  新規作成 by 末永
+'*                  : Rev 23.7.31   V2A9-482 棚卸関連機能の改修（s-1172）※２次着手分 by 山下
 '************************************************************************
 	Dim xParameterList
 

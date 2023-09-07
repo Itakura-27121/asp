@@ -56,6 +56,7 @@ Sub asCreateHtml_DownloadMeisai()
 '*  備考        :
 '*  更新履歴    : Rev 14.10.22  新規作成 by 末永
 '*              : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
+'*              : Rev 23.7.31  V2A9-482 棚卸関連機能の改修（s-1172）※２次着手分 by 山下
 '************************************************************************
 %>
 <form action="default.asp" method="post" name="frmConfig" onsubmit="return false">
