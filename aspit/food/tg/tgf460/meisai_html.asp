@@ -195,6 +195,7 @@ Sub asCreateChushutsuConfigHtml(ByVal vDisplayMode)
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 14.10.22  新規作成 by 末永
+'*              : Rev 23.7.31   V2A9-482 棚卸関連機能の改修（s-1172）※２次着手分 by 山下
 '************************************************************************
 	Dim xOpenRecipe
 	Dim xDLFileName
