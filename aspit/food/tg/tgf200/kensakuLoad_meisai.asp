@@ -1608,23 +1608,23 @@ Function afInsertWork_InsertShokuzai_MeisaiSearch()
     Case P_CON_TANAOROSHI_INPUT_STATUS_NOT_INPUT
         '’I‰µ“ü—Í‚ ‚è‚ÌHÞ‚ðíœ
         xSql = xSql & " AND EXISTS "
-	    xSql = xSql & "(SELECT * FROM [G_’I‰µF] WITH(NOLOCK)"
-	    xSql = xSql & " WHERE [G_’I‰µF].[Šé‹ÆCD] = [WG_’I‰µ“ü—Í2015].[Šé‹ÆCD]"
-	    xSql = xSql & " AND [G_’I‰µF].[“X•ÜCD] = [WG_’I‰µ“ü—Í2015].[“X•ÜCD]"
-	    xSql = xSql & " AND [G_’I‰µF].[•”–åCD] = [WG_’I‰µ“ü—Í2015].[•”–åCD]"
-	    xSql = xSql & " AND [G_’I‰µF].[”NŒŽ“ú] = [WG_’I‰µ“ü—Í2015].[”NŒŽ“ú]"
-	    xSql = xSql & " AND [G_’I‰µF].[Šé‹ÆHÞCD] = [WG_’I‰µ“ü—Í2015].[Šé‹ÆHÞCD]"
-	    xSql = xSql & ")"
+        xSql = xSql & "(SELECT * FROM [G_’I‰µF] WITH(NOLOCK)"
+        xSql = xSql & " WHERE [G_’I‰µF].[Šé‹ÆCD] = [WG_’I‰µ“ü—Í2015].[Šé‹ÆCD]"
+        xSql = xSql & " AND [G_’I‰µF].[“X•ÜCD] = [WG_’I‰µ“ü—Í2015].[“X•ÜCD]"
+        xSql = xSql & " AND [G_’I‰µF].[•”–åCD] = [WG_’I‰µ“ü—Í2015].[•”–åCD]"
+        xSql = xSql & " AND [G_’I‰µF].[”NŒŽ“ú] = [WG_’I‰µ“ü—Í2015].[”NŒŽ“ú]"
+        xSql = xSql & " AND [G_’I‰µF].[Šé‹ÆHÞCD] = [WG_’I‰µ“ü—Í2015].[Šé‹ÆHÞCD]"
+        xSql = xSql & ")"
     Case P_CON_TANAOROSHI_INPUT_STATUS_INPUT
         '’I‰µ“ü—Í‚Ì‚È‚¢HÞ‚ðíœ
         xSql = xSql & " AND NOT EXISTS "
-	    xSql = xSql & "(SELECT * FROM [G_’I‰µF] WITH(NOLOCK)"
-	    xSql = xSql & " WHERE [G_’I‰µF].[Šé‹ÆCD] = [WG_’I‰µ“ü—Í2015].[Šé‹ÆCD]"
-	    xSql = xSql & " AND [G_’I‰µF].[“X•ÜCD] = [WG_’I‰µ“ü—Í2015].[“X•ÜCD]"
-	    xSql = xSql & " AND [G_’I‰µF].[•”–åCD] = [WG_’I‰µ“ü—Í2015].[•”–åCD]"
-	    xSql = xSql & " AND [G_’I‰µF].[”NŒŽ“ú] = [WG_’I‰µ“ü—Í2015].[”NŒŽ“ú]"
-	    xSql = xSql & " AND [G_’I‰µF].[Šé‹ÆHÞCD] = [WG_’I‰µ“ü—Í2015].[Šé‹ÆHÞCD]"
-	    xSql = xSql & ")"
+        xSql = xSql & "(SELECT * FROM [G_’I‰µF] WITH(NOLOCK)"
+        xSql = xSql & " WHERE [G_’I‰µF].[Šé‹ÆCD] = [WG_’I‰µ“ü—Í2015].[Šé‹ÆCD]"
+        xSql = xSql & " AND [G_’I‰µF].[“X•ÜCD] = [WG_’I‰µ“ü—Í2015].[“X•ÜCD]"
+        xSql = xSql & " AND [G_’I‰µF].[•”–åCD] = [WG_’I‰µ“ü—Í2015].[•”–åCD]"
+        xSql = xSql & " AND [G_’I‰µF].[”NŒŽ“ú] = [WG_’I‰µ“ü—Í2015].[”NŒŽ“ú]"
+        xSql = xSql & " AND [G_’I‰µF].[Šé‹ÆHÞCD] = [WG_’I‰µ“ü—Í2015].[Šé‹ÆHÞCD]"
+        xSql = xSql & ")"
     Case P_CON_TANAOROSHI_INPUT_STATUS_ALL
     End Select
     If apintTanaoroshiInputStatus = P_CON_TANAOROSHI_INPUT_STATUS_NOT_INPUT Or apintTanaoroshiInputStatus = P_CON_TANAOROSHI_INPUT_STATUS_INPUT Then
@@ -2683,12 +2683,12 @@ Function afInsertWork_UpdateAmounts_InsertShokuzai_MeisaiSearch()
     xSql = xSql & " "
     'ŸSQL•¶iˆêŽžƒe[ƒuƒ‹‚ÉŽd“ü“`•[HFAMF‚Ìƒf[ƒ^‚ð“o˜^j
     xSql = xSql & "SELECT [S_Žd“ü“`•[HF].Šé‹ÆCD"
-	xSql = xSql & "     , [S_Žd“ü“`•[HF].“X•ÜCD"
+    xSql = xSql & "     , [S_Žd“ü“`•[HF].“X•ÜCD"
     If apblnBumonIsSelected Then
-	xSql = xSql & "     , [S_Žd“ü“`•[HF].•”–åCD"
+    xSql = xSql & "     , [S_Žd“ü“`•[HF].•”–åCD"
     End if
     xSql = xSql & "     , [S_Žd“ü“`•[MF].[Šé‹ÆHÞCD]"
-	xSql = xSql & "     , SUM([S_Žd“ü“`•[MF].[Žd“ü”—Ê] * (CASE [S_Žd“ü“`•[HF].[“`•[‹æ•ª] WHEN 1 THEN -1 ELSE 1 END)) AS ’I‰µŒãŽd“ü”—Ê"
+    xSql = xSql & "     , SUM([S_Žd“ü“`•[MF].[Žd“ü”—Ê] * (CASE [S_Žd“ü“`•[HF].[“`•[‹æ•ª] WHEN 1 THEN -1 ELSE 1 END)) AS ’I‰µŒãŽd“ü”—Ê"
     xSql = xSql & "  INTO #temp_tgf200_Shiire "
     xSql = xSql & "  FROM [S_Žd“ü“`•[HF] WITH (NOLOCK, INDEX (IDX_S_Žd“ü“`•[HF8)) "
     xSql = xSql & "  LEFT JOIN [S_Žd“ü“`•[MF] WITH(NOLOCK)"
@@ -3157,7 +3157,7 @@ Function afInsertWork_UpdateAmounts_InsertShokuzai_MeisaiSearch()
     'Ÿ”pŠü
     xSql = " "
     xSql = xSql & " SELECT "
-	xSql = xSql & "  [G_HÞ”pŠüF].[Šé‹ÆCD]"
+    xSql = xSql & "  [G_HÞ”pŠüF].[Šé‹ÆCD]"
     xSql = xSql & ", [G_HÞ”pŠüF].[“X•ÜCD]"
     If apblnBumonIsSelected Then
     xSql = xSql & ", [G_HÞ”pŠüF].[•”–åCD]"
@@ -3643,16 +3643,16 @@ Function afInsertWork_UpdateShiireAmount_MeisaiSearch()
     xSql = ""
     xSql = xSql & "SELECT tmp.* INTO " & xTempTableName
     xSql = xSql & " FROM ("
-	xSql = xSql & "     SELECT "
-	xSql = xSql & "         [S_Žd“ü“`•[HF].Šé‹ÆCD "
-	xSql = xSql & "       , [S_Žd“ü“`•[HF].Šé‹Æ“`•[”Ô† "
-	xSql = xSql & "       , [S_Žd“ü“`•[HF].“X•ÜCD "
-	xSql = xSql & "       , [S_Žd“ü“`•[HF].•”–åCD "
-	xSql = xSql & "       , [S_Žd“ü“`•[HF].“`•[‹æ•ª "
-	xSql = xSql & "       , [S_Žd“ü“`•[HF].¸ŽZŽd“ü“ú "
-	xSql = xSql & "       , [S_Žd“ü“`•[HF].‰È–ÚCD  "
-	xSql = xSql & "       , [S_Žd“ü“`•[MF].Šé‹ÆHÞCD "
-	xSql = xSql & "       , [S_Žd“ü“`•[MF].Žd“ü”—Ê  "
+    xSql = xSql & "     SELECT "
+    xSql = xSql & "         [S_Žd“ü“`•[HF].Šé‹ÆCD "
+    xSql = xSql & "       , [S_Žd“ü“`•[HF].Šé‹Æ“`•[”Ô† "
+    xSql = xSql & "       , [S_Žd“ü“`•[HF].“X•ÜCD "
+    xSql = xSql & "       , [S_Žd“ü“`•[HF].•”–åCD "
+    xSql = xSql & "       , [S_Žd“ü“`•[HF].“`•[‹æ•ª "
+    xSql = xSql & "       , [S_Žd“ü“`•[HF].¸ŽZŽd“ü“ú "
+    xSql = xSql & "       , [S_Žd“ü“`•[HF].‰È–ÚCD  "
+    xSql = xSql & "       , [S_Žd“ü“`•[MF].Šé‹ÆHÞCD "
+    xSql = xSql & "       , [S_Žd“ü“`•[MF].Žd“ü”—Ê  "
     xSql = xSql & "    FROM [S_Žd“ü“`•[HF] WITH (NOLOCK, INDEX (IDX_S_Žd“ü“`•[HF8)) "
     xSql = xSql & " LEFT JOIN [S_Žd“ü“`•[MF] WITH(NOLOCK)"
     xSql = xSql & " ON  [S_Žd“ü“`•[MF].[Šé‹ÆCD] = [S_Žd“ü“`•[HF].[Šé‹ÆCD]"
@@ -3785,13 +3785,13 @@ Function afInsertWork_UpdateHaikiShukkoAmount_MeisaiSearch()
     xSql = ""
     xSql = xSql & "SELECT tmp.* INTO " & xTempTableName
     xSql = xSql & " FROM ("
-	xSql = xSql & "     SELECT "
-	xSql = xSql & "         [G_HÞ”pŠüF].Šé‹ÆCD "
-	xSql = xSql & "       , [G_HÞ”pŠüF].“X•ÜCD "
-	xSql = xSql & "       , [G_HÞ”pŠüF].•”–åCD "
-	xSql = xSql & "       , [G_HÞ”pŠüF].”pŠü“ú "
-	xSql = xSql & "       , [G_HÞ”pŠüF].Šé‹ÆHÞCD "
-	xSql = xSql & "       , [G_HÞ”pŠüF].”pŠü”—Ê  "
+    xSql = xSql & "     SELECT "
+    xSql = xSql & "         [G_HÞ”pŠüF].Šé‹ÆCD "
+    xSql = xSql & "       , [G_HÞ”pŠüF].“X•ÜCD "
+    xSql = xSql & "       , [G_HÞ”pŠüF].•”–åCD "
+    xSql = xSql & "       , [G_HÞ”pŠüF].”pŠü“ú "
+    xSql = xSql & "       , [G_HÞ”pŠüF].Šé‹ÆHÞCD "
+    xSql = xSql & "       , [G_HÞ”pŠüF].”pŠü”—Ê  "
     xSql = xSql & " FROM [G_HÞ”pŠüF] WITH (NOLOCK) "
     xSql = xSql & " WHERE [G_HÞ”pŠüF].Šé‹ÆCD = ?"
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)            'Šé‹ÆCD:Numeric(8, 0)
@@ -4291,8 +4291,8 @@ Function afInsertWGChukanTanaoroshiByWork_MeisaiSearch()
             '”­’•ª—Þ’PˆÊ‚Ìê‡E–¢‘I‘ð‚Í‚m‚f
             Call csOutputLogTxt(0, "afInsertWGChukanTanaoroshiByWork_MeisaiSearch(kensakuLoad_meisai.asp):”­’•ª—Þ–¢‘I‘ð", "Error", apstrLogName)
             apintResultCode = G_CON_RESULT_CODE_NG
-	        Set xParameterList = Nothing
-	        Exit Function
+            Set xParameterList = Nothing
+            Exit Function
         End If
     End If
     xSql = xSql & " LEFT JOIN [G_’I‰µ”õlF] WITH(NOLOCK)"
