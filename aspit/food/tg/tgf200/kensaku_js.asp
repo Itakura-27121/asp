@@ -1785,11 +1785,11 @@ function asShowDescriptionSub(vObj, vKeyId, vIsSecond) {
         $divDescription.remove();
     }
     var xOptions = {
-        url		: "../../../food/common_t/vbs_html_description.asp"
-        , cache		: false
-        , data		: { strKeyId : vKeyId, strSecond : (vIsSecond ? "Second" : "") }
-        , timeout	: 10000
-        , type		: "POST"
+        url       : "../../../food/common_t/vbs_html_description.asp"
+        , cache   : false
+        , data    : { strKeyId : vKeyId, strSecond : (vIsSecond ? "Second" : "") }
+        , timeout : 10000
+        , type    : "POST"
     };
     if ($.fn.jquery === "1.5.1") {
         $.ajax(xOptions)
