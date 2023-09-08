@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '*              : Rev 22.2.18  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
 '*              : Rev 23.8.07  V2A9-482 棚卸関連機能の改修（s-1172）※２次着手分 by 山下
+'*              : Rev 23.8.18  V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 
 '【ポータルシステムID】
@@ -119,6 +120,7 @@ Const P_CON_SEISAN_SYUKKO           = 4 '生産出庫
 Const P_CON_TANKA_CALC_KUBUN_LAST_SHIIRE_TANKA      = 0    '最終仕入単価
 Const P_CON_TANKA_CALC_KUBUN_AVERAGE_TANKA          = 1    '月別総平均単価
 Const P_CON_TANKA_CALC_KUBUN_MASTER_TANKA           = 2    'マスタ単価
+Const P_CON_TANKA_CALC_KUBUN_FIRST_IO               = 3    '先入先出法単価
 
 'M_在庫ｺﾝﾄﾛｰﾙ.月末棚卸区分
 Const P_CON_MONTH_END_TANA_KUBUN_NONE               = 0    '実施しない
@@ -182,7 +184,9 @@ Const P_CON_RESULT_CODE_EXIST_HACCHU_BUNRUI_TANAOROSHI  = 1002  '"発注分類単位で
 Const P_CON_RESULT_CODE_EXIST_SHOKUZAI_TANAOROSHI       = 1003  '"食材単位での入力実績があるため、発注分類単位での入力はできません。"
 Const P_CON_RESULT_CODE_SUCCESSFUL_EXIST_DIFFERENCE     = 1004  '"更新が終了しました。<br>発注分類CD違いで単価の異なる食材が存在します。更新処理を行ってください。"
 Const P_CON_RESULT_CODE_COUNT_OVER                      = 1005  '"表示件数が、1万件 を超えました。条件を絞って検索からやり直してください。"
-Const P_CON_RESULT_CODE_NOT_UPDATE                       = 1006  '"入力不可レコードを更新"
+Const P_CON_RESULT_CODE_NOT_UPDATE                      = 1006  '"入力不可レコードを更新"
+
+Const P_CON_RESULT_CODE_BATCH_PROCESSING_WAIT           = 6   'バッチが処理中である場合
 
 '【数値設定】
 'コード入力最大値
@@ -223,5 +227,5 @@ Const P_CON_TIME_RANGE_MINUTES = 60
 '【他ユーザ重複入力中メッセージ】
 Const P_CON_MSG_EDITCAUTION_01 = "他ユーザも入力中です。"
 Const P_CON_MSG_EDITCAUTION_02 = "該当の発注分類は他ユーザも入力中です。"
-        
+
 %>
