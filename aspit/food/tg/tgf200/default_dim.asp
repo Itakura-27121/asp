@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 18.11.14 No.18_006 同一食材の棚卸入力同時更新(s-784) by 石川
 '*              : Rev 19.7.9   No.19_014 棚棚卸入力Ｗボタン「部門＝未設定」時の仕様の件(s-963) by tamura
 '*              : Rev 23.2.8   V2A9-398 棚卸関連機能の改修（先行着手分) by 村山
+'*              : Rev 23.8.18  V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 
 '【デバッグモードフラグ】
@@ -108,6 +109,7 @@ Dim apblnShowShokuzaiTani       '食材単位表示要否（PC/タブレット用）
 Dim apstrShimeShoriYM           '締め処理中年月(エラーメッセージ用)
 Dim apintResultCode             '結果コード
 Dim apstrWorkCreateDate         'ワーク作成日時
+Dim apstrExeKickDateTime        'バッチ実行日時
 Dim apstrUpdateDate             '更新日付
 Dim apblnIsTougetsu             '当月翌月区分（True:棚卸年月日が[G_在庫].[年月]、False:棚卸年月日が翌月）
 Dim apMeisaiColspan             '明細テーブルの列数

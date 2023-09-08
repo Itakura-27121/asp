@@ -18,6 +18,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.11.19 No.19_035  ios12,android9対応(s-978) by 川浪
 '*              : Rev 20.3.10  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '*              : Rev 23.4.06  V2A9-419 iOS16・Android12対応（s-1161）ランクAB_No.6 by 川上
+'*              : Rev 23.8.18  V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 
 
@@ -1128,6 +1129,7 @@ function asChangeKigyoShokuzaiCodeShiteiMethod() {
 '*              : Rev.16.6.3   No.16_007 ホンダ開発  by 末永
 '*              : Rev 18.11.14 No.18_006 同一食材の棚卸入力同時更新(s-784) by 石川
 '*              : Rev 19.4.17  【保守対応】他ユーザ検索実行時のアラート非表示対応(help-3927) by 末永
+'*              : Rev 23.8.18  V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 %>
 function asMeisaiSearch() {
@@ -1138,7 +1140,7 @@ function asMeisaiSearch() {
     $("#divMeisai").hide();
     $("img[name=imgCmdUpdate]").hide();
     <%' ajaxWait画像を表示 '%>
-    afAjaxWaitShow()
+    afAjaxWaitShow();
     <%'パラメータ取得 '%>
     var xDataMap = apKensakuParameter.getDataMap();
     xDataMap["intKessanDay"] = apintKessanDay;
@@ -1155,22 +1157,30 @@ function asMeisaiSearch() {
             xDataMap["dateTanaoroshiDate"] = cfGetGetudoDate(xGatsudo + "/01", apintKessanDay, apintGatsudoFlg).substr(10,10);
         }
     }
-    
-    asDebugShowMap(xDataMap, "asMeisaiSearch")
     <%' 明細Divをクリア '%>
     $("#divMeisai").html("");
     apblnModified = false;
-    <%' Ajax実行 '%>
-    csAspitLoad({
-         selector   : "#divMeisai"
-        ,name       : "asMeisaiSearch"
-        ,url        : "../tgf200/kensakuLoad_meisai.asp"
-        ,data       : xDataMap
-        ,procid     : "<% cwStr(SESSION("PROCID")) %>"
-        ,success    : asMeisaiSearch_success
-        ,error      : asMeisaiSearch_error
-        ,complete   : asMeisaiSearch_complete
-    });
+    
+    <%' 在庫単価計算共通バッチ実行（待ち合わせ）後に明細を表示する '%>
+    var xCallback = function (vExeKickDateTime) {
+        <%'パラメータ取得 '%>
+        xDataMap["strExeKickDateTime"] = vExeKickDateTime;  <%' バッチ実行日時は在庫単価計算ワーク取得に必要 '%>
+        asDebugShowMap(xDataMap, "asMeisaiSearch")
+        <%' Ajax実行 '%>
+        csAspitLoad({
+            selector   : "#divMeisai"
+            ,name       : "asMeisaiSearch"
+            ,url        : "../tgf200/kensakuLoad_meisai.asp"
+            ,data       : xDataMap
+            ,procid     : "<% cwStr(SESSION("PROCID")) %>"
+            ,success    : asMeisaiSearch_success
+            ,error      : asMeisaiSearch_error
+            ,complete   : asMeisaiSearch_complete
+        });
+    };
+
+    <%' 在庫単価計算共通バッチ実行 '%>
+    asKickZaikoTankaBatch(xDataMap, null, xCallback);
 }
 function asMeisaiSearch_success(responseText, textStatus, jqXHR) {
     var xintResultCode = $("#hidMeisaiSearchResult").val() - 0;
@@ -1353,6 +1363,60 @@ function asMeisaiSearch_complete(responseText, textStatus, jqXHR) {
     $("#divArrowBtnBack").show();
     asToggleDivKensaku(false);
     afAjaxWaitHide();
+}
+
+<%
+'************************************************************************
+'*  JS関数名    : asKickZaikoTankaBatch
+'*  機能概要    : 在庫単価計算共通バッチ実行(ajax)
+'*  引数        : vDataMap         : 送信データ
+'*              : vExeKickDateTime : バッチ実行日時（null指定時、バッチを実行する）
+'*              : vCallBack        : コールバック関数
+'*  備考        : 無し
+'*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
+'************************************************************************
+%>
+function asKickZaikoTankaBatch(vDataMap, vExeKickDateTime, vCallBack) {
+    var xRecursiveCallMilliSeconds = 3000;
+    
+    var xDataMap = vDataMap ? Object.assign({}, vDataMap) : {}; // 送信データを複製
+    xDataMap["blnIsKick"] = vExeKickDateTime ? 0 : 1;
+    xDataMap["strExeKickDateTime"] = vExeKickDateTime;
+    asDebugShowMap(xDataMap, "asKickZaikoTankaBatch");
+    <%' Ajax実行 '%>
+    csAspitAjaxJSON({
+        name       : "asKickZaikoTankaBatch"
+        ,url        : "../tgf200/ajax_kick_zaikoTankaBatch.asp"
+        ,procid     : "<%=SESSION("PROCID")%>"
+        ,data       : xDataMap
+        ,success    : function(xResult, textStatus, xhr) { // 正常系処理
+            switch (xResult.intResultCode) {
+                case <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>:
+                    <%' コールバック処理 '%>
+                    vCallBack(xResult.strExeKickDateTime);
+                    break;
+                case <% cwStr(P_CON_RESULT_CODE_BATCH_PROCESSING_WAIT) %>:
+                    <%' 処理中の場合は再帰呼び出し '%>
+                    setTimeout(function(){
+                        asKickZaikoTankaBatch(vDataMap, xResult.strExeKickDateTime, vCallBack);
+                    }, xRecursiveCallMilliSeconds);
+                    break;
+                default:
+                    <%' エラー '%>
+                    asShowMessage(xResult.strResultMessage);
+                    break;
+            }
+        }
+        ,error      : function(xhr, textStatus, errorThrown) { // 通信タイムアウト時処理
+            <%' ajaxエラー '%>    
+            asShowMessage("<% Response.Write MSG_ERR057 %>");
+            <%If apblnConst_DebugMode Then%>
+            <%'エラー内容を明細部に表示 '%>
+            $("#divMeisai").html(xhr.responseText);
+            $("#divMeisai").show();
+            <%End If%>
+        }
+    });
 }
 
 <%
