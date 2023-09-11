@@ -389,7 +389,7 @@ Function afInsertWZaikoTankaCalculateTarget(ByRef rWorkCount)
     xSql = xSql & ",[G_在庫F].[店舗CD]"
     xSql = xSql & ",[G_在庫F].[部門CD]"
     xSql = xSql & ",[G_在庫F].[企業食材CD]"
-    xSql = xSql & ",CASE WHEN [G_在庫F].[年月] = ? THEN 1 ELSE 2 END AS [当月翌月フラグ]"
+    xSql = xSql & ",CASE WHEN [G_在庫F].[年月] = ? THEN 0 ELSE 1 END AS [当月翌月フラグ]"
     Call xParameterList.AddVarchar(apstrTanaoroshiGatsudo, 7)   '年月:Varchar(7)
     If apobjZaikoCtl.intTankaCalcKubun = P_CON_TANKA_CALC_KUBUN_AVERAGE_TANKA Then
         xSql = xSql & ",1 AS [計算対象区分]"
