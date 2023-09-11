@@ -48,6 +48,7 @@ Response.Clear()
 '*              : Rev 22.3.24  No.318 レスポンス向上対応（s-1144） by tamura
 '*              : Rev 23.2.8   V2A9-398 棚卸関連機能の改修（先行着手分) by 村山
 '*              : Rev 23.2.20   V2A9-104 食材マスタ自動削除プログラム構築 削除予定食材を非表示とする by 川上
+'*              : Rev 23.8.18  V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
     
     '--------------------------------------------------------
@@ -92,6 +93,7 @@ Response.Clear()
     apintGatsudoFlg             = apRequestDataMap.GetInt("intGatsudoFlg", 0)
     apstrKitenDay               = apRequestDataMap.GetStr("idSelect_Common_KitenDay")
     apstrWorkCreateDate         = apRequestDataMap.GetStrNullToDefault("strWorkCreateDate", cfSetDatetime())
+    apstrExeKickDateTime        = apRequestDataMap.GetStr("strExeKickDateTime")
     apintCurrentPage            = apRequestDataMap.GetInt("intCurrentPage", 1)
     apstrSourceId               = apRequestDataMap.GetStr("strSourceId")
     apdateZenTanaoroshiDate     = apRequestDataMap.GetStr("dateZenTanaoroshiDate")
