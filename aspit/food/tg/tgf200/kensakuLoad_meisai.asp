@@ -50,7 +50,8 @@ Response.Clear()
 '*              : Rev 23.2.20   V2A9-104 食材マスタ自動削除プログラム構築 削除予定食材を非表示とする by 川上
 '*              : Rev 23.8.18  V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
-    
+    Dim xstrWorkCreateDate  '操作監視履歴用
+
     '--------------------------------------------------------
     ' セッションチェック
     '--------------------------------------------------------
@@ -104,6 +105,9 @@ Response.Clear()
     End If
     apintResultCode = G_CON_RESULT_CODE_SUCCESSFUL    
     
+    '直前で在庫単価計算共通バッチが実行された場合、apstrExeKickDateTime で操作監視履歴が開始済み
+    xstrWorkCreateDate = cfIIf(apstrExeKickDateTime <> "", Left(apstrExeKickDateTime, 19), cfSetDatetime())
+
     '--------------------------------------------------
     ' DB接続
     '--------------------------------------------------
@@ -112,9 +116,10 @@ Response.Clear()
     End If
 
     If apstrSourceId = "" Then
-        '操作監視履歴作成処理（開始）
-        Call cfSrchWriteLog_Param(apstrWorkCreateDate)
         Call csCollectOperationLog("検索実行")
+    Else
+        '操作監視履歴作成処理（開始）
+        Call cfSrchWriteLog_Param(xstrWorkCreateDate)
     End If
     
     '--------------------------------------------------
@@ -138,7 +143,7 @@ Response.Clear()
     End If
 
     '操作監視履歴作成処理（終了）
-    Call cfSrchWriteEndLog_Param(apstrWorkCreateDate)
+    Call cfSrchWriteEndLog_Param(xstrWorkCreateDate)
 
     '--------------------------------------------------
     ' DB接続解除

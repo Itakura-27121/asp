@@ -130,7 +130,8 @@ Sub asAjaxMain()
     If xblnIsKick Then
         'バッチ実行
 
-        'TODO :操作監視処理精査
+        '操作監視履歴作成処理（開始）
+        Call cfSrchWriteLog_Param(Left(apstrExeKickDateTime, 19))
 
         '--------------------------------------------------------
         ' W_在庫単価計算対象 登録
