@@ -358,9 +358,8 @@ Function afInsertWZaikoTankaCalculateTarget(ByRef rWorkCount)
 '************************************************************************
     Dim xSql
     Dim xParameterList
-    Dim xResultCode
+    Dim xDBResult
     Dim xObjArgument
-    Dim xRcdCount
     Dim xstrBeginYM
     Dim xArray
     Dim xIdx
@@ -815,13 +814,13 @@ Function afInsertWZaikoTankaCalculateTarget(ByRef rWorkCount)
     'INSERTé¿çs
     Call csMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afInsertWZaikoTankaCalculateTarget")
     Call csSQLMonitorLog("ajax_kick_zaikoTankaBatch.asp", "afInsertWZaikoTankaCalculateTarget", xSql, xParameterList)
-    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCount, "afInsertWZaikoTankaCalculateTarget(ajax_kick_zaikoTankaBatch.asp)", apstrLogName, apblnConst_DebugMode)
-    Select Case xResultCode
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWZaikoTankaCalculateTarget(ajax_kick_zaikoTankaBatch.asp)")
+    Select Case xDBResult.Code
     Case SQL_SUCCESS
-        rWorkCount = xRcdCount
+        rWorkCount = xDBResult.RecordCnt
     Case Else
         'SQL_NG
-        If cfSystemRetryPossible(xResultCode) Then
+        If xDBResult.IsSystemRetryPossible() Then
             apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
         Else
             apintResultCode = G_CON_RESULT_CODE_NG
@@ -829,6 +828,7 @@ Function afInsertWZaikoTankaCalculateTarget(ByRef rWorkCount)
         Set xParameterList = Nothing
         Exit Function
     End Select
+
     Set xParameterList = Nothing
 
     afInsertWZaikoTankaCalculateTarget = True
