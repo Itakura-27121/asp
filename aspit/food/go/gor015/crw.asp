@@ -2707,9 +2707,9 @@ Dim xInvoiceOutMethod
 						xShohizei = CLng(xMeisaiKeyData(11, xIdx))	'消費税
 						'金額、消費税積み上げ
 						Call asGetSeikyuShohizeiDenpyo(xZeeIdx,xKubun,xKingaku,xShohizei)
-						If xKubun = 1 Then	'値引
+						If xKubun = 1 Or xKubun = 3 Then	'値引 or 控除
 							xShohizei = 0
-							xZeikomi = 0
+							xZeikomi = xKingaku
 						Else
 							xZeikomi = xKingaku + xShohizei
 						End If
@@ -2786,10 +2786,10 @@ Dim xInvoiceOutMethod
 						xShohizei = CLng(xMeisaiKeyData(11, xIdx))	'SUM(消費税)
 						'金額、消費税積み上げ
 						Call asGetSeikyuShohizeiDenpyo(xZeeIdx,xKubun,xKingaku,xShohizei)
-						If xKubun = 1 Then
+						If xKubun = 1 Or xKubun = 3 Then	'値引 or 控除
 							'値引
 							xShohizei = 0
-							xZeikomi = 0
+							xZeikomi = xKingaku
 						Else
 						    xZeikomi = xKingaku + xShohizei
 						End If
@@ -4480,7 +4480,7 @@ Sub asGetSeikyuShohizeiDenpyo(xZeeIdx,xKubun,xKingaku,xShohizei)
 '************************************************************************
 Dim xTempFlg
 
-	If xKubun = 1 Then	'値引
+	If xKubun = 1 Or xKubun = 3 Then	'値引 or 控除
 		xTempFlg = -1
 	Else
 		xTempFlg = 1
