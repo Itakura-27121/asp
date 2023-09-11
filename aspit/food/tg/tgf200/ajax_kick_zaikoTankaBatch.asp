@@ -178,66 +178,103 @@ Function afInsertWork_ZaikoTankaWorkData(ByRef rWorkCount)
 '*  機能概要    : 検索結果を[W_在庫単価計算対象]に登録
 '*  引数        : ByRef rWorkCount [W_在庫単価計算対象]登録件数(OUT)
 '*  戻り値      : True:正常時、False:異常時
-'*  備考        : ★ コピー元：メモ TODO
+'*  備考        : ★ コピー元：asMain_MeisaiSearch
+'*              : ★ 以下の点以外、コピー元とロジックが変わらないこと！！
+'*              :    ・ワーク登録先   ：[W_在庫単価計算対象]
 '*  更新履歴    : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
+    Dim xblnValid
+    Dim xTemp
 
     afInsertWork_ZaikoTankaWorkData = False
     
-    'TODO : コピー元 kensakuLoad_meisai.asp -> asMain_MeisaiSearch ▼
-
     
-    'TODO : 必要？
-'    '[M_在庫ｺﾝﾄﾛｰﾙ]情報を取得
-'    If Not afGetZaikoCtl(aplngKigyo, apobjZaikoCtl) Then
-'        Exit Sub
-'    End If
-'    If aplngKigyo = 0 Then
-'        aplngKigyo = apobjZaikoCtl.lngKigyo
-'    End If
-'    If apblnIsTenpo Then
-'        apintTenpoCd = apintLogonTenpoCd
-'    Else
-'        '店舗INDEX→店舗CD
-'        apintTenpoCd = cfGetTenpoCd_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, aplngKigyo, apintTenpo, apblnConst_DebugMode)
-'        Call csOutputLogDebug("asMain_MeisaiSearch(kensakuLoad_meisai.asp)", "apintTenpo=" & apintTenpo, apblnConst_DebugMode)
-'        Call csOutputLogDebug("asMain_MeisaiSearch(kensakuLoad_meisai.asp)", "apintTenpoCd=" & apintTenpoCd, apblnConst_DebugMode)
-'    End If
-'    '部門特定しているか判定
-'    If apintBumon = 0 Then
-'        If apstrSourceId = "" Then
-'            '選択店舗に部門が存在するのに部門CDが0で渡ってきた場合は部門セレクトのエラーと判断する（検索ボタン押下時のみ）
-'            If Not afConfirmBumonIsSelected(aplngKigyo, apintTenpoCd) Then
-'                Exit Sub
-'            End If
-'        End If
-'        apblnBumonIsSelected = True
-'    ElseIf apintBumon = -1 Then
-'        apintBumon = 0
-'    Else
-'        apblnBumonIsSelected = True
-'    End If
+    '[M_在庫ｺﾝﾄﾛｰﾙ]情報を取得
+    If Not afGetZaikoCtl(aplngKigyo, apobjZaikoCtl) Then
+        Exit Function
+    End If
+    If aplngKigyo = 0 Then
+        aplngKigyo = apobjZaikoCtl.lngKigyo
+    End If
+    If apblnIsTenpo Then
+        apintTenpoCd = apintLogonTenpoCd
+    Else
+        '店舗INDEX→店舗CD
+        apintTenpoCd = cfGetTenpoCd_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, aplngKigyo, apintTenpo, apblnConst_DebugMode)
+    End If
+    '部門特定しているか判定
+    If apintBumon = 0 Then
+        If apstrSourceId = "" Then
+            '選択店舗に部門が存在するのに部門CDが0で渡ってきた場合は部門セレクトのエラーと判断する（検索ボタン押下時のみ）
+            If Not afConfirmBumonIsSelected(aplngKigyo, apintTenpoCd) Then
+                Exit Function
+            End If
+        End If
+        apblnBumonIsSelected = True
+    ElseIf apintBumon = -1 Then
+        apintBumon = 0
+    Else
+        apblnBumonIsSelected = True
+    End If
 
     
     '--------------------------------------------------------
     ' 在庫締処理中か否かをチェック
     '--------------------------------------------------------
-        
-    'TODO : 必要？
-        
+    If Not afGetZaikoShimeShoriChuGatsudo(aplngKigyo, apstrShimeShoriYM) Then
+        Exit Function
+    End If
+    If apstrShimeShoriYM <> "" Then
+        '★コピー元差分★　判定だけ行い、検索処理時のajax処理側で再判定してメッセージ表示を行う
+        Exit Function
+    End If
+    
     '--------------------------------------------------------
     ' データ不整合入力チェック
     '--------------------------------------------------------
-        
-    'TODO : 必要？
+    Select Case apobjZaikoCtl.intBunruiBetsuTanaKubun
+    Case P_CON_BUNRUI_BETSU_TANA_KUBUN_SHOKUZAI
+        '食材単位
+        If Not afValidateExistHacchuBunruiTanaoroshi(xblnValid) Then
+            Exit Function
+        End If
+        If Not (xblnValid) Then
+            '★コピー元差分★　判定だけ行い、検索処理時のajax処理側で再判定してメッセージ表示を行う
+            Exit Function
+        End If
+    Case P_CON_BUNRUI_BETSU_TANA_KUBUN_HACCHU_BUNRUI
+        '発注分類単位
+        If Not afValidateExistShokuzaiTanaoroshi(xblnValid) Then
+            Exit Function
+        End If
+        If Not (xblnValid) Then
+            '★コピー元差分★　判定だけ行い、検索処理時のajax処理側で再判定してメッセージ表示を行う
+            Exit Function
+        End If
+    End Select
         
     '--------------------------------------------------------
     ' いろいろと算出
     '--------------------------------------------------------
-        
-    'TODO : 必要？
-
-    'TODO : コピー元 kensakuLoad_meisai.asp -> asMain_MeisaiSearch ▲
+    '[M_発注ｺﾝﾄﾛｰﾙ]情報を取得
+    If Not afGetHacchuControl(aplngKigyo, apobjHacchuControl) Then
+        Exit Function
+    End If
+    '・締年月の月度終了日・発注分類使用期間を取得
+    Call csGetGetudoDate(apobjZaikoCtl.strShimeYM, apintKessanDay, apintGatsudoFlg, apdateHacchuBunruiUseDateFrom, apstrShimeEndDate)
+    Call csGetGetudoDate(apobjZaikoCtl.strShimeYMNext2, apintKessanDay, apintGatsudoFlg, xTemp, apdateHacchuBunruiUseDateTo)
+    '★コピー元差分★　使わないため不要 ・棚卸実施日の月末判定
+    'apblnIsEndDate = afIsEndDate()
+    '・棚卸実施月度の取得
+    Call csGetGetudo(apdateTanaoroshiDate, apintKessanDay, apintGatsudoFlg, apstrTanaoroshiGatsudo)
+    '★コピー元差分★　使わないため不要 ・前回棚卸日の算出
+    'If Not afGetZenTanaoroshiDate(apdateZenTanaoroshiDate) Then
+    '    Exit Sub
+    'End If
+    If apstrTanaoroshiGatsudo <= apobjZaikoCtl.strShimeYM Then
+        '棚卸入力状況別表示区分を入力済み食材を表示に固定
+        apintTanaoroshiInputStatus = P_CON_TANAOROSHI_INPUT_STATUS_INPUT
+    End If
         
     '--------------------------------------------------------
     ' ワークテーブル内のデータ事前削除
@@ -252,7 +289,6 @@ Function afInsertWork_ZaikoTankaWorkData(ByRef rWorkCount)
     If Not afInsertWZaikoTankaCalculateTarget(rWorkCount) Then
         Exit Function
     End If
-
 
 
     afInsertWork_ZaikoTankaWorkData = True
