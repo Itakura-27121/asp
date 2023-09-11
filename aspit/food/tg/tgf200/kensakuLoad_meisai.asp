@@ -2293,8 +2293,8 @@ Function afInsertWork_UpdateTanka_MeisaiSearch()
     Select Case apobjZaikoCtl.intTankaCalcKubun
 	Case P_CON_TANKA_CALC_KUBUN_AVERAGE_TANKA
         xSql = xSql & " LEFT JOIN [W_在庫単価計算対象] WITH(NOLOCK)"
-        xSql = xSql & " ON  [W_在庫単価計算対象].[作成日時]   = ? "
-        xSql = xSql & " AND [W_在庫単価計算対象].[AspitID]    = ? "
+        xSql = xSql & " ON  [W_在庫単価計算対象].[作成日時] = ? "
+        xSql = xSql & " AND [W_在庫単価計算対象].[AspitID] = ? "
         Call xParameterList.AddVarchar(apstrExeKickDateTime, 26)    '作成日時, varchar(26)
         Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID, varchar(60)
         xSql = xSql & " AND [W_在庫単価計算対象].[企業CD] = [G_在庫F].[企業CD]"
