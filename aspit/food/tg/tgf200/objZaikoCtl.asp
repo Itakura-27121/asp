@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.9.10 No.19_018  月末棚卸を行う際の未来日チェックに関する改修の件(s-958) by 田中(瑞)
 '*              : Rev 22.2.18  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
 '*              : Rev 23.8.07  V2A9-482 棚卸関連機能の改修（s-1172）※２次着手分 by 山下
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 
 Class ZaikoCtl
@@ -21,7 +22,7 @@ Class ZaikoCtl
 '************************************************************************
     Public lngKigyo                                 '企業CD
     Public strShimeYM                               '締年月
-    Public intTankaCalcKubun                        '単価計算区分（0:最終仕入単価、1:月別総平均単価、2:マスタ単価）
+    Public intTankaCalcKubun                        '単価計算区分（0:最終仕入単価、1:月別総平均単価、2:マスタ単価、3:先入先出法単価）
     Public blnShowRironZaiko                        '理論在庫表示可否（理論在庫表示区分＝1か否か）
     Public intWeekdayTanaKubun1                     '曜日棚卸区分1
     Public intWeekdayTanaKubun2                     '曜日棚卸区分2

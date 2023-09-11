@@ -153,7 +153,7 @@ Sub asMain_MeisaiSearch()
 '*  機能概要    : メイン処理
 '*  引数        : 無し
 '*  備考        : ★ コピー先：afInsertWork_ZaikoTankaWorkData
-'*              : ★ 以下の点以外、コピー元とロジックが変わらないこと！！
+'*              : ★ 以下の点以外、コピー先とロジックが変わらないこと！！
 '*              :    ・ワーク登録先   ：[WG_棚卸入力2015]
 '*  更新履歴    : Rev 15.2.4   No.14_045 新在庫棚卸管理システム 新規作成 by 吉村
 '*              : Rev 15.9.15  No.15_050 エラー検知、操作ログ取得 新API対応・取扱終了分表示対応 by 吉村
@@ -715,7 +715,9 @@ Function afInsertWork_InsertShokuzai_MeisaiSearch()
 '*  機能概要    : 対象食材をワークテーブルに登録
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
-'*  備考        :
+'*  備考        : ★ コピー先：afInsertWZaikoTankaCalculateTarget
+'*              : ★ 以下の点以外、コピー先とロジックが変わらないこと！！
+'*              :    ・ワーク登録先   ：[WG_棚卸入力2015]
 '*  更新履歴    : Rev 15.2.4   No.14_045 新在庫棚卸管理システム 新規作成 by 吉村
 '*              : Rev 15.9.15  No.15_050 エラー検知、操作ログ取得 新API対応 by 吉村
 '*              : Rev 16.2.3   タイムアウトエラー対応でSQLの分割を実施 by 吉村
@@ -2274,7 +2276,7 @@ Function afInsertWork_UpdateTanka_MeisaiSearch()
             xSql = xSql & ",CASE WHEN [年月] = ? THEN MAX([当月末最終仕入単価]) ELSE MAX([翌月末最終仕入単価]) END AS 棚卸単価"
             Call xParameterList.AddVarchar(apstrTanaoroshiGatsudo, 7)   '年月:Varchar(7)
         End Select
-    Case P_CON_TANKA_CALC_KUBUN_AVERAGE_TANKA
+    Case P_CON_TANKA_CALC_KUBUN_AVERAGE_TANKA, P_CON_TANKA_CALC_KUBUN_FIRST_IO 'TODO:一時的に先入先出法単価の分岐
         '月別総平均単価
         '★「棚卸単価の計算方法.xlsx」を参照★
         '★かなりややこしいのでVBScript変数に入れた後、SQL組み立て★
