@@ -37,6 +37,7 @@ Response.Clear()
     ' POST‚³‚ê‚½’l‚ðŽæ“¾
     '--------------------------------------------------------
     Set apRequestDataMap = New RequestDataMap
+    agstrLogName                    = apRequestDataMap.GetStr("strLogName")
     apstrLogName                    = apRequestDataMap.GetStr("strLogName")
     apintDisplayCount               = apRequestDataMap.GetInt("intDisplayCount", P_CON_MAX_COUNT_DEFAULT)
     apblnShowSupportButton          = apRequestDataMap.GetBool("blnShowSupportButton")
