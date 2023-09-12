@@ -45,6 +45,7 @@ Response.Clear()
     ' POST‚³‚ê‚½’l‚ðŽæ“¾
     '--------------------------------------------------------
     Set apRequestDataMap = New RequestDataMap
+    agstrLogName              = apRequestDataMap.GetStr("strLogName")
     apstrLogName              = apRequestDataMap.GetStr("strLogName")
     apintFcMode               = apRequestDataMap.GetInt("intFcMode", 0)
     apdateTargetDateFrom      = cfFormatDateYMD(apRequestDataMap.GetStr("hidTargetDateFrom"))
