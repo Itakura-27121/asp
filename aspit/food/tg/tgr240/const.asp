@@ -19,6 +19,9 @@ Response.Charset = "Shift_JIS"
 Dim apblnConst_DebugMode
 apblnConst_DebugMode = False
 'apblnConst_DebugMode = True
+'  グローバル変数のデバッグモードフラグに反映
+    agblnDebugMode = apblnConst_DebugMode
+
 '  デバッグ情報コレクション
 Dim apDebugInformation
 
