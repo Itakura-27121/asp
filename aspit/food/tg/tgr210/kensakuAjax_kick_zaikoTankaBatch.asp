@@ -33,6 +33,7 @@ Response.Clear()
     ' POST‚³‚ê‚½’l‚ðŽæ“¾
     '--------------------------------------------------------
     Set apRequestDataMap = New RequestDataMap
+    agstrLogName                     = apRequestDataMap.GetStr("strLogName")
     apstrLogName                     = apRequestDataMap.GetStr("strLogName")
     apstrExeKickDateTime             = apRequestDataMap.GetStrNullToDefault("strExeKickDateTime", cfSetDatetimeMilliSec())
     apstrSourceId                    = apRequestDataMap.GetStr("strSourceId")
