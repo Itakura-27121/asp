@@ -16,11 +16,13 @@ Sub asGetParameters_MeisaiSearch()
 '*  引数        : 無し
 '*  備考        : Rev 23.8.18でmeisai_ajax_search.aspから移動
 '*  更新履歴    : Rev 15.2.6 新在庫棚卸管理システム対応 新規作成 by 森川
+'*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 Dim objBASP
     
     Call csMonitorLog("default_vbsfunction.asp", "asGetParameters_MeisaiSearch")
     
+    agstrLogName  = cfRequestToCStr("strLogName")
     apstrLogName  = cfRequestToCStr("strLogName")
     
     '--------------------------------------------------------
