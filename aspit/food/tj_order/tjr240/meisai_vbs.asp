@@ -501,7 +501,7 @@ Function afInsertWork_MeisaiSearch()
     If apintDisplayTanni = P_CON_DISPLAY_TANNI_TANKA Then
 	'単価単位選択時
 		xSql = xSql & ",IsNull( CASE WHEN Wk_企業店舗食材.[新仕入先開始日] > Wk_受注予定情報.[納品日] THEN Wk_企業店舗食材.[発注入数] ELSE Wk_企業店舗食材.[新発注入数] END , 1)"
-		xSql = xSql & ",SUM(CASE WHEN 発注単位フラグ = 1 THEN COALESCE( Wk_受注予定情報.ﾄｰﾎｰ発注単位数, CASE WHEN Wk_企業店舗食材.[新仕入先開始日] > Wk_受注予定情報.[納品日] THEN Wk_企業店舗食材.[発注入数] ELSE Wk_企業店舗食材.[新発注入数] END , 1) * Wk_受注予定情報.[受注予定数量] ELSE Wk_受注予定情報.[受注予定数量] END) "
+		xSql = xSql & ",SUM(CASE WHEN 発注単位フラグ = 1 THEN IsNull( CASE WHEN Wk_企業店舗食材.[新仕入先開始日] > Wk_受注予定情報.[納品日] THEN Wk_企業店舗食材.[発注入数] ELSE Wk_企業店舗食材.[新発注入数] END , 1) * Wk_受注予定情報.[受注予定数量] ELSE Wk_受注予定情報.[受注予定数量] END) "
 		xSql = xSql & ",[M_単位].[単位名称] AS 発注単位"	
 	Else
 	'発注単位選択時は
