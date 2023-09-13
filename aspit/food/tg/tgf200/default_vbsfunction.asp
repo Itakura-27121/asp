@@ -250,11 +250,11 @@ Function afConfirmBumonIsSelected(ByVal vlngKigyoCd, ByVal vintTenpoCd)
     Call xParameterList.AddVarchar(xstrBumonKitenDate, 10)  '終了日付…Varchar(10)
 
     xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
-    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afConfirmBumonIsSelected(kensakuLoad_meisai.asp)", apstrLogName, apblnConst_DebugMode)
+    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afConfirmBumonIsSelected(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
         '部門が存在するのに部門CDが0で渡ってきた場合は部門リストのエラーと判断する
-        Call csOutputSqlLogError_Param("afConfirmBumonIsSelected(kensakuLoad_meisai.asp):部門が選択されていません。", xSql, xParameterList)
+        Call csOutputSqlLogError_Param("afConfirmBumonIsSelected(default_vbsfunction.asp):部門が選択されていません。", xSql, xParameterList)
         apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
     Case SQL_DATA_NONE
         '部門が存在しない場合は、部門特定されていると判断する
@@ -304,7 +304,7 @@ Function afGetZaikoShimeShoriChuGatsudo(ByVal vlngKigyoCd, ByRef rZaikoShimeShor
     xSql = xSql & " AND [G_在庫締管理F].[処理ｽﾃｰﾀｽ] = 1"
     Call xParameterList.AddNumeric(vlngKigyoCd, 8, 0)   '企業CD:Numeric(8, 0)
     xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
-    xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, rZaikoShimeShoriChuGatsudo, "afGetZaikoShimeShoriChuGatsudo(kensakuLoad_meisai.asp)", apstrLogName, apblnConst_DebugMode)
+    xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, rZaikoShimeShoriChuGatsudo, "afGetZaikoShimeShoriChuGatsudo(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
         afGetZaikoShimeShoriChuGatsudo = True
@@ -361,7 +361,7 @@ Function afValidateExistHacchuBunruiTanaoroshi(ByRef rblnValid)
     xSql = xSql & " AND [G_中間分類棚卸F].[企業食材CD] = [G_棚卸F].[企業食材CD]"
     xSql = xSql & ")"
     xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
-    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afValidateExistHacchuBunruiTanaoroshi(kensakuLoad_meisai.asp)", apstrLogName, apblnConst_DebugMode)
+    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afValidateExistHacchuBunruiTanaoroshi(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
         rblnValid = False
@@ -419,7 +419,7 @@ Function afValidateExistShokuzaiTanaoroshi(ByRef rblnValid)
     xSql = xSql & " AND [G_中間分類棚卸F].[企業食材CD] = [G_棚卸F].[企業食材CD]"
     xSql = xSql & ")"
     xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
-    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afValidateExistShokuzaiTanaoroshi(kensakuLoad_meisai.asp)", apstrLogName, apblnConst_DebugMode)
+    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afValidateExistShokuzaiTanaoroshi(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
         rblnValid = False
@@ -754,7 +754,7 @@ Function afUpdateWork_Input_Row2(ByVal vRowNumber, ByVal vRowNumber2, ByVal vKig
     Call csMonitorLog("default_vbsfunction.asp", "afUpdateWork_Input_Row2")
     Call csSQLMonitorLog("default_vbsfunction.asp", "afUpdateWork_Input_Row2", xSql, xParameterList)
     xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
-    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCount, "afUpdateWork_Input_Row2(kensakuLoad_meisai.asp)", apstrLogName, apblnConst_DebugMode)
+    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCount, "afUpdateWork_Input_Row2(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
     Case Else

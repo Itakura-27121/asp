@@ -50,7 +50,8 @@ Response.Clear()
 '*              : Rev 23.2.20   V2A9-104 食材マスタ自動削除プログラム構築 削除予定食材を非表示とする by 川上
 '*              : Rev 23.8.18  V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
-    
+    Dim xstrWorkCreateDate  '操作監視履歴用
+
     '--------------------------------------------------------
     ' セッションチェック
     '--------------------------------------------------------
@@ -104,6 +105,9 @@ Response.Clear()
     End If
     apintResultCode = G_CON_RESULT_CODE_SUCCESSFUL    
     
+    '直前で在庫単価計算共通バッチが実行された場合、apstrExeKickDateTime で操作監視履歴が開始済み
+    xstrWorkCreateDate = cfIIf(apstrExeKickDateTime <> "", Left(apstrExeKickDateTime, 19), cfSetDatetime())
+
     '--------------------------------------------------
     ' DB接続
     '--------------------------------------------------
@@ -112,9 +116,10 @@ Response.Clear()
     End If
 
     If apstrSourceId = "" Then
-        '操作監視履歴作成処理（開始）
-        Call cfSrchWriteLog_Param(apstrWorkCreateDate)
         Call csCollectOperationLog("検索実行")
+    Else
+        '操作監視履歴作成処理（開始）
+        Call cfSrchWriteLog_Param(xstrWorkCreateDate)
     End If
     
     '--------------------------------------------------
@@ -138,7 +143,7 @@ Response.Clear()
     End If
 
     '操作監視履歴作成処理（終了）
-    Call cfSrchWriteEndLog_Param(apstrWorkCreateDate)
+    Call cfSrchWriteEndLog_Param(xstrWorkCreateDate)
 
     '--------------------------------------------------
     ' DB接続解除
@@ -2234,6 +2239,7 @@ Function afInsertWork_UpdateTanka_MeisaiSearch()
 '*              : Rev 16.10.3 DBタイムアウト対応 by 末永
 '*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '*              : Rev 21.10.22 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
+'*              : Rev 23.8.18  V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -2263,118 +2269,50 @@ Function afInsertWork_UpdateTanka_MeisaiSearch()
     xSql = xSql & " [棚卸単価] = ISNULL(TMP.棚卸単価, [WG_棚卸入力2015].[棚卸単価])"
     xSql = xSql & " FROM ("
     xSql = xSql & "SELECT"
-    xSql = xSql & " [企業CD]"
-    xSql = xSql & ",[企業食材CD]"
+    xSql = xSql & " [G_在庫F].[企業CD]"
+    xSql = xSql & ",[G_在庫F].[企業食材CD]"
     Select Case apobjZaikoCtl.intTankaCalcKubun
     Case P_CON_TANKA_CALC_KUBUN_LAST_SHIIRE_TANKA
         '最終仕入単価
         Select Case apobjZaikoCtl.intTankaCalcKubunBT
         Case P_CON_TANKA_CALC_KUBUN_BT_BUMON
-            xSql = xSql & ",CASE WHEN [年月] = ? THEN [当月末最終仕入単価] ELSE [翌月末最終仕入単価] END AS 棚卸単価"
+            xSql = xSql & ",CASE WHEN [G_在庫F].[年月] = ? THEN [当月末最終仕入単価] ELSE [翌月末最終仕入単価] END AS 棚卸単価"
             Call xParameterList.AddVarchar(apstrTanaoroshiGatsudo, 7)   '年月:Varchar(7)
         Case P_CON_TANKA_CALC_KUBUN_BT_TENPO
-            xSql = xSql & ",CASE WHEN [年月] = ? THEN MAX([当月末最終仕入単価]) ELSE MAX([翌月末最終仕入単価]) END AS 棚卸単価"
+            xSql = xSql & ",CASE WHEN [G_在庫F].[年月] = ? THEN MAX([当月末最終仕入単価]) ELSE MAX([翌月末最終仕入単価]) END AS 棚卸単価"
             Call xParameterList.AddVarchar(apstrTanaoroshiGatsudo, 7)   '年月:Varchar(7)
         End Select
-    Case P_CON_TANKA_CALC_KUBUN_AVERAGE_TANKA, P_CON_TANKA_CALC_KUBUN_FIRST_IO 'TODO:一時的に先入先出法単価の分岐
+    Case P_CON_TANKA_CALC_KUBUN_AVERAGE_TANKA
         '月別総平均単価
-        '★「棚卸単価の計算方法.xlsx」を参照★
-        '★かなりややこしいのでVBScript変数に入れた後、SQL組み立て★
-        '★最後には、xTouAvarageTanka（月別総平均単価(当月)）or xYokuAvarageTanka（月別総平均単価(翌月)） ★
-        If Not afGetTenpoKubun(aplngKigyo, apintTenpoCd, xTenpoKubun) Then
-            apintResultCode = cfIIf(apintResultCode = G_CON_RESULT_CODE_SUCCESSFUL, G_CON_RESULT_CODE_NG, apintResultCode)
-            Set xParameterList = Nothing
-            Exit Function
-        End If
-        Select Case apobjZaikoCtl.intTankaCalcKubunBT
-        Case P_CON_TANKA_CALC_KUBUN_BT_BUMON
-            If xTenpoKubun = 2 Then
-                '当月入庫数・当月入庫金額・翌月入庫数・翌月入庫金額（店舗区分：配送部門）
-                xTouNyukoAmount = "[当月仕入入庫数]+[当月生産入庫数]"
-                xTouNyukoKingaku = "[当月仕入入庫金額]+[当月生産入庫金額]"
-                xYokuNyukoAmount = "[翌月仕入入庫数]+[翌月生産入庫数]"
-                xYokuNyukoKingaku = "[翌月仕入入庫金額]+[翌月生産入庫金額]"
-            Else
-                '当月入庫数・当月入庫金額・翌月入庫数・翌月入庫金額（店舗区分：本部/店舗）
-                xTouNyukoAmount = "[当月仕入入庫数]+[当月本部移動入庫数]+[当月移動入庫数]+[当月生産入庫数]-[当月移動出庫数]"
-                xTouNyukoKingaku = "[当月仕入入庫金額]+[当月本部移動入庫金額]+[当月移動入庫金額]+[当月生産入庫金額]-[当月移動出庫金額]"
-                xYokuNyukoAmount = "[翌月仕入入庫数]+[翌月本部移動入庫数]+[翌月移動入庫数]+[翌月生産入庫数]-[翌月移動出庫数]"
-                xYokuNyukoKingaku = "[翌月仕入入庫金額]+[翌月本部移動入庫金額]+[翌月移動入庫金額]+[翌月生産入庫金額]-[翌月移動出庫金額]"
-            End If
-            '当月末棚卸数
-            xTouTanaAmount = "([前月末棚卸数]+[当月仕入入庫数]+[当月本部移動入庫数]+[当月移動入庫数]+[当月生産入庫数])" & _
-                            "-([当月移動出庫数]+[当月売上出庫数]+[当月入力出庫数]+[当月ﾒﾆｭｰ廃棄数]+[当月食材廃棄数]+[当月棚卸出庫数]+[当月生産出庫数])"
-            
-            '月別総平均単価(当月) ＝ (前月末棚卸金額 ＋ 当月入庫金額) / (前月末棚卸数 ＋ 当月入庫数)
-            '                     OR 前月末月別総平均単価
-            xTouAvarageTanka = "CASE" & _
-                              " WHEN " & xTouNyukoAmount & " > 0 AND " & xTouNyukoKingaku & " > 0" & _
-                              " THEN ROUND(((CASE WHEN [前月末棚卸金額] < 0 THEN 0 ELSE [前月末棚卸金額] END) + " & xTouNyukoKingaku & ")" & _
-                              " / NULLIF((CASE WHEN [前月末棚卸数] < 0 THEN 0 ELSE [前月末棚卸数] END) + " & xTouNyukoAmount & ", 0), 2)" & _
-                              " ELSE [前月末月別総平均単価]" & _
-                              " END"
-            '月別総平均単価(翌月) ＝ (ROUND(月別総平均単価(当月) * 当月末棚卸数,0) ＋ 翌月入庫金額) / (当月末棚卸数 ＋ 翌月入庫数)
-            '                     OR (ROUND(前月末月別総平均単価 * 当月末棚卸数,0) ＋ 翌月入庫金額) / (当月末棚卸数 ＋ 翌月入庫数)
-            '                     OR (前月末棚卸金額 ＋ 当月入庫金額) / (前月末棚卸数 ＋ 当月入庫数)
-            '                     OR 前月末月別総平均単価
-            xYokuAvarageTanka = "CASE" & _
-                               " WHEN " & xTouNyukoAmount & " > 0 AND " & xTouNyukoKingaku & " > 0 AND " & xYokuNyukoAmount & " > 0 AND " & xYokuNyukoKingaku & " > 0" & _
-                               " THEN ROUND((ROUND(ROUND(((CASE WHEN [前月末棚卸金額] < 0 THEN 0 ELSE [前月末棚卸金額] END) + " & xTouNyukoKingaku & ")" & _
-                               " / NULLIF((CASE WHEN [前月末棚卸数] < 0 THEN 0 ELSE [前月末棚卸数] END) + " & xTouNyukoAmount & ", 0), 2) * (" & xTouTanaAmount & "), 0) + " & xYokuNyukoKingaku & ")" & _
-                               " / NULLIF(" & xTouTanaAmount & " + " & xYokuNyukoAmount & ", 0), 2)" & _
-                               " WHEN (" & xTouNyukoAmount & " <= 0 OR " & xTouNyukoKingaku & " <= 0) AND " & xYokuNyukoAmount & " > 0 AND " & xYokuNyukoKingaku & " > 0" & _
-                               " THEN ROUND((ROUND([前月末月別総平均単価] * (" & xTouTanaAmount & "), 0) + " & xYokuNyukoKingaku & ")" & _
-                               " / NULLIF(" & xTouTanaAmount & " + " & xYokuNyukoAmount & ", 0), 2)" & _
-                               " WHEN " & xTouNyukoAmount & " > 0 AND " & xTouNyukoKingaku & " > 0 AND (" & xYokuNyukoAmount & " <= 0 OR " & xYokuNyukoKingaku & " <= 0)" & _
-                               " THEN ROUND(((CASE WHEN [前月末棚卸金額] < 0 THEN 0 ELSE [前月末棚卸金額] END) + " & xTouNyukoKingaku & ")" & _
-                               " / NULLIF((CASE WHEN [前月末棚卸数] < 0 THEN 0 ELSE [前月末棚卸数] END) + " & xTouNyukoAmount & ", 0), 2)" & _
-                               " ELSE [前月末月別総平均単価]" & _
-                               " END"
-        Case P_CON_TANKA_CALC_KUBUN_BT_TENPO
-            If xTenpoKubun = 2 Then
-                '当月入庫数・当月入庫金額・翌月入庫数・翌月入庫金額（店舗区分：配送部門）
-                xTouNyukoAmount = "SUM([当月仕入入庫数]+[当月生産入庫数])"
-                xTouNyukoKingaku = "SUM([当月仕入入庫金額]+[当月生産入庫金額])"
-                xYokuNyukoAmount = "SUM([翌月仕入入庫数]+[翌月生産入庫数])"
-                xYokuNyukoKingaku = "SUM([翌月仕入入庫金額]+[翌月生産入庫金額])"
-            Else
-                '当月入庫数・当月入庫金額・翌月入庫数・翌月入庫金額（店舗区分：本部/店舗）
-                xTouNyukoAmount = "SUM([当月仕入入庫数]+[当月本部移動入庫数]+[当月移動入庫数]+[当月生産入庫数]-[当月移動出庫数])"
-                xTouNyukoKingaku = "SUM([当月仕入入庫金額]+[当月本部移動入庫金額]+[当月移動入庫金額]+[当月生産入庫金額]-[当月移動出庫金額])"
-                xYokuNyukoAmount = "SUM([翌月仕入入庫数]+[翌月本部移動入庫数]+[翌月移動入庫数]+[翌月生産入庫数]-[翌月移動出庫数])"
-                xYokuNyukoKingaku = "SUM([翌月仕入入庫金額]+[翌月本部移動入庫金額]+[翌月移動入庫金額]+[翌月生産入庫金額]-[翌月移動出庫金額])"
-            End If
-            '当月末棚卸数
-            xTouTanaAmount = "SUM([前月末棚卸数]+[当月仕入入庫数]+[当月本部移動入庫数]+[当月移動入庫数]+[当月生産入庫数])" & _
-                            "-SUM([当月移動出庫数]+[当月売上出庫数]+[当月入力出庫数]+[当月ﾒﾆｭｰ廃棄数]+[当月食材廃棄数]+[当月棚卸出庫数]+[当月生産出庫数])"
-            
-            '月別総平均単価(当月) ＝ (前月末棚卸金額 ＋ 当月入庫金額) / (前月末棚卸数 ＋ 当月入庫数)
-            '                     OR 前月末月別総平均単価
-            xTouAvarageTanka = "CASE" & _
-                              " WHEN " & xTouNyukoAmount & " > 0 AND " & xTouNyukoKingaku & " > 0" & _
-                              " THEN ROUND((SUM(CASE WHEN [前月末棚卸金額] < 0 THEN 0 ELSE [前月末棚卸金額] END) + " & xTouNyukoKingaku & ")" & _
-                              " / NULLIF(SUM(CASE WHEN [前月末棚卸数] < 0 THEN 0 ELSE [前月末棚卸数] END) + " & xTouNyukoAmount & ", 0), 2)" & _
-                              " WHEN MAX([前月末月別総平均単価]) = MIN([前月末月別総平均単価])" & _
-                              " THEN MAX([前月末月別総平均単価])" & _
-                              " WHEN SUM([前月末棚卸金額]) >= 0 AND SUM([前月末棚卸数]) > 0" & _
-                              " THEN SUM([前月末棚卸金額]) / SUM([前月末棚卸数])" & _
-                              " ELSE MAX([前月末月別総平均単価])" & _
-                              " END"
-            '月別総平均単価(翌月) ＝ (ROUND(月別総平均単価(当月) * 当月末棚卸数,0) ＋ 翌月入庫金額) / (当月末棚卸数 ＋ 翌月入庫数)
-            '                     OR (ROUND(前月末月別総平均単価 * 当月末棚卸数,0) ＋ 翌月入庫金額) / (当月末棚卸数 ＋ 翌月入庫数)
-            '                     OR (前月末棚卸金額 ＋ 当月入庫金額) / (前月末棚卸数 ＋ 当月入庫数)
-            '                     OR 前月末月別総平均単価
-            xYokuAvarageTanka = "CASE" & _
-                               " WHEN " & xYokuNyukoAmount & " > 0 AND " & xYokuNyukoKingaku & " > 0" & _
-                               " THEN ROUND((ROUND((" & xTouAvarageTanka & ") * (" & xTouTanaAmount & "), 0) + " & xYokuNyukoKingaku & ")" & _
-                               " / NULLIF(" & xTouTanaAmount & " + " & xYokuNyukoAmount & ", 0), 2)" & _
-                               " ELSE (" & xTouAvarageTanka & ")" & _
-                               " END"
-        End Select
-        xSql = xSql & ",NULLIF(CASE WHEN [年月] = ? THEN " & xTouAvarageTanka & " ELSE " & xYokuAvarageTanka & " END, 0) AS 棚卸単価"
-        Call xParameterList.AddVarchar(apstrTanaoroshiGatsudo, 7)   '年月:Varchar(7)
+        xSql = xSql & ",[W_在庫単価計算対象].[月別総平均単価] AS 棚卸単価"
+    Case P_CON_TANKA_CALC_KUBUN_FIRST_IO
+        '先入先出法単価
+        xSql = xSql & ",[TMP_在庫先入先出法単価].[先入先出法単価] AS 棚卸単価"
     End Select
     xSql = xSql & " FROM [G_在庫F] WITH(NOLOCK, INDEX(PK_G_在庫F))"
+    Select Case apobjZaikoCtl.intTankaCalcKubun
+	Case P_CON_TANKA_CALC_KUBUN_AVERAGE_TANKA
+        xSql = xSql & " LEFT JOIN [W_在庫単価計算対象] WITH(NOLOCK)"
+        xSql = xSql & " ON  [W_在庫単価計算対象].[作成日時] = ? "
+        xSql = xSql & " AND [W_在庫単価計算対象].[AspitID] = ? "
+        Call xParameterList.AddVarchar(apstrExeKickDateTime, 26)    '作成日時, varchar(26)
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID, varchar(60)
+        xSql = xSql & " AND [W_在庫単価計算対象].[企業CD] = [G_在庫F].[企業CD]"
+        xSql = xSql & " AND [W_在庫単価計算対象].[店舗CD] = [G_在庫F].[店舗CD]"
+        xSql = xSql & " AND [W_在庫単価計算対象].[部門CD] = [G_在庫F].[部門CD]"
+        xSql = xSql & " AND [W_在庫単価計算対象].[企業食材CD] = [G_在庫F].[企業食材CD]"
+        xSql = xSql & " AND [W_在庫単価計算対象].[当月翌月フラグ] = CASE WHEN [G_在庫F].[年月] = ? THEN 0 ELSE 1 END"
+        Call xParameterList.AddVarchar(apstrTanaoroshiGatsudo, 7)   '年月:Varchar(7)
+	Case P_CON_TANKA_CALC_KUBUN_FIRST_IO
+        xSql = xSql & " LEFT JOIN [TMP_在庫先入先出法単価] WITH(NOLOCK)"
+        xSql = xSql & " ON  [TMP_在庫先入先出法単価].[企業CD] = [G_在庫F].[企業CD]"
+        xSql = xSql & " AND [TMP_在庫先入先出法単価].[店舗CD] = [G_在庫F].[店舗CD]"
+        xSql = xSql & " AND [TMP_在庫先入先出法単価].[部門CD] = [G_在庫F].[部門CD]"
+        xSql = xSql & " AND [TMP_在庫先入先出法単価].[企業食材CD] = [G_在庫F].[企業食材CD]"
+        xSql = xSql & " AND [TMP_在庫先入先出法単価].[当月翌月フラグ] = CASE WHEN [G_在庫F].[年月] = ? THEN 0 ELSE 1 END"
+        Call xParameterList.AddVarchar(apstrTanaoroshiGatsudo, 7)   '年月:Varchar(7)
+	Case Else
+	End Select
     xSql = xSql & " WHERE EXISTS "
     xSql = xSql & "(SELECT * FROM [WG_棚卸入力2015] WITH(NOLOCK)"
     xSql = xSql & " WHERE [WG_棚卸入力2015].[作成日時] = ?"
@@ -2391,14 +2329,14 @@ Function afInsertWork_UpdateTanka_MeisaiSearch()
     If apobjZaikoCtl.intTankaCalcMonth > 0 Then
         '引き継ぎ期間を超えていたら、G_在庫Fからデータ取得しない
         xTempYM = Left(cfFormatDateYMD(DateAdd("m", 1 - apobjZaikoCtl.intTankaCalcMonth, apstrTanaoroshiGatsudo)), 7)
-        xSql = xSql & " AND [年月] >= ?"
+        xSql = xSql & " AND [G_在庫F].[年月] >= ?"
         Call xParameterList.AddVarchar(xTempYM, 7)  '年月:Varchar(7)
     End If
-    If apobjZaikoCtl.intTankaCalcKubunBT = P_CON_TANKA_CALC_KUBUN_BT_TENPO Then
+    If apobjZaikoCtl.intTankaCalcKubun = P_CON_TANKA_CALC_KUBUN_LAST_SHIIRE_TANKA And apobjZaikoCtl.intTankaCalcKubunBT = P_CON_TANKA_CALC_KUBUN_BT_TENPO Then
         xSql = xSql & " GROUP BY"
-        xSql = xSql & " [企業CD]"
-        xSql = xSql & ",[企業食材CD]"
-        xSql = xSql & ",[年月]"
+        xSql = xSql & " [G_在庫F].[企業CD]"
+        xSql = xSql & ",[G_在庫F].[企業食材CD]"
+        xSql = xSql & ",[G_在庫F].[年月]"
     End If
     xSql = xSql & ") AS TMP"
     xSql = xSql & " WHERE [WG_棚卸入力2015].[作成日時] = ?"

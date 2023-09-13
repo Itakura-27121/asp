@@ -1404,6 +1404,7 @@ function asKickZaikoTankaBatch(vDataMap, vExeKickDateTime, vCallBack) {
                 default:
                     <%' ƒGƒ‰[ '%>
                     asShowMessage(xResult.strResultMessage);
+                    asToggleDivKensaku(false);
                     break;
             }
         }
