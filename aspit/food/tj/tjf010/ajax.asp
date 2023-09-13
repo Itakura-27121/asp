@@ -4406,7 +4406,7 @@ On Error Resume Next
 			Case P_CON_SHOKUZAITANNI_TANKA
 				'発注数量 * 発注入数 [小数第4位四捨五入]
 				xSuuryoSql = xSuuryoSql & " ROUND( "
-				xSuuryoSql = xSuuryoSql & "         S_入出荷予定伝票MF.発注数量 * COALESCE(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位数, 発注入数, 1) "
+				xSuuryoSql = xSuuryoSql & "         S_入出荷予定伝票MF.発注数量 * IsNull(発注入数, 1) "
 				xSuuryoSql = xSuuryoSql & "      , 3 ) "
 			Case P_CON_SHOKUZAITANNI_HACCHU
 				'[小数第2位四捨五入]
@@ -4513,7 +4513,6 @@ On Error Resume Next
 	xSql = xSql & "     , S_入出荷予定伝票MF.業者食材CD"
 	xSql = xSql & "     , ISNULL( 業者食材名称, '') AS 業者食材名称"
 	xSql = xSql & "     , ISNULL( 規格, '') AS 規格"
-	xSql = xSql & "     , COALESCE(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位数, 発注入数, 0) AS 発注入数"
 	'数量
 	xSql = xSql & "     , ISNULL( CASE WHEN S_入出荷予定伝票HF.伝票区分 = 1 "
 	xSql = xSql & "                    THEN -1 * " & xSuuryoSql
@@ -4521,8 +4520,10 @@ On Error Resume Next
 	xSql = xSql & "               END ,0) AS 数量 "
     Select Case CInt(Request("rdoShokuzaiTanni"))
 		Case P_CON_SHOKUZAITANNI_TANKA
+			xSql = xSql & "     , Isnull(発注入数, 0) AS 発注入数"
 			xSql = xSql & "     , ISNULL( M_単位.単位名称, '') AS 発注単位"
 		Case P_CON_SHOKUZAITANNI_HACCHU
+			xSql = xSql & "     , COALESCE(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位数, 発注入数, 0) AS 発注入数"
 			xSql = xSql & "     , COALESCE(RTRIM(LTRIM(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位)), M_単位.単位名称, '') AS 発注単位"
 	End Select
 	Select Case CInt(Request("rdoJuchuShuturyokuTanni"))
