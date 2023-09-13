@@ -47,6 +47,7 @@ Response.Clear()
     ' POST‚³‚ê‚½’l‚ðŽæ“¾
     '--------------------------------------------------------
     Set apRequestDataMap = New RequestDataMap
+    agstrLogName                = apRequestDataMap.GetStr("strLogName")
     apstrLogName                = apRequestDataMap.GetStr("strLogName")
     apintFcMode                 = apRequestDataMap.GetInt("idSelect_Common_Mode",G_CON_FC_MODE_NORMAL)
     apstrKitenDay               = apRequestDataMap.GetStr("idSelect_Common_KitenDay")
