@@ -1401,6 +1401,7 @@ function afValidateForUpdate() {
 '*  ”õl        : –³‚µ
 '*  XV—š—ð    : Rev 15.2.4   No.14_045 VÝŒÉ’I‰µŠÇ—ƒVƒXƒeƒ€ V‹Kì¬ by ‹g‘º
 '*              : Rev.16.6.3   No.16_007 ƒzƒ“ƒ_ŠJ”­  by ––‰i
+'*              : Rev.23.9.13  V2A9-482 ’I‰µŠÖ˜A‹@”\‚Ì‰üCis-1172j¦‚QŽŸ’…Žè•ª ’I‰µ‹àŠzŒvŽZ•û–@‹æ•ª§Œä by ŽR‰º
 '************************************************************************
 %>
 function afValidateInput_MeisaiSearch(vRowNumber, vRowNumber2) {
@@ -1455,7 +1456,12 @@ function afValidateInput_MeisaiSearch(vRowNumber, vRowNumber2) {
                 $xKingaku.text(0);
                 return false;
             }
-            xKingakuValue += (aparrMeisaiData[vRowNumber][xRowNumber2].curTanaTanka * xAmount);
+            <%'’I‰µ‹àŠzŒvŽZ•û–@‹æ•ª‚É‚æ‚é§Œä %>
+            <% if apobjZaikoCtl.intTanaMoneyCalcKubun = 2 Then %>
+                xKingakuValue += Math.round(aparrMeisaiData[vRowNumber][xRowNumber2].curTanaTanka * xAmount);
+            <% else %>
+                xKingakuValue += (aparrMeisaiData[vRowNumber][xRowNumber2].curTanaTanka * xAmount);
+            <% End If %>
 
             if (!cfEqDeviceType(G_CON_DEVICE_SMARTPHONE)) {
                 if ($("#blnBikoDispFlg").val() == "1") {
@@ -1526,6 +1532,7 @@ function asOnClickTanaAmountButton(vRowNumber, vRowNumber2, vDiff) {
 '*              : vRowNumber2 : HÞ•Ês”Ô†
 '*  ”õl        : –³‚µ
 '*  XV—š—ð    : Rev 15.2.4   No.14_045 VÝŒÉ’I‰µŠÇ—ƒVƒXƒeƒ€ V‹Kì¬ by ‹g‘º
+'*              : Rev.23.9.13  V2A9-482 ’I‰µŠÖ˜A‹@”\‚Ì‰üCis-1172j¦‚QŽŸ’…Žè•ª ’I‰µ‹àŠzŒvŽZ•û–@‹æ•ª§Œä by ŽR‰º
 '************************************************************************
 %>
 function asOnchangeTanaAmount(vRowNumber, vRowNumber2) {
@@ -1549,7 +1556,12 @@ function asOnchangeTanaAmount(vRowNumber, vRowNumber2) {
         }
         var xAmount = xAmountText - 0;
         xAmountValue += (xAmount / aparrMeisaiData[vRowNumber][xRowNumber2].curConvertRate);
-        xKingakuValue += (aparrMeisaiData[vRowNumber][xRowNumber2].curTanaKingaku);
+        <%'’I‰µ‹àŠzŒvŽZ•û–@‹æ•ª‚É‚æ‚é§Œä %>
+        <% if apobjZaikoCtl.intTanaMoneyCalcKubun = 2 Then %>
+            xKingakuValue += Math.round(aparrMeisaiData[vRowNumber][xRowNumber2].curTanaKingaku);
+        <% else %>
+            xKingakuValue += (aparrMeisaiData[vRowNumber][xRowNumber2].curTanaKingaku);
+        <% End If %>
     }
     $("#idTanaKingaku_" + vRowNumber).text(cfNumericToCommaString(Math.round(xKingakuValue), 0));
     <%'¡‰ñ’I‰µ‹àŠz‚ðŽZo‚µ‚ÄXV'%>
