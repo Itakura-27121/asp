@@ -49,6 +49,7 @@ Response.Clear()
 '*              : Rev 23.2.8   V2A9-398 棚卸関連機能の改修（先行着手分) by 村山
 '*              : Rev 23.2.20   V2A9-104 食材マスタ自動削除プログラム構築 削除予定食材を非表示とする by 川上
 '*              : Rev 23.8.18  V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
+'*              : Rev 23.9.14  V2A9-482 棚卸関連機能の改修（s-1172）※２次着手分 by 山下
 '************************************************************************
     Dim xstrWorkCreateDate  '操作監視履歴用
 
@@ -4407,7 +4408,11 @@ Function afUpdateWork_OutputPrice()
     'SQL文
     xSql = ""
     xSql = xSql & "UPDATE WG_棚卸入力2015 "
-    xSql = xSql & "   SET [棚卸単価_計算用] = IsNull(TMP.計算用棚卸単価, WG_棚卸入力2015.[棚卸単価]) "
+    If apobjZaikoCtl.intTanaMoneyCalcKubun = 2 Then
+        xSql = xSql & "   SET [棚卸単価_計算用] = IsNull(ROUND(TMP.計算用棚卸単価, 0), WG_棚卸入力2015.[棚卸単価]) "
+    Else
+        xSql = xSql & "   SET [棚卸単価_計算用] = IsNull(TMP.計算用棚卸単価, WG_棚卸入力2015.[棚卸単価]) "
+    End If    
     xSql = xSql & "  FROM (SELECT [WG_棚卸入力2015].[作成日時]"
     xSql = xSql & "             , [WG_棚卸入力2015].[AspitID]"
     xSql = xSql & "             , [WG_棚卸入力2015].[企業CD]"
