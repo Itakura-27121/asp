@@ -4915,10 +4915,14 @@ Function afGetWorkDataList()
     xSql = xSql & ",[WG_’I‰µ“ü—Í2015].[’PˆÊ–¼Ì]"           '10
     xSql = xSql & ",[WG_’I‰µ“ü—Í2015].[WğŒÌ×¸Ş]"          '11
     xSql = xSql & ",[WG_’I‰µ“ü—Í2015].[EğŒÌ×¸Ş]"          '12
-    If apblnIsReadOnly Then
-        xSql = xSql & ",ISNULL([WG_’I‰µ“ü—Í2015].[ŒŸõ’I‰µ‹àŠz],0)"   '13
+    If apobjZaikoCtl.intTanaMoneyCalcKubun = 2 Then
+        xSql = xSql & ",[’I‰µŒvZ].[’I‰µŒvZ‹àŠz_o—Í—p]" '13
     Else
-        xSql = xSql & ",ISNULL([WG_’I‰µ“ü—Í2015].[ŒvZ—ñ_’I‰µ‹àŠz_o—Í—p],0)"  '13
+        If apblnIsReadOnly Then
+            xSql = xSql & ",ISNULL([WG_’I‰µ“ü—Í2015].[ŒŸõ’I‰µ‹àŠz],0)"   '13
+        Else
+            xSql = xSql & ",ISNULL([WG_’I‰µ“ü—Í2015].[ŒvZ—ñ_’I‰µ‹àŠz_o—Í—p],0)"  '13
+        End If
     End If
     xSql = xSql & ",[WG_’†ŠÔ’I‰µ2015].[HŞ•Ês”Ô†]"       '14
     If apblnIsReadOnly Then
@@ -4961,6 +4965,32 @@ Function afGetWorkDataList()
     xSql = xSql & " ON [M_’†•ª—Ş].[Šé‹ÆCD] = [WG_’I‰µ“ü—Í2015].[Šé‹ÆCD]"
     xSql = xSql & " AND [M_’†•ª—Ş].[‘å•ª—ŞCD] = [WG_’I‰µ“ü—Í2015].[‘å•ª—ŞCD]"
     xSql = xSql & " AND [M_’†•ª—Ş].[’†•ª—ŞCD] = [WG_’I‰µ“ü—Í2015].[’†•ª—ŞCD]"
+    If apobjZaikoCtl.intTanaMoneyCalcKubun = 2 Then
+        xSql = xSql & " LEFT JOIN ( SELECT"
+        xSql = xSql & " SUM(ROUND([’I‰µŒvZ‹àŠz], 0)) AS [’I‰µŒvZ‹àŠz_o—Í—p]"
+        xSql = xSql & " ,[s”Ô†]"
+        xSql = xSql & " FROM ( SELECT"
+        xSql = xSql & " IsNull([WG_’†ŠÔ’I‰µ2015].[ŒvZ—ñ_’I‰µ‹àŠz_o—Í—p], 0) AS [’I‰µŒvZ‹àŠz]"
+        xSql = xSql & " ,[s”Ô†]"
+        xSql = xSql & " FROM [WG_’I‰µ“ü—Í2015] WITH(NOLOCK)"
+        xSql = xSql & " LEFT JOIN [WG_’†ŠÔ’I‰µ2015] WITH(NOLOCK)"
+        xSql = xSql & " ON [WG_’†ŠÔ’I‰µ2015].[ì¬“ú] = [WG_’I‰µ“ü—Í2015].[ì¬“ú]"
+        xSql = xSql & " AND [WG_’†ŠÔ’I‰µ2015].[AspitID] = [WG_’I‰µ“ü—Í2015].[AspitID]"
+        xSql = xSql & " AND [WG_’†ŠÔ’I‰µ2015].[Šé‹ÆCD] = [WG_’I‰µ“ü—Í2015].[Šé‹ÆCD]"
+        xSql = xSql & " AND [WG_’†ŠÔ’I‰µ2015].[Šé‹ÆHŞCD] = [WG_’I‰µ“ü—Í2015].[Šé‹ÆHŞCD]"
+        xSql = xSql & " WHERE [WG_’I‰µ“ü—Í2015].[ì¬“ú] = ?"
+        xSql = xSql & " AND [WG_’I‰µ“ü—Í2015].[AspitID] = ?"
+        xSql = xSql & " AND [WG_’I‰µ“ü—Í2015].[s”Ô†] BETWEEN ? AND ?"
+        Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) 'ì¬“ú:Varchar(19)
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
+        Call xParameterList.AddNumeric(xlngRecordFrom, 5, 0)    's”Ô†, numeric(5, 0)
+        Call xParameterList.AddNumeric(xlngRecordTo, 5, 0)      's”Ô†, numeric(5, 0)
+        xSql = xSql & " ) [’I‰µŒvZ‹àŠz‹æ•ª]"
+        xSql = xSql & " GROUP BY"
+        xSql = xSql & " [s”Ô†]"
+        xSql = xSql & " ) [’I‰µŒvZ]"
+        xSql = xSql & " ON [’I‰µŒvZ].[s”Ô†] = [WG_’I‰µ“ü—Í2015].[s”Ô†]"
+    End If
     xSql = xSql & " WHERE [WG_’I‰µ“ü—Í2015].[ì¬“ú] = ?"
     xSql = xSql & " AND [WG_’I‰µ“ü—Í2015].[AspitID] = ?"
     xSql = xSql & " AND [WG_’I‰µ“ü—Í2015].[s”Ô†] BETWEEN ? AND ?"
