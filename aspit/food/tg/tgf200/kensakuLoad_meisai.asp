@@ -4408,11 +4408,7 @@ Function afUpdateWork_OutputPrice()
     'SQL文
     xSql = ""
     xSql = xSql & "UPDATE WG_棚卸入力2015 "
-    If apobjZaikoCtl.intTanaMoneyCalcKubun = 2 Then
-        xSql = xSql & "   SET [棚卸単価_計算用] = IsNull(ROUND(TMP.計算用棚卸単価, 0), WG_棚卸入力2015.[棚卸単価]) "
-    Else
-        xSql = xSql & "   SET [棚卸単価_計算用] = IsNull(TMP.計算用棚卸単価, WG_棚卸入力2015.[棚卸単価]) "
-    End If    
+    xSql = xSql & "   SET [棚卸単価_計算用] = IsNull(TMP.計算用棚卸単価, WG_棚卸入力2015.[棚卸単価]) "   
     xSql = xSql & "  FROM (SELECT [WG_棚卸入力2015].[作成日時]"
     xSql = xSql & "             , [WG_棚卸入力2015].[AspitID]"
     xSql = xSql & "             , [WG_棚卸入力2015].[企業CD]"
