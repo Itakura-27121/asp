@@ -4408,11 +4408,7 @@ Function afUpdateWork_OutputPrice()
     'SQL文
     xSql = ""
     xSql = xSql & "UPDATE WG_棚卸入力2015 "
-    If apobjZaikoCtl.intTanaMoneyCalcKubun = 2 Then
-        xSql = xSql & "   SET [棚卸単価_計算用] = IsNull(ROUND(TMP.計算用棚卸単価, 0), WG_棚卸入力2015.[棚卸単価]) "
-    Else
-        xSql = xSql & "   SET [棚卸単価_計算用] = IsNull(TMP.計算用棚卸単価, WG_棚卸入力2015.[棚卸単価]) "
-    End If    
+    xSql = xSql & "   SET [棚卸単価_計算用] = IsNull(TMP.計算用棚卸単価, WG_棚卸入力2015.[棚卸単価]) "   
     xSql = xSql & "  FROM (SELECT [WG_棚卸入力2015].[作成日時]"
     xSql = xSql & "             , [WG_棚卸入力2015].[AspitID]"
     xSql = xSql & "             , [WG_棚卸入力2015].[企業CD]"
@@ -4919,10 +4915,14 @@ Function afGetWorkDataList()
     xSql = xSql & ",[WG_棚卸入力2015].[単位名称]"           '10
     xSql = xSql & ",[WG_棚卸入力2015].[W条件ﾌﾗｸﾞ]"          '11
     xSql = xSql & ",[WG_棚卸入力2015].[E条件ﾌﾗｸﾞ]"          '12
-    If apblnIsReadOnly Then
-        xSql = xSql & ",ISNULL([WG_棚卸入力2015].[検索時棚卸金額],0)"   '13
+    If apobjZaikoCtl.intTanaMoneyCalcKubun = 2 Then
+        xSql = xSql & ",[棚卸計算].[棚卸計算金額_出力用]" '13
     Else
-        xSql = xSql & ",ISNULL([WG_棚卸入力2015].[計算列_棚卸金額_出力用],0)"  '13
+        If apblnIsReadOnly Then
+            xSql = xSql & ",ISNULL([WG_棚卸入力2015].[検索時棚卸金額],0)"   '13
+        Else
+            xSql = xSql & ",ISNULL([WG_棚卸入力2015].[計算列_棚卸金額_出力用],0)"  '13
+        End If
     End If
     xSql = xSql & ",[WG_中間棚卸2015].[食材別行番号]"       '14
     If apblnIsReadOnly Then
@@ -4965,6 +4965,32 @@ Function afGetWorkDataList()
     xSql = xSql & " ON [M_中分類].[企業CD] = [WG_棚卸入力2015].[企業CD]"
     xSql = xSql & " AND [M_中分類].[大分類CD] = [WG_棚卸入力2015].[大分類CD]"
     xSql = xSql & " AND [M_中分類].[中分類CD] = [WG_棚卸入力2015].[中分類CD]"
+    If apobjZaikoCtl.intTanaMoneyCalcKubun = 2 Then
+        xSql = xSql & " LEFT JOIN ( SELECT"
+        xSql = xSql & " SUM(ROUND([棚卸計算金額], 0)) AS [棚卸計算金額_出力用]"
+        xSql = xSql & " ,[行番号]"
+        xSql = xSql & " FROM ( SELECT"
+        xSql = xSql & " IsNull([WG_中間棚卸2015].[計算列_棚卸金額_出力用], 0) AS [棚卸計算金額]"
+        xSql = xSql & " ,[行番号]"
+        xSql = xSql & " FROM [WG_棚卸入力2015] WITH(NOLOCK)"
+        xSql = xSql & " LEFT JOIN [WG_中間棚卸2015] WITH(NOLOCK)"
+        xSql = xSql & " ON [WG_中間棚卸2015].[作成日時] = [WG_棚卸入力2015].[作成日時]"
+        xSql = xSql & " AND [WG_中間棚卸2015].[AspitID] = [WG_棚卸入力2015].[AspitID]"
+        xSql = xSql & " AND [WG_中間棚卸2015].[企業CD] = [WG_棚卸入力2015].[企業CD]"
+        xSql = xSql & " AND [WG_中間棚卸2015].[企業食材CD] = [WG_棚卸入力2015].[企業食材CD]"
+        xSql = xSql & " WHERE [WG_棚卸入力2015].[作成日時] = ?"
+        xSql = xSql & " AND [WG_棚卸入力2015].[AspitID] = ?"
+        xSql = xSql & " AND [WG_棚卸入力2015].[行番号] BETWEEN ? AND ?"
+        Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '作成日時:Varchar(19)
+        Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
+        Call xParameterList.AddNumeric(xlngRecordFrom, 5, 0)    '行番号, numeric(5, 0)
+        Call xParameterList.AddNumeric(xlngRecordTo, 5, 0)      '行番号, numeric(5, 0)
+        xSql = xSql & " ) [棚卸計算金額区分]"
+        xSql = xSql & " GROUP BY"
+        xSql = xSql & " [行番号]"
+        xSql = xSql & " ) [棚卸計算]"
+        xSql = xSql & " ON [棚卸計算].[行番号] = [WG_棚卸入力2015].[行番号]"
+    End If
     xSql = xSql & " WHERE [WG_棚卸入力2015].[作成日時] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[AspitID] = ?"
     xSql = xSql & " AND [WG_棚卸入力2015].[行番号] BETWEEN ? AND ?"
