@@ -48,6 +48,10 @@ Response.Charset = "Shift_JIS"
 
 <span style="font-weight:bold;font-size:18px;">Session’l</span>
 <table border="1">
+    <tr>
+        <td>SessionID</td>
+        <td><%= Session.SessionID%></td>
+    </tr>
     <%For Each Key in Session.Contents%>
     <tr>
         <td><%= Key%></td>
