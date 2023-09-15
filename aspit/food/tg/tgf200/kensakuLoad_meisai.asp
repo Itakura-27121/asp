@@ -4915,11 +4915,11 @@ Function afGetWorkDataList()
     xSql = xSql & ",[WG_’I‰µ“ü—Í2015].[’PˆÊ–¼Ì]"           '10
     xSql = xSql & ",[WG_’I‰µ“ü—Í2015].[WğŒÌ×¸Ş]"          '11
     xSql = xSql & ",[WG_’I‰µ“ü—Í2015].[EğŒÌ×¸Ş]"          '12
-    If apobjZaikoCtl.intTanaMoneyCalcKubun = 2 Then
-        xSql = xSql & ",[’I‰µŒvZ].[’I‰µŒvZ‹àŠz_o—Í—p]" '13
+    If apblnIsReadOnly Then
+        xSql = xSql & ",ISNULL([WG_’I‰µ“ü—Í2015].[ŒŸõ’I‰µ‹àŠz],0)"   '13
     Else
-        If apblnIsReadOnly Then
-            xSql = xSql & ",ISNULL([WG_’I‰µ“ü—Í2015].[ŒŸõ’I‰µ‹àŠz],0)"   '13
+        If apobjZaikoCtl.intTanaMoneyCalcKubun = 2 Then
+            xSql = xSql & ",[’I‰µŒvZ].[’I‰µŒvZ‹àŠz_o—Í—p]" '13
         Else
             xSql = xSql & ",ISNULL([WG_’I‰µ“ü—Í2015].[ŒvZ—ñ_’I‰µ‹àŠz_o—Í—p],0)"  '13
         End If
