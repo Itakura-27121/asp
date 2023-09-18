@@ -656,6 +656,9 @@ Function afGetWork_MeisaiTanniData_ShokuzaiEachTenpo()
 	    xSql = xSql & " TMP.[業者食材CD]"
 	    xSql = xSql & ",TMP.[企業CD]"
 	    xSql = xSql & ",TMP.[店舗CD]"
+	    If apintDisplayTanni = P_CON_DISPLAY_TANNI_HACCHU Then
+	        xSql = xSql & ",TMP.[発注単位]"
+	    End If
 	    If apintKaiPageHaisouPattern = 1 Then
 	        xSql = xSql & ",TMP.[配送ﾊﾟﾀｰﾝCD]"
 	        Call csMonitorLog("meisai_ajax_search.asp", "afGetWork_MeisaiTanniData_ShokuzaiEachTenpo9")
@@ -676,6 +679,9 @@ Function afGetWork_MeisaiTanniData_ShokuzaiEachTenpo()
 	    xSql = xSql & " TMP.[業者食材CD]"
 	    xSql = xSql & ",TMP.[企業CD]"
 	    xSql = xSql & ",TMP.[店舗CD]"
+	    If apintDisplayTanni = P_CON_DISPLAY_TANNI_HACCHU Then
+	        xSql = xSql & ",TMP.[発注単位]"
+	    End If
 	    If apintKaiPageHaisouPattern = 1 Then
 	    '--*配送ﾊﾟﾀｰﾝで改ページする場合
 	        xSql = xSql & ",TMP.[配送ﾊﾟﾀｰﾝCD]"
@@ -702,6 +708,9 @@ Function afGetWork_MeisaiTanniData_ShokuzaiEachTenpo()
 	    xSql = xSql & " GROUP BY"
 	    xSql = xSql & " TBL_店舗数.[業者食材CD]"
 	    xSql = xSql & ",TBL_店舗数.[企業CD]"
+	    If apintDisplayTanni = P_CON_DISPLAY_TANNI_HACCHU Then
+	        xSql = xSql & ",TBL_店舗数.[発注単位]"
+	    End If
 	    If apintKaiPageHaisouPattern = 1 Then
 	    '--*配送ﾊﾟﾀｰﾝで改ページする場合
 	        xSql = xSql & ",TBL_店舗数.[配送ﾊﾟﾀｰﾝCD]"
@@ -979,6 +988,9 @@ Function afGetWork_MeisaiTanniData_ShokuzaiEachTenpo()
 	    xSql = xSql & " [SVJ_受注予定照会2014].[納品日]"
 	    xSql = xSql & ",[SVJ_受注予定照会2014].[業者食材CD]"
 	    xSql = xSql & ",[SVJ_受注予定照会2014].[企業CD]"
+	    If apintDisplayTanni = P_CON_DISPLAY_TANNI_HACCHU Then
+	        xSql = xSql & ",[SVJ_受注予定照会2014].[発注単位]"
+	    End If
 	    xSql = xSql & ",[SVJ_受注予定照会2014].[店舗CD]"
 	    Call csMonitorLog("meisai_ajax_search.asp", "afGetWork_MeisaiTanniData_ShokuzaiEachTenpo43")
 	Case P_CON_OUTPUT_ORDER_SHOKUZAI_TENPO_NOUHINBI
@@ -989,6 +1001,9 @@ Function afGetWork_MeisaiTanniData_ShokuzaiEachTenpo()
 	        xSql = xSql & ",[SVJ_受注予定照会2014].[配送ﾊﾟﾀｰﾝCD]"
 	        Call csMonitorLog("meisai_ajax_search.asp", "afGetWork_MeisaiTanniData_ShokuzaiEachTenpo44")
 	    End If
+	    If apintDisplayTanni = P_CON_DISPLAY_TANNI_HACCHU Then
+	        xSql = xSql & ",[SVJ_受注予定照会2014].[発注単位]"
+	    End If
 	    xSql = xSql & ",[SVJ_受注予定照会2014].[店舗CD]"
 	    xSql = xSql & ",[SVJ_受注予定照会2014].[納品日]"
 	    Call csMonitorLog("meisai_ajax_search.asp", "afGetWork_MeisaiTanniData_ShokuzaiEachTenpo45")
@@ -996,6 +1011,9 @@ Function afGetWork_MeisaiTanniData_ShokuzaiEachTenpo()
 	    '--*期間集計の場合
 	    xSql = xSql & " [SVJ_受注予定照会2014].[業者食材CD]"
 	    xSql = xSql & ",[SVJ_受注予定照会2014].[企業CD]"
+	    If apintDisplayTanni = P_CON_DISPLAY_TANNI_HACCHU Then
+	        xSql = xSql & ",[SVJ_受注予定照会2014].[発注単位]"
+	    End If
 	    xSql = xSql & ",[SVJ_受注予定照会2014].[店舗CD]"
 	    Call csMonitorLog("meisai_ajax_search.asp", "afGetWork_MeisaiTanniData_ShokuzaiEachTenpo46")
 	End Select
