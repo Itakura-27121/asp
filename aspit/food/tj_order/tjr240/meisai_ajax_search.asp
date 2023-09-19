@@ -695,7 +695,7 @@ Function afGetWork_MeisaiTanniData_ShokuzaiEachTenpo()
 	    xSql = xSql & " ) AS TBL_“X•Ü”"
 	    xSql = xSql & " WHERE TBL_“X•Ü”.[‹ÆÒHŞCD] = [SVJ_ó’—\’èÆ‰ï2014].[‹ÆÒHŞCD]"
 	    xSql = xSql & " AND TBL_“X•Ü”.[Šé‹ÆCD] = [SVJ_ó’—\’èÆ‰ï2014].[Šé‹ÆCD]"
-        If apintDisplayTanni = P_CON_DISPLAY_TANNI_HACCHU Then
+	    If apintDisplayTanni = P_CON_DISPLAY_TANNI_HACCHU Then
 	        xSql = xSql & "AND TBL_“X•Ü”.[”­’’PˆÊ] = [SVJ_ó’—\’èÆ‰ï2014].[”­’’PˆÊ]"
 	    End If
 	    If apintKaiPageHaisouPattern = 1 Then
@@ -1551,7 +1551,7 @@ Sub asCreateHtml_Meisai_ResultDiv()
 	    xTempKigyoCd = 0
 	    xTempTenpoCd = 0
 	    xTempHaisouPatternCd = -999
-        xTempHacchuTanni = ""
+	    xTempHacchuTanni = ""
 		For xIdx = 0 To aplngRecordCnt - 1
 		    Select Case xintOutputTanni
 	        Case P_CON_OUTPUT_TANNI_KIGYO, P_CON_OUTPUT_TANNI_TENPO
