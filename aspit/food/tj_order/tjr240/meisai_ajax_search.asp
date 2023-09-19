@@ -590,6 +590,7 @@ Function afGetWork_MeisaiTanniData_ShokuzaiEachTenpo()
 	Dim xHeaderKey
 	Dim xTenpoKey
     Dim xHacchuTanniKey
+    Dim xIrisuKey
 	Dim xTenpo_NouhinbiCnt
 	Dim xNouhinbiCnt
 	Dim xIdx
@@ -987,22 +988,20 @@ Function afGetWork_MeisaiTanniData_ShokuzaiEachTenpo()
 	    '--*èoóÕèáÇ™Åyî[ïiì˙ÅEêHçﬁÅEìXï‹ÅzÇÃèÍçá
 	    xSql = xSql & " [SVJ_éÛíçó\íËè∆âÔ2014].[î[ïiì˙]"
 	    xSql = xSql & ",[SVJ_éÛíçó\íËè∆âÔ2014].[ã∆é“êHçﬁCD]"
+	    xSql = xSql & ",[SVJ_éÛíçó\íËè∆âÔ2014].[î≠íçíPà ]"
+	    xSql = xSql & ",[SVJ_éÛíçó\íËè∆âÔ2014].[ì¸êî]"
 	    xSql = xSql & ",[SVJ_éÛíçó\íËè∆âÔ2014].[äÈã∆CD]"
-	    If apintDisplayTanni = P_CON_DISPLAY_TANNI_HACCHU Then
-	        xSql = xSql & ",[SVJ_éÛíçó\íËè∆âÔ2014].[î≠íçíPà ]"
-	    End If
 	    xSql = xSql & ",[SVJ_éÛíçó\íËè∆âÔ2014].[ìXï‹CD]"
 	    Call csMonitorLog("meisai_ajax_search.asp", "afGetWork_MeisaiTanniData_ShokuzaiEachTenpo43")
 	Case P_CON_OUTPUT_ORDER_SHOKUZAI_TENPO_NOUHINBI
 	    '--*èoóÕèáÇ™ÅyêHçﬁÅEìXï‹ÅEî[ïiì˙ÅzÇÃèÍçá
 	    xSql = xSql & " [SVJ_éÛíçó\íËè∆âÔ2014].[ã∆é“êHçﬁCD]"
+	    xSql = xSql & ",[SVJ_éÛíçó\íËè∆âÔ2014].[î≠íçíPà ]"
+	    xSql = xSql & ",[SVJ_éÛíçó\íËè∆âÔ2014].[ì¸êî]"
 	    xSql = xSql & ",[SVJ_éÛíçó\íËè∆âÔ2014].[äÈã∆CD]"
 	    If apintKaiPageHaisouPattern = 1 Then
 	        xSql = xSql & ",[SVJ_éÛíçó\íËè∆âÔ2014].[îzëó ﬂ¿∞›CD]"
 	        Call csMonitorLog("meisai_ajax_search.asp", "afGetWork_MeisaiTanniData_ShokuzaiEachTenpo44")
-	    End If
-	    If apintDisplayTanni = P_CON_DISPLAY_TANNI_HACCHU Then
-	        xSql = xSql & ",[SVJ_éÛíçó\íËè∆âÔ2014].[î≠íçíPà ]"
 	    End If
 	    xSql = xSql & ",[SVJ_éÛíçó\íËè∆âÔ2014].[ìXï‹CD]"
 	    xSql = xSql & ",[SVJ_éÛíçó\íËè∆âÔ2014].[î[ïiì˙]"
@@ -1010,10 +1009,9 @@ Function afGetWork_MeisaiTanniData_ShokuzaiEachTenpo()
 	Case Else
 	    '--*ä˙ä‘èWåvÇÃèÍçá
 	    xSql = xSql & " [SVJ_éÛíçó\íËè∆âÔ2014].[ã∆é“êHçﬁCD]"
+	    xSql = xSql & ",[SVJ_éÛíçó\íËè∆âÔ2014].[î≠íçíPà ]"
+	    xSql = xSql & ",[SVJ_éÛíçó\íËè∆âÔ2014].[ì¸êî]"
 	    xSql = xSql & ",[SVJ_éÛíçó\íËè∆âÔ2014].[äÈã∆CD]"
-	    If apintDisplayTanni = P_CON_DISPLAY_TANNI_HACCHU Then
-	        xSql = xSql & ",[SVJ_éÛíçó\íËè∆âÔ2014].[î≠íçíPà ]"
-	    End If
 	    xSql = xSql & ",[SVJ_éÛíçó\íËè∆âÔ2014].[ìXï‹CD]"
 	    Call csMonitorLog("meisai_ajax_search.asp", "afGetWork_MeisaiTanniData_ShokuzaiEachTenpo46")
 	End Select
@@ -1034,6 +1032,7 @@ Function afGetWork_MeisaiTanniData_ShokuzaiEachTenpo()
 		    xHeaderKey = Right("0000000000000" & cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_SHOKUZAI_CODE,0)),13) & Right("00000000" & cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_KIGYO_CODE,0)),8) & Right("0000" & cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_HAISOUPATTERN_CODE,0)),4)
 		    xTenpoKey = Right("0000" & cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_TENPO_CODE,0)),4)
 		    xHacchuTanniKey = cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_HACCHU_TANNI,0))
+		    xIrisuKey = cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_IRISU,0))
 		    xTenpo_NouhinbiCnt = 0  'ìXï‹ÅEî[ïiì˙êî(äÈã∆ÇÃROWSPANópÅj
 		    xNouhinbiCnt = 0        'î[ïiì˙êî(ìXï‹ÇÃROWSPANóp) 
 		    xIdx_Header = 0
@@ -1041,10 +1040,13 @@ Function afGetWork_MeisaiTanniData_ShokuzaiEachTenpo()
 		    For xIdx = 0 To UBound(aparrRecordTbl,2)
 		        
 		        If xIdx >=1 Then
-		            xHacchuTanniKey = cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_HACCHU_TANNI,xIdx-1))
+		            xHacchuTanniKey = cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_HACCHU_TANNI,xIdx - 1))
+		            xIrisuKey = cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_IRISU,xIdx - 1))
 		        End If
 		    
-		        If xHeaderKey = Right("0000000000000" & cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_SHOKUZAI_CODE,xIdx)),13) & Right("00000000" & cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_KIGYO_CODE,xIdx)),8) & Right("0000" & cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_HAISOUPATTERN_CODE,xIdx)),4) AND xHacchuTanniKey = cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_HACCHU_TANNI,xIdx)) Then
+		        If xHeaderKey = Right("0000000000000" & cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_SHOKUZAI_CODE,xIdx)),13) & Right("00000000" & cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_KIGYO_CODE,xIdx)),8) & Right("0000" & cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_HAISOUPATTERN_CODE,xIdx)),4) _
+		        AND xHacchuTanniKey = cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_HACCHU_TANNI,xIdx)) _
+		        AND xIrisuKey = cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_IRISU,xIdx)) Then
 		        'ÅüÕØ¿ﬁ∞∑∞Ç™ìØÇ∂èÍçá
 		            
 		            If xTenpoKey = Right("0000" & cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_TENPO_CODE,xIdx)),4) Then
