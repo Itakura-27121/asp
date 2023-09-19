@@ -657,9 +657,8 @@ Function afGetWork_MeisaiTanniData_ShokuzaiEachTenpo()
 	    xSql = xSql & " TMP.[業者食材CD]"
 	    xSql = xSql & ",TMP.[企業CD]"
 	    xSql = xSql & ",TMP.[店舗CD]"
-	    If apintDisplayTanni = P_CON_DISPLAY_TANNI_HACCHU Then
-	        xSql = xSql & ",TMP.[発注単位]"
-	    End If
+	    xSql = xSql & ",TMP.[発注単位]"
+	    xSql = xSql & ",TMP.[入数]"
 	    If apintKaiPageHaisouPattern = 1 Then
 	        xSql = xSql & ",TMP.[配送ﾊﾟﾀｰﾝCD]"
 	        Call csMonitorLog("meisai_ajax_search.asp", "afGetWork_MeisaiTanniData_ShokuzaiEachTenpo9")
@@ -680,9 +679,8 @@ Function afGetWork_MeisaiTanniData_ShokuzaiEachTenpo()
 	    xSql = xSql & " TMP.[業者食材CD]"
 	    xSql = xSql & ",TMP.[企業CD]"
 	    xSql = xSql & ",TMP.[店舗CD]"
-	    If apintDisplayTanni = P_CON_DISPLAY_TANNI_HACCHU Then
-	        xSql = xSql & ",TMP.[発注単位]"
-	    End If
+	    xSql = xSql & ",TMP.[発注単位]"
+	    xSql = xSql & ",TMP.[入数]"
 	    If apintKaiPageHaisouPattern = 1 Then
 	    '--*配送ﾊﾟﾀｰﾝで改ページする場合
 	        xSql = xSql & ",TMP.[配送ﾊﾟﾀｰﾝCD]"
@@ -696,9 +694,8 @@ Function afGetWork_MeisaiTanniData_ShokuzaiEachTenpo()
 	    xSql = xSql & " ) AS TBL_店舗数"
 	    xSql = xSql & " WHERE TBL_店舗数.[業者食材CD] = [SVJ_受注予定照会2014].[業者食材CD]"
 	    xSql = xSql & " AND TBL_店舗数.[企業CD] = [SVJ_受注予定照会2014].[企業CD]"
-	    If apintDisplayTanni = P_CON_DISPLAY_TANNI_HACCHU Then
-	        xSql = xSql & "AND TBL_店舗数.[発注単位] = [SVJ_受注予定照会2014].[発注単位]"
-	    End If
+	    xSql = xSql & "AND TBL_店舗数.[発注単位] = [SVJ_受注予定照会2014].[発注単位]"
+	    xSql = xSql & "AND TBL_店舗数.[入数] = [SVJ_受注予定照会2014].[入数]"
 	    If apintKaiPageHaisouPattern = 1 Then
 	    '--*配送ﾊﾟﾀｰﾝで改ページする場合
 	        xSql = xSql & " AND TBL_店舗数.[配送ﾊﾟﾀｰﾝCD] = [SVJ_受注予定照会2014].[配送ﾊﾟﾀｰﾝCD]"
@@ -711,10 +708,9 @@ Function afGetWork_MeisaiTanniData_ShokuzaiEachTenpo()
 	    End If
 	    xSql = xSql & " GROUP BY"
 	    xSql = xSql & " TBL_店舗数.[業者食材CD]"
+	    xSql = xSql & ",TBL_店舗数.[発注単位]"
+	    xSql = xSql & ",TBL_店舗数.[入数]"
 	    xSql = xSql & ",TBL_店舗数.[企業CD]"
-	    If apintDisplayTanni = P_CON_DISPLAY_TANNI_HACCHU Then
-	        xSql = xSql & ",TBL_店舗数.[発注単位]"
-	    End If
 	    If apintKaiPageHaisouPattern = 1 Then
 	    '--*配送ﾊﾟﾀｰﾝで改ページする場合
 	        xSql = xSql & ",TBL_店舗数.[配送ﾊﾟﾀｰﾝCD]"
