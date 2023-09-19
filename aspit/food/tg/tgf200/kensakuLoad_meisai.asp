@@ -4651,6 +4651,7 @@ Function afGetWorkDataList()
 '*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '*              : Rev 21.10.22 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
 '*              : Rev 23.2.8   V2A9-398 棚卸関連機能の改修（先行着手分) by 村山
+'*              : Rev 23.9.14  V2A9-482 棚卸関連機能の改修（s-1172）※２次着手分 by 山下
 '************************************************************************
     Dim xlngRecordFrom              '検索行番号開始
     Dim xlngRecordTo                '検索行番号終了
@@ -4915,11 +4916,11 @@ Function afGetWorkDataList()
     xSql = xSql & ",[WG_棚卸入力2015].[単位名称]"           '10
     xSql = xSql & ",[WG_棚卸入力2015].[W条件ﾌﾗｸﾞ]"          '11
     xSql = xSql & ",[WG_棚卸入力2015].[E条件ﾌﾗｸﾞ]"          '12
-    If apobjZaikoCtl.intTanaMoneyCalcKubun = 2 Then
-        xSql = xSql & ",[棚卸計算].[棚卸計算金額_出力用]" '13
+    If apblnIsReadOnly Then
+        xSql = xSql & ",ISNULL([WG_棚卸入力2015].[検索時棚卸金額],0)"   '13
     Else
-        If apblnIsReadOnly Then
-            xSql = xSql & ",ISNULL([WG_棚卸入力2015].[検索時棚卸金額],0)"   '13
+        If apobjZaikoCtl.intTanaMoneyCalcKubun = 2 Then
+            xSql = xSql & ",[棚卸計算].[棚卸計算金額_出力用]" '13
         Else
             xSql = xSql & ",ISNULL([WG_棚卸入力2015].[計算列_棚卸金額_出力用],0)"  '13
         End If
