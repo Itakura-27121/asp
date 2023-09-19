@@ -589,6 +589,7 @@ Function afGetWork_MeisaiTanniData_ShokuzaiEachTenpo()
 	
 	Dim xHeaderKey
 	Dim xTenpoKey
+    Dim xHacchuTanniKey
 	Dim xTenpo_NouhinbiCnt
 	Dim xNouhinbiCnt
 	Dim xIdx
@@ -1036,13 +1037,18 @@ Function afGetWork_MeisaiTanniData_ShokuzaiEachTenpo()
 		'納品日数,店舗・納品日数のセット（Rowspan用）
 		    xHeaderKey = Right("0000000000000" & cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_SHOKUZAI_CODE,0)),13) & Right("00000000" & cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_KIGYO_CODE,0)),8) & Right("0000" & cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_HAISOUPATTERN_CODE,0)),4)
 		    xTenpoKey = Right("0000" & cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_TENPO_CODE,0)),4)
+		    xHacchuTanniKey = cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_HACCHU_TANNI,0))
 		    xTenpo_NouhinbiCnt = 0  '店舗・納品日数(企業のROWSPAN用）
 		    xNouhinbiCnt = 0        '納品日数(店舗のROWSPAN用) 
 		    xIdx_Header = 0
 		    xIdx_Tenpo = 0
 		    For xIdx = 0 To UBound(aparrRecordTbl,2)
+		        
+		        If xIdx >=1 Then
+		            xHacchuTanniKey = cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_HACCHU_TANNI,xIdx-1))
+		        End If
 		    
-		        If xHeaderKey = Right("0000000000000" & cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_SHOKUZAI_CODE,xIdx)),13) & Right("00000000" & cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_KIGYO_CODE,xIdx)),8) & Right("0000" & cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_HAISOUPATTERN_CODE,xIdx)),4) Then
+		        If xHeaderKey = Right("0000000000000" & cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_SHOKUZAI_CODE,xIdx)),13) & Right("00000000" & cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_KIGYO_CODE,xIdx)),8) & Right("0000" & cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_HAISOUPATTERN_CODE,xIdx)),4) AND xHacchuTanniKey = cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_HACCHU_TANNI,xIdx)) Then
 		        '◆ﾍｯﾀﾞｰｷｰが同じ場合
 		            
 		            If xTenpoKey = Right("0000" & cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_TENPO_CODE,xIdx)),4) Then
@@ -1564,7 +1570,7 @@ Sub asCreateHtml_Meisai_ResultDiv()
 			        Select Case xintOutputOrder
 			        Case P_CON_OUTPUT_ORDER_SHOKUZAI_TENPO_NOUHINBI
 			        '--*出力順が『食材・店舗・納品日』の場合
-			            Call asCreateHtml_MeisaiSearch_TableField_MeisaiTanni_ShokuzaiTenpoNouhinbi(xTempShokuzaiCd, xTempHaisouPatternCd, xTempKigyoCd, xTempTenpoCd, xIdx)
+			            Call asCreateHtml_MeisaiSearch_TableField_MeisaiTanni_ShokuzaiTenpoNouhinbi(xTempShokuzaiCd, xTempHaisouPatternCd, xTempKigyoCd, xTempTenpoCd, xIdx, xTempHacchuTanni)
 			        Case Else
 			        '--*出力順が『納品日・食材・店舗』OR集計単位が『期間集計』の場合
                         Call asCreateHtml_MeisaiSearch_TableField_MeisaiTanni_NouhinbiShokuzaiTenpo(xTempNouhinbi, xTempHeaderKey, xTempShokuzaiCd, xTempKigyoCd, xIdx, xTempHacchuTanni)
@@ -2024,7 +2030,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_MeisaiTanni_NouhinbiShokuzaiTenpo(ByVal
 <%
 End Sub
 
-Sub asCreateHtml_MeisaiSearch_TableField_MeisaiTanni_ShokuzaiTenpoNouhinbi(ByVal vstrShokuzaiCd, ByVal vintHaisouPatternCd, ByVal vlngKigyoCd, Byval vintTenpoCd, ByVal vIdx)
+Sub asCreateHtml_MeisaiSearch_TableField_MeisaiTanni_ShokuzaiTenpoNouhinbi(ByVal vstrShokuzaiCd, ByVal vintHaisouPatternCd, ByVal vlngKigyoCd, Byval vintTenpoCd, ByVal vIdx, ByVal vstrHacchuTanni)
 '************************************************************************
 '*  関数名      : Sub asCreateHtml_MeisaiSearch_TableField_Meisai_Tanni()
 '*  機能概要    : 検索処理結果のテーブル明細HTMLを出力する
@@ -2033,6 +2039,7 @@ Sub asCreateHtml_MeisaiSearch_TableField_MeisaiTanni_ShokuzaiTenpoNouhinbi(ByVal
 '*              : ByVal vlngKigyoCd             : 企業CD
 '*              : ByVal vintTenpoCd             : 店舗CD
 '*              : ByVal vIdx         : インデックス
+'*              : ByVal vstrHacchuTanni         : 発注単位
 '*  備考        : 出力単位が【受注明細】・出力方法が【食材別・店舗毎】
 '*              : 出力順が【食材・店舗・納品日】の場合に使用
 '*  更新履歴    : Rev 14.9.4 新規作成 by森川
@@ -2066,7 +2073,8 @@ Sub asCreateHtml_MeisaiSearch_TableField_MeisaiTanni_ShokuzaiTenpoNouhinbi(ByVal
 	'ヘッダー出力フラグの設定
 	If cfTryCLng(vlngKigyoCd,0) <> cfTryCLng(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_KIGYO_CODE, vIdx),0) _
      Or cfTryCInt(vintHaisouPatternCd,-999) <> cfTryCInt(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_HAISOUPATTERN_CODE, vIdx),-999) _
-     Or cfTryCstr(vstrShokuzaiCd) <> cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_SHOKUZAI_CODE, vIdx)) Then
+     Or cfTryCstr(vstrShokuzaiCd) <> cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_SHOKUZAI_CODE, vIdx)) _
+     Or cfTryCstr(vstrHacchuTanni) <> cfTryCStr(aparrRecordTbl(P_CON_IDX_MEISAI_TANNI_HACCHU_TANNI, vIdx)) Then
         xHeaderOutputFlg = True
     Else
         xHeaderOutputFlg = False
