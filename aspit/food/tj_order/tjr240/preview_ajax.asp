@@ -507,7 +507,7 @@ Sub asCreateReportSQL_ShokuzaiEachTenpo(ByRef rstrSql)
 	'--*【発注単位】で表示する場合
 	    xSql = xSql & ",CASE WHEN [入数] = 0 THEN 0 ELSE ROUND(SUM([受注予定数量]) / [入数], 1) END AS 企業計数量"
 	End If
-	xSql = xSql & ",RIGHT('000000000000' + [業者食材CD], 13) + [業者食材名称] AS 食材キー"
+	xSql = xSql & ",RIGHT('000000000000' + [業者食材CD], 13) + [業者食材名称] + [発注単位] + RIGHT ('00000000' + CONVERT( varchar, [入数]), 8) AS 食材キー"
 	xSql = xSql & ",[明細罫線ﾌﾗｸﾞ]"
 	xSql = xSql & ",[食材表示単位]"
 	If apintOutputOrder = P_CON_OUTPUT_ORDER_SHOKUZAI_TENPO_NOUHINBI Then
