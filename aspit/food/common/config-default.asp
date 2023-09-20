@@ -1,4 +1,4 @@
-<!-- Rev 19.11.13 config -->
+<!-- Rev 23.9.20 config -->
 <%
 '**************************************************************
 '*  共通グローバル変数宣言2   環境により変更あり
@@ -29,23 +29,24 @@
 '*              : Rev 19.10.19 サーバ名変更 by 末永
 '*              : Rev 19.11.13 バージョン管理ファイル名を「config-default.asp」に変更・初期値を再変更・コメントを見直し by 吉村
 '*              : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
+'*              : Rev 23.9.20  V2A9-397 ASPITシステム　次期システムへの移行（s-1177） サーバー移行(2012→2019)に伴う改修 by 川上
 '**************************************************************
 
 'DB 設定
     '(通常接続)
-    Const DB_CONNECTSTRING_MSSQL           = "User ID=sa;Password=sa;Database=aspit;Server=ASPITDBDEV2012"
+    Const DB_CONNECTSTRING_MSSQL           = "User ID=sa;Password=sa;Database=aspit;Server=ASPITDBDEV2019"
     '(ORDER用接続・※現状通常接続と差異無し)
-    Const DB_CONNECTSTRING_MSSQL_FOR_ORDER = "User ID=sa;Password=sa;Database=aspit;Server=ASPITDBDEV2012"
+    Const DB_CONNECTSTRING_MSSQL_FOR_ORDER = "User ID=sa;Password=sa;Database=aspit;Server=ASPITDBDEV2019"
     '(追加接続(国分機能用DB接続))
-    Const DB_CONNECTSTRING_MSSQL_2ND       = "User ID=sa;Password=sa;Database=aspitdb;Server=ASPITDBEXT2012"
+    Const DB_CONNECTSTRING_MSSQL_2ND       = "User ID=sa;Password=sa;Database=aspitdb;Server=ASPITDBEXT2019"
     '(追加接続(請求用接続DB接続))
-    Const DB_CONNECTSTRING_MSSQL_SEIKYU    = "User ID=sa;Password=sa;Database=aspit_seikyu;Server=ASPITDBEXT2012"
+    Const DB_CONNECTSTRING_MSSQL_SEIKYU    = "User ID=sa;Password=sa;Database=aspit_seikyu;Server=ASPITDBEXT2019"
     'リンクサーバ設定(国分機能用)
-    Const LINK_SERVER_PREFIX_2ND = "[ASPITDBEXT2012].[aspitdb].[dbo]."
+    Const LINK_SERVER_PREFIX_2ND = "[ASPITDBEXT2019].[aspitdb].[dbo]."
 
 'アクティブレポート情報
     'DB接続設定
-    Const DB_CONNECTSTRING_ARPT = "Provider=SQLOLEDB;Persist Security Info=False;User ID=sa;Data Source=ASPITDBDEV2012;password=sa;Database=aspit"
+    Const DB_CONNECTSTRING_ARPT = "Provider=SQLOLEDB;Persist Security Info=False;User ID=sa;Data Source=ASPITDBDEV2019;password=sa;Database=aspit"
     'ＲＤＦ出力フォルダ
     Dim RPT_OUTPUT_PATH
     RPT_OUTPUT_PATH = server.MapPath("/temprdf")
@@ -57,8 +58,8 @@
 
 'アップロード、ダウンロード情報
     Const LOAD_DRIVE = "M:"
-    Const LOAD_NETWORKPATH = "\\ASPITFSDEV2012\ftpdata_Kaihatsu"
-    Const LOAD_USER = "ASPITFSDEV2012\Administrator"
+    Const LOAD_NETWORKPATH = "\\ASPITFSDEV2019\ftpdata_Kaihatsu"
+    Const LOAD_USER = "ASPITFSDEV2019\Administrator"
     Const LOAD_PASSWORD = "aspit2006"
 
 'パス設定
@@ -79,7 +80,7 @@
     Const G_CON_SERVER_BUFFER_SIZE = 3900000
 
 '汎用ファイルアップロード（cfInsertUploadFile）用のフォルダ
-    Const G_CON_FILE_UPLOAD_FOLDER = "\\ASPITFSDEV2012\file_upload_Kaihatsu"
+    Const G_CON_FILE_UPLOAD_FOLDER = "\\ASPITFSDEV2019\file_upload_Kaihatsu"
 
 
 'サーバー起動のVB実行ファイル先パス
@@ -94,7 +95,7 @@
 
 'ＳＶＦ用Java設定
     'APサーバー:Javaインストールフォルダパス
-    Const P_CON_CMD_JAVA_HOME = "C:\Program Files (x86)\Java\jre7\bin\java"
+    Const P_CON_CMD_JAVA_HOME = "C:\Java\jdk-17.0.7\bin\java"
     'APサーバー:帳票作成エンジンJARファイルパス
     Const P_CON_CMD_ENGINE_PATH         = "C:\src\SVF\CreateReport.jar"
     Const P_CON_CMD_ENGINE_PATH_2ND     = "C:\src\SVF2nd\CreateReport.jar"
