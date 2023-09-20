@@ -315,6 +315,8 @@ Function afUpdate_MeisaiLineFlg()
 	       xSql = xSql & ",RIGHT('00000000' + CONVERT(VARCHAR,[企業CD]), 8) + RIGHT('0000' + CONVERT(VARCHAR,[配送ﾊﾟﾀｰﾝCD]), 4)"
 	    End If
 	    xSql = xSql & ",[業者食材CD]"
+	    xSql = xSql & ",[発注単位]"
+	    xSql = xSql & ",[入数]"
 	    xSql = xSql & " ORDER BY"
 	    If apintKaiPageHaisouPattern = 1 Then
 	    '--*配送ﾊﾟﾀｰﾝ毎に改ページする場合
@@ -325,17 +327,23 @@ Function afUpdate_MeisaiLineFlg()
 	    '--*【納品日単位】・【納品日・食材・店舗】
 	        xSql = xSql & " [納品日]"
 	        xSql = xSql & ",[業者食材CD]"
+	        xSql = xSql & ",[発注単位]"
+	        xSql = xSql & ",[入数]"
 	        xSql = xSql & ",[企業CD]"
 	        xSql = xSql & ",[店舗CD]"
 	    Case P_CON_OUTPUT_ORDER_SHOKUZAI_TENPO_NOUHINBI
 	    '--*【納品日単位】・【食材・店舗・納品日】
 	        xSql = xSql & " [業者食材CD]"
+	        xSql = xSql & ",[発注単位]"
+	        xSql = xSql & ",[入数]"
 	        xSql = xSql & ",[企業CD]"
 	        xSql = xSql & ",[店舗CD]"
 	        xSql = xSql & ",[納品日]"
 	    Case Else
 	    '--*【期間集計集計】
 	        xSql = xSql & " [業者食材CD]"
+	        xSql = xSql & ",[発注単位]"
+	        xSql = xSql & ",[入数]"
 	        xSql = xSql & ",[企業CD]"
 	        xSql = xSql & ",[店舗CD]"
 	    End Select
@@ -545,6 +553,8 @@ Sub asCreateReportSQL_ShokuzaiEachTenpo(ByRef rstrSql)
 	End If
 	If apintOutputOrder = P_CON_OUTPUT_ORDER_SHOKUZAI_TENPO_NOUHINBI Then
 	    xSql = xSql & " [業者食材CD]"
+	    xSql = xSql & ",[発注単位]"
+	    xSql = xSql & ",[入数]"
 	    xSql = xSql & ",[企業CD]"
 	    xSql = xSql & ",[店舗CD]"
 	    xSql = xSql & ",[納品日]"
@@ -553,6 +563,8 @@ Sub asCreateReportSQL_ShokuzaiEachTenpo(ByRef rstrSql)
 	        xSql = xSql & " [納品日],"
 	    End If
 	    xSql = xSql & " [業者食材CD]"
+	    xSql = xSql & ",[発注単位]"
+	    xSql = xSql & ",[入数]"
 	    xSql = xSql & ",[企業CD]"
 	    xSql = xSql & ",[店舗CD]"
 	End If
