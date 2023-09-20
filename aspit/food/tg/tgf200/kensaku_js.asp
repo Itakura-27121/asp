@@ -1637,7 +1637,12 @@ function asOnchangeTanaAmount(vRowNumber, vRowNumber2) {
         xKingakuValue = 0;
         xMaxRowNumber2 = $("#hidMaxRowNumber2_" + xRowNumber).val() - 0;
         for (var xRowNumber2 = 1; xRowNumber2 <= xMaxRowNumber2 ; xRowNumber2++) {
-            xKingakuValue += (aparrMeisaiData[xRowNumber][xRowNumber2].curTanaKingaku);
+            <%'’I‰µ‹àŠzŒvŽZ•û–@‹æ•ª‚É‚æ‚é§Œä %>
+            <% if apobjZaikoCtl.intTanaMoneyCalcKubun = 2 Then %>
+                xKingakuValue += Math.round(aparrMeisaiData[xRowNumber][xRowNumber2].curTanaKingaku);
+            <% else %>
+                xKingakuValue += (aparrMeisaiData[xRowNumber][xRowNumber2].curTanaKingaku);
+            <% End If %>
         }
         xKonTanaKingaku += Math.round(xKingakuValue);
     }
