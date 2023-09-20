@@ -4781,7 +4781,7 @@ Function afGetWorkDataList()
     xSql = xSql & "     , SUM(ROUND(ISNULL([WG_扞壍擖椡2015].[慜夞扞壍嬥妟],0),0)) AS 慜夞扞壍嬥妟"
     xSql = xSql & "     , SUM(ROUND(ISNULL(崱夞昞帵懳徾.[寁嶼楍_扞壍嬥妟],0),0)) AS 尰嵼儁乕僕昞帵嬥妟"
     xSql = xSql & "     , SUM(CASE WHEN [WG_扞壍擖椡2015].[擭寧擔] > [WG_扞壍擖椡2015].[嵼屔庢埖廔椆擔] THEN 1 ELSE 0 END) AS 庢埖廔椆審悢"
-    xSql = xSql & "     , CASE WHEN M_嵼屔狠嫩百.[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 "
+    xSql = xSql & "     , CASE WHEN M_嵼屔狠嫩百.[扞壍嬥妟寁嶼曽朄嬫暘] = 2 "
     xSql = xSql & "            THEN (SELECT SUM(ROUND(ISNULL([WG_拞娫扞壍2015].[寁嶼楍_扞壍嬥妟_弌椡梡], 0), 0))"
     xSql = xSql & "                    FROM [WG_拞娫扞壍2015] WITH(NOLOCK)"
     xSql = xSql & "                   WHERE [WG_拞娫扞壍2015].[嶌惉擔帪] = ?"
@@ -4789,8 +4789,17 @@ Function afGetWorkDataList()
     xSql = xSql & "                 )"
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '嶌惉擔帪:Varchar(19)
     Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
-    xSql = xSql & "            ELSE SUM(ROUND(ISNULL([WG_扞壍擖椡2015].[寁嶼楍_扞壍嬥妟],0),0))"
-    xSql = xSql & "        END AS 崱夞扞壍嬥妟_弌椡梡 "
+    xSql = xSql & "            ELSE CASE WHEN M_嵼屔狠嫩百.[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 "
+    xSql = xSql & "                      THEN (SELECT SUM(ROUND(ISNULL([WG_拞娫扞壍2015].[寁嶼楍_扞壍嬥妟_弌椡梡], 0), 0))"
+    xSql = xSql & "                                FROM [WG_拞娫扞壍2015] WITH(NOLOCK)"
+    xSql = xSql & "                                WHERE [WG_拞娫扞壍2015].[嶌惉擔帪] = ?"
+    xSql = xSql & "                                AND [WG_拞娫扞壍2015].[AspitID] = ?"
+    xSql = xSql & "                            )"
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '嶌惉擔帪:Varchar(19)
+    Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
+    xSql = xSql & "                      ELSE SUM(ROUND(ISNULL([WG_扞壍擖椡2015].[寁嶼楍_扞壍嬥妟],0),0))"
+    xSql = xSql & "                 END "
+    xSql = xSql & "       END AS 崱夞扞壍嬥妟_弌椡梡 "
     xSql = xSql & "     , CASE WHEN M_嵼屔狠嫩百.[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 "
     xSql = xSql & "            THEN (SELECT SUM(ROUND(ISNULL([WG_扞壍擖椡2015].[慜夞扞壍嬥妟_弌椡梡],0),0))"
     xSql = xSql & "                    FROM [WG_扞壍擖椡2015] WITH(NOLOCK)"
@@ -4822,6 +4831,7 @@ Function afGetWorkDataList()
     End If
     xSql = xSql & " GROUP BY"
     xSql = xSql & "       M_嵼屔狠嫩百.[惻崬怘嵽扨壙嬥妟昞帵嬫暘] "
+    xSql = xSql & "       ,M_嵼屔狠嫩百.[扞壍嬥妟寁嶼曽朄嬫暘] "
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19) '嶌惉擔帪:Varchar(19)
     Call xParameterList.AddVarchar(SESSION("AspitID"), 60)  'AspitID:Nvarchar(60)
     xParameterList.CommandTimeout = P_CON_DB_COMMAND_TIMEOUT
