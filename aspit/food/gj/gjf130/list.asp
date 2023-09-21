@@ -22,6 +22,7 @@
 '*  　　　　    : Rev11.10.23 VM_企業店舗食材の廃止 BY 鈴木
 '*  　　　　    : Rev18.4.27  レスポンス対応 BY 鈴木
 '*              : Rev18.9.14 No.18_037 レスポンス改善(s-867) By 松尾
+'*              : Rev23.9.21 V2A9-947 「出荷単価一括変更」画面にて検索後データベースエラーになる(help-10171) By 末永
 '************************************************************************
 %>
 
@@ -447,6 +448,7 @@ Function afCreateWkData
 '*				: 2010/10/18 Rev 10.10.18 買掛締の確認テーブルを『S_買掛締F』から『VJ_買掛締』に変更 by 鈴木
 '*  　　　　    : 2011/04/28 Rev 11.4.20  ﾏｽﾀ単価をWJ_出荷単価一括更新に追加 BY 江﨑
 '*              : Rev18.9.14 No.18_037 レスポンス改善(s-867) By 松尾
+'*              : Rev23.9.21 V2A9-947 「出荷単価一括変更」画面にて検索後データベースエラーになる(help-10171) By 末永
 '************************************************************************
 Dim xSql			'SQL文
 Dim xWorkSubQuery   '[WJ_出荷単価一括更新_TMP_売上伝票] 抽出サブクエリ
@@ -526,7 +528,7 @@ Dim xWshNetwork
     xSql = xSql & " INNER JOIN [S_売上伝票MF] AS MF WITH(NOLOCK) "
     xSql = xSql & "    ON MF.[企業CD]       = HF.[企業CD] "
     xSql = xSql & "   AND MF.[企業伝票番号] = HF.[企業伝票番号] "
-    xSql = xSql & "  LEFT LOOP JOIN "
+    xSql = xSql & "  LEFT MERGE JOIN "
 	xSql = xSql & "       (SELECT * "
 	xSql = xSql & "          FROM VM_店舗使用食材一覧 WITH(NOLOCK) "
 	xSql = xSql & "         WHERE 企業CD = " & aglngSelectKigyo
@@ -1014,7 +1016,7 @@ Dim xWshNetwork
 	xSql = xSql & "             S_入出荷予定伝票MF AS MF WITH(NOLOCK)"
 	xSql = xSql & "          ON HF.企業CD=MF.企業CD"
 	xSql = xSql & "         AND HF.企業伝票番号=MF.企業伝票番号"
-	xSql = xSql & "            LEFT LOOP JOIN"
+	xSql = xSql & "            LEFT MERGE JOIN"
 	xSql = xSql & "                 (SELECT *"
 	xSql = xSql & "                    FROM VM_店舗使用食材一覧 WITH(NOLOCK)"
 	xSql = xSql & "                   WHERE 企業CD = " & aglngSelectKigyo
