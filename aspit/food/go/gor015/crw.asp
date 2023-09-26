@@ -501,6 +501,7 @@ Dim xobjSvf			'帳票エンジン
 Dim xIdx
 Dim xIdx2
 Dim xMFcIdx
+Dim xFirstOutput
 
 On Error Resume Next
 	
@@ -610,7 +611,11 @@ On Error Resume Next
     Next
 
     'SVFレイアウトXML毎に処理
-    For xIdx=0 to xDictionary.Count - 1
+    For xIdx=0 to xDictionary.Count - 1  
+        If xIdx = 0 Then
+            xFirstOutput = True
+        End If
+
         If xDictionary.Items()(xIdx) <> "" Then
             'XMLファイル毎に保持された請求書番号を条件にSQLを発行
             xSql = "SELECT SVO_FC請求書発行2023.*"
@@ -655,8 +660,9 @@ On Error Resume Next
 
             '帳票表示HTMLの生成
 	        If bRunSuccess Then
-                If xIdx = 0 then  
+                If xFirstOutput = True then  
 	    	        Call SendActiveXHTML_PDF(True,"afPreview();")
+                    xFirstOutput = False
                 Else
                     Call SendActiveXHTML_PDF(False,"")
                 End If
@@ -667,7 +673,6 @@ On Error Resume Next
     Next
 
     '☆☆☆　Satus表示　☆☆☆☆
-    Call csSetPGSTATUS_F()
     Call csClsPGSTATUS()
     '☆☆☆　Satus表示　☆☆☆☆
 
