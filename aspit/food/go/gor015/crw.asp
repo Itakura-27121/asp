@@ -1389,7 +1389,7 @@ Dim xInvoiceOutMethod
 	case SQL_DATA_NONE
 		apintRoyalFlg = 0
 	case SQL_SUCCESS
-        apintRoyalFlg = 1
+		apintRoyalFlg = 1
 	Case SQL_NG
 	'ƒGƒ‰[‚Ìˆ—
 		asHTMLComment(xSql)
