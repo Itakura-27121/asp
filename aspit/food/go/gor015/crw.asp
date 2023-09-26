@@ -996,7 +996,7 @@ Dim xEndDay
 			agKingakuData(KINGAKU_SIMEBIRPT,xIdx2) _
 				= "iŒä¿‹’÷“úF" & Left(xEndDay,4) & "”N" & Mid(xEndDay,6,2) & "Œ" & Right(xEndDay,2) & "“új"
 			agKingakuData(KINGAKU_SABIKI,xIdx2) = xSabikiKurikosi									'·ˆøŒJ‰z‹àŠz
-			agKingakuData(KINGAKU_SEIKYUKEI,xIdx2) = xSeikyuGokei									'¡‰ñ¿‹Šz
+			agKingakuData(KINGAKU_SEIKYUKEI,xIdx2) = xSeikyuGokei									'¡‰ñ¿‹Šz‡Œv
 			
 			if CStr(xTempTbl1(7,xIdx2)) = "0" then 
 				agKingakuData(KINGAKU_SIHARAIBIRPT,xIdx2) = ""
@@ -1460,9 +1460,28 @@ Dim xInvoiceOutMethod
         agKingakuData(KINGAKU_TESUURYO, xKingakuIdx) = "NULL" 'Uè”—¿
         agKingakuData(KINGAKU_CHOSEI, xKingakuIdx) = "NULL" '’²®Šz
         agKingakuData(KINGAKU_SABIKI,xKingakuIdx) = "NULL" '·ˆøŒJ‰z‹àŠz
-        '¡‰ñŒä¿‹Šz = ¡‰ñ¿‹‹àŠz + ¡‰ñ¿‹Á”ïÅŠz
-        agKingakuData(KINGAKU_SEIKYUKEI,xKingakuIdx) = CLng(agKingakuData(KINGAKU_KONKAI, xKingakuIdx)) _
-                                                        + CLng(agKingakuData(KINGAKU_KONZEI, xKingakuIdx))
+        
+        'M_FCŠÇ—2023.¿‹Á”ïÅŒvZ•û–@
+        If CLng(apIntSeikyuTaxCalcMethod) = 2 Then
+            'M_FCŠÇ—2023.¿‹Á”ïÅŒvZ•û–@‚ª2:Å‹àŠz‚ÌÏ‚İã‚°‚Ìê‡
+            agKingakuData(KINGAKU_SEIKYUKEI,xKingakuIdx) = CLng(agKingakuData(KINGAKU_KONKAI, xKingakuIdx))
+            '¡‰ñ¿‹‹àŠz = u¡‰ñ¿‹‹àŠzv - u¡‰ñ¿‹Á”ïÅŠzv
+            agKingakuData(KINGAKU_KONKAI, xKingakuIdx) = CLng(agKingakuData(KINGAKU_KONKAI, xKingakuIdx)) - CLng(agKingakuData(KINGAKU_KONZEI, xKingakuIdx))
+        Else
+            '¿‹Á”ïÅŒvZ•û–@‚ª1:Å”²‹àŠz‚ÌÏ‚İã‚° ‚Ìê‡
+            '¡‰ñŒä¿‹Šz = ¡‰ñ¿‹‹àŠz + ¡‰ñ¿‹Á”ïÅŠz
+            agKingakuData(KINGAKU_SEIKYUKEI,xKingakuIdx) = CLng(agKingakuData(KINGAKU_KONKAI, xKingakuIdx)) _
+                                                            + CLng(agKingakuData(KINGAKU_KONZEI, xKingakuIdx))
+        End If
+
+    Else
+        If CLng(apIntSeikyuTaxCalcMethod) = 2 Then
+            'M_FCŠÇ—2023.¿‹Á”ïÅŒvZ•û–@‚ª2:Å‹àŠz‚ÌÏ‚İã‚°‚Ìê‡
+            '¡‰ñ¿‹Šz‡Œv =u·ˆøŒJ‰z‹àŠzv+u¡‰ñ¿‹‹àŠzv
+            agKingakuData(KINGAKU_SEIKYUKEI,xKingakuIdx) = CLng(agKingakuData(KINGAKU_SABIKI,xKingakuIdx)) + CLng(agKingakuData(KINGAKU_KONKAI, xKingakuIdx))
+            '¡‰ñ¿‹‹àŠz = u¡‰ñ¿‹‹àŠzv - u¡‰ñ¿‹Á”ïÅŠzv
+            agKingakuData(KINGAKU_KONKAI, xKingakuIdx) = CLng(agKingakuData(KINGAKU_KONKAI, xKingakuIdx)) - CLng(agKingakuData(KINGAKU_KONZEI, xKingakuIdx))
+        End If
     End If
 
     'šššššššššš
@@ -2293,7 +2312,7 @@ Dim xInvoiceOutMethod
 						xSql = xSql & "," & xMeisaiKeyData(1, xIdx)	'd“ü“`•[Šé‹ÆCD
 						xSql = xSql & ",Šé‹ÆHŞCD"					'Šé‹ÆHŞCD
 						xSql = xSql & ",‹ÆÒHŞCD"					'‹ÆÒHŞCD
-						xSql = xSql & ",0,0"
+						xSql = xSql & ",0,0"                        '”„ã‹àŠz,Û²ÔØÃ¨o—Í‹æ•ª
 						xSql = xSql & ",'" & agKingakuData(KINGAKU_SIHARAIBIRPT,xKingakuIdx) & "'"
                         If apStartReducedTaxRateFlg Then
                             xSql = xSql & ",'" & xReturnsYM & "'"       '•Ô•iŒ³”NŒ
