@@ -68,6 +68,7 @@
 '*                  : Rev 21.12.3  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '*                  : Rev 21.12.28 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '*                  : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
+'*                  : Rev 23.9.28 【保守対応】「出荷単価一括変更」画面にて検索後データベースエラー(help-10171)  by 末永
 '************************************************************************
 
 function cfSessionChk()
@@ -962,6 +963,35 @@ Function cfExecSql(pSQL)
 	end if
 End Function
 
+
+Function cfExecSqlSpecial(ByVal pSQL, ByVal vExtensionFlg, ByVal vTimeoutSecond)
+'************************************************************************
+'*  関数名      : Function cfExecSqlSpecial()
+'*  版数        : 001
+'*  機能概要    : SQL実行処理(特定企業のみタイムアウト秒数を延長)
+'*  引数        : pSQL(IN) SQL文
+'*              : vExtensionFlg タイムアウト秒数延長フラグ
+'*              : vTimeoutSecond タイムアウト延長秒数
+'*  戻り値      : True : 成功 ,False : 異常終了
+'*  備考        : cfConnectDatabase実行後のこと
+'*  更新履歴    : 2023/09/28 【保守対応】「出荷単価一括変更」画面にて検索後データベースエラー(help-10171)  by 末永
+'************************************************************************
+	cfExecSqlSpecial = false
+	
+    on error resume next
+    
+    if vExtensionFlg then
+        objConn.CommandTimeout = vTimeoutSecond
+    else
+        objConn.CommandTimeout = SQL_TIMEOUT
+    end if
+   	
+    objConn.execute(pSQL)
+    
+    if err = 0 then
+		cfExecSqlSpecial = True
+	end if
+End Function
 
 Function cfGetRequestCookie(ByVal vKey)
 '************************************************************************
