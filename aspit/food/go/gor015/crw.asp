@@ -1267,7 +1267,8 @@ Dim xUriageDateTo
 Dim xTaisyoM
 Dim xTempTbl()
 Dim xZandakaManage
-Dim xInvoiceOutMethod
+Dim xInvoiceOutMethod 
+Dim xShiireTaxCalcUnitJudge '仕入分消費税計算単位の計算用
 
 
 	afCreateWkSeikyuNo = False
@@ -1314,10 +1315,24 @@ Dim xInvoiceOutMethod
         End If
     Next
 
+    '仕入分消費税計算単位を計算する
+    '※M_FC管理2023．仕入分消費税計算単位が伝票単位であっても、実際の請求処理で伝票単位で計算されていない場合があるため
+    xShiireTaxCalcUnitJudge = afGetShiireTaxCalcUnitJudge(apFCZerCd ,apSeikyuNo)
+
     xZandakaManage = agMFcTbl(0,xMFcIdx) '残高管理区分
     xInvoiceOutMethod = agMFcTbl(1,xMFcIdx) '請求書出力方法
     apIntSeikyuTaxCalcMethod = agMFcTbl(2,xMFcIdx) '請求消費税計算方法
-    apIntShiireTaxCalcUnit = agMFcTbl(3,xMFcIdx) '仕入分消費税計算単位
+
+    If CInt(xShiireTaxCalcUnitJudge) = 1 Then
+        '伝票単位での仕入分消費税計算が行われている場合
+        '仕入分消費税計算単位
+        apIntShiireTaxCalcUnit = 2
+    Else
+        '伝票単位での仕入分消費税計算が行われていない場合
+        '仕入分消費税計算単位
+        apIntShiireTaxCalcUnit = 1 
+    End If
+
     agintDenpyoTani = agMFcTbl(4,xMFcIdx) '伝票単位
     agintGokeiHiduke = agMFcTbl(5,xMFcIdx) '合計出力単位_日付
     agintGokeiShiire = agMFcTbl(6,xMFcIdx) '合計出力単位_仕入先
@@ -4581,6 +4596,78 @@ On Error Resume Next
 	afBankDataUpdate = true
 	
 end function
+ 
+Function afGetShiireTaxCalcUnitJudge(xFCZerCd,xSeikyuNo)
+'************************************************************************
+'*  関数名      : Function afGetShiireTaxCalcUnitJudge()
+'*  版数        : 001
+'*  引数        : xFCZerCd = FCザーCD、 xSeikyuNo = 請求書番号
+'*  戻り値      : 0：仕入分消費税計算単位が請求単位、1：仕入分消費税計算単位が伝票単位
+'*  機能概要    : M_FC管理2023．仕入分消費税計算単位が伝票単位であっても実際には伝票単位での出力が
+'*              : 不可のパターンがあるため、判定するための機能
+'*              : ※請求先企業ごとに全ての仕入先で以下を満たせば、伝票単位での消費税計算が請求処理にて実施されている
+'*              : ・M_企業仕入先.消費税計算方法区分＝M_FC管理2023.請求消費税計算方法
+'*              : ・M_企業仕入先.消費税計算区分＝1:伝票単位
+'*              : ・M_FC管理2023.請求書出力方法＝2:仕入分とその他を分割して出力
+'*              : ・M_FC管理2023.仕入分消費税計算単位＝2:伝票単位
+'************************************************************************
+Dim xSql
+Dim xRecCont
+Dim xTbl()
+	
+	xSql = "SELECT"	
+	xSql = xSql & " MIN(TMP.伝票単位計算) AS 伝票単位計算"	
+    xSql = xSql & " FROM"
+    xSql = xSql & " ("
+    xSql = xSql & "  SELECT"
+    xSql = xSql & "    CASE"
+    xSql = xSql & "    WHEN [M_企業仕入先].[消費税計算方法区分] = [M_FC管理2023].[請求消費税計算方法]"
+    xSql = xSql & "     AND [M_企業仕入先].[消費税計算区分] = 1"
+    xSql = xSql & "     AND [M_FC管理2023].[請求書出力方法] = 2"
+    xSql = xSql & "     AND [M_FC管理2023].[仕入分消費税計算単位] = 2"
+    xSql = xSql & "    THEN 1  "
+    xSql = xSql & "    ELSE 0 "
+    xSql = xSql & "    END AS [伝票単位計算]"
+    xSql = xSql & "  FROM [O_FC請求書2023] WITH (NOLOCK)"
+    xSql = xSql & "  INNER JOIN [M_FC管理2023] WITH (NOLOCK)"
+    xSql = xSql & "          ON [M_FC管理2023].[企業CD] = [O_FC請求書2023].[企業CD] "
+    xSql = xSql & "          AND [M_FC管理2023].[FCｵｰﾅｰ企業CD] = [O_FC請求書2023].[FCｵｰﾅｰ企業CD] "
+    xSql = xSql & "  INNER JOIN [M_店舗] WITH (NOLOCK) "
+    xSql = xSql & "          ON ("
+    xSql = xSql & "              [M_店舗].[FCｻﾞｰ企業CD] = [O_FC請求書2023].[企業CD]  "
+    xSql = xSql & "              AND [M_店舗].[企業CD] = [O_FC請求書2023].[FCｵｰﾅｰ企業CD] "
+    xSql = xSql & "             ) OR ("
+    xSql = xSql & "              [M_店舗].[企業CD] =  [O_FC請求書2023].[企業CD]"
+    xSql = xSql & "              AND [M_店舗].[FCｵｰﾅｰ企業CD] = [O_FC請求書2023].[FCｵｰﾅｰ企業CD] "
+    xSql = xSql & "             ) "
+    xSql = xSql & "  INNER JOIN [M_店舗仕入先選択] WITH (NOLOCK) "
+    xSql = xSql & "          ON [M_店舗仕入先選択].[企業CD] = [M_店舗].[企業CD] "
+    xSql = xSql & "         AND [M_店舗仕入先選択].[店舗CD] = [M_店舗].[店舗CD] "
+    xSql = xSql & "  INNER JOIN [M_企業仕入先] WITH (NOLOCK) "
+    xSql = xSql & "          ON [M_企業仕入先].[企業CD] = [M_店舗仕入先選択].[企業CD] "
+    xSql = xSql & "         AND [M_企業仕入先].[仕入先CD] = [M_店舗仕入先選択].[仕入先CD] "
+    xSql = xSql & "  WHERE [O_FC請求書2023].[企業CD] = " & xFCZerCd
+    xSql = xSql & "    AND [O_FC請求書2023].[請求書番号] = " & xSeikyuNo
+    xSql = xSql & "    AND NOT EXISTS ( "
+    xSql = xSql & "        SELECT * FROM [M_FC課金対象外仕入先2023] WITH (NOLOCK) "
+    xSql = xSql & "        WHERE [M_FC課金対象外仕入先2023].[企業CD] = [O_FC請求書2023].[企業CD]"
+    xSql = xSql & "          AND [M_FC課金対象外仕入先2023].[FCｵｰﾅｰ企業CD] = [O_FC請求書2023].[FCｵｰﾅｰ企業CD] "
+    xSql = xSql & "          AND [M_FC課金対象外仕入先2023].[仕入先CD] = [M_店舗仕入先選択].[仕入先CD]"
+    xSql = xSql & "    )"
+    xSql = xSql & " ) AS TMP "
+
+    Select Case cfMkArraySearchData(xSql,xRecCont,xTbl,False)
+        Case SQL_NG
+		'エラー時の処理
+            asHTMLComment(xSql)
+            Call asDisplayMsg(1021)
+            call csOutputLogTxt(err.number, "afGetShiireTaxCalcUnitJudge(crw.asp):" & err.Description & "【SQL】" & xSql, "Error","gor015")
+            Exit Function
+    End Select
+    
+	afGetShiireTaxCalcUnitJudge = xTbl(0,0)
+	
+End Function
 
 
 function afSeikyushoHakkou
