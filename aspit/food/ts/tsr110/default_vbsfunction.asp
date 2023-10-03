@@ -7,7 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.22 新規作成 by 藤本
 '*              : Rev 18.6.6  レスポンス改善 by 末永
-'*              : Rev 21.2.15  【保守対応】No.229 食材別推移表のデータ出力のお願い(help-6432) by 松尾
+'*              : Rev 23.10.3 V2A9-951 食材別推移表タイムアウトエラー対応 (help-10234) by tamura
 '************************************************************************
 
 Function afGetMessage(ByVal vErrorCode)
@@ -246,6 +246,7 @@ Function afInsertWork_MeisaiSearch_FromJisseki(ByVal vSyuyakuTanni)
 '*  備考        :
 '*  更新履歴    : Rev 16.2.22 新規作成 by 藤本
 '*              : Rev 18.6.6  レスポンス改善 by 末永
+'*              : Rev 23.10.3 V2A9-951 食材別推移表タイムアウトエラー対応 (help-10234) by tamura
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -472,14 +473,7 @@ Function afInsertWork_MeisaiSearch_FromJisseki(ByVal vSyuyakuTanni)
         xSql = xSql & ",SUM(CASE WHEN 仕入年月 = ? THEN S_仕入月次実績F.仕入実績数量 ELSE 0 END) AS 月" & RIGHT("0" & xIdx,2) & "仕入実績数量 "
         Call xParameterList.AddVarchar(LEFT(DateAdd("m",xIdx-1,apdateShiireDateFrom),7), 7) '仕入年月(From), varchar(7))
     Next
-    xSql = xSql & "     FROM ( "
-    xSql = xSql & "       SELECT 企業CD , 店舗CD FROM (  "
-    xSql = xSql & cfGetSelectedTenpoSubQuery_Param(aplngFcMode, aplngLogonKigyoCd, apstrLogonUserId, aplngTenpoKbn, apstrKitenDay, aplngKigyoCode, apstrTenpoCodeCsv, xParameterList)
-    xSql = xSql & "       ) TMP GROUP BY 企業CD , 店舗CD   "
-    xSql = xSql & "  ) WK_選択店舗 "
-    xSql = xSql & "      INNER LOOP JOIN S_仕入月次実績F WITH(NOLOCK) "
-    xSql = xSql & "      ON S_仕入月次実績F.企業CD = WK_選択店舗.企業CD "
-    xSql = xSql & "     AND S_仕入月次実績F.店舗CD = WK_選択店舗.店舗CD "
+    xSql = xSql & "     FROM S_仕入月次実績F WITH(NOLOCK) "
     '食材に関する検索条件が指定された場合にのみJOIN
     If apstrShokuzaiCodeFrom <> "" Or apstrShokuzaiCodeTo <> "" Or apstrShokuzaiCode <> "" Or apstrShokuzaiName <> "" Or LEFT(apstrDaiBunruiCodeCsv,1) <> "0" Then
         xSql = xSql & "  INNER JOIN M_企業食材 WITH(NOLOCK) "
@@ -487,6 +481,13 @@ Function afInsertWork_MeisaiSearch_FromJisseki(ByVal vSyuyakuTanni)
         xSql = xSql & "  AND S_仕入月次実績F.企業食材CD = M_企業食材.企業食材CD "
     End If
 
+    xSql = xSql & "  INNER JOIN ( "
+    xSql = xSql & "       SELECT 企業CD , 店舗CD FROM (  "
+    xSql = xSql & cfGetSelectedTenpoSubQuery_Param(aplngFcMode, aplngLogonKigyoCd, apstrLogonUserId, aplngTenpoKbn, apstrKitenDay, aplngKigyoCode, apstrTenpoCodeCsv, xParameterList)
+    xSql = xSql & "       ) TMP GROUP BY 企業CD , 店舗CD   "
+    xSql = xSql & "  ) WK_選択店舗 "
+    xSql = xSql & "     ON S_仕入月次実績F.企業CD = WK_選択店舗.企業CD "
+    xSql = xSql & "    AND S_仕入月次実績F.店舗CD = WK_選択店舗.店舗CD "
     'Where:仕入年月
     xSql = xSql & " WHERE S_仕入月次実績F.仕入年月 BETWEEN ? AND ? "
     Call xParameterList.AddVarchar(apdateShiireDateFrom, 7) '仕入年月(From), varchar(7)
@@ -569,7 +570,7 @@ Function afInsertWork_MeisaiSearch_FromJisseki(ByVal vSyuyakuTanni)
     xSql = xSql & " ) AS TMP_実績 "
     
     '---TMP_集計クエリ生成
-    xSql = xSql & " INNER JOIN ( "
+    xSql = xSql & " INNER LOOP JOIN ( "
     xSql = xSql & " SELECT "
     xSql = xSql & " S_仕入月次実績F.企業CD "
     Select Case vSyuyakuTanni
@@ -643,6 +644,8 @@ Function afInsertWork_MeisaiSearch_FromJisseki(ByVal vSyuyakuTanni)
         xSql = xSql & " AND TMP_実績.地区CD     = TMP_集計.地区CD "
         xSql = xSql & " AND TMP_実績.店舗CD     = TMP_集計.店舗CD "
     End Select
+    
+    xParameterList.CommandTimeout = 60
     
     'INSERT実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_MeisaiSearch_FromJisseki(kensakuLoad_meisai.asp)")
