@@ -814,6 +814,7 @@ Function afInsertWork4Denpyo_MeisaiSearch()
     xSql = xSql & "      THEN CASE WHEN [M_企業仕入先].[企業発行適格請求書_仕入先登録番号] > '' "
     xSql = xSql & "                THEN [M_企業仕入先].[企業発行適格請求書_仕入先登録番号] "
     xSql = xSql & "                ELSE [M_仕入先].[適格請求書発行事業者登録番号] END "
+    xSql = xSql & "      ELSE '' "
     xSql = xSql & "      END AS [適格請求書発行事業者番号] "
     xSql = xSql & ",ISNULL([仕入伝票].[返品元年月], '') AS [返品元年月] "
     xSql = xSql & ",[M_企業仕入先].[企業発行適格請求書_確認メッセージ] AS [適格請求書_確認メッセージ] "
