@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 21.2.15 default.asp -->
+<!-- Rev 23.10.3 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -9,7 +9,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.22 新規作成 by 藤本
 '*              : Rev 18.6.6  レスポンス改善 by 末永
-'*              : Rev 21.2.15  【保守対応】No.229 食材別推移表のデータ出力のお願い(help-6432) by 松尾
+'*              : Rev 23.10.3 V2A9-951 食材別推移表タイムアウトエラー対応 (help-10234) by tamura
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tsr110/include_default.asp"-->
