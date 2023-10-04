@@ -20,6 +20,7 @@
 '*                  : Rev 14.3.20  「(ID名)_ReferTorihikiSetting」の追加 by 吉村
 '*                  : Rev 16.1.13  パラーメータ追加（選択無し表示ラベル変更） by 鈴木
 '*                  : Rev 17.8.18  「M_取引設定にレコードが無い仕入先を抽出」の条件不足バグ修正 by 吉村
+'*                  : Rev 23.10.3  V2A9-509 未取引企業名の非表示対応について(s-1222)  by 鷺山
 '************************************************************************
 	'■変数宣言
 	'・引継パラメータ
@@ -38,6 +39,7 @@
 	Dim xintFlagRefineOnlyKigyo	'絞り込み条件企業限定フラグ(0:店舗でも絞り込む 1:企業のみで絞り込む)
 	Dim xstrExcludeAutoKenpinKubun	'除外する自動検品区分の設定（※現在は1の場合だけ、自動検品区分<>1とする…当面は自動検品が有効な仕入先は仕入伝票を作らせないためのオプション）
 	Dim xintReferTorihikiSetting	'取引設定参照区分(0:参照無し 1:[M_取引設定].[企業営業所設定区分] = 1で絞り込み)
+    Dim xintShowNotTraded       '未取引表示フラグ（0:未取引の場合表示しない、1:未取引でも表示する）
 	'・その他
 	Dim xDataListCnt
 	Dim xDataListTbl()
@@ -67,6 +69,7 @@
 	xintFlagRefineOnlyKigyo		= cfRequestToCInt("intFlagRefineOnlyKigyo", 0)
 	xstrExcludeAutoKenpinKubun	= cfRequestToCStr("strExcludeAutoKenpinKubun")
 	xintReferTorihikiSetting	= cfRequestToCInt("intReferTorihikiSetting", 0)
+    xintShowNotTraded           = cfRequestToCInt("intShowNotTraded", 0)
 	
 	'--------------------------------------------------------
 	' 表示仕入先リスト取得
@@ -95,6 +98,21 @@
 			xSql = xSql & ") AS WK_店舗"
 			xSql = xSql & " WHERE WK_店舗.企業CD = [M_企業仕入先].[企業CD]"
 			xSql = xSql & ")"
+            If xintShowNotTraded = 0 Then
+                xSql = xSql & " AND ( EXISTS "
+		        xSql = xSql & "(SELECT * FROM [M_店舗仕入先選択]"
+		        xSql = xSql & " WHERE [M_店舗仕入先選択].[企業CD] = [M_企業仕入先].[企業CD]"
+		        xSql = xSql & " AND [M_店舗仕入先選択].[仕入先CD] = [M_企業仕入先].[仕入先CD]"
+                xSql = xSql & ")"
+                xSql = xSql & "OR NOT EXISTS"
+                xSql = xSql & "(SELECT * FROM [M_店舗仕入先選択]"
+                xSql = xSql & " WHERE　[M_店舗仕入先選択].[取引終了日] < ?"
+                xSql = xSql & " AND [企業CD] = ?"
+                Call xParameterList.AddVarchar(xstrKitenDay,10)	'基点日
+                Call xParameterList.AddNumeric(Trim(Session("wk_ComCd")), 8, 0)	'企業CD…Numeric(8, 0)
+                xSql = xSql & ")"
+                xSql = xSql & ")"
+            End If
 		Else
 			xSql = xSql & " WHERE EXISTS "
 			xSql = xSql & "(SELECT * FROM [M_店舗仕入先選択]"
@@ -120,6 +138,15 @@
 				xSql = xSql & " AND [M_店舗仕入先選択].[自動検品区分] <> 1"
 			End If
 			xSql = xSql & ")"
+            If xintShowNotTraded = 0 Then
+                xSql = xSql & "OR NOT EXISTS"
+                xSql = xSql & "(SELECT * FROM [M_店舗仕入先選択]"
+                xSql = xSql & " WHERE　[M_店舗仕入先選択].[取引終了日] < ?"
+                xSql = xSql & " AND [企業CD] = ?"
+                Call xParameterList.AddVarchar(xstrKitenDay,10)	'基点日
+                Call xParameterList.AddNumeric(Trim(Session("wk_ComCd")), 8, 0)	'企業CD…Numeric(8, 0)
+                xSql = xSql & ")"
+            End If
 		End If
 		If xintReferTorihikiSetting = 1 Then
 			xSql = xSql & " AND (EXISTS "
