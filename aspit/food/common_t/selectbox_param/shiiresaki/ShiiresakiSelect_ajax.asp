@@ -99,18 +99,12 @@
 			xSql = xSql & " WHERE WK_店舗.企業CD = [M_企業仕入先].[企業CD]"
 			xSql = xSql & ")"
             If xintShowNotTraded = 0 Then
-                xSql = xSql & " AND ( EXISTS "
+                xSql = xSql & " AND EXISTS "
 		        xSql = xSql & "(SELECT * FROM [M_店舗仕入先選択]"
 		        xSql = xSql & " WHERE [M_店舗仕入先選択].[企業CD] = [M_企業仕入先].[企業CD]"
 		        xSql = xSql & " AND [M_店舗仕入先選択].[仕入先CD] = [M_企業仕入先].[仕入先CD]"
-                xSql = xSql & ")"
-                xSql = xSql & "OR NOT EXISTS"
-                xSql = xSql & "(SELECT * FROM [M_店舗仕入先選択]"
-                xSql = xSql & " WHERE　[M_店舗仕入先選択].[取引終了日] < ?"
-                xSql = xSql & " AND [企業CD] = ?"
+                xSql = xSql & " AND [M_店舗仕入先選択].[取引終了日] > ?"
                 Call xParameterList.AddVarchar(xstrKitenDay,10)	'基点日
-                Call xParameterList.AddNumeric(Trim(Session("wk_ComCd")), 8, 0)	'企業CD…Numeric(8, 0)
-                xSql = xSql & ")"
                 xSql = xSql & ")"
             End If
 		Else
@@ -137,16 +131,14 @@
 				'自動検品が有効な仕入先は仕入伝票を作らせないためのオプション
 				xSql = xSql & " AND [M_店舗仕入先選択].[自動検品区分] <> 1"
 			End If
-			xSql = xSql & ")"
             If xintShowNotTraded = 0 Then
-                xSql = xSql & "OR NOT EXISTS"
-                xSql = xSql & "(SELECT * FROM [M_店舗仕入先選択]"
-                xSql = xSql & " WHERE　[M_店舗仕入先選択].[取引終了日] < ?"
-                xSql = xSql & " AND [企業CD] = ?"
-                Call xParameterList.AddVarchar(xstrKitenDay,10)	'基点日
-                Call xParameterList.AddNumeric(Trim(Session("wk_ComCd")), 8, 0)	'企業CD…Numeric(8, 0)
+                xSql = xSql & " AND ( [M_店舗仕入先選択].[取引終了日] > ?"
+                xSql = xSql & " AND [M_店舗仕入先選択].[企業CD] = ?"
                 xSql = xSql & ")"
+                Call xParameterList.AddVarchar(xstrKitenDay,10)	'基点日
+				Call xParameterList.AddNumeric(Trim(Session("wk_ComCd")), 8, 0)	'企業CD…Numeric(8, 0)
             End If
+			xSql = xSql & ")"
 		End If
 		If xintReferTorihikiSetting = 1 Then
 			xSql = xSql & " AND (EXISTS "

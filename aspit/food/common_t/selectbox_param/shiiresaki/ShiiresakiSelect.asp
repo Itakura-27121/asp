@@ -100,7 +100,6 @@ Function cfIsExistShiiresakiList_Param_3(ByVal vintMode, ByVal vlngLogonKigyoCd,
 End Function
 
 
-
     Function cfIsExistShiiresakiList_Param_4(ByVal vintMode, ByVal vlngLogonKigyoCd, ByVal vstrLogonUserId, ByVal vintTenpoKubun, ByVal vstrKitenDay, _
                                          ByVal vintFlagRefineOnlyKigyo, ByVal vintReferTorihikiSetting, ByVal vintShowNotTraded, ByVal vblnLogFlg)
 '************************************************************************
@@ -137,18 +136,12 @@ End Function
 		xSql = xSql & " WHERE WK_店舗.企業CD = [M_企業仕入先].[企業CD]"
 		xSql = xSql & ")"
         If vintShowNotTraded = 0 Then
-            xSql = xSql & " AND ( EXISTS "
+            xSql = xSql & " AND EXISTS "
 		    xSql = xSql & "(SELECT * FROM [M_店舗仕入先選択]"
 		    xSql = xSql & " WHERE [M_店舗仕入先選択].[企業CD] = [M_企業仕入先].[企業CD]"
 		    xSql = xSql & " AND [M_店舗仕入先選択].[仕入先CD] = [M_企業仕入先].[仕入先CD]"
-            xSql = xSql & ")"
-            xSql = xSql & "OR NOT EXISTS"
-            xSql = xSql & "(SELECT * FROM [M_店舗仕入先選択]"
-            xSql = xSql & " WHERE　[M_店舗仕入先選択].[取引終了日] < ?"
-            xSql = xSql & " AND [企業CD] = ?"
+            xSql = xSql & " AND [M_店舗仕入先選択].[取引終了日] > ?"
             Call xParameterList.AddVarchar(vstrKitenDay,10)	'基点日
-            Call xParameterList.AddNumeric(Trim(Session("wk_ComCd")), 8, 0)	'企業CD…Numeric(8, 0)
-            xSql = xSql & ")"
             xSql = xSql & ")"
         End If
 	Else
@@ -171,16 +164,14 @@ End Function
 			xSql = xSql & " AND WK_店舗.店舗CD = [M_店舗仕入先選択].[店舗CD]"
 			xSql = xSql & ")"
 		End If
-		xSql = xSql & ")"
         If vintShowNotTraded = 0 Then
-            xSql = xSql & "OR NOT EXISTS"
-            xSql = xSql & "(SELECT * FROM [M_店舗仕入先選択]"
-            xSql = xSql & " WHERE　[M_店舗仕入先選択].[取引終了日] < ?"
-            xSql = xSql & " AND [企業CD] = ?"
-            Call xParameterList.AddVarchar(vstrKitenDay,10)	'基点日
-            Call xParameterList.AddNumeric(Trim(Session("wk_ComCd")), 8, 0)	'企業CD…Numeric(8, 0)
+             xSql = xSql & " AND ( [M_店舗仕入先選択].[取引終了日] > ?"
+            xSql = xSql & " AND [M_店舗仕入先選択].[企業CD] = ?"
             xSql = xSql & ")"
+            Call xParameterList.AddVarchar(vstrKitenDay,10)	'基点日
+			Call xParameterList.AddNumeric(Trim(Session("wk_ComCd")), 8, 0)	'企業CD…Numeric(8, 0)
         End If
+		xSql = xSql & ")"
 	End If
 	If vintReferTorihikiSetting = 1 Then
 		xSql = xSql & " AND (EXISTS "
