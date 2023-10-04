@@ -26,7 +26,8 @@
 '*                 :              構成比が正しく出力されない不具合対応 by tamura
 '*                 : Rev 15.12.10 出力パターン２ 時間別の場合、Toの時間まで含まれてしまうバグ修正 by tamura
 '*                 : Rev 16.5.23  [No.16_011] 検索条件制御(売上一部機能) by 江崎
-'*                 : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
+'*                 : Rev 22.7.7   V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
+'*                 : Rev 23.10.4  【保守対応】時間帯が10個指定されている場合に時間帯の並び順が不正になる不具合対応(help-10231) by 田坂
 '************************************************************************
 
 'ログイン情報
@@ -1063,6 +1064,7 @@ Function afGetMeisaiData()
 '*  備考　　　:
 '*  更新履歴　: Rev 11.7.4 新規作成 by 池松
 '*            : Rev 15.7.29 構成比が正しく出力されない不具合対応 by tamura
+'*            : Rev 23.10.4 【保守対応】時間帯が10個指定されている場合に時間帯の並び順が不正になる不具合対応(help-10231) by 田坂
 '************************************************************************
 Dim xCnt
 Dim xSql
@@ -1272,7 +1274,7 @@ Dim xField
 			
 			'時間帯合計用のデータを取得する
 			xSql = "SELECT SUM(数量) , SUM(粗利), SUM(原価金額), SUM(売価金額), 時間帯名称, "
-			xSql = xSql & " CONVERT(VARCHAR,企業CD) + CONVERT(VARCHAR,店舗CD) + CONVERT(VARCHAR,時間帯CD) AS 時間帯CD "
+			xSql = xSql & " CONVERT(VARCHAR,企業CD) + CONVERT(VARCHAR,店舗CD) + CONVERT(VARCHAR,FORMAT(時間帯CD,'000')) AS 時間帯CD "
 			xSql = xSql & "FROM SVA_時間帯別ABC分析 " 
 			xSql = xSql & " WHERE SESSIONID = '" & apstrSessionID & "' "
 			
