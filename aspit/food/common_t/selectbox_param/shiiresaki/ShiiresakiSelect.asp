@@ -165,11 +165,8 @@ End Function
 			xSql = xSql & ")"
 		End If
         If vintShowNotTraded = 0 Then
-             xSql = xSql & " AND ( [M_店舗仕入先選択].[取引終了日] > ?"
-            xSql = xSql & " AND [M_店舗仕入先選択].[企業CD] = ?"
-            xSql = xSql & ")"
+            xSql = xSql & " AND [M_店舗仕入先選択].[取引終了日] > ?"
             Call xParameterList.AddVarchar(vstrKitenDay,10)	'基点日
-			Call xParameterList.AddNumeric(Trim(Session("wk_ComCd")), 8, 0)	'企業CD…Numeric(8, 0)
         End If
 		xSql = xSql & ")"
 	End If
