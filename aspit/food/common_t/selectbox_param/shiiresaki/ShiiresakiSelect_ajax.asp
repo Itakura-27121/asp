@@ -103,7 +103,7 @@
 		        xSql = xSql & "(SELECT * FROM [M_店舗仕入先選択]"
 		        xSql = xSql & " WHERE [M_店舗仕入先選択].[企業CD] = [M_企業仕入先].[企業CD]"
 		        xSql = xSql & " AND [M_店舗仕入先選択].[仕入先CD] = [M_企業仕入先].[仕入先CD]"
-                xSql = xSql & " AND [M_店舗仕入先選択].[取引終了日] > ?"
+                xSql = xSql & " AND [M_店舗仕入先選択].[取引終了日] >= ?"
                 Call xParameterList.AddVarchar(xstrKitenDay,10)	'基点日
                 xSql = xSql & ")"
             End If
@@ -132,7 +132,7 @@
 				xSql = xSql & " AND [M_店舗仕入先選択].[自動検品区分] <> 1"
 			End If
             If xintShowNotTraded = 0 Then
-                xSql = xSql & " AND [M_店舗仕入先選択].[取引終了日] > ?"
+                xSql = xSql & " AND [M_店舗仕入先選択].[取引終了日] >= ?"
                 Call xParameterList.AddVarchar(xstrKitenDay,10)	'基点日
             End If
 			xSql = xSql & ")"
