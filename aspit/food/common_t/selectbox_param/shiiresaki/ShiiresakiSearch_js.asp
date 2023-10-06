@@ -13,6 +13,7 @@
 '*                  : Rev 14.4.15  新しいjQueryライブラリに対応 by 吉村
 '*                  : Rev 15.2.10  「FlagNoSelect」＝2に関するバグ修正 by 吉村
 '*                  : Rev 15.3.18  表示外の選択状態まで変わってしまうバグの修正 by 吉村
+'*                  : Rev 23.10.3  V2A9-509 未取引企業名の非表示対応について(s-1222)  by 鷺山
 '************************************************************************
 
 Sub csIncludeShiiresakiSearchHeader_Param(ByVal vblnIsSecond, ByVal vblnDebugMode)
@@ -23,6 +24,7 @@ Sub csIncludeShiiresakiSearchHeader_Param(ByVal vblnIsSecond, ByVal vblnDebugMod
 '*              : ByVal vblnDebugMode : デバッグモードフラグ
 '*  備考        :
 '*  更新履歴    : Rev 13.6.3   No.13_002 アイビー向け開発 新規作成 by 吉村
+'*              : Rev 23.10.3  V2A9-509 未取引企業名の非表示対応について(s-1222)  by 鷺山
 '************************************************************************
 '■定数（Ajaxタイムアウト(msec)）
 Const X_CON_AJAX_TIMEOUT = 10000
@@ -43,6 +45,7 @@ var agShiiresakiSearch<% = xSecond %>_FlagNoSelect;
 var agShiiresakiSearch<% = xSecond %>_FlagRefineOnlyKigyo;
 var agShiiresakiSearch<% = xSecond %>_ExcludeAutoKenpinKubun;
 var agShiiresakiSearch<% = xSecond %>_ReferTorihikiSetting;
+var agShiiresakiSearch<% = xSecond %>_ShowNotTraded ;
 <%'検索用パラメータ'%>
 var agShiiresakiSearch<% = xSecond %>_DispMaxCnt;
 var agShiiresakiSearch<% = xSecond %>_ValueType;
@@ -66,6 +69,7 @@ $(function(){
 		agShiiresakiSearch<% = xSecond %>_FlagRefineOnlyKigyo = "0";
 		agShiiresakiSearch<% = xSecond %>_ExcludeAutoKenpinKubun = "";
 		agShiiresakiSearch<% = xSecond %>_ReferTorihikiSetting = "0";
+		agShiiresakiSearch<% = xSecond %>_ShowNotTraded = "0";
 		var xLayerTop  = undefined;	<%' 検索レイヤーのTOP位置 '%>
 		var xLayerLeft = undefined;	<%' 検索レイヤーのLEFT位置 '%>
 		if ($(this).children(".Id_SelectBox").size()   != 0) {agShiiresakiSearch<% = xSecond %>_Id_SelectBox   = $(this).children(".Id_SelectBox").val();}
@@ -92,6 +96,9 @@ $(function(){
 		}
 		if ($("#" + agShiiresakiSearch<% = xSecond %>_Id_SelectBox + "_ReferTorihikiSetting").size() != 0) {
 			agShiiresakiSearch<% = xSecond %>_ReferTorihikiSetting = $("#" + agShiiresakiSearch<% = xSecond %>_Id_SelectBox + "_ReferTorihikiSetting").val();
+		}
+		if ($("#" + agShiiresakiSearch<% = xSecond %>_Id_SelectBox + "_ShowNotTraded").size() != 0) {
+		    agShiiresakiSearch<% = xSecond %>_ShowNotTraded = $("#" + agShiiresakiSearch<% = xSecond %>_Id_SelectBox + "_ShowNotTraded").val();
 		}
         if (agShiiresakiSearch<% = xSecond %>_FlagNoSelect == "2") {
             if (!(agShiiresakiSearch<% = xSecond %>_Id_TenpoSelect != "" && cfIsSingleSelectBox(agShiiresakiSearch<% = xSecond %>_Id_TenpoSelect))) {
@@ -248,6 +255,7 @@ function cfExecuteShiiresakiSearch<% = xSecond %>(vPageHoukou, vRcdNumber) {
 			, intFlagRefineOnlyKigyo	: agShiiresakiSearch<% = xSecond %>_FlagRefineOnlyKigyo
 			, strExcludeAutoKenpinKubun	: agShiiresakiSearch<% = xSecond %>_ExcludeAutoKenpinKubun
 			, intReferTorihikiSetting	: agShiiresakiSearch<% = xSecond %>_ReferTorihikiSetting
+			, intShowNotTraded	: agShiiresakiSearch<% = xSecond %>_ShowNotTraded
 			}
 		  , function(text, status) {cfExecuteShiiresakiSearch<% = xSecond %>_CallBack(text, status);}
 		);
