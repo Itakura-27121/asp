@@ -78,7 +78,7 @@ Dim xId_ShowNotTraded
 	xId_FlagRefineOnlyKigyo		= xId_SelectBox & "_FlagRefineOnlyKigyo"
 	xId_ExcludeAutoKenpinKubun	= xId_SelectBox & "_ExcludeAutoKenpinKubun"
 	xId_ReferTorihikiSetting	= xId_SelectBox & "_ReferTorihikiSetting"
-	xId_ShowNotTraded	        = xId_SelectBox & "xId_ShowNotTraded"
+	xId_ShowNotTraded	        = xId_SelectBox & "_ShowNotTraded"
 
 'Å°ïœêîÅijavaScriptïœêîÅj
 Dim xAg_InitValue
