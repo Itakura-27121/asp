@@ -13,6 +13,7 @@
 '*                  : Rev 15.2.10  「FlagNoSelect」＝2に関するバグ修正 by 吉村
 '*                  : Rev 15.3.18  「FlagKeepSelected」のマルチセレクト時バグを修正 by 吉村
 '*                  : Rev 16.1.13  パラーメータ追加（選択無し表示ラベル変更） by 鈴木
+'*                  : Rev 23.10.3  V2A9-509 未取引企業名の非表示対応について(s-1222)  by 鷺山
 '************************************************************************
 
 Sub csIncludeShiiresakiSelectHeader_Param(ByVal vstrSelectBoxId, ByVal vblnDebugMode)
@@ -66,6 +67,7 @@ Dim xId_FlagKeepSelected
 Dim xId_FlagRefineOnlyKigyo
 Dim xId_ExcludeAutoKenpinKubun
 Dim xId_ReferTorihikiSetting
+Dim xId_ShowNotTraded
 	xId_InitValue				= xId_SelectBox & "_InitValue"
 	xId_FlagNoSelect			= xId_SelectBox & "_FlagNoSelect"
 	xId_NoSelectLabelType   	= xId_SelectBox & "_NoSelectLabelType"
@@ -76,6 +78,7 @@ Dim xId_ReferTorihikiSetting
 	xId_FlagRefineOnlyKigyo		= xId_SelectBox & "_FlagRefineOnlyKigyo"
 	xId_ExcludeAutoKenpinKubun	= xId_SelectBox & "_ExcludeAutoKenpinKubun"
 	xId_ReferTorihikiSetting	= xId_SelectBox & "_ReferTorihikiSetting"
+	xId_ShowNotTraded	        = xId_SelectBox & "xId_ShowNotTraded"
 
 '■変数（javaScript変数）
 Dim xAg_InitValue
@@ -88,6 +91,7 @@ Dim xAg_FlagKeepSelected
 Dim xAg_FlagRefineOnlyKigyo
 Dim xAg_ExcludeAutoKenpinKubun
 Dim xAg_ReferTorihikiSetting
+Dim xAg_ShowNotTraded
 Dim xAg_SetValue			'設定値
 Dim xAg_IsValueUnique		'ValueTypeが一意性を持ち、日本語を含まない場合True(主キー・店舗INDEX等)
 Dim xAg_InitFlag			'初期表示フラグ
@@ -104,6 +108,7 @@ Dim xAg_LoadFlag			'ロード中フラグ
 	xAg_FlagRefineOnlyKigyo		= "ag_" & xId_SelectBox & "_FlagRefineOnlyKigyo"
 	xAg_ExcludeAutoKenpinKubun	= "ag_" & xId_SelectBox & "_ExcludeAutoKenpinKubun"
 	xAg_ReferTorihikiSetting	= "ag_" & xId_SelectBox & "_ReferTorihikiSetting"
+	xAg_ShowNotTraded	        = "ag_" & xId_SelectBox & "_ShowNotTraded"
 	xAg_SetValue				= "ag_" & xId_SelectBox & "_SetValue"
 	xAg_InitFlag				= "ag_" & xId_SelectBox & "_InitFlag"
 	xAg_DisabledFlag			= "ag_" & xId_SelectBox & "_DisabledFlag"
@@ -123,6 +128,7 @@ var <% = xAg_FlagKeepSelected		%> = "0";
 var <% = xAg_FlagRefineOnlyKigyo	%> = "0";
 var <% = xAg_ExcludeAutoKenpinKubun	%> = "";
 var <% = xAg_ReferTorihikiSetting	%> = "0";
+var <% = xAg_ShowNotTraded      	%> = "0";
 var <% = xAg_SetValue				%> = "0";
 var <% = xAg_IsValueUnique			%> = false;
 var <% = xAg_InitFlag				%> = true;
@@ -143,6 +149,7 @@ $(function(){
         if ($("#<% = xId_FlagRefineOnlyKigyo    %>").size() != 0) {<% = xAg_FlagRefineOnlyKigyo     %> = $("#<% = xId_FlagRefineOnlyKigyo       %>").val();}
         if ($("#<% = xId_ExcludeAutoKenpinKubun %>").size() != 0) {<% = xAg_ExcludeAutoKenpinKubun  %> = $("#<% = xId_ExcludeAutoKenpinKubun    %>").val();}
         if ($("#<% = xId_ReferTorihikiSetting   %>").size() != 0) {<% = xAg_ReferTorihikiSetting    %> = $("#<% = xId_ReferTorihikiSetting      %>").val();}
+        if ($("#<% = xId_ShowNotTraded          %>").size() != 0) {<% = xAg_ShowNotTraded           %> = $("#<% = xId_ShowNotTraded             %>").val();}
         switch (<% = xAg_ValueType %>) {
         case "<% = G_CON_SHIIRESAKI_SELECT_VALUE_TYPE_CODE %>":
             <% = xAg_IsValueUnique %> = true;
@@ -279,6 +286,7 @@ function cfLoadSelect_<% = xId_SelectBox %>() {
 			, intFlagRefineOnlyKigyo	: <% = xAg_FlagRefineOnlyKigyo %>
 			, strExcludeAutoKenpinKubun	: <% = xAg_ExcludeAutoKenpinKubun %>
 			, intReferTorihikiSetting	: <% = xAg_ReferTorihikiSetting %>
+			, intShowNotTraded          : <% = xAg_ShowNotTraded %> 
 			}
 		  , function(text, status) {cfLoadSelect_<% = xId_SelectBox %>_CallBack(text, status);}
 		);
