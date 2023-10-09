@@ -10,6 +10,7 @@ Sub asCreateHtml_Meisai()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 13.9.26 新規作成 by 安田
+'*              : Rev 23.10.6 V2A9-509 未取引企業名の非表示対応について(s-1222)  by 鷺山
 '************************************************************************
 	Dim xIdx
 	Dim xMaxCount			'データ表示件数
@@ -85,6 +86,7 @@ Sub asCreateHtml_Meisai()
 			<input type="hidden" id="idShiiresakiSelector_FlagNoSelect"  value="0">
 			<input type="hidden" id="idShiiresakiSelector_ValueType"     value="<% = G_CON_SHIIRESAKI_SELECT_VALUE_TYPE_CODE %>">
 			<input type="hidden" id="idShiiresakiSelector_FlagRefineOnlyKigyo" value="1">
+			<input type="hidden" id="idShiiresakiSelector_ShowNotTraded" value="1">
 		</td>
 	</tr>
 	<tr>
