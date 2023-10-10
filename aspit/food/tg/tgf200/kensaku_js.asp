@@ -1482,12 +1482,14 @@ function afValidateInput_MeisaiSearch(vRowNumber, vRowNumber2) {
     } else {
         var $xKingaku = $("#idTanaKingaku_" + vRowNumber);
         var $xObj;
+        var $xOldObj;
         <%'棚卸数量：数値チェック(7,3)・マイナスチェック・変換後の桁チェック'%>
         var xMaxRowNumber2 = $("#hidMaxRowNumber2_" + vRowNumber).val() - 0;
         var xKingakuValue = 0;
         for (var xRowNumber2 = 1; xRowNumber2 <= xMaxRowNumber2 ; xRowNumber2++) {
             $xObj = $("#txtTanaAmount_" + vRowNumber + "_" + xRowNumber2);
-            if ($("#hidTanaAmountOld_" + vRowNumber + "_" + xRowNumber2).val() != "") {
+            $xOldObj = $("#hidTanaAmountOld_" + vRowNumber + "_" + xRowNumber2);
+            if ($xOldObj.length > 0 && $xOldObj.val() != "") {
                 var xText = $xObj.val()
                 if ($xObj.val() == "") {
                     alert("棚卸数量を入力してください");
