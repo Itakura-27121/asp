@@ -1467,6 +1467,7 @@ function afValidateForUpdate() {
 '*  更新履歴    : Rev 15.2.4   No.14_045 新在庫棚卸管理システム 新規作成 by 吉村
 '*              : Rev.16.6.3   No.16_007 ホンダ開発  by 末永
 '*              : Rev.23.9.13  V2A9-482 棚卸関連機能の改修（s-1172）※２次着手分 棚卸金額計算方法区分制御 by 山下
+'*              : Rev.23.10.10 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
 '************************************************************************
 %>
 function afValidateInput_MeisaiSearch(vRowNumber, vRowNumber2) {
@@ -1482,12 +1483,14 @@ function afValidateInput_MeisaiSearch(vRowNumber, vRowNumber2) {
     } else {
         var $xKingaku = $("#idTanaKingaku_" + vRowNumber);
         var $xObj;
+        var $xOldObj;
         <%'棚卸数量：数値チェック(7,3)・マイナスチェック・変換後の桁チェック'%>
         var xMaxRowNumber2 = $("#hidMaxRowNumber2_" + vRowNumber).val() - 0;
         var xKingakuValue = 0;
         for (var xRowNumber2 = 1; xRowNumber2 <= xMaxRowNumber2 ; xRowNumber2++) {
             $xObj = $("#txtTanaAmount_" + vRowNumber + "_" + xRowNumber2);
-            if ($("#hidTanaAmountOld_" + vRowNumber + "_" + xRowNumber2).val() != "") {
+            $xOldObj = $("#hidTanaAmountOld_" + vRowNumber + "_" + xRowNumber2);
+            if ($xOldObj.length > 0 && $xOldObj.val() != "") {
                 var xText = $xObj.val()
                 if ($xObj.val() == "") {
                     alert("棚卸数量を入力してください");

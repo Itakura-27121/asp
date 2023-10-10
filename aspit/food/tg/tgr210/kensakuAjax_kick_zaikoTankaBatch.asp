@@ -1699,6 +1699,7 @@ On Error Resume Next 'Require For ExecuteBatch : バッチ起動の為に必要
     xWshShell.Run xExe
     Set xWshShell = Nothing
     If err <> 0 Then
+        apintResultCode = G_CON_RESULT_CODE_NG
         Call csWriteErrorLog("afKickZaikoTankaBatch(kensakuAjax_kick_zaikoTankaBatch.asp)", "バッチ起動エラー:" & err.Description)
         Exit Function
     End If

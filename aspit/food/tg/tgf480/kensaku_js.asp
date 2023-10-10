@@ -3113,7 +3113,7 @@ function asKickZaikoTankaBatch(vShoriMode, vDataMap, vExeKickDateTime, vCallBack
                     }, xRecursiveCallMilliSeconds);
                     break;
                 default:
-                    afShowMessage("<% Response.Write MSG_ERR001 %>");
+                    afShowMessage(xResult.strResultMessage);
                     asToggleDivKensaku(false);
                     break;
             }
