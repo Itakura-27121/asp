@@ -408,8 +408,9 @@ Function afInsertWZaikoTankaCalculateTarget(ByRef rWorkCount)
     xSql = xSql & ",? AS [部門CD]"
     Call xParameterList.AddNumeric(apintBumon, 4, 0)    '部門CD:Numeric(4, 0)
     xSql = xSql & ",店舗使用食材.[企業食材CD]"
-    xSql = xSql & ",ISNULL(店舗使用食材.[大分類CD], 0) AS 大分類CD"
-    xSql = xSql & ",ISNULL(店舗使用食材.[中分類CD], 0) AS 中分類CD"
+    xSql = xSql & ",ISNULL(店舗使用食材.[大分類CD], 0) AS [大分類CD]"
+    xSql = xSql & ",ISNULL(店舗使用食材.[中分類CD], 0) AS [中分類CD]"
+    xSql = xSql & ",店舗使用食材.[取扱終了日_在庫] AS [在庫取扱終了日]"
     xSql = xSql & ",CASE WHEN (EXISTS "
     xSql = xSql & "(SELECT * FROM [M_ｵｰﾀﾞﾌﾞｯｸ] WITH(NOLOCK)"
     xSql = xSql & " INNER JOIN [M_発注分類] WITH(NOLOCK)"
@@ -474,6 +475,7 @@ Function afInsertWZaikoTankaCalculateTarget(ByRef rWorkCount)
     xSql = xSql & ", 企業食材CD"
     xSql = xSql & ", 大分類CD"
     xSql = xSql & ", 中分類CD"
+    xSql = xSql & ", 取扱終了日_在庫"
     Set xObjArgument = New Argument_TenpoShiyoShokuzai 
     xObjArgument.Select_KigyoItem = True
     xObjArgument.Select_ShiiresakiItem = True
