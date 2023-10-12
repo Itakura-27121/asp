@@ -5393,6 +5393,7 @@ Function afExecuteTWP320(ByVal vExeMode())
 '*  戻り値      : 成功:True  失敗:False
 '*  備考        : 
 '*  更新履歴    : Rev 18.8.31 No.18_039 レシピ原価更新時のレスポンス改善(s-871) by 松尾
+'*              : Rev 23.10.11 V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
 	Dim xExe
     Dim xIdx
@@ -5440,8 +5441,8 @@ Function afExecuteTWP320(ByVal vExeMode())
 	
 	        'バッチ起動
 	        Set wshShell = Server.CreateObject("WScript.Shell")
-			'★exeをSRC直下から個別フォルダに移動させ、以下の呼び出しパスを修正すること★
-	        If wshShell.Run(SERVER_EXEPATH & xExe) <> 0 Then
+
+	        If wshShell.Run(SERVER_EXEPATH & "BATCH\TWP320\" & xExe) <> 0 Then
                 '起動失敗
                 Response.Write("err_bat")
                 Call asUpdateGenkaKoushinLog(P_CON_SHORI_STATUS_EXECUTE_NG, aplngGenkaKoushinShoriId(xIdx))
