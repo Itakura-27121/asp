@@ -12,6 +12,7 @@ Sub asCreateHtml_MenuMeisai()
 '*  備考        :
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 23.10.11 V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
 	Dim xIdx
 	Dim xTblHeight
@@ -67,15 +68,23 @@ Sub asCreateHtml_MenuMeisai()
 		<tr>
 			<td id="thSearch_<% = P_CON_GUIDANCE_GYOTAI %>" class='common_search_cell_header classMenuRecipeGuidance3' height="<%=xColHeight%>">業態名</td>
 			<td class='cell_field' height="<%=xColHeight%>">
-				<select name='selGyotaiList' id='idGyotaiSelector' class='sel_100per' multiple size='<%=xMultipleSize%>'></select>
-				<input type="hidden" id="idSelect_Gyotai_InitValue" name="Select_Gyotai_InitValue" value="<%'=apstrGyotaiInit%>">
+				<select name='selGyotaiList' id='idGyotaiSelector' class='sel_100per' multiple size='<%=xMultipleSize%>'>
+        			<%If apstrSeniSyokuzaiCode <> "" Then%>
+                        <option class="opt_idGyotaiSelector" id="idOption0_idGyotaiSelector" value="0" selected="selected">選択無し</option>
+					<%End If%>
+				</select>
+			    <input type="hidden" id="idSelect_Gyotai_InitValue" name="Select_Gyotai_InitValue" value="<%'=apstrGyotaiInit%>">
 			</td>
 			<td id="thSearch_<% = P_CON_GUIDANCE_TENPO %>" class="cell_header_search TenpoSearchAreaOpener classMenuRecipeGuidance4" height="<%=xColHeight%>">店舗名
 				<img src="<%=G_CON_IMG_ICON_SEARCH_GLASS%>" width="20px" height="20px" style="vertical-align: middle;">
 				<input type="hidden" class="Id_SelectBox" value="idTenpoSelector" />
 			</td>
 			<td class="cell_field" height="<%=xColHeight%>">
-				<select class="sel_100per" id="idTenpoSelector" name="selTenpoList" multiple size='<%=xMultipleSize%>'></select>
+				<select class="sel_100per" id="idTenpoSelector" name="selTenpoList" multiple size='<%=xMultipleSize%>'>
+            		<%If apstrSeniSyokuzaiCode <> "" Then%>
+                        <option class="opt_idTenpoSelector" id="idOption0_idTenpoSelector" value="0" selected="selected">選択無し</option>
+					<%End If%>
+				</select>
 				<input type="hidden" id="idTenpoSelector_InitValue"        value="">
 				<input type="hidden" id="idTenpoSelector_FlagNoSelect"     value="1">
 				<input type="hidden" id="idTenpoSelector_ValueType"        value="<% = G_CON_TENPO_SELECT_VALUE_TYPE_INDEX %>">
@@ -99,6 +108,9 @@ Sub asCreateHtml_MenuMeisai()
 			<td id="thSearch_<% = P_CON_GUIDANCE_MENUGROUP %>" class='common_search_cell_header classMenuRecipeGuidance6' height="<%=xColHeight%>">メニューグループ</td>
 			<td class='cell_field' height="<%=xColHeight%>">
 				<select id="idMenuGroupSelector" name="selMenuGroup" class="sel_100per" size="5" multiple>
+				    <%If apstrSeniSyokuzaiCode <> "" Then%>
+                        <option class="opt_idMenuGroupSelector" id="idOption0_idMenuGroupSelector" value="0" selected="selected">選択無し</option>
+					<%End If%>
 				</select>
 				<input type="hidden" id="idMenuGroupSelector_InitValue"    value="">
 				<input type="hidden" id="idMenuGroupSelector_FlagNoSelect" value="1">
@@ -108,6 +120,9 @@ Sub asCreateHtml_MenuMeisai()
 			</td>
 			<td class="cell_field" height="<%=xColHeight%>">
 			<select id="idMenuBumonSelector" name="selMenuBumon" class="sel_100per" size="5" multiple>
+			    <%If apstrSeniSyokuzaiCode <> "" Then%>
+                    <option class="opt_idMenuGroupSelector" id="Option1" value="0" selected="selected">選択無し</option>
+				<%End If%>
 			</select>
 			<input type="hidden" id="idMenuBumonSelector_InitValue"        value="">
 			<input type="hidden" id="idMenuBumonSelector_FlagNoSelect"     value="1">
@@ -119,6 +134,9 @@ Sub asCreateHtml_MenuMeisai()
 			<td id="thSearch_<% = P_CON_GUIDANCE_MENUBUNRUI1 %>" class='common_search_cell_header classMenuRecipeGuidance8' height="<%=xColHeight%>">メニュー分類１</td>
 			<td class='cell_field' height="<%=xColHeight%>">
 				<select id="idMenuBunrui1Selector" name="selMenuBunrui1" class="sel_100per" size="5" multiple>
+				    <%If apstrSeniSyokuzaiCode <> "" Then%>
+                        <option class="opt_idMenuBunrui1Selector" id="idOption0_idMenuBunrui1Selector" value="0" selected="selected">選択無し</option>
+				    <%End If%>			    
 				</select>
 				<input type="hidden" id="idMenuBunrui1Selector_InitValue"    value="">
 				<input type="hidden" id="idMenuBunrui1Selector_FlagNoSelect" value="1">
@@ -128,6 +146,9 @@ Sub asCreateHtml_MenuMeisai()
 			</td>
 			<td class="cell_field" height="<%=xColHeight%>">
 				<select id="idMenuBunrui2Selector" name="selMenuBunrui2" class="sel_100per" size="5" multiple>
+				    <%If apstrSeniSyokuzaiCode <> "" Then%>
+				        <option class="opt_idMenuBunrui2Selector" id="idOption0_idMenuBunrui2Selector" value="0" selected="selected">選択無し</option>
+				    <%End If%>			    
 				</select>
 				<input type="hidden" id="idMenuBunrui2Selector_InitValue"    value="">
 				<input type="hidden" id="idMenuBunrui2Selector_FlagNoSelect" value="1">
@@ -249,9 +270,10 @@ Sub asCreateHtml_MenuMeisai()
 		    		<input type="text" class="txt_left ClearTarget" id="txtSyokuzaiCode_From" name="txtSyokuzaiCode_From" value="" style="width: 125px; ime-mode:disabled;" maxlength="13">
 		    	</div>
 		    	<div id="idSyokuzaiCodeTextArea" class="left nodisp" style="width: 130px;">
-		    		<textarea id="txtSyokuzaiCode" name="txtSyokuzaiCode" style="width: 125px; height: 75px;ime-mode:disabled;"></textarea>
+		    		<textarea id="txtSyokuzaiCode" name="txtSyokuzaiCode" style="width: 125px; height: 75px;ime-mode:disabled;" ><% = apstrSeniSyokuzaiCode %></textarea>
 					<input type="hidden" id="hidSyokuzaiCodeMulti" name="hidSyokuzaiCodeMulti" value="">
-		    	</div>
+					<input type="hidden" id="hidSeniSyokuzaiCodeMulti" name="hidSeniSyokuzaiCodeMulti" value="<% = apstrSeniSyokuzaiCode %>">
+	    	    </div>
 		    	<div id="idSyokuzaiCodeTextTo" class="left" style="width: 170px;">
 		    		　～　
 		    		<input type="text" class="txt_left ClearTarget txtDisabled " id="txtSyokuzaiCode_To" name="txtSyokuzaiCode_To" value="" style="width: 125px; ime-mode:disabled;" maxlength="13" disabled>

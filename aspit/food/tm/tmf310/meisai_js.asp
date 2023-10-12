@@ -14,6 +14,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
 '*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 23.10.11 V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
 %>
 <script type="text/javascript">
@@ -251,10 +252,39 @@ $(function(){
 	//検索画面初期表示処理
 	asReset(false);
 
-
+    //自動検索処理
+	if ($("#hidSeniSyokuzaiCodeMulti").val() != ""){
+	    asAutoSearch();
+	}
 })
 
 <%'▲▲▲▲▲ 画面表示時に自動で実行する処理はここに記載して下さい ▲▲▲▲▲%>
+<%
+'************************************************************************
+'*	JS関数名    : asAutoSearch
+'*	機能概要    : 自動検索処理
+'*	引数        : 無し
+'*	備考        : 
+'*  更新履歴    : Rev 23.10.11  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
+'***************************************************f*********************
+%>
+function asAutoSearch() {
+    // 一番上にScrollTopさせる
+    $(window).scrollTop(0);
+    $("#divGenkaUpdate").html('');
+    $("#divGenkaUpdate").hide();
+				
+    // 検索条件（初期値）
+    $("#selKensu").val("10");
+    $("input[name=rdoMeisaiTani]:checked").val("1")
+    $("input[name=rdoSyokuzaiCode]").val("2");
+    $("input[name='rdoMenuCode']:checked").val("1")
+    
+    // 入力検索条件をチェック
+    if (asCheckInput() == false) {return;};
+    // 検索実行
+    asMeisaiSearch();
+    }
 
 <%
 '************************************************************************
@@ -381,7 +411,7 @@ function asCheckInput(){
 
 		if(xMeisaiTani == <%=P_CON_MENUTANI_GYOTAITENPO%> || xMeisaiTani == <%=P_CON_MENUTANI_GYOTAI%>){
 			<%'業態名：必須チェック%>
-			xValues = $("#idGyotaiSelector").val() || [];
+		    xValues = $("#idGyotaiSelector").val() || [];
 			if (xValues.length == 0) {
 				<%'業態名を選択してください%>
 				alert(cfReplaceMessage(MSG_ERR001, "業態名"));
@@ -857,6 +887,7 @@ function asMeisaiSearch() {
 '*	引数        : 無し
 '*	備考        : 無し
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 23.10.11 V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
 %>
 function asMeisaiSearchAjax(xPhase,xKensakuAfterFlg){
@@ -1049,6 +1080,18 @@ function asMeisaiSearchAjax(xPhase,xKensakuAfterFlg){
 		xGyotaiTenpoTransitionFlg = $("#hidGyotaiTenpoTransitionFlg").val() -0;
 	}
 
+	var xSearchMenuNm         //メニュー名称
+	var xSearchSyokuzaiNm     //食材名称
+
+	if ($("#hidSeniSyokuzaiCodeMulti").val() != ""){
+	    xSearchMenuNm = "";
+	    xSearchSyokuzaiNm = "";
+	    $("#hidSeniSyokuzaiCodeMulti").val("");  //自動検索時は一度きりのため空にする
+    }else{
+	    xSearchMenuNm = afAjaxSearch_EscapeSJIS($("#txtMenuName").val())
+	    xSearchSyokuzaiNm = afAjaxSearch_EscapeSJIS($("#txtSyokuzaiName").val())
+    }
+
 	var xKitenbi
 	var xGetsudo
 	xKitenbi = $("#hidKitenbi").val();
@@ -1076,7 +1119,7 @@ function asMeisaiSearchAjax(xPhase,xKensakuAfterFlg){
 		    , txtMenuCodeFrom			: xMenuCodeFrom
 		    , txtMenuCodeTo				: xMenuCodeTo
 		    , hidMenuCodeMulti			: $("#hidMenuCodeMulti").val()
-		    , hidSearchMenuNm			: afAjaxSearch_EscapeSJIS($("#txtMenuName").val())
+		    , hidSearchMenuNm			: xSearchMenuNm
 		    , Taisyo_Year 				: $("#idTaisyoYear").val()
 		    , Taisyo_Month 				: $("#idTaisyoMonth").val()
 		    , Taisyo_Day 				: $("#idTaisyoDay").val()
@@ -1084,13 +1127,13 @@ function asMeisaiSearchAjax(xPhase,xKensakuAfterFlg){
 		    , txtSyokuzaiCodeFrom		: xSyokiDispSyokuzaiSearchCodeFrom
 		    , txtSyokuzaiCodeTo			: xSyokiDispSyokuzaiSearchCodeTo
 		    , hidSyokuzaiCodeMulti		: xSyokiDispSyokuzaiSearchCodeMulti
-		    , hidSearchSyokuzaiNm		: afAjaxSearch_EscapeSJIS($("#txtSyokuzaiName").val())
+		    , hidSearchSyokuzaiNm		: xSearchSyokuzaiNm
 		    , hidPageHoukou 			: xHoukou
 		    , hidRecNum 				: xRcdNumber
 		    , hidSyokuzaiShiteiCd  		: xSyokuzaiShiteiCd
 		    , hidGyotaiTenpoTransitionFlg : xGyotaiTenpoTransitionFlg
 		    , hidWkDeleteThroughFlg		  : $("#hidWkDeleteThroughFlg").val()
-		   }
+	}
 	//asDebugShowMap(xDataMap);
 	$("#divMeisai").load
 		(  "../tmf310/meisai_ajax_search.asp"

@@ -37,9 +37,11 @@ Response.Charset = "Shift_JIS"
 	Dim apstrDateGetsudoTo		'対象月度
 	Dim apintPhase				'処理フェーズ
 	Dim apintHanseihinKanriKbn	'半製品管理区分 0:企業単位 1:店舗単位
-	
+	Dim apstrSeniSyokuzaiCode   '遷移食材コード
+
 	Dim apintHyojiKensu				'表示件数
 	Dim aparrDisplayCount(6)		'表示件数
+
 	aparrDisplayCount(0) = 5
 	aparrDisplayCount(1) = 10
 	aparrDisplayCount(2) = 15
@@ -56,6 +58,7 @@ Sub asInitialize_Default()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 23.10.11 V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
 	
 	
@@ -94,7 +97,8 @@ Sub asInitialize_Default()
 		apstrLogonId = Session("LOGONID")
 		apintFcKbn   = CInt(Right(Session("PROCID"),1))
 		apstrSysDate = Left(cfSetDatetime(),10)
-		
+		apstrSeniSyokuzaiCode   = Trim(CStr(Request("seniSyokuzaiCodeFrom")))
+
 		apstrLogName = SESSION("PROCID")
 		
 		'明細検索・表示画面の表示前処理を実行
