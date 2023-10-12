@@ -629,6 +629,7 @@ Function afUpdateGChukanTanaoroshi_FromWork()
 '*              : Rev 16.10.3 DBタイムアウト対応 by 末永
 '*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '*              : Rev 21.10.22 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
+'*              : Rev 23.10.12 V2A9-482 棚卸関連機能の改修（s-1172）※２次着手分 棚卸金額計算方法の変更 by 山下
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -695,7 +696,12 @@ Function afUpdateGChukanTanaoroshi_FromWork()
     xSql = xSql & ",中間棚卸.[年月日]"
     xSql = xSql & ",中間棚卸.[企業食材CD]"
     xSql = xSql & ",ROUND(SUM(中間棚卸.棚卸数), 3) AS 棚卸数"
-    xSql = xSql & ",ROUND(ROUND(SUM(中間棚卸.単価単位棚卸数), 3) * 中間棚卸.単価単位棚卸単価, 0) AS 棚卸金額"
+    If apobjZaikoCtl.intTanaMoneyCalcKubun = P_CON_TANA_MONEY_CALC_KUBUN_GCYUKAN_ADD Then
+        '棚卸金額計算方法
+        xSql = xSql & ",ROUND(ROUND(SUM(中間棚卸.棚卸数), 3) * ISNULL(MAX(中間棚卸.洗替済棚卸単価), MAX(中間棚卸.[棚卸単価])), 0) AS 棚卸金額"
+    Else
+        xSql = xSql & ",ROUND(ROUND(SUM(中間棚卸.単価単位棚卸数), 3) * 中間棚卸.単価単位棚卸単価, 0) AS 棚卸金額"
+    End If
     xSql = xSql & ",ISNULL(MAX(中間棚卸.洗替済棚卸単価), MAX(中間棚卸.[棚卸単価])) AS 棚卸単価"
     xSql = xSql & ",中間棚卸.[変換倍率]"
     xSql = xSql & ",中間棚卸.[単位CD]"
@@ -818,6 +824,7 @@ Function afUpdateGChukanBunruiTanaoroshi_FromWork()
 '*              : Rev 16.10.3 DBタイムアウト対応 by 末永
 '*              : Rev 21.3.31  No.227 棚卸入力タイムアウトエラーの改善（s-1099） by 松尾
 '*              : Rev 21.10.22 No.294 接続APサーバー切替り対応(棚卸モジュール) SESSIONID、ｻｰﾊﾞｰ名削除 AspitID追加 by 横尾
+'*              : Rev 23.10.12 V2A9-482 棚卸関連機能の改修（s-1172）※２次着手分 棚卸金額計算方法の変更 by 山下
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -912,7 +919,12 @@ Function afUpdateGChukanBunruiTanaoroshi_FromWork()
         Call xParameterList.AddInteger(0)                               '登録区分:Integer
     End If
     xSql = xSql & ",ROUND(SUM(中間棚卸.棚卸数), 3) AS 棚卸数"
-    xSql = xSql & ",ROUND(ROUND(SUM(中間棚卸.単価単位棚卸数), 3) * 中間棚卸.単価単位棚卸単価, 0) AS 棚卸金額"
+    If apobjZaikoCtl.intTanaMoneyCalcKubun = P_CON_TANA_MONEY_CALC_KUBUN_GCYUKAN_ADD Then
+        '棚卸金額計算方法
+        xSql = xSql & ",ROUND(ROUND(SUM(中間棚卸.棚卸数), 3) * ISNULL(MAX(中間棚卸.洗替済棚卸単価), MAX(中間棚卸.[棚卸単価])), 0) AS 棚卸金額"
+    Else
+        xSql = xSql & ",ROUND(ROUND(SUM(中間棚卸.単価単位棚卸数), 3) * 中間棚卸.単価単位棚卸単価, 0) AS 棚卸金額"
+    End If
     xSql = xSql & ",ISNULL(MAX(中間棚卸.洗替済棚卸単価), MAX(中間棚卸.[棚卸単価])) AS 棚卸単価"
     xSql = xSql & ",中間棚卸.[変換倍率]"
     xSql = xSql & ",中間棚卸.[単位CD]"
