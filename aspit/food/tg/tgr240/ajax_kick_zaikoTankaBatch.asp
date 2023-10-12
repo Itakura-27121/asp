@@ -513,11 +513,7 @@ Function afCreateWZaikoTankaCalculateTarget(ByVal vlngKigyoCd, ByVal vintKessanD
     xSql = xSql & xFromSql
     xSql = xSql & " ) AS 当月翌月 "
     
-    ' ★コピー元差分★ 在庫計算する企業食材をG_在庫Fより取得
-    xSql = xSql & " CROSS JOIN [G_在庫F] WITH(NOLOCK)"
-
-    ' ★コピー元差分★ WK_TBLはG_在庫Fに結合
-    xSql = xSql & " INNER JOIN ("
+    xSql = xSql & " CROSS JOIN ("
     '===元となるテーブル(WK_TBL)=========================================================
     xSql = xSql & " SELECT"
     xSql = xSql & " [M_企業食材].[企業CD]"
@@ -600,10 +596,11 @@ Function afCreateWZaikoTankaCalculateTarget(ByVal vlngKigyoCd, ByVal vintKessanD
     
     '=============================================================================
     xSql = xSql & " ) AS WK_TBL"
-    ' ★コピー元差分★ WK_TBLはG_在庫Fに結合
+    ' ★コピー元差分★ WK_TBLに G_在庫F を結合（部門指定無し）
+    ' ★コピー元差分★ 参考）afCreate_TanaoroshiInfoSubQuery：[TEMP_在庫]の結合箇所
+    xSql = xSql & " INNER JOIN [G_在庫F] WITH(NOLOCK)"
     xSql = xSql & " ON G_在庫F.企業CD = WK_TBL.企業CD"
     xSql = xSql & " AND G_在庫F.店舗CD = WK_TBL.店舗CD"
-    xSql = xSql & " AND G_在庫F.部門CD = WK_TBL.部門CD"
     
     ' ★コピー元差分★ 帳票表示設定情報は不要
     '==*帳票表示設定情報のJoin==
