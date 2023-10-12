@@ -2635,11 +2635,12 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
             '==*在庫単価計算ワーク を利用する
             xSql = xSql & ",ROUND("
             '●【棚卸指定月度】=【在庫F.年月】
-            xSql = xSql & " (CASE WHEN ? = TEMP_在庫_単価.年月 THEN"
+            xSql = xSql & " (CASE WHEN ? = TEMP_在庫.年月 THEN"
             Call rParameterList.AddVarchar(vstrTanaoroshiGatsudo, 7)
-            xSql = xSql & "        ISNULL(W_在庫単価計算対象.[月別総平均単価],0) * " & xSql_Tanaoroshi_ThisMonth
+            '              ** W_在庫単価計算対象.[月別総平均単価] ×【棚卸F.棚卸数】
+            xSql = xSql & "        ISNULL(在庫単価計算対象_当月.[月別総平均単価],0) * " & xSql_Tanaoroshi_ThisMonth
             '●【棚卸指定月度】>【在庫F.年月】  
-            xSql = xSql & "   ELSE ISNULL(W_在庫単価計算対象.[月別総平均単価],0) * " & xSql_Tanaoroshi_NextMonth & " END)"
+            xSql = xSql & "   ELSE ISNULL(在庫単価計算対象_翌月.[月別総平均単価],0) * " & xSql_Tanaoroshi_NextMonth & " END)"
             xSql = xSql & " ,0)"
             xSql = xSql & " AS 棚卸金額"
             Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreate_TanaoroshiInfoSubQuery5")
@@ -2779,9 +2780,9 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
             xSql = xSql & " (CASE WHEN ? = TEMP_在庫.年月 "
             Call rParameterList.AddVarchar(vstrTanaoroshiGatsudo, 7)
             '              ** TMP_在庫先入先出法単価.[先入先出法単価] ×【棚卸F.棚卸数】
-            xSql = xSql & "       THEN ISNULL(TMP_在庫先入先出法単価.[先入先出法単価],0) * " & xSql_Tanaoroshi_ThisMonth
+            xSql = xSql & "       THEN ISNULL(在庫先入先出法単価_当月.[先入先出法単価],0) * " & xSql_Tanaoroshi_ThisMonth
             '●【棚卸指定月度】>【在庫F.年月】    
-            xSql = xSql & "       ELSE ISNULL(TMP_在庫先入先出法単価.[先入先出法単価],0) * " & xSql_Tanaoroshi_NextMonth & " END)"
+            xSql = xSql & "       ELSE ISNULL(在庫先入先出法単価_翌月.[先入先出法単価],0) * " & xSql_Tanaoroshi_NextMonth & " END)"
             xSql = xSql & ",0)"
             xSql = xSql & " AS 棚卸金額"
             Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreate_TanaoroshiInfoSubQuery9")
@@ -2823,62 +2824,45 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
     xSql = xSql & "  AND TEMP_企業食材.大分類CD = TEMP_大分類.大分類CD"
     
     If vintTankaCalcKubun = P_CON_TANKA_CALC_ALL_AVERAGE Then
-        '==*在庫情報【TEMP_在庫_単価】==
-        '(月別総平均単価計算用のG_在庫情報)
-        If apTempTankaCalcKubun_2 = P_CON_TANKA_CALC_2_TENPO Then
-            '単価計算区分2=1(店舗単位)の場合
-            If apTempZeikomiTankaDispKbn = "2" Then
-                '税込単価を税抜表示する場合
-                xSql = xSql & " LEFT JOIN [VG_在庫_店舗単位_棚卸集計表用] AS TEMP_在庫_単価 WITH(NOLOCK)" 
-            Else
-                xSql = xSql & " LEFT JOIN [VG_在庫_店舗単位] AS TEMP_在庫_単価 WITH(NOLOCK)" 
-            End If
-            xSql = xSql & " ON TEMP_在庫_単価.企業CD = TEMP_在庫.企業CD"
-            xSql = xSql & " AND TEMP_在庫_単価.企業食材CD = TEMP_在庫.企業食材CD"
-            xSql = xSql & " AND TEMP_在庫_単価.店舗CD = TEMP_在庫.店舗CD"
-        Else
-            '単価計算区分2=0(部門単位)の場合
-            If apTempZeikomiTankaDispKbn = "2" Then
-                '税込単価を税抜表示する場合
-                xSql = xSql & " LEFT JOIN [VG_在庫_棚卸集計表用] AS TEMP_在庫_単価 WITH(NOLOCK)" 
-            Else
-                xSql = xSql & " LEFT JOIN [VG_在庫] AS TEMP_在庫_単価 WITH(NOLOCK)" 
-            End If
-            xSql = xSql & " ON TEMP_在庫_単価.企業CD = TEMP_在庫.企業CD"
-            xSql = xSql & " AND TEMP_在庫_単価.企業食材CD = TEMP_在庫.企業食材CD"
-            xSql = xSql & " AND TEMP_在庫_単価.店舗CD = TEMP_在庫.店舗CD"
-            xSql = xSql & " AND TEMP_在庫_単価.部門CD = TEMP_在庫.部門CD"
-        End If
-
         '==*在庫単価計算ワーク を利用する
-        xSql = xSql & " LEFT JOIN [W_在庫単価計算対象] WITH(NOLOCK)" 
-        xSql = xSql & " ON W_在庫単価計算対象.作成日時 = ?"
-        xSql = xSql & " AND W_在庫単価計算対象.AspitID = ?"
+        xSql = xSql & " LEFT JOIN [W_在庫単価計算対象] AS 在庫単価計算対象_当月 WITH(NOLOCK)" 
+        xSql = xSql & " ON 在庫単価計算対象_当月.作成日時 = ?"
+        xSql = xSql & " AND 在庫単価計算対象_当月.AspitID = ?"
         Call rParameterList.AddVarchar(apstrExeKickDateTime, 26)    '作成日時, varchar(26)
         Call rParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID, varchar(60)
-        xSql = xSql & " AND W_在庫単価計算対象.企業CD = TEMP_在庫.企業CD"
-        xSql = xSql & " AND W_在庫単価計算対象.企業食材CD = TEMP_在庫.企業食材CD"
-        xSql = xSql & " AND W_在庫単価計算対象.店舗CD = TEMP_在庫.店舗CD"
-        xSql = xSql & " AND W_在庫単価計算対象.部門CD = TEMP_在庫.部門CD"
-        If vstrTanaoroshiGatsudo > xstrZaikoShimeNextYM Then
-            xSql = xSql & " AND W_在庫単価計算対象.当月翌月フラグ = 1"
-        Else
-            xSql = xSql & " AND W_在庫単価計算対象.当月翌月フラグ = 0"
-        End If
+        xSql = xSql & " AND 在庫単価計算対象_当月.企業CD = TEMP_在庫.企業CD"
+        xSql = xSql & " AND 在庫単価計算対象_当月.企業食材CD = TEMP_在庫.企業食材CD"
+        xSql = xSql & " AND 在庫単価計算対象_当月.店舗CD = TEMP_在庫.店舗CD"
+        xSql = xSql & " AND 在庫単価計算対象_当月.部門CD = TEMP_在庫.部門CD"
+        xSql = xSql & " AND 在庫単価計算対象_当月.当月翌月フラグ = 0"
+
+        xSql = xSql & " LEFT JOIN [W_在庫単価計算対象] AS 在庫単価計算対象_翌月 WITH(NOLOCK)" 
+        xSql = xSql & " ON 在庫単価計算対象_翌月.作成日時 = ?"
+        xSql = xSql & " AND 在庫単価計算対象_翌月.AspitID = ?"
+        Call rParameterList.AddVarchar(apstrExeKickDateTime, 26)    '作成日時, varchar(26)
+        Call rParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID, varchar(60)
+        xSql = xSql & " AND 在庫単価計算対象_翌月.企業CD = TEMP_在庫.企業CD"
+        xSql = xSql & " AND 在庫単価計算対象_翌月.企業食材CD = TEMP_在庫.企業食材CD"
+        xSql = xSql & " AND 在庫単価計算対象_翌月.店舗CD = TEMP_在庫.店舗CD"
+        xSql = xSql & " AND 在庫単価計算対象_翌月.部門CD = TEMP_在庫.部門CD"
+        xSql = xSql & " AND 在庫単価計算対象_翌月.当月翌月フラグ = 1"
     End If
     
     If vintTankaCalcKubun = P_CON_TANKA_CALC_FIRST_IO Then
         '==*在庫単価計算ワーク を利用する
-        xSql = xSql & " LEFT JOIN [TMP_在庫先入先出法単価] WITH(NOLOCK)" 
-        xSql = xSql & " ON TMP_在庫先入先出法単価.企業CD = TEMP_在庫.企業CD"
-        xSql = xSql & " AND TMP_在庫先入先出法単価.企業食材CD = TEMP_在庫.企業食材CD"
-        xSql = xSql & " AND TMP_在庫先入先出法単価.店舗CD = TEMP_在庫.店舗CD"
-        xSql = xSql & " AND TMP_在庫先入先出法単価.部門CD = TEMP_在庫.部門CD"
-        If vstrTanaoroshiGatsudo > xstrZaikoShimeNextYM Then
-            xSql = xSql & " AND TMP_在庫先入先出法単価.当月翌月フラグ = 1"
-        Else
-            xSql = xSql & " AND TMP_在庫先入先出法単価.当月翌月フラグ = 0"
-        End If
+        xSql = xSql & " LEFT JOIN [TMP_在庫先入先出法単価] AS 在庫先入先出法単価_当月 WITH(NOLOCK)" 
+        xSql = xSql & " ON 在庫先入先出法単価_当月.企業CD = TEMP_在庫.企業CD"
+        xSql = xSql & " AND 在庫先入先出法単価_当月.企業食材CD = TEMP_在庫.企業食材CD"
+        xSql = xSql & " AND 在庫先入先出法単価_当月.店舗CD = TEMP_在庫.店舗CD"
+        xSql = xSql & " AND 在庫先入先出法単価_当月.部門CD = TEMP_在庫.部門CD"
+        xSql = xSql & " AND 在庫先入先出法単価_当月.当月翌月フラグ = 0"
+
+        xSql = xSql & " LEFT JOIN [TMP_在庫先入先出法単価] AS 在庫先入先出法単価_翌月 WITH(NOLOCK)" 
+        xSql = xSql & " ON 在庫先入先出法単価_翌月.企業CD = TEMP_在庫.企業CD"
+        xSql = xSql & " AND 在庫先入先出法単価_翌月.企業食材CD = TEMP_在庫.企業食材CD"
+        xSql = xSql & " AND 在庫先入先出法単価_翌月.店舗CD = TEMP_在庫.店舗CD"
+        xSql = xSql & " AND 在庫先入先出法単価_翌月.部門CD = TEMP_在庫.部門CD"
+        xSql = xSql & " AND 在庫先入先出法単価_翌月.当月翌月フラグ = 1"
     End If
     
     
