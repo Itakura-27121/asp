@@ -12,6 +12,7 @@ Sub asCreateJavascriptHtml_Default()
 '*  備考        :
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by H.Ishikawa
+'*              : Rev 23.10.11  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -135,6 +136,66 @@ On Error Resume Next
 
 
 End Sub
+
+Sub asCreateJavascriptHtml_AutoSearch()
+'************************************************************************
+'*  関数名      : Sub asCreateJavascriptHtml_AutoSearch() 
+'*  機能概要    : 自動検索に必要なJavascriptの読込制御
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 23.10.11  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
+'************************************************************************
+	
+%>
+<script type="text/javascript">
+<!--
+
+    //自動検索処理
+    $(function(){       
+        if ($("#hidSeniSyokuzaiCodeMulti").val() != ""){
+            asAutoSearch();
+        }
+    });
+
+    // -->
+    <%
+    '************************************************************************
+    '*	JS関数名    : asAutoSearch
+    '*	機能概要    : 自動検索処理
+    '*	引数        : 無し
+    '*	備考        : 
+    '*  更新履歴    : Rev 23.10.11  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
+    '***************************************************f*********************
+    %>
+    function asAutoSearch() {
+        // 一番上にScrollTopさせる
+        $(window).scrollTop(0);
+        $("#divGenkaUpdate").html('');
+        $("#divGenkaUpdate").hide();
+
+        // 検索条件（初期値）
+        $("#selKensu").val("10");
+        $("input[name=rdoMeisaiTani]").val(["1"]);
+        $("input[name=rdoMenuCode]").val(["1"]);
+        asRdoChangeSearch(0);
+        $("input[name=rdoSyokuzaiCode]").val(["2"]);
+        asRdoChangeSearch(1);
+
+        // 入力検索条件をチェック
+        $("#txtSyokuzaiCode").val($("#hidSeniSyokuzaiCodeMulti").val());
+
+        // 入力検索条件をチェック
+        if (asCheckInput() == false) {return;};
+        // 検索実行
+        asMeisaiSearch();
+    }
+
+
+</script>
+<%	
+	
+End Sub
+
 %>
 
 
