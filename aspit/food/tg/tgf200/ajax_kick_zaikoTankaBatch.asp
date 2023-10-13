@@ -276,8 +276,9 @@ Function afInsertWork_ZaikoTankaWorkData(ByRef rWorkCount)
         '    Exit Sub
         'End If
         If apstrTanaoroshiGatsudo <= apobjZaikoCtl.strShimeYM Then
-            '棚卸入力状況別表示区分を入力済み食材を表示に固定
-            apintTanaoroshiInputStatus = P_CON_TANAOROSHI_INPUT_STATUS_INPUT
+            '★コピー元差分★　締済なら処理終了
+            afInsertWork_ZaikoTankaWorkData = True
+            Exit Function
         End If
         
         '--------------------------------------------------------
