@@ -2292,7 +2292,7 @@ Function afInsertWork_UpdateTanka_MeisaiSearch()
     End Select
     xSql = xSql & " FROM [G_在庫F] WITH(NOLOCK, INDEX(PK_G_在庫F))"
     Select Case apobjZaikoCtl.intTankaCalcKubun
-	Case P_CON_TANKA_CALC_KUBUN_AVERAGE_TANKA
+    Case P_CON_TANKA_CALC_KUBUN_AVERAGE_TANKA
         xSql = xSql & " LEFT JOIN [W_在庫単価計算対象] WITH(NOLOCK)"
         xSql = xSql & " ON  [W_在庫単価計算対象].[作成日時] = ? "
         xSql = xSql & " AND [W_在庫単価計算対象].[AspitID] = ? "
@@ -2302,18 +2302,24 @@ Function afInsertWork_UpdateTanka_MeisaiSearch()
         xSql = xSql & " AND [W_在庫単価計算対象].[店舗CD] = [G_在庫F].[店舗CD]"
         xSql = xSql & " AND [W_在庫単価計算対象].[部門CD] = [G_在庫F].[部門CD]"
         xSql = xSql & " AND [W_在庫単価計算対象].[企業食材CD] = [G_在庫F].[企業食材CD]"
-        xSql = xSql & " AND [W_在庫単価計算対象].[当月翌月フラグ] = CASE WHEN [G_在庫F].[年月] = ? THEN 0 ELSE 1 END"
-        Call xParameterList.AddVarchar(apstrTanaoroshiGatsudo, 7)   '年月:Varchar(7)
-	Case P_CON_TANKA_CALC_KUBUN_FIRST_IO
+        If apstrTanaoroshiGatsudo <= apobjZaikoCtl.strShimeYMNext Then
+            xSql = xSql & " AND [W_在庫単価計算対象].[当月翌月フラグ] = 0"
+        Else
+            xSql = xSql & " AND [W_在庫単価計算対象].[当月翌月フラグ] = 1"
+        End If
+    Case P_CON_TANKA_CALC_KUBUN_FIRST_IO
         xSql = xSql & " LEFT JOIN [TMP_在庫先入先出法単価] WITH(NOLOCK)"
         xSql = xSql & " ON  [TMP_在庫先入先出法単価].[企業CD] = [G_在庫F].[企業CD]"
         xSql = xSql & " AND [TMP_在庫先入先出法単価].[店舗CD] = [G_在庫F].[店舗CD]"
         xSql = xSql & " AND [TMP_在庫先入先出法単価].[部門CD] = [G_在庫F].[部門CD]"
         xSql = xSql & " AND [TMP_在庫先入先出法単価].[企業食材CD] = [G_在庫F].[企業食材CD]"
-        xSql = xSql & " AND [TMP_在庫先入先出法単価].[当月翌月フラグ] = CASE WHEN [G_在庫F].[年月] = ? THEN 0 ELSE 1 END"
-        Call xParameterList.AddVarchar(apstrTanaoroshiGatsudo, 7)   '年月:Varchar(7)
-	Case Else
-	End Select
+        If apstrTanaoroshiGatsudo <= apobjZaikoCtl.strShimeYMNext Then
+            xSql = xSql & " AND [TMP_在庫先入先出法単価].[当月翌月フラグ] = 0"
+        Else
+            xSql = xSql & " AND [TMP_在庫先入先出法単価].[当月翌月フラグ] = 1"
+        End If
+    Case Else
+    End Select
     xSql = xSql & " WHERE EXISTS "
     xSql = xSql & "(SELECT * FROM [WG_棚卸入力2015] WITH(NOLOCK)"
     xSql = xSql & " WHERE [WG_棚卸入力2015].[作成日時] = ?"
