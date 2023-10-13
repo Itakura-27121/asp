@@ -386,21 +386,23 @@ Function afInsertWZaikoTankaCalculateTarget(ByRef rWorkCount)
     xSql = xSql & ",? AS [AspitID]"
     Call xParameterList.AddVarchar(apstrExeKickDateTime, 26)    '作成日時:Varchar(26)
     Call xParameterList.AddVarchar(SESSION("AspitID"), 60)      'AspitID:Nvarchar(60)
-    xSql = xSql & ",[G_在庫F].[企業CD]"
-    xSql = xSql & ",[G_在庫F].[店舗CD]"
-    xSql = xSql & ",[G_在庫F].[部門CD]"
-    xSql = xSql & ",[G_在庫F].[企業食材CD]"
-    xSql = xSql & ",CASE WHEN [G_在庫F].[年月] = ? THEN 0 ELSE 1 END AS [当月翌月フラグ]"
-    Call xParameterList.AddVarchar(apstrTanaoroshiGatsudo, 7)   '年月:Varchar(7)
+    xSql = xSql & ",食材情報.[企業CD]"
+    xSql = xSql & ",食材情報.[店舗CD]"
+    xSql = xSql & ",食材情報.[部門CD]"
+    xSql = xSql & ",食材情報.[企業食材CD]"
+    ' 棚卸実施月度 と 締年月の翌月（当月）の比較
+    If apstrTanaoroshiGatsudo <= apobjZaikoCtl.strShimeYMNext Then
+        xSql = xSql & ",0 AS [当月翌月フラグ]"
+    Else
+        xSql = xSql & ",1 AS [当月翌月フラグ]"
+    End If
     If apobjZaikoCtl.intTankaCalcKubun = P_CON_TANKA_CALC_KUBUN_AVERAGE_TANKA Then
         xSql = xSql & ",1 AS [計算対象区分]"
     Else
         xSql = xSql & ",2 AS [計算対象区分]"
     End If
-    ' ★コピー元差分★ afInsertWork_UpdateTanka_MeisaiSearch() のG_在庫Fの抽出条件を参考
-    xSql = xSql & " FROM [G_在庫F] WITH(NOLOCK)"
 
-    xSql = xSql & " INNER JOIN "
+    xSql = xSql & " FROM "
     '食材情報サブクエリ
     xSql = xSql & "(SELECT"
     xSql = xSql & " 店舗使用食材.[企業CD]"
@@ -568,14 +570,6 @@ Function afInsertWZaikoTankaCalculateTarget(ByRef rWorkCount)
     ' ★コピー元差分★ ▲一時テーブルには登録しないで直接取得する▲
     xSql = xSql & "  ) AS 店舗使用食材"
     xSql = xSql & ") AS 食材情報"
-
-    ' ★コピー元差分★ afInsertWork_UpdateTanka_MeisaiSearch() のG_在庫Fの抽出条件を参考
-    xSql = xSql & " ON  食材情報.[企業CD] = [G_在庫F].[企業CD]"
-    xSql = xSql & " AND 食材情報.[店舗CD] = [G_在庫F].[店舗CD]"
-    If apobjZaikoCtl.intTankaCalcKubunBT = P_CON_TANKA_CALC_KUBUN_BT_BUMON Then
-        xSql = xSql & " AND 食材情報.[部門CD] = [G_在庫F].[部門CD]"
-    End If
-    xSql = xSql & " AND 食材情報.[企業食材CD] = [G_在庫F].[企業食材CD]"
 
     If aplngHacchuBunrui > 0 And aplngHacchuBunrui < 20000 Then
         '発注分類指定時
