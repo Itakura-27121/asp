@@ -176,6 +176,7 @@ Sub asCreateJavascriptHtml_AutoSearch()
         // ŒŸõğŒi‰Šú’lj
         $("#selKensu").val("10");
         $("input[name=rdoMeisaiTani]").val(["1"]);
+        asChangeSetteiTani(1);
         $("input[name=rdoMenuCode]").val(["1"]);
         asRdoChangeSearch(0);
         $("input[name=rdoSyokuzaiCode]").val(["2"]);
