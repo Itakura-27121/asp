@@ -613,7 +613,6 @@ On Error Resume Next
 			    xSql=xSql & "     D_請求書履歴.計算列_標準税率対象合計+D_請求書履歴.計算列_標準税率消費税 "
 			    xSql=xSql & " ELSE "
 			    xSql=xSql & "     (D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税)"
-			    xSql=xSql & "     + D_請求書履歴.前月課金差額 + D_請求書履歴.前月課金税差額 "
 			    xSql=xSql & " End <> 0) "
 		    End If
 		    'ZEROのみ
@@ -632,7 +631,6 @@ On Error Resume Next
 		        xSql=xSql & "     D_請求書履歴.計算列_標準税率対象合計+D_請求書履歴.計算列_標準税率消費税 "
 		        xSql=xSql & " ELSE "
 		        xSql=xSql & "     (D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税)"
-		        xSql=xSql & "     + D_請求書履歴.前月課金差額 + D_請求書履歴.前月課金税差額 "
 		        xSql=xSql & " End = 0) "
 		    End If
 		    'WEB発行含む
@@ -937,7 +935,6 @@ On Error Resume Next
 			    xSql=xSql & "     D_請求書履歴.計算列_標準税率対象合計+D_請求書履歴.計算列_標準税率消費税 "
 			    xSql=xSql & " ELSE "
 			    xSql=xSql & "     (D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税)"
-			    xSql=xSql & "     + D_請求書履歴.前月課金差額 + D_請求書履歴.前月課金税差額 "
 			    xSql=xSql & " End <> 0) "
 		    End If
 		    'ZEROのみ
@@ -956,7 +953,6 @@ On Error Resume Next
 		        xSql=xSql & "     D_請求書履歴.計算列_標準税率対象合計+D_請求書履歴.計算列_標準税率消費税 "
 		        xSql=xSql & " ELSE "
 		        xSql=xSql & "     (D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税)"
-		        xSql=xSql & "     + D_請求書履歴.前月課金差額 + D_請求書履歴.前月課金税差額 "
 		        xSql=xSql & " End = 0) "
 		    End If
 		    'WEB発行含む
