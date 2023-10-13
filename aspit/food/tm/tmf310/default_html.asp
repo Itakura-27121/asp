@@ -13,6 +13,7 @@ Sub asCreateHtml_Default()
 '*              : Rev 17.1.11 No.16_059 レシピPJ(調理工程表) by 力久
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by H.Ishikawa
 '*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 23.10.11  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
 %>
 <html>
@@ -248,6 +249,7 @@ If apintDefault_ErrCd = 0 Then
 	Call asTMF310LayerCreateJavascriptHtml_AjaxRecipeCommon
 	Call asCreateJavascriptHtml_MeisaiUploadHistory
 	Call asCreateJavascriptHtml_IncludeCommonSelect
+    Call asCreateJavascriptHtml_AutoSearch
 end if
 		
 	

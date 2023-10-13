@@ -14,7 +14,6 @@ Sub asCreateJavascriptHtml_Meisai()
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
 '*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
-'*              : Rev 23.10.11 V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
 %>
 <script type="text/javascript">
@@ -252,40 +251,9 @@ $(function(){
 	//検索画面初期表示処理
 	asReset(false);
 
-    //自動検索処理
-	if ($("#hidSeniSyokuzaiCodeMulti").val() != ""){
-	    asAutoSearch();
-	}
 })
 
 <%'▲▲▲▲▲ 画面表示時に自動で実行する処理はここに記載して下さい ▲▲▲▲▲%>
-<%
-'************************************************************************
-'*	JS関数名    : asAutoSearch
-'*	機能概要    : 自動検索処理
-'*	引数        : 無し
-'*	備考        : 
-'*  更新履歴    : Rev 23.10.11  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
-'***************************************************f*********************
-%>
-function asAutoSearch() {
-    // 一番上にScrollTopさせる
-    $(window).scrollTop(0);
-    $("#divGenkaUpdate").html('');
-    $("#divGenkaUpdate").hide();
-				
-    // 検索条件（初期値）
-    $("#selKensu").val("10");
-    $("input[name=rdoMeisaiTani]:checked").val("1")
-    $("input[name=rdoSyokuzaiCode]").val("2");
-    $("input[name='rdoMenuCode']:checked").val("1")
-    
-    // 入力検索条件をチェック
-    if (asCheckInput() == false) {return;};
-    // 検索実行
-    asMeisaiSearch();
-    }
-
 <%
 '************************************************************************
 '*	JS関数名    : asRecipeDownload_CallBack

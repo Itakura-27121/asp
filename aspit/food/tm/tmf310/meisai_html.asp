@@ -270,7 +270,7 @@ Sub asCreateHtml_MenuMeisai()
 		    		<input type="text" class="txt_left ClearTarget" id="txtSyokuzaiCode_From" name="txtSyokuzaiCode_From" value="" style="width: 125px; ime-mode:disabled;" maxlength="13">
 		    	</div>
 		    	<div id="idSyokuzaiCodeTextArea" class="left nodisp" style="width: 130px;">
-		    		<textarea id="txtSyokuzaiCode" name="txtSyokuzaiCode" style="width: 125px; height: 75px;ime-mode:disabled;" ><% = apstrSeniSyokuzaiCode %></textarea>
+		    		<textarea id="txtSyokuzaiCode" name="txtSyokuzaiCode" style="width: 125px; height: 75px;ime-mode:disabled;" ></textarea>
 					<input type="hidden" id="hidSyokuzaiCodeMulti" name="hidSyokuzaiCodeMulti" value="">
 					<input type="hidden" id="hidSeniSyokuzaiCodeMulti" name="hidSeniSyokuzaiCodeMulti" value="<% = apstrSeniSyokuzaiCode %>">
 	    	    </div>
