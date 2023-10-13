@@ -181,7 +181,7 @@ Sub asCreateJavascriptHtml_AutoSearch()
         $("input[name=rdoSyokuzaiCode]").val(["2"]);
         asRdoChangeSearch(1);
 
-        // 入力検索条件をチェック
+        // 遷移パラメータを食材コードに設定
         $("#txtSyokuzaiCode").val($("#hidSeniSyokuzaiCodeMulti").val());
 
         // 入力検索条件をチェック
