@@ -594,6 +594,16 @@ Function afInsertWZaikoTankaCalculateTarget(ByRef rWorkCount)
     'WHERE句
     xSql = xSql & " WHERE 食材情報.[企業CD] = ?"
     Call xParameterList.AddNumeric(aplngKigyo, 8, 0)            '企業CD:Numeric(8, 0)
+    
+    ' ★コピー元差分★ G_在庫Fに存在するデータのみワーク登録対象とする
+    xSql = xSql & " AND EXISTS ("
+    xSql = xSql & "   SELECT * FROM [G_在庫F] WITH(NOLOCK)"
+    xSql = xSql & "   WHERE [G_在庫F].[企業CD] = 食材情報.[企業CD]"
+    xSql = xSql & "   AND [G_在庫F].[店舗CD] = 食材情報.[店舗CD]"
+    xSql = xSql & "   AND [G_在庫F].[部門CD] = 食材情報.[部門CD]"
+    xSql = xSql & "   AND [G_在庫F].[企業食材CD] = 食材情報.[企業食材CD]"
+    xSql = xSql & " )"
+
     If apobjZaikoCtl.intTanaRironUseKubun = P_CON_TANA_RIRON_USE_KUBUN_ZERO Then
         'M_在庫ｺﾝﾄﾛｰﾙ.棚卸理論値使用区分＝0（棚卸数=0とする）
         If apintTanaoroshiInputStatus <> P_CON_TANAOROSHI_INPUT_STATUS_INPUT Then
