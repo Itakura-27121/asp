@@ -756,7 +756,7 @@ Dim xWHERE
 	        xSQL = xSQL & "         WHERE D_請求書履歴.締日 < '" & apstrSeiYMD & "'"
 	        xSQL = xSQL & "           AND 店舗CD = 0"
 	        xSQL = xSQL & "         GROUP BY"
-	        xSQL = xSQL & "               D_請求書履歴.企業区分, D_請求書履歴.企業CD, D_請求書履歴.店舗CD, D_請求書履歴.締日"
+	        xSQL = xSQL & "               D_請求書履歴.企業区分, D_請求書履歴.企業CD, D_請求書履歴.店舗CD"
 	        xSQL = xSQL & "       ) AS WK_請求書履歴 "
 	        xSQL = xSQL & "    ON D_請求.企業区分 = WK_請求書履歴.企業区分"
 	        xSQL = xSQL & "   AND D_請求.企業CD = WK_請求書履歴.企業CD"
@@ -832,35 +832,40 @@ Dim xWHERE
 			    'Rev 11.4.4 edit
 			    'If agintZeroFlg = "0" Then
 			    If agintZeroFlg = "0" AND apintZeroNomiFlg = "0" Then
-			        xSQL = xSQL & " AND (IsNull(WK_請求書履歴.前月残高,0)-IsNull(D_入金前回.入金金額,0)-IsNull(D_入金前回.値引金額,0)-IsNull(D_入金前回.振込手数料金額,0)"
-			        xSQL = xSQL & "- (IsNull(D_入金.入金金額,0) +"
-			        xSQL = xSQL & "IsNull(D_入金.値引金額,0) +"
-			        xSQL = xSQL & "IsNull(D_入金.振込手数料金額,0))"
-			        xSQL = xSQL & " + CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
-			        xSQL = xSQL & "     D_請求書履歴.計算列_標準税率対象合計+D_請求書履歴.計算列_標準税率消費税  "
-			        xSQL = xSQL & "   ELSE "
-			        xSQL = xSQL & "   D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税"
-			        xSQL = xSQL & "   + D_請求書履歴.前月課金差額 + D_請求書履歴.前月課金税差額 "
-			        xSQL = xSQL & "   End ) <> 0 "
+			        xSQL = xSQL & " AND CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
+			        xSQL = xSQL & "         (IsNull(WK_請求書履歴.前月残高_適格請求書,0)-IsNull(D_入金前回.入金金額,0)-IsNull(D_入金前回.値引金額,0)-IsNull(D_入金前回.振込手数料金額,0)"
+			        xSQL = xSQL & "       - (IsNull(D_入金.入金金額,0) +"
+			        xSQL = xSQL & "         IsNull(D_入金.値引金額,0) +"
+			        xSQL = xSQL & "         IsNull(D_入金.振込手数料金額,0))"
+			        xSQL = xSQL & "       + D_請求書履歴.計算列_標準税率対象合計+D_請求書履歴.計算列_標準税率消費税) <> 0 "
+			        xSQL = xSQL & "      ELSE "
+			        xSQL = xSQL & "         (IsNull(WK_請求書履歴.前月残高,0)-IsNull(D_入金前回.入金金額,0)-IsNull(D_入金前回.値引金額,0)-IsNull(D_入金前回.振込手数料金額,0)"
+			        xSQL = xSQL & "       - (IsNull(D_入金.入金金額,0) +"
+			        xSQL = xSQL & "         IsNull(D_入金.値引金額,0) +"
+			        xSQL = xSQL & "         IsNull(D_入金.振込手数料金額,0))"
+			        xSQL = xSQL & "       + D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税 "
+			        xSQL = xSQL & "       + D_請求書履歴.前月課金差額 + D_請求書履歴.前月課金税差額) <> 0 "
+			        xSQL = xSQL & "   End "
 			    End If
 			    'Rev 11.4.4 add
 			    'ZEROのみ
 			    If apintZeroNomiFlg = "1" Then
-			        xSql=xSql & " AND ((IsNull(WK_請求書履歴.前月残高,0)-IsNull(D_入金前回.入金金額,0)-IsNull(D_入金前回.値引金額,0)-IsNull(D_入金前回.振込手数料金額,0)"
-				    xSql=xSql & "- (IsNull(D_入金.入金金額,0) +"
-			        xSql=xSql & "IsNull(D_入金.値引金額,0) +"
-			        xSql=xSql & "IsNull(D_入金.振込手数料金額,0))"
-			        xSql=xSql & " + CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
-			        xSql=xSql & "     D_請求書履歴.計算列_標準税率対象合計+D_請求書履歴.計算列_標準税率消費税  "
-			        xSql=xSql & " ELSE "
-			        xSql=xSql & "     D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税"
-			        xSql=xSql & "     + D_請求書履歴.前月課金差額 + D_請求書履歴.前月課金税差額 "
-			        xSql=xSql & " End ) = 0 "
 			        xSql=xSql & " AND CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
-			        xSql=xSql & "     D_請求書履歴.計算列_標準税率対象合計+D_請求書履歴.計算列_標準税率消費税 "
+			        xSql=xSql & "          ((IsNull(WK_請求書履歴.前月残高_適格請求書,0)-IsNull(D_入金前回.入金金額,0)-IsNull(D_入金前回.値引金額,0)-IsNull(D_入金前回.振込手数料金額,0)"
+				    xSql=xSql & "        - (IsNull(D_入金.入金金額,0) +"
+				    xSql=xSql & "          IsNull(D_入金.値引金額,0) +"
+				    xSql=xSql & "          IsNull(D_入金.振込手数料金額,0))"
+			        xSql=xSql & "        + D_請求書履歴.計算列_標準税率対象合計+D_請求書履歴.計算列_標準税率消費税) = 0 "
+			        xSql=xSql & " AND D_請求書履歴.計算列_標準税率対象合計+D_請求書履歴.計算列_標準税率消費税 = 0)"
 			        xSql=xSql & " ELSE "
-				    xSql=xSql & "     (D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税)"
-				    xSql=xSql & " End = 0) "
+			        xSql=xSql & "          ((IsNull(WK_請求書履歴.前月残高_適格請求書,0)-IsNull(D_入金前回.入金金額,0)-IsNull(D_入金前回.値引金額,0)-IsNull(D_入金前回.振込手数料金額,0)"
+				    xSql=xSql & "        - (IsNull(D_入金.入金金額,0) +"
+				    xSql=xSql & "          IsNull(D_入金.値引金額,0) +"
+				    xSql=xSql & "          IsNull(D_入金.振込手数料金額,0))"
+			        xSql=xSql & "        + D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税"
+			        xSql=xSql & "        + D_請求書履歴.前月課金差額 + D_請求書履歴.前月課金税差額 ) = 0 "
+			        xSql=xSql & " AND (D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税)= 0)"
+			        xSql=xSql & " End "
 			    End If
 			    'WEB発行含む
 			    If agintWebFukumuFlg = "0" And agintWebNomiFlg = "0" Then
@@ -908,7 +913,7 @@ Dim xWHERE
                 End If
                 '入金差異ありのみ
                 If apintDifferenceOfDepositFlg = "1" Then
-                    xSql=xSql & "     , AND CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' THEN "
+                    xSql=xSql & "       AND CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' THEN "
                     xSql=xSql & "               IsNull(D_入金_入金合計.入金合計金額,0) <> IsNull(D_請求書履歴_請求累計.請求累計金額_適格請求書,0) "
                     xSql=xSql & "       ELSE "
                     xSql=xSql & "               IsNull(D_入金_入金合計.入金合計金額,0) <> IsNull(D_請求書履歴_請求累計.請求累計金額,0) "
@@ -1194,35 +1199,40 @@ Dim xWHERE
 			    'Rev 11.4.4 edit
 			    'If agintZeroFlg = "0" Then
 			    If agintZeroFlg = "0" AND apintZeroNomiFlg = "0" Then
-			        xSQL = xSQL & " AND (IsNull(WK_請求書履歴.前月残高,0)-IsNull(D_入金前回.入金金額,0)-IsNull(D_入金前回.値引金額,0)-IsNull(D_入金前回.振込手数料金額,0)"
-			        xSQL = xSQL & "- (IsNull(D_入金.入金金額,0) +"
-			        xSQL = xSQL & "IsNull(D_入金.値引金額,0) +"
-			        xSQL = xSQL & "IsNull(D_入金.振込手数料金額,0))"
-			        xSQL = xSQL & " + CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
-			        xSQL = xSQL & "     D_請求書履歴.計算列_標準税率対象合計+D_請求書履歴.計算列_標準税率消費税 "
-			        xSQL = xSQL & "   ELSE "
-			        xSQL = xSQL & "     D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税 "
-			        xSQL = xSQL & "     + D_請求書履歴.前月課金差額 + D_請求書履歴.前月課金税差額 "
-			        xSQL = xSQL & "   End ) <> 0 "
+			        xSQL = xSQL & " AND CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
+			        xSQL = xSQL & "         (IsNull(WK_請求書履歴.前月残高_適格請求書,0)-IsNull(D_入金前回.入金金額,0)-IsNull(D_入金前回.値引金額,0)-IsNull(D_入金前回.振込手数料金額,0)"
+			        xSQL = xSQL & "       - (IsNull(D_入金.入金金額,0) +"
+			        xSQL = xSQL & "         IsNull(D_入金.値引金額,0) +"
+			        xSQL = xSQL & "         IsNull(D_入金.振込手数料金額,0))"
+			        xSQL = xSQL & "       + D_請求書履歴.計算列_標準税率対象合計+D_請求書履歴.計算列_標準税率消費税) <> 0 "
+			        xSQL = xSQL & "      ELSE "
+			        xSQL = xSQL & "         (IsNull(WK_請求書履歴.前月残高,0)-IsNull(D_入金前回.入金金額,0)-IsNull(D_入金前回.値引金額,0)-IsNull(D_入金前回.振込手数料金額,0)"
+			        xSQL = xSQL & "       - (IsNull(D_入金.入金金額,0) +"
+			        xSQL = xSQL & "         IsNull(D_入金.値引金額,0) +"
+			        xSQL = xSQL & "         IsNull(D_入金.振込手数料金額,0))"
+			        xSQL = xSQL & "       + D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税 "
+			        xSQL = xSQL & "       + D_請求書履歴.前月課金差額 + D_請求書履歴.前月課金税差額) <> 0 "
+			        xSQL = xSQL & "   End "
 			    End If
 			    'Rev 11.4.4 add
 			    'ZEROのみ
 			    If apintZeroNomiFlg = "1" Then
-			        xSql=xSql & " AND ((IsNull(WK_請求書履歴.前月残高,0)-IsNull(D_入金前回.入金金額,0)-IsNull(D_入金前回.値引金額,0)-IsNull(D_入金前回.振込手数料金額,0)"
-				    xSql=xSql & "- (IsNull(D_入金.入金金額,0) +"
-				    xSql=xSql & "IsNull(D_入金.値引金額,0) +"
-				    xSql=xSql & "IsNull(D_入金.振込手数料金額,0))"
-				    xSql=xSql & " + CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
-			        xSql=xSql & "     D_請求書履歴.計算列_標準税率対象合計+D_請求書履歴.計算列_標準税率消費税  "
-			        xSql=xSql & " ELSE "
-			        xSql=xSql & "     D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税"
-			        xSql=xSql & "     + D_請求書履歴.前月課金差額 + D_請求書履歴.前月課金税差額 "
-			        xSql=xSql & " End ) = 0 "
 			        xSql=xSql & " AND CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
-			        xSql=xSql & "     D_請求書履歴.計算列_標準税率対象合計+D_請求書履歴.計算列_標準税率消費税 "
+			        xSql=xSql & "          ((IsNull(WK_請求書履歴.前月残高_適格請求書,0)-IsNull(D_入金前回.入金金額,0)-IsNull(D_入金前回.値引金額,0)-IsNull(D_入金前回.振込手数料金額,0)"
+				    xSql=xSql & "        - (IsNull(D_入金.入金金額,0) +"
+				    xSql=xSql & "          IsNull(D_入金.値引金額,0) +"
+				    xSql=xSql & "          IsNull(D_入金.振込手数料金額,0))"
+			        xSql=xSql & "        + D_請求書履歴.計算列_標準税率対象合計+D_請求書履歴.計算列_標準税率消費税) = 0 "
+			        xSql=xSql & " AND D_請求書履歴.計算列_標準税率対象合計+D_請求書履歴.計算列_標準税率消費税 = 0)"
 			        xSql=xSql & " ELSE "
-				    xSql=xSql & "     (D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税)"
-				    xSql=xSql & " End = 0) "
+			        xSql=xSql & "          ((IsNull(WK_請求書履歴.前月残高_適格請求書,0)-IsNull(D_入金前回.入金金額,0)-IsNull(D_入金前回.値引金額,0)-IsNull(D_入金前回.振込手数料金額,0)"
+				    xSql=xSql & "        - (IsNull(D_入金.入金金額,0) +"
+				    xSql=xSql & "          IsNull(D_入金.値引金額,0) +"
+				    xSql=xSql & "          IsNull(D_入金.振込手数料金額,0))"
+			        xSql=xSql & "        + D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税"
+			        xSql=xSql & "        + D_請求書履歴.前月課金差額 + D_請求書履歴.前月課金税差額 ) = 0 "
+			        xSql=xSql & " AND (D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税)= 0)"
+			        xSql=xSql & " End "
 			    End If
 			    'WEB発行含む
 			    If agintWebFukumuFlg = "0" And agintWebNomiFlg = "0" Then
@@ -1277,7 +1287,7 @@ Dim xWHERE
                 End If
                 '入金差異ありのみ
                 If apintDifferenceOfDepositFlg = "1" Then
-                    xSql=xSql & "     , AND CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' THEN "
+                    xSql=xSql & "       AND CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' THEN "
                     xSql=xSql & "               IsNull(D_入金_入金合計.入金合計金額,0) <> IsNull(D_請求書履歴_請求累計.請求累計金額_適格請求書,0) "
                     xSql=xSql & "       ELSE "
                     xSql=xSql & "               IsNull(D_入金_入金合計.入金合計金額,0) <> IsNull(D_請求書履歴_請求累計.請求累計金額,0) "
