@@ -252,6 +252,7 @@ Function afSetData()
 '*  戻り値　　: True:成功 False:失敗
 '*  備考　　　: 
 '*  更新履歴　: 2010/10/26 Rev 10.10.26 新規作成(gdr060流用) by M.Iiduka
+'*            : Rev 23.07.26 V2A9-467 アスピットからの請求書におけるレイアウト変更(s-1211) by 山下
 '************************************************************************
 Dim xSql
 Dim apstrSeiYMDF		'開始請求対象月末日
@@ -376,10 +377,14 @@ On Error Resume Next
 		xSql=xSql & "  AND D_請求個別.店舗CD = D_入金.店舗CD"
 		xSql=xSql & " LEFT JOIN ( "
 		xSql=xSql & "   SELECT D_請求書履歴.企業区分,D_請求書履歴.企業CD,D_請求書履歴.店舗CD,"
-		xSql=xSql & "   (SUM(D_請求書履歴.当月請求金額) + SUM(D_請求書履歴.当月消費税) + SUM(D_請求書履歴.前月課金差額) + SUM(D_請求書履歴.前月課金税差額)) 前月残高"
+		xSql=xSql & " CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
+		xSql=xSql & "   (SUM(D_請求書履歴.計算列_標準税率対象合計) + SUM(D_請求書履歴.計算列_標準税率消費税)) "
+		xSql=xSql & " ELSE "
+		xSql=xSql & "   (SUM(D_請求書履歴.当月請求金額) + SUM(D_請求書履歴.当月消費税) + SUM(D_請求書履歴.前月課金差額) + SUM(D_請求書履歴.前月課金税差額)) "
+		xSql=xSql & " End AS 前月残高 "
 		xSql=xSql & "   FROM D_請求書履歴 "
 		xSql=xSql & "   WHERE D_請求書履歴.締日<'" & apstrSeiYMD & "' AND 店舗CD=" & SESSION("wk_BrcCD") 
-		xSql=xSql & "   GROUP BY D_請求書履歴.企業区分,D_請求書履歴.企業CD,D_請求書履歴.店舗CD"
+		xSql=xSql & "   GROUP BY D_請求書履歴.企業区分,D_請求書履歴.企業CD,D_請求書履歴.店舗CD,D_請求書履歴.締日"
 		xSql=xSql & " ) AS WK_請求書履歴 "
 		xSql=xSql & " ON  D_請求個別.企業区分 = WK_請求書履歴.企業区分"
 		xSql=xSql & " AND D_請求個別.企業CD = WK_請求書履歴.企業CD"
@@ -464,10 +469,14 @@ On Error Resume Next
 		xSql=xSql & "  AND D_請求.企業区分 = D_入金.企業区分"
 		xSql=xSql & " LEFT JOIN ( "
 		xSql=xSql & "   SELECT D_請求書履歴.企業区分,D_請求書履歴.企業CD,D_請求書履歴.店舗CD,"
-		xSql=xSql & "   (SUM(D_請求書履歴.当月請求金額) + SUM(D_請求書履歴.当月消費税) + SUM(D_請求書履歴.前月課金差額) + SUM(D_請求書履歴.前月課金税差額)) 前月残高"
+		xSql=xSql & " CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
+		xSql=xSql & "   (SUM(D_請求書履歴.計算列_標準税率対象合計) + SUM(D_請求書履歴.計算列_標準税率消費税)) "
+		xSql=xSql & " ELSE "
+		xSql=xSql & "   (SUM(D_請求書履歴.当月請求金額) + SUM(D_請求書履歴.当月消費税) + SUM(D_請求書履歴.前月課金差額) + SUM(D_請求書履歴.前月課金税差額)) "
+		xSql=xSql & " End AS 前月残高 "
 		xSql=xSql & "   FROM D_請求書履歴 "
 		xSql=xSql & "   WHERE D_請求書履歴.締日<'" & apstrSeiYMD & "' AND 店舗CD=0"
-		xSql=xSql & "   GROUP BY D_請求書履歴.企業区分,D_請求書履歴.企業CD,D_請求書履歴.店舗CD"
+		xSql=xSql & "   GROUP BY D_請求書履歴.企業区分,D_請求書履歴.企業CD,D_請求書履歴.店舗CD,D_請求書履歴.締日"
 		xSql=xSql & " ) AS WK_請求書履歴 "
 		xSql=xSql & " ON  D_請求.企業区分 = WK_請求書履歴.企業区分"
 		xSql=xSql & " AND D_請求.企業CD = WK_請求書履歴.企業CD"
