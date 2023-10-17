@@ -963,6 +963,7 @@ On Error Resume Next
 		        xSql=xSql & "          + D_¿‹‘—š—ğ.‘OŒ‰Û‹à·Šz + D_¿‹‘—š—ğ.‘OŒ‰Û‹àÅ·Šz) = 0 "
 		        xSql=xSql & " AND (D_¿‹‘—š—ğ.“–Œ¿‹‹àŠz+D_¿‹‘—š—ğ.“–ŒÁ”ïÅ) = 0)"
 		        xSql=xSql & " End  "
+		    End If
 		    'WEB”­sŠÜ‚Ş
 		    if apintWebFukumuFlg = "0" AND apintWebNomiFlg = "0" then
 		    'Rev 11.5.30 ¿‹ŒÂ•Ê‚à‰Á–¡‚·‚é‚æ‚¤C³ by doi		
