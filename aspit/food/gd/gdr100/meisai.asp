@@ -381,7 +381,7 @@ On Error Resume Next
 		xSql=xSql & "   (SUM(D_請求書履歴.当月請求金額) + SUM(D_請求書履歴.当月消費税) + SUM(D_請求書履歴.前月課金差額) + SUM(D_請求書履歴.前月課金税差額)) AS 前月残高 "
 		xSql=xSql & "   FROM D_請求書履歴 "
 		xSql=xSql & "   WHERE D_請求書履歴.締日<'" & apstrSeiYMD & "' AND 店舗CD=" & SESSION("wk_BrcCD") 
-		xSql=xSql & "   GROUP BY D_請求書履歴.企業区分,D_請求書履歴.企業CD,D_請求書履歴.店舗CD,D_請求書履歴.締日"
+		xSql=xSql & "   GROUP BY D_請求書履歴.企業区分,D_請求書履歴.企業CD,D_請求書履歴.店舗CD"
 		xSql=xSql & " ) AS WK_請求書履歴 "
 		xSql=xSql & " ON  D_請求個別.企業区分 = WK_請求書履歴.企業区分"
 		xSql=xSql & " AND D_請求個別.企業CD = WK_請求書履歴.企業CD"
@@ -470,7 +470,7 @@ On Error Resume Next
 		xSql=xSql & "   (SUM(D_請求書履歴.当月請求金額) + SUM(D_請求書履歴.当月消費税) + SUM(D_請求書履歴.前月課金差額) + SUM(D_請求書履歴.前月課金税差額)) AS 前月残高 "
 		xSql=xSql & "   FROM D_請求書履歴 "
 		xSql=xSql & "   WHERE D_請求書履歴.締日<'" & apstrSeiYMD & "' AND 店舗CD=0"
-		xSql=xSql & "   GROUP BY D_請求書履歴.企業区分,D_請求書履歴.企業CD,D_請求書履歴.店舗CD,D_請求書履歴.締日"
+		xSql=xSql & "   GROUP BY D_請求書履歴.企業区分,D_請求書履歴.企業CD,D_請求書履歴.店舗CD"
 		xSql=xSql & " ) AS WK_請求書履歴 "
 		xSql=xSql & " ON  D_請求.企業区分 = WK_請求書履歴.企業区分"
 		xSql=xSql & " AND D_請求.企業CD = WK_請求書履歴.企業CD"
