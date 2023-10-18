@@ -787,8 +787,26 @@ Dim xWHERE
                 xSql = xSql & "	       D_請求書履歴.企業区分"
                 xSql = xSql & "      , D_請求書履歴.企業CD"
                 xSql = xSql & "      , D_請求書履歴.店舗CD"
-                xSql = xSql & "      , (SUM(D_請求書履歴.計算列_標準税率対象合計) + SUM(D_請求書履歴.計算列_標準税率消費税)) AS 請求累計金額_適格請求書"
-                xSql = xSql & "      , (SUM(D_請求書履歴.当月請求金額) + SUM(D_請求書履歴.当月消費税) + SUM(D_請求書履歴.前月課金差額) + SUM(D_請求書履歴.前月課金税差額)) AS 請求累計金額"
+                xSql = xSql & "      ,(SUM( CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
+                xSql = xSql & "           D_請求書履歴.計算列_標準税率対象合計 "
+                xSql = xSql & "       ELSE "
+                xSql = xSql & "           D_請求書履歴.当月請求金額 "
+                xSql = xSql & "       End ) "
+                xSql = xSql & "       + SUM( CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
+                xSql = xSql & "           D_請求書履歴.計算列_標準税率消費税 "
+                xSql = xSql & "       ELSE "
+                xSql = xSql & "           D_請求書履歴.当月消費税 "
+                xSql = xSql & "       End ) "
+                xSql = xSql & "       + SUM( CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
+                xSql = xSql & "       0 "
+                xSql = xSql & "       ELSE "
+                xSql = xSql & "           D_請求書履歴.前月課金差額 "
+                xSql = xSql & "       End ) "
+                xSql = xSql & "       + SUM( CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
+                xSql = xSql & "       0 "
+                xSql = xSql & "       ELSE "
+                xSql = xSql & "           D_請求書履歴.前月課金税差額 "
+                xSql = xSql & "       End )) AS 請求累計金額 "
                 xSql = xSql & "	  FROM D_請求書履歴"
                 xSql = xSql & "	  LEFT JOIN D_請求"
                 xSql = xSql & "	  ON D_請求.企業区分 = D_請求書履歴.企業区分"
@@ -916,11 +934,7 @@ Dim xWHERE
                 End If
                 '入金差異ありのみ
                 If apintDifferenceOfDepositFlg = "1" Then
-                    xSql=xSql & "       AND CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' THEN "
-                    xSql=xSql & "               IsNull(D_入金_入金合計.入金合計金額,0) <> IsNull(D_請求書履歴_請求累計.請求累計金額_適格請求書,0) "
-                    xSql=xSql & "       ELSE "
-                    xSql=xSql & "               IsNull(D_入金_入金合計.入金合計金額,0) <> IsNull(D_請求書履歴_請求累計.請求累計金額,0) "
-                    xSql=xSql & "       END "
+                    xSql=xSql & "       AND IsNull(D_入金_入金合計.入金合計金額,0) <> IsNull(D_請求書履歴_請求累計.請求累計金額,0) "
                 End If
                 '自動引落分のみ
                 If apintAutomaticWithdrawalFlg = "1" And apintBankTransferFlg = "0" Then
@@ -1152,8 +1166,26 @@ Dim xWHERE
                 xSql = xSql & "	       D_請求書履歴.企業区分"
                 xSql = xSql & "      , D_請求書履歴.企業CD"
                 xSql = xSql & "      , D_請求書履歴.店舗CD"
-                xSql = xSql & "      , (SUM(D_請求書履歴.計算列_標準税率対象合計) + SUM(D_請求書履歴.計算列_標準税率消費税)) AS 請求累計金額_適格請求書"
-                xSql = xSql & "      , (SUM(D_請求書履歴.当月請求金額) + SUM(D_請求書履歴.当月消費税) + SUM(D_請求書履歴.前月課金差額) + SUM(D_請求書履歴.前月課金税差額)) AS 請求累計金額"
+                xSql = xSql & "      ,(SUM( CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
+                xSql = xSql & "           D_請求書履歴.計算列_標準税率対象合計 "
+                xSql = xSql & "       ELSE "
+                xSql = xSql & "           D_請求書履歴.当月請求金額 "
+                xSql = xSql & "       End ) "
+                xSql = xSql & "       + SUM( CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
+                xSql = xSql & "           D_請求書履歴.計算列_標準税率消費税 "
+                xSql = xSql & "       ELSE "
+                xSql = xSql & "           D_請求書履歴.当月消費税 "
+                xSql = xSql & "       End ) "
+                xSql = xSql & "       + SUM( CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
+                xSql = xSql & "       0 "
+                xSql = xSql & "       ELSE "
+                xSql = xSql & "           D_請求書履歴.前月課金差額 "
+                xSql = xSql & "       End ) "
+                xSql = xSql & "       + SUM( CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
+                xSql = xSql & "       0 "
+                xSql = xSql & "       ELSE "
+                xSql = xSql & "           D_請求書履歴.前月課金税差額 "
+                xSql = xSql & "       End )) AS 請求累計金額 "
                 xSql = xSql & "	  FROM D_請求書履歴"
                 xSql = xSql & "	  LEFT JOIN D_請求"
                 xSql = xSql & "	  ON D_請求.企業区分 = D_請求書履歴.企業区分"
@@ -1293,11 +1325,7 @@ Dim xWHERE
                 End If
                 '入金差異ありのみ
                 If apintDifferenceOfDepositFlg = "1" Then
-                    xSql=xSql & "       AND CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' THEN "
-                    xSql=xSql & "               IsNull(D_入金_入金合計.入金合計金額,0) <> IsNull(D_請求書履歴_請求累計.請求累計金額_適格請求書,0) "
-                    xSql=xSql & "       ELSE "
-                    xSql=xSql & "               IsNull(D_入金_入金合計.入金合計金額,0) <> IsNull(D_請求書履歴_請求累計.請求累計金額,0) "
-                    xSql=xSql & "       END "
+                    xSql=xSql & "       AND IsNull(D_入金_入金合計.入金合計金額,0) <> IsNull(D_請求書履歴_請求累計.請求累計金額,0) "
                 End If
                 '自動引落分のみ
                 If apintAutomaticWithdrawalFlg = "1" And apintBankTransferFlg = "0" Then
