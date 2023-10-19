@@ -33,6 +33,7 @@ Sub asInitialize_Meisai()
 	'--------------------------------------------------
 	apdateTargetDateFrom		= cfSetDatetime()
 	apdateTargetDateTo			= cfSetDatetime()
+	apchkSelectJissekizero_except = csLoadCookieInt("chkSelectJissekizero_except", 0)
 
 	apintPatternCd              = 0
 	

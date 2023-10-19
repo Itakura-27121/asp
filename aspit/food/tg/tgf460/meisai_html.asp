@@ -912,8 +912,8 @@ Sub asCreateChushutsuConfigHtml(ByVal vDisplayMode)
 	        </td>
 	        <td class="cell_field" colspan ="3">
                 <label for="chkSelectJissekizero_except" >é¿ê—É[ÉçÉfÅ[É^Çä‹Çﬁ</label>
-                <input type=checkbox onClick="this.form.chkSelectJissekizero_except.value=((this.checked) ? 0:1)" <% =cfCompareToChecked(False,xJissekiZeroExcept)%> >
-                <input type=hidden value="0" name="chkSelectJissekizero_except" id="chkSelectJissekizero_except">
+                <input type=checkbox onClick="this.form.chkSelectJissekizero_except.value=((this.checked) ? 0:1)" value="<%= csLoadCookie("chkSelectJissekizero_except", 0) %>" <% cwStr(cfCompareToChecked(csLoadCookie("chkSelectJissekizero_except", 0), 0)) %>>
+                <input type=hidden value="0" name="chkSelectJissekizero_except" id="chkSelectJissekizero_except" />
 	        </td>
 	    </tr>	
         <%End If %>
@@ -1011,7 +1011,7 @@ Sub asCreateChushutsuConfigHtml(ByVal vDisplayMode)
 		<input type="hidden" name="hidShokuzaiName" id="hidShokuzaiName"/>
 		<input type="hidden" name="hidHanSeihinKbn" id="hidHanSeihinKbn"/>
 		<%If apintDataType = P_CON_DATA_MODE_ZAIKO Then%>
-		<input type="hidden" name="hidJissekiZero" id="hidJissekiZero"/>
+		<input type="hidden" name="hidJissekiZero" id="hidJissekiZero" />
 		<%End If %>
     <%End If %>
     </div>

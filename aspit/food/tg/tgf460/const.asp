@@ -145,6 +145,9 @@ Dim apstrTitleLabel			'タイトルラベル(パターン設定時)
 Dim apblnShowDeleteBtn		'削除ボタン表示可否
 Dim apblnShowUpdateBtn		'更新ボタン表示可否
 
+Dim CookieValue
+Dim apchkSelectJissekizero_except
+
 apblnShowDeleteBtn = False
 apblnShowUpdateBtn = False
 
