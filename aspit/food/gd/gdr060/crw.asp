@@ -889,7 +889,7 @@ Dim xWHERE
 				    xSql=xSql & "          IsNull(D_入金.振込手数料金額,0))"
 			        xSql=xSql & "        + D_請求書履歴.計算列_標準税率対象合計+D_請求書履歴.計算列_標準税率消費税 "
 			        xSql=xSql & " ELSE "
-			        xSql=xSql & "          IsNull(WK_請求書履歴.前月残高_適格請求書,0)-IsNull(D_入金前回.入金金額,0)-IsNull(D_入金前回.値引金額,0)-IsNull(D_入金前回.振込手数料金額,0)"
+			        xSql=xSql & "          IsNull(WK_請求書履歴.前月残高,0)-IsNull(D_入金前回.入金金額,0)-IsNull(D_入金前回.値引金額,0)-IsNull(D_入金前回.振込手数料金額,0)"
 				    xSql=xSql & "        - (IsNull(D_入金.入金金額,0) +"
 				    xSql=xSql & "          IsNull(D_入金.値引金額,0) +"
 				    xSql=xSql & "          IsNull(D_入金.振込手数料金額,0))"
