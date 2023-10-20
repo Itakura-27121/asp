@@ -24,6 +24,7 @@
 '*  機能概要		: 仕入先マルチ選択の検索処理を行う
 '*  備考			: 
 '*  更新履歴		: Rev 13.4.24  No.12_040 広島駅弁当 新規作成 by 吉村
+'*                  : Rev 23.10.3  V2A9-509 未取引企業名の非表示対応について(s-1222)  by 鷺山
 '************************************************************************
 	Dim objBASP
 	Dim xIdx
@@ -124,6 +125,7 @@ On Error Resume Next
 	xSql = xSql & "      M_店舗仕入先選択"
 	xSql = xSql & "   ON M_店舗仕入先選択.企業CD = WK_表示店舗.表示企業CD"
 	xSql = xSql & "  AND M_店舗仕入先選択.店舗CD = WK_表示店舗.表示店舗CD"
+    xSql = xSql & "  AND [M_店舗仕入先選択].[取引終了日] >= '" & xstrKitenDay & "'"
 	xSql = xSql & "  LEFT JOIN"
 	xSql = xSql & "       M_企業仕入先"
 	xSql = xSql & "    ON M_企業仕入先.企業CD = M_店舗仕入先選択.企業CD"

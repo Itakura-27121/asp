@@ -15,6 +15,7 @@
 '*  機能概要	: 仕入先選択の検索処理を行う
 '*  備考		: 
 '*  更新履歴	: Rev 11.10.23 新規作成 By 高木
+'*              : Rev 23.10.3  V2A9-509 未取引企業名の非表示対応について(s-1222)  by 鷺山
 '************************************************************************
 	Dim objBASP
 	Dim xIdx
@@ -80,10 +81,12 @@ On Error Resume Next
 	xSql = xSql & "SELECT M_企業仕入先.企業CD"
 	xSql = xSql & "     , M_企業仕入先.仕入先CD"
 	xSql = xSql & "     , M_企業仕入先.仕入先略称"
+	xSql = xSql & "     , MIN(表示順) AS 表示順"
 ''	xSql = xSql & "     , Row_Number() Over (Order By M_企業仕入先.仕入先CD) AS ID"
 	xSql = xSql & "  FROM M_企業仕入先"
 	xSql = xSql & " INNER JOIN"
 	xSql = xSql & "       (SELECT 表示企業CD"
+	xSql =xSql & "              , 表示店舗CD"
 	xSql = xSql & "             , MIN(表示順) AS 表示順"
 	xSql = xSql & "          FROM " & cfGetTargetMasterTableName(xstrMode)
 	xSql = xSql & "         WHERE ﾛｸﾞｵﾝ企業CD = " & xstrLogonKigyoCd
@@ -108,19 +111,36 @@ On Error Resume Next
 	End Select
 	xSql =xSql & "         GROUP BY"
 	xSql =xSql & "               表示企業CD"
+	xSql =xSql & "               , 表示店舗CD"
 	xSql =xSql & "       ) WK_企業"
 	xSql =xSql & "    ON M_企業仕入先.企業CD = WK_企業.表示企業CD"
-	xSql = xSql & " WHERE 企業CD = " & xstrLogonKigyoCd
+    xSql = xSql & " LEFT JOIN"
+	xSql = xSql & "      (SELECT 企業CD"
+	xSql = xSql & "             , 店舗CD"
+	xSql = xSql & "             , MAX(取引終了日) AS 取引終了日"
+	xSql = xSql & "        FROM M_店舗仕入先選択"
+	xSql = xSql & "       GROUP BY"
+	xSql = xSql & "             企業CD"
+	xSql = xSql & "             , 店舗CD"
+	xSql = xSql & "      ) WK_店舗仕入先選択"
+	xSql = xSql & "   ON WK_店舗仕入先選択.企業CD = WK_企業.表示企業CD"
+	xSql = xSql & "  AND WK_店舗仕入先選択.店舗CD = WK_企業.表示店舗CD"
+	xSql = xSql & " WHERE M_企業仕入先.企業CD = " & xstrLogonKigyoCd
 ''	If xstrSelKigyoCd <> "0" Then
 ''		xSql = xSql & "   AND 表示企業CD = " & xstrSelKigyoCd
 ''	End If
 	xSql = xSql & "   AND 仕入先CD >= " & xstrCodeFrom
 	xSql = xSql & "   AND 仕入先CD <= " & xstrCodeTo
+    xSql = xSql & "   AND 取引終了日 >= '" & xstrKitenDay & "'"
+    xSql = xSql & " GROUP BY"
+	xSql = xSql & "     M_企業仕入先.企業CD"
+	xSql = xSql & "     , M_企業仕入先.仕入先CD"
+	xSql = xSql & "     , M_企業仕入先.仕入先略称"
 	If xstrName <> "" Then
 		xSql = xSql & "   AND 仕入先略称 Like '%" & xstrName & "%'"
 	End If
 	xSql =xSql & " ORDER BY"
-	xSql =xSql & "       WK_企業.表示順"
+	xSql =xSql & "     表示順"
 	xSql =xSql & "     , M_企業仕入先.企業CD"
 	xSql =xSql & "     , M_企業仕入先.仕入先CD"
 	'SQL実行
