@@ -32,7 +32,7 @@ $(function(){
     <%'ParameterObjŽæ“¾'%>
     apParameter = cfCreateParameterObj("divDownloadConfig");
     apParameter.addCookieDef("chkSelectJissekizero_except");
-    apMeisaiParameter = cfCreateParameterObj();
+    apParameter = cfCreateParameterObj();
     })
 
 $(function(){
