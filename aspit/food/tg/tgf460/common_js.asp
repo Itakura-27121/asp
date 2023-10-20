@@ -16,24 +16,9 @@ Sub asCreateJavascriptHtml_Common()
 
 <script type="text/javascript">
 <!--
-
-var apParameter;
 	
 <%'▼▼▼▼▼ 画面表示時に自動で実行する処理はここに記載して下さい ▼▼▼▼▼'%>
 
-
-$(function(){
-    <%
-    '---------------------------------------------------'
-    ' パラメータ用変数初期化処理                        '
-    ' （使い方はjs_common.jsを参照）                    '
-    '---------------------------------------------------'
-    %>
-    <%'ParameterObj取得'%>
-    apParameter = cfCreateParameterObj("divDownloadConfig");
-    apParameter.addCookieDef("chkSelectJissekizero_except");
-    apParameter = cfCreateParameterObj();
-    })
 
 $(function(){
 	
@@ -72,8 +57,6 @@ $(function(){
 				asOpenPopupUploadHistoryLayer();
 				break;	
 			case "imgCmdDownload":	<%'『ダウンロード』（コマンド） '%>
-				//var Cookie = csLoadCookie("chkSelectJissekizero_except", 0);
-				apParameter.saveCookie();
 				csSaveCookie("chkSelectJissekizero_except", frmConfig.chkSelectJissekizero_except.value );
 				<%'ダウンロード処理 '%>
 				asDownloadMeisai();

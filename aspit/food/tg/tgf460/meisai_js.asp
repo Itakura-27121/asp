@@ -126,9 +126,7 @@ $(function(){
 	});
 	$(document).on("change","#dateTargetDateTo_Y, #dateTargetDateTo_M, #dateTargetDateTo_D", function() {
 		apUpdateDateTo.setWeekName();
-	});	
-	
-	
+	});		
 
 	<%'表示初期化処理 '%>
 	asInitialize(false);
@@ -151,8 +149,6 @@ function asInitialize(vResetFlg) {
 		document.frmConfig.reset();
 	}
 	<%'クッキー値の適用 '%>
-	
-	CookieValue = csLoadCookie("chkSelectJissekizero_except", 0);
 
 	<%'表示制御 '%>
 	asChangeRecipeKubun();
