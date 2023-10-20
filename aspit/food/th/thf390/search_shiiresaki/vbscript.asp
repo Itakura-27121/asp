@@ -34,6 +34,7 @@ Function afSearchShiiresaki_GetShiiresakiList()
 '*				: その他        : 取得成功
 '*  備考		:
 '*  更新履歴	: 2012/10/22 新規作成 by tamura
+'*              : Rev 23.10.3  V2A9-509 未取引企業名の非表示対応について(s-1222)  by 鷺山
 '************************************************************************
 	Dim xSql
 	Dim objBASP
