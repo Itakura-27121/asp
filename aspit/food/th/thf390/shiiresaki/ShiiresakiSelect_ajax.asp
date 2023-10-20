@@ -13,6 +13,7 @@
 '*  機能概要	: 仕入先セレクトボックスの中身を変更する
 '*  備考		:
 '*  更新履歴	: Rev 12.10.22 新規作成 by tamura
+'*              : Rev 23.10.3  V2A9-509 未取引企業名の非表示対応について(s-1222)  by 鷺山
 '************************************************************************
 	Dim xIdx
 	Dim xSql
@@ -83,15 +84,12 @@
 	xSql = xSql & "		,MIN(M_企業仕入先.仕入先略称) AS 仕入先名称"
 	xSql = xSql & " FROM"
 	xSql = xSql & "		M_企業仕入先"
-	If xstrSelTenpoCd <> "0" Then
-		'--- 店舗
-		xSql = xSql & "	INNER JOIN"
-		xSql = xSql & " M_店舗仕入先選択"
-		xSql = xSql & "	ON"
-		xSql = xSql & "		M_企業仕入先.企業CD = M_店舗仕入先選択.企業CD"
-		xSql = xSql & "	AND M_企業仕入先.仕入先CD = M_店舗仕入先選択.仕入先CD"
-		xSql = xSql & "	AND M_店舗仕入先選択.取引終了日 >= '" & format(cfSetDatetime(),"yyyy/mm/dd") & "'"
-	End If
+	xSql = xSql & "	INNER JOIN"
+	xSql = xSql & " M_店舗仕入先選択"
+	xSql = xSql & "	ON"
+	xSql = xSql & "		M_企業仕入先.企業CD = M_店舗仕入先選択.企業CD"
+	xSql = xSql & "	AND M_企業仕入先.仕入先CD = M_店舗仕入先選択.仕入先CD"
+	xSql = xSql & "	AND M_店舗仕入先選択.取引終了日 >= '" & format(cfSetDatetime(),"yyyy/mm/dd") & "'"
 	xSql = xSql & " WHERE"
 	xSql = xSql & "			M_企業仕入先.企業CD = " & xstrLogonKigyoCd
 	xSql = xSql & xWhereTenpo
