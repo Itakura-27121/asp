@@ -11,6 +11,7 @@ Sub asCreateJavascriptHtml_Common()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 14.10.22  新規作成 by 末永
+'*  更新履歴    : Rev 23.10.20  V2A9-482 棚卸関連機能の改修（s-1172）※２次着手分 by 山下
 '************************************************************************
 %>
 
@@ -18,6 +19,7 @@ Sub asCreateJavascriptHtml_Common()
 <!--
 
 <%'▼▼▼▼▼ 画面表示時に自動で実行する処理はここに記載して下さい ▼▼▼▼▼'%>
+
 
 $(function(){
 	
@@ -55,7 +57,14 @@ $(function(){
 				<%'定期出力実行履歴レイヤ表示'%>
 				asOpenPopupUploadHistoryLayer();
 				break;	
-			case "imgCmdDownload":	<%'『ダウンロード』（コマンド） '%>
+		    case "imgCmdDownload":	<%'『ダウンロード』（コマンド） '%>
+				<%'実績ゼロデータにチェックの有無'%>
+				if (frmConfig.chkSelectJissekizero_except.checked == true){
+					frmConfig.chkSelectJissekizero_except.value = 0;
+				}else{
+					frmConfig.chkSelectJissekizero_except.value = 1;
+				}
+				csSaveCookie("chkSelectJissekizero_except", frmConfig.chkSelectJissekizero_except.checked );
 				<%'ダウンロード処理 '%>
 				asDownloadMeisai();
 				break;						
