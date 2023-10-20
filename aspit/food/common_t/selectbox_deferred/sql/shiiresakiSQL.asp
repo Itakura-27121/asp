@@ -5,6 +5,7 @@
 '*  備考        : セレクト・検索レイヤでのSQL共通化専用のため、他の共通部品・各画面で使用してはならない。
 '*              : 関数のパラメータは今後変わる場合がある。
 '*  更新履歴    : Rev 17.8.22  No.17_039 【タイムアウト・内部エラー改善】仕入実績DL 新規作成 by 吉村
+'*              : Rev 23.10.3  V2A9-509 未取引企業名の非表示対応について(s-1222)  by 鷺山
 '************************************************************************
 
 
@@ -24,8 +25,9 @@
 '*              : ByVal vstrName                : 検索条件 - 名称(IN)
 '*              : ByRef rParameterList          : ParameterListオブジェクト(IN/OUT)
 '*  戻り値      : SQL
-'*  備考        : 
+'*  備考        : この部品は事実上tsf170専用のため、_param版と異なり未取引表示フラグを追加しない
 '*  更新履歴    : Rev 15.3.12  SQLの共通化 by 吉村
+'*              : Rev 23.10.3  V2A9-509 未取引企業名の非表示対応について(s-1222)  by 鷺山
 '************************************************************************
 Function cfGetListQuery_for_shiiresaki( _
         ByVal vlngFcMode, ByVal vlngTenpoKubun, ByVal vstrBaseDate, _
@@ -72,6 +74,13 @@ Function cfGetListQuery_for_shiiresaki( _
             If vlngFcMode = G_CON_FC_MODE_NORMAL Then
                 xSql = xSql & " WHERE [M_企業仕入先].[企業CD] = ?"
                 Call rParameterList.AddNumeric(xlngLogonKigyoCd, 8, 0)  '企業CD…Numeric(8, 0)
+                xSql = xSql & " AND EXISTS "
+		        xSql = xSql & "(SELECT * FROM [M_店舗仕入先選択]"
+		        xSql = xSql & " WHERE [M_店舗仕入先選択].[企業CD] = [M_企業仕入先].[企業CD]"
+		        xSql = xSql & " AND [M_店舗仕入先選択].[仕入先CD] = [M_企業仕入先].[仕入先CD]"
+                xSql = xSql & " AND [M_店舗仕入先選択].[取引終了日] >= ?"
+                Call rParameterList.AddVarchar(vstrBaseDate,10)	'基点日
+                xSql = xSql & ")"
             Else
                 'FCジー・FCザー・SVRでは、表示対象企業の仕入先だけを抽出
                 xSql = xSql & " WHERE EXISTS "
@@ -107,6 +116,8 @@ Function cfGetListQuery_for_shiiresaki( _
                 '自動検品区分＝１を除外（自動検品が有効な仕入先は仕入伝票を作らせないため）
                 xSql = xSql & " AND [M_店舗仕入先選択].[自動検品区分] <> 1"
             End If
+            xSql = xSql & " AND [M_店舗仕入先選択].[取引終了日] >= ?"
+            Call rParameterList.AddVarchar(vstrBaseDate,10)	'基点日
             xSql = xSql & ")"
         End If
     End Select
