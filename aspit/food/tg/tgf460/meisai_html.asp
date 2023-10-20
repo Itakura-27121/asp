@@ -1011,7 +1011,7 @@ Sub asCreateChushutsuConfigHtml(ByVal vDisplayMode)
 		<input type="hidden" name="hidShokuzaiName" id="hidShokuzaiName"/>
 		<input type="hidden" name="hidHanSeihinKbn" id="hidHanSeihinKbn"/>
 		<%If apintDataType = P_CON_DATA_MODE_ZAIKO Then%>
-		<input type="hidden" name="hidJissekiZero" id="hidJissekiZero" />
+		<input type="hidden" name="hidJissekiZero" id="hidJissekiZero"/>
 		<%End If %>
     <%End If %>
     </div>

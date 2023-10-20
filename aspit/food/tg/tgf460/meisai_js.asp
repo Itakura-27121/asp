@@ -126,7 +126,7 @@ $(function(){
 	});
 	$(document).on("change","#dateTargetDateTo_Y, #dateTargetDateTo_M, #dateTargetDateTo_D", function() {
 		apUpdateDateTo.setWeekName();
-	});		
+	});	
 
 	<%'•\Ž¦‰Šú‰»ˆ— '%>
 	asInitialize(false);
