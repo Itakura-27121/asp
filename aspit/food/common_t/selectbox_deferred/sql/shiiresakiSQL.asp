@@ -74,13 +74,6 @@ Function cfGetListQuery_for_shiiresaki( _
             If vlngFcMode = G_CON_FC_MODE_NORMAL Then
                 xSql = xSql & " WHERE [M_企業仕入先].[企業CD] = ?"
                 Call rParameterList.AddNumeric(xlngLogonKigyoCd, 8, 0)  '企業CD…Numeric(8, 0)
-                xSql = xSql & " AND EXISTS "
-		        xSql = xSql & "(SELECT * FROM [M_店舗仕入先選択]"
-		        xSql = xSql & " WHERE [M_店舗仕入先選択].[企業CD] = [M_企業仕入先].[企業CD]"
-		        xSql = xSql & " AND [M_店舗仕入先選択].[仕入先CD] = [M_企業仕入先].[仕入先CD]"
-                xSql = xSql & " AND [M_店舗仕入先選択].[取引終了日] >= ?"
-                Call rParameterList.AddVarchar(vstrBaseDate,10)	'基点日
-                xSql = xSql & ")"
             Else
                 'FCジー・FCザー・SVRでは、表示対象企業の仕入先だけを抽出
                 xSql = xSql & " WHERE EXISTS "
@@ -90,6 +83,13 @@ Function cfGetListQuery_for_shiiresaki( _
                 xSql = xSql & " WHERE 抽出店舗.企業CD = [M_企業仕入先].[企業CD]"
                 xSql = xSql & ")"
             End If
+            xSql = xSql & " AND EXISTS "
+		    xSql = xSql & "(SELECT * FROM [M_店舗仕入先選択]"
+		    xSql = xSql & " WHERE [M_店舗仕入先選択].[企業CD] = [M_企業仕入先].[企業CD]"
+		    xSql = xSql & " AND [M_店舗仕入先選択].[仕入先CD] = [M_企業仕入先].[仕入先CD]"
+            xSql = xSql & " AND [M_店舗仕入先選択].[取引終了日] >= ?"
+            Call rParameterList.AddVarchar(vstrBaseDate,10)	'基点日
+            xSql = xSql & ")"
         Else
             '企業と店舗のみで絞り込み
             xSql = xSql & " WHERE EXISTS "
