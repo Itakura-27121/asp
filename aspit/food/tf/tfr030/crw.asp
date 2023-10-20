@@ -867,8 +867,6 @@ Dim xResultCode
 			xSql = xSql & "                    AND B_勤怠F.社員CD = M_社員.社員CD"
 			xSql = xSql & "                  WHERE B_勤怠F.企業CD =  " & xKigyoCd 
 			xSql = xSql & " 	               AND B_勤怠F.年月日 = '" & apstrTaisyoDate & "' "
-			' 勤怠2018以前の仕様により日給および時給の従業員は公休時の交通費が加算されておらず、仕様を一致させる必要があるため。
-			xSql = xSql & "                    AND (B_勤怠F.勤務区分 <> 2 OR M_社員.給与区分 = 0) "
 			xSql = xSql & "               GROUP BY B_勤怠F.企業CD "
 			xSql = xSql & "                       ,B_勤怠F.年月日 "
 			xSql = xSql & "                       ,B_勤怠F.店舗CD "
@@ -955,8 +953,6 @@ Dim xResultCode
 			xSql = xSql & "                    AND B_勤怠実績F.社員CD = M_社員.社員CD"
 			xSql = xSql & "                  WHERE B_勤怠実績F.企業CD =  " & xKigyoCd 
 			xSql = xSql & " 	               AND B_勤怠実績F.年月日 = '" & apstrTaisyoDate & "' "
-			' 勤怠2018機能の仕様により日給および時給の従業員は公休時の交通費が加算されておらず、仕様を一致させる必要があるため。
-			xSql = xSql & "                    AND (B_勤怠実績F.勤務区分 <> 2 OR M_社員.給与区分 = 0) "
 			xSql = xSql & "               GROUP BY B_勤怠実績F.企業CD "
 			xSql = xSql & "                       ,B_勤怠実績F.年月日 "
 			xSql = xSql & "                       ,B_勤怠実績F.店舗CD "
@@ -1141,8 +1137,6 @@ Dim xResultCode
 			xSql = xSql & "                    AND B_勤怠F.社員CD = M_社員.社員CD"
 			xSql = xSql & "                  WHERE B_勤怠F.企業CD =  " & xKigyoCd 
 			xSql = xSql & " 	               AND B_勤怠F.年月日 BETWEEN '" & apstrTaisyoDateFrom & "' AND '" & apstrTaisyoDate & "' "
-			' 勤怠2018以前の仕様により日給および時給の従業員は公休時の交通費が加算されておらず、仕様を一致させる必要があるため。
-			xSql = xSql & "                    AND (B_勤怠F.勤務区分 <> 2 OR M_社員.給与区分 = 0) "
 			xSql = xSql & "               GROUP BY B_勤怠F.企業CD "
 			xSql = xSql & "                       ,B_勤怠F.店舗CD "
 			xSql = xSql & "                       ,B_勤怠F.部署CD "
@@ -1234,8 +1228,6 @@ Dim xResultCode
 			xSql = xSql & "                    AND B_勤怠実績F.社員CD = M_社員.社員CD"
 			xSql = xSql & "                  WHERE B_勤怠実績F.企業CD =  " & xKigyoCd 
 			xSql = xSql & " 	               AND B_勤怠実績F.年月日 BETWEEN '" & apstrTaisyoDateFrom & "' AND '" & apstrTaisyoDate & "' "
-			' 勤怠2018機能の仕様により日給および時給の従業員は公休時の交通費が加算されておらず、仕様を一致させる必要があるため。
-			xSql = xSql & "                    AND (B_勤怠実績F.勤務区分 <> 2 OR M_社員.給与区分 = 0) "
 			xSql = xSql & "               GROUP BY B_勤怠実績F.企業CD "
 			xSql = xSql & "                       ,B_勤怠実績F.店舗CD "
 			xSql = xSql & "                       ,B_勤怠実績F.部署CD "

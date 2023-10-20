@@ -1251,8 +1251,6 @@ Dim xDateT
 			agstrSQL = agstrSQL & "         WHERE B_勤怠F.企業CD = " & agintKigyoCd
 			agstrSQL = agstrSQL & "           AND B_勤怠F.店舗CD IN (" & agstrTenpoData & ") "
 			agstrSQL = agstrSQL & "           AND B_勤怠F.年月日 = '" & apstrDate & "'"
-			' 勤怠2018以前の仕様により日給および時給の従業員は公休時の交通費が加算されておらず、仕様を一致させる必要があるため。
-			agstrSQL = agstrSQL & "           AND (B_勤怠F.勤務区分 <> 2 OR M_社員.給与区分 = 0) "
 			agstrSQL = agstrSQL & "         GROUP BY"
 			agstrSQL = agstrSQL & "               B_勤怠F.企業CD"
 			agstrSQL = agstrSQL & "             , B_勤怠F.年月日"
@@ -1353,8 +1351,6 @@ Dim xDateT
 			agstrSQL = agstrSQL & "         WHERE B_勤怠実績F.企業CD = " & agintKigyoCd
 			agstrSQL = agstrSQL & "           AND B_勤怠実績F.店舗CD IN (" & agstrTenpoData & ") "
 			agstrSQL = agstrSQL & "           AND B_勤怠実績F.年月日 = '" & apstrDate & "'"
-			' 勤怠2018の仕様により日給および時給の従業員は公休時の交通費が加算されておらず、仕様を一致させる必要があるため。
-			agstrSQL = agstrSQL & "           AND (B_勤怠実績F.勤務区分 <> 2 OR M_社員.給与区分 = 0) "
 			agstrSQL = agstrSQL & "         GROUP BY"
 			agstrSQL = agstrSQL & "               B_勤怠実績F.企業CD"
 			agstrSQL = agstrSQL & "             , B_勤怠実績F.年月日"
