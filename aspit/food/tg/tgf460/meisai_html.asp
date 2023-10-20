@@ -912,8 +912,8 @@ Sub asCreateChushutsuConfigHtml(ByVal vDisplayMode)
 	        </td>
 	        <td class="cell_field" colspan ="3">
                 <label for="chkSelectJissekizero_except" >é¿ê—É[ÉçÉfÅ[É^Çä‹Çﬁ</label>
-                <input type=checkbox onClick="this.form.chkSelectJissekizero_except.value=((this.checked) ? 0:1)" <% cwStr(cfCompareToChecked(csLoadCookie("chkSelectJissekizero_except", 0), 0)) %>>
-                <input type=hidden value="<%= csLoadCookie("chkSelectJissekizero_except", 0) %>" name="chkSelectJissekizero_except" id="chkSelectJissekizero_except" />
+                <input type=checkbox onClick="this.form.chkSelectJissekizero_except.value=((this.checked) ? 0:1)" <% cwStr(cfCompareToChecked(apJissekizeroCookie, 0)) %>>
+                <input type=hidden value="apJissekizeroCookie" name="chkSelectJissekizero_except" id="chkSelectJissekizero_except" />
 	        </td>
 	    </tr>	
         <%End If %>

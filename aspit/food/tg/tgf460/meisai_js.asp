@@ -149,6 +149,8 @@ function asInitialize(vResetFlg) {
 		document.frmConfig.reset();
 	}
 	<%'クッキー値の適用 '%>
+    apJissekizeroCookie = csLoadCookie("chkSelectJissekizero_except", 0);
+
 
 	<%'表示制御 '%>
 	asChangeRecipeKubun();
