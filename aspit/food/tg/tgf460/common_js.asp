@@ -64,7 +64,7 @@ $(function(){
 				}else{
 					frmConfig.chkSelectJissekizero_except.value = 1;
 				}
-				csSaveCookie("chkSelectJissekizero_except", 2 + frmConfig.chkSelectJissekizero_except.value );
+				csSaveCookie("chkSelectJissekizero_except", frmConfig.chkSelectJissekizero_except.checked );
 				<%'ダウンロード処理 '%>
 				asDownloadMeisai();
 				break;						

@@ -152,7 +152,7 @@ function asInitialize(vResetFlg) {
 	<%'クッキー値の適用 '%>
 	
 		<%'実績ゼロデータフラグ '%>
-		$("#chkSelectJissekizero_except").prop("checked", csLoadCookie("chkSelectJissekizero_except", 20) == "20");
+		$("#chkSelectJissekizero_except").prop("checked", csLoadCookie("chkSelectJissekizero_except", "true") === "true");
 
 	<%'表示制御 '%>
 	asChangeRecipeKubun();
