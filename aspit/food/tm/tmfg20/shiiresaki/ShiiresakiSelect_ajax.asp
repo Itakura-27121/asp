@@ -57,7 +57,6 @@
 	xSql = xSql & "  FROM M_企業仕入先"
 	xSql = xSql & " INNER JOIN"
 	xSql = xSql & "       (SELECT 表示企業CD"
-	xSql = xSql & "             , 表示店舗CD"
 	xSql = xSql & "             , MIN(表示順) AS 表示順"
 	xSql = xSql & "          FROM " & cfGetTargetMasterTableName(xstrMode)
 	xSql = xSql & "         WHERE ﾛｸﾞｵﾝ企業CD = " & xstrLogonKigyoCd
@@ -80,22 +79,21 @@
 		Case "4" '配送
 			xSql = xSql & "   AND 表示店舗区分 = 2"
 	End Select
-	xSql =xSql & "         GROUP BY"
-	xSql =xSql & "               表示企業CD"
-	xSql =xSql & "               , 表示店舗CD"
-	xSql =xSql & "       ) WK_企業"
-	xSql =xSql & "    ON M_企業仕入先.企業CD = WK_企業.表示企業CD"
+	xSql = xSql & "         GROUP BY"
+	xSql = xSql & "               表示企業CD"
+	xSql = xSql & "       ) WK_企業"
+	xSql = xSql & "    ON M_企業仕入先.企業CD = WK_企業.表示企業CD"
     xSql = xSql & " LEFT JOIN"
 	xSql = xSql & "      (SELECT 企業CD"
-	xSql = xSql & "             , 店舗CD"
+	xSql = xSql & "             , 仕入先CD"
 	xSql = xSql & "             , MAX(取引終了日) AS 取引終了日"
 	xSql = xSql & "        FROM M_店舗仕入先選択"
 	xSql = xSql & "       GROUP BY"
 	xSql = xSql & "             企業CD"
-	xSql = xSql & "             , 店舗CD"
+	xSql = xSql & "             , 仕入先CD"
 	xSql = xSql & "      ) WK_店舗仕入先選択"
-	xSql = xSql & "   ON WK_店舗仕入先選択.企業CD = WK_企業.表示企業CD"
-	xSql = xSql & "  AND WK_店舗仕入先選択.店舗CD = WK_企業.表示店舗CD"
+	xSql = xSql & "   ON M_企業仕入先.企業CD = WK_店舗仕入先選択.企業CD"
+	xSql = xSql & "  AND M_企業仕入先.仕入先CD = WK_店舗仕入先選択.仕入先CD"
     xSql = xSql & " WHERE 取引終了日 >= '" & xstrKitenDay & "'"
     xSql = xSql & " GROUP BY"
 	xSql = xSql & "     M_企業仕入先.企業CD"
@@ -103,8 +101,8 @@
 	xSql = xSql & "     , M_企業仕入先.仕入先略称"
 	xSql = xSql & " ORDER BY"
 	xSql = xSql & "    表示順"
-	xSql =xSql & "     , M_企業仕入先.企業CD"
-	xSql =xSql & "     , M_企業仕入先.仕入先CD"
+	xSql = xSql & "     , M_企業仕入先.企業CD"
+	xSql = xSql & "     , M_企業仕入先.仕入先CD"
 	'SQL実行
 	Select Case cfMkArraySearchData(xSql, xTempCnt, xTempTbl, True)
 		Case SQL_NG
