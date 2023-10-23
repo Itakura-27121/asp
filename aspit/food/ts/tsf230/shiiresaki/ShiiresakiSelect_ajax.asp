@@ -15,6 +15,7 @@
 '*  備考		:
 '*  更新履歴	: Rev 11.10.14 新規作成 By 高木
 '*              : Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
+'*              : Rev 23.10.3  V2A9-509 未取引企業名の非表示対応について(s-1222)  by 鷺山
 '************************************************************************
 	Dim xIdx
 	Dim xSql
@@ -54,6 +55,17 @@
 	xSql = xSql & "SELECT M_企業仕入先.仕入先CD"
 	xSql = xSql & "     , MIN(M_企業仕入先.仕入先略称)"
 	xSql = xSql & "  FROM M_企業仕入先"
+    xSql = xSql & " LEFT JOIN"
+	xSql = xSql & "      (SELECT 企業CD"
+	xSql = xSql & "             , 仕入先CD"
+	xSql = xSql & "             , MAX(取引終了日) AS 取引終了日"
+	xSql = xSql & "        FROM M_店舗仕入先選択"
+	xSql = xSql & "       GROUP BY"
+	xSql = xSql & "             企業CD"
+	xSql = xSql & "             , 仕入先CD"
+	xSql = xSql & "      ) WK_店舗仕入先選択"
+	xSql = xSql & "   ON M_企業仕入先.企業CD = WK_店舗仕入先選択.企業CD"
+	xSql = xSql & "  AND M_企業仕入先.仕入先CD = WK_店舗仕入先選択.仕入先CD"
 	xSql = xSql & " WHERE M_企業仕入先.企業CD IN ("
 	xSql = xSql & "       SELECT 表示企業CD"
 	xSql = xSql & "         FROM " & cfGetTargetMasterTableName(xstrMode)
@@ -80,7 +92,7 @@
 	xSql = xSql & "         GROUP BY"
 	xSql = xSql & "               表示企業CD"
 	xSql = xSql & "       )"
-		
+    xSql = xSql & "   AND 取引終了日 >= '" & xstrKitenDay & "'"	
 	xSql = xSql & " GROUP BY"
 	xSql = xSql & "       M_企業仕入先.仕入先CD"
 	xSql = xSql & " ORDER BY"
