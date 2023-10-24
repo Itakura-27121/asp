@@ -363,11 +363,11 @@ Function afInsertWorkPatternSearchData()
 	xStr = xStr & ",'" & cfNullToDefault(Request("txtShokuzaiCodeTo"),"") & "'"
 	xStr = xStr & ",'" & cfNullToDefault(Request("txtShokuzaiName"),"") & "'"
 	xStr = xStr & ", " & cfNullToZero(Request("rdoHanSeihinKubun")) 
-    If cfNullToZero(Request("chkSelectJissekizero_except")) = "false" Then
+	If cfNullToZero(Request("chkSelectJissekizero_except")) = "false" Then
 		xStr = xStr & ",  1 "
-    Else
+	Else
 		xStr = xStr & ", " & cfNullToZero(Request("chkSelectJissekizero_except"))	
-    End If
+	End If
 	xStr = xStr & ")"
 	
     'INSERTé¿çs
