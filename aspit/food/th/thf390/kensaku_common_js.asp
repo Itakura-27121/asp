@@ -10,6 +10,7 @@
 '*              : Rev 14.7.2   確認処理の追加対応 by 吉村
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by 村山
+'*              : Rev 23.10.3  V2A9-509 未取引企業名の非表示対応について(s-1222)  by 鷺山
 '************************************************************************
 
 Sub asJavaScript_PC()
@@ -22,6 +23,7 @@ Sub asJavaScript_PC()
 '*  更新履歴    : Rev 12.10.22  新規作成 by tamura
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by 村山
+'*              : Rev 23.10.3  V2A9-509 未取引企業名の非表示対応について(s-1222)  by 鷺山
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -65,10 +67,9 @@ function afInitialProcess(){
 	if($("#hidBackFlg").val() == 1){
 		$("#idHacchuBunruiSelector").val($("#syokiSelBunrui").val());
 	}
-    //曜日と仕入先セット
+    //曜日セット
 	window.addEventListener('load', function(){
 	    afGetYoubi();
-	    cfLoadShiiresakiSelect();
 	});
 }
 //-->
