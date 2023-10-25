@@ -59,12 +59,14 @@ $(function(){
 				break;	
 		    case "imgCmdDownload":	<%'『ダウンロード』（コマンド） '%>
 				<%'実績ゼロデータにチェックの有無'%>
-				if (frmConfig.chkSelectJissekizero_except.checked == true){
-					frmConfig.chkSelectJissekizero_except.value = 0;
-				}else{
-					frmConfig.chkSelectJissekizero_except.value = 1;
+				if ($("#hidDataType").val() == "<%=P_CON_DATA_MODE_ZAIKO%>") {
+					if (frmConfig.chkSelectJissekizero_except.checked == true){
+						frmConfig.chkSelectJissekizero_except.value = 0;
+					}else{
+						frmConfig.chkSelectJissekizero_except.value = 1;
+					}
+					csSaveCookie("chkSelectJissekizero_except", frmConfig.chkSelectJissekizero_except.checked );
 				}
-				csSaveCookie("chkSelectJissekizero_except", frmConfig.chkSelectJissekizero_except.checked );
 				<%'ダウンロード処理 '%>
 				asDownloadMeisai();
 				break;						
