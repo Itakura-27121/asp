@@ -363,10 +363,10 @@ Function afInsertWorkPatternSearchData()
 	xStr = xStr & ",'" & cfNullToDefault(Request("txtShokuzaiCodeTo"),"") & "'"
 	xStr = xStr & ",'" & cfNullToDefault(Request("txtShokuzaiName"),"") & "'"
 	xStr = xStr & ", " & cfNullToZero(Request("rdoHanSeihinKubun")) 
-	If cfNullToZero(Request("chkSelectJissekizero_except")) = "false" Then
+	If cfNullToZero(Request("chkSelectJissekizero_except")) = "false" AND int(Request("hidDataType")) = P_CON_DATA_MODE_ZAIKO Then
 		xStr = xStr & ",  1 "
 	Else
-		xStr = xStr & ", " & cfNullToZero(Request("chkSelectJissekizero_except"))	
+		xStr = xStr & ",  0 "	
 	End If
 	xStr = xStr & ")"
 	
