@@ -13,6 +13,7 @@ Response.Charset = "Shift_JIS"
 '*        　　　: Rev 19.3.27  No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
+'*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
 '************************************************************************
 
 
@@ -1167,13 +1168,14 @@ function asKigyoTekikakuSeikyushoShiiresakiTourokuNumberChange(){
 '*              : ・消費税計算区分 
 '*              : ・企業発行適格請求書 仕入先登録番号 
 '*  更新履歴    : Rev 19.3.27 No.18_015 軽減税率対応(s-57) by 藤本
+'*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
 '************************************************************************
 %>
 function asControl_TekikakuSeikyushoJigyoshaNumberOutputKubun(){
 
     <%' 発注区分によって適格請求書仕入先登録番号の取得を判断分けする '%>
     var xTaishoTourokuNumber;
-    switch($("#intHacchuKubun").val()){
+    switch($("#intShiiresakiHacchuKubun").val()){
         case "<% cwStr(P_CON_HACCHU_KUBUN_FAX) %>":
         case "<% cwStr(P_CON_HACCHU_KUBUN_MISANKA) %>":
             xTaishoTourokuNumber = $("#strKigyoTekikakuSeikyusho_ShiiresakiTourokuNumber").val();

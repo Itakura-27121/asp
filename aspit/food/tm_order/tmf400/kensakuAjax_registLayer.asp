@@ -24,6 +24,7 @@ Response.Clear()
 '*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '*              : Rev 23.4.17 V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
+'*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
 '************************************************************************
     
     '--------------------------------------------------------
@@ -163,6 +164,7 @@ Function afGetKigyoShiiresakiInfoList()
 '*        　　　: Rev 18.11.21 No.18_041 食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 藤本
 '*        　　　: Rev 19.3.27 No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
+'*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -313,6 +315,7 @@ Function afGetKigyoShiiresakiInfoList()
     xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_事業者区分]," & P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON & ") AS 企業発行適格請求書_事業者区分 "                 '102
     xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_税額算定区分]," & P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL & ") AS 企業発行適格請求書_税額算定区分 "       '103
     xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_事業者登録番号出力適用日]," & apstrTekikakuSeikyuStartDate & ") AS 企業発行適格請求書_事業者登録番号出力適用日 "                     '104
+    xSql = xSql & " , [M_仕入先].[発注区分] AS 仕入先発注区分 "                     '105
 
     xSql = xSql & " FROM [M_仕入先] WITH(NOLOCK)"
     xSql = xSql & " INNER JOIN [M_企業選択] WITH(NOLOCK) "
@@ -585,6 +588,7 @@ Sub asCreateHtml_MeisaiSearch()
 '*        　　　: Rev 18.11.21 No.18_041 食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 藤本
 '*        　　　: Rev 19.3.27 No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
+'*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
 '************************************************************************
 Dim xintShokuchiToriatukaiKubun
 
@@ -1446,7 +1450,7 @@ Dim xintShokuchiToriatukaiKubun
                 </label>
             </td>
         </tr>
-        <% Select Case CDbl(aparrRecordTbl_Setting(P_CON_COL_HACCHU_KUBUN, 0)) %>
+        <% Select Case CDbl(aparrRecordTbl_Setting(P_CON_COL_SHIIRESAKI_HACCHU_KUBUN, 0)) %>
         <% Case P_CON_HACCHU_KUBUN_FAX , P_CON_HACCHU_KUBUN_MISANKA %>
         <tr>
             <td class="cell_header">
@@ -1797,6 +1801,7 @@ Dim xintShokuchiToriatukaiKubun
     <input type="hidden" id="lngShiiresakiCode" value="<% cwStr(aplngShiiresakiCode) %>" />
     <input type="hidden" id="strWorkCreateDate" value="<% cwStr(CStr(Now())) %>" />
     <input type="hidden" id="hidMeisaiSearchResult_registLayer" value="<% cwStr(apintResultCode) %>" />
+    <input type="hidden" id="intShiiresakiHacchuKubun" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIIRESAKI_HACCHU_KUBUN, 0)) %>" />
 
 </form>
 

@@ -17,6 +17,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '*              : Rev 23.4.17 V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
+'*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
 '************************************************************************
 
 '【ポータルシステムID】
@@ -211,6 +212,7 @@ Const P_CON_TENPOGOTO_TANKA_USE_KUBUN           = 98             '店舗毎単価使用
 Const P_CON_COL_KIGYO_INVOICE_ZIGYOSYA_KUBUN              = 102           '企業発行適格請求書_事業者区分
 Const P_CON_COL_KIGYO_INVOICE_TAX_SANTEI_KUBUN            = 103           '企業発行適格請求書_税額算定区分
 Const P_CON_COL_KIGYO_INVOICE_DATE_ZIGYOSYA_TOUROKU_NUM   = 104           '企業発行適格請求書_事業者登録番号出力適用日
+Const P_CON_COL_SHIIRESAKI_HACCHU_KUBUN                = 105              '仕入先発注区分
 
 '〇割戻設定タブ
 Const P_CON_COL_REBATE_SETTINGS_USE_KUBUN    = 58           '割戻設定使用区分
