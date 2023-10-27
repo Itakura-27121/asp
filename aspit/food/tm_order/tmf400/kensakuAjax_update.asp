@@ -26,6 +26,7 @@ Response.Clear()
 '*              : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
 '*              : Rev 23.4.16　V2A9-488トーホー様買掛システム（1次フェーズ）by 徳永
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
+'*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
 '************************************************************************
     
     '--------------------------------------------------------
@@ -95,6 +96,7 @@ Response.Clear()
     apblnDisplay_Invoice_DateZigyosyaNo     = (apRequestDataMap.GetLng("hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateZigyosyaNo", 0) = 1)
     apstrInvoice_DateZigyosyaNo             = apRequestDataMap.GetStr("lngKigyoTekikakuSeikyusho_DateZigyosyaNo")
     apstrTekikakuSeikyuStartDate            = apRequestDataMap.GetStr("hidTekikakuSeikyuStartDate")
+    apblnDisplay_Invoice_Message            = (apRequestDataMap.GetLng("hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_Message", 0) = 1)
     apstrInvoice_Message                  = apRequestDataMap.GetStrNullToDefault("strKigyoTekikakuSeikyusho_Message","")
     aplngZenginFormatTesuryoKubun         = apRequestDataMap.GetLng("rdoZenginFormatTesuryoKubun",P_CON_ZENGIN_FORMAT_TESURYO_KUBUN_TOHO)
     aplngRebateSettingsUseKubun             = apRequestDataMap.GetLng("lngRebateSettingsUseKubun",P_CON_REBATE_SETTINGS_USE_KUBUN_OFF)
@@ -641,6 +643,7 @@ Function afInsertTable_KigyoShiiresaki()
 '*        　　　: Rev 19.3.27  No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 23.4.16　V2A9-488トーホー様買掛システム（1次フェーズ）by 徳永
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
+'*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -723,8 +726,12 @@ Function afInsertTable_KigyoShiiresaki()
     If apblnDisplay_Invoice_DateZigyosyaNo Then
         xSql = xSql & ",[企業発行適格請求書_事業者登録番号出力適用日]"
     End If
+    
+    '企業発行適格請求書_確認メッセージが非表示項目だった場合は変数値では登録しない(DB既定値で登録させる)
+    If apblnDisplay_Invoice_Message Then
+        xSql = xSql & ",[企業発行適格請求書_確認メッセージ]"
+    End If
 
-    xSql = xSql & ",[企業発行適格請求書_確認メッセージ]"
     xSql = xSql & ",[全銀フォーマット手数料区分]"
     xSql = xSql & ",[ﾕｰｻﾞID] "
     xSql = xSql & ",[更新日付] "
@@ -845,9 +852,10 @@ Function afInsertTable_KigyoShiiresaki()
                 Call xParameterList.AddVarchar(apstrInvoice_DateZigyosyaNo, 10)        '企業発行適格請求書_事業者登録番号出力適用日 , varchar(10)
         End Select
     End If
-    
-    xSql = xSql & " ,? "
-    Call xParameterList.AddVarchar(apstrInvoice_Message, 100)     '企業発行適格請求書_確認メッセージ , varchar(100)
+    If apblnDisplay_Invoice_Message Then
+        xSql = xSql & " ,? "
+        Call xParameterList.AddVarchar(apstrInvoice_Message, 100)     '企業発行適格請求書_確認メッセージ , varchar(100)
+    End If
     xSql = xSql & " ,? "
     Call xParameterList.AddNumeric(aplngZenginFormatTesuryoKubun, 1, 0) '全銀フォーマット手数料区分 , numeric(1,0)
     xSql = xSql & " ,? "
@@ -1047,6 +1055,7 @@ Function afUpdateTable_KigyoShiiresaki()
 '*              : Rev 17.3.23  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) by 力久
 '*        　　　: Rev 18.11.21 No.18_041 食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 藤本
 '*        　　　: Rev 19.3.27  No.18_015 軽減税率対応(s-57) by 藤本
+'*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1176,8 +1185,11 @@ Function afUpdateTable_KigyoShiiresaki()
         End Select
     End If
     
-    xSql = xSql & ",[企業発行適格請求書_確認メッセージ] = ? "
-    Call xParameterList.AddVarchar(apstrInvoice_Message, 100)     '企業発行適格請求書_確認メッセージ , varchar(100)
+    '企業発行適格請求書_確認メッセージが非表示項目だった場合は更新しない
+    If apblnDisplay_Invoice_Message Then
+        xSql = xSql & ",[企業発行適格請求書_確認メッセージ] = ? "
+        Call xParameterList.AddVarchar(apstrInvoice_Message, 100)     '企業発行適格請求書_確認メッセージ , varchar(100)
+    End If
     
     xSql = xSql & ",[全銀フォーマット手数料区分] = ?  "
     Call xParameterList.AddNumeric(aplngZenginFormatTesuryoKubun, 1, 0) '全銀フォーマット手数料区分 , numeric(1,0)

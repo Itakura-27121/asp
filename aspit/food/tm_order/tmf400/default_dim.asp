@@ -148,6 +148,7 @@ Dim apblnDisplay_Invoice_TaxSanteiKubun     'Šé‹Æ”­s“KŠi¿‹‘ ÅŠzZ’è‹æ•ª ƒ‰ƒ
 Dim apstrInvoice_DateZigyosyaNo             'Šé‹Æ”­s“KŠi¿‹‘ –‹ÆÒ“o˜^”Ô†o—Í“K—p“ú
 Dim apblnDisplay_Invoice_DateZigyosyaNo     'Šé‹Æ”­s“KŠi¿‹‘ –‹ÆÒ“o˜^”Ô†o—Í“K—p“ú ƒZƒŒƒNƒgƒ{ƒbƒNƒX•\¦ƒtƒ‰ƒO(”ñ•\¦€–Ú‚Å‚ ‚ê‚ÎXV‚µ‚È‚¢)
 Dim apstrInvoice_Message                   'Šé‹Æ”­s“KŠi¿‹‘ Šm”FƒƒbƒZ[ƒW
+Dim apblnDisplay_Invoice_Message           'Šé‹Æ”­s“KŠi¿‹‘ Šm”FƒƒbƒZ[ƒW ƒeƒLƒXƒgƒ{ƒbƒNƒX•\¦ƒtƒ‰ƒO(”ñ•\¦€–Ú‚Å‚ ‚ê‚ÎXV‚µ‚È‚¢)
 Dim aplngZenginFormatTesuryoKubun	       '‘S‹âƒtƒH[ƒ}ƒbƒgè”—¿‹æ•ª
 Dim aplngRebateSettingsUseKubun	            'Š„–ßİ’èg—p‹æ•ª
 Dim aplngRebateKingakuTaxRateKubun          'Š„–ß‹àŠzÅ—¦‹æ•ª

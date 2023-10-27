@@ -1525,12 +1525,6 @@ Dim xintShokuchiToriatukaiKubun
                 <input type="hidden" id="hidKigyoTekikakuSeikyusho_DateZigyosyaNo_MaxYear" value="<%=cfYear(cfSetDatetime) + 1%>" />
             </td>
         </tr>
-        <% Case Else %>
-                <input type="hidden" id="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" name="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" value="0" />
-                <input type="hidden" id="hidSelecttBoxExistsFlg_KigyoTekikakuSeikyusho_ZigyosyaKubun"  value="0" />
-                <input type="hidden" id="hidRadioBottunExistsFlg_KigyoTekikakuSeikyusho_TaxSanteiKubun"  value="0" />
-                <input type="hidden" id="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateZigyosyaNo"  value="0" />
-        <% End Select %>
         <tr>
             <td class="cell_header">
                 <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TekikakuSeikyusho_Message')">
@@ -1539,8 +1533,16 @@ Dim xintShokuchiToriatukaiKubun
             </td>
             <td class="cell_field" nowrap>
                 <input type="text" id="strKigyoTekikakuSeikyusho_Message" maxlength="100" style="width:400px;" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_MESSAGE,0)) %>" />
+                <input type="hidden" id="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_Message" name="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_Message" value="1" />
             </td>
         </tr>
+        <% Case Else %>
+                <input type="hidden" id="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" name="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" value="0" />
+                <input type="hidden" id="hidSelecttBoxExistsFlg_KigyoTekikakuSeikyusho_ZigyosyaKubun"  value="0" />
+                <input type="hidden" id="hidRadioBottunExistsFlg_KigyoTekikakuSeikyusho_TaxSanteiKubun"  value="0" />
+                <input type="hidden" id="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateZigyosyaNo"  value="0" />
+                <input type="hidden" id="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_Message" name="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_Message" value="0" />
+        <% End Select %>
         <tr>
             <td class="cell_header">
                 <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_ZenginFormatTesuryoKubun')">
