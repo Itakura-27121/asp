@@ -15,6 +15,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '*              : Rev 23.4.17 V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
+'*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
 '************************************************************************
 
 '【デバッグモードフラグ】
@@ -116,6 +117,7 @@ Dim apintShohizeiHasuShoriKubun	            '消費税端数処理区分
 Dim apstrTaxKeisanHouhouKirikaeGatsudo      '消費税計算方法切替月度
 Dim aplngTaxKeisanHouhouKubun	            '消費税計算方法区分
 Dim apintHacchuKubun                        '発注区分
+Dim apintShiiresakiHacchuKubun              '仕入先発注区分
 Dim apintShiharaiTuuchishoMeisaiKubun	    '支払通知書明細区分
 Dim apintDenpyoControlKubun	                '伝票制御区分
 Dim apintSoubahinUseKubun		            '相場品使用区分
