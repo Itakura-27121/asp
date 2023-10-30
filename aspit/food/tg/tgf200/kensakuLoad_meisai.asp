@@ -2285,7 +2285,7 @@ Function afInsertWork_UpdateTanka_MeisaiSearch()
         End Select
     Case P_CON_TANKA_CALC_KUBUN_AVERAGE_TANKA
         '月別総平均単価
-        xSql = xSql & ",[W_在庫単価計算対象].[月別総平均単価] AS 棚卸単価"
+        xSql = xSql & ",NULLIF([W_在庫単価計算対象].[月別総平均単価], 0) AS 棚卸単価"
     Case P_CON_TANKA_CALC_KUBUN_FIRST_IO
         '先入先出法単価
         xSql = xSql & ",[TMP_在庫先入先出法単価].[先入先出法単価] AS 棚卸単価"
