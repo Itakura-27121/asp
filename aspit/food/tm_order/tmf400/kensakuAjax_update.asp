@@ -845,6 +845,7 @@ Function afInsertTable_KigyoShiiresaki()
                 Call xParameterList.AddVarchar(apstrInvoice_DateZigyosyaNo, 10)        '企業発行適格請求書_事業者登録番号出力適用日 , varchar(10)
         End Select
     End If
+    
     xSql = xSql & " ,? "
     Call xParameterList.AddVarchar(apstrInvoice_Message, 100)     '企業発行適格請求書_確認メッセージ , varchar(100)
     xSql = xSql & " ,? "
