@@ -13,7 +13,6 @@ Response.Charset = "Shift_JIS"
 '*        　　　: Rev 19.3.27  No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
-'*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
 '************************************************************************
 
 
@@ -1699,7 +1698,6 @@ function asOnClickKigyoShiiresakiUpdate(vButtonName) {
 '*              : Rev 17.3.23  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) by 力久
 '*              : Rev 19.3.27  No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
-'*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
 '************************************************************************
 %>
 function afValidateInput_Setting() {
@@ -1767,14 +1765,12 @@ function afValidateInput_Setting() {
     }
 
     <%'企業発行適格請求書 確認メッセージ：禁則チェック・全角文字数チェック(100) '%>
-    if($("#hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_Message").val() == "1"){
-        $xObj = $("#strKigyoTekikakuSeikyusho_Message");
-        cfValidateSQL_jQueryObj($xObj);
-        if (!cfValidateZenkakuLength_jQueryObj($xObj, 100, "企業発行適格請求書 確認メッセージ")) {
-            asjChangeTab(<% cwStr(P_CON_TAB_TORIHIKI) %>);
-            $xObj.focus();
-            return false;
-        }
+    $xObj = $("#strKigyoTekikakuSeikyusho_Message");
+    cfValidateSQL_jQueryObj($xObj);
+    if (!cfValidateZenkakuLength_jQueryObj($xObj, 100, "企業発行適格請求書 確認メッセージ")) {
+        asjChangeTab(<% cwStr(P_CON_TAB_TORIHIKI) %>);
+        $xObj.focus();
+        return false;
     }
 
     <%'割戻設定 入力チェック'%>
