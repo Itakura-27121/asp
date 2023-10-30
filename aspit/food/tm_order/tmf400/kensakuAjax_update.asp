@@ -723,7 +723,7 @@ Function afInsertTable_KigyoShiiresaki()
     If apblnDisplay_Invoice_DateZigyosyaNo Then
         xSql = xSql & ",[企業発行適格請求書_事業者登録番号出力適用日]"
     End If
-    
+
     xSql = xSql & ",[企業発行適格請求書_確認メッセージ]"
     xSql = xSql & ",[全銀フォーマット手数料区分]"
     xSql = xSql & ",[ﾕｰｻﾞID] "
