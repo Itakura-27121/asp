@@ -2262,6 +2262,20 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork(ByVal vcurKakeritsu)
         xSql = xSql & "         AND H_発注F.企業食材CD = WH_発注入力更新2014.食材CD"
         xSql = xSql & "         AND H_発注F.本部配送部門CD = WH_発注入力更新2014.配送部門CD"
         xSql = xSql & "         AND H_発注F.配送ﾊﾟﾀｰﾝCD = WH_発注入力更新2014.配送ﾊﾟﾀｰﾝCD"
+
+        '過去の発注の中で発注日が最新のもののみ抽出
+        xSql = xSql & "         AND H_発注F.発注日 = "
+        xSql = xSql & "             (SELECT MAX(発注日) FROM H_発注F WITH(INDEX(IDX_H_発注F1))"
+        xSql = xSql & "              WHERE H_発注F.企業CD = WH_発注入力更新2014.企業CD"
+        xSql = xSql & "                AND H_発注F.店舗CD = WH_発注入力更新2014.店舗CD"
+        xSql = xSql & "                AND H_発注F.部門CD = WH_発注入力更新2014.部門CD"
+        xSql = xSql & "                AND H_発注F.科目CD = CASE WHEN WH_発注入力更新2014.指定科目CD = WH_発注入力更新2014.科目CD THEN 0 ELSE WH_発注入力更新2014.指定科目CD END"
+        xSql = xSql & "                AND H_発注F.企業食材CD = WH_発注入力更新2014.食材CD"
+        xSql = xSql & "                AND H_発注F.本部配送部門CD = WH_発注入力更新2014.配送部門CD"
+        xSql = xSql & "                AND H_発注F.配送ﾊﾟﾀｰﾝCD = WH_発注入力更新2014.配送ﾊﾟﾀｰﾝCD"
+        xSql = xSql & "                AND H_発注F.発注締ﾌﾗｸﾞ = 1"
+        xSql = xSql & "             )"
+
         xSql = xSql & "         )"
         xSql = xSql & "    GROUP BY"
         xSql = xSql & "         企業CD"
