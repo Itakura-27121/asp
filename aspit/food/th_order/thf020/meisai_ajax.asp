@@ -60,6 +60,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 23.3.3   V2A9-447 発注支援システムにおける発注入力自動更新機能（s-1204） by 吉村
 '*              : Rev 23.3.31  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '*              : Rev 23.8.8  【保守対応】V2A9-872 発注入力　タイムアウトエラー（help-9959） by 松尾
+'*              : Rev 23.11.7  V2A9-450 レスポンス向上対応 第2フェーズ（s-1208） by 阿部
 '************************************************************************
 	'■変数宣言
 	Dim apProcessingResult	                                    '処理結果(P_CON_AJAX_RESULT_～～が格納される)
@@ -1696,6 +1697,7 @@ Function afUpdateWH_HatchuNyuryokuKoshin2014_CreateWork(ByVal vcurKakeritsu)
 '*              : Rev 17.4.24  No.17_010 【タイムアウト・内部エラー改善①、③】1SQLのI/Oを減らすため前回発注日更新のSQLを分割 by 吉村
 '*              : Rev 21.8.5   No.253 SESSIONID削除 AspitID追加 by 横尾
 '*              : Rev 21.9.3   端数処理の修正 by 鈴木
+'*              : Rev 23.11.7  V2A9-450 レスポンス向上対応 第2フェーズ（s-1208） by 阿部
 '************************************************************************
     Dim xSql
     Dim xTempCnt
