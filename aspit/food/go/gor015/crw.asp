@@ -16,6 +16,7 @@
 '*  機能概要        : 請求書のプレビュー画面を表示
 '*  備考            :
 '*  更新履歴        : 2023/06/27 Ver 23.6.27 V2A9-72 FC請求の適格請求書対応（s-1017） by 阿部
+'*                  : Rev 23.11.10 【保守対応】V2A9-974 【FC請求】課金対象仕入先で紐づいていない仕入先が請求書に表示される(help-10498) by tamura
 '************************************************************************
 %>
 <html>
@@ -1185,6 +1186,7 @@ Function afCreateWkSeikyuNo(apSeikyuNo)
 '*  戻り値      : True:成功、False:エラー発生
 '*  備考        :
 '*  更新履歴    : 2023/06/27 Ver 23.6.27 V2A9-72 FC請求の適格請求書対応（s-1017） by 阿部
+'*              : Rev 23.11.10 【保守対応】V2A9-974 【FC請求】課金対象仕入先で紐づいていない仕入先が請求書に表示される(help-10498) by tamura
 '************************************************************************
 Dim apFCZerCd	'請求元企業CD
 Dim apFCZeeCd	'FCｵｰﾅｰ企業CD
@@ -1587,7 +1589,7 @@ Dim xShiireTaxCalcUnitJudge '仕入分消費税計算単位の計算用
 	xSql = xSql & " INNER JOIN M_企業仕入先"
 	xSql = xSql & " ON W_対象店舗.企業CD=M_企業仕入先.企業CD AND M_店舗仕入先選択.仕入先CD=M_企業仕入先.仕入先CD"
 	
-	xSql = xSql & " AND M_企業仕入先.仕入先CD NOT IN (SELECT 仕入先CD FROM M_FC課金対象外仕入先 WHERE 企業CD= " & apFCZerCd & " AND FCｵｰﾅｰ企業CD = " & apFCZeeCd & ")"
+	xSql = xSql & " AND M_企業仕入先.仕入先CD NOT IN (SELECT 仕入先CD FROM M_FC課金対象外仕入先2023 WHERE 企業CD= " & apFCZerCd & " AND FCｵｰﾅｰ企業CD = " & apFCZeeCd & ")"
 	
 'DEBUG用
 'Response.Write vbCRLF & "店舗-仕入先データ<textarea name=""xSql"" cols=""120"" rows=""6"">" & xSql & "</textarea>"
