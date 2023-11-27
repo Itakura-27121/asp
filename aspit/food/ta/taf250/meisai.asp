@@ -1,4 +1,4 @@
-<!-- meisai.asp Rev 11.6.6 -->
+<!-- meisai.asp Rev 23.11.17 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -11,6 +11,7 @@
 '*  機能概要　　　: 明細を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 11.6.6 新規作成 by 橋本
+'*                : Rev 23.11.17 No.423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
 Dim apArrDataTbl()        'データ保存配列
 Dim apArrMeisaiTbl()      'データ保存配列(明細)
@@ -30,12 +31,15 @@ Sub asGetInitData()
 '*  引数　　　: 
 '*  備考　　　:
 '*  更新履歴　: Rev 11.6.6 新規作成 by 橋本
+'*            : Rev 23.11.17 No.423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************   
   Dim xStrMM        '月
   Dim xIntIdx       '添字
   
   '業態コード(セレクトボックス値は企業CD+業態CD)
   apIntGyotaiCd = Right(apStrSelGyotai,4)
+  '店舗コード
+  apIntTenpoCd = apStrSelTenpo
   '対象年度
   apIntTaisyoNendo = Cint(apStrSelNendo)
   
@@ -88,11 +92,12 @@ Function afGetM_Data()
 '*  戻り値　　: SQL_SUCCESS:データ取得,SQL_DATA_NONE:データ無し,SQL_NG:エラー
 '*  備考　　　:
 '*  更新履歴　: Rev 11.6.6 新規作成 by 橋本
+'*            : Rev 23.11.17 No.423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
   Dim xIntIdx             '添字
   Dim xIntIdy             '添字
   Dim xStrSql             'SQL文
-  Dim xStrRadioValue  '検索条件（金額or客数）         
+  Dim xStrRadioValue  '検索条件（金額or客数）
   
   '--*---*---ファイル検索--*---*---
   'SQL文作成
@@ -109,11 +114,21 @@ Function afGetM_Data()
     xStrSql = xStrSql & ",月" & xStrRadioValue & xIntIdx & _
                         ",月" & xStrRadioValue & "比率" & xIntIdx
   Next
-  xStrSql = xStrSql & " FROM M_月別売上比率" & _
-                      " WHERE 企業CD = " & apLngKigyoCd & _
-                      " AND 業態CD = " & apIntGyotaiCd & _
-                      " AND (年度 = '" & apIntTaisyoNendo & "'" & _
-                      " OR 年度 = '" & apIntTaisyoNendo-1 & "')"
+   
+  Select Case apStrRdoTanni
+    Case "1" 
+      xStrSql = xStrSql & " FROM M_月別売上比率" & _
+                          " WHERE 企業CD = " & apLngKigyoCd & _
+                          " AND 業態CD = " & apIntGyotaiCd & _
+                          " AND (年度 = '" & apIntTaisyoNendo & "'" & _
+                          " OR 年度 = '" & apIntTaisyoNendo-1 & "')"
+    Case "2" 
+      xStrSql = xStrSql & " FROM M_月別売上比率_店舗単位" & _
+                          " WHERE 企業CD = " & apLngKigyoCd & _
+                          " AND 店舗CD = " & apIntTenpoCd & _
+                          " AND (年度 = '" & apIntTaisyoNendo & "'" & _
+                          " OR 年度 = '" & apIntTaisyoNendo-1 & "')"
+  End Select
   
   'データ取得
   afGetM_Data = cfMkArraySearchData(xStrSql,apIntDataCnt,apArrDataTbl,False)
@@ -195,6 +210,7 @@ Sub asMakeMeisaiHTML()
 '*  引数　　　: 無し
 '*  備考　　　:
 '*  更新履歴　: Rev 11.6.6 新規作成 by 橋本
+'*            : Rev 23.11.17 No.423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
   'JavaScript文作成
   Call asCreateMeisaiJavascript
@@ -208,9 +224,15 @@ Sub asMakeMeisaiHTML()
         <td class="cell_left" width="220px">
            対象年度　： <%= apStrSelNendo %>年度
         </td>
-        <td class="cell_left" width="260px">
-           業態名　： <%= apStrSelGyotaiName %>
-        </td>
+        <% if Request("hidrdoKensaku") = "1" then %>
+            <td class="cell_left" id="idGyotaiName" width="260px">
+                業態名　： <%= apStrSelGyotaiName %>
+            </td>
+        <% else %>
+            <td class="cell_left" id="idTenpoName" width="260px">
+                店舗名　： <%= apStrSelTenpoName %>
+            </td>
+		<% end if %>
         <td class="cell_left" width="220px">
            検索条件　： <%= apStrRdoJyokenName %>
         </td>
@@ -322,7 +344,9 @@ Sub asMakeMeisaiHTML()
       <input type="hidden" name="hidNendoFlg" value="<%= apIntNendoFlg %>">
       <input type="hidden" name="hidGetudoFlg" value="<%= apIntGetudoFlg %>">
       <input type="hidden" name="hidSelGyotaiCd" value="<%= apStrSelGyotai %>">
-      <input type="hidden" name="hidSelGyotaiName" value="<%= apStrSelGyotaiName %>">
+      <input type="hidden" name="hidSelGyotaiName" value="<%= apStrSelGyotaiName %>">        
+      <input type="hidden" name="hidSelTenpoCd" value="<%= apStrSelTenpo %>">
+      <input type="hidden" name="hidSelTenpoName" value="<%= apStrSelTenpoName %>">
       <input type="hidden" id="hidTenpoCd"       name="hidTenpoCd" value="<%= apIntTenpoCd %>">
       <input type="hidden" id="selTenpoList"     name="selTenpoList" value="<%= Request("selTenpoList") %>">
       <input type="hidden" id="hidSelTenpoName"  name="hidSelTenpoName" value="<%= Request("hidSelTenpoName")%>">
@@ -357,6 +381,7 @@ Function afDataTouroku()
 '*  戻り値　　: 成功:true,失敗:false
 '*  備考　　　:
 '*  更新履歴　: Rev 11.6.6 新規作成 by 橋本
+'*            : Rev 23.11.17 No.423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
   Dim xIntCnt       'データ件数
   Dim xCurUriage    '当月売上格納領域
@@ -374,6 +399,8 @@ Function afDataTouroku()
   
   '業態コード
   apIntGyotaiCd = Right(Request("hidSelGyotaiCd"),4)
+  '店舗コード
+  apIntTenpoCd = Request("hidSelTenpoCd")
   '対象年度
   apIntTaisyoNendo = Cint(Request("selNendo"))
   
@@ -397,14 +424,22 @@ Function afDataTouroku()
   'トランザクション
   objConn.BeginTrans
   
-  '---------------------------------------------M_月別売上比率への登録更新処理
+  '---------------------------------------------M_月別売上比率またはM_月別売上比率_店舗単位への登録更新処理
   '--*---*---データ検索---*---*---
   'SQL文作成
-  xStrSQL = "SELECT 企業CD FROM M_月別売上比率 "
-  xStrSQL = xStrSQL & "WHERE 企業CD = " & apLngKigyoCd
-  xStrSQL = xStrSQL & " AND 業態CD = " & apIntGyotaiCd
-  xStrSQL = xStrSQL & " AND 年度 = " & apIntTaisyoNendo
-  
+  Select Case apStrRdoTanni
+    Case "1" 
+      xStrSQL = "SELECT 企業CD FROM M_月別売上比率 "
+      xStrSQL = xStrSQL & "WHERE 企業CD = " & apLngKigyoCd
+      xStrSQL = xStrSQL & " AND 業態CD = " & apIntGyotaiCd
+      xStrSQL = xStrSQL & " AND 年度 = " & apIntTaisyoNendo
+  Case "2" 
+      xStrSql = "SELECT 企業CD FROM M_月別売上比率_店舗単位 "
+      xStrSQL = xStrSQL & "WHERE 企業CD = " & apLngKigyoCd
+      xStrSQL = xStrSQL & " AND 店舗CD = " & apIntTenpoCd
+      xStrSQL = xStrSQL & " AND 年度 = " & apIntTaisyoNendo
+  End Select
+
   objRS.Open xStrSQL,objConn
   
   If err<>0 Then
@@ -418,8 +453,18 @@ Function afDataTouroku()
   
   If objRS.eof Then
     '--*---*---登録処理---*---*---
-    xStrSQL = "INSERT INTO M_月別売上比率 (" & _
-               "企業CD,業態CD,年度"
+    If apStrRdoTanni = "1" Then
+      xStrSQL = "INSERT INTO M_月別売上比率_店舗単位 ("
+    Else
+      xStrSQL = "INSERT INTO M_月別売上比率 ("
+    End If
+    xStrSQL = xStrSQL & "企業CD"
+    If apStrRdoTanni = "1" Then
+      xStrSQL = xStrSQL & ",店舗CD"
+    Else
+      xStrSQL = xStrSQL & ",業態CD"
+    End If
+    xStrSQL = xStrSQL & ",年度"
     For xIntIdx = 1 To 12 Step 1 
       xStrSQL = xStrSQL & ",月" & xStrJoken & Cstr(xIntIdx) & ",月" & xStrJoken & "比率" & Cstr(xIntIdx)
       xStrSQL = xStrSQL & ",月" & xStrNOTJoken & Cstr(xIntIdx) & ",月" & xStrNOTJoken & "比率" & Cstr(xIntIdx)
@@ -427,7 +472,7 @@ Function afDataTouroku()
     xStrSQL = xStrSQL & ",ﾕｰｻﾞID,更新日付"
     xStrSQL = xStrSQL & ") VALUES ("
     xStrSQL = xStrSQL & Session("wk_ComCD") & ","
-    xStrSQL = xStrSQL & apIntGyotaiCd & ","
+    xStrSQL = xStrSQL & xGyotaiOrTenpoCd & ","
     xStrSQL = xStrSQL & apIntTaisyoNendo 
     If Request("rdoJyoken") = "1" Then
       For xIntIdx = 0 To 11 Step 1    '金額 
@@ -460,7 +505,11 @@ Function afDataTouroku()
     End If
   Else
     '--*---*---更新処理---*---*---
-    xStrSQL = "UPDATE M_月別売上比率 SET "
+    If apStrRdoTanni = "1" Then
+      xStrSQL = "UPDATE M_月別売上比率 SET "
+    Else
+      xStrSQL = "UPDATE M_月別売上比率_店舗単位 SET "
+    End If
     If Request("rdoJyoken") = "1" Then
       For xIntIdx = 1 To 12 Step 1    '金額 
         xStrSQL = xStrSQL & "月金額" & Cstr(xIntIdx) & "=" & Ccur(trim(xCurUriage(xIntIdx-1)))
@@ -475,7 +524,11 @@ Function afDataTouroku()
     xStrSQL = xStrSQL & "ﾕｰｻﾞID = '" & Session("LogonID") & "',"
     xStrSQL = xStrSQL & "更新日付 = '" & cfSetDateTime() & "' "
     xStrSQL = xStrSQL & "WHERE 企業CD = " & apLngKigyoCd
-    xStrSQL = xStrSQL & " AND 業態CD = " & apIntGyotaiCd
+    If apStrRdoTanni = "1" Then
+      xStrSQL = xStrSQL & " AND 業態CD = " & apIntGyotaiCd
+    Else
+      xStrSQL = xStrSQL & " AND 店舗CD = " & apIntTenpoCd
+    End If
     xStrSQL = xStrSQL & " AND 年度 = " & apIntTaisyoNendo 
     
     objConn.EXECUTE xStrSQL,xIntCnt
