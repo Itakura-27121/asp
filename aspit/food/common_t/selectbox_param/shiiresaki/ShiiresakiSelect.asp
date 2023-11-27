@@ -140,8 +140,10 @@ End Function
 		    xSql = xSql & "(SELECT * FROM [M_店舗仕入先選択]"
 		    xSql = xSql & " WHERE [M_店舗仕入先選択].[企業CD] = [M_企業仕入先].[企業CD]"
 		    xSql = xSql & " AND [M_店舗仕入先選択].[仕入先CD] = [M_企業仕入先].[仕入先CD]"
-            xSql = xSql & " AND [M_店舗仕入先選択].[取引終了日] >= ?"
-            Call xParameterList.AddVarchar(vstrKitenDay,10)	'基点日
+            If CStr(vstrKitenDay) <> "" Then
+                xSql = xSql & " AND [M_店舗仕入先選択].[取引終了日] >= ?"
+                Call xParameterList.AddVarchar(vstrKitenDay,10)	'基点日
+            End If
             xSql = xSql & ")"
         End If
 	Else
@@ -164,7 +166,7 @@ End Function
 			xSql = xSql & " AND WK_店舗.店舗CD = [M_店舗仕入先選択].[店舗CD]"
 			xSql = xSql & ")"
 		End If
-        If vintShowNotTraded = 0 Then
+        If vintShowNotTraded = 0 And CStr(vstrKitenDay) <> "" Then
             xSql = xSql & " AND [M_店舗仕入先選択].[取引終了日] >= ?"
             Call xParameterList.AddVarchar(vstrKitenDay,10)	'基点日
         End If
