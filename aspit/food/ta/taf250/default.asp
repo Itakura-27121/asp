@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Revision 21.11.29 -->
+<!-- Revision 23.11.17 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -33,6 +33,7 @@
 '*  更新履歴    : Rev 11.6.6 新規作成 by 橋本
 '*              : Rev 14.10.21 includeファイルの変更  by 末永
 '*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11&21&23 by 吉村
+'*              : Rev 23.11.17 No.423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
 '定数宣言
 Const P_CON_TITLE = "月別売上比率入力"
@@ -75,6 +76,7 @@ Sub asMainInit()
 '*  引数        : 
 '*  備考        :
 '*  更新履歴    : Rev 11.6.6 新規作成 by 橋本
+'*              : Rev 23.11.17 No.423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
   Dim xStrSql       'SQL
   Dim xIntCnt       '件数
@@ -126,6 +128,13 @@ Sub asMainInit()
     Call cfCloseDatabase
     Exit Sub
   End If
+
+  '店舗リストデータ存在チェック
+  If Not cfIsExsistTenpoList(CInt(Right(Session("PROCID"),1)), apLngKigyoCd, Session("LOGONID"), 9, apStrKitenDay, False) Then
+    apIntDefault_ErrCd = 5
+    Call cfCloseDatabase
+    Exit Sub
+  End If
   
   '---*---*---業態取得(終了)---*---*---*---*---*---
   
@@ -163,14 +172,17 @@ Sub asMainInit()
   If apStrPhase = "TAF240" Then
     apStrResetSelNendo  = apStrSelNendo
     apStrResetRdoJyoken = apStrRdoJyoken
+    apStrResetRdoTanni  = apStrRdoTani
     apIntResetGyotaiCd  = Right("00000000" & apLngKigyoCd, 8) & Right("0000" & apStrSelGyotai, 4) 
   ElseIf apStrPhase = "" Then
     apStrResetSelNendo   = apStrNendo
     apStrResetRdoJyoken = "1"
+    apStrResetRdoTanni  = "1"
     apIntResetGyotaiCd = ""
   Else
     apStrResetSelNendo  = Request("hidResetNendo")
     apStrResetRdoJyoken = Request("hidResetRdoJyoken")
+    apStrResetRdoTanni  = Request("hidResetRdoTanni")
     apIntResetGyotaiCd  = Request("hidResetGyotaiCd")
   End If
 End Sub
@@ -237,7 +249,8 @@ End Sub
       // コマンドボタン表示制御
       $("#imgSearch").toggle(<%= apBlnImgSearchVisible %>);   
       $("#imgRtn").toggle(<%= apBlnImgRtnVisible %>);
-      $("#imgUpdate").toggle(<%= apBlnImgUpdateVisible %>);   
+      $("#imgUpdate").toggle(<%= apBlnImgUpdateVisible %>);
+      asSetItem();
     });
     
     <% If apIntDefault_ErrCd = 0 Or apIntDefault_ErrCd = 4 Then %>
