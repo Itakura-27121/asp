@@ -54,7 +54,7 @@ Sub asInitialize_Meisai()
 	End If
 	
 	'仕入先リストの存在チェック
-	If Not cfIsExistShiiresakiList_Param_2(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, P_CON_FlAG_ONLY_KIGYO, apblnConst_DebugMode) Then
+	If Not cfIsExistShiiresakiList_Param_4(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, P_CON_FlAG_ONLY_KIGYO, 0, 1, apblnConst_DebugMode) Then
 		apintDefault_ErrCd = 4
 		Exit Sub
 	End If
