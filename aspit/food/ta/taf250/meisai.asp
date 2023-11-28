@@ -21,6 +21,7 @@ Dim apStrDateN_T                  '対象期間TO
 Dim apIntGyotaiCd                 '業態ｺｰﾄﾞ
 Dim apIntTaisyoNendo            '対象年度
 Dim apArrTenpoInfo()      '店舗情報格納配列
+Dim apStrTenpoName        '店舗名
 
 Dim apstrTukibetuLinkFlg	'月別予算入力へのリンク表示有無判断
 
@@ -72,15 +73,12 @@ Sub asGetInitData()
 '*  引数　　　: 
 '*  備考　　　:
 '*  更新履歴　: Rev 11.6.6 新規作成 by 橋本
-'*            : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************   
   Dim xStrMM        '月
   Dim xIntIdx       '添字
   
   '業態コード(セレクトボックス値は企業CD+業態CD)
   apIntGyotaiCd = Right(apStrSelGyotai,4)
-  '店舗コード
-  apIntTenpoCd = apArrTenpoInfo(0,0)
   '対象年度
   apIntTaisyoNendo = Cint(apStrSelNendo)
   
@@ -166,7 +164,7 @@ Function afGetM_Data()
     Case "2" 
       xStrSql = xStrSql & " FROM M_月別売上比率_店舗単位" & _
                           " WHERE 企業CD = " & apLngKigyoCd & _
-                          " AND 店舗CD = " & apIntTenpoCd & _
+                          " AND 店舗CD = " & apArrTenpoInfo(0,0) & _
                           " AND (年度 = '" & apIntTaisyoNendo & "'" & _
                           " OR 年度 = '" & apIntTaisyoNendo-1 & "')"
   End Select
@@ -255,6 +253,10 @@ Sub asMakeMeisaiHTML()
   'JavaScript文作成
   Call asCreateMeisaiJavascript
 
+  If apStrRdoTanni = "2" Then
+    apStrSelTenpoName = apArrTenpoInfo(1,0)
+  End If
+
   Dim xIntIdx       '添字
 %>
 <div style="width:700px">
@@ -270,7 +272,7 @@ Sub asMakeMeisaiHTML()
             </td>
         <% else %>
             <td class="cell_left" id="idTenpoName" width="260px">
-                店舗名　： <%= apArrTenpoInfo(1,0) %>
+                店舗名　： <%= apStrSelTenpoName %>
             </td>
 		<% end if %>
         <td class="cell_left" width="220px">
@@ -385,7 +387,7 @@ Sub asMakeMeisaiHTML()
       <input type="hidden" name="hidGetudoFlg" value="<%= apIntGetudoFlg %>">
       <input type="hidden" name="hidSelGyotaiCd" value="<%= apStrSelGyotai %>">
       <input type="hidden" name="hidSelGyotaiName" value="<%= apStrSelGyotaiName %>">        
-      <input type="hidden" name="hidSelTenpoIdx" value="<%= apStrSelTenpo %>">
+      <input type="hidden" id="hidSelTenpoIdx" name="hidSelTenpoIdx" value="<%= apStrSelTenpo %>">
       <input type="hidden" id="selTenpoList"     name="selTenpoList" value="<%= Request("selTenpoList") %>">
       <input type="hidden" name="hidSearchDispFlg" value="1">
       <input type="hidden" name="hidPhase" value="<%= P_CON_UPDATE %>">
@@ -436,8 +438,6 @@ Function afDataTouroku()
   
   '業態コード
   apIntGyotaiCd = Right(Request("hidSelGyotaiCd"),4)
-  '店舗コード
-  apIntTenpoCd = apArrTenpoInfo(0,0)
   '対象年度
   apIntTaisyoNendo = Cint(Request("selNendo"))
   
@@ -473,7 +473,7 @@ Function afDataTouroku()
   Case "2" 
       xStrSql = "SELECT 企業CD FROM M_月別売上比率_店舗単位 "
       xStrSQL = xStrSQL & "WHERE 企業CD = " & apLngKigyoCd
-      xStrSQL = xStrSQL & " AND 店舗CD = " & apIntTenpoCd
+      xStrSQL = xStrSQL & " AND 店舗CD = " & apArrTenpoInfo(0,0)
       xStrSQL = xStrSQL & " AND 年度 = " & apIntTaisyoNendo
   End Select
 
@@ -564,7 +564,7 @@ Function afDataTouroku()
     If apStrRdoTanni = "1" Then
       xStrSQL = xStrSQL & " AND 業態CD = " & apIntGyotaiCd
     Else
-      xStrSQL = xStrSQL & " AND 店舗CD = " & apIntTenpoCd
+      xStrSQL = xStrSQL & " AND 店舗CD = " & apArrTenpoInfo(0,0)
     End If
     xStrSQL = xStrSQL & " AND 年度 = " & apIntTaisyoNendo 
     

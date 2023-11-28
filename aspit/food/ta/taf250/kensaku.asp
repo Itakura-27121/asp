@@ -216,7 +216,6 @@ Sub asSetSearchCondition()
       apStrSelGyotai = Request("hidSelGyotaiCd")
       apStrSelGyotaiName = Request("hidSelGyotaiName")
       apStrSelTenpo = Request("hidSelTenpoIdx")
-      apStrSelTenpoName = Request("hidSelTenpoName")
     End If
   Else
     apStrSelNendo = Request("selNendo")
@@ -231,7 +230,6 @@ Sub asSetSearchCondition()
     apStrSelGyotai = Request("hidSelGyotaiCd")
     apStrSelGyotaiName = Request("hidSelGyotaiName")
     apStrSelTenpo = Request("hidSelTenpoIdx")
-    apStrSelTenpoName = Request("hidSelTenpoName")
   End If
   
   '前画面からの遷移時
@@ -359,11 +357,10 @@ Sub asMakeHTML()
   <input type="hidden" name="hidGetudoFlg" value="<%= apIntGetudoFlg %>">
   <input type="hidden" id="hidSelGyotaiCd" name="hidSelGyotaiCd" value="<%= apStrSelGyotai %>">
   <input type="hidden" id="hidSelGyotaiName" name="hidSelGyotaiName" value="<%= apStrSelGyotaiName %>">
-  <input type="hidden" name="hidSelTenpoIdx" value="<%= apStrSelTenpo %>">
+  <input type="hidden" id="hidSelTenpoIdx" name="hidSelTenpoIdx" value="<%= apStrSelTenpo %>">
   <input type="hidden" id="hidRdoJyoKen"     name="hidRdoJyoKen" value="<%= Request("hidRdoJyoKen") %>">
   <input type="hidden" id="hidRdoTanni"     name="hidRdoTanni" value="<%= Request("hidRdoTanni") %>">
   <input type="hidden" id="selTenpoList"     name="selTenpoList" value="<%= Request("selTenpoList") %>">
-  <% '<input type="hidden" id="hidSelTenpoName"  name="hidSelTenpoName" value="<%= Request("hidSelTenpoName")% >">%>
   <input type="hidden" name="hidTenpoCnt" value="<%= apStrTenpoCnt %>">
   <input type="hidden" name="hidInputChk" value="0">
   <% 'リセット用hidden項目 %>

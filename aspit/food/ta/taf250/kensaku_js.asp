@@ -53,9 +53,10 @@ Sub asCreateKensakuJavascript()
     csSetCookie("SelectGyotaiName",$("input[name='hidSelGyotaiName']").val());
     asjGetTenpo();
     csSetCookie("SelTenpoList",$("#selTenpoList").val());
-    csSetCookie("SelTenpoName",$("#hidSelTenpoName").val());
     csSetCookie("RdoTanni",$("input[name='rdoTanni']:checked").val());
-    csSetCookie("SelectTenpo",$("input[name='hidSelTenpoIdx']").val());
+    csSetCookie("SelectTenpo",$("#hidSelTenpoIdx").val());
+    // ★★★ TODO ★★★（これではセットできない）
+    csSetCookie("SelTenpoName",apArrTenpoInfo(1,0));
   }
   
   //検索条件の保存(月別予算リンク選択時)
@@ -68,7 +69,7 @@ Sub asCreateKensakuJavascript()
     xArrCondition['rdoTanni']     = csGetCookie("RdoTanni");
     xArrCondition['rdoJyokenName'] = csGetCookie("RdoJyokenName");
     // ★★★ TODO ★★★（分岐が必要なのか）
-    if($("input[name='rdoTanni']:checked") = 1) {
+    if($("input[name='rdoTanni']:checked").val() == 1) {
         xArrCondition['selGyotaiList'] = csGetCookie("SelectGyotai");
         xArrCondition['selTenpo'] = 0;
     } else {
@@ -182,7 +183,7 @@ Sub asCreateKensakuJavascript()
   //店舗選択時
   function asjGetSelTenpoCode()
   {
-      $("input[name='hidSelTenpoIdx']").val($("#idTenpoSelector option:selected").val());
+      $("#hidSelTenpoIdx").val($("#idTenpoSelector option:selected").val());
   }
   
   //対象年度(テキストボックスの場合)入力チェック
