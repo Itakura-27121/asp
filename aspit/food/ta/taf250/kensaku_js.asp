@@ -55,7 +55,7 @@ Sub asCreateKensakuJavascript()
     csSetCookie("SelTenpoList",$("#selTenpoList").val());
     csSetCookie("SelTenpoName",$("#hidSelTenpoName").val());
     csSetCookie("RdoTanni",$("input[name='rdoTanni']:checked").val());
-    csSetCookie("SelectTenpo",$("input[name='hidSelTenpoCd']").val());
+    csSetCookie("SelectTenpo",$("input[name='hidSelTenpoIdx']").val());
   }
   
   //検索条件の保存(月別予算リンク選択時)
@@ -182,7 +182,7 @@ Sub asCreateKensakuJavascript()
   //店舗選択時
   function asjGetSelTenpoCode()
   {
-      $("input[name='hidSelTenpoCd']").val($("#idTenpoSelector option:selected").val());
+      $("input[name='hidSelTenpoIdx']").val($("#idTenpoSelector option:selected").val());
   }
   
   //対象年度(テキストボックスの場合)入力チェック

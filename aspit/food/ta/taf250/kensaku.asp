@@ -215,7 +215,7 @@ Sub asSetSearchCondition()
       apStrRdoJyokenName = Request("hidRdoJyoKen")
       apStrSelGyotai = Request("hidSelGyotaiCd")
       apStrSelGyotaiName = Request("hidSelGyotaiName")
-      apStrSelTenpo = Request("hidSelTenpoCd")
+      apStrSelTenpo = Request("hidSelTenpoIdx")
       apStrSelTenpoName = Request("hidSelTenpoName")
     End If
   Else
@@ -230,7 +230,7 @@ Sub asSetSearchCondition()
     apStrRdoJyokenName = Request("hidRdoJyoKen")
     apStrSelGyotai = Request("hidSelGyotaiCd")
     apStrSelGyotaiName = Request("hidSelGyotaiName")
-    apStrSelTenpo = Request("hidSelTenpoCd")
+    apStrSelTenpo = Request("hidSelTenpoIdx")
     apStrSelTenpoName = Request("hidSelTenpoName")
   End If
   
@@ -359,11 +359,9 @@ Sub asMakeHTML()
   <input type="hidden" name="hidGetudoFlg" value="<%= apIntGetudoFlg %>">
   <input type="hidden" id="hidSelGyotaiCd" name="hidSelGyotaiCd" value="<%= apStrSelGyotai %>">
   <input type="hidden" id="hidSelGyotaiName" name="hidSelGyotaiName" value="<%= apStrSelGyotaiName %>">
-  <input type="hidden" name="hidSelTenpoCd" value="<%= apStrSelTenpo %>">
-  <input type="hidden" name="hidSelTenpoName" value="<%= apStrSelTenpoName %>">
+  <input type="hidden" name="hidSelTenpoIdx" value="<%= apStrSelTenpo %>">
   <input type="hidden" id="hidRdoJyoKen"     name="hidRdoJyoKen" value="<%= Request("hidRdoJyoKen") %>">
   <input type="hidden" id="hidRdoTanni"     name="hidRdoTanni" value="<%= Request("hidRdoTanni") %>">
-  <input type="hidden" id="hidTenpoCd"       name="hidTenpoCd" value="<%= Request("hidTenpoCd") %>">
   <input type="hidden" id="selTenpoList"     name="selTenpoList" value="<%= Request("selTenpoList") %>">
   <% '<input type="hidden" id="hidSelTenpoName"  name="hidSelTenpoName" value="<%= Request("hidSelTenpoName")% >">%>
   <input type="hidden" name="hidTenpoCnt" value="<%= apStrTenpoCnt %>">

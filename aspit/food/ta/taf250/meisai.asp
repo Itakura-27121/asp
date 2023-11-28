@@ -20,10 +20,50 @@ Dim apStrDateN_F                  '対象期間FROM
 Dim apStrDateN_T                  '対象期間TO
 Dim apIntGyotaiCd                 '業態ｺｰﾄﾞ
 Dim apIntTaisyoNendo            '対象年度
-Dim apStrTenpoName        '店舗名称
+Dim apArrTenpoInfo()      '店舗情報格納配列
 
 Dim apstrTukibetuLinkFlg	'月別予算入力へのリンク表示有無判断
 
+
+Function asGetTenpoInfo()
+'************************************************************************
+'*  関数名      : Function asGetTenpoInfo() 
+'*  機能概要    : 店舗CD、店舗名称の取得()
+'*  引数        : 無し
+'*  戻り値      : True:成功,False:失敗
+'*  備考        :
+'*  更新履歴    : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
+'************************************************************************
+  Dim xStrSql
+  Dim xCnt			'件数
+
+  asGetTenpoInfo = False
+  
+    '店舗名称を取得
+    xStrSql = ""
+    xStrSql = xStrSql & "SELECT"
+    xStrSql = xStrSql & " [M_店舗].[店舗CD]"
+    xStrSql = xStrSql & " , [M_店舗].[店舗名称]"
+    xStrSql = xStrSql & " FROM [M_店舗] WITH(NOLOCK)"
+    xStrSql = xStrSql & " WHERE EXISTS "
+    xStrSql = xStrSql & "(SELECT * FROM "
+    xStrSql = xStrSql & "("
+    xStrSql = xStrSql & cfGetSelectedTenpoSubQuery(G_CON_FC_MODE_NORMAL, apLngKigyoCd, Session("LOGONID"), G_CON_TENPO_KBN_TENPO, apStrKitenDay, apLngKigyoCd, Request("hidSelTenpoIdx"))
+    xStrSql = xStrSql & ") AS WK_店舗"
+    xStrSql = xStrSql & " WHERE WK_店舗.企業CD = [M_店舗].[企業CD]"
+    xStrSql = xStrSql & " AND WK_店舗.店舗CD = [M_店舗].[店舗CD]"
+    xStrSql = xStrSql & ")"
+    
+    Select Case cfMkArraySearchData(xStrSql,xCnt,apArrTenpoInfo, False)
+    Case SQL_DATA_NONE, SQL_NG
+        apIntDefault_ErrCd = SQL_NG
+        Call csOutputLogTxt(Err.number, "asGetTenpoInfo(meisai.asp):" & Err.Description & "【SQL】" & xStrSql, "Error",Session("PROCID"))
+        Exit Function
+    End Select
+
+  asGetTenpoInfo = True
+    
+End Function
 
 Sub asGetInitData()
 '************************************************************************
@@ -40,7 +80,7 @@ Sub asGetInitData()
   '業態コード(セレクトボックス値は企業CD+業態CD)
   apIntGyotaiCd = Right(apStrSelGyotai,4)
   '店舗コード
-  apIntTenpoCd = apStrSelTenpo
+  apIntTenpoCd = apArrTenpoInfo(0,0)
   '対象年度
   apIntTaisyoNendo = Cint(apStrSelNendo)
   
@@ -203,44 +243,6 @@ Function afGetM_Data()
 
 End Function
 
-Function asGetTenpoName()
-'************************************************************************
-'*  関数名      : Function asGetTenpoName() 
-'*  機能概要    : 店舗名称の取得()
-'*  引数        : 無し
-'*  戻り値      : True:成功,False:失敗
-'*  備考        :
-'*  更新履歴    : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
-'************************************************************************
-  Dim xStrSql
-  
-  asGetTenpoName = False
-  
-    '店舗名称を取得
-    xStrSql = ""
-    xStrSql = xStrSql & "SELECT"
-    xStrSql = xStrSql & " [M_店舗].[店舗名称]"
-    xStrSql = xStrSql & " FROM [M_店舗] WITH(NOLOCK)"
-    xStrSql = xStrSql & " WHERE EXISTS "
-    xStrSql = xStrSql & "(SELECT * FROM "
-    xStrSql = xStrSql & "("
-    xStrSql = xStrSql & cfGetSelectedTenpoSubQuery(G_CON_FC_MODE_NORMAL, apLngKigyoCd, Session("LOGONID"), G_CON_TENPO_KBN_TENPO, apStrKitenDay, apLngKigyoCd, Request("hidSelTenpoCd"))
-    xStrSql = xStrSql & ") AS WK_店舗"
-    xStrSql = xStrSql & " WHERE WK_店舗.企業CD = [M_店舗].[企業CD]"
-    xStrSql = xStrSql & " AND WK_店舗.店舗CD = [M_店舗].[店舗CD]"
-    xStrSql = xStrSql & ")"
-    
-    Select Case cfGetSearchData(xStrSql, apStrTenpoName, False)
-    Case SQL_DATA_NONE, SQL_NG
-        apIntDefault_ErrCd = SQL_NG
-        Call csOutputLogTxt(Err.number, "GetTenpoName(meisai.asp):" & Err.Description & "【SQL】" & xStrSql, "Error",Session("PROCID"))
-        Exit Function
-    End Select
-
-  asGetTenpoName = True
-    
-End Function
-
 Sub asMakeMeisaiHTML()
 '************************************************************************
 '*  関数名　　: Sub asMakeMeisaiHTML()
@@ -268,7 +270,7 @@ Sub asMakeMeisaiHTML()
             </td>
         <% else %>
             <td class="cell_left" id="idTenpoName" width="260px">
-                店舗名　： <%= apStrTenpoName %>
+                店舗名　： <%= apArrTenpoInfo(1,0) %>
             </td>
 		<% end if %>
         <td class="cell_left" width="220px">
@@ -383,11 +385,8 @@ Sub asMakeMeisaiHTML()
       <input type="hidden" name="hidGetudoFlg" value="<%= apIntGetudoFlg %>">
       <input type="hidden" name="hidSelGyotaiCd" value="<%= apStrSelGyotai %>">
       <input type="hidden" name="hidSelGyotaiName" value="<%= apStrSelGyotaiName %>">        
-      <input type="hidden" name="hidSelTenpoCd" value="<%= apStrSelTenpo %>">
-      <input type="hidden" name="hidSelTenpoName" value="<%= apStrTenpoName %>">
-      <input type="hidden" id="hidTenpoCd"       name="hidTenpoCd" value="<%= apIntTenpoCd %>">
+      <input type="hidden" name="hidSelTenpoIdx" value="<%= apStrSelTenpo %>">
       <input type="hidden" id="selTenpoList"     name="selTenpoList" value="<%= Request("selTenpoList") %>">
-      <input type="hidden" id="hidSelTenpoName"  name="hidSelTenpoName" value="<%= Request("hidSelTenpoName")%>">
       <input type="hidden" name="hidSearchDispFlg" value="1">
       <input type="hidden" name="hidPhase" value="<%= P_CON_UPDATE %>">
       <input type="hidden" name="hidInputChk" value="0">
@@ -438,7 +437,7 @@ Function afDataTouroku()
   '業態コード
   apIntGyotaiCd = Right(Request("hidSelGyotaiCd"),4)
   '店舗コード
-  apIntTenpoCd = Request("hidSelTenpoCd")
+  apIntTenpoCd = apArrTenpoInfo(0,0)
   '対象年度
   apIntTaisyoNendo = Cint(Request("selNendo"))
   
