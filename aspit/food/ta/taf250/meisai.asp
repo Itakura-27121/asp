@@ -11,7 +11,7 @@
 '*  機能概要　　　: 明細を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 11.6.6 新規作成 by 橋本
-'*                : Rev 23.11.17 No.423 店舗単位の売上比率入力対応  by 鷺山
+'*                : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
 Dim apArrDataTbl()        'データ保存配列
 Dim apArrMeisaiTbl()      'データ保存配列(明細)
@@ -20,6 +20,7 @@ Dim apStrDateN_F                  '対象期間FROM
 Dim apStrDateN_T                  '対象期間TO
 Dim apIntGyotaiCd                 '業態ｺｰﾄﾞ
 Dim apIntTaisyoNendo            '対象年度
+Dim apStrTenpoName        '店舗名称
 
 Dim apstrTukibetuLinkFlg	'月別予算入力へのリンク表示有無判断
 
@@ -31,7 +32,7 @@ Sub asGetInitData()
 '*  引数　　　: 
 '*  備考　　　:
 '*  更新履歴　: Rev 11.6.6 新規作成 by 橋本
-'*            : Rev 23.11.17 No.423 店舗単位の売上比率入力対応  by 鷺山
+'*            : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************   
   Dim xStrMM        '月
   Dim xIntIdx       '添字
@@ -92,7 +93,7 @@ Function afGetM_Data()
 '*  戻り値　　: SQL_SUCCESS:データ取得,SQL_DATA_NONE:データ無し,SQL_NG:エラー
 '*  備考　　　:
 '*  更新履歴　: Rev 11.6.6 新規作成 by 橋本
-'*            : Rev 23.11.17 No.423 店舗単位の売上比率入力対応  by 鷺山
+'*            : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
   Dim xIntIdx             '添字
   Dim xIntIdy             '添字
@@ -202,6 +203,43 @@ Function afGetM_Data()
 
 End Function
 
+Function asGetTenpoName()
+'************************************************************************
+'*  関数名      : Function asGetTenpoName() 
+'*  機能概要    : 店舗名称の取得()
+'*  引数        : 無し
+'*  戻り値      : True:成功,False:失敗
+'*  備考        :
+'*  更新履歴    : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
+'************************************************************************
+  Dim xStrSql
+  
+  asGetTenpoName = False
+  
+    '店舗名称を取得
+    xStrSql = ""
+    xStrSql = xStrSql & "SELECT"
+    xStrSql = xStrSql & " [M_店舗].[店舗名称]"
+    xStrSql = xStrSql & " FROM [M_店舗] WITH(NOLOCK)"
+    xStrSql = xStrSql & " WHERE EXISTS "
+    xStrSql = xStrSql & "(SELECT * FROM "
+    xStrSql = xStrSql & "("
+    xStrSql = xStrSql & cfGetSelectedTenpoSubQuery(G_CON_FC_MODE_NORMAL, apLngKigyoCd, Session("LOGONID"), G_CON_TENPO_KBN_TENPO, apStrKitenDay, apLngKigyoCd, Request("hidSelTenpoCd"))
+    xStrSql = xStrSql & ") AS WK_店舗"
+    xStrSql = xStrSql & " WHERE WK_店舗.企業CD = [M_店舗].[企業CD]"
+    xStrSql = xStrSql & " AND WK_店舗.店舗CD = [M_店舗].[店舗CD]"
+    xStrSql = xStrSql & ")"
+    
+    Select Case cfGetSearchData(xStrSql, apStrTenpoName, False)
+    Case SQL_DATA_NONE, SQL_NG
+        apIntDefault_ErrCd = SQL_NG
+        Call csOutputLogTxt(Err.number, "GetTenpoName(meisai.asp):" & Err.Description & "【SQL】" & xStrSql, "Error",Session("PROCID"))
+        Exit Function
+    End Select
+
+  asGetTenpoName = True
+    
+End Function
 
 Sub asMakeMeisaiHTML()
 '************************************************************************
@@ -210,7 +248,7 @@ Sub asMakeMeisaiHTML()
 '*  引数　　　: 無し
 '*  備考　　　:
 '*  更新履歴　: Rev 11.6.6 新規作成 by 橋本
-'*            : Rev 23.11.17 No.423 店舗単位の売上比率入力対応  by 鷺山
+'*            : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
   'JavaScript文作成
   Call asCreateMeisaiJavascript
@@ -224,13 +262,13 @@ Sub asMakeMeisaiHTML()
         <td class="cell_left" width="220px">
            対象年度　： <%= apStrSelNendo %>年度
         </td>
-        <% if Request("hidrdoKensaku") = "1" then %>
+        <% if apStrRdoTanni = "1" then %>
             <td class="cell_left" id="idGyotaiName" width="260px">
                 業態名　： <%= apStrSelGyotaiName %>
             </td>
         <% else %>
             <td class="cell_left" id="idTenpoName" width="260px">
-                店舗名　： <%= apStrSelTenpoName %>
+                店舗名　： <%= apStrTenpoName %>
             </td>
 		<% end if %>
         <td class="cell_left" width="220px">
@@ -346,7 +384,7 @@ Sub asMakeMeisaiHTML()
       <input type="hidden" name="hidSelGyotaiCd" value="<%= apStrSelGyotai %>">
       <input type="hidden" name="hidSelGyotaiName" value="<%= apStrSelGyotaiName %>">        
       <input type="hidden" name="hidSelTenpoCd" value="<%= apStrSelTenpo %>">
-      <input type="hidden" name="hidSelTenpoName" value="<%= apStrSelTenpoName %>">
+      <input type="hidden" name="hidSelTenpoName" value="<%= apStrTenpoName %>">
       <input type="hidden" id="hidTenpoCd"       name="hidTenpoCd" value="<%= apIntTenpoCd %>">
       <input type="hidden" id="selTenpoList"     name="selTenpoList" value="<%= Request("selTenpoList") %>">
       <input type="hidden" id="hidSelTenpoName"  name="hidSelTenpoName" value="<%= Request("hidSelTenpoName")%>">
@@ -381,7 +419,7 @@ Function afDataTouroku()
 '*  戻り値　　: 成功:true,失敗:false
 '*  備考　　　:
 '*  更新履歴　: Rev 11.6.6 新規作成 by 橋本
-'*            : Rev 23.11.17 No.423 店舗単位の売上比率入力対応  by 鷺山
+'*            : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
   Dim xIntCnt       'データ件数
   Dim xCurUriage    '当月売上格納領域
@@ -454,15 +492,15 @@ Function afDataTouroku()
   If objRS.eof Then
     '--*---*---登録処理---*---*---
     If apStrRdoTanni = "1" Then
-      xStrSQL = "INSERT INTO M_月別売上比率_店舗単位 ("
-    Else
       xStrSQL = "INSERT INTO M_月別売上比率 ("
+    Else
+      xStrSQL = "INSERT INTO M_月別売上比率_店舗単位 ("
     End If
     xStrSQL = xStrSQL & "企業CD"
     If apStrRdoTanni = "1" Then
-      xStrSQL = xStrSQL & ",店舗CD"
-    Else
       xStrSQL = xStrSQL & ",業態CD"
+    Else
+      xStrSQL = xStrSQL & ",店舗CD"
     End If
     xStrSQL = xStrSQL & ",年度"
     For xIntIdx = 1 To 12 Step 1 

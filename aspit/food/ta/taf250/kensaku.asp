@@ -11,7 +11,7 @@
 '*  機能概要　　: 検索条件を表示
 '*  備考　　　　:
 '*  更新履歴　　: Rev 11.6.6 新規作成 by 橋本
-'*              : Rev 23.11.17 No.423 店舗単位の売上比率入力対応  by 鷺山
+'*              : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
 
 '変数宣言
@@ -36,7 +36,6 @@ Dim apStrRdoJyoken      '検索条件(ラジオボタン)
 Dim apIntSelTenpCd      '検索条件(店舗コード)    
 Dim apStrRdoTanni       '検索条件(検索単位：ラジオボタン)
 Dim apStrRdoJyokenName  '検索条件表示名
-Dim apStrRdoTanniName   '検索条件表示名（検索単位）
 Dim apStrSelGyotai      '検索条件(業態)
 Dim apStrSelGyotaiName  '検索条件(業態名)
 Dim apStrSelTenpo       '検索条件(店舗)
@@ -167,7 +166,7 @@ Sub asSetSearchCondition()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴　　: Rev 11.6.29 新規作成 by 橋本
-'*              : Rev 23.11.17 No.423 店舗単位の売上比率入力対応  by 鷺山
+'*              : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
   Dim xArr
 
@@ -216,7 +215,6 @@ Sub asSetSearchCondition()
       apStrRdoJyokenName = Request("hidRdoJyoKen")
       apStrSelGyotai = Request("hidSelGyotaiCd")
       apStrSelGyotaiName = Request("hidSelGyotaiName")
-      apStrRdoTanniName = Request("hidRdoTanni")
       apStrSelTenpo = Request("hidSelTenpoCd")
       apStrSelTenpoName = Request("hidSelTenpoName")
     End If
@@ -232,7 +230,6 @@ Sub asSetSearchCondition()
     apStrRdoJyokenName = Request("hidRdoJyoKen")
     apStrSelGyotai = Request("hidSelGyotaiCd")
     apStrSelGyotaiName = Request("hidSelGyotaiName")
-    apStrRdoTanniName = Request("hidRdoTanni")
     apStrSelTenpo = Request("hidSelTenpoCd")
     apStrSelTenpoName = Request("hidSelTenpoName")
   End If
@@ -260,7 +257,7 @@ Sub asMakeHTML()
 '*  引数　　　: 無し
 '*  備考　　　:
 '*  更新履歴　: Rev 11.6.6 新規作成 by 橋本
-'*            : Rev 23.11.17 No.423 店舗単位の売上比率入力対応  by 鷺山
+'*            : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
   '検索画面用Javascript作成
   Call asCreateKensakuJavascript
@@ -321,11 +318,10 @@ Sub asMakeHTML()
         検索単位
       </td>
       <td class="cell_field tbl_border">
-        <input type="radio" id="rdoTanni1" name="rdoTanni" value="1" onclick="hidrdoKensaku.value = this.value; asSetItem();" <% If apStrRdoTanni = "1" Then Response.Write "checked" End If %>>
+        <input type="radio" id="rdoTanni1" name="rdoTanni" value="1" onclick="asOnClickRdoTanni(1);" <% If apStrRdoTanni = "1" Then Response.Write "checked" End If %>>
         <label for="rdoTanni1">業態</label>
-        <input type="radio" id="rdoTanni2" name="rdoTanni" value="2" onclick="hidrdoKensaku.value = this.value; asSetItem();" <% If apStrRdoTanni = "2" Then Response.Write "checked" End If %>>
+        <input type="radio" id="rdoTanni2" name="rdoTanni" value="2" onclick="asOnClickRdoTanni(2);" <% If apStrRdoTanni = "2" Then Response.Write "checked" End If %>>
         <label for="rdoTanni2">店舗</label>
-        <input type="hidden" id="hidrdoKensaku" name="hidrdoKensaku">
       </td>
     </tr>
     <tr id="idSelTanniGyotai">
@@ -389,7 +385,7 @@ Sub asMakeHTML()
   <input type="hidden" id="idSelect_Common_Mode"         name="Select_Common_Mode"         value="<%= CInt(Right(Session("PROCID"),1))%>">
   <input type="hidden" id="idSelect_Common_LogonKigyoCd" name="Select_Common_LogonKigyoCd" value="<%= apLngKigyoCd%>">
   <input type="hidden" id="idSelect_Common_LogonUserId"  name="Select_Common_LogonUserId"  value="<%= Session("LOGONID") %>">
-  <input type="hidden" id="idSelect_Common_TenpoKubun"   name="Select_Common_TenpoKubun"   value="9">
+  <input type="hidden" id="idSelect_Common_TenpoKubun"   name="Select_Common_TenpoKubun"   value="0">
   <input type="hidden" id="idSelect_Common_KitenDay"     name="Select_Common_KitenDay"     value="<%= apStrKitenDay%>">
   <input type="hidden" id="idSelect_Gyotai_InitValue"    name="Select_Gyotai_InitValue"    value="<%= apStrSelGyotai %>">
   <input type="hidden" id="idSelect_Gyotai_FlagNoSelect" name="Select_Gyotai_FlagNoSelect" value="0">

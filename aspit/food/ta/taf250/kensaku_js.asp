@@ -4,7 +4,7 @@
 '*  機能概要　　　: 検索画面JavaScript関数
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 11.6.6 新規作成 by 橋本
-'*                : Rev 23.11.17 No.423 店舗単位の売上比率入力対応  by 鷺山
+'*                : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
 
 Sub asCreateKensakuJavascript()
@@ -14,7 +14,7 @@ Sub asCreateKensakuJavascript()
 '*  引数　　　: 無し
 '*  備考　　　:
 '*  更新履歴　: Rev 11.6.6 新規作成 by 橋本
-'*            : Rev 23.11.17 No.423 店舗単位の売上比率入力対応  by 鷺山
+'*            : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
 %>
   
@@ -30,7 +30,7 @@ Sub asCreateKensakuJavascript()
     {
       asjGetRadioText();
       asjGetSelGyotaiText();
-      asjGetSelTenpoText();
+      asjGetSelTenpoCode();
       //asjSetCondition();
       $("input[name='hidPhase']").val("<%= P_CON_SEARCH %>");
       $("input[name='hidSearchDispFlg']").val("1");
@@ -152,7 +152,7 @@ Sub asCreateKensakuJavascript()
           //検索条件
           $("#rdoJyoKen" + $("#hidResetRdoJyoken").val()).prop("checked", true);
           //検索単位
-          $("input[name=rdoTanni]").val([$("#hidResetRdoTanni").val()]).prop("checked", true);
+          $("input[name=rdoTanni]").val([$("#hidResetRdoTanni").val()]);
           //業態
           if($("#hidResetGyotaiCd").val() == "")
           {
@@ -169,8 +169,6 @@ Sub asCreateKensakuJavascript()
   function asjGetRadioText()
   {
       $("#hidRdoJyoKen").val($("label[for='"+$("input:radio[name='rdoJyoken']:checked").attr("id")+"']").text());
-      // ★★★ TODO ★★★（要否確認）
-      //$("#hidRdoTanni").val($("label[for='"+$("input:radio[name='rdoTanni']:checked").attr("id")+"']").text());
   }
   
   //業態選択時
@@ -182,12 +180,9 @@ Sub asCreateKensakuJavascript()
   }
 
   //店舗選択時
-  function asjGetSelTenpoText()
+  function asjGetSelTenpoCode()
   {
-  	// ★★★ TODO ★★★（要否確認）
       $("input[name='hidSelTenpoCd']").val($("#idTenpoSelector option:selected").val());
-      $("input[name='hidSelTenpoName']").val($("#idTenpoSelector option:selected").text());
-      $("*[name=idFcTenpoSelect_TenpoInitialValue]").val($("#idTenpoSelector option:selected").val());
   }
   
   //対象年度(テキストボックスの場合)入力チェック
@@ -227,23 +222,24 @@ Sub asCreateKensakuJavascript()
   }
       
   //検索条件ﾗｼﾞｵﾎﾞﾀﾝ切替時
-  function asSetItem() {
-      if (frmSearch.hidrdoKensaku.value == "" ){
-        frmSearch.hidrdoKensaku.value = csGetCookie("RdoTanni");
-      }
-      switch (parseInt(frmSearch.hidrdoKensaku.value)) {
-          
-          //業態名・店舗名の表示切替
-          case 1:
-              $("#idSelTanniGyotai").show();
-              $("#idSelTanniTenpo").hide();
-              break;
-          case 2:
-              $("#idSelTanniGyotai").hide();
-              $("#idSelTanniTenpo").show();
-              break;
-      }
-  }
+  function asOnClickRdoTanni(value)
+  {
+     if (value == "" ){
+        value = csGetCookie("RdoTanni");
+     }
+     switch (parseInt(value))
+     {
+       //業態名・店舗名の表示切替
+       case 1:
+         $("#idSelTanniGyotai").show();
+         $("#idSelTanniTenpo").hide();
+         break;
+       case 2:
+         $("#idSelTanniGyotai").hide();
+         $("#idSelTanniTenpo").show();
+         break;
+     }
+  } 
   -->
   </script>
 <%
