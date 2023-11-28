@@ -33,7 +33,7 @@
 '*  更新履歴    : Rev 11.6.6 新規作成 by 橋本
 '*              : Rev 14.10.21 includeファイルの変更  by 末永
 '*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11&21&23 by 吉村
-'*              : Rev 23.11.17 No.423 店舗単位の売上比率入力対応  by 鷺山
+'*              : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
 '定数宣言
 Const P_CON_TITLE = "月別売上比率入力"
@@ -76,7 +76,7 @@ Sub asMainInit()
 '*  引数        : 
 '*  備考        :
 '*  更新履歴    : Rev 11.6.6 新規作成 by 橋本
-'*              : Rev 23.11.17 No.423 店舗単位の売上比率入力対応  by 鷺山
+'*              : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
   Dim xStrSql       'SQL
   Dim xIntCnt       '件数
@@ -152,6 +152,8 @@ Sub asMainInit()
     If apStrSearchFlg <> "0" And apStrSearchFlg <> "" Then
       Call asGetInitData
       Call afGetM_Data
+      '店舗名称取得
+      Call asGetTenpoName
     End If    
   End If
   
@@ -250,7 +252,7 @@ End Sub
       $("#imgSearch").toggle(<%= apBlnImgSearchVisible %>);   
       $("#imgRtn").toggle(<%= apBlnImgRtnVisible %>);
       $("#imgUpdate").toggle(<%= apBlnImgUpdateVisible %>);
-      asSetItem();
+      asOnClickRdoTanni($("input[name='rdoTanni']:checked").val());
     });
     
     <% If apIntDefault_ErrCd = 0 Or apIntDefault_ErrCd = 4 Then %>
