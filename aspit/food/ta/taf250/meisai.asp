@@ -20,8 +20,9 @@ Dim apStrDateN_F                  '‘ÎÛŠúŠÔFROM
 Dim apStrDateN_T                  '‘ÎÛŠúŠÔTO
 Dim apIntGyotaiCd                 '‹Æ‘Ôº°ÄŞ
 Dim apIntTaisyoNendo            '‘ÎÛ”N“x
-Dim apArrTenpoInfo()      '“X•Üî•ñŠi”[”z—ñ
-Dim apStrTenpoName        '“X•Ü–¼
+'Function asGetTenpoInfo()‚Åæ“¾
+Dim aplngTenpoCd          '“X•ÜCD
+Dim apstrTenpoName        '“X•Ü–¼Ì
 
 Dim apstrTukibetuLinkFlg	'Œ•Ê—\Z“ü—Í‚Ö‚ÌƒŠƒ“ƒN•\¦—L–³”»’f
 
@@ -35,32 +36,47 @@ Function asGetTenpoInfo()
 '*  ”õl        :
 '*  XV—š—ğ    : Rev 23.11.17 V2A9-423 “X•Ü’PˆÊ‚Ì”„ã”ä—¦“ü—Í‘Î‰  by ëR
 '************************************************************************
-  Dim xStrSql
-  Dim xCnt			'Œ”
+  Dim xSql
+  Dim xTmpTbl()
+  Dim xTmpCnt
+
+  If apStrSelTenpoIdx = "" Then
+    If apStrSelTenpo = "" Then
+      apStrSelTenpoIdx = Request("hidSelTenpoIdx")
+    Else
+      apStrSelTenpoIdx = apStrSelTenpo
+    End If
+  End If
 
   asGetTenpoInfo = False
-  
-    '“X•Ü–¼Ì‚ğæ“¾
-    xStrSql = ""
-    xStrSql = xStrSql & "SELECT"
-    xStrSql = xStrSql & " [M_“X•Ü].[“X•ÜCD]"
-    xStrSql = xStrSql & " , [M_“X•Ü].[“X•Ü–¼Ì]"
-    xStrSql = xStrSql & " FROM [M_“X•Ü] WITH(NOLOCK)"
-    xStrSql = xStrSql & " WHERE EXISTS "
-    xStrSql = xStrSql & "(SELECT * FROM "
-    xStrSql = xStrSql & "("
-    xStrSql = xStrSql & cfGetSelectedTenpoSubQuery(G_CON_FC_MODE_NORMAL, apLngKigyoCd, Session("LOGONID"), G_CON_TENPO_KBN_TENPO, apStrKitenDay, apLngKigyoCd, Request("hidSelTenpoIdx"))
-    xStrSql = xStrSql & ") AS WK_“X•Ü"
-    xStrSql = xStrSql & " WHERE WK_“X•Ü.Šé‹ÆCD = [M_“X•Ü].[Šé‹ÆCD]"
-    xStrSql = xStrSql & " AND WK_“X•Ü.“X•ÜCD = [M_“X•Ü].[“X•ÜCD]"
-    xStrSql = xStrSql & ")"
+
+  xSql = ""
+  xSql = xSql & "SELECT"
+  xSql = xSql & " [M_“X•Ü].[“X•ÜCD]"
+  xSql = xSql & " , [M_“X•Ü].[“X•Ü–¼Ì]"
+  xSql = xSql & " FROM [M_“X•Ü] WITH(NOLOCK)"
+  xSql = xSql & " WHERE EXISTS "
+  xSql = xSql & "(SELECT * FROM "
+  xSql = xSql & "("
+  xSql = xSql & cfGetSelectedTenpoSubQuery(G_CON_FC_MODE_NORMAL, apLngKigyoCd, Session("LOGONID"), G_CON_TENPO_KBN_TENPO, apStrKitenDay, apLngKigyoCd, apStrSelTenpoIdx)
+  xSql = xSql & ") AS WK_“X•Ü"
+  xSql = xSql & " WHERE WK_“X•Ü.Šé‹ÆCD = [M_“X•Ü].[Šé‹ÆCD]"
+  xSql = xSql & " AND WK_“X•Ü.“X•ÜCD = [M_“X•Ü].[“X•ÜCD]"
+  xSql = xSql & ")"
     
-    Select Case cfMkArraySearchData(xStrSql,xCnt,apArrTenpoInfo, False)
-    Case SQL_DATA_NONE, SQL_NG
-        apIntDefault_ErrCd = SQL_NG
-        Call csOutputLogTxt(Err.number, "asGetTenpoInfo(meisai.asp):" & Err.Description & "ySQLz" & xStrSql, "Error",Session("PROCID"))
-        Exit Function
-    End Select
+  Select Case cfMkArraySearchData(xSql, xTmpCnt, xTmpTbl, False)
+  Case SQL_SUCCESS
+    aplngTenpoCd   = CLng(xTmpTbl(0, 0))
+    apstrTenpoName = CStr(xTmpTbl(1, 0))
+  Case SQL_DATA_NONE
+    'ƒf[ƒ^–³‚µ‚ğƒGƒ‰[‚Æ‚·‚é
+    Call csOutputLogTxt(err.number, "asGetTenpoInfo(meisai.asp):SQL_DATA_NONEySQLz" & xSql, "Error", Session("PROCID"))
+    Exit Function
+  Case Else
+    'SQL_NG
+    Call csOutputLogTxt(err.number, "asGetTenpoInfo(meisai.asp):" & err.Description & "ySQLz" & xSql, "Error", Session("PROCID"))
+    Exit Function
+  End Select
 
   asGetTenpoInfo = True
     
@@ -135,7 +151,7 @@ Function afGetM_Data()
 '************************************************************************
   Dim xIntIdx             '“Yš
   Dim xIntIdy             '“Yš
-  Dim xStrSql             'SQL•¶
+  Dim xSql             'SQL•¶
   Dim xStrRadioValue  'ŒŸõğŒi‹àŠzor‹q”j
   
   '--*---*---ƒtƒ@ƒCƒ‹ŒŸõ--*---*---
@@ -148,29 +164,29 @@ Function afGetM_Data()
   
   'ƒGƒ‰[‚àŸ‚ÌƒXƒeƒbƒv‚Öi‚Ş
   On Error Resume Next
-  xStrSql = "SELECT ”N“x" 
+  xSql = "SELECT ”N“x" 
   For xIntIdx = 1 To 12 Step 1
-    xStrSql = xStrSql & ",Œ" & xStrRadioValue & xIntIdx & _
+    xSql = xSql & ",Œ" & xStrRadioValue & xIntIdx & _
                         ",Œ" & xStrRadioValue & "”ä—¦" & xIntIdx
   Next
    
   Select Case apStrRdoTanni
     Case "1" 
-      xStrSql = xStrSql & " FROM M_Œ•Ê”„ã”ä—¦" & _
+      xSql = xSql & " FROM M_Œ•Ê”„ã”ä—¦" & _
                           " WHERE Šé‹ÆCD = " & apLngKigyoCd & _
                           " AND ‹Æ‘ÔCD = " & apIntGyotaiCd & _
                           " AND (”N“x = '" & apIntTaisyoNendo & "'" & _
                           " OR ”N“x = '" & apIntTaisyoNendo-1 & "')"
     Case "2" 
-      xStrSql = xStrSql & " FROM M_Œ•Ê”„ã”ä—¦_“X•Ü’PˆÊ" & _
+      xSql = xSql & " FROM M_Œ•Ê”„ã”ä—¦_“X•Ü’PˆÊ" & _
                           " WHERE Šé‹ÆCD = " & apLngKigyoCd & _
-                          " AND “X•ÜCD = " & apArrTenpoInfo(0,0) & _
+                          " AND “X•ÜCD = " & aplngTenpoCd & _
                           " AND (”N“x = '" & apIntTaisyoNendo & "'" & _
                           " OR ”N“x = '" & apIntTaisyoNendo-1 & "')"
   End Select
   
   'ƒf[ƒ^æ“¾
-  afGetM_Data = cfMkArraySearchData(xStrSql,apIntDataCnt,apArrDataTbl,False)
+  afGetM_Data = cfMkArraySearchData(xSql,apIntDataCnt,apArrDataTbl,False)
   
   '--*---*---WK—Ìˆæ‚Öƒf[ƒ^Ši”[--*---*---
   Select Case afGetM_Data
@@ -222,7 +238,7 @@ Function afGetM_Data()
     Next
   Case SQL_NG
     apIntDefault_ErrCd = SQL_NG
-    apStrDetail = "afGetM_Data(meisai.asp):" & ERR.DESCRIPTION & "ySQLz" & xStrSql
+    apStrDetail = "afGetM_Data(meisai.asp):" & ERR.DESCRIPTION & "ySQLz" & xSql
     Call csOutputLogTxt(ERR.NUMBER, apStrDetail, "Error", P_CON_LOG_NAME)
   End Select
 
@@ -254,7 +270,7 @@ Sub asMakeMeisaiHTML()
   Call asCreateMeisaiJavascript
 
   If apStrRdoTanni = "2" Then
-    apStrSelTenpoName = apArrTenpoInfo(1,0)
+    apStrSelTenpoName = apstrTenpoName
   End If
 
   Dim xIntIdx       '“Yš
@@ -471,9 +487,9 @@ Function afDataTouroku()
       xStrSQL = xStrSQL & " AND ‹Æ‘ÔCD = " & apIntGyotaiCd
       xStrSQL = xStrSQL & " AND ”N“x = " & apIntTaisyoNendo
   Case "2" 
-      xStrSql = "SELECT Šé‹ÆCD FROM M_Œ•Ê”„ã”ä—¦_“X•Ü’PˆÊ "
+      xSql = "SELECT Šé‹ÆCD FROM M_Œ•Ê”„ã”ä—¦_“X•Ü’PˆÊ "
       xStrSQL = xStrSQL & "WHERE Šé‹ÆCD = " & apLngKigyoCd
-      xStrSQL = xStrSQL & " AND “X•ÜCD = " & apArrTenpoInfo(0,0)
+      xStrSQL = xStrSQL & " AND “X•ÜCD = " & aplngTenpoCd
       xStrSQL = xStrSQL & " AND ”N“x = " & apIntTaisyoNendo
   End Select
 
@@ -483,7 +499,7 @@ Function afDataTouroku()
     'ƒ[ƒ‹ƒoƒbƒN
     objConn.RollbackTrans   
     apIntDefault_ErrCd = SQL_NG
-    apstrDetail = "afDataTouroku(meisai.asp):" & ERR.DESCRIPTION & "ySQLz" & xStrSql
+    apstrDetail = "afDataTouroku(meisai.asp):" & ERR.DESCRIPTION & "ySQLz" & xSql
     Call csOutputLogTxt(ERR.NUMBER, apstrDetail, "Error", P_CON_LOG_NAME)
     Exit Function
   End If
@@ -533,7 +549,7 @@ Function afDataTouroku()
       'ƒ[ƒ‹ƒoƒbƒN
       objConn.RollbackTrans   
       apIntDefault_ErrCd = 99
-      apstrDetail = "afDataTouroku(meisai.asp):" & ERR.DESCRIPTION & "ySQLz" & xStrSql
+      apstrDetail = "afDataTouroku(meisai.asp):" & ERR.DESCRIPTION & "ySQLz" & xSql
       Call csInsLog(1,xStrSQL,0,ERR.NUMBER,ERR.DESCRIPTION,False)
       Call csOutputLogTxt(ERR.NUMBER, apstrDetail, "Error", P_CON_LOG_NAME)
       Exit Function
@@ -564,7 +580,7 @@ Function afDataTouroku()
     If apStrRdoTanni = "1" Then
       xStrSQL = xStrSQL & " AND ‹Æ‘ÔCD = " & apIntGyotaiCd
     Else
-      xStrSQL = xStrSQL & " AND “X•ÜCD = " & apArrTenpoInfo(0,0)
+      xStrSQL = xStrSQL & " AND “X•ÜCD = " & aplngTenpoCd
     End If
     xStrSQL = xStrSQL & " AND ”N“x = " & apIntTaisyoNendo 
     
@@ -574,7 +590,7 @@ Function afDataTouroku()
       'ƒ[ƒ‹ƒoƒbƒN
       objConn.RollbackTrans   
       apIntDefault_ErrCd = SQL_NG
-      apstrDetail = "afDataTouroku(meisai.asp):" & ERR.DESCRIPTION & "ySQLz" & xStrSql
+      apstrDetail = "afDataTouroku(meisai.asp):" & ERR.DESCRIPTION & "ySQLz" & xSql
       Call csInsLog(1,xStrSQL,0,ERR.NUMBER,ERR.DESCRIPTION,False)
       Call csOutputLogTxt(ERR.NUMBER, apstrDetail, "Error", P_CON_LOG_NAME)
       Exit Function

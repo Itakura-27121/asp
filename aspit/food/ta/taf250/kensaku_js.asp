@@ -56,7 +56,7 @@ Sub asCreateKensakuJavascript()
     csSetCookie("RdoTanni",$("input[name='rdoTanni']:checked").val());
     csSetCookie("SelectTenpo",$("#hidSelTenpoIdx").val());
     // ★★★ TODO ★★★（これではセットできない）
-    csSetCookie("SelTenpoName",apArrTenpoInfo(1,0));
+    csSetCookie("SelTenpoName",apstrTenpoName);
   }
   
   //検索条件の保存(月別予算リンク選択時)
