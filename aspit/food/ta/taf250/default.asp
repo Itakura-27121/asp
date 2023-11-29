@@ -150,10 +150,12 @@ Sub asMainInit()
   If apIntDefault_ErrCd = 0 Then
     '–¾×æ“¾(ŒŸõƒ{ƒ^ƒ“‰Ÿ‰º)
     If apStrSearchFlg <> "0" And apStrSearchFlg <> "" Then
+      '“X•Üî•ñæ“¾
+      If Request("rdoTanni") = "2" Then
+        Call asGetTenpoInfo
+      End If
       Call asGetInitData
       Call afGetM_Data
-      '“X•Ü–¼Ìæ“¾
-      Call asGetTenpoName
     End If    
   End If
   

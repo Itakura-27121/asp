@@ -20,10 +20,51 @@ Dim apStrDateN_F                  'ëŒè€ä˙ä‘FROM
 Dim apStrDateN_T                  'ëŒè€ä˙ä‘TO
 Dim apIntGyotaiCd                 'ã∆ë‘∫∞ƒﬁ
 Dim apIntTaisyoNendo            'ëŒè€îNìx
-Dim apStrTenpoName        'ìXï‹ñºèÃ
+Dim apArrTenpoInfo()      'ìXï‹èÓïÒäiî[îzóÒ
+Dim apStrTenpoName        'ìXï‹ñº
 
 Dim apstrTukibetuLinkFlg	'åéï ó\éZì¸óÕÇ÷ÇÃÉäÉìÉNï\é¶óLñ≥îªíf
 
+
+Function asGetTenpoInfo()
+'************************************************************************
+'*  ä÷êîñº      : Function asGetTenpoInfo() 
+'*  ã@î\äTóv    : ìXï‹CDÅAìXï‹ñºèÃÇÃéÊìæ()
+'*  à¯êî        : ñ≥Çµ
+'*  ñﬂÇËíl      : True:ê¨å˜,False:é∏îs
+'*  îıçl        :
+'*  çXêVóöó    : Rev 23.11.17 V2A9-423 ìXï‹íPà ÇÃîÑè„î‰ó¶ì¸óÕëŒâû  by çÎéR
+'************************************************************************
+  Dim xStrSql
+  Dim xCnt			'åèêî
+
+  asGetTenpoInfo = False
+  
+    'ìXï‹ñºèÃÇéÊìæ
+    xStrSql = ""
+    xStrSql = xStrSql & "SELECT"
+    xStrSql = xStrSql & " [M_ìXï‹].[ìXï‹CD]"
+    xStrSql = xStrSql & " , [M_ìXï‹].[ìXï‹ñºèÃ]"
+    xStrSql = xStrSql & " FROM [M_ìXï‹] WITH(NOLOCK)"
+    xStrSql = xStrSql & " WHERE EXISTS "
+    xStrSql = xStrSql & "(SELECT * FROM "
+    xStrSql = xStrSql & "("
+    xStrSql = xStrSql & cfGetSelectedTenpoSubQuery(G_CON_FC_MODE_NORMAL, apLngKigyoCd, Session("LOGONID"), G_CON_TENPO_KBN_TENPO, apStrKitenDay, apLngKigyoCd, Request("hidSelTenpoIdx"))
+    xStrSql = xStrSql & ") AS WK_ìXï‹"
+    xStrSql = xStrSql & " WHERE WK_ìXï‹.äÈã∆CD = [M_ìXï‹].[äÈã∆CD]"
+    xStrSql = xStrSql & " AND WK_ìXï‹.ìXï‹CD = [M_ìXï‹].[ìXï‹CD]"
+    xStrSql = xStrSql & ")"
+    
+    Select Case cfMkArraySearchData(xStrSql,xCnt,apArrTenpoInfo, False)
+    Case SQL_DATA_NONE, SQL_NG
+        apIntDefault_ErrCd = SQL_NG
+        Call csOutputLogTxt(Err.number, "asGetTenpoInfo(meisai.asp):" & Err.Description & "ÅySQLÅz" & xStrSql, "Error",Session("PROCID"))
+        Exit Function
+    End Select
+
+  asGetTenpoInfo = True
+    
+End Function
 
 Sub asGetInitData()
 '************************************************************************
@@ -32,15 +73,12 @@ Sub asGetInitData()
 '*  à¯êîÅ@Å@Å@: 
 '*  îıçlÅ@Å@Å@:
 '*  çXêVóöóÅ@: Rev 11.6.6 êVãKçÏê¨ by ã¥ñ{
-'*            : Rev 23.11.17 V2A9-423 ìXï‹íPà ÇÃîÑè„î‰ó¶ì¸óÕëŒâû  by çÎéR
 '************************************************************************   
   Dim xStrMM        'åé
   Dim xIntIdx       'ìYéö
   
   'ã∆ë‘ÉRÅ[Éh(ÉZÉåÉNÉgÉ{ÉbÉNÉXílÇÕäÈã∆CD+ã∆ë‘CD)
   apIntGyotaiCd = Right(apStrSelGyotai,4)
-  'ìXï‹ÉRÅ[Éh
-  apIntTenpoCd = apStrSelTenpo
   'ëŒè€îNìx
   apIntTaisyoNendo = Cint(apStrSelNendo)
   
@@ -126,7 +164,7 @@ Function afGetM_Data()
     Case "2" 
       xStrSql = xStrSql & " FROM M_åéï îÑè„î‰ó¶_ìXï‹íPà " & _
                           " WHERE äÈã∆CD = " & apLngKigyoCd & _
-                          " AND ìXï‹CD = " & apIntTenpoCd & _
+                          " AND ìXï‹CD = " & apArrTenpoInfo(0,0) & _
                           " AND (îNìx = '" & apIntTaisyoNendo & "'" & _
                           " OR îNìx = '" & apIntTaisyoNendo-1 & "')"
   End Select
@@ -203,44 +241,6 @@ Function afGetM_Data()
 
 End Function
 
-Function asGetTenpoName()
-'************************************************************************
-'*  ä÷êîñº      : Function asGetTenpoName() 
-'*  ã@î\äTóv    : ìXï‹ñºèÃÇÃéÊìæ()
-'*  à¯êî        : ñ≥Çµ
-'*  ñﬂÇËíl      : True:ê¨å˜,False:é∏îs
-'*  îıçl        :
-'*  çXêVóöó    : Rev 23.11.17 V2A9-423 ìXï‹íPà ÇÃîÑè„î‰ó¶ì¸óÕëŒâû  by çÎéR
-'************************************************************************
-  Dim xStrSql
-  
-  asGetTenpoName = False
-  
-    'ìXï‹ñºèÃÇéÊìæ
-    xStrSql = ""
-    xStrSql = xStrSql & "SELECT"
-    xStrSql = xStrSql & " [M_ìXï‹].[ìXï‹ñºèÃ]"
-    xStrSql = xStrSql & " FROM [M_ìXï‹] WITH(NOLOCK)"
-    xStrSql = xStrSql & " WHERE EXISTS "
-    xStrSql = xStrSql & "(SELECT * FROM "
-    xStrSql = xStrSql & "("
-    xStrSql = xStrSql & cfGetSelectedTenpoSubQuery(G_CON_FC_MODE_NORMAL, apLngKigyoCd, Session("LOGONID"), G_CON_TENPO_KBN_TENPO, apStrKitenDay, apLngKigyoCd, Request("hidSelTenpoCd"))
-    xStrSql = xStrSql & ") AS WK_ìXï‹"
-    xStrSql = xStrSql & " WHERE WK_ìXï‹.äÈã∆CD = [M_ìXï‹].[äÈã∆CD]"
-    xStrSql = xStrSql & " AND WK_ìXï‹.ìXï‹CD = [M_ìXï‹].[ìXï‹CD]"
-    xStrSql = xStrSql & ")"
-    
-    Select Case cfGetSearchData(xStrSql, apStrTenpoName, False)
-    Case SQL_DATA_NONE, SQL_NG
-        apIntDefault_ErrCd = SQL_NG
-        Call csOutputLogTxt(Err.number, "GetTenpoName(meisai.asp):" & Err.Description & "ÅySQLÅz" & xStrSql, "Error",Session("PROCID"))
-        Exit Function
-    End Select
-
-  asGetTenpoName = True
-    
-End Function
-
 Sub asMakeMeisaiHTML()
 '************************************************************************
 '*  ä÷êîñºÅ@Å@: Sub asMakeMeisaiHTML()
@@ -252,6 +252,10 @@ Sub asMakeMeisaiHTML()
 '************************************************************************
   'JavaScriptï∂çÏê¨
   Call asCreateMeisaiJavascript
+
+  If apStrRdoTanni = "2" Then
+    apStrSelTenpoName = apArrTenpoInfo(1,0)
+  End If
 
   Dim xIntIdx       'ìYéö
 %>
@@ -268,7 +272,7 @@ Sub asMakeMeisaiHTML()
             </td>
         <% else %>
             <td class="cell_left" id="idTenpoName" width="260px">
-                ìXï‹ñºÅ@ÅF <%= apStrTenpoName %>
+                ìXï‹ñºÅ@ÅF <%= apStrSelTenpoName %>
             </td>
 		<% end if %>
         <td class="cell_left" width="220px">
@@ -383,11 +387,8 @@ Sub asMakeMeisaiHTML()
       <input type="hidden" name="hidGetudoFlg" value="<%= apIntGetudoFlg %>">
       <input type="hidden" name="hidSelGyotaiCd" value="<%= apStrSelGyotai %>">
       <input type="hidden" name="hidSelGyotaiName" value="<%= apStrSelGyotaiName %>">        
-      <input type="hidden" name="hidSelTenpoCd" value="<%= apStrSelTenpo %>">
-      <input type="hidden" name="hidSelTenpoName" value="<%= apStrTenpoName %>">
-      <input type="hidden" id="hidTenpoCd"       name="hidTenpoCd" value="<%= apIntTenpoCd %>">
+      <input type="hidden" id="hidSelTenpoIdx" name="hidSelTenpoIdx" value="<%= apStrSelTenpo %>">
       <input type="hidden" id="selTenpoList"     name="selTenpoList" value="<%= Request("selTenpoList") %>">
-      <input type="hidden" id="hidSelTenpoName"  name="hidSelTenpoName" value="<%= Request("hidSelTenpoName")%>">
       <input type="hidden" name="hidSearchDispFlg" value="1">
       <input type="hidden" name="hidPhase" value="<%= P_CON_UPDATE %>">
       <input type="hidden" name="hidInputChk" value="0">
@@ -437,8 +438,6 @@ Function afDataTouroku()
   
   'ã∆ë‘ÉRÅ[Éh
   apIntGyotaiCd = Right(Request("hidSelGyotaiCd"),4)
-  'ìXï‹ÉRÅ[Éh
-  apIntTenpoCd = Request("hidSelTenpoCd")
   'ëŒè€îNìx
   apIntTaisyoNendo = Cint(Request("selNendo"))
   
@@ -474,7 +473,7 @@ Function afDataTouroku()
   Case "2" 
       xStrSql = "SELECT äÈã∆CD FROM M_åéï îÑè„î‰ó¶_ìXï‹íPà  "
       xStrSQL = xStrSQL & "WHERE äÈã∆CD = " & apLngKigyoCd
-      xStrSQL = xStrSQL & " AND ìXï‹CD = " & apIntTenpoCd
+      xStrSQL = xStrSQL & " AND ìXï‹CD = " & apArrTenpoInfo(0,0)
       xStrSQL = xStrSQL & " AND îNìx = " & apIntTaisyoNendo
   End Select
 
@@ -565,7 +564,7 @@ Function afDataTouroku()
     If apStrRdoTanni = "1" Then
       xStrSQL = xStrSQL & " AND ã∆ë‘CD = " & apIntGyotaiCd
     Else
-      xStrSQL = xStrSQL & " AND ìXï‹CD = " & apIntTenpoCd
+      xStrSQL = xStrSQL & " AND ìXï‹CD = " & apArrTenpoInfo(0,0)
     End If
     xStrSQL = xStrSQL & " AND îNìx = " & apIntTaisyoNendo 
     
