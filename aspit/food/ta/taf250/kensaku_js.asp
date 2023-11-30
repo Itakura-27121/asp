@@ -55,8 +55,6 @@ Sub asCreateKensakuJavascript()
     csSetCookie("SelTenpoList",$("#selTenpoList").val());
     csSetCookie("RdoTanni",$("input[name='rdoTanni']:checked").val());
     csSetCookie("SelectTenpo",$("#hidSelTenpoIdx").val());
-    // ★★★ TODO ★★★（これではセットできない）
-    csSetCookie("SelTenpoName",apstrTenpoName);
   }
   
   //検索条件の保存(月別予算リンク選択時)
@@ -68,7 +66,6 @@ Sub asCreateKensakuJavascript()
     xArrCondition['rdoJyoken']     = csGetCookie("RdoJyoken");
     xArrCondition['rdoTanni']     = csGetCookie("RdoTanni");
     xArrCondition['rdoJyokenName'] = csGetCookie("RdoJyokenName");
-    // ★★★ TODO ★★★（分岐が必要なのか）
     if($("input[name='rdoTanni']:checked").val() == 1) {
         xArrCondition['selGyotaiList'] = csGetCookie("SelectGyotai");
         xArrCondition['selTenpo'] = 0;

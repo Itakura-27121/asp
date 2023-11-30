@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Revision 21.11.29 -->
+<!-- Revision 23.11.17 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -37,6 +37,7 @@
 '*              : Rev 16.3.29  No.16_006 InputNumber追加対応 by 末永
 '*              : Rev 21.6.22  No.256 月別売上予算入力(help-6774) by 鈴木
 '*              : Rev 21.11.29 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No11&21&23 by 吉村
+'*              : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
 '定数宣言
 Const P_CON_TITLE = "月別売上予算入力"
@@ -78,6 +79,7 @@ Sub asMain_Init()
 '*  引数        : 
 '*  備考        :
 '*  更新履歴    : Rev 11.6.13 新規作成 by 橋本
+'*              : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************  
   apIntDefault_ErrCd = 0
   apStrPhase = CStr(Request("hidPhase"))
@@ -129,6 +131,10 @@ Sub asMain_Init()
   If apIntDefault_ErrCd = 0 Then
     '明細を取得(検索ボタン押下時)
     If apStrSearchFlg <> "0" And apStrSearchFlg <> "" Then
+      '店舗情報取得
+      If Request("rdoTanni") = "2" Then
+        Call asGetTenpoInfo
+      End If
       If afGetInitData() Then
         Call asGetM_Data()
       End If
