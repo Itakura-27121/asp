@@ -383,13 +383,15 @@ Function afGetHirituTenpo()
 '*  引数　　　: 無し
 '*  戻り値　　: SQL_SUCCESS:データ取得,SQL_DATA_NONE:データ無し,SQL_NG:エラー
 '*  備考　　　:
-'*  更新履歴　: Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
+'*  更新履歴　: Rev 23.11.17 No.423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
    Dim xIntIdx       '添字
    Dim xSql       'SQL文
 
    afGetHirituTenpo = False
 
+   If aplngTenpoCd <> "" Then
+  
    xSql = "SELECT"
    For xIntIdx = 1 To 12 Step 1
      If xIntIdx > 1 Then
@@ -414,7 +416,7 @@ Function afGetHirituTenpo()
    Erase apArrHirituTbl
    
    Redim apArrHirituTbl(12)
-   
+
    Select Case afGetHirituTenpo
    Case SQL_SUCCESS
      apIntHirituCnt = apIntDataCnt
@@ -440,6 +442,8 @@ Function afGetHirituTenpo()
    End Select
    
    afGetHirituTenpo = True
+
+   End If
 
 End Function
 
@@ -721,7 +725,7 @@ Sub asMakeMeisaiHTML()
   '検索画面用Javascript作成
   Call asCreateMeisaiJavascript
 
-  If apStrRdoTanni = "2" Then
+  If apStrSelTenpoName = "" Then
     apStrSelTenpoName = apstrTenpoName
   End If
   

@@ -246,6 +246,7 @@ Sub asSetSearchCondition()
         apStrSelTenpo = Request("selTenpoList")
         apIntGyotaiCd = Request("selGyotaiList")
         apStrGyotaiName = Request("hidSelGyotaiName")
+        apStrSelTenpoIdx = Request("hidSelTenpoIdx")
       Else
         'ñﬂÇÈÉ{É^Éìâüâ∫Ç≈ìñâÊñ Ç…ëJà⁄ÇµÇΩèÍçá
         apStrSelNendo  = xArr("selNendo")
@@ -255,7 +256,8 @@ Sub asSetSearchCondition()
         apStrSelTenpo = xArr("selTenpoList")
         apStrSelTenpoName = xArr("selTenpoName")
         apIntGyotaiCd = xArr("selGyotaiList")
-        apStrGyotaiName = xArr("selGyotaiName")        
+        apStrGyotaiName = xArr("selGyotaiName")   
+        apStrSelTenpoIdx = xArr("selTenpo")     
       End If
       apStrNextSearchExecuteFlg = xArr("nextSearchExecuteFlg")
     Else
