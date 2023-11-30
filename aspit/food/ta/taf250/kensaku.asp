@@ -39,6 +39,7 @@ Dim apStrRdoJyokenName  '検索条件表示名
 Dim apStrSelGyotai      '検索条件(業態)
 Dim apStrSelGyotaiName  '検索条件(業態名)
 Dim apStrSelTenpo       '検索条件(店舗)
+Dim apStrSelTenpoIdx    '検索条件（店舗インデックス）
 Dim apStrSelTenpoName   '検索条件(店舗名)
 
 Dim apStrCookieCount    'クッキーカウント
@@ -194,15 +195,28 @@ Sub asSetSearchCondition()
   
   If Request("hidDispCount") <> "" Then
     If apStrPhase <> P_CON_SEARCH And apStrPhase <> P_CON_UPDATE Then
-      apStrSelNendo  = xArr("selNendo")
-      apStrRdoJyoken = xArr("rdoJyoken")
-      apStrRdoJyokenName = xArr("rdoJyokenName")
-      apStrRdoTanni = xArr("rdoTanni")
-      apStrSelGyotai = xArr("selGyotaiList")
-      apStrSelGyotaiName = xArr("selGyotaiName")
-      apStrSelTenpo = xArr("selTenpoList")
-      apStrSelTenpoName = xArr("selTenpoName")
-      apStrNextSearchExecuteFlg = xArr("nextSearchExecuteFlg")
+      If apStrBackFlg = 0 Then
+        '遷移リンク押下の場合
+        apStrSelNendo  = Request("selNendo")
+        apStrRdoJyoken = Request("rdoJyoKen")
+        apStrRdoJyokenName = Request("hidRdoJyoKen")
+        apStrRdoTanni = Request("rdoTanni")
+        apStrSelGyotai = Request("hidSelGyotaiCd")
+        apStrSelGyotaiName = Request("hidSelGyotaiName")
+        apStrSelTenpo = Request("selTenpoList")
+        apStrSelTenpoIdx = Request("hidSelTenpoIdx")
+      Else
+        '戻るボタン押下の場合
+        apStrSelNendo  = xArr("selNendo")
+        apStrRdoJyoken = xArr("rdoJyoken")
+        apStrRdoJyokenName = xArr("rdoJyokenName")
+        apStrRdoTanni = xArr("rdoTanni")
+        apStrSelGyotai = xArr("selGyotaiList")
+        apStrSelGyotaiName = xArr("selGyotaiName")
+        apStrSelTenpo = xArr("selTenpoList")
+        apStrSelTenpoIdx = xArr("selTenpo")
+      End If
+        apStrNextSearchExecuteFlg = xArr("nextSearchExecuteFlg")
     Else
       apStrSelNendo = Request("selNendo")
       If apStrPhase = "" Then
@@ -360,7 +374,6 @@ Sub asMakeHTML()
   <input type="hidden" id="hidSelTenpoIdx" name="hidSelTenpoIdx" value="<%= apStrSelTenpo %>">
   <input type="hidden" id="hidRdoJyoKen"     name="hidRdoJyoKen" value="<%= Request("hidRdoJyoKen") %>">
   <input type="hidden" id="hidRdoTanni"     name="hidRdoTanni" value="<%= Request("hidRdoTanni") %>">
-  <input type="hidden" id="selTenpoList"     name="selTenpoList" value="<%= Request("selTenpoList") %>">
   <input type="hidden" name="hidTenpoCnt" value="<%= apStrTenpoCnt %>">
   <input type="hidden" name="hidInputChk" value="0">
   <% 'リセット用hidden項目 %>
