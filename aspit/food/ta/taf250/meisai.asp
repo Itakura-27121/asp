@@ -530,20 +530,12 @@ Function afDataTouroku()
     Else
       xSql = xSql & aplngTenpoCd & ","
     End If
-    xSql = xSql & apIntTaisyoNendo 
-    If Request("rdoJyoken") = "1" Then
-      For xIntIdx = 0 To 11 Step 1    'ã‡äz 
-        xSql = xSql & "," & Ccur(trim(xCurUriage(xIntIdx)))
-        xSql = xSql & "," & Ccur(trim(xCurKoseihi(xIntIdx))) 
-        xSql = xSql & ",0,0"
-      Next
-    Else
-      For xIntIdx = 0 To 11 Step 1    'ãqêî 
-        xSql = xSql & "," & Ccur(trim(xCurUriage(xIntIdx)))  
-        xSql = xSql & "," & Ccur(trim(xCurKoseihi(xIntIdx))) 
-        xSql = xSql & ",0,0"
-      Next
-    End If
+    xSql = xSql & apIntTaisyoNendo
+    For xIntIdx = 0 To 11 Step 1
+      xSql = xSql & "," & Ccur(trim(xCurUriage(xIntIdx)))
+      xSql = xSql & "," & Ccur(trim(xCurKoseihi(xIntIdx))) 
+      xSql = xSql & ",0,0"
+    Next
     xSql = xSql & ",'" & Session("LogonID") & "'"
     xSql = xSql & ",'" & cfSetDateTime() & "')"
     

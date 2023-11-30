@@ -1,4 +1,4 @@
-<!-- meisai.asp Rev 11.6.13 -->
+<!-- meisai.asp Rev 23.11.17 -->
 <%
 '************************************************************************
 '*  ファイル名    : meisai.asp
@@ -6,6 +6,7 @@
 '*  備考          :
 '*  更新履歴      : Rev 11.6.13 新規作成 by 橋本
 '*                : Rev 16.3.29  No.16_006 InputNumber追加対応 by 末永
+'*                : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
 
 '************************************************************************
@@ -25,9 +26,67 @@ Dim apStrGyotaiName       '業態名
 Dim apCurNenYosan         '年間予算
 Dim apBlnImgHaibunVisible '年予算配分ボタン表示フラグ
 'Dim apSelTenpoList        '店舗リスト(中身はvalue値で、MT_店舗･･･の表示順)
+'Function asGetTenpoInfo()で取得
+Dim aplngTenpoCd          '店舗CD
+Dim apstrTenpoName        '店舗名称
 
 Dim apstrHibetuLinkFlg			'日別予算入力へのリンク表示有無判断
 Dim apstrHirituLinkFlg			'月別比率入力へのリンク表示有無判断
+
+Function asGetTenpoInfo()
+'************************************************************************
+'*  関数名      : Function asGetTenpoInfo() 
+'*  機能概要    : 店舗CD、店舗名称の取得()
+'*  引数        : 無し
+'*  戻り値      : True:成功,False:失敗
+'*  備考        :
+'*  更新履歴    : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
+'************************************************************************
+  Dim xSql
+  Dim xTmpTbl()
+  Dim xTmpCnt
+
+  If apStrSelTenpoIdx = "" Then
+    If apStrSelTenpo = "" Then
+      apStrSelTenpoIdx = Request("hidSelTenpoIdx")
+    Else
+      apStrSelTenpoIdx = apStrSelTenpo
+    End If
+  End If
+
+  asGetTenpoInfo = False
+
+  xSql = ""
+  xSql = xSql & "SELECT"
+  xSql = xSql & " [M_店舗].[店舗CD]"
+  xSql = xSql & " , [M_店舗].[店舗名称]"
+  xSql = xSql & " FROM [M_店舗] WITH(NOLOCK)"
+  xSql = xSql & " WHERE EXISTS "
+  xSql = xSql & "(SELECT * FROM "
+  xSql = xSql & "("
+  xSql = xSql & cfGetSelectedTenpoSubQuery(G_CON_FC_MODE_NORMAL, apLngKigyoCd, Session("LOGONID"), G_CON_TENPO_KBN_TENPO, apStrKitenDay, apLngKigyoCd, apStrSelTenpoIdx)
+  xSql = xSql & ") AS WK_店舗"
+  xSql = xSql & " WHERE WK_店舗.企業CD = [M_店舗].[企業CD]"
+  xSql = xSql & " AND WK_店舗.店舗CD = [M_店舗].[店舗CD]"
+  xSql = xSql & ")"
+    
+  Select Case cfMkArraySearchData(xSql, xTmpCnt, xTmpTbl, False)
+  Case SQL_SUCCESS
+    aplngTenpoCd   = CLng(xTmpTbl(0, 0))
+    apstrTenpoName = CStr(xTmpTbl(1, 0))
+  Case SQL_DATA_NONE
+    'データ無しをエラーとする
+    Call csOutputLogTxt(err.number, "asGetTenpoInfo(meisai.asp):SQL_DATA_NONE【SQL】" & xSql, "Error", Session("PROCID"))
+    Exit Function
+  Case Else
+    'SQL_NG
+    Call csOutputLogTxt(err.number, "asGetTenpoInfo(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))
+    Exit Function
+  End Select
+
+  asGetTenpoInfo = True
+    
+End Function
 
 Function afGetInitData()
 '************************************************************************
@@ -152,9 +211,10 @@ Sub asGetM_Data()
 '*  関数名　　: asGetM_Data() 
 '*  機能概要　: 明細データの取得
 '*  引数　　　: 無し
-'*  戻り値　　: SQL_SUCCESS:データ取得,SQL_DATA_NONE:データ無し,SQL_NG:エラー
+'*  戻り値　　: True:成功,False:失敗
 '*  備考　　　:
 '*  更新履歴　: Rev 11.6.13 新規作成 by 橋本
+'*            : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
   Dim xIntIdx
   
@@ -197,9 +257,12 @@ Sub asGetM_Data()
   If Not afGetYosan() Then
     Exit Sub
   End If
-  '月別売上比率取得
-  If Not afGetHiritu() Then
-    Exit Sub
+  '月別売上比率店舗単位取得
+  If Not afGetHirituTenpo() Then
+    '月別売上比率取得
+    If Not afGetHiritu() Then
+      Exit Sub
+    End If
   End If
 
   'データ作成
@@ -310,6 +373,77 @@ Function afGetNenYosan()
   End Select
 
   afGetNenYosan = True
+
+End Function
+
+Function afGetHirituTenpo()
+'************************************************************************
+'*  関数名　　: Function afGetHirituTenpo()
+'*  機能概要　: 月別売上比率店舗単位データ取得
+'*  引数　　　: 無し
+'*  戻り値　　: SQL_SUCCESS:データ取得,SQL_DATA_NONE:データ無し,SQL_NG:エラー
+'*  備考　　　:
+'*  更新履歴　: Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
+'************************************************************************
+   Dim xIntIdx       '添字
+   Dim xSql       'SQL文
+
+   afGetHirituTenpo = False
+
+   If aplngTenpoCd <> "" Then
+  
+   xSql = "SELECT"
+   For xIntIdx = 1 To 12 Step 1
+     If xIntIdx > 1 Then
+       xSql = xSql & ","
+     End If
+     If apStrRdoJyoken = "1" Then
+       xSql = xSql & " 月金額比率" & xIntIdx 
+     Else
+       xSql = xSql & " 月客数比率" & xIntIdx 
+     End If
+   Next
+   xSql = xSql & " FROM M_月別売上比率_店舗単位,M_店舗"
+   xSql = xSql & " WHERE M_月別売上比率_店舗単位.企業CD = " & Session("wk_ComCD")
+   xSql = xSql & " AND M_月別売上比率_店舗単位.店舗CD = M_店舗.店舗CD"
+   xSql = xSql & " AND M_月別売上比率_店舗単位.年度 = " & apStrSelNendo
+   xSql = xSql & " AND M_月別売上比率_店舗単位.企業CD = M_店舗.企業CD"
+   xSql = xSql & " AND M_店舗.店舗CD = " & aplngTenpoCd
+   
+   afGetHirituTenpo = cfMkArraySearchData(xSql,apIntDataCnt,apArrDataTbl,False)
+   
+   '--*---*---データ格納---*---*---
+   Erase apArrHirituTbl
+   
+   Redim apArrHirituTbl(12)
+
+   Select Case afGetHirituTenpo
+   Case SQL_SUCCESS
+     apIntHirituCnt = apIntDataCnt
+     apArrHirituTbl(12) = 0.00
+     For xIntIdx = 0 To 11 Step 1
+       '比率
+       apArrHirituTbl(xIntIdx) = apArrDataTbl(xIntIdx,0)
+       '比率合計
+       apArrHirituTbl(12) = Ccur(apArrHirituTbl(12)) + Ccur(apArrDataTbl(xIntIdx,0))
+     Next
+     If Cint(apArrHirituTbl(12)) = 0 Then
+       apBlnImgHaibunVisible = "false"
+     Else
+       apBlnImgHaibunVisible = "true"
+     End If
+   Case SQL_DATA_NONE
+     afGetHirituTenpo = False
+     Exit Function
+   Case SQL_NG
+     Call csOutputLogTxt(err.number, "afGetHirituTenpo(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error",P_CON_LOG_NAME) 
+     apIntDefault_ErrCd = SQL_NG
+     Exit Function
+   End Select
+   
+   afGetHirituTenpo = True
+
+   End If
 
 End Function
 
@@ -590,6 +724,10 @@ Sub asMakeMeisaiHTML()
 '************************************************************************
   '検索画面用Javascript作成
   Call asCreateMeisaiJavascript
+
+  If apStrSelTenpoName = "" Then
+    apStrSelTenpoName = apstrTenpoName
+  End If
   
   Dim xIntIdx       '添字
   Dim xTblWidth
@@ -886,13 +1024,12 @@ Sub asMakeMeisaiHTML()
        </tr>
        <input type="hidden" name="selNendo" value="<%= apStrSelNendo %>">
        <input type="hidden" name="rdoJyoken" value="<%= apStrRdoJyoken %>">
-       <input type="hidden" name="selTenpoList" value="<%= Request("selTenpoList") %>">
        <input type="hidden" name="hidTenpoTbl" value="<%= Request("hidTenpoTbl") %>">
        <input type="hidden" name="hidKessanM" value="<%= apStrKessanM %>">
        <input type="hidden" name="hidKessanD" value="<%= apStrKessAND %>">
        <input type="hidden" name="hidNendoFlg" value="<%= apIntNEndoFlg %>">
        <input type="hidden" name="hidGetudoFlg" value="<%= apIntGetudoFlg %>">
-       <input type="hidden" name="hidSelTenpoCd" value="<%= apIntTenpoCd %>">
+       <input type="hidden" id="hidSelTenpoIdx" name="hidSelTenpoIdx" value="<%= apStrSelTenpo %>">
        <input type="hidden" name="hidSelTenpoName" value="<%= Request("hidSelTenpoName") %>">
        <input type="hidden" name="hidSearchDispFlg" value="1">
        <input type="hidden" name="hidPhase" value="<%= P_CON_UPDATE %>">

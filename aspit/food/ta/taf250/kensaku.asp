@@ -196,7 +196,7 @@ Sub asSetSearchCondition()
   If Request("hidDispCount") <> "" Then
     If apStrPhase <> P_CON_SEARCH And apStrPhase <> P_CON_UPDATE Then
       If apStrBackFlg = 0 Then
-        '遷移リンク押下の場合
+        '遷移リンク押下で当画面に遷移した場合
         apStrSelNendo  = Request("selNendo")
         apStrRdoJyoken = Request("rdoJyoKen")
         apStrRdoJyokenName = Request("hidRdoJyoKen")
@@ -206,14 +206,14 @@ Sub asSetSearchCondition()
         apStrSelTenpo = Request("selTenpoList")
         apStrSelTenpoIdx = Request("hidSelTenpoIdx")
       Else
-        '戻るボタン押下の場合
+        '戻るボタン押下で当画面に遷移した場合
         apStrSelNendo  = xArr("selNendo")
         apStrRdoJyoken = xArr("rdoJyoken")
         apStrRdoJyokenName = xArr("rdoJyokenName")
         apStrRdoTanni = xArr("rdoTanni")
         apStrSelGyotai = xArr("selGyotaiList")
         apStrSelGyotaiName = xArr("selGyotaiName")
-        apStrSelTenpo = xArr("selTenpoList")
+        apStrSelTenpo = xArr("selTenpo")
         apStrSelTenpoIdx = xArr("selTenpo")
       End If
         apStrNextSearchExecuteFlg = xArr("nextSearchExecuteFlg")
