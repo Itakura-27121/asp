@@ -1,4 +1,4 @@
-<!-- kensaku.asp Rev 11.6.10 -->
+<!-- kensaku.asp Rev 23.11.17 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -11,6 +11,7 @@
 '*  機能概要　　: 検索条件を表示
 '*  備考　　　　:
 '*  更新履歴　　: Rev 11.6.10 新規作成 by 橋本
+'*              : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
 
 '変数宣言
@@ -35,9 +36,13 @@ Dim apIntYear           '遷移先画面の年
 Dim apStrSelNendo       '検索条件(年度)
 Dim apStrRdoJyoken      '検索条件(ラジオボタン)
 Dim apIntSelTenpCd      '検索条件(店舗コード)
+Dim apStrRdoTanni       '検索条件(検索単位：ラジオボタン)
 Dim apStrRdoJyokenName  '検索条件表示名
 Dim apStrSelGyotai      '検索条件(業態)
 Dim apStrSelGyotaiName  '検索条件(業態名)
+Dim apStrSelTenpo       '検索条件(店舗)
+Dim apStrSelTenpoIdx    '検索条件（店舗インデックス）
+Dim apStrSelTenpoName   '検索条件(店舗名)
 
 Dim apStrCookieCount    'クッキーカウント
 Dim apStrDispCount      '表示カウント
@@ -48,6 +53,7 @@ Dim apStrBackUrl        '自画面URL
 
 Dim apIntResetGyotaiCd  '業態選択値(リセット用)
 Dim apStrResetRdoJyoken '検索条件選択値(リセット用)
+Dim apStrResetRdoTanni  '検索単位選択値(リセット用)
 Dim apStrResetSelNendo  '年度選択値(リセット用)
 
 Function afGetHiduke()
@@ -160,6 +166,7 @@ Sub asSetSearchCondition()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴　　: Rev 11.6.29 新規作成 by 橋本
+'*              : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
   Dim xArr
 
@@ -186,34 +193,56 @@ Sub asSetSearchCondition()
   Call cfGetCookieDdown(apStrBackFlg, apStrCookieCount, apStrDispCount, xArr)
   
   If Request("hidDispCount") <> "" Then
-    If apStrPhase <> P_CON_SEARCH And apStrPhase <> P_CON_UPDATE Then	
-      apStrSelNendo  = xArr("selNendo")
-      apStrRdoJyoken = xArr("rdoJyoken")
-      apStrRdoJyokenName = xArr("rdoJyokenName")
-      apStrSelGyotai = xArr("selGyotaiList")
-      apStrSelGyotaiName = xArr("selGyotaiName")
+    If apStrPhase <> P_CON_SEARCH And apStrPhase <> P_CON_UPDATE Then
+      If apStrBackFlg = 0 Then
+        '遷移リンク押下で当画面に遷移した場合
+        apStrSelNendo  = Request("selNendo")
+        apStrRdoJyoken = Request("rdoJyoKen")
+        apStrRdoJyokenName = Request("hidRdoJyoKen")
+        apStrRdoTanni = Request("rdoTanni")
+        apStrSelGyotai = Request("hidSelGyotaiCd")
+        apStrSelGyotaiName = Request("hidSelGyotaiName")
+        apStrSelTenpo = Request("selTenpoList")
+        apStrSelTenpoIdx = Request("hidSelTenpoIdx")
+      Else
+        '戻るボタン押下で当画面に遷移した場合
+        apStrSelNendo  = xArr("selNendo")
+        apStrRdoJyoken = xArr("rdoJyoken")
+        apStrRdoJyokenName = xArr("rdoJyokenName")
+        apStrRdoTanni = xArr("rdoTanni")
+        apStrSelGyotai = xArr("selGyotaiList")
+        apStrSelGyotaiName = xArr("selGyotaiName")
+        apStrSelTenpo = xArr("selTenpo")
+        apStrSelTenpoIdx = xArr("selTenpo")
+      End If
       apStrNextSearchExecuteFlg = xArr("nextSearchExecuteFlg")
     Else
       apStrSelNendo = Request("selNendo")
       If apStrPhase = "" Then
         apStrRdoJyoken = "1"
+        apStrRdoTanni = "1"
       Else
         apStrRdoJyoken = Request("rdoJyoken")
+        apStrRdoTanni = Request("rdoTanni")
       End If
       apStrRdoJyokenName = Request("hidRdoJyoKen")
       apStrSelGyotai = Request("hidSelGyotaiCd")
-      apStrSelGyotaiName =Request("hidSelGyotaiName")
+      apStrSelGyotaiName = Request("hidSelGyotaiName")
+      apStrSelTenpo = Request("hidSelTenpoIdx")
     End If
   Else
     apStrSelNendo = Request("selNendo")
     If apStrPhase = "" Then
       apStrRdoJyoken = "1"
+      apStrRdoTanni = "1"
     Else
       apStrRdoJyoken = Request("rdoJyoken")
+      apStrRdoTanni = Request("rdoTanni")
     End If
     apStrRdoJyokenName = Request("hidRdoJyoKen")
     apStrSelGyotai = Request("hidSelGyotaiCd")
-    apStrSelGyotaiName =Request("hidSelGyotaiName")
+    apStrSelGyotaiName = Request("hidSelGyotaiName")
+    apStrSelTenpo = Request("hidSelTenpoIdx")
   End If
   
   '前画面からの遷移時
@@ -240,6 +269,7 @@ Sub asMakeHTML()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: Rev 11.6.10 新規作成 by 橋本
+'*            : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
   '検索画面用Javascript作成
   Call asCreateKensakuJavascript  
@@ -295,10 +325,30 @@ Sub asMakeHTML()
       </tr>
       <tr>
         <td class="common_search_cell_header">
+          検索単位
+        </td>
+        <td class="cell_field tbl_border">
+          <input type="radio" id="rdoTanni1" name="rdoTanni" value="1" onclick="asOnClickRdoTanni(1);" <% If apStrRdoTanni = "1" Then Response.Write "checked" End If %>>
+          <label for="rdoTanni1">業態</label>
+          <input type="radio" id="rdoTanni2" name="rdoTanni" value="2" onclick="asOnClickRdoTanni(2);" <% If apStrRdoTanni = "2" Then Response.Write "checked" End If %>>
+          <label for="rdoTanni2">店舗</label>
+        </td>
+      </tr>
+      <tr id="idSelTanniGyotai">
+        <td class="common_search_cell_header">
           業態名
         </td>
         <td class="cell_field tbl_border">
           <select name="selGyotaiList" id="idGyotaiSelector" class="sel_100per">
+          </select>
+        </td>
+      </tr>
+      <tr id="idSelTanniTenpo">
+        <td class="common_search_cell_header" id="Td1">
+          店舗名
+        </td>
+        <td class="cell_field tbl_border">
+          <select name="selTenpoList" id="idTenpoSelector" class="sel_100per">
           </select>
         </td>
       </tr>
@@ -319,10 +369,11 @@ Sub asMakeHTML()
     <input type="hidden" name="hidGetudoFlg" value="<%= apIntGetudoFlg %>">
     <input type="hidden" id="hidSelGyotaiCd" name="hidSelGyotaiCd" value="<%= apStrSelGyotai %>">
     <input type="hidden" id="hidSelGyotaiName" name="hidSelGyotaiName" value="<%= apStrSelGyotaiName %>">
+    <input type="hidden" id="hidSelTenpoIdx" name="hidSelTenpoIdx" value="<%= apStrSelTenpo %>">
     <input type="hidden" id="hidRdoJyoKen" name="hidRdoJyoKen" value="<%= Request("hidRdoJyoKen") %>">
+    <input type="hidden" id="hidRdoTanni"     name="hidRdoTanni" value="<%= Request("hidRdoTanni") %>">
     <input type="hidden" id="hidTenpoCd"       name="hidTenpoCd" value="<%= apIntTenpoCd %>">
     <input type="hidden" id="selTenpoList"     name="selTenpoList" value="<%= Request("selTenpoList") %>">
-    <input type="hidden" id="hidSelTenpoName"  name="hidSelTenpoName" value="<%= Request("hidSelTenpoName")%>">
     <input type="hidden" name="hidTenpoCnt" value="<%= apStrTenpoCnt %>">
     <input type="hidden" id="selMonth" name="selMonth" value="<%= Right(apStrGetudo,2) %>">
     <input type="hidden" name="hidIntYear" value="<%= apIntYear %>">
@@ -330,6 +381,7 @@ Sub asMakeHTML()
     <% 'リセット用hidden項目 %>
     <input type="hidden" id="hidResetGyotaiCd" name="hidResetGyotaiCd" value="<%= apIntResetGyotaiCd %>">
     <input type="hidden" id="hidResetRdoJyoken" name="hidResetRdoJyoken"   value="<%= apStrResetRdoJyoken %>">
+    <input type="hidden" id="hidResetRdoTanni" name="hidResetRdoTanni"   value="<%= apStrResetRdoTanni %>">
     <input type="hidden" id="hidResetNendo" name="hidResetNendo"     value="<%= apStrResetSelNendo %>">
     <% '画面遷移用店舗コードリスト %>
     <% For xIntIdx=0 To apStrTenpoCnt-1
@@ -343,10 +395,12 @@ Sub asMakeHTML()
     <input type="hidden" id="idSelect_Common_Mode"         name="Select_Common_Mode"         value="<%= CInt(Right(Session("PROCID"),1))%>">
     <input type="hidden" id="idSelect_Common_LogonKigyoCd" name="Select_Common_LogonKigyoCd" value="<%= apLngKigyoCd%>">
     <input type="hidden" id="idSelect_Common_LogonUserId"  name="Select_Common_LogonUserId"  value="<%= Session("LOGONID") %>">
-    <input type="hidden" id="idSelect_Common_TenpoKubun"   name="Select_Common_TenpoKubun"   value="9">
+    <input type="hidden" id="idSelect_Common_TenpoKubun"   name="Select_Common_TenpoKubun"   value="0">
     <input type="hidden" id="idSelect_Common_KitenDay"     name="Select_Common_KitenDay"     value="<%= apStrKitenDay%>">
     <input type="hidden" id="idSelect_Gyotai_InitValue"    name="Select_Gyotai_InitValue"    value="<%= Request("hidSelGyotaiCd") %>">
     <input type="hidden" id="idSelect_Gyotai_FlagNoSelect" name="Select_Gyotai_FlagNoSelect" value="0">
+    <input type="hidden" id="idSelect_Tenpo_InitValue"     name="Select_Tenpo_InitValue"     value="<%= apStrSelTenpo %>">
+    <input type="hidden" id="idSelect_Tenpo_FlagNoSelect"  name="Select_Tenpo_FlagNoSelect"  value="0">
     <input type="hidden" id="idSelect_Common_FormId" name="Select_Common_FormId" value="frmSearch">
     <% 'ドリルダウン用hidden項目 %>
     <% Call csMoveDisp_hiddenHtml(apStrDispCount, apStrCookieCount, "0", P_CON_URL, apStrSeniMotoURL, apStrNextSearchExecuteFlg) %>

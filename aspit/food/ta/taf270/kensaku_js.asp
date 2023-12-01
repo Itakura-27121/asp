@@ -4,6 +4,7 @@
 '*  機能概要　　　: 検索画面JavaScript関数
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 11.6.10 新規作成 by 橋本
+'*                : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
 
 Sub asCreateKensakuJavascript()
@@ -13,6 +14,7 @@ Sub asCreateKensakuJavascript()
 '*  引数　　　: 無し
 '*  備考　　　:
 '*  更新履歴　: Rev 11.6.10 新規作成 by 橋本
+'*            : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
 %>
 
@@ -30,7 +32,8 @@ Sub asCreateKensakuJavascript()
   	if($("input[name='hidInputChk']").val() == 0)
 	{
       asjGetRadioText()
-  	  asjGetSelGyotaiText();
+      asjGetSelGyotaiText();
+      asjGetSelTenpoCode();
   	  //asjSetCondition();
   	  $("input[name='hidPhase']").val("<%= P_CON_SEARCH %>");
   	  $("input[name='hidSearchDispFlg']").val("1");
@@ -53,7 +56,8 @@ Sub asCreateKensakuJavascript()
     csSetCookie("SelectGyotaiName",$("input[name='hidSelGyotaiName']").val());
     asjGetTenpo();
     csSetCookie("SelTenpoList",$("#selTenpoList").val());
-    csSetCookie("SelTenpoName",$("#hidSelTenpoName").val());
+    csSetCookie("RdoTanni",$("input[name='rdoTanni']:checked").val());
+    csSetCookie("SelectTenpo",$("#hidSelTenpoIdx").val());
   }
   
   //検索条件の保存(日別予算リンク選択時)
@@ -64,7 +68,14 @@ Sub asCreateKensakuJavascript()
     xArrCondition['selNendo']      = csGetCookie("SelectNendo");
     xArrCondition['rdoJyoken']     = csGetCookie("RdoJyoken");
     xArrCondition['rdoJyokenName'] = csGetCookie("RdoJyokenName");
-    xArrCondition['selGyotaiList'] = csGetCookie("SelectGyotai");
+    xArrCondition['rdoTanni']      = csGetCookie("RdoTanni");
+    if($("input[name='rdoTanni']:checked").val() == 1) {
+        xArrCondition['selGyotaiList'] = csGetCookie("SelectGyotai");
+        xArrCondition['selTenpo'] = 0;
+    } else {
+        xArrCondition['selGyotaiList'] = 0;
+        xArrCondition['selTenpo'] = csGetCookie("SelectTenpo");
+    }
     xArrCondition['selGyotaiName'] = csGetCookie("SelectGyotaiName");
     xArrCondition['year']          = $("input[name='hidIntYear']").val();
     xArrCondition['selMonth']      = $("input[name='selMonth']").val();
@@ -116,6 +127,8 @@ Sub asCreateKensakuJavascript()
       
       //検索条件
       $("#rdoJyoKen" + $("#hidResetRdoJyoken").val()).attr("checked", true);
+      //検索単位
+      $("input[name=rdoTanni]").val([$("#hidResetRdoTanni").val()]);
       //業態
       if($("#hidResetGyotaiCd").val() == "")
       {
@@ -140,6 +153,12 @@ Sub asCreateKensakuJavascript()
     $("input[name='hidSelGyotaiCd']").val($("#idGyotaiSelector option:selected").val());
     $("input[name='hidSelGyotaiName']").val($("#idGyotaiSelector option:selected").text());
   	$("*[name=idFcTenpoSelect_GyotaiInitialValue]").val($("#idGyotaiSelector option:selected").val());
+  }
+
+  //店舗選択時
+  function asjGetSelTenpoCode()
+  {
+      $("#hidSelTenpoIdx").val($("#idTenpoSelector option:selected").val());
   }
   
   //店舗設定(画面遷移用)
@@ -202,6 +221,26 @@ Sub asCreateKensakuJavascript()
     }
     document.frmSearch.hidInputChk.value = 0;
     return true;
+  }
+
+  //検索条件ﾗｼﾞｵﾎﾞﾀﾝ切替時
+  function asOnClickRdoTanni(value)
+  {
+    if (value == "" ){
+        value = csGetCookie("RdoTanni");
+    }
+    switch (parseInt(value))
+    {
+      //業態名・店舗名の表示切替
+      case 1:
+        $("#idSelTanniGyotai").show();
+        $("#idSelTanniTenpo").hide();
+        break;
+      case 2:
+        $("#idSelTanniGyotai").hide();
+        $("#idSelTanniTenpo").show();
+        break;
+    }
   }
 -->
 </script>
