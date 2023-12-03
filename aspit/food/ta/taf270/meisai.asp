@@ -597,7 +597,7 @@ Function afDataTouroku()
     Select Case apStrRdoTanni
       Case "1"
         xSql = "INSERT INTO M_曜日別売上比率 (" & _
-               "企業CD,業CD,年度"
+               "企業CD,業態CD,年度"
       Case "2"
         xSql = "INSERT INTO M_曜日別売上比率_店舗単位 (" & _
                "企業CD,店舗CD,年度"
