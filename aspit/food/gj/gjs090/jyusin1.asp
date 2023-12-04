@@ -231,6 +231,7 @@ Sub MAIN()
 			</table>
 			<br><br>
 			<input type="hidden" name="TargetDir" value="<%= svPass %>"><br>
+            <input type="hidden" name="fileFormat" value="<%= xFileFormat %>">
 			</form>
 			</BODY>
 			<script language="JavaScript">
