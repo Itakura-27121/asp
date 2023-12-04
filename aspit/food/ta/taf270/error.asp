@@ -1,10 +1,11 @@
-<!-- error.asp Rev 11.6.10 -->
+<!-- error.asp Rev 23.11.17 -->
 <%
 '************************************************************************
 '*  ファイル名      : error.asp
 '*  機能概要        : メッセージ画面のHTML作成
 '*  備考            :
 '*  更新履歴        : Rev 11.6.10 新規作成 by 橋本
+'*                  : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
 Dim apBlnImgRtnVisible    '戻るボタン表示フラグ
 Dim apBlnImgUpdateVisible '更新ボタン表示フラグ
@@ -17,6 +18,7 @@ Sub asDisplayMsg(ByVal vMsgCd)
 '*  引数　　　: vMsgCd:ﾒｯｾｰｼﾞCD
 '*  備考　　　:
 '*  更新履歴  : Rev 11.6.10 新規作成 by 橋本
+'*            : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
   Dim xStrMsg
 
@@ -37,6 +39,11 @@ Sub asDisplayMsg(ByVal vMsgCd)
   Case 4
     '「指定期間(日付)のデータは入力できません<br>期間を選択し直してください」
     xStrMsg = MSG_ERR021
+    apBlnImgUpdateVisible = "false"
+    apBlnImgSearchVisible = "false"
+  Case 5
+    '「店舗マスタに必要なデータが存在しませんでした」
+    xStrMsg = Replace(MSG_INF006,"{0}","店舗マスタ")
     apBlnImgUpdateVisible = "false"
     apBlnImgSearchVisible = "false"
   Case SQL_DATA_NONE
