@@ -840,7 +840,11 @@ Sub asMakeMeisaiHTML()
 '************************************************************************
   'ŒŸõ‰æ–Ê—pJavascriptì¬
   Call asCreateMeisaiJavascript
-
+    
+  If apStrSelTenpoName = "" Then
+    apStrSelTenpoName = apstrTenpoName
+  End If
+  
   Dim xIntIdx       '“Yš
   Dim xTblWidth
   Dim xColWidth

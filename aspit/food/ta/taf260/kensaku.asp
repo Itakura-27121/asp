@@ -286,17 +286,8 @@ Sub asSetSearchCondition()
 	    apStrSelMonth = Right(apStrSelMonth,1)
 	  End If
 		
-	  'ŒŸõğŒA“X•Ü
-	  apStrRdoJyoken = xArr("rdoJyoken")	
-	  apStrRdoJyokenName = xArr("rdoJyokenName")
-	  apStrSelTenpo = xArr("selTenpoList")
-	  apStrSelTenpoName = xArr("selTenpoName")
-	  apIntGyotaiCd = xArr("selGyotaiList")
-      apStrGyotaiName = xArr("selGyotaiName")
-	  apStrNextSearchExecuteFlg = xArr("nextSearchExecuteFlg")
-    
       If apStrBackFlg = 0 Then
-     '‘JˆÚƒŠƒ“ƒN‰Ÿ‰º‚Å“–‰æ–Ê‚É‘JˆÚ‚µ‚½ê‡
+        '‘JˆÚƒŠƒ“ƒN‰Ÿ‰º‚Å“–‰æ–Ê‚É‘JˆÚ‚µ‚½ê‡
         apStrRdoJyoken =  Request("rdoJyoken")
         apStrRdoJyokenName = Request("rdoJyokenName")
         apStrRdoTanni = Request("rdoTanni")

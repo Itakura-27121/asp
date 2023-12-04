@@ -373,7 +373,6 @@ Sub asMakeHTML()
     <input type="hidden" id="hidRdoJyoKen" name="hidRdoJyoKen" value="<%= Request("hidRdoJyoKen") %>">
     <input type="hidden" id="hidRdoTanni"     name="hidRdoTanni" value="<%= Request("hidRdoTanni") %>">
     <input type="hidden" id="hidTenpoCd"       name="hidTenpoCd" value="<%= apIntTenpoCd %>">
-    <input type="hidden" id="selTenpoList"     name="selTenpoList" value="<%= Request("selTenpoList") %>">
     <input type="hidden" name="hidTenpoCnt" value="<%= apStrTenpoCnt %>">
     <input type="hidden" id="selMonth" name="selMonth" value="<%= Right(apStrGetudo,2) %>">
     <input type="hidden" name="hidIntYear" value="<%= apIntYear %>">

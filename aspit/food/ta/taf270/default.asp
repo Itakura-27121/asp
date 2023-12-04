@@ -179,7 +179,7 @@ Sub asMain_Init()
   If apStrPhase = "TAF260" Then
     apStrResetSelNendo  = apStrSelNendo
     apStrResetRdoJyoken = apStrRdoJyoken
-    apStrResetRdoTanni  = apStrRdoTani
+    apStrResetRdoTanni  = apStrRdoTanni
     apIntResetGyotaiCd  = Right("00000000" & apLngKigyoCd, 8) & Right("0000" & apStrSelGyotai, 4) 
   ElseIf apStrPhase = "" Then
     apStrResetRdoJyoken = "1"
