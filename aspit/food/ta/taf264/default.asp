@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Revision 18.4.11 -->
+<!-- Revision 23.11.17 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -35,6 +35,7 @@
 '*  更新履歴        : Rev 11.6.24 新規作成 by 橋本
 '*                  : Rev 14.10.21 includeファイルの変更  by 末永
 '*	        		: Rev 18.4.11 No.17_016 売上データアップロード(s-582) by 矢俣
+'*                  : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
 '定数宣言
 Const P_CON_TITLE = "日別売上予算入力"
@@ -81,6 +82,7 @@ Sub asMain_Init()
 '*  備考        :
 '*  更新履歴    : Rev 11.6.24 新規作成 by 橋本
 '*	        	: Rev 18.4.11 No.17_016 売上データアップロード(s-582) by 矢俣
+'*              : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************  
   apIntDefault_ErrCd = 0
   apStrPhase         = CStr(Request("hidPhase"))
@@ -142,6 +144,8 @@ Sub asMain_Init()
   If apIntDefault_ErrCd = 0 Then
     '明細を取得(検索ボタン押下時)
     If apStrSearchFlg <> "0" And apStrSearchFlg <> "" Then
+      '店舗情報取得
+      Call asGetTenpoInfo
       If afGetInitData() Then
         Call asGetM_Data()
       End If

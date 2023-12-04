@@ -1,4 +1,4 @@
-<!-- meisai.asp Rev 16.3.29 -->
+<!-- meisai.asp Rev 23.11.17 -->
 <%
 '************************************************************************
 '*  ÉtÉ@ÉCÉãñº      : meisai.asp
@@ -8,6 +8,7 @@
 '*                  : Rev 12.11.16 iOS6,Android4ëŒâû by çÇñÿ
 '*                  : Rev 13.2.27 A_ì˙ï îÑè„ó\éZF.îÑè„îNìxÇ™ê≥ÇµÇ≠ìoò^Ç≥ÇÍÇ»Ç¢ÉoÉOèCê≥ by ê_ìc
 '*                  : Rev 16.3.29  No.16_006 InputNumberí«â¡ëŒâû by ññâi
+'*                  : Rev 23.11.17 V2A9-423 ìXï‹íPà ÇÃîÑè„î‰ó¶ì¸óÕëŒâû  by çÎéR
 '************************************************************************
 
 '************************************************************************
@@ -32,8 +33,66 @@ Dim apStrGyotaiName       'ã∆ë‘ñº
 Dim apIntTaisyoNendo      'ëŒè€îNìx
 Dim apCurNengetuYosan     'åéä‘ó\éZ
 Dim apBlnImgHaibunVisible 'åéó\éZîzï™É{É^Éìï\é¶ÉtÉâÉO
-
+'Function asGetTenpoInfo()Ç≈éÊìæ
+Dim aplngTenpoCd          'ìXï‹CD
+Dim apstrTenpoName        'ìXï‹ñºèÃ
+    
 Dim apstrTukibetuLinkFlg			'åéï ó\éZì¸óÕÇ÷ÇÃÉäÉìÉNï\é¶óLñ≥îªíf
+
+Function asGetTenpoInfo()
+'************************************************************************
+'*  ä÷êîñº      : Function asGetTenpoInfo() 
+'*  ã@î\äTóv    : ìXï‹CDÅAìXï‹ñºèÃÇÃéÊìæ()
+'*  à¯êî        : ñ≥Çµ
+'*  ñﬂÇËíl      : True:ê¨å˜,False:é∏îs
+'*  îıçl        :
+'*  çXêVóöó    : Rev 23.11.17 V2A9-423 ìXï‹íPà ÇÃîÑè„î‰ó¶ì¸óÕëŒâû  by çÎéR
+'************************************************************************
+  Dim xSql
+  Dim xTmpTbl()
+  Dim xTmpCnt
+
+  If apStrSelTenpoIdx = "" Then
+    If apStrSelTenpo = "" Then
+      apStrSelTenpoIdx = Request("hidSelTenpoIdx")
+    Else
+      apStrSelTenpoIdx = apStrSelTenpo
+    End If
+  End If
+
+  asGetTenpoInfo = False
+
+  xSql = ""
+  xSql = xSql & "SELECT"
+  xSql = xSql & " [M_ìXï‹].[ìXï‹CD]"
+  xSql = xSql & " , [M_ìXï‹].[ìXï‹ñºèÃ]"
+  xSql = xSql & " FROM [M_ìXï‹] WITH(NOLOCK)"
+  xSql = xSql & " WHERE EXISTS "
+  xSql = xSql & "(SELECT * FROM "
+  xSql = xSql & "("
+  xSql = xSql & cfGetSelectedTenpoSubQuery(G_CON_FC_MODE_NORMAL, apLngKigyoCd, Session("LOGONID"), G_CON_TENPO_KBN_TENPO, apStrKitenDay, apLngKigyoCd, apStrSelTenpoIdx)
+  xSql = xSql & ") AS WK_ìXï‹"
+  xSql = xSql & " WHERE WK_ìXï‹.äÈã∆CD = [M_ìXï‹].[äÈã∆CD]"
+  xSql = xSql & " AND WK_ìXï‹.ìXï‹CD = [M_ìXï‹].[ìXï‹CD]"
+  xSql = xSql & ")"
+    
+  Select Case cfMkArraySearchData(xSql, xTmpCnt, xTmpTbl, False)
+  Case SQL_SUCCESS
+    aplngTenpoCd   = CLng(xTmpTbl(0, 0))
+    apstrTenpoName = CStr(xTmpTbl(1, 0))
+  Case SQL_DATA_NONE
+    'ÉfÅ[É^ñ≥ÇµÇÉGÉâÅ[Ç∆Ç∑ÇÈ
+    Call csOutputLogTxt(err.number, "asGetTenpoInfo(meisai.asp):SQL_DATA_NONEÅySQLÅz" & xSql, "Error", Session("PROCID"))
+    Exit Function
+  Case Else
+    'SQL_NG
+    Call csOutputLogTxt(err.number, "asGetTenpoInfo(meisai.asp):" & err.Description & "ÅySQLÅz" & xSql, "Error", Session("PROCID"))
+    Exit Function
+  End Select
+
+  asGetTenpoInfo = True
+    
+End Function
 
 Function afGetInitData()
 '************************************************************************
@@ -194,6 +253,7 @@ Sub asGetM_Data()
 '*  ñﬂÇËílÅ@Å@: ñ≥Çµ
 '*  îıçlÅ@Å@Å@:
 '*  çXêVóöóÅ@: Rev 11.6.24 êVãKçÏê¨ by ã¥ñ{
+'*            : Rev 23.11.17 V2A9-423 ìXï‹íPà ÇÃîÑè„î‰ó¶ì¸óÕëŒâû  by çÎéR
 '************************************************************************
     
   '---*---*---BKÉfÅ[É^îªíË---*---*---
@@ -228,9 +288,12 @@ Sub asGetM_Data()
   If Not afGetSyukusai() Then
     Exit Sub
   End If
-  'ójì˙ï îÑè„î‰ó¶éÊìæ
-  If Not afGetHiritu() Then
-    Exit Sub
+  'ójì˙ï îÑè„î‰ó¶ìXï‹íPà éÊìæ
+  If Not afGetHirituTenpo() Then
+    'ójì˙ï îÑè„î‰ó¶éÊìæ
+    If Not afGetHiritu() Then
+      Exit Sub
+    End If
   End If
 
   'ÉfÅ[É^çÏê¨
@@ -563,6 +626,105 @@ Function afGetSyukusai()
   End Select
   
   afGetSyukusai = True
+End Function
+
+Function afGetHirituTenpo()
+'************************************************************************
+'*  ä÷êîñºÅ@Å@: Function afGetHirituTenpo() 
+'*  î≈êîÅ@Å@Å@: 001
+'*  ã@î\äTóvÅ@: ójì˙ï îÑè„î‰ó¶ìXï‹íPà ÉfÅ[É^éÊìæ
+'*  à¯êîÅ@Å@Å@: ñ≥Çµ
+'*  ñﬂÇËílÅ@Å@: ñ≥Çµ
+'*  îıçlÅ@Å@Å@:
+'*  çXêVóöóÅ@: Rev 23.11.17 V2A9-423 ìXï‹íPà ÇÃîÑè„î‰ó¶ì¸óÕëŒâû  by çÎéR
+'************************************************************************
+  Dim xIntIdx       'ìYéö
+  Dim xIntIdy       'ìYéö
+  Dim xSQL       'SQLï∂
+
+  afGetHirituTenpo = False
+  
+  If aplngTenpoCd <> "" Then
+
+    xSQL = "SELECT"
+    For xIntIdx = 1 To 7 Step 1
+      If apStrRdoJyoken = "1" Then
+        xSQL = xSQL & " ójì˙ã‡äzî‰ó¶" & xIntIdx 
+      Else
+        xSQL = xSQL & " ójì˙ãqêîî‰ó¶" & xIntIdx 
+      End If
+      If xIntIdx <> 12 Then
+        xSQL = xSQL & ","
+      Else
+        xSQL = xSQL & " "
+      End If
+    Next
+    xSQL = xSQL & " èjç’ìñì˙åvéZÃ◊∏ﬁ,èjç’ëOì˙åvéZÃ◊∏ﬁ"
+    xSQL = xSQL & " FROM M_ójì˙ï îÑè„î‰ó¶_ìXï‹íPà ,M_ìXï‹"
+    xSQL = xSQL & " WHERE M_ójì˙ï îÑè„î‰ó¶_ìXï‹íPà .äÈã∆CD = " & apLngKigyoCd
+    xSQL = xSQL & " AND M_ójì˙ï îÑè„î‰ó¶_ìXï‹íPà .ìXï‹CD = M_ìXï‹.ìXï‹CD"
+    xSQL = xSQL & " AND M_ójì˙ï îÑè„î‰ó¶_ìXï‹íPà .îNìx = " & apIntTaisyoNendo
+    xSQL = xSQL & " AND M_ójì˙ï îÑè„î‰ó¶_ìXï‹íPà .äÈã∆CD = M_ìXï‹.äÈã∆CD"
+    xSQL = xSQL & " AND M_ìXï‹.ìXï‹CD = " & apIntTenpoCd
+  
+    afGetHirituTenpo = cfMkArraySearchData(xSQL,apIntDataCnt,apArrDataTbl,False)
+  
+    '--*---*---ÉfÅ[É^äiî[---*---*---
+    Erase apArrHirituTbl
+  
+    Redim apArrHirituTbl(apIntMeisaiCnt,1)
+  
+    apArrHirituTbl(apIntMeisaiCnt,0) = 0.00
+    apArrHirituTbl(apIntMeisaiCnt,1) = 0
+  
+    Select Case afGetHirituTenpo
+    Case SQL_SUCCESS
+      apIntHirituCnt = apIntDataCnt
+      For xIntIdx = 0 To apIntMeisaiCnt - 1 Step 1
+        'î‰ó¶
+        apArrHirituTbl(xIntIdx,0) = apArrDataTbl(Cint(Weekday(apArrMeisaiTbl(1,xIntIdx))) - 1,0)
+        'èjç’ì˙ãÊï™(ïΩì˙)
+        apArrHirituTbl(xIntIdx,1) = 0
+        For xIntIdy = 0 To apIntSyukusaiCnt - 1 Step 1
+          'èjç’ì˙ÇÃèÍçá
+          If apArrMeisaiTbl(1,xIntIdx) = apArrSyukusaiTbl(xIntIdy) Then
+            'èjç’ì˙î‰ó¶
+            apArrHirituTbl(xIntIdx,0) =  apArrDataTbl(Cint(apArrDataTbl(7,0)) - 1,0)
+            'èjç’ì˙ãÊï™(èjç’ì˙)
+            apArrHirituTbl(xIntIdx,1) =  1
+            'èjç’ì˙ëOì˙î‰ó¶
+            If xIntIdx > 0 Then
+              If apArrHirituTbl(xIntIdx - 1,1) <> 1 Then
+                apArrHirituTbl(xIntIdx - 1,0) =  apArrDataTbl(Cint(apArrDataTbl(8,0)) - 1,0)
+              End If
+            End If
+            Exit For
+          End If
+        Next
+      Next
+      For xIntIdx = 0 To apIntMeisaiCnt - 1 Step 1
+        'î‰ó¶çáåv
+        apArrHirituTbl(apIntMeisaiCnt,0) = Ccur(apArrHirituTbl(apIntMeisaiCnt,0)) + Ccur(apArrHirituTbl(xIntIdx,0))
+      Next
+      If Cint(apArrHirituTbl(apIntMeisaiCnt,0)) = 0 Then
+        apBlnImgHaibunVisible = "false"
+      Else
+        apBlnImgHaibunVisible = "true"
+      End If
+    Case SQL_NG
+      Call csOutputLogTxt(err.number, "afGetHirituTenpo(meisai.asp):" & err.Description & "ÅySQLÅz" & xSQL, "Error",P_CON_LOG_NAME)
+      apIntDefault_ErrCd = SQL_NG
+      apBlnImgHaibunVisible = "false"
+      Exit Function           
+    Case Else
+      afGetHirituTenpo = False
+      Exit Function
+      apBlnImgHaibunVisible = "false"
+    End Select
+
+    afGetHirituTenpo = True
+
+    End If
 End Function
 
 Function afGetHiritu()
