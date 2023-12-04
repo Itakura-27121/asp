@@ -18,6 +18,7 @@ Option Explicit
 '*  更新履歴　　　: 2001/02/26 Ver 001 版数を001とする  by 白石
 '*                : 2009/11/26 Rev.9.11.26 ネットワークドライブログ追加 by M.Iiduka
 '*                : 2010/05/21 Rev 10.5.21 2003サーバ移行対応 by M.Iiduka
+'*                : Rev.23.12.4  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 松本
 '************************************************************************
 %>
 
@@ -53,6 +54,7 @@ Sub MAIN()
 '*  更新履歴　: 2001/03/01 Ver 001 版数を001とする  by 白石
 '*			  : 2001/04/05 Ver 002 営業所がない場合の修正 by　山村
 '*            : 2009/11/26 Rev.9.11.26 ネットワークドライブログ追加 by M.Iiduka
+'*            : Rev.23.12.4  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 松本
 '************************************************************************
 	
 	DIm  svPass			'受注ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ
@@ -62,11 +64,14 @@ Sub MAIN()
 	'Ver 002 修正　-------s
 	'SQL文作成
 	if Session("wk_BrcCD")="0" then
-		xStr ="select 仕入先CD,受注ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ from M_仕入先" 
+		xStr ="select 仕入先CD,受注ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ,受注ﾌｧｲﾙ区分 from M_仕入先" 
 		xStr = xStr & " where 仕入先CD = " & Session("wk_ComCD")
 	else
-		xStr ="select 仕入先CD,受注ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ from M_仕入先営業所" 
-		xStr = xStr & " where 営業所CD = " & Session("wk_BrcCD") & " AND 仕入先CD = " & Session("wk_ComCD")
+		xStr ="select  M_仕入先営業所.仕入先CD,  M_仕入先営業所.受注ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ"
+        xStr = xStr & ",case when M_仕入先.受注ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ = M_仕入先営業所.受注ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ then M_仕入先.受注ﾌｧｲﾙ区分 else M_仕入先営業所.受注ﾌｧｲﾙ区分 end as 受注ﾌｧｲﾙ区分"
+        xStr = xStr & " from M_仕入先営業所" 
+        xStr = xStr & " inner join M_仕入先 on M_仕入先営業所.仕入先CD = M_仕入先.仕入先CD" 
+		xStr = xStr & " where M_仕入先営業所.営業所CD = " & Session("wk_BrcCD") & " AND M_仕入先営業所.仕入先CD = " & Session("wk_ComCD")
 	end if
 	'Ver 002 修正  ------e
 	
@@ -109,7 +114,7 @@ Sub MAIN()
 
 	else
 	svPass	= objRS("受注ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ")
-		if trim(svPass) = "" or isnull(trim(svPass)) = true then
+        if trim(svPass) = "" or isnull(trim(svPass)) = true then
 		'サーバ格納先フォルダ登録無し処理
 			call asNullHTML_SvDir(0)			
 		else
