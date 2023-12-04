@@ -58,6 +58,7 @@ Sub MAIN()
 '************************************************************************
 	
 	DIm  svPass			'受注ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ
+    Dim  xFileFormat    'ファイル形式
 	'データベース接続
 	call cfConnectDatabase
 	
@@ -114,6 +115,11 @@ Sub MAIN()
 
 	else
 	svPass	= objRS("受注ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ")
+        if objRS("受注ﾌｧｲﾙ区分") = "2" then
+            xFileFormat = "csv"
+        else
+            xFileFormat = "dat"
+        end if
         if trim(svPass) = "" or isnull(trim(svPass)) = true then
 		'サーバ格納先フォルダ登録無し処理
 			call asNullHTML_SvDir(0)			
