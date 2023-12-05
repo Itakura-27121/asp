@@ -39,6 +39,7 @@ Const OpenFileForAppending = 8
 '*  更新履歴　　　: 2001/02/26 Ver 001 版数を001とする  by 白石
 '*                : 2009/11/26 Rev.9.11.26 ネットワークドライブログ追加 by M.Iiduka
 '*                : 2010/05/21 Rev 10.5.21 2003サーバ移行対応 by M.Iiduka
+'*                : Rev.23.12.4  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 松本
 '************************************************************************
 %>
 <%
@@ -107,19 +108,19 @@ Sub Main
 
 	select case Request("hidFileNo")
 	case 0
-		FileNm = "jyutyu1.dat"
+		FileNm = "jyutyu1." & Request("fileFormat")
 		SyoriNo = 10
 	case 1
-		FileNm = "jyutyu1.dat"
+		FileNm = "jyutyu1." & Request("fileFormat")
 		SyoriNo = 11
 	case 2
-		FileNm = "jyutyu2.dat"
+		FileNm = "jyutyu2." & Request("fileFormat")
 		SyoriNo = 12
 	case 3
-		FileNm = "jyutyu3.dat"
+		FileNm = "jyutyu3." & Request("fileFormat")
 		SyoriNo = 13
 	case 4
-		FileNm = "jyutyu4.dat"
+		FileNm = "jyutyu4." & Request("fileFormat")
 		SyoriNo = 14
 	end select
 	
@@ -132,25 +133,25 @@ Sub Main
 	'最新受注データを指定した際は、世代変更
 	if Request("hidFileNo") = 0 then
 		'ファイル４を削除
-		FSO.deleteFile ReadDirectory & "jyutyu4.dat"
+		FSO.deleteFile ReadDirectory & "jyutyu4." & Request("fileFormat")
 		'ファイル３をファイル４へ複写
-		FSO.copyFile ReadDirectory & "jyutyu3.dat",ReadDirectory & "jyutyu4.dat" 
+		FSO.copyFile ReadDirectory & "jyutyu3." & Request("fileFormat"),ReadDirectory & "jyutyu4." & Request("fileFormat")
 		'ファイル３を削除
-		FSO.deleteFile ReadDirectory & "jyutyu3.dat"
+		FSO.deleteFile ReadDirectory & "jyutyu3." & Request("fileFormat")
 		'ファイル２をファイル３へ複写
-		FSO.copyFile ReadDirectory & "jyutyu2.dat",ReadDirectory & "jyutyu3.dat" 
+		FSO.copyFile ReadDirectory & "jyutyu2." & Request("fileFormat"),ReadDirectory & "jyutyu3." & Request("fileFormat") 
 		'ファイル２を削除
-		FSO.deleteFile ReadDirectory & "jyutyu2.dat"
+		FSO.deleteFile ReadDirectory & "jyutyu2." & Request("fileFormat")
 		'ファイル１をファイル２へ複写
-		FSO.copyFile ReadDirectory & "jyutyu1.dat",ReadDirectory & "jyutyu2.dat" 
+		FSO.copyFile ReadDirectory & "jyutyu1." & Request("fileFormat"),ReadDirectory & "jyutyu2." & Request("fileFormat") 
 		'ファイル１を削除
-		FSO.deleteFile ReadDirectory & "jyutyu1.dat"
+		FSO.deleteFile ReadDirectory & "jyutyu1." & Request("fileFormat")
 		'ファイル０をファイル１へ複写
-		FSO.copyFile ReadDirectory & "jyutyu.dat",ReadDirectory & "jyutyu1.dat" 
+		FSO.copyFile ReadDirectory & "jyutyu." & Request("fileFormat"),ReadDirectory & "jyutyu1." & Request("fileFormat") 
 		ERR.NUMBER = 0
 		ERR.DESCRIPTION = ""
 		'ファイル０を削除
-		FSO.deleteFile ReadDirectory & "jyutyu.dat"
+		FSO.deleteFile ReadDirectory & "jyutyu." & Request("fileFormat")
 		IF ERR.NUMBER <> 0 THEN
 			print(ERR.DESCRIPTION)
 			call OutLog(UserId,SiireCD,nDate,DatCount,ERR.NUMBER,ERR.DESCRIPTION,SyoriNo)
@@ -191,8 +192,8 @@ Sub Main
 	wMes = "正常に送信されました"
 	call OutLog(UserId,SiireCD,nDate,DatCount,ERR.NUMBER,wMes,SyoriNo)
 	'ここよりダウンロード処理
-	'ダウンロードファイル名の設定 （現在は、jyutyu.datに固定）
-	DlFileNm = "filename=jyutyu.dat"
+	'ダウンロードファイル名の設定 （現在は、jyutyuに固定）
+	DlFileNm = "filename=jyutyu." & Request("fileFormat")
     Response.Expires = 0
     Response.Buffer = TRUE
     Response.Clear
