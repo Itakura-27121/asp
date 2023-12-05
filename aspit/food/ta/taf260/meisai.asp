@@ -631,10 +631,9 @@ End Function
 Function afGetHirituTenpo()
 '************************************************************************
 '*  関数名　　: Function afGetHirituTenpo() 
-'*  版数　　　: 001
 '*  機能概要　: 曜日別売上比率店舗単位データ取得
 '*  引数　　　: 無し
-'*  戻り値　　: 無し
+'*  戻り値　　: True:成功,False:失敗
 '*  備考　　　:
 '*  更新履歴　: Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
@@ -653,11 +652,7 @@ Function afGetHirituTenpo()
       Else
         xSQL = xSQL & " 曜日客数比率" & xIntIdx 
       End If
-      If xIntIdx <> 12 Then
-        xSQL = xSQL & ","
-      Else
-        xSQL = xSQL & " "
-      End If
+      xSQL = xSQL & ","
     Next
     xSQL = xSQL & " 祝祭当日計算ﾌﾗｸﾞ,祝祭前日計算ﾌﾗｸﾞ"
     xSQL = xSQL & " FROM M_曜日別売上比率_店舗単位,M_店舗"
@@ -730,12 +725,12 @@ End Function
 Function afGetHiritu()
 '************************************************************************
 '*  関数名　　: Function afGetHiritu() 
-'*  版数　　　: 001
 '*  機能概要　: 曜日別売上比率データ取得
 '*  引数　　　: 無し
-'*  戻り値　　: 無し
+'*  戻り値　　: True:成功,False:失敗
 '*  備考　　　:
 '*  更新履歴　: Rev 11.6.24 新規作成 by 橋本
+'*            : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
   Dim xIntIdx       '添字
   Dim xIntIdy       '添字
@@ -750,11 +745,7 @@ Function afGetHiritu()
     Else
       xStrSQL = xStrSQL & " 曜日客数比率" & xIntIdx 
     End If
-    If xIntIdx <> 12 Then
-      xStrSQL = xStrSQL & ","
-    Else
-      xStrSQL = xStrSQL & " "
-    End If
+    xSQL = xSQL & ","
   Next
   xStrSQL = xStrSQL & " 祝祭当日計算ﾌﾗｸﾞ,祝祭前日計算ﾌﾗｸﾞ"
   xStrSQL = xStrSQL & " FROM M_曜日別売上比率,M_店舗"
@@ -840,7 +831,11 @@ Sub asMakeMeisaiHTML()
 '************************************************************************
   '検索画面用Javascript作成
   Call asCreateMeisaiJavascript
-
+    
+  If apStrSelTenpoName = "" Then
+    apStrSelTenpoName = apstrTenpoName
+  End If
+  
   Dim xIntIdx       '添字
   Dim xTblWidth
   Dim xColWidth
