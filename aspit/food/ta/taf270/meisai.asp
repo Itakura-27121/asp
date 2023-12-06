@@ -1,4 +1,4 @@
-<!-- meisai.asp Rev 22.7.7 -->
+<!-- meisai.asp Rev 23.11.17 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -12,6 +12,7 @@
 '*  備考          :
 '*  更新履歴      : Rev 11.6.10 新規作成 by 橋本
 '*                : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by 村山
+'*                : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
 Dim apArrDataTbl()        'データ保存配列
 Dim apArrMeisaiTbl()      'データ保存配列(明細)
@@ -22,8 +23,66 @@ Dim apIntToujitu          '当年の祝祭日当日の曜日区分
 Dim apIntTouZenjitu       '当年の祝祭日前日の曜日区分
 Dim apIntZenToujitu       '前年の祝祭日当日の曜日区分
 Dim apIntZenZenjitu       '前年の祝祭日前日の曜日区分
+'Function asGetTenpoInfo()で取得
+Dim aplngTenpoCd          '店舗CD
+Dim apstrTenpoName        '店舗名称
 
 Dim apstrHibetuLinkFlg	'日別予算入力へのリンク表示有無判断
+
+Function asGetTenpoInfo()
+'************************************************************************
+'*  関数名      : Function asGetTenpoInfo() 
+'*  機能概要    : 店舗CD、店舗名称の取得()
+'*  引数        : 無し
+'*  戻り値      : True:成功,False:失敗
+'*  備考        :
+'*  更新履歴    : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
+'************************************************************************
+  Dim xSql
+  Dim xTmpTbl()
+  Dim xTmpCnt
+
+  If apStrSelTenpoIdx = "" Then
+    If apStrSelTenpo = "" Then
+      apStrSelTenpoIdx = Request("hidSelTenpoIdx")
+    Else
+      apStrSelTenpoIdx = apStrSelTenpo
+    End If
+  End If
+
+  asGetTenpoInfo = False
+
+  xSql = ""
+  xSql = xSql & "SELECT"
+  xSql = xSql & " [M_店舗].[店舗CD]"
+  xSql = xSql & " , [M_店舗].[店舗名称]"
+  xSql = xSql & " FROM [M_店舗] WITH(NOLOCK)"
+  xSql = xSql & " WHERE EXISTS "
+  xSql = xSql & "(SELECT * FROM "
+  xSql = xSql & "("
+  xSql = xSql & cfGetSelectedTenpoSubQuery(G_CON_FC_MODE_NORMAL, apLngKigyoCd, Session("LOGONID"), G_CON_TENPO_KBN_TENPO, apStrKitenDay, apLngKigyoCd, apStrSelTenpoIdx)
+  xSql = xSql & ") AS WK_店舗"
+  xSql = xSql & " WHERE WK_店舗.企業CD = [M_店舗].[企業CD]"
+  xSql = xSql & " AND WK_店舗.店舗CD = [M_店舗].[店舗CD]"
+  xSql = xSql & ")"
+    
+  Select Case cfMkArraySearchData(xSql, xTmpCnt, xTmpTbl, False)
+  Case SQL_SUCCESS
+    aplngTenpoCd   = CLng(xTmpTbl(0, 0))
+    apstrTenpoName = CStr(xTmpTbl(1, 0))
+  Case SQL_DATA_NONE
+    'データ無しをエラーとする
+    Call csOutputLogTxt(err.number, "asGetTenpoInfo(meisai.asp):SQL_DATA_NONE【SQL】" & xSql, "Error", Session("PROCID"))
+    Exit Function
+  Case Else
+    'SQL_NG
+    Call csOutputLogTxt(err.number, "asGetTenpoInfo(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))
+    Exit Function
+  End Select
+
+  asGetTenpoInfo = True
+    
+End Function
 
 Sub asGetInitData()
 '************************************************************************
@@ -32,6 +91,7 @@ Sub asGetInitData()
 '*  引数      : 
 '*  備考      :
 '*  更新履歴  : Rev 11.6.10 新規作成 by 橋本
+'*            : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************   
   Dim xStrYoubiNM   '曜日
   Dim xIntIdx
@@ -109,10 +169,11 @@ Function afGetM_Data()
 '*  備考     :
 '*  更新履歴 : Rev 11.6.10 新規作成 by 橋本
 '*           : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by 村山
+'*           : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
   Dim xIntIdx             '添字
   Dim xIntIdy             '添字
-  Dim xStrSql             'SQL文
+  Dim xSql             'SQL文
   Dim xStrRadioValue  '検索条件（金額or客数）         
   
   '--*---*---ファイル検索--*---*---
@@ -125,20 +186,31 @@ Function afGetM_Data()
 
   'エラー時も次のステップへ進む
   On Error Resume Next
-  
-  xStrSql = "SELECT 年度" 
+
+  xSql = "SELECT 年度" 
   For xIntIdx = 1 To 7 Step 1
-    xStrSql = xStrSql & ",曜日" & xStrRadioValue & xIntIdx & _
+    xSql = xSql & ",曜日" & xStrRadioValue & xIntIdx & _
                   ",曜日" & xStrRadioValue & "比率" & xIntIdx
   Next
-  xStrSql = xStrSql & " ,祝祭当日計算ﾌﾗｸﾞ,祝祭前日計算ﾌﾗｸﾞ FROM M_曜日別売上比率" & _
-              " WHERE 企業CD = " & apLngKigyoCd & _
-                        " AND 業態CD = " & apIntGyotaiCd & _
-                        " AND (年度 = '" & apIntTaisyoNendo & "'" & _
-                        " OR 年度 = '" & apIntTaisyoNendo-1 & "')"
+   
+  xSql = xSql & " ,祝祭当日計算ﾌﾗｸﾞ,祝祭前日計算ﾌﾗｸﾞ"
+  Select Case apStrRdoTanni
+    Case "1" 
+      xSql = xSql & " FROM M_曜日別売上比率" & _
+                          " WHERE 企業CD = " & apLngKigyoCd & _
+                          " AND 業態CD = " & apIntGyotaiCd & _
+                          " AND (年度 = '" & apIntTaisyoNendo & "'" & _
+                          " OR 年度 = '" & apIntTaisyoNendo-1 & "')"
+    Case "2" 
+      xSql = xSql & " FROM M_曜日別売上比率_店舗単位" & _
+                          " WHERE 企業CD = " & apLngKigyoCd & _
+                          " AND 店舗CD = " & aplngTenpoCd & _
+                          " AND (年度 = '" & apIntTaisyoNendo & "'" & _
+                          " OR 年度 = '" & apIntTaisyoNendo-1 & "')"
+  End Select
   
   'データ取得
-  afGetM_Data = cfMkArraySearchData(xStrSql,apIntDataCnt,apArrDataTbl,False)
+  afGetM_Data = cfMkArraySearchData(xSql,apIntDataCnt,apArrDataTbl,False)
   
   '--*---*---WK領域へデータ格納--*---*---
   Select Case afGetM_Data
@@ -194,7 +266,7 @@ Function afGetM_Data()
     Next
   Case SQL_NG
     apIntDefault_ErrCd = SQL_NG
-    apstrDetail = "afGetM_Data(meisai.asp):" & ERR.DESCRIPTION & "【SQL】" & xStrSql
+    apstrDetail = "afGetM_Data(meisai.asp):" & ERR.DESCRIPTION & "【SQL】" & xSql
     Call csOutputLogTxt(ERR.NUMBER, apstrDetail, "Error", P_CON_LOG_NAME)
   End Select
 
@@ -222,9 +294,14 @@ Sub asMakeMeisaiHTML()
 '*  引数     : 無し
 '*  備考     :
 '*  更新履歴 : Rev 11.6.10 新規作成 by 橋本
+'*           : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
 'JavaScript文作成
 Call asCreateMeisaiJavascript
+
+If apStrRdoTanni = "2" Then
+  apStrSelTenpoName = apstrTenpoName
+End If
 
 Dim xIntIdx       '添字
 Dim xLngGoukei    '合計値
@@ -237,9 +314,15 @@ Dim xStrNM        '曜日名
         <td class="cell_left" width="220px">
           対象年度　： <% = apStrSelNendo %>年度
         </td>
-        <td class="cell_left" width="260px">
-          業態名　： <% = apStrSelGyotaiName %>
-        </td>
+        <% if apStrRdoTanni = "1" then %>
+            <td class="cell_left" id="idGyotaiName" width="260px">
+                業態名　： <%= apStrSelGyotaiName %>
+            </td>
+        <% else %>
+            <td class="cell_left" id="idTenpoName" width="260px">
+                店舗名　： <%= apStrSelTenpoName %>
+            </td>
+		<% end if %>
         <td class="cell_left" width="220px">
           検索条件　： <% = apStrRdoJyokenName %>
         </td>
@@ -409,6 +492,7 @@ Dim xStrNM        '曜日名
     <input type="hidden" name="hidGetudoFlg" value="<%= apIntGetudoFlg %>">
     <input type="hidden" name="hidSelGyotaiCd" value="<%= Request("hidSelGyotaiCd") %>">
     <input type="hidden" name="hidSelGyotaiName" value="<%= Request("hidSelGyotaiName") %>">
+    <input type="hidden" id="hidSelTenpoIdx" name="hidSelTenpoIdx" value="<%= apStrSelTenpo %>">
     <input type="hidden" name="hidSearchDispFlg" value="1">
     <input type="hidden" name="hidPhase" value="<%= P_CON_UPDATE %>">
     <input type="hidden" name="hidZenTou" value="<%= apIntZenToujitu %>">
@@ -439,11 +523,12 @@ Function afDataTouroku()
 '*  戻り値    : 成功:true,失敗:false
 '*  備考      :
 '*  更新履歴  : Rev 11.6.10 新規作成 by 橋本
+'*            : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
   Dim xIntCnt       'データ件数
   Dim xCurUriage    '当月売上格納領域
   Dim xIntIdx       '添字
-  Dim xStrSQL       'SQL文
+  Dim xSql       'SQL文
   Dim xStrJoken       '取得項目（金額or客数）         
   Dim xStrNOTJoken  '取得項目ではない項目（金額or客数）           
   Dim xCurKoseihi   '当月売上構成比
@@ -481,103 +566,123 @@ Function afDataTouroku()
   'トランザクション
   objConn.BeginTrans
   
-  '---------------------------------------------M_曜日別売上比率への登録更新処理
+  '---------------------------------------------M_曜日別売上比率またはM_曜日別売上比率_店舗単位への登録更新処理
   '--*---*---データ検索---*---*---
   'SQL文作成
-  xStrSQL = "SELECT 企業CD FROM M_曜日別売上比率 "
-  xStrSQL = xStrSQL & "WHERE 企業CD = " & apLngKigyoCd
-  xStrSQL = xStrSQL & " AND 業態CD = " & apIntGyotaiCd
-  xStrSQL = xStrSQL & " AND 年度 = " & apIntTaisyoNendo
+  Select Case apStrRdoTanni
+    Case "1"
+      xSql = "SELECT 企業CD FROM M_曜日別売上比率"
+      xSql = xSql & " WHERE 企業CD = " & apLngKigyoCd
+      xSql = xSql & " AND 業態CD = " & apIntGyotaiCd
+    Case "2"
+      xSql = "SELECT 企業CD FROM M_曜日別売上比率_店舗単位"
+      xSql = xSql & " WHERE 企業CD = " & apLngKigyoCd
+      xSql = xSql & " AND 店舗CD = " & aplngTenpoCd
+  End Select
+  xSql = xSql & " AND 年度 = " & apIntTaisyoNendo
       
-  objRS.Open xStrSQL,objConn
+  objRS.Open xSql,objConn
       
   If err<>0 Then
     'ロールバック
     objConn.RollbackTrans   
     apIntDefault_ErrCd = SQL_NG
-    apstrDetail = "afDataTouroku(meisai.asp):" & ERR.DESCRIPTION & "【SQL】" & xStrSql
+    apstrDetail = "afDataTouroku(meisai.asp):" & ERR.DESCRIPTION & "【SQL】" & xSql
     Call csOutputLogTxt(ERR.NUMBER, apstrDetail, "Error", P_CON_LOG_NAME)
     Exit Function
   End If
   
   If objRS.eof Then
     '--*---*---登録処理---*---*---
-    xStrSQL = "INSERT INTO M_曜日別売上比率 (" & _
-              "企業CD,業態CD,年度"
+    Select Case apStrRdoTanni
+      Case "1"
+        xSql = "INSERT INTO M_曜日別売上比率 (" & _
+               "企業CD,業態CD,年度"
+      Case "2"
+        xSql = "INSERT INTO M_曜日別売上比率_店舗単位 (" & _
+               "企業CD,店舗CD,年度"
+    End Select
     For xIntIdx = 1 To 7 Step 1 
-      xStrSQL = xStrSQL & ",曜日" & xStrJoken & Cstr(xIntIdx) & ",曜日" & xStrJoken & "比率" & Cstr(xIntIdx)
-      xStrSQL = xStrSQL & ",曜日" & xStrNOTJoken & Cstr(xIntIdx) & ",曜日" & xStrNOTJoken & "比率" & Cstr(xIntIdx)
+      xSql = xSql & ",曜日" & xStrJoken & Cstr(xIntIdx) & ",曜日" & xStrJoken & "比率" & Cstr(xIntIdx)
+      xSql = xSql & ",曜日" & xStrNOTJoken & Cstr(xIntIdx) & ",曜日" & xStrNOTJoken & "比率" & Cstr(xIntIdx)
     Next
-    xStrSQL = xStrSQL & ",祝祭当日計算ﾌﾗｸﾞ,祝祭前日計算ﾌﾗｸﾞ,ﾕｰｻﾞID,更新日付"
-    xStrSQL = xStrSQL & ") VALUES ("
-    xStrSQL = xStrSQL & Session("wk_ComCD") & ","
-    xStrSQL = xStrSQL & apIntGyotaiCd & ","
-    xStrSQL = xStrSQL & apIntTaisyoNendo 
-    If Request("rdoJyoken") = "1" Then
-      For xIntIdx = 0 To 6 Step 1 '金額 
-        xStrSQL = xStrSQL & "," & Ccur(trim(xCurUriage(xIntIdx))) 
-        xStrSQL = xStrSQL & "," & Ccur(trim(xCurKoseihi(xIntIdx))) 
-        xStrSQL = xStrSQL & ",0,0"
-      Next
-    Else
-      For xIntIdx = 0 To 6 Step 1 '客数 
-        xStrSQL = xStrSQL & "," & Ccur(trim(xCurUriage(xIntIdx)))  
-        xStrSQL = xStrSQL & "," & Ccur(trim(xCurKoseihi(xIntIdx))) 
-        xStrSQL = xStrSQL & ",0,0"
-      Next
-    End If
-    xStrSQL = xStrSQL & "," & apIntToujitu
-    xStrSQL = xStrSQL & "," & apIntTouZenjitu
-    xStrSQL = xStrSQL & ",'" & Session("LogonID") & "'"
-    xStrSQL = xStrSQL & ",'" & cfSetDateTime() & "')"
+    xSql = xSql & ",祝祭当日計算ﾌﾗｸﾞ,祝祭前日計算ﾌﾗｸﾞ,ﾕｰｻﾞID,更新日付"
+    xSql = xSql & ") VALUES ("
+    xSql = xSql & Session("wk_ComCD") & ","
+    Select Case apStrRdoTanni
+      Case "1"
+        xSql = xSql & apIntGyotaiCd & ","
+      Case "2"
+        xSql = xSql & aplngTenpoCd & ","
+    End Select
+    xSql = xSql & apIntTaisyoNendo 
+    For xIntIdx = 0 To 6 Step 1
+      xSql = xSql & "," & Ccur(trim(xCurUriage(xIntIdx))) 
+      xSql = xSql & "," & Ccur(trim(xCurKoseihi(xIntIdx))) 
+      xSql = xSql & ",0,0"
+    Next
+    xSql = xSql & "," & apIntToujitu
+    xSql = xSql & "," & apIntTouZenjitu
+    xSql = xSql & ",'" & Session("LogonID") & "'"
+    xSql = xSql & ",'" & cfSetDateTime() & "')"
           
-    objConn.EXECUTE xStrSQL,xIntCnt
+    objConn.EXECUTE xSql,xIntCnt
           
     If err<>0 Then
       'ロールバック
       objConn.RollbackTrans   
       apIntDefault_ErrCd = SQL_NG
-      apstrDetail = "afDataTouroku(meisai.asp):" & ERR.DESCRIPTION & "【SQL】" & xStrSql
-      Call csInsLog(1,xStrSQL,0,ERR.NUMBER,ERR.DESCRIPTION,False)
+      apstrDetail = "afDataTouroku(meisai.asp):" & ERR.DESCRIPTION & "【SQL】" & xSql
+      Call csInsLog(1,xSql,0,ERR.NUMBER,ERR.DESCRIPTION,False)
       Call csOutputLogTxt(ERR.NUMBER, apstrDetail, "Error", P_CON_LOG_NAME)
       Exit Function
     Else
-      Call csInsLog(1,xStrSQL,xIntCnt,ERR.NUMBER,ERR.DESCRIPTION,False)
+      Call csInsLog(1,xSql,xIntCnt,ERR.NUMBER,ERR.DESCRIPTION,False)
     End If
   Else
     '--*---*---更新処理---*---*---
-    xStrSQL = "UPDATE M_曜日別売上比率 SET "
+    Select Case apStrRdoTanni
+      Case "1"
+        xSql = "UPDATE M_曜日別売上比率 SET "
+      Case "2"
+        xSql = "UPDATE M_曜日別売上比率_店舗単位 SET "
+    End Select
     If Request("rdoJyoken") = "1" Then
       For xIntIdx = 1 To 7 Step 1 '金額 
-        xStrSQL = xStrSQL & "曜日金額" & Cstr(xIntIdx) & "=" & Ccur(trim(xCurUriage(xIntIdx-1)))
-        xStrSQL = xStrSQL & ",曜日金額比率" & Cstr(xIntIdx) & "=" & Ccur(trim(xCurKoseihi(xIntIdx-1))) & ","
+        xSql = xSql & "曜日金額" & Cstr(xIntIdx) & "=" & Ccur(trim(xCurUriage(xIntIdx-1)))
+        xSql = xSql & ",曜日金額比率" & Cstr(xIntIdx) & "=" & Ccur(trim(xCurKoseihi(xIntIdx-1))) & ","
       Next
     Else
       For xIntIdx = 1 To 7 Step 1 '客数 
-        xStrSQL = xStrSQL & "曜日客数" & Cstr(xIntIdx) & "=" & Ccur(trim(xCurUriage(xIntIdx-1))) 
-        xStrSQL = xStrSQL & ",曜日客数比率" & Cstr(xIntIdx) & "=" & Ccur(trim(xCurKoseihi(xIntIdx-1))) & ","
+        xSql = xSql & "曜日客数" & Cstr(xIntIdx) & "=" & Ccur(trim(xCurUriage(xIntIdx-1))) 
+        xSql = xSql & ",曜日客数比率" & Cstr(xIntIdx) & "=" & Ccur(trim(xCurKoseihi(xIntIdx-1))) & ","
       Next
     End If
-    xStrSQL = xStrSQL & "祝祭当日計算ﾌﾗｸﾞ = " & apIntToujitu & ","
-    xStrSQL = xStrSQL & "祝祭前日計算ﾌﾗｸﾞ = " & apIntTouZenjitu & ","
-    xStrSQL = xStrSQL & "ﾕｰｻﾞID = '" & Session("LogonID") & "',"
-    xStrSQL = xStrSQL & "更新日付 = '" & cfSetDateTime() & "' "
-    xStrSQL = xStrSQL & "WHERE 企業CD = " & apLngKigyoCd
-    xStrSQL = xStrSQL & " AND 業態CD = " & apIntGyotaiCd
-    xStrSQL = xStrSQL & " AND 年度 = " & apIntTaisyoNendo 
+    xSql = xSql & "祝祭当日計算ﾌﾗｸﾞ = " & apIntToujitu & ","
+    xSql = xSql & "祝祭前日計算ﾌﾗｸﾞ = " & apIntTouZenjitu & ","
+    xSql = xSql & "ﾕｰｻﾞID = '" & Session("LogonID") & "',"
+    xSql = xSql & "更新日付 = '" & cfSetDateTime() & "' "
+    xSql = xSql & "WHERE 企業CD = " & apLngKigyoCd  
+    Select Case apStrRdoTanni
+      Case "1"
+        xSql = xSql & " AND 業態CD = " & apIntGyotaiCd
+      Case "2"
+        xSql = xSql & " AND 店舗CD = " & aplngTenpoCd
+    End Select
+    xSql = xSql & " AND 年度 = " & apIntTaisyoNendo 
           
-    objConn.EXECUTE xStrSQL,xIntCnt
+    objConn.EXECUTE xSql,xIntCnt
           
     If err<>0 Then
       'ロールバック
       objConn.RollbackTrans   
       apIntDefault_ErrCd = SQL_NG
-      apstrDetail = "afDataTouroku(meisai.asp):" & ERR.DESCRIPTION & "【SQL】" & xStrSql
-      Call csInsLog(1,xStrSQL,0,ERR.NUMBER,ERR.DESCRIPTION,False)
+      apstrDetail = "afDataTouroku(meisai.asp):" & ERR.DESCRIPTION & "【SQL】" & xSql
+      Call csInsLog(1,xSql,0,ERR.NUMBER,ERR.DESCRIPTION,False)
       Call csOutputLogTxt(ERR.NUMBER, apstrDetail, "Error", P_CON_LOG_NAME)
       Exit Function
     Else
-      Call csInsLog(1,xStrSQL,xIntCnt,ERR.NUMBER,ERR.DESCRIPTION,False)
+      Call csInsLog(1,xSql,xIntCnt,ERR.NUMBER,ERR.DESCRIPTION,False)
     End If
   End If
       

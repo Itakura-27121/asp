@@ -1,10 +1,11 @@
-<!-- kensaku.asp Rev 11.6.24 -->
+<!-- kensaku.asp Rev 23.11.17 -->
 <%
 '************************************************************************
 '*	ファイル名　: kensaku.asp
 '*  機能概要　　: 検索条件を表示
 '*  備考　　　　:
 '*  更新履歴　　: Rev 11.6.24 新規作成 by 橋本
+'*              : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
 
 '************************************************************************
@@ -35,8 +36,10 @@ Dim apStrSelNendo       '検索条件(年)
 Dim apStrSelMonth       '検索条件(月度)
 Dim apStrRdoJyoken      '検索条件(ラジオボタン)
 Dim apStrRdoJyokenName  '検索条件表示名
+Dim apStrRdoTanni       '検索条件(検索単位：ラジオボタン)
 Dim apStrSelTenpo       '検索条件(店舗)
 Dim apStrSelTenpoName   '検索条件(店舗名)
+Dim apStrSelTenpoIdx    '検索条件（店舗インデックス）
 
 Dim apStrCookieCount    'クッキーカウント
 Dim apStrDispCount      '表示カウント
@@ -235,6 +238,7 @@ Sub asSetSearchCondition()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴　　: Rev 11.6.29 新規作成 by 橋本
+'*              : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
   Dim xArr
   Dim xStrSql		'SQL文
@@ -282,14 +286,28 @@ Sub asSetSearchCondition()
 	    apStrSelMonth = Right(apStrSelMonth,1)
 	  End If
 		
-	  '検索条件、店舗
-	  apStrRdoJyoken = xArr("rdoJyoken")	
-	  apStrRdoJyokenName = xArr("rdoJyokenName")
-	  apStrSelTenpo = xArr("selTenpoList")
-	  apStrSelTenpoName = xArr("selTenpoName")
-	  apIntGyotaiCd = xArr("selGyotaiList")
-      apStrGyotaiName = xArr("selGyotaiName")
-	  apStrNextSearchExecuteFlg = xArr("nextSearchExecuteFlg")
+      If apStrBackFlg = 0 Then
+        '遷移リンク押下で当画面に遷移した場合
+        apStrRdoJyoken =  Request("rdoJyoken")
+        apStrRdoJyokenName = Request("rdoJyokenName")
+        apStrRdoTanni = Request("rdoTanni")
+        apStrSelTenpo = Request("selTenpoList")
+        apIntGyotaiCd = Request("selGyotaiList")
+        apStrGyotaiName = Request("hidSelGyotaiName")
+        apStrSelTenpoIdx = Request("hidSelTenpoIdx")
+      Else
+        '戻るボタン押下で当画面に遷移した場合
+        apStrRdoJyoken = xArr("rdoJyoken")
+        apStrRdoJyokenName = xArr("rdoJyokenName")
+        apStrRdoTanni = xArr("rdoTanni")
+        apStrSelTenpo = xArr("selTenpoList")
+        apStrSelTenpoName = xArr("selTenpoName")
+        apIntGyotaiCd = xArr("selGyotaiList")
+        apStrGyotaiName = xArr("selGyotaiName")   
+        apStrSelTenpoIdx = xArr("selTenpo")     
+      End If
+      apStrNextSearchExecuteFlg = xArr("nextSearchExecuteFlg")
+
 	Else
       '年度、月度、検索条件、店舗
       apStrSelNendo  = Request("selNendo")
@@ -446,7 +464,7 @@ Sub asMakeKensakuHTML()
 	<input type="hidden" name="hidNendoFlg" value="<%= apIntNendoFlg %>">
 	<input type="hidden" name="hidGetudoFlg" value="<%= apIntGetudoFlg %>">
 	<input type="hidden" id="hidTenpoCd" name="hidTenpoCd"　value="<%= apIntTenpoCd %>">
-	<input type="hidden" id="hidSelTenpoCd" name="hidSelTenpoCd">
+	<input type="hidden" id="hidSelTenpoCd" name="hidSelTenpoCd" value="<%= apStrSelTenpo%>">
 	<input type="hidden" id="hidSelTenpoName" name="hidSelTenpoName" value="<%= Request("hidSelTenpoName") %>">
 	<input type="hidden" id="hidSelKigyoName" name="hidSelKigyoName" value="<%= Request("hidSelKigyoName") %>">
 	<% For xIntIdx=0 To apStrTenpoCnt-1

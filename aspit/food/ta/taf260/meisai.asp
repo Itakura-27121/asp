@@ -1,4 +1,4 @@
-<!-- meisai.asp Rev 16.3.29 -->
+<!-- meisai.asp Rev 23.11.17 -->
 <%
 '************************************************************************
 '*  ファイル名      : meisai.asp
@@ -8,6 +8,7 @@
 '*                  : Rev 12.11.16 iOS6,Android4対応 by 高木
 '*                  : Rev 13.2.27 A_日別売上予算F.売上年度が正しく登録されないバグ修正 by 神田
 '*                  : Rev 16.3.29  No.16_006 InputNumber追加対応 by 末永
+'*                  : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
 
 '************************************************************************
@@ -32,8 +33,66 @@ Dim apStrGyotaiName       '業態名
 Dim apIntTaisyoNendo      '対象年度
 Dim apCurNengetuYosan     '月間予算
 Dim apBlnImgHaibunVisible '月予算配分ボタン表示フラグ
-
+'Function asGetTenpoInfo()で取得
+Dim aplngTenpoCd          '店舗CD
+Dim apstrTenpoName        '店舗名称
+    
 Dim apstrTukibetuLinkFlg			'月別予算入力へのリンク表示有無判断
+
+Function asGetTenpoInfo()
+'************************************************************************
+'*  関数名      : Function asGetTenpoInfo() 
+'*  機能概要    : 店舗CD、店舗名称の取得()
+'*  引数        : 無し
+'*  戻り値      : True:成功,False:失敗
+'*  備考        :
+'*  更新履歴    : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
+'************************************************************************
+  Dim xSql
+  Dim xTmpTbl()
+  Dim xTmpCnt
+
+  If apStrSelTenpoIdx = "" Then
+    If apStrSelTenpo = "" Then
+      apStrSelTenpoIdx = Request("hidSelTenpoIdx")
+    Else
+      apStrSelTenpoIdx = apStrSelTenpo
+    End If
+  End If
+
+  asGetTenpoInfo = False
+
+  xSql = ""
+  xSql = xSql & "SELECT"
+  xSql = xSql & " [M_店舗].[店舗CD]"
+  xSql = xSql & " , [M_店舗].[店舗名称]"
+  xSql = xSql & " FROM [M_店舗] WITH(NOLOCK)"
+  xSql = xSql & " WHERE EXISTS "
+  xSql = xSql & "(SELECT * FROM "
+  xSql = xSql & "("
+  xSql = xSql & cfGetSelectedTenpoSubQuery(G_CON_FC_MODE_NORMAL, apLngKigyoCd, Session("LOGONID"), G_CON_TENPO_KBN_TENPO, apStrKitenDay, apLngKigyoCd, apStrSelTenpoIdx)
+  xSql = xSql & ") AS WK_店舗"
+  xSql = xSql & " WHERE WK_店舗.企業CD = [M_店舗].[企業CD]"
+  xSql = xSql & " AND WK_店舗.店舗CD = [M_店舗].[店舗CD]"
+  xSql = xSql & ")"
+    
+  Select Case cfMkArraySearchData(xSql, xTmpCnt, xTmpTbl, False)
+  Case SQL_SUCCESS
+    aplngTenpoCd   = CLng(xTmpTbl(0, 0))
+    apstrTenpoName = CStr(xTmpTbl(1, 0))
+  Case SQL_DATA_NONE
+    'データ無しをエラーとする
+    Call csOutputLogTxt(err.number, "asGetTenpoInfo(meisai.asp):SQL_DATA_NONE【SQL】" & xSql, "Error", Session("PROCID"))
+    Exit Function
+  Case Else
+    'SQL_NG
+    Call csOutputLogTxt(err.number, "asGetTenpoInfo(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))
+    Exit Function
+  End Select
+
+  asGetTenpoInfo = True
+    
+End Function
 
 Function afGetInitData()
 '************************************************************************
@@ -194,6 +253,7 @@ Sub asGetM_Data()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: Rev 11.6.24 新規作成 by 橋本
+'*            : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
     
   '---*---*---BKデータ判定---*---*---
@@ -228,9 +288,12 @@ Sub asGetM_Data()
   If Not afGetSyukusai() Then
     Exit Sub
   End If
-  '曜日別売上比率取得
-  If Not afGetHiritu() Then
-    Exit Sub
+  '曜日別売上比率店舗単位取得
+  If Not afGetHirituTenpo() Then
+    '曜日別売上比率取得
+    If Not afGetHiritu() Then
+      Exit Sub
+    End If
   End If
 
   'データ作成
@@ -565,15 +628,109 @@ Function afGetSyukusai()
   afGetSyukusai = True
 End Function
 
+Function afGetHirituTenpo()
+'************************************************************************
+'*  関数名　　: Function afGetHirituTenpo() 
+'*  機能概要　: 曜日別売上比率店舗単位データ取得
+'*  引数　　　: 無し
+'*  戻り値　　: True:成功,False:失敗
+'*  備考　　　:
+'*  更新履歴　: Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
+'************************************************************************
+  Dim xIntIdx       '添字
+  Dim xIntIdy       '添字
+  Dim xSQL       'SQL文
+
+  afGetHirituTenpo = False
+  
+  If aplngTenpoCd <> "" Then
+
+    xSQL = "SELECT"
+    For xIntIdx = 1 To 7 Step 1
+      If apStrRdoJyoken = "1" Then
+        xSQL = xSQL & " 曜日金額比率" & xIntIdx 
+      Else
+        xSQL = xSQL & " 曜日客数比率" & xIntIdx 
+      End If
+      xSQL = xSQL & ","
+    Next
+    xSQL = xSQL & " 祝祭当日計算ﾌﾗｸﾞ,祝祭前日計算ﾌﾗｸﾞ"
+    xSQL = xSQL & " FROM M_曜日別売上比率_店舗単位,M_店舗"
+    xSQL = xSQL & " WHERE M_曜日別売上比率_店舗単位.企業CD = " & apLngKigyoCd
+    xSQL = xSQL & " AND M_曜日別売上比率_店舗単位.店舗CD = M_店舗.店舗CD"
+    xSQL = xSQL & " AND M_曜日別売上比率_店舗単位.年度 = " & apIntTaisyoNendo
+    xSQL = xSQL & " AND M_曜日別売上比率_店舗単位.企業CD = M_店舗.企業CD"
+    xSQL = xSQL & " AND M_店舗.店舗CD = " & apIntTenpoCd
+  
+    afGetHirituTenpo = cfMkArraySearchData(xSQL,apIntDataCnt,apArrDataTbl,False)
+  
+    '--*---*---データ格納---*---*---
+    Erase apArrHirituTbl
+  
+    Redim apArrHirituTbl(apIntMeisaiCnt,1)
+  
+    apArrHirituTbl(apIntMeisaiCnt,0) = 0.00
+    apArrHirituTbl(apIntMeisaiCnt,1) = 0
+  
+    Select Case afGetHirituTenpo
+    Case SQL_SUCCESS
+      apIntHirituCnt = apIntDataCnt
+      For xIntIdx = 0 To apIntMeisaiCnt - 1 Step 1
+        '比率
+        apArrHirituTbl(xIntIdx,0) = apArrDataTbl(Cint(Weekday(apArrMeisaiTbl(1,xIntIdx))) - 1,0)
+        '祝祭日区分(平日)
+        apArrHirituTbl(xIntIdx,1) = 0
+        For xIntIdy = 0 To apIntSyukusaiCnt - 1 Step 1
+          '祝祭日の場合
+          If apArrMeisaiTbl(1,xIntIdx) = apArrSyukusaiTbl(xIntIdy) Then
+            '祝祭日比率
+            apArrHirituTbl(xIntIdx,0) =  apArrDataTbl(Cint(apArrDataTbl(7,0)) - 1,0)
+            '祝祭日区分(祝祭日)
+            apArrHirituTbl(xIntIdx,1) =  1
+            '祝祭日前日比率
+            If xIntIdx > 0 Then
+              If apArrHirituTbl(xIntIdx - 1,1) <> 1 Then
+                apArrHirituTbl(xIntIdx - 1,0) =  apArrDataTbl(Cint(apArrDataTbl(8,0)) - 1,0)
+              End If
+            End If
+            Exit For
+          End If
+        Next
+      Next
+      For xIntIdx = 0 To apIntMeisaiCnt - 1 Step 1
+        '比率合計
+        apArrHirituTbl(apIntMeisaiCnt,0) = Ccur(apArrHirituTbl(apIntMeisaiCnt,0)) + Ccur(apArrHirituTbl(xIntIdx,0))
+      Next
+      If Cint(apArrHirituTbl(apIntMeisaiCnt,0)) = 0 Then
+        apBlnImgHaibunVisible = "false"
+      Else
+        apBlnImgHaibunVisible = "true"
+      End If
+    Case SQL_NG
+      Call csOutputLogTxt(err.number, "afGetHirituTenpo(meisai.asp):" & err.Description & "【SQL】" & xSQL, "Error",P_CON_LOG_NAME)
+      apIntDefault_ErrCd = SQL_NG
+      apBlnImgHaibunVisible = "false"
+      Exit Function           
+    Case Else
+      afGetHirituTenpo = False
+      Exit Function
+      apBlnImgHaibunVisible = "false"
+    End Select
+
+    afGetHirituTenpo = True
+
+    End If
+End Function
+
 Function afGetHiritu()
 '************************************************************************
 '*  関数名　　: Function afGetHiritu() 
-'*  版数　　　: 001
 '*  機能概要　: 曜日別売上比率データ取得
 '*  引数　　　: 無し
-'*  戻り値　　: 無し
+'*  戻り値　　: True:成功,False:失敗
 '*  備考　　　:
 '*  更新履歴　: Rev 11.6.24 新規作成 by 橋本
+'*            : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
   Dim xIntIdx       '添字
   Dim xIntIdy       '添字
@@ -588,11 +745,7 @@ Function afGetHiritu()
     Else
       xStrSQL = xStrSQL & " 曜日客数比率" & xIntIdx 
     End If
-    If xIntIdx <> 12 Then
-      xStrSQL = xStrSQL & ","
-    Else
-      xStrSQL = xStrSQL & " "
-    End If
+    xSQL = xSQL & ","
   Next
   xStrSQL = xStrSQL & " 祝祭当日計算ﾌﾗｸﾞ,祝祭前日計算ﾌﾗｸﾞ"
   xStrSQL = xStrSQL & " FROM M_曜日別売上比率,M_店舗"
@@ -678,7 +831,11 @@ Sub asMakeMeisaiHTML()
 '************************************************************************
   '検索画面用Javascript作成
   Call asCreateMeisaiJavascript
-
+    
+  If apStrSelTenpoName = "" Then
+    apStrSelTenpoName = apstrTenpoName
+  End If
+  
   Dim xIntIdx       '添字
   Dim xTblWidth
   Dim xColWidth
