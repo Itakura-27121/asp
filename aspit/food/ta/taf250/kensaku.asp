@@ -237,8 +237,8 @@ Sub asSetSearchCondition()
   Else
     apStrSelNendo = Request("selNendo")
     If apStrPhase = "" Then
-      apStrRdoJyoken = "1"
-      apStrRdoTanni = "1"
+      apStrRdoJyoken = Request("rdoJyoken")
+      apStrRdoTanni = Request("rdoTanni")
     Else
       apStrRdoJyoken = Request("rdoJyoken")
       apStrRdoTanni = Request("rdoTanni")
