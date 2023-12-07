@@ -237,8 +237,8 @@ Sub asSetSearchCondition()
   Else
     apStrSelNendo = Request("selNendo")
     If apStrPhase = "" Then
-      apStrRdoJyoken = Request("rdoJyoken")
-      apStrRdoTanni = Request("rdoTanni")
+      apStrRdoJyoken = Request.Cookies("rdoJyoken")
+      apStrRdoTanni = Request.Cookies("rdoTanni")
     Else
       apStrRdoJyoken = Request("rdoJyoken")
       apStrRdoTanni = Request("rdoTanni")
