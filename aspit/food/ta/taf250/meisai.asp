@@ -20,16 +20,16 @@ Dim apStrDateN_F                  '対象期間FROM
 Dim apStrDateN_T                  '対象期間TO
 Dim apIntGyotaiCd                 '業態ｺｰﾄﾞ
 Dim apIntTaisyoNendo            '対象年度
-'Function asGetTenpoInfo()で取得
+'Function afGetTenpoInfo()で取得
 Dim aplngTenpoCd          '店舗CD
 Dim apstrTenpoName        '店舗名称
 
 Dim apstrTukibetuLinkFlg	'月別予算入力へのリンク表示有無判断
 
 
-Function asGetTenpoInfo()
+Function afGetTenpoInfo()
 '************************************************************************
-'*  関数名      : Function asGetTenpoInfo() 
+'*  関数名      : Function afGetTenpoInfo() 
 '*  機能概要    : 店舗CD、店舗名称の取得()
 '*  引数        : 無し
 '*  戻り値      : True:成功,False:失敗
@@ -48,7 +48,7 @@ Function asGetTenpoInfo()
     End If
   End If
 
-  asGetTenpoInfo = False
+  afGetTenpoInfo = False
 
   xSql = ""
   xSql = xSql & "SELECT"
@@ -70,15 +70,15 @@ Function asGetTenpoInfo()
     apstrTenpoName = CStr(xTmpTbl(1, 0))
   Case SQL_DATA_NONE
     'データ無しをエラーとする
-    Call csOutputLogTxt(err.number, "asGetTenpoInfo(meisai.asp):SQL_DATA_NONE【SQL】" & xSql, "Error", Session("PROCID"))
+    Call csOutputLogTxt(err.number, "afGetTenpoInfo(meisai.asp):SQL_DATA_NONE【SQL】" & xSql, "Error", Session("PROCID"))
     Exit Function
   Case Else
     'SQL_NG
-    Call csOutputLogTxt(err.number, "asGetTenpoInfo(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))
+    Call csOutputLogTxt(err.number, "afGetTenpoInfo(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))
     Exit Function
   End Select
 
-  asGetTenpoInfo = True
+  afGetTenpoInfo = True
     
 End Function
 
@@ -169,7 +169,7 @@ Function afGetM_Data()
     xSql = xSql & ",月" & xStrRadioValue & xIntIdx & _
                         ",月" & xStrRadioValue & "比率" & xIntIdx
   Next
-   
+
   Select Case apStrRdoTanni
     Case "1" 
       xSql = xSql & " FROM M_月別売上比率" & _
@@ -254,6 +254,42 @@ Function afGetM_Data()
 	Else
 		apstrTukibetuLinkFlg = "3"
 	End if
+
+End Function
+
+Function afExistM_TsukibetsuUriageHiritsuTenpoTanni()
+'************************************************************************
+'*  関数名　　: afExistM_TsukibetsuUriageHiritsuTenpoTanni() 
+'*  機能概要　: [M_月別売上比率_店舗単位]のレコード存在チェック
+'*  引数　　　: 無し
+'*  戻り値    : True:成功,False:失敗
+'*  備考　　　:
+'*  更新履歴　: Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
+'************************************************************************
+  Dim xSql                'SQL文
+  
+  '--*---*---ファイル検索--*---*---
+  'SQL文作成
+  xSql = "SELECT 1 FROM M_月別売上比率_店舗単位" & _
+                      " WHERE 企業CD = " & apLngKigyoCd & _
+                      " AND 店舗CD = " & aplngTenpoCd
+
+  'データ取得
+  afExistM_TsukibetsuUriageHiritsuTenpoTanni = cfGetSearchData(xSql,apIntDataCnt,False)
+
+  Select Case afExistM_TsukibetsuUriageHiritsuTenpoTanni
+  Case SQL_SUCCESS
+    apStrRdoTanni = "2"
+    afExistM_TsukibetsuUriageHiritsuTenpoTanni = True
+  Case SQL_NG
+    apIntDefault_ErrCd = SQL_NG
+    apStrDetail = "afExistM_TsukibetsuUriageHiritsuTenpoTanni(meisai.asp):" & ERR.DESCRIPTION & "【SQL】" & xSql
+    Call csOutputLogTxt(ERR.NUMBER, apStrDetail, "Error", P_CON_LOG_NAME)
+    afExistM_TsukibetsuUriageHiritsuTenpoTanni = False
+  Case SQL_DATA_NONE
+    apStrRdoTanni = "1"
+    afExistM_TsukibetsuUriageHiritsuTenpoTanni = True
+  End Select
 
 End Function
 

@@ -41,6 +41,7 @@ Dim apStrSelGyotaiName  '検索条件(業態名)
 Dim apStrSelTenpo       '検索条件(店舗)
 Dim apStrSelTenpoIdx    '検索条件（店舗インデックス）
 Dim apStrSelTenpoName   '検索条件(店舗名)
+Dim apIntTransFlg       '遷移ボタンフラグ
 
 Dim apStrCookieCount    'クッキーカウント
 Dim apStrDispCount      '表示カウント
@@ -192,6 +193,7 @@ Sub asSetSearchCondition()
   
   'Cookieより値取得
   Call cfGetCookieDdown(apStrBackFlg, apStrCookieCount, apStrDispCount, xArr)
+  apIntTransFlg = 0
   
   If Request("hidDispCount") <> "" Then
     If apStrPhase <> P_CON_SEARCH And apStrPhase <> P_CON_UPDATE Then
@@ -205,6 +207,7 @@ Sub asSetSearchCondition()
         apStrSelGyotaiName = Request("hidSelGyotaiName")
         apStrSelTenpo = Request("selTenpoList")
         apStrSelTenpoIdx = Request("hidSelTenpoIdx")
+        apIntTransFlg = 1
       Else
         '戻るボタン押下で当画面に遷移した場合
         apStrSelNendo  = xArr("selNendo")

@@ -151,6 +151,7 @@ Sub asCreateKensakuJavascript()
           $("#rdoJyoKen" + $("#hidResetRdoJyoken").val()).prop("checked", true);
           //åüçıíPà 
           $("input[name=rdoTanni]").val([$("#hidResetRdoTanni").val()]);
+          asOnClickRdoTanni(1);
           //ã∆ë‘
           if($("#hidResetGyotaiCd").val() == "")
           {
