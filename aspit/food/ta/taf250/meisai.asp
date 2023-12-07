@@ -288,7 +288,7 @@ Function afExistM_TsukibetsuUriageHiritsuTenpoTanni()
     afExistM_TsukibetsuUriageHiritsuTenpoTanni = False
   Case SQL_DATA_NONE
     apStrRdoTanni = "1"
-    afExistM_TsukibetsuUriageHiritsuTenpoTanni = False
+    afExistM_TsukibetsuUriageHiritsuTenpoTanni = True
   End Select
 
 End Function
