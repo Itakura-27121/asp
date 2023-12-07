@@ -257,9 +257,9 @@ Function afGetM_Data()
 
 End Function
 
-Function afExistTenpoTanni()
+Function afExistM_TsukibetsuUriageHiritsuTenpoTanni()
 '************************************************************************
-'*  関数名　　: afExistTenpoTanni() 
+'*  関数名　　: afExistM_TsukibetsuUriageHiritsuTenpoTanni() 
 '*  機能概要　: [M_月別売上比率_店舗単位]のレコード存在チェック
 '*  引数　　　: 無し
 '*  戻り値      : True:成功,False:失敗
@@ -268,8 +268,7 @@ Function afExistTenpoTanni()
 '************************************************************************
   Dim xIntIdx             '添字
   Dim xIntIdy             '添字
-  Dim xSql             'SQL文
-  Dim xStrRadioValue  '検索条件（金額or客数）
+  Dim xSql                'SQL文
   
   '--*---*---ファイル検索--*---*---
   'SQL文作成
@@ -278,14 +277,14 @@ Function afExistTenpoTanni()
                       " AND 店舗CD = " & aplngTenpoCd
 
   'データ取得
-  afExistTenpoTanni = cfGetSearchData(xSql,apIntDataCnt,False)
+  afExistM_TsukibetsuUriageHiritsuTenpoTanni = cfGetSearchData(xSql,apIntDataCnt,False)
 
-  Select Case afExistTenpoTanni
+  Select Case afExistM_TsukibetsuUriageHiritsuTenpoTanni
   Case SQL_SUCCESS
     apStrRdoTanni = "2"
   Case SQL_NG
     apIntDefault_ErrCd = SQL_NG
-    apStrDetail = "afExistTenpoTanni(meisai.asp):" & ERR.DESCRIPTION & "【SQL】" & xSql
+    apStrDetail = "afExistM_TsukibetsuUriageHiritsuTenpoTanni(meisai.asp):" & ERR.DESCRIPTION & "【SQL】" & xSql
     Call csOutputLogTxt(ERR.NUMBER, apStrDetail, "Error", P_CON_LOG_NAME)
   Case SQL_DATA_NONE
     apStrRdoTanni = "1"

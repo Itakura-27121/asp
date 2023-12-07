@@ -160,7 +160,7 @@ Sub asMainInit()
       End If
       '店舗単位テーブル存在チェック
       If apIntTransFlg = 1 Then
-         Call afExistTenpoTanni
+         Call afExistM_TsukibetsuUriageHiritsuTenpoTanni
       End If
       Call asGetInitData
       Call afGetM_Data
