@@ -20,7 +20,7 @@ Dim apStrDateN_F                  '‘ÎÛŠúŠÔFROM
 Dim apStrDateN_T                  '‘ÎÛŠúŠÔTO
 Dim apIntGyotaiCd                 '‹Æ‘Ôº°ÄŞ
 Dim apIntTaisyoNendo            '‘ÎÛ”N“x
-'Function asGetTenpoInfo()‚Åæ“¾
+'Function afGetTenpoInfo()‚Åæ“¾
 Dim aplngTenpoCd          '“X•ÜCD
 Dim apstrTenpoName        '“X•Ü–¼Ì
 
