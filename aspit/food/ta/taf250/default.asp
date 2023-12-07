@@ -155,8 +155,12 @@ Sub asMainInit()
     '明細取得(検索ボタン押下時)
     If apStrSearchFlg <> "0" And apStrSearchFlg <> "" Then
       '店舗情報取得
-      If Request("rdoTanni") = "2" Then
+      If apIntTransFlg = 1 Or apStrRdoTanni = "2" Then
         Call asGetTenpoInfo
+      End If
+      '店舗単位テーブル存在チェック
+      If apIntTransFlg = 1 Then
+         Call afExistM_TsukibetsuUriageHiritsuTenpoTanni
       End If
       Call asGetInitData
       Call afGetM_Data
