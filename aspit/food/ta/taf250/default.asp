@@ -156,7 +156,7 @@ Sub asMainInit()
     If apStrSearchFlg <> "0" And apStrSearchFlg <> "" Then
       '店舗情報取得
       If apIntTransFlg = 1 Or apStrRdoTanni = "2" Then
-        Call asGetTenpoInfo
+        Call afGetTenpoInfo
       End If
       '店舗単位テーブル存在チェック
       If apIntTransFlg = 1 Then
