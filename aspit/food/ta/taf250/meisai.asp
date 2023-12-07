@@ -262,12 +262,10 @@ Function afExistM_TsukibetsuUriageHiritsuTenpoTanni()
 '*  関数名　　: afExistM_TsukibetsuUriageHiritsuTenpoTanni() 
 '*  機能概要　: [M_月別売上比率_店舗単位]のレコード存在チェック
 '*  引数　　　: 無し
-'*  戻り値      : True:成功,False:失敗
+'*  戻り値    : 無し
 '*  備考　　　:
 '*  更新履歴　: Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
-  Dim xIntIdx             '添字
-  Dim xIntIdy             '添字
   Dim xSql                'SQL文
   
   '--*---*---ファイル検索--*---*---
