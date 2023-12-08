@@ -46,11 +46,15 @@ Function asGetTenpoInfo()
   Dim xTmpTbl()
   Dim xTmpCnt
 
-  If apStrSelTenpoIdx = "" Then
-    If apStrSelTenpo = "" Then
-      apStrSelTenpoIdx = Request("hidSelTenpoIdx")
-    Else
-      apStrSelTenpoIdx = apStrSelTenpo
+  If apIntTransFlg = 1 Then
+    apStrSelTenpoIdx = apArrTenpoWk(0,0)
+  Else
+    If apStrSelTenpoIdx = "" Then
+      If apStrSelTenpo = "" Then
+        apStrSelTenpoIdx = Request("hidSelTenpoIdx")
+      Else
+        apStrSelTenpoIdx = apStrSelTenpo
+      End If
     End If
   End If
 

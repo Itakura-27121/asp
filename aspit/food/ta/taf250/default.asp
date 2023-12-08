@@ -219,7 +219,8 @@ End Sub
        Call csIncludeTenpoSearchHeader()
        Call csGetCookie
        Call csSetCookie
-       Call csSetCookieDdown %>
+       Call csSetCookieDdown
+       Call csCommonDivHtml() %>
   </head>
   <body<% If apStrPhase = P_CON_SEARCH And apIntDefault_ErrCd = "0" Then Response.Write " onload=document.getElementById('txtUriage_This0').focus();" %>>
     <div id="idDivMain">
