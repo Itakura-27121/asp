@@ -424,7 +424,12 @@ Sub asMakeHTML()
     <input type="hidden" id="idSelect_Common_LogonUserId"  name="Select_Common_LogonUserId"  value="<%= Session("LOGONID") %>">
     <input type="hidden" id="idSelect_Common_TenpoKubun"   name="Select_Common_TenpoKubun"   value="0">
     <input type="hidden" id="idSelect_Common_KitenDay"     name="Select_Common_KitenDay"     value="<%= apStrKitenDay%>">
-    <input type="hidden" id="idSelect_Tenpo_InitValue"     name="Select_Tenpo_InitValue"    value="<%= apStrSelTenpo %>">
+    <% If apStrRdoTanni <> "2" And apStrSelTenpo <> "" Then %>
+      <input type="hidden" id="idSelect_Tenpo_InitValue"     name="Select_Tenpo_InitValue"    value="<%= apStrSelTenpo %>">
+    <% Else %>
+      <input type="hidden" id="idSelect_Tenpo_InitValue"     name="Select_Tenpo_InitValue"    value="<%= apStrSelTenpoIdx %>">
+    <% End If %>
+
     <input type="hidden" id="idSelect_Tenpo_FlagNoSelect"  name="Select_Tenpo_FlagNoSelect" value="0">
     <input type="hidden" id="idSelect_Common_FormId" name="Select_Common_FormId" value="frmSearch">
     <% 'ドリルダウン用hidden項目 %>
