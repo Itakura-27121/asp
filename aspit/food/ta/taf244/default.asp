@@ -99,6 +99,7 @@ Sub asMain_Init()
   'çXêV
   If apStrPhase = P_CON_UPDATE Then
     Call asSetSearchCondition()
+    Call asGetTenpoInfo
     If Not afDataTouroku Then
       Exit Sub
     End If
