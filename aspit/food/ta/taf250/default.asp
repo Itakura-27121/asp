@@ -17,6 +17,8 @@
 <!--#INCLUDE FILE="../../../food/common_t/selectbox/common.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox/tenpo/TenpoSelect.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox/tenpo/TenpoSelect_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox/tenpo/TenpoSearch.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox/tenpo/TenpoSearch_js.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox/gyotai/GyotaiSelect.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox/gyotai/GyotaiSelect_js.asp"-->
 
@@ -214,6 +216,7 @@ End Sub
        Call csIncludeCommonJavascript_Ta()
        Call csIncludeGyotaiSelectHeader()
        Call csIncludeTenpoSelectHeader()
+       Call csIncludeTenpoSearchHeader()
        Call csGetCookie
        Call csSetCookie
        Call csSetCookieDdown %>
@@ -249,6 +252,13 @@ End Sub
            End If
          End If %>
       </div>
+      <%'ƒ|ƒbƒvƒAƒbƒvŽž”wŒi & ƒJƒŒƒ“ƒ_[%>
+      <%Call csCommonDivHtml()%>
+
+      <%'yPOPUPz“X•ÜŒŸõ‰æ–Ê%>
+      <input type="hidden" id="idSearch_Tenpo_LayerTop"  name="Search_Tenpo_LayerTop"  value="50">
+      <input type="hidden" id="idSearch_Tenpo_LayerLeft" name="Search_Tenpo_LayerLeft" value="50">
+      <%Call csCreateTenpoSearchHtml()%>
     </div>
   </body>
   <script Language="JavaScript">
