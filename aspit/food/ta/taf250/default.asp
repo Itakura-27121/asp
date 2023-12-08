@@ -102,7 +102,7 @@ Sub asMainInit()
   If apStrPhase = P_CON_UPDATE Then
     '“X•Üî•ñæ“¾
     If Request("rdoTanni") = "2" Then
-      Call asGetTenpoInfo
+      Call afGetTenpoInfo
     End If
     Call asSetSearchCondition()
     If Not afDataTouroku Then

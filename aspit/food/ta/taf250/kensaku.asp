@@ -355,7 +355,7 @@ Sub asMakeHTML()
                class="img_button TenpoSearchAreaOpener" width="20px" height="20px">
       </td>
       <td class="cell_field tbl_border">
-        <select name="selTenpoList" id="idTenpoSelector" class="sel_100per">
+        <select name="selTenpo" id="idTenpoSelector" class="sel_100per">
         </select>
       </td>
     </tr>
@@ -377,6 +377,7 @@ Sub asMakeHTML()
   <input type="hidden" id="hidSelGyotaiCd" name="hidSelGyotaiCd" value="<%= apStrSelGyotai %>">
   <input type="hidden" id="hidSelGyotaiName" name="hidSelGyotaiName" value="<%= apStrSelGyotaiName %>">
   <input type="hidden" id="hidSelTenpoIdx" name="hidSelTenpoIdx" value="<%= apStrSelTenpo %>">
+  <input type="hidden" id="selTenpoList"     name="selTenpoList" value="<%= Request("selTenpoList") %>">
   <input type="hidden" id="hidRdoJyoKen"     name="hidRdoJyoKen" value="<%= Request("hidRdoJyoKen") %>">
   <input type="hidden" id="hidRdoTanni"     name="hidRdoTanni" value="<%= Request("hidRdoTanni") %>">
   <input type="hidden" name="hidTenpoCnt" value="<%= apStrTenpoCnt %>">
