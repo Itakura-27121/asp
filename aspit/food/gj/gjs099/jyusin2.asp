@@ -40,6 +40,7 @@ Const OpenFileForAppending = 8
 '*                : Rev 16.10.13 No.16_044 SFTPでのデータ連携 by 力久
 '*                : Rev 21.10.20 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No6 by 吉村
 '*                : Rev 22.7.22 V2A9-344 ASPIT管理画面のEdge・Chromeブラウザ対応・No27 by 川上
+'*                : Rev.23.12.4  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 松本
 '************************************************************************
 %>
 <%
@@ -110,6 +111,8 @@ Sub Main
     Dim xServerPathDrive 'サーバーパスのドライブ
     Dim xDrivePass       'ﾄﾞﾗｲﾌﾞﾊﾟｽ(MNT_ﾌｧｲﾙ出力先管理)
 
+    Dim xFileFormat     'ファイル形式
+
 	
 	On Error Resume Next
 	
@@ -125,6 +128,7 @@ Sub Main
 
 	ReadDirectory = Request("TargetDir")
     xDrivePass = Request("DrivePass")
+    xFileFormat = Request("fileFormat")
 
     'ドライブ取得
     xServerPathDrive = Left(Trim(ReadDirectory), 2)
@@ -170,19 +174,19 @@ Sub Main
 
 	select case Request("hidFileNo")
 	case 0
-		FileNm = "jyutyu1.dat"
+		FileNm = "jyutyu1." & xFileFormat
 		SyoriNo = 10
 	case 1
-		FileNm = "jyutyu1.dat"
+		FileNm = "jyutyu1." & xFileFormat
 		SyoriNo = 11
 	case 2
-		FileNm = "jyutyu2.dat"
+		FileNm = "jyutyu2." & xFileFormat
 		SyoriNo = 12
 	case 3
-		FileNm = "jyutyu3.dat"
+		FileNm = "jyutyu3." & xFileFormat
 		SyoriNo = 13
 	case 4
-		FileNm = "jyutyu4.dat"
+		FileNm = "jyutyu4." & xFileFormat
 		SyoriNo = 14
 	end select
 	
@@ -191,25 +195,25 @@ Sub Main
 	'最新受注データを指定した際は、世代変更
 	if Request("hidFileNo") = 0 then
 		'ファイル４を削除
-		FSO.deleteFile ReadDirectory & "jyutyu4.dat"
+		FSO.deleteFile ReadDirectory & "jyutyu4." & xFileFormat
 		'ファイル３をファイル４へ複写
-		FSO.copyFile ReadDirectory & "jyutyu3.dat",ReadDirectory & "jyutyu4.dat" 
+		FSO.copyFile ReadDirectory & "jyutyu3." & xFileFormat,ReadDirectory & "jyutyu4." & xFileFormat 
 		'ファイル３を削除
-		FSO.deleteFile ReadDirectory & "jyutyu3.dat"
+		FSO.deleteFile ReadDirectory & "jyutyu3." & xFileFormat
 		'ファイル２をファイル３へ複写
-		FSO.copyFile ReadDirectory & "jyutyu2.dat",ReadDirectory & "jyutyu3.dat" 
+		FSO.copyFile ReadDirectory & "jyutyu2." & xFileFormat,ReadDirectory & "jyutyu3." & xFileFormat 
 		'ファイル２を削除
-		FSO.deleteFile ReadDirectory & "jyutyu2.dat"
+		FSO.deleteFile ReadDirectory & "jyutyu2." & xFileFormat
 		'ファイル１をファイル２へ複写
-		FSO.copyFile ReadDirectory & "jyutyu1.dat",ReadDirectory & "jyutyu2.dat" 
+		FSO.copyFile ReadDirectory & "jyutyu1." & xFileFormat,ReadDirectory & "jyutyu2." & xFileFormat 
 		'ファイル１を削除
-		FSO.deleteFile ReadDirectory & "jyutyu1.dat"
+		FSO.deleteFile ReadDirectory & "jyutyu1." & xFileFormat
 		'ファイル０をファイル１へ複写
-		FSO.copyFile ReadDirectory & "jyutyu.dat",ReadDirectory & "jyutyu1.dat" 
+		FSO.copyFile ReadDirectory & "jyutyu." & xFileFormat,ReadDirectory & "jyutyu1." & xFileFormat 
 		ERR.NUMBER = 0
 		ERR.DESCRIPTION = ""
 		'ファイル０を削除
-		FSO.deleteFile ReadDirectory & "jyutyu.dat"
+		FSO.deleteFile ReadDirectory & "jyutyu." & xFileFormat
 		IF ERR.NUMBER <> 0 THEN
 			print(ERR.DESCRIPTION)
 			call OutLog(UserId,SiireCD,nDate,DatCount,ERR.NUMBER,ERR.DESCRIPTION,SyoriNo)
@@ -274,8 +278,8 @@ Sub Main
 	wMes = "正常に送信されました"
 	call OutLog(UserId,SiireCD,nDate,DatCount,ERR.NUMBER,wMes,SyoriNo)
 	'ここよりダウンロード処理
-	'ダウンロードファイル名の設定 （現在は、jyutyu.datに固定）
-	DlFileNm = "jyutyu.dat"
+	'ダウンロードファイル名の設定 （現在は、jyutyuに固定）
+	DlFileNm = "jyutyu." & xFileFormat
     Response.Expires = 0
     Response.Buffer = TRUE
     Response.Clear

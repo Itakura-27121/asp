@@ -249,6 +249,7 @@ Sub MAIN()
 			<br><br>
 			<input type="hidden" name="TargetDir" value="<%= svPass %>">
             <input type="hidden" name="DrivePass" value="<%= xDrivePass %>">
+            <input type="hidden" name="fileFormat" value="<%= xFileFormat %>">
             <br>
 			</form>
 			</BODY>
