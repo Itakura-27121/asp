@@ -143,7 +143,7 @@ Sub MAIN()
 		else
 		'正常処理
 			'HTML作成
-			if FileChk(svPass,xDrivePass)=false then exit sub
+			if FileChk(svPass,xDrivePass,xFileFormat)=false then exit sub
 %>
 			<BODY>
 			<form action="jyusin2.asp" method="post" name="frmJyusin" target="fraMeisai" onsubmit="return false">
@@ -279,7 +279,7 @@ Sub MAIN()
 	call csInsLog(0,xStr,1,ERR.NUMBER,ERR.DESCRIPTION,True)
 End sub
 
-function FileChk (TargetDir,vDrivePass)
+function FileChk (TargetDir,vDrivePass,vFileFormat)
 	Dim FSO				'FileSystemObject
 	Dim ReadDirectory	'読み込みファイル格納ディレクトリ
 	Dim ReadFileNm		'読み込みファイル名
@@ -349,35 +349,35 @@ function FileChk (TargetDir,vDrivePass)
 	ReadDirectory=replace(ReadDirectory,apServerPathDrive,agstrDriveName)
 'response.write ReadDirectory
 	'読み込みファイルの情報取得
-	if not FSO.FileExists(ReadDirectory & "jyutyu.dat") then
+	if not FSO.FileExists(ReadDirectory & "jyutyu." & vFileFormat) then
 		File0Sts = 1
 		ERR.NUMBER = 0
 		ERR.DESCRIPTION = ""
 	end if
 	
 	'読み込みファイルの情報取得
-	if not FSO.FileExists(ReadDirectory & "jyutyu1.dat") then
+	if not FSO.FileExists(ReadDirectory & "jyutyu1." & vFileFormat) then
 		File1Sts = 1
 		ERR.NUMBER = 0
 		ERR.DESCRIPTION = ""
 	end if
 	
 	'読み込みファイルの情報取得
-	if not FSO.FileExists(ReadDirectory & "jyutyu2.dat") then
+	if not FSO.FileExists(ReadDirectory & "jyutyu2." & vFileFormat) then
 		File2Sts = 1
 		ERR.NUMBER = 0
 		ERR.DESCRIPTION = ""
 	end if
 	
 	'読み込みファイルの情報取得
-	if not FSO.FileExists(ReadDirectory & "jyutyu3.dat") then
+	if not FSO.FileExists(ReadDirectory & "jyutyu3." & vFileFormat) then
 		File3Sts = 1
 		ERR.NUMBER = 0
 		ERR.DESCRIPTION = ""
 	end if
 	
 	'読み込みファイルの情報取得
-	if not FSO.FileExists(ReadDirectory & "jyutyu4.dat") then
+	if not FSO.FileExists(ReadDirectory & "jyutyu4." & vFileFormat) then
 		File4Sts = 1
 		ERR.NUMBER = 0
 		ERR.DESCRIPTION = ""
