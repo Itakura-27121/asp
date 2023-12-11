@@ -46,11 +46,15 @@ Function asGetTenpoInfo()
   Dim xTmpTbl()
   Dim xTmpCnt
 
-  If apStrSelTenpoIdx = "" Then
-    If apStrSelTenpo = "" Then
-      apStrSelTenpoIdx = Request("hidSelTenpoIdx")
-    Else
-      apStrSelTenpoIdx = apStrSelTenpo
+  If apIntTransFlg = 1 And apStrRdoTanni <> "2" Then
+    apStrSelTenpoIdx = apStrSelTenpo
+  Else
+    If apStrSelTenpoIdx = "" Then
+      If apStrSelTenpo = "" Then
+        apStrSelTenpoIdx = Request("hidSelTenpoIdx")
+      Else
+        apStrSelTenpoIdx = apStrSelTenpo
+      End If
     End If
   End If
 
@@ -110,9 +114,16 @@ Function afGetInitData()
     For xIntIdx = 0 To Ubound(xArrTenpo)
       xStrTenpo = split(xArrTenpo(xIntIdx),":")
       'If(CStr(Trim(xStrTenpo(0))) = CStr(apSelTenpoList)) Then
-      If(CStr(Trim(xStrTenpo(0))) = CStr(apStrSelTenpo)) Then
-        apIntTenpoCd = xStrTenpo(1)
-        Exit For
+      If apStrRdoTanni <> "2" And apStrSelTenpo <> "" Then
+        If(CStr(Trim(xStrTenpo(0))) = CStr(apStrSelTenpo)) Then
+          apIntTenpoCd = xStrTenpo(1)
+          Exit For
+        End If
+      Else
+        If(CStr(Trim(xStrTenpo(0))) = CStr(Request("hidSelTenpoIdx"))) Then
+          apIntTenpoCd = xStrTenpo(1)
+          Exit For
+        End If
       End If
     Next
   End If
@@ -128,9 +139,16 @@ Function afGetInitData()
     xArrTenpo = split(Request("hidTenpoTbl"),",")
     For xIntIdx = 0 To Ubound(xArrTenpo)
       xStrTenpo = split(xArrTenpo(xIntIdx),":")
-      If(CStr(Trim(xStrTenpo(1))) = CStr(apIntTenpoCd)) Then
-        apStrSelTenpo = xStrTenpo(0)
-        Exit For
+      If apStrRdoTanni <> "2" Then
+        If(CStr(Trim(xStrTenpo(1))) = CStr(apIntTenpoCd)) Then
+          apStrSelTenpo = xStrTenpo(0)
+          Exit For
+        End If
+      Else
+        If(CStr(Trim(xStrTenpo(0))) = CStr(Request("hidSelTenpoIdx"))) Then
+          apIntTenpoCd = xStrTenpo(1)
+          Exit For
+        End If
       End If
     Next
    End If
@@ -348,7 +366,7 @@ Function afGetNenYosan()
     xStrSQL = "SELECT ãqêî"
   End If
   
-  xStrSQL = xStrSQL & " FROM " & cfGetJissekiDataSubQuery("A_îNï îÑè„ó\éZF", apStrSelNendo, apStrSelNendo, "0", apLngKigyoCd, Session("LogonId"), 0, apLngKigyoCd, apStrSelTenpo , "", False)
+  xStrSQL = xStrSQL & " FROM " & cfGetJissekiDataSubQuery("A_îNï îÑè„ó\éZF", apStrSelNendo, apStrSelNendo, "0", apLngKigyoCd, Session("LogonId"), 0, apLngKigyoCd, apStrSelTenpoIdx , "", False)
   xStrSQL = xStrSQL & " WHERE äÈã∆CD = " & Session("wk_ComCD")
   xStrSQL = xStrSQL & " AND ìXï‹CD = " & apIntTenpoCd
   xStrSQL = xStrSQL & " AND îÑè„îNìx = " & apStrSelNendo 
@@ -544,7 +562,7 @@ Function afGetJisseki()
      xStrSQL = "SELECT îÑè„îNåé,ãqêî "
    End If
    
-   xStrSQL = xStrSQL & " FROM " & cfGetJissekiDataSubQuery("A_åéï îÑè„F", apArrMeisaiTbl(0,0), apArrMeisaiTbl(1,11), "0", apLngKigyoCd, Session("LogonId"), 0, apLngKigyoCd, apStrSelTenpo , "", False)
+   xStrSQL = xStrSQL & " FROM " & cfGetJissekiDataSubQuery("A_åéï îÑè„F", apArrMeisaiTbl(0,0), apArrMeisaiTbl(1,11), "0", apLngKigyoCd, Session("LogonId"), 0, apLngKigyoCd, apStrSelTenpoIdx , "", False)
    xStrSQL = xStrSQL & " WHERE äÈã∆CD = " & Session("wk_ComCD")
    xStrSQL = xStrSQL & " AND ìXï‹CD = " & apIntTenpoCd & " AND ("
    For xIntIdx = 0 To 11 Step 1
@@ -609,7 +627,7 @@ Function afGetYosan()
   'ÉGÉâÅ[éûÇ‡éüÇÃÉXÉeÉbÉvÇ÷êiÇﬁ
   On Error Resume Next
   
-  xStrSql = xStrSql & " FROM " & cfGetJissekiDataSubQuery("A_åéï îÑè„ó\éZF", apArrMeisaiTbl(0,0), apArrMeisaiTbl(1,11), "0", apLngKigyoCd, Session("LogonId"), 0, apLngKigyoCd, apStrSelTenpo , "", False)
+  xStrSql = xStrSql & " FROM " & cfGetJissekiDataSubQuery("A_åéï îÑè„ó\éZF", apArrMeisaiTbl(0,0), apArrMeisaiTbl(1,11), "0", apLngKigyoCd, Session("LogonId"), 0, apLngKigyoCd, apStrSelTenpoIdx , "", False)
   xStrSql = xStrSql & " WHERE äÈã∆CD = " & Session("wk_ComCD")
   xStrSql = xStrSql & " AND ìXï‹CD = " & apIntTenpoCd & " AND ("
   For xIntIdx = 0 To 11 Step 1
@@ -1150,7 +1168,7 @@ Function afDataTouroku()
    'SQLï∂çÏê¨
    xStrSQL = "SELECT äÈã∆CD FROM A_åéï îÑè„ó\éZF"
    xStrSQL = xStrSQL & " WHERE äÈã∆CD = " & Session("wk_ComCD")
-   xStrSQL = xStrSQL & " AND ìXï‹CD = " & apIntTenpoCd
+   xStrSQL = xStrSQL & " AND ìXï‹CD = " & aplngTenpoCd
    xStrSQL = xStrSQL & " AND îÑè„îNåé = '" & trim(xStrNengetudo(xIntIdx)) & "'"
        
    objRS.Open xStrSQL,objConn,3
@@ -1170,7 +1188,7 @@ Function afDataTouroku()
      xStrSQL = xStrSQL & "ãqêî,îÑè„åèêî,’∞ªﬁID,çXêVì˙ït"
      xStrSQL = xStrSQL & ") VALUES ("
      xStrSQL = xStrSQL & Session("wk_ComCD") & ","
-     xStrSQL = xStrSQL & apIntTenpoCd & ","
+     xStrSQL = xStrSQL & aplngTenpoCd & ","
      xStrSQL = xStrSQL & "'" & trim(xStrNengetudo(xIntIdx)) & "',"
      xStrSQL = xStrSQL & apStrSelNendo & ","
      If apStrRdoJyoken = "1" Then
@@ -1212,7 +1230,7 @@ Function afDataTouroku()
      xStrSQL = xStrSQL & " ’∞ªﬁID = '" & Session("LogonID") & "',"
      xStrSQL = xStrSQL & " çXêVì˙ït = '" & cfSetDateTime() & "' "
      xStrSQL = xStrSQL & " WHERE äÈã∆CD = " & Session("wk_ComCD")
-     xStrSQL = xStrSQL & " AND ìXï‹CD = " & apIntTenpoCd
+     xStrSQL = xStrSQL & " AND ìXï‹CD = " & aplngTenpoCd
      xStrSQL = xStrSQL & " AND îÑè„îNåé = '" & trim(xStrNengetudo(xIntIdx)) & "'"
            
      objConn.EXECUTE xStrSQL,xIntRecCont
@@ -1235,7 +1253,7 @@ Function afDataTouroku()
  'SQLï∂çÏê¨
  xStrSQL = "SELECT äÈã∆CD FROM A_îNï îÑè„ó\éZF"
  xStrSQL = xStrSQL & " WHERE äÈã∆CD = " & Session("wk_ComCD")
- xStrSQL = xStrSQL & " AND ìXï‹CD = " & apIntTenpoCd
+ xStrSQL = xStrSQL & " AND ìXï‹CD = " & aplngTenpoCd
  xStrSQL = xStrSQL & " AND îÑè„îNìx = " & apStrSelNendo
        
  objRS.Open xStrSQL,objConn,3
@@ -1255,7 +1273,7 @@ Function afDataTouroku()
    xStrSQL = xStrSQL & "îÑè„åèêî,’∞ªﬁID,çXêVì˙ït"
    xStrSQL = xStrSQL & ") VALUES ("
    xStrSQL = xStrSQL & Session("wk_ComCD") & ","
-   xStrSQL = xStrSQL & apIntTenpoCd & ","
+   xStrSQL = xStrSQL & aplngTenpoCd & ","
    xStrSQL = xStrSQL & apStrSelNendo & ","
    If apStrRdoJyoken = "1" Then
      xStrSQL = xStrSQL & Ccur(Request("txtNenYosan")) & ","
@@ -1288,7 +1306,7 @@ Function afDataTouroku()
    xStrSQL = xStrSQL & " ’∞ªﬁID = '" & Session("LogonID") & "' , "
    xStrSQL = xStrSQL & " çXêVì˙ït = '" & cfSetDateTime() & "' "
    xStrSQL = xStrSQL & " WHERE äÈã∆CD = " & Session("wk_ComCD")
-   xStrSQL = xStrSQL & " AND ìXï‹CD = " & apIntTenpoCd
+   xStrSQL = xStrSQL & " AND ìXï‹CD = " & aplngTenpoCd
    xStrSQL = xStrSQL & " AND îÑè„îNìx = " & apStrSelNendo
            
    objConn.EXECUTE xStrSQL,xIntRecCont

@@ -39,6 +39,7 @@ Dim apStrRdoTanni       '検索条件(検索単位：ラジオボタン)
 Dim apStrSelTenpo       '検索条件(店舗)
 Dim apStrSelTenpoName   '検索条件(店舗名)
 Dim apStrSelTenpoIdx    '検索条件（店舗インデックス）
+Dim apIntTransFlg       '遷移ボタンフラグ
 
 Dim apStrCookieCount    'クッキーカウント
 Dim apStrDispCount      '表示カウント
@@ -234,6 +235,7 @@ Sub asSetSearchCondition()
   
   'Cookieより値取得
   Call cfGetCookieDdown(apStrBackFlg,apStrCookieCount,apStrDispCount,xArr)
+  apIntTransFlg = 0
   
   If Request("hidDispCount") <> "" Then
     If apStrPhase <> P_CON_SEARCH And apStrPhase <> P_CON_UPDATE Then
@@ -247,6 +249,7 @@ Sub asSetSearchCondition()
         apIntGyotaiCd = Request("selGyotaiList")
         apStrGyotaiName = Request("hidSelGyotaiName")
         apStrSelTenpoIdx = Request("hidSelTenpoIdx")
+        apIntTransFlg = 1
       Else
         '戻るボタン押下で当画面に遷移した場合
         apStrSelNendo  = xArr("selNendo")
@@ -369,7 +372,7 @@ Sub asMakeHTML()
         <td class="cell_header_search TenpoSearchAreaOpener">
           店舗名
           <img src="<%= G_CON_IMG_ICON_SEARCH_GLASS %>" id="imgTenpoSearch" 
-               class="img_button TenpoSearchAreaOpener" width="20px" height="20px">
+               class="img_button" width="20px" height="20px">
         </td>
         <td nowrap class="cell_field tbl_border">
           <select name="selTenpoList" id="idTenpoSelector" class="sel_100per">
@@ -421,7 +424,12 @@ Sub asMakeHTML()
     <input type="hidden" id="idSelect_Common_LogonUserId"  name="Select_Common_LogonUserId"  value="<%= Session("LOGONID") %>">
     <input type="hidden" id="idSelect_Common_TenpoKubun"   name="Select_Common_TenpoKubun"   value="0">
     <input type="hidden" id="idSelect_Common_KitenDay"     name="Select_Common_KitenDay"     value="<%= apStrKitenDay%>">
-    <input type="hidden" id="idSelect_Tenpo_InitValue"     name="Select_Tenpo_InitValue"    value="<%= apStrSelTenpo %>">
+    <% If apStrRdoTanni <> "2" And apStrSelTenpo <> "" Then %>
+      <input type="hidden" id="idSelect_Tenpo_InitValue"     name="Select_Tenpo_InitValue"    value="<%= apStrSelTenpo %>">
+    <% Else %>
+      <input type="hidden" id="idSelect_Tenpo_InitValue"     name="Select_Tenpo_InitValue"    value="<%= apStrSelTenpoIdx %>">
+    <% End If %>
+
     <input type="hidden" id="idSelect_Tenpo_FlagNoSelect"  name="Select_Tenpo_FlagNoSelect" value="0">
     <input type="hidden" id="idSelect_Common_FormId" name="Select_Common_FormId" value="frmSearch">
     <% 'ドリルダウン用hidden項目 %>
