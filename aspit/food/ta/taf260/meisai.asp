@@ -745,7 +745,7 @@ Function afGetHiritu()
     Else
       xStrSQL = xStrSQL & " —j“ú‹q””ä—¦" & xIntIdx 
     End If
-    xSQL = xSQL & ","
+    xStrSQL = xStrSQL & ","
   Next
   xStrSQL = xStrSQL & " jÕ“–“úŒvZÌ×¸Ş,jÕ‘O“úŒvZÌ×¸Ş"
   xStrSQL = xStrSQL & " FROM M_—j“ú•Ê”„ã”ä—¦,M_“X•Ü"
