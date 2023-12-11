@@ -18,11 +18,12 @@
 '*  　　　　　　　: 2008/04/13 Ver 8.4.13 ドライブレターはネットワーク接続したものを使用するように変更  by 山村
 '*                : 2009/11/26 Rev.9.11.26 ネットワークドライブログ追加 by M.Iiduka
 '*                : 2010/05/21 Rev 10.5.21 2003サーバ移行対応 by M.Iiduka
+'*                : Rev.23.12.4  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 松本
 '************************************************************************
 %>
 
 <html>
-<!-- Revision 10.5.21 -->
+<!-- Revision 23.12.4 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

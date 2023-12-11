@@ -16,6 +16,7 @@ Option Explicit
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/02/26 Ver 001 版数を001とする  by 白石
 '*                : Rev 16.10.13 No.16_044 SFTPでのデータ連携 by 力久
+'*                : Rev.23.12.4  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 松本
 '************************************************************************
 %>
 
@@ -52,10 +53,12 @@ Sub MAIN()
 '*  更新履歴　: 2001/03/01 Ver 001 版数を001とする  by 白石
 '*			  : 2001/04/05 Ver 002 営業所がない場合の修正 by　山村
 '*            : Rev 16.10.13 No.16_044 SFTPでのデータ連携 by 力久
+'*            : Rev.23.12.4  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 松本
 '************************************************************************
 	
 	Dim  svPass			'受注ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ
 	Dim  xDrivePass	    'ﾄﾞﾗｲﾌﾞﾊﾟｽ
+    Dim  xFileFormat    'ファイル形式
 
 	'データベース接続
 	call cfConnectDatabase
@@ -63,19 +66,25 @@ Sub MAIN()
 	'Ver 002 修正　-------s
 	'SQL文作成
 	if Session("wk_BrcCD")="0" then
-		xStr ="SELECT 仕入先CD,受注ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ,ﾄﾞﾗｲﾌﾞﾊﾟｽ " 
+		xStr ="SELECT 仕入先CD,受注ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ,ﾄﾞﾗｲﾌﾞﾊﾟｽ,受注ﾌｧｲﾙ区分 " 
 		xStr = xStr & " FROM M_仕入先 WITH(NOLOCK) "
 		xStr = xStr & " LEFT JOIN MNT_ﾌｧｲﾙ出力先管理 WITH(NOLOCK) "
 		xStr = xStr & " ON M_仕入先.ﾌｧｲﾙ出力先区分 = MNT_ﾌｧｲﾙ出力先管理.ﾌｧｲﾙ出力先区分 "
 		xStr = xStr & " AND  利用区分 = 1 "
 		xStr = xStr & " WHERE 仕入先CD = " & Session("wk_ComCD")
 	else
-		xStr ="SELECT 仕入先CD,受注ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ,ﾄﾞﾗｲﾌﾞﾊﾟｽ " 
+		xStr ="SELECT M_仕入先営業所.仕入先CD,M_仕入先営業所.受注ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ,ﾄﾞﾗｲﾌﾞﾊﾟｽ " 
+        xStr = xStr & ",CASE WHEN M_仕入先.受注ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ = M_仕入先営業所.受注ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ "
+        xStr = xStr & " THEN M_仕入先.受注ﾌｧｲﾙ区分 "
+        xStr = xStr & " ELSE M_仕入先営業所.受注ﾌｧｲﾙ区分 "
+        xStr = xStr & " END AS 受注ﾌｧｲﾙ区分 "
 		xStr = xStr & " FROM M_仕入先営業所 WITH(NOLOCK) "
 		xStr = xStr & " LEFT JOIN MNT_ﾌｧｲﾙ出力先管理 WITH(NOLOCK) "
 		xStr = xStr & " ON M_仕入先営業所.ﾌｧｲﾙ出力先区分 = MNT_ﾌｧｲﾙ出力先管理.ﾌｧｲﾙ出力先区分 "
 		xStr = xStr & " AND  利用区分 = 2 "
-		xStr = xStr & " WHERE 営業所CD = " & Session("wk_BrcCD") & " AND 仕入先CD = " & Session("wk_ComCD")
+        xStr = xStr & " INNER JOIN M_仕入先 WITH(NOLOCK) "
+        xStr = xStr & " ON M_仕入先営業所.仕入先CD = M_仕入先.仕入先CD "
+		xStr = xStr & " WHERE 営業所CD = " & Session("wk_BrcCD") & " AND M_仕入先営業所.仕入先CD = " & Session("wk_ComCD")
 	end if
 	'Ver 002 修正  ------e
 	
@@ -119,6 +128,11 @@ Sub MAIN()
 	else
 	    svPass	= objRS("受注ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ")
 	    xDrivePass	= objRS("ﾄﾞﾗｲﾌﾞﾊﾟｽ")
+        if objRS("受注ﾌｧｲﾙ区分") = "2" then
+            xFileFormat = "csv"
+        else
+            xFileFormat = "dat"
+        end if
 
         'ドライブ取得
         apServerPathDrive = Left(Trim(svPass), 2)
@@ -129,7 +143,7 @@ Sub MAIN()
 		else
 		'正常処理
 			'HTML作成
-			if FileChk(svPass,xDrivePass)=false then exit sub
+			if FileChk(svPass,xDrivePass,xFileFormat)=false then exit sub
 %>
 			<BODY>
 			<form action="jyusin2.asp" method="post" name="frmJyusin" target="fraMeisai" onsubmit="return false">
@@ -235,6 +249,7 @@ Sub MAIN()
 			<br><br>
 			<input type="hidden" name="TargetDir" value="<%= svPass %>">
             <input type="hidden" name="DrivePass" value="<%= xDrivePass %>">
+            <input type="hidden" name="fileFormat" value="<%= xFileFormat %>">
             <br>
 			</form>
 			</BODY>
@@ -265,7 +280,7 @@ Sub MAIN()
 	call csInsLog(0,xStr,1,ERR.NUMBER,ERR.DESCRIPTION,True)
 End sub
 
-function FileChk (TargetDir,vDrivePass)
+function FileChk (TargetDir,vDrivePass,vFileFormat)
 	Dim FSO				'FileSystemObject
 	Dim ReadDirectory	'読み込みファイル格納ディレクトリ
 	Dim ReadFileNm		'読み込みファイル名
@@ -335,35 +350,35 @@ function FileChk (TargetDir,vDrivePass)
 	ReadDirectory=replace(ReadDirectory,apServerPathDrive,agstrDriveName)
 'response.write ReadDirectory
 	'読み込みファイルの情報取得
-	if not FSO.FileExists(ReadDirectory & "jyutyu.dat") then
+	if not FSO.FileExists(ReadDirectory & "jyutyu." & vFileFormat) then
 		File0Sts = 1
 		ERR.NUMBER = 0
 		ERR.DESCRIPTION = ""
 	end if
 	
 	'読み込みファイルの情報取得
-	if not FSO.FileExists(ReadDirectory & "jyutyu1.dat") then
+	if not FSO.FileExists(ReadDirectory & "jyutyu1." & vFileFormat) then
 		File1Sts = 1
 		ERR.NUMBER = 0
 		ERR.DESCRIPTION = ""
 	end if
 	
 	'読み込みファイルの情報取得
-	if not FSO.FileExists(ReadDirectory & "jyutyu2.dat") then
+	if not FSO.FileExists(ReadDirectory & "jyutyu2." & vFileFormat) then
 		File2Sts = 1
 		ERR.NUMBER = 0
 		ERR.DESCRIPTION = ""
 	end if
 	
 	'読み込みファイルの情報取得
-	if not FSO.FileExists(ReadDirectory & "jyutyu3.dat") then
+	if not FSO.FileExists(ReadDirectory & "jyutyu3." & vFileFormat) then
 		File3Sts = 1
 		ERR.NUMBER = 0
 		ERR.DESCRIPTION = ""
 	end if
 	
 	'読み込みファイルの情報取得
-	if not FSO.FileExists(ReadDirectory & "jyutyu4.dat") then
+	if not FSO.FileExists(ReadDirectory & "jyutyu4." & vFileFormat) then
 		File4Sts = 1
 		ERR.NUMBER = 0
 		ERR.DESCRIPTION = ""
