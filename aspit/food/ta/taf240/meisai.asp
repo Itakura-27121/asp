@@ -142,11 +142,13 @@ Function afGetInitData()
       If apStrRdoTanni <> "2" Then
         If(CStr(Trim(xStrTenpo(1))) = CStr(apIntTenpoCd)) Then
           apStrSelTenpo = xStrTenpo(0)
+          apStrSelTenpoIdx = xStrTenpo(0)
           Exit For
         End If
       Else
-        If(CStr(Trim(xStrTenpo(0))) = CStr(Request("hidSelTenpoIdx"))) Then
-          apIntTenpoCd = xStrTenpo(1)
+        If(CStr(Trim(xStrTenpo(1))) = CStr(Request("hidSelTenpoIdx"))) Then
+          apStrSelTenpo = xStrTenpo(0)
+          apStrSelTenpoIdx = xStrTenpo(0)
           Exit For
         End If
       End If
