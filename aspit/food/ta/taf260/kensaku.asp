@@ -40,6 +40,7 @@ Dim apStrRdoTanni       '検索条件(検索単位：ラジオボタン)
 Dim apStrSelTenpo       '検索条件(店舗)
 Dim apStrSelTenpoName   '検索条件(店舗名)
 Dim apStrSelTenpoIdx    '検索条件（店舗インデックス）
+Dim apIntTransFlg       '遷移ボタンフラグ
 
 Dim apStrCookieCount    'クッキーカウント
 Dim apStrDispCount      '表示カウント
@@ -266,6 +267,7 @@ Sub asSetSearchCondition()
 
   'Cookieより値取得
   Call cfGetCookieDdown(apStrBackFlg,apStrCookieCount,apStrDispCount,xArr)
+  apIntTransFlg = 0
   
   If Request("hidDispCount") <> "" Then
     If apStrPhase <> P_CON_SEARCH And apStrPhase <> P_CON_UPDATE Then	
@@ -289,12 +291,13 @@ Sub asSetSearchCondition()
       If apStrBackFlg = 0 Then
         '遷移リンク押下で当画面に遷移した場合
         apStrRdoJyoken =  Request("rdoJyoken")
-        apStrRdoJyokenName = Request("rdoJyokenName")
+        apStrRdoJyokenName = Request("hidRdoJyoKen")
         apStrRdoTanni = Request("rdoTanni")
         apStrSelTenpo = Request("selTenpoList")
         apIntGyotaiCd = Request("selGyotaiList")
         apStrGyotaiName = Request("hidSelGyotaiName")
         apStrSelTenpoIdx = Request("hidSelTenpoIdx")
+        apIntTransFlg = 1
       Else
         '戻るボタン押下で当画面に遷移した場合
         apStrRdoJyoken = xArr("rdoJyoken")
@@ -487,7 +490,11 @@ Sub asMakeKensakuHTML()
 	<input type="hidden" id="idSelect_Common_LogonUserId"  name="Select_Common_LogonUserId"  value="<%= Session("LOGONID") %>">
 	<input type="hidden" id="idSelect_Common_TenpoKubun"   name="Select_Common_TenpoKubun"   value="0">
 	<input type="hidden" id="idSelect_Common_KitenDay"     name="Select_Common_KitenDay"     value="<%= apStrKitenDay%>">
-	<input type="hidden" id="idSelect_Tenpo_InitValue"    name="Select_Tenpo_InitValue"    value="<%= apStrSelTenpo %>">
+	<% If apStrRdoTanni <> "2" And apStrSelTenpo <> "" Then %>
+      <input type="hidden" id="idSelect_Tenpo_InitValue"     name="Select_Tenpo_InitValue"    value="<%= apStrSelTenpo %>">
+    <% Else %>
+      <input type="hidden" id="idSelect_Tenpo_InitValue"     name="Select_Tenpo_InitValue"    value="<%= apStrSelTenpoIdx %>">
+    <% End If %>
 	<input type="hidden" id="idSelect_Tenpo_FlagNoSelect" name="Select_Tenpo_FlagNoSelect" value="0">
 	<% If Session("PROCID") = "TAF261" Then %>
     <input type="hidden" id="idSelect_Kigyo_InitValue" name="Select_Kigyo_InitValue" value="<%= apLngKigyoCd %>">
