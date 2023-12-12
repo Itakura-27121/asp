@@ -159,7 +159,7 @@ Sub asMain_Init()
     '–¾×‚ğæ“¾(ŒŸõƒ{ƒ^ƒ“‰Ÿ‰º)
     If apStrSearchFlg <> "0" And apStrSearchFlg <> "" Then
       '“X•Üî•ñæ“¾
-      Call asGetTenpoInfo
+      Call afGetTenpoInfo
       If afGetInitData() Then
         Call asGetM_Data()
       End If

@@ -23,15 +23,15 @@ Dim apIntToujitu          '“–”N‚ÌjÕ“ú“–“ú‚Ì—j“ú‹æ•ª
 Dim apIntTouZenjitu       '“–”N‚ÌjÕ“ú‘O“ú‚Ì—j“ú‹æ•ª
 Dim apIntZenToujitu       '‘O”N‚ÌjÕ“ú“–“ú‚Ì—j“ú‹æ•ª
 Dim apIntZenZenjitu       '‘O”N‚ÌjÕ“ú‘O“ú‚Ì—j“ú‹æ•ª
-'Function asGetTenpoInfo()‚Åæ“¾
+'Function afGetTenpoInfo()‚Åæ“¾
 Dim aplngTenpoCd          '“X•ÜCD
 Dim apstrTenpoName        '“X•Ü–¼Ì
 
 Dim apstrHibetuLinkFlg	'“ú•Ê—\Z“ü—Í‚Ö‚ÌƒŠƒ“ƒN•\¦—L–³”»’f
 
-Function asGetTenpoInfo()
+Function afGetTenpoInfo()
 '************************************************************************
-'*  ŠÖ”–¼      : Function asGetTenpoInfo() 
+'*  ŠÖ”–¼      : Function afGetTenpoInfo() 
 '*  ‹@”\ŠT—v    : “X•ÜCDA“X•Ü–¼Ì‚Ìæ“¾()
 '*  ˆø”        : –³‚µ
 '*  –ß‚è’l      : True:¬Œ÷,False:¸”s
@@ -50,7 +50,7 @@ Function asGetTenpoInfo()
     End If
   End If
 
-  asGetTenpoInfo = False
+  afGetTenpoInfo = False
 
   xSql = ""
   xSql = xSql & "SELECT"
@@ -72,15 +72,15 @@ Function asGetTenpoInfo()
     apstrTenpoName = CStr(xTmpTbl(1, 0))
   Case SQL_DATA_NONE
     'ƒf[ƒ^–³‚µ‚ğƒGƒ‰[‚Æ‚·‚é
-    Call csOutputLogTxt(err.number, "asGetTenpoInfo(meisai.asp):SQL_DATA_NONEySQLz" & xSql, "Error", Session("PROCID"))
+    Call csOutputLogTxt(err.number, "afGetTenpoInfo(meisai.asp):SQL_DATA_NONEySQLz" & xSql, "Error", Session("PROCID"))
     Exit Function
   Case Else
     'SQL_NG
-    Call csOutputLogTxt(err.number, "asGetTenpoInfo(meisai.asp):" & err.Description & "ySQLz" & xSql, "Error", Session("PROCID"))
+    Call csOutputLogTxt(err.number, "afGetTenpoInfo(meisai.asp):" & err.Description & "ySQLz" & xSql, "Error", Session("PROCID"))
     Exit Function
   End Select
 
-  asGetTenpoInfo = True
+  afGetTenpoInfo = True
     
 End Function
 

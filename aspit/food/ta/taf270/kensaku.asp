@@ -194,27 +194,15 @@ Sub asSetSearchCondition()
   
   If Request("hidDispCount") <> "" Then
     If apStrPhase <> P_CON_SEARCH And apStrPhase <> P_CON_UPDATE Then
-      If apStrBackFlg = 0 Then
-        'ëJà⁄ÉäÉìÉNâüâ∫Ç≈ìñâÊñ Ç…ëJà⁄ÇµÇΩèÍçá
-        apStrSelNendo  = Request("selNendo")
-        apStrRdoJyoken = Request("rdoJyoKen")
-        apStrRdoJyokenName = Request("hidRdoJyoKen")
-        apStrRdoTanni = Request("rdoTanni")
-        apStrSelGyotai = Request("hidSelGyotaiCd")
-        apStrSelGyotaiName = Request("hidSelGyotaiName")
-        apStrSelTenpo = Request("selTenpoList")
-        apStrSelTenpoIdx = Request("hidSelTenpoIdx")
-      Else
-        'ñﬂÇÈÉ{É^Éìâüâ∫Ç≈ìñâÊñ Ç…ëJà⁄ÇµÇΩèÍçá
-        apStrSelNendo  = xArr("selNendo")
-        apStrRdoJyoken = xArr("rdoJyoken")
-        apStrRdoJyokenName = xArr("rdoJyokenName")
-        apStrRdoTanni = xArr("rdoTanni")
-        apStrSelGyotai = xArr("selGyotaiList")
-        apStrSelGyotaiName = xArr("selGyotaiName")
-        apStrSelTenpo = xArr("selTenpo")
-        apStrSelTenpoIdx = xArr("selTenpo")
-      End If
+      'ñﬂÇÈÉ{É^Éìâüâ∫Ç≈ìñâÊñ Ç…ëJà⁄ÇµÇΩèÍçá
+      apStrSelNendo  = xArr("selNendo")
+      apStrRdoJyoken = xArr("rdoJyoken")
+      apStrRdoJyokenName = xArr("rdoJyokenName")
+      apStrRdoTanni = xArr("rdoTanni")
+      apStrSelGyotai = xArr("selGyotaiList")
+      apStrSelGyotaiName = xArr("selGyotaiName")
+      apStrSelTenpo = xArr("selTenpo")
+      apStrSelTenpoIdx = xArr("selTenpo")
       apStrNextSearchExecuteFlg = xArr("nextSearchExecuteFlg")
     Else
       apStrSelNendo = Request("selNendo")
@@ -233,8 +221,8 @@ Sub asSetSearchCondition()
   Else
     apStrSelNendo = Request("selNendo")
     If apStrPhase = "" Then
-      apStrRdoJyoken = "1"
-      apStrRdoTanni = "1"
+      apStrRdoJyoken = cfIIf(Request.Cookies("rdoJyoken")<>"",Request.Cookies("rdoJyoken"),"1")
+      apStrRdoTanni = cfIIf(Request.Cookies("rdoTanni")<>"",Request.Cookies("rdoTanni"),"1")
     Else
       apStrRdoJyoken = Request("rdoJyoken")
       apStrRdoTanni = Request("rdoTanni")
@@ -350,7 +338,7 @@ Sub asMakeHTML()
                class="img_button" width="20px" height="20px">
         </td>
         <td class="cell_field tbl_border">
-          <select name="selTenpoList" id="idTenpoSelector" class="sel_100per">
+        <select name="selTenpo" id="idTenpoSelector" class="sel_100per">
           </select>
         </td>
       </tr>
@@ -372,6 +360,7 @@ Sub asMakeHTML()
     <input type="hidden" id="hidSelGyotaiCd" name="hidSelGyotaiCd" value="<%= apStrSelGyotai %>">
     <input type="hidden" id="hidSelGyotaiName" name="hidSelGyotaiName" value="<%= apStrSelGyotaiName %>">
     <input type="hidden" id="hidSelTenpoIdx" name="hidSelTenpoIdx" value="<%= apStrSelTenpo %>">
+    <input type="hidden" id="selTenpoList"     name="selTenpoList" value="<%= Request("selTenpoList") %>">
     <input type="hidden" id="hidRdoJyoKen" name="hidRdoJyoKen" value="<%= Request("hidRdoJyoKen") %>">
     <input type="hidden" id="hidRdoTanni"     name="hidRdoTanni" value="<%= Request("hidRdoTanni") %>">
     <input type="hidden" id="hidTenpoCd"       name="hidTenpoCd" value="<%= apIntTenpoCd %>">

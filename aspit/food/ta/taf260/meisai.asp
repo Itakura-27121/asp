@@ -33,15 +33,15 @@ Dim apStrGyotaiName       '‹Æ‘Ô–¼
 Dim apIntTaisyoNendo      '‘ÎÛ”N“x
 Dim apCurNengetuYosan     'ŒŠÔ—\Z
 Dim apBlnImgHaibunVisible 'Œ—\Z”z•ªƒ{ƒ^ƒ“•\¦ƒtƒ‰ƒO
-'Function asGetTenpoInfo()‚Åæ“¾
+'Function afGetTenpoInfo()‚Åæ“¾
 Dim aplngTenpoCd          '“X•ÜCD
 Dim apstrTenpoName        '“X•Ü–¼Ì
     
 Dim apstrTukibetuLinkFlg			'Œ•Ê—\Z“ü—Í‚Ö‚ÌƒŠƒ“ƒN•\¦—L–³”»’f
 
-Function asGetTenpoInfo()
+Function afGetTenpoInfo()
 '************************************************************************
-'*  ŠÖ”–¼      : Function asGetTenpoInfo() 
+'*  ŠÖ”–¼      : Function afGetTenpoInfo() 
 '*  ‹@”\ŠT—v    : “X•ÜCDA“X•Ü–¼Ì‚Ìæ“¾()
 '*  ˆø”        : –³‚µ
 '*  –ß‚è’l      : True:¬Œ÷,False:¸”s
@@ -52,15 +52,15 @@ Function asGetTenpoInfo()
   Dim xTmpTbl()
   Dim xTmpCnt
 
-  If apStrSelTenpoIdx = "" Then
-    If apStrSelTenpo = "" Then
-      apStrSelTenpoIdx = Request("hidSelTenpoIdx")
-    Else
-      apStrSelTenpoIdx = apStrSelTenpo
+  If apIntTransFlg = 1 And apStrRdoTanni=2 Then
+    If apStrSelTenpoIdx = "" Then
+       apStrSelTenpoIdx = Request("hidSelTenpoIdx")
     End If
+  Else
+    apStrSelTenpoIdx = apStrSelTenpo
   End If
 
-  asGetTenpoInfo = False
+  afGetTenpoInfo = False
 
   xSql = ""
   xSql = xSql & "SELECT"
@@ -82,15 +82,15 @@ Function asGetTenpoInfo()
     apstrTenpoName = CStr(xTmpTbl(1, 0))
   Case SQL_DATA_NONE
     'ƒf[ƒ^–³‚µ‚ğƒGƒ‰[‚Æ‚·‚é
-    Call csOutputLogTxt(err.number, "asGetTenpoInfo(meisai.asp):SQL_DATA_NONEySQLz" & xSql, "Error", Session("PROCID"))
+    Call csOutputLogTxt(err.number, "afGetTenpoInfo(meisai.asp):SQL_DATA_NONEySQLz" & xSql, "Error", Session("PROCID"))
     Exit Function
   Case Else
     'SQL_NG
-    Call csOutputLogTxt(err.number, "asGetTenpoInfo(meisai.asp):" & err.Description & "ySQLz" & xSql, "Error", Session("PROCID"))
+    Call csOutputLogTxt(err.number, "afGetTenpoInfo(meisai.asp):" & err.Description & "ySQLz" & xSql, "Error", Session("PROCID"))
     Exit Function
   End Select
 
-  asGetTenpoInfo = True
+  afGetTenpoInfo = True
     
 End Function
 
