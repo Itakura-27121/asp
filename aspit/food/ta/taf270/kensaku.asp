@@ -344,8 +344,10 @@ Sub asMakeHTML()
         </td>
       </tr>
       <tr id="idSelTanniTenpo">
-        <td class="common_search_cell_header" id="Td1">
+        <td class="cell_header_search TenpoSearchAreaOpener">
           “X•Ü–¼
+            <img src="<%= G_CON_IMG_ICON_SEARCH_GLASS %>" id="imgTenpoSearch" 
+               class="img_button" width="20px" height="20px">
         </td>
         <td class="cell_field tbl_border">
           <select name="selTenpoList" id="idTenpoSelector" class="sel_100per">
