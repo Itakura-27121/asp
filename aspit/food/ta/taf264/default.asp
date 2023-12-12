@@ -34,7 +34,6 @@
 '*  備考            :
 '*  更新履歴        : Rev 11.6.24 新規作成 by 橋本
 '*                  : Rev 14.10.21 includeファイルの変更  by 末永
-'*	        		: Rev 18.4.11 No.17_016 売上データアップロード(s-582) by 矢俣
 '*                  : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************
 '定数宣言
@@ -43,6 +42,8 @@ Const P_CON_TITLE_UPLOAD = "予算アップロード"
 Const P_CON_LINK = "月別売上予算入力"
 Const P_CON_UPDATE = "UPDATE"
 Const P_CON_SEARCH = "SEARCH"
+Const P_CON_UPLOAD = "UPLOAD"
+Const P_CON_DOWNLOAD = "DOWNLOAD"
 Const P_CON_LOG_NAME = "taf264"
 Const P_CON_KINGAKU = "金額"
 Const P_CON_KYAKUSU = "客数"
@@ -56,7 +57,6 @@ Dim apStrStartMode
 Dim apStrSearchFlg
 Dim apIntUpload_ErrCd
 Dim apStrNextSearchExecuteFlg
-Dim apBlnGoToTAFC20Flg
 
 'SESSIONIDを設定
 SESSION("PROCID") = "TAF264"
@@ -81,7 +81,6 @@ Sub asMain_Init()
 '*  引数        : 
 '*  備考        :
 '*  更新履歴    : Rev 11.6.24 新規作成 by 橋本
-'*	        	: Rev 18.4.11 No.17_016 売上データアップロード(s-582) by 矢俣
 '*              : Rev 23.11.17 V2A9-423 店舗単位の売上比率入力対応  by 鷺山
 '************************************************************************  
   apIntDefault_ErrCd = 0
@@ -98,7 +97,19 @@ Sub asMain_Init()
     Exit Sub
   End If
   
-  If Trim(Session("Wk_ComType")) = CON_TENPO Then
+  If apStrPhase = P_CON_DOWNLOAD Then
+    Response.Expires = 0
+    Response.Buffer = true
+    Response.Clear()
+    Response.AddHeader "Content-Disposition","filename=yosan.csv"
+    Response.AddHeader "Content-Type","text/csv;charset=iso-8859-1"
+    Response.ContentType = "application/x-download"
+    Response.Write "企業CD,店舗CD,売上日,客数,金額"
+    Response.Flush()
+    Response.End()
+  End If
+  
+  If Session("Wk_ComType") = "4" Then
     apIntTenpoCd = Session("wk_BrcCD")
     apStrSelTenpoName = Session("wk_BrcName")
   End If
@@ -137,9 +148,6 @@ Sub asMain_Init()
     apIntDefault_ErrCd = 2
     Exit Sub
   End If
-
-  '売上UL画面の利用可否を判定
-  apBlnGoToTAFC20Flg = cfCheckUseFunction_t("tafc20",false)
   
   If apIntDefault_ErrCd = 0 Then
     '明細を取得(検索ボタン押下時)
@@ -156,14 +164,34 @@ Sub asMain_Init()
   Call cfCloseDatabase
   
   '更新ボタン設定
-  If apStrPhase = "" or apStrPhase = P_CON_UPDATE Then
+  If apStrPhase = "" or apStrPhase = P_CON_UPDATE or apStrPhase = P_CON_UPLOAD Then
     apBlnImgUpdateVisible = "false"
   Else
     apBlnImgUpdateVisible = "true"
   End If
   
   '検索ボタン設定
+  If apStrPhase = P_CON_UPLOAD Then
+    apBlnImgSearchVisible = "false"
+  Else
     apBlnImgSearchVisible = "true"
+  End If
+  
+  'ファイルアップロード系ボタン設定
+  If Session("Wk_ComType") = "3" Then
+    If apStrPhase = P_CON_UPLOAD Then
+      apBlnImgSearchAgainVisible = "true"
+    Else
+      apBlnImgSearchAgainVisible = "false"
+    End If
+    If Request("hidDispCount") = ""  Or Request("hidDispCount") = "0" Then
+      apBlnImgFileDLVisible = "true"
+      apBlnImgUpLoadVisible = "true"
+    Else
+      apBlnImgFileDLVisible = "false"
+      apBlnImgUpLoadVisible = "false"
+    End If
+  End If
   
   'リセット用の値設定
   If apStrPhase = "TAF244" Then
@@ -219,6 +247,10 @@ End Sub
       </div>
       <div class="divMain">
       <% '明細部の表示
+      If apStrPhase = P_CON_UPLOAD Then 
+         'ファイルアップロード用のASPファイルをインクルード %>
+         <!--#INCLUDE FILE="../taf260/upload.asp"-->
+   <% Else
         If apIntDefault_ErrCd <> 0  And apIntDefault_ErrCd <> 5 Then
           'エラーメッセージ
           Call asDisplayMsg(apIntDefault_ErrCd)
@@ -242,7 +274,8 @@ End Sub
               Call asDisplayMsg(apIntDefault_ErrCd)
             End If
           End If
-        End If %>
+        End If
+      End If %>
     </div>
     <% 'POPUP 店舗検索画面
         Call csCreateTenpoSearchHtml() %>
@@ -258,10 +291,12 @@ End Sub
       $("#imgSearch").toggle(<%= apBlnImgSearchVisible %>);
       $("#imgRtn").toggle(<%= apBlnImgRtnVisible %>);
       $("#imgUpdate").toggle(<%= apBlnImgUpdateVisible %>);
-      $("#imgGotoTAFC20").toggle(<%= apBlnImgGotoTAFC20Visible %>);  
+      $("#imgSearchAgain").toggle(<%= apBlnImgSearchAgainVisible %>);
+      $("#imgFileDL").toggle(<%= apBlnImgFileDLVisible %>);
+      $("#imgUpLoad").toggle(<%= apBlnImgUpLoadVisible %>);   
    });
    
-    <% If (apIntDefault_ErrCd = 0 Or apIntDefault_ErrCd = 5) Then %>
+    <% If apStrPhase <> P_CON_UPLOAD And (apIntDefault_ErrCd = 0 Or apIntDefault_ErrCd = 5) Then %>
     asjSetCondition();
     <% End If %>
     
