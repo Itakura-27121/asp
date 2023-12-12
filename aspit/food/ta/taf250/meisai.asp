@@ -272,7 +272,8 @@ Function afExistM_TsukibetsuUriageHiritsuTenpoTanni()
   'SQL文作成
   xSql = "SELECT 1 FROM M_月別売上比率_店舗単位" & _
                       " WHERE 企業CD = " & apLngKigyoCd & _
-                      " AND 店舗CD = " & aplngTenpoCd
+                      " AND 店舗CD = " & aplngTenpoCd & _
+                      " AND 年度 = '" & Cint(apStrSelNendo) & "'"
 
   'データ取得
   afExistM_TsukibetsuUriageHiritsuTenpoTanni = cfGetSearchData(xSql,apIntDataCnt,False)
