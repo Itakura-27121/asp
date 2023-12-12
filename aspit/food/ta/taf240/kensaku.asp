@@ -243,7 +243,7 @@ Sub asSetSearchCondition()
         '‘JˆÚƒŠƒ“ƒN‰Ÿ‰º‚Å“–‰æ–Ê‚É‘JˆÚ‚µ‚½ê‡
         apStrSelNendo  =  Request("selNendo")
         apStrRdoJyoken =  Request("rdoJyoken")
-        apStrRdoJyokenName = Request("rdoJyokenName")
+        apStrRdoJyokenName = Request("hidRdoJyoKen")
         apStrRdoTanni = Request("rdoTanni")
         apStrSelTenpo = Request("selTenpoList")
         apIntGyotaiCd = Request("selGyotaiList")
