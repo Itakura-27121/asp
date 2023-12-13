@@ -26,16 +26,16 @@ Dim apStrGyotaiName       '‹Æ‘Ô–¼
 Dim apCurNenYosan         '”NŠÔ—\Z
 Dim apBlnImgHaibunVisible '”N—\Z”z•ªƒ{ƒ^ƒ“•\¦ƒtƒ‰ƒO
 'Dim apSelTenpoList        '“X•ÜƒŠƒXƒg(’†g‚Ívalue’l‚ÅAMT_“X•Ü¥¥¥‚Ì•\¦‡)
-'Function asGetTenpoInfo()‚Åæ“¾
+'Function afGetTenpoInfo()‚Åæ“¾
 Dim aplngTenpoCd          '“X•ÜCD
 Dim apstrTenpoName        '“X•Ü–¼Ì
 
 Dim apstrHibetuLinkFlg			'“ú•Ê—\Z“ü—Í‚Ö‚ÌƒŠƒ“ƒN•\¦—L–³”»’f
 Dim apstrHirituLinkFlg			'Œ•Ê”ä—¦“ü—Í‚Ö‚ÌƒŠƒ“ƒN•\¦—L–³”»’f
 
-Function asGetTenpoInfo()
+Function afGetTenpoInfo()
 '************************************************************************
-'*  ŠÖ”–¼      : Function asGetTenpoInfo() 
+'*  ŠÖ”–¼      : Function afGetTenpoInfo() 
 '*  ‹@”\ŠT—v    : “X•ÜCDA“X•Ü–¼Ì‚Ìæ“¾()
 '*  ˆø”        : –³‚µ
 '*  –ß‚è’l      : True:¬Œ÷,False:¸”s
@@ -46,7 +46,7 @@ Function asGetTenpoInfo()
   Dim xTmpTbl()
   Dim xTmpCnt
 
-  If apIntTransFlg = 1 And apStrRdoTanni <> "2" Then
+  If (apStrPhase = "TAF250" And apStrRdoTanni <> "2") Or apStrPhase = "TAF260" Then
     apStrSelTenpoIdx = apStrSelTenpo
   Else
     If apStrSelTenpoIdx = "" Then
@@ -58,7 +58,7 @@ Function asGetTenpoInfo()
     End If
   End If
 
-  asGetTenpoInfo = False
+  afGetTenpoInfo = False
 
   xSql = ""
   xSql = xSql & "SELECT"
@@ -80,15 +80,15 @@ Function asGetTenpoInfo()
     apstrTenpoName = CStr(xTmpTbl(1, 0))
   Case SQL_DATA_NONE
     'ƒf[ƒ^–³‚µ‚ğƒGƒ‰[‚Æ‚·‚é
-    Call csOutputLogTxt(err.number, "asGetTenpoInfo(meisai.asp):SQL_DATA_NONEySQLz" & xSql, "Error", Session("PROCID"))
+    Call csOutputLogTxt(err.number, "afGetTenpoInfo(meisai.asp):SQL_DATA_NONEySQLz" & xSql, "Error", Session("PROCID"))
     Exit Function
   Case Else
     'SQL_NG
-    Call csOutputLogTxt(err.number, "asGetTenpoInfo(meisai.asp):" & err.Description & "ySQLz" & xSql, "Error", Session("PROCID"))
+    Call csOutputLogTxt(err.number, "afGetTenpoInfo(meisai.asp):" & err.Description & "ySQLz" & xSql, "Error", Session("PROCID"))
     Exit Function
   End Select
 
-  asGetTenpoInfo = True
+  afGetTenpoInfo = True
     
 End Function
 
@@ -114,7 +114,7 @@ Function afGetInitData()
     For xIntIdx = 0 To Ubound(xArrTenpo)
       xStrTenpo = split(xArrTenpo(xIntIdx),":")
       'If(CStr(Trim(xStrTenpo(0))) = CStr(apSelTenpoList)) Then
-      If apStrRdoTanni <> "2" And apStrSelTenpo <> "" Then
+      If apStrPhase = "TAF260" Or (apStrRdoTanni <> "2" And apStrSelTenpo <> "") Then
         If(CStr(Trim(xStrTenpo(0))) = CStr(apStrSelTenpo)) Then
           apIntTenpoCd = xStrTenpo(1)
           Exit For
@@ -409,6 +409,10 @@ Function afGetHirituTenpo()
    Dim xSql       'SQL•¶
 
    afGetHirituTenpo = False
+
+   If Session("Wk_ComType") = "4" Then
+     aplngTenpoCd = apIntTenpoCd
+    End If
 
    If aplngTenpoCd <> "" Then
   
