@@ -47,6 +47,7 @@ Sub asCreateKensakuJavascript()
     csSetCookie("SelectNendo",$("#idFromYear").val());
     csSetCookie("RdoJyokenCode",$("input[name='rdoJyoken']:checked").val());
     csSetCookie("RdoJyokenName",$("label[for='"+$("input:radio[name='rdoJyoken']:checked").attr("id")+"']").text());
+    csSetCookie("SelectTenpo",$("#hidSelTenpoIdx").val());
     //ñ{ïîÇÃèÍçá 
     <% If Session("Wk_ComType") = "3" Then %>
     csSetCookie("SelectTenpoList","<%= apStrSelTenpo %>");

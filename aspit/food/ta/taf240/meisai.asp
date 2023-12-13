@@ -26,16 +26,16 @@ Dim apStrGyotaiName       '業態名
 Dim apCurNenYosan         '年間予算
 Dim apBlnImgHaibunVisible '年予算配分ボタン表示フラグ
 'Dim apSelTenpoList        '店舗リスト(中身はvalue値で、MT_店舗･･･の表示順)
-'Function asGetTenpoInfo()で取得
+'Function afGetTenpoInfo()で取得
 Dim aplngTenpoCd          '店舗CD
 Dim apstrTenpoName        '店舗名称
 
 Dim apstrHibetuLinkFlg			'日別予算入力へのリンク表示有無判断
 Dim apstrHirituLinkFlg			'月別比率入力へのリンク表示有無判断
 
-Function asGetTenpoInfo()
+Function afGetTenpoInfo()
 '************************************************************************
-'*  関数名      : Function asGetTenpoInfo() 
+'*  関数名      : Function afGetTenpoInfo() 
 '*  機能概要    : 店舗CD、店舗名称の取得()
 '*  引数        : 無し
 '*  戻り値      : True:成功,False:失敗
@@ -46,7 +46,7 @@ Function asGetTenpoInfo()
   Dim xTmpTbl()
   Dim xTmpCnt
 
-  If apIntTransFlg = 1 And apStrRdoTanni <> "2" Then
+  If (apStrPhase = "TAF250" And apStrRdoTanni <> "2") Or apStrPhase = "TAF260" Then
     apStrSelTenpoIdx = apStrSelTenpo
   Else
     If apStrSelTenpoIdx = "" Then
@@ -58,7 +58,7 @@ Function asGetTenpoInfo()
     End If
   End If
 
-  asGetTenpoInfo = False
+  afGetTenpoInfo = False
 
   xSql = ""
   xSql = xSql & "SELECT"
@@ -80,15 +80,15 @@ Function asGetTenpoInfo()
     apstrTenpoName = CStr(xTmpTbl(1, 0))
   Case SQL_DATA_NONE
     'データ無しをエラーとする
-    Call csOutputLogTxt(err.number, "asGetTenpoInfo(meisai.asp):SQL_DATA_NONE【SQL】" & xSql, "Error", Session("PROCID"))
+    Call csOutputLogTxt(err.number, "afGetTenpoInfo(meisai.asp):SQL_DATA_NONE【SQL】" & xSql, "Error", Session("PROCID"))
     Exit Function
   Case Else
     'SQL_NG
-    Call csOutputLogTxt(err.number, "asGetTenpoInfo(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))
+    Call csOutputLogTxt(err.number, "afGetTenpoInfo(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error", Session("PROCID"))
     Exit Function
   End Select
 
-  asGetTenpoInfo = True
+  afGetTenpoInfo = True
     
 End Function
 
@@ -114,7 +114,7 @@ Function afGetInitData()
     For xIntIdx = 0 To Ubound(xArrTenpo)
       xStrTenpo = split(xArrTenpo(xIntIdx),":")
       'If(CStr(Trim(xStrTenpo(0))) = CStr(apSelTenpoList)) Then
-      If apStrRdoTanni <> "2" And apStrSelTenpo <> "" Then
+      If apStrPhase = "TAF260" Or (apStrRdoTanni <> "2" And apStrSelTenpo <> "") Then
         If(CStr(Trim(xStrTenpo(0))) = CStr(apStrSelTenpo)) Then
           apIntTenpoCd = xStrTenpo(1)
           Exit For
@@ -409,6 +409,10 @@ Function afGetHirituTenpo()
    Dim xSql       'SQL文
 
    afGetHirituTenpo = False
+
+   If Session("Wk_ComType") = "4" Then
+     aplngTenpoCd = apIntTenpoCd
+    End If
 
    If aplngTenpoCd <> "" Then
   
@@ -1138,8 +1142,11 @@ Function afDataTouroku()
   xStrNengetudo = split(Request("hidNengetudo"),",")      '年月度
   xCurNebikiYosan = split(Request("txtNebikiYosan")," ")  '値引
    
-  '店舗コード
-  apIntTenpoCd = Request("hidSelTenpoCd")
+  '店舗ログインでない場合
+  If Session("Wk_ComType") <> "4" Then
+    '店舗コード
+    apIntTenpoCd = Request("hidSelTenpoCd")
+  End If
    
   'データベース接続
   Call cfConnectDatabase

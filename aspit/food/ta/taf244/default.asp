@@ -99,7 +99,7 @@ Sub asMain_Init()
   '更新
   If apStrPhase = P_CON_UPDATE Then
     Call asSetSearchCondition()
-    Call asGetTenpoInfo
+    Call afGetTenpoInfo
     If Not afDataTouroku Then
       Exit Sub
     End If
@@ -129,8 +129,10 @@ Sub asMain_Init()
   If apIntDefault_ErrCd = 0 Then
     '明細を取得(検索ボタン押下時)
     If apStrSearchFlg <> "0" And apStrSearchFlg <> "" Then
-      '店舗情報取得
-      Call asGetTenpoInfo
+      If Session("Wk_ComType") <> "4" Then
+        '店舗情報取得
+        Call afGetTenpoInfo
+      End If
       If afGetInitData() Then
         Call asGetM_Data()
       End If
