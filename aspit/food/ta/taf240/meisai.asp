@@ -1138,8 +1138,11 @@ Function afDataTouroku()
   xStrNengetudo = split(Request("hidNengetudo"),",")      '年月度
   xCurNebikiYosan = split(Request("txtNebikiYosan")," ")  '値引
    
-  '店舗コード
-  apIntTenpoCd = Request("hidSelTenpoCd")
+  '店舗ログインでない場合
+  If Session("Wk_ComType") <> "4" Then
+    '店舗コード
+    apIntTenpoCd = Request("hidSelTenpoCd")
+  End If
    
   'データベース接続
   Call cfConnectDatabase
