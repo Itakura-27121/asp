@@ -129,8 +129,10 @@ Sub asMain_Init()
   If apIntDefault_ErrCd = 0 Then
     '–¾×‚ğæ“¾(ŒŸõƒ{ƒ^ƒ“‰Ÿ‰º)
     If apStrSearchFlg <> "0" And apStrSearchFlg <> "" Then
-      '“X•Üî•ñæ“¾
-      Call afGetTenpoInfo
+      If Session("Wk_ComType") <> "4" Then
+        '“X•Üî•ñæ“¾
+        Call afGetTenpoInfo
+      End If
       If afGetInitData() Then
         Call asGetM_Data()
       End If
