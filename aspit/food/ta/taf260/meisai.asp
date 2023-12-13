@@ -642,7 +642,11 @@ Function afGetHirituTenpo()
   Dim xSQL       'SQL文
 
   afGetHirituTenpo = False
-  
+
+  If Session("Wk_ComType") = "4" Then
+    aplngTenpoCd = apIntTenpoCd
+  End If
+
   If aplngTenpoCd <> "" Then
 
     xSQL = "SELECT"
@@ -1249,8 +1253,11 @@ On Error Resume Next
 	xCurNebikiYosan = Split(Request("txtNebikiYosan")," ")	'値引
 	xIntMeisaiCnt   = Request("hidMeisaiCnt")				'明細件数
 
-	'店舗コード
-	apIntTenpoCd = Request("hidSelTenpoCd")
+    '店舗ログインでない場合
+    If Session("Wk_ComType") <> "4" Then
+	  '店舗コード
+	  apIntTenpoCd = Request("hidSelTenpoCd")
+	End If
 
 	'データベース接続
 	Call cfConnectDatabase()
