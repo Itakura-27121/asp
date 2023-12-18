@@ -52,7 +52,7 @@ Function afGetTenpoInfo()
   Dim xTmpTbl()
   Dim xTmpCnt
 
-  If apIntTransFlg = 1 And apStrRdoTanni=2 Then
+  If (apIntTransFlg = 1 And apStrRdoTanni = 2) Or apStrPhase = P_CON_UPDATE Then
     If apStrSelTenpoIdx = "" Then
        apStrSelTenpoIdx = Request("hidSelTenpoIdx")
     End If
@@ -117,9 +117,16 @@ Function afGetInitData()
     xArrTenpo = split(Request("hidTenpoTbl"),",")
     For xIntIdx = 0 To Ubound(xArrTenpo)
       xStrTenpo = split(xArrTenpo(xIntIdx),":")
-      If CStr(Trim(xStrTenpo(0))) = CStr(apStrSelTenpo) Then
-        apIntTenpoCd = xStrTenpo(1)
-        Exit For
+      If apStrPhase <> "TAF270" Then
+        If CStr(Trim(xStrTenpo(0))) = CStr(apStrSelTenpo) Then
+          apIntTenpoCd = xStrTenpo(1)
+          Exit For
+        End If
+      Else
+        If(CStr(Trim(xStrTenpo(0))) = CStr(Request("hidSelTenpoIdx"))) Then
+          apIntTenpoCd = xStrTenpo(1)
+          Exit For
+        End If
       End If
     Next
   End If
@@ -155,6 +162,7 @@ Function afGetInitData()
       xStrTenpo = split(xArrTenpo(xIntIdx),":")
       If(CStr(Trim(xStrTenpo(1))) = CStr(apIntTenpoCd)) Then
         apStrSelTenpo = xStrTenpo(0)
+        apStrSelTenpoIdx = xStrTenpo(0)
         Exit For
       End If
     Next
@@ -373,7 +381,7 @@ Function afGetNenGetsuYosan()
     xStrSQL = "SELECT ‹q”"
   End If
     
-  xStrSQL = xStrSQL & " FROM " & cfGetJissekiDataSubQuery("A_ŒŽ•Ê”„ã—\ŽZF", apStrSelNendo, apStrSelNendo, apIntKBN, Session("Wk_ComCd"), Session("LogonId"), 0, apLngKigyoCd, apStrSelTenpo , "", False)
+  xStrSQL = xStrSQL & " FROM " & cfGetJissekiDataSubQuery("A_ŒŽ•Ê”„ã—\ŽZF", apStrSelNendo, apStrSelNendo, apIntKBN, Session("Wk_ComCd"), Session("LogonId"), 0, apLngKigyoCd, apStrSelTenpoIdx , "", False)
   xStrSQL = xStrSQL & " WHERE Šé‹ÆCD = " & apLngKigyoCd
   xStrSQL = xStrSQL & " AND “X•ÜCD = " & apIntTenpoCd
   xStrSQL = xStrSQL & " AND ”„ã”NŒŽ = '" & apStrSelNendo & "/" & Right("00" & apStrSelMonth,2) & "'"
@@ -425,7 +433,7 @@ Function afGetJisseki()
     xStrSQL = "SELECT ”„ã“ú,‹q” "
   End If
   
-  xStrSQL = xStrSQL & " FROM " & cfGetJissekiDataSubQuery("A_“ú•Ê”„ãF", apStrSelNendo, apStrSelNendo, apIntKBN, Session("Wk_ComCd"), Session("LogonId"), 0, apLngKigyoCd, apStrSelTenpo , "", False)
+  xStrSQL = xStrSQL & " FROM " & cfGetJissekiDataSubQuery("A_“ú•Ê”„ãF", apStrSelNendo, apStrSelNendo, apIntKBN, Session("Wk_ComCd"), Session("LogonId"), 0, apLngKigyoCd, apStrSelTenpoIdx , "", False)
   xStrSQL = xStrSQL & " WHERE Šé‹ÆCD = " & apLngKigyoCd
   xStrSQL = xStrSQL & " AND “X•ÜCD = " & apIntTenpoCd
   xStrSQL = xStrSQL & " AND ”„ã“ú >= '" & Dateadd("yyyy",-1,apStrDate_F) & "'"
@@ -484,7 +492,7 @@ Function afGetYosan()
   'ƒGƒ‰[Žž‚àŽŸ‚ÌƒXƒeƒbƒv‚Öi‚Þ
   On Error Resume Next
   
-  xStrSQL = xStrSQL & " FROM " & cfGetJissekiDataSubQuery("A_“ú•Ê”„ã—\ŽZF", Dateadd("yyyy",-1,apStrDate_F), apStrDate_T, apIntKBN, Session("Wk_ComCd"), Session("LogonId"), "0", apLngKigyoCd, apStrSelTenpo , "", False)
+  xStrSQL = xStrSQL & " FROM " & cfGetJissekiDataSubQuery("A_“ú•Ê”„ã—\ŽZF", Dateadd("yyyy",-1,apStrDate_F), apStrDate_T, apIntKBN, Session("Wk_ComCd"), Session("LogonId"), "0", apLngKigyoCd, apStrSelTenpoIdx , "", False)
   xStrSql = xStrSql & " WHERE Šé‹ÆCD = " & apLngKigyoCd
   xStrSql = xStrSql & " AND “X•ÜCD = " & apIntTenpoCd
   xStrSql = xStrSql & " AND ((”„ã“ú >= '" & Dateadd("yyyy",-1,apStrDate_F) & "'"
@@ -1159,6 +1167,7 @@ Sub asMakeMeisaiHTML()
       <input type="hidden" name="hidPhase" value="<%= P_CON_UPDATE %>">
       <input type="hidden" id="hidRdoJyoKen" name="hidRdoJyoKen" value="<%= Request("hidRdoJyoKen") %>">
       <input type="hidden" name="hidSelTenpoName" value="<%= Request("hidSelTenpoName") %>">
+       <input type="hidden" id="hidSelTenpoIdx" name="hidSelTenpoIdx" value="<%= apStrSelTenpoIdx %>">
       <% If Session("PROCID") = "TAF261" Then %>
       <input type="hidden" name="selKigyoList" value="<%= Request("selKigyoList") %>">
       <input type="hidden" name="hidSelKigyoName" value="<%= Request("hidSelKigyoName") %>">
