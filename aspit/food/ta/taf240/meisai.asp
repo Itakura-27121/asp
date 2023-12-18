@@ -139,18 +139,10 @@ Function afGetInitData()
     xArrTenpo = split(Request("hidTenpoTbl"),",")
     For xIntIdx = 0 To Ubound(xArrTenpo)
       xStrTenpo = split(xArrTenpo(xIntIdx),":")
-      If apStrRdoTanni <> "2" Then
-        If(CStr(Trim(xStrTenpo(1))) = CStr(apIntTenpoCd)) Then
-          apStrSelTenpo = xStrTenpo(0)
-          apStrSelTenpoIdx = xStrTenpo(0)
-          Exit For
-        End If
-      Else
-        If(CStr(Trim(xStrTenpo(1))) = CStr(Request("hidSelTenpoIdx"))) Then
-          apStrSelTenpo = xStrTenpo(0)
-          apStrSelTenpoIdx = xStrTenpo(0)
-          Exit For
-        End If
+      If(CStr(Trim(xStrTenpo(1))) = CStr(apIntTenpoCd)) Then
+        apStrSelTenpo = xStrTenpo(0)
+        apStrSelTenpoIdx = xStrTenpo(0)
+        Exit For
       End If
     Next
    End If
