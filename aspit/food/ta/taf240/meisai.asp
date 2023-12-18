@@ -139,18 +139,10 @@ Function afGetInitData()
     xArrTenpo = split(Request("hidTenpoTbl"),",")
     For xIntIdx = 0 To Ubound(xArrTenpo)
       xStrTenpo = split(xArrTenpo(xIntIdx),":")
-      If apStrRdoTanni <> "2" Then
-        If(CStr(Trim(xStrTenpo(1))) = CStr(apIntTenpoCd)) Then
-          apStrSelTenpo = xStrTenpo(0)
-          apStrSelTenpoIdx = xStrTenpo(0)
-          Exit For
-        End If
-      Else
-        If(CStr(Trim(xStrTenpo(1))) = CStr(Request("hidSelTenpoIdx"))) Then
-          apStrSelTenpo = xStrTenpo(0)
-          apStrSelTenpoIdx = xStrTenpo(0)
-          Exit For
-        End If
+      If(CStr(Trim(xStrTenpo(1))) = CStr(apIntTenpoCd)) Then
+        apStrSelTenpo = xStrTenpo(0)
+        apStrSelTenpoIdx = xStrTenpo(0)
+        Exit For
       End If
     Next
    End If
@@ -1053,7 +1045,8 @@ Sub asMakeMeisaiHTML()
        <input type="hidden" name="hidKessanD" value="<%= apStrKessAND %>">
        <input type="hidden" name="hidNendoFlg" value="<%= apIntNEndoFlg %>">
        <input type="hidden" name="hidGetudoFlg" value="<%= apIntGetudoFlg %>">
-       <input type="hidden" id="hidSelTenpoIdx" name="hidSelTenpoIdx" value="<%= apStrSelTenpo %>">
+       <input type="hidden" id="hidSelTenpo" name="hidSelTenpo" value="<%= apStrSelTenpo %>">
+       <input type="hidden" id="hidSelTenpoIdx" name="hidSelTenpoIdx" value="<%= apStrSelTenpoIdx %>">
        <input type="hidden" name="hidSelTenpoName" value="<%= Request("hidSelTenpoName") %>">
        <input type="hidden" name="hidSearchDispFlg" value="1">
        <input type="hidden" name="hidPhase" value="<%= P_CON_UPDATE %>">
