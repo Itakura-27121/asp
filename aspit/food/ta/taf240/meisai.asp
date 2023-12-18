@@ -1053,7 +1053,8 @@ Sub asMakeMeisaiHTML()
        <input type="hidden" name="hidKessanD" value="<%= apStrKessAND %>">
        <input type="hidden" name="hidNendoFlg" value="<%= apIntNEndoFlg %>">
        <input type="hidden" name="hidGetudoFlg" value="<%= apIntGetudoFlg %>">
-       <input type="hidden" id="hidSelTenpoIdx" name="hidSelTenpoIdx" value="<%= apStrSelTenpo %>">
+       <input type="hidden" id="hidSelTenpo" name="hidSelTenpo" value="<%= apStrSelTenpo %>">
+       <input type="hidden" id="hidSelTenpoIdx" name="hidSelTenpoIdx" value="<%= apStrSelTenpoIdx %>">
        <input type="hidden" name="hidSelTenpoName" value="<%= Request("hidSelTenpoName") %>">
        <input type="hidden" name="hidSearchDispFlg" value="1">
        <input type="hidden" name="hidPhase" value="<%= P_CON_UPDATE %>">
