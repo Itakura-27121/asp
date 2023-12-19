@@ -1,12 +1,12 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Revision 23.9.28 -->
+<!-- Revision 23.12.19 -->
 <%
 '************************************************************************
 ' INCLUDE 
 '************************************************************************
 %>
-<!--#INCLUDE FILE="../../common/include.asp"-->
+<!--#INCLUDE FILE="../../common_t/include.asp"-->
 <%
 '************************************************************************
 '*  ファイル名  : default.asp
@@ -27,6 +27,7 @@
 '*              : Rev 22.1.5   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '*              : Rev 23.6.5   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 山下
 '*              : Rev 23.9.28 V2A9-947 「出荷単価一括変更」画面にて検索後データベースエラーになる(help-10171) By 末永
+'*              : Rev 23.12.19 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 松本
 '************************************************************************
 %>
 <html>
@@ -60,6 +61,7 @@ Sub asMain()
 	
 	'使用可能ユーザであるかどうかチェック
 	Call csCheckUseFunction(SESSION("PROCID"))
+    Call asCheckUserLimitedTenpo
 	
 	Dim xTitleAsp
 	xTitleAsp="title.asp?hidPhase=" & Request("hidPhase")
@@ -85,5 +87,48 @@ Sub asMain()
 </noframes>
 </html>
 <%
+End Sub
+
+Sub asCheckUserLimitedTenpo()
+'************************************************************************
+'*  関数名      : Sub asCheckUserLimitedTenpo()
+'*  機能概要    : M_仕入先ユーザ参照不可店舗の存在チェックを行い、存在する場合は利用不可の画面を表示する
+'*  引数        : なし
+'*  戻り値      : なし
+'*  備考        : 
+'*  更新履歴    : Rev 23.12.19 新規作成 by 松本
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = "SELECT TOP 1 *"
+    xSql = xSql & " FROM M_仕入先ユーザ参照不可店舗"
+    xSql = xSql & " WHERE 企業CD = ?"
+    Call xParameterList.AddNumeric(Session("ComCD"), 8, 0)
+    xSql = xSql & " AND ユーザID = ?"
+    Call xParameterList.AddVarchar(CStr(Session("LogonID")), 8)
+    'データベースに接続
+	If cfConnectDatabase = False Then
+		'エラー画面の表示
+		Response.Redirect ("../../common/errorselect.asp?errorCd=0")
+		Exit Sub
+	End If
+    'SQL実行
+    Select Case cfIsExistData(xSql, xParameterList, "asCheckUserLimitedTenpo(default.asp)").Code
+    Case SQL_SUCCESS
+        'データあり
+        '利用不可の画面を表示
+        Response.Redirect ("../../common/errorselect.asp?errorCd=3")
+    Case SQL_DATA_NONE
+        'データなし
+        '利用可能
+    Case Else
+        'DBエラー
+        'エラー画面の表示
+		Response.Redirect ("../../common/errorselect.asp?errorCd=0")
+    End Select
+    Call cfCloseDatabase
+    Set xParameterList = Nothing
 End Sub
 %>
