@@ -646,4 +646,73 @@ Function cfGetSelectedTenpoSubQuery_ShiiresakiE(ByVal vintMstReferType, ByVal vb
 	cfGetSelectedTenpoSubQuery_ShiiresakiE = xSql
 	
 End Function
+
+Function cfGetSelectedTenpoSubQuery_Choai(ByVal vlngLogonShiiresakiCd, ByVal vintTenpoKbn, _
+											ByVal vstrKitenDay, ByRef rParameterList)
+'************************************************************************
+'*  関数名      : Function cfGetSelectedTenpoSubQuery_ShiiresakiE()
+'*  機能概要    : 表示対象店舗セレクトのサブクエリを生成(帳合先用)
+'*              : ByVal vlngLogonShiiresakiCd   : ログオン仕入先CD(IN)
+'*              : ByVal vintTenpoKbn            : 表示店舗区分（0:店舗、1:店舗+本部、2:店舗+配送、3:本部+配送、4:配送、9:全て）(IN)
+'*              : ByVal vstrKitenDay            : 基点日(IN)
+'*              : ByRef rParameterList          : ParameterListオブジェクト(IN/OUT)
+'*  戻り値      : SQL文字列（パラメータ化クエリ対応版）
+'*  備考        : ByRef rParameterListには引数に応じてパラメータが追加される。
+'*  更新履歴    : Rev 23.12.19 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 廣瀬
+'************************************************************************
+	Dim xSql
+
+	xSql = ""
+	xSql = xSql & "SELECT"
+	xSql = xSql & " [M_店舗].[企業CD]"
+	xSql = xSql & ",[M_店舗].[店舗CD]"
+	xSql = xSql & ",[M_店舗].[店舗名称]"
+	xSql = xSql & " FROM [M_店舗] WITH(NOLOCK)"
+	xSql = xSql & " INNER JOIN [M_ﾄｰﾎｰ取引帳合先店舗関連] WITH(NOLOCK)"
+	xSql = xSql & " ON [M_店舗].[企業CD] = [M_ﾄｰﾎｰ取引帳合先店舗関連].[企業CD]"
+	xSql = xSql & " AND [M_店舗].[店舗CD] = [M_ﾄｰﾎｰ取引帳合先店舗関連].[店舗CD]"
+	xSql = xSql & " AND [M_ﾄｰﾎｰ取引帳合先店舗関連].[帳合仕入先CD] = ?"
+	xSql = xSql & " LEFT JOIN [M_企業修正] WITH(NOLOCK)"
+	xSql = xSql & " ON [M_企業修正].[企業CD] = [M_店舗].[企業CD]"
+	xSql = xSql & " LEFT JOIN [M_店舗詳細] WITH(NOLOCK)"
+	xSql = xSql & " ON [M_店舗詳細].[企業CD] = [M_店舗].[企業CD]"
+	xSql = xSql & " AND [M_店舗詳細].[店舗CD] = [M_店舗].[店舗CD]"
+	Call rParameterList.AddNumeric(vlngLogonShiiresakiCd, 8, 0)	'帳合仕入先CD…Numeric(8, 0)
+
+	'店舗区分
+	Select Case CInt(vintTenpoKbn)
+		Case G_CON_TENPO_KBN_TENPO			 '店舗
+			xSql = xSql & " AND [M_店舗].[店舗区分] = 0"
+		Case G_CON_TENPO_KBN_TENPO_HONBU	 '店舗+本部
+			xSql = xSql & " AND [M_店舗].[店舗区分] IN (0, 1)"
+		Case G_CON_TENPO_KBN_TENPO_HAISOU	 '店舗+配送
+			xSql = xSql & " AND [M_店舗].[店舗区分] IN (0, 2)"
+		Case G_CON_TENPO_KBN_HONBU_HAISOU	 '本部+配送
+			xSql = xSql & " AND [M_店舗].[店舗区分] IN (1, 2)"
+		Case G_CON_TENPO_KBN_HAISOU			 '配送
+			xSql = xSql & " AND [M_店舗].[店舗区分] = 2"
+	End Select
+
+	'基点日
+	If CStr(vstrKitenDay) <> "" Then
+		xSql = xSql & " AND (CASE WHEN [M_店舗詳細].[ASPITﾃﾞｰﾀ終了日付] <> '9999/99/99'"
+		xSql = xSql & " THEN CONVERT(VARCHAR, DATEADD(MONTH, [M_企業修正].[終了店舗表示期間], [M_店舗詳細].[ASPITﾃﾞｰﾀ終了日付]), 111)"
+		xSql = xSql & " ELSE '9999/99/99'"
+		xSql = xSql & " END) >= ?"
+		Call rParameterList.AddVarchar(vstrKitenDay, 10)		'表示切替日…Varchar(10)
+	End If
+
+	'参照可能店舗が存在しない企業を省く
+	xSql = xSql & " AND NOT EXISTS"
+	xSql = xSql & " (SELECT * FROM [M_仕入先ユーザ参照不可店舗] WITH(NOLOCK)"
+	xSql = xSql & " WHERE [M_仕入先ユーザ参照不可店舗].[参照不可企業CD] = [M_店舗].[企業CD]"
+	xSql = xSql & " AND [M_仕入先ユーザ参照不可店舗].[参照不可店舗CD] = [M_店舗].[店舗CD]"
+	xSql = xSql & " AND [M_仕入先ユーザ参照不可店舗].[ﾕｰｻﾞID] = ?"
+	xSql = xSql & " )"
+	Call rParameterList.AddVarchar(Session("LogonId"), 8)		'ユーザID
+
+	'生成SQLを返却
+	cfGetSelectedTenpoSubQuery_Choai = xSql
+
+End Function
 %>
