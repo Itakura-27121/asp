@@ -6,7 +6,7 @@
 ' INCLUDE 
 '************************************************************************
 %>
-<!--#INCLUDE FILE="../../common_t/include.asp"-->
+<!--#INCLUDE FILE="../../common/include.asp"-->
 <%
 '************************************************************************
 '*  ファイル名  : default.asp
@@ -99,23 +99,14 @@ Sub asCheckUserLimitedTenpo()
 '*  更新履歴    : Rev 23.12.19 新規作成 by 松本
 '************************************************************************
     Dim xSql
-    Dim xParameterList
-    Set xParameterList = New ParameterList
+    Dim xResult
     'SQL文
     xSql = "SELECT TOP 1 *"
     xSql = xSql & " FROM M_仕入先ユーザ参照不可店舗"
-    xSql = xSql & " WHERE 企業CD = ?"
-    Call xParameterList.AddNumeric(Session("ComCD"), 8, 0)
-    xSql = xSql & " AND ユーザID = ?"
-    Call xParameterList.AddVarchar(CStr(Session("LogonID")), 8)
-    'データベースに接続
-	If cfConnectDatabase = False Then
-		'エラー画面の表示
-		Response.Redirect ("../../common/errorselect.asp?errorCd=0")
-		Exit Sub
-	End If
+    xSql = xSql & " WHERE 企業CD = " & Session("ComCD")
+    xSql = xSql & " AND ユーザID = '" & Session("LogonID") & "'"
     'SQL実行
-    Select Case cfIsExistData(xSql, xParameterList, "asCheckUserLimitedTenpo(default.asp)").Code
+    Select Case cfGetSearchData(xSql, xResult, True)
     Case SQL_SUCCESS
         'データあり
         '利用不可の画面を表示
@@ -128,7 +119,5 @@ Sub asCheckUserLimitedTenpo()
         'エラー画面の表示
 		Response.Redirect ("../../common/errorselect.asp?errorCd=0")
     End Select
-    Call cfCloseDatabase
-    Set xParameterList = Nothing
 End Sub
 %>
