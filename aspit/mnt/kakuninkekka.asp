@@ -24,6 +24,7 @@
 '*　　　　　　    : Rev 14.7.29  「CXDネクストSSO使用」項目追加　by 森川
 '*                : Rev 18.7.23  No.18_014 ポータル機能強化 ポータルURLを定数に置換 by 鈴木
 '*                : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
+'*                : Rev 23.12.19 V2A9-847 請求書システムへのマスタ連携仕様変更対応（s-1258） by 横尾
 '************************************************************************
 %>
 <html>
@@ -762,18 +763,15 @@ Dim xTemp
         If cfGetSearchData(xSql, xTemp, False) = SQL_DATA_NONE Then
             Select Case CStr(agstrRiyoCD)
             Case CON_SIIRE
-                '仕入先・仕入先営業所・企業仕入先を登録
+                '仕入先・仕入先営業所を登録
                 If Not afInsertToSeikyuDB_1(CON_SIIRE) Then
                     Exit Function
                 End If
                 If Not afInsertToSeikyuDB_2(CON_SIIRE) Then
                     Exit Function
                 End If
-                If Not afInsertToSeikyuDB_Conract(CON_SIIRE) Then
-                    Exit Function
-                End If
             Case CON_HONBU,CON_TENPO
-                '企業・店舗・部門・企業仕入先を登録
+                '企業・店舗・部門を登録
                 If Not afInsertToSeikyuDB_1(CON_HONBU) Then
                     Exit Function
                 End If
@@ -781,9 +779,6 @@ Dim xTemp
                     Exit Function
                 End If
                 If Not afInsertToSeikyuDB_3Bumon(CON_HONBU) Then
-                    Exit Function
-                End If
-                If Not afInsertToSeikyuDB_Conract(CON_HONBU) Then
                     Exit Function
                 End If
             Case CON_MAKERKBN
@@ -912,8 +907,11 @@ Dim xMessage
         xSql = xSql & " AND [M_請求階層2].[階層2CD] = [M_仕入先営業所].[営業所CD]"
         xSql = xSql & ")"
     Case CON_HONBU
-        xSql = xSql & "SELECT [店舗CD] FROM [M_店舗] WITH(NOLOCK)"
-        xSql = xSql & " WHERE [企業CD] = " & agstrKigyoCD
+        xSql = xSql & "SELECT [M_店舗].[店舗CD] , [M_店舗詳細].[ASPITﾃﾞｰﾀ終了日付] FROM [M_店舗] WITH(NOLOCK)"
+        xSql = xSql & " LEFT JOIN [M_店舗詳細] WITH(NOLOCK)" 
+        xSql = xSql & " ON [M_店舗詳細].[企業CD] = [M_店舗].[企業CD]" 
+        xSql = xSql & " AND [M_店舗詳細].[店舗CD] = [M_店舗].[店舗CD]" 
+        xSql = xSql & " WHERE [M_店舗].[企業CD] = " & agstrKigyoCD
         xSql = xSql & " AND NOT EXISTS "
         xSql = xSql & "(SELECT * FROM [M_請求階層2] WITH(NOLOCK)"
         xSql = xSql & " WHERE [M_請求階層2].[利用者区分] = " & vUserKbn
@@ -932,16 +930,33 @@ On Error Resume Next
 
     If xCodeCnt > 0 Then
         For xIdx = 0 To (xCodeCnt - 1)
-            'プロシージャを実行（[M_仕入先営業所]/[M_店舗]→[M_請求階層2]）
-            xSql = "EXEC [dbo].[PM_請求システム連携_請求階層2] @numUserKbn=" & vUserKbn & ",@numKaisou1Cd=" & agstrKigyoCD & ",@numKaisou2Cd=" & xCodeTbl(0,xIdx) & ",@numInsertFlg=1"
-            objConn.execute xSql
-            If err <> 0 Then
-                'エラー
-                xMessage = err.Description
-                Call csOutputLogTxt(err.number, "afInsertToSeikyuDB_2(kakuninkekka.asp):" & xMessage & "【SQL】" & xSql, "Error","MNT")
-                Call csInsErrLog(2, xMessage & "【SQL】" & xSql)
-                Exit Function
-            End If
+            Select Case vUserKbn
+            Case CON_SIIRE          
+                'プロシージャを実行（[M_仕入先営業所]→[M_請求階層2]）
+                xSql = "EXEC [dbo].[PM_請求システム連携_請求階層2] @numUserKbn=" & vUserKbn & ",@numKaisou1Cd=" & agstrKigyoCD & ",@numKaisou2Cd=" & xCodeTbl(0,xIdx)
+                objConn.execute xSql
+                If err <> 0 Then
+                    'エラー
+                    xMessage = err.Description
+                    Call csOutputLogTxt(err.number, "afInsertToSeikyuDB_2(kakuninkekka.asp):" & xMessage & "【SQL】" & xSql, "Error","MNT")
+                    Call csInsErrLog(2, xMessage & "【SQL】" & xSql)
+                    Exit Function
+                End If
+            Case CON_HONBU
+                'システム日付の２か月前 ≦ 閉店日のみプロシージャ実行
+                If Format(DateAdd("m", -2, now),"yyyy/mm/dd") <= xCodeTbl(1,xIdx) Then
+                    'プロシージャを実行（[M_店舗]→[M_請求階層2]）
+                    xSql = "EXEC [dbo].[PM_請求システム連携_請求階層2] @numUserKbn=" & vUserKbn & ",@numKaisou1Cd=" & agstrKigyoCD & ",@numKaisou2Cd=" & xCodeTbl(0,xIdx)
+                    objConn.execute xSql
+                    If err <> 0 Then
+                        'エラー
+                        xMessage = err.Description
+                        Call csOutputLogTxt(err.number, "afInsertToSeikyuDB_2(kakuninkekka.asp):" & xMessage & "【SQL】" & xSql, "Error","MNT")
+                        Call csInsErrLog(2, xMessage & "【SQL】" & xSql)
+                        Exit Function
+                    End If
+                 End If
+            End Select     
         Next
     End If
 
@@ -967,8 +982,12 @@ Dim xMessage
 
     '部門CDリスト取得
     xSql = ""
-    xSql = xSql & "SELECT [店舗CD],[部門CD] FROM [M_部門] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [企業CD] = " & agstrKigyoCD
+    xSql = xSql & "SELECT [M_部門].[店舗CD],[M_部門].[部門CD],[M_店舗詳細].[ASPITﾃﾞｰﾀ終了日付]"
+    xSql = xSql & " FROM [M_部門] WITH(NOLOCK)"
+    xSql = xSql & " LEFT JOIN [M_店舗詳細] WITH(NOLOCK)" 
+    xSql = xSql & " ON [M_店舗詳細].[企業CD] = [M_部門].[企業CD]" 
+    xSql = xSql & " AND [M_店舗詳細].[店舗CD] = [M_部門].[店舗CD]" 
+    xSql = xSql & " WHERE [M_部門].[企業CD] = " & agstrKigyoCD
     xSql = xSql & " AND NOT EXISTS "
     xSql = xSql & "(SELECT * FROM [M_請求階層3] WITH(NOLOCK)"
     xSql = xSql & " WHERE [M_請求階層3].[利用者区分] = " & vUserKbn
@@ -987,21 +1006,23 @@ On Error Resume Next
 
     If xBumonCdCnt > 0 Then
         For xIdx = 0 To (xBumonCdCnt - 1)
-            'プロシージャを実行（[M_部門]→[M_請求階層3]）
-            xSql = "EXEC [dbo].[PM_請求システム連携_請求階層3]"
-            xSql = xSql & " @numUserKbn=" & vUserKbn
-            xSql = xSql & ",@numKaisou1Cd=" & agstrKigyoCD
-            xSql = xSql & ",@numKaisou2Cd=" & xBumonCdTbl(0,xIdx)
-            xSql = xSql & ",@numKaisou3Cd=" & xBumonCdTbl(1,xIdx)
-            xSql = xSql & ",@numInsertFlg=1"
-            objConn.execute xSql
-            If err <> 0 Then
-                'エラー
-                xMessage = err.Description
-                Call csOutputLogTxt(err.number, "afInsertToSeikyuDB_3Bumon(kakuninkekka.asp):" & xMessage & "【SQL】" & xSql, "Error","MNT")
-                Call csInsErrLog(2, xMessage & "【SQL】" & xSql)
-                Exit Function
-            End If
+            'システム日付の２か月前 ≦ 閉店日のみプロシージャ実行
+            If Format(DateAdd("m", -2, now),"yyyy/mm/dd") <= xBumonCdTbl(2,xIdx) Then        
+                'プロシージャを実行（[M_部門]→[M_請求階層3]）
+                xSql = "EXEC [dbo].[PM_請求システム連携_請求階層3]"
+                xSql = xSql & " @numUserKbn=" & vUserKbn
+                xSql = xSql & ",@numKaisou1Cd=" & agstrKigyoCD
+                xSql = xSql & ",@numKaisou2Cd=" & xBumonCdTbl(0,xIdx)
+                xSql = xSql & ",@numKaisou3Cd=" & xBumonCdTbl(1,xIdx)
+                objConn.execute xSql
+                If err <> 0 Then
+                    'エラー
+                    xMessage = err.Description
+                    Call csOutputLogTxt(err.number, "afInsertToSeikyuDB_3Bumon(kakuninkekka.asp):" & xMessage & "【SQL】" & xSql, "Error","MNT")
+                    Call csInsErrLog(2, xMessage & "【SQL】" & xSql)
+                    Exit Function
+                End If
+            End If               
         Next
     End If
 
@@ -1009,91 +1030,6 @@ On Error Resume Next
 
 End Function
 
-Function afInsertToSeikyuDB_Conract(ByVal vUserKbn)
-'************************************************************************
-'*  関数名      : Function afInsertToSeikyuDB_Conract()
-'*  機能概要    : 請求DBへの登録処理（[PM_請求システム連携_請求書契約]の呼び出し）
-'*  引数        : ByVal vUserKbn : 利用者区分
-'*  備考        : 
-'*  更新履歴    : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
-'************************************************************************
-Dim xCodeCnt
-Dim xCodeTbl()
-Dim xSql
-Dim xIdx
-Dim xMessage
-
-    afInsertToSeikyuDB_Conract = False
-
-    'CDリスト取得
-    xSql = ""
-    Select Case vUserKbn
-    Case CON_SIIRE
-        xSql = xSql & "SELECT [企業CD] FROM [M_企業仕入先] WITH(NOLOCK)"
-        xSql = xSql & " WHERE [仕入先CD] = " & agstrKigyoCD
-        xSql = xSql & " AND EXISTS "
-        xSql = xSql & "(SELECT * FROM [M_請求階層1] WITH(NOLOCK)"
-        xSql = xSql & " WHERE [M_請求階層1].[利用者区分] = 3"
-        xSql = xSql & " AND [M_請求階層1].[階層1CD] = [M_企業仕入先].[企業CD]"
-        xSql = xSql & ")"
-    Case CON_HONBU
-        xSql = xSql & "SELECT [仕入先CD] FROM [M_企業仕入先] WITH(NOLOCK)"
-        xSql = xSql & " WHERE [企業CD] = " & agstrKigyoCD
-        xSql = xSql & " AND EXISTS "
-        xSql = xSql & "(SELECT * FROM [M_請求階層1] WITH(NOLOCK)"
-        xSql = xSql & " WHERE [M_請求階層1].[利用者区分] = 2"
-        xSql = xSql & " AND [M_請求階層1].[階層1CD] = [M_企業仕入先].[仕入先CD]"
-        xSql = xSql & ")"
-    End Select
-    xSql = xSql & " AND NOT EXISTS "
-    xSql = xSql & "(SELECT * FROM [M_請求書契約] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [M_請求書契約].[利用者区分] = 2"
-    xSql = xSql & " AND [M_請求書契約].[階層1CD] = [M_企業仕入先].[仕入先CD]"
-    xSql = xSql & " AND [M_請求書契約].[受取先利用者区分] = 3"
-    xSql = xSql & " AND [M_請求書契約].[受取先階層1CD] = [M_企業仕入先].[企業CD]"
-    xSql = xSql & ")"
-    Select Case cfMkArraySearchData(xSql, xCodeCnt, xCodeTbl, False)
-    Case SQL_NG
-        'エラー
-        Call csOutputLogTxt(err.number, "afInsertToSeikyuDB_Conract(kakuninkekka.asp):" & err.Description & "【SQL】" & xSql, "Error","MNT")
-        Exit Function
-    End Select
-
-On Error Resume Next
-
-    If xCodeCnt > 0 Then
-        For xIdx = 0 To (xCodeCnt - 1)
-            'プロシージャを実行（[M_企業仕入先]→[M_請求書契約]）
-            xSql = "EXEC [dbo].[PM_請求システム連携_請求書契約]"
-            xSql = xSql & " @numUserKbn=2"
-            Select Case vUserKbn
-            Case CON_SIIRE
-                xSql = xSql & ",@numKaisou1Cd=" & agstrKigyoCD
-            Case CON_HONBU
-                xSql = xSql & ",@numKaisou1Cd=" & xCodeTbl(0,xIdx)
-            End Select
-            xSql = xSql & ",@numUketoriUserKbn=3"
-            Select Case vUserKbn
-            Case CON_SIIRE
-                xSql = xSql & ",@numUketoriKaisou1Cd=" & xCodeTbl(0,xIdx)
-            Case CON_HONBU
-                xSql = xSql & ",@numUketoriKaisou1Cd=" & agstrKigyoCD
-            End Select
-            xSql = xSql & ",@numInsertFlg=1"
-            objConn.execute xSql
-            If err <> 0 Then
-                'エラー
-                xMessage = err.Description
-                Call csOutputLogTxt(err.number, "afInsertToSeikyuDB_Conract(kakuninkekka.asp):" & xMessage & "【SQL】" & xSql, "Error","MNT")
-                Call csInsErrLog(2, xMessage & "【SQL】" & xSql)
-                Exit Function
-            End If
-        Next
-    End If
-
-    afInsertToSeikyuDB_Conract = True
-
-End Function
 %>
 
 <%
