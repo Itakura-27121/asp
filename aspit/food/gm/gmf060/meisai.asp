@@ -27,6 +27,7 @@
 '*                : Rev 17.3.30 No.17_008 会員様個人情報の名称(企業・店舗・仕入先・営業所・メーカー)自動変更機能（s-54） by チュン
 '*                : Rev 22.6.14　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '*                : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
+'*                : Rev 23.12.18 V2A9-847 請求書システムへのマスタ連携仕様変更対応（s-1258）by メーダーヴィ
 '************************************************************************
 %>
 <%
@@ -1509,6 +1510,13 @@ Dim apintRecCont	'更新レコード件数
 Dim apstrClose
 Dim retAspit            '共通関数戻り値
 Dim xstrTenpomeishou
+Dim systemDate      'システム日付
+Dim datecomp        '終了日付とシステム日付の比較
+Dim xBumonCdCnt
+Dim xBumonCdTbl()
+Dim xIdx
+Dim apstrDetail
+Dim xSql
 
 on error resume next
 	'自社管理店舗ｺｰﾄﾞの文字変換
@@ -1828,11 +1836,53 @@ on error resume next
 		
 	end if
 
-    'PM_請求システム連携_請求階層2プロシージャ実行
-    If Not(afProcedureSeikyuKaiso2()) Then
-        call asDisplayMsg(99)
-        Exit sub
-	End If
+    'システム日付の２か月前の日付（YYYY/MM/DD）フォーマット
+
+     systemDate = Format(DateAdd("m",-2,now()),"yyyy/mm/dd")
+     
+     datecomp = StrComp(systemDate,apstrClose)
+
+    If datecomp = -1 OR datecomp = 0 Then
+
+      'PM_請求システム連携_請求階層2プロシージャ実行
+      If Not(afProcedureSeikyuKaiso2()) Then
+           call asDisplayMsg(99)
+           Exit sub
+	  End If
+      If apstrClose = "9999/99/99" then
+          xSql = "SELECT 部門CD FROM M_部門 WHERE 企業CD = " & aglngKigyoCd & " and 店舗CD = " & aglngTenpoCd
+          Select Case cfMkArraySearchData(xSql, xBumonCdCnt, xBumonCdTbl, false)
+          Case SQL_NG
+            'エラー
+            Call csOutputLogTxt(err.number, "asKoushinHTML(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error","gmf060")
+            Exit sub
+          End Select
+        On Error Resume Next
+          If xBumonCdCnt > 0 Then
+            For xIdx = 0 To (xBumonCdCnt - 1)
+                   
+               'PM_請求システム連携_請求階層3プロシージャ実行
+                xSql = ""
+                xSql = "EXEC [dbo].[PM_請求システム連携_請求階層3]"
+	            xSql = xSql & " @numUserKbn=3"
+	            xSql = xSql & ",@numKaisou1Cd=" &aglngKigyoCd 
+                xSql = xSql & ",@numKaisou2Cd=" &aglngTenpoCd 
+                xSql = xSql & ",@numKaisou3Cd=" &xBumonCdTbl(0,xIdx)
+
+                objConn.execute xSql
+
+                If err <> 0 Then
+                   'エラー 
+                    apstrDetail = "afProcedureSeikyuKaiso3(meisai.asp):" & err.Description & "【SQL】" & xSql
+		            Call csOutputLogTxt(err.number, apstrDetail, "Error", Session("PROCID"))
+                    Call csInsErrLog(2, "請求システムマスタ連携_異常終了。[PM_請求システム連携_請求階層2]の再実行が必要です。【SQL】："& xSql)
+		            apintErrCd = 99
+                    Exit sub
+                End If             
+            Next
+          End If
+        End If
+    End if
   
     '------------ ASPITからのお知らせを自動登録するにチェックが入っている場合、登録処理を実行 ------------
     If agstrJidoToroku <> "" then
@@ -2153,7 +2203,6 @@ function afProcedureSeikyuKaiso2()
 	xSql = xSql & " @numUserKbn=3"
 	xSql = xSql & ",@numKaisou1Cd=" &aglngKigyoCd 
     xSql = xSql & ",@numKaisou2Cd=" &aglngTenpoCd 
-    xSql = xSql & ",@numInsertFlg=1"
 
     'クエリ実行
 	objConn.execute xSql

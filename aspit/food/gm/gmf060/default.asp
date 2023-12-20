@@ -26,11 +26,12 @@
 '*         　　　: Rev 17.9.5  No.17_020 発注締不正データ防止完全対応(s-14) by 吉村み
 '*               : Rev 22.6.14　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '*               : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
+'*               : Rev 23.12.18 V2A9-847 請求書システムへのマスタ連携仕様変更対応（s-1258）by メーダーヴィ
 '************************************************************************
 %>
 
 <html>
-<!-- Revision 23.2.7 -->
+<!-- Revision 23.12.18 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

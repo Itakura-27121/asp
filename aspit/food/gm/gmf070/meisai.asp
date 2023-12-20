@@ -704,8 +704,10 @@ on error resume next
 		'ﾒｯｾｰｼﾞ表示
 			CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 			call asDisplayMsg(99)
-		end if
-	
+		end if 
+        
+        call asDisplayMsg(6)
+
 	end if
 
 	'データベース接続解除
@@ -913,7 +915,7 @@ on error resume next
             Exit sub
         else
             CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-		call asDisplayMsg(4)
+		    call asDisplayMsg(4)
 	    End If
     else
         call asDisplayMsg(4)
