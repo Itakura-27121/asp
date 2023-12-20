@@ -52,7 +52,7 @@ Function afGetTenpoInfo()
   Dim xTmpTbl()
   Dim xTmpCnt
 
-  If (apIntTransFlg = 1 And apStrRdoTanni = 2) Or apStrPhase = P_CON_UPDATE Then
+  If (apIntTransFlg = 1 And apStrRdoTanni = 2) Or apStrPhase = P_CON_UPDATE Or apStrBackFlg <> 0 Then
     If apStrSelTenpoIdx = "" Then
        apStrSelTenpoIdx = Request("hidSelTenpoIdx")
     End If
@@ -117,10 +117,17 @@ Function afGetInitData()
     xArrTenpo = split(Request("hidTenpoTbl"),",")
     For xIntIdx = 0 To Ubound(xArrTenpo)
       xStrTenpo = split(xArrTenpo(xIntIdx),":")
-      If apStrPhase <> "TAF270" Then
-        If CStr(Trim(xStrTenpo(0))) = CStr(apStrSelTenpo) Then
-          apIntTenpoCd = xStrTenpo(1)
-          Exit For
+      If (apIntTransFlg = 1 And apStrRdoTanni = 1) Or apStrPhase = P_CON_SEARCH Or apStrBackFlg <> 0 Then
+        If apStrBackFlg <> 0 Then
+          If CStr(Trim(xStrTenpo(0))) = CStr(apStrSelTenpoIdx) Then
+            apIntTenpoCd = xStrTenpo(1)
+            Exit For
+          End If
+        Else
+          If CStr(Trim(xStrTenpo(0))) = CStr(apStrSelTenpo) Then
+            apIntTenpoCd = xStrTenpo(1)
+            Exit For
+          End If
         End If
       Else
         If(CStr(Trim(xStrTenpo(0))) = CStr(Request("hidSelTenpoIdx"))) Then
