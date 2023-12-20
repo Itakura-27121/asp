@@ -32,6 +32,7 @@ Const NAME_MAXLENGTH = "50"
 '*                : Rev 18.7.20 No.18_040  営業所マスタのデータサーバパス初期値変更(s-700) by 末永
 '*                : Rev 22.6.14　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '*                : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
+'*                : Rev 23.12.18 V2A9-847 請求書システムへのマスタ連携仕様変更対応（s-1258）by メーダーヴィ
 '************************************************************************
 Const CON_DEBUG="Debug"
     
@@ -1483,12 +1484,6 @@ on error resume next
 			objConn.CommitTrans
 		end if
 		objRS.close
-
-        'PM_請求システム連携_請求階層2プロシージャ実行
-        If Not(afProcedureSeikyuKaiso2()) Then
-            call asDisplayMsg(99)
-            Exit sub
-	    End If
 		
 		'■MP_お知らせ
 		if agintAspitInfoChk = "on" then
@@ -1540,7 +1535,6 @@ function afProcedureSeikyuKaiso2()
 	xSql = xSql & " @numUserKbn=2"
 	xSql = xSql & ",@numKaisou1Cd=" &aglngShiiresakiCd 
     xSql = xSql & ",@numKaisou2Cd=" &aglngEigyosyoCd 
-    xSql = xSql & ",@numInsertFlg=1"
 
     'クエリ実行
 	objConn.execute xSql
