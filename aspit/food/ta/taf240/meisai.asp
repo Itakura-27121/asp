@@ -46,7 +46,7 @@ Function afGetTenpoInfo()
   Dim xTmpTbl()
   Dim xTmpCnt
 
-  If (apStrPhase = "TAF250" And apStrRdoTanni <> "2") Or apStrPhase = "TAF260" Then
+  If (apStrPhase = "TAF250" And apStrRdoTanni <> "2") Or apStrPhase = "TAF260" Or apStrBackFlg <> 0 Then
     apStrSelTenpoIdx = apStrSelTenpo
   Else
     If apStrSelTenpoIdx = "" Then
@@ -114,7 +114,8 @@ Function afGetInitData()
     For xIntIdx = 0 To Ubound(xArrTenpo)
       xStrTenpo = split(xArrTenpo(xIntIdx),":")
       'If(CStr(Trim(xStrTenpo(0))) = CStr(apSelTenpoList)) Then
-      If apStrPhase = "TAF260" Or (apStrRdoTanni <> "2" And apStrSelTenpo <> "") Then
+      'TAF260から当画面へ遷移 or 検索単位：業態で店舗インデックスが空でない or 戻るボタンで当画面に遷移
+      If apStrPhase = "TAF260" Or (apStrRdoTanni <> "2" And apStrSelTenpo <> "") Or apStrBackFlg <> 0 Then
         If(CStr(Trim(xStrTenpo(0))) = CStr(apStrSelTenpo)) Then
           apIntTenpoCd = xStrTenpo(1)
           Exit For
@@ -1052,6 +1053,7 @@ Sub asMakeMeisaiHTML()
        <input type="hidden" name="hidPhase" value="<%= P_CON_UPDATE %>">
        <input type="hidden" name="hidSelGyotaiCd" value="<%= apIntGyotaiCd %>">
        <input type="hidden" name="hidSelGyotaiName" value="<%= apStrGyotaiName %>">
+       <input type="hidden" id="selGyotaiList" name="selGyotaiList">
        <input type="hidden" name="hidInputChk" value="0">
        <input type="hidden" name="hidChkRow">
        <% 'リセット用hidden項目 %>
