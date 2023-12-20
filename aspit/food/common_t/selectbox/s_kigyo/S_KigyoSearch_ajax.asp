@@ -17,6 +17,7 @@
 '*  更新履歴　　　: Rev 11.11.29 複数選択対応 by 田坂
 '*  更新履歴　　　: Rev 12.6.15  閉店店舗対応を追加 by 神田
 '*                : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 吉村
+'*                : Rev 23.12.19 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 廣瀬
 '************************************************************************
 Dim objBASP
 Dim xIdx
@@ -36,6 +37,7 @@ Dim xDispMaxCnt
 Dim xKensakuHoukou
 Dim xStartNum
 Dim xSearchSKigyoCount	'検索結果企業件数
+Dim xLogonUserId        'ﾛｸﾞｵﾝﾕｰｻﾞID
 
 
 	Call asMain()
@@ -64,6 +66,7 @@ On Error Resume Next
 	xStartNum      = CInt(Trim(CStr(Request("StartNum"))))
 	xblnFlagMultiple  = (Trim(CStr(Request("FlagMultiple"))) = "true")
 	xSelectedVal   = "," & Trim(CStr(Request("SelectedVal"))) & ","
+	xLogonUserId   = Trim(CStr(Request("LogonUserId")))
 	If xCodeFrom = "" Then
 		xCodeFrom = "0"
 	End If
@@ -104,6 +107,9 @@ On Error Resume Next
 		xSql = xSql & "   AND M_店舗仕入先選択.店舗CD = M_店舗詳細.店舗CD "
 		xSql = xSql & "  LEFT JOIN M_企業修正 "
 		xSql = xSql & "    ON M_店舗仕入先選択.企業CD = M_企業修正.企業CD "
+		xSql = xSql & "  LEFT JOIN M_企業仕入先 "
+		xSql = xSql & "    ON M_店舗仕入先選択.企業CD = M_企業仕入先.企業CD "
+		xSql = xSql & "   AND M_店舗仕入先選択.仕入先CD = M_企業仕入先.仕入先CD "
 		'WHERE
 		xSql = xSql & " WHERE M_店舗仕入先選択.仕入先CD = " & xLogonShiireCd
 		xSql = xSql & "   AND M_店舗仕入先選択.企業CD >= " & xCodeFrom
@@ -113,9 +119,9 @@ On Error Resume Next
 		End If
         If xLogonEigyoCd <> G_CON_S_ALL_EIGYOSHO Then
     		If Cstr(xLogonEigyoCd) = "0" Then
-    			xSql = xSql & "   AND M_仕入先営業所設定.営業所CD IS NULL"
+    			xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] IS NULL)"
     		Else
-    			xSql = xSql & "   AND M_仕入先営業所設定.営業所CD = " & xLogonEigyoCd
+    			xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] = " & xLogonEigyoCd & ")"
     		End If
         End If
 		xSql = xSql & " AND (CASE WHEN M_店舗詳細.ASPITﾃﾞｰﾀ終了日付 <> '9999/99/99' "
@@ -123,6 +129,13 @@ On Error Resume Next
 		xSql = xSql & "           ELSE '9999/99/99' "
 		xSql = xSql & "      END "
 		xSql = xSql & "     ) >= '" & Format(Now(), "yyyy/mm/dd") & "'"
+		' 参照可能店舗が存在しない企業を省く
+		xSql = xSql & " AND NOT EXISTS"
+		xSql = xSql & " (SELECT * FROM [M_仕入先ユーザ参照不可店舗] WITH(NOLOCK)"
+		xSql = xSql & "   WHERE [M_仕入先ユーザ参照不可店舗].[参照不可企業CD] = [M_店舗仕入先選択].[企業CD]"
+		xSql = xSql & "     AND [M_仕入先ユーザ参照不可店舗].[参照不可店舗CD] = [M_店舗仕入先選択].[店舗CD]"
+		xSql = xSql & "     AND [M_仕入先ユーザ参照不可店舗].[ﾕｰｻﾞID] = '" & xLogonUserId & "'"
+		xSql = xSql & " )"
 		xSql = xSql & " GROUP BY M_店舗仕入先選択.企業CD,企業略称"
 		xSql = xSql & " ORDER BY M_店舗仕入先選択.企業CD"
 	End Select

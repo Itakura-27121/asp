@@ -7,6 +7,7 @@
 '*  更新履歴     : Rev 11.11.16 新規作成 by 神田
 '*  更新履歴　   : Rev 11.11.29 複数選択対応 by 田坂
 '*               : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 吉村
+'*               : Rev 23.12.19 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 廣瀬
 '************************************************************************
 Sub csIncludeSKigyoSearchHeader()
 '************************************************************************
@@ -17,6 +18,7 @@ Sub csIncludeSKigyoSearchHeader()
 '*  更新履歴　: Rev 11.11.16 新規作成 by 神田
 '*  更新履歴　: Rev 11.11.29 複数選択対応 by 田坂
 '*            : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 吉村
+'*            : Rev 23.12.19 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 廣瀬
 '************************************************************************
 %>
 <script type="text/javascript" src="../../common_t/selectbox/s_kigyo/S_KigyoSearch.js"></script>
@@ -26,6 +28,7 @@ Sub csIncludeSKigyoSearchHeader()
 var agSKigyoSelect_Mode          = "0";	// モード(0:M_企業仕入先から取得)
 var agSKigyoSearch_LogonShiireCd = "";	// ﾛｸﾞｵﾝ仕入先CD
 var agSKigyoSelect_LogonEigyoCd  = "";	// ﾛｸﾞｵﾝ営業所CD
+var agSKigyoSelect_LogonUserId   = "";	// ﾛｸﾞｵﾝﾕｰｻﾞID
 var agSKigyoSearch_LayerTop      = "";	// 店舗検索レイヤーのTOP位置
 var agSKigyoSearch_LayerLeft     = "";	// 店舗検索レイヤーのLEFT位置
 
@@ -43,6 +46,7 @@ $(function(){
 		if ($("#idSelect_Common_Mode").size()          != 0) {agSKigyoSelect_Mode          = $("#idSelect_Common_Mode").val();}
 		if ($("#idSelect_Common_LogonShiireCd").size() != 0) {agSKigyoSearch_LogonShiireCd = $("#idSelect_Common_LogonShiireCd").val();}
 		if ($("#idSelect_Common_LogonEigyoCd").size()  != 0) {agSKigyoSelect_LogonEigyoCd  = $("#idSelect_Common_LogonEigyoCd").val();}
+		if ($("#idSelect_Common_LogonUserId").size()   != 0) {agSKigyoSelect_LogonUserId   = $("#idSelect_Common_LogonUserId").val();}
 		if ($("#idSearch_SKigyo_LayerTop").size()      != 0) {agSKigyoSearch_LayerTop      = $("#idSearch_SKigyo_LayerTop").val();}
 		if ($("#idSearch_SKigyo_LayerLeft").size()     != 0) {agSKigyoSearch_LayerLeft     = $("#idSearch_SKigyo_LayerLeft").val();}
     }
@@ -107,6 +111,7 @@ function cfExecuteSKigyoSearch(xHoukou, xStartNum) {
 		    , StartNum      : xStartNum
 		    , FlagMultiple	: $("#idSKigyoSelector").attr("multiple")
 		    , SelectedVal   : $("#idSKigyoSelector").val() + ""
+			, LogonUserId   : agSKigyoSelect_LogonUserId
 		   }
          , function(text, status) {cfExecuteSKigyoSearch_CallBack(text, status);}
         );
