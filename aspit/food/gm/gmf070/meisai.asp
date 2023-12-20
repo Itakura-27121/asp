@@ -17,6 +17,7 @@ const NAME_MAXLENGTH=20
 '*                  : 2015/04/14 Rev 15.4.14 "部門名称"における禁則文字種の追加 by 藤本
 '*            　　　: Rev 17.9.5 No.17_020 発注締不正データ防止完全対応(s-14) by 吉村み
 '*                  : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
+'*               　 : Rev 23.12.18 V2A9-847 請求書システムへのマスタ連携仕様変更対応（s-1258）by メーダーヴィ
 '************************************************************************
 
 
@@ -707,16 +708,6 @@ on error resume next
 	
 	end if
 
-    'PM_請求システム連携_請求階層3プロシージャ実行
-    If Not(afProcedureSeikyuKaiso3()) Then
-		Call asDisplayMsg(99)
-        Exit sub
-    else
-        CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
-		call asDisplayMsg(6)
-	End If
-
-
 	'データベース接続解除
 	call cfCloseDatabase
 End sub
@@ -805,6 +796,8 @@ Sub asTourokuHTML()
 Dim apstrTemp		'検索結果格納変数
 Dim apintRecCont	'更新レコード件数
 Dim xHiduke			'終了日付
+Dim systemDate      'システム日付
+Dim datecomp        '終了日付とシステム日付の比較
 
 on error resume next
 
@@ -906,14 +899,25 @@ on error resume next
 		call asDisplayMsg(99)
 	end if
 
-    'PM_請求システム連携_請求階層3プロシージャ実行
-    If Not(afProcedureSeikyuKaiso3()) Then
-        call asDisplayMsg(99)
-        Exit sub
-    else
-        CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
+     'システム日付の２か月前の日付（YYYY/MM/DD）フォーマット
+
+     systemDate = Format(DateAdd("m",-2,now()),"yyyy/mm/dd")
+     
+     datecomp = StrComp(systemDate,xHiduke)
+
+     If datecomp = -1 OR datecomp = 0 Then
+
+        'PM_請求システム連携_請求階層3プロシージャ実行
+        If Not(afProcedureSeikyuKaiso3()) Then
+            call asDisplayMsg(99)
+            Exit sub
+        else
+            CALL csInsLog(1,xStr,apintRecCont,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 		call asDisplayMsg(4)
-	End If
+	    End If
+    else
+        call asDisplayMsg(4)
+     End If
 	
 	'データベース接続解除
 	call cfCloseDatabase
@@ -945,7 +949,6 @@ function afProcedureSeikyuKaiso3()
 	xSql = xSql & ",@numKaisou1Cd=" &aglngKigyoCd 
     xSql = xSql & ",@numKaisou2Cd=" &aglngTenpoCd 
     xSql = xSql & ",@numKaisou3Cd=" &aglngBumonCd
-    xSql = xSql & ",@numInsertFlg=1"
 
     'クエリ実行
 	objConn.execute xSql
@@ -963,6 +966,7 @@ function afProcedureSeikyuKaiso3()
 
 End function
 %>
+
 
 <%
 Sub asNullHTML_TenpoM()
