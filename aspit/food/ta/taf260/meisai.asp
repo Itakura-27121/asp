@@ -117,6 +117,7 @@ Function afGetInitData()
     xArrTenpo = split(Request("hidTenpoTbl"),",")
     For xIntIdx = 0 To Ubound(xArrTenpo)
       xStrTenpo = split(xArrTenpo(xIntIdx),":")
+      '検索単位：業態で当画面に遷移時 or 検索時 or 戻るボタンで当画面に遷移時
       If (apIntTransFlg = 1 And apStrRdoTanni = 1) Or apStrPhase = P_CON_SEARCH Or apStrBackFlg <> 0 Then
         If apStrBackFlg <> 0 Then
           If CStr(Trim(xStrTenpo(0))) = CStr(apStrSelTenpoIdx) Then
