@@ -5,6 +5,7 @@
 '*  機能概要    : サブウィンドウの明細を表示
 '*  備考        :
 '*  更新履歴    : Rev 23.6.5   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 山下
+'*              : Rev 23.12.19 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 松本
 '************************************************************************
 %>
 <%
@@ -91,8 +92,10 @@ Sub asEditTable()
 	end if
 
 	apstrSQL = apstrSQL & " AND ((M_企業仕入先.店舗毎単価使用区分 = 0) "
-	apstrSQL = apstrSQL & " AND NOT EXISTS(SELECT * FROM M_業者企業食材_店舗毎 WHERE M_業者企業食材_店舗毎.食材ID = M_業者企業食材.食材ID AND (" & Request.QueryString("cgstrDate") & " BETWEEN REPLACE(M_業者企業食材_店舗毎.適用開始日,'/','') AND REPLACE(M_業者企業食材_店舗毎.適用終了日,'/','')))) "
-	
+	apstrSQL = apstrSQL & " AND NOT EXISTS(SELECT * FROM M_業者企業食材_店舗毎 WHERE M_業者企業食材_店舗毎.食材ID = M_業者企業食材.食材ID AND (" & Request.QueryString("cgstrDate") & " BETWEEN REPLACE(M_業者企業食材_店舗毎.適用開始日,'/','') AND REPLACE(M_業者企業食材_店舗毎.適用終了日,'/',''))) "
+	apstrSQL = apstrSQL & " AND NOT EXISTS(SELECT * FROM M_ﾄｰﾎｰﾘﾍﾞｰﾄ食材 WHERE M_ﾄｰﾎｰﾘﾍﾞｰﾄ食材.食材ID = M_業者企業食材.食材ID)"
+    apstrSQL = apstrSQL & " AND NOT EXISTS(SELECT * FROM M_ﾄｰﾎｰ食材店舗帳合先関連 WHERE M_ﾄｰﾎｰ食材店舗帳合先関連.食材ID = M_業者企業食材.食材ID)"
+    apstrSQL = apstrSQL & " )"
 	apstrSQL = apstrSQL & " ORDER BY M_業者企業食材.業者食材CD"
 '	Response.Write apstrSQL
 	
