@@ -15,6 +15,7 @@
 '*  機能概要        : 企業セレクトボックス(仕入先ログイン用)の中身を変更する
 '*  備考            : 
 '*  更新履歴        : Rev 13.9.25  仕入先ログイン用追加 新規作成 by 吉村
+'*                 : Rev 23.12.19 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 廣瀬
 '************************************************************************
 	'■変数宣言
 	'・引継パラメータ
@@ -29,6 +30,7 @@
 	Dim xintNoSelectLabelType	'選択なし項目のラベル区分(現在、0:"選択無し"固定)
 	Dim xintValueType			'値の持ち方（100:企業CD、その他:エラー）
 	Dim xblnDebugMode			'デバッグモードフラグ
+	Dim xintIsChoai             '帳合先フラグ
 	'・その他
 	Dim xDataListCnt
 	Dim xDataListTbl()
@@ -53,6 +55,7 @@
 	xintNoSelectLabelType		= cfRequestToCInt("intNoSelectLabelType", G_CON_NOSELECT_LABEL_TYPE_DEFAULT)
 	xintValueType				= cfRequestToCInt("intValueType", G_CON_S_KIGYO_SELECT_VALUE_TYPE_CODE)
 	xblnDebugMode				= (cfRequestToCStr("blnDebugMode") = "True")
+	xintIsChoai                 = cfRequestToCInt("intIsChoai", 0)
 	agintDefaultDBConnection	= cfRequestToCInt("intDefaultDBConnection", G_CON_DBCONNECTION_STANDARD)
 	
 	'--------------------------------------------------------
@@ -71,7 +74,11 @@
 	xSql = xSql & " FROM [M_企業] WITH(NOLOCK)"
 	xSql = xSql & " WHERE EXISTS "
 	xSql = xSql & "(SELECT * FROM ("
-	xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE(xintMstReferType, xblnFlagMaintenanceOnly, xlngLogonShiiresakiCd, xintLogonEigyoshoCd, xintTenpoKubun, xstrKitenDay, "0", "0", xParameterList)
+	If xintIsChoai = 1 Then
+		xSql = xSql & cfGetSelectedTenpoSubQuery_Choai(xlngLogonShiiresakiCd, xintTenpoKubun, xstrKitenDay, xParameterList)
+	Else
+		xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE(xintMstReferType, xblnFlagMaintenanceOnly, xlngLogonShiiresakiCd, xintLogonEigyoshoCd, xintTenpoKubun, xstrKitenDay, "0", "0", xParameterList)
+	End If
 	xSql = xSql & ") AS WK_店舗"
 	xSql = xSql & " WHERE WK_店舗.企業CD = [M_企業].[企業CD]"
 	xSql = xSql & ")"

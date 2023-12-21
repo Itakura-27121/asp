@@ -16,6 +16,7 @@
 '*  機能概要        : 企業検索レイヤー(仕入先ログイン用)の検索処理を行う
 '*  備考            : 
 '*  更新履歴        : Rev 13.9.25  仕入先ログイン用追加 新規作成 by 吉村
+'*                 : Rev 23.12.19 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 廣瀬
 '************************************************************************
 	'■変数宣言
 	'・引継パラメータ
@@ -39,6 +40,7 @@
 	Dim xstrSelectedVal			'選択企業の値
 	Dim xstrSecond				'二番目のレイヤの場合"Second"
 	Dim xblnDebugMode			'デバッグモードフラグ
+	Dim xintIsChoai             '帳合先フラグ
 	'・その他
 	Dim objBASP
 	Dim xDataListCnt
@@ -81,6 +83,7 @@ Sub asMain()
 	xstrSelectedVal				= "," & cfRequestToCStr("strSelectedVal") & ","
 	xstrSecond					= cfRequestToCStr("strSecond")
 	xblnDebugMode				= (cfRequestToCStr("blnDebugMode") = "True")
+	xintIsChoai                 = cfRequestToCInt("intIsChoai", 0)
 	agintDefaultDBConnection	= cfRequestToCInt("intDefaultDBConnection", G_CON_DBCONNECTION_STANDARD)
 	If xstrCodeFrom = "" Then
 		xstrCodeFrom = "0"
@@ -107,7 +110,11 @@ Sub asMain()
 	xSql = xSql & " FROM [M_企業] WITH(NOLOCK)"
 	xSql = xSql & " WHERE EXISTS "
 	xSql = xSql & "(SELECT * FROM ("
-	xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE(xintMstReferType, xblnFlagMaintenanceOnly, xlngLogonShiiresakiCd, xintLogonEigyoshoCd, xintTenpoKubun, xstrKitenDay, "0", "0", xParameterList)
+	If xintIsChoai = 1 Then
+		xSql = xSql & cfGetSelectedTenpoSubQuery_Choai(xlngLogonShiiresakiCd, xintTenpoKubun, xstrKitenDay, xParameterList)
+	Else
+		xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE(xintMstReferType, xblnFlagMaintenanceOnly, xlngLogonShiiresakiCd, xintLogonEigyoshoCd, xintTenpoKubun, xstrKitenDay, "0", "0", xParameterList)
+	End If
 	xSql = xSql & ") AS WK_店舗"
 	xSql = xSql & " WHERE WK_店舗.企業CD = [M_企業].[企業CD]"
 	xSql = xSql & ")"
