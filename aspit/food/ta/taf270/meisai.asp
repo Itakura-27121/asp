@@ -104,7 +104,11 @@ Sub asGetInitData()
   apIntZenZenjitu = 1
   
   '業態コード(セレクトボックス値は企業CD+業態CD)
-  apIntGyotaiCd = Right(Request("hidSelGyotaiCd"),4)
+  If apStrBackFlg = 0 Then
+    apStrSelGyotai = Request("hidSelGyotaiCd")
+  End If
+  apIntGyotaiCd = Right(apStrSelGyotai,4)
+
   '対象年度
   'apIntTaisyoNendo = Cint(Request("selNendo"))
   apIntTaisyoNendo = Cint(apStrSelNendo)
@@ -490,7 +494,7 @@ Dim xStrNM        '曜日名
     <input type="hidden" name="hidKessanD" value="<%= apStrKessanD %>">
     <input type="hidden" name="hidNendoFlg" value="<%= apIntNendoFlg %>">
     <input type="hidden" name="hidGetudoFlg" value="<%= apIntGetudoFlg %>">
-    <input type="hidden" name="hidSelGyotaiCd" value="<%= Request("hidSelGyotaiCd") %>">
+    <input type="hidden" name="hidSelGyotaiCd" value="<%= apStrSelGyotai %>">
     <input type="hidden" name="hidSelGyotaiName" value="<%= Request("hidSelGyotaiName") %>">
     <input type="hidden" id="hidSelTenpoIdx" name="hidSelTenpoIdx" value="<%= apStrSelTenpo %>">
     <input type="hidden" name="hidSearchDispFlg" value="1">
