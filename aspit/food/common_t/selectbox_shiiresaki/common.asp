@@ -702,7 +702,7 @@ Function cfGetSelectedTenpoSubQuery_Choai(ByVal vlngLogonShiiresakiCd, ByVal vin
 		Call rParameterList.AddVarchar(vstrKitenDay, 10)		'表示切替日…Varchar(10)
 	End If
 
-	'参照可能店舗が存在しない企業を省く
+	'参照付加店舗を省く
 	xSql = xSql & " AND NOT EXISTS"
 	xSql = xSql & " (SELECT * FROM [M_仕入先ユーザ参照不可店舗] WITH(NOLOCK)"
 	xSql = xSql & " WHERE [M_仕入先ユーザ参照不可店舗].[参照不可企業CD] = [M_店舗].[企業CD]"
