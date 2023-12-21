@@ -37,7 +37,6 @@ Dim xDispMaxCnt
 Dim xKensakuHoukou
 Dim xStartNum
 Dim xSearchSKigyoCount	'ŒŸõŒ‹‰ÊŠé‹ÆŒ”
-Dim xLogonUserId        'Û¸ŞµİÕ°»ŞID
 
 
 	Call asMain()
