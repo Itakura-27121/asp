@@ -307,7 +307,7 @@ Sub asSetSearchCondition()
         apStrSelTenpoName = xArr("selTenpoName")
         apIntGyotaiCd = xArr("selGyotaiList")
         apStrGyotaiName = xArr("selGyotaiName")   
-        apStrSelTenpoIdx = xArr("selTenpo")     
+        apStrSelTenpoIdx = xArr("selTenpoList")   
       End If
       apStrNextSearchExecuteFlg = xArr("nextSearchExecuteFlg")
 
