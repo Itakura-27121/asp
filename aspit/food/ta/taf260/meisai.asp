@@ -138,22 +138,6 @@ Function afGetInitData()
       End If
     Next
   End If
-  Else
-  xStrSql = "SELECT ï\é¶ìXï‹CD"
-  xStrSql = xStrSql & " FROM " & cfGetTargetMasterTableName(apIntKBN)
-  xStrSql = xStrSql & " WHERE ï\é¶äÈã∆CD = " & apLngKigyoCd
-  xStrSql = xStrSql & " AND ï\é¶èá = " & apStrSelTenpo
-  
-  Select Case cfGetSearchData(xStrSql,apIntTenpoCd,False)
-  Case SQL_DATA_NONE,SQL_DATA_DEL
-    apIntDefault_ErrCd = SQL_DATA_NONE
-    Exit Function
-  Case SQL_NG
-    apIntDefault_ErrCd = SQL_NG
-    apStrDetail = "afGetInitData(meisai.asp):" & ERR.DESCRIPTION & "ÅySQLÅz" & xStrSql
-    Call csOutputLogTxt(ERR.NUMBER, apStrDetail, "Error", P_CON_LOG_NAME)
-    Exit Function	
-  End select
 
   'ã∆ë‘Ç…ïRïtÇ≠ìXï‹Ç™Ç»Ç¢èÍçá
   If apIntTenpoCd = "" Then
