@@ -111,7 +111,6 @@ Function afGetInitData()
 
   afGetInitData = False
   
-  If Session("PROCID") <> "TAF261" Then
   '店舗コードを取得
   If Session("Wk_ComType") = "3" Then
     xArrTenpo = split(Request("hidTenpoTbl"),",")
@@ -154,8 +153,6 @@ Function afGetInitData()
     Call csOutputLogTxt(ERR.NUMBER, apStrDetail, "Error", P_CON_LOG_NAME)
     Exit Function	
   End select
-  
-  End If
 
   '業態に紐付く店舗がない場合
   If apIntTenpoCd = "" Then

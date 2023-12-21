@@ -113,9 +113,8 @@ Function afGetInitData()
     xArrTenpo = split(Request("hidTenpoTbl"),",")
     For xIntIdx = 0 To Ubound(xArrTenpo)
       xStrTenpo = split(xArrTenpo(xIntIdx),":")
-      'If(CStr(Trim(xStrTenpo(0))) = CStr(apSelTenpoList)) Then
-      'TAF260から当画面へ遷移 or 検索単位：業態で店舗インデックスが空でない or 戻るボタンで当画面に遷移
-      If apStrPhase = "TAF260" Or (apStrRdoTanni <> "2" And apStrSelTenpo <> "") Or apStrBackFlg <> 0 Then
+      '日別売上予算入力から当画面へ遷移 or 検索単位：業態で店舗インデックスが空でない or 戻るボタンで当画面に遷移
+      If apStrPhase = "TAF260" Or apStrPhase = "TAF264" Or (apStrRdoTanni <> "2" And apStrSelTenpo <> "") Or apStrBackFlg <> 0 Then
         If(CStr(Trim(xStrTenpo(0))) = CStr(apStrSelTenpo)) Then
           apIntTenpoCd = xStrTenpo(1)
           Exit For
