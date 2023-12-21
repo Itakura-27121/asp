@@ -52,6 +52,7 @@ Function afGetTenpoInfo()
   Dim xTmpTbl()
   Dim xTmpCnt
 
+  '他画面から検索単位：店舗で当画面に遷移 or 更新時 or 戻るボタンで当画面に遷移
   If (apIntTransFlg = 1 And apStrRdoTanni = 2) Or apStrPhase = P_CON_UPDATE Or apStrBackFlg <> 0 Then
     If apStrSelTenpoIdx = "" Then
        apStrSelTenpoIdx = Request("hidSelTenpoIdx")
@@ -111,14 +112,13 @@ Function afGetInitData()
 
   afGetInitData = False
   
-  If Session("PROCID") <> "TAF261" Then
   '店舗コードを取得
   If Session("Wk_ComType") = "3" Then
     xArrTenpo = split(Request("hidTenpoTbl"),",")
     For xIntIdx = 0 To Ubound(xArrTenpo)
       xStrTenpo = split(xArrTenpo(xIntIdx),":")
-      '検索単位：業態で当画面に遷移時 or 検索時 or 戻るボタンで当画面に遷移時
-      If (apIntTransFlg = 1 And apStrRdoTanni = 1) Or apStrPhase = P_CON_SEARCH Or apStrBackFlg <> 0 Then
+      '検索単位：業態で当画面に遷移時 or 検索時 or 月別予算入力から遷移 Or 戻るボタンで当画面に遷移時
+      If (apIntTransFlg = 1 And apStrRdoTanni = 1) Or apStrPhase = P_CON_SEARCH Or apStrPhase = "TAF240" Or apStrPhase = "TAF244" Or apStrBackFlg <> 0 Then
         If apStrBackFlg <> 0 Then
           If CStr(Trim(xStrTenpo(0))) = CStr(apStrSelTenpoIdx) Then
             apIntTenpoCd = xStrTenpo(1)
@@ -154,8 +154,6 @@ Function afGetInitData()
     Call csOutputLogTxt(ERR.NUMBER, apStrDetail, "Error", P_CON_LOG_NAME)
     Exit Function	
   End select
-  
-  End If
 
   '業態に紐付く店舗がない場合
   If apIntTenpoCd = "" Then
