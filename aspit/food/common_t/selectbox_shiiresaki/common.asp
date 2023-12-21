@@ -637,7 +637,7 @@ Function cfGetSelectedTenpoSubQuery_ShiiresakiE(ByVal vintMstReferType, ByVal vb
 	xSql = xSql & " AND NOT EXISTS"
 	xSql = xSql & " (SELECT * FROM [M_仕入先ユーザ参照不可店舗] WITH(NOLOCK)"
 	xSql = xSql & " WHERE [M_仕入先ユーザ参照不可店舗].[参照不可企業CD] = [M_店舗].[企業CD]"
-	xSql = xSql & " AND [M_仕入先ユーザ参照不可店舗].[参照不可店舗CD] = [M_店舗].[店舗CD]"
+	xSql = xSql & " AND [M_仕入先ユーザ参照不可店舗].[参照不可店舗CD] IN (0, [M_店舗].[店舗CD])"
 	xSql = xSql & " AND [M_仕入先ユーザ参照不可店舗].[ﾕｰｻﾞID] = ?"
 	xSql = xSql & " )"
 	Call rParameterList.AddVarchar(Session("LogonId"), 8)		'ユーザID
@@ -706,7 +706,7 @@ Function cfGetSelectedTenpoSubQuery_Choai(ByVal vlngLogonShiiresakiCd, ByVal vin
 	xSql = xSql & " AND NOT EXISTS"
 	xSql = xSql & " (SELECT * FROM [M_仕入先ユーザ参照不可店舗] WITH(NOLOCK)"
 	xSql = xSql & " WHERE [M_仕入先ユーザ参照不可店舗].[参照不可企業CD] = [M_店舗].[企業CD]"
-	xSql = xSql & " AND [M_仕入先ユーザ参照不可店舗].[参照不可店舗CD] = [M_店舗].[店舗CD]"
+	xSql = xSql & " AND [M_仕入先ユーザ参照不可店舗].[参照不可店舗CD] IN (0, [M_店舗].[店舗CD])"
 	xSql = xSql & " AND [M_仕入先ユーザ参照不可店舗].[ﾕｰｻﾞID] = ?"
 	xSql = xSql & " )"
 	Call rParameterList.AddVarchar(Session("LogonId"), 8)		'ユーザID
