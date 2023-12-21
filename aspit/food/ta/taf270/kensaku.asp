@@ -387,7 +387,11 @@ Sub asMakeHTML()
     <input type="hidden" id="idSelect_Common_LogonUserId"  name="Select_Common_LogonUserId"  value="<%= Session("LOGONID") %>">
     <input type="hidden" id="idSelect_Common_TenpoKubun"   name="Select_Common_TenpoKubun"   value="0">
     <input type="hidden" id="idSelect_Common_KitenDay"     name="Select_Common_KitenDay"     value="<%= apStrKitenDay%>">
-    <input type="hidden" id="idSelect_Gyotai_InitValue"    name="Select_Gyotai_InitValue"    value="<%= Request("hidSelGyotaiCd") %>">
+    <% If apStrBackFlg <> 0 Or apStrPhase = P_CON_UPDATE Then %>
+      <input type="hidden" id="idSelect_Gyotai_InitValue"    name="Select_Gyotai_InitValue"    value="<%= apStrSelGyotai %>">
+    <% Else %>
+      <input type="hidden" id="idSelect_Gyotai_InitValue"    name="Select_Gyotai_InitValue"    value="<%= Request("hidSelGyotaiCd") %>">
+    <% End If %>
     <input type="hidden" id="idSelect_Gyotai_FlagNoSelect" name="Select_Gyotai_FlagNoSelect" value="0">
     <input type="hidden" id="idSelect_Tenpo_InitValue"     name="Select_Tenpo_InitValue"     value="<%= apStrSelTenpo %>">
     <input type="hidden" id="idSelect_Tenpo_FlagNoSelect"  name="Select_Tenpo_FlagNoSelect"  value="0">
