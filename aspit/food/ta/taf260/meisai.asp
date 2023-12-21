@@ -52,6 +52,7 @@ Function afGetTenpoInfo()
   Dim xTmpTbl()
   Dim xTmpCnt
 
+  '他画面から検索単位：店舗で当画面に遷移 or 更新時 or 戻るボタンで当画面に遷移
   If (apIntTransFlg = 1 And apStrRdoTanni = 2) Or apStrPhase = P_CON_UPDATE Or apStrBackFlg <> 0 Then
     If apStrSelTenpoIdx = "" Then
        apStrSelTenpoIdx = Request("hidSelTenpoIdx")

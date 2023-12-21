@@ -46,7 +46,8 @@ Function afGetTenpoInfo()
   Dim xTmpTbl()
   Dim xTmpCnt
 
-  If (apStrPhase = "TAF250" And apStrRdoTanni <> "2") Or apStrPhase = "TAF260" Or apStrBackFlg <> 0 Then
+  'Œ•Ê”ä—¦“ü—Í‚©‚ç“X•Ü’PˆÊF‹Æ‘Ô‚Ìê‡‚Å“–‰æ–Ê‚É‘JˆÚ or “ú•Ê”„ã—\Z“ü—Í‚©‚ç“–‰æ–Ê‚É‘JˆÚ or –ß‚éƒ{ƒ^ƒ“‚Å“–‰æ–Ê‚É‘JˆÚ
+  If (apStrPhase = "TAF250" And apStrRdoTanni <> "2") Or apStrPhase = "TAF260" Or apStrPhase = "TAF264" Or apStrBackFlg <> 0 Then
     apStrSelTenpoIdx = apStrSelTenpo
   Else
     If apStrSelTenpoIdx = "" Then
