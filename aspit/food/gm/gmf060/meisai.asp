@@ -1838,50 +1838,47 @@ on error resume next
 
     'システム日付の２か月前の日付（YYYY/MM/DD）フォーマット
 
-     systemDate = Format(DateAdd("m",-2,now()),"yyyy/mm/dd")
-     
-     datecomp = StrComp(systemDate,apstrClose)
+    systemDate = Format(DateAdd("m",-2,now()),"yyyy/mm/dd") 
+    datecomp = StrComp(systemDate,apstrClose)
 
     If datecomp = -1 OR datecomp = 0 Then
-
-      'PM_請求システム連携_請求階層2プロシージャ実行
-      If Not(afProcedureSeikyuKaiso2()) Then
-           call asDisplayMsg(99)
-           Exit sub
-	  End If
+        'PM_請求システム連携_請求階層2プロシージャ実行
+        If Not(afProcedureSeikyuKaiso2()) Then
+            call asDisplayMsg(99)
+            Exit sub
+        End If
     
-    xSql = "SELECT 部門CD FROM M_部門 WHERE 企業CD = " & aglngKigyoCd & " and 店舗CD = " & aglngTenpoCd
-    Select Case cfMkArraySearchData(xSql, xBumonCdCnt, xBumonCdTbl, false)
-    Case SQL_NG
-        'エラー
-         Call csOutputLogTxt(err.number, "asKoushinHTML(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error","gmf060")
-         Exit sub
-    End Select
-    On Error Resume Next
-    If xBumonCdCnt > 0 Then
-    For xIdx = 0 To (xBumonCdCnt - 1)
-                   
-       'PM_請求システム連携_請求階層3プロシージャ実行
-        xSql = ""
-        xSql = "EXEC [dbo].[PM_請求システム連携_請求階層3]"
-	    xSql = xSql & " @numUserKbn=3"
-	    xSql = xSql & ",@numKaisou1Cd=" &aglngKigyoCd 
-        xSql = xSql & ",@numKaisou2Cd=" &aglngTenpoCd 
-        xSql = xSql & ",@numKaisou3Cd=" &xBumonCdTbl(0,xIdx)
+        xSql = "SELECT 部門CD FROM M_部門 WHERE 企業CD = " & aglngKigyoCd & " and 店舗CD = " & aglngTenpoCd
+        Select Case cfMkArraySearchData(xSql, xBumonCdCnt, xBumonCdTbl, false)
+        Case SQL_NG
+            'エラー
+            Call csOutputLogTxt(err.number, "asKoushinHTML(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error","gmf060")
+            Exit sub
+        End Select
+        On Error Resume Next
 
-        objConn.execute xSql
+        If xBumonCdCnt > 0 Then
+            For xIdx = 0 To (xBumonCdCnt - 1)             
+                'PM_請求システム連携_請求階層3プロシージャ実行
+                xSql = ""
+                xSql = "EXEC [dbo].[PM_請求システム連携_請求階層3]"
+                xSql = xSql & " @numUserKbn=3"
+                xSql = xSql & ",@numKaisou1Cd=" &aglngKigyoCd 
+                xSql = xSql & ",@numKaisou2Cd=" &aglngTenpoCd 
+                xSql = xSql & ",@numKaisou3Cd=" &xBumonCdTbl(0,xIdx)
 
-        If err <> 0 Then
-             'エラー 
-              apstrDetail = "afProcedureSeikyuKaiso3(meisai.asp):" & err.Description & "【SQL】" & xSql
-		      Call csOutputLogTxt(err.number, apstrDetail, "Error", Session("PROCID"))
-              Call csInsErrLog(2, "請求システムマスタ連携_異常終了。[PM_請求システム連携_請求階層3]の再実行が必要です。【SQL】："& xSql)
-		      apintErrCd = 99
-              Exit sub
-       End If             
-       Next
-    End If
-       
+                objConn.execute xSql
+
+                If err <> 0 Then
+                    'エラー 
+                    apstrDetail = "afProcedureSeikyuKaiso3(meisai.asp):" & err.Description & "【SQL】" & xSql
+                    Call csOutputLogTxt(err.number, apstrDetail, "Error", Session("PROCID"))
+                    Call csInsErrLog(2, "請求システムマスタ連携_異常終了。[PM_請求システム連携_請求階層3]の再実行が必要です。【SQL】："& xSql)
+                    apintErrCd = 99
+                    Exit sub
+                End If             
+            Next
+        End If       
     End if
   
     '------------ ASPITからのお知らせを自動登録するにチェックが入っている場合、登録処理を実行 ------------

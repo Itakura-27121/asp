@@ -705,10 +705,8 @@ on error resume next
 			CALL csInsLog(1,xStr,0,ERR.NUMBER,ERR.DESCRIPTION,FALSE)
 			call asDisplayMsg(99)
 		end if 
-        
-        call asDisplayMsg(6)
-
-	end if
+    end if  
+    call asDisplayMsg(6)
 
 	'データベース接続解除
 	call cfCloseDatabase
