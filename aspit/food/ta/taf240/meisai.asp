@@ -46,8 +46,8 @@ Function afGetTenpoInfo()
   Dim xTmpTbl()
   Dim xTmpCnt
 
-  '月別比率入力から店舗単位：業態の場合で当画面に遷移 or 戻るボタンで当画面に遷移
-  If (apStrPhase = "TAF250" And apStrRdoTanni <> "2") Or apStrBackFlg <> 0 Then
+  '月別比率入力から店舗単位：業態の場合で当画面に遷移 or 月別比率入力または曜日別比率入力から戻るボタンで当画面に遷移
+  If (apStrPhase = "TAF250" And apStrRdoTanni <> "2") Or ((apStrPhase = "TAF250" Or apStrPhase = "TAF270") And apStrBackFlg <> 0) Then
     apStrSelTenpoIdx = apStrSelTenpo
   Else
     If apStrSelTenpoIdx = "" Then
@@ -116,9 +116,17 @@ Function afGetInitData()
       xStrTenpo = split(xArrTenpo(xIntIdx),":")
       '日別売上予算入力から当画面へ遷移 or 検索単位：業態で店舗インデックスが空でない or 戻るボタンで当画面に遷移
       If apStrPhase = "TAF260" Or apStrPhase = "TAF264" Or (apStrRdoTanni <> "2" And apStrSelTenpo <> "") Or apStrBackFlg <> 0 Then
-        If(CStr(Trim(xStrTenpo(0))) = CStr(apStrSelTenpo)) Then
-          apIntTenpoCd = xStrTenpo(1)
-          Exit For
+        '日別売上予算入力から戻るボタンで当画面に遷移
+        If (apStrPhase = "TAF260" Or apStrPhase = "TAF264") And apStrBackFlg <> 0 Then
+          If CStr(Trim(xStrTenpo(0))) = CStr(apStrSelTenpoIdx) Then
+            apIntTenpoCd = xStrTenpo(1)
+            Exit For
+          End If
+        Else
+          If(CStr(Trim(xStrTenpo(0))) = CStr(apStrSelTenpo)) Then
+    　　    apIntTenpoCd = xStrTenpo(1)
+            Exit For
+          End If
         End If
       Else
         If(CStr(Trim(xStrTenpo(0))) = CStr(Request("hidSelTenpoIdx"))) Then
