@@ -46,8 +46,8 @@ Function afGetTenpoInfo()
   Dim xTmpTbl()
   Dim xTmpCnt
 
-  '月別比率入力から店舗単位：業態の場合で当画面に遷移 or 月別比率入力または曜日別比率入力から戻るボタンで当画面に遷移
-  If (apStrPhase = "TAF250" And apStrRdoTanni <> "2") Or ((apStrPhase = "TAF250" Or apStrPhase = "TAF270") And apStrBackFlg <> 0) Then
+  '月別比率入力から店舗単位：業態の場合で当画面に遷移 or 月別比率入力から戻るボタンで当画面に遷移
+  If (apStrPhase = "TAF250" And apStrRdoTanni <> "2") Or (apStrPhase = "TAF250" And apStrBackFlg <> 0) Then
     apStrSelTenpoIdx = apStrSelTenpo
   Else
     If apStrSelTenpoIdx = "" Then
