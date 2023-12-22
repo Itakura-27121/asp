@@ -71,7 +71,7 @@ Sub asCreateKensakuJavascript()
     xArrCondition['rdoTanni']      = csGetCookie("RdoTanni");
     if($("input[name='rdoTanni']:checked").val() == 1) {
         xArrCondition['selGyotaiList'] = csGetCookie("SelectGyotai");
-        xArrCondition['selTenpo'] = 0;
+        xArrCondition['selTenpo'] = csGetCookie("SelTenpoList");
     } else {
         xArrCondition['selGyotaiList'] = 0;
         xArrCondition['selTenpo'] = csGetCookie("SelectTenpo");
