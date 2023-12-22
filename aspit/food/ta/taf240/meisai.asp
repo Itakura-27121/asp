@@ -124,7 +124,7 @@ Function afGetInitData()
           End If
         Else
           If(CStr(Trim(xStrTenpo(0))) = CStr(apStrSelTenpo)) Then
-    Å@Å@    apIntTenpoCd = xStrTenpo(1)
+            apIntTenpoCd = xStrTenpo(1)
             Exit For
           End If
         End If
