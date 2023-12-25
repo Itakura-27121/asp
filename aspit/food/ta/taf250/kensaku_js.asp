@@ -49,7 +49,7 @@ Sub asCreateKensakuJavascript()
     csSetCookie("SelectNendo",$("#idFromYear").val());
     csSetCookie("RdoJyoken",$("input[name='rdoJyoken']:checked").val());
     csSetCookie("RdoJyokenName",$("label[for='"+$("input:radio[name='rdoJyoken']:checked").attr("id")+"']").text());
-    csSetCookie("SelectGyotai",$("input[name='hidSelGyotaiCd']").val());
+    csSetCookie("SelectCdGyotai",$("input[name='hidSelGyotaiCd']").val());
     csSetCookie("SelectGyotaiName",$("input[name='hidSelGyotaiName']").val());
     asjGetTenpo();
     csSetCookie("SelTenpoList",$("#selTenpoList").val());
@@ -67,7 +67,7 @@ Sub asCreateKensakuJavascript()
     xArrCondition['rdoTanni']     = csGetCookie("RdoTanni");
     xArrCondition['rdoJyokenName'] = csGetCookie("RdoJyokenName");
     if($("input[name='rdoTanni']:checked").val() == 1) {
-        xArrCondition['selGyotaiList'] = csGetCookie("SelectGyotai");
+        xArrCondition['selGyotaiList'] = csGetCookie("SelectCdGyotai");
         xArrCondition['selTenpo'] = csGetCookie("SelTenpoList");
     } else {
         xArrCondition['selGyotaiList'] = 0;
