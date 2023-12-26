@@ -130,13 +130,13 @@ On Error Resume Next
 	xSql = xSql & "   AND M_企業仕入先.仕入先CD >= " & xstrCodeFrom
 	xSql = xSql & "   AND M_企業仕入先.仕入先CD <= " & xstrCodeTo
     xSql = xSql & "   AND 取引終了日 >= '" & xstrKitenDay & "'"
+	If xstrName <> "" Then
+		xSql = xSql & "   AND 仕入先略称 Like '%" & xstrName & "%'"
+	End If
     xSql = xSql & " GROUP BY"
 	xSql = xSql & "     M_企業仕入先.企業CD"
 	xSql = xSql & "     , M_企業仕入先.仕入先CD"
 	xSql = xSql & "     , M_企業仕入先.仕入先略称"
-	If xstrName <> "" Then
-		xSql = xSql & "   AND 仕入先略称 Like '%" & xstrName & "%'"
-	End If
 	xSql = xSql & " ORDER BY"
 	xSql = xSql & "     表示順"
 	xSql = xSql & "     , M_企業仕入先.企業CD"
