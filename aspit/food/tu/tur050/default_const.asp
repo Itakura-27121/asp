@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 19.10.8  取引していない企業を買掛締状況一覧から除外する対応(help-4424)  by 白水
 '*              : Rev 20.2.28  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031）help-4424修正分を元に戻す by 川村
+'*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '************************************************************************
 
 '【ポータルシステムID】
@@ -67,6 +68,18 @@ aplngLogonEigyoshoCd	= cfTryCLng(Trim(Session("wk_BrcCd")), 0)
 '【ログオンユーザ】
 Dim apstrLogonUserId
 apstrLogonUserId    = Trim(Session("LogonId"))
+
+'【帳合仕入先か否か】
+Dim apblnIsChoai
+If InstrRev(Request.ServerVariables("URL"), "/tur054/default.asp") > 0 Then
+    apblnIsChoai = True '帳合仕入先
+Else
+    If Trim(CStr(Request("isChoai"))) = "1" Then
+        apblnIsChoai = True '帳合仕入先
+    Else
+        apblnIsChoai = False 'メーカー仕入先
+    End If
+End If
 
 '【サーバー名】
 Dim apstrServerName
