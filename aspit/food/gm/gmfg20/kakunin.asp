@@ -345,7 +345,7 @@ function afTourokuChk()
 	end if
 	'データ重複チェック
 	xStr ="select ASPITﾒｰｶｰCD from M_ﾒｰｶｰ"
-	xStr = xStr & " where ASPITﾒｰｶｰCD = " & Request("txtAspitMakerCd") & "'"
+	xStr = xStr & " where ASPITﾒｰｶｰCD = " & Request("txtAspitMakerCd") 
 	
 	objRS.Open xStr,objConn
 	
