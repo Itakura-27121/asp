@@ -12,6 +12,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.10.31 【保守対応】店舗小計表示選択時のみ部門小計表示選択可能に対応（help-1566） by 力久
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
+'*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '************************************************************************
 
 
@@ -26,6 +27,7 @@ Sub asCreateJavascriptHtml_Kensaku()
 '*              : Rev 17.7.31  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) 請求書・売掛元帳の機能改修 by 力久
 '*              : Rev 17.10.31 【保守対応】店舗小計表示選択時のみ部門小計表示選択可能に対応（help-1566） by 力久
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '************************************************************************
     
     '-----------------------------------------------------------------------------------
@@ -59,6 +61,8 @@ var apDateFrom;
 var apDateTo;
 <%'編集フラグ'%>
 var apblnModified;
+<%'帳合仕入先か否か'%>
+const isChoai = <%= cfIIf(apblnIsChoai, 1, 0)%>;
 
 <%
 '******
@@ -756,6 +760,7 @@ function asChangeShoukei() {
 '*  備考        : 無し
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '************************************************************************
 %>
 function asMeisaiSearch() {
@@ -825,6 +830,7 @@ function asMeisaiSearch() {
     }else{
         $("#hidSelDenpyoShokei").val(xDataMap["blnIsDenpyoShokei"]);
     }
+    xDataMap.isChoai = isChoai;
 
 
     asDebugShowMap(xDataMap, "asMeisaiSearch")
@@ -935,6 +941,7 @@ function afValidateInput_MeisaiSearch() {
 '*  引数        : vObj : イベント発生元オブジェクト
 '*  備考        : 無し
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
+'*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '************************************************************************
 %>
 function asReDisplay_MeisaiSearch(vObj) {
@@ -971,6 +978,7 @@ function asReDisplay_MeisaiSearch(vObj) {
     var xDataMap = apMeisaiParameter.getDataMap();
     xDataMap["lngDisplayCount"] = xDataMap["lngMeisaiDisplayCount"];
     xDataMap["lngCurrentPage"] = xDataMap["hidCurrentPage"];
+    xDataMap.isChoai = isChoai;
     asDebugShowMap(xDataMap, "asReDisplay_MeisaiSearch");
     <%' 明細の検索条件部以外をクリア '%>
     $("#divResult_MeisaiSearch").html("");
@@ -995,6 +1003,7 @@ function asReDisplay_MeisaiSearch(vObj) {
 '*  備考        : 無し
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '************************************************************************
 %>
 function asInsertPdfData() {
@@ -1026,6 +1035,7 @@ function asInsertPdfData() {
     xDataMap.hidSelKamokuShokei = $("#hidSelKamokuShokei").val();
     xDataMap.hidSelDenpyoShokei = $("#hidSelDenpyoShokei").val();
     xDataMap.hidKingakuDispFlg = $("#hidKingakuDispFlg").val();
+    xDataMap.isChoai = isChoai;
 
     xDataMap.hidFormatPage = csLoadCookie("hidPage", "<% cwStr(P_CON_FORMAT_PAGE_PAGENUM_AND_ALLPAGENUM) %>");
     xDataMap.hidFormatDate = csLoadCookie("hidDate", "<% cwStr(P_CON_FORMAT_DATE_NENGAPPI) %>");
@@ -1074,6 +1084,7 @@ function asInsertPdfData() {
 '*  引数        : 無し
 '*  備考        : 無し
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
+'*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '************************************************************************
 %>
 var apResultKaikakejimeLayer;
@@ -1081,6 +1092,7 @@ function asOpenPopupKaikakejimeLayer() {
     <%' ajaxWait画像を表示 '%>
     <%'パラメータ取得 '%>
     var xDataMap = apKensakuParameter.getDataMap();
+    xDataMap.isChoai = isChoai;
     asDebugShowMap(xDataMap, "asOpenPopupKaikakejimeLayer")
     <%' 明細Div・レイヤ明細Divをクリア '%>
     $("#divMain_Kaikakejime").html("");
@@ -1122,6 +1134,7 @@ function asOpenPopupKaikakejimeLayer() {
 '*  引数        : vIdx:行番号
 '*  備考        : 無し
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
+'*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '************************************************************************
 %>
 var apResultSetteiLayer;
@@ -1134,6 +1147,7 @@ function asOpenPopupSetteiLayer(vIdx) {
         ,lngKigyoCd         : $("#lngKigyoCd_" + vIdx).val() 
         ,strKigyoNm         : afAjaxSearch_EscapeSJIS($("#lngKigyoNm_" + vIdx).val())
         ,lngMenuPhase       : $("#hidMenuPhase").val() 
+        ,isChoai            : isChoai
     };
     
     asDebugShowMap(xDataMap, "asOpenPopupSetteiLayer")
@@ -1179,6 +1193,7 @@ function asOpenPopupSetteiLayer(vIdx) {
 '*  引数        : vReloadJudgeShoriId : 履歴レイヤーリロードの判断になる処理ID
 '*  備考        : 無し
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
+'*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '************************************************************************
 %>
 function asOpenLayerPreviewHistory(vReloadJudgeShoriId) {
@@ -1188,6 +1203,7 @@ function asOpenLayerPreviewHistory(vReloadJudgeShoriId) {
     <%'パラメータ取得 '%>
     var xDataMap = apKensakuParameter.getDataMap();
     xDataMap.strShoriId = vReloadJudgeShoriId
+    xDataMap.isChoai = isChoai;
     asDebugShowMap(xDataMap, "asOpenLayerPreviewHistory")
     <%' 明細Divをクリア '%>
     $("#divMain_PreviewHistrory").html("");
@@ -1255,6 +1271,7 @@ function asOpenLayerPreviewHistory_complete(responseText, textStatus, jqXHR) {
 '*  引数        : vShoriId : 出力対象の処理ID
 '*  備考        : 無し
 '*  更新履歴    : Rev 16.6.9 新規作成 by 藤本
+'*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '************************************************************************
 %>
 function asPreview(vShoriId) {
@@ -1263,6 +1280,7 @@ function asPreview(vShoriId) {
     <%'パラメータ取得 '%>
     var xDataMap = apKensakuParameter.getDataMap();
     xDataMap.strShoriId = vShoriId
+    xDataMap.isChoai = isChoai;
     asDebugShowMap(xDataMap, "asPreview")
     <%' Ajax実行 '%>
     csAspitAjaxJSON({

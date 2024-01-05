@@ -16,6 +16,7 @@ Sub asCreateHtml_Kensaku()
 '*              : Rev 17.10.31 【保守対応】店舗小計表示選択時のみ部門小計表示選択可能に対応（help-1566） by 力久
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
+'*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '************************************************************************
     Dim xIdx
     Dim xEigyoshoCd
@@ -112,6 +113,7 @@ Sub asCreateHtml_Kensaku()
             </div>
         </td>
     </tr>
+    <% If Not(apblnIsChoai) Then '帳合仕入先の場合、営業所を非表示' %>
     <tr>
         <td class="cell_header_search EigyoshoSearchAreaOpenerSecond_Shiiresaki" style="width:135px;">
             営業所名
@@ -131,6 +133,7 @@ Sub asCreateHtml_Kensaku()
             <input type="hidden" aspitignore="true" id="lngEigyosho_NoDataToNoConfig"    value="1">
         </td>
     </tr>
+    <% End If %>
     <tr>
         <td class="cell_header_search" style="width:135px;">
             <table>
@@ -158,19 +161,21 @@ Sub asCreateHtml_Kensaku()
             <input type="hidden" aspitignore="true" id="lngKigyo_FlagNoSelect" value="1">
             <input type="hidden" aspitignore="true" id="lngKigyo_NoSelectLabelType" value="<% cwStr(G_CON_NOSELECT_LABEL_TYPE_EVERY_KIGYO) %>">
             <input type="hidden" aspitignore="true" id="lngKigyo_ValueType"    value="<% cwStr(G_CON_S_KIGYO_SELECT_VALUE_TYPE_CODE) %>">
+            <input type="hidden" aspitignore="true" id="lngKigyo_IsChoai"      value="<%= cfIIf(apblnIsChoai, 1, 0) %>">
         </td>
         <td class="cell_header_search Tenpo_tur050_SearchAreaOpenerSecond_Shiiresaki" style="width:135px;">
-                        店舗名
-                        <img src="<% cwStr(G_CON_IMG_ICON_SEARCH_ICON_TU) %>" style="vertical-align: middle;width:40px;height:20px;float:right;">
-                        <input type="hidden" class="Id_SelectBox" value="lngTenpo" />
-                        <input type="hidden" class="LayerTop"  value="" />
-                        <input type="hidden" class="LayerLeft" value="150" />
-                    </td>
+            店舗名
+            <img src="<% cwStr(G_CON_IMG_ICON_SEARCH_ICON_TU) %>" style="vertical-align: middle;width:40px;height:20px;float:right;">
+            <input type="hidden" class="Id_SelectBox" value="lngTenpo" />
+            <input type="hidden" class="LayerTop"  value="" />
+            <input type="hidden" class="LayerLeft" value="150" />
+        </td>
         <td class="cell_field" style="padding: 3px;width:200px;">
             <select id="lngTenpo" class="sel_100per" size="5" multiple="multiple">
             </select>
             <input type="hidden" aspitignore="true" id="lngTenpo_IdKigyoSelect" value="lngKigyo">
             <input type="hidden" aspitignore="true" id="lngTenpo_IdEigyoshoSelect" value="lngEigyosho">
+            <input type="hidden" aspitignore="true" id="lngTenpo_IsChoai" value="<%= cfIIf(apblnIsChoai, 1, 0) %>">
         </td>
     </tr>
     <tr>
