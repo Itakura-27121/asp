@@ -344,16 +344,14 @@ function afTourokuChk()
 		exit function
 	end if
 	'データ重複チェック
-	xStr ="select ASPITﾒｰｶｰCD,ﾒｰｶｰCD from M_ﾒｰｶｰ"
-	xStr = xStr & " where ASPITﾒｰｶｰCD = " & Request("txtAspitMakerCd") & " or ﾒｰｶｰCD = '" & Request("txtMakerCd") & "'"
+	xStr ="select ASPITﾒｰｶｰCD from M_ﾒｰｶｰ"
+	xStr = xStr & " where ASPITﾒｰｶｰCD = " & Request("txtAspitMakerCd") & "'"
 	
 	objRS.Open xStr,objConn
 	
 	if objRS.EOF = false then
 		if clng(objRS("ASPITﾒｰｶｰCD")) = clng(Request("txtAspitMakerCd")) then
 			strErrMsg = "ログインコード「" & Request("txtAspitMakerCd") & "」はすでに登録済みです"
-		elseif objRS("ﾒｰｶｰCD") = Request("txtMakerCd") then
-			strErrMsg = "メーカーコード「" & Request("txtMakerCd") & "」はすでに登録済みです"
 		end if
 %>
 <body>
