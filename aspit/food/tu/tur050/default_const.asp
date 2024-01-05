@@ -71,14 +71,10 @@ apstrLogonUserId    = Trim(Session("LogonId"))
 
 '【帳合仕入先か否か】
 Dim apblnIsChoai
-If InstrRev(Request.ServerVariables("URL"), "/tur054/default.asp") > 0 Then
+If Trim(CStr(Request("isChoai"))) = "1" Then
     apblnIsChoai = True '帳合仕入先
 Else
-    If Trim(CStr(Request("isChoai"))) = "1" Then
-        apblnIsChoai = True '帳合仕入先
-    Else
-        apblnIsChoai = False 'メーカー仕入先
-    End If
+    apblnIsChoai = False 'メーカー仕入先
 End If
 
 '【サーバー名】
