@@ -18,6 +18,7 @@ Response.Clear()
 '*              : Rev 19.10.29 No.19_035  ios12,android9対応(s-978) by 小川
 '*              : Rev 20.2.12 No.86 「請求書」「買掛承認」の画面仕様変更の件（s-1044） by 田中(瑞)
 '*              : Rev 21.10.26 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
+'*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '************************************************************************
 Dim xWorkCreateDate
 Dim apblnTaxCalcGetsudoChangedShiiresakiExistFlg
@@ -128,31 +129,16 @@ Sub asAjaxMain()
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '************************************************************************
     
     If apstrSourceId = "" Then
         '--------------------------------------------------------
-        ' ワークテーブル内のデータ事前削除
+        ' 明細表示用のワークテーブル作成処理
         '--------------------------------------------------------
-        If Not afDeleteWork_MeisaiSearch() Then
+        If Not afInsertWork_MeisaiSearch() Then
             Exit Sub
         End If
-        
-        '--------------------------------------------------------
-        ' 対象企業を取得して、検索結果を全てワークテーブルに登録
-        '--------------------------------------------------------
-        If Not afGetKigyoData() Then
-            Exit Sub
-        End If
-
-        '[軽減税率開始日]または[消費税計算方法切替月度]を跨いでいる場合、[出力区分]を「2：非活性」アップデート
-        If aplngIsMessageReduceStartDateStraddle = 1 Or _
-            aplngIsMessageTaxRateCalculateChangeGetsudoStraddle = 1 Then
-            If Not afUpdateWork_OutputKubun() Then
-                Exit Sub
-            End If
-        End If
-
     Else
         '--------------------------------------------------------
         ' 画面の内容をワークテーブルに反映
@@ -162,15 +148,6 @@ Sub asAjaxMain()
         End If
     End If
     
-    '--------------------------------------------------------
-    ' 画面指定に応じてワークテーブルの行番号を更新
-    '--------------------------------------------------------
-     If apstrSourceId = "" Then
-         If Not afUpdateWork_RowNumber() Then
-             Exit Sub
-         End If
-     End If
-
     'インボイス非対応消費税計算の期間が存在することを示すフラグを取得
     If Not afGetExistFlgInvoiceNotSupport() Then
         Exit Sub
@@ -187,6 +164,78 @@ Sub asAjaxMain()
     End If
     
 End Sub
+
+'************************************************************************
+'*  関数名      : Function afInsertWork_MeisaiSearch
+'*  機能概要    : 明細表示用のワークテーブル作成処理
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
+'************************************************************************
+Function afInsertWork_MeisaiSearch()
+    Dim xDBResult
+    
+    afInsertWork_MeisaiSearch = False
+    
+    '--------------------------------------------------------
+    ' ワークテーブル内のデータ事前削除
+    '--------------------------------------------------------
+    If Not afDeleteWork_MeisaiSearch() Then
+        Exit Function
+    End If
+    
+    If apblnIsChoai Then
+        '--------------------------------------------------------
+        ' 対象企業＆受注仕入先を取得
+        '--------------------------------------------------------
+        xDBResult = afGetKigyoAndShiiresakiData()
+    Else
+        '--------------------------------------------------------
+        ' 対象企業を取得
+        '--------------------------------------------------------
+        xDBResult = afGetKigyoData()
+    End If
+    
+    '--------------------------------------------------------
+    ' 取得処理がOKならば、結果を全てワークテーブルに登録
+    '--------------------------------------------------------
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        'OK
+        If Not afInsertWork_MeisaiSearch_Insert(xDBResult) Then
+            Exit Function
+        End If
+    Case SQL_DATA_NONE
+        aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+    Case Else
+        'SQL_NG
+        If xDBResult.IsSystemRetryPossible() Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Exit Function
+    End Select
+    
+    '[軽減税率開始日]または[消費税計算方法切替月度]を跨いでいる場合、[出力区分]を「2：非活性」アップデート
+    If aplngIsMessageReduceStartDateStraddle = 1 Or _
+        aplngIsMessageTaxRateCalculateChangeGetsudoStraddle = 1 Then
+        If Not afUpdateWork_OutputKubun() Then
+            Exit Function
+        End If
+    End If
+    
+    '--------------------------------------------------------
+    ' ワークテーブルの行番号を更新
+    '--------------------------------------------------------
+     If Not afUpdateWork_RowNumber() Then
+         Exit Function
+     End If
+    
+    afInsertWork_MeisaiSearch = True
+    
+End Function
 
 
 Function afDeleteWork_MeisaiSearch()
@@ -233,24 +282,45 @@ Function afDeleteWork_MeisaiSearch()
     
 End Function
 
+Function afGetKigyoAndShiiresakiData()
+'************************************************************************
+'*  関数名      : Function afGetKigyoAndShiiresakiData
+'*  機能概要    : 対象企業＆受注仕入先を取得
+'*  引数        : 無し
+'*  戻り値      : 実行結果
+'*  備考        :
+'*  更新履歴    : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    
+    'TODO: ★★★ この後SQLを実装する ★★★
+    
+    Set afGetKigyoAndShiiresakiData = cfSelectArrayData(xSql, xParameterList, "afGetKigyoAndShiiresakiData(kensakuLoad_meisai.asp)")
+    Set xParameterList = Nothing
+    
+End Function
+
 Function afGetKigyoData()
 '************************************************************************
 '*  関数名      : Function afGetKigyoData
 '*  機能概要    : 対象企業を取得
 '*  引数        : 無し
-'*  戻り値      : True:正常時、False:異常時
+'*  戻り値      : 実行結果
 '*  備考        :
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '************************************************************************
     Dim xSql
     Dim xParameterList
-    Dim xDBResult
 
     Dim xIdx
     Dim xArray
-
-    afGetKigyoData = False
 
     Set xParameterList = New ParameterList
 
@@ -316,39 +386,14 @@ Function afGetKigyoData()
 	xSql = xSql & " [M_企業仕入先].[企業CD] "
 
 
-    Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afGetKigyoData(kensakuLoad_meisai.asp)")
-    Select Case xDBResult.Code
-    Case SQL_SUCCESS
-
-        '--------------------------------------------------------
-        ' 検索結果を全てワークテーブルに登録
-        '--------------------------------------------------------
-        If Not afInsertWork_MeisaiSearch(xDBResult) Then
-            Exit Function
-        End If        
-
-    Case SQL_DATA_NONE
-        aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-    Case Else
-        'SQL_NG
-        If xDBResult.IsSystemRetryPossible() Then
-            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-        Else
-            aplngResultCode = G_CON_RESULT_CODE_NG
-        End If
-        Set xParameterList = Nothing
-        Exit Function
-    End Select
-
+    Set afGetKigyoData = cfSelectArrayData(xSql, xParameterList, "afGetKigyoData(kensakuLoad_meisai.asp)")
     Set xParameterList = Nothing
-    
-    afGetKigyoData = True
 
 End Function
 
-Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
+Function afInsertWork_MeisaiSearch_Insert(ByVal vDBResult_KigyoData)
 '************************************************************************
-'*  関数名      : Function afInsertWork_MeisaiSearch
+'*  関数名      : Function afInsertWork_MeisaiSearch_Insert
 '*  機能概要    : 画面の内容をワークテーブルに反映
 '*  引数        : vDBResult_KigyoData:企業データ
 '*  戻り値      : True:正常時、False:異常時
@@ -356,6 +401,7 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 20.2.12 No.86 「請求書」「買掛承認」の画面仕様変更の件（s-1044） by 田中(瑞)
+'*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -375,6 +421,7 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
     Dim xLoop_InvoiceStartDate
     Dim xLoop_ReducedTaxRateStartDate
     Dim xLoop_TaxRateCalculateMethodChangeGetsudo
+    Dim xLoop_ShiiresakiCode
 
     Dim xLoop_KaikakeTaishoDate
     Dim xLoop_KaikakeTaishoDate_Min
@@ -389,8 +436,9 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
     Const IDX_INVOICE_START_DATE                        = 4 '適格請求書開始日
     Const IDX_REDUCED_TAX_RATE_START_DATE               = 5 '軽減税率開始日
     Const IDX_TAX_RATE_CALCULATE_METHOD_CHANGE_GETSUDO  = 6 '消費税計算方法切替月度
+    Const IDX_SHIIRESAKI_CODE                           = 7 '仕入先CD
     
-    afInsertWork_MeisaiSearch = False
+    afInsertWork_MeisaiSearch_Insert = False
 
     Set xParameterList = New ParameterList
 
@@ -404,6 +452,11 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
         xLoop_InvoiceStartDate                      = vDBResult_KigyoData.RecordTbl(IDX_INVOICE_START_DATE,xIdx_kigyo)                          '適格請求書開始日
         xLoop_ReducedTaxRateStartDate               = vDBResult_KigyoData.RecordTbl(IDX_REDUCED_TAX_RATE_START_DATE,xIdx_kigyo)                 '軽減税率開始日
         xLoop_TaxRateCalculateMethodChangeGetsudo   = vDBResult_KigyoData.RecordTbl(IDX_TAX_RATE_CALCULATE_METHOD_CHANGE_GETSUDO,xIdx_kigyo)    '消費税計算方法切替月度
+        If apblnIsChoai Then
+            xLoop_ShiiresakiCode = vDBResult_KigyoData.RecordTbl(IDX_SHIIRESAKI_CODE,xIdx_kigyo)  '仕入先CD
+        Else
+            xLoop_ShiiresakiCode = aplngLogonShiiresakiCd  '仕入先CD
+        End If
 
         xLoop_KaikakeTaishoDate_Min = left(cfFormatDateYMD(dateadd("yyyy",-2,cfSetDatetime())),4) + "/01/" + Cstr(xLoop_Simebi) '買掛締判定対象最小日（システム日付の2年前の1月＋M_企業仕入先.締日）
 
@@ -471,6 +524,8 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
         xSql = xSql & ",[差異消費税]"
         xSql = xSql & ",[調整消費税金額]"
         xSql = xSql & ",[出力区分]"
+        xSql = xSql & ",[受注仕入先CD]"
+        xSql = xSql & ",[受注仕入先名]"
         xSql = xSql & ") "
         xSql = xSql & "SELECT"
         xSql = xSql & " ? AS [SESSIONID]"
@@ -585,6 +640,8 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
         xSql = xSql & " ELSE 1 "
 
         xSql = xSql & " END "
+        xSql = xSql & ",[M_企業仕入先].[仕入先CD] AS [受注仕入先CD]"
+        xSql = xSql & ",[M_企業仕入先].[仕入先略称] AS [受注仕入先名]"
 
         '*---------------------*
         '   M_企業仕入先
@@ -606,7 +663,7 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
         xSql = xSql & "     ON   M_企業仕入先.企業CD = S_買掛締F.企業CD "
         xSql = xSql & "     AND  M_企業仕入先.仕入先CD = S_買掛締F.仕入先CD "
         Call xParameterList.AddNumeric(xLoop_KigyoCd, 8, 0)             '企業CD, numeric(8, 0)
-        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    '仕入先CD, numeric(8, 0)
+        Call xParameterList.AddNumeric(xLoop_ShiiresakiCode, 8, 0)      '仕入先CD, numeric(8, 0)
 
         '*---------------------*
         '   S_買掛仮締F
@@ -624,7 +681,7 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
         xSql = xSql & "    ON   M_企業仕入先.企業CD = S_買掛仮締F.企業CD "
         xSql = xSql & "    AND  M_企業仕入先.仕入先CD = S_買掛仮締F.仕入先CD "
         Call xParameterList.AddNumeric(xLoop_KigyoCd, 8, 0)             '企業CD, numeric(8, 0)
-        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    '仕入先CD, numeric(8, 0)
+        Call xParameterList.AddNumeric(xLoop_ShiiresakiCode, 8, 0)      '仕入先CD, numeric(8, 0)
 
         '*---------------------*
         '   S_入出荷予定伝票HF
@@ -638,7 +695,7 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
         xSql = xSql & "         AND 精算仕入日 BETWEEN ? AND ? "
         xSql = xSql & "         AND 支払区分 = 0 "
         Call xParameterList.AddNumeric(xLoop_KigyoCd, 8, 0)             '企業CD
-        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    '仕入先CD
+        Call xParameterList.AddNumeric(xLoop_ShiiresakiCode, 8, 0)      '仕入先CD
         Call xParameterList.AddVarchar(xLoop_DateF, 19)                 '対象日FROM
         Call xParameterList.AddVarchar(xLoop_DateT, 19)                 '対象日TO
         
@@ -687,8 +744,8 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
         xSql = xSql & "         AND 精算仕入日 BETWEEN ? AND ? "
         xSql = xSql & "         AND 支払区分 = 0 "
         xSql = xSql & "         AND 検品ﾌﾗｸﾞ = 0 "
-        Call xParameterList.AddNumeric(xLoop_KigyoCd, 8, 0)            '企業CD, numeric(8, 0)
-        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    '仕入先CD, numeric(8, 0)
+        Call xParameterList.AddNumeric(xLoop_KigyoCd, 8, 0)             '企業CD, numeric(8, 0)
+        Call xParameterList.AddNumeric(xLoop_ShiiresakiCode, 8, 0)      '仕入先CD, numeric(8, 0)
         Call xParameterList.AddVarchar(xLoop_DateF, 19)                 '対象日FROM
         Call xParameterList.AddVarchar(xLoop_DateT, 19)                 '対象日TO
 
@@ -736,7 +793,7 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
         xSql = xSql & "         AND 支払区分 = 0 "
         xSql = xSql & "         AND 出荷確定ﾌﾗｸﾞ = 0 "
         Call xParameterList.AddNumeric(xLoop_KigyoCd, 8, 0)             '企業CD
-        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    '仕入先CD
+        Call xParameterList.AddNumeric(xLoop_ShiiresakiCode, 8, 0)      '仕入先CD
         Call xParameterList.AddVarchar(xLoop_DateF, 19)                 '対象日FROM
         Call xParameterList.AddVarchar(xLoop_DateT, 19)                 '対象日TO
 
@@ -785,7 +842,7 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
         xSql = xSql & "         AND 売上日 BETWEEN ? AND ? "
         xSql = xSql & "         AND 支払区分 = 0 "
         Call xParameterList.AddNumeric(xLoop_KigyoCd, 8, 0)             '企業CD
-        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    '仕入先CD
+        Call xParameterList.AddNumeric(xLoop_ShiiresakiCode, 8, 0)      '仕入先CD
         Call xParameterList.AddVarchar(xLoop_DateF, 19)                 '対象日FROM
         Call xParameterList.AddVarchar(xLoop_DateT, 19)                 '対象日TO
 
@@ -835,7 +892,7 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
         xSql = xSql & "         AND 精算仕入日 BETWEEN ? AND ? "
         xSql = xSql & "         AND 支払区分 = 0 "
         Call xParameterList.AddNumeric(xLoop_KigyoCd, 8, 0)             '企業CD
-        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    '仕入先CD
+        Call xParameterList.AddNumeric(xLoop_ShiiresakiCode, 8, 0)      '仕入先CD
         Call xParameterList.AddVarchar(xLoop_DateF, 19)                 '対象日FROM
         Call xParameterList.AddVarchar(xLoop_DateT, 19)                 '対象日TO
        
@@ -888,7 +945,7 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
         End Select
 
         Call xParameterList.AddNumeric(xLoop_KigyoCd, 8, 0)             '企業CD, numeric(8, 0)
-        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    '仕入先CD, numeric(8, 0)
+        Call xParameterList.AddNumeric(xLoop_ShiiresakiCode, 8, 0)      '仕入先CD, numeric(8, 0)
 
 
 
@@ -898,7 +955,7 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
             Call xParameterList.AddVarchar(xLoop_DateT, 19)             '対象日TO
         End If
 
-        Set xDBResult = cfExecuteSql(xSql, xParameterList, "afDeleteWork_MeisaiSearch(kensakuLoad_meisai.asp)")
+        Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_MeisaiSearch_Insert(kensakuLoad_meisai.asp)")
         Select Case xDBResult.Code
         Case SQL_SUCCESS
 
@@ -919,7 +976,7 @@ Function afInsertWork_MeisaiSearch(ByVal vDBResult_KigyoData)
         End Select           
     Next
     
-    afInsertWork_MeisaiSearch = True
+    afInsertWork_MeisaiSearch_Insert = True
     
 End Function
 
@@ -1368,7 +1425,9 @@ Function afGetWorkDataList()
     xSql = xSql & ",[売掛消費税]"       '13
     xSql = xSql & ",[買掛消費税]"       '14
     xSql = xSql & ",[差異消費税]"       '15
-    xSql = xSql & ",[調整消費税金額]"     '16
+    xSql = xSql & ",[調整消費税金額]"   '16
+    xSql = xSql & ",[受注仕入先CD]"     '17
+    xSql = xSql & ",[受注仕入先名]"     '18
     xSql = xSql & " FROM [WU_売掛請求一覧] WITH(NOLOCK)"
     xSql = xSql & " WHERE [SESSIONID] = ?"
     xSql = xSql & " AND [作成日時] = ?"
@@ -1784,6 +1843,9 @@ Sub asCreateHtml_MeisaiSearch_TableHeader()
             買掛締
         </span>
     </td>
+    <% If apblnIsChoai Then %>
+        <td class="cell_header cell_center" width="160px" nowrap>受注仕入先名</td>
+    <% End If %>
     <td class="cell_header cell_center" width="140px" nowrap>
         <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TUR050_ShohizeiKbn')">
             消費税計算区分
@@ -1894,6 +1956,8 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
     Const IDX_KAIKAKE_TAX           = 14'買掛消費税
     Const IDX_SAI_TAX               = 15'差異消費税
     Const IDX_TYOUSEI_TAX           = 16'調整消費税金額
+    Const IDX_JUCHU_SHIIRESAKI_CD   = 17'受注仕入先CD
+    Const IDX_JUCHU_SHIIRESAKI_NAME = 18'受注仕入先名
     Dim xKubunNm
     Dim xKaikakejime
     Dim xDivName
@@ -1948,6 +2012,13 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
     <td class="cell_field cell_center" nowrap>
         <% cwStr(xKaikakejime) %>
     </td>
+    <% If apblnIsChoai Then %>
+        <!--受注仕入先名-->
+        <td class="cell_field cell_left" nowrap>
+            <% cwStr(apMeisaiDBResult.RecordTbl(IDX_JUCHU_SHIIRESAKI_NAME, vIdx)) %>
+            <input type="hidden" id="lngJuchuShiiresakiCd_<% cwStr(vIdx) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(IDX_JUCHU_SHIIRESAKI_CD, vIdx)) %>" />
+        </td>
+    <% End If %>
     <!--消費税計算区分-->
     <td class="cell_field cell_center" nowrap>
         <% cwStr(xKubunNm) %>    

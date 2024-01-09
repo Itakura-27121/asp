@@ -35,9 +35,11 @@ Sub asCreateJavascriptHtml_Kensaku()
     ' (セレクトボックス・検索レイヤ用JavaScript等、必要な関数を追加・削除してください)
     ' (レイヤで使う検索レイヤもここで定義します)
     '-----------------------------------------------------------------------------------
-    '営業所セレクト・検索レイヤを使用
-    Call csIncludeEigyoshoSelectHeader_Shiiresaki("lngEigyosho", agblnDebugMode)
-    Call csIncludeEigyoshoSearchHeader_Shiiresaki(True, agblnDebugMode)
+    If Not apblnIsChoai Then
+        '営業所セレクト・検索レイヤを使用
+        Call csIncludeEigyoshoSelectHeader_Shiiresaki("lngEigyosho", agblnDebugMode)
+        Call csIncludeEigyoshoSearchHeader_Shiiresaki(True, agblnDebugMode)
+    End If
     '企業セレクト・検索レイヤを使用
     Call csIncludeKigyoSelectHeader_Shiiresaki("lngKigyo", agblnDebugMode)
     Call csIncludeKigyoSearchHeader_Shiiresaki(True, agblnDebugMode)
