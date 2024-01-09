@@ -1537,6 +1537,7 @@ Function afGetWorkDataList()
     xSql = xSql & "     AND [サーバー名] = ?"    
     xSql = xSql & "     AND [行番号] BETWEEN ? AND ?"
     xSql = xSql & "     AND [WU_売掛請求一覧_表示分].[企業CD] = [WU_売掛請求一覧].企業CD"
+    xSql = xSql & "     AND [WU_売掛請求一覧_表示分].[受注仕入先CD] = [WU_売掛請求一覧].受注仕入先CD"
     xSql = xSql & "     )"
 
     Call xParameterList.AddVarchar(Session.SessionID, 20)   'SESSIONID, varchar(20)
