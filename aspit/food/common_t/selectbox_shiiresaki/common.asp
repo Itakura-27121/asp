@@ -650,7 +650,7 @@ End Function
 Function cfGetSelectedTenpoSubQuery_Choai(ByVal vlngLogonShiiresakiCd, ByVal vintTenpoKbn, _
 											ByVal vstrKitenDay, ByRef rParameterList)
 '************************************************************************
-'*  関数名      : Function cfGetSelectedTenpoSubQuery_ShiiresakiE()
+'*  関数名      : Function cfGetSelectedTenpoSubQuery_Choai()
 '*  機能概要    : 表示対象店舗セレクトのサブクエリを生成(帳合先用)
 '*              : ByVal vlngLogonShiiresakiCd   : ログオン仕入先CD(IN)
 '*              : ByVal vintTenpoKbn            : 表示店舗区分（0:店舗、1:店舗+本部、2:店舗+配送、3:本部+配送、4:配送、9:全て）(IN)
