@@ -23,7 +23,7 @@ Dim apstrProgramJs                          'プログラム固有JS'
 Const P_CON_MOBILE_HEADER_WIDTH = "800px"   'PC以外でのヘッダ部の幅(100%にすると不具合が出るため)'
     apstrSystemCss = TU_CSS '画面に合わせて'
 
-    apstrProgramCss = "../tur050/default.css?20190920"
+    apstrProgramCss = "../tur050/default.css?Rev=24.1.4"
     apstrProgramJs  = "../tur050/default.js?201909110b"
 
 
