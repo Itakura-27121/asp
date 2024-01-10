@@ -15,10 +15,12 @@ Response.Clear()
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '************************************************************************
     Dim apDBResult
     Dim apKigyoCd
     Dim apKigyoNm
+    Dim apShiiresakiCd
     dim apMenuPhase
     '--------------------------------------------------------
     ' セッションチェック
@@ -34,6 +36,7 @@ Response.Clear()
     agstrLogName            = apRequestDataMap.GetStr("strLogName")
     apKigyoCd               = apRequestDataMap.GetLng("lngKigyoCd", 0)
     apKigyoNm               = apRequestDataMap.GetStr("strKigyoNm")
+    apShiiresakiCd          = apRequestDataMap.GetLng("lngShiiresakiCd", aplngLogonShiiresakiCd)
     aplngMenuPhase          = apRequestDataMap.GetLng("lngMenuPhase", P_CON_MENU_URIKAKE)
 
 
@@ -76,6 +79,7 @@ Sub asAjaxMain()
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -186,6 +190,10 @@ Sub asAjaxMain()
 
     End If
 
+    If apblnIsChoai Then
+        xSql = xSql & ",[M_企業仕入先].[仕入先略称]"
+    End If
+
     xSql = xSql & " FROM [M_企業仕入先] WITH(NOLOCK)"
 
     xSql = xSql & " LEFT JOIN [M_店舗] WITH(NOLOCK)"
@@ -230,7 +238,7 @@ Sub asAjaxMain()
     xSql = xSql & " AND [M_企業仕入先].[仕入先CD] = ?"
 
     Call xParameterList.AddNumeric(apKigyoCd, 8, 0)             '企業CD
-    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)'仕入先CD
+    Call xParameterList.AddNumeric(apShiiresakiCd, 8, 0)        '仕入先CD
 
     Set apDBResult = cfSelectArrayData(xSql, xParameterList, "asAjaxMain(kensakuAjax_SetteiLayer.asp)")
 
@@ -265,6 +273,7 @@ Sub asCreateHtml_KingakuSetteiLayer()
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '************************************************************************
 
 Const IDX_GOKEI_HASU_KETA                           = 0
@@ -287,6 +296,14 @@ Const IDX_KIGYO_NM                                  = 14
 Const IDX_FC_ORNER_KBN                              = 15
 Const IDX_KIGYO_SHOZAI_KBN                          = 16
 Const IDX_FC_TENPO                                  = 17
+Dim   IDX_SHIIRESAKI_NAME
+    If apblnIsChoai Then
+        If (aplngMenuPhase = P_CON_MENU_SEIKYUSHO) Then
+            IDX_SHIIRESAKI_NAME = 18
+        Else
+            IDX_SHIIRESAKI_NAME = 11
+        End If
+    End If
 
 %>
 <div id="divMain_Settei" style="margin-top: 10px;width:480px">
@@ -300,6 +317,16 @@ Const IDX_FC_TENPO                                  = 17
             <% cwStr(apKigyoNm) %>
         </td>
     </tr>
+    <% If apblnIsChoai Then %>
+        <tr>
+            <td class="cell_header cell_left">
+                受注仕入先名
+            </td>
+            <td class="cell_field cell_left" nowrap>
+                <% cwStr(apDBResult.RecordTbl(IDX_SHIIRESAKI_NAME, 0)) %>
+            </td>
+        </tr>
+    <% End If %>
     <tr>
         <td class="cell_header cell_left">
             合計端数桁数

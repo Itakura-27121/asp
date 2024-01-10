@@ -1151,6 +1151,9 @@ function asOpenPopupSetteiLayer(vIdx) {
         ,lngMenuPhase       : $("#hidMenuPhase").val() 
         ,isChoai            : isChoai
     };
+    if (isChoai) {
+        xDataMap["lngShiiresakiCd"] = $("#lngJuchuShiiresakiCd_" + vIdx).val();
+    }
     
     asDebugShowMap(xDataMap, "asOpenPopupSetteiLayer")
 
