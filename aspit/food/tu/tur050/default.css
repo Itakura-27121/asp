@@ -33,7 +33,7 @@ div.divMeisaiMain {
 */
 #divKaikakejimeLayer {
     background-color:white;
-    width:400px;
+    width:auto;
     height:auto;
     padding: 20px 20px 20px 20px;
     text-align:left;

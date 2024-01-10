@@ -15,6 +15,7 @@ Response.Clear()
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.10.8  取引していない企業を買掛締状況一覧から除外する対応(help-4424)  by 白水
+'*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '************************************************************************
     Dim apDBResult
     
@@ -72,6 +73,7 @@ Sub asAjaxMain()
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.10.8  取引していない企業を買掛締状況一覧から除外する対応(help-4424)  by 白水
+'*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -91,34 +93,55 @@ Sub asAjaxMain()
     Set xParameterList = New ParameterList
     'SQL文
     xSql = ""
-    xSql = xSql & "SELECT "
-    xSql = xSql & "  [M_企業].[企業CD],"
-    xSql = xSql & "  [M_企業].[企業略称],"
-    xSql = xSql & "  CASE WHEN '" & xMinDate & "' <= [S_買掛締F].[買掛締年月日_最大] THEN [S_買掛締F].[買掛締年月日_最大] ELSE NULL END "
-
-    xSql = xSql & " FROM [M_企業] WITH(NOLOCK)"
-
-     xSql = xSql & " LEFT JOIN ("
-     xSql = xSql & "    SELECT "
-     xSql = xSql & "        [企業CD],"
-     xSql = xSql & "        MAX([買掛締年月日]) AS 買掛締年月日_最大"
-     xSql = xSql & "    FROM [S_買掛締F] WITH(NOLOCK)"
-     xSql = xSql & "    WHERE [仕入先CD] = ? "
-    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    '仕入先CD
-
-     xSql = xSql & "    GROUP BY [企業CD]"
-     xSql = xSql & " ) [S_買掛締F] "
-
-     xSql = xSql & " ON  [M_企業].[企業CD] = [S_買掛締F].[企業CD]"
-
-	xSql = xSql & " WHERE EXISTS "
-	xSql = xSql & "(SELECT * FROM ("
-	xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE(aplngMstReferType, apblnFlagMaintenanceOnly, aplngLogonShiiresakiCd, "", aplngTenpoKbn, "", "0", "0", xParameterList)
-	xSql = xSql & ") AS WK_店舗"
-	xSql = xSql & " WHERE WK_店舗.企業CD = M_企業.企業CD"
-	xSql = xSql & ") "
-
-
+    If apblnIsChoai Then
+        '帳合仕入先の場合
+        xSql = xSql & "SELECT"
+        xSql = xSql & " [M_企業].[企業CD]"
+        xSql = xSql & ",[M_企業].[企業略称]"
+        xSql = xSql & ",CASE WHEN ? <= MAX([S_買掛締F].[買掛締年月日]) THEN MAX([S_買掛締F].[買掛締年月日]) ELSE NULL END AS 買掛締年月日_最大"
+        Call xParameterList.AddVarchar(xMinDate, 10)
+        xSql = xSql & ",[M_企業仕入先].[仕入先CD]"
+        xSql = xSql & ",[M_企業仕入先].[仕入先略称]"
+        xSql = xSql & " FROM [M_企業仕入先] WITH(NOLOCK)"
+        xSql = xSql & " INNER JOIN [M_企業] WITH(NOLOCK)"
+        xSql = xSql & " ON [M_企業].[企業CD] = [M_企業仕入先].[企業CD]"
+        xSql = xSql & " LEFT JOIN [S_買掛締F] WITH(NOLOCK)"
+        xSql = xSql & " ON [S_買掛締F].[企業CD] = [M_企業仕入先].[企業CD]"
+        xSql = xSql & " AND [S_買掛締F].[仕入先CD] = [M_企業仕入先].[仕入先CD]"
+        xSql = xSql & " WHERE EXISTS ("
+        xSql = xSql & "SELECT * FROM (" & cfGetSelectedTenpoSubQuery_Choai(aplngLogonShiiresakiCd, aplngTenpoKbn, "", xParameterList) & ") AS WK_店舗"
+        xSql = xSql & " WHERE WK_店舗.企業CD = [M_企業仕入先].[企業CD]"
+        xSql = xSql & ")"
+    Else
+        'メーカー仕入先の場合
+        xSql = xSql & "SELECT "
+        xSql = xSql & "  [M_企業].[企業CD],"
+        xSql = xSql & "  [M_企業].[企業略称],"
+        xSql = xSql & "  CASE WHEN '" & xMinDate & "' <= [S_買掛締F].[買掛締年月日_最大] THEN [S_買掛締F].[買掛締年月日_最大] ELSE NULL END "
+        
+        xSql = xSql & " FROM [M_企業] WITH(NOLOCK)"
+        
+        xSql = xSql & " LEFT JOIN ("
+        xSql = xSql & "    SELECT "
+        xSql = xSql & "        [企業CD],"
+        xSql = xSql & "        MAX([買掛締年月日]) AS 買掛締年月日_最大"
+        xSql = xSql & "    FROM [S_買掛締F] WITH(NOLOCK)"
+        xSql = xSql & "    WHERE [仕入先CD] = ? "
+        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    '仕入先CD
+        
+        xSql = xSql & "    GROUP BY [企業CD]"
+        xSql = xSql & " ) [S_買掛締F] "
+        
+        xSql = xSql & " ON  [M_企業].[企業CD] = [S_買掛締F].[企業CD]"
+        
+        xSql = xSql & " WHERE EXISTS "
+        xSql = xSql & "(SELECT * FROM ("
+        xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE(aplngMstReferType, apblnFlagMaintenanceOnly, aplngLogonShiiresakiCd, "", aplngTenpoKbn, "", "0", "0", xParameterList)
+        xSql = xSql & ") AS WK_店舗"
+        xSql = xSql & " WHERE WK_店舗.企業CD = M_企業.企業CD"
+        xSql = xSql & ") "
+    End If
+    
     '画面の選択企業CDの条件
     If (aplngSelKigyoCd <> "0" AND Left(aplngSelKigyoCd,2) <> "0,") Then
         xArray = Split(aplngSelKigyoCd, ",")
@@ -133,9 +156,21 @@ Sub asAjaxMain()
         Next
         xSql = xSql & ")"
     End If
-
-
-    xSql = xSql & " ORDER BY [M_企業].[企業CD]"
+    
+    If apblnIsChoai Then
+        '帳合仕入先の場合
+        xSql = xSql & " GROUP BY"
+        xSql = xSql & " [M_企業].[企業CD]"
+        xSql = xSql & ",[M_企業].[企業略称]"
+        xSql = xSql & ",[M_企業仕入先].[仕入先CD]"
+        xSql = xSql & ",[M_企業仕入先].[仕入先略称]"
+        xSql = xSql & " ORDER BY"
+        xSql = xSql & " [M_企業].[企業CD]"
+        xSql = xSql & ",[M_企業仕入先].[仕入先CD]"
+    Else
+        'メーカー仕入先の場合
+        xSql = xSql & " ORDER BY [M_企業].[企業CD]"
+    End If
     
     Set apDBResult = cfSelectArrayData(xSql, xParameterList, "asAjaxMain(kensakuAjax_KaikakejimeLayer.asp)")
 
@@ -168,22 +203,27 @@ Sub asCreateHtml_KaikakejimeLayer()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
+'*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '************************************************************************
 
 Dim xIdx
 
 Const IDX_KIGYO_NM  = 1
 Const IDX_GETSUDO   = 2
+Const IDX_SHIIRESAKI_NM  = 4
 
 Dim xKaikakejime
 
 %>
-<div id="divMain_Kaikakejime" style="margin-top: 10px;width:400px">
+<div id="divMain_Kaikakejime" style="margin-top: 10px;width:auto">
     <table style="padding: 0px">
     <tr>
         <td class="cell_header cell_center"  width="200px">
             企業名
         </td>
+        <% If apblnIsChoai Then %>
+            <td class="cell_header cell_center" width="200px">受注仕入先名</td>
+        <% End If %>
         <td class="cell_header cell_center"  width="150px" nowrap>
             買掛締最終月度
         </td>
@@ -204,6 +244,11 @@ Dim xKaikakejime
             <td class="cell_field cell_left">
                 <% cwStr(apDBResult.RecordTbl(IDX_KIGYO_NM, xIdx)) %>
             </td>
+            <% If apblnIsChoai Then %>
+                <td class="cell_field cell_left">
+                    <% cwStr(apDBResult.RecordTbl(IDX_SHIIRESAKI_NM, xIdx)) %>
+                </td>
+            <% End If %>
             <td class="cell_field cell_left" nowrap>
                 <% cwStr(xKaikakejime) %>
             </td>

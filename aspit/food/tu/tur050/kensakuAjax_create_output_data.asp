@@ -16,6 +16,7 @@ Response.Clear()
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 17.7.31  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) 請求書・売掛元帳の機能改修 by 力久
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '************************************************************************
 Dim apstrWorkCreateDate_PDF
 
@@ -220,6 +221,7 @@ Function afInsertWork_KensakuJoken()
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -282,6 +284,7 @@ Function afInsertWork_KensakuJoken()
     xSql = xSql & "  , [帳票設定_出力時間] "
     xSql = xSql & "  , [営業所選択ﾌﾗｸﾞ] "
     xSql = xSql & "  , [店舗選択ﾌﾗｸﾞ] "
+    xSql = xSql & "  , [帳合仕入先フラグ] "
 
     xSql = xSql & ") VALUES ( "
     xSql = xSql & "   ?  "
@@ -363,6 +366,13 @@ Function afInsertWork_KensakuJoken()
         Call xParameterList.AddNumeric(0, 1, 0)                         '店舗選択ﾌﾗｸﾞ , numeric(1,0)
     Else
         Call xParameterList.AddNumeric(1, 1, 0)                         '店舗選択ﾌﾗｸﾞ , numeric(1,0)
+    End If
+
+    '帳合仕入先フラグ
+    If apblnIsChoai Then
+        xSql = xSql & " , 1 "
+    Else
+        xSql = xSql & " , 0 "
     End If
 
     xSql = xSql & " ) "
@@ -589,6 +599,7 @@ Function aInsert_LogTable(ByRef rstrShoriId)
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 17.7.31  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) 請求書・売掛元帳の機能改修 by 力久
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '************************************************************************
 Dim xSql
 Dim xParameterList
@@ -1023,7 +1034,7 @@ Dim xMaxColumn
 
         End Select
 
- 
+        If Not (apblnIsChoai And xIdx = IDX_EIGYOSHO) Then '帳合仕入先の場合【営業所名】は登録しない
             'INSERT実行
             Set xDBResult = cfExecuteSql(xSql, xParameterList, "aInsert_LogTable(kensakuAjax_create_output_data.asp)")
             Select Case xDBResult.Code
@@ -1038,6 +1049,7 @@ Dim xMaxColumn
                 Set xParameterList = Nothing
                 Exit Function
             End Select
+        End If
 
     Next
 
@@ -1086,8 +1098,10 @@ Function afUpdateWork_Input_Sub(ByVal vIdx)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
+'*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '************************************************************************
     Dim xlngKigyoCd
+    Dim xlngShiiresakiCd
     Dim xlngOutputFlg
 
     Dim xSql
@@ -1097,6 +1111,7 @@ Function afUpdateWork_Input_Sub(ByVal vIdx)
     afUpdateWork_Input_Sub = False
     
     xlngKigyoCd     = apRequestDataMap.GetLng("lngKigyoCd_" & vIdx, 0)
+    xlngShiiresakiCd = apRequestDataMap.GetLng("lngJuchuShiiresakiCd_" & vIdx, 0)
     xlngOutputFlg   = apRequestDataMap.GetLng("blnOutputFlg_" & vIdx, 0)
     
     Set xParameterList = New ParameterList
@@ -1113,6 +1128,10 @@ Function afUpdateWork_Input_Sub(ByVal vIdx)
     Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(29)
     xSql = xSql & " AND [企業CD] = ?"
     Call xParameterList.AddNumeric(xlngKigyoCd, 8, 0)           '企業CD, numeric(8, 0)
+    If apblnIsChoai Then
+        xSql = xSql & " AND [受注仕入先CD] = ?"
+        Call xParameterList.AddNumeric(xlngShiiresakiCd, 8, 0)  '受注仕入先CD, numeric(8, 0)
+    End If
 
     'UPDATE実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afUpdateWork_Input_Sub(kensakuAjax_create_output_data.asp)")
