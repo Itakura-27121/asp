@@ -1357,7 +1357,7 @@ End Function
 
 Function afCreateSqlFromWhere_ReferenceableTenpo(ByVal vTableName, ByRef rParameterList)
 '************************************************************************
-'*  関数名      : Function afGetSubQuery_KigyoTenpoSyokuzai
+'*  関数名      : Function afCreateSqlFromWhere_ReferenceableTenpo
 '*  機能概要    : 参照可能店舗設定を考慮したWHERE句作成処理
 '*  引数        : vTableName
 '*              : rParameterList
