@@ -43,6 +43,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 14.9.17  タイムアウトの不具合対応4 by 福岡
 '*              : Rev 14.10.3  ロケーション設定のJOIN条件変更(レスポンス改善) by 土井
 '*              : Rev 14.10.22 MonitorLog出力 by 西野
+'*              : Rev 24.1.10  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '************************************************************************
 	'■変数宣言
 	Dim xintJyoken              '表示条件
@@ -248,6 +249,7 @@ Function afIsExistsWorkData()
 '*  更新履歴    : Rev 14.1.14  新規作成 by 内田
 '*              : Rev 14.9.17  タイムアウトの不具合対応4 by 福岡
 '*              : Rev 14.10.3  ロケーション設定のJOIN条件変更(レスポンス改善) by 土井
+'*              : Rev 24.1.10  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -353,6 +355,9 @@ Function afIsExistsWorkData()
         Call csMonitorLog("meisai_ajax_search.asp", "afIsExistsWorkData5")
 	End If
 
+	' 参照可能店舗を考慮する
+	xSql = xSql & afCreateSqlFromWhere_ReferenceableTenpo("S_入出荷予定伝票HF",xParameterList)
+    
     Select Case xlngTanaban
     Case 0      '選択無し
         Call csMonitorLog("meisai_ajax_search.asp", "afIsExistsWorkData6")
@@ -743,6 +748,7 @@ Function afCreateSqlFromWhere(ByVal vMode, ByRef rParameterList)
 '*              : Rev 14.8.5   タイムアウトの不具合対応3 by 福岡
 '*              : Rev 14.9.17  タイムアウトの不具合対応4 by 福岡
 '*              : Rev 14.10.3  ロケーション設定のJOIN条件変更(レスポンス改善) by 土井
+'*              : Rev 24.1.10  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '************************************************************************
 	Dim xSql
 	Dim xArrKigyoCD
@@ -778,6 +784,10 @@ Function afCreateSqlFromWhere(ByVal vMode, ByRef rParameterList)
         Call rParameterList.AddNumeric(xlngKigyoCD, 8, 0)		    '企業CD:Numeric(8, 0)
         Call csMonitorLog("meisai_ajax_search.asp", "afCreateSqlFromWhere3")
 	End If
+
+	' 参照可能店舗を考慮する
+	xSql = xSql & afCreateSqlFromWhere_ReferenceableTenpo("S_入出荷予定伝票HF",rParameterList)
+
 	xSql = xSql & "       ) S_入出荷予定伝票HF "
 	xSql = xSql & " LEFT JOIN S_入出荷予定伝票MF "
 	xSql = xSql & "     ON S_入出荷予定伝票HF.企業CD       = S_入出荷予定伝票MF.企業CD "
@@ -1344,4 +1354,36 @@ Function afGetSubQuery_KigyoTenpoSyokuzai()
 	Call csSQLMonitorLog("meisai_ajax_search.asp", "afGetSubQuery_KigyoTenpoSyokuzai", xSql, "")
 
 End Function
+
+Function afCreateSqlFromWhere_ReferenceableTenpo(ByVal vTableName, ByRef rParameterList)
+'************************************************************************
+'*  関数名      : Function afCreateSqlFromWhere_ReferenceableTenpo
+'*  機能概要    : 参照可能店舗設定を考慮したWHERE句作成処理
+'*  引数        : vTableName
+'*              : rParameterList
+'*  戻り値      : SQL
+'*  備考        :
+'*  更新履歴    : Rev 24.1.10  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） 新規作成 by 白水
+'************************************************************************
+    Dim xSql
+    Call csMonitorLog("meisai_ajax_search.asp", "afCreateSqlFromWhere_ReferenceableTenpo")
+    
+	xSql = ""
+	' 参照可能店舗が存在しない企業を省く
+	xSql = xSql & "     AND NOT EXISTS ("
+	xSql = xSql & "       SELECT * FROM [M_仕入先ユーザ参照不可店舗] WITH(NOLOCK)"
+	xSql = xSql & "       WHERE [M_仕入先ユーザ参照不可店舗].[参照不可企業CD] = [" & vTableName & "].[企業CD]"
+	xSql = xSql & "       AND [M_仕入先ユーザ参照不可店舗].[参照不可店舗CD] IN (0, [" & vTableName & "].[店舗CD])"
+	xSql = xSql & "       AND [M_仕入先ユーザ参照不可店舗].[企業CD] = ?"
+    xSql = xSql & "       AND [M_仕入先ユーザ参照不可店舗].[ﾕｰｻﾞID] = ?"
+	xSql = xSql & " )"
+    Call rParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
+	Call rParameterList.AddVarchar(apstrLogonUserId, 8)		        'ユーザID 
+
+	afCreateSqlFromWhere_ReferenceableTenpo = xSql
+	
+	Call csSQLMonitorLog("meisai_ajax_search.asp", "afCreateSqlFromWhere_ReferenceableTenpo", xSql, "")
+
+End Function
+
 %>
