@@ -234,8 +234,7 @@ Function selectExistHacchuGroupFlg()
     selectExistHacchuGroupFlg = False
 	Set xParameterList = New ParameterList
 	
-	xSql = "SELECT"
-	xSql = xSql & " COUNT(*) AS 発注グループ利用企業件数"
+	xSql = "SELECT *"
 	xSql = xSql & " FROM [M_企業仕入先] WITH(NOLOCK)" 
 	xSql = xSql & " WHERE [M_企業仕入先].[仕入先CD] = ?"
     xSql = xSql & "   AND [M_企業仕入先].[ﾄｰﾎｰ発注グループ利用ﾌﾗｸﾞ] = 1"
@@ -243,10 +242,10 @@ Function selectExistHacchuGroupFlg()
 	
 	Select Case cfMkArraySearchData_Param(xSql, xParameterList, rListCnt, rListTbl, "selectExistHacchuGroupControlFlg(meisai_vbs.asp)", apstrLogName, apblnConst_DebugMode)
 	Case SQL_SUCCESS
-        If rListTbl(0, 0) > 0 Then
-	        apEigyoshoResultFlg = True
-        End If
-		selectExistHacchuGroupFlg = True
+        apEigyoshoResultFlg = True
+    	selectExistHacchuGroupFlg = True
+    Case SQL_DATA_NONE
+	    selectExistHacchuGroupFlg = True
 	Case Else
 	End Select
 	Set xParameterList = Nothing
