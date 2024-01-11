@@ -217,4 +217,38 @@ Function selectExistAllEigyoshoControlFlg()
 	Set xParameterList = Nothing
 
 End Function
+
+Function selectExistHacchuGroupFlg()
+    '************************************************************************
+    '*  関数名      : Function selectExistHacchuGroupFlg()
+    '*  機能概要    : 発注グループを利用するかどうか判定
+    '*  引数        : なし
+	'*  戻り値      : True/False
+    '*  備考        : 
+	'*  更新履歴    : Rev 24.1.11  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 森口
+    '************************************************************************
+	Dim xSql
+	Dim xParameterList
+    Dim rListTbl()
+    Dim rListCnt
+    selectExistHacchuGroupFlg = False
+	Set xParameterList = New ParameterList
+	
+	xSql = "SELECT *"
+	xSql = xSql & " FROM [M_企業仕入先] WITH(NOLOCK)" 
+	xSql = xSql & " WHERE [M_企業仕入先].[仕入先CD] = ?"
+    xSql = xSql & "   AND [M_企業仕入先].[ﾄｰﾎｰ発注グループ利用ﾌﾗｸﾞ] = 1"
+	Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)			'仕入先CD:Numeric(8, 0)
+	
+	Select Case cfMkArraySearchData_Param(xSql, xParameterList, rListCnt, rListTbl, "selectExistHacchuGroupControlFlg(meisai_vbs.asp)", apstrLogName, apblnConst_DebugMode)
+	Case SQL_SUCCESS
+        apEigyoshoResultFlg = True
+    	selectExistHacchuGroupFlg = True
+    Case SQL_DATA_NONE
+	    selectExistHacchuGroupFlg = True
+	Case Else
+	End Select
+	Set xParameterList = Nothing
+
+End Function
 %>

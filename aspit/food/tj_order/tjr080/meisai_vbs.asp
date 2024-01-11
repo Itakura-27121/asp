@@ -20,6 +20,7 @@ Sub asInitialize_Meisai()
 '*              : Rev 19.7.10  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 19.9.11  No.19_024  納品明細書の検索項目追加2(s-1003) by 藤本
 '*              : Rev 23.4.28 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*              : Rev 24.1.11 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 森口
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -60,6 +61,12 @@ Sub asInitialize_Meisai()
 
     '営業所無しユーザ全営業所操作フラグの取得
     If Not selectExistAllEigyoshoControlFlg() Then
+        apintDefault_ErrCd = 99
+        Exit Sub
+    End If
+
+    'ﾄｰﾎｰ発注グループ利用ﾌﾗｸﾞの取得
+    If Not selectExistHacchuGroupFlg() Then
         apintDefault_ErrCd = 99
         Exit Sub
     End If
