@@ -10,6 +10,7 @@
 '*                  : Rev 15.3.18  「FlagKeepSelected」のマルチセレクト時バグを修正 by 吉村
 '*                  : Rev 17.9.25  No.17_040 タイムアウトを無効化 by 鈴木
 '*                  : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190）「(ID名)_IdEigyoshoSelect」を追加 by 吉村
+'*                  : Rev 23.12.19 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263）「(ID名)_IsChoai」を追加 by 廣瀬
 '************************************************************************
 
 Sub csIncludeTenpoSelectHeader_Shiiresaki(ByVal vstrSelectBoxId, ByVal vblnDebugMode)
@@ -40,6 +41,7 @@ Sub csIncludeTenpoSelectHeader_Shiiresaki(ByVal vstrSelectBoxId, ByVal vblnDebug
 '*              : Rev 16.1.13  選択無し表示ラベル変更対応 by 鈴木
 '*              : Rev 17.9.25  No.17_040　タイムアウトを無効化 by 鈴木
 '*              : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190）「(ID名)_IdEigyoshoSelect」を追加 by 吉村
+'*              : Rev 23.12.19 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263）「(ID名)_IsChoai」を追加 by 廣瀬
 '************************************************************************
 '■定数（Ajaxタイムアウト(msec)）
 Const X_CON_AJAX_TIMEOUT = 0
@@ -58,6 +60,7 @@ Dim xId_NoSelectLabelType
 Dim xId_FlagTenpoTanka
 Dim xId_FlagHacchuBunrui
 Dim xId_ValueType
+Dim xId_IsChoai
 Dim xId_IdEigyoshoSelect
 Dim xId_IdKigyoSelect
 Dim xId_FlagKeepSelected
@@ -68,6 +71,7 @@ Dim xId_ThisTenpoKubun
 	xId_FlagTenpoTanka		= xId_SelectBox & "_FlagTenpoTanka"
 	xId_FlagHacchuBunrui	= xId_SelectBox & "_FlagHacchuBunrui"
 	xId_ValueType			= xId_SelectBox & "_ValueType"
+	xId_IsChoai				= xId_SelectBox & "_IsChoai"
 	xId_IdEigyoshoSelect	= xId_SelectBox & "_IdEigyoshoSelect"
 	xId_IdKigyoSelect		= xId_SelectBox & "_IdKigyoSelect"
 	xId_FlagKeepSelected	= xId_SelectBox & "_FlagKeepSelected"
@@ -81,6 +85,7 @@ Dim xAg_NoSelectLabelType
 Dim xAg_FlagTenpoTanka
 Dim xAg_FlagHacchuBunrui
 Dim xAg_ValueType
+Dim xAg_IsChoai
 Dim xAg_IdEigyoshoSelect
 Dim xAg_IdKigyoSelect
 Dim xAg_FlagKeepSelected
@@ -97,6 +102,7 @@ Dim xAg_LoadFlag			'ロード中フラグ
 	xAg_FlagTenpoTanka		= "ag_" & xId_SelectBox & "_FlagTenpoTanka"
 	xAg_FlagHacchuBunrui	= "ag_" & xId_SelectBox & "_FlagHacchuBunrui"
 	xAg_ValueType			= "ag_" & xId_SelectBox & "_ValueType"
+	xAg_IsChoai				= "ag_" & xId_SelectBox & "_IsChoai"
 	xAg_IdEigyoshoSelect	= "ag_" & xId_SelectBox & "_IdEigyoshoSelect"
 	xAg_IdKigyoSelect		= "ag_" & xId_SelectBox & "_IdKigyoSelect"
 	xAg_FlagKeepSelected	= "ag_" & xId_SelectBox & "_FlagKeepSelected"
@@ -118,6 +124,7 @@ var <% = xAg_NoSelectLabelType	%> = "<% = G_CON_NOSELECT_LABEL_TYPE_DEFAULT %>";
 var <% = xAg_FlagTenpoTanka		%> = "9";
 var <% = xAg_FlagHacchuBunrui	%> = "0";
 var <% = xAg_ValueType			%> = "<% = G_CON_S_TENPO_SELECT_VALUE_TYPE_CODE %>";
+var <% = xAg_IsChoai			%> = "0";
 var <% = xAg_IdEigyoshoSelect	%> = "";
 var <% = xAg_IdKigyoSelect		%> = "";
 var <% = xAg_FlagKeepSelected	%> = "0";
@@ -158,6 +165,7 @@ function cfInitialze_Select_<% = xId_SelectBox %>() {
 		if ($("#<% = xId_FlagTenpoTanka		%>").size() != 0) {<% = xAg_FlagTenpoTanka		%> = $("#<% = xId_FlagTenpoTanka	%>").val();}
 		if ($("#<% = xId_FlagHacchuBunrui	%>").size() != 0) {<% = xAg_FlagHacchuBunrui	%> = $("#<% = xId_FlagHacchuBunrui	%>").val();}
 		if ($("#<% = xId_ValueType			%>").size() != 0) {<% = xAg_ValueType			%> = $("#<% = xId_ValueType			%>").val();}
+		if ($("#<% = xId_IsChoai			%>").size() != 0) {<% = xAg_IsChoai				%> = $("#<% = xId_IsChoai			%>").val();}
 		if ($("#<% = xId_IdEigyoshoSelect	%>").size() != 0) {<% = xAg_IdEigyoshoSelect	%> = $("#<% = xId_IdEigyoshoSelect	%>").val();}
 		if ($("#<% = xId_IdKigyoSelect		%>").size() != 0) {<% = xAg_IdKigyoSelect		%> = $("#<% = xId_IdKigyoSelect		%>").val();}
 		if ($("#<% = xId_FlagKeepSelected	%>").size() != 0) {<% = xAg_FlagKeepSelected	%> = $("#<% = xId_FlagKeepSelected	%>").val();}
@@ -301,6 +309,7 @@ function cfLoadSelect_<% = xId_SelectBox %>() {
 			, intFlgTenpoTanka			: <% = xAg_FlagTenpoTanka %>
 			, intFlgHacchuBunrui		: <% = xAg_FlagHacchuBunrui %>
 			, intValueType				: <% = xAg_ValueType %>
+			, intIsChoai				: <% = xAg_IsChoai %>
 			, blnDebugMode				: "<% = vblnDebugMode %>"
 			, intDefaultDBConnection	: "<% = agintDefaultDBConnection %>"
 			}
