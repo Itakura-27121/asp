@@ -64,6 +64,12 @@ Sub asInitialize_Meisai()
         Exit Sub
     End If
 
+    'ﾄｰﾎｰ発注グループ利用ﾌﾗｸﾞの取得
+    If Not selectExistHacchuGroupFlg() Then
+        apintDefault_ErrCd = 99
+        Exit Sub
+    End If
+
     '配送ルートグループ・配送ルートリストの取得
     Dim xEigyoshoCd
     If apEigyoshoResultFlg Then
