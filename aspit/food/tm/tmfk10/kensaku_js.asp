@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.11.21 No.17_067 TEC_POS サーバ優先時の仕様変更(s-721) by 吉村み
 '*              : Rev 21.11.2  No.215 スマレジとの売上連携対応（s-1091） by 西野
 '*              : Rev 22.7.8  V2A9-395 売上データ取込設定複写時に機種名の設定がない場合チェックを省く(help-7979) by 川上
+'*              : Rev 24.1.10 V2A9-999 スマレジ　エラー事象対応について(help-10772) by 横尾
 '************************************************************************
 
 
@@ -1093,7 +1094,8 @@ function afValidateCopyAtOneTimeLayer_Commit(){
         case <% cwStr(P_CON_POSTYPE_FOODADDRESS) %>:
         case <% cwStr(P_CON_POSTYPE_CXD) %>:
         case <% cwStr(P_CON_POSTYPE_DEJIJAPAN) %>:
-            <% 'シャープ、FA、CXD、デジジャパン時のみ実施' %>
+        case <% cwStr(P_CON_POSTYPE_SUMAREG) %>:
+            <% 'シャープ、FA、CXD、デジジャパン、スマレジ時のみ実施' %>
             
             <% '端末番号／POS店舗コードの名称確定' %>
             var xstrNameTanmatsuOrPosTenpo = "";
