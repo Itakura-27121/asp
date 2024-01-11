@@ -16,6 +16,7 @@
 '*  機能概要        : 店舗検索レイヤー(仕入先ログイン用)の検索処理を行う
 '*  備考            : 
 '*  更新履歴        : Rev 13.9.25  仕入先ログイン用追加 新規作成 by 吉村
+'*                 : Rev 23.12.19 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 廣瀬
 '************************************************************************
 	'■変数宣言
 	'・引継パラメータ
@@ -43,6 +44,7 @@
 	Dim xstrSecond				'二番目のレイヤの場合"Second"
 	Dim xintValueType			'値の持ち方（100:店舗CD、101:企業CD8桁+店舗CD4桁、その他:エラー）
 	Dim xblnDebugMode			'デバッグモードフラグ
+	Dim xintIsChoai             '帳合先フラグ
 	'・その他
 	Dim objBASP
 	Dim xDataListCnt
@@ -91,6 +93,7 @@ Sub asMain()
 	xstrSecond					= cfRequestToCStr("strSecond")
 	xintValueType				= cfRequestToCInt("intValueType", G_CON_S_TENPO_SELECT_VALUE_TYPE_CODE)
 	xblnDebugMode				= (cfRequestToCStr("blnDebugMode") = "True")
+	xintIsChoai                 = cfRequestToCInt("intIsChoai", 0)
 	agintDefaultDBConnection	= cfRequestToCInt("intDefaultDBConnection", G_CON_DBCONNECTION_STANDARD)
 	If xstrCodeFrom = "" Then
 		xstrCodeFrom = "0"
@@ -121,7 +124,11 @@ Sub asMain()
 		xSql = xSql & " FROM [M_店舗] WITH(NOLOCK)"
 		xSql = xSql & " INNER JOIN "
 		xSql = xSql & "("
-		xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE(xintMstReferType, xblnFlagMaintenanceOnly, xlngLogonShiiresakiCd, xintLogonEigyoshoCd, xintTenpoKubun, xstrKitenDay, xlngSelKigyoCd, "0", xParameterList)
+		If xintIsChoai = 1 Then
+			xSql = xSql & cfGetSelectedTenpoSubQuery_Choai(xlngLogonShiiresakiCd, xintTenpoKubun, xstrKitenDay, xParameterList)
+		Else
+			xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE(xintMstReferType, xblnFlagMaintenanceOnly, xlngLogonShiiresakiCd, xintLogonEigyoshoCd, xintTenpoKubun, xstrKitenDay, xlngSelKigyoCd, "0", xParameterList)
+		End If
 		xSql = xSql & ") AS WK_店舗"
 		xSql = xSql & " ON WK_店舗.企業CD = [M_店舗].[企業CD]"
 		xSql = xSql & " AND WK_店舗.店舗CD = [M_店舗].[店舗CD]"

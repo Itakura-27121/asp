@@ -11,6 +11,7 @@
 '*                  : Rev 15.3.18  表示外の選択状態まで変わってしまうバグの修正 by 吉村
 '*                  : Rev 17.9.25  No.17_040 タイムアウトを無効化 by 鈴木
 '*                  : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190）「(ID名)_IdEigyoshoSelect」を追加 by 吉村
+'*                  : Rev 23.12.19 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263）「(ID名)_IsChoai」を追加 by 廣瀬
 '************************************************************************
 
 Sub csIncludeTenpoSearchHeader_Shiiresaki(ByVal vblnIsSecond, ByVal vblnDebugMode)
@@ -23,6 +24,7 @@ Sub csIncludeTenpoSearchHeader_Shiiresaki(ByVal vblnIsSecond, ByVal vblnDebugMod
 '*  更新履歴    : Rev 13.9.25  仕入先ログイン用追加 新規作成 by 吉村
 '*              : Rev 17.9.25  No.17_040 タイムアウトを無効化 by 鈴木
 '*              : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190）「(ID名)_IdEigyoshoSelect」を追加 by 吉村
+'*              : Rev 23.12.19 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263）「(ID名)_IsChoai」を追加 by 廣瀬
 '************************************************************************
 '■定数（Ajaxタイムアウト(msec)）
 Const X_CON_AJAX_TIMEOUT = 0
@@ -45,6 +47,7 @@ var agTenpoSearch<% = xSecond %>_Shiiresaki_FlagNoSelect = "1";
 var agTenpoSearch<% = xSecond %>_Shiiresaki_BunsekiGroup  = "0";
 var agTenpoSearch<% = xSecond %>_Shiiresaki_FlgTenpoTanka = "9";
 var agTenpoSearch<% = xSecond %>_Shiiresaki_FlgHacchuBunrui = "0";
+var agKigyoSearch<% = xSecond %>_Shiiresaki_IsChoai = "0";
 <%'検索用パラメータ'%>
 var agTenpoSearch<% = xSecond %>_Shiiresaki_DispMaxCnt;
 var agTenpoSearch<% = xSecond %>_Shiiresaki_CodeFrom;
@@ -63,6 +66,10 @@ $(function(){
         var _IdEigyoshoSelect = agTenpoSearch<% = xSecond %>_Shiiresaki_Id_SelectBox + "_IdEigyoshoSelect";
         if ($("#" + _IdEigyoshoSelect).size() != 0) {
             agTenpoSearch<% = xSecond %>_Shiiresaki_Id_EigyoshoSelect = $("#" + _IdEigyoshoSelect).val();
+        }
+		var _IsChoai = agTenpoSearch<% = xSecond %>_Shiiresaki_Id_SelectBox + "_IsChoai";
+        if ($("#" + _IsChoai).size() != 0) {
+            agTenpoSearch<% = xSecond %>_Shiiresaki_IsChoai = $("#" + _IsChoai).val();
         }
 		if ($(this).children(".Id_KigyoSelect").size()  != 0) {agTenpoSearch<% = xSecond %>_Shiiresaki_Id_KigyoSelect  = $(this).children(".Id_KigyoSelect").val();}
 		if ($(this).children(".Id_BunsekiGroup").size() != 0) {agTenpoSearch<% = xSecond %>_Shiiresaki_Id_BunsekiGroup = $(this).children(".Id_BunsekiGroup").val();}
@@ -235,6 +242,7 @@ function cfExecuteTenpoSearch<% = xSecond %>_Shiiresaki(vPageHoukou, vRcdNumber)
 			, intValueType				: agTenpoSearch<% = xSecond %>_Shiiresaki_ValueType
 			, blnDebugMode				: "<% = vblnDebugMode %>"
 			, intDefaultDBConnection	: "<% = agintDefaultDBConnection %>"
+			, intIsChoai				: agTenpoSearch<% = xSecond %>_Shiiresaki_IsChoai
 			}
 		  , function(text, status) {cfExecuteTenpoSearch<% = xSecond %>_Shiiresaki_CallBack(text, status);}
 		);
