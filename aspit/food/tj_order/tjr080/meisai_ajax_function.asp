@@ -15,6 +15,7 @@ Response.Charset = "Shift_JIS"
 '*                  : Rev 23.4.28  V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '*                  : Rev 23.6.8  V2A9-72 FC請求の適格請求書対応（s-1017） by 鷺山
 '*                  : Rev 23.7.3  V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
+'*                  : Rev 24.1.11 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 森口
 '************************************************************************
 
 Function afGetShiiresakiHacchuKubun(Byref rShiiresakiHacchuKubun)
@@ -375,6 +376,7 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
 '*              : Rev 23.4.28  V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '*              : Rev 23.6.8  V2A9-72 FC請求の適格請求書対応（s-1017） by 鷺山
 '*              : Rev 23.7.3  V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
+'*              : Rev 24.1.11 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 森口
 '************************************************************************
     Dim xSql
     Dim xTemp
@@ -913,6 +915,17 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
         xSql = xSql & "       AND [M_配送ﾙｰﾄﾊﾟﾀｰﾝ].[店舗CD]   = [TBL_HF].[店舗CD] "
         xSql = xSql & "   ) "
     End If
+
+    ' 参照不可店舗を除く
+	xSql = xSql & "     AND NOT EXISTS ("
+	xSql = xSql & "       SELECT * FROM [M_仕入先ユーザ参照不可店舗] WITH(NOLOCK)"
+	xSql = xSql & "       WHERE [M_仕入先ユーザ参照不可店舗].[参照不可企業CD] = [TBL_HF].[企業CD]"
+	xSql = xSql & "       AND [M_仕入先ユーザ参照不可店舗].[参照不可店舗CD] IN (0, [TBL_HF].[店舗CD])"
+	xSql = xSql & "       AND [M_仕入先ユーザ参照不可店舗].[企業CD] = ?"
+    Call rParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
+    xSql = xSql & "       AND [M_仕入先ユーザ参照不可店舗].[ﾕｰｻﾞID] = ?"
+    Call rParameterList.AddVarchar(apstrLogonUserId, 8)		        'ユーザID 
+	xSql = xSql & " )"
 	
 	afCreateSearchSubQuery = xSql
     
