@@ -98,6 +98,7 @@ Dim xOptionTbl()
 		xSql = xSql & " (SELECT * FROM [M_仕入先ユーザ参照不可店舗] WITH(NOLOCK)"
 		xSql = xSql & "   WHERE [M_仕入先ユーザ参照不可店舗].[参照不可企業CD] = [M_店舗仕入先選択].[企業CD]"
 		xSql = xSql & "     AND [M_仕入先ユーザ参照不可店舗].[参照不可店舗CD] IN (0, [M_店舗仕入先選択].[店舗CD])"
+		xSql = xSql & "     AND [M_仕入先ユーザ参照不可店舗].[企業CD] = " & Session("Wk_ComCd")
 		xSql = xSql & "     AND [M_仕入先ユーザ参照不可店舗].[ﾕｰｻﾞID] = '" & Session("LogonId") & "'"
 		xSql = xSql & " )"
 		xSql = xSql & " GROUP BY M_店舗仕入先選択.企業CD,M_企業.企業略称"
