@@ -13,6 +13,7 @@
 '*         　　     : Rev 14.4.22 出荷訂正(新OR旧)画面起動判断処理追加 by 西野
 '*                  : Rev 14.10.16 違算消込制御変更 by 西野
 '*  　　　　　　　  : 2019/05/27 Rev 19.5.27 No.18_015 軽減税率対応(s-57) by 石川
+'*				    : 2024/01/11 Rev 24.1.11 V2A9-861トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
 '************************************************************************
 %>
 <%
@@ -289,6 +290,7 @@ function ajIsanTorikeshi(){
         <input type="hidden" name="kigyoCode" value="<%=Request("KigyoCd")%>">
         <input type="hidden" name="denpyoNumber" value="<%=Request("DenpyoNo")%>">
 		<input type="hidden" name="popup" value="1">
+		<input type="hidden" name="isChoai" value="<%=Request("isChoai") %>">
 	</form>
 <% 
 	End If

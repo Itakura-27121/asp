@@ -3,7 +3,7 @@
 <%
 '************************************************************************
 '*  ファイル名　  : meisai.asp
-'*  版数　　　　　: 004
+'*  版数　　　　　: 008
 '*  機能概要　　　: 明細画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/01/23 Ver 001 版数を001とする  by 林田
@@ -13,6 +13,7 @@
 '*  　　　　　　　: 2011/09/16 Rev 11.9.16 金額非表示対応 by y.ikematsu
 '*  　　　　　　　: 2019/05/27 Rev 19.5.27 No.18_015 軽減税率対応(s-57) by 石川
 '*				 : Rev 23.4.19 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*				 : Rev 24.1.11 V2A9-861トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
 '************************************************************************
 %>
 <%
@@ -38,6 +39,7 @@
 	Dim agintKingakuKubn			'画面金額表示区分
 	Dim agintKingaku				'金額表示区分
     Dim agintOldFlg                 'レイアウト表示制御フラグ (0=新レイアウト 1=旧レイアウト)
+    Dim agintChoaiFlg               '帳合仕入先フラグ
 
 	Const CON_COLOR_NOSYUKKA = "LightGrey"
 	Const CON_COLOR_NOKENPIN = "Khaki"
@@ -67,7 +69,7 @@ var SubWin
 
 //ウインドウを開く・データセット
 //※精算仕入日を追加
-function asOpenWin(apstrMoji1,apstrMoji2,apstrMoji3,apstrMoji4,apstrMoji5,apstrMoji6,apstrMoji7,apstrMoji8,apstrMoji9,apstrMoji10,apstrMoji11,apstrMoji12)
+function asOpenWin(apstrMoji1,apstrMoji2,apstrMoji3,apstrMoji4,apstrMoji5,apstrMoji6,apstrMoji7,apstrMoji8,apstrMoji9,apstrMoji10,apstrMoji11,apstrMoji12,apstrMoji13,apstrMoji14,apstrChoaiFlg)
 {
 
     SubWin = window.open("../guf020/default.asp?hdnSiireCD=" + apstrMoji1 + 
@@ -81,7 +83,10 @@ function asOpenWin(apstrMoji1,apstrMoji2,apstrMoji3,apstrMoji4,apstrMoji5,apstrM
     "&hdnKingakuKbn=" + apstrMoji9 +
     "&hdnKingakuHyoji=" + apstrMoji10 +
     "&hdnSaiZeinuki=" + apstrMoji11 +
-    "&hdnSaiTax=" + apstrMoji12 
+    "&hdnSaiTax=" + apstrMoji12 +
+    "&hdnJuchushiiresakiCD=" + apstrMoji13 +
+    "&hdnJuchuEigyoshoCD=" + apstrMoji14 +
+    "&isChoai=" + apstrChoaiFlg
     ,"SubWin2"
     ,"Width=789,Height=545,toolbar=no,menubar=no,scrollbar=no,status=no,location=no,resizable=yes");
 //	SubWin.moveTo(0,0);
@@ -227,6 +232,8 @@ Sub asDataSet()
 		agintKingaku = 0
 	end if
 
+    '帳合先フラグ
+    agintChoaiFlg = Request("isChoai")
 
 End sub
 %>
@@ -326,7 +333,8 @@ Sub asMeisaiHTML()
 			   aglngSiiresakiCd & "," & _
 			   aglngSiiresakiEigyoCd & ",'" & _
 			   agstrNouhinbiF & "','" & _
- 			   agstrNouhinbiT & "'," & agintHyoujiList & "," & agintKingaku
+ 			   agstrNouhinbiT & "'," & agintHyoujiList & "," & agintKingaku & "," & _
+               Request("isChoai")
 	'検索データの取得
 	agblnResultFlg = cfMkSearchTbl(agstrSql,agintKensakuHoukou,Cint(agintHyoujiKensu),agintRcdNum,aglngTotalData,agstrTblData,True)
 	select case agblnResultFlg
@@ -492,6 +500,7 @@ Sub asEditHTML()
 			<INPUT type="hidden" name="hidHyoujiList" value=<% = agintHyoujiList %>>
 			<INPUT type="hidden" name="radKingakuHyojiKubn" value="<%=Request("radKingakuHyojiKubn")%>">
 			<INPUT type="hidden" name="hidSiiresakiEigyoCd" value=<% = aglngEigyoshoCd %>>
+			<INPUT type="hidden" name="isChoai" value=<%=Request("isChoai")%>>
 		</FORM>
 		
 
@@ -502,7 +511,8 @@ Sub asEditHTML()
 			<INPUT type="hidden" name="hdnNouhinbi">			
 			<INPUT type="hidden" name="hdnDenpyoNo">			
 			<INPUT type="hidden" name="hdnSai">			
-			<INPUT type="hidden" name="hdnKingakuKbn">		
+			<INPUT type="hidden" name="hdnKingakuKbn">
+            <INPUT type="hidden" name="isChoai" value=<%=Request("isChoai")%>>	
 		</form>
 	</table>
 
@@ -554,6 +564,14 @@ Sub asKekkaTbl()
 			<td noWrap width="70px" bgcolor=<% = SELLING_TABLE_TITLE %> 
 											ALIGN="center"><font color="white">伝票番号</font>
 			</td>
+            <% if agintChoaiFlg = 1 Then %>
+                <td noWrap width="70px" bgcolor=<% = SELLING_TABLE_TITLE %> 
+											    ALIGN="center"><font color="white">受注仕入先名</font>
+			    </td>
+                <td noWrap width="70px" bgcolor=<% = SELLING_TABLE_TITLE %> 
+											    ALIGN="center"><font color="white">受注営業所名</font>
+			    </td>
+            <% end if %>
             <% if agintOldFlg = 1 Then %>
 			    <td noWrap width="70px" bgcolor=<% = SELLING_TABLE_TITLE %> 
 											    ALIGN="center"><font color="white">出荷金額</font>
@@ -669,10 +687,23 @@ Sub asKekkaTbl()
 													'<%=agstrTblData(17,apintCounter)%>',
 													'<%=agintKingakuKubn%>','<%=xDispKingaku%>',
                                                     '<%=agstrTblData(23,apintCounter)%>',
-                                                    '<%=agstrTblData(24,apintCounter)%>');">
+                                                    '<%=agstrTblData(24,apintCounter)%>',
+                                                    '<%=agstrTblData(25,apintCounter)%>',
+                                                    '<%=agstrTblData(26,apintCounter)%>',
+                                                    '<%=agintChoaiFlg%>',);">
 													<%= agstrTblData(3,apintCounter) %>
 					</a>
 				</td>
+                <% if agintChoaiFlg = 1 Then %>
+                	    <!-- 受注仕入先名 -->			
+				    <td bgcolor=<% = agstrColor %> 
+									    ALIGN="left"><%= cfSetSpace(agstrTblData(27,apintCounter)) %>
+				    </td>
+                        <!-- 受注営業所名 -->			
+				    <td bgcolor=<% = agstrColor %> 
+									    ALIGN="left"><%= cfSetSpace(agstrTblData(28,apintCounter)) %>
+				    </td>
+                <% end if %>
                 <% if agintOldFlg = 1 Then %>
 					<!-- 出荷金額 -->			
 					<td noWrap bgcolor=<% = agstrColor %> 

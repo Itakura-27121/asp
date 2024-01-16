@@ -12,7 +12,7 @@
 <%
 '************************************************************************
 '*  ファイル名      : meisai.asp
-'*  版数            : 001
+'*  版数            : 008
 '*  機能概要        : 売掛伝票明細情報を表示
 '*  備考            :
 '*  更新履歴        : 2001/01/23 Ver 001 版数を001とする  by 林田
@@ -22,6 +22,7 @@
 '*                  : 2010/07/27 Ver 10.7.27 金額表示区分追加　by 樋野
 '*  　　　　　　    : 2011/09/20 Rev 11.9.20 金額非表示対応 by y.ikematsu
 '*  　　　　　　　  : 2019/05/27 Rev 19.5.27 No.18_015 軽減税率対応(s-57) by 石川
+'*				    : 2024/01/11 Rev 24.1.11 V2A9-861トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
 '************************************************************************
 %>
 <html>
@@ -70,6 +71,9 @@ Dim agstrTblData()	'検索結果データ(売掛明細照合)
 Dim apstrKingakuHyojiFlg '金額表示ﾌﾗｸﾞ
 ' --- add end Rev 11.9.20 ---
 Dim agintReducedTaxStartFlg '軽減税率開始ﾌﾗｸﾞ
+' --- add end Rev 24.1.11 ---
+Dim agintChoaiFlg       '帳合フラグ
+Dim agstrJuchuShiire    '受注仕入先コード
 
 	Call asTimerHtmlCommentStart
 	Call asMain
@@ -78,7 +82,7 @@ Dim agintReducedTaxStartFlg '軽減税率開始ﾌﾗｸﾞ
 Sub asMain()
 '************************************************************************
 '*  関数名      : Sub asMain()
-'*  版数        : 001
+'*  版数        : 006
 '*  機能概要    : メイン処理
 '*  引数        : 無し
 '*  戻り値      : 無し
@@ -88,6 +92,7 @@ Sub asMain()
 '*              : 2006/10/13 Ver 6.10.13 違算消込機能追加 by T.Yoshimura
 '*              : 2010/07/27 Ver 10.7.27 金額表示区分追加 by 樋野
 '*  　　　　　　: 2011/09/20 Rev 11.9.20 金額非表示対応 by y.ikematsu
+'*				: 2024/01/11 Rev 24.1.11 V2A9-861トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
 '************************************************************************
 Dim xSql
 Dim xRecCont
@@ -105,6 +110,12 @@ Dim xIdx
 	if agstrKingakuKbn = "" then
 		agstrKingakuKbn = 0
 	end if
+    if Request("isChoai") = "1" then
+        agintChoaiFlg = 1
+    else
+        agintChoaiFlg = 0
+    end if
+    agstrJuchuShiire = Request("juchuShiiresakiCD")
 ' --- add sta Rev 11.9.20 ---
 	apstrKingakuHyojiFlg = Request("KingakuHyoji")
 ' --- add end Rev 11.9.20 ---
@@ -121,7 +132,14 @@ Dim xIdx
 	Else
 		'@@@@@@@@@@@@@@@@@@@@@@ ４-1．売掛明細照合
 		asTimeCheckPoint("売掛明細照合前")
-		xSql = afGetMeisaiShougouSQL(CLng(agstrKigyo),CLng(agstrTenpo),CLng(agstrSiire),CLng(agstrDenpyoNo))
+        Dim xShiireCD
+        if agintChoaiFlg = 1 then
+            xShiireCD = CLng(agstrJuchuShiire)
+        else
+            xShiireCD = CLng(agstrSiire)
+        end if
+
+		xSql = afGetMeisaiShougouSQL(CLng(agstrKigyo),CLng(agstrTenpo),xShiireCD,CLng(agstrDenpyoNo))
 		'検索データの取得
 		'Response.Write vbCRLF & "<textarea name=""debug"" cols=""60"" rows=""8"">" & xSql & "</textarea>"
 		'Response.End

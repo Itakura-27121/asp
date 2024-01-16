@@ -16,6 +16,7 @@
 '*				    : Rev 14.10.16 違算消込制御の買掛締ﾁｪｯｸTBL変更 by 西野
 '*  　　　　　　　  : 2019/05/27 Rev 19.5.27 No.18_015 軽減税率対応(s-57) by 石川
 '*  　　　　　　　  : 2020/01/23 Rev 20.1.23 No.34 店舗価格、本部価格の表示の改修（s-1014) by 田中
+'*				    : 2024/01/11 Rev 24.1.11 V2A9-861トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
 '************************************************************************
 %>
 <%
@@ -57,6 +58,12 @@ Sub asMain()
     Dim xIntOldFlg
     xIntOldFlg = afIsMode()
 
+    Dim xIntChoaiFlg
+    xIntChoaiFlg = 0
+    if Request("isChoai") = "1" then
+        xIntChoaiFlg = 1
+    end if
+
 	Dim xListAsp
 	xListAsp = "list.asp?KigyoCD=" & Request("hdnKigyoCD")			'企業CD
 	xListAsp = xListAsp & "&TenpoCD=" & Request("hdnTenpoCD")		'店舗CD
@@ -71,12 +78,19 @@ Sub asMain()
     xListAsp = xListAsp & "&hdnSaiZeinuki=" & Request("hdnSaiZeinuki")  '差異税抜金額
     xListAsp = xListAsp & "&hdnSaiTax=" & Request("hdnSaiTax")	        '差異消費税
     xListAsp = xListAsp & "&hdnOldFlg=" & xIntOldFlg	        'レイアウト表示制御フラグ
+' --- add end Rev 24.1.11 ---
+    xListAsp = xListAsp & "&isChoai=" & xIntChoaiFlg		                        '帳合フラグ
+    xListAsp = xListAsp & "&juchuShiiresakiCD=" & Request("hdnJuchuShiiresakiCD")   '受注仕入先CD
+    xListAsp = xListAsp & "&juchuEigyoshoCD=" & Request("hdnJuchuEigyoshoCD")       '受注営業所CD
+
 	Dim xCommandAsp
 	xCommandAsp = "command.asp?KigyoCD=" & Request("hdnKigyoCD")		'企業CD
 	xCommandAsp = xCommandAsp & "&TenpoCD=" & Request("hdnTenpoCD")		'店舗CD
 	xCommandAsp = xCommandAsp & "&DenpyoNo=" & Request("hdnDenpyoNo")	'伝票番号
 	xCommandAsp = xCommandAsp & "&SaiKingaku=" & Request("hdnSai")		'差異金額
 	xCommandAsp = xCommandAsp & "&hdnOldFlg=" & xIntOldFlg	        'レイアウト表示制御フラグ
+' --- add end Rev 24.1.11 ---
+    xCommandAsp = xCommandAsp & "&isChoai=" & xIntChoaiFlg 
 
 	Dim xMeisaiAsp
 	xMeisaiAsp = "meisai.asp?KigyoCD=" & Request("hdnKigyoCD")			'企業CD
@@ -87,12 +101,24 @@ Sub asMain()
 	xMeisaiAsp = xMeisaiAsp & "&KingakuHyoji=" & Request("hdnKingakuHyoji") '金額表示ﾌﾗｸﾞ
 ' --- add end Rev 11.9.20 ---   
     xMeisaiAsp = xMeisaiAsp & "&hdnOldFlg=" & xIntOldFlg	        'レイアウト表示制御フラグ
+' --- add end Rev 24.1.11 ---
+    xMeisaiAsp = xMeisaiAsp & "&isChoai=" & xIntChoaiFlg                                '帳合フラグ
+    xMeisaiAsp = xMeisaiAsp & "&juchuShiiresakiCD=" & Request("hdnJuchuShiiresakiCD")   '受注仕入先CD
+
+    'フレームのサイズ調整
+    Dim xHeight
+    if xIntOldFlg = 1 then
+        xHeight = 165
+    else
+        xHeight = 190
+    end if
+
+    if xIntChoaiFlg = 1 then
+        xHeight = xHeight + 35
+    end if
+
 %>
-<% if xIntOldFlg = 1 then %>
-<frameset rows="165px,*" frameborder="yes" border="1" framespacing="1" cols="*">
-<% else %>
-<frameset rows="190px,*" frameborder="yes" border="1" framespacing="1" cols="*">
-<% end if %>
+<frameset rows="<%=xHeight & "px,*"%>" frameborder="yes" border="1" framespacing="1" cols="*">
 	<frameset cols="*,400px,120px" frameborder="yes" border="1" framespacing="1" rows="*">
 		<!--タイトル部分のファイル指定(上左)-->
 		<frame name="fraTitle" scrolling="no" src="title.asp" marginheight="5px" marginwidth="5px">
