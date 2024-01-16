@@ -13,6 +13,7 @@ Sub asCreateHtml_Meisai()
 '*              : Rev 18.10.31 全営業所の受注予定照会DL機能(s-895) by 石川
 '*              : Rev 21.11.02 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3 by 吉村
 '*              : Rev 23.4.28 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*              : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '************************************************************************
 	Dim xIdx
 %>
@@ -97,7 +98,7 @@ End If
 	<tr>
 	    <td class="cell_header cell_center" colspan="4">検索条件</td>
 	</tr>
-	<% If apEigyoshoResultFlg Then %>
+	<% If apEigyoshoResultFlg or apExistTohoOrderingGroupUseFlg Then %>
 	<tr>
 		<td class="cell_header_search EigyoshoSearchAreaOpener_Shiiresaki">
 			営業所名
