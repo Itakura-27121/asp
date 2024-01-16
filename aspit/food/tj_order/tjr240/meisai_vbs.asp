@@ -47,7 +47,8 @@ Response.Charset = "Shift_JIS"
 	Dim apstrSourceId				'イベント起動元ID
 	Dim apblnDownloadFlg			'ダウンロード時にTrueとなるﾌﾗｸﾞ
 	Dim apRequestDataMap
-	
+	Dim apExistTohoOrderingGroupUseFlg  'M_企業仕入先.ﾄｰﾎｰ発注グループ利用フラグ = 1 の企業仕入先が存在フラグ
+
 
 Sub asInitialize_Meisai()
 '************************************************************************
@@ -60,6 +61,7 @@ Sub asInitialize_Meisai()
 '*              : Rev 18.8.29  【保守対応】数量表示不具合対応(help-2978 s-886) by tamura
 '*              : Rev 18.10.31 全営業所の受注予定照会DL機能(s-895) by 石川
 '*              : Rev 23.4.28 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*              : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -88,7 +90,8 @@ Sub asInitialize_Meisai()
 	apstrNouhinbiLbl            = "納品日"
 	apintNouhinsakiFlg          = 0
 	apintSpecialFormatFlg       = 0
-    
+    apExistTohoOrderingGroupUseFlg = false
+
 	Call csMonitorLog("meisai_vbs.asp", "START")
 	
 	'--------------------------------------------------
@@ -108,6 +111,12 @@ Sub asInitialize_Meisai()
 
     '営業所無しユーザ全営業所操作フラグの取得
 	If Not selectExistAllEigyoshoControlFlg() Then
+	    apintDefault_ErrCd = 99
+	    Exit Sub
+	End If
+ 
+    'M_企業仕入先.ﾄｰﾎｰ発注グループ利用フラグ = 1の企業仕入先が存在するかチェック
+	If Not selectExistTohoOrderingGroupUseFlg() Then
 	    apintDefault_ErrCd = 99
 	    Exit Sub
 	End If
@@ -214,6 +223,40 @@ Function selectExistAllEigyoshoControlFlg()
 
 End Function
 
+Function selectExistTohoOrderingGroupUseFlg()
+    '************************************************************************
+    '*  関数名      : Function selectExistTohoOrderingGroupUseFlg()
+    '*  機能概要    : M_企業仕入先.ﾄｰﾎｰ発注グループ利用フラグ = 1 の企業仕入先が存在するかどうか判定
+    '*  引数        : なし
+	'*  戻り値      : True/False
+    '*  備考        :
+	'*  更新履歴    : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263）新規作成 by 白水
+   '************************************************************************
+	Dim xSql
+	Dim xParameterList
+    selectExistTohoOrderingGroupUseFlg = False
+    Set xParameterList = New ParameterList
+	
+	xSql = "SELECT"
+	xSql = xSql & " [M_企業仕入先].[企業CD]"
+	xSql = xSql & " FROM [M_企業仕入先] WITH(NOLOCK)" 
+	xSql = xSql & " WHERE [M_企業仕入先].[仕入先CD] = ?"
+	Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)			'仕入先CD:Numeric(8, 0)
+    xSql = xSql & " AND [M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1"
+	
+	Select Case cfIsExistData_Param(xSql, xParameterList, "selectExistTohoOrderingGroupUseFlg(meisai_vbs.asp)", apstrLogName, apblnConst_DebugMode) 
+	Case SQL_NG
+	    selectExistTohoOrderingGroupUseFlg = False
+    Case SQL_DATA_NONE
+        selectExistTohoOrderingGroupUseFlg = True
+    Case Else
+		'SQL_SUCCESS
+		apExistTohoOrderingGroupUseFlg = True
+        selectExistTohoOrderingGroupUseFlg = True
+	End Select
+	Set xParameterList = Nothing
+
+End Function
 
 Function afGetSpecialLbl(ByRef rstrSpecialLbl)
 '************************************************************************
@@ -413,6 +456,7 @@ Function afInsertWork_MeisaiSearch()
 '*              : Rev 23.3.14  【保守対応】V2A9-533 受注予定照会 タイムアウトエラー対応(help-9155) by 末永
 '*              : Rev 23.4.24  【保守対応】V2A9-673 タイムアウトエラー（受注予定照会）対応(help-9386) by 末永
 '*              : Rev 23.4.28 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*              : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -1157,7 +1201,18 @@ Function afInsertWork_MeisaiSearch()
 	xSql = xSql & "  ELSE '9999/99/99' END) >= ?"
 	Call xParameterList.AddVarchar(apstrKitenDay, 10)
 	xSql = xSql & " )"
-	
+
+	' 参照可能店舗が存在しない企業を省く
+	xSql = xSql & " AND NOT EXISTS ("
+	xSql = xSql & "   SELECT * FROM [M_仕入先ユーザ参照不可店舗] WITH(NOLOCK)"
+	xSql = xSql & "   WHERE [M_仕入先ユーザ参照不可店舗].[参照不可企業CD] = Wk_企業店舗情報.[企業CD]"
+	xSql = xSql & "   AND [M_仕入先ユーザ参照不可店舗].[参照不可店舗CD] IN (0, Wk_企業店舗情報.[店舗CD])"
+	xSql = xSql & "   AND [M_仕入先ユーザ参照不可店舗].[企業CD] = ?"
+    xSql = xSql & "   AND [M_仕入先ユーザ参照不可店舗].[ﾕｰｻﾞID] = ?"
+	xSql = xSql & " )"
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
+	Call xParameterList.AddVarchar(apstrLogonUserId, 8)		        'ユーザID 
+
 	xSql = xSql & " GROUP BY "
 	xSql = xSql & " Wk_企業店舗情報.[企業CD]"
 	xSql = xSql & ",Wk_企業店舗情報.[企業略称]"
