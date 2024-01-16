@@ -3,7 +3,7 @@
 <%
 '************************************************************************
 '*  ファイル名　  : list.asp
-'*  版数　　　　　: 003
+'*  版数　　　　　: 006
 '*  機能概要　　　: 売掛照会の検索画面を作成
 '*  備考　　　　　:
 '*  更新履歴　　　: 2000/01/24 Ver 001 版数を001とする  by 林田
@@ -11,6 +11,7 @@
 '*				  : 2010/07/26 Ver 003 金額表示区分追加　by 樋野
 '*  　　　　　　　: 2011/09/16 Rev 11.9.16 金額非表示対応、カレンダー追加 by y.ikematsu
 '*				 : Rev 23.4.19 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*				 : Rev 24.1.11 V2A9-861トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
 '************************************************************************
 
 '************************************************************************
@@ -25,7 +26,15 @@
 	Dim aglngKHKbnFlg			'金額表示区分表示フラグ
 	Dim agEighosyoResultTbl()	'営業所リスト
 	Dim agEigyoshoRcdCount		'営業所リスト数
-	Dim apEigyoshoResultFlg		'営業所無しユーザ全営業所操作フラグの確認結果s
+	Dim apEigyoshoResultFlg		'営業所無しユーザ全営業所操作フラグの確認結果
+	Dim apUseHacchuGroupFlg		'発注グループ利用フラグがONの企業仕入先の存在フラグ
+    Dim apChoaiFlg              '帳合先モジュールからの遷移フラグ
+
+    If Request("isChoai") = "1" Then
+        apChoaiFlg = True
+    Else
+        apChoaiFlg = False
+    End If
 
 %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
@@ -291,7 +300,9 @@ Sub asMain()
 
 			<%
 				call afCheck_EigyoshoFlg(apEigyoshoResultFlg)
-				if Session ("wk_BrcCD") = "0" And apEigyoshoResultFlg = True then
+                call afCheck_UseHacchuGroupFlg(apUseHacchuGroupFlg)
+
+				if ((Session("wk_BrcCD") = "0" And apEigyoshoResultFlg) Or apUseHacchuGroupFlg) And Not apChoaiFlg then
 				'営業所名
 					call asEditHTML_eigyoshoM
 				end if
@@ -340,7 +351,7 @@ Sub asMain()
 		</P>	
 				<INPUT type="hidden" name="hidSiiresakiCd" value=<%=Session("wk_ComCD")%>>
 				<INPUT type="hidden" name="hidKHKbnFlg" value="<%=aglngKHKbnFlg%>">
-
+				<INPUT type="hidden" name="isChoai" value="<%=Request("isChoai")%>">
 		</form>
 
 	</body>
@@ -620,6 +631,49 @@ end function
 %>
 
 <%
+function afCheck_UseHacchuGroupFlg(ByRef apUseHacchuGroupFlg)
+'************************************************************************
+'*  関数名　　: function afCheck_UseHacchuGroupFlg() 
+'*  版数　　　: 001
+'*  機能概要　: 発注グループ利用フラグがONの企業仕入先が存在する仕入先かどうかの確認
+'*  引数　　　: apUseHacchuGroupFlg 発注グループ利用フラグがONの企業仕入先の存在チェック結果
+'*  戻り値　　: 処理が成功した場合はTrue、失敗した場合はFalse
+'*  備考　　　:
+'*  更新履歴　: Rev 24.1.11 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
+'************************************************************************
+	Dim xSql
+	Dim xRcdCount
+	Dim xResultTbl()
+
+	apUseHacchuGroupFlg = False
+	afCheck_UseHacchuGroupFlg = True
+
+    xSql = "SELECT [仕入先CD],[ﾄｰﾎｰ発注グループ利用フラグ] "
+    xSql = xSql & "FROM [M_企業仕入先] WITH (NOLOCK) "
+    xSql = xSql & "WHERE [仕入先CD] = " & Session("wk_ComCD")
+    xSql = xSql & " AND [ﾄｰﾎｰ発注グループ利用フラグ] = 1 "
+
+	apUseHacchuGroupFlg = cfMkArraySearchData(xSql,xRcdCount,xResultTbl,True)
+	select case apUseHacchuGroupFlg
+	case SQL_DATA_NONE,SQL_DATA_DEL
+	'データ無し処理
+		apUseHacchuGroupFlg = False
+		exit function
+	case SQL_NG
+	'Dbエラー時処理
+		afCheck_UseHacchuGroupFlg = False
+		call csOutputLogTxt(err.number, "afCheck_UseHacchuGroupFlg(list.asp):" & err.Description, "Error", "guf010")
+		call asErrorHTML_KigyoM()
+		exit function
+	case else
+		apUseHacchuGroupFlg = True
+    call csOutputLogTxt(err.number, xSql, "Error", "guf010")
+	end select
+
+end function
+%>
+
+<%
 function afSelect_EigyoshoM()
 '************************************************************************
 '*  関数名　　: function afSelect_EigyoshoM() 
@@ -669,6 +723,7 @@ function afSelect_KigyoM()
 '*  備考　　　:
 '*  更新履歴　: 2000/01/24 Ver 001 版数を001とする  by 林田
 '*			  : 2001/04/02 Ver 002 企業名称⇒企業略称に変更
+'*			  : Rev 24.1.11 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
 '************************************************************************
 	Dim apStrSql
 
@@ -691,9 +746,33 @@ function afSelect_KigyoM()
 			   " (M_企業仕入先.企業CD = M_企業.企業CD) " & _
 			   " LEFT JOIN (SELECT 企業CD,仕入先CD,MAX(買掛締年月日) AS 締年月日 FROM S_買掛締F GROUP BY 企業CD,仕入先CD) MAX買掛 ON" & _
 			   " M_企業選択.仕入先CD = MAX買掛.仕入先CD AND" & _
-			   " M_企業選択.企業CD = MAX買掛.企業CD" & _
-			   " WHERE M_企業仕入先.仕入先CD=" & Session("wk_ComCD") & _
-			   " ORDER BY M_企業仕入先.企業CD"
+			   " M_企業選択.企業CD = MAX買掛.企業CD"
+
+    If Not apChoaiFlg Then
+        apStrSql = apStrSql & " LEFT JOIN M_仕入先営業所設定 "
+        apStrSql = apStrSql & "     ON M_仕入先営業所設定.企業CD = MAX買掛.企業CD "
+        apStrSql = apStrSql & "     AND M_仕入先営業所設定.仕入先CD = MAX買掛.仕入先CD "
+        apStrSql = apStrSql & "     AND CASE "
+        apStrSql = apStrSql & "         WHEN M_企業仕入先.ﾄｰﾎｰ発注グループ利用フラグ = 0 "
+        apStrSql = apStrSql & "             THEN M_仕入先営業所設定.営業所CD "
+        apStrSql = apStrSql & "         ELSE " & Session("wk_ComCD")
+        apStrSql = apStrSql & "         END = " & Session("wk_ComCD")
+    End If
+
+	apStrSql = apStrSql & " WHERE M_企業仕入先.仕入先CD=" & Session("wk_ComCD")
+
+    If apChoaiFlg Then 
+        apStrSql = apStrSql & " AND EXISTS ( "
+        apStrSql = apStrSql & "     SELECT * "
+        apStrSql = apStrSql & "     FROM "
+        apStrSql = apStrSql & "         M_ﾄｰﾎｰ取引帳合先店舗関連 "
+        apStrSql = apStrSql & "     WHERE "
+        apStrSql = apStrSql & "         M_ﾄｰﾎｰ取引帳合先店舗関連.帳合仕入先CD = M_企業仕入先.仕入先CD "
+        apStrSql = apStrSql & "         AND M_ﾄｰﾎｰ取引帳合先店舗関連.企業CD = M_企業仕入先.企業CD "
+        apStrSql = apStrSql & " ) "
+    End If
+	
+    apStrSql = apStrSql & " ORDER BY M_企業仕入先.企業CD"
 
 	'検索データの取得
 	agblnResultFlg = cfMkArraySearchData(apStrSql,aglngTotalData,agstrKigyoMData,True)
