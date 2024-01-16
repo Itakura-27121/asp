@@ -136,7 +136,7 @@ Dim xIdx
         if agintChoaiFlg = 1 then
             xShiireCD = CLng(agstrJuchuShiire)
         else
-            xShiireCD = CLng(agstrTenpo)
+            xShiireCD = CLng(agstrSiire)
         end if
 
 		xSql = afGetMeisaiShougouSQL(CLng(agstrKigyo),CLng(agstrTenpo),xShiireCD,CLng(agstrDenpyoNo))
