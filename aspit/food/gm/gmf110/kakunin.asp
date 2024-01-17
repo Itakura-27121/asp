@@ -267,6 +267,10 @@ Sub asEditHTML()
 		<td nowrap bgcolor=<% = MASTER_TABLE_FIELD %>>&nbsp;<label><% = Request("hidHattyuNm") %></label>
 			<input type="hidden" name="hidselHattyuList" value="<% = Request("selHattyuList") %>"></td></tr>  
 	<tr height="26px">
+		<td bgcolor=<% = MASTER_TABLE_TITLE %>><font color="white">TOHO連携受注ファイル形式区分</font></td>
+		<td nowrap bgcolor=<% = MASTER_TABLE_FIELD %>>&nbsp;<label><% = Request("hidJyutyuFileKbnNm") %></label>
+			<input type="hidden" name="hidJyutyuFileKbn" value="<% = Request("hidJyutyuFileKbn") %>"></td></tr>  
+	<tr height="26px">
 		<td bgcolor=<% = MASTER_TABLE_TITLE %>><font color="white">FTPｴﾗｰ送信区分</font></td>
 		<td nowrap bgcolor=<% = MASTER_TABLE_FIELD %>>&nbsp;<label><% = Request("hidFtpErrorNm") %></label>
 			<input type="hidden" name="hidFtpError" value="<% = Request("hidFtpError") %>"></td></tr>  
@@ -507,6 +511,7 @@ function afTourokuChk()
 		<input type="hidden" name="hidselZeiketaList" value="<% = Request("selZeiketaList") %>">
 		<input type="hidden" name="hidselZeisyoriList" value="<% = Request("selZeisyoriList") %>">
 		<input type="hidden" name="hidselHattyuList" value="<% = Request("selHattyuList") %>">
+		<input type="hidden" name="hidJyutyuFileKbn" value="<% = Request("hidJyutyuFileKbn") %>">
 		<input type="hidden" name="hidFtpError" value="<% = Request("hidFtpError") %>">
 		<input type="hidden" name="hidHattyuFax1" value="<% = Request("txtHattyuFax1") %>">
 		<input type="hidden" name="hidHattyuFax2" value="<% = Request("txtHattyuFax2") %>">
