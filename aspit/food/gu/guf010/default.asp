@@ -77,7 +77,7 @@ Sub asMain()
 		</frameset>
 		
 		<!--明細部分のファイル指定(下)-->
-		<frame name="fraMeisai" scrolling="auto" src="../null.asp?isChoai=<%=xintChoaiFlg%>" marginheight="5px" marginwidth="5px">
+		<frame name="fraMeisai" scrolling="auto" src="../null.asp" marginheight="5px" marginwidth="5px">
 	
 	</frameset>
 	
