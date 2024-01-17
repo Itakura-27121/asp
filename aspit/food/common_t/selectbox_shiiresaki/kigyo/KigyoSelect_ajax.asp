@@ -56,7 +56,8 @@
 	xintNoSelectLabelType		= cfRequestToCInt("intNoSelectLabelType", G_CON_NOSELECT_LABEL_TYPE_DEFAULT)
 	xintValueType				= cfRequestToCInt("intValueType", G_CON_S_KIGYO_SELECT_VALUE_TYPE_CODE)
 	xblnDebugMode				= (cfRequestToCStr("blnDebugMode") = "True")
-	xintIsChoai                 = cfRequestToCInt("intIsChoai", 0)
+	xintIsChoai					= cfRequestToCInt("intIsChoai", 0)
+	xintCheckUnavailable		= cfRequestToCInt("intCheckUnavailable", 0)
 	agintDefaultDBConnection	= cfRequestToCInt("intDefaultDBConnection", G_CON_DBCONNECTION_STANDARD)
 	
 	'--------------------------------------------------------

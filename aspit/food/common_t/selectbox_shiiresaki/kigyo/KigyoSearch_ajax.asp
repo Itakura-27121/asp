@@ -84,7 +84,8 @@ Sub asMain()
 	xstrSelectedVal				= "," & cfRequestToCStr("strSelectedVal") & ","
 	xstrSecond					= cfRequestToCStr("strSecond")
 	xblnDebugMode				= (cfRequestToCStr("blnDebugMode") = "True")
-	xintIsChoai                 = cfRequestToCInt("intIsChoai", 0)
+	xintIsChoai					= cfRequestToCInt("intIsChoai", 0)
+	xintCheckUnavailable		= cfRequestToCInt("intCheckUnavailable", 0)
 	agintDefaultDBConnection	= cfRequestToCInt("intDefaultDBConnection", G_CON_DBCONNECTION_STANDARD)
 	If xstrCodeFrom = "" Then
 		xstrCodeFrom = "0"
