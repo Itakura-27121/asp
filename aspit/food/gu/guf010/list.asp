@@ -736,8 +736,13 @@ function afSelect_KigyoM()
         xSql = xSql & " SELECT"
         xSql = xSql & "    M_企業.企業CD"
         xSql = xSql & "    ,M_企業.企業略称"
-        xSql = xSql & "    ,CASE WHEN MAX買掛.締年月日 IS NULL "
-        xSql = xSql & "        THEN convert(VARCHAR, M_企業仕入先.締日) ELSE MAX買掛.締年月日 END"
+        xSql = xSql & "    ,MIN("
+        xSql = xSql & "         CASE"
+        xSql = xSql & "             WHEN MAX買掛.締年月日 IS NULL"
+        xSql = xSql & "                 THEN convert(VARCHAR, M_企業仕入先.締日)"
+        xSql = xSql & "             ELSE MAX買掛.締年月日"
+        xSql = xSql & "             END"
+        xSql = xSql & "     )"
         xSql = xSql & " FROM M_企業選択 WITH (NOLOCK)"
         xSql = xSql & " INNER JOIN M_ﾄｰﾎｰ取引帳合先店舗関連 WITH (NOLOCK)"
         xSql = xSql & "    ON M_企業選択.仕入先CD = M_ﾄｰﾎｰ取引帳合先店舗関連.メーカー仕入先CD"
@@ -761,6 +766,10 @@ function afSelect_KigyoM()
         xSql = xSql & "    ON M_企業選択.仕入先CD = MAX買掛.仕入先CD"
         xSql = xSql & "    AND M_企業選択.企業CD = MAX買掛.企業CD"
         xSql = xSql & " WHERE M_ﾄｰﾎｰ取引帳合先店舗関連.帳合仕入先CD = " & Session("wk_ComCD")
+        xSql = xSql & " GROUP BY"
+        xSql = xSql & "     M_企業.企業CD"
+        xSql = xSql & "     ,M_企業.企業略称"
+        xSql = xSql & " ORDER BY M_企業.企業CD"
     Else
         '帳合先モジュールでない場合
         xSql = xSql & " SELECT"
