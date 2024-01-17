@@ -636,7 +636,7 @@ Function cfGetSelectedTenpoSubQuery_ShiiresakiE(ByVal vintMstReferType, ByVal vb
 	End Select
 	
 
-	If CInt(vintCheckUnavailable) {
+	If CInt(vintCheckUnavailable) Then
 		'参照不可店舗を省く
 		xSql = xSql & " AND NOT EXISTS"
 		xSql = xSql & " (SELECT * FROM [M_仕入先ユーザ参照不可店舗] WITH(NOLOCK)"
@@ -647,7 +647,7 @@ Function cfGetSelectedTenpoSubQuery_ShiiresakiE(ByVal vintMstReferType, ByVal vb
 		xSql = xSql & " )"
 		Call rParameterList.AddNumeric(Session("Wk_ComCd"), 8)		'ログイン仕入先CD
 		Call rParameterList.AddVarchar(Session("LogonId"), 8)		'ユーザID
-	}
+	End If
 	
 	'生成SQLを返却
 	cfGetSelectedTenpoSubQuery_ShiiresakiE = xSql
@@ -710,7 +710,7 @@ Function cfGetSelectedTenpoSubQuery_Choai(ByVal vlngLogonShiiresakiCd, ByVal vin
 		Call rParameterList.AddVarchar(vstrKitenDay, 10)		'表示切替日…Varchar(10)
 	End If
 
-	If CInt(vintCheckUnavailable) {
+	If CInt(vintCheckUnavailable) Then
 		'参照不可店舗を省く
 		xSql = xSql & " AND NOT EXISTS"
 		xSql = xSql & " (SELECT * FROM [M_仕入先ユーザ参照不可店舗] WITH(NOLOCK)"
@@ -721,7 +721,7 @@ Function cfGetSelectedTenpoSubQuery_Choai(ByVal vlngLogonShiiresakiCd, ByVal vin
 		xSql = xSql & " )"
 		Call rParameterList.AddNumeric(Session("Wk_ComCd"), 8)		'ログイン仕入先CD
 		Call rParameterList.AddVarchar(Session("LogonId"), 8)		'ユーザID
-	}
+	End If
 
 	'生成SQLを返却
 	cfGetSelectedTenpoSubQuery_Choai = xSql
