@@ -115,7 +115,7 @@ Sub asMain()
 	If xintIsChoai = 1 Then
 		xSql = xSql & cfGetSelectedTenpoSubQuery_Choai(xlngLogonShiiresakiCd, xintTenpoKubun, xstrKitenDay, xParameterList, xintCheckUnavailable)
 	Else
-		xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE(xintMstReferType, xblnFlagMaintenanceOnly, xlngLogonShiiresakiCd, xintLogonEigyoshoCd, xintTenpoKubun, xstrKitenDay, "0", "0", xParameterList, xintCheckUnavailable)
+		xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE2(xintMstReferType, xblnFlagMaintenanceOnly, xlngLogonShiiresakiCd, xintLogonEigyoshoCd, xintTenpoKubun, xstrKitenDay, "0", "0", xParameterList, xintCheckUnavailable)
 	End If
 	xSql = xSql & ") AS WK_“X•Ü"
 	xSql = xSql & " WHERE WK_“X•Ü.Šé‹ÆCD = [M_Šé‹Æ].[Šé‹ÆCD]"
