@@ -16,6 +16,7 @@ Response.Clear()
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分追加 by田原
 '*              : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
+'*              : Rev 24.1.17   V2A9-847 請求書システムへのマスタ連携仕様変更対応（s-1258）by メーダーヴィ
 '************************************************************************
     
     '--------------------------------------------------------
@@ -103,6 +104,10 @@ Sub asAjaxMain()
     objConn.BeginTrans
     If afMainTransLogic() Then
         objConn.CommitTrans
+	    'PM_請求システム連携_請求階層1プロシージャ実行
+        If Not(afProcedureSeikyuKaiso1()) then
+            exit sub
+	    End If
     Else
         objConn.RollbackTrans
         Exit Sub
@@ -331,6 +336,45 @@ Function afUpdateShiiresaki()
     afUpdateShiiresaki = True
     
 End Function
+
+function afProcedureSeikyuKaiso1()
+'************************************************************************
+'*  関数名      : function afProcedureSeikyuKaiso1()
+'*  機能概要    : プロシージャ実行して(aspitdbext2019.aspit_seikyu.dbo.M_請求階層1)データ更新
+'*  引数        : 無し
+'*  戻り値      : True : 成功  ,  False : 失敗
+'*  備考        :
+'*  更新履歴    : Rev 24.1.17   V2A9-847 請求書システムへのマスタ連携仕様変更対応（s-1258）by メーダーヴィ
+'************************************************************************
+	Dim xSql
+	Dim apstrDetail
+
+    afProcedureSeikyuKaiso1 = false
+
+    On Error Resume Next
+
+    'プロシージャを実行
+    xSql = ""
+	xSql = xSql & "EXEC [dbo].[PM_請求システム連携_請求階層1] "
+	xSql = xSql & " @numUserKbn=2"
+	xSql = xSql & ",@numKaisou1Cd=" &aplngLogonShiiresakiCd 
+    xSql = xSql & ",@numInsertFlg=0"
+
+    'クエリ実行
+	objConn.execute xSql
+
+    'DBエラー発生時処理
+	If err<>0 Then
+		apstrDetail = "afProcedureSeikyuKaiso1(meisai.asp):" & err.Description & "【SQL】" & xSql
+		Call csOutputLogTxt(err.number, apstrDetail, "Error", Session("PROCID"))
+        Call csInsErrLog(2, "請求システムマスタ連携_異常終了。[PM_請求システム連携_請求階層1]の再実行が必要です。【SQL】："& xSql)
+		aplngResultCode = G_CON_RESULT_CODE_NG
+		Exit Function
+	End If
+
+    afProcedureSeikyuKaiso1 = true
+
+End function
 
 Function afUpdateShiiresakiEigyosho()
 '************************************************************************
@@ -639,7 +683,6 @@ Function afUpdateUser_Tenpo()
     afUpdateUser_Tenpo = True
     
 End Function
-
 
 Sub asCreateJSON()
 '************************************************************************
