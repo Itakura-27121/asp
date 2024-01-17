@@ -25,6 +25,7 @@
 '*                : Rev 17.3.2  レスポンス対応（銀行・銀行支店セレクトをajaxにて処理）WITH(NOLOCK)追加 by 酒匂
 '*                : Rev 19.3.14 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分追加 by田原
 '*                : Rev 23.5.31　V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 森口
+'*                : Rev 24.1.16　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
 '************************************************************************
 Const CON_DEBUG="Debug"
 'Const CON_DEBUG=""
@@ -127,6 +128,7 @@ Sub asEditHTML()
 '*            : Rev 16.10.13 No.16_044 SFTPでのデータ連携 by 力久
 '*            : Rev 19.3.14 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分追加 by田原
 '*            : Rev 23.5.31　V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 森口
+'*            : Rev 24.1.16　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
 '************************************************************************
 	Dim apstrJidoStr		'Aspitからのお知らせを自動登録する/しない文字列
 
@@ -266,6 +268,10 @@ Sub asEditHTML()
 		<td bgcolor=<% = MASTER_TABLE_TITLE %>><font color="white">発注区分</font></td>
 		<td nowrap bgcolor=<% = MASTER_TABLE_FIELD %>>&nbsp;<label><% = Request("hidHattyuNm") %></label>
 			<input type="hidden" name="hidselHattyuList" value="<% = Request("selHattyuList") %>"></td></tr>  
+	<tr height="26px">
+		<td bgcolor=<% = MASTER_TABLE_TITLE %>><font color="white">TOHO連携受注ファイル形式区分</font></td>
+		<td nowrap bgcolor=<% = MASTER_TABLE_FIELD %>>&nbsp;<label><% = Request("hidJyutyuFileKbnNm") %></label>
+			<input type="hidden" name="hidJyutyuFileKbn" value="<% = Request("hidJyutyuFileKbn") %>"></td></tr>  
 	<tr height="26px">
 		<td bgcolor=<% = MASTER_TABLE_TITLE %>><font color="white">FTPｴﾗｰ送信区分</font></td>
 		<td nowrap bgcolor=<% = MASTER_TABLE_FIELD %>>&nbsp;<label><% = Request("hidFtpErrorNm") %></label>
@@ -448,6 +454,7 @@ function afTourokuChk()
 '*            : Rev 15.7.14 No.14_037 各種メール受信設定 メール送信設定ボタンの削除 by 福岡
 '*            : Rev 17.3.2  レスポンス対応（銀行・銀行支店セレクトをajaxにて処理）WITH(NOLOCK)追加 by 酒匂
 '*            : Rev 19.3.14 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分追加 by田原
+'*            : Rev 24.1.16　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
 '************************************************************************
 
 	afTourokuChk = false
@@ -507,6 +514,7 @@ function afTourokuChk()
 		<input type="hidden" name="hidselZeiketaList" value="<% = Request("selZeiketaList") %>">
 		<input type="hidden" name="hidselZeisyoriList" value="<% = Request("selZeisyoriList") %>">
 		<input type="hidden" name="hidselHattyuList" value="<% = Request("selHattyuList") %>">
+		<input type="hidden" name="hidJyutyuFileKbn" value="<% = Request("hidJyutyuFileKbn") %>">
 		<input type="hidden" name="hidFtpError" value="<% = Request("hidFtpError") %>">
 		<input type="hidden" name="hidHattyuFax1" value="<% = Request("txtHattyuFax1") %>">
 		<input type="hidden" name="hidHattyuFax2" value="<% = Request("txtHattyuFax2") %>">

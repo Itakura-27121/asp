@@ -119,7 +119,7 @@ Dim aglngselZeikeisanList			'消費税計算区分
 Dim aglngselZeiketaList				'消費税端数桁数
 Dim aglngselZeisyoriList			'消費税端数処理区分
 Dim aglngselHattyuList				'発注区分
-Dim aglngselJuchuKubun				'TOHO連携受注ファイル形式区分
+Dim aglngJyutyuFileKbn				'TOHO連携受注ファイル形式区分
 Dim aglngHattyuFax1					'発注Fax番号1
 Dim aglngHattyuFax2					'発注Fax番号2
 Dim aglngselMeisaiList				'支払通知書明細区分
@@ -259,7 +259,8 @@ sub asMain()
 	'発注区分	
 	aglngselHattyuList = Request("hidselHattyuList")
 	'TOHO連携受注ファイル形式区分	
-	aglngselJuchuKubun = Request("hidselJuchuKubun")
+	aglngJyutyuFileKbn = Request("hidJyutyuFileKbn")
+	if aglngJyutyuFileKbn="" then aglngJyutyuFileKbn=1
 	'発注Fax番号1				
 	aglngHattyuFax1 = Request("hidHattyuFax1")
 	'発注Fax番号2			
@@ -439,6 +440,7 @@ Sub asHTML_HEADDER()
 '*            : Rev 16.10.13 No.16_044 SFTPでのデータ連携 by 力久
 '*            : Rev 17.3.2  レスポンス対応（銀行・銀行支店セレクトをajaxにて処理）WITH(NOLOCK)追加 by 酒匂
 '*            : Rev 19.3.14 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号追加 by田原
+'*            : Rev 24.1.16　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
 '************************************************************************
 
 %>
@@ -553,9 +555,10 @@ function afSetimg(){
 
 	// TOHO連携受注ファイル形式区分の活性制御
 	if (frmKakunin.selHattyuList.value==0 || frmKakunin.selHattyuList.value==1){
-		frmKakunin.selJuchuKubun.disabled=false;
+		frmKakunin.hidJyutyuFileKbn.disabled=false;
 	} else {
-		frmKakunin.selJuchuKubun.disabled=true;
+		frmKakunin.hidJyutyuFileKbn.value=1;
+		frmKakunin.hidJyutyuFileKbn.disabled=true;
 	}
 }
 
@@ -762,6 +765,8 @@ function afSendMeisyou()
 	document.frmKakunin.hidZeisyoriNm.value = document.frmKakunin.selZeisyoriList[document.frmKakunin.selZeisyoriList.selectedIndex].text;
 	//発注区分の取得
 	document.frmKakunin.hidHattyuNm.value = document.frmKakunin.selHattyuList[document.frmKakunin.selHattyuList.selectedIndex].text;
+	//TOHO連携受注ファイル形式区分の取得
+	document.frmKakunin.hidJyutyuFileKbnNm.value = document.frmKakunin.hidJyutyuFileKbn[document.frmKakunin.hidJyutyuFileKbn.selectedIndex].text;
 	//FTPｴﾗｰ送信区分の取得
 	document.frmKakunin.hidFtpErrorNm.value = document.frmKakunin.hidFtpError[document.frmKakunin.hidFtpError.selectedIndex].text;
 	//支払通知書明細区分の取得
@@ -975,6 +980,7 @@ function afGetData()
 '*            : Rev 15.7.14 No.14_037 各種メール受信設定 メール送信設定ボタンの削除 by 福岡
 '*            : Rev 17.3.2  レスポンス対応（銀行・銀行支店セレクトをajaxにて処理）WITH(NOLOCK)追加 by 酒匂
 '*            : Rev 19.3.14 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分追加 by田原
+'*            : Rev 24.1.16　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
 '************************************************************************
 
 	afGetData=false
@@ -1022,7 +1028,7 @@ function afGetData()
 	aglngselZeiketaList = objRS("消費税端数桁数")
 	aglngselZeisyoriList = objRS("消費税端数処理区分")
 	aglngselHattyuList = objRS("発注区分")
-	aglngselJuchuKubun = objRS("受注ファイル区分")
+	aglngJyutyuFileKbn = objRS("受注ファイル区分")
 	aglngHattyuFax1 = objRS("発注FAX番号1")
 	aglngHattyuFax2 = objRS("発注FAX番号2")
 	aglngselMeisaiList = objRS("支払通知書明細区分")
@@ -1139,6 +1145,7 @@ Sub asMeisaiHTML()
 '*            : Rev 15.7.14 No.14_037 各種メール受信設定 メール送信設定ボタンの削除 by 福岡
 '*            : Rev 16.10.13 No.16_044 SFTPでのデータ連携 by 力久
 '*            : Rev 19.3.14 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分追加 by田原
+'*            : Rev 24.1.16　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
 '************************************************************************
 Dim xEnable
 	
@@ -1234,6 +1241,7 @@ Dim xEnable
 		<input type="hidden" name="hidZeiketaNm">
 		<input type="hidden" name="hidZeisyoriNm">
 		<input type="hidden" name="hidHattyuNm">
+		<input type="hidden" name="hidJyutyuFileKbnNm">
 		<input type="hidden" name="hidFtpErrorNm">
 		<input type="hidden" name="hidMeisaiNm">
 		<input type="hidden" name="hidFDBKbnNm">
@@ -1273,6 +1281,7 @@ Sub asShinkiHTML()
 '*            : Rev 15.7.14 No.14_037 各種メール受信設定 メール送信設定ボタンの削除 by 福岡
 '*            : Rev 16.10.13 No.16_044 SFTPでのデータ連携 by 力久
 '*            : Rev 19.3.14 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分追加 by田原
+'*            : Rev 24.1.16　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
 '************************************************************************
 
 	'HTML文作成
@@ -1347,6 +1356,7 @@ Sub asShinkiHTML()
 		<input type="hidden" name="hidZeiketaNm">
 		<input type="hidden" name="hidZeisyoriNm">
 		<input type="hidden" name="hidHattyuNm">
+		<input type="hidden" name="hidJyutyuFileKbnNm">
 		<input type="hidden" name="hidFtpErrorNm">
 		<input type="hidden" name="hidMeisaiNm">
 		<input type="hidden" name="hidFDBKbnNm">
@@ -1385,6 +1395,7 @@ Sub asCommonHTML(ByVal vMode)
 '*            : Rev 17.3.2  レスポンス対応（銀行・銀行支店セレクトをajaxにて処理）WITH(NOLOCK)追加 by 酒匂
 '*            : Rev 19.3.14 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分追加 by田原
 '*            : Rev 23.5.31　V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 森口
+'*            : Rev 24.1.16　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
 '************************************************************************
 
 	Dim apColor_SiireskiNm					'仕入先名称(申)フォントカラー
@@ -1753,8 +1764,8 @@ Sub asCommonHTML(ByVal vMode)
 	<tr height="26px">
 		<td nowrap bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">TOHO連携受注ファイル形式区分</font></td>
 		<td nowrap bgcolor="<% = MASTER_TABLE_FIELD %>">
-			<select size="1" name="selJuchuKubun" style="HEIGHT:22px;WIDTH:100px">
-<%	if cint(aglngselJuchuKubun)=1 then	%>
+			<select size="1" name="hidJyutyuFileKbn" style="HEIGHT:22px;WIDTH:100px">
+<%	if cint(aglngJyutyuFileKbn)=1 then	%>
 			<option value="1" selected>ＤＡＴ</option>
 			<option value="2">ＣＳＶ</option>
 <%	else	%>
@@ -1951,6 +1962,7 @@ Sub asKoushinHTML()
 '*            : Rev 17.3.2  レスポンス対応（銀行・銀行支店セレクトをajaxにて処理）WITH(NOLOCK)追加 by 酒匂
 '*            : Rev 17.3.30 No.17_008 会員様個人情報の名称(企業・店舗・仕入先・営業所・メーカー)自動変更機能（s-54） by チュン
 '*            : Rev 19.3.14 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分追加 by田原
+'*            : Rev 24.1.16　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
 '************************************************************************
 	Dim agstrTemp	'検索結果格納変数
 	Dim apintRecCont	'更新レコード件数
@@ -2138,6 +2150,7 @@ on error resume next
 		xStr = xStr & "消費税端数桁数 = " & aglngselZeiketaList & ","
 		xStr = xStr & "消費税端数処理区分 = " & aglngselZeisyoriList & ","
 		xStr = xStr & "発注区分 = " & aglngselHattyuList & ","
+		xStr = xStr & "受注ファイル区分 = " & aglngJyutyuFileKbn & ","
 		xStr = xStr & "FTPｴﾗｰ送信区分 = " & agintFtpErr & ","
 		xStr = xStr & "発注FAX番号1 = '" & aglngHattyuFax1 & "',"
 		xStr = xStr & "発注FAX番号2 = '" & aglngHattyuFax2 & "',"
@@ -2565,6 +2578,7 @@ Sub asTourokuHTML()
 '*            : 2012/10/11 Rev 12.10.1 エラー内容を変数に格納 by 井上
 '*            : Rev 17.3.2  レスポンス対応（銀行・銀行支店セレクトをajaxにて処理）WITH(NOLOCK)追加 by 酒匂
 '*            : Rev 19.3.14 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分追加 by田原
+'*            : Rev 24.1.16　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
 '************************************************************************
 Dim agstrTemp			'検索結果格納変数
 Dim apintRecCont		'更新レコード件数
@@ -2656,6 +2670,7 @@ on error resume next
 			<input type="hidden" name="selZeiketaList" value="<% = aglngselZeiketaList %>">
 			<input type="hidden" name="selZeisyoriList" value="<% = aglngselZeisyoriList %>">
 			<input type="hidden" name="selHattyuList" value="<% = aglngselHattyuList %>">
+			<input type="hidden" name="hidJyutyuFileKbn" value="<% = aglngJyutyuFileKbn %>">
 			<input type="hidden" name="hidFtpError" value="<% = agintFtpErr %>">
 			<input type="hidden" name="txtHattyuFax1" value="<% = aglngHattyuFax1 %>">
 			<input type="hidden" name="txtHattyuFax2" value="<% = aglngHattyuFax2 %>"> 
@@ -2702,7 +2717,7 @@ on error resume next
 	xStr = xStr & "ASP担当窓口ﾒｰﾙｱﾄﾞﾚｽ,ASP担当窓口副窓口,ASP担当窓口副窓口連絡先,"
 	xStr = xStr & "ASP担当窓口副窓口ﾒｰﾙｱﾄﾞﾚｽ,取引銀行CD,取引銀行支店CD,預金種別,"
 	xStr = xStr & "口座番号,口座名,合計端数桁数,合計端数処理区分,消費税区分,消費税計算区分,"
-	xStr = xStr & "消費税端数桁数,消費税端数処理区分,発注区分,FTPｴﾗｰ送信区分,発注FAX番号1,発注FAX番号2,"
+	xStr = xStr & "消費税端数桁数,消費税端数処理区分,発注区分,受注ファイル区分,FTPｴﾗｰ送信区分,発注FAX番号1,発注FAX番号2,"
 	xStr = xStr & "支払通知書明細区分,自社開始伝票番号,自社終了伝票番号,自社最終伝票番号,"
 	xStr = xStr & "受注データサーバーパス,受注データローカルパス,出庫データサーバーパス,"
 	xStr = xStr & "出庫データローカルパス,支払データサーバーパス,支払データローカルパス,"
@@ -2738,6 +2753,7 @@ on error resume next
 	xStr = xStr & aglngselZeiketaList & ","
 	xStr = xStr & aglngselZeisyoriList & ","
 	xStr = xStr & aglngselHattyuList & ","
+	xStr = xStr & aglngJyutyuFileKbn & ","
 	xStr = xStr & agintFtpErr & ","
 	xStr = xStr &  "'" & aglngHattyuFax1 & "',"
 	xStr = xStr &  "'" & aglngHattyuFax2 & "',"
