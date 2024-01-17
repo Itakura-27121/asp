@@ -45,6 +45,7 @@
 '*                : Rev 22.6.14　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '*                : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
 '*                : Rev 23.5.31　V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 森口
+'*                : Rev 24.1.16　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
 '************************************************************************
 Const CON_DEBUG="Debug"
 
@@ -118,6 +119,7 @@ Dim aglngselZeikeisanList			'消費税計算区分
 Dim aglngselZeiketaList				'消費税端数桁数
 Dim aglngselZeisyoriList			'消費税端数処理区分
 Dim aglngselHattyuList				'発注区分
+Dim aglngselJuchuKubun				'TOHO連携受注ファイル形式区分
 Dim aglngHattyuFax1					'発注Fax番号1
 Dim aglngHattyuFax2					'発注Fax番号2
 Dim aglngselMeisaiList				'支払通知書明細区分
@@ -256,6 +258,8 @@ sub asMain()
 	aglngselZeisyoriList = Request("hidselZeisyoriList")
 	'発注区分	
 	aglngselHattyuList = Request("hidselHattyuList")
+	'TOHO連携受注ファイル形式区分	
+	aglngselJuchuKubun = Request("hidselJuchuKubun")
 	'発注Fax番号1				
 	aglngHattyuFax1 = Request("hidHattyuFax1")
 	'発注Fax番号2			
@@ -546,6 +550,13 @@ function afSetimg(){
 	else{
 		frmKakunin.hidFtpError.value=0;
 		frmKakunin.hidFtpError.disabled=true;}
+
+	// TOHO連携受注ファイル形式区分の活性制御
+	if (frmKakunin.selHattyuList.value==0 || frmKakunin.selHattyuList.value==1){
+		frmKakunin.selJuchuKubun.disabled=false;
+	} else {
+		frmKakunin.selJuchuKubun.disabled=true;
+	}
 }
 
 //コードチェック
@@ -1011,6 +1022,7 @@ function afGetData()
 	aglngselZeiketaList = objRS("消費税端数桁数")
 	aglngselZeisyoriList = objRS("消費税端数処理区分")
 	aglngselHattyuList = objRS("発注区分")
+	aglngselJuchuKubun = objRS("受注ファイル区分")
 	aglngHattyuFax1 = objRS("発注FAX番号1")
 	aglngHattyuFax2 = objRS("発注FAX番号2")
 	aglngselMeisaiList = objRS("支払通知書明細区分")
@@ -1737,7 +1749,19 @@ Sub asCommonHTML(ByVal vMode)
 			<option value="3">ＦＡＸ</option>
 			<option value="4">不参加</option>
 <%	End select	%>
-			</select></td></tr> 
+			</select></td></tr>
+	<tr height="26px">
+		<td nowrap bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">TOHO連携受注ファイル形式区分</font></td>
+		<td nowrap bgcolor="<% = MASTER_TABLE_FIELD %>">
+			<select size="1" name="selJuchuKubun" style="HEIGHT:22px;WIDTH:100px">
+<%	if cint(aglngselJuchuKubun)=1 then	%>
+			<option value="1" selected>ＤＡＴ</option>
+			<option value="2">ＣＳＶ</option>
+<%	else	%>
+			<option value="1">ＤＡＴ</option>
+			<option value="2" selected>ＣＳＶ</option>
+<%	end if	%>
+			</select></td></tr>
 	<tr height="26px">
 		<td nowrap bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">FTPｴﾗｰ送信区分</font></td>
 		<td nowrap bgcolor="<% = MASTER_TABLE_FIELD %>">
