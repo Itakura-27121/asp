@@ -716,66 +716,106 @@ end function
 function afSelect_KigyoM()
 '************************************************************************
 '*  関数名　　: Sub afSelect_KigyoM() 
-'*  版数　　　: 001
+'*  版数　　　: 003
 '*  機能概要　: 検索条件部の企業名データセット
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2000/01/24 Ver 001 版数を001とする  by 林田
 '*			  : 2001/04/02 Ver 002 企業名称⇒企業略称に変更
-'*			  : Rev 24.1.11 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
+'*			  : 2024/01/11 Rev 24.1.11 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
 '************************************************************************
-	Dim apStrSql
+	Dim xSql
+    xSql = ""
 
 	afSelect_KigyoM = True
 
-	'HTML作成		
-'	apStrSql = "SELECT M_企業選択.企業CD,M_企業.企業略称,M_企業.締日"
-'	apStrSql = apStrSql & " FROM M_企業選択 LEFT JOIN M_企業 ON M_企業選択.企業CD = M_企業.企業CD"
-'	apStrSql = apStrSql & " WHERE M_企業選択.仕入先CD=" & Clng(Session("wk_ComCD"))
-'	apStrSql = apStrSql & " ORDER BY M_企業選択.企業CD"
-	apStrSql = " SELECT" & _
-			   " M_企業仕入先.企業CD" & _
-			   ",M_企業.企業略称" & _
-			   ",CASE WHEN MAX買掛.締年月日 IS NULL " & _
-			   " THEN convert(varchar,M_企業仕入先.締日) ELSE MAX買掛.締年月日 END" & _
-			   " FROM M_企業選択 INNER JOIN M_企業仕入先 ON" & _
-			   " (M_企業選択.仕入先CD = M_企業仕入先.仕入先CD) AND" & _
-			   " (M_企業選択.企業CD = M_企業仕入先.企業CD)" & _
-			   " INNER JOIN M_企業 ON " & _
-			   " (M_企業仕入先.企業CD = M_企業.企業CD) " & _
-			   " LEFT JOIN (SELECT 企業CD,仕入先CD,MAX(買掛締年月日) AS 締年月日 FROM S_買掛締F GROUP BY 企業CD,仕入先CD) MAX買掛 ON" & _
-			   " M_企業選択.仕入先CD = MAX買掛.仕入先CD AND" & _
-			   " M_企業選択.企業CD = MAX買掛.企業CD"
-
-    If Not apChoaiFlg Then
-        apStrSql = apStrSql & " LEFT JOIN M_仕入先営業所設定 "
-        apStrSql = apStrSql & "     ON M_仕入先営業所設定.企業CD = MAX買掛.企業CD "
-        apStrSql = apStrSql & "     AND M_仕入先営業所設定.仕入先CD = MAX買掛.仕入先CD "
-        apStrSql = apStrSql & "     AND CASE "
-        apStrSql = apStrSql & "         WHEN M_企業仕入先.ﾄｰﾎｰ発注グループ利用フラグ = 0 "
-        apStrSql = apStrSql & "             THEN M_仕入先営業所設定.営業所CD "
-        apStrSql = apStrSql & "         ELSE " & Session("wk_ComCD")
-        apStrSql = apStrSql & "         END = " & Session("wk_ComCD")
+	'HTML作成
+    If apChoaiFlg Then
+        '帳合先モジュールの場合
+        xSql = xSql & " SELECT"
+        xSql = xSql & "    M_企業.企業CD"
+        xSql = xSql & "    ,M_企業.企業略称"
+        xSql = xSql & "    ,CASE WHEN MAX買掛.締年月日 IS NULL "
+        xSql = xSql & "        THEN convert(VARCHAR, M_企業仕入先.締日) ELSE MAX買掛.締年月日 END"
+        xSql = xSql & " FROM M_企業選択 WITH (NOLOCK)"
+        xSql = xSql & " INNER JOIN M_ﾄｰﾎｰ取引帳合先店舗関連 WITH (NOLOCK)"
+        xSql = xSql & "    ON M_企業選択.仕入先CD = M_ﾄｰﾎｰ取引帳合先店舗関連.メーカー仕入先CD"
+        xSql = xSql & "    AND M_企業選択.企業CD = M_ﾄｰﾎｰ取引帳合先店舗関連.企業CD"
+        xSql = xSql & " INNER JOIN M_企業 WITH (NOLOCK)"
+        xSql = xSql & "    ON M_企業.企業CD = M_ﾄｰﾎｰ取引帳合先店舗関連.企業CD"
+        xSql = xSql & " LEFT JOIN M_企業仕入先 WITH (NOLOCK)"
+        xSql = xSql & "    ON M_企業仕入先.企業CD = M_企業選択.企業CD"
+        xSql = xSql & "    AND M_企業仕入先.仕入先CD = M_企業選択.仕入先CD"
+        xSql = xSql & " LEFT JOIN ("
+        xSql = xSql & "     SELECT"
+        xSql = xSql & "         企業CD"
+        xSql = xSql & "         ,仕入先CD"
+        xSql = xSql & "         ,MAX(買掛締年月日) AS 締年月日"
+        xSql = xSql & "     FROM "
+        xSql = xSql & "         S_買掛締F WITH (NOLOCK)"
+        xSql = xSql & "     GROUP BY"
+        xSql = xSql & "         企業CD"
+        xSql = xSql & "         , 仕入先CD"
+        xSql = xSql & " ) MAX買掛"
+        xSql = xSql & "    ON M_企業選択.仕入先CD = MAX買掛.仕入先CD"
+	    xSql = xSql & "    AND M_企業選択.企業CD = MAX買掛.企業CD"
+        xSql = xSql & " WHERE M_ﾄｰﾎｰ取引帳合先店舗関連.帳合仕入先CD = " & Session("wk_ComCD")
+    Else
+        '帳合先モジュールでない場合
+	    xSql = xSql & " SELECT"
+	    xSql = xSql & "     M_企業仕入先.企業CD"
+	    xSql = xSql & "    ,M_企業.企業略称"
+	    xSql = xSql & "    ,CASE WHEN MAX買掛.締年月日 IS NULL "
+	    xSql = xSql & "        THEN convert(varchar,M_企業仕入先.締日) ELSE MAX買掛.締年月日 END"
+	    xSql = xSql & " FROM M_企業選択 WITH (NOLOCK)"
+        xSql = xSql & " INNER JOIN M_企業仕入先 WITH (NOLOCK)"
+	    xSql = xSql & "    ON M_企業選択.仕入先CD = M_企業仕入先.仕入先CD"
+	    xSql = xSql & "    AND M_企業選択.企業CD = M_企業仕入先.企業CD"
+	    xSql = xSql & " INNER JOIN M_企業 WITH (NOLOCK)"
+	    xSql = xSql & "    ON M_企業仕入先.企業CD = M_企業.企業CD"
+        xSql = xSql & " LEFT JOIN ("
+        xSql = xSql & "     SELECT"
+        xSql = xSql & "         企業CD"
+        xSql = xSql & "         ,仕入先CD"
+        xSql = xSql & "         ,MAX(買掛締年月日) AS 締年月日"
+        xSql = xSql & "     FROM "
+        xSql = xSql & "         S_買掛締F WITH (NOLOCK)"
+        xSql = xSql & "     GROUP BY"
+        xSql = xSql & "         企業CD"
+        xSql = xSql & "         ,仕入先CD"
+        xSql = xSql & " ) MAX買掛"
+        xSql = xSql & "    ON M_企業選択.仕入先CD = MAX買掛.仕入先CD"
+	    xSql = xSql & "    AND M_企業選択.企業CD = MAX買掛.企業CD"
+        xSql = xSql & " LEFT JOIN ("
+        xSql = xSql & "     SELECT"
+        xSql = xSql & "         仕入先CD"
+        xSql = xSql & "         ,企業CD"
+        xSql = xSql & "         ,営業所CD"
+        xSql = xSql & "     FROM"
+        xSql = xSql & "         M_仕入先営業所設定 WITH (NOLOCK)"
+        xSql = xSql & "     GROUP BY"
+        xSql = xSql & "         仕入先CD"
+        xSql = xSql & "         ,企業CD"
+        xSql = xSql & "         ,営業所CD"
+        xSql = xSql & " ) M_仕入先営業所設定"
+        xSql = xSql & "     ON M_企業仕入先.企業CD = M_仕入先営業所設定.企業CD"
+        xSql = xSql & "     AND M_企業仕入先.仕入先CD = M_仕入先営業所設定.仕入先CD"
+        xSql = xSql & " WHERE"
+        xSql = xSql & "    M_企業仕入先.仕入先CD = " & Session("wk_ComCD")
+        '発注グループを使用しない企業の場合は営業所CDで絞込
+        xSql = xSql & "    AND ("
+        xSql = xSql & "        CASE"
+        xSql = xSql & "            WHEN M_企業仕入先.ﾄｰﾎｰ発注グループ利用フラグ = 0"
+        xSql = xSql & "                THEN IsNull(M_仕入先営業所設定.営業所CD, 0)"
+        xSql = xSql & "            ELSE " & Session("wk_BrcCD")
+        xSql = xSql & "            END"
+        xSql = xSql & "        ) = " & Session("wk_BrcCD")
+        xSql = xSql & " ORDER BY M_企業仕入先.企業CD"
     End If
-
-	apStrSql = apStrSql & " WHERE M_企業仕入先.仕入先CD=" & Session("wk_ComCD")
-
-    If apChoaiFlg Then 
-        apStrSql = apStrSql & " AND EXISTS ( "
-        apStrSql = apStrSql & "     SELECT * "
-        apStrSql = apStrSql & "     FROM "
-        apStrSql = apStrSql & "         M_ﾄｰﾎｰ取引帳合先店舗関連 "
-        apStrSql = apStrSql & "     WHERE "
-        apStrSql = apStrSql & "         M_ﾄｰﾎｰ取引帳合先店舗関連.帳合仕入先CD = M_企業仕入先.仕入先CD "
-        apStrSql = apStrSql & "         AND M_ﾄｰﾎｰ取引帳合先店舗関連.企業CD = M_企業仕入先.企業CD "
-        apStrSql = apStrSql & " ) "
-    End If
-	
-    apStrSql = apStrSql & " ORDER BY M_企業仕入先.企業CD"
 
 	'検索データの取得
-	agblnResultFlg = cfMkArraySearchData(apStrSql,aglngTotalData,agstrKigyoMData,True)
+	agblnResultFlg = cfMkArraySearchData(xSql,aglngTotalData,agstrKigyoMData,True)
 
 	select case agblnResultFlg
 	case SQL_DATA_NONE,SQL_DATA_DEL
