@@ -11,7 +11,7 @@
 '*                  : Rev 15.3.18  表示外の選択状態まで変わってしまうバグの修正 by 吉村
 '*                  : Rev 17.9.25  No.17_040 タイムアウトを無効化 by 鈴木
 '*                  : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190）「(ID名)_IdEigyoshoSelect」を追加 by 吉村
-'*                  : Rev 23.12.19 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263）「(ID名)_IsChoai」を追加 by 廣瀬
+'*                  : Rev 23.12.19 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263）「(ID名)_IsChoai」「(ID名)_CheckUnavailable」を追加 by 廣瀬
 '************************************************************************
 
 Sub csIncludeKigyoSearchHeader_Shiiresaki(ByVal vblnIsSecond, ByVal vblnDebugMode)
@@ -24,7 +24,7 @@ Sub csIncludeKigyoSearchHeader_Shiiresaki(ByVal vblnIsSecond, ByVal vblnDebugMod
 '*  更新履歴    : Rev 13.9.25  仕入先ログイン用追加 新規作成 by 吉村
 '*              : Rev 17.9.25  No.17_040 タイムアウトを無効化 by 鈴木
 '*              : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190）「(ID名)_IdEigyoshoSelect」を追加 by 吉村
-'*              : Rev 23.12.19 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263）「(ID名)_IsChoai」を追加 by 廣瀬
+'*              : Rev 23.12.19 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263）「(ID名)_IsChoai」「(ID名)_CheckUnavailable」を追加 by 廣瀬
 '************************************************************************
 '■定数（Ajaxタイムアウト(msec)）
 Const X_CON_AJAX_TIMEOUT = 0
@@ -41,6 +41,7 @@ Dim xSecond
 var agKigyoSearch<% = xSecond %>_Shiiresaki_Id_SelectBox    = "idKigyoSelector";
 var agKigyoSearch<% = xSecond %>_Shiiresaki_Id_EigyoshoSelect = "idEigyoshoSelector";
 var agKigyoSearch<% = xSecond %>_Shiiresaki_IsChoai = "0";
+var agKigyoSearch<% = xSecond %>_Shiiresaki_CheckUnavailable = "0";
 <%'検索用パラメータ'%>
 var agKigyoSearch<% = xSecond %>_Shiiresaki_DispMaxCnt;
 var agKigyoSearch<% = xSecond %>_Shiiresaki_CodeFrom;
@@ -62,6 +63,10 @@ $(function(){
 		var _IsChoai = agKigyoSearch<% = xSecond %>_Shiiresaki_Id_SelectBox + "_IsChoai";
         if ($("#" + _IsChoai).size() != 0) {
             agKigyoSearch<% = xSecond %>_Shiiresaki_IsChoai = $("#" + _IsChoai).val();
+        }
+		var _CheckUnavailable = agKigyoSearch<% = xSecond %>_Shiiresaki_Id_SelectBox + "_CheckUnavailable";
+        if ($("#" + _CheckUnavailable).size() != 0) {
+            agKigyoSearch<% = xSecond %>_Shiiresaki_CheckUnavailable = $("#" + _CheckUnavailable).val();
         }
 		if ($(this).children(".LayerTop").size()        != 0) {xLayerTop  = $(this).children(".LayerTop").val();}
 		if ($(this).children(".LayerLeft").size()       != 0) {xLayerLeft = $(this).children(".LayerLeft").val();}
@@ -201,6 +206,7 @@ function cfExecuteKigyoSearch<% = xSecond %>_Shiiresaki(vPageHoukou, vRcdNumber)
 			, blnDebugMode				: "<% = vblnDebugMode %>"
 			, intDefaultDBConnection	: "<% = agintDefaultDBConnection %>"
 			, intIsChoai				: agKigyoSearch<% = xSecond %>_Shiiresaki_IsChoai
+			, intCheckUnavailable		: agKigyoSearch<% = xSecond %>_Shiiresaki_CheckUnavailable
 			}
 		  , function(text, status) {cfExecuteKigyoSearch<% = xSecond %>_Shiiresaki_CallBack(text, status);}
 		);

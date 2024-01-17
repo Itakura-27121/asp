@@ -44,7 +44,8 @@
 	Dim xstrSecond				'二番目のレイヤの場合"Second"
 	Dim xintValueType			'値の持ち方（100:店舗CD、101:企業CD8桁+店舗CD4桁、その他:エラー）
 	Dim xblnDebugMode			'デバッグモードフラグ
-	Dim xintIsChoai             '帳合先フラグ
+	Dim xintIsChoai				'帳合先フラグ
+	Dim xintCheckUnavailable	'参照不可店舗考慮フラグ（0:参照不可店舗を含める、1:参照不可店舗を省く）
 	'・その他
 	Dim objBASP
 	Dim xDataListCnt
@@ -93,7 +94,8 @@ Sub asMain()
 	xstrSecond					= cfRequestToCStr("strSecond")
 	xintValueType				= cfRequestToCInt("intValueType", G_CON_S_TENPO_SELECT_VALUE_TYPE_CODE)
 	xblnDebugMode				= (cfRequestToCStr("blnDebugMode") = "True")
-	xintIsChoai                 = cfRequestToCInt("intIsChoai", 0)
+	xintIsChoai					= cfRequestToCInt("intIsChoai", 0)
+	xintCheckUnavailable		= cfRequestToCInt("intCheckUnavailable", 0)
 	agintDefaultDBConnection	= cfRequestToCInt("intDefaultDBConnection", G_CON_DBCONNECTION_STANDARD)
 	If xstrCodeFrom = "" Then
 		xstrCodeFrom = "0"
@@ -125,9 +127,9 @@ Sub asMain()
 		xSql = xSql & " INNER JOIN "
 		xSql = xSql & "("
 		If xintIsChoai = 1 Then
-			xSql = xSql & cfGetSelectedTenpoSubQuery_Choai(xlngLogonShiiresakiCd, xintTenpoKubun, xstrKitenDay, xParameterList)
+			xSql = xSql & cfGetSelectedTenpoSubQuery_Choai(xlngLogonShiiresakiCd, xintTenpoKubun, xstrKitenDay, xParameterList, xintCheckUnavailable)
 		Else
-			xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE(xintMstReferType, xblnFlagMaintenanceOnly, xlngLogonShiiresakiCd, xintLogonEigyoshoCd, xintTenpoKubun, xstrKitenDay, xlngSelKigyoCd, "0", xParameterList)
+			xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE2(xintMstReferType, xblnFlagMaintenanceOnly, xlngLogonShiiresakiCd, xintLogonEigyoshoCd, xintTenpoKubun, xstrKitenDay, xlngSelKigyoCd, "0", xParameterList, xintCheckUnavailable)
 		End If
 		xSql = xSql & ") AS WK_店舗"
 		xSql = xSql & " ON WK_店舗.企業CD = [M_店舗].[企業CD]"
