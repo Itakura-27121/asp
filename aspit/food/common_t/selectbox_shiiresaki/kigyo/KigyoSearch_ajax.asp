@@ -40,7 +40,8 @@
 	Dim xstrSelectedVal			'選択企業の値
 	Dim xstrSecond				'二番目のレイヤの場合"Second"
 	Dim xblnDebugMode			'デバッグモードフラグ
-	Dim xintIsChoai             '帳合先フラグ
+	Dim xintIsChoai				'帳合先フラグ
+	Dim xintCheckUnavailable	'参照不可店舗考慮フラグ（0:参照不可店舗を含める、1:参照不可店舗を省く）
 	'・その他
 	Dim objBASP
 	Dim xDataListCnt
@@ -111,9 +112,9 @@ Sub asMain()
 	xSql = xSql & " WHERE EXISTS "
 	xSql = xSql & "(SELECT * FROM ("
 	If xintIsChoai = 1 Then
-		xSql = xSql & cfGetSelectedTenpoSubQuery_Choai(xlngLogonShiiresakiCd, xintTenpoKubun, xstrKitenDay, xParameterList)
+		xSql = xSql & cfGetSelectedTenpoSubQuery_Choai(xlngLogonShiiresakiCd, xintTenpoKubun, xstrKitenDay, xParameterList, xintCheckUnavailable)
 	Else
-		xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE(xintMstReferType, xblnFlagMaintenanceOnly, xlngLogonShiiresakiCd, xintLogonEigyoshoCd, xintTenpoKubun, xstrKitenDay, "0", "0", xParameterList)
+		xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE(xintMstReferType, xblnFlagMaintenanceOnly, xlngLogonShiiresakiCd, xintLogonEigyoshoCd, xintTenpoKubun, xstrKitenDay, "0", "0", xParameterList, xintCheckUnavailable)
 	End If
 	xSql = xSql & ") AS WK_店舗"
 	xSql = xSql & " WHERE WK_店舗.企業CD = [M_企業].[企業CD]"
