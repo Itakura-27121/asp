@@ -184,6 +184,7 @@ sub asMain()
 		aglngselHattyuList = Request("hidselHattyuList")
 		'TOHO連携受注ファイル形式
 		aglngJutyuFileKbn = Request("hidJutyuFileKbn")
+		if aglngJutyuFileKbn="" then aglngJutyuFileKbn=1
 		'発注Fax番号1				
 		aglngHattyuFax1 = Request("hidHattyuFax1")
 		'発注Fax番号2			
@@ -466,10 +467,10 @@ function afHattyuListChanged()
 {
 	// TOHO連携受注ファイル形式区分の活性制御
 	if (frmKakunin.selHattyuList.value==0 || frmKakunin.selHattyuList.value==1){
-		frmKakunin.JutyuFileKbn.disabled=false;
+		frmKakunin.jutyuFileKbn.disabled=false;
 	} else {
-		frmKakunin.JutyuFileKbn.value=1;
-		frmKakunin.JutyuFileKbn.disabled=true;
+		frmKakunin.jutyuFileKbn.value=1;
+		frmKakunin.jutyuFileKbn.disabled=true;
 	}
 }
 
