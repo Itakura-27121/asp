@@ -79,6 +79,7 @@ function defaultSet()
 	Const KIGYO_KBN = 1		'利用区分(企業)
 	Const SHIIRE_KBN = 2	'利用区分(業者)
 	Const ALL_KBN = 3		'利用区分(企業&業者)
+    Const CHOAI_KBN = 4		'利用区分(帳合仕入先)
 	'メイン
 	call asMain
 
@@ -291,7 +292,7 @@ Dim apintindex
 	
 	'発注区分抽出処理追加
 	xStr = "SELECT ﾃｰﾌﾞﾙ名,正式名称,ﾀﾞｳﾝﾛｰﾄﾞKEY,検索KEY,検索KEY2,月日区分,コンボ区分,集計対象項目,ﾌｧｲﾙ名称,発注区分,曜日区分, 個人情報含有区分 FROM M_ﾃｰﾌﾞﾙ管理 " & _
-		   "WHERE 利用区分 IN (" & apintKbn & "," & ALL_KBN & ") AND ﾀﾞｳﾝﾛｰﾄﾞ区分 = 1 " 
+		   "WHERE 利用区分 IN (" & apintKbn & "," & ALL_KBN & "," & CHOAI_KBN & ") AND ﾀﾞｳﾝﾛｰﾄﾞ区分 = 1 " 
 
 	if cint(Session("Wk_ComType"))=cint(CON_TENPO) or Right(SESSION("PROCID"),1) = "1" or Right(SESSION("PROCID"),1) = "3" then
     '店舗ログイン or FCジーログイン or SVRログイン時
