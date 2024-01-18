@@ -11,6 +11,7 @@ Sub asCreateHtml_Meisai()
 '*  備考        : 
 '*  更新履歴    : Rev 14.1.14  新規作成 by 内田
 '*              : Rev 14.7.25  配送ﾊﾟﾀｰﾝの集約をラジオボタンにする by 内田
+'*              : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '************************************************************************
 	Dim xIdx
     Dim xVisible
@@ -138,7 +139,8 @@ Sub asCreateHtml_Meisai()
 		    </select>
 		    <input type="hidden" id="idKigyoSelector_InitValue"    value="<% = 0 %>">
 		    <input type="hidden" id="idKigyoSelector_FlagNoSelect" value="1">
-	    </td>
+	        <input type="hidden" id="idKigyoSelector_ExcludeUnavailable" value="1">
+   </td>
     </tr>
     <!--ロケーション -->
     <tr>
