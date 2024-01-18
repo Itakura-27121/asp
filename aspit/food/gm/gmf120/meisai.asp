@@ -1077,7 +1077,7 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">TOHO連携受注ファイル形式</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-			<select size="1" name="JutyuFileKbn" style="HEIGHT: 22px; WIDTH: 100px">
+			<select size="1" name="jutyuFileKbn" style="HEIGHT: 22px; WIDTH: 100px">
 					<%	if cint(objRS("受注ファイル区分"))=1 then	%>
 								<option value="1" selected>ＤＡＴ</option>
 								<option value="2">ＣＳＶ</option>
@@ -1763,7 +1763,7 @@ Sub asShinkiHTML()
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">TOHO連携受注ファイル形式</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<select size="1" name="JutyuFileKbn" style="HEIGHT: 22px; WIDTH: 100px" disabled>
+				<select size="1" name="jutyuFileKbn" style="HEIGHT: 22px; WIDTH: 100px" disabled>
 					<%	if cint(aglngJutyuFileKbn)=1 then	%>
 								<option value="1" selected>ＤＡＴ</option>
 								<option value="2">ＣＳＶ</option>
@@ -2075,7 +2075,7 @@ on error resume next
 		<input type="hidden" name="txtAspSubRenrakusaki" value="<% = agstrAspSubRenrakusaki %>">
 		<input type="hidden" name="txtAspSubMail" value="<% = agstrAspSubMail %>">
 		<input type="hidden" name="selHattyuList" value="<% = aglngselHattyuList %>">
-		<input type="hidden" name="JutyuFileKbn" value="<% = aglngJutyuFileKbn %>">
+		<input type="hidden" name="jutyuFileKbn" value="<% = aglngJutyuFileKbn %>">
 		<input type="hidden" name="txtHattyuFax1" value="<% = aglngHattyuFax1 %>">
 		<input type="hidden" name="txtHattyuFax2" value="<% = aglngHattyuFax2 %>"> 
 		<input type="hidden" name="txtJyutyusv" value="<% = agstrJyutyusv %>">
@@ -2833,7 +2833,7 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">TOHO連携受注ファイル形式</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<select size="1" name="JutyuFileKbn" style="HEIGHT: 22px; WIDTH: 100px">
+				<select size="1" name="jutyuFileKbn" style="HEIGHT: 22px; WIDTH: 100px">
 					<%	if cint(aglngJutyuFileKbn)=1 then	%>
 								<option value="1" selected>ＤＡＴ</option>
 								<option value="2">ＣＳＶ</option>
@@ -3337,7 +3337,7 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">TOHO連携受注ファイル形式</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<select size="1" name="JutyuFileKbn" style="HEIGHT: 22px; WIDTH: 100px">
+				<select size="1" name="jutyuFileKbn" style="HEIGHT: 22px; WIDTH: 100px">
 					<%	if cint(aglngJutyuFileKbn)=1 then	%>
 								<option value="1" selected>ＤＡＴ</option>
 								<option value="2">ＣＳＶ</option>
