@@ -85,7 +85,7 @@ Function cfIsExistKigyoList_ShiiresakiE(ByVal vintMstReferType, ByVal vblnFlagMa
 End Function
 
 Function cfIsExistKigyoList_ShiiresakiE2(ByVal vintMstReferType, ByVal vblnFlagMaintenanceOnly, ByVal vlngLogonShiiresakiCd, ByVal vintLogonEigyoshoCd, _
-										ByVal vintTenpoKubun, ByVal vstrKitenDay, ByVal vblnLogFlg, ByVal vintCheckUnavailable)
+										ByVal vintTenpoKubun, ByVal vstrKitenDay, ByVal vblnLogFlg, ByVal vintExcludeUnavailable)
 '************************************************************************
 '*  関数名      : Function cfIsExistKigyoList_ShiiresakiE2
 '*  機能概要    : 企業リストデータの存在チェック
@@ -102,10 +102,10 @@ Function cfIsExistKigyoList_ShiiresakiE2(ByVal vintMstReferType, ByVal vblnFlagM
 '*              : ByVal vintTenpoKubun          : 表示店舗区分（0:店舗、1:店舗+本部、2:店舗+配送、3:本部+配送、4:配送、9:全て）(IN)
 '*              : ByVal vstrKitenDay            : 基点日(IN)
 '*              : ByVal vblnLogFlg              : デバッグログ出力フラグ(True時のみデバッグログ出力)(IN)
-'*              : ByVal vintCheckUnavailable    : 参照不可店舗考慮フラグ（0:参照不可店舗を含める、1:参照不可店舗を省く）
+'*              : ByVal vintExcludeUnavailable  : 参照不可店舗除外フラグ（0:参照不可店舗を含める、1:参照不可店舗を省く）
 '*  戻り値      : True:存在する False:存在しない
 '*  備考        : 
-'*  更新履歴    : Rev 24.1.17  参照不可店舗考慮フラグ追加 新規作成 by 廣瀬
+'*  更新履歴    : Rev 24.1.17  参照不可店舗除外フラグ追加 新規作成 by 廣瀬
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -113,7 +113,7 @@ Function cfIsExistKigyoList_ShiiresakiE2(ByVal vintMstReferType, ByVal vblnFlagM
 	cfIsExistKigyoList_ShiiresakiE2 = False
 	
 	Set xParameterList = New ParameterList
-	xSql = cfGetSelectedTenpoSubQuery_ShiiresakiE2(vintMstReferType, vblnFlagMaintenanceOnly, vlngLogonShiiresakiCd, vintLogonEigyoshoCd, vintTenpoKubun, vstrKitenDay, "0", "0", xParameterList, vintCheckUnavailable)
+	xSql = cfGetSelectedTenpoSubQuery_ShiiresakiE2(vintMstReferType, vblnFlagMaintenanceOnly, vlngLogonShiiresakiCd, vintLogonEigyoshoCd, vintTenpoKubun, vstrKitenDay, "0", "0", xParameterList, vintExcludeUnavailable)
 	'SQL実行
 	If cfIsExistData_Param(xSql, xParameterList, "cfIsExistKigyoList_ShiiresakiE(KigyoSelect.asp)", "selectbox_param", vblnLogFlg) = SQL_SUCCESS Then
 		cfIsExistKigyoList_ShiiresakiE2 = True
