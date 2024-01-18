@@ -693,7 +693,7 @@ Function cfGetSelectedTenpoSubQuery_ShiiresakiE2(ByVal vintMstReferType, ByVal v
 		xSql = xSql & " AND [M_仕入先ユーザ参照不可店舗].[企業CD] = ?"
 		xSql = xSql & " AND [M_仕入先ユーザ参照不可店舗].[ﾕｰｻﾞID] = ?"
 		xSql = xSql & " )"
-		Call rParameterList.AddNumeric(Session("Wk_ComCd"), 8)		'ログイン仕入先CD
+		Call rParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)		'ログイン仕入先CD
 		Call rParameterList.AddVarchar(Session("LogonId"), 8)		'ユーザID
 	End If
 	
@@ -767,7 +767,7 @@ Function cfGetSelectedTenpoSubQuery_Choai(ByVal vlngLogonShiiresakiCd, ByVal vin
 		xSql = xSql & " AND [M_仕入先ユーザ参照不可店舗].[企業CD] = ?"
 		xSql = xSql & " AND [M_仕入先ユーザ参照不可店舗].[ﾕｰｻﾞID] = ?"
 		xSql = xSql & " )"
-		Call rParameterList.AddNumeric(Session("Wk_ComCd"), 8)		'ログイン仕入先CD
+		Call rParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)		'ログイン仕入先CD
 		Call rParameterList.AddVarchar(Session("LogonId"), 8)		'ユーザID
 	End If
 
