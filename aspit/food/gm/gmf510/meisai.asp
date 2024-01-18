@@ -179,6 +179,8 @@ Dim apPrivateInfoFlg      '個人情報含有区分
 Dim apOfficialName        '正式名称
 Dim apFileLineCount       'ﾌｧｲﾙ行数
 
+Const CHOAI_KBN = 4       '利用区分(帳合)
+
 	'メイン
 	call asMain
 	
@@ -218,6 +220,11 @@ Dim xIdx
 	else
 		agintComboKbn = request("hidCombokbn")
 	end if
+
+    if Request("hidKeyNm") = 3 then
+    '帳合仕入先の場合
+        agintComType = CInt(CHOAI_KBN)
+    end if
 	
 	agintSyukeiFlg = request("rdoSyukei")
 	agintSyukeiCD = request("selSyukei")
@@ -235,6 +242,8 @@ Dim xIdx
 				agstrKeyNm = "仕入先CD"
 			end if
 		end if
+	case 3
+        agstrKeyNm = "帳合仕入先CD"
 	case else 
 		agstrKeyNm = null
 	end select
@@ -406,7 +415,7 @@ Dim xDBResult
 	end if
 	apstrFrom = ""
 	'地区・業態CDのダウンロード対応	2002/06/04 miyagi
-	if agintComType<>cint(CON_SIIRE) and (agintComboKbn = 1 or agintComboKbn = 3 Or agintComboKbn = 5) then
+	if (agintComType<>cint(CON_SIIRE) Or agintComType<>cint(CHOAI_KBN)) and (agintComboKbn = 1 or agintComboKbn = 3 Or agintComboKbn = 5) then
 			
         Select Case Right(Session("PROCID"), 1)
         Case 0
@@ -468,7 +477,7 @@ Dim xDBResult
 	end if
 	
 	'-- ◆コンボ区分=5の場合、仕入先略称・部門名称・企業食材名称　の取得のためテーブルをJOIN
-	If agintComType <> CLng(CON_SIIRE) and (agintComboKbn = 5) then
+	If (agintComType <> CLng(CON_SIIRE) Or agintComType<>cint(CHOAI_KBN)) and (agintComboKbn = 5) then
 		
 		'-- ◇仕入先略称
 		If request("chkShiiresaki") = "on" Then
@@ -725,7 +734,7 @@ Dim EigyoCD
 	
 	if cint(agSearchKey2)=0 or cint(agSearchKey2)=1 then
 		if Request("selKigyo")<>"NOSELECT" and Request("selKigyo")<>"" then 
-			if agintComType=cint(CON_SIIRE) then
+			if agintComType=cint(CON_SIIRE) Or agintComType=cint(CHOAI_KBN) then
 			'M_業者企業食材_店舗毎の場合
 		    	if agstrKeyNm = "食材ID" then
 		    		agstrWhere = agstrWhere & " AND " & agstrTblNm & "." & agstrKeyNm & " IN (SELECT 食材ID FROM M_業者企業食材 WHERE 企業CD=" & Request("selKigyo") & ")"
@@ -738,8 +747,8 @@ Dim EigyoCD
 		end if
 	else
 		if Request("selKigyo")<>"NOSELECT" and Request("selKigyo")<>"" then 
-			if agintComType=cint(CON_SIIRE) then
-				if agstrTblNm = "VS_売上伝票" Or agstrTblNm = "VS_売上伝票_軽減税率" then
+			if agintComType=cint(CON_SIIRE) Or agintComType=cint(CHOAI_KBN) then
+				if agstrTblNm = "VS_売上伝票" Or agstrTblNm = "VS_売上伝票_軽減税率" Or agstrTblNm = "VS_売上伝票_ﾄｰﾎｰ発注" then
 					agstrWhere = agstrWhere & " AND " & agstrTblNm & ".仕入先営業所CD = " & Request("selKigyo")
 				else
 					agstrWhere = agstrWhere & " AND " & agstrTblNm & ".営業所CD = " & Request("selKigyo")
@@ -781,7 +790,7 @@ Dim EigyoCD
 		exit function
 	end if		
 	
-	if agintComType<>cint(CON_SIIRE) then
+	if agintComType<>cint(CON_SIIRE) AND agintComType<>cint(CHOAI_KBN) then
 	'仕入先ログイン以外
 		select case agintComboKbn
 		case 1, 5
@@ -1239,8 +1248,30 @@ Dim apintSyukeiFlg
 				   " select 0 as 営業所CD,'営業所設定なし' as 営業所名称 " & _
 				   "ORDER BY 営業所CD"
 		end if
+    elseif agintComType=cint(CHOAI_KBN) then
+    '帳合仕入先ログイン時
+        if cint(agSearchKey2)=0 or cint(agSearchKey2)=1 then
+			xTemp=11
+			apselKigyoNm = "企業"
+			xStr = "SELECT M_ﾄｰﾎｰ取引帳合先店舗関連.企業CD,M_企業.企業略称 " & _
+				   "FROM M_企業 " & _
+				   "INNER JOIN M_ﾄｰﾎｰ取引帳合先店舗関連 ON M_企業.企業CD=M_ﾄｰﾎｰ取引帳合先店舗関連.企業CD " & _
+				   "WHERE M_ﾄｰﾎｰ取引帳合先店舗関連.帳合仕入先CD = " & aglngKigyoCd & " " & _
+				   "GROUP BY M_ﾄｰﾎｰ取引帳合先店舗関連.企業CD,M_企業.企業略称 " & _
+				   "ORDER BY M_ﾄｰﾎｰ取引帳合先店舗関連.企業CD"
+		else
+			xTemp=13
+			apselKigyoNm = "営業所"
+			xStr = "SELECT 営業所CD,営業所名称 " & _
+				   "FROM M_仕入先営業所 " & _
+				   "INNER JOIN M_ﾄｰﾎｰ取引帳合先店舗関連 ON M_仕入先営業所.仕入先CD=M_ﾄｰﾎｰ取引帳合先店舗関連.帳合仕入先CD " & _
+				   "WHERE M_ﾄｰﾎｰ取引帳合先店舗関連.帳合仕入先CD = " & aglngKigyoCd & " " & _
+				   " UNION " & _
+				   " select 0 as 営業所CD,'営業所設定なし' as 営業所名称 " & _
+				   "ORDER BY 営業所CD"
+		end if
 	else
-	'仕入先以外ログイン時
+	'仕入先・帳合仕入先以外ログイン時
 		select case agintComboKbn
 		case 0
 		'M_ﾃｰﾌﾞﾙ管理.コンボ区分=0の場合
@@ -1489,7 +1520,7 @@ Dim apintSyukeiFlg
 %>
 				<input type="hidden" name="hidDayTo"></td></tr>
 <%
-		if (cint(agSearchKey2)=0 or cint(agSearchKey2)=1 or agintComType=cint(CON_SIIRE)) and request("rdoSyukei") <> 0 then
+		if (cint(agSearchKey2)=0 or cint(agSearchKey2)=1 or agintComType=cint(CON_SIIRE) or agintComType=cint(CHOAI_KBN)) and request("rdoSyukei") <> 0 then
 %>
 			<tr>
 				<td align="left" bgcolor="<% = MASTER_TABLE_TITLE %>">&nbsp;<font color="white"><%=apselKigyoNm%></font></td>
@@ -1562,7 +1593,7 @@ asSetDate();
 <%
 	end if
 	
-	if agintComType<>cint(CON_SIIRE) then
+	if agintComType<>cint(CON_SIIRE) AND agintComType<>cint(CHOAI_KBN) then
 		if request("rdoSyukei") = 1 then
 %>	
 		<table WIDTH="500px" ALIGN="center" BORDER="1" CELLSPACING="1" CELLPADDING="0" bordercolor=<% = MASTER_TABLE_BORDERCOLOR %> 
@@ -1841,7 +1872,7 @@ asSetDate();
 	Do until apintIdx > ubound(agstrField,2)
 		if not(agstrField(0,apintIdx)="ﾕｰｻﾞID" or agstrField(0,apintIdx) = "登録ﾕｰｻﾞID" or agstrField(0,apintIdx)="修正ﾕｰｻﾞID" or agstrField(0,apintIdx)="企業反映ﾕｰｻﾞID") then
 			apstrColor = MASTER_TABLE_TITLE
-			if agintComType<>cint(CON_SIIRE) then
+			if agintComType<>cint(CON_SIIRE) AND agintComType<>cint(CHOAI_KBN) then
 				'集計対象項目はColor別
 				for apintIdx3 = 0 to ubound(agstrTaisyo)
 					if agstrField(0,apintIdx) = agstrTaisyo(apintIdx3) then
@@ -1899,7 +1930,7 @@ asSetDate();
 	apintIdx = 0
 %>
 <%	'コンボ区分4(集計コンボのみ使用)の場合は各集計項目名称出力チェックボックス非表示 → 追加
-	if agintComboKbn <> 2 and agintComType<>cint(CON_SIIRE) _ 
+	if agintComboKbn <> 2 and (agintComType<>cint(CON_SIIRE) Or agintComType<>cint(CHOAI_KBN)) _ 
 	  and agintComboKbn <> 0 and agintComboKbn <> 4 then
 		if request("rdoSyukei") = 0 then 
 			apstrChecked = ""
@@ -1979,7 +2010,7 @@ asSetDate();
 			<input type="hidden" name="hidYobikbn"        value="<%cwStr(request("hidYobikbn"))%>">
 			<input type="hidden" name="hidPrivateInfoFlg" value="<%cwStr(request("hidPrivateInfoFlg"))%>">
 			<input type="hidden" name="hidOfficialName"   value="<%cwStr(request("hidOfficialName"))%>">
-	<%if agintComType<>cint(CON_SIIRE) then%>
+	<%if agintComType<>cint(CON_SIIRE) AND agintComType<>cint(CHOAI_KBN) then%>
 			<input type="hidden" name="rdoSyukei" value="<%=request("rdoSyukei")%>">
 	<%else%>
 			<input type="hidden" name="rdoSyukei" value="0">
@@ -2023,7 +2054,7 @@ Dim apintLimits     '日付過去範囲
 
 	'初期日付取得
 	if apstrCtl = "hidDayFrom" then
-		if agintComType=cint(CON_SIIRE) then
+		if agintComType=cint(CON_SIIRE) Or agintComType=int(CHOAI_KBN) then
 			apstrTemp = left(now,8) & "01"
 		else
 			if cint(agSearchKey2)=0 or cint(agSearchKey2)=2 then
