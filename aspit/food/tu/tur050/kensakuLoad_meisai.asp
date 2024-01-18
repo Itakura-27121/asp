@@ -317,7 +317,7 @@ Function afGetKigyoAndShiiresakiData()
     xSql = xSql & " INNER JOIN [M_ºİÄÛ°Ù] WITH(NOLOCK)"
     xSql = xSql & " ON [M_ºİÄÛ°Ù].[ID] = 1"
     xSql = xSql & " WHERE EXISTS ("
-    xSql = xSql & "SELECT * FROM (" & cfGetSelectedTenpoSubQuery_Choai(aplngLogonShiiresakiCd, aplngTenpoKbn, "", xParameterList) & ") AS WK_“X•Ü"
+    xSql = xSql & "SELECT * FROM (" & cfGetSelectedTenpoSubQuery_Choai(aplngLogonShiiresakiCd, aplngTenpoKbn, "", xParameterList, 0) & ") AS WK_“X•Ü"
     xSql = xSql & " WHERE WK_“X•Ü.Šé‹ÆCD = [M_Šé‹Æd“üæ].[Šé‹ÆCD]"
     If (aplngSelTenpoCd <> "0" AND Left(aplngSelTenpoCd,2) <> "0,") Then
         xArray = Split(aplngSelTenpoCd, ",")
