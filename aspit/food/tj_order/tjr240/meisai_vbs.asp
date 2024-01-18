@@ -122,7 +122,7 @@ Sub asInitialize_Meisai()
 	End If
 
 	'企業リストの存在チェック
-	If Not cfIsExistKigyoList_Shiiresaki(apintMstReferType, apblnFlagMaintenanceOnly, aplngLogonShiiresakiCd, apintTenpoKbn, apstrKitenDay, apblnConst_DebugMode) Then
+	If Not cfIsExistKigyoList_ShiiresakiE2(apintMstReferType, apblnFlagMaintenanceOnly, aplngLogonShiiresakiCd, apintLogonEigyoshoCd,apintTenpoKbn, apstrKitenDay, apblnConst_DebugMode,1) Then
 		apintDefault_ErrCd = 2
 		Exit sub
 	End If

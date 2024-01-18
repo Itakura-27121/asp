@@ -128,7 +128,8 @@ End If
 			<input type="hidden" aspitignore="true" id="strKigyoCd_InitValue"     value="<% = apstrKigyoCd %>">
 			<input type="hidden" aspitignore="true" id="strKigyoCd_FlagNoSelect"  value="1">
 			<input type="hidden" aspitignore="true" id="strKigyoCd_IdEigyoshoSelect"  value="idEigyoshoSelector">
-		</td>
+		    <input type="hidden" aspitignore="true" id="strKigyoCd_ExcludeUnavailable" value="1">
+	</td>
 	</tr>
 	<tr>
 	    <td class="cell_header">
