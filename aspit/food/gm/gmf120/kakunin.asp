@@ -114,6 +114,7 @@ Sub asEditHTML()
 '*  更新履歴　: 2001/02/08 Ver 001 版数を001とする  by 田中
 '*			  : 2011/05/17 Ver 11.5.17 申請情報・緊急連絡先情報の追加、お知らせ自動登録機能追加  by 高木
 '*            : Rev 16.10.13 No.16_044 SFTPでのデータ連携 by 力久
+'*            : Rev 24.1.18　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
 '************************************************************************
 
 Dim xAspitInfoMsg
@@ -198,6 +199,10 @@ Dim xAspitInfoMsg
 		<td bgcolor=<% = MASTER_TABLE_TITLE %>><font color="white">発注区分</font></td>
 		<td nowrap width="315px" height="27px" bgcolor=<% = MASTER_TABLE_FIELD %>>&nbsp;<label><% = Request("hidHattyuNm") %></label>
 			<input type="hidden" name="hidselHattyuList" value="<% = Request("selHattyuList") %>"></td></tr>  
+	  <tr>
+		<td bgcolor=<% = MASTER_TABLE_TITLE %>><font color="white">TOHO連携受注ファイル形式</font></td>
+		<td nowrap width="315px" height="27px" bgcolor=<% = MASTER_TABLE_FIELD %>>&nbsp;<label><% = Request("hidJutyuFileKbnNm") %></label>
+			<input type="hidden" name="hidJutyuFileKbn" value="<% = Request("JutyuFileKbn") %>"></td></tr>  
 	  <tr>
 		<td bgcolor=<% = MASTER_TABLE_TITLE %>><font color="white">発注FAX番号1</font></td>
 		<td nowrap width="315px" height="27px" bgcolor=<% = MASTER_TABLE_FIELD %>>&nbsp;<label><% = Request("txtHattyuFax1") %></label>
@@ -322,6 +327,7 @@ function afTourokuChk()
 '*  更新履歴　: 2001/02/08 Ver 001 版数を001とする  by 田中
 '*			  : 2011/05/17 Ver 11.5.17 申請情報・緊急連絡先情報の追加、お知らせ自動登録機能追加  by 高木
 '*            : Rev 16.10.13 No.16_044 SFTPでのデータ連携 by 力久
+'*            : Rev 24.1.18　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
 '************************************************************************
 	
 	afTourokuChk = true
@@ -362,6 +368,7 @@ function afTourokuChk()
 			<input type="hidden" name="hidAspSubRenrakusaki" value="<% = Request("txtAspSubRenrakusaki") %>">
 			<input type="hidden" name="hidAspSubMail" value="<% = Request("txtAspSubMail") %>">
 			<input type="hidden" name="hidselHattyuList" value="<% = Request("selHattyuList") %>">
+			<input type="hidden" name="hidJutyuFileKbn" value="<% = Request("JutyuFileKbn") %>">
 			<input type="hidden" name="hidHattyuFax1" value="<% = Request("txtHattyuFax1") %>">
 			<input type="hidden" name="hidHattyuFax2" value="<% = Request("txtHattyuFax2") %>">
 			<input type="hidden" name="hidJyutyusv" value="<% = Request("txtJyutyusv") %>">

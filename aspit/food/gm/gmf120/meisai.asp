@@ -33,6 +33,7 @@ Const NAME_MAXLENGTH = "50"
 '*                : Rev 22.6.14　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '*                : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
 '*                : Rev 23.12.18 V2A9-847 請求書システムへのマスタ連携仕様変更対応（s-1258）by メーダーヴィ
+'*                : Rev 24.1.18　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
 '************************************************************************
 Const CON_DEBUG="Debug"
     
@@ -90,6 +91,7 @@ Const CON_DEBUG="Debug"
 	Dim agstrAspSubMail			'ASP副担当窓口ﾒｰﾙｱﾄﾞﾚｽ
 	Dim aglngselHattyuList		'発注区分
 	Dim aglngDefHattyuList		'発注区分(初期値)
+	Dim aglngJutyuFileKbn	'TOHO連携受注ファイル形式区分
 	Dim aglngHattyuFax1			'発注Fax番号1
 	Dim aglngHattyuFax2			'発注Fax番号2
 	Dim agstrJyutyusv			'受注データサーバーパス
@@ -180,6 +182,8 @@ sub asMain()
 		agstrAspSubMail	= Request("hidAspSubMail")		
 		'発注区分	
 		aglngselHattyuList = Request("hidselHattyuList")
+		'TOHO連携受注ファイル形式
+		aglngJutyuFileKbn = Request("hidJutyuFileKbn")
 		'発注Fax番号1				
 		aglngHattyuFax1 = Request("hidHattyuFax1")
 		'発注Fax番号2			
@@ -358,7 +362,7 @@ history.forward();
         //M_仕入先から取得した[ファイル出力先区分]を全て格納
         agShiiresakiFileOutputKubun["<%cwStr(xIdx) %>"] = "<%cwStr(agstrShiiresakiMaster.RecordTbl(P_CON_SHIIRESAKI_OUTPUT_KBN, xIdx)) %>";
     <% Next %>
-
+	
 <%'
 '************************************************************************
 '*  JS関数名    : asPathInput
@@ -456,6 +460,17 @@ function asPathSet()
         frmKakunin.txtSyokuzaisv.value = String(frmKakunin.hidSyokuzaiPath.value).replace('<%cwStr(P_CON_REPLACE_WORDS_EIGYOCD)%>', '')  ;
     }
     frmKakunin.hidtxtEigyosyoCd.value = frmKakunin.txtEigyosyoCd.value;
+}
+
+function afHattyuListChanged()
+{
+	// TOHO連携受注ファイル形式区分の活性制御
+	if (frmKakunin.selHattyuList.value==0 || frmKakunin.selHattyuList.value==1){
+		frmKakunin.JutyuFileKbn.disabled=false;
+	} else {
+		frmKakunin.JutyuFileKbn.value=1;
+		frmKakunin.JutyuFileKbn.disabled=true;
+	}
 }
 
 function afSetimg()
@@ -619,6 +634,8 @@ function afSendName()
 {
 	//発注区分の取得
 	document.frmKakunin.hidHattyuNm.value = document.frmKakunin.selHattyuList[document.frmKakunin.selHattyuList.selectedIndex].text;
+	//TOHO連携受注ファイル形式の取得
+	document.frmKakunin.hidJutyuFileKbnNm.value = document.frmKakunin.JutyuFileKbn[document.frmKakunin.JutyuFileKbn.selectedIndex].text;
 }
 //■反映更新押下時の処理
 function afReflectUpdated()
@@ -865,7 +882,7 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 
 		'HTML作成
 		%>
-		<body onload="frmKakunin.txtEigyosyoNm.focus();afSetimg();">
+		<body onload="frmKakunin.txtEigyosyoNm.focus();afSetimg();afHattyuListChanged();">
 		<table border="0" cellspacing="0" cellpadding="0" align="center" height="100%" width="100%">
 		<tr align="center">
 		<td nowrap align="center">
@@ -1015,7 +1032,7 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 			</td></tr>
 			<td height="26px" bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">発注区分</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<select size="1" name="selHattyuList" style="HEIGHT: 22px; WIDTH: 100px" onchange="afSetimg();">
+				<select size="1" name="selHattyuList" style="HEIGHT: 22px; WIDTH: 100px" onchange="afSetimg(); afHattyuListChanged();">
 					<%
 					select Case cint(objRS("発注区分"))
 					Case 0%>
@@ -1057,6 +1074,19 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 					%>
 				</select>		
 			</td></tr> 
+		<tr>
+			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">TOHO連携受注ファイル形式</font></td>
+			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
+			<select size="1" name="JutyuFileKbn" style="HEIGHT: 22px; WIDTH: 100px">
+					<%	if cint(objRS("受注ファイル区分"))=1 then	%>
+								<option value="1" selected>ＤＡＴ</option>
+								<option value="2">ＣＳＶ</option>
+					<%	else	%>
+								<option value="1">ＤＡＴ</option>
+								<option value="2" selected>ＣＳＶ</option>
+					<%	end if	%>
+				</select>
+			</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">発注FAX番号1</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" id="hattyuFax1" colspan="2">
@@ -1137,6 +1167,7 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		
 
 		<input type="hidden" name="hidHattyuNm">
+		<input type="hidden" name="hidJutyuFileKbnNm">
 		<input type="hidden" name="hidJusinPath" value="<%=agstrJusinSVPath%>">
 		<input type="hidden" name="hidSousinPath" value="<%=agstrSousinSVPath%>">
 		<input type="hidden" name="hidSyokuzaiPath" value="<%=agstrSyokuzaiSVPath%>">  <!--2003/01/29 ADD-->
@@ -1208,6 +1239,7 @@ Sub asKoushinHTML()
 '*			  : 2011/05/17 Ver 11.5.17 申請情報・緊急連絡先情報の追加、お知らせ自動登録機能追加  by 高木
 '*			  : 2011/05/20 Ver 11.5.20 仕入先マスタと処理を統一（2010/05/20 Rev 10.5.20 2003サーバ移行対応） by 高木
 '*            : Rev 17.3.30 No.17_008 会員様個人情報の名称(企業・店舗・仕入先・営業所・メーカー)自動変更機能（s-54） by チュン
+'*            : Rev 24.1.18　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
 '************************************************************************
 	Dim apstrTemp	'検索結果格納変数
 	Dim apintRecCont	'更新レコード件数
@@ -1347,6 +1379,7 @@ on error resume next
 		xStr = xStr & "ASP担当窓口副窓口連絡先 = '" & agstrAspSubRenrakusaki & "',"	
 		xStr = xStr & "ASP担当窓口副窓口ﾒｰﾙｱﾄﾞﾚｽ = '" & agstrAspSubMail & "',"				
 		xStr = xStr & "発注区分 = " & aglngselHattyuList & ","
+		xStr = xStr & "受注ファイル区分 = " & aglngJutyuFileKbn & ","
 		xStr = xStr & "発注FAX番号1 = '" & aglngHattyuFax1 & "',"
 		xStr = xStr & "発注FAX番号2 = '" & aglngHattyuFax1 & "',"
 		xStr = xStr & "受注データサーバーパス = '" & agstrJyutyusv & "',"
@@ -1563,6 +1596,7 @@ Sub asShinkiHTML()
 '*  更新履歴　: 2001/02/08 Ver 001 版数を001とする  by 田中
 '*			  : 2011/05/17 Ver 11.5.17 申請情報・緊急連絡先情報の追加、お知らせ自動登録機能追加  by 高木
 '*            : Rev 16.10.13 No.16_044 SFTPでのデータ連携 by 力久
+'*            : Rev 24.1.18　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
 '************************************************************************
 
 	'HTML文作成
@@ -1684,7 +1718,7 @@ Sub asShinkiHTML()
 	  <tr>
 		<td height="26px" bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">発注区分</font></td>
 		<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-			<select size="1" name="selHattyuList" style="HEIGHT: 22px; WIDTH: 100px" onchange="afSetimg();">
+			<select size="1" name="selHattyuList" style="HEIGHT: 22px; WIDTH: 100px" onchange="afSetimg(); afHattyuListChanged();">
 <%
 					select Case cint(aglngDefHattyuList)
 					Case 0%>
@@ -1726,7 +1760,20 @@ Sub asShinkiHTML()
 					%>
 			</select>		
 		</td></tr>
-	  <tr>
+		<tr>
+			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">TOHO連携受注ファイル形式</font></td>
+			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
+				<select size="1" name="JutyuFileKbn" style="HEIGHT: 22px; WIDTH: 100px" disabled>
+					<%	if cint(aglngJutyuFileKbn)=1 then	%>
+								<option value="1" selected>ＤＡＴ</option>
+								<option value="2">ＣＳＶ</option>
+					<%	else	%>
+								<option value="1">ＤＡＴ</option>
+								<option value="2" selected>ＣＳＶ</option>
+					<%	end if	%>
+				</select>
+			</td></tr>
+	  	<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">発注FAX番号1</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" id="hattyuFax1" colspan="2">
 				<input name="txtHattyuFax1" style="HEIGHT: 22px; WIDTH: 120px" maxlength="13" type="search">
@@ -1805,6 +1852,7 @@ Sub asShinkiHTML()
 		</tr>
 		
 		<input type="hidden" name="hidHattyuNm">
+		<input type="hidden" name="hidJutyuFileKbnNm">
 		<input type="hidden" name="hidJusinPath" value="<%=agstrJusinSVPath%>">
 		<input type="hidden" name="hidSousinPath" value="<%=agstrSousinSVPath%>">
 		<input type="hidden" name="hidSyokuzaiPath" value="<%=agstrSyokuzaiSVPath%>"> <!--2003/01/29 ADD-->
@@ -1941,6 +1989,7 @@ Sub asTourokuHTML()
 '*  更新履歴　: 2001/02/08 Ver 001 版数を001とする  by 田中
 '*			  : 2011/05/17 Ver 11.5.17 申請情報・緊急連絡先情報の追加、お知らせ自動登録機能追加  by 高木
 '*			  : 2011/05/20 Ver 11.5.20 仕入先マスタと処理を統一（2010/05/20 Rev 10.5.20 2003サーバ移行対応） by 高木
+'*			  : Rev 24.1.18　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
 '************************************************************************
 Dim apstrTemp	'検索結果格納変数
 Dim apintRecCont	'更新レコード件数
@@ -2026,6 +2075,7 @@ on error resume next
 		<input type="hidden" name="txtAspSubRenrakusaki" value="<% = agstrAspSubRenrakusaki %>">
 		<input type="hidden" name="txtAspSubMail" value="<% = agstrAspSubMail %>">
 		<input type="hidden" name="selHattyuList" value="<% = aglngselHattyuList %>">
+		<input type="hidden" name="JutyuFileKbn" value="<% = aglngJutyuFileKbn %>">
 		<input type="hidden" name="txtHattyuFax1" value="<% = aglngHattyuFax1 %>">
 		<input type="hidden" name="txtHattyuFax2" value="<% = aglngHattyuFax2 %>"> 
 		<input type="hidden" name="txtJyutyusv" value="<% = agstrJyutyusv %>">
@@ -2106,7 +2156,7 @@ on error resume next
 	xStr = xStr & "仕入先CD,営業所CD,営業所名称,営業所カナ名称,営業所略称,代表者名,所在地郵便番号,"
 	xStr = xStr & "所在地１,所在地２,電話番号,FAX番号,ASP担当窓口,ASP担当窓口連絡先,"
 	xStr = xStr & "ASP担当窓口ﾒｰﾙｱﾄﾞﾚｽ,ASP担当窓口副窓口,ASP担当窓口副窓口連絡先,"
-	xStr = xStr & "ASP担当窓口副窓口ﾒｰﾙｱﾄﾞﾚｽ,発注区分,発注FAX番号1,発注FAX番号2,"
+	xStr = xStr & "ASP担当窓口副窓口ﾒｰﾙｱﾄﾞﾚｽ,発注区分,受注ファイル区分,発注FAX番号1,発注FAX番号2,"
 	xStr = xStr & "受注データサーバーパス,受注データローカルパス,出庫データサーバーパス,"
 '2003/01/29 EDIT_S
 '	xStr = xStr & "出庫データローカルパス,ユーザID,更新日付" 
@@ -2131,6 +2181,7 @@ on error resume next
 	xStr = xStr & "'" & agstrAspSubRenrakusaki & "',"
 	xStr = xStr & "'" & agstrAspSubMail & "',"
 	xStr = xStr & aglngselHattyuList & "," 
+	xStr = xStr & aglngJutyuFileKbn & "," 
 	xStr = xStr & "'" & aglngHattyuFax1 & "',"
 	xStr = xStr & "'" & aglngHattyuFax2 & "',"
 	xStr = xStr & "'" & agstrJyutyusv & "',"
@@ -2522,6 +2573,7 @@ Sub asCopyTourokuHTML()
 '*  更新履歴　: 2001/02/08 Ver 001 版数を001とする  by 田中
 '*			  : 2011/05/17 Ver 11.5.17 申請情報・緊急連絡先情報の追加、お知らせ自動登録機能追加  by 高木
 '*            : Rev 16.10.13 No.16_044 SFTPでのデータ連携 by 力久
+'*            : Rev 24.1.18　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
 '************************************************************************
 Dim xFontColor1				'--- 申請項目の文字色設定（項目名）
 Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
@@ -2592,6 +2644,7 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		agstrAspSubRenrakusaki = objRS("ASP担当窓口副窓口連絡先")	
 		agstrAspSubMail = objRS("ASP担当窓口副窓口ﾒｰﾙｱﾄﾞﾚｽ")				
 		aglngselHattyuList = objRS("発注区分")
+		aglngJutyuFileKbn = objRS("受注ファイル区分")
 		aglngHattyuFax1 = objRS("発注FAX番号1")
 		aglngHattyuFax2 = objRS("発注FAX番号2")
 		agstrJyutyusv = objRS("受注データサーバーパス")
@@ -2735,7 +2788,7 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		<tr>
 			<td height="26px" bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">発注区分</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-				<select size="1" name="selHattyuList" style="HEIGHT: 22px; WIDTH: 100px" onchange="afSetimg();">
+				<select size="1" name="selHattyuList" style="HEIGHT: 22px; WIDTH: 100px" onchange="afSetimg(); afHattyuListChanged();">
 					<%
 					select Case cint(aglngselHattyuList)
 					Case 0%>
@@ -2776,7 +2829,20 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 					End select
 					%>
 				</select>		
-			</td></tr> 
+			</td></tr>
+		<tr>
+			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">TOHO連携受注ファイル形式</font></td>
+			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
+				<select size="1" name="JutyuFileKbn" style="HEIGHT: 22px; WIDTH: 100px">
+					<%	if cint(aglngJutyuFileKbn)=1 then	%>
+								<option value="1" selected>ＤＡＴ</option>
+								<option value="2">ＣＳＶ</option>
+					<%	else	%>
+								<option value="1">ＤＡＴ</option>
+								<option value="2" selected>ＣＳＶ</option>
+					<%	end if	%>
+				</select>
+			</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">発注FAX番号1</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" id="hattyuFax1" colspan="2">
@@ -2857,6 +2923,7 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		</tr>
 
 		<input type="hidden" name="hidHattyuNm">
+		<input type="hidden" name="hidJutyuFileKbnNm">
 		<input type="hidden" name="hidJusinPath" value="<%=agstrJusinSVPath%>">
 		<input type="hidden" name="hidSousinPath" value="<%=agstrSousinSVPath%>">
 		<input type="hidden" name="hidSyokuzaiPath" value="<%=agstrSyokuzaiSVPath%>"> <!--2003/01/29 ADD-->
@@ -3078,6 +3145,7 @@ Sub asCancelTableHTML(xPhaseFlg)
 '*  更新履歴　: 2001/02/09 Ver 001 版数を001とする  by 田中
 '*			  : 2011/05/17 Ver 11.5.17 申請情報・緊急連絡先情報の追加、お知らせ自動登録機能追加  by 高木
 '*            : Rev 16.10.13 No.16_044 SFTPでのデータ連携 by 力久
+'*            : Rev 24.1.18　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
 '************************************************************************
 Dim xFontColor1				'--- 申請項目の文字色設定（項目名）
 Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
@@ -3224,7 +3292,7 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 	  <tr>
 		 <td height="26px" bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">発注区分</font></td>
 		 <td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
-			<select size="1" name="selHattyuList" style="HEIGHT: 22px; WIDTH: 100px" onchange="afSetimg();">
+			<select size="1" name="selHattyuList" style="HEIGHT: 22px; WIDTH: 100px" onchange="afSetimg(); afHattyuListChanged();">
 				<%
 				select Case cint(aglngselHattyuList)
 					Case 0%>
@@ -3265,7 +3333,20 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 				End select
 				%>
 			</select>		
-		 </td></tr> 
+		 </td></tr>
+		<tr>
+			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">TOHO連携受注ファイル形式</font></td>
+			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
+				<select size="1" name="JutyuFileKbn" style="HEIGHT: 22px; WIDTH: 100px">
+					<%	if cint(aglngJutyuFileKbn)=1 then	%>
+								<option value="1" selected>ＤＡＴ</option>
+								<option value="2">ＣＳＶ</option>
+					<%	else	%>
+								<option value="1">ＤＡＴ</option>
+								<option value="2" selected>ＣＳＶ</option>
+					<%	end if	%>
+				</select>
+			</td></tr>
 		<tr>
 			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">発注FAX番号1</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" id="hattyuFax1" colspan="2">
@@ -3345,6 +3426,7 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 		  </td>
 		</tr>
 		<input type="hidden" name="hidHattyuNm">
+		<input type="hidden" name="hidJutyuFileKbnNm">
 		<input type="hidden" name="hidJusinPath" value="<%=agstrJusinSVPath%>">
 		<input type="hidden" name="hidSousinPath" value="<%=agstrSousinSVPath%>">
 		<input type="hidden" name="hidSyokuzaiPath" value="<%=agstrSyokuzaiSVPath%>"> <!--2003/01/29 ADD-->
