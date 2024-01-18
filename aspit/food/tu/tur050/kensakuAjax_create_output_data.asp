@@ -164,7 +164,7 @@ On Error Resume Next 'Require For ExecuteBatch : バッチ起動の為に必要
     Set xWshShell = Nothing
     If err <> 0 Then
         aplngResultCode = G_CON_RESULT_CODE_NG
-        Call csWriteErrorLog("afExecuteBatch(kensakuAjax_sample.asp)", "バッチ起動エラー:" & err.Description)
+        Call csWriteErrorLog("afExecuteBatch(kensakuAjax_create_output_data.asp)", "バッチ起動エラー:" & err.Description)
         Exit Function
     End If
     
@@ -242,7 +242,7 @@ Function afInsertWork_KensakuJoken()
 
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)     '仕入先CD, numeric(8, 0)
     
-    Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afInsertWork_KensakuJoken(kensakuAjax_create_preview_data.asp)")
+    Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afInsertWork_KensakuJoken(kensakuAjax_create_output_data.asp)")
     Select Case xDBResult.Code
     Case SQL_SUCCESS
         xEigyoshoCnt = xDBResult.RecordCnt
@@ -378,7 +378,7 @@ Function afInsertWork_KensakuJoken()
     xSql = xSql & " ) "
         
     'INSERT実行
-    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_KensakuJoken(kensakuAjax_create_preview_data.asp)")
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_KensakuJoken(kensakuAjax_create_output_data.asp)")
     Select Case xDBResult.Code
     Case SQL_SUCCESS
     Case Else
@@ -440,7 +440,7 @@ Dim xDBResult
 
         
     'INSERT実行
-    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_KensakuJoken_Kigyo(kensakuAjax_create_preview_data.asp)")
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_KensakuJoken_Kigyo(kensakuAjax_create_output_data.asp)")
     Select Case xDBResult.Code
     Case SQL_SUCCESS
     Case Else
@@ -501,7 +501,7 @@ Function afInsertWork_KensakuJoken_Tenpo()
         xSql = xSql & " ) "
         
         'INSERT実行
-        Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_KensakuJoken_Tenpo(kensakuAjax_create_preview_data.asp)")
+        Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_KensakuJoken_Tenpo(kensakuAjax_create_output_data.asp)")
         Select Case xDBResult.Code
         Case SQL_SUCCESS
         Case Else
@@ -569,7 +569,7 @@ Function afInsertWork_KensakuJoken_Eigyosho()
     xSql = xSql & " ) "
         
     'INSERT実行
-    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_KensakuJoken_Eigyosho(kensakuAjax_create_preview_data.asp)")
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_KensakuJoken_Eigyosho(kensakuAjax_create_output_data.asp)")
     Select Case xDBResult.Code
     Case SQL_SUCCESS
     Case Else
