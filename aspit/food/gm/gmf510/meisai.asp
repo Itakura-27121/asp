@@ -34,6 +34,7 @@
 '*                : Rev 19.3.7  仕入先ログイン時、 「全選択」「全選択解除」ボタンを表示 by 末永
 '*                : Rev 19.8.28 No.18_015 軽減税率対応(s-57) - ②受発注：入力機能 by 鈴木
 '*                : Rev 20.1.14  No.34 店舗価格、本部価格の表示の改修（s-1014） by 川村
+'*                : Rev 24.1.17 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 山下
 '************************************************************************
 %>
 <html>
@@ -703,6 +704,7 @@ function afMakeWhere()
 '*  更新履歴  : 2011/03/29 Rev 11.3.29 発注テーブル対応 by 宮本
 '*  更新履歴  : 2011/12/08 Rev 11.12.08 曜日選択対応 by 酒匂
 '*            : Rev 16.2.22  No.15_087 ＣＳＶＤＬのＤＬ項目追加 by 高木
+'*            : Rev 24.1.17 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 山下
 '************************************************************************
 Dim EigyoCD
 	afMakeWhere = false
@@ -747,7 +749,7 @@ Dim EigyoCD
 		end if
 	else
 		if Request("selKigyo")<>"NOSELECT" and Request("selKigyo")<>"" then 
-			if agintComType=cint(CON_SIIRE) Or agintComType=cint(CHOAI_KBN) then
+			if agintComType=cint(CON_SIIRE) then
 				if agstrTblNm = "VS_売上伝票" Or agstrTblNm = "VS_売上伝票_軽減税率" Or agstrTblNm = "VS_売上伝票_ﾄｰﾎｰ発注" then
 					agstrWhere = agstrWhere & " AND " & agstrTblNm & ".仕入先営業所CD = " & Request("selKigyo")
 				else
@@ -1205,6 +1207,7 @@ sub asEditHTML()
 '*            : Rev 16.2.22  No.15_087 ＣＳＶＤＬのＤＬ項目追加 by 高木
 '*            : Rev 16.4.7  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
 '*            : Rev 19.3.7  仕入先ログイン時、 「全選択」「全選択解除」ボタンを表示 by 末永
+'*            : Rev 24.1.17 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 山下
 '************************************************************************
 Dim apintIdx
 Dim apintIdx2
@@ -1259,16 +1262,6 @@ Dim apintSyukeiFlg
 				   "WHERE M_ﾄｰﾎｰ取引帳合先店舗関連.帳合仕入先CD = " & aglngKigyoCd & " " & _
 				   "GROUP BY M_ﾄｰﾎｰ取引帳合先店舗関連.企業CD,M_企業.企業略称 " & _
 				   "ORDER BY M_ﾄｰﾎｰ取引帳合先店舗関連.企業CD"
-		else
-			xTemp=13
-			apselKigyoNm = "営業所"
-			xStr = "SELECT 営業所CD,営業所名称 " & _
-				   "FROM M_仕入先営業所 " & _
-				   "INNER JOIN M_ﾄｰﾎｰ取引帳合先店舗関連 ON M_仕入先営業所.仕入先CD=M_ﾄｰﾎｰ取引帳合先店舗関連.帳合仕入先CD " & _
-				   "WHERE M_ﾄｰﾎｰ取引帳合先店舗関連.帳合仕入先CD = " & aglngKigyoCd & " " & _
-				   " UNION " & _
-				   " select 0 as 営業所CD,'営業所設定なし' as 営業所名称 " & _
-				   "ORDER BY 営業所CD"
 		end if
 	else
 	'仕入先・帳合仕入先以外ログイン時
