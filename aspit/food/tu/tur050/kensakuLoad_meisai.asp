@@ -775,6 +775,22 @@ Function afInsertWork_MeisaiSearch_Insert(ByVal vDBResult_KigyoData)
             Next
             xSql = xSql & ")"
         End If
+        If apblnIsChoai Then
+            xSql = xSql & " AND EXISTS "
+            xSql = xSql & "(SELECT * FROM [S_Ä°Î°”­’“`•[•t‰Áî•ñHF] WITH(NOLOCK)"
+            xSql = xSql & " WHERE [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[Šé‹ÆCD] = [S_“üo‰×—\’è“`•[HF].[Šé‹ÆCD]"
+            xSql = xSql & "   AND [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[Šé‹Æ“`•[”Ô†] = [S_“üo‰×—\’è“`•[HF].[Šé‹Æ“`•[”Ô†]"
+            xSql = xSql & "   AND [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[’ ‡Žd“üæCD] = ?"
+            xSql = xSql & ")"
+            Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)     '’ ‡Žd“üæCD
+        Else
+            xSql = xSql & " AND NOT EXISTS "
+            xSql = xSql & "(SELECT * FROM [S_Ä°Î°”­’“`•[•t‰Áî•ñHF] WITH(NOLOCK)"
+            xSql = xSql & " WHERE [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[Šé‹ÆCD] = [S_“üo‰×—\’è“`•[HF].[Šé‹ÆCD]"
+            xSql = xSql & "   AND [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[Šé‹Æ“`•[”Ô†] = [S_“üo‰×—\’è“`•[HF].[Šé‹Æ“`•[”Ô†]"
+            xSql = xSql & "   AND [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[’ ‡Žd“üæCD] > 0"
+            xSql = xSql & ")"
+        End If
 
         xSql = xSql & "         GROUP BY Šé‹ÆCD,Žd“üæCD "
         xSql = xSql & "    ) S_“üo‰×—\’è“`•[HF  "
@@ -824,6 +840,22 @@ Function afInsertWork_MeisaiSearch_Insert(ByVal vDBResult_KigyoData)
             Next
             xSql = xSql & ")"
         End If
+        If apblnIsChoai Then
+            xSql = xSql & " AND EXISTS "
+            xSql = xSql & "(SELECT * FROM [S_Ä°Î°”­’“`•[•t‰Áî•ñHF] WITH(NOLOCK)"
+            xSql = xSql & " WHERE [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[Šé‹ÆCD] = [VS_“üo‰×—\’è“`•[HF].[Šé‹ÆCD]"
+            xSql = xSql & "   AND [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[Šé‹Æ“`•[”Ô†] = [VS_“üo‰×—\’è“`•[HF].[Šé‹Æ“`•[”Ô†]"
+            xSql = xSql & "   AND [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[’ ‡Žd“üæCD] = ?"
+            xSql = xSql & ")"
+            Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)     '’ ‡Žd“üæCD
+        Else
+            xSql = xSql & " AND NOT EXISTS "
+            xSql = xSql & "(SELECT * FROM [S_Ä°Î°”­’“`•[•t‰Áî•ñHF] WITH(NOLOCK)"
+            xSql = xSql & " WHERE [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[Šé‹ÆCD] = [VS_“üo‰×—\’è“`•[HF].[Šé‹ÆCD]"
+            xSql = xSql & "   AND [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[Šé‹Æ“`•[”Ô†] = [VS_“üo‰×—\’è“`•[HF].[Šé‹Æ“`•[”Ô†]"
+            xSql = xSql & "   AND [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[’ ‡Žd“üæCD] > 0"
+            xSql = xSql & ")"
+        End If
         xSql = xSql & "         GROUP BY Šé‹ÆCD,Žd“üæCD "
         xSql = xSql & "    ) S_“üo‰×—\’è“`•[HF_–¢ŒŸ•i  "
         xSql = xSql & "    ON   M_Šé‹ÆŽd“üæ.Šé‹ÆCD = S_“üo‰×—\’è“`•[HF_–¢ŒŸ•i.Šé‹ÆCD "
@@ -870,6 +902,22 @@ Function afInsertWork_MeisaiSearch_Insert(ByVal vDBResult_KigyoData)
                 End If
                 Call xParameterList.AddVarchar(Trim(xArray(xIdx)), 12)        'Šé‹ÆCD + “X•ÜCD
             Next
+            xSql = xSql & ")"
+        End If
+        If apblnIsChoai Then
+            xSql = xSql & " AND EXISTS "
+            xSql = xSql & "(SELECT * FROM [S_Ä°Î°”­’“`•[•t‰Áî•ñHF] WITH(NOLOCK)"
+            xSql = xSql & " WHERE [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[Šé‹ÆCD] = [VS_“üo‰×—\’è“`•[HF].[Šé‹ÆCD]"
+            xSql = xSql & "   AND [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[Šé‹Æ“`•[”Ô†] = [VS_“üo‰×—\’è“`•[HF].[Šé‹Æ“`•[”Ô†]"
+            xSql = xSql & "   AND [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[’ ‡Žd“üæCD] = ?"
+            xSql = xSql & ")"
+            Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)     '’ ‡Žd“üæCD
+        Else
+            xSql = xSql & " AND NOT EXISTS "
+            xSql = xSql & "(SELECT * FROM [S_Ä°Î°”­’“`•[•t‰Áî•ñHF] WITH(NOLOCK)"
+            xSql = xSql & " WHERE [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[Šé‹ÆCD] = [VS_“üo‰×—\’è“`•[HF].[Šé‹ÆCD]"
+            xSql = xSql & "   AND [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[Šé‹Æ“`•[”Ô†] = [VS_“üo‰×—\’è“`•[HF].[Šé‹Æ“`•[”Ô†]"
+            xSql = xSql & "   AND [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[’ ‡Žd“üæCD] > 0"
             xSql = xSql & ")"
         End If
 
@@ -921,6 +969,22 @@ Function afInsertWork_MeisaiSearch_Insert(ByVal vDBResult_KigyoData)
             Next
             xSql = xSql & ")"
         End If
+        If apblnIsChoai Then
+            xSql = xSql & " AND EXISTS "
+            xSql = xSql & "(SELECT * FROM [S_Ä°Î°”­’“`•[•t‰Áî•ñHF] WITH(NOLOCK)"
+            xSql = xSql & " WHERE [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[Šé‹ÆCD] = [VS_”„ã“`•[HF].[Šé‹ÆCD]"
+            xSql = xSql & "   AND [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[Šé‹Æ“`•[”Ô†] = [VS_”„ã“`•[HF].[Šé‹Æ“`•[”Ô†]"
+            xSql = xSql & "   AND [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[’ ‡Žd“üæCD] = ?"
+            xSql = xSql & ")"
+            Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)     '’ ‡Žd“üæCD
+        Else
+            xSql = xSql & " AND NOT EXISTS "
+            xSql = xSql & "(SELECT * FROM [S_Ä°Î°”­’“`•[•t‰Áî•ñHF] WITH(NOLOCK)"
+            xSql = xSql & " WHERE [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[Šé‹ÆCD] = [VS_”„ã“`•[HF].[Šé‹ÆCD]"
+            xSql = xSql & "   AND [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[Šé‹Æ“`•[”Ô†] = [VS_”„ã“`•[HF].[Šé‹Æ“`•[”Ô†]"
+            xSql = xSql & "   AND [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[’ ‡Žd“üæCD] > 0"
+            xSql = xSql & ")"
+        End If
 
         xSql = xSql & "         GROUP BY Šé‹ÆCD,Žd“üæCD "
         xSql = xSql & "    ) S_”„ã“`•[HF  "
@@ -969,6 +1033,22 @@ Function afInsertWork_MeisaiSearch_Insert(ByVal vDBResult_KigyoData)
                 End If
                 Call xParameterList.AddVarchar(Trim(xArray(xIdx)), 12)        'Šé‹ÆCD + “X•ÜCD
             Next
+            xSql = xSql & ")"
+        End If
+        If apblnIsChoai Then
+            xSql = xSql & " AND EXISTS "
+            xSql = xSql & "(SELECT * FROM [S_Ä°Î°”­’“`•[•t‰Áî•ñHF] WITH(NOLOCK)"
+            xSql = xSql & " WHERE [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[Šé‹ÆCD] = [VS_Žd“ü“`•[HF].[Šé‹ÆCD]"
+            xSql = xSql & "   AND [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[Šé‹Æ“`•[”Ô†] = [VS_Žd“ü“`•[HF].[Šé‹Æ“`•[”Ô†]"
+            xSql = xSql & "   AND [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[’ ‡Žd“üæCD] = ?"
+            xSql = xSql & ")"
+            Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)     '’ ‡Žd“üæCD
+        Else
+            xSql = xSql & " AND NOT EXISTS "
+            xSql = xSql & "(SELECT * FROM [S_Ä°Î°”­’“`•[•t‰Áî•ñHF] WITH(NOLOCK)"
+            xSql = xSql & " WHERE [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[Šé‹ÆCD] = [VS_Žd“ü“`•[HF].[Šé‹ÆCD]"
+            xSql = xSql & "   AND [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[Šé‹Æ“`•[”Ô†] = [VS_Žd“ü“`•[HF].[Šé‹Æ“`•[”Ô†]"
+            xSql = xSql & "   AND [S_Ä°Î°”­’“`•[•t‰Áî•ñHF].[’ ‡Žd“üæCD] > 0"
             xSql = xSql & ")"
         End If
 
