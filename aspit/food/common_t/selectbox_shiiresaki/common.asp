@@ -159,7 +159,7 @@ End Function
 
 Function cfGetSelectedTenpoSubQuery_ShiiresakiE2(ByVal vintMstReferType, ByVal vblnFlagMaintenanceOnly, ByVal vlngLogonShiiresakiCd, ByVal vintLogonEigyoshoCd, _
 												ByVal vintTenpoKbn, ByVal vstrKitenDay, _
-												ByVal vstrSelectedKigyoCd, ByVal vstrSelectedTenpoCd, ByRef rParameterList, ByVal vintCheckUnavailable)
+												ByVal vstrSelectedKigyoCd, ByVal vstrSelectedTenpoCd, ByRef rParameterList, ByVal vintExcludeUnavailable)
 '************************************************************************
 '*  関数名      : Function cfGetSelectedTenpoSubQuery_ShiiresakiE2()
 '*  機能概要    : 表示対象店舗セレクトのサブクエリを生成(通常)
@@ -178,7 +178,7 @@ Function cfGetSelectedTenpoSubQuery_ShiiresakiE2(ByVal vintMstReferType, ByVal v
 '*              : ByVal vstrSelectedKigyoCd     : 選択企業CD(カンマ区切り)(IN)
 '*              : ByVal vstrSelectedTenpoCd     : 選択店舗CD(カンマ区切り)(IN)
 '*              : ByRef rParameterList          : ParameterListオブジェクト(IN/OUT)
-'*              : ByVal vintCheckUnavailable    : 参照不可店舗考慮フラグ
+'*              : ByVal vintExcludeUnavailable  : 参照不可店舗除外フラグ
 '*  戻り値      : SQL文字列（パラメータ化クエリ対応版）
 '*  備考        : ByRef rParameterListには引数に応じてパラメータが追加される。
 '*  更新履歴    : Rev 13.9.25  仕入先ログイン用追加 新規作成 by 吉村
@@ -684,7 +684,7 @@ Function cfGetSelectedTenpoSubQuery_ShiiresakiE2(ByVal vintMstReferType, ByVal v
 	End Select
 	
 
-	If CInt(vintCheckUnavailable) = 1 Then
+	If CInt(vintExcludeUnavailable) = 1 Then
 		'参照不可店舗を省く
 		xSql = xSql & " AND NOT EXISTS"
 		xSql = xSql & " (SELECT * FROM [M_仕入先ユーザ参照不可店舗] WITH(NOLOCK)"
@@ -693,7 +693,7 @@ Function cfGetSelectedTenpoSubQuery_ShiiresakiE2(ByVal vintMstReferType, ByVal v
 		xSql = xSql & " AND [M_仕入先ユーザ参照不可店舗].[企業CD] = ?"
 		xSql = xSql & " AND [M_仕入先ユーザ参照不可店舗].[ﾕｰｻﾞID] = ?"
 		xSql = xSql & " )"
-		Call rParameterList.AddNumeric(Session("Wk_ComCd"), 8)		'ログイン仕入先CD
+		Call rParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)		'ログイン仕入先CD
 		Call rParameterList.AddVarchar(Session("LogonId"), 8)		'ユーザID
 	End If
 	
@@ -703,7 +703,7 @@ Function cfGetSelectedTenpoSubQuery_ShiiresakiE2(ByVal vintMstReferType, ByVal v
 End Function
 
 Function cfGetSelectedTenpoSubQuery_Choai(ByVal vlngLogonShiiresakiCd, ByVal vintTenpoKbn, _
-											ByVal vstrKitenDay, ByRef rParameterList, ByVal vintCheckUnavailable)
+											ByVal vstrKitenDay, ByRef rParameterList, ByVal vintExcludeUnavailable)
 '************************************************************************
 '*  関数名      : Function cfGetSelectedTenpoSubQuery_Choai()
 '*  機能概要    : 表示対象店舗セレクトのサブクエリを生成(帳合先用)
@@ -711,7 +711,7 @@ Function cfGetSelectedTenpoSubQuery_Choai(ByVal vlngLogonShiiresakiCd, ByVal vin
 '*              : ByVal vintTenpoKbn            : 表示店舗区分（0:店舗、1:店舗+本部、2:店舗+配送、3:本部+配送、4:配送、9:全て）(IN)
 '*              : ByVal vstrKitenDay            : 基点日(IN)
 '*              : ByRef rParameterList          : ParameterListオブジェクト(IN/OUT)
-'*              : ByVal vintCheckUnavailable    : 参照不可店舗考慮フラグ
+'*              : ByVal vintExcludeUnavailable  : 参照不可店舗除外フラグ
 '*  戻り値      : SQL文字列（パラメータ化クエリ対応版）
 '*  備考        : ByRef rParameterListには引数に応じてパラメータが追加される。
 '*  更新履歴    : Rev 23.12.19 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 廣瀬
@@ -758,7 +758,7 @@ Function cfGetSelectedTenpoSubQuery_Choai(ByVal vlngLogonShiiresakiCd, ByVal vin
 		Call rParameterList.AddVarchar(vstrKitenDay, 10)		'表示切替日…Varchar(10)
 	End If
 
-	If CInt(vintCheckUnavailable) = 1 Then
+	If CInt(vintExcludeUnavailable) = 1 Then
 		'参照不可店舗を省く
 		xSql = xSql & " AND NOT EXISTS"
 		xSql = xSql & " (SELECT * FROM [M_仕入先ユーザ参照不可店舗] WITH(NOLOCK)"
@@ -767,7 +767,7 @@ Function cfGetSelectedTenpoSubQuery_Choai(ByVal vlngLogonShiiresakiCd, ByVal vin
 		xSql = xSql & " AND [M_仕入先ユーザ参照不可店舗].[企業CD] = ?"
 		xSql = xSql & " AND [M_仕入先ユーザ参照不可店舗].[ﾕｰｻﾞID] = ?"
 		xSql = xSql & " )"
-		Call rParameterList.AddNumeric(Session("Wk_ComCd"), 8)		'ログイン仕入先CD
+		Call rParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)		'ログイン仕入先CD
 		Call rParameterList.AddVarchar(Session("LogonId"), 8)		'ユーザID
 	End If
 
