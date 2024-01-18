@@ -14,6 +14,7 @@ Sub asInitialize_Meisai()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 14.1.14  新規作成 by 内田
+'*              : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -33,7 +34,7 @@ Sub asInitialize_Meisai()
     Call cfGetKitenDay_Shiiresaki(aplngLogonShiiresakiCd, cfSetDatetime(), apstrKitenDay, apblnConst_DebugMode)
 
     '企業リストの存在チェック
-    If Not cfIsExistKigyoList_Shiiresaki(apintMstReferType, apblnFlagMaintenanceOnly, aplngLogonShiiresakiCd, apintTenpoKbn, apstrKitenDay, apblnConst_DebugMode) Then
+    If Not cfIsExistKigyoList_ShiiresakiE2(apintMstReferType, apblnFlagMaintenanceOnly, aplngLogonShiiresakiCd, aplngEigyoshoCd,apintTenpoKbn, apstrKitenDay, apblnConst_DebugMode,"1") Then
 	    apintDefault_ErrCd = 1
 	    Exit Sub
     End If
