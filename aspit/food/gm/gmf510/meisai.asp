@@ -749,7 +749,7 @@ Dim EigyoCD
 		end if
 	else
 		if Request("selKigyo")<>"NOSELECT" and Request("selKigyo")<>"" then 
-			if agintComType=cint(CON_SIIRE) Or agintComType=cint(CHOAI_KBN) then
+			if agintComType=cint(CON_SIIRE) then
 				if agstrTblNm = "VS_”„ã“`•[" Or agstrTblNm = "VS_”„ã“`•[_ŒyŒ¸Å—¦" Or agstrTblNm = "VS_”„ã“`•[_Ä°Î°”­’" then
 					agstrWhere = agstrWhere & " AND " & agstrTblNm & ".d“üæ‰c‹ÆŠCD = " & Request("selKigyo")
 				else
@@ -1262,16 +1262,6 @@ Dim apintSyukeiFlg
 				   "WHERE M_Ä°Î°æˆø’ ‡æ“X•ÜŠÖ˜A.’ ‡d“üæCD = " & aglngKigyoCd & " " & _
 				   "GROUP BY M_Ä°Î°æˆø’ ‡æ“X•ÜŠÖ˜A.Šé‹ÆCD,M_Šé‹Æ.Šé‹Æ—ªÌ " & _
 				   "ORDER BY M_Ä°Î°æˆø’ ‡æ“X•ÜŠÖ˜A.Šé‹ÆCD"
-		else
-			xTemp=13
-			apselKigyoNm = "‰c‹ÆŠ"
-			xStr = "SELECT ‰c‹ÆŠCD,‰c‹ÆŠ–¼Ì " & _
-				   "FROM M_d“üæ‰c‹ÆŠ " & _
-				   "INNER JOIN M_Ä°Î°æˆø’ ‡æ“X•ÜŠÖ˜A ON M_d“üæ‰c‹ÆŠ.d“üæCD=M_Ä°Î°æˆø’ ‡æ“X•ÜŠÖ˜A.’ ‡d“üæCD " & _
-				   "WHERE M_Ä°Î°æˆø’ ‡æ“X•ÜŠÖ˜A.’ ‡d“üæCD = " & aglngKigyoCd & " " & _
-				   " UNION " & _
-				   " select 0 as ‰c‹ÆŠCD,'‰c‹ÆŠİ’è‚È‚µ' as ‰c‹ÆŠ–¼Ì " & _
-				   "ORDER BY ‰c‹ÆŠCD"
 		end if
 	else
 	'd“üæE’ ‡d“üæˆÈŠOƒƒOƒCƒ“
