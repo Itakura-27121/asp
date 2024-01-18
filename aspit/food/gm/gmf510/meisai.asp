@@ -179,7 +179,7 @@ Dim apPrivateInfoFlg      '個人情報含有区分
 Dim apOfficialName        '正式名称
 Dim apFileLineCount       'ﾌｧｲﾙ行数
 
-Const CHOAI_KBN = 4		  '利用区分(帳合)
+Const CHOAI_KBN = 4       '利用区分(帳合)
 
 	'メイン
 	call asMain
@@ -242,7 +242,7 @@ Dim xIdx
 				agstrKeyNm = "仕入先CD"
 			end if
 		end if
-    case 3
+	case 3
         agstrKeyNm = "帳合仕入先CD"
 	case else 
 		agstrKeyNm = null
