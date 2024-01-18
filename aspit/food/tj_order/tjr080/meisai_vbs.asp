@@ -87,13 +87,13 @@ Sub asInitialize_Meisai()
 	End If
 	
 	'企業リストの存在チェック
-	If Not cfIsExistKigyoList_Shiiresaki(apintMstReferType, apblnFlagMaintenanceOnly, aplngLogonShiiresakiCd, apintTenpoKbn, apstrKitenDay, apblnConst_DebugMode) Then
+	If Not cfIsExistKigyoList_ShiiresakiE2(apintMstReferType, apblnFlagMaintenanceOnly, aplngLogonShiiresakiCd, apintLogonEigyoshoCd, apintTenpoKbn, apstrKitenDay, apblnConst_DebugMode, apintExcludeUnavailable) Then
 	    apintDefault_ErrCd = P_CON_ERROR_CODE_KIGYO_NONE
 	    Exit sub
 	End If
 	
 	'店舗リストの存在チェック
-	If Not cfIsExistTenpoList_Shiiresaki(apintMstReferType, apblnFlagMaintenanceOnly, aplngLogonShiiresakiCd, apintTenpoKbn, apstrKitenDay, apblnConst_DebugMode) Then
+	If Not cfIsExistTenpoList_ShiiresakiE2(apintMstReferType, apblnFlagMaintenanceOnly, aplngLogonShiiresakiCd, apintLogonEigyoshoCd, apintTenpoKbn, apstrKitenDay, apblnConst_DebugMode, apintExcludeUnavailable) Then
 	    apintDefault_ErrCd = P_CON_ERROR_CODE_TENPO_NONE
 	    Exit Sub
 	End If
