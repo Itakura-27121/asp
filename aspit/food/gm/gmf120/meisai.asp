@@ -182,7 +182,7 @@ sub asMain()
 		agstrAspSubMail	= Request("hidAspSubMail")		
 		'発注区分	
 		aglngselHattyuList = Request("hidselHattyuList")
-		'TOHO連携受注ファイル形式
+		'TOHO連携受注ファイル形式区分
 		aglngJutyuFileKbn = Request("hidJutyuFileKbn")
 		if aglngJutyuFileKbn="" then aglngJutyuFileKbn=1
 		'発注Fax番号1				
@@ -635,8 +635,8 @@ function afSendName()
 {
 	//発注区分の取得
 	document.frmKakunin.hidHattyuNm.value = document.frmKakunin.selHattyuList[document.frmKakunin.selHattyuList.selectedIndex].text;
-	//TOHO連携受注ファイル形式の取得
-	document.frmKakunin.hidJutyuFileKbnNm.value = document.frmKakunin.JutyuFileKbn[document.frmKakunin.JutyuFileKbn.selectedIndex].text;
+	//TOHO連携受注ファイル形式区分の取得
+	document.frmKakunin.hidJutyuFileKbnNm.value = document.frmKakunin.jutyuFileKbn[document.frmKakunin.jutyuFileKbn.selectedIndex].text;
 }
 //■反映更新押下時の処理
 function afReflectUpdated()
@@ -786,6 +786,7 @@ Sub asMeisaiHTML()
 '*            : Rev 15.4.14 "営業所名称"と"営業所略称"における禁則文字種の追加 by 藤本
 '*            : Rev 16.4.4  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 佐藤
 '*            : Rev 16.10.13 No.16_044 SFTPでのデータ連携 by 力久
+'*            : Rev 24.1.18　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
 '************************************************************************
 Dim agstrShiiresakiNm		'仕入先名称
 Dim apstrEnable
@@ -1076,7 +1077,7 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 				</select>		
 			</td></tr> 
 		<tr>
-			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">TOHO連携受注ファイル形式</font></td>
+			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">TOHO連携受注ファイル形式区分</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
 			<select size="1" name="jutyuFileKbn" style="HEIGHT: 22px; WIDTH: 100px">
 					<%	if cint(objRS("受注ファイル区分"))=1 then	%>
@@ -1202,7 +1203,8 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 			<input type="button" value="反映更新" style="HEIGHT: 25px; WIDTH: 110px" id="btnReflectUpdated" name="btnReflectUpdated" onclick="afReflectUpdated();"></td>
 		<%end if%>
 		  <td align="center">
-			<input type="button" value="入力リセット" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="resInput" onclick="asChangeOutDataRenkeiKubun(<%cwStr(aglngOutDataRenkeiKubun) %>, 1);reset();afSetimg();asPathRest();frmKakunin.hidEigyosyoCd_Shinsei.value;
+			<input type="button" value="入力リセット" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="resInput" 
+				onclick="asChangeOutDataRenkeiKubun(<%cwStr(aglngOutDataRenkeiKubun) %>, 1);reset();afSetimg();asPathRest();afHattyuListChanged();frmKakunin.hidEigyosyoCd_Shinsei.value;
 		<%if agintReflectUpdatedFlg ="0" and objRS("申請営業所CD") <> "" then%>
 			afBtnDisplay(1);
 		<%end if%>
@@ -1762,7 +1764,7 @@ Sub asShinkiHTML()
 			</select>		
 		</td></tr>
 		<tr>
-			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">TOHO連携受注ファイル形式</font></td>
+			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">TOHO連携受注ファイル形式区分</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
 				<select size="1" name="jutyuFileKbn" style="HEIGHT: 22px; WIDTH: 100px" disabled>
 					<%	if cint(aglngJutyuFileKbn)=1 then	%>
@@ -1878,7 +1880,9 @@ Sub asShinkiHTML()
 	  <td nowrap align="center">
 		<input type="button" value="登録" style="HEIGHT: 25px; WIDTH: 110px" onclick="afSendMeisyou();frmKakunin.hidPhase.value=8;
 				 if (afChkShinki()){afSendName();frmKakunin.submit();}" id="button1" name="btnTouroku"></td>
-	  <td nowrap align="center"><input type="button" value="入力リセット" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="resInput" onclick="asChangeOutDataRenkeiKubun(<%cwStr(aglngOutDataRenkeiKubun) %>, 1);reset();afSetimg();asPathRest();frmKakunin.txtEigyosyoCd.focus();"></td>
+	  <td nowrap align="center">
+	  	<input type="button" value="入力リセット" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="resInput" 
+			onclick="asChangeOutDataRenkeiKubun(<%cwStr(aglngOutDataRenkeiKubun) %>, 1);reset();afSetimg();asPathRest();frmKakunin.txtEigyosyoCd.focus();afHattyuListChanged()"></td>
 	</table>
 		<input type="hidden" name="hidShiiresakiNm">
 	</form>
@@ -2832,7 +2836,7 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 				</select>		
 			</td></tr>
 		<tr>
-			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">TOHO連携受注ファイル形式</font></td>
+			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">TOHO連携受注ファイル形式区分</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
 				<select size="1" name="jutyuFileKbn" style="HEIGHT: 22px; WIDTH: 100px">
 					<%	if cint(aglngJutyuFileKbn)=1 then	%>
@@ -2950,7 +2954,8 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 			<input type="button" value="登録" style="HEIGHT: 25px; WIDTH: 110px" onclick="afSendMeisyou();frmKakunin.hidPhase.value=8;
 				if (afChkShinki()){afSendName();frmKakunin.submit();}" id="button1" name="btnTouroku"></td>
 		  <td nowrap align="center">
-			<input type="button" value="入力リセット" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="resInput" onclick="asChangeOutDataRenkeiKubun(<%cwStr(aglngOutDataRenkeiKubun) %>, 1);reset();afSetimg();asPathRest();frmKakunin.txtEigyosyoCd.focus();"></td>
+			<input type="button" value="入力リセット" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="resInput" 
+				onclick="asChangeOutDataRenkeiKubun(<%cwStr(aglngOutDataRenkeiKubun) %>, 1);reset();afSetimg();asPathRest();afHattyuListChanged();frmKakunin.txtEigyosyoCd.focus();"></td>
 		</table>
 			<input type="hidden" name="hidShiiresakiNm">
 		</form>
@@ -2974,6 +2979,7 @@ Sub asCancelKoushinHTML()
 '*			  : 2011/05/17 Ver 11.5.17 申請情報・緊急連絡先情報の追加、お知らせ自動登録機能追加  by 高木
 '*            : Rev 15.4.14 "営業所名称"と"営業所略称"における禁則文字種の追加 by 藤本
 '*            : Rev 16.10.13 No.16_044 SFTPでのデータ連携 by 力久
+'*            : Rev 24.1.18　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
 '************************************************************************
 Dim apstrEnable
 	
@@ -2989,7 +2995,7 @@ Dim apstrEnable
 	call asHTML_HEADDER
 	
 	%>
-	<body onload="frmKakunin.txtEigyosyoNm.focus();afSetimg();">
+	<body onload="frmKakunin.txtEigyosyoNm.focus();afSetimg();afHattyuListChanged();">
 	<table border="0" cellspacing="0" cellpadding="0" align="center" height="100%" width="100%">
 	<tr align="center">
 	<td nowrap align="center">
@@ -3040,7 +3046,8 @@ Dim apstrEnable
 		<input type="button" value="反映更新" style="HEIGHT: 25px; WIDTH: 110px" id="btnReflectUpdated" name="btnReflectUpdated" onclick="afReflectUpdated();"></td>
   <%end if%>
 	  <td>
-		<input type="button" value="入力リセット" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="resInput" onclick="asChangeOutDataRenkeiKubun(<%cwStr(aglngOutDataRenkeiKubun) %>, 1);reset();afSetimg();asPathRest();frmKakunin.hidEigyosyoCd_Shinsei.value;
+		<input type="button" value="入力リセット" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="resInput" 
+			onclick="asChangeOutDataRenkeiKubun(<%cwStr(aglngOutDataRenkeiKubun) %>, 1);reset();afSetimg();asPathRest();afHattyuListChanged();frmKakunin.hidEigyosyoCd_Shinsei.value;
 		<%if agintReflectUpdatedFlg ="0" and aglngEigyosyoCd_Shinsei <> "" then%>
 			afBtnDisplay(1);
 		<%end if%>
@@ -3074,6 +3081,7 @@ Sub asCancelTourokuHTML()
 '*  更新履歴　: 2001/02/09 Ver 001 版数を001とする  by 田中
 '*			  : 2011/05/17 Ver 11.5.17 申請情報・緊急連絡先情報の追加、お知らせ自動登録機能追加  by 高木
 '*            : Rev 16.10.13 No.16_044 SFTPでのデータ連携 by 力久
+'*            : Rev 24.1.18　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
 '************************************************************************
 	'HTML文作成
 	call asCreateComboSQL
@@ -3083,7 +3091,7 @@ Sub asCancelTourokuHTML()
     aglngOutDataRenkeiKubun = afOutRenkeiDataCheck(CLng(agstrFileOutputKubun))
 	
 	%>
-	<body onload="frmKakunin.txtEigyosyoCd.focus();afSetimg()">
+	<body onload="frmKakunin.txtEigyosyoCd.focus();afSetimg();afHattyuListChanged();">
 	<table border="0" cellspacing="0" cellpadding="0" align="center" height="100%" width="100%">
 	<tr align="center">
 	<td nowrap align="center">
@@ -3125,7 +3133,9 @@ Sub asCancelTourokuHTML()
 	  <td nowrap align="center">
 		<input type="button" value="登録" style="HEIGHT: 25px; WIDTH: 110px" onclick="afSendMeisyou();frmKakunin.hidPhase.value=8;
 			if (afChkShinki()){afSendName();frmKakunin.submit();}" id="button1" name="btnTouroku"></td>
-	  <td nowrap align="center"><input type="button" value="入力リセット" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="resInput" onclick="asChangeOutDataRenkeiKubun(<%cwStr(aglngOutDataRenkeiKubun) %>, 1);reset();afSetimg();asPathRest();frmKakunin.txtEigyosyoCd.focus();"></td>
+	  <td nowrap align="center">
+	  	<input type="button" value="入力リセット" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="resInput" 
+			onclick="asChangeOutDataRenkeiKubun(<%cwStr(aglngOutDataRenkeiKubun) %>, 1);reset();afSetimg();asPathRest();afHattyuListChanged();frmKakunin.txtEigyosyoCd.focus();"></td>
 	</table>
 		<input type="hidden" name="hidShiiresakiNm">
 	</form>
@@ -3336,7 +3346,7 @@ Dim xFontColor2				'--- 申請項目の文字色設定（取得データ）
 			</select>		
 		 </td></tr>
 		<tr>
-			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">TOHO連携受注ファイル形式</font></td>
+			<td bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">TOHO連携受注ファイル形式区分</font></td>
 			<td nowrap width="315px" bgcolor="<% = MASTER_TABLE_FIELD %>" colspan="2">
 				<select size="1" name="jutyuFileKbn" style="HEIGHT: 22px; WIDTH: 100px">
 					<%	if cint(aglngJutyuFileKbn)=1 then	%>
