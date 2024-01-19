@@ -297,7 +297,7 @@ Dim apintindex
 
     if apintKbn = SHIIRE_KBN then
     '仕入先ログイン時、帳合区分を追加
-		xStr = xStr & "WHERE 利用区分 IN (" & apintKbn & "," & ALL_KBN & "," & CHOAI_KBN & ") AND ﾀﾞｳﾝﾛｰﾄﾞ区分 = 1 " 
+        xStr = xStr & "WHERE 利用区分 IN (" & apintKbn & "," & ALL_KBN & "," & CHOAI_KBN & ") AND ﾀﾞｳﾝﾛｰﾄﾞ区分 = 1 " 
     else
         xStr = xStr & "WHERE 利用区分 IN (" & apintKbn & "," & ALL_KBN & ") AND ﾀﾞｳﾝﾛｰﾄﾞ区分 = 1 "
     end if
