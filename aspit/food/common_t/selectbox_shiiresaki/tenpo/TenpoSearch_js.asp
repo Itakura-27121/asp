@@ -47,8 +47,8 @@ var agTenpoSearch<% = xSecond %>_Shiiresaki_FlagNoSelect = "1";
 var agTenpoSearch<% = xSecond %>_Shiiresaki_BunsekiGroup  = "0";
 var agTenpoSearch<% = xSecond %>_Shiiresaki_FlgTenpoTanka = "9";
 var agTenpoSearch<% = xSecond %>_Shiiresaki_FlgHacchuBunrui = "0";
-var agKigyoSearch<% = xSecond %>_Shiiresaki_IsChoai = "0";
-var agKigyoSearch<% = xSecond %>_Shiiresaki_ExcludeUnavailable = "0";
+var agTenpoSearch<% = xSecond %>_Shiiresaki_IsChoai = "0";
+var agTenpoSearch<% = xSecond %>_Shiiresaki_ExcludeUnavailable = "0";
 <%'検索用パラメータ'%>
 var agTenpoSearch<% = xSecond %>_Shiiresaki_DispMaxCnt;
 var agTenpoSearch<% = xSecond %>_Shiiresaki_CodeFrom;
