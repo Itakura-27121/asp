@@ -7,6 +7,7 @@
 '*  備考            : 
 '*  更新履歴        : Rev 16.8.31 No.16_036 売掛元帳機能追加 新規作成 by 佐藤
 '*                  : Rev 16.12.7  絞込みボタンをなくすなど、全面修正 by 吉村
+'*                  : Rev 23.1.23  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 廣瀬
 '************************************************************************
 
 
@@ -105,6 +106,7 @@ End Function
 '*              : この関数は店舗セレクト(仕入先ログイン用)共通部品内専用であり、
 '*              : 他の共通部品・各画面で使用してはならない。
 '*  更新履歴    : Rev 16.12.7  新規作成 by 吉村
+'*             : Rev 23.1.23  発注グループ対応 by 廣瀬
 '************************************************************************
 Sub csCreateSql_Tenpo_tur050(ByRef rSql, ByRef rParameterList, _
                              ByVal vintMstReferType, ByVal vblnFlagMaintenanceOnly, ByVal vlngLogonShiiresakiCd, ByVal vintLogonEigyoshoCd, ByVal vintTenpoKubun, ByVal vstrKitenDay, _
@@ -130,9 +132,9 @@ Sub csCreateSql_Tenpo_tur050(ByRef rSql, ByRef rParameterList, _
     Else
         If vlngEigyoshoCd = -1 Then
             '営業所設定なし
-            rSql = rSql & " AND NOT EXISTS "
+            rSql = rSql & " AND (NOT EXISTS "
         Else
-            rSql = rSql & " AND EXISTS "
+            rSql = rSql & " AND (EXISTS "
         End If
         rSql = rSql & "(SELECT * FROM [M_仕入先営業所設定] WITH(NOLOCK)"
         rSql = rSql & " WHERE [M_仕入先営業所設定].[企業CD] = [M_店舗].[企業CD]"
@@ -143,6 +145,12 @@ Sub csCreateSql_Tenpo_tur050(ByRef rSql, ByRef rParameterList, _
             rSql = rSql & " AND [M_仕入先営業所設定].[営業所CD] = ?"
             Call rParameterList.AddNumeric(vlngEigyoshoCd, 3, 0)        '営業所CD…Numeric(3, 0)
         End If
+        rSql = rSql & " ) OR EXISTS ( SELECT * FROM [M_企業仕入先] WITH(NOLOCK)"
+        rSql = rSql & " WHERE [M_企業仕入先].[企業CD] = [M_店舗].[企業CD]"
+        rSql = rSql & " AND [M_企業仕入先].[仕入先CD] = ?"
+        rSql = rSql & " AND [M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1"
+        rSql = rSql & " )"
+        Call rParameterList.AddNumeric(vlngLogonShiiresakiCd, 8, 0)     '仕入先CD…Numeric(8, 0)
         rSql = rSql & ")"
     End If
     If vstrCodeFrom <> "" And vstrCodeTo <> "" Then
