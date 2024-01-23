@@ -387,7 +387,7 @@ Sub asEditHTML_eigyoshoM()
 		<td NOWRAP WIDTH="250px" HEIGHT="20px" bgcolor="<% = SELLING_TABLE_FIELD %>" colspan="2">
 			<select size="1" id="selEigyoshoList" name="selEigyoshoList" style="WIDTH:250px">
                 <% If apUseHacchuGroupFlg Then %>
-				    <option value="9999">全ての営業所</option>
+                    <option value="9999">全ての営業所</option>
                 <% Else %>
                     <option value="9999" selected>全ての営業所</option>
                 <% End If %>
@@ -396,7 +396,7 @@ Sub asEditHTML_eigyoshoM()
 				<% for aplngIdx = 0 To agEigyoshoRcdCount -1 %>
                     <% ' 発注グループがONの場合は初期選択をログインユーザの営業所とする %>
                     <% If apUseHacchuGroupFlg And CStr(agEighosyoResultTbl(0,aplngIdx)) = Session("wk_BrcCD") Then %>
-					    <option value="<%= agEighosyoResultTbl(0,aplngIdx) %>" selected><%= agEighosyoResultTbl(1,aplngIdx) %></option>
+                        <option value="<%= agEighosyoResultTbl(0,aplngIdx) %>" selected><%= agEighosyoResultTbl(1,aplngIdx) %></option>
                     <% Else %>
                         <option value="<%= agEighosyoResultTbl(0,aplngIdx) %>"><%= agEighosyoResultTbl(1,aplngIdx) %></option>
                     <% End If %>
