@@ -376,6 +376,7 @@ Sub asEditHTML_eigyoshoM()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: Rev 23.4.19 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*            : Rev 24.1.11 V2A9-861トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
 '************************************************************************	
 	Dim aplngIdx	'カウンタ
 %>
@@ -385,10 +386,20 @@ Sub asEditHTML_eigyoshoM()
 		</td>
 		<td NOWRAP WIDTH="250px" HEIGHT="20px" bgcolor="<% = SELLING_TABLE_FIELD %>" colspan="2">
 			<select size="1" id="selEigyoshoList" name="selEigyoshoList" style="WIDTH:250px">
-				<option value="9999" selected>全ての営業所</option>
+                <% If apUseHacchuGroupFlg Then %>
+				    <option value="9999">全ての営業所</option>
+                <% Else %>
+                    <option value="9999" selected>全ての営業所</option>
+                <% End If %>
 				<option value="0">営業所設定無し</option>
+
 				<% for aplngIdx = 0 To agEigyoshoRcdCount -1 %>
-					<option value="<%= agEighosyoResultTbl(0,aplngIdx) %>"><%= agEighosyoResultTbl(1,aplngIdx) %></option>
+                    <% ' 発注グループがONの場合は初期選択をログインユーザの営業所とする %>
+                    <% If apUseHacchuGroupFlg And CStr(agEighosyoResultTbl(0,aplngIdx)) = Session("wk_BrcCD") Then %>
+					    <option value="<%= agEighosyoResultTbl(0,aplngIdx) %>" selected><%= agEighosyoResultTbl(1,aplngIdx) %></option>
+                    <% Else %>
+                        <option value="<%= agEighosyoResultTbl(0,aplngIdx) %>"><%= agEighosyoResultTbl(1,aplngIdx) %></option>
+                    <% End If %>
 				<% Next %>
 			</select>
 		</td>
