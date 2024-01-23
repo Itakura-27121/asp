@@ -783,7 +783,7 @@ function afSelect_KigyoM()
         xSql = xSql & " ORDER BY M_企業.企業CD"
     Else
         '帳合先モジュールでない場合
-        xSql = xSql & " SELECT"
+        xSql = xSql & " SELECT DISTINCT"
         xSql = xSql & "     M_企業仕入先.企業CD"
         xSql = xSql & "    ,M_企業.企業略称"
         xSql = xSql & "    ,CASE WHEN MAX買掛.締年月日 IS NULL "
