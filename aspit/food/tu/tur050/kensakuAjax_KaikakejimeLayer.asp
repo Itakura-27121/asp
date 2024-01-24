@@ -109,7 +109,7 @@ Sub asAjaxMain()
         xSql = xSql & " ON [S_”ƒŠ|’÷F].[Šé‹ÆCD] = [M_Šé‹Æd“üæ].[Šé‹ÆCD]"
         xSql = xSql & " AND [S_”ƒŠ|’÷F].[d“üæCD] = [M_Šé‹Æd“üæ].[d“üæCD]"
         xSql = xSql & " WHERE EXISTS ("
-        xSql = xSql & "SELECT * FROM (" & cfGetSelectedTenpoSubQuery_Choai(aplngLogonShiiresakiCd, aplngTenpoKbn, "", xParameterList) & ") AS WK_“X•Ü"
+        xSql = xSql & "SELECT * FROM (" & cfGetSelectedTenpoSubQuery_Choai(aplngLogonShiiresakiCd, aplngTenpoKbn, "", xParameterList, 0) & ") AS WK_“X•Ü"
         xSql = xSql & " WHERE WK_“X•Ü.Šé‹ÆCD = [M_Šé‹Æd“üæ].[Šé‹ÆCD]"
         xSql = xSql & ")"
     Else
