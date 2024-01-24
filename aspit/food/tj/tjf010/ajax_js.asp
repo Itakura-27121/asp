@@ -9,6 +9,7 @@
 '*	 　　　　 : Rev 13.12.5  複数便、ﾋﾟｯｷﾝｸﾞ日検索対応 by 内田
 '*	 　　　　 : Rev 14.8.12  DLフォーマット(配送パターン項目)選択機能追加 by 福岡
 '*            : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*            : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '************************************************************************
 %>
 
@@ -24,6 +25,7 @@ Sub asMakeJavaScript_Ajax()
 '*	 　　　　 : Rev 13.12.5  複数便、ﾋﾟｯｷﾝｸﾞ日検索対応 by 内田
 '*	 　　　　 : Rev 14.8.12  DLフォーマット(配送パターン項目)選択機能追加 by 福岡
 '*            : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*            : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '************************************************************************
 %>
 <script type="text/javascript">
@@ -126,6 +128,7 @@ Sub asMakeJavaScript_Ajax()
                 ,SHaisoPatternSelector   : $('#hidSHaisoPatternSelector').val()	    //選択配送パターンCD
 				,hidHacchuKbnFlg		 : $('#hidHacchuKbnFlg').val()						//発注区分対象 使用ﾌﾗｸﾞ[0:不可/1:可]
 				,hidHacchuKbn			 : $('#hidHacchuKbn').val()							//発注区分対象
+				,hidDenpyoShubetu		 : $('#hidDenpyoShubetu').val()						//伝票種別
 			}
 			, function(text, status) {
 				asjExecute_CallBack(text, status);
@@ -208,6 +211,7 @@ Sub asMakeJavaScript_Ajax()
 				,hidHaisoSyuyakuChkFlg      : $('#hidHaisoSyuyakuChkFlg').val()			        //配送パターン集約チェックフラグ[false:集約しない/true:集約する]
 				,hidHacchuKbnFlg			: $('#hidHacchuKbnFlg').val()						//発注区分対象 使用ﾌﾗｸﾞ[0:不可/1:可]
 				,hidHacchuKbn				: $('#hidHacchuKbn').val()							//発注区分対象
+				,hidDenpyoShubetu		    : $('#hidDenpyoShubetu').val()						//伝票種別
 			}
 			, function(text, status) {
 				asjExecute_CallBack(text, status);
@@ -273,6 +277,7 @@ Sub asMakeJavaScript_Ajax()
 				    ,chkHaisoSyuyakuFlg      : $('#hidHaisoSyuyakuChkFlg').val()	    //配送パターン集約チェックフラグ[false:集約しない/true:集約する]
 					,hidHacchuKbnFlg		 : $('#hidHacchuKbnFlg').val()						//発注区分対象 使用ﾌﾗｸﾞ[0:不可/1:可]
 					,hidHacchuKbn			 : $('#hidHacchuKbn').val()							//発注区分対象
+				    ,hidDenpyoShubetu		 : $('#hidDenpyoShubetu').val()						//伝票種別
 				}
 				, function (text, status, request) {
 					if (asjExecute_CallBack(text, status)){
@@ -314,6 +319,7 @@ Sub asMakeJavaScript_Ajax()
 				,chkHaisoSyuyakuFlg      : $('#hidHaisoSyuyakuChkFlg').val()		//配送パターン集約チェックフラグ[false:集約しない/true:集約する]
 				,hidHacchuKbnFlg		 : $('#hidHacchuKbnFlg').val()				//発注区分対象 使用ﾌﾗｸﾞ[0:不可/1:可]
 				,hidHacchuKbn			 : $('#hidHacchuKbn').val()					//発注区分対象
+				,hidDenpyoShubetu		 : $('#hidDenpyoShubetu').val()				//伝票種別
 			}
 			, function (text, status, request) {
 				if (asjExecute_CallBack(text, status)){
@@ -417,6 +423,7 @@ Sub asMakeJavaScript_Ajax()
         				,chkHaisoSyuyakuFlg      : $('#hidHaisoSyuyakuChkFlg').val()		//配送パターン集約チェックフラグ[false:集約しない/true:集約する]
         				,hidHacchuKbnFlg		 : $('#hidHacchuKbnFlg').val()				//発注区分対象 使用ﾌﾗｸﾞ[0:不可/1:可]
 						,hidHacchuKbn			 : $('#hidHacchuKbn').val()					//発注区分対象
+				        ,hidDenpyoShubetu		 : $('#hidDenpyoShubetu').val()				//伝票種別
 					}
 					, function (text, status, request) {
 						if (asjExecute_CallBack(text, status)){
@@ -459,6 +466,7 @@ Sub asMakeJavaScript_Ajax()
     				,chkHaisoSyuyakuFlg      : $('#hidHaisoSyuyakuChkFlg').val()		//配送パターン集約チェックフラグ[false:集約しない/true:集約する]
     				,hidHacchuKbnFlg		 : $('#hidHacchuKbnFlg').val()				//発注区分対象 使用ﾌﾗｸﾞ[0:不可/1:可]
 					,hidHacchuKbn			 : $('#hidHacchuKbn').val()					//発注区分対象
+				    ,hidDenpyoShubetu		 : $('#hidDenpyoShubetu').val()				//伝票種別
 				}
 				, function (text, status, request) {
 					if (asjExecute_CallBack(text, status)){
@@ -514,6 +522,7 @@ function asjMovePage(vDate, vKey){
 		,chkHaisoSyuyakuFlg      : $('#hidHaisoSyuyakuChkFlg').val()	    //配送パターン集約チェックフラグ[false:集約しない/true:集約する]
 		,hidHacchuKbnFlg		 : $('#hidHacchuKbnFlg').val()				//発注区分対象 使用ﾌﾗｸﾞ[0:不可/1:可]
 		,hidHacchuKbn			 : $('#hidHacchuKbn').val()					//発注区分対象
+		,hidDenpyoShubetu		 : $('#hidDenpyoShubetu').val()				//伝票種別
 	}
 	, function (text, status, request) {
 		if (asjExecute_CallBack(text, status)){

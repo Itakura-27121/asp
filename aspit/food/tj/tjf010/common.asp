@@ -9,7 +9,8 @@
 '*	 　　　　 : Rev 13.12.5  複数便対応 by 内田
 '*	 　　　　 : Rev 14.8.12  DLフォーマット(配送パターン項目)選択機能追加 by 福岡
 '*            : Rev 18.10.31 全営業所の受注予定照会DL機能(s-895) by 石川
-'*			: Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*			  : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*            : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '************************************************************************
 '************************************************************************
 ' 定数定義
@@ -97,6 +98,11 @@ Const P_CON_TUIKAHACCHU_IMG		  = "★" '追加発注分で出される星
 Const P_CON_TABLE_NYUUSYUKKA_SUB	= 1
 Const P_CON_TABLE_HACCHU_COMMENT	= 2
 Const P_CON_TABLE_JUCHU_DL_VIEW		= 3
+
+'伝票種別
+Const P_CON_DENPYO_SHUBETU_ALL            = 0	'全て
+Const P_CON_DENPYO_SHUBETU_NORMAL         = 1	'通常伝票
+Const P_CON_DENPYO_SHUBETU_CHOKUSOU = 2	'直送伝票
 
 '【デバッグモードフラグ】
 '  フラグがTrueの場合、必要に応じてデバッグログの出力を行って下さい。
