@@ -182,6 +182,7 @@ $(function () {
 			,hidHacchuKbnFlg         : $('#hidHacchuKbnFlg').val()							//発注区分対象 使用ﾌﾗｸﾞ[0:不可/1:可]
 			,hidHacchuKbn			 : $('#hidHacchuKbn').val()								//発注区分対象
 			,hidDenpyoShubetu		 : $('#hidDenpyoShubetu').val()						    //伝票種別
+			,hidExistTohoTradeKigyoFlg : $('#hidExistTohoTradeKigyoFlg').val()				//トーホー様企業と取引のある仕入先が存在フラグ
 			
 			,hidPage            : csGetCookie('hidPage')
 			,hidDate            : csGetCookie('hidDate')

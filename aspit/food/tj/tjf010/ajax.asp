@@ -5456,6 +5456,13 @@ Function afOpenRpt()
 	        End If
 		    xSql = xSql & " AS 改ページキー"
 	End Select
+     If Request("hidExistTohoTradeKigyoFlg") Then
+        '配送パターン集約OFFの場合
+	    xSql = xSql & " , 1 AS TOHO取引有無フラグ"
+	Else
+	    xSql = xSql & " , 0 AS TOHO取引有無フラグ"
+    End If
+
 	xSql = xSql & "  FROM SVJ_受注照会"
 	xSql = xSql & " WHERE SESSIONID = '" & Session.SessionID & "'"
 	xSql = xSql & "   AND 作成日時 = '" & apstrSysDate & "'"
@@ -5486,7 +5493,8 @@ Function afOpenRpt()
 			xSql = xSql & "      , 企業CD"
 			xSql = xSql & "      , 店舗CD"
 	End Select
-	
+				Call asOutputLogTxt("afOpenRpt","ajax.asp",Request("hidExistTohoTradeKigyoFlg"),"")
+
 	'アクションログ作成
 	Call asPutActionLog("プレビュー：データ抽出",xSql)
 
