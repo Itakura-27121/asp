@@ -783,7 +783,7 @@ function afSelect_KigyoM()
         xSql = xSql & " ORDER BY M_企業.企業CD"
     Else
         '帳合先モジュールでない場合
-        xSql = xSql & " SELECT DISTINCT"
+        xSql = xSql & " SELECT"
         xSql = xSql & "     M_企業仕入先.企業CD"
         xSql = xSql & "    ,M_企業.企業略称"
         xSql = xSql & "    ,CASE WHEN MAX買掛.締年月日 IS NULL "
@@ -807,30 +807,8 @@ function afSelect_KigyoM()
         xSql = xSql & " ) MAX買掛"
         xSql = xSql & "    ON M_企業選択.仕入先CD = MAX買掛.仕入先CD"
         xSql = xSql & "    AND M_企業選択.企業CD = MAX買掛.企業CD"
-        xSql = xSql & " LEFT JOIN ("
-        xSql = xSql & "     SELECT"
-        xSql = xSql & "         仕入先CD"
-        xSql = xSql & "         ,企業CD"
-        xSql = xSql & "         ,営業所CD"
-        xSql = xSql & "     FROM"
-        xSql = xSql & "         M_仕入先営業所設定 WITH (NOLOCK)"
-        xSql = xSql & "     GROUP BY"
-        xSql = xSql & "         仕入先CD"
-        xSql = xSql & "         ,企業CD"
-        xSql = xSql & "         ,営業所CD"
-        xSql = xSql & " ) M_仕入先営業所設定"
-        xSql = xSql & "     ON M_企業仕入先.企業CD = M_仕入先営業所設定.企業CD"
-        xSql = xSql & "     AND M_企業仕入先.仕入先CD = M_仕入先営業所設定.仕入先CD"
         xSql = xSql & " WHERE"
         xSql = xSql & "    M_企業仕入先.仕入先CD = " & Session("wk_ComCD")
-        '発注グループを使用しない企業の場合は営業所CDで絞込を行う
-        xSql = xSql & "    AND ("
-        xSql = xSql & "        CASE"
-        xSql = xSql & "            WHEN M_企業仕入先.ﾄｰﾎｰ発注グループ利用フラグ = 0"
-        xSql = xSql & "                THEN IsNull(M_仕入先営業所設定.営業所CD, 0)"
-        xSql = xSql & "            ELSE " & Session("wk_BrcCD")
-        xSql = xSql & "            END"
-        xSql = xSql & "        ) = " & Session("wk_BrcCD")
         xSql = xSql & " ORDER BY M_企業仕入先.企業CD"
     End If
 
