@@ -3134,6 +3134,10 @@ Dim xStrHacchuKbnMark
     	xPlusColCnt = xPlusColCnt + 1
     End If
     
+    If Request("hidExistTohoTradeKigyoFlg") Then
+    	xPlusColCnt = xPlusColCnt + 3
+    End If
+
 	xChkDenpyoText = ""
 	'納品日の場合、修正・追加伝票を含むor含まない
 	Select Case Cint(Request("rdoHidukeSitei"))
@@ -4543,9 +4547,11 @@ On Error Resume Next
 	xSql = xSql & "     , 配送ﾊﾟﾀｰﾝ名称"
 	xSql = xSql & "     , ﾋﾟｯｷﾝｸﾞ日"
 	xSql = xSql & "     , 発注区分対象 "
-	xSql = xSql & "     , 伝票種別 "
-	xSql = xSql & "     , 直送先名 "
-	xSql = xSql & "     , 直送備考 "
+	If CInt(Request("rdoJuchuShuturyokuTanni")) = P_CON_SHUTURYOKUTANNI_DENPYO Then
+	    xSql = xSql & "     , 伝票種別 "
+	    xSql = xSql & "     , 直送先名 "
+	    xSql = xSql & "     , 直送備考 "
+	End If
 	xSql = xSql & "     ) "
 	Select Case CInt(Request("rdoJuchuShuturyokuTanni"))
 		Case P_CON_SHUTURYOKUTANNI_DENPYO
@@ -4577,9 +4583,11 @@ On Error Resume Next
 	        xSql = xSql & "      , 配送ﾊﾟﾀｰﾝ名称"
 	        xSql = xSql & "      , ﾋﾟｯｷﾝｸﾞ日"
 	       	xSql = xSql & "      , 発注区分対象 "
-	        xSql = xSql & "      , 伝票種別 "
-	        xSql = xSql & "      , 直送先名 "
-	        xSql = xSql & "      , 直送備考 "
+	        If CInt(Request("rdoJuchuShuturyokuTanni")) = P_CON_SHUTURYOKUTANNI_DENPYO Then
+	            xSql = xSql & "     , 伝票種別 "
+	            xSql = xSql & "     , 直送先名 "
+	            xSql = xSql & "     , 直送備考 "
+	        End If
 			xSql = xSql & "   FROM ( "
 	End Select
 	'**** SELECT ************************
@@ -4664,9 +4672,11 @@ On Error Resume Next
  		  xSql = xSql & "     , 0 AS 発注区分対象 "
 	End Select
     
-	xSql = xSql & "     , S_ﾄｰﾎｰ発注伝票付加情報HF.伝票種別 "
-	xSql = xSql & "     , S_ﾄｰﾎｰ発注伝票付加情報HF.直送先名称 AS 直送先名"
-	xSql = xSql & "     , S_ﾄｰﾎｰ発注伝票付加情報HF.直送備考 "
+	If CInt(Request("rdoJuchuShuturyokuTanni")) = P_CON_SHUTURYOKUTANNI_DENPYO Then
+	    xSql = xSql & "     , S_ﾄｰﾎｰ発注伝票付加情報HF.伝票種別 "
+	    xSql = xSql & "     , S_ﾄｰﾎｰ発注伝票付加情報HF.直送先名称 AS 直送先名"
+	    xSql = xSql & "     , S_ﾄｰﾎｰ発注伝票付加情報HF.直送備考 "
+	End If
 	'**** FROM ************************
 	xSql = xSql & "  FROM S_入出荷予定伝票HF"
 	'**** JOIN ************************
@@ -4951,9 +4961,11 @@ On Error Resume Next
 			xSql = xSql & "        , 配送ﾊﾟﾀｰﾝ名称 "
 			xSql = xSql & "        , ﾋﾟｯｷﾝｸﾞ日 "
 			xSql = xSql & "        , 発注区分対象 "
-	        xSql = xSql & "        , 伝票種別 "
-	        xSql = xSql & "        , 直送先名 "
-	        xSql = xSql & "        , 直送備考 "
+	        If CInt(Request("rdoJuchuShuturyokuTanni")) = P_CON_SHUTURYOKUTANNI_DENPYO Then
+	            xSql = xSql & "        , 伝票種別 "
+	            xSql = xSql & "        , 直送先名 "
+	            xSql = xSql & "        , 直送備考 "
+	        End If
 	End Select
 
 	'アクションログ作成
