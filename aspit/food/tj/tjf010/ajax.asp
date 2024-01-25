@@ -616,13 +616,15 @@ On Error Resume Next
     '”­’‹æ•ª‘ÎÛ i‚è‚İ
     xSql = xSql & asStrJyokenHacchuKbnTaisho(P_CON_TABLE_NYUUSYUKKA_SUB)
     
-    '“`•[í•Ê i‚è‚İ
-	Select Case Cint(Request("hidDenpyoShubetu"))
-		Case P_CON_DENPYO_SHUBETU_NORMAL
-			xSql = xSql & "   AND S_Ä°Î°”­’“`•[•t‰Áî•ñHF.“`•[í•Ê = 0 "
-		Case P_CON_DENPYO_SHUBETU_CHOKUSOU
-			xSql = xSql & "   AND S_Ä°Î°”­’“`•[•t‰Áî•ñHF.“`•[í•Ê IN (1,2) "
-	End Select
+    If CStr(Request("hidExistTohoTradeKigyoFlg")) Then
+        '“`•[í•Ê i‚è‚İ
+	    Select Case Cint(Request("hidDenpyoShubetu"))
+		    Case P_CON_DENPYO_SHUBETU_NORMAL
+			    xSql = xSql & "   AND S_Ä°Î°”­’“`•[•t‰Áî•ñHF.“`•[í•Ê = 0 "
+		    Case P_CON_DENPYO_SHUBETU_CHOKUSOU
+			    xSql = xSql & "   AND S_Ä°Î°”­’“`•[•t‰Áî•ñHF.“`•[í•Ê IN (1,2) "
+	     End Select
+    End If
 
 	xSql = xSql & "         GROUP BY"
 	xSql = xSql & "             S_“üo‰×—\’è“`•[HF.Šé‹ÆCD"
@@ -3298,15 +3300,18 @@ Case G_CON_DEVICE_PC, G_CON_DEVICE_TABLET
                 xDenpyoKihyo = "&nbsp;"
 			Else
 				xDenpyoNo = CStr(apArrMeisaiData(P_CON_DENPYO_NO, xIdx))
-                If( CStr(apArrMeisaiData(P_CON_DENPYO_SHUBETU, xIdx)) = 0 )Then 
-                    xDenpyoShubetu = "’Êí"
-                    xChokusousakiName = "&nbsp;"
-                    xChokusouBikou = "&nbsp;"
-                Else
-                    xDenpyoShubetu = "’¼‘—"
-                    xChokusousakiName = CStr(apArrMeisaiData(P_CON_CHOKUSOUSAKI_NAME, xIdx))
-                    xChokusouBikou = CStr(apArrMeisaiData(P_CON_CHOKUSOU_BIKOU, xIdx))
+                If( Request("hidExistTohoTradeKigyoFlg"))then
+                    If( CStr(apArrMeisaiData(P_CON_DENPYO_SHUBETU, xIdx)) = 0 )Then 
+                        xDenpyoShubetu = "’Êí"
+                        xChokusousakiName = "&nbsp;"
+                        xChokusouBikou = "&nbsp;"
+                    Else
+                        xDenpyoShubetu = "’¼‘—"
+                        xChokusousakiName = CStr(apArrMeisaiData(P_CON_CHOKUSOUSAKI_NAME, xIdx))
+                        xChokusouBikou = CStr(apArrMeisaiData(P_CON_CHOKUSOU_BIKOU, xIdx))
+                    End if
                 End if
+
 				xPickingBi = CStr(apArrMeisaiData(P_CON_PICKINGBI, xIdx))
                 xHaisoPatternName = CStr(apArrMeisaiData(P_CON_HAISO_NAME, xIdx))
 			    '“`•[‹N•[”»’è
@@ -3578,7 +3583,7 @@ Case G_CON_DEVICE_PC, G_CON_DEVICE_TABLET
 							    <td>
 								    <table align="left">
 								    <tr><td class="tdInfoHeader" nowrap>“`•[í•Ê</td></tr>
-								    <tr><td class="tdInfoField"  nowrap>’Êí</td></tr>
+								    <tr><td class="tdInfoField"  nowrap>’¼‘—</td></tr>
 								    </table>
 							    </td>
 						    </tr>
@@ -4932,13 +4937,15 @@ On Error Resume Next
     '”­’‹æ•ª‘ÎÛ i‚è‚İ
     xSql = xSql & asStrJyokenHacchuKbnTaisho(P_CON_TABLE_NYUUSYUKKA_SUB)
 
-    '“`•[í•Ê i‚è‚İ
-	Select Case Cint(Request("hidDenpyoShubetu"))
-		Case P_CON_DENPYO_SHUBETU_NORMAL
-			xSql = xSql & "   AND S_Ä°Î°”­’“`•[•t‰Áî•ñHF.“`•[í•Ê = 0 "
-		Case P_CON_DENPYO_SHUBETU_CHOKUSOU
-			xSql = xSql & "   AND S_Ä°Î°”­’“`•[•t‰Áî•ñHF.“`•[í•Ê IN (1,2) "
-	End Select
+    If CStr(Request("hidExistTohoTradeKigyoFlg")) Then
+        '“`•[í•Ê i‚è‚İ
+	    Select Case Cint(Request("hidDenpyoShubetu"))
+		    Case P_CON_DENPYO_SHUBETU_NORMAL
+			    xSql = xSql & "   AND S_Ä°Î°”­’“`•[•t‰Áî•ñHF.“`•[í•Ê = 0 "
+		    Case P_CON_DENPYO_SHUBETU_CHOKUSOU
+			    xSql = xSql & "   AND S_Ä°Î°”­’“`•[•t‰Áî•ñHF.“`•[í•Ê IN (1,2) "
+	     End Select
+    End If
 
      ' QÆ‰Â”\“X•Ü‚ª‘¶İ‚µ‚È‚¢Šé‹Æ‚ğÈ‚­
 	xSql = xSql & afCreateSqlFromWhere_ReferenceableTenpo()
@@ -6319,13 +6326,15 @@ Function afDownLoad()
     '”­’‹æ•ª‘ÎÛ i‚è‚İ
     xSql = xSql & asStrJyokenHacchuKbnTaisho(P_CON_TABLE_JUCHU_DL_VIEW)
     
-     '“`•[í•Ê i‚è‚İ
-	Select Case Cint(Request("hidDenpyoShubetu"))
-		Case P_CON_DENPYO_SHUBETU_NORMAL
-			xSql = xSql & "   AND VJ_ó’ƒf[ƒ^DL2.“`•[í•Ê = 0 "
-		Case P_CON_DENPYO_SHUBETU_CHOKUSOU
-			xSql = xSql & "   AND VJ_ó’ƒf[ƒ^DL2.“`•[í•Ê IN (1,2) "
-	End Select
+    If CStr(Request("hidExistTohoTradeKigyoFlg")) Then
+        '“`•[í•Ê i‚è‚İ
+	    Select Case Cint(Request("hidDenpyoShubetu"))
+		    Case P_CON_DENPYO_SHUBETU_NORMAL
+			    xSql = xSql & "   AND VJ_ó’ƒf[ƒ^DL2.“`•[í•Ê = 0 "
+		    Case P_CON_DENPYO_SHUBETU_CHOKUSOU
+			    xSql = xSql & "   AND VJ_ó’ƒf[ƒ^DL2.“`•[í•Ê IN (1,2) "
+	     End Select
+    End If
 
       ' QÆ‰Â”\“X•Ü‚ª‘¶İ‚µ‚È‚¢Šé‹Æ‚ğÈ‚­
 	xSql = xSql & "     AND NOT EXISTS ("

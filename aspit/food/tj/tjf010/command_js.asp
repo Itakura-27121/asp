@@ -282,6 +282,7 @@ $(function () {
 					,hidHacchuKbnFlg		 : $('#hidHacchuKbnFlg').val()						//発注区分対象 使用ﾌﾗｸﾞ[0:不可/1:可]
 					,hidHacchuKbn			 : $('#hidHacchuKbn').val()							//発注区分対象
 				    ,hidDenpyoShubetu		 : $('#hidDenpyoShubetu').val()						//伝票種別
+			        ,hidExistTohoTradeKigyoFlg : $('#hidExistTohoTradeKigyoFlg').val()			//トーホー様企業と取引のある仕入先が存在フラグ
 
 				  }
 				, function (text, status, request) {
@@ -326,6 +327,7 @@ $(function () {
 				,hidHacchuKbnFlg		 : $('#hidHacchuKbnFlg').val()				//発注区分対象 使用ﾌﾗｸﾞ[0:不可/1:可]
 				,hidHacchuKbn			 : $('#hidHacchuKbn').val()					//発注区分対象
 				,hidDenpyoShubetu		 : $('#hidDenpyoShubetu').val()				//伝票種別
+			    ,hidExistTohoTradeKigyoFlg : $('#hidExistTohoTradeKigyoFlg').val()  //トーホー様企業と取引のある仕入先が存在フラグ
 
 			  }
 			, function (text, status, request) {
@@ -401,6 +403,7 @@ $(function () {
 				,hidHacchuKbnFlg		 : $('#hidHacchuKbnFlg').val()				//発注区分対象 使用ﾌﾗｸﾞ[0:不可/1:可]
 				,hidHacchuKbn			 : $('#hidHacchuKbn').val()					//発注区分対象
 				,hidDenpyoShubetu		 : $('#hidDenpyoShubetu').val()				//伝票種別
+			    ,hidExistTohoTradeKigyoFlg : $('#hidExistTohoTradeKigyoFlg').val()	//トーホー様企業と取引のある仕入先が存在フラグ
 		    }
 		    , function(text, status) {
 			    asjExecute_CallBack(text, status);
@@ -440,6 +443,7 @@ $(function () {
 				,hidHacchuKbnFlg		 : $('#hidHacchuKbnFlg').val()				//発注区分対象 使用ﾌﾗｸﾞ[0:不可/1:可]
 				,hidHacchuKbn			 : $('#hidHacchuKbn').val()					//発注区分対象
 				,hidDenpyoShubetu		 : $('#hidDenpyoShubetu').val()				//伝票種別
+			    ,hidExistTohoTradeKigyoFlg : $('#hidExistTohoTradeKigyoFlg').val()				//トーホー様企業と取引のある仕入先が存在フラグ
 	        }
 	        , function(text, status) {
 		        asjExecute_CallBack(text, status);
@@ -509,6 +513,7 @@ $(function () {
 			,hidrdoShokuzaiTanni        : $('#hidrdoShokuzaiTanni').val()					//食材表示単位[1:単価単位/2:発注単位]
 			,chkHaisoSyuyakuFlg         : $('#hidHaisoSyuyakuChkFlg').val()				    //配送パターン集約チェックフラグ[false:集約しない/true:集約する]
 			,hidDenpyoShubetu		    : $('#hidDenpyoShubetu').val()				        //伝票種別
+			,hidExistTohoTradeKigyoFlg  : $('#hidExistTohoTradeKigyoFlg').val()				//トーホー様企業と取引のある仕入先が存在フラグ
 		};
 		//Ajax処理
 		$("#divMeisai").load("../tjf010/ajax.asp"
