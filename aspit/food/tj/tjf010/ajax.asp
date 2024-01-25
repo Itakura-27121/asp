@@ -584,6 +584,9 @@ On Error Resume Next
     xSql = xSql & "            LEFT JOIN S_⌠Э▐o┴в≈\▓Х⌠`∙[╩лчHF "
     xSql = xSql & "              ON S_⌠Э▐o┴в≈\▓Х⌠`∙[HF.┼И▀фCD = S_⌠Э▐o┴в≈\▓Х⌠`∙[╩лчHF.┼И▀фCD "
     xSql = xSql & "             AND S_⌠Э▐o┴в≈\▓Х⌠`∙[HF.┼И▀ф⌠`∙[■т█├ = S_⌠Э▐o┴в≈\▓Х⌠`∙[╩лчHF.┼И▀ф⌠`∙[■т█├ "
+    xSql = xSql & "            LEFT JOIN S_д╟н╟■╜▓█⌠`∙[∙t┴а▐Н∙ЯHF "
+    xSql = xSql & "              ON S_⌠Э▐o┴в≈\▓Х⌠`∙[HF.┼И▀фCD = S_д╟н╟■╜▓█⌠`∙[∙t┴а▐Н∙ЯHF.┼И▀фCD "
+    xSql = xSql & "             AND S_⌠Э▐o┴в≈\▓Х⌠`∙[HF.┼И▀ф⌠`∙[■т█├ = S_д╟н╟■╜▓█⌠`∙[∙t┴а▐Н∙ЯHF.┼И▀ф⌠`∙[■т█├ "
 	xSql = xSql & " 		   WHERE ▌d⌠Э░ФCD=" & Session("wk_ComCD")
 	If apintEigyoshoCD <> 9999 Then
 		xSql = xSql & "             AND ▌d⌠Э░Ф┴c▀ф▐┼CD = " & apintEigyoshoCD
@@ -613,6 +616,14 @@ On Error Resume Next
     '■╜▓█▀Ф∙╙▒н▐ш █i┌Х█·┌щ
     xSql = xSql & asStrJyokenHacchuKbnTaisho(P_CON_TABLE_NYUUSYUKKA_SUB)
     
+    '⌠`∙[▌М∙й █i┌Х█·┌щ
+	Select Case Cint(Request("hidDenpyoShubetu"))
+		Case P_CON_DENPYO_SHUBETU_NORMAL
+			xSql = xSql & "   AND S_д╟н╟■╜▓█⌠`∙[∙t┴а▐Н∙ЯHF.⌠`∙[▌М∙й = 0 "
+		Case P_CON_DENPYO_SHUBETU_CHOKUSOU
+			xSql = xSql & "   AND S_д╟н╟■╜▓█⌠`∙[∙t┴а▐Н∙ЯHF.⌠`∙[▌М∙й IN (1,2) "
+	End Select
+
 	xSql = xSql & "         GROUP BY"
 	xSql = xSql & "             S_⌠Э▐o┴в≈\▓Х⌠`∙[HF.┼И▀фCD"
 	xSql = xSql & "             , S_⌠Э▐o┴в≈\▓Х⌠`∙[HF.⌠X∙эCD"
