@@ -19,6 +19,7 @@
 '*  更新履歴        : Rev 16.8.31  No.16_036 売掛元帳機能追加 新規作成 by 佐藤
 '*                  : Rev 16.12.7  オプション削減などに対応 by 吉村
 '*                  : Rev 19.11.1  No.19_035  ios12,android9対応(s-978) by 川浪
+'*                  : Rev 23.1.23  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 廣瀬
 '************************************************************************
     '■変数宣言
     '・引継パラメータ
@@ -42,6 +43,7 @@
     Dim xstrSelectedVal         '選択店舗の値
     Dim xstrSecond              '二番目のレイヤの場合"Second"
     Dim xblnDebugMode           'デバッグモードフラグ
+    Dim xintIsChoai             '帳合先フラグ（帳合先モジュールの場合1）
     '・その他
     Dim xRequestDataMap
     Dim xDataListCnt
@@ -87,6 +89,7 @@ Sub asMain()
     xstrSecond                  = xRequestDataMap.GetStr("strSecond")
     xblnDebugMode               = (xRequestDataMap.GetStr("blnDebugMode") = "True")
     agintDefaultDBConnection    = xRequestDataMap.GetLng("intDefaultDBConnection", G_CON_DBCONNECTION_STANDARD)
+    xintIsChoai                 = xRequestDataMap.GetLng("intIsChoai", 0)
     Set xRequestDataMap = Nothing
     
     '--------------------------------------------------------
@@ -105,8 +108,12 @@ Sub asMain()
         End If
         
         Set xParameterList = New ParameterList
-        Call csCreateSql_Tenpo_tur050(xSql, xParameterList, xintMstReferType, xblnFlagMaintenanceOnly, xlngLogonShiiresakiCd, xintLogonEigyoshoCd, xintTenpoKubun, xstrKitenDay, _
-                                      xlngEigyoshoCd, xstrKigyoCd, xstrCodeFrom, xstrCodeTo, xstrName)
+        If xintIsChoai = 1 Then
+            Call csCreateSql_Tenpo_tur050_choai(xSql, xParameterList, xlngLogonShiiresakiCd, xstrKigyoCd, xstrCodeFrom, xstrCodeTo, xstrName)
+        Else
+            Call csCreateSql_Tenpo_tur050(xSql, xParameterList, xintMstReferType, xblnFlagMaintenanceOnly, xlngLogonShiiresakiCd, xintLogonEigyoshoCd, xintTenpoKubun, xstrKitenDay, _
+                                          xlngEigyoshoCd, xstrKigyoCd, xstrCodeFrom, xstrCodeTo, xstrName)
+        End If
         'SQL実行
         xResult = cfSelectPageData_CPT(xSql, xParameterList, xintPageHoukou, xintDispMaxCnt, xlngRcdNumber, xDataListCnt, xDataListTbl,  "(Tenpo_tur050_Search_ajax.asp)", "selectbox_param", xblnDebugMode)
         Set xParameterList = Nothing

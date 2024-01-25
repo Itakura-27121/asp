@@ -6,6 +6,7 @@
 '*  備考            : 
 '*  更新履歴        : Rev 16.8.31  No.16_036 売掛元帳機能追加 新規作成 by 佐藤
 '*                  : Rev 16.12.7  絞込みボタンをなくすなど、全面修正 by 吉村
+'*                  : Rev 23.1.23  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 廣瀬
 '************************************************************************
 
 Sub csIncludeTenpo_tur050_SelectHeader_Shiiresaki(ByVal vstrSelectBoxId, ByVal vblnDebugMode)
@@ -17,6 +18,7 @@ Sub csIncludeTenpo_tur050_SelectHeader_Shiiresaki(ByVal vstrSelectBoxId, ByVal v
 '*  備考        : hiddenで受け渡すパラメータについて、以下の通り
 '*              : ・(ID名)_IdKigyoSelect     : 連動させる企業セレクトボックスのID(例："lngKigyo"・省略時連動無し)
 '*              : ・(ID名)_IdEigyoshoSelect  : 連動させる営業所セレクトボックスのID(例："lngEigyosho"・省略時連動無し)
+'*              : ・(ID名)_IsChoai           : 帳合先フラグ(帳合先モジュールの場合1)
 '*              : 廃止されたパラメータについて、以下の通り
 '*              : ・(ID名)_InitValue         : 当面指定無効・初期値は「0：全ての店舗」固定とする。
 '*              : ・(ID名)_FlagNoSelect      : 指定無効・選択無しの表示については後述
@@ -40,6 +42,7 @@ Sub csIncludeTenpo_tur050_SelectHeader_Shiiresaki(ByVal vstrSelectBoxId, ByVal v
 '*              : 
 '*  更新履歴    : Rev 16.8.31  No.16_036 売掛元帳機能追加 新規作成 by 佐藤
 '*              : Rev 16.12.7  絞込みボタンをなくすなど、全面修正 by 吉村
+'*              : Rev 23.1.23  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 廣瀬
 '************************************************************************
 '■定数（Ajaxタイムアウト(msec)）
 Const X_CON_AJAX_TIMEOUT = 10000
@@ -54,15 +57,17 @@ Dim xId_SelectBox
 '■変数（hiddenのID）
 Dim xId_IdKigyoSelect
 Dim xId_IdEigyoshoSelect
+Dim xId_IsChoai
     xId_IdKigyoSelect       = xId_SelectBox & "_IdKigyoSelect"
     xId_IdEigyoshoSelect    = xId_SelectBox & "_IdEigyoshoSelect"
-
+    xId_IsChoai             = xId_SelectBox & "_IsChoai"
 
 '■変数（javaScript変数）
 Dim xAg_InitValue
 Dim xAg_DisableAutoLinkage
 Dim xAg_IdKigyoSelect
 Dim xAg_IdEigyoshoSelect
+Dim xAg_IsChoai
 Dim xAg_SetValue            '設定値
 Dim xAg_InitFlag            '初期表示フラグ
 Dim xAg_DisabledFlag        '不活性フラグ
@@ -72,6 +77,7 @@ Dim xAg_LoadFlag            'ロード中フラグ
     xAg_DisableAutoLinkage  = "ag_" & xId_SelectBox & "_DisableAutoLinkage"
     xAg_IdKigyoSelect       = "ag_" & xId_SelectBox & "_IdKigyoSelect"
     xAg_IdEigyoshoSelect    = "ag_" & xId_SelectBox & "_IdEigyoshoSelect"
+    xAg_IsChoai             = "ag_" & xId_SelectBox & "_IsChoai"
     
     xAg_SetValue            = "ag_" & xId_SelectBox & "_SetValue"
     xAg_InitFlag            = "ag_" & xId_SelectBox & "_InitFlag"
@@ -86,6 +92,7 @@ var <% = xAg_InitValue          %> = "0";
 var <% = xAg_DisableAutoLinkage %> = "0";
 var <% = xAg_IdKigyoSelect      %> = "";
 var <% = xAg_IdEigyoshoSelect   %> = "";
+var <% = xAg_IsChoai            %> = "0";
 
 var <% = xAg_SetValue           %> = "0";
 var <% = xAg_InitFlag           %> = true;
@@ -119,6 +126,7 @@ function cfInitialze_Select_<% = xId_SelectBox %>() {
     if ($("#<% = xId_SelectBox %>").size() != 0) {
         if ($("#<% = xId_IdKigyoSelect      %>").size() != 0) {<% = xAg_IdKigyoSelect       %> = $("#<% = xId_IdKigyoSelect     %>").val();}
         if ($("#<% = xId_IdEigyoshoSelect   %>").size() != 0) {<% = xAg_IdEigyoshoSelect    %> = $("#<% = xId_IdEigyoshoSelect  %>").val();}
+        if ($("#<% = xId_IsChoai            %>").size() != 0) {<% = xAg_IsChoai             %> = $("#<% = xId_IsChoai           %>").val();}
     }
 }
 <%
@@ -208,6 +216,7 @@ function csPostLoadSelect_<% = xId_SelectBox %>(status) {
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.31 No.16_036 売掛元帳機能追加 新規作成 by 佐藤
 '*              : Rev 16.12.7  絞込みボタンをなくすなど、全面修正 by 吉村
+'*              : Rev 23.1.23  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 廣瀬
 '************************************************************************
 %>
 function cfLoadSelect_<% = xId_SelectBox %>() {
@@ -282,6 +291,7 @@ function cfLoadSelectMain_<% = xId_SelectBox %>(vEigyoshoCd, vKigyoCd) {
             , intDefaultDBConnection    : "<% = agintDefaultDBConnection %>"
             , blnInitFlag               : <% = xAg_InitFlag %>
             , strSetValue               : <% = xAg_SetValue %>
+            , intIsChoai                : <% = xAg_IsChoai %>
             }
           , function(text, status) {cfLoadSelect_<% = xId_SelectBox %>_CallBack(text, status);}
         );
