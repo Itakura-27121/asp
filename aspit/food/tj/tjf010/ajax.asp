@@ -3283,7 +3283,7 @@ Case G_CON_DEVICE_PC, G_CON_DEVICE_TABLET
                 xDenpyoKihyo = "&nbsp;"
 			Else
 				xDenpyoNo = CStr(apArrMeisaiData(P_CON_DENPYO_NO, xIdx))
-                If( CStr(apArrMeisaiData(P_CON_DENPYO_SHUBETU, xIdx)) = 1 )Then 
+                If( CStr(apArrMeisaiData(P_CON_DENPYO_SHUBETU, xIdx)) = 0 )Then 
                     xDenpyoShubetu = "通常"
                     xChokusousakiName = "&nbsp;"
                     xChokusouBikou = "&nbsp;"
@@ -3533,7 +3533,7 @@ Case G_CON_DEVICE_PC, G_CON_DEVICE_TABLET
 							<td><hr size="1"></td>
 						</tr>
                         <% If( Request("hidExistTohoTradeKigyoFlg") )Then %>
-                            <% If( CStr(apArrMeisaiData(P_CON_DENPYO_SHUBETU, xIdx)) = 1 )Then %>
+                            <% If( CStr(apArrMeisaiData(P_CON_DENPYO_SHUBETU, xIdx)) = 0 )Then %>
 					        <tr>
 							    <td>
 								    <table align="left">
@@ -4914,9 +4914,9 @@ On Error Resume Next
     '伝票種別 絞り込み
 	Select Case Cint(Request("hidDenpyoShubetu"))
 		Case P_CON_DENPYO_SHUBETU_NORMAL
-			xSql = xSql & "   AND S_ﾄｰﾎｰ発注伝票付加情報HF.伝票種別 = 1 "
+			xSql = xSql & "   AND S_ﾄｰﾎｰ発注伝票付加情報HF.伝票種別 = 0 "
 		Case P_CON_DENPYO_SHUBETU_CHOKUSOU
-			xSql = xSql & "   AND S_ﾄｰﾎｰ発注伝票付加情報HF.伝票種別 IN (2,3) "
+			xSql = xSql & "   AND S_ﾄｰﾎｰ発注伝票付加情報HF.伝票種別 IN (1,2) "
 	End Select
 
      ' 参照可能店舗が存在しない企業を省く
@@ -5493,7 +5493,6 @@ Function afOpenRpt()
 			xSql = xSql & "      , 企業CD"
 			xSql = xSql & "      , 店舗CD"
 	End Select
-				Call asOutputLogTxt("afOpenRpt","ajax.asp",Request("hidExistTohoTradeKigyoFlg"),"")
 
 	'アクションログ作成
 	Call asPutActionLog("プレビュー：データ抽出",xSql)
@@ -6300,9 +6299,9 @@ Function afDownLoad()
      '伝票種別 絞り込み
 	Select Case Cint(Request("hidDenpyoShubetu"))
 		Case P_CON_DENPYO_SHUBETU_NORMAL
-			xSql = xSql & "   AND VJ_受注データDL2.伝票種別 = 1 "
+			xSql = xSql & "   AND VJ_受注データDL2.伝票種別 = 0 "
 		Case P_CON_DENPYO_SHUBETU_CHOKUSOU
-			xSql = xSql & "   AND VJ_受注データDL2.伝票種別 IN (2,3) "
+			xSql = xSql & "   AND VJ_受注データDL2.伝票種別 IN (1,2) "
 	End Select
 
       ' 参照可能店舗が存在しない企業を省く
