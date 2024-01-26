@@ -12,6 +12,7 @@
 '*  機能概要　　　: 検索条件を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 14.3.28 新規作成 by 森川
+'*                : Rev 24.1.24 V2A9-861トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
 '************************************************************************
 %>
 <html>
@@ -30,7 +31,7 @@
 <body bgcolor="papayawhip">
 
 <%'★検索実行時フォーム★%>
-<form action="body.asp?selKigyo=<%=Request.QueryString("selKigyo")%>" method="post" name="frmSearch" target="fraBody">
+<form action="body.asp?selKigyo=<%=Request.QueryString("selKigyo")%>&isChoai=<%=Request.QueryString("isChoai")%>" method="post" name="frmSearch" target="fraBody">
 
 	<input type="hidden" name="hidKensakuHoukou" value="0">
 	<input type="hidden" name="hidRcdNumber"     value="0">

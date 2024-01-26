@@ -13,6 +13,7 @@
 '*  機能概要　　　: 検索結果を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 14.3.28 新規作成 by 森川
+'*                : Rev 24.1.24 V2A9-861トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
 '************************************************************************
 %>
 <html>
@@ -62,11 +63,13 @@ Sub asEditTable()
 '*  引数　　　　: 無し
 '*  備考　　　　:
 '*  更新履歴　　: Rev 14.3.28 新規作成 by 森川
+'*              : Rev 24.1.24 V2A9-861トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
 '************************************************************************
 Dim xKigyo_From	    '検索条件(企業FROM)
 Dim xKigyo_To		'検索条件(企業TO)
 Dim xKigyo_Nm		'検索条件(企業名称)
 Dim xSql			'SQL文格納変数
+Dim xblnIsChoai     '帳合先ユーザフラグ
 
 	If Request("txtFrom") = "" Then
 		xKigyo_From = 0
@@ -86,21 +89,45 @@ Dim xSql			'SQL文格納変数
 		xKigyo_Nm = Request("txtKana")
 	End If
 
+    If Request("isChoai") = "1" Then
+        xblnIsChoai = True
+    Else
+        xblnIsChoai = False
+    End If
 
-	'SQL文
-	xSql = "SELECT"
-	xSql = xSql & " M_企業仕入先.企業CD"
-	xSql = xSql & ",M_企業.企業略称"
-	xSql = xSql & "  FROM M_企業 "
-	xSql = xSql & "  INNER JOIN M_企業仕入先 "
-	xSql = xSql & " ON M_企業.企業CD = M_企業仕入先.企業CD"
-	xSql = xSql & " WHERE M_企業仕入先.仕入先CD=" & Session("wk_ComCD") 
-	xSql = xSql & " AND M_企業仕入先.企業CD BETWEEN " & xKigyo_From & " AND " & xKigyo_To
-	If xKigyo_Nm <> "" Then
-		xSql = xSql & " AND 企業略称 LIKE '%" & xKigyo_Nm & "%'"
-	End If
-	xSql = xSql & " ORDER BY M_企業.企業CD"
-	
+    'SQL文
+    If xblnIsChoai Then
+        xSql = xSql & " SELECT DISTINCT"
+        xSql = xSql & "     M_企業.企業CD"
+        xSql = xSql & "     , M_企業.企業略称"
+        xSql = xSql & " FROM"
+        xSql = xSql & "     M_企業"
+        xSql = xSql & "     INNER JOIN M_企業仕入先"
+        xSql = xSql & "         ON M_企業.企業CD = M_企業仕入先.企業CD"
+        xSql = xSql & "     INNER JOIN M_ﾄｰﾎｰ取引帳合先店舗関連"
+        xSql = xSql & "         ON M_企業仕入先.企業CD = M_ﾄｰﾎｰ取引帳合先店舗関連.企業CD"
+        xSql = xSql & "         AND M_企業仕入先.仕入先CD = M_ﾄｰﾎｰ取引帳合先店舗関連.メーカー仕入先CD"
+        xSql = xSql & " WHERE"
+        xSql = xSql & "     M_ﾄｰﾎｰ取引帳合先店舗関連.帳合仕入先CD = " & Session("wk_ComCD") 
+    	xSql = xSql & "     AND M_企業仕入先.企業CD BETWEEN " & xKigyo_From & " AND " & xKigyo_To
+	    If xKigyo_Nm <> "" Then
+		    xSql = xSql & " AND M_企業.企業略称 LIKE '%" & xKigyo_Nm & "%'"
+	    End If
+        xSql = xSql & " ORDER BY M_企業.企業CD"
+    Else
+	    xSql = "SELECT"
+	    xSql = xSql & " M_企業仕入先.企業CD"
+	    xSql = xSql & ",M_企業.企業略称"
+	    xSql = xSql & "  FROM M_企業 "
+	    xSql = xSql & "  INNER JOIN M_企業仕入先 "
+	    xSql = xSql & " ON M_企業.企業CD = M_企業仕入先.企業CD"
+	    xSql = xSql & " WHERE M_企業仕入先.仕入先CD=" & Session("wk_ComCD") 
+	    xSql = xSql & " AND M_企業仕入先.企業CD BETWEEN " & xKigyo_From & " AND " & xKigyo_To
+	    If xKigyo_Nm <> "" Then
+		    xSql = xSql & " AND M_企業.企業略称 LIKE '%" & xKigyo_Nm & "%'"
+	    End If
+	    xSql = xSql & " ORDER BY M_企業.企業CD"
+    End If
 	
 	'検索開始レコード位置設定
 	apintRcdNum = Request("hidRcdNumber")

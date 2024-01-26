@@ -23,6 +23,7 @@
 '*              : Rev 16.10.4 No.16_036 ”„Š|Œ³’ ‹@”\’Ç‰Á‘Î‰ by ²“¡
 '*              : Rev 19.07.18 No.18_015 ŒyŒ¸Å—¦‘Î‰ by ‘ºˆä
 '*              : Rev 22.1.5   No.265 ASPIT”„ãEİŒÉ’I‰µE‘¹‰v‹@”\‚Ìƒ}ƒ‹ƒ`ƒuƒ‰ƒEƒU‘Î‰i—Dæ“xF’†jis-1126j by ‹g‘º
+'*              : Rev 24.1.24 V2A9-861ƒg[ƒz[—l”ƒŠ|ƒVƒXƒeƒ€i2ŸƒtƒF[ƒYjis-1263j by ‘ºR
 '************************************************************************
 
 Response.Buffer = TRUE 
@@ -116,6 +117,7 @@ Dim xDispMoneyKbn	'‹àŠz•\¦‹æ•ª
 Dim xselMeisai		'o—Í’PˆÊ
 Dim xEigyoSel		'‰c‹ÆŠ‘I‘ğ
 Dim xListTitle		'’ •[ƒ^ƒCƒgƒ‹(”„Š|Œ³’ or¿‹‘)  --- add Rev 11.9.16
+Dim xblnIsChoai     '’ ‡æƒ†[ƒUƒtƒ‰ƒO
 
 Dim xSql			'SQL
 Dim xCnt			'Œ”
@@ -194,6 +196,12 @@ On error Resume Next
         'ŒyŒ¸Å—¦ŠJn‘OŠé‹ÆEŒãŠé‹Æ‚Ì¬‡(ËNG)
 		call asDataNoneHTML(97)
         Exit Function
+    End If
+
+    If Request("isChoai") = "1" Then
+        xblnIsChoai = True
+    Else
+        xblnIsChoai = False
     End If
 
 '*********************************** add-start Ver002 By —é–Ø
@@ -315,11 +323,28 @@ On error Resume Next
 		    xSql = xSql & "     , IsNull(S_”„ã“`•[HF.“`•[‹àŠz_Á”ïÅ,0)  AS ”„Š|Á”ïÅ"
         End If
 		xSql = xSql & "  FROM (SELECT * FROM VS_d“ü“`•[HF AS S_d“ü“`•[HF WITH (NOLOCK)"
-		xSql = xSql & "         WHERE S_d“ü“`•[HF.d“üæCD=" & aglngKigyoCd 
-		xSql = xSql & "           AND S_d“ü“`•[HF.¸Zd“ü“ú >= '" & xDateF & "'" 
+		xSql = xSql & "         WHERE S_d“ü“`•[HF.¸Zd“ü“ú >= '" & xDateF & "'" 
 		xSql = xSql & "           AND S_d“ü“`•[HF.¸Zd“ü“ú <= '" & xDateT & "'" 
         xSql = xSql & "           AND S_d“ü“`•[HF.“`•[‹æ•ª <> 2 " 'Á”ïÅ’²®“`•[‚Í•\¦‚µ‚È‚¢
 		xSql = xSql & "           AND S_d“ü“`•[HF.x•¥‹æ•ª = 0 "
+' --- add sta Rev 24.1.24 ---
+        If xblnIsChoai Then
+            xSql = xSql & "       AND EXISTS ("
+        Else
+            xSql = xSql & "       AND S_d“ü“`•[HF.d“üæCD = " & aglngKigyoCd
+            xSql = xSql & "       AND NOT EXISTS ("
+        End If
+        xSql = xSql & "               SELECT *"
+        xSql = xSql & "               FROM S_Ä°Î°”­’“`•[•t‰Áî•ñHF WITH (NOLOCK)"
+        xSql = xSql & "               WHERE S_d“ü“`•[HF.Šé‹ÆCD = S_Ä°Î°”­’“`•[•t‰Áî•ñHF.Šé‹ÆCD"
+        xSql = xSql & "                 AND S_d“ü“`•[HF.Šé‹Æ“`•[”Ô† = S_Ä°Î°”­’“`•[•t‰Áî•ñHF.Šé‹Æ“`•[”Ô†"
+        If xblnIsChoai Then
+            xSql = xSql & "             AND S_Ä°Î°”­’“`•[•t‰Áî•ñHF.’ ‡d“üæCD = " & aglngKigyoCd
+        Else
+            xSql = xSql & "             AND S_Ä°Î°”­’“`•[•t‰Áî•ñHF.’ ‡d“üæCD > 0"
+        End If
+        xSql = xSql & "           )"
+' --- add end Rev 24.1.24 ---
 		If CStr(xSelKigyo) <> "0" Then
 			'Šé‹Ææ‘I‘ğ‚ ‚è
 			xSql = xSql & "           AND S_d“ü“`•[HF.Šé‹ÆCD IN (" & xSelKigyo & ")"
@@ -331,10 +356,27 @@ On error Resume Next
         xSql = xSql & "        ) AS S_d“ü“`•[HF"
 
         xSql = xSql & "      FULL JOIN (SELECT * FROM VS_”„ã“`•[HF AS S_”„ã“`•[HF WITH (NOLOCK)"
-		xSql = xSql & "         WHERE S_”„ã“`•[HF.d“üæCD=" & aglngKigyoCd 
-		xSql = xSql & "           AND S_”„ã“`•[HF.”„ã“ú >= '" & xDateF & "'" 
+		xSql = xSql & "         WHERE S_”„ã“`•[HF.”„ã“ú >= '" & xDateF & "'" 
 		xSql = xSql & "           AND S_”„ã“`•[HF.”„ã“ú <= '" & xDateT & "'" 
 		xSql = xSql & "           AND S_”„ã“`•[HF.x•¥‹æ•ª = 0 "
+' --- add sta Rev 24.1.24 ---
+        If xblnIsChoai Then
+            xSql = xSql & "       AND EXISTS ("
+        Else
+            xSql = xSql & "       AND S_”„ã“`•[HF.d“üæCD = " & aglngKigyoCd
+            xSql = xSql & "       AND NOT EXISTS ("
+        End If
+        xSql = xSql & "               SELECT *"
+        xSql = xSql & "               FROM S_Ä°Î°”­’“`•[•t‰Áî•ñHF WITH (NOLOCK)"
+        xSql = xSql & "               WHERE S_”„ã“`•[HF.Šé‹ÆCD = S_Ä°Î°”­’“`•[•t‰Áî•ñHF.Šé‹ÆCD"
+        xSql = xSql & "                 AND S_”„ã“`•[HF.Šé‹Æ“`•[”Ô† = S_Ä°Î°”­’“`•[•t‰Áî•ñHF.Šé‹Æ“`•[”Ô†"
+        If xblnIsChoai Then
+            xSql = xSql & "             AND S_Ä°Î°”­’“`•[•t‰Áî•ñHF.’ ‡d“üæCD = " & aglngKigyoCd
+        Else
+            xSql = xSql & "             AND S_Ä°Î°”­’“`•[•t‰Áî•ñHF.’ ‡d“üæCD > 0"
+        End If
+        xSql = xSql & "           )"
+' --- add end Rev 24.1.24 ---
 		If CStr(xSelKigyo) <> "0" Then
 			'Šé‹Ææ‘I‘ğ‚ ‚è
 			xSql = xSql & "           AND S_”„ã“`•[HF.Šé‹ÆCD IN (" & xSelKigyo & ")"
@@ -427,12 +469,29 @@ On error Resume Next
             xSql = xSql & "     , ISNULL(S_”„ã“`•[HF.“`•[‹àŠz_Å”², 0) AS ”„Š|Å”²‹àŠz "
             xSql = xSql & "     , ISNULL(S_”„ã“`•[HF.“`•[‹àŠz_Á”ïÅ  , 0) AS ”„Š|Á”ïÅ "
         End If
-		xSql = xSql & "  FROM (SELECT * FROM VS_d“ü“`•[HF AS S_d“ü“`•[HF WITH (NOLOCK)"
-		xSql = xSql & "         WHERE S_d“ü“`•[HF.d“üæCD=" & aglngKigyoCd 
-		xSql = xSql & "           AND S_d“ü“`•[HF.¸Zd“ü“ú >= '" & xDateF & "'" 
-		xSql = xSql & "           AND S_d“ü“`•[HF.¸Zd“ü“ú <= '" & xDateT & "'" 
-        xSql = xSql & "           AND S_d“ü“`•[HF.“`•[‹æ•ª <> 2 " 'Á”ïÅ’²®“`•[‚Í•\¦‚µ‚È‚¢
-		xSql = xSql & "           AND S_d“ü“`•[HF.x•¥‹æ•ª = 0 "
+		xSql = xSql & "  FROM (SELECT S_d“ü“`•[HF.* FROM VS_d“ü“`•[HF AS S_d“ü“`•[HF WITH (NOLOCK)"
+        xSql = xSql & "  WHERE  S_d“ü“`•[HF.¸Zd“ü“ú >= '" & xDateF & "'" 
+		xSql = xSql & "     AND S_d“ü“`•[HF.¸Zd“ü“ú <= '" & xDateT & "'" 
+        xSql = xSql & "     AND S_d“ü“`•[HF.“`•[‹æ•ª <> 2 " 'Á”ïÅ’²®“`•[‚Í•\¦‚µ‚È‚¢
+		xSql = xSql & "     AND S_d“ü“`•[HF.x•¥‹æ•ª = 0 "
+' --- add sta Rev 24.1.24 ---
+        If xblnIsChoai Then
+            xSql = xSql & "       AND EXISTS ("
+        Else
+            xSql = xSql & "       AND S_d“ü“`•[HF.d“üæCD = " & aglngKigyoCd
+            xSql = xSql & "       AND NOT EXISTS ("
+        End If
+        xSql = xSql & "               SELECT *"
+        xSql = xSql & "               FROM S_Ä°Î°”­’“`•[•t‰Áî•ñHF WITH (NOLOCK)"
+        xSql = xSql & "               WHERE S_d“ü“`•[HF.Šé‹ÆCD = S_Ä°Î°”­’“`•[•t‰Áî•ñHF.Šé‹ÆCD"
+        xSql = xSql & "                 AND S_d“ü“`•[HF.Šé‹Æ“`•[”Ô† = S_Ä°Î°”­’“`•[•t‰Áî•ñHF.Šé‹Æ“`•[”Ô†"
+        If xblnIsChoai Then
+            xSql = xSql & "             AND S_Ä°Î°”­’“`•[•t‰Áî•ñHF.’ ‡d“üæCD = " & aglngKigyoCd
+        Else
+            xSql = xSql & "             AND S_Ä°Î°”­’“`•[•t‰Áî•ñHF.’ ‡d“üæCD > 0"
+        End If
+        xSql = xSql & "           )"
+' --- add end Rev 24.1.24 ---
 		If CStr(xSelKigyo) <> "0" Then
 			'Šé‹Ææ‘I‘ğ‚ ‚è
 			xSql = xSql & "           AND S_d“ü“`•[HF.Šé‹ÆCD IN (" & xSelKigyo & ")"
@@ -443,11 +502,28 @@ On error Resume Next
 		End If
         xSql = xSql & "        ) AS S_d“ü“`•[HF"
    
-	    xSql = xSql & "      FULL JOIN (SELECT * FROM VS_”„ã“`•[HF AS S_”„ã“`•[HF WITH (NOLOCK)"
-        xSql = xSql & "         WHERE S_”„ã“`•[HF.d“üæCD=" & aglngKigyoCd 
-		xSql = xSql & "           AND S_”„ã“`•[HF.”„ã“ú >= '" & xDateF & "'" 
+	    xSql = xSql & "      FULL JOIN (SELECT S_”„ã“`•[HF.* FROM VS_”„ã“`•[HF AS S_”„ã“`•[HF WITH (NOLOCK)"
+        xSql = xSql & "         WHERE S_”„ã“`•[HF.”„ã“ú >= '" & xDateF & "'" 
 		xSql = xSql & "           AND S_”„ã“`•[HF.”„ã“ú <= '" & xDateT & "'" 
 		xSql = xSql & "           AND S_”„ã“`•[HF.x•¥‹æ•ª = 0 "
+' --- add sta Rev 24.1.24 ---
+        If xblnIsChoai Then
+            xSql = xSql & "       AND EXISTS ("
+        Else
+            xSql = xSql & "       AND S_”„ã“`•[HF.d“üæCD = " & aglngKigyoCd
+            xSql = xSql & "       AND NOT EXISTS ("
+        End If
+        xSql = xSql & "               SELECT *"
+        xSql = xSql & "               FROM S_Ä°Î°”­’“`•[•t‰Áî•ñHF WITH (NOLOCK)"
+        xSql = xSql & "               WHERE S_”„ã“`•[HF.Šé‹ÆCD = S_Ä°Î°”­’“`•[•t‰Áî•ñHF.Šé‹ÆCD"
+        xSql = xSql & "                 AND S_”„ã“`•[HF.Šé‹Æ“`•[”Ô† = S_Ä°Î°”­’“`•[•t‰Áî•ñHF.Šé‹Æ“`•[”Ô†"
+        If xblnIsChoai Then
+            xSql = xSql & "             AND S_Ä°Î°”­’“`•[•t‰Áî•ñHF.’ ‡d“üæCD = " & aglngKigyoCd
+        Else
+            xSql = xSql & "             AND S_Ä°Î°”­’“`•[•t‰Áî•ñHF.’ ‡d“üæCD > 0"
+        End If
+        xSql = xSql & "           )"
+' --- add end Rev 24.1.24 ---
 		If CStr(xSelKigyo) <> "0" Then
 			'Šé‹Ææ‘I‘ğ‚ ‚è
 			xSql = xSql & "           AND S_”„ã“`•[HF.Šé‹ÆCD IN (" & xSelKigyo & ")"
