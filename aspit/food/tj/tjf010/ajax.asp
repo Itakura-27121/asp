@@ -2862,6 +2862,7 @@ Sub asCreatePdfHtml_Information()
 '*  備考　　　:
 '*  更新履歴　: Rev 12.5.15 新規作成 by 神田
 '*	 　　　   : Rev 13.12.5  複数便対応 by 内田
+'*            : Rev 24.1.18  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） 新規作成 by 白水
 '************************************************************************
 Dim xShiteibi
 Dim xTableWidth
@@ -2907,6 +2908,12 @@ Case G_CON_DEVICE_PC
 		</tr>
         <%End If%>
 <%		End Select%>
+	    <%If CStr(Request("hidExistTohoTradeKigyoFlg")) Then%>
+		<tr>
+			<td width="90px">伝票種別</td>
+			<td>：&nbsp;&nbsp;<%= afGetDenpyoShubetuTitle() %></td>
+		</tr>
+        <%End If%>
 	</table>
 
 	<table class="tblPdfMeisaiHeaderInfo" style="margin-left:50px;">
@@ -3041,6 +3048,16 @@ Case G_CON_DEVICE_PC
 			</td>
 		</tr>
 <%		End If%>
+	    <%If CStr(Request("hidExistTohoTradeKigyoFlg")) Then%>
+		<tr>
+			<td class="cell_field" colspan="3">
+				<table>
+				<tr><td class="tdInfoHeader" nowrap>伝票種別</td></tr>
+				<tr><td class="tdInfoField"  nowrap><%= afGetDenpyoShubetuTitle() %></td></tr>
+				</table>
+			</td>
+		</tr>
+        <%End If%>
 	</table>
 <%End Select%>
 
@@ -4423,7 +4440,28 @@ Function afGetHacchuKbnTitle()
 End Function
 %>
 
+<%
+Function afGetDenpyoShubetuTitle()
+'************************************************************************
+'*  関数名　　　: afGetDenpyoShubetuTitle
+'*  機能概要　　: 伝票種別タイトルを返す
+'*  引数　　　　: 無し
+'*  戻り値　　　: 伝票種別タイトル[全て/通常伝票/直送伝票]
+'*  備考　　　　: 
+'*  更新履歴    : Rev 24.1.18  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） 新規作成 by 白水
+'************************************************************************
 
+	Select Case Cint(Request("hidDenpyoShubetu"))
+		Case P_CON_DENPYO_SHUBETU_ALL
+			afGetDenpyoShubetuTitle = "全て"
+		Case P_CON_DENPYO_SHUBETU_NORMAL
+			afGetDenpyoShubetuTitle = "通常伝票"
+		Case Else
+			afGetDenpyoShubetuTitle = "直送伝票"
+	End Select
+
+End Function
+%>
 
 <%
 Function afFormatNumber(ByVal vNumber)
