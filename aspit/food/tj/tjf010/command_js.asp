@@ -13,6 +13,7 @@
 '*            : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '*            : Rev 23.3.9  V2A9-419 iOS16・Android12対応(s-1161) by 川上
 '*            : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*            : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '************************************************************************
 %>
 <script type="text/javascript">
@@ -78,7 +79,9 @@ $(function () {
 					,chkHaisoSyuyakuFlg      : $('#hidHaisoSyuyakuChkFlg').val()					//配送パターン集約チェックフラグ[false:集約しない/true:集約する]
 					,hidHacchuKbnFlg         : $('#hidHacchuKbnFlg').val()							//発注区分対象 使用ﾌﾗｸﾞ[0:不可/1:可]
 					,hidHacchuKbn			 : $('#hidHacchuKbn').val()								//発注区分対象
-				  }
+				    ,hidDenpyoShubetu        : $('#hidDenpyoShubetu').val()						    //伝票種別
+				    ,hidExistTohoTradeKigyoFlg : $('#hidExistTohoTradeKigyoFlg').val()				//トーホー様企業と取引のある仕入先が存在フラグ
+				}
 				, function (text, status, request) {
 				    //トップ・メニュー・戻る 表示
 				    $("#idMenuButtonTable").show();
@@ -92,7 +95,7 @@ $(function () {
 			//処理中制御
 			asjProcessingCntrol();
 			//Ajax処理
-			$("#divMeisai").load("../tjf010/ajax.asp"
+		    $("#divMeisai").load("../tjf010/ajax.asp"
 			, {
 				Phase                    : <%= P_CON_PHASE_SEARCH %>
 				,rdoShuturyokuTanni      : $("input[name=rdoShuturyokuTanni]:checked").val()	//出力単位[1:企業単位/2:店舗単位/3:明細単位]
@@ -114,7 +117,9 @@ $(function () {
 				,chkHaisoSyuyakuFlg      : $('#hidHaisoSyuyakuChkFlg').val()					//配送パターン集約チェックフラグ[false:集約しない/true:集約する]
 				,hidHacchuKbnFlg         : $('#hidHacchuKbnFlg').val()							//発注区分対象 使用ﾌﾗｸﾞ[0:不可/1:可]
 				,hidHacchuKbn			 : $('#hidHacchuKbn').val()								//発注区分対象
-			  }
+				,hidDenpyoShubetu		 : $('#hidDenpyoShubetu').val()						    //伝票種別
+				,hidExistTohoTradeKigyoFlg : $('#hidExistTohoTradeKigyoFlg').val()				//トーホー様企業と取引のある仕入先が存在フラグ
+			}
 			, function (text, status, request) {
 				if (asjExecute_CallBack(text, status)){
 				}
@@ -176,6 +181,8 @@ $(function () {
 			,chkHaisoSyuyakuFlg      : $('#hidHaisoSyuyakuChkFlg').val()					//配送パターン集約チェックフラグ[false:集約しない/true:集約する]
 			,hidHacchuKbnFlg         : $('#hidHacchuKbnFlg').val()							//発注区分対象 使用ﾌﾗｸﾞ[0:不可/1:可]
 			,hidHacchuKbn			 : $('#hidHacchuKbn').val()								//発注区分対象
+			,hidDenpyoShubetu		 : $('#hidDenpyoShubetu').val()						    //伝票種別
+			,hidExistTohoTradeKigyoFlg : $('#hidExistTohoTradeKigyoFlg').val()				//トーホー様企業と取引のある仕入先が存在フラグ
 			
 			,hidPage            : csGetCookie('hidPage')
 			,hidDate            : csGetCookie('hidDate')
@@ -274,6 +281,8 @@ $(function () {
 					,chkHaisoSyuyakuFlg      : $('#hidHaisoSyuyakuChkFlg').val()		//配送パターン集約チェックフラグ[false:集約しない/true:集約する]
 					,hidHacchuKbnFlg		 : $('#hidHacchuKbnFlg').val()						//発注区分対象 使用ﾌﾗｸﾞ[0:不可/1:可]
 					,hidHacchuKbn			 : $('#hidHacchuKbn').val()							//発注区分対象
+				    ,hidDenpyoShubetu		 : $('#hidDenpyoShubetu').val()						//伝票種別
+			        ,hidExistTohoTradeKigyoFlg : $('#hidExistTohoTradeKigyoFlg').val()			//トーホー様企業と取引のある仕入先が存在フラグ
 
 				  }
 				, function (text, status, request) {
@@ -317,6 +326,8 @@ $(function () {
 				,chkHaisoSyuyakuFlg      : $('#hidHaisoSyuyakuChkFlg').val()		//配送パターン集約チェックフラグ[false:集約しない/true:集約する]
 				,hidHacchuKbnFlg		 : $('#hidHacchuKbnFlg').val()				//発注区分対象 使用ﾌﾗｸﾞ[0:不可/1:可]
 				,hidHacchuKbn			 : $('#hidHacchuKbn').val()					//発注区分対象
+				,hidDenpyoShubetu		 : $('#hidDenpyoShubetu').val()				//伝票種別
+			    ,hidExistTohoTradeKigyoFlg : $('#hidExistTohoTradeKigyoFlg').val()  //トーホー様企業と取引のある仕入先が存在フラグ
 
 			  }
 			, function (text, status, request) {
@@ -391,6 +402,8 @@ $(function () {
 			    ,chkHaisoSyuyakuFlg      : $('#hidHaisoSyuyakuChkFlg').val()		//配送パターン集約チェックフラグ[false:集約しない/true:集約する]
 				,hidHacchuKbnFlg		 : $('#hidHacchuKbnFlg').val()				//発注区分対象 使用ﾌﾗｸﾞ[0:不可/1:可]
 				,hidHacchuKbn			 : $('#hidHacchuKbn').val()					//発注区分対象
+				,hidDenpyoShubetu		 : $('#hidDenpyoShubetu').val()				//伝票種別
+			    ,hidExistTohoTradeKigyoFlg : $('#hidExistTohoTradeKigyoFlg').val()	//トーホー様企業と取引のある仕入先が存在フラグ
 		    }
 		    , function(text, status) {
 			    asjExecute_CallBack(text, status);
@@ -429,6 +442,8 @@ $(function () {
 		        ,chkHaisoSyuyakuFlg      : $('#hidHaisoSyuyakuChkFlg').val()		//配送パターン集約チェックフラグ[false:集約しない/true:集約する]
 				,hidHacchuKbnFlg		 : $('#hidHacchuKbnFlg').val()				//発注区分対象 使用ﾌﾗｸﾞ[0:不可/1:可]
 				,hidHacchuKbn			 : $('#hidHacchuKbn').val()					//発注区分対象
+				,hidDenpyoShubetu		 : $('#hidDenpyoShubetu').val()				//伝票種別
+			    ,hidExistTohoTradeKigyoFlg : $('#hidExistTohoTradeKigyoFlg').val()				//トーホー様企業と取引のある仕入先が存在フラグ
 	        }
 	        , function(text, status) {
 		        asjExecute_CallBack(text, status);
@@ -497,6 +512,8 @@ $(function () {
 			,hidrdoJuchuShuturyokuTanni : $('#hidrdoJuchuShuturyokuTanni').val()			//受注内容出力単位[1:伝票単位/2:食材単位(店舗別)]
 			,hidrdoShokuzaiTanni        : $('#hidrdoShokuzaiTanni').val()					//食材表示単位[1:単価単位/2:発注単位]
 			,chkHaisoSyuyakuFlg         : $('#hidHaisoSyuyakuChkFlg').val()				    //配送パターン集約チェックフラグ[false:集約しない/true:集約する]
+			,hidDenpyoShubetu		    : $('#hidDenpyoShubetu').val()				        //伝票種別
+			,hidExistTohoTradeKigyoFlg  : $('#hidExistTohoTradeKigyoFlg').val()				//トーホー様企業と取引のある仕入先が存在フラグ
 		};
 		//Ajax処理
 		$("#divMeisai").load("../tjf010/ajax.asp"
@@ -657,7 +674,7 @@ function asSetKensakuJoukenToHidden(){
 	$('#hidrdoShokuzaiTanni').val( $("input:radio[name=rdoShokuzaiTanni]:checked").val() );					//食材表示単位[1:単価単位/2:発注単位]
 	$('#hidHattyuCommentChkFlg').val( jHattyuComment );														//発注コメント表示チェックフラグ[false:表示なし/true:表示あり]
 	$('#hidHacchuKbn').val( $("input:radio[name=rdoHacchuKbnTaisho]:checked").val() );					//発注区分対象[0:全て / 1:通常発注分 / 2:通常締後の追加発注分
-
+	$('#hidDenpyoShubetu').val( $("input:radio[name=rdoDenpyoShubetu]:checked").val() );					//伝票種別[0:全て / 1:通常伝票 / 2:通常伝票]
 }
 
 //発注コメントチェック値を返す処理

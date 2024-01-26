@@ -35,6 +35,7 @@ Response.Charset = "Shift_JIS"
 '*            : Rev 19.4.11 【保守対応】ダウンロード時タイムアウト対応(OPTION(RECOMPILE) 追加)  by tamura
 '*            : Rev 19.6.11 【保守対応】ダウンロード時タイムアウト対応(VJ_受注データDL2廃止 食材共通関数使用)  by tamura
 '*            : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*            : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '************************************************************************
 '■定数宣言
 Const P_CON_SHITEIBI      = 0	'指定日
@@ -62,6 +63,9 @@ Const P_CON_HC_DATE       = 21	'発注コメント日付
 Const P_CON_HC		      = 22	'発注コメント
 Const P_CON_OUTPUT_FLG    = 23	'出力内容フラグ
 Const P_CON_COL_HACCHU_KBN_TAISHO   = 24		'発注区分対象
+Const P_CON_DENPYO_SHUBETU          = 25	    '伝票種別
+Const P_CON_CHOKUSOUSAKI_NAME       = 26	    '直送先名
+Const P_CON_CHOKUSOU_BIKOU          = 27	    '直送備考
 
 '■ 変数宣言
 	Dim apstrSysDate		'ｼｽﾃﾑ日時
@@ -252,6 +256,7 @@ Function afInsertWork()
 '*              : Rev 17.9.5 【保守対応】(20170810 返品伝票加算調査)返品伝票が加算されてしまうバグを修正 by 藤本
 '*              : Rev 18.2.15  No.18_004 ASPITサーバー移行に伴うプログラム改修(s-826) SQLNCLI使用停止 by tamura
 '*              : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*              : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '************************************************************************
 	Dim xSql
 	Dim xDateFrom
@@ -579,6 +584,9 @@ On Error Resume Next
     xSql = xSql & "            LEFT JOIN S_入出荷予定伝票ｻﾌﾞHF "
     xSql = xSql & "              ON S_入出荷予定伝票HF.企業CD = S_入出荷予定伝票ｻﾌﾞHF.企業CD "
     xSql = xSql & "             AND S_入出荷予定伝票HF.企業伝票番号 = S_入出荷予定伝票ｻﾌﾞHF.企業伝票番号 "
+    xSql = xSql & "            LEFT JOIN S_ﾄｰﾎｰ発注伝票付加情報HF "
+    xSql = xSql & "              ON S_入出荷予定伝票HF.企業CD = S_ﾄｰﾎｰ発注伝票付加情報HF.企業CD "
+    xSql = xSql & "             AND S_入出荷予定伝票HF.企業伝票番号 = S_ﾄｰﾎｰ発注伝票付加情報HF.企業伝票番号 "
 	xSql = xSql & " 		   WHERE 仕入先CD=" & Session("wk_ComCD")
 	If apintEigyoshoCD <> 9999 Then
 		xSql = xSql & "             AND 仕入先営業所CD = " & apintEigyoshoCD
@@ -608,6 +616,16 @@ On Error Resume Next
     '発注区分対象 絞り込み
     xSql = xSql & asStrJyokenHacchuKbnTaisho(P_CON_TABLE_NYUUSYUKKA_SUB)
     
+    If CStr(Request("hidExistTohoTradeKigyoFlg")) Then
+        '伝票種別 絞り込み
+	    Select Case Cint(Request("hidDenpyoShubetu"))
+		    Case P_CON_DENPYO_SHUBETU_NORMAL
+			    xSql = xSql & "   AND S_ﾄｰﾎｰ発注伝票付加情報HF.伝票種別 = 0 "
+		    Case P_CON_DENPYO_SHUBETU_CHOKUSOU
+			    xSql = xSql & "   AND S_ﾄｰﾎｰ発注伝票付加情報HF.伝票種別 IN (1,2) "
+	     End Select
+    End If
+
 	xSql = xSql & "         GROUP BY"
 	xSql = xSql & "             S_入出荷予定伝票HF.企業CD"
 	xSql = xSql & "             , S_入出荷予定伝票HF.店舗CD"
@@ -776,6 +794,9 @@ On Error Resume Next
     Case P_CON_HIDUKESITEI_PICKINGBI
 	    xSql = xSql & " AND ISNULL(入出荷予定伝票HF.ﾋﾟｯｷﾝｸﾞ日, 入出荷予定伝票HF.仕入日) BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
     End Select
+
+    ' 参照可能店舗が存在しない企業を省く
+	xSql = xSql & afCreateSqlFromWhere_ReferenceableTenpo()
 
 	xSql = xSql & " ORDER BY"
 	xSql = xSql & "     日付範囲.日付"
@@ -3075,6 +3096,7 @@ Sub asCreatePdfHtml_Meisai_Denpyou()
 '*  更新履歴　: Rev 12.6.15 新規作成 by 神田
 '*  　　　　　: Rev.12.9.19  発注コメント機能追加 by tamura
 '*	 　　　　 : Rev 13.12.5  複数便対応、伝票判別、ﾋﾟｯｷﾝｸﾞ日検索の追加 by 内田
+'*            : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '************************************************************************
 Dim xIdx
 Dim xChkDenpyoText
@@ -3084,6 +3106,9 @@ Dim xBackMeisaibi
 Dim xBackDenpyoNo
 Dim xMeisaibi
 Dim xDenpyoNo
+Dim xDenpyoShubetu
+Dim xChokusousakiName
+Dim xChokusouBikou
 Dim xTableClass
 Dim xBumonHeaderFlg
 Dim xKamokuHeaderFlg
@@ -3122,6 +3147,10 @@ Dim xStrHacchuKbnMark
     	xPlusColCnt = xPlusColCnt + 1
     End If
     
+    If Request("hidExistTohoTradeKigyoFlg") Then
+    	xPlusColCnt = xPlusColCnt + 3
+    End If
+
 	xChkDenpyoText = ""
 	'納品日の場合、修正・追加伝票を含むor含まない
 	Select Case Cint(Request("rdoHidukeSitei"))
@@ -3168,6 +3197,11 @@ Case G_CON_DEVICE_PC, G_CON_DEVICE_TABLET
 		<% End If %>
 		<td class="cell_header cell_center"><%= afGetPdfHidukeReverseTitle() %></td>
 		<td class="cell_header cell_center">伝票番号</td>
+		<% If( Request("hidExistTohoTradeKigyoFlg") )Then %>
+		<td class="cell_header cell_center">伝票種別</td>
+		<td class="cell_header cell_center">直送先名</td>
+		<td class="cell_header cell_center">直送備考</td>
+		<% End If %>
 		<td class="cell_header cell_center">食材コード</td>
 		<td class="cell_header cell_center">食材名</td>
 		<td class="cell_header cell_center">規格</td>
@@ -3258,11 +3292,26 @@ Case G_CON_DEVICE_PC, G_CON_DEVICE_TABLET
 			If xBackDenpyoNo = CStr(apArrMeisaiData(P_CON_DENPYO_NO, xIdx)) Then
 			    '同一伝票内であれば先頭行のみ表示
 				xDenpyoNo = "&nbsp;"
+                xDenpyoShubetu = "&nbsp;"
+                xChokusousakiName = "&nbsp;"
+                xChokusouBikou = "&nbsp;"
 				xPickingBi = "&nbsp;"
                 xHaisoPatternName = "&nbsp;"
                 xDenpyoKihyo = "&nbsp;"
 			Else
 				xDenpyoNo = CStr(apArrMeisaiData(P_CON_DENPYO_NO, xIdx))
+                If( Request("hidExistTohoTradeKigyoFlg"))then
+                    If( CStr(apArrMeisaiData(P_CON_DENPYO_SHUBETU, xIdx)) = 0 )Then 
+                        xDenpyoShubetu = "通常"
+                        xChokusousakiName = "&nbsp;"
+                        xChokusouBikou = "&nbsp;"
+                    Else
+                        xDenpyoShubetu = "直送"
+                        xChokusousakiName = CStr(apArrMeisaiData(P_CON_CHOKUSOUSAKI_NAME, xIdx))
+                        xChokusouBikou = CStr(apArrMeisaiData(P_CON_CHOKUSOU_BIKOU, xIdx))
+                    End if
+                End if
+
 				xPickingBi = CStr(apArrMeisaiData(P_CON_PICKINGBI, xIdx))
                 xHaisoPatternName = CStr(apArrMeisaiData(P_CON_HAISO_NAME, xIdx))
 			    '伝票起票判定
@@ -3291,6 +3340,11 @@ Case G_CON_DEVICE_PC, G_CON_DEVICE_TABLET
 			<% End If %>
 			<td class="cell_field cell_center <%=xTdLastLeftClass%>" nowrap><%= xMeisaibi %></td>
 			<td class="cell_field cell_right" nowrap><%= xDenpyoNo %></td>
+			<% If( Request("hidExistTohoTradeKigyoFlg") )Then %>
+			<td class="cell_field cell_right" nowrap><%= xDenpyoShubetu %></td>
+			<td class="cell_field cell_right" nowrap><%= xChokusousakiName %></td>
+			<td class="cell_field cell_right" nowrap><%= xChokusouBikou %></td>
+			<% End If %>
 			<td class="cell_field cell_right" nowrap><%= CStr(apArrMeisaiData(P_CON_SHOKUZAI_CD, xIdx)) %></td>
 			<td class="cell_field cell_left"  ><%= CStr(apArrMeisaiData(P_CON_SHOKUZAI_NAME, xIdx)) %></td>
 			<td class="cell_field cell_left"  ><%= CStr(apArrMeisaiData(P_CON_KIKAKU, xIdx)) %></td>
@@ -3498,6 +3552,59 @@ Case G_CON_DEVICE_PC, G_CON_DEVICE_TABLET
 						<tr>
 							<td><hr size="1"></td>
 						</tr>
+                        <% If( Request("hidExistTohoTradeKigyoFlg") )Then %>
+                            <% If( CStr(apArrMeisaiData(P_CON_DENPYO_SHUBETU, xIdx)) = 0 )Then %>
+					        <tr>
+							    <td>
+								    <table align="left">
+								    <tr><td class="tdInfoHeader" nowrap>伝票種別</td></tr>
+								    <tr><td class="tdInfoField"  nowrap>通常</td></tr>
+								    </table>
+							    </td>
+						    </tr>
+					        <tr>
+							    <td>
+								    <table align="left">
+								    <tr><td class="tdInfoHeader" nowrap>直送先名</td></tr>
+								    <tr><td class="tdInfoField"  nowrap>&nbsp;</td></tr>
+								    </table>
+							    </td>
+						    </tr>
+					        <tr>
+							    <td>
+								    <table align="left">
+								    <tr><td class="tdInfoHeader" nowrap>直送備考</td></tr>
+								    <tr><td class="tdInfoField"  nowrap>&nbsp;</td></tr>
+								    </table>
+							    </td>
+						    </tr>
+                            <% Else %>
+					        <tr>
+							    <td>
+								    <table align="left">
+								    <tr><td class="tdInfoHeader" nowrap>伝票種別</td></tr>
+								    <tr><td class="tdInfoField"  nowrap>直送</td></tr>
+								    </table>
+							    </td>
+						    </tr>
+					        <tr>
+							    <td>
+								    <table align="left">
+								    <tr><td class="tdInfoHeader" nowrap>直送先名</td></tr>
+								    <tr><td class="tdInfoField"  nowrap><%= CStr(apArrMeisaiData(P_CON_CHOKUSOUSAKI_NAME, xIdx)) %></td></tr>
+								    </table>
+							    </td>
+						    </tr>
+					        <tr>
+							    <td>
+								    <table align="left">
+								    <tr><td class="tdInfoHeader" nowrap>直送備考</td></tr>
+								    <tr><td class="tdInfoField"  nowrap><%= CStr(apArrMeisaiData(P_CON_CHOKUSOU_BIKOU, xIdx)) %></td></tr>
+								    </table>
+							    </td>
+						    </tr>
+                            <% End If%>
+                        <% End If%>
 						<tr>
 							<td>
 								<table align="left">
@@ -4371,6 +4478,7 @@ Function afInsertWorkPreview()
 '*              : Rev 16.2.5   明細表示時（食材単位）の総合計の不具合修正 by 森川
 '*              : Rev 19.6.11 【保守対応】食材の開始終了日の判断間違いを修正  by tamura
 '*              : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*              : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '************************************************************************
 	Dim xSql
 	Dim xDateFrom
@@ -4455,6 +4563,11 @@ On Error Resume Next
 	xSql = xSql & "     , 配送ﾊﾟﾀｰﾝ名称"
 	xSql = xSql & "     , ﾋﾟｯｷﾝｸﾞ日"
 	xSql = xSql & "     , 発注区分対象 "
+	If CInt(Request("rdoJuchuShuturyokuTanni")) = P_CON_SHUTURYOKUTANNI_DENPYO Then
+	    xSql = xSql & "     , 伝票種別 "
+	    xSql = xSql & "     , 直送先名 "
+	    xSql = xSql & "     , 直送備考 "
+	End If
 	xSql = xSql & "     ) "
 	Select Case CInt(Request("rdoJuchuShuturyokuTanni"))
 		Case P_CON_SHUTURYOKUTANNI_DENPYO
@@ -4486,6 +4599,11 @@ On Error Resume Next
 	        xSql = xSql & "      , 配送ﾊﾟﾀｰﾝ名称"
 	        xSql = xSql & "      , ﾋﾟｯｷﾝｸﾞ日"
 	       	xSql = xSql & "      , 発注区分対象 "
+	        If CInt(Request("rdoJuchuShuturyokuTanni")) = P_CON_SHUTURYOKUTANNI_DENPYO Then
+	            xSql = xSql & "     , 伝票種別 "
+	            xSql = xSql & "     , 直送先名 "
+	            xSql = xSql & "     , 直送備考 "
+	        End If
 			xSql = xSql & "   FROM ( "
 	End Select
 	'**** SELECT ************************
@@ -4570,6 +4688,11 @@ On Error Resume Next
  		  xSql = xSql & "     , 0 AS 発注区分対象 "
 	End Select
     
+	If CInt(Request("rdoJuchuShuturyokuTanni")) = P_CON_SHUTURYOKUTANNI_DENPYO Then
+	    xSql = xSql & "     , S_ﾄｰﾎｰ発注伝票付加情報HF.伝票種別 "
+	    xSql = xSql & "     , S_ﾄｰﾎｰ発注伝票付加情報HF.直送先名称 AS 直送先名"
+	    xSql = xSql & "     , S_ﾄｰﾎｰ発注伝票付加情報HF.直送備考 "
+	End If
 	'**** FROM ************************
 	xSql = xSql & "  FROM S_入出荷予定伝票HF"
 	'**** JOIN ************************
@@ -4577,6 +4700,10 @@ On Error Resume Next
 	xSql = xSql & "       S_入出荷予定伝票MF"
 	xSql = xSql & "    ON S_入出荷予定伝票HF.企業伝票番号 = S_入出荷予定伝票MF.企業伝票番号"
 	xSql = xSql & "   AND S_入出荷予定伝票HF.企業CD = S_入出荷予定伝票MF.企業CD"
+	xSql = xSql & "  LEFT JOIN"
+	xSql = xSql & "       S_ﾄｰﾎｰ発注伝票付加情報HF"
+	xSql = xSql & "    ON S_入出荷予定伝票HF.企業CD = S_ﾄｰﾎｰ発注伝票付加情報HF.企業CD"
+	xSql = xSql & "   AND S_入出荷予定伝票HF.企業伝票番号 = S_ﾄｰﾎｰ発注伝票付加情報HF.企業伝票番号"
 	xSql = xSql & "  LEFT JOIN"
 	xSql = xSql & "       S_入出荷予定伝票ｻﾌﾞHF"
 	xSql = xSql & "    ON S_入出荷予定伝票HF.企業CD = S_入出荷予定伝票ｻﾌﾞHF.企業CD"
@@ -4809,7 +4936,20 @@ On Error Resume Next
 	
     '発注区分対象 絞り込み
     xSql = xSql & asStrJyokenHacchuKbnTaisho(P_CON_TABLE_NYUUSYUKKA_SUB)
-    
+
+    If CStr(Request("hidExistTohoTradeKigyoFlg")) Then
+        '伝票種別 絞り込み
+	    Select Case Cint(Request("hidDenpyoShubetu"))
+		    Case P_CON_DENPYO_SHUBETU_NORMAL
+			    xSql = xSql & "   AND S_ﾄｰﾎｰ発注伝票付加情報HF.伝票種別 = 0 "
+		    Case P_CON_DENPYO_SHUBETU_CHOKUSOU
+			    xSql = xSql & "   AND S_ﾄｰﾎｰ発注伝票付加情報HF.伝票種別 IN (1,2) "
+	     End Select
+    End If
+
+     ' 参照可能店舗が存在しない企業を省く
+	xSql = xSql & afCreateSqlFromWhere_ReferenceableTenpo()
+   
 	'**** GROUP BY ************************
 	Select Case CInt(Request("rdoJuchuShuturyokuTanni"))
 		Case P_CON_SHUTURYOKUTANNI_DENPYO
@@ -4839,6 +4979,11 @@ On Error Resume Next
 			xSql = xSql & "        , 配送ﾊﾟﾀｰﾝ名称 "
 			xSql = xSql & "        , ﾋﾟｯｷﾝｸﾞ日 "
 			xSql = xSql & "        , 発注区分対象 "
+	        If CInt(Request("rdoJuchuShuturyokuTanni")) = P_CON_SHUTURYOKUTANNI_DENPYO Then
+	            xSql = xSql & "        , 伝票種別 "
+	            xSql = xSql & "        , 直送先名 "
+	            xSql = xSql & "        , 直送備考 "
+	        End If
 	End Select
 
 	'アクションログ作成
@@ -5119,6 +5264,7 @@ Function afGetPdfMeisaiData()
 '*  更新履歴	: Rev 11.11.21 新規作成 by 田坂
 '*  　　　　  　: Rev.12.9.19  発注コメント機能追加 by tamura
 '*	 　　　　   : Rev 13.12.5  複数便、ﾋﾟｯｷﾝｸﾞ日検索対応 by 内田
+'*              : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '************************************************************************
 Dim xSql
 Dim xSql_Key
@@ -5218,6 +5364,9 @@ Dim xIdx
 		xSql = xSql & " ,0  AS 出力内容フラグ "
 	end if
 	xSql = xSql & "      , 発注区分対象 "
+	xSql = xSql & "      , 伝票種別 "
+	xSql = xSql & "      , 直送先名 "
+	xSql = xSql & "      , 直送備考 "
 	xSql = xSql & "   FROM SVJ_受注照会"
 	xSql = xSql & "  WHERE SESSIONID = '" & Session.SessionID & "'"
 	xSql = xSql & "    AND 作成日時 = '" & apstrSysDate & "'"
@@ -5231,6 +5380,8 @@ Dim xIdx
 			xSql = xSql & "        指定日"
 			xSql = xSql & "      , 企業CD"
 			xSql = xSql & "      , 店舗CD"
+	        xSql = xSql & "      , 伝票種別 "
+	        xSql = xSql & "      , 直送先名 "
 			xSql = xSql & "      , 部門CD"
 			xSql = xSql & "      , 科目CD"
 			xSql = xSql & "      , 伝票番号"
@@ -5251,6 +5402,8 @@ Dim xIdx
 			xSql = xSql & "      , 単位"
 			xSql = xSql & "      , 企業CD"
 			xSql = xSql & "      , 店舗CD"
+	        xSql = xSql & "      , 伝票種別 "
+	        xSql = xSql & "      , 直送先名 "
 	End Select
 
 	'アクションログ作成
@@ -5333,6 +5486,13 @@ Function afOpenRpt()
 	        End If
 		    xSql = xSql & " AS 改ページキー"
 	End Select
+     If Request("hidExistTohoTradeKigyoFlg") Then
+        '配送パターン集約OFFの場合
+	    xSql = xSql & " , 1 AS TOHO取引有無フラグ"
+	Else
+	    xSql = xSql & " , 0 AS TOHO取引有無フラグ"
+    End If
+
 	xSql = xSql & "  FROM SVJ_受注照会"
 	xSql = xSql & " WHERE SESSIONID = '" & Session.SessionID & "'"
 	xSql = xSql & "   AND 作成日時 = '" & apstrSysDate & "'"
@@ -5363,7 +5523,7 @@ Function afOpenRpt()
 			xSql = xSql & "      , 企業CD"
 			xSql = xSql & "      , 店舗CD"
 	End Select
-	
+
 	'アクションログ作成
 	Call asPutActionLog("プレビュー：データ抽出",xSql)
 
@@ -5494,6 +5654,7 @@ Function afDownLoad()
 '*            : Rev 19.4.11 【保守対応】ダウンロード時タイムアウト対応(OPTION(RECOMPILE) 追加)  by tamura
 '*            : Rev 19.6.11 【保守対応】ダウンロード時タイムアウト対応(VJ_受注データDL2廃止 食材共通関数使用)  by tamura
 '*            : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*            : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '************************************************************************
 	Dim xIdx
 	Dim xSql
@@ -5969,10 +6130,19 @@ Function afDownLoad()
 	xSql = xSql & "     , S_入出荷予定伝票ｻﾌﾞMF.料理名 AS 料理名 "
 	xSql = xSql & "     , S_入出荷予定伝票ｻﾌﾞMF.発注者 AS 発注者 "
 	xSql = xSql & "     , S_入出荷予定伝票ｻﾌﾞMF.責任者 AS 責任者  "
+	xSql = xSql & "     , S_ﾄｰﾎｰ発注伝票付加情報HF.伝票種別 AS 伝票種別  "
+	xSql = xSql & "     , S_ﾄｰﾎｰ発注伝票付加情報HF.直送先名称 AS 直送先名称  "
+	xSql = xSql & "     , S_ﾄｰﾎｰ発注伝票付加情報HF.直送先郵便番号 AS 直送先郵便番号  "
+	xSql = xSql & "     , S_ﾄｰﾎｰ発注伝票付加情報HF.直送先住所 AS 直送先住所  "
+	xSql = xSql & "     , S_ﾄｰﾎｰ発注伝票付加情報HF.直送先電話番号 AS 直送先電話番号  "
+	xSql = xSql & "     , S_ﾄｰﾎｰ発注伝票付加情報HF.直送備考 AS 直送備考  "
 	xSql = xSql & " FROM "
 	xSql = xSql & "     M_企業 WITH(NOLOCK) "
 	xSql = xSql & "     LEFT JOIN S_入出荷予定伝票HF WITH(NOLOCK)  "
 	xSql = xSql & "         ON S_入出荷予定伝票HF.企業CD = M_企業.企業CD  "
+	xSql = xSql & " 	LEFT JOIN S_ﾄｰﾎｰ発注伝票付加情報HF WITH(NOLOCK) "
+	xSql = xSql & " 		ON S_入出荷予定伝票HF.企業CD = S_ﾄｰﾎｰ発注伝票付加情報HF.企業CD "
+	xSql = xSql & " 		AND S_入出荷予定伝票HF.企業伝票番号 = S_ﾄｰﾎｰ発注伝票付加情報HF.企業伝票番号 "
 	xSql = xSql & " 	LEFT JOIN S_入出荷予定伝票ｻﾌﾞHF WITH(NOLOCK) "
 	xSql = xSql & " 		ON S_入出荷予定伝票HF.企業CD = S_入出荷予定伝票ｻﾌﾞHF.企業CD "
 	xSql = xSql & " 		AND S_入出荷予定伝票HF.企業伝票番号 = S_入出荷予定伝票ｻﾌﾞHF.企業伝票番号 "
@@ -6156,6 +6326,25 @@ Function afDownLoad()
     '発注区分対象 絞り込み
     xSql = xSql & asStrJyokenHacchuKbnTaisho(P_CON_TABLE_JUCHU_DL_VIEW)
     
+    If CStr(Request("hidExistTohoTradeKigyoFlg")) Then
+        '伝票種別 絞り込み
+	    Select Case Cint(Request("hidDenpyoShubetu"))
+		    Case P_CON_DENPYO_SHUBETU_NORMAL
+			    xSql = xSql & "   AND VJ_受注データDL2.伝票種別 = 0 "
+		    Case P_CON_DENPYO_SHUBETU_CHOKUSOU
+			    xSql = xSql & "   AND VJ_受注データDL2.伝票種別 IN (1,2) "
+	     End Select
+    End If
+
+      ' 参照可能店舗が存在しない企業を省く
+	xSql = xSql & "     AND NOT EXISTS ("
+	xSql = xSql & "       SELECT * FROM [M_仕入先ユーザ参照不可店舗] WITH(NOLOCK)"
+	xSql = xSql & "       WHERE [M_仕入先ユーザ参照不可店舗].[参照不可企業CD] = VJ_受注データDL2.発注企業コード"
+	xSql = xSql & "       AND [M_仕入先ユーザ参照不可店舗].[参照不可店舗CD] IN (0, VJ_受注データDL2.店舗コード)"
+	xSql = xSql & "       AND [M_仕入先ユーザ参照不可店舗].[企業CD] = " & Session("wk_ComCD")
+    xSql = xSql & "       AND [M_仕入先ユーザ参照不可店舗].[ﾕｰｻﾞID] = '" & Session("LogonID") & "'"
+	xSql = xSql & " )"
+
     xSql = xSqlTemp & " SET NOCOUNT OFF " & xGyoshabetuSelect & " FROM ( " & xSql & xGroup & " ) 明細データ " 
 
 
@@ -6423,6 +6612,27 @@ Function asStrJyokenHacchuKbnTaisho(TableNameFlg)
 	asStrJyokenHacchuKbnTaisho = xSql
 End Function
 
+Function afCreateSqlFromWhere_ReferenceableTenpo()
+'************************************************************************
+'*	関数名		: afCreateSqlFromWhere_ReferenceableTenpo(TableNameFlg)
+'*	機能概要	: 参照可能店舗設定を考慮したWHERE句作成処理
+'*  引数        : 
+'*	備考		: 
+'*  更新履歴    : Rev 24.1.18  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） 新規作成 by 白水
+'************************************************************************
+	Dim xSql
+	xSql = ""
+	' 参照可能店舗が存在しない企業を省く
+	xSql = xSql & "     AND NOT EXISTS ("
+	xSql = xSql & "       SELECT * FROM [M_仕入先ユーザ参照不可店舗] WITH(NOLOCK)"
+	xSql = xSql & "       WHERE [M_仕入先ユーザ参照不可店舗].[参照不可企業CD] = M_企業仕入先.企業CD"
+	xSql = xSql & "       AND [M_仕入先ユーザ参照不可店舗].[参照不可店舗CD] IN (0, M_店舗仕入先選択.店舗CD)"
+	xSql = xSql & "       AND [M_仕入先ユーザ参照不可店舗].[企業CD] = " & Session("wk_ComCD")
+    xSql = xSql & "       AND [M_仕入先ユーザ参照不可店舗].[ﾕｰｻﾞID] = '" & Session("LogonID") & "'"
+	xSql = xSql & " )"
+
+	afCreateSqlFromWhere_ReferenceableTenpo = xSql
+End Function
 
 
 %>

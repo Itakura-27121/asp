@@ -10,11 +10,13 @@
 '*	 　　　　 : Rev 13.12.5  複数便、ﾋﾟｯｷﾝｸﾞ日検索対応 by 内田
 '*	 　　　　 : Rev 14.8.12  DLフォーマット(配送パターン項目)選択機能追加 by 福岡
 '*	 　　　　 : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*            : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '************************************************************************
 Dim apintHattyuCommentUseFlg
 Dim apintHattyuCommentDisp
 Dim apintHacchuKbnFlg
-
+Dim apExistTohoOrderingGroupUseFlg
+Dim apExistTohoTradeKigyoFlg
 '************************************************************************
 '*	関数名	  : asMakehtml_Kensaku 
 '*	機能概要  : Html作成
@@ -25,6 +27,7 @@ Dim apintHacchuKbnFlg
 '*	 　　　　 : Rev 13.12.5  複数便、ﾋﾟｯｷﾝｸﾞ日検索対応 by 内田
 '*	 　　　　 : Rev 14.8.12  DLフォーマット(配送パターン項目)選択機能追加 by 福岡
 '*	 　　　　 : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*            : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '************************************************************************
 Sub asMakehtml_Kensaku()
 
@@ -33,8 +36,14 @@ Sub asMakehtml_Kensaku()
 	Dim xIdx
     Dim xstrKitenDay
     Dim xInitcheck
+    
+    'ﾄｰﾎｰ発注グループ利用フラグ = 1 の企業仕入先が存在フラグ
+    apExistTohoOrderingGroupUseFlg = false
 
-	Set xParameterList = New ParameterList
+    'トーホー様企業と取引のある仕入先が存在フラグ
+    apExistTohoTradeKigyoFlg = false
+
+    Set xParameterList = New ParameterList
 
     '基点日を取得
     Call cfGetKitenDay_Shiiresaki(Session("wk_ComCD"), cfSetDatetime(), xstrKitenDay, apblnConst_DebugMode)
@@ -64,6 +73,19 @@ Sub asMakehtml_Kensaku()
 			apintDefault_ErrCd = 99
 			Exit Sub
 		End If
+
+		'ﾄｰﾎｰ発注グループ利用フラグ = 1 の企業仕入先が存在フラグの取得
+		If Not selectExistTohoOrderingGroupUseFlg() Then
+			apintDefault_ErrCd = 99
+			Exit Sub
+		End If
+
+		'トーホー様企業と取引のある仕入先が存在フラグの取得
+		If Not selectExistTohoTradeKigyoFlg() Then
+			apintDefault_ErrCd = 99
+			Exit Sub
+		End If
+
 		'DB接続解除
 		Call cfCloseDatabase
     Else
@@ -106,7 +128,7 @@ Sub asMakehtml_Kensaku()
 									<label for="rdoShuturyokuTanni_3">受注明細</label>
 							</td>
 						</tr>
-						<% If apEigyoshoResultFlg Then %>
+						<% If apEigyoshoResultFlg or apExistTohoOrderingGroupUseFlg Then %>
 						<tr>
 							<td class="cell_header_search EigyoshoSearchAreaOpener_Shiiresaki">
 								営業所名
@@ -322,6 +344,19 @@ Sub asMakehtml_Kensaku()
 					        </td>
 					    </tr>
 					    <%End If %>
+     					<!--トーホー様企業と取引のある仕入先が存在フラグがONの時のみ表示)-->
+					    <%If apExistTohoTradeKigyoFlg Then %>
+					    <tr>
+					        <td class="cell_header" nowrap>
+					            伝票種別
+					        </td>
+					        <td class="cell_field" colspan="3" nowrap>
+					            <input type="radio" name="rdoDenpyoShubetu" id="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_ALL %>"  value="<%=P_CON_DENPYO_SHUBETU_ALL %>" checked><label for="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_ALL %>" >全て</label>
+					            <input type="radio" name="rdoDenpyoShubetu" id="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_NORMAL %>"   value="<%=P_CON_DENPYO_SHUBETU_NORMAL %>"         ><label for="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_NORMAL %>"  >通常伝票</label>
+					            <input type="radio" name="rdoDenpyoShubetu" id="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_CHOKUSOU %>"  value="<%=P_CON_DENPYO_SHUBETU_CHOKUSOU %>"        ><label for="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_CHOKUSOU %>" >直送伝票</label>
+					        </td>
+					    </tr>
+					    <%End If %>
 					</tbody>
 				</table>
 			</td>
@@ -348,6 +383,21 @@ Sub asMakehtml_Kensaku()
 					            <input type="radio" name="rdoHacchuKbnTaisho" id="rdoHacchuKbnTaisho_<%=P_CON_HATTYU_KBN_NORMAL %>"   value="<%=P_CON_HATTYU_KBN_NORMAL %>"         ><label for="rdoHacchuKbnTaisho_<%=P_CON_HATTYU_KBN_NORMAL %>"  >通常発注分</label>
 					            <% = cfIIf(cfGetDeviceTypeWithoutOS() = G_CON_DEVICE_SMARTPHONE,"<br/>","") %>
 					            <input type="radio" name="rdoHacchuKbnTaisho" id="rdoHacchuKbnTaisho_<%=P_CON_HATTYU_KBN_ADD %>"  value="<%=P_CON_HATTYU_KBN_ADD %>"        ><label for="rdoHacchuKbnTaisho_<%=P_CON_HATTYU_KBN_ADD %>" >通常締後の<% = cfIIf(cfGetDeviceTypeWithoutOS() = G_CON_DEVICE_SMARTPHONE,"<br/><span style='padding-left:28px'>","<span>") %>追加発注分のみ</span></label>
+					        </td>
+					    </tr>
+					    <%End If %>
+     					<!--トーホー様企業と取引のある仕入先が存在フラグがONの時のみ表示)-->
+					    <%If apExistTohoTradeKigyoFlg Then %>
+					    <tr>
+					        <td class="cell_header" nowrap>
+					            伝票種別
+					        </td>
+					        <td class="cell_field" colspan="3" nowrap>
+					            <input type="radio" name="rdoDenpyoShubetu" id="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_ALL %>"  value="<%=P_CON_DENPYO_SHUBETU_ALL %>" checked><label for="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_ALL %>" >全て</label>
+					            <% = cfIIf(cfGetDeviceTypeWithoutOS() = G_CON_DEVICE_SMARTPHONE,"<br/>","") %>
+					            <input type="radio" name="rdoDenpyoShubetu" id="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_NORMAL %>"   value="<%=P_CON_DENPYO_SHUBETU_NORMAL %>"         ><label for="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_NORMAL %>"  >通常伝票</label>
+					            <% = cfIIf(cfGetDeviceTypeWithoutOS() = G_CON_DEVICE_SMARTPHONE,"<br/>","") %>
+					            <input type="radio" name="rdoDenpyoShubetu" id="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_CHOKUSOU %>"  value="<%=P_CON_DENPYO_SHUBETU_CHOKUSOU %>"        ><label for="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_CHOKUSOU %>" >直送伝票</label>
 					        </td>
 					    </tr>
 					    <%End If %>
@@ -435,7 +485,9 @@ Sub asMakehtml_Kensaku()
 	<input type="hidden" id="hidHattyuCommentUseFlg"     name="hidHattyuCommentUseFlg"	   value="<%=apintHattyuCommentUseFlg%>"><%'発注コメント使用フラグ[0:不可/1:可]%>
 	<input type="hidden" id="hidHacchuKbnFlg"            name="hidHacchuKbnFlg"            value="<%=apintHacchuKbnFlg%>"><%'発注区分対象 使用フラグ[0:不可/1:可]%>
 	<input type="hidden" id="hidHattyuCommentChkFlg"     name="hidHattyuCommentChkFlg"	   value=""><%'発注コメント表示チェックフラグ[false:表示なし/true:表示あり]%>
-	<input type="hidden" id="hidHacchuKbn"            name="hidHacchuKbn"            value="">      <%'発注区分対象%>
+	<input type="hidden" id="hidHacchuKbn"               name="hidHacchuKbn"            value="">      <%'発注区分対象%>
+	<input type="hidden" id="hidDenpyoShubetu"           name="hidDenpyoShubetu"           value="">   <%'伝票種別%>
+	<input type="hidden" id="hidExistTohoTradeKigyoFlg"  name="hidExistTohoTradeKigyoFlg"  value="<%=apExistTohoTradeKigyoFlg%>"><%'トーホー様企業と取引のある仕入先が存在フラグ[0:存在しない/1:存在する]%>
 	
 	<!-- 明細条件保持 -->
 	<input type="hidden" id="hidJuchuNaiyouFlag"     value=""><%'受注内容ボタン表示・非表示フラグ[1:表示/0:非表示]%>
@@ -583,4 +635,80 @@ Function selectExistAllEigyoshoControlFlg()
 
 End Function
 
+Function selectExistTohoOrderingGroupUseFlg()
+    '************************************************************************
+    '*  関数名      : Function selectExistTohoOrderingGroupUseFlg()
+    '*  機能概要    : M_企業仕入先.ﾄｰﾎｰ発注グループ利用フラグ = 1 の企業仕入先が存在するかどうか判定
+    '*  引数        : なし
+	'*  戻り値      : True/False
+    '*  備考        :
+	'*  更新履歴    : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263）新規作成 by 白水
+   '************************************************************************
+	Dim xSql
+	Dim xParameterList
+    selectExistTohoOrderingGroupUseFlg = False
+    Set xParameterList = New ParameterList
+	
+	xSql = "SELECT"
+	xSql = xSql & " [M_企業仕入先].[企業CD]"
+	xSql = xSql & " FROM [M_企業仕入先] WITH(NOLOCK)" 
+	xSql = xSql & " WHERE [M_企業仕入先].[仕入先CD] = ?"
+	Call xParameterList.AddNumeric(Session("wk_ComCD"), 8, 0)			'仕入先CD:Numeric(8, 0)
+    xSql = xSql & " AND [M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1"
+
+    Select Case cfIsExistData_CPT(xSql, xParameterList, "selectExistTohoOrderingGroupUseFlg(meisai_vbs.asp)", SESSION("PROCID"), apblnConst_DebugMode) 
+	Case SQL_NG
+	    selectExistTohoOrderingGroupUseFlg = False
+    Case SQL_DATA_NONE
+        selectExistTohoOrderingGroupUseFlg = True
+    Case Else
+		'SQL_SUCCESS
+		apExistTohoOrderingGroupUseFlg = True
+        selectExistTohoOrderingGroupUseFlg = True
+	End Select
+	Set xParameterList = Nothing
+
+End Function
+
+Function selectExistTohoTradeKigyoFlg()
+    '************************************************************************
+    '*  関数名      : Function selectExistTohoTradeKigyoFlg()
+    '*  機能概要    : トーホー様企業と取引のある仕入先が存在するかどうか判定
+    '*  引数        : なし
+	'*  戻り値      : True/False
+    '*  備考        :
+	'*  更新履歴    : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263）新規作成 by 白水
+   '************************************************************************
+	Dim xSql
+	Dim xParameterList
+    selectExistTohoTradeKigyoFlg = False
+    Set xParameterList = New ParameterList
+	
+    xSql = "SELECT TOP 1 * FROM [M_店舗仕入先選択] WITH(NOLOCK)"
+	xSql = xSql & " INNER JOIN [M_企業仕入先] WITH(NOLOCK)"
+	xSql = xSql & "  ON [M_企業仕入先].[企業CD] = [M_店舗仕入先選択].[企業CD]" 
+	xSql = xSql & " AND [M_企業仕入先].[仕入先CD] = [M_店舗仕入先選択].[仕入先CD]"
+	xSql = xSql & " WHERE EXISTS ("
+	xSql = xSql & "     SELECT * FROM [M_FTP企業管理_新] WITH(NOLOCK)"
+	xSql = xSql & "     WHERE [M_FTP企業管理_新].[企業CD] = [M_店舗仕入先選択].[企業CD]"
+	xSql = xSql & " )"
+	xSql = xSql & " AND [M_店舗仕入先選択].[仕入先CD] = ? "
+	xSql = xSql & " AND [M_店舗仕入先選択].[店舗CD] > 0"
+	Call xParameterList.AddNumeric(Session("wk_ComCD"), 8, 0)			'仕入先CD:Numeric(8, 0)
+	
+	
+	Select Case cfIsExistData_Param(xSql, xParameterList, "selectExistTohoTradeKigyoFlg(meisai_vbs.asp)", SESSION("PROCID"), apblnConst_DebugMode) 
+	Case SQL_NG
+	    selectExistTohoTradeKigyoFlg = False
+    Case SQL_DATA_NONE
+        selectExistTohoTradeKigyoFlg = True
+    Case Else
+		'SQL_SUCCESS
+		apExistTohoTradeKigyoFlg = True
+        selectExistTohoTradeKigyoFlg = True
+	End Select
+	Set xParameterList = Nothing
+
+End Function
+%>
 %>
