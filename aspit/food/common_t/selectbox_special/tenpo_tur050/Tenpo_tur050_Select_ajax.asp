@@ -17,6 +17,7 @@
 '*  備考            : 
 '*  更新履歴        : Rev 16.8.31  No.16_036 売掛元帳機能追加 新規作成 by 佐藤
 '*                  : Rev 16.12.7  絞込みボタンをなくすなど、全面修正 by 吉村
+'*                  : Rev 23.1.23  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 廣瀬
 '************************************************************************
     '■変数宣言
     '・引継パラメータ
@@ -33,6 +34,7 @@
     Dim xblnDebugMode           'デバッグモードフラグ
     Dim xblnInitFlag            '初期化フラグ
     Dim xstrSetValue            '指定値
+    Dim xintIsChoai             '帳合先フラグ（帳合先モジュールの場合1）
     '・その他
     Dim xRequestDataMap
     Dim xDataListCnt
@@ -64,6 +66,7 @@
     agintDefaultDBConnection    = xRequestDataMap.GetLng("intDefaultDBConnection", G_CON_DBCONNECTION_STANDARD)
     xblnInitFlag                = (xRequestDataMap.GetStr("blnInitFlag") = "true")
     xstrSetValue                = cfNullToDefault(xRequestDataMap.GetStr("strSetValue"), "0")
+    xintIsChoai                 = xRequestDataMap.GetLng("intIsChoai", 0)
     Set xRequestDataMap = Nothing
     
     
@@ -82,8 +85,12 @@
         End If
         
         Set xParameterList = New ParameterList
-        Call csCreateSql_Tenpo_tur050(xSql, xParameterList, xintMstReferType, xblnFlagMaintenanceOnly, xlngLogonShiiresakiCd, xintLogonEigyoshoCd, xintTenpoKubun, xstrKitenDay, _
-                                      xlngEigyoshoCd, xstrKigyoCd, "", "", "")
+        If xintIsChoai = 1 Then
+            Call csCreateSql_Tenpo_tur050_choai(xSql, xParameterList, xlngLogonShiiresakiCd, xstrKigyoCd, "", "", "")
+        Else
+            Call csCreateSql_Tenpo_tur050(xSql, xParameterList, xintMstReferType, xblnFlagMaintenanceOnly, xlngLogonShiiresakiCd, xintLogonEigyoshoCd, xintTenpoKubun, xstrKitenDay, _
+                                          xlngEigyoshoCd, xstrKigyoCd, "", "", "")
+        End If
         
         'SQL実行
         xResultCd = cfSelectArrayData_CPT(xSql, xParameterList, xDataListCnt, xDataListTbl, "(Tenpo_tur050_Select_ajax.asp)", "selectbox_param", xblnDebugMode)

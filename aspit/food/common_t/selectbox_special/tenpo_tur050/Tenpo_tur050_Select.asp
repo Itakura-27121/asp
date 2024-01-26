@@ -173,4 +173,60 @@ Sub csCreateSql_Tenpo_tur050(ByRef rSql, ByRef rParameterList, _
     rSql = rSql & ",[M_店舗].[店舗CD]"
     
 End Sub
+
+'************************************************************************
+'*  関数名      : csCreateSql_Tenpo_tur050_choai
+'*  機能概要    : SQL生成（帳合先用）
+'*  引数        : ByRef rSql                    : 生成結果SQL
+'*              : ByRef rParameterList          : 生成結果パラメーターリスト
+'*              : ByVal vlngLogonShiiresakiCd   : ログオン仕入先CD(IN)
+'*              : ByVal vstrKigyoCd             : 選択企業CD(『全ての企業』時0)(IN)
+'*              : ByVal vstrCodeFrom            : 検索条件 - 店舗CD From(IN)
+'*              : ByVal vstrCodeTo              : 検索条件 - 店舗CD To(IN)
+'*              : ByVal vstrName                : 検索条件 - 店舗店舗名称(IN)
+'*  備考        : ★重要★
+'*              : この関数は店舗セレクト(仕入先ログイン用)共通部品内専用であり、
+'*              : 他の共通部品・各画面で使用してはならない。
+'*  更新履歴    : Rev 23.1.23  新規作成 by 廣瀬
+'************************************************************************
+Sub csCreateSql_Tenpo_tur050_choai(ByRef rSql, ByRef rParameterList, _
+                             ByVal vlngLogonShiiresakiCd, ByVal vstrKigyoCd, ByVal vstrCodeFrom, ByVal vstrCodeTo, ByVal vstrName)
+    rParameterList.Clear()
+    rSql = ""
+    rSql = rSql & "SELECT"
+    rSql = rSql & " RIGHT('00000000' + CONVERT(VARCHAR, [M_店舗].[企業CD]), 8) + RIGHT('0000' + CONVERT(VARCHAR, [M_店舗].[店舗CD]), 4) AS VALUE用"
+    rSql = rSql & ",[M_店舗].[店舗名称] AS TEXT用"
+    rSql = rSql & ",'' AS selected用"
+    rSql = rSql & ",[M_店舗].[企業CD]"
+    rSql = rSql & ",[M_店舗].[店舗CD]"
+    rSql = rSql & " FROM [M_店舗] WITH(NOLOCK)"
+    rSql = rSql & " WHERE [M_店舗].[企業CD] = ?"
+    Call rParameterList.AddNumeric(vstrKigyoCd, 8, 0)     '企業CD…Numeric(8, 0)
+    rSql = rSql & " AND EXISTS "
+    rSql = rSql & "(SELECT [帳合仕入先CD], [企業CD], [店舗CD] FROM [M_ﾄｰﾎｰ取引帳合先店舗関連]"
+    rSql = rSql & " WHERE [M_ﾄｰﾎｰ取引帳合先店舗関連].[帳合仕入先CD] = ?"
+    rSql = rSql & " AND [M_ﾄｰﾎｰ取引帳合先店舗関連].[企業CD] = [M_店舗].[企業CD]"
+    rSql = rSql & " AND [M_ﾄｰﾎｰ取引帳合先店舗関連].[店舗CD] = [M_店舗].[店舗CD]"
+    Call rParameterList.AddNumeric(vlngLogonShiiresakiCd, 8, 0)     '仕入先CD…Numeric(8, 0)
+    rSql = rSql & ")"
+    If vstrCodeFrom <> "" And vstrCodeTo <> "" Then
+        rSql = rSql & " AND [M_店舗].[店舗CD] BETWEEN ? AND ?"
+        Call rParameterList.AddNumeric(vstrCodeFrom, 4, 0)  '店舗CD…Numeric(4, 0)
+        Call rParameterList.AddNumeric(vstrCodeTo, 4, 0)    '店舗CD…Numeric(4, 0)
+    ElseIf vstrCodeFrom <> "" Then
+        rSql = rSql & " AND [M_店舗].[店舗CD] >= ?"
+        Call rParameterList.AddNumeric(vstrCodeFrom, 4, 0)  '店舗CD…Numeric(4, 0)
+    ElseIf vstrCodeTo <> "" Then
+        rSql = rSql & " AND [M_店舗].[店舗CD] <= ?"
+        Call rParameterList.AddNumeric(vstrCodeTo, 4, 0)    '店舗CD…Numeric(4, 0)
+    End If
+    If vstrName <> "" Then
+        rSql = rSql & " AND [M_店舗].[店舗名称] LIKE ?"
+        Call rParameterList.AddVarchar("%" & vstrName & "%", 32)    '店舗名称…Varchar(30)
+    End If
+    rSql = rSql & " ORDER BY"
+    rSql = rSql & " [M_店舗].[企業CD]"
+    rSql = rSql & ",[M_店舗].[店舗CD]"
+    
+End Sub
 %>

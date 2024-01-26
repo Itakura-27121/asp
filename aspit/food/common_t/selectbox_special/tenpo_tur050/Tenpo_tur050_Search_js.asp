@@ -7,6 +7,7 @@
 '*  備考            : 
 '*  更新履歴        : Rev 16.8.31 No.16_036 売掛元帳機能追加 新規作成 by 佐藤
 '*                  : Rev 16.12.7  絞込みボタンをなくすなど、全面修正 by 吉村
+'*                  : Rev 23.1.23  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 廣瀬
 '************************************************************************
 
 Sub csIncludeTenpo_tur050_SearchHeader_Shiiresaki(ByVal vblnIsSecond, ByVal vblnDebugMode)
@@ -18,6 +19,7 @@ Sub csIncludeTenpo_tur050_SearchHeader_Shiiresaki(ByVal vblnIsSecond, ByVal vbln
 '*  備考        :
 '*  更新履歴    : Rev 16.8.31 No.16_036 売掛元帳機能追加 新規作成 by 佐藤
 '*              : Rev 16.12.7  オプションを削減 by 吉村
+'*              : Rev 23.1.23  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 廣瀬
 '************************************************************************
 '■定数（Ajaxタイムアウト(msec)）
 Const X_CON_AJAX_TIMEOUT = 10000
@@ -34,6 +36,7 @@ Dim xSecond
 var agTenpo_tur050_Search<% = xSecond %>_Shiiresaki_Id_SelectBox    = "lngTenpo";
 var agTenpo_tur050_Search<% = xSecond %>_Shiiresaki_SelEigyoshoCd;
 var agTenpo_tur050_Search<% = xSecond %>_Shiiresaki_SelKigyoCd;
+var agTenpo_tur050_Search<% = xSecond %>_Shiiresaki_IsChoai;
 
 <%'検索用パラメータ'%>
 var agTenpo_tur050_Search<% = xSecond %>_Shiiresaki_DispMaxCnt;
@@ -87,7 +90,14 @@ $(function(){
             }
         }
         agTenpo_tur050_Search<% = xSecond %>_Shiiresaki_SelKigyoCd = xKigyoCd;
-        
+
+        <%' 帳合先フラグ取得 '%>
+        var xIsChoai = "0";
+        if ($("#" + agTenpo_tur050_Search<% = xSecond %>_Shiiresaki_Id_SelectBox + "_IsChoai").size() != 0) {
+            var xIsChoai = $("#" + agTenpo_tur050_Search<% = xSecond %>_Shiiresaki_Id_SelectBox + "_IsChoai").val();
+        }
+        agTenpo_tur050_Search<% = xSecond %>_Shiiresaki_IsChoai = xIsChoai;
+
         <% If vblnDebugMode Then %>
         if (!cfIsSelectBox(agTenpo_tur050_Search<% = xSecond %>_Shiiresaki_Id_SelectBox)) {
             alert("デバッグモード警告：'" + agTenpo_tur050_Search<% = xSecond %>_Shiiresaki_Id_SelectBox + "'がセレクトボックスでありません");
@@ -182,6 +192,7 @@ function cfValidateTenpo_tur050_Search<% = xSecond %>_Shiiresaki() {
 '*              : vRcdNumber  : 検索開始レコード位置(IN/OUT)
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.31 No.16_036 売掛元帳機能追加 新規作成 by 佐藤
+'*             : Rev 23.1.23  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 廣瀬
 '************************************************************************
 %>
 function cfExecuteTenpo_tur050_Search<% = xSecond %>_Shiiresaki(vPageHoukou, vRcdNumber) {
@@ -214,6 +225,7 @@ function cfExecuteTenpo_tur050_Search<% = xSecond %>_Shiiresaki(vPageHoukou, vRc
             , intDispMaxCnt             : agTenpo_tur050_Search<% = xSecond %>_Shiiresaki_DispMaxCnt
             , strCodeFrom               : agTenpo_tur050_Search<% = xSecond %>_Shiiresaki_CodeFrom
             , strCodeTo                 : agTenpo_tur050_Search<% = xSecond %>_Shiiresaki_CodeTo
+            , intIsChoai                : agTenpo_tur050_Search<% = xSecond %>_Shiiresaki_IsChoai
             , strName                   : agSelect_Common_Func_EscapeSJIS(agTenpo_tur050_Search<% = xSecond %>_Shiiresaki_Name)
             , intPageHoukou             : vPageHoukou
             , lngRcdNumber              : vRcdNumber
