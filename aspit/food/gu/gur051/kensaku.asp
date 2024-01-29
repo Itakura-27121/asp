@@ -12,6 +12,7 @@
 '*              : Rev 16.10.4 No.16_036 売掛元帳機能追加対応 by 佐藤
 '*              : Rev 17.1.4 画面タイトル変更など  by 土井
 '*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
+'*              : Rev 24.1.24 V2A9-861トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
 '************************************************************************
 %>
 <%
@@ -264,10 +265,10 @@ function asSubWinClose(){
 	}
 }
 //企業検索ｻﾌﾞｳｨﾝﾄﾞｳを開く
-function asOpenKigyoSubWin(apstrKigyo){
+function asOpenKigyoSubWin(apstrKigyo, vChoaiFlg){
 	var url	
 	var option
-	url = '../../gu/gur051/kigyo/kigyo_serch.asp?selKigyo=' + apstrKigyo;
+	url = '../../gu/gur051/kigyo/kigyo_serch.asp?selKigyo=' + apstrKigyo + "&isChoai=" + vChoaiFlg;
 
 	option = 'width=520,height=550,'
 	option = option + 'toolbar=no,menubar=no,scrollbar=no,'
@@ -301,6 +302,15 @@ Dim agintEigyoCnt				'営業所数
 	Call csSetCookie
 	Call csGetCookie
 	'***** add-end   Rev 9.10.15 By 鈴木
+
+    '***** add-start Rev 24.1.24 by 村山
+    Dim agintChoaiFlg     '帳合先モジュール判定用フラグ
+    If Request("isChoai") = "1" Then
+        agintChoaiFlg = 1
+    Else
+        agintChoaiFlg = 0
+    End If
+    '***** add-end   Rev 24.1.24 by 村山
 		
 	call asMain()
 	call csOpenSiireSubWin()
@@ -315,6 +325,7 @@ Sub asMain
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2004/04/15 Ver 001 版数を001とする  by toho大森
+'*            : 2024/01/24 V2A9-861トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
 '************************************************************************
 	
 	aglngKigyoCd   = Session("wk_ComCD")
@@ -324,11 +335,13 @@ Sub asMain
 	'システム日付取得(yyyy/mm/dd)
 	agstrSysDate=left(cfSetDatetime(),10)
 
-	'検索条件の営業所データ取得
-	if (afGetEigyo=false) then
-		call asErrorHTML
-		exit sub
-	end if
+    '検索条件の営業所データ取得(帳合先ユーザログインの場合は不要)
+    if agintChoaiFlg = 0 then
+	    if (afGetEigyo=false) then
+		    call asErrorHTML
+		    exit sub
+	    end if
+    end if
 	
 	'検索条件の企業データ取得
 	if (afGetKigyo=false) then
@@ -358,6 +371,7 @@ Function afGetFlgDispMoneyDispKbn()
 '*  備考　　　:
 '*  更新履歴　: 2009/10/15 Ver 001 版数を001とする by 鈴木
 '*  　　　　　: 2011/09/16 Rev 11.9.16 金額非表示、帳票タイトル選択追加対応 by y.ikematsu
+'*            : 2024/01/24 V2A9-861トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
 '************************************************************************
 	Dim xSql
 	Dim xIdx
@@ -370,12 +384,10 @@ Function afGetFlgDispMoneyDispKbn()
 	xSql = ""
 	xSql = xSql & "SELECT M_店舗.店舗CD"
 	xSql = xSql & "  FROM M_店舗"
-' --- add sta Rev 11.9.16 ---
 	xSql = xSql & "  INNER JOIN M_店舗仕入先選択 ON "
 	xSql = xSql & "    M_店舗.店舗CD = M_店舗仕入先選択.店舗CD AND M_店舗.企業CD = M_店舗仕入先選択.企業CD "
 	xSql = xSql & "  INNER JOIN M_企業仕入先 ON "
 	xSql = xSql & "    M_店舗.企業CD = M_企業仕入先.企業CD "
-' --- add end Rev 11.9.16 ---
 	xSql = xSql & " WHERE M_店舗.企業CD IN ("
 	For xIdx = 0 To Ubound(agstrKigyoDataTbl, 2)
 		If xIdx <> 0 Then
@@ -385,16 +397,26 @@ Function afGetFlgDispMoneyDispKbn()
 	Next
 	xSql = xSql & " ) "
 	xSql = xSql & "   AND M_店舗.FC区分 = 1"
-' --- add sta Rev 11.9.16 ---
-	xSql = xSql & "   AND M_店舗仕入先選択.仕入先CD = " & aglngKigyoCd
-	xSql = xSql & "   AND M_企業仕入先.仕入先CD = " & aglngKigyoCd
 	xSql = xSql & "   AND M_企業仕入先.店舗仕入単価設定区分 <> 1 " 
-' --- add end Rev 11.9.16 ---
+    If agintChoaiFlg = 1 Then
+        xSql = xSql & " AND EXISTS ("
+        xSql = xSql & "     SELECT *"
+        xSql = xSql & "     FROM M_ﾄｰﾎｰ取引帳合先店舗関連"
+        xSql = xSql & "     WHERE"
+        xSql = xSql & "         M_ﾄｰﾎｰ取引帳合先店舗関連.帳合仕入先CD = " & aglngKigyoCd
+        xSql = xSql & "         AND M_ﾄｰﾎｰ取引帳合先店舗関連.企業CD = M_企業仕入先.企業CD"
+        xSql = xSql & "         AND M_ﾄｰﾎｰ取引帳合先店舗関連.メーカー仕入先CD = M_企業仕入先.仕入先CD"
+        xSql = xSql & "         AND M_ﾄｰﾎｰ取引帳合先店舗関連.メーカー仕入先CD = M_店舗仕入先選択.仕入先CD"
+        xSql = xSql & " )"
+    Else
+        xSql = xSql & " AND M_店舗仕入先選択.仕入先CD = " & aglngKigyoCd
+	    xSql = xSql & " AND M_企業仕入先.仕入先CD = " & aglngKigyoCd
+    End If
 
 	'SQL実行
 	Select Case cfMkArraySearchData(xSql, xlngTempCnt, xarrTempData, True)
 		Case SQL_NG
-			Call csOutputLogTxt(Err.number, "afGetKigyo(kensaku.asp):" & Err.Description & "【SQL】" & xSql, "Error",Session("PROCID"))
+			Call csOutputLogTxt(Err.number, "afGetFlgDispMoneyDispKbn(kensaku.asp):" & Err.Description & "【SQL】" & xSql, "Error",Session("PROCID"))
 			agintError = 99
 			Exit Function
 	End Select
@@ -416,32 +438,97 @@ function afGetKigyo()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2002/12/04 Ver 001 版数を001とする  by 不老
+'*            : 2024/01/24 V2A9-861トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
 '************************************************************************
-dim apstrSql	'SQL文
+dim xSql	'SQL文
 dim agblnResultFlg	'結果フラグ
 dim aplngIdx	'ループカウンタ
 
 	afGetKigyo = false
+    xSql = ""
 			   
-	apStrSql = " SELECT" & _
-			   " M_企業仕入先.企業CD," & _
-			   " M_企業.企業略称," & _
-			   " CASE WHEN MAX買掛.締年月日 IS NULL THEN convert(varchar,M_企業仕入先.締日) ELSE MAX買掛.締年月日 END " & _
-			   " FROM M_企業選択 INNER JOIN M_企業仕入先 ON" & _
-			   " (M_企業選択.仕入先CD = M_企業仕入先.仕入先CD) AND" & _
-			   " (M_企業選択.企業CD = M_企業仕入先.企業CD)" & _
-			   " INNER JOIN M_企業 ON " & _
-			   " (M_企業仕入先.企業CD = M_企業.企業CD) " & _
-			   " LEFT JOIN (SELECT 企業CD,仕入先CD,MAX(買掛締年月日) AS 締年月日 FROM S_買掛締F GROUP BY 企業CD,仕入先CD) MAX買掛 ON" & _
-			   " M_企業選択.仕入先CD = MAX買掛.仕入先CD AND" & _
-			   " M_企業選択.企業CD = MAX買掛.企業CD" & _
-			   " WHERE M_企業仕入先.仕入先CD=" & aglngKigyoCd & _
-			   " ORDER BY M_企業仕入先.企業CD"
+    If agintChoaiFlg = 1 Then
+        '帳合先モジュールの場合
+        xSql = xSql & " SELECT"
+        xSql = xSql & "     M_企業.企業CD"
+        xSql = xSql & "     , M_企業.企業略称"
+        xSql = xSql & "     , MIN("
+        xSql = xSql & "         CASE"
+        xSql = xSql & "             WHEN MAX買掛.締年月日 IS NULL"
+        xSql = xSql & "                 THEN convert(VARCHAR, M_企業仕入先.締日)"
+        xSql = xSql & "             ELSE MAX買掛.締年月日"
+        xSql = xSql & "             END"
+        xSql = xSql & "     )"
+        xSql = xSql & " FROM"
+        xSql = xSql & "     M_企業選択 WITH (NOLOCK)"
+        xSql = xSql & "     INNER JOIN M_ﾄｰﾎｰ取引帳合先店舗関連 WITH (NOLOCK)"
+        xSql = xSql & "         ON M_企業選択.仕入先CD = M_ﾄｰﾎｰ取引帳合先店舗関連.メーカー仕入先CD"
+        xSql = xSql & "         AND M_企業選択.企業CD = M_ﾄｰﾎｰ取引帳合先店舗関連.企業CD"
+        xSql = xSql & "     INNER JOIN M_企業 WITH (NOLOCK)"
+        xSql = xSql & "         ON M_企業.企業CD = M_ﾄｰﾎｰ取引帳合先店舗関連.企業CD"
+        xSql = xSql & "     LEFT JOIN M_企業仕入先 WITH (NOLOCK)"
+        xSql = xSql & "         ON M_企業仕入先.企業CD = M_企業選択.企業CD"
+        xSql = xSql & "         AND M_企業仕入先.仕入先CD = M_企業選択.仕入先CD"
+        xSql = xSql & "     LEFT JOIN ("
+        xSql = xSql & "         SELECT"
+        xSql = xSql & "             企業CD"
+        xSql = xSql & "             , 仕入先CD"
+        xSql = xSql & "             , MAX(買掛締年月日) AS 締年月日"
+        xSql = xSql & "         FROM"
+        xSql = xSql & "             S_買掛締F WITH (NOLOCK)"
+        xSql = xSql & "         GROUP BY"
+        xSql = xSql & "             企業CD"
+        xSql = xSql & "             , 仕入先CD"
+        xSql = xSql & "     ) MAX買掛"
+        xSql = xSql & "         ON M_企業選択.仕入先CD = MAX買掛.仕入先CD"
+        xSql = xSql & "         AND M_企業選択.企業CD = MAX買掛.企業CD"
+        xSql = xSql & " WHERE"
+        xSql = xSql & "     M_ﾄｰﾎｰ取引帳合先店舗関連.帳合仕入先CD = " & aglngKigyoCd
+        xSql = xSql & " GROUP BY"
+        xSql = xSql & "     M_企業.企業CD"
+        xSql = xSql & "     , M_企業.企業略称"
+        xSql = xSql & " ORDER BY"
+        xSql = xSql & "     M_企業.企業CD"
+    Else
+        '帳合先モジュールでない場合
+        xSql = xSql & " SELECT"
+        xSql = xSql & "     M_企業仕入先.企業CD"
+        xSql = xSql & "     , M_企業.企業略称"
+        xSql = xSql & "     , CASE"
+        xSql = xSql & "         WHEN MAX買掛.締年月日 IS NULL"
+        xSql = xSql & "             THEN convert(VARCHAR, M_企業仕入先.締日)"
+        xSql = xSql & "         ELSE MAX買掛.締年月日"
+        xSql = xSql & "         END"
+        xSql = xSql & " FROM"
+        xSql = xSql & "     M_企業選択 WITH (NOLOCK)"
+        xSql = xSql & "     INNER JOIN M_企業仕入先 WITH (NOLOCK)"
+        xSql = xSql & "         ON M_企業選択.仕入先CD = M_企業仕入先.仕入先CD"
+        xSql = xSql & "         AND M_企業選択.企業CD = M_企業仕入先.企業CD"
+        xSql = xSql & "     INNER JOIN M_企業 WITH (NOLOCK)"
+        xSql = xSql & "         ON M_企業仕入先.企業CD = M_企業.企業CD"
+        xSql = xSql & "     LEFT JOIN ("
+        xSql = xSql & "         SELECT"
+        xSql = xSql & "             企業CD"
+        xSql = xSql & "             , 仕入先CD"
+        xSql = xSql & "             , MAX(買掛締年月日) AS 締年月日"
+        xSql = xSql & "         FROM"
+        xSql = xSql & "             S_買掛締F WITH (NOLOCK)"
+        xSql = xSql & "         GROUP BY"
+        xSql = xSql & "             企業CD"
+        xSql = xSql & "             , 仕入先CD"
+        xSql = xSql & "     ) MAX買掛"
+        xSql = xSql & "         ON M_企業選択.仕入先CD = MAX買掛.仕入先CD"
+        xSql = xSql & "         AND M_企業選択.企業CD = MAX買掛.企業CD"
+        xSql = xSql & " WHERE"
+        xSql = xSql & "     M_企業仕入先.仕入先CD = " & aglngKigyoCd
+        xSql = xSql & " ORDER BY"
+        xSql = xSql & "     M_企業仕入先.企業CD"
+    End If
 
-	agblnResultFlg = cfMkArraySearchData(apstrSql, agintKigyoDataCnt, agstrKigyoDataTbl, True)
+	agblnResultFlg = cfMkArraySearchData(xSql, agintKigyoDataCnt, agstrKigyoDataTbl, True)
 	select case agblnResultFlg
 		case SQL_NG
-			Call csOutputLogTxt(Err.number, "afGetKigyo(kensaku.asp):" & Err.Description & "【SQL】" & apStrSql, "Error",Session("PROCID"))
+			Call csOutputLogTxt(Err.number, "afGetKigyo(kensaku.asp):" & Err.Description & "【SQL】" & xSql, "Error",Session("PROCID"))
 			agintError = 99
 			exit function
 		case SQL_DATA_NONE
@@ -498,6 +585,7 @@ Sub asMakeHTML()
 '*  　　　　　: 2009/10/15 Ver 002 表示単位を追加 by 鈴木
 '*  　　　　　: 2011/09/16 Rev 11.9.16 金額非表示、帳票タイトル選択追加対応 by y.ikematsu
 '*            : Rev 16.10.4 No.16_036 売掛元帳機能追加対応 by 佐藤
+'*            : Rev 24.1.24 V2A9-861トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
 '************************************************************************
 Dim aplngYear_First		'年始め
 Dim aplngYear_Last		'年終わり
@@ -562,6 +650,7 @@ Dim xMoneyKbn
 	<!--ボタン部-->
 	<!--検索条件ヘッダ-->
 	<table ALIGN="center" WIDTH="370px" BORDER="1" CELLSPACING="1" CELLPADDING="2" bordercolor="<% = SELLING_TABLE_BORDERCOLOR %>" bordercolordark="<% = SELLING_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = SELLING_TABLE_BORDERCOLORLIGHT %>">
+<%if agintChoaiFlg = 0 then %>
     <tr>
 		<td WIDTH="70px" bgcolor="<% = SELLING_TABLE_TITLE %>" nowrap>
 			<font color="white">営業所</font>
@@ -574,12 +663,13 @@ Dim xMoneyKbn
 <%	next	%>
 			<option value="0">未設定(営業所無)</option>
 		</select></td></tr>
+<% end if %>
 	<tr>
 		<td bgcolor="<% = REFFER_TABLE_TITLE_SEARCH %>" style="cursor:pointer;" nowrap>
 		<%'検索用の背景色はgj系と同じものを使用 %>
 			<font color="white">企業名</font>
 			<img src="../images/megane.gif" id="btnKigyoSearch" name="btnKigyoSearch" alt="企業検索" WIDTH="17px" HEIGHT="17px"
-			onclick="asSubWinClose();asOpenKigyoSubWin('frmKensaku.selKigyo');">
+			onclick="asSubWinClose();asOpenKigyoSubWin('frmKensaku.selKigyo', <%=agintChoaiFlg %>, );">
 		</td>
 		<td bgcolor="<% = SELLING_TABLE_FIELD %>" colspan="2">
 			<select name="selKigyo" style="WIDTH: 100%" multiple size="5" onChange="afSet_FromTo();">
@@ -770,7 +860,10 @@ Dim xMoneyKbn
 	</tr>
 	</table>
 	<input name="allKigyoCode" type="hidden" value="<%cwStr(xTempKigyoCode) %>">
-	
+    <input name="isChoai" type="hidden" value="<%=agintChoaiFlg%>" >
+	<%if agintChoaiFlg = 1 then %>
+        <input type="hidden" name="selEigyo" value="NOSELECT" >
+    <%end if %>
 	</form>
 	</body>
 

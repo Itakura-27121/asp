@@ -12,6 +12,7 @@
 '*  機能概要　　　: 初期画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 14.3.28 新規作成 by 森川
+'*                : Rev 24.1.24 V2A9-861トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
 '************************************************************************
 %>
 
@@ -33,7 +34,7 @@ Sub asMain()
     <title>企業検索</title>
     </head>
     <frameset frameborder="YES" border="0" rows="150,*,70"> 
-	    <frame name="fraHed" scrolling="auto" src="hed.asp?selKigyo=<%=Request.QueryString("selKigyo")%>">
+	    <frame name="fraHed" scrolling="auto" src="hed.asp?selKigyo=<%=Request.QueryString("selKigyo")%>&isChoai=<%=Request.QueryString("isChoai")%>">
 	    <frame name="fraBody" scrolling="auto" src="body.asp?selKigyo=<%=Request.QueryString("selKigyo")%>">
 	    <frame name="fraBottom" scrolling="auto" src="bottom.asp?selKigyo=<%=Request.QueryString("selKigyo")%>">
     </frameset>

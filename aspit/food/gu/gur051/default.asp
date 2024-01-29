@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!---Revision 22.1.5 -->
+<!---Revision 23.1.24 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -28,6 +28,7 @@
 '*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '*              : Rev 22.1.5   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '*              : Rev 22.3.29  No.318 レスポンス改善対応（s-1144） by 横尾
+'*              : Rev 24.1.24 V2A9-861トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
 '************************************************************************
 %>
 
@@ -60,13 +61,22 @@ Sub asMain()
 	
 	'使用可能ユーザであるかどうかチェック
 	Call csCheckUseFunction(SESSION("PROCID"))
+
+    '帳合先モジュールからの遷移フラグ
+    Dim xintIsChoai
+    If Request("isChoai") = "1" Then
+        xintIsChoai = 1
+    Else
+        xintIsChoai = 0
+    End If
+
 	%>
 	<frameset id="fraParent" rows="280px,*" frameborder="YES" border="1" framespacing="1" cols="*">
 		<frameset cols="*,400px,110px" frameborder="YES" border="1" framespacing="1" cols="*">
 			<!--タイトル部分のファイル指定(上左)-->
 			<frame name="fraTitle" scrolling="no" src="title.asp" marginheight="5px" marginwidth="5px">
 			<!--検索部分のファイル指定(上中)-->
-			<frame name="fraKensaku" scrolling="no" src="kensaku.asp" marginheight="5px" marginwidth="5px">
+			<frame name="fraKensaku" scrolling="no" src="kensaku.asp?isChoai=<%=xintIsChoai%>" marginheight="5px" marginwidth="5px">
 			<!--コマンド部分のファイル指定(上右)-->
 			<frame name="fraCommand" scrolling="no" src="command.asp" marginheight="5px" marginwidth="5px">
 		</frameset>

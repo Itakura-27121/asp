@@ -12,6 +12,7 @@
 '*  機能概要　　　: 検索条件を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 14.3.28 新規作成 by 森川
+'*                : Rev 24.1.24 V2A9-861トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
 '************************************************************************
 %>
 <html>
@@ -34,6 +35,7 @@
 
 	<input type="hidden" name="hidKensakuHoukou" value="0">
 	<input type="hidden" name="hidRcdNumber"     value="0">
+    <input type="hidden" name="isChoai"          value="<%=Request.QueryString("isChoai")%>" >
 
 	<table width="240px" height="20px" align="center" border="1" cellspacing="1" cellpadding="2" bordercolor="<%= SUBWIN_TABLE_BORDERCOLOR %>" 
 	 bordercolordark="<%= SUBWIN_TABLE_BORDERCOLORDARK %>" bordercolorlight="<%= SUBWIN_TABLE_BORDERCOLORLIGHT %>">
