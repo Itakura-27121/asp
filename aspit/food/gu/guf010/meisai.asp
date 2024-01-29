@@ -306,6 +306,7 @@ Sub asMeisaiHTML()
 '*			  : 2010/07/26 Ver 003 金額表示区分追加　by 樋野
 '*  　　　　　: 2019/05/27 Rev 19.5.27 No.18_015 軽減税率対応(s-57) by 石川
 '*			 : Rev 23.4.19 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*           : Rev 24.1.11 V2A9-861トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
 '************************************************************************
 	Dim agstrSql 
 	Dim apstrWhere
@@ -316,7 +317,11 @@ Sub asMeisaiHTML()
 	if aglngEigyoshoCd  <> "" then
 		aglngSiiresakiEigyoCd = aglngEigyoshoCd 
 	else
-		aglngSiiresakiEigyoCd = Session("wk_BrcCD")
+        if Request("isChoai") = "1" then
+            aglngSiiresakiEigyoCd = 9999
+        else
+            aglngSiiresakiEigyoCd = Session("wk_BrcCD")
+        end if
 	end if
 	'検索開始レコード位置設定
 	agintRcdNum = Request("hidRcdNumber")
