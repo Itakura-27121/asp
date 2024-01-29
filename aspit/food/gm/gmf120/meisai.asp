@@ -1630,7 +1630,7 @@ Sub asShinkiHTML()
     aglngOutDataRenkeiKubun = afOutRenkeiDataCheck(CLng(agstrFileOutputKubun))
 
 	%>
-	<body onload="frmKakunin.txtEigyosyoCd.focus();">
+	<body onload="frmKakunin.txtEigyosyoCd.focus(); afHattyuListChanged();">
 	<table border="0" cellspacing="0" cellpadding="0" align="center" height="100%" width="100%">
 	<tr align="center">
 	<td nowrap align="center">
