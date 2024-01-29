@@ -318,7 +318,7 @@ Sub asMeisaiHTML()
 		aglngSiiresakiEigyoCd = aglngEigyoshoCd 
 	else
         if Request("isChoai") = "1" then
-		    aglngSiiresakiEigyoCd = 9999
+            aglngSiiresakiEigyoCd = 9999
         else
             aglngSiiresakiEigyoCd = Session("wk_BrcCD")
         end if
