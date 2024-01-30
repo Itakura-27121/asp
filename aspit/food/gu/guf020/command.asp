@@ -291,6 +291,8 @@ function ajIsanTorikeshi(){
         <input type="hidden" name="denpyoNumber" value="<%=Request("DenpyoNo")%>">
 		<input type="hidden" name="popup" value="1">
 		<input type="hidden" name="isChoai" value="<%=Request("isChoai") %>">
+        <input type="hidden" name="juchuShiiresakiCode" value="<%=Request("juchuShiiresakiCD")%>">
+        <input type="hidden" name="juchuEigyoshoCode" value="<%=Request("juchuEigyoshoCD")%>">
 	</form>
 <% 
 	End If
