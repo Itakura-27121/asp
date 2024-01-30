@@ -90,7 +90,7 @@ Sub asMain()
 	xCommandAsp = xCommandAsp & "&SaiKingaku=" & Request("hdnSai")		'差異金額
 	xCommandAsp = xCommandAsp & "&hdnOldFlg=" & xIntOldFlg	        'レイアウト表示制御フラグ
 ' --- add end Rev 24.1.11 ---
-	xCommandAsp = xCommandAsp & "&isChoai=" & xIntChoaiFlg
+	xCommandAsp = xCommandAsp & "&isChoai=" & xIntChoaiFlg                                  '帳合フラグ
 	xCommandAsp = xCommandAsp & "&juchuShiiresakiCD=" & Request("hdnJuchuShiiresakiCD")     '受注仕入先CD
 	xCommandAsp = xCommandAsp & "&juchuEigyoshoCD=" & Request("hdnJuchuEigyoshoCD")         '受注営業所CD
 
