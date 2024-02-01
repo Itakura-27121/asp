@@ -657,6 +657,14 @@ function asSetKensakuJoukenToHidden(){
 	var jDateFrom   = $("#idFromYear").val()  + "/" + $("#idFromMonth").val() + "/" + $("#idFromDay").val();
 	var jDateTo     = $("#idToYear").val()  + "/" + $("#idToMonth").val() + "/" + $("#idToDay").val();
 
+    //伝票種別
+	var jDenpyoShubetu
+	if ( $('#hidExistTohoTradeKigyoFlg').val() == 'False' ){
+	    jDenpyoShubetu = 0;
+	} else {
+	    jDenpyoShubetu = $("input:radio[name=rdoDenpyoShubetu]:checked").val();
+	}
+
 	$('#hidEigyoshoSelector').val( $("#idEigyoshoSelector").val() );		        //営業所企業CD
 	$('#hidSKigyoSelector').val( jSKigyoVal );			                            //選択企業CD
 	$('#hidSKamokuSelector').val( $("#idSKamokuSelector").val() );			        //選択科目CD
@@ -674,7 +682,7 @@ function asSetKensakuJoukenToHidden(){
 	$('#hidrdoShokuzaiTanni').val( $("input:radio[name=rdoShokuzaiTanni]:checked").val() );					//食材表示単位[1:単価単位/2:発注単位]
 	$('#hidHattyuCommentChkFlg').val( jHattyuComment );														//発注コメント表示チェックフラグ[false:表示なし/true:表示あり]
 	$('#hidHacchuKbn').val( $("input:radio[name=rdoHacchuKbnTaisho]:checked").val() );					//発注区分対象[0:全て / 1:通常発注分 / 2:通常締後の追加発注分
-	$('#hidDenpyoShubetu').val( $("input:radio[name=rdoDenpyoShubetu]:checked").val() );					//伝票種別[0:全て / 1:通常伝票 / 2:通常伝票]
+	$('#hidDenpyoShubetu').val( jDenpyoShubetu );					                                    //伝票種別[0:全て / 1:通常伝票 / 2:通常伝票]
 }
 
 //発注コメントチェック値を返す処理
