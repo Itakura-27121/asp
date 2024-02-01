@@ -427,12 +427,14 @@ On Error Resume Next
 		xSql = xSql & "     , '' AS 最終締時間"
 	End Select
 	'発注コメント使用可能時のみ
-	If CStr(Request("chkHattyuComment")) And Cint(Request("hidDenpyoShubetu")) <> P_CON_DENPYO_SHUBETU_CHOKUSOU Then
-        '発注コメント使用可能時のみ
-		xSql = xSql & "     , (CASE WHEN M_取引設定.発注時ｺﾒﾝﾄ使用区分 IS NULL THEN 0 ELSE (CASE WHEN H_発注コメントF.企業CD IS NULL THEN 1 ELSE 2 END) END) AS 発注ｺﾒﾝﾄ表示区分 "
-    Else
-        '伝票種別が直送伝票の場合、発注コメント使用しない
-        xSql = xSql & "     , 0 AS 発注ｺﾒﾝﾄ表示区分"
+	If CStr(Request("chkHattyuComment")) Then
+	    If Cint(Request("hidDenpyoShubetu")) <> P_CON_DENPYO_SHUBETU_CHOKUSOU Then
+            '発注コメント使用可能時のみ
+		    xSql = xSql & "     , (CASE WHEN M_取引設定.発注時ｺﾒﾝﾄ使用区分 IS NULL THEN 0 ELSE (CASE WHEN H_発注コメントF.企業CD IS NULL THEN 1 ELSE 2 END) END) AS 発注ｺﾒﾝﾄ表示区分 "
+        Else
+            '伝票種別が直送伝票の場合、発注コメント使用しない
+            xSql = xSql & "     , 0 AS 発注ｺﾒﾝﾄ表示区分"
+        End If
     End If
     If Not CStr(Request("chkHaisoSyuyakuFlg")) Then
         '配送パターン集約OFFの場合
