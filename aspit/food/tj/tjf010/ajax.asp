@@ -148,17 +148,11 @@ Const P_CON_CHOHYO_CHOKUSOUSAKI_MAXLENGTH  = 15	    '’¼‘—æ–¼i’¼‘—î•ñ‚ ‚é‚Ì
 				'”­’ƒRƒƒ“ƒg•\¦ƒ`ƒFƒbƒN
 				if CInt(Request("rdoJuchuShuturyokuTanni")) = P_CON_SHUTURYOKUTANNI_DENPYO and _
 				CStr(Request("chkHattyuComment")) Then
-                    If CStr(Request("hidExistTohoTradeKigyoFlg")) Then
-    					If not Cint(Request("hidDenpyoShubetu")) = P_CON_DENPYO_SHUBETU_CHOKUSOU Then
-        					'”­’ƒRƒƒ“ƒgƒ[ƒNƒf[ƒ^“o˜^
-        					If Not afInsertWorkHattyuComment() Then
-        						Response.End
-        					End If
-    					End If
-                    Else
-    					'”­’ƒRƒƒ“ƒgƒ[ƒNƒf[ƒ^“o˜^
-    					If Not afInsertWorkHattyuComment() Then
-    						Response.End
+                    If not CStr(Request("hidExistTohoTradeKigyoFlg")) Or _
+                       (CStr(Request("hidExistTohoTradeKigyoFlg")) And not Cint(Request("hidDenpyoShubetu")) = P_CON_DENPYO_SHUBETU_CHOKUSOU) Then
+        				'”­’ƒRƒƒ“ƒgƒ[ƒNƒf[ƒ^“o˜^
+        				If Not afInsertWorkHattyuComment() Then
+        					Response.End
     					End If
                     End If
 				end if
@@ -172,19 +166,13 @@ Const P_CON_CHOHYO_CHOKUSOUSAKI_MAXLENGTH  = 15	    '’¼‘—æ–¼i’¼‘—î•ñ‚ ‚é‚Ì
 			'”­’ƒRƒƒ“ƒg•\¦ƒ`ƒFƒbƒN
 			if CInt(Request("rdoJuchuShuturyokuTanni")) = P_CON_SHUTURYOKUTANNI_DENPYO and _
 				CStr(Request("chkHattyuComment")) Then
-                    If CStr(Request("hidExistTohoTradeKigyoFlg")) Then
-    					If not Cint(Request("hidDenpyoShubetu")) = P_CON_DENPYO_SHUBETU_CHOKUSOU Then
-        					'”­’ƒRƒƒ“ƒgƒ[ƒNƒf[ƒ^“o˜^
-        					If Not afInsertWorkHattyuComment() Then
-        						Response.End
-        					End If
-    					End If
-                    Else
-    					'”­’ƒRƒƒ“ƒgƒ[ƒNƒf[ƒ^“o˜^
-    					If Not afInsertWorkHattyuComment() Then
-    						Response.End
-    					End If
-                    End If
+                If not CStr(Request("hidExistTohoTradeKigyoFlg")) Or _
+                   (CStr(Request("hidExistTohoTradeKigyoFlg")) And not Cint(Request("hidDenpyoShubetu")) = P_CON_DENPYO_SHUBETU_CHOKUSOU) Then
+    				'”­’ƒRƒƒ“ƒgƒ[ƒNƒf[ƒ^“o˜^
+    				If Not afInsertWorkHattyuComment() Then
+    					Response.End
+					End If
+                End If
 			end if			
 	End Select
 	
@@ -446,16 +434,13 @@ On Error Resume Next
 	End Select
 	'”­’ƒRƒƒ“ƒgg—p‰Â”\‚Ì‚İ
 	If CStr(Request("chkHattyuComment")) Then
-        If CStr(Request("hidExistTohoTradeKigyoFlg")) Then
-        	If Cint(Request("hidDenpyoShubetu")) = P_CON_DENPYO_SHUBETU_CHOKUSOU Then
-                '“`•[í•Ê‚ª’¼‘—“`•[‚Ìê‡A”­’ƒRƒƒ“ƒgg—p‚µ‚È‚¢
-                xSql = xSql & "     , 0 AS ”­’ºÒİÄ•\¦‹æ•ª"
-        	Else
-                '”­’ƒRƒƒ“ƒgg—p‰Â”\‚Ì‚İ
-		        xSql = xSql & "     , (CASE WHEN M_æˆøİ’è.”­’ºÒİÄg—p‹æ•ª IS NULL THEN 0 ELSE (CASE WHEN H_”­’ƒRƒƒ“ƒgF.Šé‹ÆCD IS NULL THEN 1 ELSE 2 END) END) AS ”­’ºÒİÄ•\¦‹æ•ª "
-            End If
+        If not CStr(Request("hidExistTohoTradeKigyoFlg")) Or _
+                   (CStr(Request("hidExistTohoTradeKigyoFlg")) And not Cint(Request("hidDenpyoShubetu")) = P_CON_DENPYO_SHUBETU_CHOKUSOU) Then
+            '”­’ƒRƒƒ“ƒgg—p‰Â”\‚Ì‚İ
+		    xSql = xSql & "     , (CASE WHEN M_æˆøİ’è.”­’ºÒİÄg—p‹æ•ª IS NULL THEN 0 ELSE (CASE WHEN H_”­’ƒRƒƒ“ƒgF.Šé‹ÆCD IS NULL THEN 1 ELSE 2 END) END) AS ”­’ºÒİÄ•\¦‹æ•ª "
         Else
-    		xSql = xSql & "     , (CASE WHEN M_æˆøİ’è.”­’ºÒİÄg—p‹æ•ª IS NULL THEN 0 ELSE (CASE WHEN H_”­’ƒRƒƒ“ƒgF.Šé‹ÆCD IS NULL THEN 1 ELSE 2 END) END) AS ”­’ºÒİÄ•\¦‹æ•ª "
+            '“`•[í•Ê‚ª’¼‘—“`•[‚Ìê‡A”­’ƒRƒƒ“ƒgg—p‚µ‚È‚¢
+            xSql = xSql & "     , 0 AS ”­’ºÒİÄ•\¦‹æ•ª"
         End If
 	end if
     If Not CStr(Request("chkHaisoSyuyakuFlg")) Then
