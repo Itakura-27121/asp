@@ -3369,9 +3369,9 @@ Case G_CON_DEVICE_PC, G_CON_DEVICE_TABLET
 			<td class="cell_field cell_center <%=xTdLastLeftClass%>" nowrap><%= xMeisaibi %></td>
 			<td class="cell_field cell_right" nowrap><%= xDenpyoNo %></td>
 			<% If( Request("hidExistTohoTradeKigyoFlg") )Then %>
-			<td class="cell_field cell_right" nowrap><%= xDenpyoShubetu %></td>
-			<td class="cell_field cell_right" nowrap><%= xChokusousakiName %></td>
-			<td class="cell_field cell_right" nowrap><%= xChokusouBikou %></td>
+			<td class="cell_field cell_center" nowrap><%= xDenpyoShubetu %></td>
+			<td class="cell_field cell_left" nowrap><%= xChokusousakiName %></td>
+			<td class="cell_field cell_left" nowrap><%= xChokusouBikou %></td>
 			<% End If %>
 			<td class="cell_field cell_right" nowrap><%= CStr(apArrMeisaiData(P_CON_SHOKUZAI_CD, xIdx)) %></td>
 			<td class="cell_field cell_left"  ><%= CStr(apArrMeisaiData(P_CON_SHOKUZAI_NAME, xIdx)) %></td>
