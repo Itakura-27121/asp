@@ -25,6 +25,7 @@
 '*                : Rev 18.7.23  No.18_014 ポータル機能強化 ポータルURLを定数に置換 by 鈴木
 '*                : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '*                : Rev 23.12.19 V2A9-847 請求書システムへのマスタ連携仕様変更対応（s-1258） by 横尾
+'*                : Rev 24.2.3   V2A9-1024 【請求システム】発行側の利用登録ができない（help-10893） by 鈴木
 '************************************************************************
 %>
 <html>
@@ -500,7 +501,6 @@ End Function
 Function afUpdUserData()
 '************************************************************************
 '*  関数名　　: Function afUpdUserData() 
-'*  版数　　　: 001
 '*  機能概要　: ユーザ更新処理
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
@@ -511,6 +511,7 @@ Function afUpdUserData()
 '*　　　　　　: 2010/11/08 Rev 10.11.8 お客様情報更新を追加　by 神田
 '*　　　　　　: Rev 14.7.29  「CXDネクストSSO使用」項目追加　by 森川
 '*            : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
+'*            : Rev 24.2.3   V2A9-1024 【請求システム】発行側の利用登録ができない（help-10893） by 鈴木
 '************************************************************************
 Dim xSql
 Dim xIdx
@@ -522,12 +523,13 @@ Dim xPassShokiti
 Dim xPassChangeflg
 Dim xModuleflg
 'by Seike
-Dim xIncluded
+Dim xIncludedSeikyu_Pre
+Dim xIncludedSeikyu_Post
 
 	afUpdUserData = false
 
-    '請求モジュールの紐づけ判定
-    xIncluded = afIsIncludeSeikyuModule()
+    '請求モジュールの紐づけ判定（更新前）
+    xIncludedSeikyu_Pre = afIsIncludeSeikyuModule()
 
 	on error resume next
 	
@@ -693,15 +695,25 @@ Dim xIncluded
 	'ｺﾐｯﾄ処理
 	objConn.CommitTrans
 
-    If Not xIncluded Then
-        '請求モジュールの紐づけ判定
-        If afIsIncludeSeikyuModule() Then
-            '紐づけ無→紐づけ有となったとき、請求DBへの登録処理
-            If Not afInsertToSeikyuDB() Then
-                Call asErrorHTML(99)
-                exit function
-            End If
-        End If
+	'請求モジュールの紐づけ判定（更新後）
+    xIncludedSeikyu_Post = afIsIncludeSeikyuModule()
+    
+    If xIncludedSeikyu_Post Then
+    	
+    	'請求モジュール紐付けが存在する場合、請求システムのユーザーロール設定プロシージャをコール
+    	If Not afInsertToSeikyuDB_UserRole() Then
+    		 Call asErrorHTML(99)
+    		 Exit Function
+    	End If
+    	
+    	'請求モジュール紐付け無→有となったとき、請求DBへの登録処理
+    	If Not xIncludedSeikyu_Pre Then
+    		If Not afInsertToSeikyuDB() Then
+    			Call asErrorHTML(99)
+    			Exit Function
+    		End If
+    	End If
+    	
     End If
 
 	afUpdUserData = true
@@ -752,10 +764,6 @@ Dim xSql
 Dim xTemp
 
     afInsertToSeikyuDB = False
-
-    If Not afInsertToSeikyuDB_UserRole() Then
-        Exit Function
-    End If
 
     Select Case CStr(agstrRiyoCD)
     Case CON_SIIRE,CON_HONBU,CON_TENPO,CON_MAKERKBN
