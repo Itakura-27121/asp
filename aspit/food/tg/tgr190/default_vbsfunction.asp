@@ -3187,7 +3187,7 @@ Function afCreateSVGTanaoroshiKinyuhyo2015(vKigyoCd,vstrJoinSql _
         xSql = xSql & " AND M_棚卸単位変換.単価単位 = CASE WHEN (TBL_企業店舗食材_TMP4.半製品区分 = 1) OR (TBL_企業店舗食材_TMP4.配送部門CD <> 0) OR (TBL_企業店舗食材_TMP4.配送区分 <> 0) "
         xSql = xSql & "                                    THEN TBL_企業店舗食材_TMP4.本部在庫単位 "
         xSql = xSql & "                                    ELSE TBL_企業店舗食材_TMP4.単価単位 END "
-        xSql = xSql & " AND TBL_企業店舗食材_TMP4.業者食材CD = M_棚卸単位変換.業者食材CD "
+        xSql = xSql & " AND IsNull(TBL_企業店舗食材_TMP4.業者食材CD, '') = M_棚卸単位変換.業者食材CD "
         xSql = xSql & " AND TBL_企業店舗食材_TMP4.配送部門CD = M_棚卸単位変換.配送部門CD "
 	    xSql = xSql & " WHERE "
 	    xSql = xSql & "     M_在庫ｺﾝﾄﾛｰﾙ.棚卸単位使用区分 = 1"
