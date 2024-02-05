@@ -17,6 +17,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.8.22  【保守対応】タイムアウト対応 (インデックス指定変更 PK_G_在庫履歴F ⇒ ID_S_G_在庫履歴F) by tamura
 '*              : Rev 18.2.22 No.17_082 未検品一覧、棚卸一覧表、棚卸記入表のタイムアウトエラー改善 (s-814) By 矢俣
 '*              : Rev 19.9.6  No.19_023  棚卸記入表が出力できない条件の改善(s-917) by 土井
+'*              : Rev 24.2.5  V2A9-879 棚卸記入表の仕様改修（s-1274） by 鶴丸
 '************************************************************************
 
 Function afGetMessage(ByVal vErrorCode)
@@ -276,6 +277,7 @@ Function afCreateSVGTanaoroshiKinyuhyo2015(vKigyoCd,vstrJoinSql _
 '*              : Rev 17.8.22  【保守対応】タイムアウト対応 (インデックス指定変更 PK_G_在庫履歴F ⇒ ID_S_G_在庫履歴F) by tamura
 '*              : Rev 18.2.22 No.17_082 未検品一覧、棚卸一覧表、棚卸記入表のタイムアウトエラー改善 (s-814) By 矢俣
 '*              : Rev 19.9.6  No.19_023  棚卸記入表が出力できない条件の改善(s-917) by 土井
+'*              : Rev 24.2.2  V2A9-879 棚卸記入表の仕様改修（s-1274） by 鶴丸
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -3038,7 +3040,7 @@ Function afCreateSVGTanaoroshiKinyuhyo2015(vKigyoCd,vstrJoinSql _
         xSql = xSql & " AND M_棚卸単位変換.単価単位 = CASE WHEN (TBL_企業店舗食材_TMP2.半製品区分 = 1) OR (TBL_企業店舗食材_TMP2.配送部門CD <> 0) OR (TBL_企業店舗食材_TMP2.配送区分 <> 0) "
         xSql = xSql & "                                    THEN TBL_企業店舗食材_TMP2.本部在庫単位 "
         xSql = xSql & "                                    ELSE TBL_企業店舗食材_TMP2.単価単位 END "
-        xSql = xSql & " AND TBL_企業店舗食材_TMP2.業者食材CD = M_棚卸単位変換.業者食材CD "
+        xSql = xSql & " AND IsNull(TBL_企業店舗食材_TMP2.業者食材CD, '') = M_棚卸単位変換.業者食材CD "
         xSql = xSql & " AND TBL_企業店舗食材_TMP2.配送部門CD = M_棚卸単位変換.配送部門CD "
 	    xSql = xSql & " WHERE "
 	    xSql = xSql & "     M_在庫ｺﾝﾄﾛｰﾙ.単価単位使用区分 = 2"
@@ -3185,7 +3187,7 @@ Function afCreateSVGTanaoroshiKinyuhyo2015(vKigyoCd,vstrJoinSql _
         xSql = xSql & " AND M_棚卸単位変換.単価単位 = CASE WHEN (TBL_企業店舗食材_TMP4.半製品区分 = 1) OR (TBL_企業店舗食材_TMP4.配送部門CD <> 0) OR (TBL_企業店舗食材_TMP4.配送区分 <> 0) "
         xSql = xSql & "                                    THEN TBL_企業店舗食材_TMP4.本部在庫単位 "
         xSql = xSql & "                                    ELSE TBL_企業店舗食材_TMP4.単価単位 END "
-        xSql = xSql & " AND TBL_企業店舗食材_TMP4.業者食材CD = M_棚卸単位変換.業者食材CD "
+        xSql = xSql & " AND IsNull(TBL_企業店舗食材_TMP4.業者食材CD, '') = M_棚卸単位変換.業者食材CD "
         xSql = xSql & " AND TBL_企業店舗食材_TMP4.配送部門CD = M_棚卸単位変換.配送部門CD "
 	    xSql = xSql & " WHERE "
 	    xSql = xSql & "     M_在庫ｺﾝﾄﾛｰﾙ.棚卸単位使用区分 = 1"
