@@ -711,4 +711,3 @@ Function selectExistTohoTradeKigyoFlg()
 
 End Function
 %>
-%>
