@@ -36,7 +36,6 @@
 '*                  : Rev 22.6.20　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '*                  : Rev 23.7.12　V2A9-467 アスピットからの請求書におけるレイアウト変更（s-1211） by 横尾
 '*                  : Rev 23.12.7  V2A9-98  食の安心情報サービス　リニューアル（s-1162） by 松尾
-'*                  : Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 %>
 
@@ -115,7 +114,6 @@ function ajCommandNo()
 	Dim apZeroOnly          '0円のみ
 	Dim apYuusenjyuni		'優先順位（０：選択無し　１：高　２：中　３：低）
     Dim apTekikakuSeikyuStartMonth	'適格請求書開始年月
-    Dim apZeroSeikyuStopMonth	'0円請求書発行停止年月
 	
 	Dim apHurikomi			'--- 表示条件(振込)
 	
@@ -149,7 +147,6 @@ Sub Main()
 '*              : 2009/05/08 Rev 9.5.8 請求先にメーカーを追加 by 鈴木
 '*              : 2011/05/16 Rev 11.5.16 表示条件に「振込」追加、WEB発行確定時のﾒｰﾙ送信処理追加　by 高木
 '*              : Rev 20.1.10 No.76【保守】請求処理操作ログ追加 by 西野
-'*              : Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 	Dim wshShell
 	Dim xSql
@@ -192,11 +189,6 @@ Sub Main()
 	apZeroOnly        = Request("chkZeroOnly")
 	apYuusenjyuni     = Request("chkYusenzyuni")
 	apHurikomi		  = Request("chkHurikomi")
-
-	'0円請求書発行停止年月を取得
-    If Not(afGetZeroSeikyuHakkoStopMonth(apZeroSeikyuStopMonth)) Then	
-        Exit Sub
-    End If
 	
 	apStrMailSendErr = ""
     '適格請求書開始年月を取得
@@ -3239,37 +3231,6 @@ On Error Resume Next
 	
 	rstrTekikakuSeikyuStartMonth = Mid(xTemp(0,0),1,7)
     afGetTekikakuSeikyuStartMonth = True
-    
-End Function
-%>
-
-<%
-Function afGetZeroSeikyuHakkoStopMonth(rstrZeroSeikyuStopMonth)
-'************************************************************************
-'*  関数名      : Function afGetZeroSeikyuHakkoStopMonth
-'*  機能概要    : 0円請求書発行停止年月を取得
-'*  引数        : rstrZeroSeikyuStopMonth：0円請求書発行停止年月(OUT)
-'*  戻り値      : True:成功、False:失敗
-'*  備考        :
-'*  更新履歴    : Rev 24.2.6   V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
-'************************************************************************
-	Dim xSql
-
-On Error Resume Next
-	
-	afGetZeroSeikyuHakkoStopMonth = False
-	
-	'SQL作成
-    xSql =  " SELECT [0円請求書発行停止年月] FROM D_請求ｺﾝﾄﾛｰﾙ WHERE ID = 0"
-
-	'SQL実行
-	Select Case cfGetSearchData(xSql, rstrZeroSeikyuStopMonth, false)
-		Case SQL_DATA_NONE,SQL_DATA_DEL,SQL_NG
-			'データ無し処理
-			Exit Function
-	End Select
-
-    afGetZeroSeikyuHakkoStopMonth = True
     
 End Function
 %>

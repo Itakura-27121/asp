@@ -101,7 +101,7 @@ Sub Main()
 	
 On Error Resume Next
 	
-	xSql = " SELECT 企業今回締年月,取引先今回締年月,ﾒｰｶｰ今回締年月"
+	xSql = " SELECT 企業今回締年月,取引先今回締年月,ﾒｰｶｰ今回締年月,[0円請求書発行停止年月]"
 	xSql = xSql & " FROM D_請求ｺﾝﾄﾛｰﾙ"
 	xSql = xSql & " WHERE ID=0"
 
@@ -185,6 +185,7 @@ Sub asEditHTML()
 					<INPUT type="hidden" name="hidMonth" value="<%=apdateDafault(0,0)%>" >
 					<INPUT type="hidden" name="hidMonth" value="<%=apdateDafault(1,0)%>" >
 					<INPUT type="hidden" name="hidMonth" value="<%=apdateDafault(2,0)%>" >
+					<INPUT type="hidden" name="hidZeroSeikyuSyoStopMonth" value="<%=apdateDafault(3,0)%>" >
 					<%'年Fromセット%>
 					<SELECT name="selYear" style="HEIGHT: 20px; WIDTH: 55px">
 					<%
