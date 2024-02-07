@@ -17,6 +17,7 @@
 '*                  : 2006/06/19 Rev 6.6.22 検索条件追加に対応 by 安倍
 '*                  : 2009/05/08 Rev 9.5.8 請求先にメーカーを追加 by 鈴木
 '*                  : 2014/07/15 Rev 14.7.15 表示条件項目変更、WEB発行確定全選択,全選択解除ボタン追加　by 酒匂
+'*                  : Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 %>
 
@@ -94,6 +95,7 @@ Sub Main()
 '*  機能概要	: ﾒｲﾝ処理
 '*  備考		:
 '*  更新履歴　　: 2004/12/22 Ver 001 版数を001とする  by 山村
+'*             : Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 	Dim xSql
 	Dim xCnt
@@ -101,7 +103,7 @@ Sub Main()
 	
 On Error Resume Next
 	
-	xSql = " SELECT 企業今回締年月,取引先今回締年月,ﾒｰｶｰ今回締年月"
+	xSql = " SELECT 企業今回締年月,取引先今回締年月,ﾒｰｶｰ今回締年月,[0円請求書発行停止年月]"
 	xSql = xSql & " FROM D_請求ｺﾝﾄﾛｰﾙ"
 	xSql = xSql & " WHERE ID=0"
 
@@ -133,6 +135,7 @@ Sub asEditHTML()
 '*              : 2009/05/08 Rev 9.5.8 請求先にメーカーを追加 by 鈴木
 '*				: 2011/05/24 Rev 11.5.24 ｺｰﾄﾞの表示を右寄せ表示対応 by 高木
 '*              : 2014/07/15 Rev 14.7.15 表示条件項目変更、WEB発行確定全選択,全選択解除ボタン追加　by 酒匂
+'*              : Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 	Dim xIdx
 %>	
@@ -185,6 +188,7 @@ Sub asEditHTML()
 					<INPUT type="hidden" name="hidMonth" value="<%=apdateDafault(0,0)%>" >
 					<INPUT type="hidden" name="hidMonth" value="<%=apdateDafault(1,0)%>" >
 					<INPUT type="hidden" name="hidMonth" value="<%=apdateDafault(2,0)%>" >
+					<INPUT type="hidden" name="hidZeroSeikyuSyoStopMonth" value="<%=apdateDafault(3,0)%>" >
 					<%'年Fromセット%>
 					<SELECT name="selYear" style="HEIGHT: 20px; WIDTH: 55px">
 					<%

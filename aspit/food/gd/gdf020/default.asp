@@ -44,11 +44,12 @@
 '*              : Rev 22.11.15 V2A9-455【保守】WEB発行確定について (help-8579) by 松尾
 '*              : Rev 23.7.12　V2A9-467 アスピットからの請求書におけるレイアウト変更（s-1211） by 横尾
 '*              : Rev 23.12.7  V2A9-98  食の安心情報サービス　リニューアル（s-1162） by 松尾
+'*              : Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 %>
 
 <html>
-<!-- Rev 23.12.7 -->
+<!-- Rev 24.2.6 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
