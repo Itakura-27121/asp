@@ -95,6 +95,7 @@ sub asMain()
 '*  備考        :
 '*  更新履歴    : 2009/04/15 Ver 001 版数を001とする by 田中
 '*  更新履歴    : 2011/05/18 Rev 11.05.18 申請・緊急連絡先項目の追加 by 佐藤
+'*              : 2024/02/07 Rev 24.2.7   V2A9-965 食の安心情報サービス　メーカー無償化に伴うASPIT利用開始時の規約表示機能（s-1292） by 森口
 '************************************************************************
 	
 	'セッションチェック
@@ -181,6 +182,7 @@ sub asGetMeisai()
 '*  備考        :
 '*  更新履歴    : 2009/04/15 Ver 001 版数を001とする by 田中
 '*  更新履歴    : 2011/05/18 Rev 11.05.18 申請・緊急連絡先項目の追加 by 佐藤
+'*              : 2024/02/07 Rev 24.2.7   V2A9-965 食の安心情報サービス　メーカー無償化に伴うASPIT利用開始時の規約表示機能（s-1292） by 森口
 '************************************************************************
 
 on error resume next
@@ -779,6 +781,7 @@ sub asFiledHTML()
 '*  備考        :
 '*  更新履歴    : 2009/04/15 Ver 001 版数を001とする by 田中
 '*  更新履歴    : 2011/05/18 Rev 11.05.18 申請・緊急連絡先項目の追加 by 佐藤
+'*              : 2024/02/07 Rev 24.2.7   V2A9-965 食の安心情報サービス　メーカー無償化に伴うASPIT利用開始時の規約表示機能（s-1292） by 森口
 '************************************************************************
 	'HTML作成
 Dim apstrSelected(31)	'選択用配列
@@ -1110,6 +1113,7 @@ Sub asTourokuHTML()
 '*  備考        :
 '*  更新履歴    : 2009/04/15 Ver 001 版数を001とする by 田中
 '*  更新履歴    : 2011/05/18 Rev 11.05.18 M_緊急連絡先_ﾒｰｶｰ・MP_お知らせの登録処理追加 by 佐藤
+'*              : 2024/02/07 Rev 24.2.7   V2A9-965 食の安心情報サービス　メーカー無償化に伴うASPIT利用開始時の規約表示機能（s-1292） by 森口
 '************************************************************************
 Dim agstrTemp	'検索結果格納変数
 Dim apintRecCont	'更新レコード件数
@@ -1154,6 +1158,7 @@ on error resume next
 	xStr = xStr & "ASP担当窓口副窓口連絡先,"
 	xStr = xStr & "ASP担当窓口副窓口ﾒｰﾙｱﾄﾞﾚｽ,"
 	xStr = xStr & "FDB使用区分,"
+    xStr = xStr & "利用規約表示区分,"
 	xStr = xStr & "ユーザID,"
 	xStr = xStr & "更新日付"
 	xStr = xStr & ") VALUES ("
@@ -1177,6 +1182,7 @@ on error resume next
 	xStr = xStr & "'" & agstrAspSubRenrakusaki & "',"
 	xStr = xStr & "'" & agstrAspSubMail & "',"
 	xStr = xStr & aglngFdbUseKbnList & ","
+    xStr = xStr & aglngRiyoKiyakuKubun & ","
 	xStr = xStr & "'" & aglngUserCd & "',"
 	xStr = xStr & "'" & apstrSysDate & "')"
 	objConn.EXECUTE xStr,apintRecCont
@@ -1289,6 +1295,7 @@ Sub asKoushinHTML()
 '*  更新履歴    : 2009/04/15 Ver 001 版数を001とする by 田中
 '*  更新履歴    : 2011/05/18 Rev 11.05.18 M_緊急連絡先_ﾒｰｶｰ・M_ﾒｰｶｰ_申請・MP_お知らせの更新処理追加 by 佐藤
 '*              : Rev 17.3.30 No.17_008 会員様個人情報の名称(企業・店舗・仕入先・営業所・メーカー)自動変更機能（s-54） by チュン
+'*              : Rev 24.2.7  V2A9-965 食の安心情報サービス　メーカー無償化に伴うASPIT利用開始時の規約表示機能（s-1292） by 森口
 '************************************************************************
 Dim agstrTemp	'検索結果格納変数
 Dim apintRecCont	'更新レコード件数
@@ -1356,6 +1363,7 @@ on error resume next
 	xStr = xStr & "ASP担当窓口副窓口連絡先 = '" & agstrAspSubRenrakusaki & "',"
 	xStr = xStr & "ASP担当窓口副窓口ﾒｰﾙｱﾄﾞﾚｽ = '" & agstrAspSubMail & "',"
 	xStr = xStr & "FDB使用区分 = " & aglngFdbUseKbnList & ","
+    xStr = xStr & "利用規約表示区分 = " & aglngRiyoKiyakuKubun & ","
 	xStr = xStr & "ユーザID = '" & aglngUserCd & "',"
 	xStr = xStr & "更新日付 = '" & apstrSysDate & "'"
 	xStr = xStr & " WHERE ASPITﾒｰｶｰCD = " & aglngAspitMakerCd
