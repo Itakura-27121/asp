@@ -12,6 +12,7 @@
 '*                  : Rev 17.3.30 No.17_008 会員様個人情報の名称(企業・店舗・仕入先・営業所・メーカー)自動変更機能（s-54） by チュン
 '*                  : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
 '*                  : Rev 23.4.11 V2A9-98 食の安心情報サービスリニューアル by 村山
+'*                  : Rev 24.2.7  V2A9-965 食の安心情報サービス　メーカー無償化に伴うASPIT利用開始時の規約表示機能（s-1292） by 森口
 '************************************************************************
 %>
 <%
@@ -56,6 +57,7 @@ Const MAKER_CD_KBN_LIST_10 = "10桁JANﾒｰｶｰｺｰﾄﾞ"
 	Dim agstrAspSubRenrakusaki	'ASP副担当窓口連絡先
 	Dim agstrAspSubMail			'ASP副担当窓口ﾒｰﾙｱﾄﾞﾚｽ
 	Dim aglngFdbUseKbnList		'FDB使用区分
+    Dim aglngRiyoKiyakuKubun	'利用規約表示区分
 	
 	Dim agintPhase				'フェイズ
 	Dim agintHyoujiCd			'表示コード
@@ -93,6 +95,7 @@ sub asMain()
 '*  備考        :
 '*  更新履歴    : 2009/04/15 Ver 001 版数を001とする by 田中
 '*  更新履歴    : 2011/05/18 Rev 11.05.18 申請・緊急連絡先項目の追加 by 佐藤
+'*              : 2024/02/07 Rev 24.2.7   V2A9-965 食の安心情報サービス　メーカー無償化に伴うASPIT利用開始時の規約表示機能（s-1292） by 森口
 '************************************************************************
 	
 	'セッションチェック
@@ -121,6 +124,7 @@ sub asMain()
 	agstrAspSubMail	= Request("txtAspSubMail")				'ASP副担当窓口ﾒｰﾙｱﾄﾞﾚｽ
 	aglngFdbUseKbnList = Request("selFdbUseKbnList")		'FDB使用区分
 	if aglngFdbUseKbnList = "" then aglngFdbUseKbnList = 1
+    aglngRiyoKiyakuKubun = Request("radRiyoKiyakuKubun")    '利用規約ページ表示区分
 	
 	aglngUserCd = Session("LogonID")		'ユーザID
 	agintPhase = Request("hidPhase")		'フェイズ設定
@@ -178,6 +182,7 @@ sub asGetMeisai()
 '*  備考        :
 '*  更新履歴    : 2009/04/15 Ver 001 版数を001とする by 田中
 '*  更新履歴    : 2011/05/18 Rev 11.05.18 申請・緊急連絡先項目の追加 by 佐藤
+'*              : 2024/02/07 Rev 24.2.7   V2A9-965 食の安心情報サービス　メーカー無償化に伴うASPIT利用開始時の規約表示機能（s-1292） by 森口
 '************************************************************************
 
 on error resume next
@@ -253,6 +258,7 @@ on error resume next
 		agstrAspSubRenrakusaki = objRS("ASP担当窓口副窓口連絡先")
 		agstrAspSubMail = objRS("ASP担当窓口副窓口ﾒｰﾙｱﾄﾞﾚｽ")
 		aglngFdbUseKbnList = objRS("FDB使用区分")
+        aglngRiyoKiyakuKubun = objRS("利用規約表示区分")
 
 		aglngAspitMakerCd_S = objRS("ASPITﾒｰｶｰCD_申")
 		agstrMakerNm_S = objRS("ﾒｰｶｰ名称_申")
@@ -775,6 +781,7 @@ sub asFiledHTML()
 '*  備考        :
 '*  更新履歴    : 2009/04/15 Ver 001 版数を001とする by 田中
 '*  更新履歴    : 2011/05/18 Rev 11.05.18 申請・緊急連絡先項目の追加 by 佐藤
+'*              : 2024/02/07 Rev 24.2.7   V2A9-965 食の安心情報サービス　メーカー無償化に伴うASPIT利用開始時の規約表示機能（s-1292） by 森口
 '************************************************************************
 	'HTML作成
 Dim apstrSelected(31)	'選択用配列
@@ -918,6 +925,31 @@ Dim apstrSelected(31)	'選択用配列
 					<option value="1" <%=apstrSelected(1)%>>使用する</option>
 				</select>
 				<input type="hidden" name="hidFdbUseKbnNm"></td></tr>
+        <tr height="27px">
+			<td nowrap><font color="white">利用規約ページ表示区分</font></td>
+			<td nowrap>
+			    <% select case cint(aglngRiyoKiyakuKubun) 
+        			case 0	%>
+        				<label>
+		        	        <input type="radio" name="radRiyoKiyakuKubun" value="0" checked>表示しない
+			            </label>
+        			    <label>
+        			        <input type="radio" name="radRiyoKiyakuKubun" value="1">表示する
+		        	    </label>
+        			<% case 1 %>
+        				<label>
+        			        <input type="radio" name="radRiyoKiyakuKubun" value="0">表示しない
+		        	    </label>
+        			    <label>
+			                <input type="radio" name="radRiyoKiyakuKubun" value="1" checked>表示する
+        			    </label>
+		        	<% case 2 %>
+        				<label>
+		        	        表示する　※同意済
+                            <input type="hidden" name="radRiyoKiyakuKubun" value="2">
+			            </label>
+		        <%	end select	%>	
+            </td></tr>
 				
 		<tr height="27px" align="center">
 			<td nowrap colspan = 2><font color="white">緊急連絡先</font></td>
@@ -1081,6 +1113,7 @@ Sub asTourokuHTML()
 '*  備考        :
 '*  更新履歴    : 2009/04/15 Ver 001 版数を001とする by 田中
 '*  更新履歴    : 2011/05/18 Rev 11.05.18 M_緊急連絡先_ﾒｰｶｰ・MP_お知らせの登録処理追加 by 佐藤
+'*              : 2024/02/07 Rev 24.2.7   V2A9-965 食の安心情報サービス　メーカー無償化に伴うASPIT利用開始時の規約表示機能（s-1292） by 森口
 '************************************************************************
 Dim agstrTemp	'検索結果格納変数
 Dim apintRecCont	'更新レコード件数
@@ -1125,6 +1158,7 @@ on error resume next
 	xStr = xStr & "ASP担当窓口副窓口連絡先,"
 	xStr = xStr & "ASP担当窓口副窓口ﾒｰﾙｱﾄﾞﾚｽ,"
 	xStr = xStr & "FDB使用区分,"
+    xStr = xStr & "利用規約表示区分,"
 	xStr = xStr & "ユーザID,"
 	xStr = xStr & "更新日付"
 	xStr = xStr & ") VALUES ("
@@ -1148,6 +1182,7 @@ on error resume next
 	xStr = xStr & "'" & agstrAspSubRenrakusaki & "',"
 	xStr = xStr & "'" & agstrAspSubMail & "',"
 	xStr = xStr & aglngFdbUseKbnList & ","
+    xStr = xStr & aglngRiyoKiyakuKubun & ","
 	xStr = xStr & "'" & aglngUserCd & "',"
 	xStr = xStr & "'" & apstrSysDate & "')"
 	objConn.EXECUTE xStr,apintRecCont
@@ -1260,6 +1295,7 @@ Sub asKoushinHTML()
 '*  更新履歴    : 2009/04/15 Ver 001 版数を001とする by 田中
 '*  更新履歴    : 2011/05/18 Rev 11.05.18 M_緊急連絡先_ﾒｰｶｰ・M_ﾒｰｶｰ_申請・MP_お知らせの更新処理追加 by 佐藤
 '*              : Rev 17.3.30 No.17_008 会員様個人情報の名称(企業・店舗・仕入先・営業所・メーカー)自動変更機能（s-54） by チュン
+'*              : Rev 24.2.7  V2A9-965 食の安心情報サービス　メーカー無償化に伴うASPIT利用開始時の規約表示機能（s-1292） by 森口
 '************************************************************************
 Dim agstrTemp	'検索結果格納変数
 Dim apintRecCont	'更新レコード件数
@@ -1327,6 +1363,7 @@ on error resume next
 	xStr = xStr & "ASP担当窓口副窓口連絡先 = '" & agstrAspSubRenrakusaki & "',"
 	xStr = xStr & "ASP担当窓口副窓口ﾒｰﾙｱﾄﾞﾚｽ = '" & agstrAspSubMail & "',"
 	xStr = xStr & "FDB使用区分 = " & aglngFdbUseKbnList & ","
+    xStr = xStr & "利用規約表示区分 = " & aglngRiyoKiyakuKubun & ","
 	xStr = xStr & "ユーザID = '" & aglngUserCd & "',"
 	xStr = xStr & "更新日付 = '" & apstrSysDate & "'"
 	xStr = xStr & " WHERE ASPITﾒｰｶｰCD = " & aglngAspitMakerCd
