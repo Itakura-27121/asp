@@ -112,6 +112,7 @@ Sub asEditHTML()
 '*  備考        :
 '*  更新履歴    : 2009/04/15 Ver 001 版数を001とする  by 田中
 '*  更新履歴    : 2011/05/18 Rev 11.05.18 緊急連絡先項目追加 by 佐藤
+'*              : 2024/02/07 Rev 24.2.7   V2A9-965 食の安心情報サービス　メーカー無償化に伴うASPIT利用開始時の規約表示機能（s-1292） by 森口
 '************************************************************************
 
 	'HTML作成
@@ -262,6 +263,20 @@ Sub asEditHTML()
 			<input type="hidden" name="selFdbUseKbnList" value="<% = Request("selFdbUseKbnList") %>">
 		</td>
 	</tr>
+    <tr height="27px">
+		<td nowrap><font color="white">利用規約ページ表示区分</font></td>
+		<td nowrap>
+            <% select case Request("radRiyoKiyakuKubun")
+                case 0	%>
+                    &nbsp;<label>表示しない</label>
+                <% case 1 %>
+                    &nbsp;<label>表示する</label>
+                <% case 2 %>
+                    &nbsp;<label>表示する　※同意済</label>
+		    <% end select %>
+            &nbsp;<label></label>
+		<input type="hidden" name="radRiyoKiyakuKubun" value="<% = Request("radRiyoKiyakuKubun") %>"></td>
+	</tr>  
 	<tr height="27px" align="center">
 		<td nowrap colspan = 2><font color="white">緊急連絡先</font></td>
 	</tr>	
