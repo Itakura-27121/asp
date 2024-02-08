@@ -36,6 +36,7 @@
 '*                  : Rev 22.6.20　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '*                  : Rev 23.7.12　V2A9-467 アスピットからの請求書におけるレイアウト変更（s-1211） by 横尾
 '*                  : Rev 23.12.7  V2A9-98  食の安心情報サービス　リニューアル（s-1162） by 松尾
+'*                  : Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 %>
 
@@ -114,6 +115,7 @@ function ajCommandNo()
 	Dim apZeroOnly          '0円のみ
 	Dim apYuusenjyuni		'優先順位（０：選択無し　１：高　２：中　３：低）
     Dim apTekikakuSeikyuStartMonth	'適格請求書開始年月
+    Dim apZeroSeikyuSyoStopMonth	'ゼロ円発行停止年月
 	
 	Dim apHurikomi			'--- 表示条件(振込)
 	
@@ -147,6 +149,7 @@ Sub Main()
 '*              : 2009/05/08 Rev 9.5.8 請求先にメーカーを追加 by 鈴木
 '*              : 2011/05/16 Rev 11.5.16 表示条件に「振込」追加、WEB発行確定時のﾒｰﾙ送信処理追加　by 高木
 '*              : Rev 20.1.10 No.76【保守】請求処理操作ログ追加 by 西野
+'*              : Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 	Dim wshShell
 	Dim xSql
@@ -189,6 +192,7 @@ Sub Main()
 	apZeroOnly        = Request("chkZeroOnly")
 	apYuusenjyuni     = Request("chkYusenzyuni")
 	apHurikomi		  = Request("chkHurikomi")
+	apZeroSeikyuSyoStopMonth	= Request("hidZeroSeikyuSyoStopMonth")
 	
 	apStrMailSendErr = ""
     '適格請求書開始年月を取得
@@ -1003,6 +1007,7 @@ Function afSetData()
 '*            : 2014/07/15 Rev 14.7.15 表示条件項目変更、WEB発行確定全選択,全選択解除ボタン追加　by 酒匂
 '*            : Rev 19.4.5 【保守対応】請求処理済正常化対応 by tamura
 '*            : Rev 20.1.10 No.76【保守】請求処理操作ログ追加 by 西野
+'*            : Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 	Dim xSql
 	Dim xCnt
@@ -1085,7 +1090,8 @@ Function afSetData()
 			xSql = xSql & "     , 請求対象年月日T "
 			xSql = xSql & "     , Web発行ﾌﾗｸﾞ "
 			xSql = xSql & "     , Web発行済ﾌﾗｸﾞ "
-			xSql = xSql & "     , 締区分 ) "
+			xSql = xSql & "     , 締区分 "
+			xSql = xSql & "     , ゼロ円請求書ﾌﾗｸﾞ )"
 			xSql = xSql & "SELECT '" & Session.SessionID & "'"
 			xSql = xSql & "     , '" & apWkTime & "'"
 			xSql = xSql & "     , 3"
@@ -1162,6 +1168,7 @@ Function afSetData()
 '--end
 			xSql = xSql & "     , IsNull(TBL_履歴.WEB発行済ﾌﾗｸﾞ, 0)"
 			xSql = xSql & "     , " & apSeikyuType
+			xSql = xSql & "     , IsNull(TBL_履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ, 0)"
 			'*********** ↓From句↓ ***********
 			xSql = xSql & "  FROM (SELECT *"
 			xSql = xSql & "          FROM D_請求"
@@ -1536,6 +1543,7 @@ Function afSetData()
 			xSql = xSql & "			ELSE IsNull(TBL_WEB発行個別.Web発行,0)*2 END AS WEB発行ﾌﾗｸﾞ"
 '--end
 			xSql = xSql & "     , IsNull(TBL_履歴.WEB発行済ﾌﾗｸﾞ, 0)"
+			xSql = xSql & "     , IsNull(TBL_履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ, 0)"
 			'*********** ↓From句↓ ***********
 			xSql = xSql & "  FROM (SELECT *"
 			xSql = xSql & "          FROM D_請求"
@@ -2111,6 +2119,7 @@ Function afSetData()
 						xSql = xSql & "     , Web発行ﾌﾗｸﾞ "
 						xSql = xSql & "     , Web発行済ﾌﾗｸﾞ "
 						xSql = xSql & "     , 締区分"
+						xSql = xSql & "     , ゼロ円請求書ﾌﾗｸﾞ"
 						xSql = xSql & " ) VALUES ("
 						xSql = xSql & "       '" & Session.SessionID & "'"
 						xSql = xSql & "     , '" & apWkTime & "'"
@@ -2139,7 +2148,8 @@ Function afSetData()
 						xSql = xSql & "     , '" & xToDay & "'"
 						xSql = xSql & "     ,  " & xTemp(14,xIdx)
 						xSql = xSql & "     ,  " & xTemp(15,xIdx)
-						xSql = xSql & "     ,  " & apSeikyuType & ")"
+						xSql = xSql & "     ,  " & apSeikyuType
+						xSql = xSql & "     ,  " & xTemp(16,xIdx) & ")"
 						objConn.execute xSql
 '☆☆☆　Satus表示　☆☆☆☆
 						Call csSetPGSTATUS_Bar(1)
@@ -2197,7 +2207,8 @@ Function afSetData()
 			xSql = xSql & "     , 商品数"
 			xSql = xSql & "     , 前月商品数 "
 			xSql = xSql & "     , Web発行ﾌﾗｸﾞ "
-			xSql = xSql & "     , Web発行済ﾌﾗｸﾞ ) "
+			xSql = xSql & "     , Web発行済ﾌﾗｸﾞ"
+			xSql = xSql & "     , ゼロ円請求書ﾌﾗｸﾞ) "
 			xSql = xSql & "SELECT SESSIONID"
 			xSql = xSql & "     , WD_請求処理.作成日時"
 			xSql = xSql & "     , WD_請求処理.企業区分"
@@ -2224,6 +2235,7 @@ Function afSetData()
 			xSql = xSql & "     , ISNULL(WK_前月商品数.商品数,0)"
 			xSql = xSql & "     , WD_請求処理.Web発行ﾌﾗｸﾞ"
 			xSql = xSql & "     , WD_請求処理.Web発行済ﾌﾗｸﾞ"
+			xSql = xSql & "     , WD_請求処理.ゼロ円請求書ﾌﾗｸﾞ"
 			xSql = xSql & "  FROM WD_請求処理"
 			xSql = xSql & "  LEFT JOIN"
 			xSql = xSql & "       (SELECT WK_請求.請求先企業CD"
@@ -2404,6 +2416,7 @@ Function afSetData()
 			xSql = xSql & "     , WK_前月商品数.商品数"
 			xSql = xSql & "     , WD_請求処理.Web発行ﾌﾗｸﾞ"
 			xSql = xSql & "     , WD_請求処理.Web発行済ﾌﾗｸﾞ"
+			xSql = xSql & "     , WD_請求処理.ゼロ円請求書ﾌﾗｸﾞ"
 			objConn.execute xSql
 '☆☆☆　Satus表示　☆☆☆☆
 			Call csSetPGSTATUS_Bar(1)
@@ -2438,7 +2451,8 @@ Function afSetData()
 			xSql = xSql & "     , 請求対象年月日T "
 			xSql = xSql & "     , Web発行ﾌﾗｸﾞ "
 			xSql = xSql & "     , Web発行済ﾌﾗｸﾞ "
-			xSql = xSql & "     , 締区分 ) "
+			xSql = xSql & "     , 締区分 "
+			xSql = xSql & "     , ゼロ円請求書ﾌﾗｸﾞ ) "
 			xSql = xSql & "SELECT '" & Session.SessionID & "'"
 			xSql = xSql & "     , '" & apWkTime & "'"
 			xSql = xSql & "     , 6"
@@ -2472,6 +2486,7 @@ Function afSetData()
 			xSql = xSql & "     , IsNull(TBL_請求.Web発行, 0)*2"
 			xSql = xSql & "     , IsNull(TBL_履歴.WEB発行済ﾌﾗｸﾞ, 0)"
 			xSql = xSql & "     , " & apSeikyuType
+			xSql = xSql & "     , IsNull(TBL_履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ, 0)"
 			'*********** ↓From句↓ ***********
 			xSql = xSql & "  FROM (SELECT *"
 			xSql = xSql & "          FROM D_請求"
@@ -3098,7 +3113,8 @@ Function afGetData()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2004/12/22 Ver 001 版数を001とする  by 山村
-'*            : 2009/05/08 Rev 9.5.8 請求対象にﾒｰｶｰを追加、商品数を項目に追加 by 鈴木
+'*           : 2009/05/08 Rev 9.5.8 請求対象にﾒｰｶｰを追加、商品数を項目に追加 by 鈴木
+'*           : Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 	Dim xSql
 
@@ -3121,6 +3137,7 @@ On Error Resume Next
 			xSql = xSql & "     , 請求書番号"
 			xSql = xSql & "     , Web発行ﾌﾗｸﾞ"
 			xSql = xSql & "     , Web発行済ﾌﾗｸﾞ"
+			xSql = xSql & "     , ゼロ円請求書ﾌﾗｸﾞ"
 			xSql = xSql & "  FROM WD_請求処理"
 			xSql = xSql & "     , D_請求ｺﾝﾄﾛｰﾙ"
 			xSql = xSql & " WHERE SESSIONID = '" & Session.SessionID & "'"
@@ -3150,6 +3167,7 @@ On Error Resume Next
 			xSql = xSql & "     , 前月再集計ﾌﾗｸﾞ"
 			xSql = xSql & "     , Web発行ﾌﾗｸﾞ"
 			xSql = xSql & "     , Web発行済ﾌﾗｸﾞ"
+			xSql = xSql & "     , ゼロ円請求書ﾌﾗｸﾞ"
 			xSql = xSql & "  FROM WD_請求処理"
 			xSql = xSql & "     , D_請求ｺﾝﾄﾛｰﾙ"
 			xSql = xSql & " WHERE SESSIONID = '" & Session.SessionID & "'"
@@ -3171,6 +3189,7 @@ On Error Resume Next
 			xSql = xSql & "     , 請求書番号"
 			xSql = xSql & "     , Web発行ﾌﾗｸﾞ"
 			xSql = xSql & "     , Web発行済ﾌﾗｸﾞ"
+			xSql = xSql & "     , ゼロ円請求書ﾌﾗｸﾞ"
 			xSql = xSql & "  FROM WD_請求処理"
 			xSql = xSql & "     , D_請求ｺﾝﾄﾛｰﾙ"
 			xSql = xSql & " WHERE SESSIONID = '" & Session.SessionID & "'"
@@ -3381,6 +3400,7 @@ Sub asEditHTML()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2004/12/22 Ver 001 版数を001とする  by 山村
+'*           : Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 	Dim xIdx
 	Dim xMoney
@@ -3459,7 +3479,10 @@ Sub asEditHTML()
 <%
 		If CInt(apListDat(7,xIdx))=1 Then
 			Response.Write "済"
-		Else
+		ElseIf CInt(apListDat(11,xIdx)) = 1 And apZeroSeikyuSyoStopMonth <= apMonth Then
+			'ゼロ円請求書発行停止年月以降のゼロ円請求書の場合
+			Response.Write "不可"
+		Else			
 			Response.Write "&nbsp;"
 		End If
 %>
@@ -3506,15 +3529,18 @@ Sub asEditHTML()
 						<%'====WEB発行確定====%>
 						<TD WIDTH="10%" align="center">
 <%
-	If apListDat(3,xIdx)<>"" And apListDat(6, xIdx) <= apMonth  Then
+		If apListDat(3,xIdx)<>"" And apListDat(6, xIdx) <= apMonth  Then
 
-		If CInt(apListDat(10,xIdx))=1 or CInt(apListDat(9,xIdx))=0 Then	
-			If CInt(apListDat(10,xIdx))=1 Then
-				Response.Write "済"
-			Else
+			If CInt(apListDat(10,xIdx))=1 or CInt(apListDat(9,xIdx))=0 Then
+				If CInt(apListDat(10,xIdx))=1 Then
+					Response.Write "済"
+				Else
+					Response.Write "&nbsp;"
+				End If
+			ElseIf CInt(apListDat(11,xIdx)) = 1 And apZeroSeikyuSyoStopMonth <= apMonth Then
+				'ゼロ円請求書発行停止年月以降のゼロ円請求書の場合
 				Response.Write "&nbsp;"
-			End If
-		Else
+			Else
 %>
 							
 							<INPUT type="checkbox" name="chkwebhakou" id="chkwebhakou"
@@ -3523,15 +3549,15 @@ Sub asEditHTML()
 								
 <%
 							
-		end if
-	Else
-			If CInt(apListDat(10,xIdx))=1 Then
-				Response.Write "済"
-			Else
-				Response.Write "&nbsp;"
-			End If
+			end if
+		Else
+				If CInt(apListDat(10,xIdx))=1 Then
+					Response.Write "済"
+				Else
+					Response.Write "&nbsp;"
+				End If
 
-	end if
+		end if
 %>
 						
 						</TD>
@@ -3563,6 +3589,7 @@ Sub asEditHTMLSIIRE()
 '*            : 2009/05/08 Rev 9.5.8 商品数を項目に追加 by 鈴木
 '*			  : 2011/05/24 Rev 11.5.24 請求金額の枠が表示されないバグ対応 by 高木
 '*            : Rev 15.3.16  2件目以降の出力時かつ請求書番号無しの場合、請求金額に1件前の請求金額が表示される不具合を修正 by 田坂
+'*            : Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 	Dim xIdx
 	Dim xMoney
@@ -3691,6 +3718,9 @@ Sub asEditHTMLSIIRE()
 <%
 			If CInt(apListDat(13,xIdx))=1 Then
 				Response.Write "済"
+			ElseIf CInt(apListDat(20,xIdx)) = 1 And apZeroSeikyuSyoStopMonth <= apMonth Then
+				'ゼロ円請求書発行停止年月以降のゼロ円請求書の場合
+				Response.Write "不可"
 			Else
 				Response.Write "&nbsp;"
 			End If
@@ -3765,6 +3795,9 @@ Sub asEditHTMLSIIRE()
 				Else
 					Response.Write "&nbsp;"
 				End If
+			ElseIf CInt(apListDat(20,xIdx)) = 1 And apZeroSeikyuSyoStopMonth <= apMonth Then
+				'ゼロ円請求書発行停止年月以降のゼロ円請求書の場合
+				Response.Write "&nbsp;"
 			Else
 %>
 							<INPUT type="checkbox" name="chkwebhakou" id="chkwebhakou"
@@ -3772,15 +3805,15 @@ Sub asEditHTMLSIIRE()
 							
 							
 <%
-		end if
+			end if
 		
-	Else
-				If CInt(apListDat(19,xIdx))=1 Then
-					Response.Write "済"
-				Else
-					Response.Write "&nbsp;"
-				End If		
-	end if
+		Else
+					If CInt(apListDat(19,xIdx))=1 Then
+						Response.Write "済"
+					Else
+						Response.Write "&nbsp;"
+					End If		
+		end if
 %>
 
 
@@ -3849,6 +3882,7 @@ Sub asEditHTMLMAKER()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2009/05/08 Ver 001 版数を001とする  by 鈴木 
+'*           : Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 	Dim xIdx
 	Dim xMoney
@@ -3929,6 +3963,9 @@ Sub asEditHTMLMAKER()
 <%
 		If CInt(apListDat(7,xIdx))=1 Then
 			Response.Write "済"
+		ElseIf CInt(apListDat(11,xIdx)) = 1 And apZeroSeikyuSyoStopMonth <= apMonth Then
+			'ゼロ円請求書発行停止年月以降のゼロ円請求書の場合
+			Response.Write "不可"
 		Else
 			Response.Write "&nbsp;"
 		End If
@@ -3985,6 +4022,9 @@ Sub asEditHTMLMAKER()
 			Else
 				Response.Write "&nbsp;"
 			End If
+		ElseIf CInt(apListDat(11,xIdx)) = 1 And apZeroSeikyuSyoStopMonth <= apMonth Then
+			'ゼロ円請求書発行停止年月以降のゼロ円請求書の場合
+			Response.Write "&nbsp;"
 		Else
 %>
 							<INPUT type="checkbox" name="chkwebhakou" id="chkwebhakou"
