@@ -4664,7 +4664,7 @@ On Error Resume Next
 	End Select
 	xSql = xSql & "     , S_入出荷予定伝票HF.店舗CD"
 	'トーホー様企業と取引のある仕入先が存在フラグかつ受注内容出力単位：食材単位のプレビュー押下時
-    If CStr(Request("hidExistTohoTradeKigyoFlg")) And Cint(Request("Phase")) = P_CON_PHASE_PREVIEW And CInt(Request("rdoJuchuShuturyokuTanni")) = P_CON_SHUTURYOKUTANNI_SHOKUZAI Then
+    If CStr(Request("hidExistTohoTradeKigyoFlg")) And (Cint(Request("Phase")) = P_CON_PHASE_PREVIEW Or Cint(Request("Phase")) = P_CON_PHASE_SELECTPDF) And CInt(Request("rdoJuchuShuturyokuTanni")) = P_CON_SHUTURYOKUTANNI_SHOKUZAI Then
  	    xSql = xSql & "     , CASE WHEN DATALENGTH(M_店舗.店舗名称) > " & P_CON_CHOHYO_TENPONANE_MAXLENGTH & " AND ISNULL(S_ﾄｰﾎｰ発注伝票付加情報HF.直送先名称,'') <> '' "
 	    xSql = xSql & "            THEN CONVERT(VARCHAR("& P_CON_CHOHYO_TENPONANE_MAXLENGTH & "),M_店舗.店舗名称) + '...'"
 	    xSql = xSql & "            ELSE M_店舗.店舗名称 " 
@@ -4745,7 +4745,7 @@ On Error Resume Next
 	    xSql = xSql & "     , ISNULL(S_ﾄｰﾎｰ発注伝票付加情報HF.伝票種別,0) AS 伝票種別 "
 	    xSql = xSql & "     , ISNULL(S_ﾄｰﾎｰ発注伝票付加情報HF.直送先名称,'') AS 直送先名"
 	    xSql = xSql & "     , ISNULL(S_ﾄｰﾎｰ発注伝票付加情報HF.直送備考,'') AS 直送備考 "
-    Elseif CStr(Request("hidExistTohoTradeKigyoFlg")) And Cint(Request("Phase")) = P_CON_PHASE_PREVIEW And CInt(Request("rdoJuchuShuturyokuTanni")) = P_CON_SHUTURYOKUTANNI_SHOKUZAI Then
+    Elseif CStr(Request("hidExistTohoTradeKigyoFlg")) And (Cint(Request("Phase")) = P_CON_PHASE_PREVIEW Or Cint(Request("Phase")) = P_CON_PHASE_SELECTPDF) And CInt(Request("rdoJuchuShuturyokuTanni")) = P_CON_SHUTURYOKUTANNI_SHOKUZAI Then
 	    xSql = xSql & "     , ISNULL(S_ﾄｰﾎｰ発注伝票付加情報HF.伝票種別,0) AS 伝票種別 "
 	    xSql = xSql & "     , CASE WHEN DATALENGTH(ISNULL(S_ﾄｰﾎｰ発注伝票付加情報HF.直送先名称,'')) > " & P_CON_CHOHYO_CHOKUSOUSAKI_MAXLENGTH
 	    xSql = xSql & "            THEN CONVERT(VARCHAR(" & P_CON_CHOHYO_CHOKUSOUSAKI_MAXLENGTH & "),ISNULL(S_ﾄｰﾎｰ発注伝票付加情報HF.直送先名称,'')) + '...' "
