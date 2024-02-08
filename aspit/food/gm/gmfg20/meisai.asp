@@ -786,6 +786,12 @@ sub asFiledHTML()
 	'HTML作成
 Dim apstrSelected(31)	'選択用配列
 
+    '複写登録の場合は利用規約ページ表示区分を変更
+	if agintPhase = 4 then
+        if cint(aglngRiyoKiyakuKubun) = 2 then
+            aglngRiyoKiyakuKubun = 1
+        end if
+	end if 
 
 %>
 	<%	if aglngAspitMakerCd_S <> "" then %>
