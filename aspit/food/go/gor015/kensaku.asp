@@ -8,6 +8,7 @@
 '*  機能概要        : 検索画面を表示
 '*  備考            :
 '*  更新履歴        : 2023/06/27 Ver 23.6.27 V2A9-72 FC請求の適格請求書対応（s-1017） by 阿部
+'*                  : 2024/02/05 Ver 24.2.5 V2A9-862 FC請求の適格請求書対応（２次）（s-1264） by 阿部
 '************************************************************************
 %>
 <%
@@ -16,6 +17,7 @@
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../../common/include.asp"-->
+<!--#INCLUDE FILE="../../common/putlog.asp" -->
 
 <html>
 <head>
@@ -66,16 +68,19 @@ Sub asMakeHTML
 '*  戻り値      : 無し
 '*  備考        :
 '*  更新履歴    : 2023/06/27 Ver 23.6.27 V2A9-72 FC請求の適格請求書対応（s-1017） by 阿部
+'*              : 2024/02/05 Ver 24.2.5 V2A9-862 FC請求の適格請求書対応（２次）（s-1264） by 阿部
 '************************************************************************
 Dim apSystemDate	' システム日時"YYYY/MM/DD HH:MM:SS"
 Dim apstrYear		' 対象年（システム日時-1ヶ月）
 Dim apstrMonth		' 対象月（システム日時-1ヶ月）
 Dim xIdx			' 一時INDEX
+Dim xHidTenpoExist  ' M_FC管理2023に請求書出力単位が店舗単位のレコードが存在するか
+
+    xHidTenpoExist = 0
 	apSystemDate = Now()
 	apstrYear = Year(DateAdd("m", -1, apSystemDate))
 	apstrMonth = Month(DateAdd("m", -1, apSystemDate))
 %>
-
 <script Language="JavaScript">
 <!--
 // 初期化処理
@@ -273,6 +278,33 @@ function csGetDayname(){
 			＊<input type="text" name="txtKigyoNm" style="WIDTH: 145px">＊
 		</td>
 	</tr>
+<%
+    If afCheckFcKanriTenpoExist = True Then
+        'M_FC管理2023_店舗単位が存在する場合のみ店舗ｺｰﾄﾞ/店舗名称入力欄を生成
+        xHidTenpoExist = 1
+%>   
+    <tr HEIGHT="24px">
+		<td NOWRAP>
+			<font color="white">店舗ｺｰﾄﾞ</font>
+		</td>
+		<td NOWRAP colspan="2">
+			<input type="text" name="txtTenpoCdFrom" maxlength="8" style="WIDTH: 75px; text-ALIGN:right">
+			～
+			<input type="text" name="txtTenpoCdTo" maxlength="8" style="WIDTH: 75px; text-ALIGN:right">
+		</td>
+	</tr>
+	<tr HEIGHT="24px">
+		<td NOWRAP>
+			<font color="white">店舗名称</font>
+		</td>
+		<td NOWRAP colspan="2">
+			＊<input type="text" name="txtTenpoNm" style="WIDTH: 145px">＊
+		</td>
+	</tr>
+<%
+    End If
+%>
+    <input type="hidden" name="hidTenpoExist" value="<% =xHidTenpoExist %>">
 	<tr HEIGHT="24px">
 		<td NOWRAP>
 			<font color="white">請求書番号</font>
@@ -333,5 +365,51 @@ function csGetDayname(){
 </html>
 <%
 end sub
+
+
+Function afCheckFcKanriTenpoExist
+'************************************************************************
+'*  関数名      : Sub asCheckFcKanriTenpoExist()
+'*  版数        : 001
+'*  機能概要    : M_FC管理2023に請求書出力単位が店舗単位のデータが存在し、
+'*              : M_FC管理2023_店舗単位に紐付いたデータが存在するか
+'*  引数        : 無し
+'*  戻り値      : True: 存在する False: 存在しない
+'*  備考        :
+'*  更新履歴    : 2024/02/05 Ver 24.2.5 V2A9-862 FC請求の適格請求書対応（２次）（s-1264） by 阿部
+'************************************************************************
+Dim xSql    'SQL文
+Dim xResult
+
+	afCheckFcKanriTenpoExist = false
+	
+	'SQL文
+    xSql = " SELECT * FROM M_FC管理2023"
+    xSql = xSql & " WHERE"
+    xSql = xSql & "   EXISTS ("
+    xSql = xSql & "     SELECT"
+    xSql = xSql & "        企業CD"
+    xSql = xSql & "      , FCｵｰﾅｰ企業CD"
+    xSql = xSql & "     FROM M_FC管理2023_店舗単位"
+    xSql = xSql & "     WHERE M_FC管理2023_店舗単位.企業CD = M_FC管理2023.企業CD"
+    xSql = xSql & "       AND M_FC管理2023_店舗単位.FCｵｰﾅｰ企業CD = M_FC管理2023.FCｵｰﾅｰ企業CD"
+    xSql = xSql & "       AND M_FC管理2023_店舗単位.企業CD = " & Session("wk_ComCD")
+    xSql = xSql & "   )"
+    xSql = xSql & " AND 請求書出力単位 = 1"
+
+	Select Case cfGetSearchData(xSql,xResult,True)
+	Case SQL_NG
+	    'エラー時の処理
+		'Call asDisplayMsg(1100)
+		Call csOutputLogTxt(err.number, "afExistsWorkDataByKigyoTenpoShiiresaki(crw.asp):" & err.Description & "【SQL】" & xSql, "Error","gor015")
+		Exit Function
+	Case SQL_DATA_NONE
+	    'データ無しの場合
+		Exit Function
+	End Select
+	
+	afCheckFcKanriTenpoExist = true
+
+End Function
 %>
 

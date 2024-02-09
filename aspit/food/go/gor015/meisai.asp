@@ -7,6 +7,7 @@
 '*  機能概要    : 検索結果表示
 '*  備考        :
 '*  更新履歴    : 2023/06/27 Ver 23.6.27 V2A9-72 FC請求の適格請求書対応（s-1017） by 阿部
+'*              : 2024/02/05 Ver 24.2.5 V2A9-862 FC請求の適格請求書対応（２次）（s-1264） by 阿部
 '************************************************************************
 %>
 <%
@@ -41,6 +42,7 @@ Dim agSeikyushoResult	'請求書データ検索結果戻り値
 Dim agSeikyushoCount	'請求書データレコード数(OUT)
 Dim agSeikyushoTbl()	'請求書データ格納テーブル(OUT)
 Dim agRcdNumber			'検索開始レコード位置(IN/OUT)
+Dim apIntTenpoExist     'M_FC管理2023に請求書出力単位が店舗単位のレコードが存在するか
 	
 	call asMain()
 	
@@ -61,6 +63,7 @@ Sub asMain
 	' Request変数取得
 	agintHyoujiKensu = afGetRequestInt("selHyoujiKensuList", 5, 25)
 	agstrSysDateTime = Request("hidDateTime")
+    apIntTenpoExist = Request("hidTenpoExist")
 	if agstrSysDateTime = "" then
 		agstrSysDateTime = cfSetDatetime()
 	end if
@@ -269,6 +272,17 @@ function allClear() {
 	<colgroup ALIGN="center" WIDTH="30px" BGCOLOR="<% = GO_TABLE_FIELD %>"></colgroup>
 	<colgroup ALIGN="right" WIDTH="75px" BGCOLOR="<% = GO_TABLE_FIELD %>"></colgroup>
     <colgroup ALIGN="left" BGCOLOR="<% = GO_TABLE_FIELD %>"></colgroup>
+
+<%
+    If apIntTenpoExist = 1 Then
+    'M_FC管理2023に請求書出力単位が店舗単位のレコードが存在する場合のみ店舗ｺｰﾄﾞ・店舗名称を表示
+%>
+	    <colgroup ALIGN="right" WIDTH="75px" BGCOLOR="<% = GO_TABLE_FIELD %>"></colgroup>
+	    <colgroup ALIGN="right" WIDTH="100px" BGCOLOR="<% = GO_TABLE_FIELD %>"></colgroup>
+<%
+    End If
+%>
+
 	<colgroup ALIGN="right" WIDTH="75px" BGCOLOR="<% = GO_TABLE_FIELD %>"></colgroup>
 	<colgroup ALIGN="right" WIDTH="75px" BGCOLOR="<% = GO_TABLE_FIELD %>"></colgroup>
 	<colgroup ALIGN="right" WIDTH="75px" BGCOLOR="<% = GO_TABLE_FIELD %>"></colgroup>
@@ -283,6 +297,18 @@ function allClear() {
         <td ALIGN="center">
 			<font color="white">名称</font>
 		</td>
+<%
+        If apIntTenpoExist = 1 Then
+%>
+            <td ALIGN="center">
+			    <font color="white">店舗ｺｰﾄﾞ</font>
+		    </td>
+            <td ALIGN="center">
+			    <font color="white">店舗名称</font>
+		    </td>
+<%
+        End If
+%>
         <td ALIGN="center">
 			<font color="white">締年月</font>
 		</td>
@@ -320,8 +346,18 @@ function allClear() {
 		<td>
 		    <% = agSeikyushoTbl(4,xIdx) %>
 		</td>
-
-        
+<%
+        If apIntTenpoExist = 1 Then
+%>
+            <td><!--店舗ｺｰﾄﾞ-->
+                 <% = agSeikyushoTbl(10,xIdx) %> 
+		    </td>
+            <td><!--店舗名称-->
+                <% = agSeikyushoTbl(11,xIdx) %>
+		    </td>
+<%
+        End If
+%>
 		<td><!--締年月-->
 		    <% = agSeikyushoTbl(2,xIdx) %>
 		</td>
@@ -401,28 +437,26 @@ function afCreateWkData
 '*  戻り値      : True:成功、False:エラー発生
 '*  備考        :
 '*  更新履歴    : 2023/06/27 Ver 23.6.27 V2A9-72 FC請求の適格請求書対応（s-1017） by 阿部
+'*              : 2024/02/05 Ver 24.2.5 V2A9-862 FC請求の適格請求書対応（２次）（s-1264） by 阿部
 '************************************************************************
 'Request変数
 Dim apstrYYYYMMFrom		'請求年月From
 Dim apstrYYYYMMTo		'請求年月To
 Dim aplngKigyoCdFrom	'企業ｺｰﾄﾞFrom
 Dim aplngKigyoCdTo		'企業ｺｰﾄﾞTo
+
+Dim apstrTenpoNm		'店舗名称
+Dim aplngTenpoCdFrom	'店舗ｺｰﾄﾞFrom
+Dim aplngTenpoCdTo		'店舗ｺｰﾄﾞTo
+
 Dim apstrKigyoNm		'企業名称
 Dim aplngSeikyuCdFrom	'請求書番号From
 Dim aplngSeikyuCdTo		'請求書番号To
-Dim apintDenpyoTani		'伝票出力単位
-Dim apintHeader  		'2頁目以降のﾍｯﾀﾞｰ
 Dim apstrPreview        '発行日
-Dim apintGokeiHiduke	'合計出力単位（日付）
-Dim apintGokeiShiire	'合計出力単位（仕入先）
-Dim apintGokeiTenpo		'合計出力単位（店舗）
-Dim apintPageNyukin		'改頁条件（入金）
-Dim apintPageTenpo		'改頁条件（店舗）
-Dim apintPageSiiresaki	'改頁条件（仕入先）
-Dim apintPageSaisyukei	'改頁条件（最終計）
-Dim xPageKey		'改頁Key
+
 Dim xSql			'SQL文
 Dim xRecCont		'処理レコード数
+Dim xAllSearch      '店舗ｺｰﾄﾞ・店舗名称に検索条件が入っているか
 	
 	afCreateWkData = false
 	
@@ -446,6 +480,26 @@ Dim xRecCont		'処理レコード数
 		aplngKigyoCdTo = 99999999
 	end if
 	apstrKigyoNm = Request("txtKigyoNm")
+
+    
+    If apIntTenpoExist = 1 Then
+    'M_FC管理2023_店舗単位にデータが存在する
+        aplngTenpoCdFrom = Request("txtTenpoCdFrom")
+        aplngTenpoCdTo = Request("txtTenpoCdTo")
+        apstrTenpoNm = Request("txtTenpoNm")
+
+        If aplngTenpoCdFrom = "" And aplngTenpoCdTo = "" And apstrTenpoNm = ""  Then
+            xAllSearch = True
+        End If
+
+	    if Not(IsNumeric(aplngTenpoCdFrom)) then
+		    aplngTenpoCdFrom = 1
+	    end if
+	    if Not(IsNumeric(aplngTenpoCdTo)) then
+		    aplngTenpoCdTo = 9999
+	    end if
+    End If
+
 	aplngSeikyuCdFrom = Request("txtSeikyuCdFrom")
 	if Not(IsNumeric(aplngSeikyuCdFrom)) then
 		aplngSeikyuCdFrom = 0
@@ -458,16 +512,40 @@ Dim xRecCont		'処理レコード数
 	if apstrPreview = "" then
 		apstrPreview = Request("selPreviewYear") & "/" & Right("00" & Request("selPreviewMonth"),2) & "/" & Right("00" & Request("selPreviewDay"),2)
 	end if
-	
+
 	'SQL文
 	xSql = "INSERT INTO SVO_FC請求書再発行2023 "
-	xSql = xSql & "(SESSIONID,作成日時,請求年月,FCｼﾞｰ企業CD,請求書名称,請求書番号,請求金額 "
-	xSql = xSql & ",出力区分,発行日,請求書区分) "
+	xSql = xSql & "(SESSIONID"
+    xSql = xSql & " ,作成日時"
+    xSql = xSql & " ,請求年月"
+    xSql = xSql & " ,FCｼﾞｰ企業CD"
+    xSql = xSql & " ,請求書名称"
+    xSql = xSql & " ,請求書番号"
+    xSql = xSql & " ,請求金額"
+    xSql = xSql & " ,出力区分"
+    xSql = xSql & " ,発行日"
+	xSql = xSql & " ,請求書区分"
+
+    If apIntTenpoExist = 1 Then
+        xSql = xSql & " ,店舗CD"
+        xSql = xSql & " ,店舗名称"
+    End If
+
+    xSql = xSql & " ) "
 	xSql = xSql & "SELECT '" & Session.SessionID & "' AS SESSIONID"
 	xSql = xSql & ", '" & agstrSysDateTime & "' AS 作成日時"
 	xSql = xSql & ", LEFT(請求締日, 7) AS 請求年月"
 	xSql = xSql & ", O_FC請求書2023.[FCｵｰﾅｰ企業CD] AS [FCｼﾞｰ企業CD]"
-	xSql = xSql & ", ISNULL(W_FC管理.請求書名称, W_企業.企業名称) AS 請求書名称"
+   
+    If apIntTenpoExist = 1 Then
+        xSql = xSql & ", CASE 請求書情報設定使用区分"
+        xSql = xSql & "   WHEN 1 THEN W_FC管理_店舗単位.店舗請求書名称 "
+        xSql = xSql & "   ELSE ISNULL(W_FC管理.請求書名称, W_企業.企業名称) "
+        xSql = xSql & "  END AS 請求書名称"
+    Else
+        xSql = xSql & ", ISNULL(W_FC管理.請求書名称, W_企業.企業名称) AS 請求書名称"
+    End If
+
 	xSql = xSql & ", 請求書番号"
 	xSql = xSql & ", 今回請求金額 + 今回請求消費税額 AS 請求金額"
 	if agintPhase = "9" then
@@ -477,22 +555,57 @@ Dim xRecCont		'処理レコード数
 	end if
 	xSql = xSql & ",'" & apstrPreview & "' AS 発行日"
     xSql = xSql & ", O_FC請求書2023.請求書区分"
+
+    If apIntTenpoExist = 1 Then
+        xSql = xSql & " ,O_FC請求書2023.店舗CD"
+        xSql = xSql & " ,M_店舗.店舗名称"
+    End If
+
 	xSql = xSql & " FROM O_FC請求書2023"
 	xSql = xSql & " LEFT JOIN (SELECT 企業CD,企業名称 FROM M_企業) W_企業"
 	xSql = xSql & " ON O_FC請求書2023.[FCｵｰﾅｰ企業CD] = W_企業.企業CD"
-	xSql = xSql & " LEFT JOIN (SELECT [FCｵｰﾅｰ企業CD],CASE 請求書名称 WHEN '' THEN NULL ELSE 請求書名称 END AS 請求書名称"
-	xSql = xSql & " FROM M_FC管理2023 WHERE 企業CD = " & Session("wk_ComCD")
+	xSql = xSql & " LEFT JOIN (SELECT [FCｵｰﾅｰ企業CD]"
+    xSql = xSql & "  ,CASE 請求書名称 WHEN '' THEN NULL ELSE 請求書名称 END AS 請求書名称"
+    xSql = xSql & " FROM M_FC管理2023 WHERE 企業CD = " & Session("wk_ComCD")
 	xSql = xSql & ") W_FC管理"
 	xSql = xSql & " ON O_FC請求書2023.[FCｵｰﾅｰ企業CD] = W_FC管理.[FCｵｰﾅｰ企業CD]"
-	xSql = xSql & " "
-	xSql = xSql & "WHERE O_FC請求書2023.企業CD = " & Session("wk_ComCD")
+    
+    'TODO 請求書情報設定使用区分は定数化？
+    If apIntTenpoExist = 1 Then
+        xSql = xSql & " LEFT JOIN ( "
+        xSql = xSql & "    SELECT"
+        xSql = xSql & "       企業CD"
+        xSql = xSql & "     , FCｵｰﾅｰ企業CD"
+        xSql = xSql & "     , 店舗CD"
+        xSql = xSql & "     , 請求書名称 AS 店舗請求書名称 "
+        xSql = xSql & "     , 請求書情報設定使用区分 "
+        xSql = xSql & "    FROM M_FC管理2023_店舗単位"
+        xSql = xSql & "    WHERE 請求書情報設定使用区分 = 1 "
+        xSql = xSql & " ) W_FC管理_店舗単位 "
+        xSql = xSql & " ON O_FC請求書2023.企業CD = W_FC管理_店舗単位.企業CD "
+        xSql = xSql & " AND O_FC請求書2023.FCｵｰﾅｰ企業CD = W_FC管理_店舗単位.FCｵｰﾅｰ企業CD "
+        xSql = xSql & " AND O_FC請求書2023.店舗CD = W_FC管理_店舗単位.店舗CD"
+
+        xSql = xSql & " LEFT JOIN M_店舗"
+        xSql = xSql & "   ON O_FC請求書2023.企業CD = M_店舗.企業CD"
+        xSql = xSql & "   AND O_FC請求書2023.FCｵｰﾅｰ企業CD = M_店舗.FCｵｰﾅｰ企業CD"
+        xSql = xSql & "   AND O_FC請求書2023.店舗CD = M_店舗.店舗CD"
+        'TODO M_店舗のFCｻﾞｰ企業CDに企業CDが、企業CDにはFCジー企業CDが入っている奴はどうする？？？      
+    End If
+
+	xSql = xSql & " WHERE O_FC請求書2023.企業CD = " & Session("wk_ComCD")
 	xSql = xSql & " AND LEFT(請求締日, 7) >= '" & apstrYYYYMMFrom & "'"
 	xSql = xSql & " AND LEFT(請求締日, 7) <= '" & apstrYYYYMMTo & "'"
 	xSql = xSql & " AND O_FC請求書2023.[FCｵｰﾅｰ企業CD] >= " & aplngKigyoCdFrom
 	xSql = xSql & " AND O_FC請求書2023.[FCｵｰﾅｰ企業CD] <= " & aplngKigyoCdTo
 	if apstrKigyoNm <> "" then
 		xSql = xSql & " AND (ISNULL(W_FC管理.請求書名称,'')='' AND 企業名称 LIKE '%" & apstrKigyoNm & "%'"
-		xSql = xSql & " OR ISNULL(W_FC管理.請求書名称,'')<>'' AND W_FC管理.請求書名称 LIKE '%" & apstrKigyoNm & "%')"
+		xSql = xSql & " OR ISNULL(W_FC管理.請求書名称,'')<>'' AND W_FC管理.請求書名称 LIKE '%" & apstrKigyoNm & "%'"
+        If apIntTenpoExist = 1 Then
+            'TODO これだと、店舗単位の請求書名称を使用する場合でも、企業の請求書名に合致していれば検索結果に出てしまう
+            xSql = xSql & " OR ISNULL(W_FC管理_店舗単位.店舗請求書名称,'')<>'' AND W_FC管理_店舗単位.店舗請求書名称 LIKE '%" & apstrKigyoNm & "%'"
+        End If
+        xSql = xSql & ")"
 	end if
 	xSql = xSql & " AND 請求書番号 >= " & aplngSeikyuCdFrom
 	xSql = xSql & " AND 請求書番号 <= " & aplngSeikyuCdTo
@@ -501,6 +614,19 @@ Dim xRecCont		'処理レコード数
 	else
 		xSql = xSql & " AND 発行区分 = 1"
 	end if
+
+    If apIntTenpoExist = 1 Then
+        If xAllSearch Then
+            '店舗名称、店舗CDに検索条件が無い場合、全ての店舗CDの請求書を検索対象とする
+            xSql = xSql & " AND O_FC請求書2023.店舗CD >= 0"
+        Else 
+            xSql = xSql & " AND O_FC請求書2023.店舗CD >= " & aplngTenpoCdFrom
+        End If     
+        xSql = xSql & " AND O_FC請求書2023.店舗CD <= " & aplngTenpoCdTo
+        If apstrTenpoNm <> "" then
+		    xSql = xSql & " AND M_店舗.店舗名称 LIKE '%" & apstrTenpoNm & "%'"
+	    End If
+    End If
 	
 	objConn.EXECUTE xSql,xRecCont
 	if err<>0 then
