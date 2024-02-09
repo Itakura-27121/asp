@@ -5806,7 +5806,11 @@ Function afDownLoad()
 	xSql = xSql & "     CASE"
 	xSql = xSql & "     WHEN EXISTS ( " & xSubQueryGyoshaSetteiSql & ")"
 	xSql = xSql & "       THEN M_受注照会DL項目設定.項目ID"
-	xSql = xSql & "       ELSE 標準項目区分"
+	If CStr(Request("hidExistTohoTradeKigyoFlg")) Then
+		xSql = xSql & "       ELSE CASE WHEN 標準項目区分 IN (1,2) THEN 1 ELSE 0 END"
+	Else
+		xSql = xSql & "       ELSE 標準項目区分"
+	End If	
 	xSql = xSql & "       END"
 	xSql = xSql & "   ) = ("
 	xSql = xSql & "     CASE"
@@ -5815,9 +5819,6 @@ Function afDownLoad()
 	xSql = xSql & "       ELSE 1"
 	xSql = xSql & "       END"
 	xSql = xSql & "   )"
-    If CStr(Request("hidExistTohoTradeKigyoFlg")) Then
-		xSql = xSql & "   OR 標準項目区分 = 2 "
-    End If
 	
 	'ここまでで、CSV出力する項目をとってくるSQLが出来るので、変数へ保存
 	xSubQueryCSVOutPutKoumoku = xSql
