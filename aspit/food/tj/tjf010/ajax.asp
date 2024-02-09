@@ -5815,6 +5815,9 @@ Function afDownLoad()
 	xSql = xSql & "       ELSE 1"
 	xSql = xSql & "       END"
 	xSql = xSql & "   )"
+    If CStr(Request("hidExistTohoTradeKigyoFlg")) Then
+		xSql = xSql & "   OR 標準項目区分 = 2 "
+    End If
 	
 	'ここまでで、CSV出力する項目をとってくるSQLが出来るので、変数へ保存
 	xSubQueryCSVOutPutKoumoku = xSql
@@ -5863,6 +5866,10 @@ Function afDownLoad()
 	xSql = xSql & "  MNT_受注照会DL項目 "
 	xSql = xSql & "  LEFT JOIN ( " & xSubQueryCSVOutPutKoumoku & " ) CSV出力項目"
 	xSql = xSql & "    ON MNT_受注照会DL項目.項目ID = CSV出力項目.項目ID"
+    If not CStr(Request("hidExistTohoTradeKigyoFlg")) Then
+	    xSql = xSql & " WHERE"
+		xSql = xSql & "     標準項目区分 <> 2 "
+    End If
 	xSql = xSql & " ORDER BY"
 	xSql = xSql & "  CASE"
 	xSql = xSql & "    WHEN EXISTS ( " & xSubQueryGyoshaSetteiSql & ")"
