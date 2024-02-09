@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Revision 23.11.10 -->
+<!-- Revision 24.2.5 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -15,6 +15,7 @@
 '*  備考        : 2023/06/27 PHP化予定であったが、一時的にGOR010を流用し適格請求書対応としてGOR015を作成 廃止予定 by 阿部
 '*  更新履歴    : 2023/06/27 Ver 23.6.27 V2A9-72 FC請求の適格請求書対応（s-1017） by 阿部
 '*              : Rev 23.11.10 【保守対応】V2A9-974 【FC請求】課金対象仕入先で紐づいていない仕入先が請求書に表示される(help-10498) by tamura
+'*              : 2024/02/05 Ver 24.2.5 V2A9-862 FC請求の適格請求書対応（２次）（s-1264） by 阿部
 '************************************************************************
 %>
 <html>
@@ -46,7 +47,7 @@ Sub asMain()
 	'使用可能ユーザであるかどうかチェック
 	Call csCheckUseFunction(SESSION("PROCID"))
 %>
-<frameset rows="190px,*" frameborder="YES" border="1" framespacing="1" cols="*">
+<frameset rows="230px,*" frameborder="YES" border="1" framespacing="1" cols="*">
 	<frameset cols="*,440px,120px" frameborder="YES" border="1" framespacing="1" cols="*">
 		<!--タイトル部分のファイル指定(上左)-->
 		<frame name="fraTitle" scrolling="no" src="title.asp" marginheight="5px" marginwidth="5px">
