@@ -51,9 +51,9 @@
 history.forward();
 
 var subWin;
-function ajPopWin(jNo){
+function ajPopWin(jNo, apWkTime){
 	asWindowClose();
-	subWin = window.open('pop.asp?hidNo='+jNo+'&hidKbn='+<%=Request("rdoSeikyu") %>+'&hidMonth='+<%=Request("selYear") & Request("selMonth")%>,'winMeisai','Width=600,Height=710,toolbar=no,menubar=no,scrollbars=1,status=no,location=no,resizable=yes');
+	subWin = window.open('pop.asp?hidNo='+jNo+'&hidKbn='+<%=Request("rdoSeikyu") %>+'&hidMonth='+<%=Request("selYear") & Request("selMonth")%>+'&apWkTime='+apWkTime,'winMeisai','Width=600,Height=710,toolbar=no,menubar=no,scrollbars=1,status=no,location=no,resizable=yes');
 	subWin.moveTo(0,0);
 }
 
@@ -3264,6 +3264,7 @@ Sub asEditHTMLHed()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2004/12/22 Ver 001 版数を001とする  by 山村
+'*  　　　　　: Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 	Dim xButtonNext
 	Dim xButtonBack
@@ -3352,7 +3353,9 @@ function cfChangeAllCheckbox(vFlg) {
 							<INPUT type="hidden" name="rdoSeikyu" value="<%=apSeikyuFlg%>">
 							<INPUT type="hidden" name="selYear" value="<%=Request("selYear")%>">
 							<INPUT type="hidden" name="selMonth" value="<%=Request("selMonth")%>">
-							<INPUT type="hidden" name="hidWkTime" value="<%=apWkTime%>"></td>
+							<INPUT type="hidden" name="hidWkTime" value="<%=apWkTime%>">
+							<INPUT type="hidden" name="hidZeroSeikyuSyoStopMonth" value="<%=Request("hidZeroSeikyuSyoStopMonth")%>">
+						</TD>
 						<TD width="25%" align="right"><%=xButtonBack%></TD>
 						<TD NOWRAP align="center" width="40%">
 							<TABLE align="center" border="1" cellPadding="0" cellSpacing="0" width="100%">
@@ -3448,8 +3451,8 @@ Sub asEditHTML()
 		If apListDat(3,xIdx)<>"" And apListDat(6, xIdx) <= apMonth  Then
 			'請求額があり、今回締年月が検索年月以降の場合
 			if CInt(apListDat(10,xIdx)) = 0 then
-				xMoney="<a href='Javascript:ajPopWin(" & apListDat(8,xIdx) & ")'>" & FormatNumber(apListDat(3,xIdx),0,-1,0,-1) & "</a>"
-				xSeikyusyo="<a href='Javascript:ajPopWin(" & apListDat(8,xIdx) & ")'>" & apListDat(8, xIdx) & "</a>"
+				xMoney="<a href='Javascript:ajPopWin(" & apListDat(8,xIdx) & "," & """" & apWkTime & """" & ")'>" & FormatNumber(apListDat(3,xIdx),0,-1,0,-1) & "</a>"
+				xSeikyusyo="<a href='Javascript:ajPopWin(" & apListDat(8,xIdx) & "," & """" & apWkTime & """" & ")'>" & apListDat(8, xIdx) & "</a>"
 				xColor=GD_TABLE_FIELD
 			else
 				xMoney=FormatNumber(apListDat(3,xIdx),0,-1,0,-1)
@@ -3678,8 +3681,8 @@ Sub asEditHTMLSIIRE()
 			Else
 			
 				If CInt(apListDat(19,xIdx)) = 0 Then
-					xMoney     = "<a href='Javascript:ajPopWin(" & apListDat(14,xIdx) & ")'>" & FormatNumber(apListDat(9,xIdx),0,-1,0,-1) & "</a>"
-					xSeikyusyo = "<a href='Javascript:ajPopWin(" & apListDat(14,xIdx) & ")'>" & apListDat(14,xIdx) & "</a>"
+					xMoney     = "<a href='Javascript:ajPopWin(" & apListDat(14,xIdx) & "," & """" & apWkTime & """" & ")'>" & FormatNumber(apListDat(9,xIdx),0,-1,0,-1) & "</a>"
+					xSeikyusyo = "<a href='Javascript:ajPopWin(" & apListDat(14,xIdx) & "," & """" & apWkTime & """" & ")'>" & apListDat(14,xIdx) & "</a>"
 					
 				else
 					xMoney     = FormatNumber(apListDat(9,xIdx),0,-1,0,-1)
@@ -3930,8 +3933,8 @@ Sub asEditHTMLMAKER()
 		If apListDat(3,xIdx)<>"" And apListDat(6, xIdx) <= apMonth  Then
 			'請求額があり、今回締年月が検索年月以降の場合
 			If  CInt(apListDat(10,xIdx))= 0 Then
-				xMoney="<a href='Javascript:ajPopWin(" & apListDat(8,xIdx) & ")'>" & FormatNumber(apListDat(3,xIdx),0,-1,0,-1) & "</a>"
-				xSeikyusyo="<a href='Javascript:ajPopWin(" & apListDat(8,xIdx) & ")'>" & apListDat(8, xIdx) & "</a>"
+				xMoney="<a href='Javascript:ajPopWin(" & apListDat(8,xIdx) & "," & """" & apWkTime & """" & ")'>" & FormatNumber(apListDat(3,xIdx),0,-1,0,-1) & "</a>"
+				xSeikyusyo="<a href='Javascript:ajPopWin(" & apListDat(8,xIdx) & "," & """" & apWkTime & """" & ")'>" & apListDat(8, xIdx) & "</a>"
 				xColor=GD_TABLE_FIELD
 			else
 				
