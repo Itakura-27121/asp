@@ -519,6 +519,8 @@ Function cfGetSelectedTenpoSubQuery_ShiiresakiE2(ByVal vintMstReferType, ByVal v
         xSql = xSql & " LEFT JOIN [M_企業仕入先] WITH(NOLOCK)"
 		xSql = xSql & " ON [M_企業仕入先].[企業CD] = [M_店舗仕入先選択].[企業CD]"
 		xSql = xSql & " AND [M_企業仕入先].[仕入先CD] = [M_店舗仕入先選択].[仕入先CD]"
+        xSql = xSql & " LEFT JOIN [M_仕入先] WITH(NOLOCK)"
+		xSql = xSql & " ON [M_仕入先].[仕入先CD] = [M_店舗仕入先選択].[仕入先CD]"
 		xSql = xSql & " WHERE [M_店舗仕入先選択].[仕入先CD] = ?"
 		xSql = xSql & " AND [M_店舗仕入先選択].[店舗CD] > 0"
 		Call rParameterList.AddNumeric(vlngLogonShiiresakiCd, 8, 0)	'仕入先CD…Numeric(8, 0)
@@ -540,7 +542,7 @@ Function cfGetSelectedTenpoSubQuery_ShiiresakiE2(ByVal vintMstReferType, ByVal v
     			xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] = ?)"
     			Call rParameterList.AddNumeric(vintLogonEigyoshoCd, 4, 0)	'営業所CD…Numeric(4, 0)
     		Else
-    			xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] IS NULL)"
+    			xSql = xSql & " AND ([M_仕入先].[営業所無しユーザ全営業所操作フラグ] = 1 OR [M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] IS NULL)"
     		End If
         End If
 		If InStr("," & Trim(CStr(vstrSelectedTenpoCd)) & ",", ",0,") = 0 Then
@@ -610,6 +612,8 @@ Function cfGetSelectedTenpoSubQuery_ShiiresakiE2(ByVal vintMstReferType, ByVal v
 		xSql = xSql & " LEFT JOIN [M_店舗詳細] WITH(NOLOCK)"
 		xSql = xSql & " ON [M_店舗詳細].[企業CD] = [M_店舗].[企業CD]"
 		xSql = xSql & " AND [M_店舗詳細].[店舗CD] = [M_店舗].[店舗CD]"
+        xSql = xSql & " LEFT JOIN [M_仕入先] WITH(NOLOCK)"
+		xSql = xSql & " ON [M_仕入先].[仕入先CD] = [M_店舗仕入先選択].[仕入先CD]"
 		xSql = xSql & " WHERE [M_店舗仕入先選択].[仕入先CD] = ?"
 		xSql = xSql & " AND [M_店舗仕入先選択].[店舗CD] > 0"
 		Call rParameterList.AddNumeric(vlngLogonShiiresakiCd, 8, 0)	'仕入先CD…Numeric(8, 0)
@@ -631,7 +635,7 @@ Function cfGetSelectedTenpoSubQuery_ShiiresakiE2(ByVal vintMstReferType, ByVal v
     			xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] = ?)"
     			Call rParameterList.AddNumeric(vintLogonEigyoshoCd, 4, 0)	'営業所CD…Numeric(4, 0)
     		Else
-    			xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] IS NULL)"
+    			xSql = xSql & " AND ([M_仕入先].[営業所無しユーザ全営業所操作フラグ] = 1 OR [M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] IS NULL)"
     		End If
         End If
 		If InStr("," & Trim(CStr(vstrSelectedTenpoCd)) & ",", ",0,") = 0 Then
