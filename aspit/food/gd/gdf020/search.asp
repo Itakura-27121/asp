@@ -103,7 +103,7 @@ Sub Main()
 	
 On Error Resume Next
 	
-	xSql = " SELECT 企業今回締年月,取引先今回締年月,ﾒｰｶｰ今回締年月,[0円請求書発行停止年月]"
+	xSql = " SELECT 企業今回締年月,取引先今回締年月,ﾒｰｶｰ今回締年月,ゼロ円請求書発行停止年月"
 	xSql = xSql & " FROM D_請求ｺﾝﾄﾛｰﾙ"
 	xSql = xSql & " WHERE ID=0"
 
