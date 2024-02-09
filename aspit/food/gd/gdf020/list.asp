@@ -3479,7 +3479,7 @@ Sub asEditHTML()
 <%
 		If CInt(apListDat(7,xIdx))=1 Then
 			Response.Write "Ï"
-		ElseIf asZeroSeikyuCheck(CInt(apListDat(11,xIdx))) Then
+		ElseIf afZeroSeikyuCheck(CInt(apListDat(11,xIdx))) Then
 			'ƒ[ƒ‰~¿‹‘‚©‚Âƒ[ƒ‰~¿‹‘”­s’âŽ~”NŒŽˆÈ~‚Ìê‡
 			Response.Write "•s‰Â"
 		Else			
@@ -3537,7 +3537,7 @@ Sub asEditHTML()
 				Else
 					Response.Write "&nbsp;"
 				End If
-			ElseIf asZeroSeikyuCheck(CInt(apListDat(11,xIdx))) Then
+			ElseIf afZeroSeikyuCheck(CInt(apListDat(11,xIdx))) Then
 				'ƒ[ƒ‰~¿‹‘‚©‚Âƒ[ƒ‰~¿‹‘”­s’âŽ~”NŒŽˆÈ~‚Ìê‡
 				Response.Write "&nbsp;"
 			Else
@@ -3718,7 +3718,7 @@ Sub asEditHTMLSIIRE()
 <%
 			If CInt(apListDat(13,xIdx))=1 Then
 				Response.Write "Ï"
-			ElseIf asZeroSeikyuCheck(CInt(apListDat(20,xIdx))) Then
+			ElseIf afZeroSeikyuCheck(CInt(apListDat(20,xIdx))) Then
 				'ƒ[ƒ‰~¿‹‘‚©‚Âƒ[ƒ‰~¿‹‘”­s’âŽ~”NŒŽˆÈ~‚Ìê‡
 				Response.Write "•s‰Â"
 			Else
@@ -3795,7 +3795,7 @@ Sub asEditHTMLSIIRE()
 				Else
 					Response.Write "&nbsp;"
 				End If
-			ElseIf asZeroSeikyuCheck(CInt(apListDat(20,xIdx))) Then
+			ElseIf afZeroSeikyuCheck(CInt(apListDat(20,xIdx))) Then
 				'ƒ[ƒ‰~¿‹‘‚©‚Âƒ[ƒ‰~¿‹‘”­s’âŽ~”NŒŽˆÈ~‚Ìê‡
 				Response.Write "&nbsp;"
 			Else
@@ -3963,7 +3963,7 @@ Sub asEditHTMLMAKER()
 <%
 		If CInt(apListDat(7,xIdx))=1 Then
 			Response.Write "Ï"
-		ElseIf asZeroSeikyuCheck(CInt(apListDat(11,xIdx))) Then
+		ElseIf afZeroSeikyuCheck(CInt(apListDat(11,xIdx))) Then
 			'ƒ[ƒ‰~¿‹‘‚©‚Âƒ[ƒ‰~¿‹‘”­s’âŽ~”NŒŽˆÈ~‚Ìê‡
 			Response.Write "•s‰Â"
 		Else
@@ -4022,7 +4022,7 @@ Sub asEditHTMLMAKER()
 			Else
 				Response.Write "&nbsp;"
 			End If
-		ElseIf asZeroSeikyuCheck(CInt(apListDat(11,xIdx))) Then
+		ElseIf afZeroSeikyuCheck(CInt(apListDat(11,xIdx))) Then
 			'ƒ[ƒ‰~¿‹‘‚©‚Âƒ[ƒ‰~¿‹‘”­s’âŽ~”NŒŽˆÈ~‚Ìê‡
 			Response.Write "&nbsp;"
 		Else
@@ -4143,21 +4143,21 @@ End Sub
 %>
 
 <%
-function asZeroSeikyuCheck(pErr)
+function afZeroSeikyuCheck(vZeroSeikyuFlg)
 '************************************************************************
-'*  ŠÖ”–¼@@: asZeroSeikyuCheck 
+'*  ŠÖ”–¼@@: afZeroSeikyuCheck 
 '*  ‹@”\ŠT—v@: ƒ[ƒ‰~¿‹‘‚©‚Âƒ[ƒ‰~¿‹‘”­s’âŽ~”NŒŽˆÈ~‚Ì¿‹‘‚©”»’è‚ðs‚¤
-'*  ˆø”@@@: pErr ƒ[ƒ‰~¿‹‘Ì×¸Þ
+'*  ˆø”@@@: vZeroSeikyuFlg ƒ[ƒ‰~¿‹‘Ì×¸Þ
 '*  –ß‚è’l@@: True ƒ[ƒ‰~¿‹‘‚©‚Âƒ[ƒ‰~¿‹‘”­s’âŽ~”NŒŽˆÈ~‚Ì¿‹‘
 '*  @@@@@: False ‚»‚êˆÈŠO
 '*  ”õl@@@:
 '*  XV—š—ð@: Rev 24.2.6  V2A9-936 ASPIT—˜—p—¿¿‹Žž‚Ì¿‹‘”­sŽd—l•ÏXis-1284j by ˆÉ“¡
 '************************************************************************
 
-	If pErr = 1 And apZeroSeikyuSyoStopMonth <= apMonth Then
-	    asZeroSeikyuCheck = True
+	If vZeroSeikyuFlg = 1 And apZeroSeikyuSyoStopMonth <= apMonth Then
+	    afZeroSeikyuCheck = True
 	Else
-		asZeroSeikyuCheck = False
+		afZeroSeikyuCheck = False
 	End if
 
 End function
