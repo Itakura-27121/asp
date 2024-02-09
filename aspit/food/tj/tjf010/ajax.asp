@@ -5867,10 +5867,6 @@ Function afDownLoad()
 	xSql = xSql & "  MNT_ó’Æ‰ïDL€–Ú "
 	xSql = xSql & "  LEFT JOIN ( " & xSubQueryCSVOutPutKoumoku & " ) CSVo—Í€–Ú"
 	xSql = xSql & "    ON MNT_ó’Æ‰ïDL€–Ú.€–ÚID = CSVo—Í€–Ú.€–ÚID"
-    If not CStr(Request("hidExistTohoTradeKigyoFlg")) Then
-	    xSql = xSql & " WHERE"
-		xSql = xSql & "     •W€€–Ú‹æ•ª <> 2 "
-    End If
 	xSql = xSql & " ORDER BY"
 	xSql = xSql & "  CASE"
 	xSql = xSql & "    WHEN EXISTS ( " & xSubQueryGyoshaSetteiSql & ")"
