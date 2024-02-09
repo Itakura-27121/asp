@@ -8,6 +8,7 @@
 '*  更新履歴　　　: Rev 11.11.16 新規作成 by 神田
 '*  　　　　　　　: Rev 12.6.15  閉店店舗対応を追加 by 神田
 '*                : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 吉村
+'*                : Rev 24.2.9   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 廣瀬
 '************************************************************************
 %>
 
@@ -26,6 +27,7 @@ Function cfIsExsistSKigyoList(vLogonShiireCd, vLogonEigyoshoCd, vMode, vDbConnec
 '*  更新履歴　: Rev 11.11.16 新規作成 by 神田
 '*  　　　　　: Rev 12.6.15  閉店店舗対応を追加 by 神田
 '*            : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 吉村
+'*            : Rev 24.2.9   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 廣瀬
 '************************************************************************
 Dim xSql
 Dim xTempTbl()
@@ -58,13 +60,18 @@ Dim xTempCnt
 		xSql = xSql & "   AND M_店舗仕入先選択.店舗CD = M_店舗詳細.店舗CD "
 		xSql = xSql & "  LEFT JOIN M_企業修正 "
 		xSql = xSql & "    ON M_店舗仕入先選択.企業CD = M_企業修正.企業CD "
+		xSql = xSql & "  LEFT JOIN M_企業仕入先 "
+		xSql = xSql & "    ON M_店舗仕入先選択.企業CD = M_企業仕入先.企業CD "
+		xSql = xSql & "   AND M_店舗仕入先選択.仕入先CD = M_企業仕入先.仕入先CD "
+		xSql = xSql & "  LEFT JOIN M_仕入先 "
+		xSql = xSql & "    ON M_店舗仕入先選択.仕入先CD = M_仕入先.仕入先CD "
 		'WHERE
 		xSql = xSql & " WHERE M_店舗仕入先選択.仕入先CD = " & vLogonShiireCd
         If Cstr(vLogonEigyoshoCd) <> G_CON_S_ALL_EIGYOSHO Then
     		If Cstr(vLogonEigyoshoCd) = "0" Then
-    			xSql = xSql & " AND M_仕入先営業所設定.営業所CD IS NULL"
+    			xSql = xSql & " AND ([M_仕入先].[営業所無しユーザ全営業所操作フラグ] = 1 OR [M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] IS NULL)"
     		Else
-    			xSql = xSql & " AND M_仕入先営業所設定.営業所CD = " & vLogonEigyoshoCd
+    			xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] = " & vLogonEigyoshoCd & ")"
     		End If
         End If
 		xSql = xSql & " AND (CASE WHEN M_店舗詳細.ASPITﾃﾞｰﾀ終了日付 <> '9999/99/99' "
