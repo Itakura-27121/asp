@@ -24,6 +24,7 @@
 '*              : Rev 19.10.3  No.18_015 軽減税率対応(s-57)  by 吉村
 '*              : Rev 22.6.15　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
 '*              : Rev 23.7.12　V2A9-467 アスピットからの請求書におけるレイアウト変更（s-1211） by 横尾
+'*              : Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 'デバッグログ用
 agblnDebugMode = False
@@ -244,6 +245,16 @@ function ajPopWin(jNo, jMonth, jKbn)
 
 }
 
+/**
+ * 呼出元画面(list.asp)の再表示
+ */
+function asOpenerReload()
+{
+	// 呼出元画面側で行っている処理(Main()内)回避用
+	window.opener.document.frmIchiran.hidPhase.value = "";
+	window.opener.document.frmIchiran.submit();
+}
+
 <% call csFuncToHankaku %>
 <% call csFuncIsNumeric2
    Call csFuncChkLength %>
@@ -265,6 +276,7 @@ Dim apcurTaxRateTou     '消費税率（当月分）
 Dim apcurTaxRateZen     '消費税率（前月分）
 Dim apblnAfterReduced   '軽減税率開始後の場合True
 Dim apblnAfterTekikaku  '適格請求開始後の場合True
+Dim apWkTime  			'作成日時
 
 
 
@@ -520,6 +532,7 @@ function afUpdData()
 '*  更新履歴    : 2004/12/22 Ver 001 版数を001とする  by 山村
 '*              : 2006/01/23 Rev 6.1.23 D_請求書履歴明細テーブルの項目追加に対応 by 安倍
 '*              : Rev 19.10.3  No.18_015 軽減税率対応(s-57)  by 吉村
+'*              : Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 Dim xSql
 Dim xIdx
@@ -531,6 +544,7 @@ Dim xZei
 Dim xResult
 Dim xDay
 Dim xSysDay
+Dim xZeroSeikyuFlg
 
 Const CON_CHOSEI1   = 9987   '調整項目名1
 Const CON_CHOSEI2   = 9988   '調整項目名2
@@ -758,6 +772,35 @@ Const CON_ZEI		= 9999   '消費税
         end if
     End IF
 
+	xSql = " SELECT 計算列_ゼロ円請求書ﾌﾗｸﾞ"
+	xSql = xSql & " FROM D_請求書履歴"
+	xSql = xSql & " WHERE 請求書番号='" & Request("hidSeikyuNo") & "'"
+	Call csWriteDebugLog("afUpdData(pop.asp)", "【SQL】" & xSql)
+
+	'SQL実行
+	Select Case cfGetSearchData(xSql,xZeroSeikyuFlg,False)
+		Case SQL_SUCCESS
+			'計算列_ゼロ円請求書ﾌﾗｸﾞ取得成功時
+			xSql = " UPDATE WD_請求処理"
+			xSql = xSql & " SET ゼロ円請求書ﾌﾗｸﾞ=" & xZeroSeikyuFlg
+			xSql = xSql & " WHERE SESSIONID = '" & Session.SessionID & "'"
+			xSql = xSql & "   AND 作成日時 = '" & Request("hidWkTime") & "'"
+			xSql = xSql & "   AND 請求書番号 ='" & Request("hidSeikyuNo") & "'"
+			Call csWriteDebugLog("afUpdData(pop.asp)", "【SQL】" & xSql)
+
+			objConn.execute xSql
+			if Err<>0 then
+				objConn.RollBackTrans
+				Call csOutputLogTxt(err.number, "afUpdData(pop.asp):" & err.Description & "【SQL】" & xSQL, "Error", agstrLogName)
+				call asDisplayMsg(99)
+				exit function
+			end if
+		Case SQL_NG
+			'エラー時
+            Call csOutputLogTxt(err.number, "afUpdData(pop.asp):" & err.Description & "【SQL】" & xSQL, "Error", agstrLogName)
+			Call asDisplayMsg(99)
+	End Select
+
 	objConn.CommitTrans
 		
 	afUpdData=true	
@@ -778,6 +821,7 @@ function afGetData()
 '*              : 2009/05/08 Rev 9.5.8 請求先にメーカーを追加 by 鈴木
 '*              : Rev 15.8.19 No.15_024 請求業務改善(二次)対応 調整金額入力画面の請求書名の取得方法変更  by 森川
 '*              : Rev 19.10.3  No.18_015 軽減税率対応(s-57)  by 吉村
+'*              : Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 	Const X_CON_SETTEIKBN_TENPOEIGYOSHO = 2 '[D_請求個別].[設定区分]：店舗営業所
 
@@ -786,6 +830,7 @@ function afGetData()
 	Dim xIdx
 
 	afGetData=False
+	apWkTime=Request("apWkTime")
 	
 	'SQL作成(請求先別)
 	xSql = ""
@@ -885,6 +930,7 @@ Sub asEditHTML()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2004/12/22 Ver 001 版数を001とする  by 山村
+'*	 	   　: Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 Dim xButtonNext
 Dim xButtonBack
@@ -933,6 +979,7 @@ Const CON_CHOSEISAGAKU    = 45  ' 前月調整金差額
 			<input type="hidden" name="hidMonth" value="<%=apstrSeikyuYm %>">
 			<input type="hidden" name="hidPhase" value="1"></td>
             <input type="hidden" name="hidKbn" value="<% = apDispFlg %>"></td>
+            <input type="hidden" name="hidWkTime" value="<% = apWkTime %>"></td>
 		<td width="20%" bgcolor="<% = GD_TABLE_TITLE %>" align="left">
 			<font color="white">請求先企業ｺｰﾄﾞ</font></td>
 		<td width="30%" bgcolor="<% = GD_TABLE_FIELD %>" align="left" NOWRAP><%=apDenpData(CON_CD,0)%></td></tr>
@@ -1059,7 +1106,7 @@ Const CON_CHOSEISAGAKU    = 45  ' 前月調整金差額
 <%	next	%>
 	</table><br>
 	<center>
-		<input type="button" name="btnUpdate" value="更新" style="width:80px;height:25px" onclick="ajSubmit();">&nbsp;&nbsp;
+		<input type="button" name="btnUpdate" value="更新" style="width:80px;height:25px" onclick="ajSubmit();asOpenerReload();">&nbsp;&nbsp;
 		<input type="button" name="btnReset" value="リセット" style="width:80px;height:25px" onclick="asReset();">&nbsp;&nbsp;
 		<input type="button" name="btnClose" value="閉じる" style="width:80px;height:25px" onclick="parent.window.close();">
 		<input type="hidden" name="hidTaxRateTou" value="<%= apcurTaxRateTou %>">
