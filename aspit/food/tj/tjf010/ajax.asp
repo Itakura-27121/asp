@@ -5806,7 +5806,11 @@ Function afDownLoad()
 	xSql = xSql & "     CASE"
 	xSql = xSql & "     WHEN EXISTS ( " & xSubQueryGyoshaSetteiSql & ")"
 	xSql = xSql & "       THEN M_Žó’Æ‰ïDL€–ÚÝ’è.€–ÚID"
-	xSql = xSql & "       ELSE •W€€–Ú‹æ•ª"
+	If CStr(Request("hidExistTohoTradeKigyoFlg")) Then
+		xSql = xSql & "       ELSE CASE WHEN •W€€–Ú‹æ•ª IN (1,2) THEN 1 ELSE 0 END"
+	Else
+		xSql = xSql & "       ELSE •W€€–Ú‹æ•ª"
+	End If	
 	xSql = xSql & "       END"
 	xSql = xSql & "   ) = ("
 	xSql = xSql & "     CASE"
