@@ -94,28 +94,28 @@ function ajCommandNo()
 	Dim apRcdNum
 	Dim apWkTime
 	'ŒŸõğŒ
-	Dim apDispKensu			'•\¦Œ”
-	Dim apCdFrom			'ƒR[ƒhFrom
-	Dim apCdTo				'ƒR[ƒhTo
-	Dim apSeikyuFlg			'¿‹æ
-	Dim apLikeName			'–¼Ì
-	Dim apMonth				'¿‹”NŒ
-	Dim apMonthPrev			'¿‹”NŒ‚Ì‘OŒ
-	Dim apDispFlg			'ˆ—(0:–¢A1:ÏA2:‘S‚Ä)
-	Dim apKaikakeShime		'•\¦ğŒ(”ƒŠ|’÷)
-	Dim apUrikakeSagaku		'•\¦ğŒ(”„Š|·Šz–³)
-	Dim apMikenpin			'•\¦ğŒ(–¢ŒŸ•i–³)
-	Dim apNyukinZumi		'•\¦ğŒ(“ü‹àÏ)
-	Dim apJidouHikiotoshi	'•\¦ğŒ(©“®ˆø—•ª)
-	Dim apSeikyuType		'¿‹ˆ—(1:–{¿‹ˆ—A0:‰¼¿‹ˆ—)
+	Dim apDispKensu			        '•\¦Œ”
+	Dim apCdFrom			        'ƒR[ƒhFrom
+	Dim apCdTo				        'ƒR[ƒhTo
+	Dim apSeikyuFlg			        '¿‹æ
+	Dim apLikeName			        '–¼Ì
+	Dim apMonth				        '¿‹”NŒ
+	Dim apMonthPrev			        '¿‹”NŒ‚Ì‘OŒ
+	Dim apDispFlg			        'ˆ—(0:–¢A1:ÏA2:‘S‚Ä)
+	Dim apKaikakeShime		        '•\¦ğŒ(”ƒŠ|’÷)
+	Dim apUrikakeSagaku		        '•\¦ğŒ(”„Š|·Šz–³)
+	Dim apMikenpin			        '•\¦ğŒ(–¢ŒŸ•i–³)
+	Dim apNyukinZumi		        '•\¦ğŒ(“ü‹àÏ)
+	Dim apJidouHikiotoshi	        '•\¦ğŒ(©“®ˆø—•ª)
+	Dim apSeikyuType		        '¿‹ˆ—(1:–{¿‹ˆ—A0:‰¼¿‹ˆ—)
 
-	Dim apWebhakou			'WEB”­s‹æ•ª
-	Dim apWebhakoumikaku	'WEB”­s–¢Šm’è•ª
-	Dim apZeroNo            '0‰~ŠÜ‚Ü‚È‚¢
-	Dim apZeroOnly          '0‰~‚Ì‚İ
-	Dim apYuusenjyuni		'—Dæ‡ˆÊi‚OF‘I‘ğ–³‚µ@‚PF‚@‚QF’†@‚RF’áj
+	Dim apWebhakou			        'WEB”­s‹æ•ª
+	Dim apWebhakoumikaku	        'WEB”­s–¢Šm’è•ª
+	Dim apZeroNo                    '0‰~ŠÜ‚Ü‚È‚¢
+	Dim apZeroOnly                  '0‰~‚Ì‚İ
+	Dim apYuusenjyuni		        '—Dæ‡ˆÊi‚OF‘I‘ğ–³‚µ@‚PF‚@‚QF’†@‚RF’áj
     Dim apTekikakuSeikyuStartMonth	'“KŠi¿‹‘ŠJn”NŒ
-    Dim apZeroSeikyuSyoStopMonth	'ƒ[ƒ‰~”­s’â~”NŒ
+    Dim apZeroSeikyuSyoStopMonth	'ƒ[ƒ‰~¿‹‘”­s’â~”NŒ
 	
 	Dim apHurikomi			'--- •\¦ğŒ(U)
 	
@@ -166,33 +166,33 @@ Sub Main()
 	End If
 	
 	'•Ï”‚É’l‚ğİ’è
-	apRcdNum    = Request("hidRecNum")
-	apWkTime    = Request("hidWkTime")
+	apRcdNum                 = Request("hidRecNum")
+	apWkTime                 = Request("hidWkTime")
 	If apWkTime = "" Then
 		apWkTime = Format(now,"yyyy/mm/dd") & " " & Format(now,"hh:nn:ss")
 	End If
 	'•Ï”‚É’l‚ğİ’èiŒŸõğŒj
-	apDispKensu       = Request("selHyoujiKensuList")
-	apCdFrom          = Request("txtCdF")
-	apCdTo            = Request("txtCdT")
-	apSeikyuFlg       = Request("rdoSeikyu")
-	apLikeName        = Request("txtLikeName")
-	apMonth           = Request("selYear") & "/" & Request("selMonth")
-	apMonthPrev       = Format(DateAdd("m", -1, CDate(apMonth & "/01")), "yyyy/mm")
-	apDispFlg         = Request("rdoSyori")
-	apKaikakeShime    = Request("chkKaikakeShime")
-	apUrikakeSagaku   = Request("chkUrikakeSagaku")
-	apMikenpin        = Request("chkMikenpin")
-	apNyukinZumi      = Request("chkNyukinZumi")
-	apJidouHikiotoshi = Request("chkJidouHikiotoshi")
-	apSeikyuType      = Request("rdoSeikyuType")
-	apWebhakou        = Request("chkWebhakkou")
-	apWebhakoumikaku  = Request("chkWebhakkoumikakute")
-	apZeroNo          = Request("chkZeroNo")
-	apZeroOnly        = Request("chkZeroOnly")
-	apYuusenjyuni     = Request("chkYusenzyuni")
-	apHurikomi		  = Request("chkHurikomi")
-	apZeroSeikyuSyoStopMonth	= Request("hidZeroSeikyuSyoStopMonth")
+	apDispKensu              = Request("selHyoujiKensuList")
+	apCdFrom                 = Request("txtCdF")
+	apCdTo                   = Request("txtCdT")
+	apSeikyuFlg              = Request("rdoSeikyu")
+	apLikeName               = Request("txtLikeName")
+	apMonth                  = Request("selYear") & "/" & Request("selMonth")
+	apMonthPrev              = Format(DateAdd("m", -1, CDate(apMonth & "/01")), "yyyy/mm")
+	apDispFlg                = Request("rdoSyori")
+	apKaikakeShime           = Request("chkKaikakeShime")
+	apUrikakeSagaku          = Request("chkUrikakeSagaku")
+	apMikenpin               = Request("chkMikenpin")
+	apNyukinZumi             = Request("chkNyukinZumi")
+	apJidouHikiotoshi        = Request("chkJidouHikiotoshi")
+	apSeikyuType             = Request("rdoSeikyuType")
+	apWebhakou               = Request("chkWebhakkou")
+	apWebhakoumikaku         = Request("chkWebhakkoumikakute")
+	apZeroNo                 = Request("chkZeroNo")
+	apZeroOnly               = Request("chkZeroOnly")
+	apYuusenjyuni            = Request("chkYusenzyuni")
+	apHurikomi		         = Request("chkHurikomi")
+	apZeroSeikyuSyoStopMonth = Request("hidZeroSeikyuSyoStopMonth")
 	
 	apStrMailSendErr = ""
     '“KŠi¿‹‘ŠJn”NŒ‚ğæ“¾
@@ -1168,7 +1168,7 @@ Function afSetData()
 '--end
 			xSql = xSql & "     , IsNull(TBL_—š—ğ.WEB”­sÏÌ×¸Ş, 0)"
 			xSql = xSql & "     , " & apSeikyuType
-			xSql = xSql & "     , IsNull(TBL_—š—ğ.ŒvZ—ñ_ƒ[ƒ‰~¿‹‘Ì×¸Ş, 0)"
+			xSql = xSql & "     , TBL_—š—ğ.ŒvZ—ñ_ƒ[ƒ‰~¿‹‘Ì×¸Ş"
 			'*********** «From‹å« ***********
 			xSql = xSql & "  FROM (SELECT *"
 			xSql = xSql & "          FROM D_¿‹"
@@ -1543,7 +1543,7 @@ Function afSetData()
 			xSql = xSql & "			ELSE IsNull(TBL_WEB”­sŒÂ•Ê.Web”­s,0)*2 END AS WEB”­sÌ×¸Ş"
 '--end
 			xSql = xSql & "     , IsNull(TBL_—š—ğ.WEB”­sÏÌ×¸Ş, 0)"
-			xSql = xSql & "     , IsNull(TBL_—š—ğ.ŒvZ—ñ_ƒ[ƒ‰~¿‹‘Ì×¸Ş, 0)"
+			xSql = xSql & "     , TBL_—š—ğ.ŒvZ—ñ_ƒ[ƒ‰~¿‹‘Ì×¸Ş"
 			'*********** «From‹å« ***********
 			xSql = xSql & "  FROM (SELECT *"
 			xSql = xSql & "          FROM D_¿‹"
@@ -2486,7 +2486,7 @@ Function afSetData()
 			xSql = xSql & "     , IsNull(TBL_¿‹.Web”­s, 0)*2"
 			xSql = xSql & "     , IsNull(TBL_—š—ğ.WEB”­sÏÌ×¸Ş, 0)"
 			xSql = xSql & "     , " & apSeikyuType
-			xSql = xSql & "     , IsNull(TBL_—š—ğ.ŒvZ—ñ_ƒ[ƒ‰~¿‹‘Ì×¸Ş, 0)"
+			xSql = xSql & "     , TBL_—š—ğ.ŒvZ—ñ_ƒ[ƒ‰~¿‹‘Ì×¸Ş"
 			'*********** «From‹å« ***********
 			xSql = xSql & "  FROM (SELECT *"
 			xSql = xSql & "          FROM D_¿‹"
@@ -3479,8 +3479,8 @@ Sub asEditHTML()
 <%
 		If CInt(apListDat(7,xIdx))=1 Then
 			Response.Write "Ï"
-		ElseIf CInt(apListDat(11,xIdx)) = 1 And apZeroSeikyuSyoStopMonth <= apMonth Then
-			'ƒ[ƒ‰~¿‹‘”­s’â~”NŒˆÈ~‚Ìƒ[ƒ‰~¿‹‘‚Ìê‡
+		ElseIf asZeroSeikyuCheck(CInt(apListDat(11,xIdx))) Then
+			'ƒ[ƒ‰~¿‹‘‚©‚Âƒ[ƒ‰~¿‹‘”­s’â~”NŒˆÈ~‚Ìê‡
 			Response.Write "•s‰Â"
 		Else			
 			Response.Write "&nbsp;"
@@ -3537,8 +3537,8 @@ Sub asEditHTML()
 				Else
 					Response.Write "&nbsp;"
 				End If
-			ElseIf CInt(apListDat(11,xIdx)) = 1 And apZeroSeikyuSyoStopMonth <= apMonth Then
-				'ƒ[ƒ‰~¿‹‘”­s’â~”NŒˆÈ~‚Ìƒ[ƒ‰~¿‹‘‚Ìê‡
+			ElseIf asZeroSeikyuCheck(CInt(apListDat(11,xIdx))) Then
+				'ƒ[ƒ‰~¿‹‘‚©‚Âƒ[ƒ‰~¿‹‘”­s’â~”NŒˆÈ~‚Ìê‡
 				Response.Write "&nbsp;"
 			Else
 %>
@@ -3718,8 +3718,8 @@ Sub asEditHTMLSIIRE()
 <%
 			If CInt(apListDat(13,xIdx))=1 Then
 				Response.Write "Ï"
-			ElseIf CInt(apListDat(20,xIdx)) = 1 And apZeroSeikyuSyoStopMonth <= apMonth Then
-				'ƒ[ƒ‰~¿‹‘”­s’â~”NŒˆÈ~‚Ìƒ[ƒ‰~¿‹‘‚Ìê‡
+			ElseIf asZeroSeikyuCheck(CInt(apListDat(20,xIdx))) Then
+				'ƒ[ƒ‰~¿‹‘‚©‚Âƒ[ƒ‰~¿‹‘”­s’â~”NŒˆÈ~‚Ìê‡
 				Response.Write "•s‰Â"
 			Else
 				Response.Write "&nbsp;"
@@ -3795,8 +3795,8 @@ Sub asEditHTMLSIIRE()
 				Else
 					Response.Write "&nbsp;"
 				End If
-			ElseIf CInt(apListDat(20,xIdx)) = 1 And apZeroSeikyuSyoStopMonth <= apMonth Then
-				'ƒ[ƒ‰~¿‹‘”­s’â~”NŒˆÈ~‚Ìƒ[ƒ‰~¿‹‘‚Ìê‡
+			ElseIf asZeroSeikyuCheck(CInt(apListDat(20,xIdx))) Then
+				'ƒ[ƒ‰~¿‹‘‚©‚Âƒ[ƒ‰~¿‹‘”­s’â~”NŒˆÈ~‚Ìê‡
 				Response.Write "&nbsp;"
 			Else
 %>
@@ -3963,8 +3963,8 @@ Sub asEditHTMLMAKER()
 <%
 		If CInt(apListDat(7,xIdx))=1 Then
 			Response.Write "Ï"
-		ElseIf CInt(apListDat(11,xIdx)) = 1 And apZeroSeikyuSyoStopMonth <= apMonth Then
-			'ƒ[ƒ‰~¿‹‘”­s’â~”NŒˆÈ~‚Ìƒ[ƒ‰~¿‹‘‚Ìê‡
+		ElseIf asZeroSeikyuCheck(CInt(apListDat(11,xIdx))) Then
+			'ƒ[ƒ‰~¿‹‘‚©‚Âƒ[ƒ‰~¿‹‘”­s’â~”NŒˆÈ~‚Ìê‡
 			Response.Write "•s‰Â"
 		Else
 			Response.Write "&nbsp;"
@@ -4022,8 +4022,8 @@ Sub asEditHTMLMAKER()
 			Else
 				Response.Write "&nbsp;"
 			End If
-		ElseIf CInt(apListDat(11,xIdx)) = 1 And apZeroSeikyuSyoStopMonth <= apMonth Then
-			'ƒ[ƒ‰~¿‹‘”­s’â~”NŒˆÈ~‚Ìƒ[ƒ‰~¿‹‘‚Ìê‡
+		ElseIf asZeroSeikyuCheck(CInt(apListDat(11,xIdx))) Then
+			'ƒ[ƒ‰~¿‹‘‚©‚Âƒ[ƒ‰~¿‹‘”­s’â~”NŒˆÈ~‚Ìê‡
 			Response.Write "&nbsp;"
 		Else
 %>
@@ -4140,4 +4140,25 @@ Sub asDisplayMsg(pErr)
 
 <%
 End Sub
+%>
+
+<%
+function asZeroSeikyuCheck(pErr)
+'************************************************************************
+'*  ŠÖ”–¼@@: asZeroSeikyuCheck 
+'*  ‹@”\ŠT—v@: ƒ[ƒ‰~¿‹‘‚©‚Âƒ[ƒ‰~¿‹‘”­s’â~”NŒˆÈ~‚Ì¿‹‘‚©”»’è‚ğs‚¤
+'*  ˆø”@@@: pErr ƒ[ƒ‰~¿‹‘Ì×¸Ş
+'*  –ß‚è’l@@: True ƒ[ƒ‰~¿‹‘‚©‚Âƒ[ƒ‰~¿‹‘”­s’â~”NŒˆÈ~‚Ì¿‹‘
+'*  @@@@@: False ‚»‚êˆÈŠO
+'*  ”õl@@@:
+'*  XV—š—ğ@: Rev 24.2.6  V2A9-936 ASPIT—˜—p—¿¿‹‚Ì¿‹‘”­sd—l•ÏXis-1284j by ˆÉ“¡
+'************************************************************************
+
+	If pErr = 1 And apZeroSeikyuSyoStopMonth <= apMonth Then
+	    asZeroSeikyuCheck = True
+	Else
+		asZeroSeikyuCheck = False
+	End if
+
+End function
 %>
