@@ -19,15 +19,17 @@
 '*				: Rev 15.8.19 No.15_024 請求業務改善(二次) 検索条件追加、請求マスタ履歴保持対応 by 森川
 '*              : Rev 22.6.13  V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153）by 横尾
 '*              : Rev 23.9.4  V2A9-467 アスピットからの請求書におけるレイアウト変更(s-1211) 適格請求書開始日取得 by 山下
+'*              : Rev 24.2.9  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 	'変数宣言
 	Dim apintErrCd	'エラー処理コード
 	Dim apWkTime
 	'請求コントロールマスタ
-	Dim apstrMstSeiYM_Kigyo		'企業請求対象年月
-	Dim apstrMstSeiYM_Gyosya	'業者請求対象年月
-	Dim apstrMstSeiYM_Maker		'メーカー請求対象年月
-	Dim apstrInvoiceStartDate   '適格請求書開始日
+	Dim apstrMstSeiYM_Kigyo		      '企業請求対象年月
+	Dim apstrMstSeiYM_Gyosya	      '業者請求対象年月
+	Dim apstrMstSeiYM_Maker		      'メーカー請求対象年月
+	Dim apstrInvoiceStartDate         '適格請求書開始日
+	Dim apstrZeroSeikyuSyoStopMonth   'ゼロ円請求書発行停止年月
 	
 %>
 
@@ -263,6 +265,7 @@ Function afGetSeiCtrl()
 '*  備考　　　:
 '*  更新履歴　: 2006/01/17 Ver 001 版数を001とする  by toho大森
 '*            : 2007/03/16 Ver 7.3.16 エラーログ出力追加  by 飯塚
+'*            : Rev 24.2.9  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 	Dim xSql
 	Dim xintTempDataCnt
@@ -272,7 +275,7 @@ Function afGetSeiCtrl()
 	
 	'請求コントロールマスタからデータ取得
 	xSql = ""
-	xSql = xSql & "SELECT 企業今回締年月, 取引先今回締年月, ﾒｰｶｰ今回締年月 "
+	xSql = xSql & "SELECT 企業今回締年月, 取引先今回締年月, ﾒｰｶｰ今回締年月, ゼロ円請求書発行停止年月"
 	xSql = xSql & "  FROM D_請求ｺﾝﾄﾛｰﾙ "
 	xSql = xSql & " WHERE ID = 0"
 	'SQL実行
@@ -287,9 +290,10 @@ Function afGetSeiCtrl()
 	End Select
 	
 	'変数にセット
-	apstrMstSeiYM_Kigyo  = Trim(CStr(xarrTempDataTbl(0, 0)))
-	apstrMstSeiYM_Gyosya = Trim(CStr(xarrTempDataTbl(1, 0)))
-	apstrMstSeiYM_Maker  = Trim(CStr(xarrTempDataTbl(2, 0)))
+	apstrMstSeiYM_Kigyo          = Trim(CStr(xarrTempDataTbl(0, 0)))
+	apstrMstSeiYM_Gyosya         = Trim(CStr(xarrTempDataTbl(1, 0)))
+	apstrMstSeiYM_Maker          = Trim(CStr(xarrTempDataTbl(2, 0)))
+	apstrZeroSeikyuSyoStopMonth  = Trim(CStr(xarrTempDataTbl(3, 0)))
 	
 	afGetSeiCtrl = True
 	
@@ -346,6 +350,7 @@ Sub asMakeHTML()
 '*  備考　　　:
 '*  更新履歴　: 2006/01/17 Ver 001 版数を001とする  by toho大森
 '*            : Rev 15.7.22 請求業務改善対応 by 森川
+'*            : Rev 24.2.9  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 	Const X_CON_CALENDER_PATH = "../../common_t/images/calender/calender.gif"   'カレンダー画像パス
     Dim xintY
@@ -546,6 +551,7 @@ Sub asMakeHTML()
 <input type="hidden" name="hidSessionId" value="<% = session.SessionID %>">
 <input type="hidden" name="hidWkTime" value="<%=apWkTime%>">
 <input type="hidden" name="hidstrInvoiceStartDate" value="<%=apstrInvoiceStartDate%>">
+<input type="hidden" name="hidZeroSeikyuSyoStopMonth" value="<%=apstrZeroSeikyuSyoStopMonth%>">
 </form>
 </body>
 </html>
