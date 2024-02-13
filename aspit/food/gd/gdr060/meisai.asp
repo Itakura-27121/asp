@@ -1461,7 +1461,7 @@ function Sentaku()
 						<tr height="10px" bgcolor="<% = GD_TABLE_FIELD %>">
 							<!--出力-->
 							<td width="4%" align="center">
-							<%If afZeroSeikyuCheck(CInt(agvalTblData(12,xIdx))) Then%>
+							<%If afZeroSeikyuCheck(CInt(agvalTblData(12,xIdx)), agvalTblData(3,xIdx)) Then%>
 							    <%Response.Write "&nbsp;"%>
 							<%Else%>
 								<%If CInt(agvalTblData(9,xIdx)) = 0 then %>
@@ -1606,23 +1606,34 @@ End Sub
 %>
 
 <%
-function afZeroSeikyuCheck(vZeroSeikyuFlg)
+function afZeroSeikyuCheck(vZeroSeikyuFlg, vSeikyuDate)
 '************************************************************************
 '*  関数名　　: afZeroSeikyuCheck 
 '*  機能概要　: ゼロ円請求書かつゼロ円請求書発行停止年月以降の請求書か判定を行う
 '*  引数　　　: vZeroSeikyuFlg ゼロ円請求書ﾌﾗｸﾞ
+'*  　　　　　: vSeikyuDate 締ID
 '*  戻り値　　: True ゼロ円請求書かつゼロ円請求書発行停止年月以降の請求書
 '*  　　　　　: False それ以外
 '*  備考　　　:
 '*  更新履歴　: Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 
-Call csOutputLogTxt(err.number, apZeroSeikyuSyoStopMonth, "Error","apZeroSeikyuSyoStopMonthテスト")
-Call csOutputLogTxt(err.number, apstrSelYM_From, "Error","apZeroSeikyuSyoStopMonthテスト")
+    Dim xSeikyuNengetsu
+	Dim xSeikyuNen
+	Dim xSeikyuTsuki
+	Dim xSeikyuDate
+
+    xSeikyuDate = LEFT (RIGHT (vSeikyuDate, 8), 6)
+	xSeikyuNen = LEFT(xSeikyuDate, 4)
+	xSeikyuTsuki = RIGHT(xSeikyuDate, 2)
+	xSeikyuNengetsu = xSeikyuNen & "/" & xSeikyuTsuki
+
 	If vZeroSeikyuFlg = 1 And apZeroSeikyuSyoStopMonth <= apstrSelYM_From Then
 		afZeroSeikyuCheck = True
 	ElseIf vZeroSeikyuFlg = 1 And apZeroSeikyuSyoStopMonth > apstrSelYM_From And apZeroSeikyuSyoStopMonth <= apstrSelYM_To Then
-		afZeroSeikyuCheck = True
+	    If apZeroSeikyuSyoStopMonth <= xSeikyuNengetsu Then
+		    afZeroSeikyuCheck = True
+		End If
 	Else
 		afZeroSeikyuCheck = False
 	End If
