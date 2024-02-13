@@ -376,6 +376,7 @@ Function afSetData()
 '*            : Rev 15.7.22 請求業務改善対応 by 森川
 '*            : Rev 15.8.19 請求業務改善（二次）検索条件追加、請求マスタ履歴保持対応 by 森川
 '*            : Rev 23.07.26 適格請求書対応 by 山下
+'*            : Rev 24.2.9  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 	Dim xSql
     Dim apstrSeiYMDF		'開始請求対象月末日
@@ -423,6 +424,7 @@ On Error Resume Next
 	xSql=xSql & "     , 選択ﾌﾗｸﾞ"
 	xSql=xSql & "     , 残高"
 	xSql=xSql & "     , WEB発行済ﾌﾗｸﾞ"
+	xSql=xSql & "     , ゼロ円請求書ﾌﾗｸﾞ"
 	xSql=xSql & "     ) "
 	'================■D_請求の請求書情報■=================
     If ((apstrTenpoCd_From = "" And apstrTenpoCd_To = "") or apstrTenpoCd_From = "0") Then
@@ -466,6 +468,7 @@ On Error Resume Next
 	        xSql=xSql & " + D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税"
 	        xSql=xSql & " End AS 残高 "
 		    xSql=xSql & "     , D_請求書履歴.WEB発行済ﾌﾗｸﾞ"
+			xSql=xSql & "     , D_請求書履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ"
     	    
 	        xSql=xSql & " FROM D_請求"
 	        xSql=xSql & " LEFT JOIN (SELECT * FROM D_請求書履歴 "
@@ -766,6 +769,7 @@ On Error Resume Next
 				    xSql=xSql & "     , ﾒｰｶｰ略称"
 		    End Select
 		    xSql=xSql & "     , WEB発行済ﾌﾗｸﾞ"
+	        xSql=xSql & "     , D_請求書履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ"
 		    xSql=xSql & "     , D_請求書履歴.計算列_標準税率対象合計"
 		    xSql=xSql & "     , D_請求書履歴.計算列_標準税率消費税"
         End If
@@ -816,6 +820,7 @@ On Error Resume Next
 	        xSql=xSql & " + D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税"
 	        xSql=xSql & " End  AS 残高 "
 		    xSql=xSql & "     , D_請求書履歴.WEB発行済ﾌﾗｸﾞ"
+			xSql=xSql & "     , D_請求書履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ"
 
 	        xSql=xSql & "  FROM D_請求個別"
 	        xSql=xSql & " INNER JOIN"
@@ -1143,6 +1148,7 @@ On Error Resume Next
 				    xSql=xSql & "     , ﾒｰｶｰ略称"
 		    End Select
 		    xSql=xSql & "     , WEB発行済ﾌﾗｸﾞ"
+	        xSql=xSql & "     , D_請求書履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ"
 		    xSql=xSql & "     , D_請求書履歴.計算列_標準税率対象合計"
 		    xSql=xSql & "     , D_請求書履歴.計算列_標準税率消費税"
         End If
