@@ -250,8 +250,9 @@ function ajPopWin(jNo, jMonth, jKbn)
  */
 function asOpenerReload()
 {
-	// 呼出元画面側で行っている処理(Main()内)回避用
-	window.opener.document.frmIchiran.hidPhase.value = "";
+	// 呼出元画面側で行っている下記処理を回避するため.hidPhase.value = "99"を設定
+	// 請求処理：Main()内　請求書発行：asMain()内
+	window.opener.document.frmIchiran.hidPhase.value = "99";
 	window.opener.document.frmIchiran.submit();
 }
 
@@ -277,6 +278,7 @@ Dim apcurTaxRateZen     '消費税率（前月分）
 Dim apblnAfterReduced   '軽減税率開始後の場合True
 Dim apblnAfterTekikaku  '適格請求開始後の場合True
 Dim apWkTime  			'作成日時
+Dim apCallProgramId  	'呼出元画面ID
 
 
 
@@ -780,13 +782,22 @@ Const CON_ZEI		= 9999   '消費税
 	'SQL実行
 	Select Case cfGetSearchData(xSql,xZeroSeikyuFlg,False)
 		Case SQL_SUCCESS
-			'計算列_ゼロ円請求書ﾌﾗｸﾞ取得成功時
-			xSql = " UPDATE WD_請求処理"
-			xSql = xSql & " SET ゼロ円請求書ﾌﾗｸﾞ=" & xZeroSeikyuFlg
-			xSql = xSql & " WHERE SESSIONID = '" & Session.SessionID & "'"
-			xSql = xSql & "   AND 作成日時 = '" & Request("hidWkTime") & "'"
-			xSql = xSql & "   AND 請求書番号 ='" & Request("hidSeikyuNo") & "'"
-			Call csWriteDebugLog("afUpdData(pop.asp)", "【SQL】" & xSql)
+			Select Case Request("hidCallProgramId")
+				Case "GDF020"
+					xSql = " UPDATE WD_請求処理"
+					xSql = xSql & " SET ゼロ円請求書ﾌﾗｸﾞ=" & xZeroSeikyuFlg
+					xSql = xSql & " WHERE SESSIONID = '" & Session.SessionID & "'"
+					xSql = xSql & "   AND 作成日時 = '" & Request("hidWkTime") & "'"
+					xSql = xSql & "   AND 請求書番号 ='" & Request("hidSeikyuNo") & "'"
+					Call csWriteDebugLog("afUpdData(pop.asp)", "【SQL】" & xSql)
+				Case "GDR060"
+					xSql = " UPDATE WD_請求書再発行"
+					xSql = xSql & " SET ゼロ円請求書ﾌﾗｸﾞ=" & xZeroSeikyuFlg
+					xSql = xSql & " WHERE SESSIONID = '" & Session.SessionID & "'"
+					xSql = xSql & "   AND 作成日時 = '" & Request("hidWkTime") & "'"
+					xSql = xSql & "   AND 請求書番号 ='" & Request("hidSeikyuNo") & "'"
+					Call csWriteDebugLog("afUpdData(pop.asp)", "【SQL】" & xSql)
+			End Select
 
 			objConn.execute xSql
 			if Err<>0 then
@@ -831,6 +842,7 @@ function afGetData()
 
 	afGetData=False
 	apWkTime=Request("apWkTime")
+	apCallProgramId=Request("apCallProgramId")
 	
 	'SQL作成(請求先別)
 	xSql = ""
@@ -977,9 +989,10 @@ Const CON_CHOSEISAGAKU    = 45  ' 前月調整金差額
 		<td width="30%" bgcolor="<% = GD_TABLE_FIELD %>" align="left" NOWRAP><%=apDenpData(CON_NO,0)%>
 			<input type="hidden" name="hidSeikyuNo" value="<%=apDenpData(CON_NO,0)%>">
 			<input type="hidden" name="hidMonth" value="<%=apstrSeikyuYm %>">
-			<input type="hidden" name="hidPhase" value="1"></td>
-            <input type="hidden" name="hidKbn" value="<% = apDispFlg %>"></td>
-            <input type="hidden" name="hidWkTime" value="<% = apWkTime %>"></td>
+			<input type="hidden" name="hidPhase" value="1">
+            <input type="hidden" name="hidKbn" value="<% = apDispFlg %>">
+            <input type="hidden" name="hidWkTime" value="<% = apWkTime %>">
+            <input type="hidden" name="hidCallProgramId" value="<% = apCallProgramId %>"></td>
 		<td width="20%" bgcolor="<% = GD_TABLE_TITLE %>" align="left">
 			<font color="white">請求先企業ｺｰﾄﾞ</font></td>
 		<td width="30%" bgcolor="<% = GD_TABLE_FIELD %>" align="left" NOWRAP><%=apDenpData(CON_CD,0)%></td></tr>

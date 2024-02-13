@@ -95,7 +95,7 @@ function ajButtonOn()
 	parent.fraCommand.imgSaihakko.src="images/saihakko.gif";
 }
 
-function ajPopWin(jNo,jSimeID)
+function ajPopWin(jNo, jSimeID, apWkTime, apCallProgramId)
 {
 	var SimeYM;
 	
@@ -104,7 +104,7 @@ function ajPopWin(jNo,jSimeID)
 	SimeYM = SimeYM + '/' + jSimeID.substr(5,2);
 
 	asWindowChk();
-	Win = window.open('../gdf020/pop.asp?hidNo='+jNo+'&hidKbn='+<%=Request("rdoKbn") %>+'&hidMonth='+SimeYM,'winMeisai','Width=600,Height=710,toolbar=no,menubar=no,scrollbars=1,status=no,location=no,resizable=yes');
+	Win = window.open('../gdf020/pop.asp?hidNo='+jNo+'&hidKbn='+<%=Request("rdoKbn") %>+'&hidMonth='+SimeYM+'&apWkTime='+apWkTime+'&apCallProgramId='+apCallProgramId,'winMeisai','Width=600,Height=710,toolbar=no,menubar=no,scrollbars=1,status=no,location=no,resizable=yes');
 	Win.moveTo(0,0);
 }
 
@@ -276,6 +276,7 @@ Sub asMain()
 				Call asMsgHTML()
 				Exit Sub
 			End If
+		Case "99" '▼調整金額入力後▼
 		Case Else
 			'初期表示時
 			If Not afSetData() Then
@@ -1226,6 +1227,7 @@ Sub asEditHTML()
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2006/01/17 Ver 001 版数を001とする  by toho大森
+'*  　　　　　: Rev 24.2.9  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 	Dim xButtonNext
 	Dim xButtonBack
@@ -1450,7 +1452,7 @@ function Sentaku()
 						<%
 								If agvalTblData(11,xIdx)<>"1" Then
 									'請求額があり、今回締年月が検索年月以降の場合
-									xSeikyusyo="<a href='Javascript:ajPopWin(" & agvalTblData(2,xIdx) & "," & """" & agvalTblData(3,xIdx) & """" & ")'>" & agvalTblData(2,xIdx) & "</a>"
+									xSeikyusyo="<a href='Javascript:ajPopWin(" & agvalTblData(2,xIdx) & "," & """" & agvalTblData(3,xIdx) & """" & "," & """" & apWkTime & """" & "," & """" & "GDR060" & """" & ")'>" & agvalTblData(2,xIdx) & "</a>"
 								Else
 									xSeikyusyo=cfSetSpace(agvalTblData(2,xIdx))
 								End If	
@@ -1459,12 +1461,16 @@ function Sentaku()
 						<tr height="10px" bgcolor="<% = GD_TABLE_FIELD %>">
 							<!--出力-->
 							<td width="4%" align="center">
+							<%If afZeroSeikyuCheck(CInt(agvalTblData(12,xIdx))) Then%>
+							    <%Response.Write "&nbsp;"%>
+							<%Else%>
 								<%If CInt(agvalTblData(9,xIdx)) = 0 then %>
 								<input name="chkSentaku" type="checkbox" value="'<% = agvalTblData(2,xIdx) %>'">
 								<%Else%>
 								<input name="chkSentaku" type="checkbox" value="'<% = agvalTblData(2,xIdx) %>'" checked>
 								<%End If %>
 								<input type="hidden" name="hidSentakuAll" value="'<% = agvalTblData(2,xIdx) %>'"></td>
+							<%End If %>
 							<!--請求書番号-->
 							<td width="9%" align="right" ><%= xSeikyusyo %></td>
 							<!--締ID-->
@@ -1510,6 +1516,7 @@ function Sentaku()
 			<input type="hidden" name="chkWebHakkouFukumu" value="<%= apintWebFukumuFlg%>">
 			<input type="hidden" name="chkWebHakkouNomi"   value="<%= apintWebNomiFlg%>">
 			<input type="hidden" name="rdoYusenzyuni"      value="<%= apintYusenzyuni%>">
+			<input type="hidden" name="hidZeroSeikyuSyoStopMonth" value="<%=Request("hidZeroSeikyuSyoStopMonth")%>">
 
 			<input type="hidden" name="hidMeisaiCnt">
 		</form>
@@ -1596,4 +1603,29 @@ Sub asMsgHTML()
 </html>
 <%
 End Sub
+%>
+
+<%
+function afZeroSeikyuCheck(vZeroSeikyuFlg)
+'************************************************************************
+'*  関数名　　: afZeroSeikyuCheck 
+'*  機能概要　: ゼロ円請求書かつゼロ円請求書発行停止年月以降の請求書か判定を行う
+'*  引数　　　: vZeroSeikyuFlg ゼロ円請求書ﾌﾗｸﾞ
+'*  戻り値　　: True ゼロ円請求書かつゼロ円請求書発行停止年月以降の請求書
+'*  　　　　　: False それ以外
+'*  備考　　　:
+'*  更新履歴　: Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
+'************************************************************************
+
+Call csOutputLogTxt(err.number, apZeroSeikyuSyoStopMonth, "Error","apZeroSeikyuSyoStopMonthテスト")
+Call csOutputLogTxt(err.number, apstrSelYM_From, "Error","apZeroSeikyuSyoStopMonthテスト")
+	If vZeroSeikyuFlg = 1 And apZeroSeikyuSyoStopMonth <= apstrSelYM_From Then
+		afZeroSeikyuCheck = True
+	ElseIf vZeroSeikyuFlg = 1 And apZeroSeikyuSyoStopMonth > apstrSelYM_From And apZeroSeikyuSyoStopMonth <= apstrSelYM_To Then
+		afZeroSeikyuCheck = True
+	Else
+		afZeroSeikyuCheck = False
+	End If
+
+End function
 %>
