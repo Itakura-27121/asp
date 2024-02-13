@@ -51,9 +51,9 @@
 history.forward();
 
 var subWin;
-function ajPopWin(jNo, apWkTime){
+function ajPopWin(jNo, apWkTime, apCallProgramId){
 	asWindowClose();
-	subWin = window.open('pop.asp?hidNo='+jNo+'&hidKbn='+<%=Request("rdoSeikyu") %>+'&hidMonth='+<%=Request("selYear") & Request("selMonth")%>+'&apWkTime='+apWkTime,'winMeisai','Width=600,Height=710,toolbar=no,menubar=no,scrollbars=1,status=no,location=no,resizable=yes');
+	subWin = window.open('pop.asp?hidNo='+jNo+'&hidKbn='+<%=Request("rdoSeikyu") %>+'&hidMonth='+<%=Request("selYear") & Request("selMonth")%>+'&apWkTime='+apWkTime+'&apCallProgramId='+apCallProgramId,'winMeisai','Width=600,Height=710,toolbar=no,menubar=no,scrollbars=1,status=no,location=no,resizable=yes');
 	subWin.moveTo(0,0);
 }
 
@@ -287,6 +287,7 @@ Sub Main()
 				asDisplayMsg(99)
 			End If
 			Exit Sub
+		Case "99"  'Å•í≤êÆã‡äzì¸óÕå„Å•
 			
 	End Select
 		
@@ -3451,8 +3452,8 @@ Sub asEditHTML()
 		If apListDat(3,xIdx)<>"" And apListDat(6, xIdx) <= apMonth  Then
 			'êøãÅäzÇ™Ç†ÇËÅAç°âÒí˜îNåéÇ™åüçıîNåéà»ç~ÇÃèÍçá
 			if CInt(apListDat(10,xIdx)) = 0 then
-				xMoney="<a href='Javascript:ajPopWin(" & apListDat(8,xIdx) & "," & """" & apWkTime & """" & ")'>" & FormatNumber(apListDat(3,xIdx),0,-1,0,-1) & "</a>"
-				xSeikyusyo="<a href='Javascript:ajPopWin(" & apListDat(8,xIdx) & "," & """" & apWkTime & """" & ")'>" & apListDat(8, xIdx) & "</a>"
+				xMoney="<a href='Javascript:ajPopWin(" & apListDat(8,xIdx) & "," & """" & apWkTime & """" & "," & """" & "GDF020" & """" & ")'>" & FormatNumber(apListDat(3,xIdx),0,-1,0,-1) & "</a>"
+				xSeikyusyo="<a href='Javascript:ajPopWin(" & apListDat(8,xIdx) & "," & """" & apWkTime & """" & "," & """" & "GDF020" & """" & ")'>" & apListDat(8, xIdx) & "</a>"
 				xColor=GD_TABLE_FIELD
 			else
 				xMoney=FormatNumber(apListDat(3,xIdx),0,-1,0,-1)
@@ -3681,8 +3682,8 @@ Sub asEditHTMLSIIRE()
 			Else
 			
 				If CInt(apListDat(19,xIdx)) = 0 Then
-					xMoney     = "<a href='Javascript:ajPopWin(" & apListDat(14,xIdx) & "," & """" & apWkTime & """" & ")'>" & FormatNumber(apListDat(9,xIdx),0,-1,0,-1) & "</a>"
-					xSeikyusyo = "<a href='Javascript:ajPopWin(" & apListDat(14,xIdx) & "," & """" & apWkTime & """" & ")'>" & apListDat(14,xIdx) & "</a>"
+					xMoney     = "<a href='Javascript:ajPopWin(" & apListDat(14,xIdx) & "," & """" & apWkTime & """" & "," & """" & "GDF020" & """" & ")'>" & FormatNumber(apListDat(9,xIdx),0,-1,0,-1) & "</a>"
+					xSeikyusyo = "<a href='Javascript:ajPopWin(" & apListDat(14,xIdx) & "," & """" & apWkTime & """" & "," & """" & "GDF020" & """" & ")'>" & apListDat(14,xIdx) & "</a>"
 					
 				else
 					xMoney     = FormatNumber(apListDat(9,xIdx),0,-1,0,-1)
@@ -3933,8 +3934,8 @@ Sub asEditHTMLMAKER()
 		If apListDat(3,xIdx)<>"" And apListDat(6, xIdx) <= apMonth  Then
 			'êøãÅäzÇ™Ç†ÇËÅAç°âÒí˜îNåéÇ™åüçıîNåéà»ç~ÇÃèÍçá
 			If  CInt(apListDat(10,xIdx))= 0 Then
-				xMoney="<a href='Javascript:ajPopWin(" & apListDat(8,xIdx) & "," & """" & apWkTime & """" & ")'>" & FormatNumber(apListDat(3,xIdx),0,-1,0,-1) & "</a>"
-				xSeikyusyo="<a href='Javascript:ajPopWin(" & apListDat(8,xIdx) & "," & """" & apWkTime & """" & ")'>" & apListDat(8, xIdx) & "</a>"
+				xMoney="<a href='Javascript:ajPopWin(" & apListDat(8,xIdx) & "," & """" & apWkTime & """" & "," & """" & "GDF020" & """" & ")'>" & FormatNumber(apListDat(3,xIdx),0,-1,0,-1) & "</a>"
+				xSeikyusyo="<a href='Javascript:ajPopWin(" & apListDat(8,xIdx) & "," & """" & apWkTime & """" & "," & """" & "GDF020" & """" & ")'>" & apListDat(8, xIdx) & "</a>"
 				xColor=GD_TABLE_FIELD
 			else
 				
