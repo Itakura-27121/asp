@@ -151,6 +151,13 @@ Sub csCreateSql_Tenpo_tur050(ByRef rSql, ByRef rParameterList, _
         rSql = rSql & " AND [M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1"
         rSql = rSql & " )"
         Call rParameterList.AddNumeric(vlngLogonShiiresakiCd, 8, 0)     '仕入先CD…Numeric(8, 0)
+        If vlngEigyoshoCd = -1 Then
+            rSql = rSql & " OR EXISTS ( SELECT * FROM [M_仕入先] WITH(NOLOCK)"
+            rSql = rSql & " WHERE [M_仕入先].[仕入先CD] = ?"
+            rSql = rSql & " AND [M_仕入先].[営業所無しユーザ全営業所操作フラグ] = 1"
+            rSql = rSql & " )"
+            Call rParameterList.AddNumeric(vlngLogonShiiresakiCd, 8, 0)     '仕入先CD…Numeric(8, 0)
+        End If
         rSql = rSql & ")"
     End If
     If vstrCodeFrom <> "" And vstrCodeTo <> "" Then
