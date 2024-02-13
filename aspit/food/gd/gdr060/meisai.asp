@@ -1606,12 +1606,12 @@ End Sub
 %>
 
 <%
-function afZeroSeikyuCheck(vZeroSeikyuFlg, vSeikyuDate)
+function afZeroSeikyuCheck(vZeroSeikyuFlg, vShimeId)
 '************************************************************************
 '*  関数名　　: afZeroSeikyuCheck 
 '*  機能概要　: ゼロ円請求書かつゼロ円請求書発行停止年月以降の請求書か判定を行う
 '*  引数　　　: vZeroSeikyuFlg ゼロ円請求書ﾌﾗｸﾞ
-'*  　　　　　: vSeikyuDate 締ID
+'*  　　　　　: vShimeId 締ID
 '*  戻り値　　: True ゼロ円請求書かつゼロ円請求書発行停止年月以降の請求書
 '*  　　　　　: False それ以外
 '*  備考　　　:
@@ -1623,19 +1623,23 @@ function afZeroSeikyuCheck(vZeroSeikyuFlg, vSeikyuDate)
 	Dim xSeikyuTsuki
 	Dim xSeikyuDate
 
-    xSeikyuDate = LEFT (RIGHT (vSeikyuDate, 8), 6)
+	afZeroSeikyuCheck = False
+
+	If apstrSelYM_To < apZeroSeikyuSyoStopMonth Then
+		Exit Function
+	End If
+
+	If vZeroSeikyuFlg = 0 Then
+		Exit Function
+	End If
+
+    xSeikyuDate = LEFT (RIGHT (vShimeId, 8), 6)
 	xSeikyuNen = LEFT(xSeikyuDate, 4)
 	xSeikyuTsuki = RIGHT(xSeikyuDate, 2)
 	xSeikyuNengetsu = xSeikyuNen & "/" & xSeikyuTsuki
 
-	If vZeroSeikyuFlg = 1 And apZeroSeikyuSyoStopMonth <= apstrSelYM_From Then
+	If apZeroSeikyuSyoStopMonth <= xSeikyuNengetsu Then
 		afZeroSeikyuCheck = True
-	ElseIf vZeroSeikyuFlg = 1 And apZeroSeikyuSyoStopMonth > apstrSelYM_From And apZeroSeikyuSyoStopMonth <= apstrSelYM_To Then
-	    If apZeroSeikyuSyoStopMonth <= xSeikyuNengetsu Then
-		    afZeroSeikyuCheck = True
-		End If
-	Else
-		afZeroSeikyuCheck = False
 	End If
 
 End function
