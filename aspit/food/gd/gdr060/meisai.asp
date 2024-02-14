@@ -42,8 +42,6 @@
 	Dim apstrInSeiNo_To		        '入力請求書番号TO
 	Dim apstrInKigyoNM		        '入力企業名称
 	Dim apintSelDispNum		        '選択表示件数
-	Dim apintZeroFlg		        '０円を含む
-	Dim apintZeroNomiFlg	        '０円のみ
 	Dim apintWebFukumuFlg	        'WEB発行含む
 	Dim apintWebNomiFlg		        'WEB発行のみ
     Dim apintDifferenceOfDepositFlg '入金差異ありのみ
@@ -192,16 +190,6 @@ Sub asMain()
 
 	apstrInKigyoNM      = Trim(CStr(Request("txtKana")))		'企業名称
 	
-	if Trim(CStr(Request("chkZero"))) = "on" then				'０円を含む
-		apintZeroFlg	= "1"
-	else
-		apintZeroFlg	= "0"
-	end if
-	if Trim(CStr(Request("chkZeroNomi"))) = "on" then			'０円のみ
-		apintZeroNomiFlg	= "1"
-	else
-		apintZeroNomiFlg	= "0"
-	end if
 	if Trim(CStr(Request("chkWebHakkouFukumu"))) = "on" then	'WEB発行含む
 		apintWebFukumuFlg	= "1"
 	else
@@ -622,7 +610,10 @@ On Error Resume Next
 		    xSql=xSql & "   AND D_請求書履歴.締ID    >= " & aplngSimeIDF & " "
 		    xSql=xSql & "   AND D_請求書履歴.締ID    <= " & aplngSimeIDT & " "
 
-		    xSql=xSql & " AND D_請求書履歴.発行ﾌﾗｸﾞ=1 "
+		    xSql=xSql & " AND D_請求書履歴.発行ﾌﾗｸﾞ= 1 "
+		    xSql=xSql & " AND (LEFT(RIGHT(D_請求書履歴.締ID, 8), 6) < " & Replace(apZeroSeikyuSyoStopMonth, "/", "") & " "
+		    xSql=xSql & "     OR (LEFT(RIGHT(D_請求書履歴.締ID, 8), 6) >= " & Replace(apZeroSeikyuSyoStopMonth, "/", "") & " "
+		    xSql=xSql & "     AND (D_請求書履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ= 0)))"
             'コード
 		    if apstrInKigyoCd_From <>"" and apstrInKigyoCd_To <> "" then
 			    xSql=xSql & " AND   D_請求書履歴.企業CD BETWEEN " & apstrInKigyoCd_From & " AND " & apstrInKigyoCd_To & " "
@@ -641,52 +632,6 @@ On Error Resume Next
 				    xSql=xSql & " AND   ﾒｰｶｰ略称 LIKE '%" & apstrInKigyoNM & "%' "
 			    end if
 		    end if
-		    'ZEROを含まない
-		    If apintZeroFlg = "0" AND apintZeroNomiFlg = "0" Then
-			    xSql=xSql & " AND (( CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
-			    xSql=xSql & "         IsNull(WK_請求書履歴.前月残高,0)-IsNull(D_入金前回.入金金額,0)-IsNull(D_入金前回.値引金額,0)-IsNull(D_入金前回.振込手数料金額,0)"
-			    xSql=xSql & "      - (IsNull(D_入金.入金金額,0) +"
-			    xSql=xSql & "         IsNull(D_入金.値引金額,0) +"
-			    xSql=xSql & "         IsNull(D_入金.振込手数料金額,0))"
-			    xSql=xSql & "       + D_請求書履歴.計算列_標準税率対象合計+D_請求書履歴.計算列_標準税率消費税  "
-			    xSql=xSql & "     ELSE "
-			    xSql=xSql & "        IsNull(WK_請求書履歴.前月残高,0)-IsNull(D_入金前回.入金金額,0)-IsNull(D_入金前回.値引金額,0)-IsNull(D_入金前回.振込手数料金額,0)"
-			    xSql=xSql & "      - (IsNull(D_入金.入金金額,0) +"
-			    xSql=xSql & "         IsNull(D_入金.値引金額,0) +"
-			    xSql=xSql & "         IsNull(D_入金.振込手数料金額,0))"
-			    xSql=xSql & "       + D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税 "
-			    xSql=xSql & "       + D_請求書履歴.前月課金差額 + D_請求書履歴.前月課金税差額 "
-			    xSql=xSql & "   End ) <> 0 "
-			    xSql=xSql & " OR CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
-			    xSql=xSql & "     D_請求書履歴.計算列_標準税率対象合計+D_請求書履歴.計算列_標準税率消費税 "
-			    xSql=xSql & "    ELSE "
-			    xSql=xSql & "     (D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税)"
-			    xSql=xSql & "     + D_請求書履歴.前月課金差額 + D_請求書履歴.前月課金税差額 "
-			    xSql=xSql & "    End <> 0) "
-		    End If
-		    'ZEROのみ
-		    If apintZeroNomiFlg = "1" Then
-		        xSql=xSql & " AND (( CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
-		        xSql=xSql & "             IsNull(WK_請求書履歴.前月残高,0)-IsNull(D_入金前回.入金金額,0)-IsNull(D_入金前回.値引金額,0)-IsNull(D_入金前回.振込手数料金額,0)"
-		        xSql=xSql & "          - (IsNull(D_入金.入金金額,0) +"
-		        xSql=xSql & "             IsNull(D_入金.値引金額,0) +"
-		        xSql=xSql & "             IsNull(D_入金.振込手数料金額,0))"
-			    xSql=xSql & "          +  D_請求書履歴.計算列_標準税率対象合計+D_請求書履歴.計算列_標準税率消費税  "
-			    xSql=xSql & "        ELSE "
-			    xSql=xSql & "             IsNull(WK_請求書履歴.前月残高,0)-IsNull(D_入金前回.入金金額,0)-IsNull(D_入金前回.値引金額,0)-IsNull(D_入金前回.振込手数料金額,0)"
-		        xSql=xSql & "          - (IsNull(D_入金.入金金額,0) +"
-		        xSql=xSql & "             IsNull(D_入金.値引金額,0) +"
-		        xSql=xSql & "             IsNull(D_入金.振込手数料金額,0))"
-			    xSql=xSql & "          +  D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税 "
-			    xSql=xSql & "          +  D_請求書履歴.前月課金差額 + D_請求書履歴.前月課金税差額 "
-			    xSql=xSql & " End ) = 0 "
-			    xSql=xSql & " AND CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
-			    xSql=xSql & "     D_請求書履歴.計算列_標準税率対象合計+D_請求書履歴.計算列_標準税率消費税 "
-			    xSql=xSql & " ELSE "
-			    xSql=xSql & "     (D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税)"
-			    xSql=xSql & "     + D_請求書履歴.前月課金差額 + D_請求書履歴.前月課金税差額 "
-			    xSql=xSql & " End = 0) "
-		    End If
 		    'WEB発行含む
 		    if apintWebFukumuFlg = "0" AND apintWebNomiFlg = "0" then
 			    xSql=xSql & " AND   D_請求.WEB発行 = 0 "
@@ -987,7 +932,10 @@ On Error Resume Next
 		    xSql=xSql & "   AND D_請求書履歴.締ID    <= " & aplngSimeIDT & " "
 	        xSql=xSql & " AND 請求書発行区分=1"
 
-		    xSql=xSql & " AND D_請求書履歴.発行ﾌﾗｸﾞ=1 "
+			xSql=xSql & " AND D_請求書履歴.発行ﾌﾗｸﾞ= 1 "
+		    xSql=xSql & " AND (LEFT(RIGHT(D_請求書履歴.締ID, 8), 6) < " & Replace(apZeroSeikyuSyoStopMonth, "/", "") & " "
+		    xSql=xSql & "     OR (LEFT(RIGHT(D_請求書履歴.締ID, 8), 6) >= " & Replace(apZeroSeikyuSyoStopMonth, "/", "") & " "
+		    xSql=xSql & "     AND (D_請求書履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ= 0)))"
         
             'コード
 		    if apstrInKigyoCd_From <>"" and apstrInKigyoCd_To <> "" then
@@ -1011,52 +959,6 @@ On Error Resume Next
 				    xSql=xSql & " AND   ﾒｰｶｰ略称 LIKE '%" & apstrInKigyoNM & "%' "
 			    end if
 		    end if
-		    'ZEROを含まない
-		    If apintZeroFlg = "0" AND apintZeroNomiFlg = "0" Then
-			    xSql=xSql & " AND (( CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
-			    xSql=xSql & "         IsNull(WK_請求書履歴.前月残高,0)-IsNull(D_入金前回.入金金額,0)-IsNull(D_入金前回.値引金額,0)-IsNull(D_入金前回.振込手数料金額,0)"
-			    xSql=xSql & "      - (IsNull(D_入金.入金金額,0) +"
-			    xSql=xSql & "         IsNull(D_入金.値引金額,0) +"
-			    xSql=xSql & "         IsNull(D_入金.振込手数料金額,0))"
-			    xSql=xSql & "       + D_請求書履歴.計算列_標準税率対象合計+D_請求書履歴.計算列_標準税率消費税  "
-			    xSql=xSql & "     ELSE "
-			    xSql=xSql & "        IsNull(WK_請求書履歴.前月残高,0)-IsNull(D_入金前回.入金金額,0)-IsNull(D_入金前回.値引金額,0)-IsNull(D_入金前回.振込手数料金額,0)"
-			    xSql=xSql & "      - (IsNull(D_入金.入金金額,0) +"
-			    xSql=xSql & "         IsNull(D_入金.値引金額,0) +"
-			    xSql=xSql & "         IsNull(D_入金.振込手数料金額,0))"
-			    xSql=xSql & "       + D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税 "
-			    xSql=xSql & "       + D_請求書履歴.前月課金差額 + D_請求書履歴.前月課金税差額 "
-			    xSql=xSql & "   End ) <> 0 "
-			    xSql=xSql & " OR CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
-			    xSql=xSql & "     D_請求書履歴.計算列_標準税率対象合計+D_請求書履歴.計算列_標準税率消費税 "
-			    xSql=xSql & "    ELSE "
-			    xSql=xSql & "     (D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税)"
-			    xSql=xSql & "     + D_請求書履歴.前月課金差額 + D_請求書履歴.前月課金税差額 "
-			    xSql=xSql & "    End <> 0) "
-		    End If
-		    'ZEROのみ
-		    If apintZeroNomiFlg = "1" Then
-		        xSql=xSql & " AND (( CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
-		        xSql=xSql & "             IsNull(WK_請求書履歴.前月残高,0)-IsNull(D_入金前回.入金金額,0)-IsNull(D_入金前回.値引金額,0)-IsNull(D_入金前回.振込手数料金額,0)"
-		        xSql=xSql & "          - (IsNull(D_入金.入金金額,0) +"
-		        xSql=xSql & "             IsNull(D_入金.値引金額,0) +"
-		        xSql=xSql & "             IsNull(D_入金.振込手数料金額,0))"
-			    xSql=xSql & "          +  D_請求書履歴.計算列_標準税率対象合計+D_請求書履歴.計算列_標準税率消費税  "
-			    xSql=xSql & "        ELSE "
-			    xSql=xSql & "             IsNull(WK_請求書履歴.前月残高,0)-IsNull(D_入金前回.入金金額,0)-IsNull(D_入金前回.値引金額,0)-IsNull(D_入金前回.振込手数料金額,0)"
-		        xSql=xSql & "          - (IsNull(D_入金.入金金額,0) +"
-		        xSql=xSql & "             IsNull(D_入金.値引金額,0) +"
-		        xSql=xSql & "             IsNull(D_入金.振込手数料金額,0))"
-			    xSql=xSql & "          +  D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税 "
-			    xSql=xSql & "          +  D_請求書履歴.前月課金差額 + D_請求書履歴.前月課金税差額 "
-			    xSql=xSql & " End ) = 0 "
-			    xSql=xSql & " AND CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
-			    xSql=xSql & "     D_請求書履歴.計算列_標準税率対象合計+D_請求書履歴.計算列_標準税率消費税 "
-			    xSql=xSql & " ELSE "
-			    xSql=xSql & "     (D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税)"
-			    xSql=xSql & "     + D_請求書履歴.前月課金差額 + D_請求書履歴.前月課金税差額 "
-			    xSql=xSql & " End = 0) "
-		    End If
 		    'WEB発行含む
 		    if apintWebFukumuFlg = "0" AND apintWebNomiFlg = "0" then
 		    'Rev 11.5.30 請求個別も加味するよう修正 by doi		
@@ -1322,11 +1224,10 @@ function asOpenRpt()
 		'&hidSeiNoF=<%=apstrInSeiNo_From%>' + 
 		'&hidSeiNoT=<%=apstrInSeiNo_To%>' + 
 		'&hidKigyoNM=<%=apstrInKigyoNM%>' + 
-		'&hidZero=<%=apintZeroFlg%>' + 
-		'&hidZeroNomi=<%=apintZeroNomiFlg%>' + 
 		'&hidWebHakkouFukumu=<%=apintWebFukumuFlg%>' + 
 		'&hidWebHakkouNomi=<%=apintWebNomiFlg%>' + 
-		'&hidYusenzyuni=<%=apintYusenzyuni%>';
+		'&hidYusenzyuni=<%=apintYusenzyuni%>'
+		'&hidZeroSeikyuSyoStopMonth=<%=apZeroSeikyuSyoStopMonth%>';
 	//RptWinは第3ｳｲﾝﾄﾞｳの名前
 	Win = window.open(url,"RptFrame","toolbar=no,menubar=no,scrollbars=no,status=no,location=no,resizable=yes");
 //		window.location.target = 'RptFrame';
@@ -1511,8 +1412,6 @@ function Sentaku()
 			<input type="hidden" name="txtSeiNoTo"   value="<%= apstrInSeiNo_To%>">
 			<input type="hidden" name="txtKana"      value="<%= apstrInKigyoNM%>">
 			
-			<input type="hidden" name="chkZero"      value="<%= apintZeroFlg%>">
-			<input type="hidden" name="chkZeroNomi"      value="<%= apintZeroNomiFlg%>">
 			<input type="hidden" name="chkWebHakkouFukumu" value="<%= apintWebFukumuFlg%>">
 			<input type="hidden" name="chkWebHakkouNomi"   value="<%= apintWebNomiFlg%>">
 			<input type="hidden" name="rdoYusenzyuni"      value="<%= apintYusenzyuni%>">

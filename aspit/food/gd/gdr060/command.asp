@@ -16,6 +16,7 @@
 '*              : Rev 15.8.19 No.15_024 請求業務改善(二次) 検索条件追加、請求マスタ履歴保持対応 by 森川
 '*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '*              : Rev 22.6.13  V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153）by 横尾
+'*              : Rev 24.2.9  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 %>
 <html>
@@ -148,16 +149,6 @@ function afFrmInfo(xFlg)
 		}else{
 		    yusen = 0;
 		}
-		if (parent.fraKensaku.document.frmKensaku.chkZero.checked == true){
-			zero = 1;			
-		}else{
-		    zero = 0;
-		}
-		if (parent.fraKensaku.document.frmKensaku.chkZeroNomi.checked == true){
-			zeroNomi = 1;			
-		}else{
-		    zeroNomi = 0;
-		}
 		if (parent.fraKensaku.document.frmKensaku.chkWebHakkouFukumu.checked == true){
 			webFukumu = 1;			
 		}else{
@@ -214,8 +205,6 @@ function afFrmInfo(xFlg)
 			'&hidSeiNoF=' + parent.fraKensaku.document.frmKensaku.txtSeiNoFrom.value + 
 			'&hidSeiNoT=' + parent.fraKensaku.document.frmKensaku.txtSeiNoTo.value + 
 			'&hidKigyoNM=' + parent.fraKensaku.document.frmKensaku.txtKana.value + 
-			'&hidZero=' + zero + 
-			'&hidZeroNomi=' + zeroNomi + 
 			'&hidWebHakkouFukumu=' + webFukumu + 
 			'&hidWebHakkouNomi=' + webNomi + 
             '&hidChangeMst=' + chgMst +
@@ -224,7 +213,8 @@ function afFrmInfo(xFlg)
             '&hidDiffDeposit=' + diffDeposit + 
             '&hidAutoWithdraw=' + autoWithdraw + 
             '&hidBankTransfer=' + bankTransfer + 
-			'&hidYusenzyuni=' + yusen;
+			'&hidYusenzyuni=' + yusen +
+			'&hidZeroSeikyuSyoStopMonth=' + parent.fraKensaku.document.frmKensaku.hidZeroSeikyuSyoStopMonth.value;
 		Win = window.open(url,"RptFrame","toolbar=no,menubar=no,scrollbars=no,status=no,location=no,resizable=yes");
 	}
 	else{

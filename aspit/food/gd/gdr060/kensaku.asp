@@ -478,8 +478,6 @@ Sub asMakeHTML()
 			</td>
 			<td nowrap bgcolor="<% = GD_TABLE_FIELD %>">
 
-				<INPUT type="checkbox" name="chkZero">ÇOâ~ä‹Çﬁ</INPUT>
-				<INPUT type="checkbox" name="chkZeroNomi">ÇOâ~ÇÃÇ›</INPUT>
 				<INPUT type="checkbox" name="chkWebHakkouFukumu">WEBî≠çsä‹Çﬁ</INPUT>
 				<INPUT type="checkbox" name="chkWebHakkouNomi">WEBî≠çsÇÃÇ›</INPUT>
                 <br />
