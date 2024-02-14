@@ -10,7 +10,6 @@
 <%
 '************************************************************************
 '*  ファイル名	: kensaku.asp
-'*  版数		: 001
 '*  機能概要	: 検索画面を表示
 '*  備考		:
 '*  更新履歴　　: 2010/10/26 Rev 10.10.26 新規作成(gdr060流用) by M.Iiduka
@@ -103,7 +102,6 @@ function afTaisyobiChk()
 Sub asMain
 '************************************************************************
 '*  関数名　　: sub asMain()
-'*  版数　　　: 001
 '*  機能概要　: メイン処理
 '*  引数　　　: 無し
 '*  戻り値　　: 
@@ -115,8 +113,8 @@ Sub asMain
 	'セッションチェック
 	If Not cfSessionChk Then Exit Sub
 
-	'検索条件の業態データ取得
-	If Not afGetSeiCtrl() Then
+	'ゼロ円請求書発行停止年取得
+	If Not afGetSeikyuControl() Then
 	    Call asErrorHTML
 		Exit Sub
 	End If
@@ -128,22 +126,19 @@ End Sub
 %>
 
 <%
-Function afGetSeiCtrl()
+Function afGetSeikyuControl()
 '************************************************************************
-'*  関数名　　: Function afGetSeiCtrl() 
-'*  版数　　　: 001
+'*  関数名　　: Function afGetSeikyuControl()
 '*  機能概要　: 請求コントロールマスタから「ゼロ円請求書発行停止年月」取得
 '*  引数　　　: 無し
-'*  戻り値　　: 無し
+'*  戻り値　　: True:成功 False:失敗
 '*  備考　　　:
 '*  更新履歴　: Rev 24.2.9  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 	Dim xSql
-	Dim xintTempDataCnt
-	Dim xarrTempDataTbl()
 	Dim xZeroSeikyuSyoStopDate
 	
-	afGetSeiCtrl = False
+	afGetSeikyuControl = False
 	
 	'請求コントロールマスタからデータ取得
 	xSql = ""
@@ -151,21 +146,20 @@ Function afGetSeiCtrl()
 	xSql = xSql & "  FROM D_請求ｺﾝﾄﾛｰﾙ WITH(NOLOCK)"
 	xSql = xSql & " WHERE ID = 0"
 	'SQL実行
-	Select Case cfMkArraySearchData(xSql, xintTempDataCnt, xarrTempDataTbl, True)
+	Select Case cfGetSearchData(xSql, xZeroSeikyuSyoStopDate, True)
 		Case SQL_NG
 			Call csOutputLogTxt(err.number, "asGetData(kensaku.asp):" & err.Description & "【SQL】" & xSql, "Error","gdr100")
 			apintErrCd = 99
 			Exit Function
 		Case SQL_DATA_NONE
-			apintErrCd = 1
+			apintErrCd = 0
 			Exit Function
 	End Select
 
     '変数にセット
-	xZeroSeikyuSyoStopDate = Trim(CStr(xarrTempDataTbl(0, 0)))
-	apstrZeroSeikyuSyoStopMonth  = Replace(xZeroSeikyuSyoStopDate, "/", "年")
+	apstrZeroSeikyuSyoStopMonth  = Replace(Trim(CStr(xZeroSeikyuSyoStopDate)), "/", "年")
 	
-	afGetSeiCtrl = True
+	afGetSeikyuControl = True
 	
 End Function
 %>
@@ -173,13 +167,13 @@ End Function
 <%
 Sub asMakeHTML()
 '************************************************************************
-'*  関数名　　: Sub asMakeHTML() 
-'*  版数　　　: 001
+'*  関数名　　: Sub asMakeHTML()
 '*  機能概要　: HTML文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2010/10/26 Rev 10.10.26 新規作成(gdr060流用) by M.Iiduka
+'*           : Rev 24.2.9  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 	Dim xintY
 	Dim xintM
@@ -276,8 +270,7 @@ End Sub
 <%
 Sub asErrorHTML()
 '************************************************************************
-'*  関数名　　: Sub asErrorHTML() 
-'*  版数　　　: 001
+'*  関数名　　: Sub asErrorHTML()
 '*  機能概要　: エラーHTML文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
