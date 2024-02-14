@@ -1226,7 +1226,7 @@ function asOpenRpt()
 		'&hidKigyoNM=<%=apstrInKigyoNM%>' + 
 		'&hidWebHakkouFukumu=<%=apintWebFukumuFlg%>' + 
 		'&hidWebHakkouNomi=<%=apintWebNomiFlg%>' + 
-		'&hidYusenzyuni=<%=apintYusenzyuni%>'
+		'&hidYusenzyuni=<%=apintYusenzyuni%>' +
 		'&hidZeroSeikyuSyoStopMonth=<%=apZeroSeikyuSyoStopMonth%>';
 	//RptWin‚Í‘æ3³²ÝÄÞ³‚Ì–¼‘O
 	Win = window.open(url,"RptFrame","toolbar=no,menubar=no,scrollbars=no,status=no,location=no,resizable=yes");

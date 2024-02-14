@@ -10,18 +10,19 @@
 <%
 '************************************************************************
 '*  ファイル名	: kensaku.asp
-'*  版数		: 001
 '*  機能概要	: 検索画面を表示
 '*  備考		:
 '*  更新履歴　　: 2010/10/26 Rev 10.10.26 新規作成(gdr060流用) by M.Iiduka
+'*             : Rev 24.2.9  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 	'変数宣言
-	Dim apintErrCd	'エラー処理コード
+	Dim apintErrCd	                  'エラー処理コード
 
 	'請求コントロールマスタ
-	Dim apstrMstSeiYM_Kigyo		'企業請求対象年月
-	Dim apstrMstSeiYM_Gyosya	'業者請求対象年月
-	Dim apstrMstSeiYM_Maker		'メーカー請求対象年月
+	Dim apstrMstSeiYM_Kigyo		      '企業請求対象年月
+	Dim apstrMstSeiYM_Gyosya	      '業者請求対象年月
+	Dim apstrMstSeiYM_Maker		      'メーカー請求対象年月
+	Dim apstrZeroSeikyuSyoStopMonth   'ゼロ円請求書発行停止年月
 	
 %>
 
@@ -101,16 +102,22 @@ function afTaisyobiChk()
 Sub asMain
 '************************************************************************
 '*  関数名　　: sub asMain()
-'*  版数　　　: 001
 '*  機能概要　: メイン処理
 '*  引数　　　: 無し
 '*  戻り値　　: 
 '*  備考　　　:
 '*  更新履歴　: 2010/10/26 Rev 10.10.26 新規作成(gdr060流用) by M.Iiduka
+'*           : Rev 24.2.9  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 
 	'セッションチェック
 	If Not cfSessionChk Then Exit Sub
+
+	'ゼロ円請求書発行停止年取得
+	If Not afGetSeikyuControl() Then
+	    Call asErrorHTML
+		Exit Sub
+	End If
 	
 	'HTML作成
 	call asMakeHTML
@@ -119,15 +126,51 @@ End Sub
 %>
 
 <%
+Function afGetSeikyuControl()
+'************************************************************************
+'*  関数名　　: Function afGetSeikyuControl()
+'*  機能概要　: 請求コントロールマスタから「ゼロ円請求書発行停止年月」取得
+'*  引数　　　: 無し
+'*  戻り値　　: True:成功 False:失敗
+'*  備考　　　:
+'*  更新履歴　: Rev 24.2.9  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
+'************************************************************************
+	Dim xSql
+	Dim xZeroSeikyuSyoStopDate
+	
+	afGetSeikyuControl = False
+	
+	'請求コントロールマスタからデータ取得
+	xSql = ""
+	xSql = xSql & "SELECT ゼロ円請求書発行停止年月"
+	xSql = xSql & "  FROM D_請求ｺﾝﾄﾛｰﾙ WITH(NOLOCK)"
+	xSql = xSql & " WHERE ID = 0"
+	'SQL実行
+	Select Case cfGetSearchData(xSql, xZeroSeikyuSyoStopDate, True)
+		Case SQL_NG, SQL_DATA_NONE
+			Call csOutputLogTxt(err.number, "afGetSeikyuControl(kensaku.asp):" & err.Description & "【SQL】" & xSql, "Error","gdr100")
+			apintErrCd = 99
+			Exit Function
+	End Select
+
+    '変数にセット
+	apstrZeroSeikyuSyoStopMonth  = Replace(Trim(CStr(xZeroSeikyuSyoStopDate)), "/", "年")
+	
+	afGetSeikyuControl = True
+	
+End Function
+%>
+
+<%
 Sub asMakeHTML()
 '************************************************************************
-'*  関数名　　: Sub asMakeHTML() 
-'*  版数　　　: 001
+'*  関数名　　: Sub asMakeHTML()
 '*  機能概要　: HTML文作成
 '*  引数　　　: 無し
 '*  戻り値　　: 無し
 '*  備考　　　:
 '*  更新履歴　: 2010/10/26 Rev 10.10.26 新規作成(gdr060流用) by M.Iiduka
+'*           : Rev 24.2.9  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 	Dim xintY
 	Dim xintM
@@ -203,6 +246,11 @@ Sub asMakeHTML()
 			</td>
 		</tr>
 		</table>
+		<table>
+		    <tr>
+			    <font color="red">※<% = apstrZeroSeikyuSyoStopMonth %>月度以降は金額が0円の請求書は表示されません</font>
+		    </tr>
+		</table>
 	</td>
 </tr>
 </table>
@@ -212,6 +260,30 @@ Sub asMakeHTML()
 </form>
 </body>
 </html>
+<%
+End Sub
+%>
+
+<%
+Sub asErrorHTML()
+'************************************************************************
+'*  関数名　　: Sub asErrorHTML()
+'*  機能概要　: エラーHTML文作成
+'*  引数　　　: 無し
+'*  戻り値　　: 無し
+'*  備考　　　:
+'*  更新履歴　: Rev 24.2.9  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
+'************************************************************************
+%>
+<script Language="JavaScript">
+<!--
+function GotoError()
+{
+	top.location.href = "error.asp?errorCd=<% = apintErrCd %>";
+}
+-->
+</script>
+<body OnLoad="GotoError();"></body>
 <%
 End Sub
 %>
