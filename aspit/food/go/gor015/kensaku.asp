@@ -385,16 +385,7 @@ Dim xResult
 	
 	'SQL文
     xSql = " SELECT * FROM M_FC管理2023"
-    xSql = xSql & " WHERE"
-    xSql = xSql & "   EXISTS ("
-    xSql = xSql & "     SELECT"
-    xSql = xSql & "        企業CD"
-    xSql = xSql & "      , FCｵｰﾅｰ企業CD"
-    xSql = xSql & "     FROM M_FC管理2023_店舗単位"
-    xSql = xSql & "     WHERE M_FC管理2023_店舗単位.企業CD = M_FC管理2023.企業CD"
-    xSql = xSql & "       AND M_FC管理2023_店舗単位.FCｵｰﾅｰ企業CD = M_FC管理2023.FCｵｰﾅｰ企業CD"
-    xSql = xSql & "       AND M_FC管理2023_店舗単位.企業CD = " & Session("wk_ComCD")
-    xSql = xSql & "   )"
+    xSql = xSql & " WHERE 企業CD = " & Session("wk_ComCD")
     xSql = xSql & " AND 請求書出力単位 = 1"
 
 	Select Case cfGetSearchData(xSql,xResult,True)
