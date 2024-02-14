@@ -147,12 +147,9 @@ Function afGetSeikyuControl()
 	xSql = xSql & " WHERE ID = 0"
 	'SQLé¿çs
 	Select Case cfGetSearchData(xSql, xZeroSeikyuSyoStopDate, True)
-		Case SQL_NG
-			Call csOutputLogTxt(err.number, "asGetData(kensaku.asp):" & err.Description & "ÅySQLÅz" & xSql, "Error","gdr100")
+		Case SQL_NG, SQL_DATA_NONE
+			Call csOutputLogTxt(err.number, "afGetSeikyuControl(kensaku.asp):" & err.Description & "ÅySQLÅz" & xSql, "Error","gdr100")
 			apintErrCd = 99
-			Exit Function
-		Case SQL_DATA_NONE
-			apintErrCd = 0
 			Exit Function
 	End Select
 
