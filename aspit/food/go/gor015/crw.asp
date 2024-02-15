@@ -186,6 +186,8 @@ Dim apIntSeikyuTaxCalcMethod '請求消費税計算方法
 Dim apIntShiireTaxCalcUnit   '仕入分消費税計算単位
 Dim apSeikyuShimebi          '請求締日
 
+Dim apTenpoUnitTenpoCd '請求書出力単位が店舗単位の場合の請求書の店舗CD
+
 	call asMain()
 	
 sub asMain
@@ -1312,7 +1314,6 @@ Dim xZandakaManage
 Dim xInvoiceOutMethod 
 Dim xShiireTaxCalcUnitJudge '仕入分消費税計算単位の計算用
 Dim xSeikyuOutputUnit '請求書出力単位
-Dim xTenpoUnitTenpoCd '請求書出力単位が店舗単位の場合の請求書の店舗CD
 
 
 	afCreateWkSeikyuNo = False
@@ -1386,6 +1387,30 @@ Dim xTenpoUnitTenpoCd '請求書出力単位が店舗単位の場合の請求書の店舗CD
 	apintPageSaisyukei = agMFcTbl(10,xMFcIdx) '改頁条件_最終計
     agintHeader = agMFcTbl(11,xMFcIdx)'2行目以降のヘッダ表示 
     xSeikyuOutputUnit = agMFcTbl(13,xMFcIdx) '請求書出力単位
+
+    '店舗CD取得
+    '請求書出力単位が店舗単位で請求処理されたものはここで店舗CDが取得でき、それ以外は店舗CDが0となる
+    xSql = "SELECT ISNULL(店舗CD, 0)"
+	xSql = xSql & " FROM SVO_FC請求書再発行2023"
+	xSql = xSql & " WHERE SESSIONID='" & Session.SessionID & "'"
+	xSql = xSql & " AND 作成日時='" & agstrHidDateTime & "'"
+	xSql = xSql & " AND 出力区分=1"
+    xSql = xSql & " AND 請求書番号=" & apSeikyuNo
+
+    Select Case cfGetSearchData(xSql,apTenpoUnitTenpoCd,False)
+	Case SQL_NG
+	'エラー時の処理
+		asHTMLComment(xSql)
+		Call asDisplayMsg(1011)
+		call csOutputLogTxt(err.number, "afCreateWkSeikyuNo(crw.asp):" & err.Description & "【SQL】" & xSql, "Error","gor015")
+		Exit Function
+	End Select		
+
+    If CInt(apTenpoUnitTenpoCd) <> 0 Then
+        '店舗単位請求書の場合、内部的には合計出力単位_店舗にチェックが入っているのと同じ
+        agintGokeiTenpo = 1 '合計出力単位_店舗
+    End If 
+
     
     '出力単位計算用
     Dim xGokeiHiduke
@@ -1435,25 +1460,6 @@ Dim xTenpoUnitTenpoCd '請求書出力単位が店舗単位の場合の請求書の店舗CD
     '改頁Key
 	agPageKey = xPageTenpo + xPageSiiresaki + xPageSaisyukei
 
-
-    '店舗CD取得
-    '請求書出力単位が店舗単位で請求処理されたものはここで店舗CDが取得でき、それ以外は店舗CDが0となる
-    xSql = "SELECT 店舗CD"
-	xSql = xSql & " FROM SVO_FC請求書再発行2023"
-	xSql = xSql & " WHERE SESSIONID='" & Session.SessionID & "'"
-	xSql = xSql & " AND 作成日時='" & agstrHidDateTime & "'"
-	xSql = xSql & " AND 出力区分=1"
-    xSql = xSql & " AND 請求書番号=" & apSeikyuNo
-
-    Select Case cfGetSearchData(xSql,xTenpoUnitTenpoCd,False)
-	Case SQL_NG
-	'エラー時の処理
-		asHTMLComment(xSql)
-		Call asDisplayMsg(1011)
-		call csOutputLogTxt(err.number, "afCreateWkSeikyuNo(crw.asp):" & err.Description & "【SQL】" & xSql, "Error","gor015")
-		Exit Function
-	end select		
-
 	'ロイヤリティ出力対象か？
 	xSql = "SELECT 請求項目"
     xSql = xSql & " ,請求金額 "
@@ -1481,11 +1487,11 @@ Dim xTenpoUnitTenpoCd '請求書出力単位が店舗単位の場合の請求書の店舗CD
 	if apintRoyalFlg = 1 then
 		
 		'マスタ情報取得
-        If CInt(xSeikyuOutputUnit) = 1 And CInt(xTenpoUnitTenpoCd) <> 0 Then
+        If CInt(apTenpoUnitTenpoCd) <> 0 Then
             '過去の請求書で、現在店舗単位だが、以前は店舗単位でなかった場合の請求書は、
-            'O_FC請求書2023に店舗CDを持っていないため、xTenpoUnitTenpoCdが0でない場合、の条件でここを通らせない
+            'O_FC請求書2023に店舗CDを持っていないため、apTenpoUnitTenpoCdが0でない場合、の条件でここを通らせない
 
-            'M_FC管理2023.請求書出力単位が1(店舗単位)の場合
+            '店舗単位で実行された請求の場合
             xSql = "SELECT "
             xSql = xSql & " CASE WHEN M_FC管理2023_店舗単位.ﾛｲﾔﾘﾃｨ設定使用区分 = 1 "
             xSql = xSql & "           THEN M_FC管理2023_店舗単位.ﾛｲﾔﾘﾃｨ対象売上 "
@@ -1499,7 +1505,7 @@ Dim xTenpoUnitTenpoCd '請求書出力単位が店舗単位の場合の請求書の店舗CD
             xSql = xSql & " FROM M_FC管理2023"
             xSql = xSql & " LEFT JOIN"
             xSql = xSql & "    (SELECT * FROM M_FC管理2023_店舗単位 "
-            xSql = xSql & "     WHERE 店舗CD =" & xTenpoUnitTenpoCd
+            xSql = xSql & "     WHERE 店舗CD =" & apTenpoUnitTenpoCd
             xSql = xSql & "    ) AS M_FC管理2023_店舗単位 "
             xSql = xSql & " ON M_FC管理2023_店舗単位.企業CD = M_FC管理2023.企業CD "   
             xSql = xSql & " AND M_FC管理2023_店舗単位.FCｵｰﾅｰ企業CD = M_FC管理2023.FCｵｰﾅｰ企業CD "
@@ -1667,10 +1673,20 @@ Dim xTenpoUnitTenpoCd '請求書出力単位が店舗単位の場合の請求書の店舗CD
 	xSql = "SELECT W_対象店舗.企業CD,W_対象店舗.店舗CD,TenpoType,M_企業仕入先.仕入先CD,IsNull(締日,0)"
 	xSql = xSql & " FROM ("
 	xSql = xSql & "  SELECT 企業CD,0 AS TenpoType,店舗CD FROM M_店舗"
-	xSql = xSql & "  WHERE 企業CD=" & apFCZerCd & " AND FCｵｰﾅｰ企業CD = " & apFCZeeCd
+    If CInt(apTenpoUnitTenpoCd) <> 0 Then
+        'O_FC請求書2023の店舗CDが0ではない場合、店舗単位の請求書と判断
+        xSql = xSql & "  WHERE 企業CD=" & apFCZerCd & " AND FCｵｰﾅｰ企業CD = " & apFCZeeCd & " AND 店舗CD = " & apTenpoUnitTenpoCd
+    Else
+        xSql = xSql & "  WHERE 企業CD=" & apFCZerCd & " AND FCｵｰﾅｰ企業CD = " & apFCZeeCd
+    End If
 	xSql = xSql & "  UNION"
 	xSql = xSql & "  SELECT 企業CD,1 AS TenpoType,店舗CD FROM M_店舗"
-	xSql = xSql & "  WHERE FCｻﾞｰ企業CD=" & apFCZerCd & " AND 企業CD = " & apFCZeeCd
+    If CInt(apTenpoUnitTenpoCd) <> 0 Then
+        'O_FC請求書2023の店舗CDが0ではない場合、店舗単位の請求書と判断
+        xSql = xSql & "  WHERE FCｻﾞｰ企業CD=" & apFCZerCd & " AND 企業CD = " & apFCZeeCd & " AND 店舗CD = " & apTenpoUnitTenpoCd
+    Else
+	    xSql = xSql & "  WHERE FCｻﾞｰ企業CD=" & apFCZerCd & " AND 企業CD = " & apFCZeeCd
+    End If
 	xSql = xSql & ") AS W_対象店舗"
 	xSql = xSql & " LEFT JOIN M_店舗仕入先選択"
 	xSql = xSql & " ON W_対象店舗.企業CD=M_店舗仕入先選択.企業CD AND W_対象店舗.店舗CD=M_店舗仕入先選択.店舗CD"
@@ -2982,7 +2998,14 @@ Dim xTenpoUnitTenpoCd '請求書出力単位が店舗単位の場合の請求書の店舗CD
             
             'ロイヤリティ出力対象の場合
             If apintRoyalFlg = 1 then
-                xTenpoCd = 0	'店舗CD
+                If CInt(apTenpoUnitTenpoCd) <> 0 Then
+                    '店舗単位請求書の場合
+                    xTenpoCd = CInt(apTenpoUnitTenpoCd)	'店舗CD
+                Else
+                    '企業単位請求書の場合
+                    xTenpoCd = 0	'店舗CD
+                End If
+
                 '請求年月の月末日を取得
                 xSimebiYm = CDate(LEFT(agKingakuData(KINGAKU_SIMEBI, xKingakuIdx),7))
                 xEndOfMonth = DateSerial(Year(xSimebiYm), Month(xSimebiYm) + 1, 0) 
@@ -3148,7 +3171,15 @@ Dim xTenpoUnitTenpoCd '請求書出力単位が店舗単位の場合の請求書の店舗CD
 			    Call asGetSeikyuShohizeiDenpyo(xZeeIdx,0,xKingaku,xShohizei)
             
 			    xSql = apCommonSql
-                xSql = xSql & ",0"		            '店舗CD
+ 
+                If CInt(apTenpoUnitTenpoCd) <> 0 Then
+                    '店舗単位請求書の場合
+                    xSql = xSql & "," & CInt(apTenpoUnitTenpoCd)	'店舗CD
+                Else
+                    '企業単位請求書の場合
+                    xSql = xSql & ",0"		            '店舗CD
+                End If
+                
 			    xSql = xSql & ",''"           	    '店舗名称
 			    xSql = xSql & ",0"			        '仕入先CD
 			    xSql = xSql & ",''"					'仕入先名称
@@ -3741,13 +3772,13 @@ Dim xTenpoUnitTenpoCd '請求書出力単位が店舗単位の場合の請求書の店舗CD
 	
 	if apintRoyalFlg = 1 then
 
-        If CInt(xSeikyuOutputUnit) = 1 And CInt(xTenpoUnitTenpoCd) <> 0 Then
+        If CInt(apTenpoUnitTenpoCd) <> 0 Then
             '請求書出力単位=店舗単位の場合、[A_日別売上F]売上金額の取得を該当店舗のみにする
             '過去の請求書で、現在店舗単位だが、以前は店舗単位でなかった場合の請求書は、
-            'O_FC請求書2023に店舗CDを持っていないため、xTenpoUnitTenpoCdが0でない場合、の条件でここを通らせない
+            'O_FC請求書2023に店舗CDを持っていないため、apTenpoUnitTenpoCdが0でない場合、の条件でここを通らせない
             Redim xTempTbl(1,0)
             xTempTbl(0,0) = apFCZerCd
-            xTempTbl(1,0) = xTenpoUnitTenpoCd
+            xTempTbl(1,0) = apTenpoUnitTenpoCd
         Else
             xSql = "SELECT 企業CD,店舗CD FROM M_店舗"
 		    xSql = xSql & "  WHERE 企業CD=" & apFCZerCd & " AND FCｵｰﾅｰ企業CD = " & apFCZeeCd
@@ -3806,30 +3837,33 @@ Dim xTenpoUnitTenpoCd '請求書出力単位が店舗単位の場合の請求書の店舗CD
 			
 		next
 
-		'対象店舗合計
-	    xSql = "Update SVO_FC請求書発行2023 set "
-		xSql = xSql & "売上金額=(select "
-		if cint(xUriageKbn) = 0 then 
-			xSql = xSql & " isnull(sum(総売上),0) "
-		else
-			xSql = xSql & " isnull(sum(純売上),0) "
-		end if
-		xSql = xSql & "from A_日別売上F "
-		xSql = xSql & "where (" & xSqlGokei & ")"
-		xSql = xSql & "  and 売上日 between '" & xUriageDateFr & "' and '" & xUriageDateTo & "'"
-		xSql = xSql & ") "
-		xSql = xSql & "where SESSIONID='" & CStr(Session.SessionID) & "'"
-		xSql = xSql & "  and 作成日時='" & agstrSystemDate & "'"
-		xSql = xSql & "  and 請求書番号=" & apSeikyuNo
-		xSql = xSql & "  and 店舗CD=0"
+		'対象店舗合計    
+        If CInt(apTenpoUnitTenpoCd) = 0 Then
+            '店舗単位の請求書以外では対象店舗合計の売上金額表示用に売上金額のUPDATEをする
+	        xSql = "Update SVO_FC請求書発行2023 set "
+		    xSql = xSql & "売上金額=(select "
+		    if cint(xUriageKbn) = 0 then 
+			    xSql = xSql & " isnull(sum(総売上),0) "
+		    else
+			    xSql = xSql & " isnull(sum(純売上),0) "
+		    end if
+		    xSql = xSql & "from A_日別売上F "
+		    xSql = xSql & "where (" & xSqlGokei & ")"
+		    xSql = xSql & "  and 売上日 between '" & xUriageDateFr & "' and '" & xUriageDateTo & "'"
+		    xSql = xSql & ") "
+		    xSql = xSql & "where SESSIONID='" & CStr(Session.SessionID) & "'"
+		    xSql = xSql & "  and 作成日時='" & agstrSystemDate & "'"
+		    xSql = xSql & "  and 請求書番号=" & apSeikyuNo
+		    xSql = xSql & "  and 店舗CD=0"
 
-		objConn.EXECUTE xSql
-		If err<>0 Then
-			asHTMLComment(xSql)
-			call asDisplayMsg(1064)
-			call csOutputLogTxt(err.number, "afCreateWkSeikyuNo(crw.asp):" & err.Description & "【SQL】" & xSql, "Error","gor015")
-			exit function
-		End If
+		    objConn.EXECUTE xSql
+		    If err<>0 Then
+			    asHTMLComment(xSql)
+			    call asDisplayMsg(1064)
+			    call csOutputLogTxt(err.number, "afCreateWkSeikyuNo(crw.asp):" & err.Description & "【SQL】" & xSql, "Error","gor015")
+			    exit function
+		    End If
+        End If
         
 	    xSql = "Update SVO_FC請求書発行2023  "
 		xSql = xSql & " set ﾛｲﾔﾘﾃｨ出力区分=1"		
@@ -4054,6 +4088,7 @@ Function afInsertGokei(xZeeIdx,xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xBakHiduke,x
 '*  機能概要    : 請求書レポート発行用ワークに合計行を挿入する（日付計、仕入先計、店舗計専用）
 '*  戻り値      : True:成功、False:エラー発生
 '*              : 2023/06/27 Ver 23.6.27 V2A9-72 FC請求の適格請求書対応（s-1017） by 阿部
+'*              : 2024/02/05 Ver 24.2.5 V2A9-862 FC請求の適格請求書対応（２次）（s-1264） by 阿部
 '************************************************************************
 Dim xKoumoku
 Dim xTempFlg
@@ -4109,46 +4144,55 @@ Dim xTempFlg
 		End If
 	Case IRE_TENPO
 		'店舗仕入合計挿入
-		apKingaku(KEY_TENPO) = apKingaku(IRE_TENPO)
-		apShohizei(KEY_TENPO) = apShohizei(IRE_TENPO)
-		If apKingaku(IRE_TENPO) <> 0 Then
-			If IsNull(xBakTenpoNm) Then
-				xKoumoku = "《仕入合計》"
-			Else
-				xKoumoku = "《" & xBakTenpoNm & "　仕入合計》"
-			End If
-			If Not(afInsertGokeiData(xBakKigyoCd,xBakTenpoCd,xBakTenpoNm,xBakShiireCd,xBakShiireNm,xGyosuu,xKoumoku,IRE_TENPO,xBakHiduke)) Then
-				afInsertGokei = False
-			End If
-		End If
+        If CInt(apTenpoUnitTenpoCd) = 0 Then
+            '企業単位請求書の場合
+		    apKingaku(KEY_TENPO) = apKingaku(IRE_TENPO)
+		    apShohizei(KEY_TENPO) = apShohizei(IRE_TENPO)
+		    If apKingaku(IRE_TENPO) <> 0 Then
+			    If IsNull(xBakTenpoNm) Then
+				    xKoumoku = "《仕入合計》"
+			    Else
+				    xKoumoku = "《" & xBakTenpoNm & "　仕入合計》"
+			    End If
+			    If Not(afInsertGokeiData(xBakKigyoCd,xBakTenpoCd,xBakTenpoNm,xBakShiireCd,xBakShiireNm,xGyosuu,xKoumoku,IRE_TENPO,xBakHiduke)) Then
+				    afInsertGokei = False
+			    End If
+		    End If
+        End If
 	Case SEI_TENPO
 		'店舗請求合計挿入
-		apKingaku(KEY_TENPO) = apKingaku(KEY_TENPO) + apKingaku(SEI_TENPO)
-		apShohizei(KEY_TENPO) = apShohizei(KEY_TENPO) + apShohizei(SEI_TENPO)
-		If apKingaku(SEI_TENPO) <> 0 Then
-			If IsNull(xBakTenpoNm) Then
-				xKoumoku = "《請求合計》"
-			Else
-				xKoumoku = "《" & xBakTenpoNm & "　請求合計》"
-			End If
-			If Not(afInsertGokeiData(xBakKigyoCd,xBakTenpoCd,xBakTenpoNm,xBakShiireCd,xBakShiireNm,xGyosuu,xKoumoku,SEI_TENPO,xBakHiduke)) Then
-				afInsertGokei = False
-			End If
-		End If
+        If CInt(apTenpoUnitTenpoCd) = 0 Then
+            '企業単位請求書の場合
+		    apKingaku(KEY_TENPO) = apKingaku(KEY_TENPO) + apKingaku(SEI_TENPO)
+		    apShohizei(KEY_TENPO) = apShohizei(KEY_TENPO) + apShohizei(SEI_TENPO)
+		    If apKingaku(SEI_TENPO) <> 0 Then
+			    If IsNull(xBakTenpoNm) Then
+				    xKoumoku = "《請求合計》"
+			    Else
+				    xKoumoku = "《" & xBakTenpoNm & "　請求合計》"
+			    End If
+			    If Not(afInsertGokeiData(xBakKigyoCd,xBakTenpoCd,xBakTenpoNm,xBakShiireCd,xBakShiireNm,xGyosuu,xKoumoku,SEI_TENPO,xBakHiduke)) Then
+				    afInsertGokei = False
+			    End If
+		    End If
+        End If
 	Case KEY_TENPO
 		'店舗計挿入
-		If apKingaku(KEY_TENPO) <> 0 Then
-			apZeikomi(KEY_TENPO) = apKingaku(KEY_TENPO) + apShohizei(KEY_TENPO)
-			If IsNull(xBakTenpoNm) Then
-                '店舗名称が入っていない場合、企業への請求合計の出力になるが、請求合計と内容が被るため何も出力しない
-                Exit Function
-			Else
-				xKoumoku = "【" & xBakTenpoNm & "　合計】"
-			End If
-			If Not(afInsertGokeiData(xBakKigyoCd,xBakTenpoCd,xBakTenpoNm,xBakShiireCd,xBakShiireNm,xGyosuu,xKoumoku,KEY_TENPO,xBakHiduke)) Then
-				afInsertGokei = False
-			End If
-		End If
+        If CInt(apTenpoUnitTenpoCd) = 0 Then
+            '企業単位請求書の場合
+		    If apKingaku(KEY_TENPO) <> 0 Then
+			    apZeikomi(KEY_TENPO) = apKingaku(KEY_TENPO) + apShohizei(KEY_TENPO)
+			    If IsNull(xBakTenpoNm) Then
+                    '店舗名称が入っていない場合、企業への請求合計の出力になるが、請求合計と内容が被るため何も出力しない
+                    Exit Function
+			    Else
+				    xKoumoku = "【" & xBakTenpoNm & "　合計】"
+			    End If
+			    If Not(afInsertGokeiData(xBakKigyoCd,xBakTenpoCd,xBakTenpoNm,xBakShiireCd,xBakShiireNm,xGyosuu,xKoumoku,KEY_TENPO,xBakHiduke)) Then
+				    afInsertGokei = False
+			    End If
+		    End If
+        End If
 	End Select
 End Function
 
