@@ -111,6 +111,7 @@ End If
 			<select id="idEigyoshoSelector" class="sel_100per">
 			</select>
 			<input type="hidden" aspitignore="true" id="idEigyoshoSelector_9999AllAnd0None"  value="1">
+			<input type="hidden" aspitignore="true" id="idEigyoshoSelector_InitValue"  value="<% = Session("wk_BrcCD") %>">
 		</td>
 	</tr>
 	<%End If %>
