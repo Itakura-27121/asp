@@ -3159,7 +3159,11 @@ Dim xStrHacchuKbnMark
     	If Cint(Request("rdoHidukeSitei")) = P_CON_HIDUKESITEI_PICKINGBI Then
 	    	xTableClass = "tbl_ShokuzaiMeisai_2_1"
 	    Else
-	    	xTableClass = "tbl_ShokuzaiMeisai_2"
+    	    If Request("hidExistTohoTradeKigyoFlg") Then
+	    	    xTableClass = "tbl_ShokuzaiMeisai_2_2"
+	        Else
+	    	    xTableClass = "tbl_ShokuzaiMeisai_2"
+            End If
         End If
 	Case Else
 		xTableClass = "tbl_ShokuzaiMeisai_Tablet"
