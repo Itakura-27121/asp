@@ -780,13 +780,8 @@ On Error Resume Next
 	end if
 	
 	'**** WHERE ****************
-	If apintEigyoshoCD = 0 Then     '営業所CD=0
-		xSql = xSql & " WHERE (TMP_営業所.営業所CD IS NULL OR TMP_営業所.CHK_CD = 1)"
-	ElseIf apintEigyoshoCD <> 9999 Then
-		xSql = xSql & " WHERE (TMP_営業所.営業所CD = " & apintEigyoshoCD & " OR TMP_営業所.CHK_CD = 1)"
-	End If
 	'受注データ有 Or 閉店以外
-	xSql = xSql & " AND ( CASE WHEN IsNull(受注件数, 0) = 0 THEN 0 ELSE 1 END = 1 "	'受注データ有
+	xSql = xSql & " WHERE ( CASE WHEN IsNull(受注件数, 0) = 0 THEN 0 ELSE 1 END = 1 "	'受注データ有
 	xSql = xSql & "       OR "
 	xSql = xSql & "      (CASE WHEN M_店舗詳細.ASPITﾃﾞｰﾀ終了日付 <> '9999/99/99' "
 	xSql = xSql & "            THEN CONVERT(VARCHAR,DATEADD(MONTH,M_企業修正.終了店舗表示期間,M_店舗詳細.ASPITデータ終了日付),111) "
@@ -794,6 +789,13 @@ On Error Resume Next
 	xSql = xSql & "       END "
 	xSql = xSql & "      ) >= '" & Format(Now(), "yyyy/mm/dd") & "'"
 	xSql = xSql & "     ) "
+
+	If apintEigyoshoCD = 0 Then     '営業所CD=0
+		xSql = xSql & " AND (TMP_営業所.営業所CD IS NULL OR TMP_営業所.CHK_CD = 1) "
+	ElseIf apintEigyoshoCD <> 9999 Then
+		xSql = xSql & " AND (TMP_営業所.営業所CD = " & apintEigyoshoCD & " OR TMP_営業所.CHK_CD = 1) "
+    End If
+
     If Not CStr(Request("chkHaisoSyuyakuFlg")) Then
     '配送パターン集約OFFの場合
         If CStr(Request("SHaisoPatternSelector")) <> "-999" Then
