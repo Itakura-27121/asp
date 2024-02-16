@@ -457,7 +457,7 @@ On Error Resume Next
 	xSql = xSql & " FROM (SELECT 年月日 AS 日付 FROM Z_年月日 WITH(NOLOCK) WHERE 年月日 BETWEEN '" & xHidukeHaniFrom & "' AND '" & xHidukeHaniTo & "') 日付範囲"
 	'**** JOIN ****************
 	xSql = xSql & " CROSS JOIN"
-	xSql = xSql & "      (SELECT 企業CD,仕入先CD,発注締時間 FROM M_企業仕入先 WHERE M_企業仕入先.仕入先CD = " & Session("wk_ComCD")
+	xSql = xSql & "      (SELECT 企業CD,仕入先CD,発注締時間,ﾄｰﾎｰ発注グループ利用フラグ FROM M_企業仕入先 WHERE M_企業仕入先.仕入先CD = " & Session("wk_ComCD")
 	'企業CD
 	If Request("SKigyoSelector") Then
 		xSql = xSql & "       AND 企業CD IN (" & Request("SKigyoSelector") & ")"
@@ -791,9 +791,9 @@ On Error Resume Next
 	xSql = xSql & "     ) "
 
 	If apintEigyoshoCD = 0 Then     '営業所CD=0
-		xSql = xSql & " AND (TMP_営業所.営業所CD IS NULL OR TMP_営業所.CHK_CD = 1) "
+		xSql = xSql & " AND ((TMP_営業所.営業所CD IS NULL OR TMP_営業所.CHK_CD = 1) OR M_企業仕入先.ﾄｰﾎｰ発注グループ利用フラグ = 1) "
 	ElseIf apintEigyoshoCD <> 9999 Then
-		xSql = xSql & " AND (TMP_営業所.営業所CD = " & apintEigyoshoCD & " OR TMP_営業所.CHK_CD = 1) "
+		xSql = xSql & " AND ((TMP_営業所.営業所CD = " & apintEigyoshoCD & " OR TMP_営業所.CHK_CD = 1) OR M_企業仕入先.ﾄｰﾎｰ発注グループ利用フラグ = 1)"
     End If
 
     If Not CStr(Request("chkHaisoSyuyakuFlg")) Then
@@ -4802,7 +4802,7 @@ On Error Resume Next
     xSql = xSql & "   AND S_入出荷予定伝票HF.仕入日 < VM_企業店舗食材.終了日 "
 
 	xSql = xSql & " INNER JOIN"
-	xSql = xSql & "      (SELECT 企業CD,仕入先CD FROM M_企業仕入先 WHERE M_企業仕入先.仕入先CD = " & Session("wk_ComCD")
+	xSql = xSql & "      (SELECT 企業CD,仕入先CD,ﾄｰﾎｰ発注グループ利用フラグ FROM M_企業仕入先 WHERE M_企業仕入先.仕入先CD = " & Session("wk_ComCD")
 		'企業CD
 		If Request("SKigyoSelector") Then
 			xSql = xSql & "       AND 企業CD IN (" & Request("SKigyoSelector") & ")"
@@ -4901,9 +4901,9 @@ On Error Resume Next
 	End If
 	If apintEigyoshoCD = 0 Then
 		'営業所CD=0
-		xSql = xSql & " AND (TMP_営業所.営業所CD IS NULL OR TMP_営業所.CHK_CD = 1)"
+		xSql = xSql & " AND ((TMP_営業所.営業所CD IS NULL OR TMP_営業所.CHK_CD = 1) OR M_企業仕入先.ﾄｰﾎｰ発注グループ利用フラグ = 1) "
 	ElseIf apintEigyoshoCD <> 9999 Then
-		xSql = xSql & " AND (TMP_営業所.営業所CD = " & apintEigyoshoCD & " OR TMP_営業所.CHK_CD = 1)"
+		xSql = xSql & " AND ((TMP_営業所.営業所CD = " & apintEigyoshoCD & " OR TMP_営業所.CHK_CD = 1) OR M_企業仕入先.ﾄｰﾎｰ発注グループ利用フラグ = 1) "
 	End If
     If CStr(Request("SHaisoPatternSelector")) <> "-999" Then
 	    xSql = xSql & " AND S_入出荷予定伝票ｻﾌﾞHF.配送ﾊﾟﾀｰﾝCD IN (" & Request("SHaisoPatternSelector") & ")"
