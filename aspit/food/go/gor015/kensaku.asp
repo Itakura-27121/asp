@@ -114,15 +114,20 @@ function afCheckCondition()
 	//全角から半角へ変更
 	<% csToHankaku "frmKensaku.txtKigyoCdFrom" %>
 	<% csToHankaku "frmKensaku.txtKigyoCdTo" %>
+	<% csToHankaku "frmKensaku.txtTenpoCdFrom" %>
+	<% csToHankaku "frmKensaku.txtTenpoCdTo" %>
 	<% csToHankaku "frmKensaku.txtSeikyuCdFrom" %>
 	<% csToHankaku "frmKensaku.txtSeikyuCdTo" %>
 	//数値チェック(txtKigyoCdFrom),(txtKigyoCdFrom),(txtSeikyuCdFrom),(txtSeikyuCdTo)
 	<% csIsNumeric "frmKensaku.txtKigyoCdFrom" %>
 	<% csIsNumeric "frmKensaku.txtKigyoCdTo" %>
+	<% csIsNumeric "frmKensaku.txtTenpoCdFrom" %>
+	<% csIsNumeric "frmKensaku.txtTenpoCdTo" %>
 	<% csIsNumeric "frmKensaku.txtSeikyuCdFrom" %>
 	<% csIsNumeric "frmKensaku.txtSeikyuCdTo" %>
 	//大小比較チェック
 	<% csNumcompare "frmKensaku.txtKigyoCdFrom","frmKensaku.txtKigyoCdTo" %>
+    <% csNumcompare "frmKensaku.txtTenpoCdFrom","frmKensaku.txtTenpoCdTo" %>
 	<% csNumcompare "frmKensaku.txtSeikyuCdFrom","frmKensaku.txtSeikyuCdTo" %>
 	//名称検索SQLチェック
 	<% csChkSQL "document.frmKensaku.txtKigyoNm" %>

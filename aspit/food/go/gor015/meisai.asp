@@ -63,7 +63,7 @@ Sub asMain
 	' Request変数取得
 	agintHyoujiKensu = afGetRequestInt("selHyoujiKensuList", 5, 25)
 	agstrSysDateTime = Request("hidDateTime")
-    apIntTenpoExist = Request("hidTenpoExist")
+    apIntTenpoExist = CInt(Request("hidTenpoExist"))
 	if agstrSysDateTime = "" then
 		agstrSysDateTime = cfSetDatetime()
 	end if
@@ -392,6 +392,7 @@ function allClear() {
 	<input type="hidden" name="hidPhase" value="1">
 	<input type="hidden" name="hidRequestchkSelect" value="<% =Request("chkSelect") %>">
 	<input type="hidden" name="hidRequestAllSelect" value="<% =Request("hidAllSelect") %>">
+    <input type="hidden" name="hidTenpoExist" value="<% =apIntTenpoExist %>">
 	</form>
 	</center>
 </body>
@@ -586,11 +587,26 @@ Dim xAllSearch      '店舗ｺｰﾄﾞ・店舗名称に検索条件が入っているか
         xSql = xSql & " AND O_FC請求書2023.FCｵｰﾅｰ企業CD = W_FC管理_店舗単位.FCｵｰﾅｰ企業CD "
         xSql = xSql & " AND O_FC請求書2023.店舗CD = W_FC管理_店舗単位.店舗CD"
 
-        xSql = xSql & " LEFT JOIN M_店舗"
+        xSql = xSql & " LEFT JOIN ( "
+        xSql = xSql & "    SELECT"
+        xSql = xSql & "       企業CD"
+        xSql = xSql & "     , FCｵｰﾅｰ企業CD"
+        xSql = xSql & "     , 店舗CD"
+        xSql = xSql & "     , 店舗名称 "
+        xSql = xSql & "    FROM M_店舗"
+        xSql = xSql & "    WHERE 企業CD = " & Session("wk_ComCD")
+        xSql = xSql & "    UNION"
+        xSql = xSql & "    SELECT"
+        xSql = xSql & "       FCｻﾞｰ企業CD AS 企業CD"
+        xSql = xSql & "     , 企業CD AS FCｵｰﾅｰ企業CD"
+        xSql = xSql & "     , 店舗CD"
+        xSql = xSql & "     , 店舗名称"
+        xSql = xSql & "    FROM M_店舗"
+        xSql = xSql & "    WHERE FCｻﾞｰ企業CD = " & Session("wk_ComCD")
+        xSql = xSql & " ) M_店舗 "
         xSql = xSql & "   ON O_FC請求書2023.企業CD = M_店舗.企業CD"
         xSql = xSql & "   AND O_FC請求書2023.FCｵｰﾅｰ企業CD = M_店舗.FCｵｰﾅｰ企業CD"
-        xSql = xSql & "   AND O_FC請求書2023.店舗CD = M_店舗.店舗CD"
-        'TODO M_店舗のFCｻﾞｰ企業CDに企業CDが、企業CDにはFCジー企業CDが入っている奴はどうする？？？      
+        xSql = xSql & "   AND O_FC請求書2023.店舗CD = M_店舗.店舗CD"      
     End If
 
 	xSql = xSql & " WHERE O_FC請求書2023.企業CD = " & Session("wk_ComCD")
@@ -600,10 +616,11 @@ Dim xAllSearch      '店舗ｺｰﾄﾞ・店舗名称に検索条件が入っているか
 	xSql = xSql & " AND O_FC請求書2023.[FCｵｰﾅｰ企業CD] <= " & aplngKigyoCdTo
 	if apstrKigyoNm <> "" then
 		xSql = xSql & " AND (ISNULL(W_FC管理.請求書名称,'')='' AND 企業名称 LIKE '%" & apstrKigyoNm & "%'"
-		xSql = xSql & " OR ISNULL(W_FC管理.請求書名称,'')<>'' AND W_FC管理.請求書名称 LIKE '%" & apstrKigyoNm & "%'"
+		xSql = xSql & " OR ISNULL(W_FC管理.請求書名称,'')<>''"
+        xSql = xSql & "     AND W_FC管理.請求書名称 LIKE '%" & apstrKigyoNm & "%'"
         If apIntTenpoExist = 1 Then
-            'TODO これだと、店舗単位の請求書名称を使用する場合でも、企業の請求書名に合致していれば検索結果に出てしまう
-            xSql = xSql & " OR ISNULL(W_FC管理_店舗単位.店舗請求書名称,'')<>'' AND W_FC管理_店舗単位.店舗請求書名称 LIKE '%" & apstrKigyoNm & "%'"
+            xSql = xSql & " AND ISNULL(W_FC管理_店舗単位.請求書情報設定使用区分,'') = ''"
+            xSql = xSql & " OR (ISNULL(W_FC管理_店舗単位.店舗請求書名称,'')<>'' AND W_FC管理_店舗単位.店舗請求書名称 LIKE '%" & apstrKigyoNm & "%')"
         End If
         xSql = xSql & ")"
 	end if
