@@ -218,7 +218,9 @@ End If
 		    </select>
 			<input type="hidden" aspitignore="true" id="strShiwakeGroupCd_InitValue"     value="0">
 			<input type="hidden" aspitignore="true" id="strShiwakeGroupCd_FlagNoSelect"  value="2">
-			<input type="hidden" aspitignore="true" id="strShiwakeGroupCd_IdEigyoshoSelect"  value="idEigyoshoSelector">
+	        <% If apEigyoshoResultFlg or apExistTohoOrderingGroupUseFlg Then %>
+			    <input type="hidden" aspitignore="true" id="strShiwakeGroupCd_IdEigyoshoSelect"  value="idEigyoshoSelector">
+	        <%End If %>
 		</td>
 	</tr>
 	<tr>
