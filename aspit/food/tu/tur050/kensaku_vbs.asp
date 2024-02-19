@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 24.2.19  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263）帳合先の企業店舗存在チェックを追加 by 廣瀬
 '************************************************************************
 
 Sub asInitialize_Kensaku()
@@ -17,6 +18,7 @@ Sub asInitialize_Kensaku()
 '*  備考        :
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 24.2.19  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263）帳合先の企業店舗存在チェックを追加 by 廣瀬
 '************************************************************************
     
     Call csCollectOperationLog("初期表示")
@@ -54,18 +56,24 @@ Sub asInitialize_Kensaku()
         Exit Sub
     End If
     
-    '企業リストの存在チェック
-    If Not cfIsExistKigyoList_Shiiresaki(aplngMstReferType, apblnFlagMaintenanceOnly, aplngLogonShiiresakiCd, aplngTenpoKbn, apstrKitenDay, agblnDebugMode) Then
-        aplngErrorCode = P_CON_RESULT_CODE_KIGYO_MASTER_NONE
-        Exit sub
+    If apblnIsChoai Then
+        '帳合に入る企業店舗の存在チェック
+        If Not cfIsExistTenpo_tur050_List_Choai(aplngLogonShiiresakiCd, aplngTenpoKbn, apstrKitenDay, agblnDebugMode) Then
+            aplngErrorCode = P_CON_RESULT_CODE_KIGYO_MASTER_NONE
+            Exit sub
+        End If
+    Else
+       '企業リストの存在チェック
+        If Not cfIsExistKigyoList_Shiiresaki(aplngMstReferType, apblnFlagMaintenanceOnly, aplngLogonShiiresakiCd, aplngTenpoKbn, apstrKitenDay, agblnDebugMode) Then
+            aplngErrorCode = P_CON_RESULT_CODE_KIGYO_MASTER_NONE
+            Exit sub
+        End If
+        '店舗リストの存在チェック
+        If Not cfIsExistTenpo_tur050_List_Shiiresaki(aplngMstReferType, apblnFlagMaintenanceOnly, aplngLogonShiiresakiCd, aplngTenpoKbn, apstrKitenDay, agblnDebugMode) Then
+            aplngErrorCode = P_CON_RESULT_CODE_TENPO_MASTER_NONE
+            Exit Sub
+        End If
     End If
-
-    '店舗リストの存在チェック
-    If Not cfIsExistTenpo_tur050_List_Shiiresaki(aplngMstReferType, apblnFlagMaintenanceOnly, aplngLogonShiiresakiCd, aplngTenpoKbn, apstrKitenDay, agblnDebugMode) Then
-        aplngErrorCode = P_CON_RESULT_CODE_TENPO_MASTER_NONE
-        Exit Sub
-    End If
-  
 
     '表示金額区分の表示チェック
     If Not afIsExistDataKingakuDispTenpo() Then
