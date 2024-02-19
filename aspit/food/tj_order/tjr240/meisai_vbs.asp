@@ -346,7 +346,7 @@ Function afGetHacchuKihonData(ByRef rintSpecialFormatFlg, Byref rintNouhinsakiFl
 		Next
 		xSql = xSql & ")"
 	End If
-	If  apintSelectEigyoshoCd <> 99999 Then
+	If apEigyoshoResultFlg or apExistTohoOrderingGroupUseFlg  Then
 		'営業所セレクトボックスが表示の場合
 		Select Case apintSelectEigyoshoCd
 			Case 9999
@@ -610,7 +610,7 @@ Function afInsertWork_MeisaiSearch()
 	
 	xSql = xSql & " WHERE [M_店舗仕入先選択].[仕入先CD] = ?"
 	Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)			'ﾛｸﾞｵﾝ仕入先CD, numeric(8, 0)
-	If apintSelectEigyoshoCd <> 99999 Then
+	If apEigyoshoResultFlg or apExistTohoOrderingGroupUseFlg Then
 		'営業所セレクトボックスが表示の場合
 		Select Case apintSelectEigyoshoCd
 			Case 9999
@@ -744,7 +744,7 @@ Function afInsertWork_MeisaiSearch()
 	Call xParameterList.AddVarchar(apdateNouhinbiTo, 10)			'納品日, varchar(10)
 	xSql = xSql & " AND [H_発注F].[仕入先CD] = ?"
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)			'ﾛｸﾞｵﾝ仕入先CD, numeric(8, 0)    
-	If apintSelectEigyoshoCd <> 99999  Then
+	If apEigyoshoResultFlg or apExistTohoOrderingGroupUseFlg  Then
 		'営業所セレクトボックスが表示の場合
 		Select Case apintSelectEigyoshoCd
 			Case 9999
@@ -951,7 +951,7 @@ Function afInsertWork_MeisaiSearch()
 	    Call xParameterList.AddVarchar(apdateNouhinbiTo, 10)			'納品日, varchar(10)
 	    xSql = xSql & " AND [S_入出荷予定伝票HF].[仕入先CD] = ?"
 	    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)			'ﾛｸﾞｵﾝ仕入先CD, numeric(8, 0)
-		If apintSelectEigyoshoCd <> 99999  Then
+		If apEigyoshoResultFlg or apExistTohoOrderingGroupUseFlg  Then
 			'営業所セレクトボックスが表示の場合
 			Select Case apintSelectEigyoshoCd
 				Case 9999

@@ -443,6 +443,7 @@ End If
 	
 	<%'営業所セレクトボックス表示用hidden項目%>
     <input type="hidden" id="blnEigyoshoResultFlg"      value="<%= cfIIf(apEigyoshoResultFlg, 1, 0) %>" />
+	<input type="hidden" id="blnExistTohoOrderingGroupUseFlg"  value="<%= cfIIf(apExistTohoOrderingGroupUseFlg, 1, 0) %>">
 
 	<%'セッションチェック用hidden項目%>
 	<%Call csSessionCheck_hiddenHtml()%>
