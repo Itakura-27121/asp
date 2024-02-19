@@ -22,6 +22,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.10.10 No.17_030  ソフトメリット連携時の固有データのcsvダウンロード機能追加（s-707）by 藤本
 '*              : Rev 18.10.31 全営業所の受注予定照会DL機能(s-895) by 石川	
 '*              : Rev 23.4.28 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*              : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '************************************************************************
 	'■定数宣言
 	
@@ -44,6 +45,7 @@ Response.Charset = "Shift_JIS"
     apintEigyoshoSelectCd       = apRequestDataMap.GetInt("idSelect_Common_EigyoshoSelectCd", 0)
 	apstrNouhinbiLbl            = apRequestDataMap.GetStr("hidNouhinbiLbl")
 	
+	apExistTohoOrderingGroupUseFlg = apRequestDataMap.GetBool("blnExistTohoOrderingGroupUseFlg")
 	apintOutputTanni		    = apRequestDataMap.GetInt("intOutputTanni", P_CON_OUTPUT_TANNI_KIGYO) 
 	apEigyoshoResultFlg         = apRequestDataMap.GetBool("blnEigyoshoResultFlg")
 	apintSelectEigyoshoCd		= apRequestDataMap.GetStr("idEigyoshoSelector")

@@ -23,6 +23,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 18.8.29  【保守対応】数量表示不具合対応(help-2978 s-886) by tamura
 '*              : Rev 18.10.31 全営業所の受注予定照会DL機能(s-895) by 石川	
 '*              : Rev 23.4.28 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*              : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '************************************************************************
 	'■変数宣言
 	Dim xintOutputTanni     '出力単位
@@ -48,6 +49,7 @@ Response.Charset = "Shift_JIS"
     apintEigyoshoSelectCd       = apRequestDataMap.GetInt("idSelect_Common_EigyoshoSelectCd", 0)
 	apstrNouhinbiLbl            = apRequestDataMap.GetStr("hidNouhinbiLbl")
 	
+	apExistTohoOrderingGroupUseFlg = apRequestDataMap.GetBool("blnExistTohoOrderingGroupUseFlg")
 	apintOutputTanni		    = apRequestDataMap.GetInt("intOutputTanni", P_CON_OUTPUT_TANNI_KIGYO) 
 	apEigyoshoResultFlg         = apRequestDataMap.GetBool("blnEigyoshoResultFlg")
 	apintSelectEigyoshoCd		= apRequestDataMap.GetStr("idEigyoshoSelector")

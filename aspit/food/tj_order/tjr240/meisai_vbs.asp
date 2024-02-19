@@ -47,7 +47,6 @@ Response.Charset = "Shift_JIS"
 	Dim apstrSourceId				'イベント起動元ID
 	Dim apblnDownloadFlg			'ダウンロード時にTrueとなるﾌﾗｸﾞ
 	Dim apRequestDataMap
-	Dim apExistTohoOrderingGroupUseFlg  'M_企業仕入先.ﾄｰﾎｰ発注グループ利用フラグ = 1 の企業仕入先が存在フラグ
 
 
 Sub asInitialize_Meisai()
