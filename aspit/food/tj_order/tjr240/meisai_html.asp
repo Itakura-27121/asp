@@ -114,8 +114,6 @@ End If
 			<input type="hidden" aspitignore="true" id="idEigyoshoSelector_InitValue"  value="<% = Session("wk_BrcCD") %>">
 		</td>
 	</tr>
-	<%Else %>
-		<input type="hidden" id="idEigyoshoSelector"  value="99999">
 	<%End If %>
 	<tr>
 		<td class="cell_header_search KigyoSearchAreaOpener_Shiiresaki">
