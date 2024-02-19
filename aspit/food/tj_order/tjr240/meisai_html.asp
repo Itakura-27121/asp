@@ -114,6 +114,8 @@ End If
 			<input type="hidden" aspitignore="true" id="idEigyoshoSelector_InitValue"  value="<% = Session("wk_BrcCD") %>">
 		</td>
 	</tr>
+	<%Else %>
+		<input type="hidden" id="idEigyoshoSelector"  value="99999">
 	<%End If %>
 	<tr>
 		<td class="cell_header_search KigyoSearchAreaOpener_Shiiresaki">
@@ -128,7 +130,9 @@ End If
 			</select>
 			<input type="hidden" aspitignore="true" id="strKigyoCd_InitValue"     value="<% = apstrKigyoCd %>">
 			<input type="hidden" aspitignore="true" id="strKigyoCd_FlagNoSelect"  value="1">
-			<input type="hidden" aspitignore="true" id="strKigyoCd_IdEigyoshoSelect"  value="idEigyoshoSelector">
+	        <% If apEigyoshoResultFlg or apExistTohoOrderingGroupUseFlg Then %>
+			    <input type="hidden" aspitignore="true" id="strKigyoCd_IdEigyoshoSelect"  value="idEigyoshoSelector">
+	        <%End If %>
 		    <input type="hidden" aspitignore="true" id="strKigyoCd_ExcludeUnavailable" value="1">
 	</td>
 	</tr>
