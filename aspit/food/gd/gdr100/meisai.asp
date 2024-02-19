@@ -39,6 +39,7 @@
 	Dim apintWebNomiFlg		'WEB発行のみ
 	Dim apintYusenzyuni		'優先順位
 	Dim apstrInvoiceStartDate'[M_ｺﾝﾄﾛｰﾙ].[適格請求書開始日]
+	Dim apZeroSeikyuSyoStopMonth	'ゼロ円請求書発行停止年月
 	
 	Dim apWkTime
 	Dim apRcdNum
@@ -130,6 +131,8 @@ Sub asMain()
 	If apWkTime = "" Then
 		apWkTime = cfSetDatetime()
 	End If
+
+	apZeroSeikyuSyoStopMonth = Request("hidZeroSeikyuSyoStopMonth")
 
 	'******* 進捗バー +1 *******
 	Call csSetPGSTATUS_Bar(1)
@@ -708,7 +711,8 @@ function asOpenRpt()
 		'&hidWebHakkouFukumu=<%=apintWebFukumuFlg%>' + 
 		'&hidWebHakkouNomi=<%=apintWebNomiFlg%>' + 
 		'&hidYusenzyuni=<%=apintYusenzyuni%>' +
-		'&hidWebFlg=1';
+		'&hidWebFlg=1'+
+		'&hidZeroSeikyuSyoStopMonth=<%=apZeroSeikyuSyoStopMonth%>';
 	//RptWinは第3ｳｲﾝﾄﾞｳの名前
 	Win = window.open(url,"RptFrame","toolbar=no,menubar=no,scrollbars=no,status=no,location=no,resizable=yes");
 //		window.location.target = 'RptFrame';
@@ -859,6 +863,7 @@ function Sentaku()
 			<input type="hidden" name="chkWebHakkouFukumu" value="<%= apintWebFukumuFlg%>">
 			<input type="hidden" name="chkWebHakkouNomi"   value="<%= apintWebNomiFlg%>">
 			<input type="hidden" name="rdoYusenzyuni"      value="<%= apintYusenzyuni%>">
+			<input type="hidden" name="hidZeroSeikyuSyoStopMonth" value="<%=Request("hidZeroSeikyuSyoStopMonth")%>">
 
 			<input type="hidden" name="hidMeisaiCnt">
 		</form>
