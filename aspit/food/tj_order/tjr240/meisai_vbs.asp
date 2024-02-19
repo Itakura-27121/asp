@@ -47,7 +47,6 @@ Response.Charset = "Shift_JIS"
 	Dim apstrSourceId				'イベント起動元ID
 	Dim apblnDownloadFlg			'ダウンロード時にTrueとなるﾌﾗｸﾞ
 	Dim apRequestDataMap
-	Dim apExistTohoOrderingGroupUseFlg  'M_企業仕入先.ﾄｰﾎｰ発注グループ利用フラグ = 1 の企業仕入先が存在フラグ
 
 
 Sub asInitialize_Meisai()
@@ -346,7 +345,7 @@ Function afGetHacchuKihonData(ByRef rintSpecialFormatFlg, Byref rintNouhinsakiFl
 		Next
 		xSql = xSql & ")"
 	End If
-	If apEigyoshoResultFlg Then
+	If apEigyoshoResultFlg or apExistTohoOrderingGroupUseFlg  Then
 		'営業所セレクトボックスが表示の場合
 		Select Case apintSelectEigyoshoCd
 			Case 9999
@@ -610,7 +609,7 @@ Function afInsertWork_MeisaiSearch()
 	
 	xSql = xSql & " WHERE [M_店舗仕入先選択].[仕入先CD] = ?"
 	Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)			'ﾛｸﾞｵﾝ仕入先CD, numeric(8, 0)
-	If apEigyoshoResultFlg Then
+	If apEigyoshoResultFlg or apExistTohoOrderingGroupUseFlg Then
 		'営業所セレクトボックスが表示の場合
 		Select Case apintSelectEigyoshoCd
 			Case 9999
@@ -744,7 +743,7 @@ Function afInsertWork_MeisaiSearch()
 	Call xParameterList.AddVarchar(apdateNouhinbiTo, 10)			'納品日, varchar(10)
 	xSql = xSql & " AND [H_発注F].[仕入先CD] = ?"
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)			'ﾛｸﾞｵﾝ仕入先CD, numeric(8, 0)    
-	If apEigyoshoResultFlg Then
+	If apEigyoshoResultFlg or apExistTohoOrderingGroupUseFlg  Then
 		'営業所セレクトボックスが表示の場合
 		Select Case apintSelectEigyoshoCd
 			Case 9999
@@ -951,7 +950,7 @@ Function afInsertWork_MeisaiSearch()
 	    Call xParameterList.AddVarchar(apdateNouhinbiTo, 10)			'納品日, varchar(10)
 	    xSql = xSql & " AND [S_入出荷予定伝票HF].[仕入先CD] = ?"
 	    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)			'ﾛｸﾞｵﾝ仕入先CD, numeric(8, 0)
-		If apEigyoshoResultFlg Then
+		If apEigyoshoResultFlg or apExistTohoOrderingGroupUseFlg  Then
 			'営業所セレクトボックスが表示の場合
 			Select Case apintSelectEigyoshoCd
 				Case 9999
