@@ -16,6 +16,7 @@
 '*  更新履歴    : 2010/10/26 Rev 10.10.26 新規作成(gdr060流用) by M.Iiduka
 '*              : Rev 22.1.6   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '*              : Rev 23.07.26 V2A9-467 アスピットからの請求書におけるレイアウト変更(s-1211) by 山下
+'*              : Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 	Dim apintErrCd		'エラーコード
 	
@@ -38,6 +39,7 @@
 	Dim apintWebNomiFlg		'WEB発行のみ
 	Dim apintYusenzyuni		'優先順位
 	Dim apstrInvoiceStartDate'[M_ｺﾝﾄﾛｰﾙ].[適格請求書開始日]
+	Dim apZeroSeikyuSyoStopMonth	'ゼロ円請求書発行停止年月
 	
 	Dim apWkTime
 	Dim apRcdNum
@@ -97,6 +99,7 @@ Sub asMain()
 '*  戻り値　　: 
 '*  備考　　　:
 '*  更新履歴　: 2010/10/26 Rev 10.10.26 新規作成(gdr060流用) by M.Iiduka
+'*           : Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 	
 	'セッションチェック
@@ -129,6 +132,8 @@ Sub asMain()
 	If apWkTime = "" Then
 		apWkTime = cfSetDatetime()
 	End If
+
+	apZeroSeikyuSyoStopMonth = Request("hidZeroSeikyuSyoStopMonth")
 
 	'******* 進捗バー +1 *******
 	Call csSetPGSTATUS_Bar(1)
@@ -253,6 +258,7 @@ Function afSetData()
 '*  備考　　　: 
 '*  更新履歴　: 2010/10/26 Rev 10.10.26 新規作成(gdr060流用) by M.Iiduka
 '*            : Rev 23.07.26 V2A9-467 アスピットからの請求書におけるレイアウト変更(s-1211) by 山下
+'*            : Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 Dim xSql
 Dim apstrSeiYMDF		'開始請求対象月末日
@@ -298,6 +304,7 @@ On Error Resume Next
 	xSql=xSql & "     , 選択ﾌﾗｸﾞ"
 	xSql=xSql & "     , 残高"
 	xSql=xSql & "     , WEB発行済ﾌﾗｸﾞ"
+	xSql=xSql & "     , ゼロ円請求書ﾌﾗｸﾞ"
 	xSql=xSql & "     ) "
 	
 	'企業(店舗) or 仕入先(営業所あり) ⇒ 請求個別マスタから
@@ -331,7 +338,8 @@ On Error Resume Next
 	    xSql=xSql & "IsNull(D_入金.振込手数料金額,0))"
 	    xSql=xSql & " + D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税"
 	    xSql=xSql & " End AS 残高 "
-		xSql=xSql & "     , D_請求書履歴.WEB発行済ﾌﾗｸﾞ"		
+		xSql=xSql & "     , D_請求書履歴.WEB発行済ﾌﾗｸﾞ"
+		xSql=xSql & "     , D_請求書履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ"
 		xSql=xSql & "  FROM (SELECT WEB発行不可年月 FROM D_請求ｺﾝﾄﾛｰﾙ WHERE ID=0 ) D_ｺﾝﾄﾛｰﾙ ,D_請求個別"
 		xSql=xSql & " INNER JOIN"
 		xSql=xSql & "       D_請求"
@@ -417,7 +425,7 @@ On Error Resume Next
 	    xSql=xSql & ",WK_請求書履歴.前月残高,D_入金前回.入金金額,D_入金前回.値引金額,D_入金前回.振込手数料金額"
 		xSql=xSql & ",D_請求書履歴.前月課金差額,D_請求書履歴.前月課金税差額,D_入金.入金金額"
 		xSql=xSql & ",D_入金.値引金額,D_入金.振込手数料金額,D_請求書履歴.WEB発行済ﾌﾗｸﾞ"
-		xSql=xSql & ",D_請求書履歴.締日,D_請求書履歴.計算列_標準税率対象合計, D_請求書履歴.計算列_標準税率消費税 "
+		xSql=xSql & ",D_請求書履歴.締日,D_請求書履歴.計算列_標準税率対象合計, D_請求書履歴.計算列_標準税率消費税, D_請求書履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ"
 	else
 	'企業(本部) or 仕入先(営業所なし) or ﾒｰｶｰ ⇒ 請求マスタから
 		xSql=xSql & "SELECT '" & Session.SessionID & "' "
@@ -450,6 +458,7 @@ On Error Resume Next
 	    xSql=xSql & " + D_請求書履歴.当月請求金額+D_請求書履歴.当月消費税"
 	    xSql=xSql & " End AS 残高 "
 		xSql=xSql & "     , D_請求書履歴.WEB発行済ﾌﾗｸﾞ"
+		xSql=xSql & "     , D_請求書履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ"
 		xSql=xSql & " FROM (SELECT WEB発行不可年月 FROM D_請求ｺﾝﾄﾛｰﾙ WHERE ID=0 ) D_ｺﾝﾄﾛｰﾙ ,D_請求"
 		xSql=xSql & " LEFT JOIN (SELECT * FROM D_請求書履歴 "
 		xSql=xSql & "            WHERE D_請求書履歴.企業区分= " & apintSelDispKbn & " AND 締ID=" & aplngSimeID & " AND 店舗CD=0"
@@ -523,7 +532,7 @@ On Error Resume Next
 	    xSql=xSql & ",WK_請求書履歴.前月残高,D_入金前回.入金金額,D_入金前回.値引金額,D_入金前回.振込手数料金額"
 		xSql=xSql & ",D_請求書履歴.前月課金差額,D_請求書履歴.前月課金税差額,D_入金.入金金額"
 		xSql=xSql & ",D_入金.値引金額,D_入金.振込手数料金額,D_請求書履歴.WEB発行済ﾌﾗｸﾞ"
-		xSql=xSql & ",D_請求書履歴.締日,D_請求書履歴.計算列_標準税率対象合計, D_請求書履歴.計算列_標準税率消費税 "
+		xSql=xSql & ",D_請求書履歴.締日,D_請求書履歴.計算列_標準税率対象合計, D_請求書履歴.計算列_標準税率消費税, D_請求書履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ"
 	end if
 	
 	xSql=xSql & " ORDER BY RIGHT('00000000000' + D_請求書履歴.請求書番号,11) DESC"
@@ -605,6 +614,7 @@ Sub asEditHTML()
 '*  更新履歴    : 2010/10/26 Rev 10.10.26 新規作成(gdr060流用) by M.Iiduka
 '*              : Rev.17.5.26 No.17_024  請求業務改善（WEB割の自動処理）(s-664) by 西野
 '*              : Rev 22.1.6   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 	Dim xButtonNext
 	Dim xButtonBack
@@ -703,7 +713,8 @@ function asOpenRpt()
 		'&hidWebHakkouFukumu=<%=apintWebFukumuFlg%>' + 
 		'&hidWebHakkouNomi=<%=apintWebNomiFlg%>' + 
 		'&hidYusenzyuni=<%=apintYusenzyuni%>' +
-		'&hidWebFlg=1';
+		'&hidWebFlg=1'+
+		'&hidZeroSeikyuSyoStopMonth=<%=apZeroSeikyuSyoStopMonth%>';
 	//RptWinは第3ｳｲﾝﾄﾞｳの名前
 	Win = window.open(url,"RptFrame","toolbar=no,menubar=no,scrollbars=no,status=no,location=no,resizable=yes");
 //		window.location.target = 'RptFrame';
@@ -854,6 +865,7 @@ function Sentaku()
 			<input type="hidden" name="chkWebHakkouFukumu" value="<%= apintWebFukumuFlg%>">
 			<input type="hidden" name="chkWebHakkouNomi"   value="<%= apintWebNomiFlg%>">
 			<input type="hidden" name="rdoYusenzyuni"      value="<%= apintYusenzyuni%>">
+			<input type="hidden" name="hidZeroSeikyuSyoStopMonth" value="<%=Request("hidZeroSeikyuSyoStopMonth")%>">
 
 			<input type="hidden" name="hidMeisaiCnt">
 		</form>

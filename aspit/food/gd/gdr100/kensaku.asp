@@ -23,6 +23,7 @@
 	Dim apstrMstSeiYM_Gyosya	      '業者請求対象年月
 	Dim apstrMstSeiYM_Maker		      'メーカー請求対象年月
 	Dim apstrZeroSeikyuSyoStopMonth   'ゼロ円請求書発行停止年月
+	Dim apstrTextZeroSeikyuSyoStopMonth   'ゼロ円請求書発行停止年月(表示用)
 	
 %>
 
@@ -154,7 +155,8 @@ Function afGetSeikyuControl()
 	End Select
 
     '変数にセット
-	apstrZeroSeikyuSyoStopMonth  = Replace(Trim(CStr(xZeroSeikyuSyoStopDate)), "/", "年")
+	apstrZeroSeikyuSyoStopMonth  = xZeroSeikyuSyoStopDate
+	apstrTextZeroSeikyuSyoStopMonth  = Replace(Trim(CStr(xZeroSeikyuSyoStopDate)), "/", "年")
 	
 	afGetSeikyuControl = True
 	
@@ -248,7 +250,7 @@ Sub asMakeHTML()
 		</table>
 		<table>
 		    <tr>
-			    <font color="red">※<% = apstrZeroSeikyuSyoStopMonth %>月度以降は金額が0円の請求書は表示されません</font>
+			    <font color="red">※<% = apstrTextZeroSeikyuSyoStopMonth %>月度以降は金額が0円の請求書は表示されません</font>
 		    </tr>
 		</table>
 	</td>
@@ -257,6 +259,7 @@ Sub asMakeHTML()
 <input type="hidden" name="hidHakkoKbn" value="0">
 <input type="hidden" name="hidUserId" value="<% = Session("LogonID") %>">
 <input type="hidden" name="hidSessionId" value="<% = session.SessionID %>">
+<input type="hidden" name="hidZeroSeikyuSyoStopMonth" value="<%=apstrZeroSeikyuSyoStopMonth%>">
 </form>
 </body>
 </html>
