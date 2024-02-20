@@ -80,6 +80,32 @@ Function cfIsExistTenpo_tur050_List_ShiiresakiE(ByVal vintMstReferType, ByVal vb
 	
 End Function
 
+Function cfIsExistTenpo_tur050_List_Choai(ByVal vlngLogonShiiresakiCd, ByVal vintTenpoKbn, ByVal vstrKitenDay, ByVal vblnLogFlg)
+'************************************************************************
+'*  関数名      : Function cfIsExistTenpo_tur050_List_Choai
+'*  機能概要    : 帳合に入る企業店舗の存在チェック
+'*              : ByVal vlngLogonShiiresakiCd   : ログオン仕入先CD(IN)
+'*              : ByVal vintTenpoKbn            : 表示店舗区分（0:店舗、1:店舗+本部、2:店舗+配送、3:本部+配送、4:配送、9:全て）(IN)
+'*              : ByVal vstrKitenDay            : 基点日(IN)
+'*              : ByVal vblnLogFlg              : デバッグログ出力フラグ(True時のみデバッグログ出力)(IN)
+'*  戻り値      : True:存在する False:存在しない
+'*  備考        : 
+'*  更新履歴    : Rev 24.2.19  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263）新規作成 by 廣瀬
+'************************************************************************
+	Dim xSql
+	Dim xParameterList
+	
+	cfIsExistTenpo_tur050_List_Choai = False
+	
+	Set xParameterList = New ParameterList
+	xSql = cfGetSelectedTenpoSubQuery_Choai(vlngLogonShiiresakiCd, vintTenpoKbn, vstrKitenDay, xParameterList, 0)
+	'SQL実行
+	If cfIsExistData_Param(xSql, xParameterList, "cfIsExistTenpo_tur050_List_Choai(Tenpo_tur050_Select.asp)", "selectbox_param", vblnLogFlg) = SQL_SUCCESS Then
+		cfIsExistTenpo_tur050_List_Choai = True
+	End If
+	Set xParameterList = Nothing
+	
+End Function
 
 '************************************************************************
 '*  関数名      : csCreateSql_Tenpo_tur050

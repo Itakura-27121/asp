@@ -128,7 +128,9 @@ End If
 			</select>
 			<input type="hidden" aspitignore="true" id="strKigyoCd_InitValue"     value="<% = apstrKigyoCd %>">
 			<input type="hidden" aspitignore="true" id="strKigyoCd_FlagNoSelect"  value="1">
-			<input type="hidden" aspitignore="true" id="strKigyoCd_IdEigyoshoSelect"  value="idEigyoshoSelector">
+	        <% If apEigyoshoResultFlg or apExistTohoOrderingGroupUseFlg Then %>
+			    <input type="hidden" aspitignore="true" id="strKigyoCd_IdEigyoshoSelect"  value="idEigyoshoSelector">
+	        <%End If %>
 		    <input type="hidden" aspitignore="true" id="strKigyoCd_ExcludeUnavailable" value="1">
 	</td>
 	</tr>
@@ -214,7 +216,9 @@ End If
 		    </select>
 			<input type="hidden" aspitignore="true" id="strShiwakeGroupCd_InitValue"     value="0">
 			<input type="hidden" aspitignore="true" id="strShiwakeGroupCd_FlagNoSelect"  value="2">
-			<input type="hidden" aspitignore="true" id="strShiwakeGroupCd_IdEigyoshoSelect"  value="idEigyoshoSelector">
+	        <% If apEigyoshoResultFlg or apExistTohoOrderingGroupUseFlg Then %>
+			    <input type="hidden" aspitignore="true" id="strShiwakeGroupCd_IdEigyoshoSelect"  value="idEigyoshoSelector">
+	        <%End If %>
 		</td>
 	</tr>
 	<tr>
@@ -437,6 +441,7 @@ End If
 	
 	<%'営業所セレクトボックス表示用hidden項目%>
     <input type="hidden" id="blnEigyoshoResultFlg"      value="<%= cfIIf(apEigyoshoResultFlg, 1, 0) %>" />
+	<input type="hidden" id="blnExistTohoOrderingGroupUseFlg"  value="<%= cfIIf(apExistTohoOrderingGroupUseFlg, 1, 0) %>">
 
 	<%'セッションチェック用hidden項目%>
 	<%Call csSessionCheck_hiddenHtml()%>

@@ -457,7 +457,7 @@ On Error Resume Next
 	xSql = xSql & " FROM (SELECT 年月日 AS 日付 FROM Z_年月日 WITH(NOLOCK) WHERE 年月日 BETWEEN '" & xHidukeHaniFrom & "' AND '" & xHidukeHaniTo & "') 日付範囲"
 	'**** JOIN ****************
 	xSql = xSql & " CROSS JOIN"
-	xSql = xSql & "      (SELECT 企業CD,仕入先CD,発注締時間 FROM M_企業仕入先 WHERE M_企業仕入先.仕入先CD = " & Session("wk_ComCD")
+	xSql = xSql & "      (SELECT 企業CD,仕入先CD,発注締時間,ﾄｰﾎｰ発注グループ利用フラグ FROM M_企業仕入先 WHERE M_企業仕入先.仕入先CD = " & Session("wk_ComCD")
 	'企業CD
 	If Request("SKigyoSelector") Then
 		xSql = xSql & "       AND 企業CD IN (" & Request("SKigyoSelector") & ")"
@@ -780,13 +780,8 @@ On Error Resume Next
 	end if
 	
 	'**** WHERE ****************
-	If apintEigyoshoCD = 0 Then     '営業所CD=0
-		xSql = xSql & " WHERE (TMP_営業所.営業所CD IS NULL OR TMP_営業所.CHK_CD = 1)"
-	ElseIf apintEigyoshoCD <> 9999 Then
-		xSql = xSql & " WHERE (TMP_営業所.営業所CD = " & apintEigyoshoCD & " OR TMP_営業所.CHK_CD = 1)"
-	End If
 	'受注データ有 Or 閉店以外
-	xSql = xSql & " AND ( CASE WHEN IsNull(受注件数, 0) = 0 THEN 0 ELSE 1 END = 1 "	'受注データ有
+	xSql = xSql & " WHERE ( CASE WHEN IsNull(受注件数, 0) = 0 THEN 0 ELSE 1 END = 1 "	'受注データ有
 	xSql = xSql & "       OR "
 	xSql = xSql & "      (CASE WHEN M_店舗詳細.ASPITﾃﾞｰﾀ終了日付 <> '9999/99/99' "
 	xSql = xSql & "            THEN CONVERT(VARCHAR,DATEADD(MONTH,M_企業修正.終了店舗表示期間,M_店舗詳細.ASPITデータ終了日付),111) "
@@ -794,6 +789,13 @@ On Error Resume Next
 	xSql = xSql & "       END "
 	xSql = xSql & "      ) >= '" & Format(Now(), "yyyy/mm/dd") & "'"
 	xSql = xSql & "     ) "
+
+	If apintEigyoshoCD = 0 Then     '営業所CD=0
+		xSql = xSql & " AND ((TMP_営業所.営業所CD IS NULL OR TMP_営業所.CHK_CD = 1) OR M_企業仕入先.ﾄｰﾎｰ発注グループ利用フラグ = 1) "
+	ElseIf apintEigyoshoCD <> 9999 Then
+		xSql = xSql & " AND ((TMP_営業所.営業所CD = " & apintEigyoshoCD & " OR TMP_営業所.CHK_CD = 1) OR M_企業仕入先.ﾄｰﾎｰ発注グループ利用フラグ = 1)"
+    End If
+
     If Not CStr(Request("chkHaisoSyuyakuFlg")) Then
     '配送パターン集約OFFの場合
         If CStr(Request("SHaisoPatternSelector")) <> "-999" Then
@@ -4800,7 +4802,7 @@ On Error Resume Next
     xSql = xSql & "   AND S_入出荷予定伝票HF.仕入日 < VM_企業店舗食材.終了日 "
 
 	xSql = xSql & " INNER JOIN"
-	xSql = xSql & "      (SELECT 企業CD,仕入先CD FROM M_企業仕入先 WHERE M_企業仕入先.仕入先CD = " & Session("wk_ComCD")
+	xSql = xSql & "      (SELECT 企業CD,仕入先CD,ﾄｰﾎｰ発注グループ利用フラグ FROM M_企業仕入先 WHERE M_企業仕入先.仕入先CD = " & Session("wk_ComCD")
 		'企業CD
 		If Request("SKigyoSelector") Then
 			xSql = xSql & "       AND 企業CD IN (" & Request("SKigyoSelector") & ")"
@@ -4899,9 +4901,9 @@ On Error Resume Next
 	End If
 	If apintEigyoshoCD = 0 Then
 		'営業所CD=0
-		xSql = xSql & " AND (TMP_営業所.営業所CD IS NULL OR TMP_営業所.CHK_CD = 1)"
+		xSql = xSql & " AND ((TMP_営業所.営業所CD IS NULL OR TMP_営業所.CHK_CD = 1) OR M_企業仕入先.ﾄｰﾎｰ発注グループ利用フラグ = 1) "
 	ElseIf apintEigyoshoCD <> 9999 Then
-		xSql = xSql & " AND (TMP_営業所.営業所CD = " & apintEigyoshoCD & " OR TMP_営業所.CHK_CD = 1)"
+		xSql = xSql & " AND ((TMP_営業所.営業所CD = " & apintEigyoshoCD & " OR TMP_営業所.CHK_CD = 1) OR M_企業仕入先.ﾄｰﾎｰ発注グループ利用フラグ = 1) "
 	End If
     If CStr(Request("SHaisoPatternSelector")) <> "-999" Then
 	    xSql = xSql & " AND S_入出荷予定伝票ｻﾌﾞHF.配送ﾊﾟﾀｰﾝCD IN (" & Request("SHaisoPatternSelector") & ")"

@@ -774,43 +774,37 @@ Const CON_ZEI		= 9999   'Á”ïÅ
         end if
     End IF
 
-	xSql = " SELECT ŒvZ—ñ_ƒ[ƒ‰~¿‹‘Ì×¸Ş"
-	xSql = xSql & " FROM D_¿‹‘—š—ğ"
-	xSql = xSql & " WHERE ¿‹‘”Ô†='" & Request("hidSeikyuNo") & "'"
+	Select Case Request("hidCallProgramId")
+		Case "GDF020"
+			xSql = " UPDATE WD_¿‹ˆ—"
+			xSql = xSql & " SET"
+			xSql = xSql & "     ƒ[ƒ‰~¿‹‘Ì×¸Ş = ¿‹‘—š—ğ.ŒvZ—ñ_ƒ[ƒ‰~¿‹‘Ì×¸Ş,"
+			xSql = xSql & "     ¿‹‘”­s = ¿‹‘—š—ğ.”­sÌ×¸Ş"
+			xSql = xSql & " FROM WD_¿‹ˆ—"
+			xSql = xSql & " INNER JOIN D_¿‹‘—š—ğ AS ¿‹‘—š—ğ ON WD_¿‹ˆ—.¿‹‘”Ô† = ¿‹‘—š—ğ.¿‹‘”Ô†"
+			xSql = xSql & " WHERE WD_¿‹ˆ—.SESSIONID = '" & Session.SessionID & "'"
+			xSql = xSql & " AND WD_¿‹ˆ—.ì¬“ú = '" & Request("hidWkTime") & "'"
+			xSql = xSql & " AND WD_¿‹ˆ—.¿‹‘”Ô† = '" & Request("hidSeikyuNo") & "'"
+		Case "GDR060"
+			xSql = " UPDATE WD_¿‹‘Ä”­s"
+			xSql = xSql & " SET ƒ[ƒ‰~¿‹‘Ì×¸Ş = ("
+			xSql = xSql & "         SELECT ŒvZ—ñ_ƒ[ƒ‰~¿‹‘Ì×¸Ş"
+			xSql = xSql & "         FROM D_¿‹‘—š—ğ"
+			xSql = xSql & "         WHERE ¿‹‘”Ô† = '" & Request("hidSeikyuNo") & "'"
+			xSql = xSql & "     )"
+			xSql = xSql & " WHERE SESSIONID = '" & Session.SessionID & "'"
+			xSql = xSql & " AND ì¬“ú = '" & Request("hidWkTime") & "'"
+			xSql = xSql & " AND ¿‹‘”Ô† = '" & Request("hidSeikyuNo") & "'"
+	End Select
 	Call csWriteDebugLog("afUpdData(pop.asp)", "ySQLz" & xSql)
 
-	'SQLÀs
-	Select Case cfGetSearchData(xSql,xZeroSeikyuFlg,False)
-		Case SQL_SUCCESS
-			Select Case Request("hidCallProgramId")
-				Case "GDF020"
-					xSql = " UPDATE WD_¿‹ˆ—"
-					xSql = xSql & " SET ƒ[ƒ‰~¿‹‘Ì×¸Ş=" & xZeroSeikyuFlg
-					xSql = xSql & " WHERE SESSIONID = '" & Session.SessionID & "'"
-					xSql = xSql & "   AND ì¬“ú = '" & Request("hidWkTime") & "'"
-					xSql = xSql & "   AND ¿‹‘”Ô† ='" & Request("hidSeikyuNo") & "'"
-					Call csWriteDebugLog("afUpdData(pop.asp)", "ySQLz" & xSql)
-				Case "GDR060"
-					xSql = " UPDATE WD_¿‹‘Ä”­s"
-					xSql = xSql & " SET ƒ[ƒ‰~¿‹‘Ì×¸Ş=" & xZeroSeikyuFlg
-					xSql = xSql & " WHERE SESSIONID = '" & Session.SessionID & "'"
-					xSql = xSql & "   AND ì¬“ú = '" & Request("hidWkTime") & "'"
-					xSql = xSql & "   AND ¿‹‘”Ô† ='" & Request("hidSeikyuNo") & "'"
-					Call csWriteDebugLog("afUpdData(pop.asp)", "ySQLz" & xSql)
-			End Select
-
-			objConn.execute xSql
-			if Err<>0 then
-				objConn.RollBackTrans
-				Call csOutputLogTxt(err.number, "afUpdData(pop.asp):" & err.Description & "ySQLz" & xSQL, "Error", agstrLogName)
-				call asDisplayMsg(99)
-				exit function
-			end if
-		Case SQL_NG
-			'ƒGƒ‰[
-            Call csOutputLogTxt(err.number, "afUpdData(pop.asp):" & err.Description & "ySQLz" & xSQL, "Error", agstrLogName)
-			Call asDisplayMsg(99)
-	End Select
+	objConn.execute xSql
+	if Err<>0 then
+		objConn.RollBackTrans
+		Call csOutputLogTxt(err.number, "afUpdData(pop.asp):" & err.Description & "ySQLz" & xSQL, "Error", agstrLogName)
+		call asDisplayMsg(99)
+		exit function
+	end if
 
 	objConn.CommitTrans
 		

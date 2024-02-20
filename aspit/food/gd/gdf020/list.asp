@@ -1169,7 +1169,7 @@ Function afSetData()
 '--end
 			xSql = xSql & "     , IsNull(TBL_履歴.WEB発行済ﾌﾗｸﾞ, 0)"
 			xSql = xSql & "     , " & apSeikyuType
-			xSql = xSql & "     , TBL_履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ"
+			xSql = xSql & "     , IsNull(TBL_履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ, 0)"
 			'*********** ↓From句↓ ***********
 			xSql = xSql & "  FROM (SELECT *"
 			xSql = xSql & "          FROM D_請求"
@@ -1544,7 +1544,7 @@ Function afSetData()
 			xSql = xSql & "			ELSE IsNull(TBL_WEB発行個別.Web発行,0)*2 END AS WEB発行ﾌﾗｸﾞ"
 '--end
 			xSql = xSql & "     , IsNull(TBL_履歴.WEB発行済ﾌﾗｸﾞ, 0)"
-			xSql = xSql & "     , TBL_履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ"
+			xSql = xSql & "     , IsNull(TBL_履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ, 0)"
 			'*********** ↓From句↓ ***********
 			xSql = xSql & "  FROM (SELECT *"
 			xSql = xSql & "          FROM D_請求"
@@ -2487,7 +2487,7 @@ Function afSetData()
 			xSql = xSql & "     , IsNull(TBL_請求.Web発行, 0)*2"
 			xSql = xSql & "     , IsNull(TBL_履歴.WEB発行済ﾌﾗｸﾞ, 0)"
 			xSql = xSql & "     , " & apSeikyuType
-			xSql = xSql & "     , TBL_履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ"
+			xSql = xSql & "     , IsNull(TBL_履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ, 0)"
 			'*********** ↓From句↓ ***********
 			xSql = xSql & "  FROM (SELECT *"
 			xSql = xSql & "          FROM D_請求"

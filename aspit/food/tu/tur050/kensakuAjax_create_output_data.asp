@@ -405,6 +405,7 @@ Function afInsertWork_KensakuJoken_Kigyo()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
+'*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '************************************************************************
 Dim xSql
 Dim xParameterList
@@ -421,7 +422,8 @@ Dim xDBResult
     xSql = xSql & " , [作成日時] "
     xSql = xSql & " , [サーバー名] "
     xSql = xSql & " , [選択企業CD] "
-    xSql = xSql & " ) SELECT  "
+    xSql = xSql & " )"
+    xSql = xSql & " SELECT DISTINCT "
     xSql = xSql & "   ?  "
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
     xSql = xSql & " , ? "
