@@ -1982,9 +1982,15 @@ Dim xSeikyuOutputUnit '¿‹‘o—Í’PˆÊ
 			xTempSql = xTempSql & " FROM ("
 			xTempSql = xTempSql & "  SELECT Šé‹ÆCD,0 AS TenpoType,“X•ÜCD,“X•Ü–¼Ì FROM M_“X•Ü"
 			xTempSql = xTempSql & "  WHERE Šé‹ÆCD=" & apFCZerCd & " AND FCµ°Å°Šé‹ÆCD = " & apFCZeeCd
+            If CInt(apTenpoUnitTenpoCd) <> 0 Then
+                xTempSql = xTempSql & " AND “X•ÜCD = " & apTenpoUnitTenpoCd
+            End If
 			xTempSql = xTempSql & "  UNION"
 			xTempSql = xTempSql & "  SELECT Šé‹ÆCD,1 AS TenpoType,“X•ÜCD,“X•Ü–¼Ì FROM M_“X•Ü"
 			xTempSql = xTempSql & "  WHERE FC»Ş°Šé‹ÆCD=" & apFCZerCd & " AND Šé‹ÆCD = " & apFCZeeCd
+            If CInt(apTenpoUnitTenpoCd) <> 0 Then
+                xTempSql = xTempSql & " AND “X•ÜCD = " & apTenpoUnitTenpoCd
+            End If
 			xTempSql = xTempSql & ") AS Tbl_‘ÎÛ“X•Ü"  
            
             If CLng(agintSeikyusyoKbn) = 3 And agintDenpyoTani = 2 And _
