@@ -537,14 +537,27 @@ Function cfGetSelectedTenpoSubQuery_ShiiresakiE2(ByVal vintMstReferType, ByVal v
 			Next
 			xSql = xSql & ")"
 		End If
-        If CStr(vintLogonEigyoshoCd) <> G_CON_S_ALL_EIGYOSHO Then
-    		If CStr(vintLogonEigyoshoCd) <> "" AND CStr(vintLogonEigyoshoCd) <> "0" Then
-    			xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] = ?)"
-    			Call rParameterList.AddNumeric(vintLogonEigyoshoCd, 4, 0)	'営業所CD…Numeric(4, 0)
-    		Else
-    			xSql = xSql & " AND ([M_仕入先].[営業所無しユーザ全営業所操作フラグ] = 1 OR [M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] IS NULL)"
-    		End If
-        End If
+		If Session("Wk_BrcCd") > 0 Then
+			'営業所ありユーザの場合
+			If CStr(vintLogonEigyoshoCd) = Session("Wk_BrcCd") Or CStr(vintLogonEigyoshoCd) = G_CON_S_ALL_EIGYOSHO Then
+				'ログオン営業所と同じ営業所または全ての営業所を指定
+				xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] = ?)"
+				Call rParameterList.AddNumeric(Session("Wk_BrcCd"), 4, 0)	'営業所CD…Numeric(4, 0)
+			Else
+				'ログオン営業所と異なる営業所または営業所未設定を指定
+				xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1)"
+			End If
+		Else
+			'営業所なしユーザの場合
+			If CStr(vintLogonEigyoshoCd) = "0" Or CStr(vintLogonEigyoshoCd) = G_CON_S_ALL_EIGYOSHO Then
+				'営業所未設定または全ての営業所を指定
+				xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] IS NULL)"
+			Else
+				'営業所指定あり
+				xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR ([M_仕入先].[営業所無しユーザ全営業所操作フラグ] = 1 AND [M_仕入先営業所設定].[営業所CD] = ?))"
+				Call rParameterList.AddNumeric(vintLogonEigyoshoCd, 4, 0)	'営業所CD…Numeric(4, 0)
+			End If
+		End If
 		If InStr("," & Trim(CStr(vstrSelectedTenpoCd)) & ",", ",0,") = 0 Then
 			xArray = Split(vstrSelectedTenpoCd, ",")
 			If Len(xArray(0)) = 12 Then
@@ -630,14 +643,27 @@ Function cfGetSelectedTenpoSubQuery_ShiiresakiE2(ByVal vintMstReferType, ByVal v
 			Next
 			xSql = xSql & ")"
 		End If
-        If CStr(vintLogonEigyoshoCd) <> G_CON_S_ALL_EIGYOSHO Then
-    		If CStr(vintLogonEigyoshoCd) <> "" AND CStr(vintLogonEigyoshoCd) <> "0" Then
-    			xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] = ?)"
-    			Call rParameterList.AddNumeric(vintLogonEigyoshoCd, 4, 0)	'営業所CD…Numeric(4, 0)
-    		Else
-    			xSql = xSql & " AND ([M_仕入先].[営業所無しユーザ全営業所操作フラグ] = 1 OR [M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] IS NULL)"
-    		End If
-        End If
+		If Session("Wk_BrcCd") > 0 Then
+			'営業所ありユーザの場合
+			If CStr(vintLogonEigyoshoCd) = Session("Wk_BrcCd") Or CStr(vintLogonEigyoshoCd) = G_CON_S_ALL_EIGYOSHO Then
+				'ログオン営業所と同じ営業所または全ての営業所を指定
+				xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] = ?)"
+				Call rParameterList.AddNumeric(Session("Wk_BrcCd"), 4, 0)	'営業所CD…Numeric(4, 0)
+			Else
+				'ログオン営業所と異なる営業所または営業所未設定を指定
+				xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1)"
+			End If
+		Else
+			'営業所なしユーザの場合
+			If CStr(vintLogonEigyoshoCd) = "0" Or CStr(vintLogonEigyoshoCd) = G_CON_S_ALL_EIGYOSHO Then
+				'営業所未設定または全ての営業所を指定
+				xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] IS NULL)"
+			Else
+				'営業所指定あり
+				xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR ([M_仕入先].[営業所無しユーザ全営業所操作フラグ] = 1 AND [M_仕入先営業所設定].[営業所CD] = ?))"
+				Call rParameterList.AddNumeric(vintLogonEigyoshoCd, 4, 0)	'営業所CD…Numeric(4, 0)
+			End If
+		End If
 		If InStr("," & Trim(CStr(vstrSelectedTenpoCd)) & ",", ",0,") = 0 Then
 			xArray = Split(vstrSelectedTenpoCd, ",")
 			If Len(xArray(0)) = 12 Then
