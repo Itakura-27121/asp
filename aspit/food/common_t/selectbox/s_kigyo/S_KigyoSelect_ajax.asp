@@ -80,14 +80,28 @@ Dim xOptionTbl()
 		xSql = xSql & "  LEFT JOIN M_企業仕入先 "
 		xSql = xSql & "    ON M_店舗仕入先選択.企業CD = M_企業仕入先.企業CD "
 		xSql = xSql & "   AND M_店舗仕入先選択.仕入先CD = M_企業仕入先.仕入先CD "
+		xSql = xSql & "  LEFT JOIN M_仕入先 "
+		xSql = xSql & "    ON M_店舗仕入先選択.仕入先CD = M_仕入先.仕入先CD "
 		xSql = xSql & " WHERE M_店舗仕入先選択.仕入先CD = " & xLogonShiireCd
-        If xLogonEigyoCd <> G_CON_S_ALL_EIGYOSHO Then
-    		If Cstr(xLogonEigyoCd) = "0" Then
-    			xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] IS NULL)"
-    		Else
-    			xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] = " & xLogonEigyoCd & ")"
-    		End If
-        End If
+		If Session("Wk_BrcCd") > 0 Then
+			'営業所ありユーザの場合
+			If CStr(xLogonEigyoCd) = Session("Wk_BrcCd") Or CStr(xLogonEigyoCd) = G_CON_S_ALL_EIGYOSHO Then
+				'ログオン営業所と同じ営業所または全ての営業所を指定
+				xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] = " & Session("Wk_BrcCd") & ")"
+			Else
+				'ログオン営業所と異なる営業所または営業所未設定を指定
+				xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1)"
+			End If
+		Else
+			'営業所なしユーザの場合
+			If CStr(xLogonEigyoCd) = "0" Or CStr(xLogonEigyoCd) = G_CON_S_ALL_EIGYOSHO Then
+				'営業所未設定または全ての営業所を指定
+				xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] IS NULL)"
+			Else
+				'営業所指定あり
+				xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR ([M_仕入先].[営業所無しユーザ全営業所操作フラグ] = 1 AND [M_仕入先営業所設定].[営業所CD] = " & xLogonEigyoCd & "))"
+			End If
+		End If
 		xSql = xSql & " AND (CASE WHEN M_店舗詳細.ASPITﾃﾞｰﾀ終了日付 <> '9999/99/99' "
 		xSql = xSql & "           THEN CONVERT(VARCHAR,DATEADD(MONTH,M_企業修正.終了店舗表示期間,M_店舗詳細.ASPITデータ終了日付),111) "
 		xSql = xSql & "           ELSE '9999/99/99' "
