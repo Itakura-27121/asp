@@ -351,8 +351,19 @@ function allClear() {
         If apIntTenpoExist = 1 Then
 %>
             <td><!--“X•Üº°ÄŞ-->
-                 <% = agSeikyushoTbl(10,xIdx) %> 
+<%
+            If CInt(agSeikyushoTbl(10,xIdx)) = 0 Then
+%>
+                <% = "" %> 
+<%
+            Else
+%>
+                <% = agSeikyushoTbl(10,xIdx) %> 
+<%
+            End If
+%>
 		    </td>
+
             <td><!--“X•Ü–¼Ì-->
                 <% = agSeikyushoTbl(11,xIdx) %>
 		    </td>
@@ -497,6 +508,9 @@ Dim xAllSearch      '“X•Üº°ÄŞE“X•Ü–¼Ì‚ÉŒŸõğŒ‚ª“ü‚Á‚Ä‚¢‚é‚©
 	    if Not(IsNumeric(aplngTenpoCdFrom)) then
 		    aplngTenpoCdFrom = 1
 	    end if
+        If aplngTenpoCdFrom = 0 Then
+            aplngTenpoCdFrom = 1
+        End If
 	    if Not(IsNumeric(aplngTenpoCdTo)) then
 		    aplngTenpoCdTo = 9999
 	    end if
@@ -572,7 +586,6 @@ Dim xAllSearch      '“X•Üº°ÄŞE“X•Ü–¼Ì‚ÉŒŸõğŒ‚ª“ü‚Á‚Ä‚¢‚é‚©
 	xSql = xSql & ") W_FCŠÇ—"
 	xSql = xSql & " ON O_FC¿‹‘2023.[FCµ°Å°Šé‹ÆCD] = W_FCŠÇ—.[FCµ°Å°Šé‹ÆCD]"
     
-    'TODO ¿‹‘î•ñİ’èg—p‹æ•ª‚Í’è”‰»H
     If apIntTenpoExist = 1 Then
         xSql = xSql & " LEFT JOIN ( "
         xSql = xSql & "    SELECT"
