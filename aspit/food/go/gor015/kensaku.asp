@@ -128,7 +128,7 @@ function afCheckCondition()
     if(hidTenpoExist == "1"){
 	    <% csIsNumeric "frmKensaku.txtTenpoCdFrom" %>
 	    <% csIsNumeric "frmKensaku.txtTenpoCdTo" %>
-	}
+    }
 	<% csIsNumeric "frmKensaku.txtSeikyuCdFrom" %>
 	<% csIsNumeric "frmKensaku.txtSeikyuCdTo" %>
 	//大小比較チェック
