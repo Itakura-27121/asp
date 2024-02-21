@@ -703,6 +703,11 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
     xSql = xSql & "  LEFT JOIN [M_仕入先営業所] WITH (NOLOCK)"
     xSql = xSql & "    ON [TBL_HF].[仕入先CD] = [M_仕入先営業所].[仕入先CD]"
     xSql = xSql & "   AND [TBL_HF].[仕入先営業所CD] = [M_仕入先営業所].[営業所CD]"
+    '---M_仕入先営業所
+    xSql = xSql & "  LEFT JOIN [M_仕入先営業所設定] WITH (NOLOCK)"
+    xSql = xSql & "    ON [TBL_HF].[企業CD] = [M_仕入先営業所設定].[企業CD]"
+    xSql = xSql & "   AND [TBL_HF].[仕入先CD] = [M_仕入先営業所設定].[仕入先CD]"
+    xSql = xSql & "   AND [TBL_HF].[店舗CD] = [M_仕入先営業所設定].[店舗CD]"
     '---M_企業食材
     xSql = xSql & " INNER JOIN [M_企業食材] WITH (NOLOCK)"
     xSql = xSql & "    ON [TBL_MF].[企業CD] = [M_企業食材].[企業CD]"
@@ -914,6 +919,27 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
         xSql = xSql & "       AND [M_配送ﾙｰﾄﾊﾟﾀｰﾝ].[企業CD]   = [TBL_HF].[企業CD] "
         xSql = xSql & "       AND [M_配送ﾙｰﾄﾊﾟﾀｰﾝ].[店舗CD]   = [TBL_HF].[店舗CD] "
         xSql = xSql & "   ) "
+    End If
+
+    ' 発注グループ、営業所無しユーザ全営業所操作フラグによる絞込
+    If Session("Wk_BrcCd") > 0 Then
+        '営業所ありユーザの場合
+        If CStr(xEigyoshoCd) = Session("Wk_BrcCd") Or CStr(xEigyoshoCd) = G_CON_S_ALL_EIGYOSHO Then
+            'ログオン営業所と同じ営業所または全ての営業所を指定
+            xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] = " & Session("Wk_BrcCd") & ")"
+        Else
+            'ログオン営業所と異なる営業所または営業所未設定を指定
+            xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1)"
+        End If
+    Else
+        '営業所なしユーザの場合
+        If CStr(xEigyoshoCd) = "0" Or CStr(xEigyoshoCd) = G_CON_S_ALL_EIGYOSHO Then
+            '営業所未設定または全ての営業所を指定
+            xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] IS NULL)"
+        Else
+            '営業所指定あり
+            xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR ([M_仕入先].[営業所無しユーザ全営業所操作フラグ] = 1 AND [M_仕入先営業所設定].[営業所CD] = " & xEigyoshoCd & "))"
+        End If
     End If
 
     ' 参照不可店舗を除く
