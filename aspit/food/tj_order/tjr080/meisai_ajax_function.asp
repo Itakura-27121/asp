@@ -922,7 +922,7 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
     End If
 
     ' 発注グループ、営業所無しユーザ全営業所操作フラグによる絞込
-	If apintAjaxShoriMode <> P_CON_AJAX_PUBLISH_FROM_URIAGEDENPYO Then
+	If apintAjaxShoriMode <> P_CON_AJAX_PUBLISH_FROM_URIAGEDENPYO And apEigyoshoResultFlg Then
         If apintLogonEigyoshoCd > 0 Then
             '営業所ありユーザの場合
             If xEigyoshoCd = apintLogonEigyoshoCd Or CStr(xEigyoshoCd) = G_CON_S_ALL_EIGYOSHO Then
