@@ -808,7 +808,7 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
 	    xSql = xSql & "   AND [TBL_HF].[企業伝票番号] = ? "
 	        Call rParameterList.AddNumeric(aplngDenpyoNumber, 8, 0)	    '伝票番号…numeric(8,0)  
 	Else
-        If xEigyoshoCd <> 9999 Then
+        If CStr(xEigyoshoCd) <> G_CON_S_ALL_EIGYOSHO Then
             xSql = xSql & "   AND [TBL_HF].[仕入先営業所CD] = ? "
                 Call rParameterList.AddNumeric(xEigyoshoCd, 4, 0)	'営業所CD:Numeric(4, 0)
         End If
@@ -922,23 +922,25 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
     End If
 
     ' 発注グループ、営業所無しユーザ全営業所操作フラグによる絞込
-    If Session("Wk_BrcCd") > 0 Then
-        '営業所ありユーザの場合
-        If CStr(xEigyoshoCd) = Session("Wk_BrcCd") Or CStr(xEigyoshoCd) = G_CON_S_ALL_EIGYOSHO Then
-            'ログオン営業所と同じ営業所または全ての営業所を指定
-            xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] = " & Session("Wk_BrcCd") & ")"
+	If apintAjaxShoriMode <> P_CON_AJAX_PUBLISH_FROM_URIAGEDENPYO Then
+        If apintLogonEigyoshoCd > 0 Then
+            '営業所ありユーザの場合
+            If xEigyoshoCd = apintLogonEigyoshoCd Or CStr(xEigyoshoCd) = G_CON_S_ALL_EIGYOSHO Then
+                'ログオン営業所と同じ営業所または全ての営業所を指定
+                xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] = " & apintLogonEigyoshoCd & ")"
+            Else
+                'ログオン営業所と異なる営業所または営業所未設定を指定
+                xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1)"
+            End If
         Else
-            'ログオン営業所と異なる営業所または営業所未設定を指定
-            xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1)"
-        End If
-    Else
-        '営業所なしユーザの場合
-        If CStr(xEigyoshoCd) = "0" Or CStr(xEigyoshoCd) = G_CON_S_ALL_EIGYOSHO Then
-            '営業所未設定または全ての営業所を指定
-            xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] IS NULL)"
-        Else
-            '営業所指定あり
-            xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR ([M_仕入先].[営業所無しユーザ全営業所操作フラグ] = 1 AND [M_仕入先営業所設定].[営業所CD] = " & xEigyoshoCd & "))"
+            '営業所なしユーザの場合
+            If xEigyoshoCd = 0 Or CStr(xEigyoshoCd) = G_CON_S_ALL_EIGYOSHO Then
+                '営業所未設定または全ての営業所を指定
+                xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] IS NULL)"
+            Else
+                '営業所指定あり
+                xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR ([M_仕入先].[営業所無しユーザ全営業所操作フラグ] = 1 AND [M_仕入先営業所設定].[営業所CD] = " & xEigyoshoCd & "))"
+            End If
         End If
     End If
 
