@@ -776,13 +776,6 @@ Function afInsertWork_MeisaiSearch_Insert(ByVal vDBResult_KigyoData)
             xSql = xSql & ")"
         Else
             '‘S‚Ä‚Ì“X•Ü
-            If apblnIsChoai Then
-                xSql = xSql & " AND EXISTS "
-                xSql = xSql & "(SELECT * FROM (" & cfGetSelectedTenpoSubQuery_Choai(aplngLogonShiiresakiCd, aplngTenpoKbn, "", xParameterList, 0) & ") AS WK_“X•Ü"
-                xSql = xSql & " WHERE WK_“X•Ü.[Šé‹ÆCD] = [S_“üo‰×—\’è“`•[HF].[Šé‹ÆCD]"
-                xSql = xSql & "   AND WK_“X•Ü.[“X•ÜCD] = [S_“üo‰×—\’è“`•[HF].[“X•ÜCD]"
-                xSql = xSql & ")"
-            End If
         End If
         If apblnIsChoai Then
             xSql = xSql & " AND EXISTS "
@@ -850,13 +843,6 @@ Function afInsertWork_MeisaiSearch_Insert(ByVal vDBResult_KigyoData)
             xSql = xSql & ")"
         Else
             '‘S‚Ä‚Ì“X•Ü
-            If apblnIsChoai Then
-                xSql = xSql & " AND EXISTS "
-                xSql = xSql & "(SELECT * FROM (" & cfGetSelectedTenpoSubQuery_Choai(aplngLogonShiiresakiCd, aplngTenpoKbn, "", xParameterList, 0) & ") AS WK_“X•Ü"
-                xSql = xSql & " WHERE WK_“X•Ü.[Šé‹ÆCD] = [VS_“üo‰×—\’è“`•[HF].[Šé‹ÆCD]"
-                xSql = xSql & "   AND WK_“X•Ü.[“X•ÜCD] = [VS_“üo‰×—\’è“`•[HF].[“X•ÜCD]"
-                xSql = xSql & ")"
-            End If
         End If
         If apblnIsChoai Then
             xSql = xSql & " AND EXISTS "
@@ -923,13 +909,6 @@ Function afInsertWork_MeisaiSearch_Insert(ByVal vDBResult_KigyoData)
             xSql = xSql & ")"
         Else
             '‘S‚Ä‚Ì“X•Ü
-            If apblnIsChoai Then
-                xSql = xSql & " AND EXISTS "
-                xSql = xSql & "(SELECT * FROM (" & cfGetSelectedTenpoSubQuery_Choai(aplngLogonShiiresakiCd, aplngTenpoKbn, "", xParameterList, 0) & ") AS WK_“X•Ü"
-                xSql = xSql & " WHERE WK_“X•Ü.[Šé‹ÆCD] = [VS_“üo‰×—\’è“`•[HF].[Šé‹ÆCD]"
-                xSql = xSql & "   AND WK_“X•Ü.[“X•ÜCD] = [VS_“üo‰×—\’è“`•[HF].[“X•ÜCD]"
-                xSql = xSql & ")"
-            End If
         End If
         If apblnIsChoai Then
             xSql = xSql & " AND EXISTS "
@@ -997,13 +976,6 @@ Function afInsertWork_MeisaiSearch_Insert(ByVal vDBResult_KigyoData)
             xSql = xSql & ")"
         Else
             '‘S‚Ä‚Ì“X•Ü
-            If apblnIsChoai Then
-                xSql = xSql & " AND EXISTS "
-                xSql = xSql & "(SELECT * FROM (" & cfGetSelectedTenpoSubQuery_Choai(aplngLogonShiiresakiCd, aplngTenpoKbn, "", xParameterList, 0) & ") AS WK_“X•Ü"
-                xSql = xSql & " WHERE WK_“X•Ü.[Šé‹ÆCD] = [VS_”„ã“`•[HF].[Šé‹ÆCD]"
-                xSql = xSql & "   AND WK_“X•Ü.[“X•ÜCD] = [VS_”„ã“`•[HF].[“X•ÜCD]"
-                xSql = xSql & ")"
-            End If
         End If
         If apblnIsChoai Then
             xSql = xSql & " AND EXISTS "
@@ -1072,13 +1044,6 @@ Function afInsertWork_MeisaiSearch_Insert(ByVal vDBResult_KigyoData)
             xSql = xSql & ")"
         Else
             '‘S‚Ä‚Ì“X•Ü
-            If apblnIsChoai Then
-                xSql = xSql & " AND EXISTS "
-                xSql = xSql & "(SELECT * FROM (" & cfGetSelectedTenpoSubQuery_Choai(aplngLogonShiiresakiCd, aplngTenpoKbn, "", xParameterList, 0) & ") AS WK_“X•Ü"
-                xSql = xSql & " WHERE WK_“X•Ü.[Šé‹ÆCD] = [VS_d“ü“`•[HF].[Šé‹ÆCD]"
-                xSql = xSql & "   AND WK_“X•Ü.[“X•ÜCD] = [VS_d“ü“`•[HF].[“X•ÜCD]"
-                xSql = xSql & ")"
-            End If
         End If
         If apblnIsChoai Then
             xSql = xSql & " AND EXISTS "
