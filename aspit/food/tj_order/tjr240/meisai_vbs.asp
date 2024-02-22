@@ -387,7 +387,7 @@ Function afGetHacchuKihonData(ByRef rintSpecialFormatFlg, Byref rintNouhinsakiFl
 					If apintLogonEigyoshoCd = 0 Then
 						'営業所無しユーザの場合
 						'　営業所無しユーザ全営業所操作フラグが立っている仕入先の場合はすべての営業所のデータを表示
-						xSql = xSql & " OR [M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1"
+						xSql = xSql & " OR [M_仕入先].[営業所無しユーザ全営業所操作フラグ] = 1"
 					End If
 					xSql = xSql & ")"
 				End If
@@ -686,7 +686,7 @@ Function afInsertWork_MeisaiSearch()
 					If apintLogonEigyoshoCd = 0 Then
 						'営業所無しユーザの場合
 						'　営業所無しユーザ全営業所操作フラグが立っている仕入先の場合はすべての営業所のデータを表示
-						xSql = xSql & " OR [M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1"
+						xSql = xSql & " OR [M_仕入先].[営業所無しユーザ全営業所操作フラグ] = 1"
 					End If
 					xSql = xSql & ")"
 				End If
