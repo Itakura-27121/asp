@@ -139,6 +139,9 @@ function afCheckCondition()
 	<% csNumcompare "frmKensaku.txtSeikyuCdFrom","frmKensaku.txtSeikyuCdTo" %>
 	//名称検索SQLチェック
 	<% csChkSQL "document.frmKensaku.txtKigyoNm" %>
+    if(hidTenpoExist == "1"){
+        <% csChkSQL "document.frmKensaku.txtTenpoNm" %>
+    }
 	//Cookie格納（表示件数）
 	var apHyoujiKensu = frmKensaku.selHyoujiKensuList.value;
 	csSetCookie("DefaultKensu",apHyoujiKensu);
