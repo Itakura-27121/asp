@@ -805,13 +805,40 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
 	        Call rParameterList.AddNumeric(xlngKigyo, 8, 0)	                '企業CD:Numeric(8, 0) 
 	End If
 	If apintAjaxShoriMode = P_CON_AJAX_PUBLISH_FROM_URIAGEDENPYO Then
-	    xSql = xSql & "   AND [TBL_HF].[企業伝票番号] = ? "
-	        Call rParameterList.AddNumeric(aplngDenpyoNumber, 8, 0)	    '伝票番号…numeric(8,0)  
+		xSql = xSql & "   AND [TBL_HF].[企業伝票番号] = ? "
+		Call rParameterList.AddNumeric(aplngDenpyoNumber, 8, 0)	    '伝票番号…numeric(8,0)  
 	Else
-        If CStr(xEigyoshoCd) <> G_CON_S_ALL_EIGYOSHO Then
-            xSql = xSql & "   AND [TBL_HF].[仕入先営業所CD] = ? "
-                Call rParameterList.AddNumeric(xEigyoshoCd, 4, 0)	'営業所CD:Numeric(4, 0)
-        End If
+		If apEigyoshoResultFlg Then
+			'営業所セレクトボックスが存在する場合
+			If xlngSelectEigyosho = G_CON_S_ALL_EIGYOSHO Then
+				'営業所セレクトで"全ての営業所"を選択の場合
+				'　トーホー発注グループ利用企業仕入先→全営業所×全店で取引が発生しうるため、対象企業仕入先は全て抽出
+				xSql = xSql & "   AND (    [M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1"
+				xSql = xSql & "         OR [TBL_HF].[仕入先営業所CD] = ? "
+				Call rParameterList.AddNumeric(apintLogonEigyoshoCd, 4, 0)	'ログオン営業所CD:Numeric(4, 0)
+				If apintLogonEigyoshoCd = 0 Then
+					'営業所なしユーザの場合
+					xSql = xSql & "         OR [M_仕入先].[営業所無しユーザ全営業所操作フラグ] = 1"
+				End If
+				xSql = xSql & "       )"
+			Else
+				'営業所セレクトで"全ての営業所"以外を選択の場合
+				xSql = xSql & "   AND [TBL_HF].[仕入先営業所CD] = ? "
+				Call rParameterList.AddNumeric(xlngSelectEigyosho, 4, 0)	'選択営業所CD:Numeric(4, 0)
+				If xlngSelectEigyosho <> apintLogonEigyoshoCd Then
+					'選択営業所とログオン営業所が異なる場合
+					xSql = xSql & "   AND (    [M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1"
+					If apintLogonEigyoshoCd = 0 Then
+						xSql = xSql & "         OR [M_仕入先].[営業所無しユーザ全営業所操作フラグ] = 1"
+					End If
+					xSql = xSql & "       )"
+				End If
+			End If
+		Else
+			'営業所セレクトボックスが存在しない場合
+			xSql = xSql & "   AND [TBL_HF].[仕入先営業所CD] = ? "
+			Call rParameterList.AddNumeric(apintLogonEigyoshoCd, 4, 0)	'ログオン営業所CD:Numeric(4, 0)
+		End If
 	    If xintKamoku <> 0 Then	'選択科目有り
 		    xSql = xSql & "   AND [TBL_HF].[科目CD] = ? "
 		        Call rParameterList.AddNumeric(xintKamoku, 4, 0)	            '科目CD:Numeric(8, 0)
@@ -919,29 +946,6 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
         xSql = xSql & "       AND [M_配送ﾙｰﾄﾊﾟﾀｰﾝ].[企業CD]   = [TBL_HF].[企業CD] "
         xSql = xSql & "       AND [M_配送ﾙｰﾄﾊﾟﾀｰﾝ].[店舗CD]   = [TBL_HF].[店舗CD] "
         xSql = xSql & "   ) "
-    End If
-
-    ' 発注グループ、営業所無しユーザ全営業所操作フラグによる絞込
-	If apintAjaxShoriMode <> P_CON_AJAX_PUBLISH_FROM_URIAGEDENPYO And apEigyoshoResultFlg Then
-        If apintLogonEigyoshoCd > 0 Then
-            '営業所ありユーザの場合
-            If xEigyoshoCd = apintLogonEigyoshoCd Or CStr(xEigyoshoCd) = G_CON_S_ALL_EIGYOSHO Then
-                'ログオン営業所と同じ営業所または全ての営業所を指定
-                xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] = " & apintLogonEigyoshoCd & ")"
-            Else
-                'ログオン営業所と異なる営業所または営業所未設定を指定
-                xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1)"
-            End If
-        Else
-            '営業所なしユーザの場合
-            If xEigyoshoCd = 0 Or CStr(xEigyoshoCd) = G_CON_S_ALL_EIGYOSHO Then
-                '営業所未設定または全ての営業所を指定
-                xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] IS NULL)"
-            Else
-                '営業所指定あり
-                xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR ([M_仕入先].[営業所無しユーザ全営業所操作フラグ] = 1 AND [M_仕入先営業所設定].[営業所CD] = " & xEigyoshoCd & "))"
-            End If
-        End If
     End If
 
     ' 参照不可店舗を除く
