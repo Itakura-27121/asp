@@ -653,11 +653,27 @@ Function afInsertWork_MeisaiSearch()
 			Case 0
 				'営業所セレクトで"営業所無し"を選択の場合
 				xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] IS NULL"
+				If apintSelectEigyoshoCd <> apintLogonEigyoshoCd Then
+					'ログオン営業所と営業所セレクト選択が異なる場合
+					'　発注グループ利用企業仕入先のみを表示可とする
+					xSql = xSql & " AND [M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1"
+				End If
 				Call csMonitorLog("meisai_vbs.asp", "afGetHacchuKihonData3")
 			Case Else
 				'営業所セレクトで営業所選択が有る場合
 				xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] = ?"
 				Call xParameterList.AddNumeric(apintSelectEigyoshoCd, 3, 0)		'選択営業所CD, numeric(3, 0)
+				If apintSelectEigyoshoCd <> apintLogonEigyoshoCd Then
+					'ログオン営業所と営業所セレクト選択が異なる場合
+					'　発注グループ利用企業仕入先のみを表示可とする
+					xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1"
+					If apintLogonEigyoshoCd = 0 Then
+						'営業所無しユーザの場合
+						'　営業所無しユーザ全営業所操作フラグが立っている仕入先の場合はすべての営業所のデータを表示
+						xSql = xSql & " OR [M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1"
+					End If
+					xSql = xSql & ")"
+				End If
 				Call csMonitorLog("meisai_vbs.asp", "afGetHacchuKihonData3")
 		End Select
 	Else
