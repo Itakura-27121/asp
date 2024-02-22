@@ -19,10 +19,11 @@
 '*				: 2006/10/02 Rev 6.10.2   伝票制御機能追加 by T.Yoshimura
 '*				: 2010/10/18 Rev 10.10.18 買掛締の確認テーブルを『S_買掛締F』から『VJ_買掛締』に変更 by 鈴木
 '*				: 2011/04/28 Rev 11.4.20  CK在庫対応(ﾏｽﾀ単価反映機能追加) by 江﨑
-'*  　　　　    : Rev11.10.23 VM_企業店舗食材の廃止 BY 鈴木
-'*  　　　　    : Rev18.4.27  レスポンス対応 BY 鈴木
-'*              : Rev18.9.14 No.18_037 レスポンス改善(s-867) By 松尾
-'*              : Rev23.9.28 【保守対応】「出荷単価一括変更」画面にて検索後データベースエラー(help-10171)  by 末永
+'*  　　　　    : Rev 11.10.23 VM_企業店舗食材の廃止 BY 鈴木
+'*  　　　　    : Rev 18.4.27  レスポンス対応 BY 鈴木
+'*              : Rev 18.9.14 No.18_037 レスポンス改善(s-867) By 松尾
+'*              : Rev 23.9.28 【保守対応】「出荷単価一括変更」画面にて検索後データベースエラー(help-10171)  by 末永
+'*              : Rev 23.12.19 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 鈴木
 '************************************************************************
 %>
 
@@ -441,7 +442,6 @@ End Function
 Function afCreateWkData
 '************************************************************************
 '*  関数名      : Function afCreateWkData()
-'*  版数        : 001
 '*  機能概要    : ワークテーブルWJ_出荷単価一括更新の作成
 '*  引数        : 無し
 '*  戻り値      : True:成功、False:エラー発生
@@ -449,8 +449,9 @@ Function afCreateWkData
 '*  更新履歴    : 2006/10/02 Ver 6.10.2   伝票制御機能追加 by T.Yoshimura
 '*				: 2010/10/18 Rev 10.10.18 買掛締の確認テーブルを『S_買掛締F』から『VJ_買掛締』に変更 by 鈴木
 '*  　　　　    : 2011/04/28 Rev 11.4.20  ﾏｽﾀ単価をWJ_出荷単価一括更新に追加 BY 江﨑
-'*              : Rev18.9.14 No.18_037 レスポンス改善(s-867) By 松尾
-'*              : Rev23.9.28 【保守対応】「出荷単価一括変更」画面にて検索後データベースエラー(help-10171)  by 末永
+'*              : Rev 18.9.14 No.18_037 レスポンス改善(s-867) By 松尾
+'*              : Rev 23.9.28 【保守対応】「出荷単価一括変更」画面にて検索後データベースエラー(help-10171)  by 末永
+'*              : Rev 23.12.19 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 鈴木
 '************************************************************************
 Dim xSql			'SQL文
 Dim xWorkSubQuery   '[WJ_出荷単価一括更新_TMP_売上伝票] 抽出サブクエリ
@@ -531,6 +532,9 @@ Dim xTimeoutExtensionFlg 'タイムアウト延長フラグ
     xSql = xSql & " INNER JOIN [S_売上伝票MF] AS MF WITH(NOLOCK) "
     xSql = xSql & "    ON MF.[企業CD]       = HF.[企業CD] "
     xSql = xSql & "   AND MF.[企業伝票番号] = HF.[企業伝票番号] "
+    xSql = xSql & "  LEFT JOIN [S_ﾄｰﾎｰ発注伝票付加情報HF] WITH(NOLOCK) "
+    xSql = xSql & "    ON [S_ﾄｰﾎｰ発注伝票付加情報HF].[企業CD]       = HF.[企業CD] "
+    xSql = xSql & "   AND [S_ﾄｰﾎｰ発注伝票付加情報HF].[企業伝票番号] = HF.[企業伝票番号] "
     xSql = xSql & "  LEFT LOOP JOIN "
 	xSql = xSql & "       (SELECT * "
 	xSql = xSql & "          FROM VM_店舗使用食材一覧 WITH(NOLOCK) "
@@ -546,6 +550,7 @@ Dim xTimeoutExtensionFlg 'タイムアウト延長フラグ
 	xSql = xSql & "   AND HF.[仕入先CD]       = "& agintKigyoCd
     xSql = xSql & "   AND HF.[仕入先営業所CD] = "& agintTenpoCd
     xSql = xSql & "   AND HF.[出荷日]         = '"& agstrDate &"' "
+    xSql = xSql & "   AND IsNull([S_ﾄｰﾎｰ発注伝票付加情報HF].[伝票種別], 0) <> 3" 'ﾄｰﾎｰのﾘﾍﾞｰﾄ伝票は抽出対象外とする
 	
 	If Not(cfExecSql(xSql)) Then
 		Call csOutputLogTxt(err.number, "afCreateWkData(list.asp):" & err.Description & "【SQL】" & xSql, "Error", SESSION("PROCID"))
