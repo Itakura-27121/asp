@@ -352,9 +352,9 @@ Function afGetHacchuKihonData(ByRef rintSpecialFormatFlg, Byref rintNouhinsakiFl
         '営業所ありユーザの場合
         If apintLogonEigyoshoCd > 0 Then
             'ログオン営業所と同じ営業所または全ての営業所を指定
-            If apintSelectEigyoshoCd = apintLogonEigyoshoCd Or apintSelectEigyoshoCd = 0 Then
+            If apintSelectEigyoshoCd = cStr(apintLogonEigyoshoCd) Or apintSelectEigyoshoCd = 9999 Then
                 xSql = xSql & " AND ([M_仕入先営業所設定].[営業所CD] = ? OR [M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1)"
-                Call xParameterList.AddNumeric(apintSelectEigyoshoCd, 3, 0)  '選択営業所CD, numeric(3, 0)
+                Call xParameterList.AddNumeric(apintLogonEigyoshoCd, 3, 0)  'ﾛｸﾞｵﾝ営業所CD, numeric(3, 0)
             Else
                 'ログオン営業所と異なる営業所または営業所未設定を指定
                 xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1)"
@@ -627,9 +627,9 @@ Function afInsertWork_MeisaiSearch()
         '営業所ありユーザの場合
         If apintLogonEigyoshoCd > 0 Then
             'ログオン営業所と同じ営業所または全ての営業所を指定
-            If apintSelectEigyoshoCd = apintLogonEigyoshoCd Or apintSelectEigyoshoCd = 0 Then
+            If apintSelectEigyoshoCd = cStr(apintLogonEigyoshoCd) Or apintSelectEigyoshoCd = 9999 Then
                 xSql = xSql & " AND ([M_仕入先営業所設定].[営業所CD] = ? OR [M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1)"
-                Call xParameterList.AddNumeric(apintSelectEigyoshoCd, 3, 0)  '選択営業所CD, numeric(3, 0)
+                Call xParameterList.AddNumeric(apintLogonEigyoshoCd, 3, 0)			    'ﾛｸﾞｵﾝ営業所CD, numeric(3, 0)
             Else
                 'ログオン営業所と異なる営業所または営業所未設定を指定
                 xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1)"
