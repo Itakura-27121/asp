@@ -498,8 +498,8 @@ On Error Resume Next
 	xSql = xSql & "    ON M_企業仕入先.企業CD = H_発注締管理F.企業CD"
 	xSql = xSql & "   AND M_企業仕入先.仕入先CD = H_発注締管理F.仕入先CD"
 	xSql = xSql & "   AND 日付範囲.日付 = H_発注締管理F.発注締日"
-	If Request("EigyoshoSelector") <> "" Then
-		xSql = xSql & "     LEFT JOIN ( "
+    If not (Request("EigyoshoSelector") = "" And apintEigyoshoCD = 9999) Then
+    	xSql = xSql & "     LEFT JOIN ( "
 		xSql = xSql & "         SELECT"
 		xSql = xSql & "             企業CD"
 		xSql = xSql & "             , 店舗CD"
@@ -571,7 +571,9 @@ On Error Resume Next
 		xSql = xSql & "         AND M_店舗仕入先選択.店舗CD = TMP_営業所.店舗CD "
 		xSql = xSql & "         AND M_店舗仕入先選択.仕入先CD = TMP_営業所.仕入先CD"
 		xSql = xSql & "         AND 日付範囲.日付 = TMP_営業所.日付"
-	End If
+	    xSql = xSql & "   LEFT JOIN [M_仕入先] WITH(NOLOCK)"
+	    xSql = xSql & "   ON [M_仕入先].[仕入先CD] = TMP_営業所.[仕入先CD]"
+    End If
 	xSql = xSql & "  LEFT JOIN"
 	xSql = xSql & "       ("
 	xSql = xSql & "         SELECT"
@@ -4879,7 +4881,7 @@ On Error Resume Next
 	xSql = xSql & "  LEFT JOIN"
 	xSql = xSql & "       M_企業"
 	xSql = xSql & "    ON S_入出荷予定伝票HF.企業CD = M_企業.企業CD"
-	If Request("EigyoshoSelector") <> "" Then
+	If not(Request("EigyoshoSelector") = "" And apintEigyoshoCD = 9999) Then
 		xSql = xSql & "  LEFT JOIN"
 		xSql = xSql & "       (SELECT 企業CD,店舗CD,仕入先CD,営業所CD,0 as chk_Cd FROM M_仕入先営業所設定 WHERE 仕入先CD =" & Session("wk_ComCD")
 		xSql = xSql & "            UNION"
@@ -4928,7 +4930,9 @@ On Error Resume Next
 		xSql = xSql & "    ON S_入出荷予定伝票HF.企業CD = TMP_営業所.企業CD"
 		xSql = xSql & "   AND S_入出荷予定伝票HF.店舗CD = TMP_営業所.店舗CD"
 		xSql = xSql & "   AND S_入出荷予定伝票HF.仕入先CD = TMP_営業所.仕入先CD"
-	End If
+        xSql = xSql & "   LEFT JOIN [M_仕入先] WITH(NOLOCK)"
+    	xSql = xSql & "   ON [M_仕入先].[仕入先CD] = TMP_営業所.[仕入先CD]"
+     End If
 	'**** WHERE ************************
 	xSql = xSql & " WHERE S_入出荷予定伝票HF.仕入先CD = " & Session("wk_ComCd")
 	If apintEigyoshoCD <> 9999 Then
@@ -6354,7 +6358,7 @@ Function afDownLoad()
 	xSql = xSql & " ) AS VJ_受注データDL2 "
 	
 	'**** JOIN **********************
-	If Request("EigyoshoSelector") <> "" Then
+	If not(Request("EigyoshoSelector") = "" And apintEigyoshoCD = 9999) Then
 		xSql = xSql & "  LEFT JOIN"
 		xSql = xSql & "       (SELECT 企業CD,店舗CD,仕入先CD,営業所CD,0 as chk_Cd FROM M_仕入先営業所設定 WITH(NOLOCK) WHERE 仕入先CD =" & Session("wk_ComCD")
 		xSql = xSql & "            UNION"
@@ -6387,7 +6391,12 @@ Function afDownLoad()
 		xSql = xSql & "    ON VJ_受注データDL2.発注企業コード = TMP_営業所.企業CD"
 		xSql = xSql & "   AND VJ_受注データDL2.店舗コード = TMP_営業所.店舗CD"
 		xSql = xSql & "   AND VJ_受注データDL2.受注企業コード = TMP_営業所.仕入先CD"
-	End If
+        xSql = xSql & "   LEFT JOIN [M_仕入先] WITH(NOLOCK)"
+	    xSql = xSql & "   ON [M_仕入先].[仕入先CD] = TMP_営業所.[仕入先CD]"
+	    xSql = xSql & "   LEFT JOIN [M_企業仕入先] WITH(NOLOCK)"
+	    xSql = xSql & "   ON [M_企業仕入先].[企業CD] = TMP_営業所.[企業CD]"
+	    xSql = xSql & "   AND [M_企業仕入先].[仕入先CD] = TMP_営業所.[仕入先CD]"
+   	End If
 	'**** WHERE **********************
 	xSql = xSql & " WHERE 受注企業コード = " & CLng(Session("WK_ComCD"))
 	If apintEigyoshoCD <> 9999 Then
