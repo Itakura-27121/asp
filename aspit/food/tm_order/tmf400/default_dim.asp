@@ -16,6 +16,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 23.4.17 V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
+'*              : Rev 24.2.22 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '************************************************************************
 
 '【デバッグモードフラグ】
@@ -111,7 +112,9 @@ Dim apintGokeiHasuShoriKubun	            '合計端数処理区分
 Dim apintShohizeiKubun		                '消費税区分
 Dim aplngDaihyoTaxKubun                     '代表消費税区分
 Dim apblnDaihyoTaxKubunUpdateFlg            '代表消費税区分ラジオボタン存在フラグ(ラベル表示であれば更新しない)
+Dim apintSetteiKengenKubun                  '設定権限区分
 Dim apintShohizeiKeisanKubun	            '消費税計算区分
+Dim apstrSeikyuSystemSyutsuryokuKubun       '請求システム出力区分
 Dim apintShohizeiHasuKetasu	                '消費税端数桁数
 Dim apintShohizeiHasuShoriKubun	            '消費税端数処理区分
 Dim apstrTaxKeisanHouhouKirikaeGatsudo      '消費税計算方法切替月度

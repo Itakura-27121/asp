@@ -27,6 +27,7 @@ Response.Clear()
 '*              : Rev 23.4.16　V2A9-488トーホー様買掛システム（1次フェーズ）by 徳永
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*              : Rev 23.12.18 V2A9-847 請求書システムへのマスタ連携仕様変更対応（s-1258）by メーダーヴィ
+'*              : Rev 24.2.22 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '************************************************************************
     
     '--------------------------------------------------------
@@ -59,8 +60,10 @@ Response.Clear()
     apintGokeiHasuShoriKubun                = apRequestDataMap.GetInt("selGokeiHasuShoriKubun",P_CON_HASU_SHORIKUBUN_KIRISUTE)
     apintShohizeiKubun                      = apRequestDataMap.GetInt("selShohizeiKubun",P_CON_SHOHIZEI_KUBUN_SOTOZEI)
     aplngDaihyoTaxKubun                     = apRequestDataMap.GetLng("lngDaihyoTaxrateKubun",G_CON_TAXRATE_KUBUN_REDUCED)
+    apintSetteiKengenKubun                  = apRequestDataMap.GetInt("intSetteiKengenKubun",P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO)
     apblnDaihyoTaxKubunUpdateFlg            = (apRequestDataMap.GetLng("hidRadioExistsFlg_DaihyoTaxrateKubun", 0) = 1)
     apintShohizeiKeisanKubun                = apRequestDataMap.GetInt("selShohizeiKeisanKubun",P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO)
+    apstrSeikyuSystemSyutsuryokuKubun       = apRequestDataMap.GetStr("strSeikyuSystemSyutsuryokuKubun")
     apintShohizeiHasuKetasu                 = apRequestDataMap.GetInt("selShohizeiHasuKetasu",P_CON_HASU_KETA_1)
     apintShohizeiHasuShoriKubun             = apRequestDataMap.GetInt("selShohizeiHasuShoriKubun",P_CON_HASU_SHORIKUBUN_KIRISUTE)
     apstrTaxKeisanHouhouKirikaeGatsudo      = apRequestDataMap.GetStrNullToDefault("selTaxKeisanHouhouKirikaeGatsudo","")
@@ -634,6 +637,7 @@ Function afInsertTable_KigyoShiiresaki()
 '*        　　　: Rev 19.3.27  No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 23.4.16　V2A9-488トーホー様買掛システム（1次フェーズ）by 徳永
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
+'*              : Rev 24.2.22 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -688,6 +692,8 @@ Function afInsertTable_KigyoShiiresaki()
     xSql = xSql & ",[検品制御区分]"
     xSql = xSql & ",[食材承認ルート使用有無区分]"
     xSql = xSql & ",[割戻設定使用区分]"
+    xSql = xSql & ",[請求システム出力区分]"
+    xSql = xSql & ",[請求出力計算設定権限区分]"
 
     '消費税計算方法切替月度がラベル表示だった場合は変数値では登録しない(DB既定値で登録させる)
     If apstrTaxKeisanHouhouKirikaeGatsudo <> "" Then
@@ -801,6 +807,10 @@ Function afInsertTable_KigyoShiiresaki()
     Call xParameterList.AddNumeric(aplngShokuzaiShoninRouteUseKubun, 1, 0)  '食材承認ルート使用有無区分 , numeric(1,0)
     xSql = xSql & " ,? "
     Call xParameterList.AddNumeric(aplngRebateSettingsUseKubun, 1, 0)       '割戻設定使用区分 , numeric(1,0)
+    xSql = xSql & " ,? "
+    Call xParameterList.AddVarchar(apstrSeikyuSystemSyutsuryokuKubun, 1)       '請求システム出力区分 , varchar(1)
+    xSql = xSql & " ,? "
+    Call xParameterList.AddNumeric(apintSetteiKengenKubun, 1, 0)       '請求出力計算設定権限区分 , numeric(1,0)
 
     If apstrTaxKeisanHouhouKirikaeGatsudo <> "" Then
         xSql = xSql & " ,? "
@@ -1040,6 +1050,7 @@ Function afUpdateTable_KigyoShiiresaki()
 '*              : Rev 17.3.23  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) by 力久
 '*        　　　: Rev 18.11.21 No.18_041 食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 藤本
 '*        　　　: Rev 19.3.27  No.18_015 軽減税率対応(s-57) by 藤本
+'*              : Rev 24.2.22 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1129,6 +1140,10 @@ Function afUpdateTable_KigyoShiiresaki()
     Call xParameterList.AddNumeric(aplngShokuzaiShoninRouteUseKubun, 1, 0)  '食材承認ルート使用有無区分 , numeric(1,0)
     xSql = xSql & ",[割戻設定使用区分] = ? "
     Call xParameterList.AddNumeric(aplngRebateSettingsUseKubun, 1, 0)       '割戻設定使用区分 , numeric(1,0)
+    xSql = xSql & ",[請求システム出力区分] = ? "
+    Call xParameterList.AddVarchar(apstrSeikyuSystemSyutsuryokuKubun, 1)       '請求システム出力区分 , varchar(1)
+    xSql = xSql & ",[請求出力計算設定権限区分] = ? "
+    Call xParameterList.AddNumeric(apintSetteiKengenKubun, 1, 0)       '請求出力計算設定権限区分 , numeric(1,0)
 
     '消費税計算方法切替月度がラベル表示だった場合は更新しない
     If apstrTaxKeisanHouhouKirikaeGatsudo <> "" Then
