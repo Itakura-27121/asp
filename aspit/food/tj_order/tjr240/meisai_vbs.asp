@@ -329,6 +329,8 @@ Function afGetHacchuKihonData(ByRef rintSpecialFormatFlg, Byref rintNouhinsakiFl
 	xSql = xSql & "     ON [M_仕入先営業所設定].[企業CD] = [M_店舗仕入先選択].[企業CD]"
 	xSql = xSql & "     AND [M_仕入先営業所設定].[店舗CD] = [M_店舗仕入先選択].[店舗CD]"
 	xSql = xSql & "     AND [M_仕入先営業所設定].[仕入先CD] = [M_店舗仕入先選択].[仕入先CD]"
+    xSql = xSql & "     LEFT JOIN [M_仕入先] WITH(NOLOCK)"
+	xSql = xSql & "     ON [M_仕入先].[仕入先CD] = [M_店舗仕入先選択].[仕入先CD]"
 	xSql = xSql & "     WHERE [M_企業仕入先].[仕入先CD] = ?"
 	Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)			'仕入先CD:Numeric(8, 0)
 	If apstrKigyoCd <> 0 Then
@@ -347,19 +349,27 @@ Function afGetHacchuKihonData(ByRef rintSpecialFormatFlg, Byref rintNouhinsakiFl
 	End If
 	If apEigyoshoResultFlg or apExistTohoOrderingGroupUseFlg  Then
 		'営業所セレクトボックスが表示の場合
-		Select Case apintSelectEigyoshoCd
-			Case 9999
-				'営業所セレクトで"全ての営業所"を選択の場合、営業所CDで絞り込みを行わない。
-			Case 0
-				'営業所セレクトで"営業所無し"を選択の場合
-				xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] IS NULL"
-				Call csMonitorLog("meisai_vbs.asp", "afGetHacchuKihonData3")
-			Case Else
-				'営業所セレクトで営業所選択が有る場合
-				xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] = ?"
-				Call xParameterList.AddNumeric(apintSelectEigyoshoCd, 3, 0)		'選択営業所CD, numeric(3, 0)
-				Call csMonitorLog("meisai_vbs.asp", "afGetHacchuKihonData3")
-		End Select
+        '営業所ありユーザの場合
+        If apintLogonEigyoshoCd > 0 Then
+            'ログオン営業所と同じ営業所または全ての営業所を指定
+            If apintSelectEigyoshoCd = cStr(apintLogonEigyoshoCd) Or apintSelectEigyoshoCd = 9999 Then
+                xSql = xSql & " AND ([M_仕入先営業所設定].[営業所CD] = ? OR [M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1)"
+                Call xParameterList.AddNumeric(apintLogonEigyoshoCd, 3, 0)  'ﾛｸﾞｵﾝ営業所CD, numeric(3, 0)
+            Else
+                'ログオン営業所と異なる営業所または営業所未設定を指定
+                xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1)"
+            End If
+        Else
+            '営業所なしユーザの場合
+            If apintSelectEigyoshoCd = 0 Or apintSelectEigyoshoCd = 9999 Then
+                '営業所未設定または全ての営業所を指定
+                xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] IS NULL)" 
+            Else
+                '営業所指定あり
+                xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR ([M_仕入先].[営業所無しユーザ全営業所操作フラグ] = 1 AND [M_仕入先営業所設定].[営業所CD] = ?)) " 
+                Call xParameterList.AddNumeric(apintSelectEigyoshoCd, 3, 0) '選択営業所CD, numeric(3, 0)
+            End If
+       End If
 	Else
 		' 営業所セレクトボックスが非表示の場合
 		If apintLogonEigyoshoCd <> 0 Then
@@ -607,23 +617,34 @@ Function afInsertWork_MeisaiSearch()
 	xSql = xSql & " ON [M_店舗].[企業CD] = [M_店舗仕入先選択].[企業CD]"
 	xSql = xSql & " AND [M_店舗].[店舗CD] = [M_店舗仕入先選択].[店舗CD]"
 	
+    xSql = xSql & " LEFT JOIN [M_仕入先] WITH(NOLOCK)"
+	xSql = xSql & " ON [M_仕入先].[仕入先CD] = [M_店舗仕入先選択].[仕入先CD]"
 	xSql = xSql & " WHERE [M_店舗仕入先選択].[仕入先CD] = ?"
 	Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)			'ﾛｸﾞｵﾝ仕入先CD, numeric(8, 0)
-	If apEigyoshoResultFlg or apExistTohoOrderingGroupUseFlg Then
-		'営業所セレクトボックスが表示の場合
-		Select Case apintSelectEigyoshoCd
-			Case 9999
-				'営業所セレクトで"全ての営業所"を選択の場合、営業所CDで絞り込みを行わない。
-			Case 0
-				'営業所セレクトで"営業所無し"を選択の場合
-				xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] IS NULL"
-				Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch7")
-			Case Else
-				'営業所セレクトで営業所選択が有る場合
-				xSql = xSql & " AND [M_仕入先営業所設定].[営業所CD] = ?"
-				Call xParameterList.AddNumeric(apintSelectEigyoshoCd, 3, 0) '選択営業所CD, numeric(3, 0)
-				Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch6")
-		End Select
+
+    '営業所セレクトボックスが表示の場合
+    If apEigyoshoResultFlg or apExistTohoOrderingGroupUseFlg Then
+        '営業所ありユーザの場合
+        If apintLogonEigyoshoCd > 0 Then
+            'ログオン営業所と同じ営業所または全ての営業所を指定
+            If apintSelectEigyoshoCd = cStr(apintLogonEigyoshoCd) Or apintSelectEigyoshoCd = 9999 Then
+                xSql = xSql & " AND ([M_仕入先営業所設定].[営業所CD] = ? OR [M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1)"
+                Call xParameterList.AddNumeric(apintLogonEigyoshoCd, 3, 0)			    'ﾛｸﾞｵﾝ営業所CD, numeric(3, 0)
+            Else
+                'ログオン営業所と異なる営業所または営業所未設定を指定
+                xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1)"
+            End If
+        Else
+            '営業所なしユーザの場合
+            If apintSelectEigyoshoCd = 0 Or apintSelectEigyoshoCd = 9999 Then
+                '営業所未設定または全ての営業所を指定
+                xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR [M_仕入先営業所設定].[営業所CD] IS NULL)" 
+            Else
+                '営業所指定あり
+                xSql = xSql & " AND ([M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 OR ([M_仕入先].[営業所無しユーザ全営業所操作フラグ] = 1 AND [M_仕入先営業所設定].[営業所CD] = ?)) " 
+                Call xParameterList.AddNumeric(apintSelectEigyoshoCd, 3, 0) '選択営業所CD, numeric(3, 0)
+            End If
+       End If
 	Else
 		'営業所セレクトボックスが非表示の場合
 		If apintLogonEigyoshoCd <> 0 Then
@@ -638,6 +659,7 @@ Function afInsertWork_MeisaiSearch()
 			Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch7")
 		End If
 	End If
+
 	If apstrKigyoCd <> 0 Then
 		xArray = Split(apstrKigyoCd, ",")
 		xSql = xSql & " AND [M_店舗仕入先選択].[企業CD] IN ("
@@ -1657,4 +1679,5 @@ Function afCreate_VMKigyoTenpoShokuzaiSubQuery()
     afCreate_VMKigyoTenpoShokuzaiSubQuery = xSql
 
 End Function
+
 %>
