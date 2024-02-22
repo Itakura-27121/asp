@@ -1680,19 +1680,4 @@ Function afCreate_VMKigyoTenpoShokuzaiSubQuery()
 
 End Function
 
-Function afCreateSqlFromWhere_AllEigyoshoControlAdd()
-'************************************************************************
-'*	関数名		: afCreateSqlFromWhere_AllEigyoshoControlAdd()
-'*	機能概要	: 全営業所を参照可能の追加条件　WHERE句作成処理
-'*  引数        : 
-'*	備考		: 
-'*  更新履歴    : Rev 24.1.18  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） 新規作成 by 白水
-'************************************************************************
-	Dim xSql
-	xSql = ""
-	xSql = xSql & " OR [M_仕入先].[営業所無しユーザ全営業所操作フラグ] = 1 OR [M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1 "
-
-	afCreateSqlFromWhere_AllEigyoshoControlAdd = xSql
-End Function
-
 %>
