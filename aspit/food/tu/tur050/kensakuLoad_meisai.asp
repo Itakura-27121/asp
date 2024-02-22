@@ -774,8 +774,6 @@ Function afInsertWork_MeisaiSearch_Insert(ByVal vDBResult_KigyoData)
                 Call xParameterList.AddVarchar(Trim(xArray(xIdx)), 12)        'Šé‹ÆCD + “X•ÜCD
             Next
             xSql = xSql & ")"
-        Else
-            '‘S‚Ä‚Ì“X•Ü
         End If
         If apblnIsChoai Then
             xSql = xSql & " AND EXISTS "
@@ -841,8 +839,6 @@ Function afInsertWork_MeisaiSearch_Insert(ByVal vDBResult_KigyoData)
                 Call xParameterList.AddVarchar(Trim(xArray(xIdx)), 12)        'Šé‹ÆCD + “X•ÜCD
             Next
             xSql = xSql & ")"
-        Else
-            '‘S‚Ä‚Ì“X•Ü
         End If
         If apblnIsChoai Then
             xSql = xSql & " AND EXISTS "
@@ -907,8 +903,6 @@ Function afInsertWork_MeisaiSearch_Insert(ByVal vDBResult_KigyoData)
                 Call xParameterList.AddVarchar(Trim(xArray(xIdx)), 12)        'Šé‹ÆCD + “X•ÜCD
             Next
             xSql = xSql & ")"
-        Else
-            '‘S‚Ä‚Ì“X•Ü
         End If
         If apblnIsChoai Then
             xSql = xSql & " AND EXISTS "
@@ -974,8 +968,6 @@ Function afInsertWork_MeisaiSearch_Insert(ByVal vDBResult_KigyoData)
                 Call xParameterList.AddVarchar(Trim(xArray(xIdx)), 12)        'Šé‹ÆCD + “X•ÜCD
             Next
             xSql = xSql & ")"
-        Else
-            '‘S‚Ä‚Ì“X•Ü
         End If
         If apblnIsChoai Then
             xSql = xSql & " AND EXISTS "
@@ -1042,8 +1034,6 @@ Function afInsertWork_MeisaiSearch_Insert(ByVal vDBResult_KigyoData)
                 Call xParameterList.AddVarchar(Trim(xArray(xIdx)), 12)        'Šé‹ÆCD + “X•ÜCD
             Next
             xSql = xSql & ")"
-        Else
-            '‘S‚Ä‚Ì“X•Ü
         End If
         If apblnIsChoai Then
             xSql = xSql & " AND EXISTS "
