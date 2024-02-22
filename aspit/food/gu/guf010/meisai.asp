@@ -339,7 +339,7 @@ Sub asMeisaiHTML()
 			   aglngSiiresakiEigyoCd & ",'" & _
 			   agstrNouhinbiF & "','" & _
  			   agstrNouhinbiT & "'," & agintHyoujiList & "," & agintKingaku & "," & _
-               Request("isChoai")
+               Request("isChoai") & "," & Session("wk_BrcCD")
 	'ŒŸõƒf[ƒ^‚Ìæ“¾
 	agblnResultFlg = cfMkSearchTbl(agstrSql,agintKensakuHoukou,Cint(agintHyoujiKensu),agintRcdNum,aglngTotalData,agstrTblData,True)
 	select case agblnResultFlg
