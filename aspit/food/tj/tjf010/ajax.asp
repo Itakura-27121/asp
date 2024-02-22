@@ -86,9 +86,11 @@ Const P_CON_CHOHYO_CHOKUSOUSAKI_MAXLENGTH  = 15	    '’¼‘—æ–¼i’¼‘—î•ñ‚ ‚éŽž‚Ì
 	Dim apintHacchuKbnFlg			'”­’‹æ•ª‘ÎÛŽg—pÌ×¸Þ
 
 	Dim apintEigyoshoCD				'ˆøŒp‰c‹ÆŠCD
-	
+	Dim apintLogonEigyoshoCd        'Û¸Þ²Ý‰c‹ÆŠCD
+
 	'Request’l‚ðŽæ“¾
 	apintHacchuKbnFlg = CDbl(Request("hidHacchuKbnFlg"))
+    apintLogonEigyoshoCd = Session("wk_BrcCD")
 
 	If Request("EigyoshoSelector") <> "" Then
 		apintEigyoshoCD = Request("EigyoshoSelector")
@@ -496,7 +498,7 @@ On Error Resume Next
 	xSql = xSql & "    ON M_Šé‹ÆŽd“üæ.Šé‹ÆCD = H_”­’’÷ŠÇ—F.Šé‹ÆCD"
 	xSql = xSql & "   AND M_Šé‹ÆŽd“üæ.Žd“üæCD = H_”­’’÷ŠÇ—F.Žd“üæCD"
 	xSql = xSql & "   AND “ú•t”ÍˆÍ.“ú•t = H_”­’’÷ŠÇ—F.”­’’÷“ú"
-	If apintEigyoshoCD <> 9999 Then
+	If Request("EigyoshoSelector") <> "" Then
 		xSql = xSql & "     LEFT JOIN ( "
 		xSql = xSql & "         SELECT"
 		xSql = xSql & "             Šé‹ÆCD"
@@ -552,7 +554,9 @@ On Error Resume Next
 		If CStr(Request("SHaisoPatternSelector")) <> "-999" Then
 			xSql = xSql & "             AND S_“üo‰×—\’è“`•[»ÌÞHF.”z‘—ÊßÀ°ÝCD IN (" & Request("SHaisoPatternSelector") & ")"
 		End If
-		xSql = xSql & "             AND Žd“üæ‰c‹ÆŠCD = " & apintEigyoshoCD
+	    If apintEigyoshoCD <> 9999 Then
+		    xSql = xSql & "             AND Žd“üæ‰c‹ÆŠCD = " & apintEigyoshoCD
+	    End If
 		xSql = xSql & "             AND S_“üo‰×—\’è“`•[HF.Šé‹ÆCD = M_Žd“üæ‰c‹ÆŠÝ’è.Šé‹ÆCD "
 		xSql = xSql & "             AND S_“üo‰×—\’è“`•[HF.“X•ÜCD = M_Žd“üæ‰c‹ÆŠÝ’è.“X•ÜCD "
 		xSql = xSql & "             AND S_“üo‰×—\’è“`•[HF.Žd“üæCD = M_Žd“üæ‰c‹ÆŠÝ’è.Žd“üæCD "
@@ -790,11 +794,40 @@ On Error Resume Next
 	xSql = xSql & "      ) >= '" & Format(Now(), "yyyy/mm/dd") & "'"
 	xSql = xSql & "     ) "
 
-	If apintEigyoshoCD = 0 Then     '‰c‹ÆŠCD=0
-		xSql = xSql & " AND ((TMP_‰c‹ÆŠ.‰c‹ÆŠCD IS NULL OR TMP_‰c‹ÆŠ.CHK_CD = 1) OR M_Šé‹ÆŽd“üæ.Ä°Î°”­’ƒOƒ‹[ƒv—˜—pƒtƒ‰ƒO = 1) "
-	ElseIf apintEigyoshoCD <> 9999 Then
-		xSql = xSql & " AND ((TMP_‰c‹ÆŠ.‰c‹ÆŠCD = " & apintEigyoshoCD & " OR TMP_‰c‹ÆŠ.CHK_CD = 1) OR M_Šé‹ÆŽd“üæ.Ä°Î°”­’ƒOƒ‹[ƒv—˜—pƒtƒ‰ƒO = 1)"
-    End If
+	If Request("EigyoshoSelector") <> "" Then
+  		'‰c‹ÆŠƒZƒŒƒNƒgƒ{ƒbƒNƒX‚ª•\Ž¦‚Ìê‡
+		Select Case apintEigyoshoCD
+			Case 9999
+				'‰c‹ÆŠƒZƒŒƒNƒg‚Å"‘S‚Ä‚Ì‰c‹ÆŠ"‚ð‘I‘ð‚Ìê‡
+				'@ƒg[ƒz[”­’ƒOƒ‹[ƒv—˜—pŠé‹ÆŽd“üæ¨‘S‰c‹ÆŠ~‘S“X‚ÅŽæˆø‚ª”­¶‚µ‚¤‚é‚½‚ßA‘ÎÛŠé‹ÆŽd“üæ‚Í‘S‚Ä’Šo
+				xSql = xSql & " AND ([M_Šé‹ÆŽd“üæ].[Ä°Î°”­’ƒOƒ‹[ƒv—˜—pƒtƒ‰ƒO] = 1"
+				If apintLogonEigyoshoCd > 0 Then
+					'‰c‹ÆŠ‚ ‚èƒ†[ƒU‚Ìê‡
+					'@Ž©‰c‹ÆŠ‚ÆŽæˆø‚Ì‚ ‚é“X•Ü‚Í‘S‚Ä•\Ž¦
+					xSql = xSql & " OR (TMP_‰c‹ÆŠ.‰c‹ÆŠCD = " & apintLogonEigyoshoCd & " OR TMP_‰c‹ÆŠ.CHK_CD = 1)"
+				Else
+					'‰c‹ÆŠ‚È‚µƒ†[ƒU‚Ìê‡
+					'@‰c‹ÆŠ–³‚µƒ†[ƒU‘S‰c‹ÆŠ‘€ìƒtƒ‰ƒO‚ª—§‚Á‚Ä‚¢‚éŽd“üæ‚Ìê‡‚Í‚·‚×‚Ä‚Ì‰c‹ÆŠ‚Ìƒf[ƒ^‚ð•\Ž¦
+					'@‚»‚¤‚Å‚È‚¯‚ê‚Î‰c‹ÆŠ–³‚µ‚ÆŽæˆø‚Ì‚ ‚é“X•Ü‚Í‘S‚Ä•\Ž¦
+					xSql = xSql & " OR [M_Žd“üæ].[‰c‹ÆŠ–³‚µƒ†[ƒU‘S‰c‹ÆŠ‘€ìƒtƒ‰ƒO] = 1"
+					xSql = xSql & " OR TMP_‰c‹ÆŠ.[‰c‹ÆŠCD] IS NULL"
+				End If
+				xSql = xSql & ")" 
+			Case 0
+				'‰c‹ÆŠƒZƒŒƒNƒg‚Å"‰c‹ÆŠ–³‚µ"‚ð‘I‘ð‚Ìê‡
+				xSql = xSql & " AND (TMP_‰c‹ÆŠ.[‰c‹ÆŠCD] IS NULL OR TMP_‰c‹ÆŠ.CHK_CD = 1)"
+			Case Else
+				'‰c‹ÆŠƒZƒŒƒNƒg‚Å‰c‹ÆŠ‘I‘ð‚ª—L‚éê‡
+				xSql = xSql & " AND (TMP_‰c‹ÆŠ.‰c‹ÆŠCD = " & apintEigyoshoCD & " OR TMP_‰c‹ÆŠ.CHK_CD = 1)"
+		End Select   
+	Else
+		' ‰c‹ÆŠƒZƒŒƒNƒgƒ{ƒbƒNƒX‚ª”ñ•\Ž¦‚Ìê‡
+        If apintEigyoshoCD = 0 Then     '‰c‹ÆŠCD=0
+            xSql = xSql & " AND (TMP_‰c‹ÆŠ.‰c‹ÆŠCD IS NULL OR TMP_‰c‹ÆŠ.CHK_CD = 1) "
+        ElseIf apintEigyoshoCD <> 9999 Then
+            xSql = xSql & " AND (TMP_‰c‹ÆŠ.‰c‹ÆŠCD = " & apintEigyoshoCD & " OR TMP_‰c‹ÆŠ.CHK_CD = 1) "
+        End If
+	End If
 
     If Not CStr(Request("chkHaisoSyuyakuFlg")) Then
     '”z‘—ƒpƒ^[ƒ“W–ñOFF‚Ìê‡
@@ -4846,7 +4879,7 @@ On Error Resume Next
 	xSql = xSql & "  LEFT JOIN"
 	xSql = xSql & "       M_Šé‹Æ"
 	xSql = xSql & "    ON S_“üo‰×—\’è“`•[HF.Šé‹ÆCD = M_Šé‹Æ.Šé‹ÆCD"
-	If apintEigyoshoCD <> 9999 Then
+	If Request("EigyoshoSelector") <> "" Then
 		xSql = xSql & "  LEFT JOIN"
 		xSql = xSql & "       (SELECT Šé‹ÆCD,“X•ÜCD,Žd“üæCD,‰c‹ÆŠCD,0 as chk_Cd FROM M_Žd“üæ‰c‹ÆŠÝ’è WHERE Žd“üæCD =" & Session("wk_ComCD")
 		xSql = xSql & "            UNION"
@@ -4880,7 +4913,9 @@ On Error Resume Next
 					xSql = xSql & "       AND ”­’“ú <> '' AND ”­’“ú IS NOT NULL"
 				End If
 		End Select
-		xSql = xSql & "           AND Žd“üæ‰c‹ÆŠCD =" & apintEigyoshoCD
+        If apintEigyoshoCD <> 9999 Then
+            xSql = xSql & "             AND Žd“üæ‰c‹ÆŠCD = " & apintEigyoshoCD
+        End If
 		xSql = xSql & "           AND S_“üo‰×—\’è“`•[HF.Šé‹ÆCD = M_Žd“üæ‰c‹ÆŠÝ’è.Šé‹ÆCD"
 		xSql = xSql & "           AND S_“üo‰×—\’è“`•[HF.“X•ÜCD = M_Žd“üæ‰c‹ÆŠÝ’è.“X•ÜCD"
 		xSql = xSql & "           AND S_“üo‰×—\’è“`•[HF.Žd“üæCD = M_Žd“üæ‰c‹ÆŠÝ’è.Žd“üæCD"
@@ -4899,12 +4934,43 @@ On Error Resume Next
 	If apintEigyoshoCD <> 9999 Then
 		xSql = xSql & "   AND S_“üo‰×—\’è“`•[HF.Žd“üæ‰c‹ÆŠCD =" & apintEigyoshoCD
 	End If
-	If apintEigyoshoCD = 0 Then
-		'‰c‹ÆŠCD=0
-		xSql = xSql & " AND ((TMP_‰c‹ÆŠ.‰c‹ÆŠCD IS NULL OR TMP_‰c‹ÆŠ.CHK_CD = 1) OR M_Šé‹ÆŽd“üæ.Ä°Î°”­’ƒOƒ‹[ƒv—˜—pƒtƒ‰ƒO = 1) "
-	ElseIf apintEigyoshoCD <> 9999 Then
-		xSql = xSql & " AND ((TMP_‰c‹ÆŠ.‰c‹ÆŠCD = " & apintEigyoshoCD & " OR TMP_‰c‹ÆŠ.CHK_CD = 1) OR M_Šé‹ÆŽd“üæ.Ä°Î°”­’ƒOƒ‹[ƒv—˜—pƒtƒ‰ƒO = 1) "
+
+
+	If Request("EigyoshoSelector") <> "" Then
+  		'‰c‹ÆŠƒZƒŒƒNƒgƒ{ƒbƒNƒX‚ª•\Ž¦‚Ìê‡
+		Select Case apintEigyoshoCD
+			Case 9999
+				'‰c‹ÆŠƒZƒŒƒNƒg‚Å"‘S‚Ä‚Ì‰c‹ÆŠ"‚ð‘I‘ð‚Ìê‡
+				'@ƒg[ƒz[”­’ƒOƒ‹[ƒv—˜—pŠé‹ÆŽd“üæ¨‘S‰c‹ÆŠ~‘S“X‚ÅŽæˆø‚ª”­¶‚µ‚¤‚é‚½‚ßA‘ÎÛŠé‹ÆŽd“üæ‚Í‘S‚Ä’Šo
+				xSql = xSql & " AND ([M_Šé‹ÆŽd“üæ].[Ä°Î°”­’ƒOƒ‹[ƒv—˜—pƒtƒ‰ƒO] = 1"
+				If apintLogonEigyoshoCd > 0 Then
+					'‰c‹ÆŠ‚ ‚èƒ†[ƒU‚Ìê‡
+					'@Ž©‰c‹ÆŠ‚ÆŽæˆø‚Ì‚ ‚é“X•Ü‚Í‘S‚Ä•\Ž¦
+					xSql = xSql & " OR (TMP_‰c‹ÆŠ.‰c‹ÆŠCD = " & apintLogonEigyoshoCd & " OR TMP_‰c‹ÆŠ.CHK_CD = 1)"
+				Else
+					'‰c‹ÆŠ‚È‚µƒ†[ƒU‚Ìê‡
+					'@‰c‹ÆŠ–³‚µƒ†[ƒU‘S‰c‹ÆŠ‘€ìƒtƒ‰ƒO‚ª—§‚Á‚Ä‚¢‚éŽd“üæ‚Ìê‡‚Í‚·‚×‚Ä‚Ì‰c‹ÆŠ‚Ìƒf[ƒ^‚ð•\Ž¦
+					'@‚»‚¤‚Å‚È‚¯‚ê‚Î‰c‹ÆŠ–³‚µ‚ÆŽæˆø‚Ì‚ ‚é“X•Ü‚Í‘S‚Ä•\Ž¦
+					xSql = xSql & " OR [M_Žd“üæ].[‰c‹ÆŠ–³‚µƒ†[ƒU‘S‰c‹ÆŠ‘€ìƒtƒ‰ƒO] = 1"
+					xSql = xSql & " OR TMP_‰c‹ÆŠ.[‰c‹ÆŠCD] IS NULL"
+				End If
+				xSql = xSql & ")" 
+			Case 0
+				'‰c‹ÆŠƒZƒŒƒNƒg‚Å"‰c‹ÆŠ–³‚µ"‚ð‘I‘ð‚Ìê‡
+				xSql = xSql & " AND (TMP_‰c‹ÆŠ.[‰c‹ÆŠCD] IS NULL OR TMP_‰c‹ÆŠ.CHK_CD = 1)"
+			Case Else
+				'‰c‹ÆŠƒZƒŒƒNƒg‚Å‰c‹ÆŠ‘I‘ð‚ª—L‚éê‡
+				xSql = xSql & " AND (TMP_‰c‹ÆŠ.‰c‹ÆŠCD = " & apintEigyoshoCD & " OR TMP_‰c‹ÆŠ.CHK_CD = 1)"
+		End Select   
+	Else
+		' ‰c‹ÆŠƒZƒŒƒNƒgƒ{ƒbƒNƒX‚ª”ñ•\Ž¦‚Ìê‡
+        If apintEigyoshoCD = 0 Then     '‰c‹ÆŠCD=0
+            xSql = xSql & " AND (TMP_‰c‹ÆŠ.‰c‹ÆŠCD IS NULL OR TMP_‰c‹ÆŠ.CHK_CD = 1) "
+        ElseIf apintEigyoshoCD <> 9999 Then
+            xSql = xSql & " AND (TMP_‰c‹ÆŠ.‰c‹ÆŠCD = " & apintEigyoshoCD & " OR TMP_‰c‹ÆŠ.CHK_CD = 1) "
+        End If
 	End If
+
     If CStr(Request("SHaisoPatternSelector")) <> "-999" Then
 	    xSql = xSql & " AND S_“üo‰×—\’è“`•[»ÌÞHF.”z‘—ÊßÀ°ÝCD IN (" & Request("SHaisoPatternSelector") & ")"
     End If
@@ -6288,7 +6354,7 @@ Function afDownLoad()
 	xSql = xSql & " ) AS VJ_Žó’ƒf[ƒ^DL2 "
 	
 	'**** JOIN **********************
-	If apintEigyoshoCD <> 9999 Then
+	If Request("EigyoshoSelector") <> "" Then
 		xSql = xSql & "  LEFT JOIN"
 		xSql = xSql & "       (SELECT Šé‹ÆCD,“X•ÜCD,Žd“üæCD,‰c‹ÆŠCD,0 as chk_Cd FROM M_Žd“üæ‰c‹ÆŠÝ’è WITH(NOLOCK) WHERE Žd“üæCD =" & Session("wk_ComCD")
 		xSql = xSql & "            UNION"
@@ -6310,7 +6376,9 @@ Function afDownLoad()
 				xSql = xSql & "   AND ”­’“ú <> ''"
 			End If
 		End Select
-		xSql = xSql & "           AND Žd“üæ‰c‹ÆŠCD =" & apintEigyoshoCD
+	    If apintEigyoshoCD <> 9999 Then
+		    xSql = xSql & "             AND Žd“üæ‰c‹ÆŠCD = " & apintEigyoshoCD
+	    End If
 		xSql = xSql & "           AND S_“üo‰×—\’è“`•[HF.Šé‹ÆCD = M_Žd“üæ‰c‹ÆŠÝ’è.Šé‹ÆCD"
 		xSql = xSql & "           AND S_“üo‰×—\’è“`•[HF.“X•ÜCD = M_Žd“üæ‰c‹ÆŠÝ’è.“X•ÜCD"
 		xSql = xSql & "           AND S_“üo‰×—\’è“`•[HF.Žd“üæCD = M_Žd“üæ‰c‹ÆŠÝ’è.Žd“üæCD"
@@ -6325,11 +6393,42 @@ Function afDownLoad()
 	If apintEigyoshoCD <> 9999 Then
 		xSql = xSql & "   AND Žó’Šé‹Æ‰c‹ÆŠƒR[ƒh = " & apintEigyoshoCD
 	End If
-	If apintEigyoshoCD = 0 Then     '‰c‹ÆŠCD=0
-		xSql = xSql & " AND (TMP_‰c‹ÆŠ.‰c‹ÆŠCD IS NULL OR TMP_‰c‹ÆŠ.CHK_CD = 1)"
-	ElseIf apintEigyoshoCD <> 9999 Then
-		xSql = xSql & " AND (TMP_‰c‹ÆŠ.‰c‹ÆŠCD = " & apintEigyoshoCD & " OR TMP_‰c‹ÆŠ.CHK_CD = 1)"
+
+	If Request("EigyoshoSelector") <> "" Then
+  		'‰c‹ÆŠƒZƒŒƒNƒgƒ{ƒbƒNƒX‚ª•\Ž¦‚Ìê‡
+		Select Case apintEigyoshoCD
+			Case 9999
+				'‰c‹ÆŠƒZƒŒƒNƒg‚Å"‘S‚Ä‚Ì‰c‹ÆŠ"‚ð‘I‘ð‚Ìê‡
+				'@ƒg[ƒz[”­’ƒOƒ‹[ƒv—˜—pŠé‹ÆŽd“üæ¨‘S‰c‹ÆŠ~‘S“X‚ÅŽæˆø‚ª”­¶‚µ‚¤‚é‚½‚ßA‘ÎÛŠé‹ÆŽd“üæ‚Í‘S‚Ä’Šo
+				xSql = xSql & " AND ([M_Šé‹ÆŽd“üæ].[Ä°Î°”­’ƒOƒ‹[ƒv—˜—pƒtƒ‰ƒO] = 1"
+				If apintLogonEigyoshoCd > 0 Then
+					'‰c‹ÆŠ‚ ‚èƒ†[ƒU‚Ìê‡
+					'@Ž©‰c‹ÆŠ‚ÆŽæˆø‚Ì‚ ‚é“X•Ü‚Í‘S‚Ä•\Ž¦
+					xSql = xSql & " OR (TMP_‰c‹ÆŠ.‰c‹ÆŠCD = " & apintLogonEigyoshoCd & " OR TMP_‰c‹ÆŠ.CHK_CD = 1)"
+				Else
+					'‰c‹ÆŠ‚È‚µƒ†[ƒU‚Ìê‡
+					'@‰c‹ÆŠ–³‚µƒ†[ƒU‘S‰c‹ÆŠ‘€ìƒtƒ‰ƒO‚ª—§‚Á‚Ä‚¢‚éŽd“üæ‚Ìê‡‚Í‚·‚×‚Ä‚Ì‰c‹ÆŠ‚Ìƒf[ƒ^‚ð•\Ž¦
+					'@‚»‚¤‚Å‚È‚¯‚ê‚Î‰c‹ÆŠ–³‚µ‚ÆŽæˆø‚Ì‚ ‚é“X•Ü‚Í‘S‚Ä•\Ž¦
+					xSql = xSql & " OR [M_Žd“üæ].[‰c‹ÆŠ–³‚µƒ†[ƒU‘S‰c‹ÆŠ‘€ìƒtƒ‰ƒO] = 1"
+					xSql = xSql & " OR TMP_‰c‹ÆŠ.[‰c‹ÆŠCD] IS NULL"
+				End If
+				xSql = xSql & ")" 
+			Case 0
+				'‰c‹ÆŠƒZƒŒƒNƒg‚Å"‰c‹ÆŠ–³‚µ"‚ð‘I‘ð‚Ìê‡
+				xSql = xSql & " AND (TMP_‰c‹ÆŠ.[‰c‹ÆŠCD] IS NULL OR TMP_‰c‹ÆŠ.CHK_CD = 1)"
+			Case Else
+				'‰c‹ÆŠƒZƒŒƒNƒg‚Å‰c‹ÆŠ‘I‘ð‚ª—L‚éê‡
+				xSql = xSql & " AND (TMP_‰c‹ÆŠ.‰c‹ÆŠCD = " & apintEigyoshoCD & " OR TMP_‰c‹ÆŠ.CHK_CD = 1)"
+		End Select   
+	Else
+		' ‰c‹ÆŠƒZƒŒƒNƒgƒ{ƒbƒNƒX‚ª”ñ•\Ž¦‚Ìê‡
+        If apintEigyoshoCD = 0 Then     '‰c‹ÆŠCD=0
+            xSql = xSql & " AND (TMP_‰c‹ÆŠ.‰c‹ÆŠCD IS NULL OR TMP_‰c‹ÆŠ.CHK_CD = 1) "
+        ElseIf apintEigyoshoCD <> 9999 Then
+            xSql = xSql & " AND (TMP_‰c‹ÆŠ.‰c‹ÆŠCD = " & apintEigyoshoCD & " OR TMP_‰c‹ÆŠ.CHK_CD = 1) "
+        End If
 	End If
+
 	'‰È–Ú
 	If Request("hidSKamokuSelector") <> "0" Then
 		xSql = xSql & "       AND ‰È–ÚƒR[ƒh IN (" & Request("hidSKamokuSelector") & ")"
