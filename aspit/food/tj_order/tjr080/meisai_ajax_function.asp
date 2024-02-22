@@ -389,16 +389,6 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
     Dim xKingakuColumnName
     Dim xNouhinDate_Column
 
-    Dim xEigyoshoCd
-    
-    If apEigyoshoResultFlg Then
-        '営業所セレクトボックスが存在する
-        xEigyoshoCd = xlngSelectEigyosho
-    Else
-        '営業所セレクトボックスが存在しない
-        xEigyoshoCd = apintLogonEigyoshoCd
-    End If  
-
 	If vDenpyoType = P_CON_DENPYO_TABLE_NYUSHUKKAYOTEI Then
 	    '--*入出荷予定伝票の場合
         xTankaColumnName = "店舗仕入単価"
@@ -810,7 +800,7 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
 	Else
 		If apEigyoshoResultFlg Then
 			'営業所セレクトボックスが存在する場合
-			If xlngSelectEigyosho = G_CON_S_ALL_EIGYOSHO Then
+			If CStr(xlngSelectEigyosho) = CStr(G_CON_S_ALL_EIGYOSHO) Then
 				'営業所セレクトで"全ての営業所"を選択の場合
 				'　トーホー発注グループ利用企業仕入先→全営業所×全店で取引が発生しうるため、対象企業仕入先は全て抽出
 				xSql = xSql & "   AND (    [M_企業仕入先].[ﾄｰﾎｰ発注グループ利用フラグ] = 1"
