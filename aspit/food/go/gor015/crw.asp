@@ -188,6 +188,7 @@ Dim apIntShiireTaxCalcUnit   '仕入分消費税計算単位
 Dim apSeikyuShimebi          '請求締日
 
 Dim apTenpoUnitTenpoCd '請求書出力単位が店舗単位の場合の請求書の店舗CD
+Dim apTenpoSeikyuUriageGokeiLabelDelete ''売上金額合計ラベル消去用、詳細は後述（afInsertGokeiData）
 
 	call asMain()
 	
@@ -1410,6 +1411,9 @@ Dim xSeikyuOutputUnit '請求書出力単位
     If CInt(apTenpoUnitTenpoCd) <> 0 Then
         '店舗単位請求書の場合、内部的には合計出力単位_店舗にチェックが入っているのと同じ
         agintGokeiTenpo = 1 '合計出力単位_店舗
+
+        '売上金額合計ラベル消去用
+        apTenpoSeikyuUriageGokeiLabelDelete = 0
     End If 
 
     
@@ -3533,7 +3537,7 @@ Dim xSeikyuOutputUnit '請求書出力単位
 		xGyosuu = xGyosuu + 1
 		gyoTyosei = 1
 	end if
-	
+
 	For xIdx = 0 to UBound(agSeikyuGokeiData,2)
 		If CLng(agSeikyuGokeiData(SEIKYUKEI_SEIKYUCD,xIdx)) = apSeikyuNo Then
 			If agSeikyuGokeiData(SEIKYUKEI_KOUMOKU,xIdx) = "【仕入額合計】" Then
@@ -4293,6 +4297,7 @@ function afInsertGokeiData(xBakKigyoCd,xBakTenpoCd,xBakTenpoNm,xBakShiireCd,xBak
 '*  戻り値      : True:成功、False:エラー発生
 '*  備考        :
 '*  更新履歴    : 2023/06/27 Ver 23.6.27 V2A9-72 FC請求の適格請求書対応（s-1017） by 阿部
+'*              : 2024/02/05 Ver 24.2.5 V2A9-862 FC請求の適格請求書対応（２次）（s-1264） by 阿部
 '************************************************************************
 Dim xDenpyoNum		'伝票枚数
 Dim xKingaku		'消費税対象金額計
@@ -4412,7 +4417,26 @@ On Error Resume Next
 	xSql = xSql & "," & xDenpyoNum	'伝票枚数
 	xSql = xSql & "," & xGyosuu		'表示順
 	if agintDenpyoTani = 2 then
-		xSql = xSql & ",6"			'レコード種別（6:合計のみ：合計行）
+
+        If xKey = KEY_KIGYO Or xKey = KEY_ROYAL Or xKey = KEY_SEIKYU Or xKey = KEY_NEBIKI Or xKey = KEY_TOTAL Then
+            '最終合計部の場合
+            If CInt(apTenpoUnitTenpoCd) <> 0 And apTenpoSeikyuUriageGokeiLabelDelete = 0 And (CLng(agintSeikyusyoKbn) = 1 Or CLng(agintSeikyusyoKbn) = 3) Then
+                '店舗単位の請求書かつ、最終合計行の一番最初の行かつ、請求書区分：一括orその他のとき
+
+                '※何故かは分からないが、「種別」は伝票単位が「明細/伝票」の時と「合計のみ」の時で異なる
+                '売上金額合計ラベルを出力するにあたって、「種別」による制御がSVFのレイアウト側に入っている
+                '請求書出力単位が店舗単位の請求書を出力する際、「売上合計金額」のラベルは不要だが、
+                'SVFレイアウト側の制御により実現が簡単では無かったため、応急的に、この条件の時だけ種別を変えることで、
+                '売上金額合計ラベルを出力させない。（PHP化時は見直したい）
+                xSql = xSql & ",1"			'レコード種別（1:合計行）
+                apTenpoSeikyuUriageGokeiLabelDelete = 1
+            Else
+                xSql = xSql & ",6"			'レコード種別（6:合計のみ：合計行）
+            End If
+        Else
+            xSql = xSql & ",6"			'レコード種別（6:合計のみ：合計行）
+        End If
+
 	else
 		xSql = xSql & ",1"			'レコード種別（1:合計行）
 	end if
