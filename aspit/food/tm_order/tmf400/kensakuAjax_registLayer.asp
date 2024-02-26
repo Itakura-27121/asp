@@ -25,6 +25,7 @@ Response.Clear()
 '*              : Rev 23.4.17 V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
+'*              : Rev 24.2.22 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '************************************************************************
     
     '--------------------------------------------------------
@@ -165,6 +166,7 @@ Function afGetKigyoShiiresakiInfoList()
 '*        　　　: Rev 19.3.27 No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
+'*              : Rev 24.2.22 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -316,6 +318,8 @@ Function afGetKigyoShiiresakiInfoList()
     xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_税額算定区分]," & P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL & ") AS 企業発行適格請求書_税額算定区分 "       '103
     xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_事業者登録番号出力適用日]," & apstrTekikakuSeikyuStartDate & ") AS 企業発行適格請求書_事業者登録番号出力適用日 "                     '104
     xSql = xSql & " , [M_仕入先].[発注区分] AS 仕入先発注区分 "                     '105
+    xSql = xSql & " , ISNULL([M_企業仕入先].[請求出力計算設定権限区分],1) AS 設定権限区分 "                     '106
+    xSql = xSql & " , ISNULL([M_企業仕入先].[請求システム出力区分],'A') AS 請求システム出力区分 "                     '107
 
     xSql = xSql & " FROM [M_仕入先] WITH(NOLOCK)"
     xSql = xSql & " INNER JOIN [M_企業選択] WITH(NOLOCK) "
@@ -589,6 +593,7 @@ Sub asCreateHtml_MeisaiSearch()
 '*        　　　: Rev 19.3.27 No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
+'*              : Rev 24.2.22 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '************************************************************************
 Dim xintShokuchiToriatukaiKubun
 
@@ -881,19 +886,7 @@ Dim xintShokuchiToriatukaiKubun
                     <option value="<% cwStr(P_CON_HASU_SHORIKUBUN_KIRIAGE) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_GOKEI_HASUSHORI_KUBUN,0), P_CON_HASU_SHORIKUBUN_KIRIAGE)) %>>切り上げ</option>
                 </select>
             </td>
-        </tr>
-        <tr>
-            <td class="cell_header">
-                消費税区分
-            </td>
-            <td class="cell_field" nowrap>
-                <select id="selShohizeiKubun" style="HEIGHT: 22px; WIDTH: 80px">
-                    <option value="<% cwStr(P_CON_SHOHIZEI_KUBUN_SOTOZEI) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KUBUN,0), P_CON_SHOHIZEI_KUBUN_SOTOZEI)) %>>外税</option>
-                    <option value="<% cwStr(P_CON_SHOHIZEI_KUBUN_UCHIZEI) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KUBUN,0), P_CON_SHOHIZEI_KUBUN_UCHIZEI)) %>>内税</option>
-                    <option value="<% cwStr(P_CON_SHOHIZEI_KUBUN_HIKAZEI) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KUBUN,0), P_CON_SHOHIZEI_KUBUN_HIKAZEI)) %>>非課税</option>
-                </select>
-            </td>
-        </tr>
+        </tr> 
         <tr>
             <td class="cell_header">
                 代表消費税区分
@@ -929,40 +922,188 @@ Dim xintShokuchiToriatukaiKubun
             </td>
         </tr>
         <tr>
-            <td class="cell_header">
-                消費税計算区分
-            </td>
-            <td class="cell_field" nowrap>
-                <select id="selShohizeiKeisanKubun" style="HEIGHT: 22px; WIDTH: 110px" onchange="asShohizeiKeisanKubunChange();">
-                    <option value="<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KEISAN_KUBUN,0), P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO)) %>>企業請求単位</option>
-                    <option value="<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_TENPO) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KEISAN_KUBUN,0), P_CON_SHOHIZEI_KEISAN_KUBUN_TENPO)) %>>店舗請求単位</option>
-                    <option value="<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_BUMON) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KEISAN_KUBUN,0), P_CON_SHOHIZEI_KEISAN_KUBUN_BUMON)) %>>部門請求単位</option>
-                    <option value="<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_DENPYO) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KEISAN_KUBUN,0), P_CON_SHOHIZEI_KEISAN_KUBUN_DENPYO)) %>>伝票単位</option>
-                </select>
+            <td class="cell_header" rowspan="2">
+                請求書出力・計算設定
             </td>
         </tr>
         <tr>
-            <td class="cell_header">
-                消費税端数桁数
-            </td>
-            <td class="cell_field" nowrap>
-                <select id="selShohizeiHasuKetasu" style="HEIGHT: 22px; WIDTH: 80px">
-                    <option value="<% cwStr(P_CON_HASU_KETA_1) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_HASU_KETA,0), P_CON_HASU_KETA_1)) %>>1円</option>
-                    <option value="<% cwStr(P_CON_HASU_KETA_10) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_HASU_KETA,0), P_CON_HASU_KETA_10)) %>>10円</option>
-                    <option value="<% cwStr(P_CON_HASU_KETA_100) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_HASU_KETA,0), P_CON_HASU_KETA_100)) %>>100円</option>
-                </select>
-            </td>
-        </tr>
-        <tr>
-            <td class="cell_header">
-                消費税端数処理区分
-            </td>
-            <td class="cell_field" nowrap>
-                <select id="selShohizeiHasuShoriKubun" style="HEIGHT: 22px; WIDTH: 80px">
-                    <option value="<% cwStr(P_CON_HASU_SHORIKUBUN_KIRISUTE) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_HASUSHORI_KUBUN,0), P_CON_HASU_SHORIKUBUN_KIRISUTE)) %>>切り捨て</option>
-                    <option value="<% cwStr(P_CON_HASU_SHORIKUBUN_SHISHAGONYU) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_HASUSHORI_KUBUN,0), P_CON_HASU_SHORIKUBUN_SHISHAGONYU)) %>>四捨五入</option>
-                    <option value="<% cwStr(P_CON_HASU_SHORIKUBUN_KIRIAGE) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_HASUSHORI_KUBUN,0), P_CON_HASU_SHORIKUBUN_KIRIAGE)) %>>切り上げ</option>
-                </select>
+            <td>
+                <table style="width: 100.8%; margin: -1.5px -2px -2px -2px;">
+                    <tr>
+                        <td class="cell_header"width="150px">
+                            設定権限区分
+                        </td>
+                        <td class="cell_field" nowrap>
+                            <label for="intSetteiKengenKubun<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>">
+                        <input type="radio" name="intSetteiKengenKubun"
+                            id="intSetteiKengenKubun"
+                            value="<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>"
+                            <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0), P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO)) %>
+                            />企業
+                    </label>
+                    <label for="intSetteiKengenKubun<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI) %>">
+                        <input type="radio" name="intSetteiKengenKubun"
+                            id="intSetteiKengenKubun"
+                            value="<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI) %>"
+                            <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0), P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI)) %>
+                            />仕入先
+                    </label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="cell_header">
+                            消費税区分
+                        </td>
+                        <td class="cell_field" nowrap>
+                            <% '設定権限区分が 企業の場合、セレクト表示 %>
+                            <% Select Case CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
+                            <select id="selShohizeiKubun" style="HEIGHT: 22px; WIDTH: 80px">
+                                <option value="<% cwStr(P_CON_SHOHIZEI_KUBUN_SOTOZEI) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KUBUN,0), P_CON_SHOHIZEI_KUBUN_SOTOZEI)) %>>外税</option>
+                                <option value="<% cwStr(P_CON_SHOHIZEI_KUBUN_UCHIZEI) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KUBUN,0), P_CON_SHOHIZEI_KUBUN_UCHIZEI)) %>>内税</option>
+                                <option value="<% cwStr(P_CON_SHOHIZEI_KUBUN_HIKAZEI) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KUBUN,0), P_CON_SHOHIZEI_KUBUN_HIKAZEI)) %>>非課税</option>
+                            </select>
+                            <% '設定権限区分が 仕入先の場合、ラベル表示 %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
+                              <% Select Case CDbl(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KUBUN,0)) %>
+                               <% Case P_CON_SHOHIZEI_KUBUN_SOTOZEI %>
+                                <label for="selShohizeiKubun<% cwStr(P_CON_SHOHIZEI_KUBUN_SOTOZEI) %>">
+                                  <input type="hidden" name="selShohizeiKubun"
+                                    id="selShohizeiKubun"
+                                    value="<% cwStr(P_CON_SHOHIZEI_KUBUN_SOTOZEI) %>"
+                                    <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KUBUN,0), P_CON_SHOHIZEI_KUBUN_SOTOZEI)) %> />外税
+                                </label>
+                               <% Case P_CON_SHOHIZEI_KUBUN_UCHIZEI %>
+                                <label for="selShohizeiKubun<% cwStr(P_CON_SHOHIZEI_KUBUN_UCHIZEI) %>">
+                                  <input type="hidden" name="selShohizeiKubun"
+                                    id="selShohizeiKubun"
+                                    value="<% cwStr(P_CON_SHOHIZEI_KUBUN_UCHIZEI) %>"
+                                    <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KUBUN,0), P_CON_SHOHIZEI_KUBUN_UCHIZEI)) %> />内税
+                                </label>
+                    　　　　   <% Case P_CON_SHOHIZEI_KUBUN_HIKAZEI %>
+                                <label for="selShohizeiKubun<% cwStr(P_CON_SHOHIZEI_KUBUN_HIKAZEI) %>">
+                                  <input type="hidden" name="selShohizeiKubun"
+                                    id="selShohizeiKubun"
+                                    value="<% cwStr(P_CON_SHOHIZEI_KUBUN_HIKAZEI) %>"
+                                    <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KUBUN,0), P_CON_SHOHIZEI_KUBUN_HIKAZEI)) %> />非課税
+                                </label>
+                    　　　　  <% End Select %>
+                            <% End Select %>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="cell_header">
+                            消費税計算区分
+                        </td>
+                        <td class="cell_field" nowrap>
+                            <% '設定権限区分が 企業の場合、セレクト表示 %>
+                            <% Select Case CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
+                            <select id="selShohizeiKeisanKubun" style="HEIGHT: 22px; WIDTH: 110px" onchange="asShohizeiKeisanKubunChange();">
+                                <option value="<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KEISAN_KUBUN,0), P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO)) %>>企業請求単位</option>
+                                <option value="<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_TENPO) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KEISAN_KUBUN,0), P_CON_SHOHIZEI_KEISAN_KUBUN_TENPO)) %>>店舗請求単位</option>
+                                <option value="<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_BUMON) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KEISAN_KUBUN,0), P_CON_SHOHIZEI_KEISAN_KUBUN_BUMON)) %>>部門請求単位</option>
+                                <option value="<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_DENPYO) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KEISAN_KUBUN,0), P_CON_SHOHIZEI_KEISAN_KUBUN_DENPYO)) %>>伝票単位</option>
+                            </select>
+                            <% '設定権限区分が 仕入先の場合、ラベル表示 %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
+                              <% Select Case CDbl(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KEISAN_KUBUN,0)) %>
+                               <% Case P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO %>
+                                <label for="selShohizeiKeisanKubun<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO) %>">
+                                  <input type="hidden" name="selShohizeiKeisanKubun"
+                                    id="selShohizeiKeisanKubun"
+                                    value="<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO) %>"
+                                    <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KEISAN_KUBUN,0), P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO)) %> />
+                                    企業請求単位
+                                </label>
+                               <% Case P_CON_SHOHIZEI_KEISAN_KUBUN_TENPO %>
+                                <label for="selShohizeiKeisanKubun<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_TENPO) %>">
+                                  <input type="hidden" name="selShohizeiKeisanKubun"
+                                    id="selShohizeiKeisanKubun"
+                                    value="<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_TENPO) %>"
+                                    <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KEISAN_KUBUN,0), P_CON_SHOHIZEI_KEISAN_KUBUN_TENPO)) %> />
+                                    店舗請求単位
+                                </label>                            
+                    　　　　   <% Case P_CON_SHOHIZEI_KEISAN_KUBUN_BUMON %>
+                                <label for="selShohizeiKeisanKubun<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_BUMON) %>">
+                                  <input type="hidden" name="selShohizeiKeisanKubun"
+                                    id="selShohizeiKeisanKubun"
+                                    value="<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_BUMON) %>"
+                                    <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KEISAN_KUBUN,0), P_CON_SHOHIZEI_KEISAN_KUBUN_BUMON)) %> />
+                                    部門請求単位
+                                </label>     
+                               <% Case P_CON_SHOHIZEI_KEISAN_KUBUN_DENPYO %>
+                                <label for="selShohizeiKeisanKubun<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_DENPYO) %>">
+                                  <input type="hidden" name="selShohizeiKeisanKubun"
+                                    id="selShohizeiKeisanKubun"
+                                    value="<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_DENPYO) %>"
+                                    <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KEISAN_KUBUN,0), P_CON_SHOHIZEI_KEISAN_KUBUN_DENPYO)) %> />
+                                    伝票単位
+                                </label>     
+                    　　　　  <% End Select %>
+                            <% End Select %>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="cell_header">
+                            請求システム出力区分
+                        </td>
+                        <td class="cell_field" nowrap>
+                            <select id="strSeikyuSystemSyutsuryokuKubun" style="HEIGHT: 22px; WIDTH: 180px">
+                                <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_A) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_A)) %>>A：発行先企業</option>
+                                <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_B) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_B)) %>>B：発行先企業>発行先店舗</option>
+                                <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_C) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_C)) %>>C：発行先企業>発行先店舗>発行先部門</option>
+                                <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_D) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_D)) %>>D：発行元営業所>発行先企業</option>
+                                <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_E) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_E)) %>>E：発行元営業所>発行先企業>発行先店舗</option>
+                                <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_F) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_F)) %>>F：発行元営業所>発行先企業>発行先店舗>発行先部門</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="cell_header">
+                            消費税端数処理区分
+                        </td>
+                        <td class="cell_field" nowrap>
+                            <% '設定権限区分が 企業の場合、セレクト表示 %>
+                            <% Select Case CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
+                            <select id="selShohizeiHasuShoriKubun" style="HEIGHT: 22px; WIDTH: 80px">
+                                <option value="<% cwStr(P_CON_HASU_SHORIKUBUN_KIRISUTE) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_HASUSHORI_KUBUN,0), P_CON_HASU_SHORIKUBUN_KIRISUTE)) %>>切り捨て</option>
+                                <option value="<% cwStr(P_CON_HASU_SHORIKUBUN_SHISHAGONYU) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_HASUSHORI_KUBUN,0), P_CON_HASU_SHORIKUBUN_SHISHAGONYU)) %>>四捨五入</option>
+                                <option value="<% cwStr(P_CON_HASU_SHORIKUBUN_KIRIAGE) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_HASUSHORI_KUBUN,0), P_CON_HASU_SHORIKUBUN_KIRIAGE)) %>>切り上げ</option>
+                            </select>
+                            <% '設定権限区分が 仕入先の場合、ラベル表示 %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
+                              <% Select Case CDbl(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_HASUSHORI_KUBUN,0)) %>
+                               <% Case P_CON_HASU_SHORIKUBUN_KIRISUTE %>
+                                <label for="selShohizeiHasuShoriKubun<% cwStr(P_CON_HASU_SHORIKUBUN_KIRISUTE) %>">
+                                  <input type="hidden" name="selShohizeiHasuShoriKubun"
+                                    id="selShohizeiHasuShoriKubun"
+                                    value="<% cwStr(P_CON_HASU_SHORIKUBUN_KIRISUTE) %>"
+                                    <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_HASUSHORI_KUBUN,0), P_CON_HASU_SHORIKUBUN_KIRISUTE)) %> />
+                                    切り捨て
+                                </label>     
+                               <% Case P_CON_HASU_SHORIKUBUN_SHISHAGONYU %>
+                                <label for="selShohizeiHasuShoriKubun<% cwStr(P_CON_HASU_SHORIKUBUN_SHISHAGONYU) %>">
+                                  <input type="hidden" name="selShohizeiHasuShoriKubun"
+                                    id="selShohizeiHasuShoriKubun"
+                                    value="<% cwStr(P_CON_HASU_SHORIKUBUN_SHISHAGONYU) %>"
+                                    <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_HASUSHORI_KUBUN,0), P_CON_HASU_SHORIKUBUN_SHISHAGONYU)) %> />
+                                    四捨五入
+                                </label>
+                    　　　　   <% Case P_CON_HASU_SHORIKUBUN_KIRIAGE %>
+                                <label for="selShohizeiHasuShoriKubun<% cwStr(P_CON_HASU_SHORIKUBUN_KIRIAGE) %>">
+                                  <input type="hidden" name="selShohizeiHasuShoriKubun"
+                                    id="selShohizeiHasuShoriKubun"
+                                    value="<% cwStr(P_CON_HASU_SHORIKUBUN_KIRIAGE) %>"
+                                    <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_HASUSHORI_KUBUN,0), P_CON_HASU_SHORIKUBUN_KIRIAGE)) %> />
+                                    切り上げ
+                                </label>
+                    　　　　  <% End Select %>
+                            <% End Select %>
+                        </td>
+                    </tr>
+                </table>
             </td>
         </tr>
         <tr>
