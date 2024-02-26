@@ -25,7 +25,7 @@ Response.Clear()
 '*              : Rev 23.4.17 V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
-'*              : Rev 24.2.22 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '************************************************************************
     
     '--------------------------------------------------------
@@ -166,7 +166,7 @@ Function afGetKigyoShiiresakiInfoList()
 '*        　　　: Rev 19.3.27 No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
-'*              : Rev 24.2.22 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -319,7 +319,7 @@ Function afGetKigyoShiiresakiInfoList()
     xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_事業者登録番号出力適用日]," & apstrTekikakuSeikyuStartDate & ") AS 企業発行適格請求書_事業者登録番号出力適用日 "                     '104
     xSql = xSql & " , [M_仕入先].[発注区分] AS 仕入先発注区分 "                     '105
     xSql = xSql & " , ISNULL([M_企業仕入先].[請求出力計算設定権限区分],1) AS 設定権限区分 "                     '106
-    xSql = xSql & " , ISNULL([M_企業仕入先].[請求システム出力区分],'A') AS 請求システム出力区分 "                     '107
+    xSql = xSql & " , [M_企業仕入先].[請求システム出力区分] AS 請求システム出力区分 "                     '107
 
     xSql = xSql & " FROM [M_仕入先] WITH(NOLOCK)"
     xSql = xSql & " INNER JOIN [M_企業選択] WITH(NOLOCK) "
@@ -593,7 +593,7 @@ Sub asCreateHtml_MeisaiSearch()
 '*        　　　: Rev 19.3.27 No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
-'*              : Rev 24.2.22 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '************************************************************************
 Dim xintShokuchiToriatukaiKubun
 
@@ -934,20 +934,39 @@ Dim xintShokuchiToriatukaiKubun
                             設定権限区分
                         </td>
                         <td class="cell_field" nowrap>
+                            <% '管理者ログオンの場合%>
+                            <%if apstrComType = 1 then%>
                             <label for="intSetteiKengenKubun<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>">
-                        <input type="radio" name="intSetteiKengenKubun"
-                            id="intSetteiKengenKubun"
-                            value="<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>"
-                            <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0), P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO)) %>
-                            />企業
-                    </label>
-                    <label for="intSetteiKengenKubun<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI) %>">
-                        <input type="radio" name="intSetteiKengenKubun"
-                            id="intSetteiKengenKubun"
-                            value="<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI) %>"
-                            <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0), P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI)) %>
-                            />仕入先
-                    </label>
+                                <input type="radio" name="intSetteiKengenKubun"
+                                    id="intSetteiKengenKubun"
+                                    value="<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>"
+                                    <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0), P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO)) %> />企業
+                            </label>
+                            <label for="intSetteiKengenKubun<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI) %>">
+                                <input type="radio" name="intSetteiKengenKubun"
+                                    id="intSetteiKengenKubun"
+                                    value="<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI) %>"
+                                    <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0), P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI)) %> />仕入先
+                            </label>
+                            <% '管理者以外のログオンの場合%>
+                            <%else %>
+                            <% Select Case CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
+                            <label for="intSetteiKengenKubun<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>">
+                                <input type="hidden" name="intSetteiKengenKubun"
+                                    id="intSetteiKengenKubun"
+                                    value="<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>"
+                                    <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0), P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO)) %> />企業
+                            </label>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
+                            <label for="intSetteiKengenKubun<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI) %>">
+                                <input type="hidden" name="intSetteiKengenKubun"
+                                    id="intSetteiKengenKubun"
+                                    value="<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI) %>"
+                                    <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0), P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI)) %> />仕入先
+                            </label>
+                            <% End Select %>
+                            <%end if %>
                         </td>
                     </tr>
                     <tr>
