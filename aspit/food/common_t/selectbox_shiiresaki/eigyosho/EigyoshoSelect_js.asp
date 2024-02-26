@@ -9,6 +9,7 @@
 '*                  : Rev 14.4.15  新しいjQueryライブラリに対応 by 吉村
 '*                  : Rev 16.9.12 「EnableNoConfig」、「NoDataToNoConfig」オプションを追加 by 末永
 '*                  : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190）「(ID名)_9999AllAnd0None」を追加 by 吉村
+'*                  : Rev 23.12.19 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263）選択なしの値に""を指定 by 廣瀬
 '************************************************************************
 
 Sub csIncludeEigyoshoSelectHeader_Shiiresaki(ByVal vstrSelectBoxId, ByVal vblnDebugMode)
@@ -181,6 +182,7 @@ $(function(){
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 13.10.24 新規作成 by 吉村
+'*             : Rev 23.12.19 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263）選択なしの値に""を指定 by 廣瀬
 '************************************************************************
 %>
 function cfLoadSelect_<% = xId_SelectBox %>() {
@@ -225,7 +227,7 @@ function cfLoadSelect_<% = xId_SelectBox %>() {
 }
 function cfLoadSelect_<% = xId_SelectBox %>_CallBack(text, status) {
 	<%' common_js.aspの関数で中身を作成：初期ロードorリセット時の値設定、セレクトボックス無効化解除、セレクトボックス変更イベントの起動、初期表示フラグを解除、ロード中フラグ解除を行う
-	Call csFunctionLoadSelectCallBack_Param(xId_SelectBox, xAg_SetValue, xAg_IsValueUnique, xAg_InitFlag, xAg_DisabledFlag, xAg_LoadFlag, vblnDebugMode)
+	Call csFunctionLoadSelectCallBack_Param_Special(xId_SelectBox, xAg_SetValue, xAg_IsValueUnique, xAg_InitFlag, xAg_DisabledFlag, xAg_LoadFlag, "", vblnDebugMode)
 	%>
 }
 //-->
