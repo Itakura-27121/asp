@@ -141,7 +141,11 @@ Sub asMakehtml_Kensaku()
 								<select id="idEigyoshoSelector" class="sel_100per">
 								</select>
 								<input type="hidden" aspitignore="true" id="idEigyoshoSelector_9999AllAnd0None"  value="1">
-								<input type="hidden" aspitignore="true" id="idEigyoshoSelector_InitValue"  value="<% = Session("wk_BrcCD") %>">
+								<% If apEigyoshoResultFlg Then %>
+									<input type="hidden" aspitignore="true" id="idEigyoshoSelector_InitValue"  value="9999">
+								<% Else %>
+									<input type="hidden" aspitignore="true" id="idEigyoshoSelector_InitValue"  value="<% = Session("wk_BrcCD") %>">
+								<% End If %>
 							</td>
 						</tr>
 						<%End If %>
