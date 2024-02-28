@@ -16,6 +16,7 @@ Response.Clear()
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) by 田原
 '*              : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
+'*              : Rev 24.02.21  V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285）by メーダーヴィ
 '************************************************************************
     
     '--------------------------------------------------------
@@ -135,6 +136,9 @@ Function afGetBaseSettingData()
     xSql = xSql & "     ,ISNULL(M_仕入先.事業者区分," & P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_NON & ") AS 事業者区分 "
     xSql = xSql & "     ,ISNULL(M_仕入先.税額算定区分," & P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL & ") AS 税額算定区分 "
     xSql = xSql & "     ,ISNULL(M_仕入先.事業者登録番号出力適用日," & apstrTekikakuSeikyuStartDate & ") AS 事業者登録番号出力適用日 "
+    xSql = xSql & "     ,ISNULL(M_仕入先.新事業者区分," & P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_NON & ") AS 新事業者区分 "
+    xSql = xSql & "     ,ISNULL(M_仕入先.新税額算定区分," & P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL & ") AS 新税額算定区分 "
+    xSql = xSql & "     ,ISNULL(M_仕入先.新事業者区分開始日," & apstrTekikakuSeikyuStartDate & ") AS 新事業者区分開始日 "
     xSql = xSql & " FROM "
     xSql = xSql & "     M_仕入先 WITH(NOLOCK) "
     xSql = xSql & " WHERE  "
@@ -434,16 +438,6 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
         </tr>
         <tr>
             <td class="cell_header">
-                適格請求書発行事業者登録番号
-            </td>
-            <td class="cell_field" nowrap>
-                <%=INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO%>
-                <input type="text" id="idSeikyusyoHakkouZigyosyaNo" style="width:110px" maxlength="13"
-                value="<%= xstrSeikyusyoHakkouZigyosyaNo %>" />
-            </td>
-        </tr>
-        <tr>
-            <td class="cell_header">
                 代表消費税率区分
             </td>
             <td class="cell_field" nowrap>
@@ -464,9 +458,35 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
                 <input type="hidden" id="hidDaihyoTaxRateKubun" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_DAIHYO_TAX_RATE_KUBUN,0)) %>" />
             </td>
         </tr>
+    </table>
+    <table width="100%" id="tbl_ShiiresakiNew" class="tbl_radius tbl_shadow tbl_border tbl_Tab">
         <tr>
-            <td class="cell_header cell_header_zigyosya_kubun_Base">
-                事業者区分
+            <td class="cell_header" rowspan="6" nowrap>適格請求事業者情報
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_field" colspan="2" nowrap></td>
+
+            <td class="cell_header" nowrap>新事業者区分開始日
+            </td>
+            <td class="cell_field" nowrap>
+                <select id="dateZigyosyaStart_Y" class="dateZigyosyaStart" aspitdate="true">
+                    <% Call csMakeNumberList(cfYear(cfSetDatetime), cfYear(cfSetDatetime) + 1, 4, cfYear(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_DATE_ZIGYOSYA_START,0)),"") %>
+                </select>年
+                    <select id="dateZigyosyaStart_M" class="dateZigyosyaStart" aspitdate="true">
+                        <% Call csMakeNumberList(1, 12, 2, cfMonth(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_DATE_ZIGYOSYA_START,0)), "") %>
+                    </select>月
+                    <select id="dateZigyosyaStart_D" class="dateZigyosyaStart" aspitdate="true">
+                        <% Call csMakeNumberList(1, 31, 2, cfDay(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_DATE_ZIGYOSYA_START,0)), "") %>
+                    </select>日
+                    <span id="dateZigyosyaStart_W" class="dateZigyosyaStart"></span>
+                <img name="imgDateZigyosyaStart_Calender" id="idCalender" src="<% cwStr(G_CON_IMG_CALENDER) %>" class="point imgCalender img_button" alt="カレンダー" title="カレンダーを表示します" />
+                <input type="hidden" id="hidDateZigyosyaStart_MinYear" value="<%=cfYear(cfSetDatetime)%>" />
+                <input type="hidden" id="hidDateZigyosyaStart_MaxYear" value="<%=cfYear(cfSetDatetime) + 1%>" />
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header cell_header_zigyosya_kubun_Base" nowrap>事業者区分
             </td>
             <td class="cell_field" nowrap>
                 <select id="idZigyosyaKubun_Base" class="selNum10">
@@ -475,49 +495,81 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
                     <option value="<% cwStr(P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_MENZEI) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_ZIGYOSYA_KUBUN,0), P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_MENZEI)) %>>免税事業者</option>
                 </select>
             </td>
+            <td class="cell_header  cell_header_zigyosya_kubun_Base" nowrap>新事業者区分
+            </td>
+            <td class="cell_field" nowrap>
+                <select id="idZigyosyaKubun_BaseNew" class="selNum10">
+                    <option value="<% cwStr(P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_NON) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_ZIGYOSYA_KUBUN_NEW,0), P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_NON)) %>>未設定</option>
+                    <option value="<% cwStr(P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_KAZEI) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_ZIGYOSYA_KUBUN_NEW,0), P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_KAZEI)) %>>課税事業者</option>
+                    <option value="<% cwStr(P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_MENZEI) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_ZIGYOSYA_KUBUN_NEW,0), P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_MENZEI)) %>>免税事業者</option>
+                </select>
+            </td>
         </tr>
         <tr>
-           <td class="cell_header">
-                税額算定区分
-           </td>
-           <td class="cell_field" nowrap>
-               <label for="intTaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL) %>">
+            <td class="cell_header">税額算定区分
+            </td>
+            <td class="cell_field" nowrap>
+                <label for="intTaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL) %>">
                     <input type="radio" name="intTaxSanteiKubun"
                         id="intTaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL) %>"
                         value="<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL) %>"
-                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_TAX_SANTEI_KUBUN,0), P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL)) %>
-                        />一般課税
-               </label>
-               <label for="intTaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_SIMPLE) %>">
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_TAX_SANTEI_KUBUN,0), P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL)) %> />一般課税
+                </label>
+                <label for="intTaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_SIMPLE) %>">
                     <input type="radio" name="intTaxSanteiKubun"
                         id="intTaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_SIMPLE) %>"
                         value="<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_SIMPLE) %>"
-                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_TAX_SANTEI_KUBUN,0), P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_SIMPLE)) %>
-                        />簡易課税
-               </label>
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_TAX_SANTEI_KUBUN,0), P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_SIMPLE)) %> />簡易課税
+                </label>
+            </td>
+            <td class="cell_header" nowrap>新税額算定区分
+            </td>
+            <td class="cell_field" nowrap>
+                <label for="intTaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL) %>">
+                    <input type="radio" name="intTaxSanteiKubunNew"
+                        id="intTaxSanteiKubunNew_<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL) %>"
+                        value="<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_TAX_SANTEI_KUBUN_NEW,0), P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL)) %> />一般課税
+                </label>
+                <label for="intTaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_SIMPLE) %>">
+                    <input type="radio" name="intTaxSanteiKubunNew"
+                        id="intTaxSanteiKubunNew_<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_SIMPLE) %>"
+                        value="<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_SIMPLE) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_TAX_SANTEI_KUBUN_NEW,0), P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_SIMPLE)) %> />簡易課税
+                </label>
             </td>
         </tr>
         <tr>
-            <td class="cell_header">
-                事業者登録番号出力適用日
+            <td class="cell_header">事業者登録番号出力適用日
             </td>
-            <td class="cell_field" nowrap>
-                <select id="dateZigyosyaNo_Y" aspitdate="true">
+            <td class="cell_field" colspan="3" nowrap>
+                <select id="dateZigyosyaNo_Y" class="dateZigyosyaNo" aspitdate="true">
                     <% Call csMakeNumberList(cfYear(apstrTekikakuSeikyuStartDate), cfYear(cfSetDatetime) + 1, 4, cfYear(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_DATE_ZIGYOSYA_NO,0)), NULL) %>
                 </select>年
-                <select id="dateZigyosyaNo_M" aspitdate="true">
-                    <% Call csMakeNumberList(1, 12, 2, cfMonth(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_DATE_ZIGYOSYA_NO,0)), NULL) %>
-                </select>月
-                <select id="dateZigyosyaNo_D" aspitdate="true">
-                    <% Call csMakeNumberList(1, 31, 2, cfDay(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_DATE_ZIGYOSYA_NO,0)), NULL) %>
-                </select>日
-                <span id="dateZigyosyaNo_W"></span>
+                    <select id="dateZigyosyaNo_M" class="dateZigyosyaNo" aspitdate="true">
+                        <% Call csMakeNumberList(1, 12, 2, cfMonth(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_DATE_ZIGYOSYA_NO,0)), NULL) %>
+                    </select>月
+                    <select id="dateZigyosyaNo_D" class="dateZigyosyaNo" aspitdate="true">
+                        <% Call csMakeNumberList(1, 31, 2, cfDay(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_DATE_ZIGYOSYA_NO,0)), NULL) %>
+                    </select>日
+                    <span id="dateZigyosyaNo_W" class="dateZigyosyaNo"></span>
                 <img name="imgDateZigyosyaNo_Calender" src="<% cwStr(G_CON_IMG_CALENDER) %>" class="point imgCalender img_button" alt="カレンダー" title="カレンダーを表示します" />
                 <input type="hidden" id="hidDateZigyosyaNo_MinYear" value="<%=cfYear(apstrTekikakuSeikyuStartDate)%>" />
                 <input type="hidden" id="hidDateZigyosyaNo_MaxYear" value="<%=cfYear(cfSetDatetime) + 1%>" />
             </td>
         </tr>
+        <tr>
+            <td class="cell_header" nowrap>
+                <font size="-1">  適格請求書発行事業者登録番号 </font>
+            </td>
+            <td class="cell_field" colspan="3" nowrap>
+                <%=INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO%>
+                <input type="text" id="idSeikyusyoHakkouZigyosyaNo" style="width: 110px" maxlength="13"
+                    value="<%= xstrSeikyusyoHakkouZigyosyaNo %>" />
+            </td>
+        </tr>
     </table>
+
     <div>
         <p style="color: red;">※納品明細書と請求書で表示される名称は、「表示自社名称」となります。</p>
     </div>
