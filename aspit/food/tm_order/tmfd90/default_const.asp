@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) 基本設定、取引設定情報の項目追加 by田原
 '*              : Rev 23.4.20   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '*              : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
+'*              : Rev 24.02.21  V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285）by メーダーヴィ
 '************************************************************************
 
 '【画面別固有情報のSpecificInfoオブジェクト】
@@ -171,6 +172,9 @@ Const P_CON_BASE_SETTING_DATA_INDEX_DAIHYO_TAX_RATE_KUBUN = 14
 Const P_CON_BASE_SETTING_DATA_INDEX_ZIGYOSYA_KUBUN = 15
 Const P_CON_BASE_SETTING_DATA_INDEX_TAX_SANTEI_KUBUN = 16
 Const P_CON_BASE_SETTING_DATA_INDEX_DATE_ZIGYOSYA_NO = 17
+Const P_CON_BASE_SETTING_DATA_INDEX_ZIGYOSYA_KUBUN_NEW = 18
+Const P_CON_BASE_SETTING_DATA_INDEX_TAX_SANTEI_KUBUN_NEW = 19
+Const P_CON_BASE_SETTING_DATA_INDEX_DATE_ZIGYOSYA_START = 20
 
 Const P_CON_DATA_VALUE_YOKIN_TYPE_FUTSU = 0    ' 預金種別_普通
 Const P_CON_DATA_VALUE_YOKIN_TYPE_TOUZA = 1    ' 預金種別_当座

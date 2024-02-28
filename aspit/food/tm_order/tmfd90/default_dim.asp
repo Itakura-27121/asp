@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分、消費税率区分追加 by田原
 '*              : Rev 23.4.20   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '*              : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
+'*              : Rev 24.02.21  V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285）by メーダーヴィ
 '************************************************************************
 
 '【デバッグモードフラグ】※food/common/const.aspで定義
@@ -83,6 +84,9 @@ Dim apintDaihyoTaxRateKubun
 Dim aplngZigyosyaKubun 
 Dim aplngTaxSanteiKubun
 Dim apstrDateZigyosyaNo
+Dim aplngZigyosyaKubunNew 
+Dim aplngTaxSanteiKubunNew
+Dim apstrDateZigyosyaStart
 
 Dim apstrTekikakuSeikyuStartDate
 

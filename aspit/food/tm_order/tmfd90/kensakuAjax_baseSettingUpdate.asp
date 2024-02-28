@@ -17,6 +17,7 @@ Response.Clear()
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分追加 by田原
 '*              : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*              : Rev 24.1.17   V2A9-847 請求書システムへのマスタ連携仕様変更対応（s-1258）by メーダーヴィ
+'*              : Rev 24.02.21  V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285）by メーダーヴィ
 '************************************************************************
     
     '--------------------------------------------------------
@@ -51,6 +52,9 @@ Response.Clear()
     aplngZigyosyaKubun = apRequestDataMap.GetLng("idZigyosyaKubun_Base", P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_NON)
     aplngTaxSanteiKubun = apRequestDataMap.GetLng("intTaxSanteiKubun", P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL)
     apstrDateZigyosyaNo = apRequestDataMap.GetStr("dateZigyosyaNo")
+    aplngZigyosyaKubunNew = apRequestDataMap.GetLng("idZigyosyaKubun_BaseNew", P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_NON)
+    aplngTaxSanteiKubunNew = apRequestDataMap.GetLng("intTaxSanteiKubunNew", P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL)
+    apstrDateZigyosyaStart = apRequestDataMap.GetStr("dateZigyosyaStart")
     
     IF aplngShiireBankCode = 0 Then
         aplngShiireBankBranchCode   = "0"
@@ -59,9 +63,14 @@ Response.Clear()
         apstrShiireKouzaName        = ""
     End if
         
-    IF aplngZigyosyaKubun = 2 Then
-        '事業者区分が免税事業者の場合
+    IF aplngZigyosyaKubun = 2 OR aplngZigyosyaKubun = 0 Then
+        '事業者区分が未設定,免税事業者の場合
         aplngTaxSanteiKubun   = P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL
+    End if
+
+    IF aplngZigyosyaKubunNew = 2 OR aplngZigyosyaKubunNew = 0 Then
+        '新事業者区分が未設定,免税事業者の場合
+        aplngTaxSanteiKubunNew   = P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL
     End if
 
     aplngResultCode = G_CON_RESULT_CODE_NG
@@ -308,6 +317,12 @@ Function afUpdateShiiresaki()
     Call xParameterList.AddNumeric(aplngTaxSanteiKubun , 1, 0)          '税額算定区分, numeric(1, 0)
     xSql = xSql & ",事業者登録番号出力適用日 = ?"
     Call xParameterList.AddVarchar(apstrDateZigyosyaNo, 10)             '事業者登録番号出力適用日, varchar(10)
+    xSql = xSql & ",新事業者区分 = ?"
+    Call xParameterList.AddNumeric(aplngZigyosyaKubunNew , 1, 0)        '新事業者区分, numeric(1, 0)
+    xSql = xSql & ",新税額算定区分 = ?"
+    Call xParameterList.AddNumeric(aplngTaxSanteiKubunNew , 1, 0)       '新税額算定区分, numeric(1, 0)
+    xSql = xSql & ",新事業者区分開始日 = ?"
+    Call xParameterList.AddVarchar(apstrDateZigyosyaStart, 10)          '新事業者区分開始日, varchar(10)
     xSql = xSql & ",ﾕｰｻﾞID = ?"
     Call xParameterList.AddVarchar(Session("LogonID"), 8)               'ﾕｰｻﾞID, varchar(8)
     xSql = xSql & ",更新日付 = ?"
