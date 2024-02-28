@@ -1257,6 +1257,10 @@ function afValidateInput_BaseSettingUpdate() {
         if (!cfValidateIsDate_jQueryObj($xDateZigyosyaStartY, $xDateZigyosyaStartM, $xDateZigyosyaStartD)) {
             return false;
         }
+    }if ($xDateZigyosyaStartY.val() == "" || $xDateZigyosyaStartM.val() == "" || $xDateZigyosyaStartD.val() == "") {
+        alert("新事業者区分開始日が正しく入力してください。");
+        $xDateZigyosyaStartY.focus();
+        return false;
     }
 
     <%'事業者区分が「未設定」かつ新事業者開始日が設定されているかチェック '%>

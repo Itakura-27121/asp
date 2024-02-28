@@ -138,7 +138,7 @@ Function afGetBaseSettingData()
     xSql = xSql & "     ,ISNULL(M_仕入先.事業者登録番号出力適用日," & apstrTekikakuSeikyuStartDate & ") AS 事業者登録番号出力適用日 "
     xSql = xSql & "     ,ISNULL(M_仕入先.新事業者区分," & P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_NON & ") AS 新事業者区分 "
     xSql = xSql & "     ,ISNULL(M_仕入先.新税額算定区分," & P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL & ") AS 新税額算定区分 "
-    xSql = xSql & "     ,ISNULL(M_仕入先.新事業者区分開始日," & apstrTekikakuSeikyuStartDate & ") AS 新事業者区分開始日 "
+    xSql = xSql & "     ,M_仕入先.新事業者区分開始日 AS 新事業者区分開始日 "
     xSql = xSql & " FROM "
     xSql = xSql & "     M_仕入先 WITH(NOLOCK) "
     xSql = xSql & " WHERE  "
