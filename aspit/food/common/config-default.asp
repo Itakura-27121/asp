@@ -30,6 +30,7 @@
 '*              : Rev 19.11.13 バージョン管理ファイル名を「config-default.asp」に変更・初期値を再変更・コメントを見直し by 吉村
 '*              : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '*              : Rev 23.9.20  V2A9-397 ASPITシステム　次期システムへの移行（s-1177） サーバー移行(2012→2019)に伴う改修 by 川上
+'*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '**************************************************************
 
 'DB 設定
@@ -43,6 +44,8 @@
     Const DB_CONNECTSTRING_MSSQL_SEIKYU    = "User ID=sa;Password=sa;Database=aspit_seikyu;Server=ASPITDBEXT2019"
     'リンクサーバ設定(国分機能用)
     Const LINK_SERVER_PREFIX_2ND = "[ASPITDBEXT2019].[aspitdb].[dbo]."
+    'リンクサーバ設定(請求DB接続)
+    Const LINK_SERVER_SEIKYU = "[ASPITDBEXT2019].[aspit_seikyu].[dbo]."
 
 'アクティブレポート情報
     'DB接続設定
