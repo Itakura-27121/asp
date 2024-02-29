@@ -14,6 +14,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
+'*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '************************************************************************
 
 
@@ -1084,12 +1085,57 @@ function asChangeselTaxKeisanHouhouKirikaeGatsudo(){
 '*  戻り値      : 無し
 '*  備考        : 無し
 '*  更新履歴　　: Rev 19.3.27 No.18_041 No.18_015 軽減税率対応(s-57) by 藤本
+'*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '************************************************************************
 %>
 function asShohizeiKeisanKubunChange(){
     <%' 適格請求書発行事業者登録番号出力区分の制御処理を実施 '%>
     asControl_TekikakuSeikyushoJigyoshaNumberOutputKubun();
+
+
+    <% '消費税計算区分の選択値を取得 %>
+    var selectedValShohizei = $("#selShohizeiKeisanKubun").val();
+    <% '請求システム出力区分の選択中のインデックスを保持 %>
+    var selectedIndexSeikyu = $("#strSeikyuSystemSyutsuryokuKubun").prop("selectedIndex");
+    <% '請求システム出力区分の要素数を取得 %>
+    var count = $("#strSeikyuSystemSyutsuryokuKubun").children().length;
+    for (var i=0; i<count; i++) {
+        <% '請求システム出力区分のカスタムデータ属性を取得 %>
+        var seikyuKubun = $("#strSeikyuSystemSyutsuryokuKubun option:eq("+ i +")");
+        if($.inArray(selectedValShohizei, seikyuKubun.data("val")) !== -1){
+            <% 'カスタムデータ属性と消費税計算区分の選択値が一致していたらセレクトを表示 %>
+            seikyuKubun.show();
+        }else{
+            <% 'セレクトを非表示 %>
+            seikyuKubun.hide();
+        }
+    }
+    <% '現在選択中の請求システム出力区分が表示されているか %>
+    if($("#strSeikyuSystemSyutsuryokuKubun option:selected").css("display") == "none"){
+        <% '表示されていない場合、消費税計算区分に応じて一番上の値を選択 %>
+        switch (Number(selectedValShohizei)){
+            case <% cwstr(P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO) %>:
+                $("#strSeikyuSystemSyutsuryokuKubun").prop("selectedIndex", 0);
+                break;
+            case <% cwstr(P_CON_SHOHIZEI_KEISAN_KUBUN_DENPYO) %>:
+                $("#strSeikyuSystemSyutsuryokuKubun").prop("selectedIndex", 0);
+                break;
+            case <% cwstr(P_CON_SHOHIZEI_KEISAN_KUBUN_TENPO) %>:
+                $("#strSeikyuSystemSyutsuryokuKubun").prop("selectedIndex", 1);
+                break;
+            case <% cwstr(P_CON_SHOHIZEI_KEISAN_KUBUN_BUMON) %>:
+                $("#strSeikyuSystemSyutsuryokuKubun").prop("selectedIndex", 2);
+                break;
+        }
+    }else{
+        <% '表示されている場合、選択値はそのまま %>
+        $("#strSeikyuSystemSyutsuryokuKubun").prop("selectedIndex", selectedIndexSeikyu)
+    }
 }
+
+
+
+
 
 
 <%
