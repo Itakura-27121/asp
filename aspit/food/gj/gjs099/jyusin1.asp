@@ -73,18 +73,12 @@ Sub MAIN()
 		xStr = xStr & " AND  利用区分 = 1 "
 		xStr = xStr & " WHERE 仕入先CD = " & Session("wk_ComCD")
 	else
-		xStr ="SELECT M_仕入先営業所.仕入先CD,M_仕入先営業所.受注ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ,ﾄﾞﾗｲﾌﾞﾊﾟｽ " 
-        xStr = xStr & ",CASE WHEN M_仕入先.受注ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ = M_仕入先営業所.受注ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ "
-        xStr = xStr & " THEN M_仕入先.受注ﾌｧｲﾙ区分 "
-        xStr = xStr & " ELSE M_仕入先営業所.受注ﾌｧｲﾙ区分 "
-        xStr = xStr & " END AS 受注ﾌｧｲﾙ区分 "
+		xStr ="SELECT 仕入先CD,受注ﾃﾞｰﾀｻｰﾊﾞｰﾊﾟｽ,ﾄﾞﾗｲﾌﾞﾊﾟｽ,受注ﾌｧｲﾙ区分 " 
 		xStr = xStr & " FROM M_仕入先営業所 WITH(NOLOCK) "
 		xStr = xStr & " LEFT JOIN MNT_ﾌｧｲﾙ出力先管理 WITH(NOLOCK) "
 		xStr = xStr & " ON M_仕入先営業所.ﾌｧｲﾙ出力先区分 = MNT_ﾌｧｲﾙ出力先管理.ﾌｧｲﾙ出力先区分 "
 		xStr = xStr & " AND  利用区分 = 2 "
-        xStr = xStr & " INNER JOIN M_仕入先 WITH(NOLOCK) "
-        xStr = xStr & " ON M_仕入先営業所.仕入先CD = M_仕入先.仕入先CD "
-		xStr = xStr & " WHERE 営業所CD = " & Session("wk_BrcCD") & " AND M_仕入先営業所.仕入先CD = " & Session("wk_ComCD")
+		xStr = xStr & " WHERE 営業所CD = " & Session("wk_BrcCD") & " AND 仕入先CD = " & Session("wk_ComCD")
 	end if
 	'Ver 002 修正  ------e
 	
