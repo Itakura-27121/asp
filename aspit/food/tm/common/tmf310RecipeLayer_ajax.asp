@@ -24,6 +24,7 @@
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
 '*              : Rev 18.8.31 No.18_039 レシピ原価更新時のレスポンス改善(s-871) by 松尾
 '*              : Rev 19.3.28  No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
+'*              : Rev 24.3.1  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 川村
 '************************************************************************
     Dim apRequestDataMap
     Dim apstrMenuCd                     '引継ﾒﾆｭｰｺｰﾄﾞ
@@ -1232,6 +1233,7 @@ Function afTMF310LayerSelectRecipeData(ByVal vNewOldKbn, ByRef rListCnt, ByRef r
 '*  備考        : 旧：afTMF310LayerGetRecipeData
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
 '*              : Rev 17.1.11 廃棄率・振替単価を金額に加味するための処理を追加 by 吉村
+'*              : Rev 24.3.1  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 川村
 '************************************************************************
 Dim xSql
 Dim xParameterList
@@ -1250,7 +1252,7 @@ Dim xCnt
     xSql = xSql & " ,ISNULL(WK_企業食材.規格,'') AS 規格 "          '4
     xSql = xSql & " ,ISNULL(ﾚｼﾋﾟﾏｽﾀ.ﾚｼﾋﾟ登録数使用数量,0) "         '5
     xSql = xSql & " ,ISNULL(単位名称,'') "                          '6
-    xSql = xSql & " ,ISNULL(IsNull(M_ｶﾛﾘｰ.ｶﾛﾘｰ/M_ｶﾛﾘｰ.換算係数,0),0) AS ｶﾛﾘｰ "  '7
+    xSql = xSql & " ,ISNULL(M_栄養成分計算.ｶﾛﾘｰ,0) / ISNULL(M_栄養成分計算.換算係数,1) AS ｶﾛﾘｰ "  '7
     xSql = xSql & " ,ISNULL(CASE WHEN WK_企業食材.調理倍率=0 THEN 0 ELSE WK_企業食材.売価/WK_企業食材.調理倍率 END,0) AS 単価 " '8
     xSql = xSql & " ,ISNULL(ﾚｼﾋﾟﾏｽﾀ.発注制御区分,0) "               '9
     xSql = xSql & " ,ISNULL(ﾚｼﾋﾟﾏｽﾀ.ﾚｼﾋﾟ登録数,0) "                 '10
@@ -1552,11 +1554,11 @@ Dim xCnt
     xSql = xSql & "  AND ﾚｼﾋﾟﾏｽﾀ.食材CD = M_企業食材.企業食材CD "
     xSql = xSql & " LEFT JOIN M_単位 WITH(NOLOCK) "
     xSql = xSql & " ON M_企業食材.調理単位CD = M_単位.単位CD "
-    xSql = xSql & " LEFT JOIN M_ｶﾛﾘｰ WITH(NOLOCK) "
-    xSql = xSql & " ON WK_企業食材.企業CD=M_ｶﾛﾘｰ.企業CD "
-    xSql = xSql & " AND WK_企業食材.企業食材CD=M_ｶﾛﾘｰ.企業食材CD "
-    xSql = xSql & " AND IsNull(WK_企業食材.業者食材CD,'')=M_ｶﾛﾘｰ.業者食材CD "
-    xSql = xSql & " AND IsNull(WK_企業食材.仕入先CD,0)=M_ｶﾛﾘｰ.業者CD "
+    xSql = xSql & " LEFT JOIN M_栄養成分計算 WITH(NOLOCK) "
+    xSql = xSql & " ON WK_企業食材.企業CD=M_栄養成分計算.企業CD "
+    xSql = xSql & " AND WK_企業食材.企業食材CD=M_栄養成分計算.企業食材CD "
+    xSql = xSql & " AND IsNull(WK_企業食材.業者食材CD,'')=M_栄養成分計算.業者食材CD "
+    xSql = xSql & " AND IsNull(WK_企業食材.仕入先CD,0)=M_栄養成分計算.業者CD "
     
     if apMenuSiyoFlg = P_CON_TMF310_LAYER_GYOTAIMENU then
         xSql = xSql & " ORDER BY レシピ区分,M_企業食材.企業食材CD "
