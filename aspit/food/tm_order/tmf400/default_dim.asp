@@ -87,6 +87,7 @@ Dim aparrTenpoTbl()             '調整伝票出力店舗リスト配列
 Dim apblnCenterFeeKigyo         'ﾛｸﾞｲﾝ企業がｾﾝﾀｰﾌｨｰ企業かどうかを判別
 
 '【M_請求発行個別設定取得用】
+Dim aplngSeikyu_Setting         '取得レコード件数(請求発行個別設定)
 Dim aparrSeikyu_Setting()       '請求DB取得値保存用配列(請求発行個別設定)
 
 '【M_仕入先営業所取得用】

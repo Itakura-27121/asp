@@ -1133,11 +1133,6 @@ function asShohizeiKeisanKubunChange(){
     }
 }
 
-
-
-
-
-
 <%
 '************************************************************************
 '*  JSŠÖ”–¼    : asDenpyoControlKubunChange()

@@ -446,7 +446,7 @@ Function afCheckSeikyuInfoList()
     
     'SQL文(表示用リスト取得)
     xSql = ""
-    xSql = xSql & " SELECT * FROM " & LINK_SERVER_SEIKYU & "[M_請求書発行個別設定]"
+    xSql = xSql & " SELECT * FROM " & LINK_SERVER_SEIKYU & "[M_請求書発行個別設定] WITH(NOLOCK)"
 
     xSql = xSql & " WHERE [M_請求書発行個別設定].[利用者区分] = 2 "
     xSql = xSql & "   AND [M_請求書発行個別設定].[階層1CD] = ? "
@@ -456,7 +456,7 @@ Function afCheckSeikyuInfoList()
     Call xParameterList.AddNumeric(aplngShiiresakiCode, 18,0) '階層1CD, numeric(18, 0)
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 18,0) '受取階層1CD, numeric(18, 0)
     
-    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, aplngRecordCnt_Setting, aparrSeikyu_Setting, "afCheckSeikyuInfoList(kensakuAjax_registLayer.asp)", apstrLogName, apblnConst_DebugMode)
+    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, aplngSeikyu_Setting, aparrSeikyu_Setting, "afCheckSeikyuInfoList(kensakuAjax_registLayer.asp)", apstrLogName, apblnConst_DebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
 
@@ -496,25 +496,23 @@ Function afGetShiiresakiEigyousyoCount()
     'SQL文
     xSql = ""
     xSql = xSql & " SELECT COUNT(*) FROM [M_仕入先営業所]"               
-    
     xSql = xSql & " WHERE [M_仕入先営業所].[仕入先CD] = ? "
-    Call xParameterList.AddNumeric(aplngShiiresakiCode, 8,0) '仕入先CD, numeric(8, 0)
-    
+    Call xParameterList.AddNumeric(aplngShiiresakiCode, 8,0) '仕入先CD, numeric(8, 0)    
     
     xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, aparrShiiresakiEigyousyo_Setting, "afGetShiiresakiEigyousyoCount(kensakuAjax_registLayer.asp)", apstrLogName, apblnConst_DebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
         aparrShiiresakiEigyousyo_Setting = CLng(aparrShiiresakiEigyousyo_Setting)
-        afGetShiiresakiEigyousyoCount = True
     Case SQL_DATA_NONE
-        Call csOutputSqlLog_Param(Err.Number, Err.Description, "afGetShiiresakiEigyousyoCount(default_vbsfunction.asp):SQL_DATA_NONE", xSql, xParameterList, "Debug", apstrLogName, apblnConst_DebugMode)
-        aparrShiiresakiEigyousyo_Setting = 0
-        afGetShiiresakiEigyousyoCount = True
+        aparrShiiresakiEigyousyo_Setting = 0 
     Case Else
         'SQL_NG
-        apintResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, P_CON_MEISAI_RESULT_ERROR)
+        apintResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
     End Select
+
     Set xParameterList = Nothing
+
+    afGetShiiresakiEigyousyoCount = True
     
 End Function
 
@@ -1177,6 +1175,9 @@ Dim xintShokuchiToriatukaiKubun
                             請求システム出力区分
                         </td>
                         <td class="cell_field" nowrap>
+                            <% '設定権限区分が 企業の場合、セレクト表示 %>
+                            <% Select Case CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
                             <% '営業所マスタが存在する仕入先の場合%>
                             <%if aparrShiiresakiEigyousyo_Setting = 0 then%>
                             <select id="strSeikyuSystemSyutsuryokuKubun" style="HEIGHT: 22px; WIDTH: 180px">
@@ -1194,6 +1195,55 @@ Dim xintShokuchiToriatukaiKubun
                                 <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_F) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_F)) %> data-val='["3","1"]'>F：発行元営業所>発行先企業>発行先店舗>発行先部門</option>
                             </select>
                             <%end if %>
+                            <% '設定権限区分が 仕入先の場合、ラベル表示 %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
+
+                            <% Select Case CStr(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0)) %>
+
+                               <% Case P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_A %>
+                                <label for="strSeikyuSystemSyutsuryokuKubun<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_A) %>">
+                                  <input type="hidden" name="strSeikyuSystemSyutsuryokuKubun"
+                                    id="strSeikyuSystemSyutsuryokuKubun"
+                                    value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_A) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_A)) %>>A：発行先企業
+                                </label>
+
+                               <% Case P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_B %>
+                                <label for="strSeikyuSystemSyutsuryokuKubun<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_B) %>">
+                                  <input type="hidden" name="strSeikyuSystemSyutsuryokuKubun"
+                                    id="strSeikyuSystemSyutsuryokuKubun"
+                                    value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_B) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_B)) %>>B：発行先企業>発行先店舗
+                                    </label>
+
+                               <% Case P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_C %>
+                                <label for="strSeikyuSystemSyutsuryokuKubun<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_C) %>">
+                                  <input type="hidden" name="strSeikyuSystemSyutsuryokuKubun"
+                                    id="strSeikyuSystemSyutsuryokuKubun"
+                                    value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_C) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_C)) %>>C：発行先企業>発行先店舗>発行先部門
+                                </label>
+                                        
+                               <% Case P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_D %>
+                                <label for="strSeikyuSystemSyutsuryokuKubun<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_D) %>">
+                                  <input type="hidden" name="strSeikyuSystemSyutsuryokuKubun"
+                                    id="strSeikyuSystemSyutsuryokuKubun"
+                                    value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_D) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_D)) %>>D：発行元営業所>発行先企業
+                                </label> 
+                            
+                               <% Case P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_E %>
+                                <label for="strSeikyuSystemSyutsuryokuKubun<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_E) %>">
+                                  <input type="hidden" name="strSeikyuSystemSyutsuryokuKubun"
+                                    id="strSeikyuSystemSyutsuryokuKubun"
+                                    value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_E) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_E)) %>>E：発行元営業所>発行先企業>発行先店舗
+                                </label> 
+                              
+                               <% Case P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_F %>
+                                <label for="strSeikyuSystemSyutsuryokuKubun<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_F) %>">
+                                  <input type="hidden" name="strSeikyuSystemSyutsuryokuKubun"
+                                    id="strSeikyuSystemSyutsuryokuKubun"
+                                    value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_F) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_F)) %>>F：発行元営業所>発行先企業>発行先店舗>発行先部門
+                                </label> 
+                               
+                    　　　　  <% End Select %>
+                            <% End Select %>
                         </td>
                     </tr>
                     <tr>
