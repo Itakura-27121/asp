@@ -1162,14 +1162,9 @@ Dim xintShokuchiToriatukaiKubun
                         </td>
                     </tr>
                     <tr>
-                        <%'請求DB. [M_請求書発行個別設定] に該当する企業・仕入先のレコードが存在しない場合 %>
-                        <%if aplngSeikyu_Setting = 0 then %>
-                        <td class="cell_header" hidden>
-                            請求システム出力区分
-                        </td>
                         <%'請求DB. [M_請求書発行個別設定] に該当する企業・仕入先のレコードが存在する場合 %>
-                        <%else %>
-                        <td class="cell_header">
+                        <%if aplngSeikyu_Setting = 1 then %>
+                        <td class="cell_header" >
                             請求システム出力区分
                         </td>
                         <%end if %>
@@ -1188,7 +1183,7 @@ Dim xintShokuchiToriatukaiKubun
                             <% '設定権限区分が 企業の場合、セレクト表示 %>
                             <% Select Case CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>
                             <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
-                            <% '営業所マスタが存在する仕入先の場合%>
+                            <% '営業所マスタが存在しない仕入先の場合%>
                             <%if aparrShiiresakiEigyousyo_Setting = 0 then%>
                             <select id="strSeikyuSystemSyutsuryokuKubun" style="HEIGHT: 22px; WIDTH: 180px">
                                 <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_A) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_A)) %> data-val='["0","1"]'>A：発行先企業</option>

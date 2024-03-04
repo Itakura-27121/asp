@@ -208,6 +208,7 @@ Function afMain_Update()
 '*              : Rev 16.5.9   センターフィー設定の項目追加と全企業オープン（No.15_086 仕入データアップロード） by 高木
 '*        　　　: Rev 18.11.21 No.18_041 食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 藤本
 '*        　　　: Rev 19.3.27  No.18_015 軽減税率対応(s-57) by 藤本
+'*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '************************************************************************
     Dim xResultCode
 
@@ -343,6 +344,14 @@ Function afMain_Update()
     End If
 
     afMain_Update = True
+        
+        '--------------------------------------------------------
+        ' M_請求書発行個別設定  更新
+        '--------------------------------------------------------
+        '更新
+        If Not afUpdateToSeikyuDB_SeikyuHakkkoKobetsuSettei() Then
+            Exit Function
+        End If
     
 End Function
 
@@ -1351,6 +1360,64 @@ Function afUpdateTable_RebateSettings()
     Set xParameterList = Nothing
 
     afUpdateTable_RebateSettings = True
+
+End Function
+
+
+Function afUpdateToSeikyuDB_SeikyuHakkkoKobetsuSettei()
+'************************************************************************
+'*  関数名      : Function afUpdateToSeikyuDB_SeikyuHakkkoKobetsuSettei()
+'*  機能概要    : 請求DBのM_請求書発行個別設定の更新
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'************************************************************************
+Dim xSql
+Dim xMessage
+Dim xobjConn
+
+    afUpdateToSeikyuDB_SeikyuHakkkoKobetsuSettei = False
+
+On Error Resume Next
+    '・DB接続
+    Set xobjConn = CreateObject("ADODB.Connection")
+    xobjConn.Provider = "SQLOLEDB"
+    xobjConn.ConnectionString = DB_CONNECTSTRING_MSSQL_SEIKYU
+    xobjConn.Open
+    If err <> 0 Then
+        'DB接続失敗
+        Call csOutputLogTxt(err.number, "afUpdateToSeikyuDB_SeikyuHakkkoKobetsuSettei(kensakuAjax_update.asp):DB接続失敗:" & xMessage, "Error","MNT")
+        Exit Function
+    End If
+
+    '--------------------------------------------------------
+    ' M_請求書発行個別設定のUPDATE
+    '--------------------------------------------------------
+    'SQL文
+    xSql = "UPDATE [dbo].[M_請求書発行個別設定] SET"
+    xSql = xSql & "[消費税計算区分] ='" & apintShohizeiKubun &"'"
+    xSql = xSql & ",[消費税端数処理区分] ='" & apintShohizeiHasuShoriKubun &"'"
+    xSql = xSql & ",[消費税計算単位] ='" & apintShohizeiKeisanKubun &"'"
+    xSql = xSql & ",[請求書出力ﾊﾟﾀｰﾝ] ='" & apstrSeikyuSystemSyutsuryokuKubun &"'"
+    xSql = xSql & "  WHERE [利用者区分] = 2"
+    xSql = xSql & "  AND [階層1CD] = '" & aplngShiiresakiCode &"'"
+    xSql = xSql & "  AND [請求書書式] = 0"
+    xSql = xSql & "  AND [受取利用者区分] = 3"
+    xSql = xSql & "  AND [受取階層1CD] = '" & aplngLogonKigyoCd &"'"
+    xobjConn.execute xSql
+    If err <> 0 Then
+        'エラー
+        xMessage = err.Description
+        Call csOutputLogTxt(err.number, "afUpdateToSeikyuDB_SeikyuHakkkoKobetsuSettei(kensakuAjax_update.asp):" & xMessage & "【SQL】" & xSql, "Error","MNT")
+        Call csInsErrLog(2, xMessage & "【SQL】" & xSql)
+        xobjConn.Close
+        Set xobjConn = Nothing
+        Exit Function
+    End If
+    xobjConn.Close
+    Set xobjConn = Nothing
+
+    afInsertToSeikyuDB_UserRole = True
 
 End Function
 
