@@ -343,8 +343,6 @@ Function afMain_Update()
 
     End If
 
-    afMain_Update = True
-        
         '--------------------------------------------------------
         ' M_¿‹‘”­sŒÂ•Êİ’è  XV
         '--------------------------------------------------------
@@ -352,6 +350,9 @@ Function afMain_Update()
         If Not afUpdateToSeikyuDB_SeikyuHakkkoKobetsuSettei() Then
             Exit Function
         End If
+
+    afMain_Update = True
+         
     
 End Function
 
@@ -1417,7 +1418,7 @@ On Error Resume Next
     xobjConn.Close
     Set xobjConn = Nothing
 
-    afInsertToSeikyuDB_UserRole = True
+    afUpdateToSeikyuDB_SeikyuHakkkoKobetsuSettei = True
 
 End Function
 
