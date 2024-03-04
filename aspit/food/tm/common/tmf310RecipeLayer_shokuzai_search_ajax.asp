@@ -22,6 +22,7 @@
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
 '*              : Rev 17.1.11 廃棄率を金額に加味するための処理を追加 by 吉村
 '*              : Rev 22.2.2   No.262 廃棄入力、レシピメニューマスタ画面で不使用食材・半製品を非表示にしたい（s-1123） by 鈴木
+'*              : Rev 23.10.11 V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
     Dim apRequestDataMap
 	Dim apintDefault_ShoriMode
@@ -207,6 +208,7 @@ function afTMF310LayerGetSyokuzaiData()
 '*  備考        : 
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
 '*              : Rev 17.1.11 廃棄率を金額に加味するための処理を追加 by 吉村
+'*              : Rev 23.10.11 V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
 Dim xSql
 Dim xParameterList
@@ -321,7 +323,7 @@ Const P_CON_TMF310_LAYER_SQL_PHASE_SYOKI  = 2			'初期画面用
 			xSql = xSql & " ,ISNULL(WK_企業食材.企業食材名称,'') "
 			xSql = xSql & " ,ISNULL(WK_企業食材.規格,'') AS 規格 "
 			xSql = xSql & " ,ISNULL(単位名称,'') "
-			xSql = xSql & " ,ISNULL(IsNull(M_ｶﾛﾘｰ.ｶﾛﾘｰ/M_ｶﾛﾘｰ.換算係数,0),0) AS ｶﾛﾘｰ "
+			xSql = xSql & " ,ISNULL(M_栄養成分計算.ｶﾛﾘｰ,0) / ISNULL(M_栄養成分計算.換算係数,1) AS ｶﾛﾘｰ "
 			xSql = xSql & " ,ISNULL(CASE WHEN WK_企業食材.調理倍率=0 THEN 0 ELSE WK_企業食材.売価/WK_企業食材.調理倍率 END,0) AS 単価 "
 			xSql = xSql & " ,WK_企業食材.調理単位CD "
 			xSql = xSql & " ,M_企業仕入先.仕入先略称 AS 仕入先名称 "
@@ -692,11 +694,11 @@ Const P_CON_TMF310_LAYER_SQL_PHASE_SYOKI  = 2			'初期画面用
 	select case xSqlPhase 
 		case P_CON_TMF310_LAYER_SQL_PHASE_TANITU
 		'◆◆◆単一業態or単一店舗用◆◆◆
-			xSql = xSql & " LEFT JOIN M_ｶﾛﾘｰ "
-			xSql = xSql & " ON WK_企業食材.企業CD=M_ｶﾛﾘｰ.企業CD "
-			xSql = xSql & " AND WK_企業食材.企業食材CD=M_ｶﾛﾘｰ.企業食材CD "
-			xSql = xSql & " AND IsNull(WK_企業食材.業者食材CD,'')=M_ｶﾛﾘｰ.業者食材CD "
-			xSql = xSql & " AND IsNull(WK_企業食材.仕入先CD,0)=M_ｶﾛﾘｰ.業者CD "
+			xSql = xSql & " LEFT JOIN M_栄養成分計算  "
+			xSql = xSql & " ON WK_企業食材.企業CD=M_栄養成分計算.企業CD "
+			xSql = xSql & " AND WK_企業食材.企業食材CD=M_栄養成分計算.企業食材CD "
+			xSql = xSql & " AND IsNull(WK_企業食材.業者食材CD,'')=M_栄養成分計算.業者食材CD "
+			xSql = xSql & " AND IsNull(WK_企業食材.仕入先CD,0)=M_栄養成分計算.業者CD "
 			xSql = xSql & " LEFT JOIN M_企業仕入先 "
 			xSql = xSql & " ON WK_企業食材.企業CD = M_企業仕入先.企業CD "
 			xSql = xSql & " AND WK_企業食材.仕入先CD = M_企業仕入先.仕入先CD "

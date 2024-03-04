@@ -19,6 +19,7 @@
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*          　　: Rev 14.10.17 共通ﾚｼﾋﾟを複写する場合、削除済み食材は省く by 西野
 '*              : Rev 17.1.11 No.16_059 レシピPJ(調理工程表) by 力久
+'*              : Rev 23.10.11 V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
 	Dim apstrMenuCd						'引継ﾒﾆｭｰｺｰﾄﾞ
 	Dim apintDefaultRecipeSetteiTani	'初期表示レシピ設定単位
@@ -405,6 +406,7 @@ function afGetRecipeData(xNewOldKbn)
 '*	備考		: xNewOldKbn 0:共通 2:新
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*          　　: Rev 14.10.17 共通ﾚｼﾋﾟを複写する場合、削除済み食材は省く by 西野
+'*              : Rev 23.10.11 V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '************************************************************************
 Dim xSql
 Dim xParameterList
@@ -431,7 +433,7 @@ Dim xCnt
 	xSql = xSql & " ,ISNULL(WK_企業食材.規格,'') AS 規格 "
 	xSql = xSql & " ,ISNULL(ﾚｼﾋﾟﾏｽﾀ.ﾚｼﾋﾟ登録数使用数量,0) "
 	xSql = xSql & " ,ISNULL(単位名称,'') "
-	xSql = xSql & " ,ISNULL(IsNull(M_ｶﾛﾘｰ.ｶﾛﾘｰ/M_ｶﾛﾘｰ.換算係数,0),0) AS ｶﾛﾘｰ "
+	xSql = xSql & " ,ISNULL(M_栄養成分計算.ｶﾛﾘｰ,0) / ISNULL(M_栄養成分計算.換算係数,1) AS ｶﾛﾘｰ "
 	xSql = xSql & " ,ISNULL(CASE WHEN WK_企業食材.調理倍率=0 THEN 0 ELSE WK_企業食材.売価/WK_企業食材.調理倍率 END,0) AS 単価 "
 	xSql = xSql & " ,ISNULL(ﾚｼﾋﾟﾏｽﾀ.発注制御区分,0) "
 	xSql = xSql & " ,ISNULL(ﾚｼﾋﾟﾏｽﾀ.ﾚｼﾋﾟ登録数,0) "
@@ -654,11 +656,11 @@ Dim xCnt
 		xSql = xSql & " LEFT JOIN M_単位 "
 		xSql = xSql & " ON M_企業食材.調理単位CD = M_単位.単位CD "
 	end if	
-	xSql = xSql & " LEFT JOIN M_ｶﾛﾘｰ "
-	xSql = xSql & " ON WK_企業食材.企業CD=M_ｶﾛﾘｰ.企業CD "
-	xSql = xSql & " AND WK_企業食材.企業食材CD=M_ｶﾛﾘｰ.企業食材CD "
-	xSql = xSql & " AND IsNull(WK_企業食材.業者食材CD,'')=M_ｶﾛﾘｰ.業者食材CD "
-	xSql = xSql & " AND IsNull(WK_企業食材.仕入先CD,0)=M_ｶﾛﾘｰ.業者CD "
+	xSql = xSql & " LEFT JOIN M_栄養成分計算 "
+	xSql = xSql & " ON WK_企業食材.企業CD=M_栄養成分計算.企業CD "
+	xSql = xSql & " AND WK_企業食材.企業食材CD=M_栄養成分計算.企業食材CD "
+	xSql = xSql & " AND IsNull(WK_企業食材.業者食材CD,'')=M_栄養成分計算.業者食材CD "
+	xSql = xSql & " AND IsNull(WK_企業食材.仕入先CD,0)=M_栄養成分計算.業者CD "
 	
 	if apMenuSiyoFlg = P_CON_GYOTAIMENU then
 		xSql = xSql & " ORDER BY レシピ区分,WK_企業食材.企業食材CD "
