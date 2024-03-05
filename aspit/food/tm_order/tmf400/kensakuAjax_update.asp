@@ -1400,6 +1400,8 @@ On Error Resume Next
     xSql = xSql & ",[消費税端数処理区分] ='" & apintShohizeiHasuShoriKubun &"'"
     xSql = xSql & ",[消費税計算単位] ='" & apintShohizeiKeisanKubun &"'"
     xSql = xSql & ",[請求書出力ﾊﾟﾀｰﾝ] ='" & apstrSeikyuSystemSyutsuryokuKubun &"'"
+    xSql = xSql & ",[更新ﾕｰｻﾞID] ='" & apstrLogonUserId &"'"
+    xSql = xSql & ",[更新日時] ='" & apstrWorkCreateDate &"'"
     xSql = xSql & "  WHERE [利用者区分] = 2"
     xSql = xSql & "  AND [階層1CD] = '" & aplngShiiresakiCode &"'"
     xSql = xSql & "  AND [請求書書式] = 0"
