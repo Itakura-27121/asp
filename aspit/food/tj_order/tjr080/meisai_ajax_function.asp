@@ -16,6 +16,7 @@ Response.Charset = "Shift_JIS"
 '*                  : Rev 23.6.8  V2A9-72 FC請求の適格請求書対応（s-1017） by 鷺山
 '*                  : Rev 23.7.3  V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*                  : Rev 24.1.11 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 森口
+'*                  : Rev 24.3.4 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285）by 伊藤
 '************************************************************************
 
 Function afGetShiiresakiHacchuKubun(Byref rShiiresakiHacchuKubun)
@@ -377,6 +378,7 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
 '*              : Rev 23.6.8  V2A9-72 FC請求の適格請求書対応（s-1017） by 鷺山
 '*              : Rev 23.7.3  V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*              : Rev 24.1.11 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 森口
+'*              : Rev 24.3.4 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285）by 伊藤
 '************************************************************************
     Dim xSql
     Dim xTemp
@@ -606,14 +608,31 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
         xSql = xSql & "   , LEFT(dbo.fn_GetGetsudoHanni2([M_企業仕入先].[消費税計算方法切替月度],[M_企業仕入先].[締日],1), 10) AS [消費税計算方法切替日] "
         If vintOutputForm = P_CON_OUTPUT_FORM_MEISAI_SINGLE Then
             '[SVJ_納品明細書k_通常伝票]
-            xSql = xSql & "   , CASE WHEN " & xUriageDate_Column &" >= [M_ｺﾝﾄﾛｰﾙ].[適格請求書開始日] "
-            xSql = xSql & "                 AND [M_企業仕入先].[消費税計算区分] = 1 "
-            xSql = xSql & "                 AND [M_企業仕入先].[適格請求書発行事業者登録番号出力区分] = 3 "
-            xSql = xSql & "                 AND [M_FC管理].[企業CD] IS NULL AND [M_FC管理].[FCｵｰﾅｰ企業CD] IS NULL "
-            xSql = xSql & "                 AND [M_FC管理2023].[企業CD] IS NULL AND [M_FC管理2023].[FCｵｰﾅｰ企業CD] IS NULL "
-            xSql = xSql & "                 AND [M_仕入先].[事業者登録番号出力適用日] <= ? "
+            xSql = xSql & "   , CASE "
+            xSql = xSql & "          WHEN [M_企業仕入先].[消費税計算区分] = 1 "
+            xSql = xSql & "               AND [M_企業仕入先].[適格請求書発行事業者登録番号出力区分] = 3 "
+            xSql = xSql & "               AND [M_FC管理].[企業CD] IS NULL AND [M_FC管理].[FCｵｰﾅｰ企業CD] IS NULL "
+            xSql = xSql & "               AND [M_FC管理2023].[企業CD] IS NULL AND [M_FC管理2023].[FCｵｰﾅｰ企業CD] IS NULL THEN "
+            xSql = xSql & "                 CASE "
+                                                '新事業者区分の場合
+            xSql = xSql & "                      WHEN " & xUriageDate_Column & " >= [M_仕入先].[新事業者区分開始日] THEN "
+            xSql = xSql & "                           CASE "
+            xSql = xSql & "                                WHEN [M_仕入先].[新事業者区分] = 1 "
+            xSql = xSql & "                                     AND " & xUriageDate_Column &" >= [M_仕入先].[事業者登録番号出力適用日] "
+            xSql = xSql & "                                     AND ? >= [M_仕入先].[事業者登録番号出力適用日] THEN [M_仕入先].[適格請求書発行事業者登録番号] "
             Call rParameterList.AddVarchar(xstrUriagebi_To,19)	'売上日To…Varchar(19)
-            xSql = xSql & "          THEN [M_仕入先].[適格請求書発行事業者登録番号] "
+            xSql = xSql & "                                ELSE '' "
+            xSql = xSql & "                           END "
+                                                '事業者区分の場合
+            xSql = xSql & "                      ELSE "
+            xSql = xSql & "                           CASE "
+            xSql = xSql & "                                WHEN [M_仕入先].[事業者区分] = 1 "
+            xSql = xSql & "                                     AND " & xUriageDate_Column &" >= [M_仕入先].[事業者登録番号出力適用日] "
+            xSql = xSql & "                                     AND ? >= [M_仕入先].[事業者登録番号出力適用日] THEN [M_仕入先].[適格請求書発行事業者登録番号] "
+            Call rParameterList.AddVarchar(xstrUriagebi_To,19)	'売上日To…Varchar(19)
+            xSql = xSql & "                                ELSE '' "
+            xSql = xSql & "                           END "
+            xSql = xSql & "                 END"
             xSql = xSql & "          ELSE '' "
             xSql = xSql & "     END AS [適格請求書発行事業者番号] "
             xSql = xSql & "   , ISNULL([TBL_HF].[返品元年月], '') AS [返品元年月] "
