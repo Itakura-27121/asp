@@ -1257,8 +1257,10 @@ function afValidateInput_BaseSettingUpdate() {
         if (!cfValidateIsDate_jQueryObj($xDateZigyosyaStartY, $xDateZigyosyaStartM, $xDateZigyosyaStartD)) {
             return false;
         }
-    }if ($xDateZigyosyaStartY.val() == "" || $xDateZigyosyaStartM.val() == "" || $xDateZigyosyaStartD.val() == "") {
-        alert("新事業者区分開始日が正しく入力してください。");
+    }if ($xDateZigyosyaStartY.val() == "" && $xDateZigyosyaStartM.val() == "" && $xDateZigyosyaStartD.val() == "") {
+        return true;
+    }if ($xDateZigyosyaStartY.val() == "" || $xDateZigyosyaStartM.val() == "" || $xDateZigyosyaStartD.val() == ""){
+        alert("日付の設定が誤っています。");
         $xDateZigyosyaStartY.focus();
         return false;
     }

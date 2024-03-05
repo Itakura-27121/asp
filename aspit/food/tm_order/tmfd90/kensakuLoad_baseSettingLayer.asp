@@ -525,13 +525,13 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
             <td class="cell_header" nowrap>VÅŠzZ’è‹æ•ª
             </td>
             <td class="cell_field" nowrap>
-                <label for="intTaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL) %>">
+                <label for="intTaxSanteiKubunNew_<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL) %>">
                     <input type="radio" name="intTaxSanteiKubunNew"
                         id="intTaxSanteiKubunNew_<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL) %>"
                         value="<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL) %>"
                         <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_TAX_SANTEI_KUBUN_NEW,0), P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_GENERAL)) %> />ˆê”Ê‰ÛÅ
                 </label>
-                <label for="intTaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_SIMPLE) %>">
+                <label for="intTaxSanteiKubunNew_<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_SIMPLE) %>">
                     <input type="radio" name="intTaxSanteiKubunNew"
                         id="intTaxSanteiKubunNew_<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_SIMPLE) %>"
                         value="<% cwStr(P_CON_DATA_VALUE_TAX_SANTEI_KUBUN_SIMPLE) %>"
