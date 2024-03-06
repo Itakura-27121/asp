@@ -357,8 +357,8 @@ Sub asMakehtml_Kensaku()
 					        </td>
 					        <td class="cell_field" colspan="3" nowrap>
 					            <input type="radio" name="rdoDenpyoShubetu" id="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_ALL %>"  value="<%=P_CON_DENPYO_SHUBETU_ALL %>" checked><label for="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_ALL %>" >‘S‚Ä</label>
-					            <input type="radio" name="rdoDenpyoShubetu" id="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_NORMAL %>"   value="<%=P_CON_DENPYO_SHUBETU_NORMAL %>"         ><label for="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_NORMAL %>"  >’Êí“`•[</label>
-					            <input type="radio" name="rdoDenpyoShubetu" id="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_CHOKUSOU %>"  value="<%=P_CON_DENPYO_SHUBETU_CHOKUSOU %>"        ><label for="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_CHOKUSOU %>" >’¼‘—“`•[</label>
+					            <input type="radio" name="rdoDenpyoShubetu" id="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_NORMAL %>"   value="<%=P_CON_DENPYO_SHUBETU_NORMAL %>"         ><label for="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_NORMAL %>"  >’Êí</label>
+					            <input type="radio" name="rdoDenpyoShubetu" id="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_CHOKUSOU %>"  value="<%=P_CON_DENPYO_SHUBETU_CHOKUSOU %>"        ><label for="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_CHOKUSOU %>" >‚¨‹q—l’¼‘—</label>
 					        </td>
 					    </tr>
 					    <%End If %>
@@ -400,9 +400,9 @@ Sub asMakehtml_Kensaku()
 					        <td class="cell_field" colspan="3" nowrap>
 					            <input type="radio" name="rdoDenpyoShubetu" id="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_ALL %>"  value="<%=P_CON_DENPYO_SHUBETU_ALL %>" checked><label for="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_ALL %>" >‘S‚Ä</label>
 					            <% = cfIIf(cfGetDeviceTypeWithoutOS() = G_CON_DEVICE_SMARTPHONE,"<br/>","") %>
-					            <input type="radio" name="rdoDenpyoShubetu" id="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_NORMAL %>"   value="<%=P_CON_DENPYO_SHUBETU_NORMAL %>"         ><label for="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_NORMAL %>"  >’Êí“`•[</label>
+					            <input type="radio" name="rdoDenpyoShubetu" id="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_NORMAL %>"   value="<%=P_CON_DENPYO_SHUBETU_NORMAL %>"         ><label for="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_NORMAL %>"  >’Êí</label>
 					            <% = cfIIf(cfGetDeviceTypeWithoutOS() = G_CON_DEVICE_SMARTPHONE,"<br/>","") %>
-					            <input type="radio" name="rdoDenpyoShubetu" id="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_CHOKUSOU %>"  value="<%=P_CON_DENPYO_SHUBETU_CHOKUSOU %>"        ><label for="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_CHOKUSOU %>" >’¼‘—“`•[</label>
+					            <input type="radio" name="rdoDenpyoShubetu" id="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_CHOKUSOU %>"  value="<%=P_CON_DENPYO_SHUBETU_CHOKUSOU %>"        ><label for="rdoDenpyoShubetu_<%=P_CON_DENPYO_SHUBETU_CHOKUSOU %>" >‚¨‹q—l’¼‘—</label>
 					        </td>
 					    </tr>
 					    <%End If %>

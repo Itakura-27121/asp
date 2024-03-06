@@ -3424,7 +3424,7 @@ Case G_CON_DEVICE_PC, G_CON_DEVICE_TABLET
                         xChokusousakiName = "&nbsp;"
                         xChokusouBikou = "&nbsp;"
                     Else
-                        xDenpyoShubetu = "íºëó"
+                        xDenpyoShubetu = "Ç®ãqólíºëó"
                         xChokusousakiName = CStr(apArrMeisaiData(P_CON_CHOKUSOUSAKI_NAME, xIdx))
                         xChokusouBikou = CStr(apArrMeisaiData(P_CON_CHOKUSOU_BIKOU, xIdx))
                     End if
@@ -4556,9 +4556,9 @@ Function afGetDenpyoShubetuTitle()
 		Case P_CON_DENPYO_SHUBETU_ALL
 			afGetDenpyoShubetuTitle = "ëSÇƒ"
 		Case P_CON_DENPYO_SHUBETU_NORMAL
-			afGetDenpyoShubetuTitle = "í èÌì`ï["
+			afGetDenpyoShubetuTitle = "í èÌ"
 		Case Else
-			afGetDenpyoShubetuTitle = "íºëóì`ï["
+			afGetDenpyoShubetuTitle = "Ç®ãqólíºëó"
 	End Select
 
 End Function
