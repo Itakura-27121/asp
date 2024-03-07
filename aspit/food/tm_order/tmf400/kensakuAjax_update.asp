@@ -1404,7 +1404,6 @@ On Error Resume Next
     xSql = xSql & " WHEN '" & apintShohizeiKeisanKubun &"' = 2 THEN 2"
     xSql = xSql & " WHEN '" & apintShohizeiKeisanKubun &"' = 3 THEN 2"
     xSql = xSql & " END"
-    'xSql = xSql & ",[消費税計算単位] ='" & apintShohizeiKeisanKubun &"'"
     xSql = xSql & ",[請求書出力ﾊﾟﾀｰﾝ] ='" & apstrSeikyuSystemSyutsuryokuKubun &"'"
     xSql = xSql & ",[更新ﾕｰｻﾞID] ='" & apstrLogonUserId &"'"
     xSql = xSql & ",[更新日時] ='" & apstrWorkCreateDate &"'"

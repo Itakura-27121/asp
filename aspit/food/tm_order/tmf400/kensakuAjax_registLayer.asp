@@ -1062,13 +1062,13 @@ Dim xintShokuchiToriatukaiKubun
                             <label for="intSetteiKengenKubun<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>">
                                 <input type="hidden" name="intSetteiKengenKubun"
                                     id="intSetteiKengenKubun"
-                                    value="<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>"/>äÈã∆
+                                    value="<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>" />äÈã∆
                             </label>
                             <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
                             <label for="intSetteiKengenKubun<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI) %>">
                                 <input type="hidden" name="intSetteiKengenKubun"
                                     id="intSetteiKengenKubun"
-                                    value="<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI) %>"/>édì¸êÊ
+                                    value="<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI) %>" />édì¸êÊ
                             </label>
                             <% End Select %>
                             <%end if %>
