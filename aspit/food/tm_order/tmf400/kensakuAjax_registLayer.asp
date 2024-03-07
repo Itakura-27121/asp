@@ -1045,13 +1045,13 @@ Dim xintShokuchiToriatukaiKubun
                             <%if apstrComType = 1 then%>
                             <label for="intSetteiKengenKubun<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>">
                                 <input type="radio" name="intSetteiKengenKubun"
-                                    id="intSetteiKengenKubun"
+                                    id="intSetteiKengenKubun<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>"
                                     value="<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>"
                                     <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0), P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO)) %> />äÈã∆
                             </label>
                             <label for="intSetteiKengenKubun<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI) %>">
                                 <input type="radio" name="intSetteiKengenKubun"
-                                    id="intSetteiKengenKubun"
+                                    id="intSetteiKengenKubun<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI) %>"
                                     value="<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI) %>"
                                     <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0), P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI)) %> />édì¸êÊ
                             </label>
