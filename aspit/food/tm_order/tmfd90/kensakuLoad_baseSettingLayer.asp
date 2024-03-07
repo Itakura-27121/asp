@@ -294,10 +294,10 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
 
      <table width="100%" id="tbl_Shiiresaki" class="tbl_radius tbl_shadow tbl_border tbl_Tab">
         <tr>
-            <td class="cell_header" style="width: 30%;">
+            <td class="cell_header" style="width: 18%;">
                 表示自社名称
             </td>
-            <td class="cell_field" nowrap>
+            <td class="cell_field" colspan="4" nowrap>
                 <input type="text" id="idShiireName" style="width:330px" maxlength="50" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_NAME, 0)) %>" />
                 （全角２５文字まで）
                 <img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" style="margin-left:5px;"/>
@@ -307,7 +307,7 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
             <td class="cell_header">
                 仕入先略称
             </td>
-            <td class="cell_field" nowrap>
+            <td class="cell_field" colspan="4" nowrap>
                 <input type="text" id="idShiireRyakusho" style="width:330px" maxlength="30" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_RYAKUSHO, 0)) %>" />
                 （全角１５文字まで）
                 <img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" style="margin-left:5px;"/>
@@ -317,7 +317,7 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
             <td class="cell_header">
                 郵便番号
             </td>
-            <td class="cell_field" nowrap>
+            <td class="cell_field" colspan="4" nowrap>
                 <input type="text" id="idZipCode" style="width:80px;ime-mode:disabled;" maxlength="8" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_ZIPCODE, 0)) %>" />
                 （例．999-9999）
                 <img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" style="margin-left:5px;"/>
@@ -327,7 +327,7 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
             <td class="cell_header">
                 住所1
             </td>
-            <td class="cell_field" nowrap>
+            <td class="cell_field" colspan="4" nowrap>
                 <input type="text" id="idAddress1" style="width:330px" maxlength="50" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_ADDR1, 0)) %>" />
                 （全角２５文字まで）
                 <img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" style="margin-left:5px;"/>
@@ -337,7 +337,7 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
             <td class="cell_header">
                 住所2
             </td>
-            <td class="cell_field" nowrap>
+            <td class="cell_field" colspan="4" nowrap>
                 <input type="text" id="idAddress2" style="width:330px" maxlength="50" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_ADDR2, 0)) %>" />
                 （全角２５文字まで）
             </td>
@@ -346,7 +346,7 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
             <td class="cell_header">
                 電話番号
             </td>
-            <td class="cell_field" nowrap>
+            <td class="cell_field" colspan="4" nowrap>
                 <input type="text" id="idTel" style="width:100px;ime-mode:disabled;" maxlength="13" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_TEL, 0)) %>" />
                 （例．999-999-9999）
                 <img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" style="margin-left:5px;"/>
@@ -356,7 +356,7 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
             <td class="cell_header">
                 FAX番号
             </td>
-            <td class="cell_field" nowrap>
+            <td class="cell_field" colspan="4" nowrap>
                 <input type="text" id="idFax" style="width:100px;ime-mode:disabled;" maxlength="13" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_FAX, 0)) %>" />
                 （例．999-999-9999）
             </td>
@@ -366,7 +366,7 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
                 <span style="vertical-align:middle;line-height: 1.8;">取引銀行</span>
                 <img src="<% cwStr(G_CON_IMG_ICON_SEARCH_ICON_TM) %>" id="btnSearch_Bank_Base" style="float:right;">
             </td>
-            <td class="cell_field" nowrap>
+            <td class="cell_field" colspan="4" nowrap>
                 <select id="idBank_Base" style="float:left;width:210px;margin: 3px 0px;">
                 </select>
             </td>
@@ -380,7 +380,7 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
                 <span style="vertical-align:middle;line-height: 1.8;">取引銀行支店</span>
                 <img src="<% cwStr(G_CON_IMG_ICON_SEARCH_ICON_TM) %>" id="btnSearch_BankBranch_Base" style="float:right;">
             </td>
-            <td class="cell_field" nowrap>
+            <td class="cell_field" colspan="4" nowrap>
                 <select id="idBankBranch_Base" style="float:left;width:210px;margin: 3px 0px;">
                 </select>
                 <img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" id="imgBaseSettingBankBranchRequired" style="margin-left:5px;"/>
@@ -390,7 +390,7 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
             <td class="cell_header">
                 預金種別
             </td>
-            <td class="cell_field" nowrap>
+            <td class="cell_field" colspan="4" nowrap>
                 <label for="intYokinType_<% cwStr(P_CON_DATA_VALUE_YOKIN_TYPE_FUTSU) %>">
                     <input type="radio" name="intYokinType"
                         id="intYokinType_<% cwStr(P_CON_DATA_VALUE_YOKIN_TYPE_FUTSU) %>"
@@ -412,7 +412,7 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
             <td class="cell_header">
                 口座番号
             </td>
-            <td class="cell_field" nowrap>
+            <td class="cell_field" colspan="4" nowrap>
                 <input type="text" id="idKouzaNumber" style="width:80px;ime-mode:disabled;" maxlength="7" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_KOUZA_NUMBER, 0)) %>" />
                 （半角７文字まで）
                 <img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" id="imgBaseSettingKouzaNumberRequired" style="margin-left:5px;"/>
@@ -422,7 +422,7 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
             <td class="cell_header">
                 口座名
             </td>
-            <td class="cell_field" nowrap>
+            <td class="cell_field" colspan="4" nowrap>
                 <input type="text" id="idKouzaName" style="width:330px" maxlength="50" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_KOUZA_NAME, 0)) %>" />
                 （全角２５文字まで）
                 <img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" id="imgBaseSettingKouzaNameRequired" style="margin-left:5px;"/>
@@ -432,7 +432,7 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
             <td class="cell_header">
                 営業所情報
             </td>
-            <td class="cell_field" nowrap>
+            <td class="cell_field" colspan="4" nowrap>
                 <img src="<% cwStr(G_CON_IMG_BTN_EIGYOSHO_INFO_SETTING) %>" name="imgBaseSettingEigyoshoInfo" class="img_button" alt="営業所情報設定" title="営業所情報設定">
             </td>
         </tr>
@@ -440,7 +440,7 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
             <td class="cell_header">
                 代表消費税率区分
             </td>
-            <td class="cell_field" nowrap>
+            <td class="cell_field" colspan="4" nowrap>
                 <label for="intDaihyoTaxRateKubun_<% cwStr(P_CON_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_KEIGEN) %>">
                     <input type="radio" name="intDaihyoTaxRateKubun"
                         id="intDaihyoTaxRateKubun_<% cwStr(P_CON_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_KEIGEN) %>"
@@ -458,8 +458,7 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
                 <input type="hidden" id="hidDaihyoTaxRateKubun" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_DAIHYO_TAX_RATE_KUBUN,0)) %>" />
             </td>
         </tr>
-    </table>
-    <table width="100%" id="tbl_ShiiresakiNew" class="tbl_radius tbl_shadow tbl_border tbl_Tab">
+
         <tr>
             <td class="cell_header" rowspan="6" nowrap>適格請求事業者情報
             </td>
@@ -467,7 +466,7 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
         <tr>
             <td class="cell_field" colspan="2" nowrap></td>
 
-            <td class="cell_header" nowrap>新事業者区分開始日
+            <td class="cell_header" nowrap><font size="-1">新事業者区分開始日</font>
             </td>
             <td class="cell_field" nowrap>
                 <select id="dateZigyosyaStart_Y" class="dateZigyosyaStart" aspitdate="true">

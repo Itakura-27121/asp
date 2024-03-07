@@ -1071,16 +1071,6 @@ function asOnClickBaseSettingUpdate() {
     case "<% cwStr(P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_NON) '未選択 %>":
         alert("事業者区分が未設定で更新されます。");
         break;
-    case "<% cwStr(P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_KAZEI) '課税事業者 %>":
-        if ($("#idSeikyusyoHakkouZigyosyaNo").val() == "") {
-            alert("事業者区分が「課税事業者」ですが、適格請求書発行事業者番号が未設定で更新されます。");
-        }
-        break;
-    case "<% cwStr(P_CON_DATA_VALUE_ZIGYOSYA_KUBUN_MENZEI) '免税事業者 %>":    
-        if ($("#idSeikyusyoHakkouZigyosyaNo").val() != "") {
-            alert("事業者区分が「免税事業者」ですが、適格請求書発行事業者番号が設定されて更新されます。");
-        }
-        break;
     }
     
     if (!confirm(MSG_COMF003)) {
@@ -1237,6 +1227,14 @@ function afValidateInput_BaseSettingUpdate() {
         $xObj.focus();
         return false;
     }
+
+    <%'事業者区分が「課税事業者」かつ適格請求書発行事業者番号が未設定の場合チェック '%>
+    $xObj = $("#idZigyosyaKubun_Base");
+    if($xObj.val() == 1 && $("#idSeikyusyoHakkouZigyosyaNo").val() == ""){
+        alert("事業者区分が「課税事業者」ですが、適格請求書発行事業者番号が未設定です。");
+        $("#idSeikyusyoHakkouZigyosyaNo").focus();
+        return false;
+    }
     
     <%'事業者登録番号出力適用日：日付妥当性チェック '%>
     var $xDateZigyosyaNoY = $("#dateZigyosyaNo_Y");
@@ -1273,13 +1271,6 @@ function afValidateInput_BaseSettingUpdate() {
         return false;
     }
 
-    <%'事業者区分が「課税事業者」かつ適格請求書発行事業者番号が未設定の場合チェック '%>
-    $xObj = $("#idZigyosyaKubun_Base");
-    if($xObj.val() == 1 && $("#idSeikyusyoHakkouZigyosyaNo").val() == ""){
-        alert("事業者区分が「課税事業者」ですが、適格請求書発行事業者番号が未設定です。");
-        $("#idSeikyusyoHakkouZigyosyaNo").focus();
-        return false;
-    }
 
     <%'新事業者区分開始日が設定されている状態で新事業者区分が「未設定」場合チェック '%>
     if($(".dateZigyosyaStart").val() != "" && $("#idZigyosyaKubun_BaseNew").val() == 0){
@@ -1299,10 +1290,12 @@ function afValidateInput_BaseSettingUpdate() {
     <%'適格請求書発行事業者登録番号：数字のみ可（13桁）チェック'%>
     $xObj = $("#idSeikyusyoHakkouZigyosyaNo");
     var  intLength = $xObj.val().length ;
-    if(intLength != 13){
-        alert("適格請求書発行事業者番号は13桁で入力してください。");
-        $xObj.focus();
-        return false;
+    if($("#idZigyosyaKubun_Base").val() == 1 || $("#idZigyosyaKubun_BaseNew").val() == 1){
+        if(intLength != 13){
+            alert("適格請求書発行事業者番号は13桁で入力してください。");
+            $xObj.focus();
+            return false;
+        }
     }
     return true;
 }
