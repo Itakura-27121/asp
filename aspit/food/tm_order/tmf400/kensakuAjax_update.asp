@@ -1396,21 +1396,28 @@ On Error Resume Next
     '--------------------------------------------------------
     'SQL文
     xSql = "UPDATE [dbo].[M_請求書発行個別設定] SET"
-    xSql = xSql & "[消費税計算区分] ='" & apintShohizeiKubun &"'"
-    xSql = xSql & ",[消費税端数処理区分] ='" & apintShohizeiHasuShoriKubun &"'"
-    xSql = xSql & ",[消費税計算単位] = CASE '" & apintShohizeiKeisanKubun &"'"
-    xSql = xSql & " WHEN 0 THEN 1 "
-    xSql = xSql & " WHEN 1 THEN 3"
-    xSql = xSql & " ELSE 2"
-    xSql = xSql & " END"
+    xSql = xSql & "[消費税計算区分] =" & apintShohizeiKubun
+    xSql = xSql & ",[消費税端数処理区分] =" & (apintShohizeiHasuShoriKubun + 1)
+    Select Case apintShohizeiKeisanKubun
+    Case 0
+    xSql = xSql & ",[消費税計算単位] = " & 1
+    Case 1
+    xSql = xSql & ",[消費税計算単位] = " & 3
+    Case Else
+    xSql = xSql & ",[消費税計算単位] = " & 2
+    End Select
+    'xSql = xSql & " WHEN 0 THEN 1 "
+    'xSql = xSql & " WHEN 1 THEN 3"
+    'xSql = xSql & " ELSE 2"
+    'xSql = xSql & " END"
     xSql = xSql & ",[請求書出力ﾊﾟﾀｰﾝ] ='" & apstrSeikyuSystemSyutsuryokuKubun &"'"
     xSql = xSql & ",[更新ﾕｰｻﾞID] ='" & apstrLogonUserId &"'"
     xSql = xSql & ",[更新日時] ='" & apstrWorkCreateDate &"'"
     xSql = xSql & "  WHERE [利用者区分] = 2"
-    xSql = xSql & "  AND [階層1CD] = '" & aplngShiiresakiCode &"'"
+    xSql = xSql & "  AND [階層1CD] = " & aplngShiiresakiCode
     xSql = xSql & "  AND [請求書書式] = 0"
     xSql = xSql & "  AND [受取利用者区分] = 3"
-    xSql = xSql & "  AND [受取階層1CD] = '" & aplngLogonKigyoCd &"'"
+    xSql = xSql & "  AND [受取階層1CD] = " & aplngLogonKigyoCd
     xobjConn.execute xSql
     If err <> 0 Then
         'エラー
