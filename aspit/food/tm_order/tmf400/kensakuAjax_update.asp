@@ -1397,7 +1397,7 @@ On Error Resume Next
     'SQL文
     xSql = "UPDATE [dbo].[M_請求書発行個別設定] SET"
     xSql = xSql & "[消費税計算区分] ='" & apintShohizeiKubun &"'"
-    xSql = xSql & ",[消費税端数処理区分] ='" & apintShohizeiHasuShoriKubun &"'"
+    xSql = xSql & ",[消費税端数処理区分] ='" & apintShohizeiHasuShoriKubun &"'+ 1"
     xSql = xSql & ",[消費税計算単位] = CASE '" & apintShohizeiKeisanKubun &"'"
     xSql = xSql & " WHEN 0 THEN 1 "
     xSql = xSql & " WHEN 1 THEN 3"

@@ -1057,20 +1057,10 @@ Dim xintShokuchiToriatukaiKubun
                             </label>
                             <% '管理者以外のログオンの場合、ラベル表示%>
                             <%else %>
-                            <% Select Case CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>
-                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
-                            <label for="intSetteiKengenKubun<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>">
-                                <input type="hidden" name="intSetteiKengenKubun"
-                                    id="intSetteiKengenKubunKigyo"
-                                    value="<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>" />企業
-                            </label>
-                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
-                            <label for="intSetteiKengenKubun<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI) %>">
-                                <input type="hidden" name="intSetteiKengenKubun"
-                                    id="intSetteiKengenKubunShiiresaki"
-                                    value="<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI) %>" />仕入先
-                            </label>
-                            <% End Select %>
+                            <input id="intSetteiKengenKubun" type="hidden" name="intSetteiKengenKubun" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>" />
+                             <% If CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO Then %>企業
+                             <% Else %>仕入先
+                             <% End If %>
                             <%end if %>
                         </td>
                     </tr>
@@ -1089,26 +1079,11 @@ Dim xintShokuchiToriatukaiKubun
                             </select>
                             <% '設定権限区分が 仕入先の場合、ラベル表示 %>
                             <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
-                              <% Select Case CDbl(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KUBUN,0)) %>
-                               <% Case P_CON_SHOHIZEI_KUBUN_SOTOZEI %>
-                                <label for="selShohizeiKubun<% cwStr(P_CON_SHOHIZEI_KUBUN_SOTOZEI) %>">
-                                  <input type="hidden" name="selShohizeiKubun"
-                                    id="selShohizeiKubun"
-                                    value="<% cwStr(P_CON_SHOHIZEI_KUBUN_SOTOZEI) %>"/>外税
-                                </label>
-                               <% Case P_CON_SHOHIZEI_KUBUN_UCHIZEI %>
-                                <label for="selShohizeiKubun<% cwStr(P_CON_SHOHIZEI_KUBUN_UCHIZEI) %>">
-                                  <input type="hidden" name="selShohizeiKubun"
-                                    id="selShohizeiKubun"
-                                    value="<% cwStr(P_CON_SHOHIZEI_KUBUN_UCHIZEI) %>"/>内税
-                                </label>
-                    　　　　   <% Case P_CON_SHOHIZEI_KUBUN_HIKAZEI %>
-                                <label for="selShohizeiKubun<% cwStr(P_CON_SHOHIZEI_KUBUN_HIKAZEI) %>">
-                                  <input type="hidden" name="selShohizeiKubun"
-                                    id="selShohizeiKubun"
-                                    value="<% cwStr(P_CON_SHOHIZEI_KUBUN_HIKAZEI) %>"/>非課税
-                                </label>
-                    　　　　  <% End Select %>
+                            <input id="selShohizeiKubun" type="hidden" name="selShohizeiKubun" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KUBUN,0)) %>" />
+                             <% If CDbl(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KUBUN,0)) = P_CON_SHOHIZEI_KUBUN_SOTOZEI Then %>外税
+                             <% ElseIf CDbl(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KUBUN,0)) = P_CON_SHOHIZEI_KUBUN_UCHIZEI Then %>内税
+                             <% Else %>非課税
+                             <% End If %>
                             <% End Select %>
                         </td>
                     </tr>
@@ -1128,36 +1103,12 @@ Dim xintShokuchiToriatukaiKubun
                             </select>
                             <% '設定権限区分が 仕入先の場合、ラベル表示 %>
                             <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
-                              <% Select Case CDbl(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KEISAN_KUBUN,0)) %>
-                               <% Case P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO %>
-                                <label for="selShohizeiKeisanKubun<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO) %>">
-                                  <input type="hidden" name="selShohizeiKeisanKubun"
-                                    id="selShohizeiKeisanKubun"
-                                    value="<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO) %>"/>
-                                    企業請求単位
-                                </label>
-                               <% Case P_CON_SHOHIZEI_KEISAN_KUBUN_TENPO %>
-                                <label for="selShohizeiKeisanKubun<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_TENPO) %>">
-                                  <input type="hidden" name="selShohizeiKeisanKubun"
-                                    id="selShohizeiKeisanKubun"
-                                    value="<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_TENPO) %>"/>
-                                    店舗請求単位
-                                </label>                            
-                    　　　　   <% Case P_CON_SHOHIZEI_KEISAN_KUBUN_BUMON %>
-                                <label for="selShohizeiKeisanKubun<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_BUMON) %>">
-                                  <input type="hidden" name="selShohizeiKeisanKubun"
-                                    id="selShohizeiKeisanKubun"
-                                    value="<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_BUMON) %>"/>
-                                    部門請求単位
-                                </label>     
-                               <% Case P_CON_SHOHIZEI_KEISAN_KUBUN_DENPYO %>
-                                <label for="selShohizeiKeisanKubun<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_DENPYO) %>">
-                                  <input type="hidden" name="selShohizeiKeisanKubun"
-                                    id="selShohizeiKeisanKubun"
-                                    value="<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_DENPYO) %>"/>
-                                    伝票単位
-                                </label>     
-                    　　　　  <% End Select %>
+                            <input id="selShohizeiKeisanKubun" type="hidden" name="selShohizeiKeisanKubun" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KEISAN_KUBUN,0)) %>" />
+                             <% If CDbl(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KEISAN_KUBUN,0)) = P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO Then %>企業請求単位
+                             <% ElseIf CDbl(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KEISAN_KUBUN,0)) = P_CON_SHOHIZEI_KEISAN_KUBUN_TENPO Then %>店舗請求単位
+                             <% ElseIf CDbl(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_KEISAN_KUBUN,0)) = P_CON_SHOHIZEI_KEISAN_KUBUN_BUMON Then %>部門請求単位
+                             <% Else %>伝票単位
+                             <% End If %>
                             <% End Select %>
                         </td>
                     </tr>
@@ -1196,44 +1147,14 @@ Dim xintShokuchiToriatukaiKubun
                             </select>
                             <% '設定権限区分が 仕入先の場合、ラベル表示 %>
                             <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
-                              <% Select Case CStr(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0)) %>
-                               <% Case P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_A %>
-                                <label for="strSeikyuSystemSyutsuryokuKubun<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_A) %>">
-                                  <input type="hidden" name="strSeikyuSystemSyutsuryokuKubun"
-                                    id="strSeikyuSystemSyutsuryokuKubun"
-                                    value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_A) %>">A：発行先企業
-                                </label>
-                               <% Case P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_B %>
-                                <label for="strSeikyuSystemSyutsuryokuKubun<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_B) %>">
-                                  <input type="hidden" name="strSeikyuSystemSyutsuryokuKubun"
-                                    id="strSeikyuSystemSyutsuryokuKubun"
-                                    value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_B) %>">B：発行先企業>発行先店舗
-                                </label>
-                               <% Case P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_C %>
-                                <label for="strSeikyuSystemSyutsuryokuKubun<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_C) %>">
-                                  <input type="hidden" name="strSeikyuSystemSyutsuryokuKubun"
-                                    id="strSeikyuSystemSyutsuryokuKubun"
-                                    value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_C) %>">C：発行先企業>発行先店舗>発行先部門
-                                </label>
-                               <% Case P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_D %>
-                                <label for="strSeikyuSystemSyutsuryokuKubun<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_D) %>">
-                                  <input type="hidden" name="strSeikyuSystemSyutsuryokuKubun"
-                                    id="strSeikyuSystemSyutsuryokuKubun"
-                                    value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_D) %>">D：発行元営業所>発行先企業
-                                </label> 
-                               <% Case P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_E %>
-                                <label for="strSeikyuSystemSyutsuryokuKubun<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_E) %>">
-                                  <input type="hidden" name="strSeikyuSystemSyutsuryokuKubun"
-                                    id="strSeikyuSystemSyutsuryokuKubun"
-                                    value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_E) %>">E：発行元営業所>発行先企業>発行先店舗
-                                </label> 
-                               <% Case P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_F %>
-                                <label for="strSeikyuSystemSyutsuryokuKubun<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_F) %>">
-                                  <input type="hidden" name="strSeikyuSystemSyutsuryokuKubun"
-                                    id="strSeikyuSystemSyutsuryokuKubun"
-                                    value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_F) %>">F：発行元営業所>発行先企業>発行先店舗>発行先部門
-                                </label> 
-                    　　　　  <% End Select %>
+                            <input id="strSeikyuSystemSyutsuryokuKubun" type="hidden" name="strSeikyuSystemSyutsuryokuKubun" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0)) %>" />
+                             <% If CStr(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0)) = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_A Then %>A：発行先企業
+                             <% ElseIf CStr(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0)) = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_B Then %>B：発行先企業>発行先店舗
+                             <% ElseIf CStr(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0)) = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_C Then %>C：発行先企業>発行先店舗>発行先部門
+                             <% ElseIf CStr(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0)) = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_D Then %>D：発行元営業所>発行先企業
+                             <% ElseIf CStr(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0)) = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_E Then %>E：発行元営業所>発行先企業>発行先店舗
+                             <% Else %>F：発行元営業所>発行先企業>発行先店舗>発行先部門
+                             <% End If %>
                             <% End Select %>
                         </td>
                         <%end if %>
@@ -1253,29 +1174,11 @@ Dim xintShokuchiToriatukaiKubun
                             </select>
                             <% '設定権限区分が 仕入先の場合、ラベル表示 %>
                             <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
-                              <% Select Case CDbl(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_HASUSHORI_KUBUN,0)) %>
-                               <% Case P_CON_HASU_SHORIKUBUN_KIRISUTE %>
-                                <label for="selShohizeiHasuShoriKubun<% cwStr(P_CON_HASU_SHORIKUBUN_KIRISUTE) %>">
-                                  <input type="hidden" name="selShohizeiHasuShoriKubun"
-                                    id="selShohizeiHasuShoriKubun"
-                                    value="<% cwStr(P_CON_HASU_SHORIKUBUN_KIRISUTE) %>"/>
-                                    切り捨て
-                                </label>     
-                               <% Case P_CON_HASU_SHORIKUBUN_SHISHAGONYU %>
-                                <label for="selShohizeiHasuShoriKubun<% cwStr(P_CON_HASU_SHORIKUBUN_SHISHAGONYU) %>">
-                                  <input type="hidden" name="selShohizeiHasuShoriKubun"
-                                    id="selShohizeiHasuShoriKubun"
-                                    value="<% cwStr(P_CON_HASU_SHORIKUBUN_SHISHAGONYU) %>"/>
-                                    四捨五入
-                                </label>
-                    　　　　   <% Case P_CON_HASU_SHORIKUBUN_KIRIAGE %>
-                                <label for="selShohizeiHasuShoriKubun<% cwStr(P_CON_HASU_SHORIKUBUN_KIRIAGE) %>">
-                                  <input type="hidden" name="selShohizeiHasuShoriKubun"
-                                    id="selShohizeiHasuShoriKubun"
-                                    value="<% cwStr(P_CON_HASU_SHORIKUBUN_KIRIAGE) %>"/>
-                                    切り上げ
-                                </label>
-                    　　　　  <% End Select %>
+                            <input id="selShohizeiHasuShoriKubun" type="hidden" name="selShohizeiHasuShoriKubun" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_HASUSHORI_KUBUN,0)) %>" />
+                             <% If CDbl(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_HASUSHORI_KUBUN,0)) = P_CON_HASU_SHORIKUBUN_KIRISUTE Then %>切り捨て
+                             <% ElseIf CDbl(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_HASUSHORI_KUBUN,0)) = P_CON_HASU_SHORIKUBUN_SHISHAGONYU Then %>四捨五入
+                             <% Else %>切り上げ
+                             <% End If %>
                             <% End Select %>
                         </td>
                     </tr>
