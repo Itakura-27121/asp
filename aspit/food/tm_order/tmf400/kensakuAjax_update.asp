@@ -1400,16 +1400,12 @@ On Error Resume Next
     xSql = xSql & ",[消費税端数処理区分] =" & (apintShohizeiHasuShoriKubun + 1)
     Select Case apintShohizeiKeisanKubun
     Case 0
-    xSql = xSql & ",[消費税計算単位] = " & 1
+    xSql = xSql & ",[消費税計算単位] = 1 "
     Case 1
-    xSql = xSql & ",[消費税計算単位] = " & 3
+    xSql = xSql & ",[消費税計算単位] = 3 "
     Case Else
-    xSql = xSql & ",[消費税計算単位] = " & 2
+    xSql = xSql & ",[消費税計算単位] = 2 "
     End Select
-    'xSql = xSql & " WHEN 0 THEN 1 "
-    'xSql = xSql & " WHEN 1 THEN 3"
-    'xSql = xSql & " ELSE 2"
-    'xSql = xSql & " END"
     xSql = xSql & ",[請求書出力ﾊﾟﾀｰﾝ] ='" & apstrSeikyuSystemSyutsuryokuKubun &"'"
     xSql = xSql & ",[更新ﾕｰｻﾞID] ='" & apstrLogonUserId &"'"
     xSql = xSql & ",[更新日時] ='" & apstrWorkCreateDate &"'"
@@ -1418,12 +1414,15 @@ On Error Resume Next
     xSql = xSql & "  AND [請求書書式] = 0"
     xSql = xSql & "  AND [受取利用者区分] = 3"
     xSql = xSql & "  AND [受取階層1CD] = " & aplngLogonKigyoCd
+
+    'UPDATE実行
     xobjConn.execute xSql
     If err <> 0 Then
         'エラー
         xMessage = err.Description
-        Call csOutputLogTxt(err.number, "afUpdateToSeikyuDB_SeikyuHakkkoKobetsuSettei(kensakuAjax_update.asp):" & xMessage & "【SQL】" & xSql, "Error","MNT")
+        Call csOutputLogTxt(err.number, "afUpdateToSeikyuDB_SeikyuHakkkoKobetsuSettei(kensakuAjax_update.asp):" & xMessage & "【SQL】" & xSql, "Error","TMF400")
         Call csInsErrLog(2, xMessage & "【SQL】" & xSql)
+        apintResultCode = cfIIf(err, G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
         xobjConn.Close
         Set xobjConn = Nothing
         Exit Function
