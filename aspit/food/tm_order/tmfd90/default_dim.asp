@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 23.4.20   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '*              : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*              : Rev 24.02.21  V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285）by メーダーヴィ
+'*              : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '************************************************************************
 
 '【デバッグモードフラグ】※food/common/const.aspで定義
@@ -163,4 +164,11 @@ Dim apstrPdfName                'PDFファイル名
 Dim apblnTenpogotoTankaUseKubunFlg
 '【M_FTP企業管理_新の存在可否(店舗毎単価使用区分表示用)】
 Dim apblnFTPKigyoKanriNewFlg
+
+'【M_請求発行個別設定取得用】
+Dim aplngSeikyu_Setting         '取得レコード件数(請求発行個別設定)
+Dim aparrSeikyu_Setting()       '請求DB取得値保存用配列(請求発行個別設定)
+
+'【M_仕入先営業所取得用】
+Dim aparrShiiresakiEigyousyo_Setting     'M_仕入先営業所のカウント数保存用
 %>
