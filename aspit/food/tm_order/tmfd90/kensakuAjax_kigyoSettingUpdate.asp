@@ -15,6 +15,7 @@ Response.Clear()
 '*  備考        : 
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) 消費税率区分追加 by 田原
+'*              : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '************************************************************************
 
     '--------------------------------------------------------
@@ -52,6 +53,11 @@ Response.Clear()
     aplngKigyoKigyoEigyoshoKbn              = apRequestDataMap.GetLng("idKigyoEigyoshoKbn", P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)
     aplngKigyoSyukkaDataAutoSyokuzaiCdKbn   = apRequestDataMap.GetLng("idSyukkaDataAutoSyokuzaiCdKbn", P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)
     apintTaxRateKubun                       = apRequestDataMap.GetLng("idDaihyoTaxRateKbn", P_CON_KIGYO_SETTING_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_BASE_CONFORM)
+    apintSetteiKengenKubun                  = apRequestDataMap.GetInt("intSetteiKengenKubun",P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO)
+    apintShohizeiKubun                      = apRequestDataMap.GetInt("selShohizeiKubun",P_CON_SHOHIZEI_KUBUN_SOTOZEI)
+    apintShohizeiKeisanKubun                = apRequestDataMap.GetInt("selShohizeiKeisanKubun",P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO)
+    apstrSeikyuSystemSyutsuryokuKubun       = apRequestDataMap.GetStr("strSeikyuSystemSyutsuryokuKubun")
+    apintShohizeiHasuShoriKubun             = apRequestDataMap.GetInt("selShohizeiHasuShoriKubun",P_CON_HASU_SHORIKUBUN_KIRISUTE)
 
     ' 請求先情報タブPOST値
     aplngKigyoSakiNameDisplayKbn            = apRequestDataMap.GetLng("idSakiNameDisplayKbn", P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)
@@ -221,6 +227,7 @@ Function afMainTransLogic()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : 
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '************************************************************************
 
     afMainTransLogic = False
@@ -302,6 +309,22 @@ Function afMainTransLogic()
             Exit Function
         End If
     End If
+
+       '--------------------------------------------------------
+       ' M_企業仕入先 更新
+       '--------------------------------------------------------
+       '更新
+       If Not afUpdateTable_KigyoShiiresaki() Then
+           Exit Function
+       End If
+
+       '--------------------------------------------------------
+       ' M_請求書発行個別設定  更新
+       '--------------------------------------------------------
+       '更新
+       If Not afUpdateToSeikyuDB_SeikyuHakkkoKobetsuSettei() Then
+           Exit Function
+       End If
 
     aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
     
@@ -427,6 +450,134 @@ Function afUpdateTorihikiSrtting()
     
     afUpdateTorihikiSrtting = True
     
+End Function
+
+Function afUpdateTable_KigyoShiiresaki()
+'************************************************************************
+'*  関数名      : Function afUpdateTable_KigyoShiiresaki
+'*  機能概要    : M_企業仕入先の更新
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xRcdCount
+    Dim xResultCode
+
+    afUpdateTable_KigyoShiiresaki = False
+
+    '--------------------------------------------------------
+    ' M_企業仕入先のUpdate
+    '--------------------------------------------------------
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "UPDATE [M_企業仕入先] SET "
+    xSql = xSql & " [消費税区分] = ?  "
+    Call xParameterList.AddNumeric(apintShohizeiKubun, 1, 0)                '消費税区分       , numeric(1, 0)
+    xSql = xSql & ",[消費税計算区分] = ?  "
+    Call xParameterList.AddNumeric(apintShohizeiKeisanKubun, 1, 0)          '消費税計算区分   , numeric(1, 0)
+    xSql = xSql & ",[消費税端数処理区分] = ?  "
+    Call xParameterList.AddNumeric(apintShohizeiHasuShoriKubun, 1, 0)       '消費税端数端数処理区分 , numeric(1, 0)
+    xSql = xSql & ",[請求システム出力区分] = ? "
+    Call xParameterList.AddVarchar(apstrSeikyuSystemSyutsuryokuKubun, 1)    '請求システム出力区分 , varchar(1)
+    xSql = xSql & ",[請求出力計算設定権限区分] = ? "
+    Call xParameterList.AddNumeric(apintSetteiKengenKubun, 1, 0)            '請求出力計算設定権限区分 , numeric(1,0)
+    xSql = xSql & ",[ﾕｰｻﾞID] = ?  "
+    Call xParameterList.AddVarchar(apstrLogonUserId,8)                      'ﾕｰｻﾞID           , varchar(8)
+    xSql = xSql & ",[更新日付] = ? "
+    Call xParameterList.AddVarchar(apstrWorkCreateDate,19)                  '更新日時         , varchar(19)
+
+    xSql = xSql & " WHERE   [企業CD] = ? "
+    xSql = xSql & "   AND [仕入先CD] = ? "
+    Call xParameterList.AddNumeric(aplngSelectedKigyoCode, 8,0)   '企業CD  , numeric(8, 0)
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0) '仕入先CD, numeric(8, 0)
+
+    'UPDATE実行
+    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xRcdCount, "afUpdateTable_KigyoShiiresaki(kensakuAjax_KigyoSettingUpdate.asp)", agstrLogName, agblnDebugMode)
+    If xResultCode <> SQL_SUCCESS Then
+        Call csInsLog_Param(1,xSql,xParameterList,0)
+        aplngResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = Nothing
+        Exit Function
+    End If
+
+    Call csInsLog_Param(1,xSql,xParameterList,xRcdCount)
+
+    Set xParameterList = Nothing
+
+    afUpdateTable_KigyoShiiresaki = True
+End Function
+
+Function afUpdateToSeikyuDB_SeikyuHakkkoKobetsuSettei()
+'************************************************************************
+'*  関数名      : Function afUpdateToSeikyuDB_SeikyuHakkkoKobetsuSettei()
+'*  機能概要    : 請求DBのM_請求書発行個別設定の更新
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'************************************************************************
+Dim xSql
+Dim xMessage
+Dim xobjConn
+
+    afUpdateToSeikyuDB_SeikyuHakkkoKobetsuSettei = False
+
+On Error Resume Next
+    '・DB接続
+    Set xobjConn = CreateObject("ADODB.Connection")
+    xobjConn.Provider = "SQLOLEDB"
+    xobjConn.ConnectionString = DB_CONNECTSTRING_MSSQL_SEIKYU
+    xobjConn.Open
+    If err <> 0 Then
+        'DB接続失敗
+        Call csOutputLogTxt(err.number, "afUpdateToSeikyuDB_SeikyuHakkkoKobetsuSettei(kensakuAjax_KigyoSettingUpdate.asp):DB接続失敗:" & xMessage, "Error","TMFD90")
+        Exit Function
+    End If
+
+    '--------------------------------------------------------
+    ' M_請求書発行個別設定のUPDATE
+    '--------------------------------------------------------
+    'SQL文
+    xSql = "UPDATE [dbo].[M_請求書発行個別設定] SET"
+    xSql = xSql & " [消費税計算区分] =" & apintShohizeiKubun
+    xSql = xSql & ",[消費税端数処理区分] =" & (apintShohizeiHasuShoriKubun + 1)
+    Select Case apintShohizeiKeisanKubun
+    Case 0
+    xSql = xSql & ",[消費税計算単位] = 1 "
+    Case 1
+    xSql = xSql & ",[消費税計算単位] = 3 "
+    Case Else
+    xSql = xSql & ",[消費税計算単位] = 2 "
+    End Select
+    xSql = xSql & ",[請求書出力ﾊﾟﾀｰﾝ] ='" & apstrSeikyuSystemSyutsuryokuKubun &"'"
+    xSql = xSql & ",[更新ﾕｰｻﾞID] ='" & apstrLogonUserId &"'"
+    xSql = xSql & ",[更新日時] ='" & apstrWorkCreateDate &"'"
+    xSql = xSql & "  WHERE [利用者区分] = 2"
+    xSql = xSql & "  AND [階層1CD] = " & aplngLogonShiiresakiCd
+    xSql = xSql & "  AND [請求書書式] = 0"
+    xSql = xSql & "  AND [受取利用者区分] = 3"
+    xSql = xSql & "  AND [受取階層1CD] = " & aplngSelectedKigyoCode
+
+    'UPDATE実行
+    xobjConn.execute xSql
+    If err <> 0 Then
+        'エラー
+        xMessage = err.Description
+        Call csOutputLogTxt(err.number, "afUpdateToSeikyuDB_SeikyuHakkkoKobetsuSettei(kensakuAjax_KigyoSettingUpdate.asp):" & xMessage & "【SQL】" & xSql, "Error","TMFD90")
+        Call csInsErrLog(2, xMessage & "【SQL】" & xSql)
+        apintResultCode = cfIIf(err, G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        xobjConn.Close
+        Set xobjConn = Nothing
+        Exit Function
+    End If
+    xobjConn.Close
+    Set xobjConn = Nothing
+
+    afUpdateToSeikyuDB_SeikyuHakkkoKobetsuSettei = True
+
 End Function
 
 Function afInsertTorihikiSrtting()

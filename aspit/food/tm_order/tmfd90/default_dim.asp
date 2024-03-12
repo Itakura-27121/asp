@@ -114,6 +114,11 @@ Dim aplngKigyoNKaUseKbn
 Dim aplngKigyoKigyoEigyoshoKbn
 Dim aplngKigyoSyukkaDataAutoSyokuzaiCdKbn
 Dim apintTaxRateKubun
+Dim apintSetteiKengenKubun
+Dim apintShohizeiKubun
+Dim apintShohizeiKeisanKubun
+Dim apstrSeikyuSystemSyutsuryokuKubun
+Dim apintShohizeiHasuShoriKubun
 
 ' ¿‹æî•ñƒ^ƒuPOST’l
 Dim aplngKigyoSakiNameDisplayKbn
