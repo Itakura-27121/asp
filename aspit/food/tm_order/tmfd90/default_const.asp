@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 23.4.20   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '*              : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*              : Rev 24.02.21  V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285）by メーダーヴィ
+'*              : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '************************************************************************
 
 '【画面別固有情報のSpecificInfoオブジェクト】
@@ -258,6 +259,8 @@ Const P_CON_KIGYO_SETTING_DATA_INDEX_TAX_CALC_KBN = 21                      ' 消
 Const P_CON_KIGYO_SETTING_DATA_INDEX_TAX_KBN = 22                           ' 消費税区分
 Const P_CON_KIGYO_SETTING_DATA_INDEX_TAX_HASU_DIGIT = 23                    ' 消費税端数桁数
 Const P_CON_KIGYO_SETTING_DATA_INDEX_TAX_HASU_EXEC_KBN = 24                 ' 消費税端数処理区分
+Const P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN = 75                 ' 請求出力計算設定権限区分
+Const P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYU_SYSTEM_SYUTSURYOKU_KBN = 76     ' 請求システム出力区分
 ' 請求先情報タブ
 Const P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_NAME_DISPLAY_KBN = 25             ' 企業名表示区分
 Const P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_NAME = 26                         ' 表示企業名称
@@ -326,6 +329,34 @@ Const P_CON_KIGYO_SETTING_DATA_VALUE_FTP_ASPIT = 1                          ' FT
 Const P_CON_KIGYO_SETTING_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_BASE_CONFORM = -1 '基本設定に準拠する
 Const P_CON_KIGYO_SETTING_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_KEIGEN = 0        '軽減税率
 Const P_CON_KIGYO_SETTING_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_HYOZYUN = 1       '標準税率
+
+'請求出力計算設定権限区分
+Const P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO = 1       '企業
+Const P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI = 2  '仕入先
+
+'消費税区分
+Const P_CON_SHOHIZEI_KUBUN_SOTOZEI = 0          '外税
+Const P_CON_SHOHIZEI_KUBUN_UCHIZEI = 1          '内税
+Const P_CON_SHOHIZEI_KUBUN_HIKAZEI = 2          '非課税
+
+'消費税計算区分
+Const P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO  = 0          '企業請求単位
+Const P_CON_SHOHIZEI_KEISAN_KUBUN_DENPYO = 1          '伝票請求単位
+Const P_CON_SHOHIZEI_KEISAN_KUBUN_TENPO  = 2          '店舗請求単位
+Const P_CON_SHOHIZEI_KEISAN_KUBUN_BUMON  = 3          '部門請求単位
+
+'請求システム出力区分
+Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_A = "A"   'A：発行先企業
+Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_B = "B"   'B：発行先企業>発行先店舗
+Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_C = "C"   'C：発行先企業>発行先店舗>発行先部門
+Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_D = "D"   'D：発行元営業所>発行先企業
+Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_E = "E"   'E：発行元営業所>発行先企業>発行先店舗
+Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_F = "F"   'F：発行元営業所>発行先企業>発行先店舗>発行先部門
+
+'消費税端数処理区分
+Const P_CON_HASU_SHORIKUBUN_KIRISUTE     = 0       '切り捨て
+Const P_CON_HASU_SHORIKUBUN_SHISHAGONYU  = 1       '四捨五入
+Const P_CON_HASU_SHORIKUBUN_KIRIAGE      = 2       '切り上げ
 
 
 ' 請求先情報タブ

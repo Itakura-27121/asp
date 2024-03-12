@@ -16,6 +16,7 @@ Response.Clear()
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) by 田原
 '*              : Rev 23.4.17   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
+'*              : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '************************************************************************
     Dim apBlnUseNewJyuhacchuFlg
     '--------------------------------------------------------
@@ -73,6 +74,7 @@ Sub asAjaxSearchMain()
 '*  備考        : 
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 23.4.17   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
+'*              : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '************************************************************************
     
     '--------------------------------------------------------
@@ -105,6 +107,20 @@ Sub asAjaxSearchMain()
     If apstrSourceId = "" And apMeisaiDBResult.RecordCnt = 0 Then
     
         aplngResultCode = G_CON_RESULT_CODE_NO_DATA
+    End If
+
+    '--------------------------------------------------------
+    ' データ取得処理(M_請求書発行個別設定)
+    '--------------------------------------------------------
+    If Not afCheckSeikyuInfoList() Then
+        Exit Sub
+    End If
+
+    '--------------------------------------------------------
+    ' データ取得処理(M_仕入先営業所)
+    '--------------------------------------------------------
+    If Not afGetShiiresakiEigyousyoCount() Then
+        Exit Sub
     End If
 
     '--------------------------------------------------------
@@ -337,31 +353,15 @@ Function afGetKigyoSettingData()
     xSql = xSql & "          WHEN 4 THEN '相殺' "
     xSql = xSql & "          ELSE '' "
     xSql = xSql & "          END AS 支払方法 "                       '20
-    xSql = xSql & "     ,CASE (CASE WHEN M_企業仕入先.消費税計算区分 IS NULL THEN M_企業.消費税計算区分 ELSE M_企業仕入先.消費税計算区分 END) "
-    xSql = xSql & "          WHEN 0 THEN '企業請求単位' "
-    xSql = xSql & "          WHEN 1 THEN '伝票単位' "
-    xSql = xSql & "          WHEN 2 THEN '店舗請求単位' "
-    xSql = xSql & "          WHEN 3 THEN '部門請求単位' "
-    xSql = xSql & "          ELSE '' "
-    xSql = xSql & "          END AS 消費税計算区分 "                 '21  
-    xSql = xSql & "     ,CASE (CASE WHEN M_企業仕入先.消費税区分 IS NULL THEN M_企業.消費税区分 ELSE M_企業仕入先.消費税区分 END) "
-    xSql = xSql & "          WHEN 0 THEN '外税' "
-    xSql = xSql & "          WHEN 1 THEN '内税' "
-    xSql = xSql & "          WHEN 2 THEN '非課税' "
-    xSql = xSql & "          ELSE '' "
-    xSql = xSql & "          END AS 消費税区分 "                     '22
+    xSql = xSql & "     ,[M_企業仕入先].[消費税計算区分] AS 消費税計算区分 " '21
+    xSql = xSql & "     ,[M_企業仕入先].[消費税区分] AS 消費税区分 "         '22
     xSql = xSql & "     ,CASE (CASE WHEN M_企業仕入先.消費税端数桁数 IS NULL THEN M_企業.消費税端数桁数 ELSE M_企業仕入先.消費税端数桁数 END) "
     xSql = xSql & "          WHEN 1 THEN '1円' "
     xSql = xSql & "          WHEN 2 THEN '10円' "
     xSql = xSql & "          WHEN 3 THEN '100円' "
     xSql = xSql & "          ELSE '' "
-    xSql = xSql & "          END AS 消費税端数桁数 "                 '23
-    xSql = xSql & "     ,CASE (CASE WHEN M_企業仕入先.消費税端数処理区分 IS NULL THEN M_企業.消費税端数処理区分 ELSE M_企業仕入先.消費税端数処理区分 END) "
-    xSql = xSql & "          WHEN 0 THEN '切り捨て' "
-    xSql = xSql & "          WHEN 1 THEN '四捨五入' "
-    xSql = xSql & "          WHEN 2 THEN '切り上げ' "
-    xSql = xSql & "          ELSE '' "
-    xSql = xSql & "          END AS 消費税端数処理区分 "             '24
+    xSql = xSql & "          END AS 消費税端数桁数 "                                 '23
+    xSql = xSql & "     ,[M_企業仕入先].[消費税端数処理区分] AS 消費税端数処理区分 " '24
     ' ------------------請求先情報
     xSql = xSql & "     ,ISNULL(M_取引設定.企業表示区分, 1) AS 企業名表示区分 "                               '25
     xSql = xSql & "     ,ISNULL(M_取引設定.企業表示名称, M_企業.企業名称) AS 表示企業名称 "                   '26
@@ -429,7 +429,10 @@ Function afGetKigyoSettingData()
     xSql = xSql & "     ,CASE WHEN M_企業仕入先.店舗毎単価使用区分 = 0 THEN '使用しない' "
     xSql = xSql & "           WHEN M_企業仕入先.店舗毎単価使用区分 = 1 THEN '使用する' "
     xSql = xSql & "           ELSE '使用しない' "
-    xSql = xSql & "     END AS 店舗毎単価使用区分 "                                                                     '74
+    xSql = xSql & "     END AS 店舗毎単価使用区分 "                                                                    '74
+    '請求書システムへのマスタ同期分 
+    xSql = xSql & "    ,[M_企業仕入先].[請求出力計算設定権限区分] AS 設定権限区分 "        '75
+    xSql = xSql & "    ,[M_企業仕入先].[請求システム出力区分] AS 請求システム出力区分 "    '76
     xSql = xSql & " FROM "
     xSql = xSql & "     M_企業 "
     xSql = xSql & " LEFT JOIN "
@@ -484,6 +487,100 @@ Function afGetKigyoSettingData()
     afGetKigyoSettingData = True
     
 End Function
+%>
+
+<%
+Function afCheckSeikyuInfoList()
+'************************************************************************
+'*  関数名      : Function afCheckSeikyuInfoList
+'*  機能概要    : M_請求書発行個別設定より必要情報を取得
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*              : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xResultCode
+    Dim xSystemDate
+    xSystemDate = LEFT(cfSetDatetime(),10)
+    
+    afCheckSeikyuInfoList = False
+    
+    Set xParameterList = New ParameterList
+    
+    'SQL文(表示用リスト取得)
+    xSql = ""
+    xSql = xSql & " SELECT * FROM " & LINK_SERVER_SEIKYU & "[M_請求書発行個別設定] WITH(NOLOCK)"
+
+    xSql = xSql & " WHERE [M_請求書発行個別設定].[利用者区分] = 2 "
+    xSql = xSql & "   AND [M_請求書発行個別設定].[階層1CD] = ? "
+    xSql = xSql & "   AND [M_請求書発行個別設定].[請求書書式] = 0 "
+    xSql = xSql & "   AND [M_請求書発行個別設定].[受取利用者区分] = 3 "
+    xSql = xSql & "   AND [M_請求書発行個別設定].[受取階層1CD] = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 18,0) '階層1CD, numeric(18, 0)
+    Call xParameterList.AddNumeric(aplngSelectedKigyoCode, 18,0) '受取階層1CD, numeric(18, 0)
+    
+    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, aplngSeikyu_Setting, aparrSeikyu_Setting, "afCheckSeikyuInfoList(kensakuLoad_registLayser.asp)", agstrLogName, agblnDebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+
+    Case SQL_DATA_NONE
+        Erase aparrSeikyu_Setting
+    Case Else
+        'SQL_NG
+        apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+
+    Set xParameterList = Nothing
+    
+    afCheckSeikyuInfoList = True
+    
+End Function    
+%>
+
+<%
+Function afGetShiiresakiEigyousyoCount()
+'************************************************************************
+'*  関数名      : Function afGetShiiresakiEigyousyoCount
+'*  機能概要    : M_仕入先営業所より必要情報を取得
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'************************************************************************
+
+    Dim xSql
+    Dim xParameterList
+    Dim xResultCode
+    
+    afGetShiiresakiEigyousyoCount = False
+    
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & " SELECT COUNT(*) FROM [M_仕入先営業所]"               
+    xSql = xSql & " WHERE [M_仕入先営業所].[仕入先CD] = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0) '仕入先CD, numeric(8, 0)    
+    
+    xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, aparrShiiresakiEigyousyo_Setting, "afGetShiiresakiEigyousyoCount(kensakuAjax_registLayer.asp)", agstrLogName, agblnDebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        aparrShiiresakiEigyousyo_Setting = CLng(aparrShiiresakiEigyousyo_Setting) 
+    Case Else
+        'SQL_NG
+        apintResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+
+    Set xParameterList = Nothing
+
+    afGetShiiresakiEigyousyoCount = True
+    
+End Function    
 %>
 
 <%
@@ -590,6 +687,7 @@ Sub asCreateHtml_KigyoSettingSearch()
 '*  備考        : 
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) 代表消費税率区分,消費税計算方法切替月度,消費税計算方法区分,適格請求書発行事業者登録番号出力区分追加 by田原
+'*              : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '************************************************************************
     Dim xMessageHacchuKbn
     Dim xMessageHacchuKbnBody1
@@ -1187,24 +1285,6 @@ Sub asCreateHtml_KigyoSettingSearch()
         </tr>
         <tr>
             <td class="cell_header">
-                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_TaxCalcKbn')">
-                    消費税計算区分
-                </span>
-            </td>
-            <td class="cell_field" nowrap>
-                    <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_CALC_KBN,0)) %>
-            </td>
-        </tr>
-        <tr>
-            <td class="cell_header">
-                消費税区分
-            </td>
-            <td class="cell_field" nowrap>
-                    <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_KBN,0)) %>
-            </td>
-        </tr>
-        <tr>
-            <td class="cell_header">
                 代表消費税率区分
             </td>
             <td class="cell_field" nowrap>
@@ -1234,19 +1314,161 @@ Sub asCreateHtml_KigyoSettingSearch()
 
         </tr>
         <tr>
-            <td class="cell_header">
-                消費税端数桁数
-            </td>
-            <td class="cell_field" nowrap>
-                    <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_HASU_DIGIT,0)) %>
+            <td class="cell_header" rowspan="2">
+                請求書出力・計算設定
             </td>
         </tr>
         <tr>
-            <td class="cell_header">
-                消費税端数処理区分
-            </td>
-            <td class="cell_field" nowrap>
-                    <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_HASU_EXEC_KBN,0)) %>
+            <td>
+                <table style="width: 100.8%; margin: -1.5px -2px -2px -2px;">
+                    <tr>
+                        <td class="cell_header">設定権限区分
+                        </td>
+                        <td class="cell_field" nowrap>
+                            <% '管理者ログオンの場合、ラジオボタン表示%>
+                            <% If apblnIsAspit Then %>
+                            <label for="intSetteiKengenKubunKigyo<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>">
+                                <input type="radio" name="intSetteiKengenKubun"
+                                    id="intSetteiKengenKubunKigyo<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>"
+                                    value="<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>"
+                                    <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0), P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO)) %> />企業
+                            </label>
+                            <label for="intSetteiKengenKubunShiiresaki<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI) %>">
+                                <input type="radio" name="intSetteiKengenKubun"
+                                    id="intSetteiKengenKubunShiiresaki<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI) %>"
+                                    value="<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI) %>"
+                                    <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0), P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI)) %> />仕入先
+                            </label>
+                            <% '管理者以外のログオンの場合、ラベル表示%>
+                            <% Else %>
+                             <input id="intSetteiKengenKubun" type="hidden" name="intSetteiKengenKubun" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN, 0)) %>" />
+                             <% If CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN, 0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO Then %>企業
+                             <% Else %>仕入先
+                             <% End If %>
+                            <% End If %>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="cell_header">消費税区分
+                        </td>
+                        <td class="cell_field" nowrap>
+                            <% 'cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_KBN,0)) %>
+                            <% '設定権限区分が 仕入先の場合、セレクト表示 %>
+                            <% Select Case CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN, 0)) %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
+                            <select id="selShohizeiKubun" style="HEIGHT: 22px; WIDTH: 80px">
+                                <option value="<% cwStr(P_CON_SHOHIZEI_KUBUN_SOTOZEI) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_KBN,0), P_CON_SHOHIZEI_KUBUN_SOTOZEI)) %>>外税</option>
+                                <option value="<% cwStr(P_CON_SHOHIZEI_KUBUN_UCHIZEI) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_KBN,0), P_CON_SHOHIZEI_KUBUN_UCHIZEI)) %>>内税</option>
+                                <option value="<% cwStr(P_CON_SHOHIZEI_KUBUN_HIKAZEI) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_KBN,0), P_CON_SHOHIZEI_KUBUN_HIKAZEI)) %>>非課税</option>
+                            </select>
+                            <% '設定権限区分が 企業の場合、ラベル表示 %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
+                            <input id="selShohizeiKubun" type="hidden" name="selShohizeiKubun" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_KBN,0)) %>" />
+                             <% If CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_KBN,0)) = P_CON_SHOHIZEI_KUBUN_SOTOZEI Then %>外税
+                             <% ElseIf CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_KBN,0)) = P_CON_SHOHIZEI_KUBUN_UCHIZEI Then %>内税
+                             <% Else %>非課税
+                             <% End If %>
+                            <% End Select %>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="cell_header">
+                            <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_TaxCalcKbn')">
+                                消費税計算区分
+                            </span>
+                        </td>
+                        <td class="cell_field" nowrap>
+                            <% '設定権限区分が 仕入先の場合、セレクト表示 %>
+                            <% Select Case CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN, 0)) %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
+                            <select id="selShohizeiKeisanKubun" style="HEIGHT: 22px; WIDTH: 110px" onchange="asShohizeiKeisanKubunChange();">
+                                <option value="<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_CALC_KBN,0), P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO)) %>>企業請求単位</option>
+                                <option value="<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_TENPO) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_CALC_KBN,0), P_CON_SHOHIZEI_KEISAN_KUBUN_TENPO)) %>>店舗請求単位</option>
+                                <option value="<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_BUMON) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_CALC_KBN,0), P_CON_SHOHIZEI_KEISAN_KUBUN_BUMON)) %>>部門請求単位</option>
+                                <option value="<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_DENPYO) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_CALC_KBN,0), P_CON_SHOHIZEI_KEISAN_KUBUN_DENPYO)) %>>伝票単位</option>
+                            </select>
+                            <% '設定権限区分が 企業の場合、ラベル表示 %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
+                            <input id="selShohizeiKeisanKubun" type="hidden" name="selShohizeiKeisanKubun" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_CALC_KBN,0)) %>" />
+                             <% If CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_CALC_KBN,0)) = P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO Then %>企業請求単位
+                             <% ElseIf CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_CALC_KBN,0)) = P_CON_SHOHIZEI_KEISAN_KUBUN_TENPO Then %>店舗請求単位
+                             <% ElseIf CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_CALC_KBN,0)) = P_CON_SHOHIZEI_KEISAN_KUBUN_BUMON Then %>部門請求単位
+                             <% Else %>伝票単位
+                             <% End If %>
+                            <% End Select %>
+                        </td>
+                    </tr>
+                    <tr>
+                        <%'請求DB. [M_請求書発行個別設定] に該当する企業・仕入先のレコードが存在する場合 %>
+                        <%If aplngSeikyu_Setting = 1 then %>
+                        <td class="cell_header" >
+                            請求システム出力区分
+                        </td>
+                        <%End if %>
+                        <%'請求DB. [M_請求書発行個別設定] に該当する企業・仕入先のレコードが存在しない場合 %>
+                        <%If aplngSeikyu_Setting = 0 then %>
+                        <td class="cell_field" nowrap hidden>
+                            <select id="strSeikyuSystemSyutsuryokuKubun" style="HEIGHT: 22px; WIDTH: 180px">
+                                <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_A) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYU_SYSTEM_SYUTSURYOKU_KBN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_A)) %> data-val='["0","1"]'>A：発行先企業</option>
+                                <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_B) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYU_SYSTEM_SYUTSURYOKU_KBN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_B)) %> data-val='["2"]'>B：発行先企業>発行先店舗</option>
+                                <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_C) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYU_SYSTEM_SYUTSURYOKU_KBN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_C)) %> data-val='["3"]'>C：発行先企業>発行先店舗>発行先部門</option>
+                            </select>
+                        </td>
+                        <%'請求DB. [M_請求書発行個別設定] に該当する企業・仕入先のレコードが存在する場合 %>
+                        <%Else %>
+                        <td class="cell_field" nowrap>
+                            <% '設定権限区分が 仕入先の場合、セレクト表示 %>
+                            <% Select Case CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN, 0)) %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
+                            <select id="strSeikyuSystemSyutsuryokuKubun" style="HEIGHT: 22px; WIDTH: 180px" >
+                                <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_A) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYU_SYSTEM_SYUTSURYOKU_KBN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_A)) %> data-val='["0","1"]'>A：発行先企業</option>
+                                <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_B) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYU_SYSTEM_SYUTSURYOKU_KBN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_B)) %> data-val='["2","1"]'>B：発行先企業>発行先店舗</option>
+                                <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_C) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYU_SYSTEM_SYUTSURYOKU_KBN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_C)) %> data-val='["3","1"]'>C：発行先企業>発行先店舗>発行先部門</option>
+                                <% '営業所マスタが存在する仕入先の場合、D～Fも表示%>
+                                <%If aparrShiiresakiEigyousyo_Setting >= 1 then%>
+                                <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_D) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYU_SYSTEM_SYUTSURYOKU_KBN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_D)) %> data-val='["0","1"]'>D：発行元営業所>発行先企業</option>
+                                <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_E) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYU_SYSTEM_SYUTSURYOKU_KBN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_E)) %> data-val='["2","1"]'>E：発行元営業所>発行先企業>発行先店舗</option>
+                                <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_F) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYU_SYSTEM_SYUTSURYOKU_KBN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_F)) %> data-val='["3","1"]'>F：発行元営業所>発行先企業>発行先店舗>発行先部門</option>
+                                <%End if %>
+                            </select>
+                            <% '設定権限区分が 企業の場合、ラベル表示 %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
+                            <input id="strSeikyuSystemSyutsuryokuKubun" type="hidden" name="strSeikyuSystemSyutsuryokuKubun" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYU_SYSTEM_SYUTSURYOKU_KBN,0)) %>" />
+                             <% If CStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYU_SYSTEM_SYUTSURYOKU_KBN,0)) = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_A Then %>A：発行先企業
+                             <% ElseIf CStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYU_SYSTEM_SYUTSURYOKU_KBN,0)) = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_B Then %>B：発行先企業>発行先店舗
+                             <% ElseIf CStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYU_SYSTEM_SYUTSURYOKU_KBN,0)) = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_C Then %>C：発行先企業>発行先店舗>発行先部門
+                             <% ElseIf CStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYU_SYSTEM_SYUTSURYOKU_KBN,0)) = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_D Then %>D：発行元営業所>発行先企業
+                             <% ElseIf CStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYU_SYSTEM_SYUTSURYOKU_KBN,0)) = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_E Then %>E：発行元営業所>発行先企業>発行先店舗
+                             <% Else %>F：発行元営業所>発行先企業>発行先店舗>発行先部門
+                             <% End If %>
+                            <% End Select %>
+                        </td>
+                        <%End if %>
+                    </tr>
+                    <tr>
+                        <td class="cell_header">
+                            消費税端数処理区分
+                        </td>
+                        <td class="cell_field" nowrap>
+                            <% '設定権限区分が 仕入先の場合、セレクト表示 %>
+                            <% Select Case CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN, 0)) %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
+                            <select id="selShohizeiHasuShoriKubun" style="HEIGHT: 22px; WIDTH: 80px">
+                                <option value="<% cwStr(P_CON_HASU_SHORIKUBUN_KIRISUTE) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_HASU_EXEC_KBN,0), P_CON_HASU_SHORIKUBUN_KIRISUTE)) %>>切り捨て</option>
+                                <option value="<% cwStr(P_CON_HASU_SHORIKUBUN_SHISHAGONYU) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_HASU_EXEC_KBN,0), P_CON_HASU_SHORIKUBUN_SHISHAGONYU)) %>>四捨五入</option>
+                                <option value="<% cwStr(P_CON_HASU_SHORIKUBUN_KIRIAGE) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_HASU_EXEC_KBN,0), P_CON_HASU_SHORIKUBUN_KIRIAGE)) %>>切り上げ</option>
+                            </select>
+                            <% '設定権限区分が 企業の場合、ラベル表示 %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
+                            <input id="Hidden5" type="hidden" name="selShohizeiHasuShoriKubun" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_HASU_EXEC_KBN,0)) %>" />
+                             <% If CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_HASU_EXEC_KBN,0)) = P_CON_HASU_SHORIKUBUN_KIRISUTE Then %>切り捨て
+                             <% ElseIf CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_HASU_EXEC_KBN,0)) = P_CON_HASU_SHORIKUBUN_SHISHAGONYU Then %>四捨五入
+                             <% Else %>切り上げ
+                             <% End If %>
+                            <% End Select %>
+                        </td>
+                    </tr>
+                </table>
             </td>
         </tr>
         <tr>
