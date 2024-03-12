@@ -243,9 +243,10 @@ Dim xResultCode
             xStr = xStr & "                                   WHERE ﾃｰﾌﾞﾙ名='VA_日報ﾃﾞｰﾀ') "
         End If
         If apTecPosUseFlg = 0 Then
-            xStr =xStr & afGetSqlWhereHiddenTecExclusiveItem()
+            'TEC専用項目(350（店内飲食合計内税抜）～372（テイクアウトのみ取引客数)を非表示にする
+            xStr =xStr & " AND " & P_CON_SQL_PARTS_HIDE_TEC_COLUMNS
         End If
-   End If
+    End If
     xStr = xStr & " ORDER BY ソート用, column_id"
 
     xResultCode = cfSelectArrayData_CPT(xStr, Nothing, rListCnt, rListTbl, "afGetColumnMotoList(default_Control.asp)" , apstrPGID, apblnDebugMode)
@@ -793,7 +794,8 @@ Function afGetCaluculateItemNameList(ByRef rListTbl(), ByRef rListCnt, ByVal vVi
             xSql = xSql & " ) "
         End If
         If apTecPosUseFlg = 0 Then
-            xSql =xSql & afGetSqlWhereHiddenTecExclusiveItem()
+            'TEC専用項目(350（店内飲食合計内税抜）～372（テイクアウトのみ取引客数)を非表示にする
+            xSql =xSql & " AND " & P_CON_SQL_PARTS_HIDE_TEC_COLUMNS
         End If
     ELSE
         xSql = xSql & " ) "
@@ -2312,22 +2314,6 @@ Function afGetTaishoTenpoSubQuery(vintFcMode,vstrLogonKigyoCd,vstrLogonUserId,vl
 
     afGetTaishoTenpoSubQuery = xSql
 
-End Function
-
-Function afGetSqlWhereHiddenTecExclusiveItem()
-'************************************************************************
-'*  関数名      : Function afGetSqlWhereHiddenTecExclusiveItem
-'*  機能概要    : TEC専用項目を非表示にするWHRER句
-'*  引数        : なし
-'*  戻り値      : クエリ
-'*  備考        :
-'*  更新履歴	: Rev 24.3.8   V2A9-964 売上日報データにTEC専用項目を追加する件（s-1276） 新規作成 by 白水
-'************************************************************************
-    Dim xStr
-    'column_id：350（店内飲食合計内税抜）～372（テイクアウトのみ取引客数）を除く
-    xStr = "   AND sys.columns.column_id NOT BETWEEN 350 AND 372 "
-
-    afGetSqlWhereHiddenTecExclusiveItem = xStr
 End Function
 
 %>

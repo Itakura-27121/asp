@@ -113,6 +113,9 @@ Const P_CON_CALC_JISSHI_KUBUN_AFTER_GROUPING  = 2 '集計後に計算(比率等)
 '出力件数規定
 Const P_CON_MAX_OUTPUT	= "400,000"
 
+'TEC専用項目(350（店内飲食合計内税抜）～372（テイクアウトのみ取引客数)を非表示にするSQL
+Const P_CON_SQL_PARTS_HIDE_TEC_COLUMNS = "sys.columns.column_id NOT BETWEEN 350 AND 372"
+
 '■変数宣言(毎回共通)
 Dim apstrSessionId			'セッションID
 Dim apstrCreateDate			'作成日時
