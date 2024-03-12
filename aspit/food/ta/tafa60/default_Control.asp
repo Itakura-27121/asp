@@ -15,6 +15,7 @@ Response.Charset = "Shift_JIS"
 '*                  : Rev 21.6.25  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '*                  : Rev 22.3.3   No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by tamura
 '*	             	: Rev 22.11.24  V2A9-372 クレジット会社別、金券別の売上データダウンロード機能追加（s-1163） by 中間
+'*	             	: Rev 24.3.8   V2A9-964 売上日報データにTEC専用項目を追加する件（s-1276） 新規作成 by 白水
 '************************************************************************
 
 
@@ -182,6 +183,7 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName)
 '*	更新履歴		: Rev 13.7.22  新規作成 by 佐藤
 '*  更新履歴		: Rev 16.8.18  計算式のSELECT文をUNION句に追加 by 藤本
 '*                  : Rev 21.6.25  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
+'*	             	: Rev 24.3.8   V2A9-964 売上日報データにTEC専用項目を追加する件（s-1276） 新規作成 by 白水
 '************************************************************************
 Dim xParameterList
 Dim xResultCode
@@ -240,6 +242,10 @@ Dim xResultCode
             xStr = xStr & "   AND sys.columns.name  NOT IN (SELECT 項目名 FROM MNT_売上基本_支払明細2非表示項目 WITH (NOLOCK) "
             xStr = xStr & "                                   WHERE ﾃｰﾌﾞﾙ名='VA_日報ﾃﾞｰﾀ') "
         End If
+        If apTecPosUseFlg = 0 Then
+            'TEC専用項目(350（店内飲食合計内税抜）～372（テイクアウトのみ取引客数)を非表示にする
+            xStr =xStr & " AND " & P_CON_SQL_PARTS_HIDE_TEC_COLUMNS
+        End If
     End If
     xStr = xStr & " ORDER BY ソート用, column_id"
 
@@ -262,6 +268,45 @@ Dim xResultCode
 
 	afGetColumnMotoList = True
 	
+End Function
+
+Function afGetTecPosUseCheck(ByVal vKigyoCD,ByVal vTenpoCD)
+'************************************************************************
+'*	関数名			: Function afGetTecPosUseCheck
+'*	機能概要		: TECPOS利用かどうかをチェック
+'*	引数			: ByVal vKigyoCD：対象企業CD
+'*	    			: ByVal vTenpoCD：対象店舗CD
+'*	戻り値			: True:正常時、False:異常時
+'*	備考			:
+'*  更新履歴	    : Rev 24.3.8   V2A9-964 売上日報データにTEC専用項目を追加する件（s-1276） 新規作成 by 白水
+'************************************************************************
+    Dim xSql
+    Dim rValue
+    afGetTecPosUseCheck = False
+	'SQL文
+	xSql = "SELECT"
+	xSql = xSql & " [POS種別] "
+	xSql = xSql & " FROM [M_売上ﾃﾞｰﾀ取込管理] WITH (NOLOCK) "
+	xSql = xSql & " WHERE [企業CD] = " & vKigyoCD
+    If apblnIsTenpo Then
+        xSql = xSql & " AND [店舗CD] IN (0," & vTenpoCD & ")"
+    End If 
+	xSql = xSql & " AND [POS種別] = 0"
+    	
+	Select Case cfGetSearchData(xSql, rValue, False)
+	Case SQL_NG
+		apstrMessage = MSG_ERR001
+		apstrDetail = "afGetTecPosUseCheck(pattern_Control.asp):" & err.Description & "【SQL】" & xSql
+		Call asErrorLogTxt(apstrDetail)
+		Exit Function
+	Case SQL_DATA_NONE
+		apTecPosUseFlg = 0
+	Case Else
+		'SQL_SUCCESS
+	    apTecPosUseFlg = 1
+	End Select
+    afGetTecPosUseCheck = True
+
 End Function
 
 Function afGetHihyojiFlg(ByVal xKigyoCD)
@@ -719,6 +764,7 @@ Function afGetCaluculateItemNameList(ByRef rListTbl(), ByRef rListCnt, ByVal vVi
 '*	備考			: tbf200(勤怠データダウンロード)より転用
 '*  更新履歴		: Rev 16.8.18  新規作成 by 藤本
 '*                  : Rev 21.6.25  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
+'*	             	: Rev 24.3.8   V2A9-964 売上日報データにTEC専用項目を追加する件（s-1276） 新規作成 by 白水
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -746,6 +792,10 @@ Function afGetCaluculateItemNameList(ByRef rListTbl(), ByRef rListCnt, ByVal vVi
             xSql = xSql & "                                                 WHERE ﾃｰﾌﾞﾙ名='VA_日報ﾃﾞｰﾀ') )"
         ELSE
             xSql = xSql & " ) "
+        End If
+        If apTecPosUseFlg = 0 Then
+            'TEC専用項目(350（店内飲食合計内税抜）～372（テイクアウトのみ取引客数)を非表示にする
+            xSql =xSql & " AND " & P_CON_SQL_PARTS_HIDE_TEC_COLUMNS
         End If
     ELSE
         xSql = xSql & " ) "
@@ -2265,4 +2315,5 @@ Function afGetTaishoTenpoSubQuery(vintFcMode,vstrLogonKigyoCd,vstrLogonUserId,vl
     afGetTaishoTenpoSubQuery = xSql
 
 End Function
+
 %>

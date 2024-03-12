@@ -16,6 +16,7 @@
 '*	備考			: 
 '*  更新履歴		: Rev 13.7.22  新規作成 by 佐藤
 '*  更新履歴		: Rev 16.8.18  No.16_021 売上データダウンロードの汎用項目追加（#218）by 藤本
+'*	             	: Rev 24.3.8   V2A9-964 売上日報データにTEC専用項目を追加する件（s-1276） 新規作成 by 白水
 '************************************************************************    
 
 Dim apPatternListTbl()			'パターンリスト
@@ -35,6 +36,7 @@ Dim apCaluculateItemNameCnt		'計算View項目数
 
 Dim apConvKbnListTbl()		'変換区分リスト
 Dim apConvKbnListCnt		'変換区分数
+Dim apTecPosUseFlg          'TECPOS利用フラグ（1：利用する　0：利用しない）
 
 Sub asPatternMain()
 '************************************************************************
@@ -43,6 +45,7 @@ Sub asPatternMain()
 '*	引数			: 無し
 '*	備考			:
 '*	更新履歴		: Rev 13.7.22  新規作成 by 佐藤
+'*	             	: Rev 24.3.8   V2A9-964 売上日報データにTEC専用項目を追加する件（s-1276） 新規作成 by 白水
 '************************************************************************
 
 	'DB接続
@@ -56,7 +59,13 @@ Sub asPatternMain()
 
     'ｻﾌﾞﾀｲﾄﾙ取得
 	apstrSubTitle = cfGetSubTitle(P_CON_SUB_TITLE_ID, P_CON_SUB_TITLE_NO_PATTERN, apstrPGID, apblnDebugMode)
-	
+
+	'TECPOS利用かどうかをチェック
+	If Not(afGetTecPosUseCheck(Session("WK_ComCd"), Session("WK_BrcCD"))) Then
+		Call cfCloseDatabase
+		Exit Sub
+	End If
+
 	Select Case Request("hidStep")
 	Case 2
 		'ステップ２：項目選択画面
