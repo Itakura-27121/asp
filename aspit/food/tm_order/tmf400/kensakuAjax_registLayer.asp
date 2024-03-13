@@ -505,7 +505,7 @@ Function afGetShiiresakiEigyousyoCount()
         aparrShiiresakiEigyousyo_Setting = CLng(aparrShiiresakiEigyousyo_Setting) 
     Case Else
         'SQL_NG
-        apintResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
         Set xParameterList = Nothing
         Exit Function
     End Select
