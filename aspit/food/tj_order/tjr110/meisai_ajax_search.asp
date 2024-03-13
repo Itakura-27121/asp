@@ -27,7 +27,7 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../../../food/common_t/vbs_order.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/vbs_sql_shokuzai.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/vbs_multidevice.asp"-->
-<!--#INCLUDE FILE="../../../food/common_t/maintenance_vbs.asp"-->
+
 <!--#INCLUDE FILE="../defaultConnection.asp"-->
 <!--#INCLUDE FILE="../tjr110/const.asp"-->
 <!--#INCLUDE FILE="../tjr110/default_vbs.asp"-->
@@ -42,7 +42,6 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 14.7.25  タイムアウトの不具合対応 by 福岡
 '*              : Rev 14.9.17  タイムアウトの不具合対応4 by 福岡
 '*              : Rev 14.10.3  ロケーション設定のJOIN条件変更(レスポンス改善) by 土井
-'*              : Rev 14.10.22 MonitorLog出力 by 西野
 '*              : Rev 24.1.10  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '************************************************************************
 	'■変数宣言
@@ -87,8 +86,6 @@ On Error Resume Next
 	' POSTされた値を取得
 	'--------------------------------------------------
 On Error GoTo 0
-
-    Call csMonitorLog("meisai_ajax_search.asp", "START")
 
 	Call asRequestDataSet()
 	'--------------------------------------------------------
@@ -147,7 +144,6 @@ On Error GoTo 0
 	'--------------------------------------------------
 	Call cfCloseDatabase
 	
-	Call csMonitorLog("meisai_ajax_search.asp", "END" & vbCrLf)
 
 Sub asRequestDataSet
 '************************************************************************
@@ -158,7 +154,6 @@ Sub asRequestDataSet
 '*  更新履歴    : Rev 14.1.14  新規作成 by 内田
 '************************************************************************
 	Dim xstrRequest
-	Call csMonitorLog("meisai_ajax_search.asp", "asRequestDataSet")
 	
 	'----------------------------------------------
 	'　セッション/システム値/初期値を取得
@@ -259,7 +254,6 @@ Function afIsExistsWorkData()
 	Dim xArrKigyoCD
 	
 	afIsExistsWorkData = False
-	Call csMonitorLog("meisai_ajax_search.asp", "afIsExistsWorkData1")
 	
 	Set xParameterList = New ParameterList
 	
@@ -298,14 +292,12 @@ Function afIsExistsWorkData()
         		xSql = xSql & ", ?"
             End If
             Call xParameterList.AddNumeric(Trim(xArrKigyoCD(xIdx)), 8, 0)		    '企業CD:Numeric(8, 0)
-            Call csMonitorLog("meisai_ajax_search.asp", "afIsExistsWorkData2")
 		Next
         xSql = xSql & ") "
 	Else
 	    '企業が選択有りの場合
 		xSql = xSql & "     WHERE 企業CD = ? "
         Call xParameterList.AddNumeric(xlngKigyoCD, 8, 0)		    '企業CD:Numeric(8, 0)
-        Call csMonitorLog("meisai_ajax_search.asp", "afIsExistsWorkData3")
 	End If
     xSql = xSql & "     ) AS VM_企業店舗食材 "
 	xSql = xSql & "      ON S_入出荷予定伝票HF.企業CD = VM_企業店舗食材.企業CD "
@@ -345,14 +337,12 @@ Function afIsExistsWorkData()
         		xSql = xSql & ", ?"
             End If
             Call xParameterList.AddNumeric(Trim(xArrKigyoCD(xIdx)), 8, 0)		    '企業CD:Numeric(8, 0)
-            Call csMonitorLog("meisai_ajax_search.asp", "afIsExistsWorkData4")
 		Next
         xSql = xSql & ") "
 	Else
 	    '企業が選択有りの場合
 		xSql = xSql & "   AND S_入出荷予定伝票HF.企業CD = ? "
         Call xParameterList.AddNumeric(xlngKigyoCD, 8, 0)		    '企業CD:Numeric(8, 0)
-        Call csMonitorLog("meisai_ajax_search.asp", "afIsExistsWorkData5")
 	End If
 
 	' 参照可能店舗を考慮する
@@ -360,30 +350,23 @@ Function afIsExistsWorkData()
     
     Select Case xlngTanaban
     Case 0      '選択無し
-        Call csMonitorLog("meisai_ajax_search.asp", "afIsExistsWorkData6")
     Case 99999  '未設定
 	    xSql = xSql & "   AND M_ﾛｹｰｼｮﾝ設定.棚番 Is Null "
-	    Call csMonitorLog("meisai_ajax_search.asp", "afIsExistsWorkData7")
     Case Else   '選択有
 	    xSql = xSql & "   AND M_ﾛｹｰｼｮﾝ設定.棚番 = ? "
         Call xParameterList.AddNumeric(xlngTanaban, 4, 0)		    '棚番:Numeric(4, 0)
-        Call csMonitorLog("meisai_ajax_search.asp", "afIsExistsWorkData8")
     End Select
 
     '配送ﾊﾟﾀｰﾝ選択ありの場合のみ条件追加
 	If xintHaisoPatternCD <> -999 Then
 		xSql = xSql & "   AND S_入出荷予定伝票ｻﾌﾞHF.配送ﾊﾟﾀｰﾝCD = ? "
         Call xParameterList.AddNumeric(xintHaisoPatternCD, 4, 0)	'配送ﾊﾟﾀｰﾝCD:Numeric(4, 0)
-        Call csMonitorLog("meisai_ajax_search.asp", "afIsExistsWorkData9")
 	End If
 
     'プレビュー(未出力)の場合のみ条件追加
 	If xintDenpyo = P_CON_DENPYO_YET Then
 		xSql = xSql & "   AND S_入出荷予定伝票発行HF.企業CD Is Null"
-		Call csMonitorLog("meisai_ajax_search.asp", "afIsExistsWorkData10")
 	End If
-	
-	Call csSQLMonitorLog("meisai_ajax_search.asp", "afIsExistsWorkData", xSql, xParameterList)
 	
 	Select Case cfMkArraySearchData_Param(xSql, xParameterList, xTempCnt, xTempTbl, "afIsExistsWorkData(meisai_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
 	Case SQL_NG
@@ -420,7 +403,7 @@ Function afInsertWorkData()
 	Dim xUpdCnt
 
 	afInsertWorkData = False
-	Call csMonitorLog("meisai_ajax_search.asp", "afInsertWorkData1")
+	
 	Set xParameterList = New ParameterList
 
 	'タイムアウト時間を60に変更
@@ -491,11 +474,9 @@ Function afInsertWorkData()
 	If ((xintJyoken <> P_CON_JYOKEN_TENPO) And (xintOutPutKbn = P_CON_OUTPUTKBN_KIGYOALL)) = False Then
 		xSql = xSql & "     , S_入出荷予定伝票HF.企業CD "
 		xSql = xSql & "     , 企業略称 "
-		Call csMonitorLog("meisai_ajax_search.asp", "afInsertWorkData2")
 	Else
 		xSql = xSql & "     , 0 "
 		xSql = xSql & "     , '' "
-		Call csMonitorLog("meisai_ajax_search.asp", "afInsertWorkData3")
 	End If
 
     '店舗CD・店舗名称
@@ -503,11 +484,9 @@ Function afInsertWorkData()
 	If (xintJyoken = P_CON_JYOKEN_TENPO) Or (xintOutPutKbn = P_CON_OUTPUTKBN_TENPO) Then
 		xSql = xSql & "     , S_入出荷予定伝票HF.店舗CD "
 		xSql = xSql & "     , M_店舗.店舗名称 "
-		Call csMonitorLog("meisai_ajax_search.asp", "afInsertWorkData4")
 	Else
 		xSql = xSql & "     , 0 "
 		xSql = xSql & "     , '' "
-		Call csMonitorLog("meisai_ajax_search.asp", "afInsertWorkData5")
 	End If
 
     '大分類CD・大分類名称
@@ -515,11 +494,9 @@ Function afInsertWorkData()
 	If (xintJyoken = P_CON_JYOKEN_BUNRUI) Then
 		xSql = xSql & "     , ISNULL(VM_企業店舗食材.大分類CD, 0)  "
 		xSql = xSql & "     , ISNULL(M_大分類.大分類名称, '') "
-		Call csMonitorLog("meisai_ajax_search.asp", "afInsertWorkData6")
 	Else
 		xSql = xSql & "     , 0 "
 		xSql = xSql & "     , '' "
-		Call csMonitorLog("meisai_ajax_search.asp", "afInsertWorkData7")
 	End If
 
     '棚番・ﾛｹｰｼｮﾝ名称・棚番表示順
@@ -528,12 +505,10 @@ Function afInsertWorkData()
 		xSql = xSql & "     , CASE WHEN M_ﾛｹｰｼｮﾝ.棚番 IS NULL       THEN 0          ELSE M_ﾛｹｰｼｮﾝ.棚番 END "
 		xSql = xSql & "     , CASE WHEN M_ﾛｹｰｼｮﾝ.ﾛｹｰｼｮﾝ名称 IS NULL THEN '設定無し' ELSE M_ﾛｹｰｼｮﾝ.ﾛｹｰｼｮﾝ名称 END "
 		xSql = xSql & "     , CASE WHEN M_ﾛｹｰｼｮﾝ.表示順 IS NULL     THEN 99999      ELSE M_ﾛｹｰｼｮﾝ.表示順 END "
-		Call csMonitorLog("meisai_ajax_search.asp", "afInsertWorkData8")
 	Else
 		xSql = xSql & "     , 0 "
 		xSql = xSql & "     , '' "
 		xSql = xSql & "     , 0 "
-		Call csMonitorLog("meisai_ajax_search.asp", "afInsertWorkData9")
 	End If
 
     'ﾛｹｰｼｮﾝ区分
@@ -550,7 +525,6 @@ Function afInsertWorkData()
 ' Upd -S- Rev 14.9.17
 '		xSql = xSql & "    / ISNULL(VM_企業店舗食材.発注入数, 1) "
 		xSql = xSql & "    /IsNull(CASE WHEN S_入出荷予定伝票HF.仕入日 < VM_企業店舗食材.新仕入先開始日 THEN 発注入数 ELSE 新発注入数 END, 1) "
-		Call csMonitorLog("meisai_ajax_search.asp", "afInsertWorkData10")
 ' Upd -E- Rev 14.9.17
 	end if
 	xSql = xSql & "       , 3)"
@@ -562,10 +536,8 @@ Function afInsertWorkData()
     '納品日
 	If xintHiduke = P_CON_HIDUKE_PICKINGBI Then
     	xSql = xSql & "     , ISNULL(" & xstrShiteibiCol & ", '')"
-    	Call csMonitorLog("meisai_ajax_search.asp", "afInsertWorkData11")
     Else
     	xSql = xSql & "     , " & xstrShiteibiCol
-    	Call csMonitorLog("meisai_ajax_search.asp", "afInsertWorkData12")
     End If
 
     '配送ﾊﾟﾀｰﾝCD・配送ﾊﾟﾀｰﾝ名称
@@ -575,11 +547,9 @@ Function afInsertWorkData()
 		xSql = xSql & "     , CASE WHEN S_入出荷予定伝票ｻﾌﾞHF.配送ﾊﾟﾀｰﾝCD = 0 "
 		xSql = xSql & "         THEN '基本配送' "
 		xSql = xSql & "         ELSE ISNULL(M_仕入先配送ﾊﾟﾀｰﾝ.配送ﾊﾟﾀｰﾝ名称, '') END "
-		Call csMonitorLog("meisai_ajax_search.asp", "afInsertWorkData13")
 	Else
 		xSql = xSql & "     , -9999 "
 		xSql = xSql & "     , '' "
-		Call csMonitorLog("meisai_ajax_search.asp", "afInsertWorkData14")
     End If
     
 	'-----------------------------------------------
@@ -594,28 +564,24 @@ Function afInsertWorkData()
 	If ((xintJyoken <> P_CON_JYOKEN_TENPO) And (xintOutPutKbn = P_CON_OUTPUTKBN_KIGYOALL)) = False Then
 		xSql = xSql & "     , S_入出荷予定伝票HF.企業CD"
 		xSql = xSql & "     , 企業略称"
-		Call csMonitorLog("meisai_ajax_search.asp", "afInsertWorkData15")
 	End If
 	
 	'表示条件が"店舗別"または出力区分が"店舗単位"の場合に店舗項目を登録する
 	If (xintJyoken = P_CON_JYOKEN_TENPO) Or (xintOutPutKbn = P_CON_OUTPUTKBN_TENPO) Then
 		xSql = xSql & "     , S_入出荷予定伝票HF.店舗CD"
 		xSql = xSql & "     , M_店舗.店舗名称"
-		Call csMonitorLog("meisai_ajax_search.asp", "afInsertWorkData16")
 	End If
 
 	'表示条件が"分類別"の場合に大分類項目を登録する
 	If (xintJyoken = P_CON_JYOKEN_BUNRUI) Then
 		xSql = xSql & "     , VM_企業店舗食材.大分類CD"
 		xSql = xSql & "     , M_大分類.大分類名称"
-		Call csMonitorLog("meisai_ajax_search.asp", "afInsertWorkData17")
 	End If
 
 	If (xintLocation <> P_CON_LOCATION_OFF) Then
 		xSql = xSql & "     , M_ﾛｹｰｼｮﾝ.棚番"
 		xSql = xSql & "     , M_ﾛｹｰｼｮﾝ.ﾛｹｰｼｮﾝ名称"
 		xSql = xSql & "     , M_ﾛｹｰｼｮﾝ.表示順"
-		Call csMonitorLog("meisai_ajax_search.asp", "afInsertWorkData18")
 	End If
 
 ' Upd -S- Rev 14.9.17
@@ -632,17 +598,14 @@ Function afInsertWorkData()
     '納品日
 	If xintHiduke = P_CON_HIDUKE_PICKINGBI Then
     	xSql = xSql & "     , ISNULL(" & xstrShiteibiCol & ", '')"
-    	Call csMonitorLog("meisai_ajax_search.asp", "afInsertWorkData19")
     Else
     	xSql = xSql & "     , " & xstrShiteibiCol
-    	Call csMonitorLog("meisai_ajax_search.asp", "afInsertWorkData20")
     End If
 
     '配送パターンごとに改ページする場合に条件追加
     If xintHaisoSyuyaku = 0 Then
 		xSql = xSql & "     , S_入出荷予定伝票ｻﾌﾞHF.配送ﾊﾟﾀｰﾝCD "
 		xSql = xSql & "     , M_仕入先配送ﾊﾟﾀｰﾝ.配送ﾊﾟﾀｰﾝ名称 "
-		Call csMonitorLog("meisai_ajax_search.asp", "afInsertWorkData21")
     End If
 
 	'出荷数量が0のデータは表示対象外
@@ -652,7 +615,6 @@ Function afInsertWorkData()
 	xSql = xSql & "             END) <> 0"
 	xSql = xSql & " OPTION(RECOMPILE) "
 
-    Call csSQLMonitorLog("meisai_ajax_search.asp", "afInsertWorkData1", xSql, xParameterList)
     'INSERT実行
     If Not cfExecSql_Param(xSql, xParameterList, xInsCnt, "afInsertWorkData(meisai_ajax_search.asp)", apstrLogName, apblnConst_DebugMode) Then
         Set xParameterList = Nothing
@@ -661,8 +623,7 @@ Function afInsertWorkData()
     End If
 
     xParameterList.Clear()
-    Call csMonitorLog("meisai_ajax_search.asp", "afInsertWorkData22")
-    
+
 	'-----------------------------------------------
 	' 総合計更新
 	'-----------------------------------------------
@@ -720,7 +681,6 @@ Function afInsertWorkData()
     Call xParameterList.AddVarchar(apstrSessionID, 20)
     Call xParameterList.AddVarchar(apstrSysDate, 19)
     
-    Call csSQLMonitorLog("meisai_ajax_search.asp", "afInsertWorkData2", xSql, xParameterList)
     'UPDATE実行
     If Not cfExecSql_Param(xSql, xParameterList, xUpdCnt, "afInsertWorkData(meisai_ajax_search.asp)", apstrLogName, apblnConst_DebugMode) Then
         Set xParameterList = Nothing
@@ -753,9 +713,7 @@ Function afCreateSqlFromWhere(ByVal vMode, ByRef rParameterList)
 	Dim xSql
 	Dim xArrKigyoCD
 	Dim xIdx
-    
-    Call csMonitorLog("meisai_ajax_search.asp", "afCreateSqlFromWhere1")
-    
+
 	'============= ↓ FROM句 ↓ =============
 	xSql = xSql & " FROM ( "
 	xSql = xSql & "     SELECT * "
@@ -775,14 +733,12 @@ Function afCreateSqlFromWhere(ByVal vMode, ByRef rParameterList)
         		xSql = xSql & ", ?"
             End If
             Call rParameterList.AddNumeric(Trim(xArrKigyoCD(xIdx)), 8, 0)		    '企業CD:Numeric(8, 0)
-            Call csMonitorLog("meisai_ajax_search.asp", "afCreateSqlFromWhere2")
 		Next
         xSql = xSql & ") "
 	Else
 	    '企業が選択有りの場合
 		xSql = xSql & "     AND S_入出荷予定伝票HF.企業CD = ? "
         Call rParameterList.AddNumeric(xlngKigyoCD, 8, 0)		    '企業CD:Numeric(8, 0)
-        Call csMonitorLog("meisai_ajax_search.asp", "afCreateSqlFromWhere3")
 	End If
 
 	' 参照可能店舗を考慮する
@@ -815,14 +771,12 @@ Function afCreateSqlFromWhere(ByVal vMode, ByRef rParameterList)
         		xSql = xSql & ", ?"
             End If
             Call rParameterList.AddNumeric(Trim(xArrKigyoCD(xIdx)), 8, 0)		    '企業CD:Numeric(8, 0)
-            Call csMonitorLog("meisai_ajax_search.asp", "afCreateSqlFromWhere4")
 		Next
         xSql = xSql & ") "
 	Else
 	    '企業が選択有りの場合
 		xSql = xSql & "     WHERE 企業CD = ? "
         Call rParameterList.AddNumeric(xlngKigyoCD, 8, 0)		    '企業CD:Numeric(8, 0)
-        Call csMonitorLog("meisai_ajax_search.asp", "afCreateSqlFromWhere5")
 	End If
     xSql = xSql & "     ) AS VM_企業店舗食材 "
 ' Upd -S- Rev 14.9.17
@@ -866,19 +820,15 @@ Function afCreateSqlFromWhere(ByVal vMode, ByRef rParameterList)
 	xSql = xSql & "       M_単位 W_発注単位"
 	If xintTani = P_CON_TANI_TANKA Then
 		xSql = xSql & "    ON VM_企業店舗食材.単価単位 = W_発注単位.単位CD"
-		Call csMonitorLog("meisai_ajax_search.asp", "afCreateSqlFromWhere6")
 	Else
-		xSql = xSql & "    ON VM_企業店舗食材.発注単位 = W_発注単位.単位CD"
-		Call csMonitorLog("meisai_ajax_search.asp", "afCreateSqlFromWhere7")
+		xSql = xSql & "    ON VM_企業店舗食材.発注単位 = W_発注単位.単位CD"	
 	End If		
 	xSql = xSql & "  LEFT JOIN"
 	xSql = xSql & "       M_単位 W_新発注単位"
 	If xintTani = P_CON_TANI_TANKA Then
 		xSql = xSql & "    ON VM_企業店舗食材.新単価単位 = W_新発注単位.単位CD"
-		Call csMonitorLog("meisai_ajax_search.asp", "afCreateSqlFromWhere8")
 	Else
 		xSql = xSql & "    ON VM_企業店舗食材.新発注単位 = W_新発注単位.単位CD"	
-		Call csMonitorLog("meisai_ajax_search.asp", "afCreateSqlFromWhere9")
 	End If		
 ' Upd -E- Rev 14.9.17
 	xSql = xSql & " LEFT JOIN M_企業 "
@@ -894,7 +844,6 @@ Function afCreateSqlFromWhere(ByVal vMode, ByRef rParameterList)
     	xSql = xSql & " INNER JOIN M_大分類 "
 	    xSql = xSql & "      ON VM_企業店舗食材.大分類CD = M_大分類.大分類CD "
 	    xSql = xSql & "     AND VM_企業店舗食材.企業CD = M_大分類.企業CD "
-	    Call csMonitorLog("meisai_ajax_search.asp", "afCreateSqlFromWhere10")
     End If
 ' Upd -E- Rev 14.9.17
 	xSql = xSql & " LEFT JOIN M_仕入先配送ﾊﾟﾀｰﾝ "
@@ -912,27 +861,22 @@ Function afCreateSqlFromWhere(ByVal vMode, ByRef rParameterList)
 
     Select Case xlngTanaban
     Case 0      '選択無し
-        Call csMonitorLog("meisai_ajax_search.asp", "afCreateSqlFromWhere11")
     Case 99999  '未設定
 	    xSql = xSql & "   AND M_ﾛｹｰｼｮﾝ設定.棚番 Is Null "
-	    Call csMonitorLog("meisai_ajax_search.asp", "afCreateSqlFromWhere12")
     Case Else   '選択有
 	    xSql = xSql & "   AND M_ﾛｹｰｼｮﾝ設定.棚番 = ? "
         Call rParameterList.AddNumeric(xlngTanaban, 4, 0)		    '棚番:Numeric(4, 0)
-        Call csMonitorLog("meisai_ajax_search.asp", "afCreateSqlFromWhere13")
     End Select
 
     '配送ﾊﾟﾀｰﾝ選択ありの場合のみ条件追加
 	If xintHaisoPatternCD <> -999 Then
 		xSql = xSql & "   AND S_入出荷予定伝票ｻﾌﾞHF.配送ﾊﾟﾀｰﾝCD = ? "
         Call rParameterList.AddNumeric(xintHaisoPatternCD, 4, 0)	'配送ﾊﾟﾀｰﾝCD:Numeric(4, 0)
-        Call csMonitorLog("meisai_ajax_search.asp", "afCreateSqlFromWhere14")
 	End If
 
     'プレビュー(未出力)の場合、もしくはS_入出荷予定伝票発行HF登録時条件追加
 	If xintDenpyo = P_CON_DENPYO_YET Or vMode = P_CON_MODE_INS_TBL Then
 		xSql = xSql & "   AND S_入出荷予定伝票発行HF.企業CD IS NULL"
-		Call csMonitorLog("meisai_ajax_search.asp", "afCreateSqlFromWhere15")
 	End If
 
     afCreateSqlFromWhere = xSql
@@ -954,13 +898,11 @@ Function afOpenRpt()
 On Error Resume Next
 
     afOpenRpt = False
-    Call csMonitorLog("meisai_ajax_search.asp", "afOpenRpt1")
 
 	'ORDER句用変数設定 - ロケーション
 	xSqlOrderLocation = ""
 	If xintLocation = P_CON_LOCATION_HEADER Then
 		xSqlOrderLocation = ", 棚番表示順, 棚番"
-		Call csMonitorLog("meisai_ajax_search.asp", "afOpenRpt2")
 	End If
 
 	'抽出SQL作成
@@ -976,25 +918,20 @@ On Error Resume Next
 		Case P_CON_OUTPUTKBN_KIGYO
 			'出力単位が"企業単位"の場合
 			xSql = xSql & ", 納品日 + RIGHT('00000000' + CONVERT(Varchar,企業CD), 8) "
-			Call csMonitorLog("meisai_ajax_search.asp", "afOpenRpt3")
 		Case P_CON_OUTPUTKBN_TENPO
 			'出力単位が"店舗単位"の場合
 			xSql = xSql & ", 納品日 + RIGHT('00000000' + CONVERT(Varchar,企業CD), 8) + RIGHT('0000' + CONVERT(Varchar,店舗CD), 4) "
-		    Call csMonitorLog("meisai_ajax_search.asp", "afOpenRpt4")
 		Case P_CON_OUTPUTKBN_KIGYOALL
 			'出力単位が"全企業"の場合
 			xSql = xSql & ", 納品日 "
-			Call csMonitorLog("meisai_ajax_search.asp", "afOpenRpt5")
 		End Select
     End If
 
     '配送パターンごとに改ページする場合に配送パターンCDを追加する
     If xintHaisoSyuyaku = 0 Then
     	xSql = xSql & " + CONVERT(Varchar,配送ﾊﾟﾀｰﾝCD) AS 改ページキー "
-    	Call csMonitorLog("meisai_ajax_search.asp", "afOpenRpt6")
     Else
     	xSql = xSql & " AS 改ページキー "
-    	Call csMonitorLog("meisai_ajax_search.asp", "afOpenRpt7")
     End If
 	xSql = xSql & "," & xintOutPutKbn & " AS 出力区分 "
 
@@ -1002,10 +939,8 @@ On Error Resume Next
 		If xlngKigyoCD = 0 Then
 		    '表示条件が"店舗別"かつ企業が選択無しの場合
 			xSql = xSql & ",1 AS 企業計出力ﾌﾗｸﾞ "
-			Call csMonitorLog("meisai_ajax_search.asp", "afOpenRpt8")
 		Else
 			xSql = xSql & ",0 AS 企業計出力ﾌﾗｸﾞ "
-			Call csMonitorLog("meisai_ajax_search.asp", "afOpenRpt9")
 		End If
 	End If
 
@@ -1020,16 +955,12 @@ On Error Resume Next
 	Select Case xintJyoken
 	Case P_CON_JYOKEN_TENPO	    '表示条件 - 店舗別
 		xSql = xSql & xSqlOrderLocation & ", 大分類CD, 業者食材CD, 業者食材名称, 規格, 発注入数, 発注単位名称, 企業CD, 店舗CD"
-	    Call csMonitorLog("meisai_ajax_search.asp", "afOpenRpt10")
 	Case P_CON_JYOKEN_SHOKUZAI	'表示条件 - 食材別
 		xSql = xSql & ", 企業CD, 店舗CD" & xSqlOrderLocation & ", 大分類CD, 業者食材CD, 業者食材名称, 規格, 発注入数, 発注単位名称"
-	    Call csMonitorLog("meisai_ajax_search.asp", "afOpenRpt11")
 	Case P_CON_JYOKEN_BUNRUI	'表示条件 - 分類別
 		xSql = xSql & ", 企業CD" & xSqlOrderLocation & ", 大分類CD, 業者食材CD, 業者食材名称, 規格, 発注入数, 発注単位名称"
-	    Call csMonitorLog("meisai_ajax_search.asp", "afOpenRpt12")
 	End Select
-    
-    Call csSQLMonitorLog("meisai_ajax_search.asp", "afOpenRpt", xSql, "")
+
 	'帳票データの存在チェック
 	Select Case csIsReportDataExist(xSql, False)
 	Case SQL_NG
@@ -1066,7 +997,7 @@ Function afInsertAlreadyData()
 	Dim xSqlJoin
 	
 	afInsertAlreadyData = False
-	Call csMonitorLog("meisai_ajax_search.asp", "afInsertAlreadyData")
+	
 	Set xParameterList = New ParameterList
 
 	xSql = ""	
@@ -1099,8 +1030,7 @@ Function afInsertAlreadyData()
     
     xSql = xSql & " GROUP BY S_入出荷予定伝票HF.企業CD, S_入出荷予定伝票HF.企業伝票番号 "
 	xSql = xSql & " OPTION(RECOMPILE) "
-	
-    Call csSQLMonitorLog("meisai_ajax_search.asp", "afInsertAlreadyData", xSql, xParameterList)
+
     'INSERT実行
     If Not cfExecSql_Param(xSql, xParameterList, xInsCnt, "afInsertAlreadyData(meisai_ajax_search.asp)", apstrLogName, apblnConst_DebugMode) Then
         Set xParameterList = Nothing
@@ -1131,7 +1061,6 @@ Function afOpenReportHTML()
 On Error Resume Next
 
     afOpenRpt = False
-    Call csMonitorLog("meisai_ajax_search.asp", "afOpenReportHTML1")
 
 	'帳票エンジンのオブジェクト生成
 	Set xobjSvf = New SvfAccessor
@@ -1140,24 +1069,19 @@ On Error Resume Next
 	Select Case xintJyoken
 	Case P_CON_JYOKEN_TENPO     '表示条件 - 店舗別
 		xobjSvf.pLayoutFileName = "tjr110_1.xml"
-		Call csMonitorLog("meisai_ajax_search.asp", "afOpenReportHTML2")
 	Case P_CON_JYOKEN_SHOKUZAI  '表示条件 - 食材別
 		If xintLocation = P_CON_LOCATION_MEISAI Then
 		    'ロケーション表示区分 - 表示(明細)
 			xobjSvf.pLayoutFileName = "tjr110_4.xml"
-			Call csMonitorLog("meisai_ajax_search.asp", "afOpenReportHTML3")
 		Else
 		    xobjSvf.pLayoutFileName = "tjr110_2.xml"
-		    Call csMonitorLog("meisai_ajax_search.asp", "afOpenReportHTML4")
 		End If
 	Case P_CON_JYOKEN_BUNRUI    '表示条件 - 分類別
 		If xintLocation = P_CON_LOCATION_MEISAI Then
 		    'ロケーション表示区分 - 表示(明細)
 			xobjSvf.pLayoutFileName = "tjr110_5.xml"
-			Call csMonitorLog("meisai_ajax_search.asp", "afOpenReportHTML5")
         Else
     		xobjSvf.pLayoutFileName = "tjr110_3.xml"
-    		Call csMonitorLog("meisai_ajax_search.asp", "afOpenReportHTML6")
 		End If
 	End Select
 
@@ -1228,8 +1152,7 @@ Function afGetSubQuery_KigyoTenpoSyokuzai()
 '*  更新履歴    : Rev 14.9.17  新規作成 by 福岡
 '************************************************************************
     Dim xSql
-    Call csMonitorLog("meisai_ajax_search.asp", "afGetSubQuery_KigyoTenpoSyokuzai")
-    
+
 	xSql = ""
 	xSql = xSql & "SELECT "
 	xSql = xSql & " VM_企業店舗食材WK.企業CD "
@@ -1350,8 +1273,6 @@ Function afGetSubQuery_KigyoTenpoSyokuzai()
 	xSql = xSql & "    OR VM_企業店舗食材WK.半製品区分=1) "
 
 	afGetSubQuery_KigyoTenpoSyokuzai = xSql
-	
-	Call csSQLMonitorLog("meisai_ajax_search.asp", "afGetSubQuery_KigyoTenpoSyokuzai", xSql, "")
 
 End Function
 
@@ -1366,7 +1287,6 @@ Function afCreateSqlFromWhere_ReferenceableTenpo(ByVal vTableName, ByRef rParame
 '*  更新履歴    : Rev 24.1.10  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） 新規作成 by 白水
 '************************************************************************
     Dim xSql
-    Call csMonitorLog("meisai_ajax_search.asp", "afCreateSqlFromWhere_ReferenceableTenpo")
     
 	xSql = ""
 	' 参照可能店舗が存在しない企業を省く
@@ -1382,8 +1302,6 @@ Function afCreateSqlFromWhere_ReferenceableTenpo(ByVal vTableName, ByRef rParame
 
 	afCreateSqlFromWhere_ReferenceableTenpo = xSql
 	
-	Call csSQLMonitorLog("meisai_ajax_search.asp", "afCreateSqlFromWhere_ReferenceableTenpo", xSql, "")
-
 End Function
 
 %>
