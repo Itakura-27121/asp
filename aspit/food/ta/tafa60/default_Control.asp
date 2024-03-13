@@ -286,7 +286,7 @@ Function afGetTorikomiKanriKobetuSetteiCheck(ByVal vKigyoCD,ByVal vTenpoCD)
     afGetTorikomiKanriKobetuSetteiCheck = False
 	'SQL•¶
     xSql = " SELECT"
-	xSql = xSql & " [POSí•Ê] "
+	xSql = xSql & " 1 "
 	xSql = xSql & " FROM [M_”„ãÃŞ°ÀæŠÇ—] AS “X•ÜŒÂ•Êİ’è WITH (NOLOCK) "
 	xSql = xSql & " WHERE [Šé‹ÆCD] = " & vKigyoCD
     xSql = xSql & " AND [“X•ÜCD] = " & vTenpoCD
@@ -323,7 +323,7 @@ Function afGetTecPosUseCheck(ByVal vKigyoCD,ByVal vTenpoCD)
     afGetTecPosUseCheck = False
 	'SQL•¶
 	xSql = "SELECT"
-	xSql = xSql & " [POSí•Ê] "
+	xSql = xSql & " 1 "
 	xSql = xSql & " FROM [M_”„ãÃŞ°ÀæŠÇ—] WITH (NOLOCK) "
 	xSql = xSql & " WHERE [Šé‹ÆCD] = " & vKigyoCD
     If apblnIsTenpo Then
