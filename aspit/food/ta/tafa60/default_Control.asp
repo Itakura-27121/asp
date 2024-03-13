@@ -242,6 +242,7 @@ Dim xResultCode
             xStr = xStr & "   AND sys.columns.name  NOT IN (SELECT 項目名 FROM MNT_売上基本_支払明細2非表示項目 WITH (NOLOCK) "
             xStr = xStr & "                                   WHERE ﾃｰﾌﾞﾙ名='VA_日報ﾃﾞｰﾀ') "
         End If
+        'TECPOS利用フラグが0:利用しない時
         If apTecPosUseFlg = 0 Then
             'TEC専用項目(350（店内飲食合計内税抜）～372（テイクアウトのみ取引客数)を非表示にする
             xStr =xStr & " AND " & P_CON_SQL_PARTS_HIDE_TEC_COLUMNS
@@ -270,6 +271,43 @@ Dim xResultCode
 	
 End Function
 
+Function afGetTorikomiKanriKobetuSetteiCheck(ByVal vKigyoCD,ByVal vTenpoCD)
+'************************************************************************
+'*	関数名			: Function afGetTorikomiKanriKobetuSetteiCheck
+'*	機能概要		: M_売上ﾃﾞｰﾀ取込管理で店舗個別設定が存在してるかをチェック
+'*	引数			: ByVal vKigyoCD：対象企業CD
+'*	    			: ByVal vTenpoCD：対象店舗CD
+'*	戻り値			: True:正常時、False:異常時
+'*	備考			:
+'*  更新履歴	    : Rev 24.3.8   V2A9-964 売上日報データにTEC専用項目を追加する件（s-1276） 新規作成 by 白水
+'************************************************************************
+    Dim xSql
+    Dim rValue
+    afGetTorikomiKanriKobetuSetteiCheck = False
+	'SQL文
+    xSql = " SELECT"
+	xSql = xSql & " [POS種別] "
+	xSql = xSql & " FROM [M_売上ﾃﾞｰﾀ取込管理] AS 店舗個別設定 WITH (NOLOCK) "
+	xSql = xSql & " WHERE [企業CD] = " & vKigyoCD
+    xSql = xSql & " AND [店舗CD] = " & vTenpoCD
+    	
+	Select Case cfGetSearchData(xSql, rValue, False)
+	Case SQL_NG
+		apstrMessage = MSG_ERR001
+		apstrDetail = "afGetTorikomiKanriKobetuCheck(pattern_Control.asp):" & err.Description & "【SQL】" & xSql
+		Call asErrorLogTxt(apstrDetail)
+		Exit Function
+	Case SQL_DATA_NONE
+		apTorikomiKanriKobetuSetteiUseFlg = 0
+	Case Else
+		'SQL_SUCCESS
+	    apTorikomiKanriKobetuSetteiUseFlg = 1
+	End Select
+    afGetTorikomiKanriKobetuSetteiCheck = True
+
+End Function
+
+
 Function afGetTecPosUseCheck(ByVal vKigyoCD,ByVal vTenpoCD)
 '************************************************************************
 '*	関数名			: Function afGetTecPosUseCheck
@@ -289,8 +327,14 @@ Function afGetTecPosUseCheck(ByVal vKigyoCD,ByVal vTenpoCD)
 	xSql = xSql & " FROM [M_売上ﾃﾞｰﾀ取込管理] WITH (NOLOCK) "
 	xSql = xSql & " WHERE [企業CD] = " & vKigyoCD
     If apblnIsTenpo Then
-        xSql = xSql & " AND [店舗CD] IN (0," & vTenpoCD & ")"
-    End If 
+        If apTorikomiKanriKobetuSetteiUseFlg Then
+            '店舗個別設定をチェック
+            xSql = xSql & " AND [店舗CD] = " & vTenpoCD
+        Else
+            '全店設定をチェック
+            xSql = xSql & " AND [店舗CD] = 0" 
+        End If
+    End If
 	xSql = xSql & " AND [POS種別] = 0"
     	
 	Select Case cfGetSearchData(xSql, rValue, False)
@@ -793,6 +837,7 @@ Function afGetCaluculateItemNameList(ByRef rListTbl(), ByRef rListCnt, ByVal vVi
         ELSE
             xSql = xSql & " ) "
         End If
+        'TECPOS利用フラグが0:利用しない時
         If apTecPosUseFlg = 0 Then
             'TEC専用項目(350（店内飲食合計内税抜）～372（テイクアウトのみ取引客数)を非表示にする
             xSql =xSql & " AND " & P_CON_SQL_PARTS_HIDE_TEC_COLUMNS

@@ -37,6 +37,7 @@ Dim apCaluculateItemNameCnt		'計算View項目数
 Dim apConvKbnListTbl()		'変換区分リスト
 Dim apConvKbnListCnt		'変換区分数
 Dim apTecPosUseFlg          'TECPOS利用フラグ（1：利用する　0：利用しない）
+Dim apTorikomiKanriKobetuSetteiUseFlg  'M_売上ﾃﾞｰﾀ取込管理で店舗個別設定利用フラグ（1：利用する　0：利用しない）
 
 Sub asPatternMain()
 '************************************************************************
@@ -60,7 +61,14 @@ Sub asPatternMain()
     'ｻﾌﾞﾀｲﾄﾙ取得
 	apstrSubTitle = cfGetSubTitle(P_CON_SUB_TITLE_ID, P_CON_SUB_TITLE_NO_PATTERN, apstrPGID, apblnDebugMode)
 
-	'TECPOS利用かどうかをチェック
+
+    'M_売上ﾃﾞｰﾀ取込管理で店舗個別設定を利用しているかチェック
+	If Not(afGetTorikomiKanriKobetuSetteiCheck(Session("WK_ComCd"), Session("WK_BrcCD"))) Then
+		Call cfCloseDatabase
+		Exit Sub
+	End If
+
+    'TECPOS利用かどうかをチェック
 	If Not(afGetTecPosUseCheck(Session("WK_ComCd"), Session("WK_BrcCD"))) Then
 		Call cfCloseDatabase
 		Exit Sub
