@@ -12,6 +12,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '*              : Rev 23.6.8   V2A9-72 FC請求の適格請求書対応（s-1017） by 鷺山
 '*              : Rev 23.7.26  【保守対応】納品/返品明細書 タイムアウトエラー対応(help-9895) by 末永
+'*              : Rev 24.3.5  V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
 '************************************************************************
 
 Function afGetMessage(ByVal vErrorCode)
@@ -220,6 +221,7 @@ Function afInsertWork_MeisaiSearch()
 '*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '*              : Rev 23.6.8   V2A9-72 FC請求の適格請求書対応（s-1017） by 鷺山
 '*              : Rev 23.7.26  【保守対応】納品/返品明細書 タイムアウトエラー対応(help-9895) by 末永
+'*              : Rev 24.3.5  V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -411,14 +413,64 @@ Function afInsertWork_MeisaiSearch()
             xSql = xSql & "                    ELSE '' "
             xSql = xSql & "               END "
             xSql = xSql & "     END AS [単価ラベル] "
-            xSql = xSql & "   , CASE WHEN [仕入伝票].[精算仕入日] >= [M_ｺﾝﾄﾛｰﾙ].[適格請求書開始日] "
-            xSql = xSql & "                 AND [M_企業仕入先].[消費税計算区分] = 1 "
+            xSql = xSql & "   , CASE WHEN [M_企業仕入先].[消費税計算区分] = 1 "
             xSql = xSql & "                 AND [M_企業仕入先].[適格請求書発行事業者登録番号出力区分] = 3 "
             xSql = xSql & "                 AND [M_FC管理].[企業CD] IS NULL AND [M_FC管理].[FCｵｰﾅｰ企業CD] IS NULL "
             xSql = xSql & "                 AND [M_FC管理2023].[企業CD] IS NULL AND [M_FC管理2023].[FCｵｰﾅｰ企業CD] IS NULL "
-            xSql = xSql & "          THEN CASE WHEN [M_企業仕入先].[企業発行適格請求書_仕入先登録番号] > '' "
-            xSql = xSql & "                    THEN [M_企業仕入先].[企業発行適格請求書_仕入先登録番号] "
-            xSql = xSql & "                    ELSE [M_仕入先].[適格請求書発行事業者登録番号] END "
+            xSql = xSql & "          THEN CASE "
+                                               '新事業者区分の場合
+            xSql = xSql & "                    WHEN [仕入伝票].[精算仕入日] >= [M_企業仕入先].[企業発行適格請求書_新事業者区分開始日] THEN "
+            xSql = xSql & "                         CASE WHEN [M_企業仕入先].[企業発行適格請求書_新事業者区分] = 1 THEN "
+            xSql = xSql & "                                   CASE WHEN [仕入伝票].[精算仕入日] >= [M_企業仕入先].[企業発行適格請求書_事業者登録番号出力適用日] "
+            xSql = xSql & "                                        THEN [M_企業仕入先].[企業発行適格請求書_仕入先登録番号] "
+            xSql = xSql & "                                        ELSE '' "
+            xSql = xSql & "                                   END "
+            xSql = xSql & "                              WHEN [M_企業仕入先].[企業発行適格請求書_新事業者区分] = 2 THEN '' "
+            xSql = xSql & "                              WHEN [M_企業仕入先].[企業発行適格請求書_新事業者区分] = 0 THEN "
+            xSql = xSql & "                                   CASE "
+                                                                  '新事業者区分の場合
+            xSql = xSql & "                                        WHEN [仕入伝票].[精算仕入日] >= [M_仕入先].[新事業者区分開始日] THEN "
+            xSql = xSql & "                                             CASE "
+            xSql = xSql & "                                                  WHEN [M_仕入先].[新事業者区分] = 1 AND [仕入伝票].[精算仕入日] >= [M_仕入先].[事業者登録番号出力適用日]"
+            xSql = xSql & "                                                  THEN [M_仕入先].[適格請求書発行事業者登録番号]"
+            xSql = xSql & "                                                  ELSE '' "
+            xSql = xSql & "                                             END"
+                                                                  '事業者区分の場合
+            xSql = xSql & "                                        ELSE "
+            xSql = xSql & "                                             CASE "
+            xSql = xSql & "                                                  WHEN [M_仕入先].[事業者区分] = 1 AND [仕入伝票].[精算仕入日] >= [M_仕入先].[事業者登録番号出力適用日]"
+            xSql = xSql & "                                                  THEN [M_仕入先].[適格請求書発行事業者登録番号]"
+            xSql = xSql & "                                                  ELSE '' "
+            xSql = xSql & "                                             END"
+            xSql = xSql & "                                   END "
+            xSql = xSql & "                         END "
+                                              '事業者区分の場合
+            xSql = xSql & "                    ELSE "
+            xSql = xSql & "                         CASE WHEN [M_企業仕入先].[企業発行適格請求書_事業者区分] = 1 THEN "
+            xSql = xSql & "                                   CASE WHEN [仕入伝票].[精算仕入日] >= [M_企業仕入先].[企業発行適格請求書_事業者登録番号出力適用日] "
+            xSql = xSql & "                                        THEN [M_企業仕入先].[企業発行適格請求書_仕入先登録番号] "
+            xSql = xSql & "                                        ELSE '' "
+            xSql = xSql & "                                   END "
+            xSql = xSql & "                              WHEN [M_企業仕入先].[企業発行適格請求書_事業者区分] = 2 THEN '' "
+            xSql = xSql & "                              WHEN [M_企業仕入先].[企業発行適格請求書_事業者区分] = 0 THEN "
+            xSql = xSql & "                                   CASE "
+                                                                  '新事業者区分の場合
+            xSql = xSql & "                                        WHEN [仕入伝票].[精算仕入日] >= [M_仕入先].[新事業者区分開始日] THEN "
+            xSql = xSql & "                                             CASE "
+            xSql = xSql & "                                                  WHEN [M_仕入先].[新事業者区分] = 1 AND [仕入伝票].[精算仕入日] >= [M_仕入先].[事業者登録番号出力適用日]"
+            xSql = xSql & "                                                  THEN [M_仕入先].[適格請求書発行事業者登録番号]"
+            xSql = xSql & "                                                  ELSE '' "
+            xSql = xSql & "                                             END"
+                                                                  '事業者区分の場合
+            xSql = xSql & "                                        ELSE "
+            xSql = xSql & "                                             CASE "
+            xSql = xSql & "                                                  WHEN [M_仕入先].[事業者区分] = 1 AND [仕入伝票].[精算仕入日] >= [M_仕入先].[事業者登録番号出力適用日]"
+            xSql = xSql & "                                                  THEN [M_仕入先].[適格請求書発行事業者登録番号]"
+            xSql = xSql & "                                                  ELSE '' "
+            xSql = xSql & "                                             END"
+            xSql = xSql & "                                   END "
+            xSql = xSql & "                         END "
+            xSql = xSql & "               END "
             xSql = xSql & "          ELSE '' "
             xSql = xSql & "     END AS [適格請求書発行事業者番号] "
             xSql = xSql & "   , ISNULL([仕入伝票].[返品元年月], '') AS [返品元年月] "
@@ -635,6 +687,7 @@ Function afInsertWork4Denpyo_MeisaiSearch()
 '*  備考        :
 '*  更新履歴    : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '*              : Rev 23.6.8   V2A9-72 FC請求の適格請求書対応（s-1017） by 鷺山
+'*              : Rev 24.3.5  V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -806,16 +859,66 @@ Function afInsertWork4Denpyo_MeisaiSearch()
     xSql = xSql & "                WHEN [M_企業仕入先].[消費税計算方法区分] = 2 THEN '税込単価' "
     xSql = xSql & "           ELSE '' END "
     xSql = xSql & "      END AS [単価ラベル] "
-    xSql = xSql & ",CASE WHEN [仕入伝票].[精算仕入日] >= [M_ｺﾝﾄﾛｰﾙ].[適格請求書開始日] "
-    xSql = xSql & "      AND [M_企業仕入先].[消費税計算区分] = 1 "
-    xSql = xSql & "      AND [M_企業仕入先].[適格請求書発行事業者登録番号出力区分] = 3 "
-    xSql = xSql & "      AND [M_FC管理].[企業CD] IS NULL AND [M_FC管理].[FCｵｰﾅｰ企業CD] IS NULL "
-    xSql = xSql & "      AND [M_FC管理2023].[企業CD] IS NULL AND [M_FC管理2023].[FCｵｰﾅｰ企業CD] IS NULL "
-    xSql = xSql & "      THEN CASE WHEN [M_企業仕入先].[企業発行適格請求書_仕入先登録番号] > '' "
-    xSql = xSql & "                THEN [M_企業仕入先].[企業発行適格請求書_仕入先登録番号] "
-    xSql = xSql & "                ELSE [M_仕入先].[適格請求書発行事業者登録番号] END "
+    xSql = xSql & ",CASE WHEN [M_企業仕入先].[消費税計算区分] = 1 "
+    xSql = xSql & "              AND [M_企業仕入先].[適格請求書発行事業者登録番号出力区分] = 3 "
+    xSql = xSql & "              AND [M_FC管理].[企業CD] IS NULL AND [M_FC管理].[FCｵｰﾅｰ企業CD] IS NULL "
+    xSql = xSql & "              AND [M_FC管理2023].[企業CD] IS NULL AND [M_FC管理2023].[FCｵｰﾅｰ企業CD] IS NULL "
+    xSql = xSql & "      THEN CASE "
+                                   '新事業者区分の場合
+    xSql = xSql & "                 WHEN [仕入伝票].[精算仕入日] >= [M_企業仕入先].[企業発行適格請求書_新事業者区分開始日] THEN "
+    xSql = xSql & "                      CASE WHEN [M_企業仕入先].[企業発行適格請求書_新事業者区分] = 1 THEN "
+    xSql = xSql & "                                CASE WHEN [仕入伝票].[精算仕入日] >= [M_企業仕入先].[企業発行適格請求書_事業者登録番号出力適用日] "
+    xSql = xSql & "                                     THEN [M_企業仕入先].[企業発行適格請求書_仕入先登録番号] "
+    xSql = xSql & "                                     ELSE '' "
+    xSql = xSql & "                                END "
+    xSql = xSql & "                           WHEN [M_企業仕入先].[企業発行適格請求書_新事業者区分] = 2 THEN '' "
+    xSql = xSql & "                           WHEN [M_企業仕入先].[企業発行適格請求書_新事業者区分] = 0 THEN "
+    xSql = xSql & "                                CASE "
+                                                       '新事業者区分の場合
+    xSql = xSql & "                                     WHEN [仕入伝票].[精算仕入日] >= [M_仕入先].[新事業者区分開始日] THEN "
+    xSql = xSql & "                                          CASE "
+    xSql = xSql & "                                               WHEN [M_仕入先].[新事業者区分] = 1 AND [仕入伝票].[精算仕入日] >= [M_仕入先].[事業者登録番号出力適用日]"
+    xSql = xSql & "                                               THEN [M_仕入先].[適格請求書発行事業者登録番号]"
+    xSql = xSql & "                                               ELSE '' "
+    xSql = xSql & "                                          END"
+                                                       '事業者区分の場合
+    xSql = xSql & "                                     ELSE "
+    xSql = xSql & "                                          CASE "
+    xSql = xSql & "                                               WHEN [M_仕入先].[事業者区分] = 1 AND [仕入伝票].[精算仕入日] >= [M_仕入先].[事業者登録番号出力適用日]"
+    xSql = xSql & "                                               THEN [M_仕入先].[適格請求書発行事業者登録番号]"
+    xSql = xSql & "                                               ELSE '' "
+    xSql = xSql & "                                          END"
+    xSql = xSql & "                                END "
+    xSql = xSql & "                      END "
+                                   '事業者区分の場合
+    xSql = xSql & "                 ELSE "
+    xSql = xSql & "                      CASE WHEN [M_企業仕入先].[企業発行適格請求書_事業者区分] = 1 THEN "
+    xSql = xSql & "                                CASE WHEN [仕入伝票].[精算仕入日] >= [M_企業仕入先].[企業発行適格請求書_事業者登録番号出力適用日] "
+    xSql = xSql & "                                     THEN [M_企業仕入先].[企業発行適格請求書_仕入先登録番号] "
+    xSql = xSql & "                                     ELSE '' "
+    xSql = xSql & "                                END "
+    xSql = xSql & "                           WHEN [M_企業仕入先].[企業発行適格請求書_事業者区分] = 2 THEN '' "
+    xSql = xSql & "                           WHEN [M_企業仕入先].[企業発行適格請求書_事業者区分] = 0 THEN "
+    xSql = xSql & "                                CASE "
+                                                       '新事業者区分の場合
+    xSql = xSql & "                                     WHEN [仕入伝票].[精算仕入日] >= [M_仕入先].[新事業者区分開始日] THEN "
+    xSql = xSql & "                                          CASE "
+    xSql = xSql & "                                               WHEN [M_仕入先].[新事業者区分] = 1 AND [仕入伝票].[精算仕入日] >= [M_仕入先].[事業者登録番号出力適用日]"
+    xSql = xSql & "                                               THEN [M_仕入先].[適格請求書発行事業者登録番号]"
+    xSql = xSql & "                                               ELSE '' "
+    xSql = xSql & "                                          END"
+                                                       '事業者区分の場合
+    xSql = xSql & "                                     ELSE "
+    xSql = xSql & "                                          CASE "
+    xSql = xSql & "                                               WHEN [M_仕入先].[事業者区分] = 1 AND [仕入伝票].[精算仕入日] >= [M_仕入先].[事業者登録番号出力適用日]"
+    xSql = xSql & "                                               THEN [M_仕入先].[適格請求書発行事業者登録番号]"
+    xSql = xSql & "                                               ELSE '' "
+    xSql = xSql & "                                          END"
+    xSql = xSql & "                                END "
+    xSql = xSql & "                      END "
+    xSql = xSql & "           END "
     xSql = xSql & "      ELSE '' "
-    xSql = xSql & "      END AS [適格請求書発行事業者番号] "
+    xSql = xSql & " END AS [適格請求書発行事業者番号] "
     xSql = xSql & ",ISNULL([仕入伝票].[返品元年月], '') AS [返品元年月] "
     xSql = xSql & ",[M_企業仕入先].[企業発行適格請求書_確認メッセージ] AS [適格請求書_確認メッセージ] "
     xSql = xSql & ",[仕入伝票].[旧税率ﾌﾗｸﾞ] AS [旧税率ﾌﾗｸﾞ] "
