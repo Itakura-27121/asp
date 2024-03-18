@@ -5996,10 +5996,6 @@ Function afDownLoad()
 	xSql = xSql & "  MNT_▌С▓█▐ф┴ОDL█─√з "
 	xSql = xSql & "  LEFT JOIN ( " & xSubQueryCSVOutPutKoumoku & " ) CSV▐o≈м█─√з"
 	xSql = xSql & "    ON MNT_▌С▓█▐ф┴ОDL█─√з.█─√зID = CSV▐o≈м█─√з.█─√зID"
-    '┐g│[┐z│[≈l┼И▀ф┌ф▌Ф┬Ь┌л┌═┌И▌d⌠Э░Ф┌╙▒╤█щ┌╣┌х┌╒▐Й█┤│A∙W▐─█─√з▀Ф∙╙│F 2│i▓╪▒≈▒н┴·█─√з│j┌П▐х┌╜
-  	If Not CStr(Request("hidExistTohoTradeKigyoFlg")) Then
-	    xSql = xSql & " WHERE MNT_▌С▓█▐ф┴ОDL█─√з.∙W▐─█─√з▀Ф∙╙ <> 2"
-	end if
 	xSql = xSql & " ORDER BY"
 	xSql = xSql & "  CASE"
 	xSql = xSql & "    WHEN EXISTS ( " & xSubQueryGyoshaSetteiSql & ")"
@@ -6355,23 +6351,19 @@ Function afDownLoad()
 	xSql = xSql & "     , S_⌠Э▐o┴в≈\▓Х⌠`∙[╩лчMF.≈©≈²√╪ AS ≈©≈²√╪ "
 	xSql = xSql & "     , S_⌠Э▐o┴в≈\▓Х⌠`∙[╩лчMF.■╜▓█▌р AS ■╜▓█▌р "
 	xSql = xSql & "     , S_⌠Э▐o┴в≈\▓Х⌠`∙[╩лчMF.░с■C▌р AS ░с■C▌р  "
-  	If CStr(Request("hidExistTohoTradeKigyoFlg")) Then
-	    xSql = xSql & "     , S_д╟н╟■╜▓█⌠`∙[∙t┴а▐Н∙ЯHF.⌠`∙[▌М∙й AS ⌠`∙[▌М∙й  "
-	    xSql = xSql & "     , S_д╟н╟■╜▓█⌠`∙[∙t┴а▐Н∙ЯHF.▓╪▒≈░Ф√╪▐л AS ▓╪▒≈░Ф√╪▐л  "
-	    xSql = xSql & "     , S_д╟н╟■╜▓█⌠`∙[∙t┴а▐Н∙ЯHF.▓╪▒≈░Ф≈X∙ж■т█├ AS ▓╪▒≈░Ф≈X∙ж■т█├  "
-	    xSql = xSql & "     , S_д╟н╟■╜▓█⌠`∙[∙t┴а▐Н∙ЯHF.▓╪▒≈░Ф▐Z▐┼ AS ▓╪▒≈░Ф▐Z▐┼  "
-	    xSql = xSql & "     , S_д╟н╟■╜▓█⌠`∙[∙t┴а▐Н∙ЯHF.▓╪▒≈░Ф⌠d≤b■т█├ AS ▓╪▒≈░Ф⌠d≤b■т█├  "
-	    xSql = xSql & "     , S_д╟н╟■╜▓█⌠`∙[∙t┴а▐Н∙ЯHF.▓╪▒≈■У█l AS ▓╪▒≈■У█l  "
-	end if
+	xSql = xSql & "     , S_д╟н╟■╜▓█⌠`∙[∙t┴а▐Н∙ЯHF.⌠`∙[▌М∙й AS ⌠`∙[▌М∙й  "
+	xSql = xSql & "     , S_д╟н╟■╜▓█⌠`∙[∙t┴а▐Н∙ЯHF.▓╪▒≈░Ф√╪▐л AS ▓╪▒≈░Ф√╪▐л  "
+	xSql = xSql & "     , S_д╟н╟■╜▓█⌠`∙[∙t┴а▐Н∙ЯHF.▓╪▒≈░Ф≈X∙ж■т█├ AS ▓╪▒≈░Ф≈X∙ж■т█├  "
+	xSql = xSql & "     , S_д╟н╟■╜▓█⌠`∙[∙t┴а▐Н∙ЯHF.▓╪▒≈░Ф▐Z▐┼ AS ▓╪▒≈░Ф▐Z▐┼  "
+	xSql = xSql & "     , S_д╟н╟■╜▓█⌠`∙[∙t┴а▐Н∙ЯHF.▓╪▒≈░Ф⌠d≤b■т█├ AS ▓╪▒≈░Ф⌠d≤b■т█├  "
+	xSql = xSql & "     , S_д╟н╟■╜▓█⌠`∙[∙t┴а▐Н∙ЯHF.▓╪▒≈■У█l AS ▓╪▒≈■У█l  "
 	xSql = xSql & " FROM "
 	xSql = xSql & "     M_┼И▀ф WITH(NOLOCK) "
 	xSql = xSql & "     LEFT JOIN S_⌠Э▐o┴в≈\▓Х⌠`∙[HF WITH(NOLOCK)  "
 	xSql = xSql & "         ON S_⌠Э▐o┴в≈\▓Х⌠`∙[HF.┼И▀фCD = M_┼И▀ф.┼И▀фCD  "
-	If CStr(Request("hidExistTohoTradeKigyoFlg")) Then
-		xSql = xSql & "  LEFT JOIN S_д╟н╟■╜▓█⌠`∙[∙t┴а▐Н∙ЯHF "
-		xSql = xSql & "    ON S_⌠Э▐o┴в≈\▓Х⌠`∙[HF.┼И▀фCD = S_д╟н╟■╜▓█⌠`∙[∙t┴а▐Н∙ЯHF.┼И▀фCD "
-		xSql = xSql & "   AND S_⌠Э▐o┴в≈\▓Х⌠`∙[HF.┼И▀ф⌠`∙[■т█├ = S_д╟н╟■╜▓█⌠`∙[∙t┴а▐Н∙ЯHF.┼И▀ф⌠`∙[■т█├ "
-	End If
+	xSql = xSql & "     LEFT JOIN S_д╟н╟■╜▓█⌠`∙[∙t┴а▐Н∙ЯHF "
+	xSql = xSql & "         ON S_⌠Э▐o┴в≈\▓Х⌠`∙[HF.┼И▀фCD = S_д╟н╟■╜▓█⌠`∙[∙t┴а▐Н∙ЯHF.┼И▀фCD "
+	xSql = xSql & "         AND S_⌠Э▐o┴в≈\▓Х⌠`∙[HF.┼И▀ф⌠`∙[■т█├ = S_д╟н╟■╜▓█⌠`∙[∙t┴а▐Н∙ЯHF.┼И▀ф⌠`∙[■т█├ "
 	xSql = xSql & " 	LEFT JOIN S_⌠Э▐o┴в≈\▓Х⌠`∙[╩лчHF WITH(NOLOCK) "
 	xSql = xSql & " 		ON S_⌠Э▐o┴в≈\▓Х⌠`∙[HF.┼И▀фCD = S_⌠Э▐o┴в≈\▓Х⌠`∙[╩лчHF.┼И▀фCD "
 	xSql = xSql & " 		AND S_⌠Э▐o┴в≈\▓Х⌠`∙[HF.┼И▀ф⌠`∙[■т█├ = S_⌠Э▐o┴в≈\▓Х⌠`∙[╩лчHF.┼И▀ф⌠`∙[■т█├ "
