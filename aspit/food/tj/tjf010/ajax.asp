@@ -5996,6 +5996,10 @@ Function afDownLoad()
 	xSql = xSql & "  MNT_受注照会DL項目 "
 	xSql = xSql & "  LEFT JOIN ( " & xSubQueryCSVOutPutKoumoku & " ) CSV出力項目"
 	xSql = xSql & "    ON MNT_受注照会DL項目.項目ID = CSV出力項目.項目ID"
+    'トーホー様企業と取引のある仕入先が存在しない場合、標準項目区分： 2（直送対応項目）を省く
+  	If Not CStr(Request("hidExistTohoTradeKigyoFlg")) Then
+	    xSql = xSql & " WHERE MNT_受注照会DL項目.標準項目区分 <> 2"
+	end if
 	xSql = xSql & " ORDER BY"
 	xSql = xSql & "  CASE"
 	xSql = xSql & "    WHEN EXISTS ( " & xSubQueryGyoshaSetteiSql & ")"
