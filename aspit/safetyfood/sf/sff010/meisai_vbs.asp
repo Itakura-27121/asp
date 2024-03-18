@@ -1,4 +1,4 @@
-<!-- Rev20.7.23 meisai_vbs.asp -->
+<!-- Rev24.3.18 meisai_vbs.asp -->
 <%
 Response.Charset = "Shift_JIS"
 
@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 
 '*  備考        : 更新履歴コメント部追記（Rev 20.7.23）
 '*  更新履歴    : Rev 20.7.23  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
+'*              : Rev 24.3.18  V2A9-1038 (保守対応)仕入割戻条件が表示されない商品について） by 鈴木
 '************************************************************************
 
 	'■変数宣言
@@ -364,7 +365,7 @@ Function afInitialize_Meisai()
 					xTmp2 = ""
 					xTmp3 = ""
     				xTmp4 = ""
-					If xCnt2 >= (apMeisai_SiireWarimodosiCnt -1) Then
+					If (apMeisai_SiireWarimodosiCnt = 0) Or (xCnt2 <> 0 And xCnt2 >= (apMeisai_SiireWarimodosiCnt -1)) Then
 					Else
 					For xIndex2 = xCnt to apMeisai_SiireWarimodosiCnt - 1
 						'JIコードが変わったら次Index処理へ
