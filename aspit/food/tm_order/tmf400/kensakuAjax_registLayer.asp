@@ -849,7 +849,9 @@ Dim xintShokuchiToriatukaiKubun
                             <font size="1">éñã∆é“ìoò^î‘çÜèoóÕìKópì˙</font>
                         </td>
                         <td class="cell_field" colspan="3" nowrap>
-                            <% cwStr(aparrRecordTbl_Setting(P_CON_COL_DATE_ZIGYOSYA_TOUROKU_NUM, 0)) %>
+                            <%If CLng(aparrRecordTbl_Setting(P_CON_COL_ZIGYOSYA_KUBUN,0)) = 1 Or CLng(aparrRecordTbl_Setting(P_CON_COL_SHINZIGYOSYA_KUBUN, 0)) = 1 Then%>
+                                <% cwStr(aparrRecordTbl_Setting(P_CON_COL_DATE_ZIGYOSYA_TOUROKU_NUM, 0)) %>
+                            <% End If%>
                         </td>
                     </tr>
                     <tr>
@@ -857,7 +859,9 @@ Dim xintShokuchiToriatukaiKubun
                             <font size="1">ìKäiêøãÅèëî≠çséñã∆é“ìoò^î‘çÜ</font>
                         </td>
                         <td class="cell_field" colspan="3" nowrap>
-                            <span><% cwStr(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER, 0)) %></span>
+                            <%If CLng(aparrRecordTbl_Setting(P_CON_COL_ZIGYOSYA_KUBUN,0)) = 1 Or CLng(aparrRecordTbl_Setting(P_CON_COL_SHINZIGYOSYA_KUBUN, 0)) = 1 Then%>
+                                <span><% cwStr(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER, 0)) %></span>
+                            <% End If%>
                         </td>
                     </tr>
                 </table>
