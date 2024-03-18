@@ -26,6 +26,7 @@ Response.Clear()
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
 '*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'*              : Rev 24.3.15 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
 '************************************************************************
     
     '--------------------------------------------------------
@@ -701,6 +702,7 @@ Sub asCreateHtml_MeisaiSearch()
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
 '*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'*              : Rev 24.3.15 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
 '************************************************************************
 Dim xintShokuchiToriatukaiKubun
 
@@ -794,45 +796,83 @@ Dim xintShokuchiToriatukaiKubun
             </td>
         </tr>
         <tr>
-            <td class="cell_header">
-                適格請求書発行事業者登録番号
-            </td>
-            <td class="cell_field" nowrap>
-                <span><% cwStr(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER,0)) %></span>
-            </td>
-            <input type="hidden" id="strTekikakuSeikyushoJigyoshaNumber" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER,0)) %>" />
-        </tr>       
-        <tr>
-            <td class="cell_header" width="215px" nowrap>
-                事業者区分
-            </td>
-            <td class="cell_field" nowrap>
-                <% Select Case CLng(aparrRecordTbl_Setting(P_CON_COL_ZIGYOSYA_KUBUN,0)) %>
-                    <% Case P_CON_ZIGYOSYA_KUBUN_NON %>
-                    <% Case P_CON_ZIGYOSYA_KUBUN_KAZEI %>
-                        課税事業者
-                    <% Case P_CON_ZIGYOSYA_KUBUN_MENZEI %>
-                        免税事業者
-                <% End Select %>
+            <td class="cell_header" rowspan="3" nowrap>
+                適格請求事業者情報
             </td>
         </tr>
         <tr>
-            <td class="cell_header" width="215px" nowrap>
-                税額算定区分
-            </td>
-            <td class="cell_field" nowrap>
-                <%If CLng(aparrRecordTbl_Setting(P_CON_COL_ZIGYOSYA_KUBUN,0)) <> 0 Then%>
-                    <% Select Case CLng(aparrRecordTbl_Setting(P_CON_COL_TAX_SANTEI_KUBUN,0)) %>
-                        <% Case P_CON_TAX_SANTEI_KUBUN_GENERAL %>
-                            一般課税
-                        <% Case P_CON_TAX_SANTEI_KUBUN_SIMPLE %>
-                            簡易課税
-                        <% Case Else %>
-                    <% End Select %>
-                <% End If%>
+            <td>
+                <table style="width: 100.8%; margin: -1.5px -2px -2px -2px;">
+                    <tr>
+                        <td class="cell_field" colspan="2" nowrap></td>
+                        <td class="cell_header" width="100px" nowrap>
+                            新事業者区分開始日
+                        </td>
+                        <td class="cell_field" colspan="1" nowrap>
+                            
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="cell_header" width="100px" nowrap>
+                            事業者区分
+                        </td>
+                        <td class="cell_field" width="125px" nowrap>
+                            <% Select Case CLng(aparrRecordTbl_Setting(P_CON_COL_ZIGYOSYA_KUBUN,0)) %>
+                                <% Case P_CON_ZIGYOSYA_KUBUN_NON %>
+                                <% Case P_CON_ZIGYOSYA_KUBUN_KAZEI %>
+                                    課税事業者
+                                <% Case P_CON_ZIGYOSYA_KUBUN_MENZEI %>
+                                    免税事業者
+                            <% End Select %>
+                        </td>
+                        <td class="cell_header  cell_header_zigyosya_kubun_Base" nowrap>
+                            新事業者区分
+                        </td>
+                        <td class="cell_field" nowrap>
+                            
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="cell_header" nowrap>
+                            税額算定区分
+                        </td>
+                        <td class="cell_field" nowrap>
+                            <%If CLng(aparrRecordTbl_Setting(P_CON_COL_ZIGYOSYA_KUBUN,0)) <> 0 Then%>
+                                <% Select Case CLng(aparrRecordTbl_Setting(P_CON_COL_TAX_SANTEI_KUBUN,0)) %>
+                                    <% Case P_CON_TAX_SANTEI_KUBUN_GENERAL %>
+                                        一般課税
+                                    <% Case P_CON_TAX_SANTEI_KUBUN_SIMPLE %>
+                                        簡易課税
+                                    <% Case Else %>
+                                <% End Select %>
+                            <% End If%>
+                        </td>
+                        <td class="cell_header  cell_header_zigyosya_kubun_Base" nowrap>
+                            新税額算定区分
+                        </td>
+                        <td class="cell_field" nowrap>
+                            
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="cell_header" nowrap>
+                            <font size="1">事業者登録番号出力適用日</font>
+                        </td>
+                        <td class="cell_field" colspan="3" nowrap>
+                            <% cwStr(aparrRecordTbl_Setting(P_CON_COL_DATE_ZIGYOSYA_TOUROKU_NUM, 0)) %>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="cell_header" nowrap>
+                            <font size="1">適格請求書発行事業者登録番号</font>
+                        </td>
+                        <td class="cell_field" colspan="3" nowrap>
+                            <span><% cwStr(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER,0)) %></span>
+                        </td>
+                    </tr>
+                </table>
             </td>
         </tr>
-        <% Call asOutputRowByArrIndex("事業者登録番号出力適用日",P_CON_COL_DATE_ZIGYOSYA_TOUROKU_NUM) %>
     </table>
 
     <%'--------- 取引情報タブ ---------- '%>
