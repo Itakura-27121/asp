@@ -338,15 +338,15 @@ Sub asMeisaiHTML()
     If Request("isChoai") = "1" Then
     	agstrSql = "execute PU_”„Š|Æ‰ï_’ ‡—p " & aglngKigyoCdFrom & "," & aglngKigyoCdTo & "," & _
                 aglngSiiresakiCd & "," & _
-			    aglngSiiresakiEigyoCd & ",'" & _
-			    agstrNouhinbiF & "','" & _
- 			    agstrNouhinbiT & "'," & agintHyoujiList & "," & agintKingaku
+                aglngSiiresakiEigyoCd & ",'" & _
+                agstrNouhinbiF & "','" & _
+                agstrNouhinbiT & "'," & agintHyoujiList & "," & agintKingaku
     Else
-	    agstrSql = "execute PU_”„Š|Æ‰ï " & aglngKigyoCdFrom & "," & aglngKigyoCdTo & "," & _
-			    aglngSiiresakiCd & "," & _
-			    aglngSiiresakiEigyoCd & ",'" & _
-			    agstrNouhinbiF & "','" & _
- 			    agstrNouhinbiT & "'," & agintHyoujiList & "," & agintKingaku & "," & _
+        agstrSql = "execute PU_”„Š|Æ‰ï " & aglngKigyoCdFrom & "," & aglngKigyoCdTo & "," & _
+                aglngSiiresakiCd & "," & _
+                aglngSiiresakiEigyoCd & ",'" & _
+                agstrNouhinbiF & "','" & _
+                agstrNouhinbiT & "'," & agintHyoujiList & "," & agintKingaku & "," & _
                 Session("wk_BrcCD")
     End If
 	'ŒŸõƒf[ƒ^‚Ìæ“¾
