@@ -63,16 +63,10 @@ Sub asPatternMain()
 
 
     'M_売上ﾃﾞｰﾀ取込管理で店舗個別設定を利用しているかチェック
-	If Not(afGetTorikomiKanriKobetuSetteiCheck(Session("WK_ComCd"), Session("WK_BrcCD"))) Then
-		Call cfCloseDatabase
-		Exit Sub
-	End If
+	Call afGetTorikomiKanriKobetuSetteiCheck(Session("WK_ComCd"), Session("WK_BrcCD"))
 
     'TECPOS利用かどうかをチェック
-	If Not(afGetTecPosUseCheck(Session("WK_ComCd"), Session("WK_BrcCD"))) Then
-		Call cfCloseDatabase
-		Exit Sub
-	End If
+	Call afGetTecPosUseCheck(Session("WK_ComCd"), Session("WK_BrcCD"))
 
 	Select Case Request("hidStep")
 	Case 2
