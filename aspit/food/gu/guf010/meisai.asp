@@ -334,12 +334,21 @@ Sub asMeisaiHTML()
 		aglngKigyoCdTo = aglngKigyoCd
 	end if		
 	'SQLï∂çÏê¨
-	agstrSql = "execute PU_îÑä|è∆âÔ " & aglngKigyoCdFrom & "," & aglngKigyoCdTo & "," & _
-			   aglngSiiresakiCd & "," & _
-			   aglngSiiresakiEigyoCd & ",'" & _
-			   agstrNouhinbiF & "','" & _
- 			   agstrNouhinbiT & "'," & agintHyoujiList & "," & agintKingaku & "," & _
-               Request("isChoai") & "," & Session("wk_BrcCD")
+
+    If Request("isChoai") = "1" Then
+    	agstrSql = "execute PU_îÑä|è∆âÔ_í†çáóp " & aglngKigyoCdFrom & "," & aglngKigyoCdTo & "," & _
+                aglngSiiresakiCd & "," & _
+                aglngSiiresakiEigyoCd & ",'" & _
+                agstrNouhinbiF & "','" & _
+                agstrNouhinbiT & "'," & agintHyoujiList & "," & agintKingaku
+    Else
+        agstrSql = "execute PU_îÑä|è∆âÔ " & aglngKigyoCdFrom & "," & aglngKigyoCdTo & "," & _
+                aglngSiiresakiCd & "," & _
+                aglngSiiresakiEigyoCd & ",'" & _
+                agstrNouhinbiF & "','" & _
+                agstrNouhinbiT & "'," & agintHyoujiList & "," & agintKingaku & "," & _
+                Session("wk_BrcCD")
+    End If
 	'åüçıÉfÅ[É^ÇÃéÊìæ
 	agblnResultFlg = cfMkSearchTbl(agstrSql,agintKensakuHoukou,Cint(agintHyoujiKensu),agintRcdNum,aglngTotalData,agstrTblData,True)
 	select case agblnResultFlg
