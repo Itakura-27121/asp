@@ -19,6 +19,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
 '*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'*              : Rev 24.3.15 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
 '************************************************************************
 
 '【ポータルシステムID】
@@ -149,6 +150,9 @@ Const P_CON_COL_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN    = 85     '適格請求書
 Const P_CON_COL_ZIGYOSYA_KUBUN              = 99            '事業者区分
 Const P_CON_COL_TAX_SANTEI_KUBUN            = 100           '税額算定区分
 Const P_CON_COL_DATE_ZIGYOSYA_TOUROKU_NUM   = 101           '事業者登録番号出力適用日
+Const P_CON_COL_SHINZIGYOSYA_KUBUN_START_DATE  = 108        '新事業者区分開始日
+Const P_CON_COL_SHINZIGYOSYA_KUBUN             = 109        '新事業者区分
+Const P_CON_COL_SHINZIGYOSYA_TAX_SANTEI_KUBUN  = 110        '新税額算定区分
 
 '〇取引情報タブ
 Const P_CON_COL_TORIHIKI_GINKO_CODE         = 17            '取引銀行コード
