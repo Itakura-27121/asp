@@ -774,7 +774,7 @@ Dim xintShokuchiToriatukaiKubun
             <td class="cell_header">
                 仕入先略称
             </td>
-            <td class="cell_field" nowrap>
+            <td class="cell_field" colspan="4" nowrap>
                 <input type="text" id="strShiiresakiRyakuName" style="width:210px" maxlength="30" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIIRESAKI_RYAKU_NAME,0)) %>" />
                 <img src="<% = G_CON_IMG_ICON_REQUIRED %>" style="margin-left:5px;"/>
             </td>
@@ -795,76 +795,66 @@ Dim xintShokuchiToriatukaiKubun
             <td class="cell_header">
                 自社仕入先コード
             </td>
-            <td class="cell_field" nowrap>
+            <td class="cell_field" colspan="4" nowrap>
                 <input type="text" id="strJishaShiiresakCode" maxlength="8" style="width:85px" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_JISHA_SHIIRESAKI_CODE,0)) %>" />
             </td>
         </tr>
         <tr>
-            <td class="cell_header" rowspan="3" nowrap>
+            <td class="cell_header" rowspan="6" nowrap>
                 適格請求事業者情報
             </td>
         </tr>
         <tr>
-            <td>
-                <table style="width: 100.8%; margin: -1.5px -2px -2px -2px;">
-                    <tr>
-                        <td class="cell_field" colspan="2" nowrap></td>
-                        <td class="cell_header" width="100px" nowrap>
-                            新事業者区分開始日
-                        </td>
-                        <td class="cell_field" colspan="1" nowrap>
-                            <% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHINZIGYOSYA_KUBUN_START_DATE, 0)) %>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="cell_header" width="100px" nowrap>
-                            事業者区分
-                        </td>
-                        <td class="cell_field" width="125px" nowrap>
-                            <% Call asShowZigyosyaKubun(aparrRecordTbl_Setting(P_CON_COL_ZIGYOSYA_KUBUN, 0)) %>
-                        </td>
-                        <td class="cell_header  cell_header_zigyosya_kubun_Base" nowrap>
-                            新事業者区分
-                        </td>
-                        <td class="cell_field" nowrap>
-                            <% Call asShowZigyosyaKubun(aparrRecordTbl_Setting(P_CON_COL_SHINZIGYOSYA_KUBUN, 0)) %>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="cell_header" nowrap>
-                            税額算定区分
-                        </td>
-                        <td class="cell_field" nowrap>
-                            <% Call asCheckTaxSanteiKubun(aparrRecordTbl_Setting(P_CON_COL_TAX_SANTEI_KUBUN, 0), 0) %>
-                        </td>
-                        <td class="cell_header  cell_header_zigyosya_kubun_Base" nowrap>
-                            新税額算定区分
-                        </td>
-                        <td class="cell_field" nowrap>
-                            <% Call asCheckTaxSanteiKubun(aparrRecordTbl_Setting(P_CON_COL_SHINZIGYOSYA_TAX_SANTEI_KUBUN, 0), 1) %>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="cell_header" nowrap>
-                            <font size="1">事業者登録番号出力適用日</font>
-                        </td>
-                        <td class="cell_field" colspan="3" nowrap>
-                            <%If CLng(aparrRecordTbl_Setting(P_CON_COL_ZIGYOSYA_KUBUN,0)) = 1 Or CLng(aparrRecordTbl_Setting(P_CON_COL_SHINZIGYOSYA_KUBUN, 0)) = 1 Then%>
-                                <% cwStr(aparrRecordTbl_Setting(P_CON_COL_DATE_ZIGYOSYA_TOUROKU_NUM, 0)) %>
-                            <% End If%>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="cell_header" nowrap>
-                            <font size="1">適格請求書発行事業者登録番号</font>
-                        </td>
-                        <td class="cell_field" colspan="3" nowrap>
-                            <%If CLng(aparrRecordTbl_Setting(P_CON_COL_ZIGYOSYA_KUBUN,0)) = 1 Or CLng(aparrRecordTbl_Setting(P_CON_COL_SHINZIGYOSYA_KUBUN, 0)) = 1 Then%>
-                                <span><% cwStr(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER, 0)) %></span>
-                            <% End If%>
-                        </td>
-                    </tr>
-                </table>
+            <td class="cell_field" colspan="2" nowrap></td>
+            <td class="cell_header" nowrap>
+                新事業者区分開始日
+            </td>
+            <td class="cell_field" nowrap>
+                <% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHINZIGYOSYA_KUBUN_START_DATE, 0)) %>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header" nowrap>
+                事業者区分
+            </td>
+            <td class="cell_field" nowrap>
+                <% Call asShowZigyosyaKubun(aparrRecordTbl_Setting(P_CON_COL_ZIGYOSYA_KUBUN, 0)) %>
+            </td>
+            <td class="cell_header" nowrap>
+                新事業者区分
+            </td>
+            <td class="cell_field" nowrap>
+                <% Call asShowZigyosyaKubun(aparrRecordTbl_Setting(P_CON_COL_SHINZIGYOSYA_KUBUN, 0)) %>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header" nowrap>
+                税額算定区分
+            </td>
+            <td class="cell_field" nowrap>
+                <% Call asCheckTaxSanteiKubun(aparrRecordTbl_Setting(P_CON_COL_TAX_SANTEI_KUBUN, 0), 0) %>
+            </td>
+            <td class="cell_header" nowrap>
+                新税額算定区分
+            </td>
+            <td class="cell_field" nowrap>
+                <% Call asCheckTaxSanteiKubun(aparrRecordTbl_Setting(P_CON_COL_SHINZIGYOSYA_TAX_SANTEI_KUBUN, 0), 1) %>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header" nowrap>
+                事業者登録番号出力適用日
+            </td>
+            <td class="cell_field" colspan="3" nowrap>
+                <% cwStr(aparrRecordTbl_Setting(P_CON_COL_DATE_ZIGYOSYA_TOUROKU_NUM, 0)) %>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header" nowrap>
+                適格請求書発行事業者登録番号
+            </td>
+            <td class="cell_field" colspan="3" nowrap>
+                <span><% cwStr(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER, 0)) %></span>
             </td>
         </tr>
     </table>
@@ -2089,7 +2079,7 @@ Sub asOutputRowByArrIndex(vStrHeaderTitle,vColumnIdx)
         <td class="cell_header" width="215px" nowrap>
             <% cwStr(vStrHeaderTitle) %>
         </td>
-        <td class="cell_field" nowrap>
+        <td class="cell_field" colspan="4" nowrap>
             <% cwStr(aparrRecordTbl_Setting(vColumnIdx, 0)) %>
         </td>
     </tr>
