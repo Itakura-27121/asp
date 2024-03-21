@@ -81,7 +81,7 @@ $(function(){
     apMeisaiParameter = cfCreateParameterObj(); 
     <%'DateObj取得'%>       
     apKigyoTekikakuSeikyusho_DateZigyosyaNo = cfCreateDateObj("lngKigyoTekikakuSeikyusho_DateZigyosyaNo", "企業発行適格請求書_事業者登録番号出力適用日");
-    apKigyoTekikakuSeikyusho_DateShinZigyosyaKubun = cfCreateDateObj("lngapKigyoTekikakuSeikyusho_DateShinZigyosyaKubun", "新事業者区分開始日");
+    apKigyoTekikakuSeikyusho_DateShinZigyosyaKubun = cfCreateDateObj("lngKigyoTekikakuSeikyusho_DateShinZigyosyaKubun", "新事業者区分開始日");
     <%
     '---------------------------------------------------'
     ' 画像ボタン押下イベントに処理をバインド            '
@@ -239,6 +239,7 @@ $(function(){
     
     <%'カレンダーの設定 '%>
     $(document).on("change", "#lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y, #lngKigyoTekikakuSeikyusho_DateZigyosyaNo_M, #lngKigyoTekikakuSeikyusho_DateZigyosyaNo_D", apKigyoTekikakuSeikyusho_DateZigyosyaNo.setWeekName);
+    $(document).on("change", "#lngKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_Y, #lngKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_M, #lngKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_D", apKigyoTekikakuSeikyusho_DateShinZigyosyaKubun.setWeekName);
 
     <%'表示初期化処理 '%>
     asInitialize(false);
@@ -1833,6 +1834,10 @@ function afValidateInput_Setting() {
                 $xObj.focus();
                 return false;
             }
+        } else {
+            alert("日付の設定が誤っています。");
+            $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunY.focus();
+            return false;
         }
 
         <%'事業者区分が「未設定」で新事業者区分開始日が設定されているかチェック '%>
