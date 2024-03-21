@@ -1821,51 +1821,20 @@ function afValidateInput_Setting() {
         }
     }
 
-    <%'新事業者区分開始日：日付妥当性チェック '%>
-    if($("#hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateShinZigyosyaKubun").val() == "1"){
-        $xObj = $("#strKigyoTekikakuSeikyusho_ShiiresakiTourokuNumber");
-        var $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunY = $("#lngKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_Y");
-        var $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunM = $("#lngKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_M");
-        var $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunD = $("#lngKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_D");
-        if ($xKigyoTekikakuSeikyushoDateShinZigyosyaKubunY.val() !== "" && $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunM.val() !== "" && $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunD.val() !== "") {
-            if (!cfValidateIsDate_jQueryObj($xKigyoTekikakuSeikyushoDateShinZigyosyaKubunY, $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunM, $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunD)) {
-                asjChangeTab(<% cwStr(P_CON_TAB_TORIHIKI) %>);
-                $xObj = $("#lngKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_Y");
-                $xObj.focus();
-                return false;
-            }
-        } else {
-            alert("日付の設定が誤っています。");
-            $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunY.focus();
-            return false;
-        }
-
-        <%'事業者区分が「未設定」で新事業者区分開始日が設定されているかチェック '%>
-        if($("#selKigyoTekikakuSeikyusho_ZigyosyaKubun").val() - 0 == <% cwstr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON) %>
-            && $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunY.val() !== "" && $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunM.val() !== "" && $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunD.val() !== "" ) {
-            alert("事業者区分が未設定で新事業者区分開始日が設定されています。");
-            asjChangeTab(<% cwStr(P_CON_TAB_TORIHIKI) %>);
-            $xObj = $("#selKigyoTekikakuSeikyusho_ZigyosyaKubun");
-            $xObj.focus();
-            return false;
-        }
-
-        <%'新事業者区分が「未設定」かつ新事業者開始日が設定されているかチェック '%>
-        if($("#selKigyoTekikakuSeikyusho_ShinZigyosyaKubun").val() - 0 == <% cwstr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON) %>
-            && $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunY.val() !== "" && $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunM.val() !== "" && $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunD.val() !== "" ) {
-            alert("新事業者区分が未設定です。");
-            asjChangeTab(<% cwStr(P_CON_TAB_TORIHIKI) %>);
-            $xObj = $("#selKigyoTekikakuSeikyusho_ZigyosyaKubun");
-            $xObj.focus();
-            return false;
-        }
-    }
-
     <%'仕入先登録番号：禁則チェック・半角文字数チェック(13)・数字チェック (※項目表示時のみ実施) '%>
     if($("#hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber").val() == "1"){
         $xObj = $("#strKigyoTekikakuSeikyusho_ShiiresakiTourokuNumber");
         cfValidateSQL_jQueryObj($xObj);
         if(!cfValidateIsHankaku_jQueryObj($xObj, "仕入先登録番号")) {
+            asjChangeTab(<% cwStr(P_CON_TAB_TORIHIKI) %>);
+            $xObj.focus();
+            return false;
+        }
+
+        <%'事業者区分が「課税事業者」かつ適格請求書発行事業者番号が未設定の場合 '%>
+        if($("#selKigyoTekikakuSeikyusho_ZigyosyaKubun").val() - 0 == <% cwstr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_KAZEI) %>
+            && $("#strKigyoTekikakuSeikyusho_ShiiresakiTourokuNumber").val() == "") {
+            alert("事業者区分が「課税事業者」ですが、仕入先登録番号が未設定です。");
             asjChangeTab(<% cwStr(P_CON_TAB_TORIHIKI) %>);
             $xObj.focus();
             return false;
@@ -1881,7 +1850,9 @@ function afValidateInput_Setting() {
         }
 
         <%'半角13文字チェック '%>
-        if($xObj.val().length !== 13) {
+        if($("#selKigyoTekikakuSeikyusho_ShinZigyosyaKubun").val() - 0 == <% cwstr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_KAZEI) %>
+            || $("#selKigyoTekikakuSeikyusho_ZigyosyaKubun").val() - 0 == <% cwstr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_KAZEI) %>
+            && $xObj.val().length !== 13) {
             alert("仕入先登録番号は半角13文字で入力してください。");
             asjChangeTab(<% cwStr(P_CON_TAB_TORIHIKI) %>);
             $xObj.focus();
@@ -1990,6 +1961,50 @@ function afValidateInput_Setting() {
                 }
             }
             break;
+    }
+
+    <%'新事業者区分開始日：日付妥当性チェック '%>
+    if($("#hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateShinZigyosyaKubun").val() == "1"){
+        $xObj = $("#strKigyoTekikakuSeikyusho_ShiiresakiTourokuNumber");
+        var $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunY = $("#lngKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_Y");
+        var $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunM = $("#lngKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_M");
+        var $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunD = $("#lngKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_D");
+        if ($xKigyoTekikakuSeikyushoDateShinZigyosyaKubunY.val() !== "" && $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunM.val() !== "" && $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunD.val() !== "") {
+            if (!cfValidateIsDate_jQueryObj($xKigyoTekikakuSeikyushoDateShinZigyosyaKubunY, $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunM, $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunD)) {
+                asjChangeTab(<% cwStr(P_CON_TAB_TORIHIKI) %>);
+                $xObj = $("#lngKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_Y");
+                $xObj.focus();
+                return false;
+            }
+        }
+        if ($xKigyoTekikakuSeikyushoDateShinZigyosyaKubunY.val() == "" && $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunM.val() == "" && $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunD.val() == "") {
+            return true;
+        }
+        if ($xKigyoTekikakuSeikyushoDateShinZigyosyaKubunY.val() == "" || $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunM.val() == "" || $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunD.val() == "")  {
+            alert("日付の設定が誤っています。");
+            $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunY.focus();
+            return false;
+        }
+
+        <%'事業者区分が「未設定」で新事業者区分開始日が設定されているかチェック '%>
+        if($("#selKigyoTekikakuSeikyusho_ZigyosyaKubun").val() - 0 == <% cwstr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON) %>
+            && $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunY.val() !== "" && $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunM.val() !== "" && $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunD.val() !== "" ) {
+            alert("事業者区分が未設定で新事業者区分開始日が設定されています。");
+            asjChangeTab(<% cwStr(P_CON_TAB_TORIHIKI) %>);
+            $xObj = $("#selKigyoTekikakuSeikyusho_ZigyosyaKubun");
+            $xObj.focus();
+            return false;
+        }
+
+        <%'新事業者区分が「未設定」かつ新事業者開始日が設定されているかチェック '%>
+        if($("#selKigyoTekikakuSeikyusho_ShinZigyosyaKubun").val() - 0 == <% cwstr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON) %>
+            && $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunY.val() !== "" && $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunM.val() !== "" && $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunD.val() !== "" ) {
+            alert("新事業者区分が未設定です。");
+            asjChangeTab(<% cwStr(P_CON_TAB_TORIHIKI) %>);
+            $xObj = $("#selKigyoTekikakuSeikyusho_ZigyosyaKubun");
+            $xObj.focus();
+            return false;
+        }
     }
 
     return true;
