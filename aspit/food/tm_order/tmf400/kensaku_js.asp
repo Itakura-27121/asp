@@ -1850,9 +1850,7 @@ function afValidateInput_Setting() {
         }
 
         <%'”¼Šp13•¶šƒ`ƒFƒbƒN '%>
-        if($("#selKigyoTekikakuSeikyusho_ShinZigyosyaKubun").val() - 0 == <% cwstr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_KAZEI) %>
-            || $("#selKigyoTekikakuSeikyusho_ZigyosyaKubun").val() - 0 == <% cwstr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_KAZEI) %>
-            && $xObj.val().length !== 13) {
+        if($("#strKigyoTekikakuSeikyusho_ShiiresakiTourokuNumber").val().length !== 13) {
             alert("d“üæ“o˜^”Ô†‚Í”¼Šp13•¶š‚Å“ü—Í‚µ‚Ä‚­‚¾‚³‚¢B");
             asjChangeTab(<% cwStr(P_CON_TAB_TORIHIKI) %>);
             $xObj.focus();
