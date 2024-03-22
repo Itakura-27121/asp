@@ -340,7 +340,7 @@ Function afGetKigyoShiiresakiInfoList()
     xSql = xSql & " , [M_仕入先].[新事業者区分開始日] AS 新事業者区分開始日 "         '108
     xSql = xSql & " , [M_仕入先].[新事業者区分] AS 新事業者区分 "                    '109
     xSql = xSql & " , [M_仕入先].[新税額算定区分] AS 新税額算定区分 "                '110
-    xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_新事業者区分開始日]," & apstrTekikakuSeikyuStartDate & ") AS 企業発行適格請求書_新事業者区分開始日 " '111
+    xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_新事業者区分開始日], '') AS 企業発行適格請求書_新事業者区分開始日 " '111
     xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_新事業者区分]," & P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON & ") AS 企業発行適格請求書_新事業者区分 "           '112
     xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_新税額算定区分]," & P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL & ") AS 企業発行適格請求書_新税額算定区分 "  '113
 
