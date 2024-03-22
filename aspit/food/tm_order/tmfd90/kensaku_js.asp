@@ -1290,7 +1290,6 @@ function afValidateInput_BaseSettingUpdate() {
 
     <%'適格請求書発行事業者登録番号：数字のみ可（13桁）チェック'%>
     $xObj = $("#idSeikyusyoHakkouZigyosyaNo");
-    console.log("通った");
     var  intLength = $xObj.val().length ;
     if(intLength != 13){
         alert("適格請求書発行事業者番号は13桁で入力してください。");
