@@ -460,7 +460,7 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
         </tr>
 
         <tr>
-            <td class="cell_header" rowspan="6" nowrap>“KŠi¿‹–‹ÆÒî•ñ
+            <td class="cell_header" rowspan="6" nowrap style="border-bottom-left-radius:8px;">“KŠi¿‹–‹ÆÒî•ñ
             </td>
         </tr>
         <tr>
@@ -470,7 +470,7 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
             </td>
             <td class="cell_field" nowrap>
                 <select id="dateZigyosyaStart_Y" class="dateZigyosyaStart" aspitdate="true">
-                    <% Call csMakeNumberList(cfYear(cfSetDatetime), cfYear(cfSetDatetime) + 1, 4, cfYear(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_DATE_ZIGYOSYA_START,0)),"") %>
+                    <% Call csMakeNumberList(cfYear(apstrTekikakuSeikyuStartDate), cfYear(cfSetDatetime) + 1, 4, cfYear(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_DATE_ZIGYOSYA_START,0)),"") %>
                 </select>”N
                     <select id="dateZigyosyaStart_M" class="dateZigyosyaStart" aspitdate="true">
                         <% Call csMakeNumberList(1, 12, 2, cfMonth(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_DATE_ZIGYOSYA_START,0)), "") %>
@@ -558,7 +558,7 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
             </td>
         </tr>
         <tr>
-            <td class="cell_header" nowrap>
+            <td class="cell_header" nowrap style="border-bottom-left-radius:0px;">
                 <font size="-1">  “KŠi¿‹‘”­s–‹ÆÒ“o˜^”Ô† </font>
             </td>
             <td class="cell_field" colspan="3" nowrap>

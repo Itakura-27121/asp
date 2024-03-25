@@ -1256,17 +1256,17 @@ function afValidateInput_BaseSettingUpdate() {
         if (!cfValidateIsDate_jQueryObj($xDateZigyosyaStartY, $xDateZigyosyaStartM, $xDateZigyosyaStartD)) {
             return false;
         }
-    }if ($xDateZigyosyaStartY.val() == "" && $xDateZigyosyaStartM.val() == "" && $xDateZigyosyaStartD.val() == "") {
-        return true;
     }if ($xDateZigyosyaStartY.val() == "" || $xDateZigyosyaStartM.val() == "" || $xDateZigyosyaStartD.val() == ""){
-        alert("日付の設定が誤っています。");
-        $xDateZigyosyaStartY.focus();
-        return false;
+        if(!($xDateZigyosyaStartY.val() == "" && $xDateZigyosyaStartM.val() == "" && $xDateZigyosyaStartD.val() == "")){
+            alert("日付の設定が誤っています。");
+            $xDateZigyosyaStartY.focus();
+            return false;
+        }
     }
 
     <%'事業者区分が「未設定」かつ新事業者開始日が設定されているかチェック '%>
     $xObj = $("#idZigyosyaKubun_Base");
-    if($xObj.val() == 0 && $xDate != ""){
+    if($xObj.val() == 0 && ($xDateZigyosyaStartY.val() != "" || $xDateZigyosyaStartM.val() != "" || $xDateZigyosyaStartD.val() != "")){
         alert("事業者区分が未設定で新事業者区分開始日が設定されています。");
         $xObj.focus();
         return false;
@@ -1291,12 +1291,10 @@ function afValidateInput_BaseSettingUpdate() {
     <%'適格請求書発行事業者登録番号：数字のみ可（13桁）チェック'%>
     $xObj = $("#idSeikyusyoHakkouZigyosyaNo");
     var  intLength = $xObj.val().length ;
-    if($("#idZigyosyaKubun_Base").val() == 1 || $("#idZigyosyaKubun_BaseNew").val() == 1){
-        if(intLength != 13){
-            alert("適格請求書発行事業者番号は13桁で入力してください。");
-            $xObj.focus();
-            return false;
-        }
+    if(intLength != 13){
+        alert("適格請求書発行事業者番号は13桁で入力してください。");
+        $xObj.focus();
+        return false;
     }
     return true;
 }
