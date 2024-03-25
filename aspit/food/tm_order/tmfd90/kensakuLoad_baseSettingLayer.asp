@@ -292,7 +292,7 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
 
     </div>
 
-     <table width="100%" id="tbl_Shiiresaki" class="tbl_shadow tbl_border tbl_Tab">
+     <table width="100%" id="tbl_Shiiresaki" class="tbl_radius tbl_shadow tbl_border tbl_Tab">
         <tr>
             <td class="cell_header" style="width: 18%;">
                 •\¦©Ğ–¼Ì
@@ -460,7 +460,7 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
         </tr>
 
         <tr>
-            <td class="cell_header" rowspan="6" nowrap>“KŠi¿‹–‹ÆÒî•ñ
+            <td class="cell_header" rowspan="6" nowrap style="border-bottom-left-radius:8px;">“KŠi¿‹–‹ÆÒî•ñ
             </td>
         </tr>
         <tr>
@@ -558,7 +558,7 @@ xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SE
             </td>
         </tr>
         <tr>
-            <td class="cell_header" nowrap>
+            <td class="cell_header" nowrap style="border-bottom-left-radius:0px;">
                 <font size="-1">  “KŠi¿‹‘”­s–‹ÆÒ“o˜^”Ô† </font>
             </td>
             <td class="cell_field" colspan="3" nowrap>
