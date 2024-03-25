@@ -35,6 +35,7 @@
 '*                : Rev 19.8.28 No.18_015 軽減税率対応(s-57) - ②受発注：入力機能 by 鈴木
 '*                : Rev 20.1.14  No.34 店舗価格、本部価格の表示の改修（s-1014） by 川村
 '*                : Rev 24.1.17 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 山下
+'*                : Rev 24.3.25 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263）本番リリース後修正 by 山下
 '************************************************************************
 %>
 <html>
@@ -1724,7 +1725,7 @@ asSetDate();
 			</td>
 			</tr>
 			<tr>
-			<td align="left" width="107px" bgcolor="<% = MASTER_TABLE_TITLE %>">&nbsp;<font color="white"><label id="Label1">地区</label></font></td>
+			<td align="left" width="107px" bgcolor="<% = MASTER_TABLE_TITLE %>">&nbsp;<font color="white"><label id="labOya">地区</label></font></td>
 			<td align="left" bgcolor="<% = MASTER_TABLE_FIELD %>">
 			<div id="Oya"></div>
 			</td></tr>
