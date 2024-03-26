@@ -803,7 +803,7 @@ Dim xintShokuchiToriatukaiKubun
             </td>
         </tr>
         <tr>
-            <td class="cell_header" rowspan="6" nowrap>
+            <td class="cell_header" rowspan="6" nowrap style="border-bottom-left-radius:8px;">
                 “KŠi¿‹–‹ÆÒî•ñ
             </td>
         </tr>
@@ -853,7 +853,7 @@ Dim xintShokuchiToriatukaiKubun
             </td>
         </tr>
         <tr>
-            <td class="cell_header" nowrap>
+            <td class="cell_header" nowrap style="border-bottom-left-radius:0px;">
                 “KŠi¿‹‘”­s–‹ÆÒ“o˜^”Ô†
             </td>
             <td class="cell_field" colspan="3" nowrap>
