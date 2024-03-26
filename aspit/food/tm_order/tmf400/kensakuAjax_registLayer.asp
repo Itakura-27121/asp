@@ -859,6 +859,7 @@ Dim xintShokuchiToriatukaiKubun
             <td class="cell_field" colspan="3" nowrap>
                 <span><% cwStr(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER, 0)) %></span>
             </td>
+            <input type="hidden" id="strTekikakuSeikyushoJigyoshaNumber" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER,0)) %>" />
         </tr>
     </table>
 
