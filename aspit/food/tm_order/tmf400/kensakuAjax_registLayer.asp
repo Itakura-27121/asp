@@ -820,7 +820,7 @@ Dim xintShokuchiToriatukaiKubun
             <td class="cell_header" nowrap>
                 Ž–‹ÆŽÒ‹æ•ª
             </td>
-            <td class="cell_field" nowrap>
+            <td class="cell_field" width="80px" nowrap>
                 <% Call asShowZigyosyaKubun(aparrRecordTbl_Setting(P_CON_COL_ZIGYOSYA_KUBUN, 0)) %>
             </td>
             <td class="cell_header" nowrap>
