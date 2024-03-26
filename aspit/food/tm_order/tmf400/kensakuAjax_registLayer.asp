@@ -1681,13 +1681,13 @@ Dim xintShokuchiToriatukaiKubun
                         <td class="cell_field" colspan="1" nowrap>
                             <select id="lngKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_Y" class="dateZigyosyaStart" aspitdate="true">
                                 <% Call csMakeNumberList(2023, cfYear(cfSetDatetime) + 1, 4, cfYear(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_DATE_SHIN_ZIGYOSYA_KUBUN, 0)), "") %>
-                            </select>年
+                            </select><font size="1">年</font>
                             <select id="lngKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_M" class="dateZigyosyaStart" aspitdate="true">
                                 <% Call csMakeNumberList(1, 12, 2, cfMonth(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_DATE_SHIN_ZIGYOSYA_KUBUN, 0)), "") %>
-                            </select>月
+                            </select><font size="1">月</font>
                             <select id="lngKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_D" class="dateZigyosyaStart" aspitdate="true">
                                 <% Call csMakeNumberList(1, 31, 2, cfDay(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_DATE_SHIN_ZIGYOSYA_KUBUN, 0)), "") %>
-                            </select>日
+                            </select><font size="1">日</font>
                             <span id="lngKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_W" class="dateZigyosyaStart"></span>
                             <img id="imgKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_Calender" name="imgKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_Calender" src="<% cwStr(G_CON_IMG_CALENDER) %>" class="point imgCalender img_button" alt="カレンダー" title="カレンダーを表示します" />
                             <input type="hidden" id="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateShinZigyosyaKubun" name="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateShinZigyosyaKubun" value="1" />
