@@ -1680,7 +1680,7 @@ Dim xintShokuchiToriatukaiKubun
                         </td>
                         <td class="cell_field" colspan="1" nowrap>
                             <select id="lngKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_Y" class="dateZigyosyaStart" aspitdate="true">
-                                <% Call csMakeNumberList(2023, cfYear(cfSetDatetime) + 1, 4, cfYear(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_DATE_SHIN_ZIGYOSYA_KUBUN, 0)), "") %>
+                                <% Call csMakeNumberList(cfYear(apstrTekikakuSeikyuStartDate), cfYear(cfSetDatetime) + 1, 4, cfYear(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_DATE_SHIN_ZIGYOSYA_KUBUN, 0)), "") %>
                             </select><font size="1">”N</font>
                             <select id="lngKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_M" class="dateZigyosyaStart" aspitdate="true">
                                 <% Call csMakeNumberList(1, 12, 2, cfMonth(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_DATE_SHIN_ZIGYOSYA_KUBUN, 0)), "") %>
