@@ -6941,7 +6941,7 @@ Function selectExistZisyaKanriCodeShiyouFlg()
     
     'SQL文(表示用リスト取得)
     xSql = "SELECT COUNT(*) FROM [M_取引設定] WITH(NOLOCK)" 
-	xSql = xSql & " WHERE [M_取引設定].[仕入先C] = ?"
+	xSql = xSql & " WHERE [M_取引設定].[仕入先CD] = ?"
 	Call xParameterList.AddNumeric(Session("wk_ComCD"), 8, 0)			'仕入先CD:Numeric(8, 0)
     xSql = xSql & " AND [M_取引設定].[自社管理コード使用フラグ] = 1"
     
