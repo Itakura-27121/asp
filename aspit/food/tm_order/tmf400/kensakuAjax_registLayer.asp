@@ -812,7 +812,7 @@ Dim xintShokuchiToriatukaiKubun
             <td class="cell_header" nowrap>
                 V–‹ÆÒ‹æ•ªŠJn“ú
             </td>
-            <td class="cell_field" nowrap>
+            <td class="cell_field" nowrap width="80px">
                 <% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHINZIGYOSYA_KUBUN_START_DATE, 0)) %>
             </td>
         </tr>
