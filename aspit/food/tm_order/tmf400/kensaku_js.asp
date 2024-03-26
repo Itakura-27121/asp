@@ -741,8 +741,11 @@ function asInitialize_Setting(vResetFlg) {
     <%'VŽ–‹ÆŽÒ‹æ•ª‚Ì•\Ž¦§Œä '%>
     if  ($(".dateZigyosyaStart").val() == "") {
         var xDate = $(".dateZigyosyaStart").val("");
+        asToggle_BaseSettingZigyosyaKubun_BaseSelectNew(true);
+    } else {
+        asToggle_BaseSettingZigyosyaKubun_BaseSelectNew(false);
     }
-    asToggle_BaseSettingZigyosyaKubun_BaseSelectNew(true);
+    
 
     <%'ÅŠzŽZ’è‹æ•ª‚Ì•\Ž¦§Œä '%>
     if ($("#selKigyoTekikakuSeikyusho_ZigyosyaKubun").val() - 0 == <% cwstr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_KAZEI) %>) {

@@ -803,7 +803,7 @@ Dim xintShokuchiToriatukaiKubun
             </td>
         </tr>
         <tr>
-            <td class="cell_header" rowspan="6" nowrap>
+            <td class="cell_header" rowspan="6" nowrap style="border-bottom-left-radius:8px;">
                 適格請求事業者情報
             </td>
         </tr>
@@ -820,7 +820,7 @@ Dim xintShokuchiToriatukaiKubun
             <td class="cell_header" nowrap>
                 事業者区分
             </td>
-            <td class="cell_field" nowrap>
+            <td class="cell_field" width="80px" nowrap>
                 <% Call asShowZigyosyaKubun(aparrRecordTbl_Setting(P_CON_COL_ZIGYOSYA_KUBUN, 0)) %>
             </td>
             <td class="cell_header" nowrap>
@@ -853,12 +853,13 @@ Dim xintShokuchiToriatukaiKubun
             </td>
         </tr>
         <tr>
-            <td class="cell_header" nowrap>
+            <td class="cell_header" nowrap style="border-bottom-left-radius:0px;">
                 適格請求書発行事業者登録番号
             </td>
             <td class="cell_field" colspan="3" nowrap>
                 <span><% cwStr(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER, 0)) %></span>
             </td>
+            <input type="hidden" id="strTekikakuSeikyushoJigyoshaNumber" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER,0)) %>" />
         </tr>
     </table>
 
@@ -1680,13 +1681,13 @@ Dim xintShokuchiToriatukaiKubun
                         <td class="cell_field" colspan="1" nowrap>
                             <select id="lngKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_Y" class="dateZigyosyaStart" aspitdate="true">
                                 <% Call csMakeNumberList(2023, cfYear(cfSetDatetime) + 1, 4, cfYear(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_DATE_SHIN_ZIGYOSYA_KUBUN, 0)), "") %>
-                            </select>年
+                            </select><font size="1">年</font>
                             <select id="lngKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_M" class="dateZigyosyaStart" aspitdate="true">
                                 <% Call csMakeNumberList(1, 12, 2, cfMonth(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_DATE_SHIN_ZIGYOSYA_KUBUN, 0)), "") %>
-                            </select>月
+                            </select><font size="1">月</font>
                             <select id="lngKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_D" class="dateZigyosyaStart" aspitdate="true">
                                 <% Call csMakeNumberList(1, 31, 2, cfDay(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_DATE_SHIN_ZIGYOSYA_KUBUN, 0)), "") %>
-                            </select>日
+                            </select><font size="1">日</font>
                             <span id="lngKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_W" class="dateZigyosyaStart"></span>
                             <img id="imgKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_Calender" name="imgKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_Calender" src="<% cwStr(G_CON_IMG_CALENDER) %>" class="point imgCalender img_button" alt="カレンダー" title="カレンダーを表示します" />
                             <input type="hidden" id="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateShinZigyosyaKubun" name="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateShinZigyosyaKubun" value="1" />
