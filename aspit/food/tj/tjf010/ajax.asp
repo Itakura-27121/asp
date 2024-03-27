@@ -5959,7 +5959,7 @@ Function afDownLoad()
 	xSql = xSql & "   )"
     'M_取引設定.自社管理コード使用フラグ = 1 の企業が一件も存在しない場合
     If apZisyaKanriCodeFlg_Setting = 0 Then
-        xSql = xSql & "       AND 項目名 <> '仕入先自社管理コード' "
+        xSql = xSql & "       AND MNT_受注照会DL項目.項目ID <> " & P_CON_SHIIRESAKIZISYAKANRICODE
     End If
 
 	'ここまでで、CSV出力する項目をとってくるSQLが出来るので、変数へ保存
