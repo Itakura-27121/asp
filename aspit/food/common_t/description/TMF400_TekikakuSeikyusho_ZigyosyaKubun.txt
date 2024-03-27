@@ -4,7 +4,7 @@
 	<div class="divTitleBox1 divTitleBox1_ta">
 		<div class="divTitleBox2 divTitleBox2_ta">
 			<div class="divTitleBox3">
-				「企業発行適格請求書_事業者区分」の説明
+				「事業者区分」の説明
 			</div>
 		</div>
 	</div>

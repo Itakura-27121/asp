@@ -26,6 +26,7 @@ Response.Clear()
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
 '*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'*              : Rev 24.3.15 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
 '************************************************************************
     
     '--------------------------------------------------------
@@ -182,6 +183,7 @@ Function afGetKigyoShiiresakiInfoList()
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
 '*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'*              : Rev 24.3.15 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -335,6 +337,12 @@ Function afGetKigyoShiiresakiInfoList()
     xSql = xSql & " , [M_仕入先].[発注区分] AS 仕入先発注区分 "                     '105
     xSql = xSql & " , ISNULL([M_企業仕入先].[請求出力計算設定権限区分],1) AS 設定権限区分 "                     '106
     xSql = xSql & " , ISNULL([M_企業仕入先].[請求システム出力区分],'') AS 請求システム出力区分 "                     '107
+    xSql = xSql & " , [M_仕入先].[新事業者区分開始日] AS 新事業者区分開始日 "         '108
+    xSql = xSql & " , [M_仕入先].[新事業者区分] AS 新事業者区分 "                    '109
+    xSql = xSql & " , [M_仕入先].[新税額算定区分] AS 新税額算定区分 "                '110
+    xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_新事業者区分開始日], '') AS 企業発行適格請求書_新事業者区分開始日 " '111
+    xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_新事業者区分]," & P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON & ") AS 企業発行適格請求書_新事業者区分 "           '112
+    xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_新税額算定区分]," & P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL & ") AS 企業発行適格請求書_新税額算定区分 "  '113
 
     xSql = xSql & " FROM [M_仕入先] WITH(NOLOCK)"
     xSql = xSql & " INNER JOIN [M_企業選択] WITH(NOLOCK) "
@@ -701,6 +709,7 @@ Sub asCreateHtml_MeisaiSearch()
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
 '*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'*              : Rev 24.3.15 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
 '************************************************************************
 Dim xintShokuchiToriatukaiKubun
 
@@ -768,7 +777,7 @@ Dim xintShokuchiToriatukaiKubun
             <td class="cell_header">
                 仕入先略称
             </td>
-            <td class="cell_field" nowrap>
+            <td class="cell_field" colspan="4" nowrap>
                 <input type="text" id="strShiiresakiRyakuName" style="width:210px" maxlength="30" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIIRESAKI_RYAKU_NAME,0)) %>" />
                 <img src="<% = G_CON_IMG_ICON_REQUIRED %>" style="margin-left:5px;"/>
             </td>
@@ -789,50 +798,69 @@ Dim xintShokuchiToriatukaiKubun
             <td class="cell_header">
                 自社仕入先コード
             </td>
-            <td class="cell_field" nowrap>
+            <td class="cell_field" colspan="4" nowrap>
                 <input type="text" id="strJishaShiiresakCode" maxlength="8" style="width:85px" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_JISHA_SHIIRESAKI_CODE,0)) %>" />
             </td>
         </tr>
         <tr>
-            <td class="cell_header">
-                適格請求書発行事業者登録番号
-            </td>
-            <td class="cell_field" nowrap>
-                <span><% cwStr(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER,0)) %></span>
-            </td>
-            <input type="hidden" id="strTekikakuSeikyushoJigyoshaNumber" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER,0)) %>" />
-        </tr>       
-        <tr>
-            <td class="cell_header" width="215px" nowrap>
-                事業者区分
-            </td>
-            <td class="cell_field" nowrap>
-                <% Select Case CLng(aparrRecordTbl_Setting(P_CON_COL_ZIGYOSYA_KUBUN,0)) %>
-                    <% Case P_CON_ZIGYOSYA_KUBUN_NON %>
-                    <% Case P_CON_ZIGYOSYA_KUBUN_KAZEI %>
-                        課税事業者
-                    <% Case P_CON_ZIGYOSYA_KUBUN_MENZEI %>
-                        免税事業者
-                <% End Select %>
+            <td class="cell_header" rowspan="6" nowrap style="border-bottom-left-radius:8px;">
+                適格請求事業者情報
             </td>
         </tr>
         <tr>
-            <td class="cell_header" width="215px" nowrap>
+            <td class="cell_field" colspan="2" nowrap></td>
+            <td class="cell_header" nowrap>
+                新事業者区分開始日
+            </td>
+            <td class="cell_field" nowrap width="80px">
+                <% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHINZIGYOSYA_KUBUN_START_DATE, 0)) %>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header" nowrap>
+                事業者区分
+            </td>
+            <td class="cell_field" width="80px" nowrap>
+                <% Call asShowZigyosyaKubun(aparrRecordTbl_Setting(P_CON_COL_ZIGYOSYA_KUBUN, 0)) %>
+            </td>
+            <td class="cell_header" nowrap>
+                新事業者区分
+            </td>
+            <td class="cell_field" nowrap>
+                <% Call asShowZigyosyaKubun(aparrRecordTbl_Setting(P_CON_COL_SHINZIGYOSYA_KUBUN, 0)) %>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header" nowrap>
                 税額算定区分
             </td>
             <td class="cell_field" nowrap>
-                <%If CLng(aparrRecordTbl_Setting(P_CON_COL_ZIGYOSYA_KUBUN,0)) <> 0 Then%>
-                    <% Select Case CLng(aparrRecordTbl_Setting(P_CON_COL_TAX_SANTEI_KUBUN,0)) %>
-                        <% Case P_CON_TAX_SANTEI_KUBUN_GENERAL %>
-                            一般課税
-                        <% Case P_CON_TAX_SANTEI_KUBUN_SIMPLE %>
-                            簡易課税
-                        <% Case Else %>
-                    <% End Select %>
-                <% End If%>
+                <% Call asCheckTaxSanteiKubun(aparrRecordTbl_Setting(P_CON_COL_TAX_SANTEI_KUBUN, 0), 0) %>
+            </td>
+            <td class="cell_header" nowrap>
+                新税額算定区分
+            </td>
+            <td class="cell_field" nowrap>
+                <% Call asCheckTaxSanteiKubun(aparrRecordTbl_Setting(P_CON_COL_SHINZIGYOSYA_TAX_SANTEI_KUBUN, 0), 1) %>
             </td>
         </tr>
-        <% Call asOutputRowByArrIndex("事業者登録番号出力適用日",P_CON_COL_DATE_ZIGYOSYA_TOUROKU_NUM) %>
+        <tr>
+            <td class="cell_header" nowrap>
+                事業者登録番号出力適用日
+            </td>
+            <td class="cell_field" colspan="3" nowrap>
+                <% cwStr(aparrRecordTbl_Setting(P_CON_COL_DATE_ZIGYOSYA_TOUROKU_NUM, 0)) %>
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header" nowrap style="border-bottom-left-radius:0px;">
+                適格請求書発行事業者登録番号
+            </td>
+            <td class="cell_field" colspan="3" nowrap>
+                <span><% cwStr(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER, 0)) %></span>
+            </td>
+            <input type="hidden" id="strTekikakuSeikyushoJigyoshaNumber" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER,0)) %>" />
+        </tr>
     </table>
 
     <%'--------- 取引情報タブ ---------- '%>
@@ -1634,131 +1662,205 @@ Dim xintShokuchiToriatukaiKubun
             <% End If %>
         <% End If %>
         <tr>
-            <td class="cell_header">
-                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TekikakuSeikyushoJigyoshaNumberOutputKubun')">
-                    適格請求書発行事業者登録番号出力区分
-                </span>
-            </td>
-            <td class="cell_field" nowrap>
-                <label for="lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOTHING) %>">
-                    <input type="radio" name="lngTekikakuSeikyushoJigyoshaNumberOutputKubun"
-                        id="lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOTHING) %>"
-                        value="<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOTHING) %>"
-                        <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN,0), G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOTHING)) %>
-                        />出力しない
-                </label>
-                <label for="lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SEIKYUSHO) %>">
-                    <input type="radio" name="lngTekikakuSeikyushoJigyoshaNumberOutputKubun"
-                        id="lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SEIKYUSHO) %>"
-                        value="<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SEIKYUSHO) %>"
-                        <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN,0), G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SEIKYUSHO)) %>
-                        />請求書に出力
-                </label>
-                <label for="lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SHIHARAI_TUCHISHO) %>">
-                    <input type="radio" name="lngTekikakuSeikyushoJigyoshaNumberOutputKubun"
-                        id="lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SHIHARAI_TUCHISHO) %>"
-                        value="<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SHIHARAI_TUCHISHO) %>"
-                        <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN,0), G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SHIHARAI_TUCHISHO)) %>
-                        />支払通知書に出力
-                </label>
-                <label for="lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOHIN_MEISAISHO) %>">
-                    <input type="radio" name="lngTekikakuSeikyushoJigyoshaNumberOutputKubun"
-                        id="lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOHIN_MEISAISHO) %>"
-                        value="<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOHIN_MEISAISHO) %>"
-                        <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN,0), G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOHIN_MEISAISHO)) %>
-                        />納品明細書に出力
-                </label>
-            </td>
-        </tr>
-        <% Select Case CDbl(aparrRecordTbl_Setting(P_CON_COL_SHIIRESAKI_HACCHU_KUBUN, 0)) %>
-        <% Case P_CON_HACCHU_KUBUN_FAX , P_CON_HACCHU_KUBUN_MISANKA %>
-        <tr>
-            <td class="cell_header">
-                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TekikakuSeikyusho_ShiiresakiTourokuNumber')">
-                    企業発行適格請求書 仕入先登録番号
-                </span>
-            </td>
-            <td class="cell_field" nowrap>
-                <span><% cwStr(G_CON_CHAR_REGISTRATION_NUMBER_INITIAL) %></span>
-                <input type="text" id="strKigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" maxlength="13" style="width:117px;ime-mode: disabled;" onChange="asKigyoTekikakuSeikyushoShiiresakiTourokuNumberChange();"
-                    value="<% cwStr(Replace(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_SHIIRESAKI_TOUROKU_NUMBER,0),G_CON_CHAR_REGISTRATION_NUMBER_INITIAL,"",1,1)) %>" />
-                <input type="hidden" id="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" name="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" value="1" />
-            </td>
-        </tr>        
-        <tr>
-            <td class="cell_header">
-                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TekikakuSeikyusho_ZigyosyaKubun')">
-                    企業発行適格請求書_事業者区分
-                </span>                
-            </td>
-            <td class="cell_field" nowrap>
-                <select id="selKigyoTekikakuSeikyusho_ZigyosyaKubun" class="selNum10">
-                    <option value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_ZIGYOSYA_KUBUN,0), P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON)) %>>未設定</option>
-                    <option value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_KAZEI) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_ZIGYOSYA_KUBUN,0), P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_KAZEI)) %>>課税事業者</option>
-                    <option value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_MENZEI) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_ZIGYOSYA_KUBUN,0), P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_MENZEI)) %>>免税事業者</option>
-                </select>
-                <input type="hidden" id="hidSelecttBoxExistsFlg_KigyoTekikakuSeikyusho_ZigyosyaKubun" name="hidSelecttBoxExistsFlg_KigyoTekikakuSeikyusho_ZigyosyaKubun" value="1" />
+            <td class="cell_header" rowspan="2" nowrap>
+                企業発行適格請求書情報
             </td>
         </tr>
         <tr>
-           <td class="cell_header">
-                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TekikakuSeikyusho_TaxSanteiKubun')">
-                企業発行適格請求書_税額算定区分
-           </td>
-           <td class="cell_field" nowrap>
-               <label for="intKigyoTekikakuSeikyusho_TaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL) %>">
-                    <input type="radio" name="intKigyoTekikakuSeikyusho_TaxSanteiKubun"
-                        id="intKigyoTekikakuSeikyusho_TaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL) %>"
-                        value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL) %>"
-                        <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_TAX_SANTEI_KUBUN,0), P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL)) %>
-                        />一般課税
-               </label>
-               <label for="intKigyoTekikakuSeikyusho_TaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_SIMPLE) %>">
-                    <input type="radio" name="intKigyoTekikakuSeikyusho_TaxSanteiKubun"
-                        id="intKigyoTekikakuSeikyusho_TaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_SIMPLE) %>"
-                        value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_SIMPLE) %>"
-                        <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_TAX_SANTEI_KUBUN,0), P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_SIMPLE)) %>
-                        />簡易課税
-               </label>
-                <input type="hidden" id="hidRadioBottunExistsFlg_KigyoTekikakuSeikyusho_TaxSanteiKubun" name="hidRadioBottunExistsFlg_KigyoTekikakuSeikyusho_TaxSanteiKubun" value="1" />
-            </td>
-        </tr>
-        <tr>
-            <td class="cell_header">
-                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TekikakuSeikyusho_DateZigyosyaNo')">
-                企業発行適格請求書_事業者登録番号出力適用日
-            </td>
-            <td class="cell_field" nowrap>
-                <select id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y" aspitdate="true">
-                    <% Call csMakeNumberList(cfYear(apstrTekikakuSeikyuStartDate), cfYear(cfSetDatetime) + 1, 4, cfYear(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_DATE_ZIGYOSYA_TOUROKU_NUM,0)), NULL) %>
-                </select>年
-                <select id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_M" aspitdate="true">
-                    <% Call csMakeNumberList(1, 12, 2, cfMonth(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_DATE_ZIGYOSYA_TOUROKU_NUM,0)), NULL) %>
-                </select>月
-                <select id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_D" aspitdate="true">
-                    <% Call csMakeNumberList(1, 31, 2, cfDay(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_DATE_ZIGYOSYA_TOUROKU_NUM,0)), NULL) %>
-                </select>日
-                <span id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_W"></span>
-                <img id="imgKigyoTekikakuSeikyusho_DateZigyosyaNo_Calender" name="imgKigyoTekikakuSeikyusho_DateZigyosyaNo_Calender" src="<% cwStr(G_CON_IMG_CALENDER) %>" class="point imgCalender img_button" alt="カレンダー" title="カレンダーを表示します" />
-                <input type="hidden" id="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateZigyosyaNo" name="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateZigyosyaNo" value="1" />
-                <input type="hidden" id="hidTekikakuSeikyuStartDate" value="<%=apstrTekikakuSeikyuStartDate%>" />
-                <input type="hidden" id="hidKigyoTekikakuSeikyusho_DateZigyosyaNo_MaxYear" value="<%=cfYear(cfSetDatetime) + 1%>" />
-            </td>
-        </tr>
-        <% Case Else %>
-                <input type="hidden" id="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" name="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" value="0" />
-                <input type="hidden" id="hidSelecttBoxExistsFlg_KigyoTekikakuSeikyusho_ZigyosyaKubun"  value="0" />
-                <input type="hidden" id="hidRadioBottunExistsFlg_KigyoTekikakuSeikyusho_TaxSanteiKubun"  value="0" />
-                <input type="hidden" id="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateZigyosyaNo"  value="0" />
-        <% End Select %>
-        <tr>
-            <td class="cell_header">
-                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TekikakuSeikyusho_Message')">
-                    企業発行適格請求書 確認メッセージ
-                </span>
-            </td>
-            <td class="cell_field" nowrap>
-                <input type="text" id="strKigyoTekikakuSeikyusho_Message" maxlength="100" style="width:400px;" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_MESSAGE,0)) %>" />
+            <td>
+                <table style="width: 100.8%; margin: -1.5px -2px -2px -2px;">
+                    <% Select Case CDbl(aparrRecordTbl_Setting(P_CON_COL_SHIIRESAKI_HACCHU_KUBUN, 0)) %>
+                    <% Case P_CON_HACCHU_KUBUN_FAX , P_CON_HACCHU_KUBUN_MISANKA %>
+                    <tr>
+                        <td class="cell_field" colspan="2" nowrap></td>
+                        <td class="cell_header" width="70px" nowrap>
+                            <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TekikakuSeikyusho_DateShinZigyosyaKubun')">
+                                <font size="1">新事業者区分<br>開始日</font>
+                            </span>
+                        </td>
+                        <td class="cell_field" colspan="1" nowrap>
+                            <select id="lngKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_Y" class="dateZigyosyaStart" aspitdate="true">
+                                <% Call csMakeNumberList(cfYear(apstrTekikakuSeikyuStartDate), cfYear(cfSetDatetime) + 1, 4, cfYear(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_DATE_SHIN_ZIGYOSYA_KUBUN, 0)), "") %>
+                            </select><font size="1">年</font>
+                            <select id="lngKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_M" class="dateZigyosyaStart" aspitdate="true">
+                                <% Call csMakeNumberList(1, 12, 2, cfMonth(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_DATE_SHIN_ZIGYOSYA_KUBUN, 0)), "") %>
+                            </select><font size="1">月</font>
+                            <select id="lngKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_D" class="dateZigyosyaStart" aspitdate="true">
+                                <% Call csMakeNumberList(1, 31, 2, cfDay(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_DATE_SHIN_ZIGYOSYA_KUBUN, 0)), "") %>
+                            </select><font size="1">日</font>
+                            <span id="lngKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_W" class="dateZigyosyaStart"></span>
+                            <img id="imgKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_Calender" name="imgKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_Calender" src="<% cwStr(G_CON_IMG_CALENDER) %>" class="point imgCalender img_button" alt="カレンダー" title="カレンダーを表示します" />
+                            <input type="hidden" id="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateShinZigyosyaKubun" name="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateShinZigyosyaKubun" value="1" />
+                            <input type="hidden" id="hidShinZigyosyaKubunStartDate" value="<%=apstrTekikakuSeikyuStartDate%>" />
+                            <input type="hidden" id="hidKigyoTekikakuSeikyusho_DateShinZigyosyaKubun_MaxYear" value="<%=cfYear(cfSetDatetime) + 1%>" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="cell_header" width="80px" nowrap>
+                            <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TekikakuSeikyusho_ZigyosyaKubun')">
+                                <font size="1">事業者区分</font>
+                            </span>
+                        </td>
+                        <td class="cell_field" width="125px" nowrap>
+                            <select id="selKigyoTekikakuSeikyusho_ZigyosyaKubun" class="selNum10">
+                                <option value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_ZIGYOSYA_KUBUN,0), P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON)) %>>未設定</option>
+                                <option value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_KAZEI) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_ZIGYOSYA_KUBUN,0), P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_KAZEI)) %>>課税事業者</option>
+                                <option value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_MENZEI) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_ZIGYOSYA_KUBUN,0), P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_MENZEI)) %>>免税事業者</option>
+                            </select>
+                            <input type="hidden" id="hidSelecttBoxExistsFlg_KigyoTekikakuSeikyusho_ZigyosyaKubun" name="hidSelecttBoxExistsFlg_KigyoTekikakuSeikyusho_ZigyosyaKubun" value="1" />
+                        </td>
+                        <td class="cell_header  cell_header_zigyosya_kubun_Base" nowrap>
+                            <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TekikakuSeikyusho_ShinZigyosyaKubun')">
+                                <font size="1">新事業者区分</font>
+                            </span>
+                        </td>
+                        <td class="cell_field" nowrap>
+                            <select id="selKigyoTekikakuSeikyusho_ShinZigyosyaKubun" class="selNum10">
+                                <option value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_SHIN_ZIGYOSYA_KUBUN,0), P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON)) %>>未設定</option>
+                                <option value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_KAZEI) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_SHIN_ZIGYOSYA_KUBUN,0), P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_KAZEI)) %>>課税事業者</option>
+                                <option value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_MENZEI) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_SHIN_ZIGYOSYA_KUBUN,0), P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_MENZEI)) %>>免税事業者</option>
+                            </select>
+                            <input type="hidden" id="hidSelecttBoxExistsFlg_KigyoTekikakuSeikyusho_ShinZigyosyaKubun" name="hidSelecttBoxExistsFlg_KigyoTekikakuSeikyusho_ShinZigyosyaKubun" value="1" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="cell_header" nowrap>
+                            <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TekikakuSeikyusho_TaxSanteiKubun')">
+                                <font size="1">税額算定区分</font>
+                            </span>
+                        </td>
+                        <td class="cell_field" nowrap>
+                            <label for="intKigyoTekikakuSeikyusho_TaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL) %>">
+                                    <input type="radio" name="intKigyoTekikakuSeikyusho_TaxSanteiKubun"
+                                        id="intKigyoTekikakuSeikyusho_TaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL) %>"
+                                        value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL) %>"
+                                        <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_TAX_SANTEI_KUBUN,0), P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL)) %>
+                                        /><font size="1">一般課税</font>
+                            </label>
+                            <label for="intKigyoTekikakuSeikyusho_TaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_SIMPLE) %>">
+                                    <input type="radio" name="intKigyoTekikakuSeikyusho_TaxSanteiKubun"
+                                        id="intKigyoTekikakuSeikyusho_TaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_SIMPLE) %>"
+                                        value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_SIMPLE) %>"
+                                        <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_TAX_SANTEI_KUBUN,0), P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_SIMPLE)) %>
+                                        /><font size="1">簡易課税</font>
+                            </label>
+                                <input type="hidden" id="hidRadioBottunExistsFlg_KigyoTekikakuSeikyusho_TaxSanteiKubun" name="hidRadioBottunExistsFlg_KigyoTekikakuSeikyusho_TaxSanteiKubun" value="1" />
+                        </td>
+                        <td class="cell_header" nowrap>
+                            <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TekikakuSeikyusho_ShinTaxSanteiKubun')">
+                                <font size="1">新税額算定区分</font>
+                            </span>
+                        </td>
+                        <td class="cell_field" nowrap>
+                            <label for="intKigyoTekikakuSeikyusho_ShinTaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL) %>">
+                                    <input type="radio" name="intKigyoTekikakuSeikyusho_ShinTaxSanteiKubun"
+                                        id="intKigyoTekikakuSeikyusho_ShinTaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL) %>"
+                                        value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL) %>"
+                                        <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_SHIN_TAX_SANTEI_KUBUN, 0), P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL)) %>
+                                        /><font size="1">一般課税</font>
+                            </label>
+                            <label for="intKigyoTekikakuSeikyusho_ShinTaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_SIMPLE) %>">
+                                    <input type="radio" name="intKigyoTekikakuSeikyusho_ShinTaxSanteiKubun"
+                                        id="intKigyoTekikakuSeikyusho_ShinTaxSanteiKubun_<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_SIMPLE) %>"
+                                        value="<% cwStr(P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_SIMPLE) %>"
+                                        <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_SHIN_TAX_SANTEI_KUBUN, 0), P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_SIMPLE)) %>
+                                        /><font size="1">簡易課税</font>
+                            </label>
+                                <input type="hidden" id="hidRadioBottunExistsFlg_KigyoTekikakuSeikyusho_ShinTaxSanteiKubun" name="hidRadioBottunExistsFlg_KigyoTekikakuSeikyusho_ShinTaxSanteiKubun" value="1" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="cell_header" nowrap>
+                            <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TekikakuSeikyusho_DateZigyosyaNo')">
+                            <font size="1">事業者登録番号<br>出力適用日</font>
+                        </td>
+                        <td class="cell_field" colspan="3" nowrap>
+                            <select id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_Y" aspitdate="true">
+                                <% Call csMakeNumberList(cfYear(apstrTekikakuSeikyuStartDate), cfYear(cfSetDatetime) + 1, 4, cfYear(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_DATE_ZIGYOSYA_TOUROKU_NUM,0)), NULL) %>
+                            </select>年
+                            <select id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_M" aspitdate="true">
+                                <% Call csMakeNumberList(1, 12, 2, cfMonth(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_DATE_ZIGYOSYA_TOUROKU_NUM,0)), NULL) %>
+                            </select>月
+                            <select id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_D" aspitdate="true">
+                                <% Call csMakeNumberList(1, 31, 2, cfDay(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_DATE_ZIGYOSYA_TOUROKU_NUM,0)), NULL) %>
+                            </select>日
+                            <span id="lngKigyoTekikakuSeikyusho_DateZigyosyaNo_W"></span>
+                            <img id="imgKigyoTekikakuSeikyusho_DateZigyosyaNo_Calender" name="imgKigyoTekikakuSeikyusho_DateZigyosyaNo_Calender" src="<% cwStr(G_CON_IMG_CALENDER) %>" class="point imgCalender img_button" alt="カレンダー" title="カレンダーを表示します" />
+                            <input type="hidden" id="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateZigyosyaNo" name="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateZigyosyaNo" value="1" />
+                            <input type="hidden" id="hidTekikakuSeikyuStartDate" value="<%=apstrTekikakuSeikyuStartDate%>" />
+                            <input type="hidden" id="hidKigyoTekikakuSeikyusho_DateZigyosyaNo_MaxYear" value="<%=cfYear(cfSetDatetime) + 1%>" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="cell_header" nowrap>
+                            <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TekikakuSeikyusho_ShiiresakiTourokuNumber')">
+                                <font size="1">仕入先登録番号</font>
+                            </span>
+                        </td>
+                        <td class="cell_field" colspan="3" nowrap>
+                            <span><% cwStr(G_CON_CHAR_REGISTRATION_NUMBER_INITIAL) %></span>
+                            <input type="text" id="strKigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" maxlength="13" style="width:117px;ime-mode: disabled;" onChange="asKigyoTekikakuSeikyushoShiiresakiTourokuNumberChange();"
+                                value="<% cwStr(Replace(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_SHIIRESAKI_TOUROKU_NUMBER,0),G_CON_CHAR_REGISTRATION_NUMBER_INITIAL,"",1,1)) %>" />
+                            <input type="hidden" id="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" name="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" value="1" />
+                        </td>
+                    </tr>
+                    <% Case Else %>
+                        <input type="hidden" id="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" name="hidTextBoxExistsFlg_KigyoTekikakuSeikyusho_ShiiresakiTourokuNumber" value="0" />
+                        <input type="hidden" id="hidSelecttBoxExistsFlg_KigyoTekikakuSeikyusho_ZigyosyaKubun"  value="0" />
+                        <input type="hidden" id="hidSelecttBoxExistsFlg_KigyoTekikakuSeikyusho_ShinZigyosyaKubun"  value="0" />
+                        <input type="hidden" id="hidRadioBottunExistsFlg_KigyoTekikakuSeikyusho_TaxSanteiKubun"  value="0" />
+                        <input type="hidden" id="hidRadioBottunExistsFlg_KigyoTekikakuSeikyusho_ShinTaxSanteiKubun"  value="0" />
+                        <input type="hidden" id="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateZigyosyaNo"  value="0" />
+                        <input type="hidden" id="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateShinZigyosyaKubun"  value="0" />
+                    <% End Select %>
+                    <tr>
+                        <td class="cell_header" nowrap>
+                            <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TekikakuSeikyushoJigyoshaNumberOutputKubun')">
+                                <font size="1">適格請求書発行<br>事業者登録番号<br>出力区分</font>
+                            </span>
+                        </td>
+                        <td class="cell_field" colspan="3" nowrap>
+                            <label for="lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOTHING) %>">
+                                <input type="radio" name="lngTekikakuSeikyushoJigyoshaNumberOutputKubun"
+                                    id="lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOTHING) %>"
+                                    value="<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOTHING) %>"
+                                    <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN,0), G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOTHING)) %>
+                                    /><font size="1">出力しない</font>
+                            </label>
+                            <label for="lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SEIKYUSHO) %>">
+                                <input type="radio" name="lngTekikakuSeikyushoJigyoshaNumberOutputKubun"
+                                    id="lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SEIKYUSHO) %>"
+                                    value="<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SEIKYUSHO) %>"
+                                    <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN,0), G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SEIKYUSHO)) %>
+                                    /><font size="1">請求書に出力</font>
+                            </label>
+                            <label for="lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SHIHARAI_TUCHISHO) %>">
+                                <input type="radio" name="lngTekikakuSeikyushoJigyoshaNumberOutputKubun"
+                                    id="lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SHIHARAI_TUCHISHO) %>"
+                                    value="<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SHIHARAI_TUCHISHO) %>"
+                                    <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN,0), G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SHIHARAI_TUCHISHO)) %>
+                                    /><font size="1">支払通知書に出力</font>
+                            </label>
+                            <label for="lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOHIN_MEISAISHO) %>">
+                                <input type="radio" name="lngTekikakuSeikyushoJigyoshaNumberOutputKubun"
+                                    id="lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOHIN_MEISAISHO) %>"
+                                    value="<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOHIN_MEISAISHO) %>"
+                                    <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN,0), G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOHIN_MEISAISHO)) %>
+                                    /><font size="1">納品明細書に出力</font>
+                            </label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="cell_header" nowrap>
+                            <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TekikakuSeikyusho_Message')">
+                                <font size="1">確認メッセージ</font>
+                            </span>
+                        </td>
+                        <td class="cell_field" colspan="3" nowrap>
+                            <input type="text" id="strKigyoTekikakuSeikyusho_Message" maxlength="100" style="width:400px;" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_MESSAGE,0)) %>" />
+                        </td>
+                    </tr>
+                </table>
             </td>
         </tr>
         <tr>
@@ -2055,7 +2157,7 @@ Sub asOutputRowByArrIndex(vStrHeaderTitle,vColumnIdx)
         <td class="cell_header" width="215px" nowrap>
             <% cwStr(vStrHeaderTitle) %>
         </td>
-        <td class="cell_field" nowrap>
+        <td class="cell_field" colspan="4" nowrap>
             <% cwStr(aparrRecordTbl_Setting(vColumnIdx, 0)) %>
         </td>
     </tr>
@@ -2122,5 +2224,56 @@ Sub asCreateHtml_MeisaiSearch_Error()
 %>
 <input type="hidden" id="hidMeisaiSearchResult_registLayer" value="<% cwStr(apintResultCode) %>" />
 <%  
+End Sub
+
+Sub asShowZigyosyaKubun(vZigyosyaKubun)
+'************************************************************************
+'*  関数名　　　: Sub asShowZigyosyaKubun
+'*  機能概要　　: 事業者区分の表示制御
+'*  引数　　　　: vZigyosyaKubun : 取得した事業者区分
+'*  備考　　　　: 
+'*  更新履歴　　: Rev 24.3.18  新規作成 by 伊藤
+'************************************************************************
+
+    Select Case CLng(vZigyosyaKubun)
+        Case P_CON_ZIGYOSYA_KUBUN_KAZEI
+            Response.Write "課税事業者"
+        Case P_CON_ZIGYOSYA_KUBUN_MENZEI
+            Response.Write "免税事業者"
+    End Select 
+End Sub
+
+Sub asCheckTaxSanteiKubun(vTaxSanteiKubun, vZigyosyaCheck)
+'************************************************************************
+'*  関数名　　　: Sub asCheckTaxSanteiKubun
+'*  機能概要　　: 税額算定区分の新旧判定制御
+'*  引数　　　　: vTaxSanteiKubun : 取得した税額算定区分
+'*             : vZigyosyaCheck  : 事業者区分新旧判定　0 → 事業者区分、1 → 新事業者区分
+'*  備考　　　　: 
+'*  更新履歴　　: Rev 24.3.18  新規作成 by 伊藤
+'************************************************************************
+
+    If CLng(aparrRecordTbl_Setting(P_CON_COL_ZIGYOSYA_KUBUN, 0)) = 1 And vZigyosyaCheck = 0 Then
+        Call asShowTaxSanteiKubun(vTaxSanteiKubun)
+    ElseIf CLng(aparrRecordTbl_Setting(P_CON_COL_SHINZIGYOSYA_KUBUN, 0)) = 1 And vZigyosyaCheck = 1 Then
+        Call asShowTaxSanteiKubun(vTaxSanteiKubun)
+    End If
+End Sub
+
+Sub asShowTaxSanteiKubun(vTaxSanteiKubun)
+'************************************************************************
+'*  関数名　　　: Sub asShowTaxSanteiKubun
+'*  機能概要　　: 税額算定区分の表示制御
+'*  引数　　　　: vTaxSanteiKubun : 取得した税額算定区分
+'*  備考　　　　: 
+'*  更新履歴　　: Rev 24.3.18  新規作成 by 伊藤
+'************************************************************************
+    Select Case CLng(vTaxSanteiKubun) 
+        Case P_CON_TAX_SANTEI_KUBUN_GENERAL
+            Response.Write "一般課税"
+        Case P_CON_TAX_SANTEI_KUBUN_SIMPLE
+            Response.Write "簡易課税"
+        Case Else 
+    End Select 
 End Sub
 %>
