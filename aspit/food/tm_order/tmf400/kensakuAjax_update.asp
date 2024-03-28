@@ -902,6 +902,9 @@ Function afInsertTable_KigyoShiiresaki()
                 Call xParameterList.AddNumeric(aplngInvoice_ShinZigyosyaKubun, 1, 0)   '企業発行適格請求書_新事業者区分 , numeric(1,0)
                 Call xParameterList.AddNumeric(aplngInvoice_ShinTaxSanteiKubun, 1, 0)  '企業発行適格請求書_新税額算定区分 , numeric(1,0)
         End Select
+        If apstrInvoice_DateShinZigyosyaKubun = "" Then
+            apstrInvoice_DateShinZigyosyaKubun = "9999/99/99"
+        End If
         Call xParameterList.AddVarchar(apstrInvoice_DateShinZigyosyaKubun, 10)         '企業発行適格請求書_新事業者区分開始日 , varchar(10)
     End If
     
