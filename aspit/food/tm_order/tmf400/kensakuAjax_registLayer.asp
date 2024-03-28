@@ -722,6 +722,13 @@ Dim xintShokuchiToriatukaiKubun
     Case P_CON_SHOKUCHI_TORIATUKAI_KUBUN_OFF
         xintShokuchiToriatukaiKubun = P_CON_SHOKUCHI_TORIATUKAI_KUBUN_OFF
     End Select
+
+    If aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_DATE_SHIN_ZIGYOSYA_KUBUN, 0) = "9999/99/99" Then
+        aparrRecordTbl_Setting(P_CON_COL_KIGYO_INVOICE_DATE_SHIN_ZIGYOSYA_KUBUN, 0) = ""
+    End If
+    If aparrRecordTbl_Setting(P_CON_COL_SHINZIGYOSYA_KUBUN_START_DATE, 0) = "9999/99/99" Then
+        aparrRecordTbl_Setting(P_CON_COL_SHINZIGYOSYA_KUBUN_START_DATE, 0) = ""
+    End If
 %>
 <form id="frmSetting" name="frmSetting">
 	<div id="divShiiresakiName" style="margin-top:20px;margin-bottom:10px;">

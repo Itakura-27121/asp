@@ -2002,7 +2002,7 @@ function afValidateInput_Setting() {
             && $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunY.val() !== "" && $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunM.val() !== "" && $xKigyoTekikakuSeikyushoDateShinZigyosyaKubunD.val() !== "" ) {
             alert("V–‹ÆÒ‹æ•ª‚ª–¢İ’è‚Å‚·B");
             asjChangeTab(<% cwStr(P_CON_TAB_TORIHIKI) %>);
-            $xObj = $("#selKigyoTekikakuSeikyusho_ZigyosyaKubun");
+            $xObj = $("#selKigyoTekikakuSeikyusho_ShinZigyosyaKubun");
             $xObj.focus();
             return false;
         }
