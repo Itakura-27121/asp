@@ -267,6 +267,9 @@ Sub asCreateHtml_BaseSettingSearch()
 Dim xintShokuchiToriatukaiKubun
 Dim xstrSeikyusyoHakkouZigyosyaNo
 xstrSeikyusyoHakkouZigyosyaNo = Replace(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO, 0), INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO, "", 1, 1)
+If apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_DATE_ZIGYOSYA_START,0) = "9999/99/99" Then
+    apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_DATE_ZIGYOSYA_START,0) = ""
+End If
 
 %>
 <form id="frmBaseSetting" name="frmBaseSetting">

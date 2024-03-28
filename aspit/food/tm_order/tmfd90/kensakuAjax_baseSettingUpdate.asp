@@ -322,6 +322,9 @@ Function afUpdateShiiresaki()
     xSql = xSql & ",新税額算定区分 = ?"
     Call xParameterList.AddNumeric(aplngTaxSanteiKubunNew , 1, 0)       '新税額算定区分, numeric(1, 0)
     xSql = xSql & ",新事業者区分開始日 = ?"
+    If apstrDateZigyosyaStart = "" Then
+        apstrDateZigyosyaStart = "9999/99/99"
+    End If
     Call xParameterList.AddVarchar(apstrDateZigyosyaStart, 10)          '新事業者区分開始日, varchar(10)
     xSql = xSql & ",ﾕｰｻﾞID = ?"
     Call xParameterList.AddVarchar(Session("LogonID"), 8)               'ﾕｰｻﾞID, varchar(8)
