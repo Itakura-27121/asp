@@ -105,8 +105,8 @@ Const P_CON_DENPYO_SHUBETU_ALL            = 0	'全て
 Const P_CON_DENPYO_SHUBETU_NORMAL         = 1	'通常伝票
 Const P_CON_DENPYO_SHUBETU_CHOKUSOU = 2	'直送伝票
 
-'ダウンロード項目の項目ID
-Const P_CON_SHIIRESAKIZISYAKANRICODE = 48 '仕入先自社管理コード
+'MNT_受注照会DL項目の項目ID
+Const P_CON_SHIIRESAKIZISYAKANRICODE = 48 '項目名：仕入先自社管理コード
 
 '【デバッグモードフラグ】
 '  フラグがTrueの場合、必要に応じてデバッグログの出力を行って下さい。
