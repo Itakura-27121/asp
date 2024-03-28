@@ -36,6 +36,7 @@ Response.Charset = "Shift_JIS"
 '*            : Rev 19.6.11 y•ÛŽç‘Î‰žzƒ_ƒEƒ“ƒ[ƒhŽžƒ^ƒCƒ€ƒAƒEƒg‘Î‰ž(VJ_Žó’ƒf[ƒ^DL2”pŽ~ HÞ‹¤’ÊŠÖ”Žg—p)  by tamura
 '*            : Rev 23.5.10 V2A9-488ƒg[ƒz[—l”ƒŠ|ƒVƒXƒeƒ€i1ŽŸƒtƒF[ƒYjis-1190j by ’†ŠÔ
 '*            : Rev 24.1.15  V2A9-861 ƒg[ƒz[—l”ƒŠ|ƒVƒXƒeƒ€i2ŽŸƒtƒF[ƒYjis-1263j by ”’…
+'*            : Rev 24.3.21  V2A9-470 Žd“üæŽ©ŽÐŠÇ—ƒR[ƒh‚Ì€–Ú’Ç‰Áis-1198j by ’ßŠÛ
 '************************************************************************
 '¡’è”éŒ¾
 Const P_CON_SHITEIBI      = 0	'Žw’è“ú
@@ -87,6 +88,10 @@ Const P_CON_CHOHYO_CHOKUSOUSAKI_MAXLENGTH  = 15	    '’¼‘—æ–¼i’¼‘—î•ñ‚ ‚éŽž‚Ì
 
 	Dim apintSelectEigyoshoCD		'ˆøŒp‰c‹ÆŠCD
 	Dim apintLogonEigyoshoCd		'Û¸Þ²Ý‰c‹ÆŠCD
+
+    Dim apintResultCode             'Œ‹‰ÊƒR[ƒh
+    Dim apZisyaKanriCodeFlg_Setting 'M_ŽæˆøÝ’è‚ÌŽ©ŽÐŠÇ—ƒR[ƒhŽg—pƒtƒ‰ƒOƒJƒEƒ“ƒg—p
+
 		
 	'Request’l‚ðŽæ“¾
 	apintHacchuKbnFlg = CDbl(Request("hidHacchuKbnFlg"))
@@ -5870,6 +5875,7 @@ Function afDownLoad()
 '*            : Rev 19.6.11 y•ÛŽç‘Î‰žzƒ_ƒEƒ“ƒ[ƒhŽžƒ^ƒCƒ€ƒAƒEƒg‘Î‰ž(VJ_Žó’ƒf[ƒ^DL2”pŽ~ HÞ‹¤’ÊŠÖ”Žg—p)  by tamura
 '*            : Rev 23.5.10 V2A9-488ƒg[ƒz[—l”ƒŠ|ƒVƒXƒeƒ€i1ŽŸƒtƒF[ƒYjis-1190j by ’†ŠÔ
 '*            : Rev 24.1.15  V2A9-861 ƒg[ƒz[—l”ƒŠ|ƒVƒXƒeƒ€i2ŽŸƒtƒF[ƒYjis-1263j by ”’…
+'*            : Rev 24.3.21  V2A9-470 Žd“üæŽ©ŽÐŠÇ—ƒR[ƒh‚Ì€–Ú’Ç‰Áis-1198j by ’ßŠÛ
 '************************************************************************
 	Dim xIdx
 	Dim xSql
@@ -5911,6 +5917,9 @@ Function afDownLoad()
 	'		Call asErrorHTML(99)
 	'		Exit Function
 	'	End If
+        
+    ' Ž©ŽÐŠÇ—ƒR[ƒhŽg—pƒtƒ‰ƒO = 1 ‚ÌŠé‹Æ‚Ì”‚ðŽæ“¾
+    selectExistZisyaKanriCodeShiyouFlg() 
 	
 	'Ì¨°ÙÄÞ–¼Žæ“¾(CSVo—Í•ª/Í¯ÀÞ•¶ŽšŠi”[—p‚Æ‚µ‚ÄŽg—p)
 	xSubQueryGyoshaSetteiSql = "SELECT * FROM M_Žó’Æ‰ïDL€–ÚÝ’è WHERE ‹ÆŽÒCD = " & Session("WK_ComCD")
@@ -5948,7 +5957,11 @@ Function afDownLoad()
 	xSql = xSql & "       ELSE 1"
 	xSql = xSql & "       END"
 	xSql = xSql & "   )"
-	
+    'M_ŽæˆøÝ’è.Ž©ŽÐŠÇ—ƒR[ƒhŽg—pƒtƒ‰ƒO = 1 ‚ÌŠé‹Æ‚ªˆêŒ‚à‘¶Ý‚µ‚È‚¢ê‡
+    If apZisyaKanriCodeFlg_Setting = 0 Then
+        xSql = xSql & "       AND MNT_Žó’Æ‰ïDL€–Ú.€–ÚID <> " & P_CON_SHIIRESAKIZISYAKANRICODE
+    End If
+
 	'‚±‚±‚Ü‚Å‚ÅACSVo—Í‚·‚é€–Ú‚ð‚Æ‚Á‚Ä‚­‚éSQL‚ªo—ˆ‚é‚Ì‚ÅA•Ï”‚Ö•Û‘¶
 	xSubQueryCSVOutPutKoumoku = xSql
 	
@@ -6330,6 +6343,7 @@ Function afDownLoad()
 	xSql = xSql & "     , S_“üo‰×—\’è“`•[MF.Žd“ü’P‰¿ AS Œ´’P‰¿ "
 	xSql = xSql & "     , S_“üo‰×—\’è“`•[MF.Žd“ü‹àŠz AS Œ´‰¿‹àŠz  "
 	xSql = xSql & "     , VM_Šé‹Æ“X•ÜHÞ.Ž©ŽÐŠÇ—€–Ú AS Ž©ŽÐŠÇ—€–Ú  "
+    xSql = xSql & "     , IsNull(Ž©ŽÐŠÇ—_•”–å’PˆÊ.Ž©ŽÐŠÇ—CD, IsNull(Ž©ŽÐŠÇ—_“X•Ü’PˆÊ.Ž©ŽÐŠÇ—CD, Ž©ŽÐŠÇ—_Šé‹Æ’PˆÊ.Ž©ŽÐŠÇ—CD)) AS Žd“üæŽ©ŽÐŠÇ—ƒR[ƒh  "
 	xSql = xSql & "     , M_”[•iæ.”[•iæCD AS ”[•iæCD  "
 	xSql = xSql & "     , M_”[•iæ.”[•iæ–¼Ì AS ”[•iæ–¼Ì  "
 	xSql = xSql & "     , M_”[•iæ.”[•iæZŠ AS ”[•iæZŠ  "
@@ -6409,6 +6423,18 @@ Function afDownLoad()
 	xSql = xSql & "        AND S_“üo‰×—\’è“`•[HF.Šé‹ÆCD = S_Ä°Î°”­’“`•[•t‰Áî•ñMF.Šé‹ÆCD"
 	xSql = xSql & "        AND S_“üo‰×—\’è“`•[MF.s”Ô† = S_Ä°Î°”­’“`•[•t‰Áî•ñMF.s”Ô†"
 	xSql = xSql & "        AND RTRIM(LTRIM(S_Ä°Î°”­’“`•[•t‰Áî•ñMF.”­’’PˆÊ)) <> '' "
+    xSql = xSql & "     LEFT JOIN M_Žd“üæŽ©ŽÐŠÇ—ƒR[ƒh Ž©ŽÐŠÇ—_Šé‹Æ’PˆÊ "
+    xSql = xSql & "        ON S_“üo‰×—\’è“`•[HF.Šé‹ÆCD = Ž©ŽÐŠÇ—_Šé‹Æ’PˆÊ.Šé‹ÆCD "
+    xSql = xSql & "        AND Ž©ŽÐŠÇ—_Šé‹Æ’PˆÊ.“X•ÜCD = 0 "
+    xSql = xSql & "        AND Ž©ŽÐŠÇ—_Šé‹Æ’PˆÊ.•”–åCD = 0 "
+    xSql = xSql & "     LEFT JOIN M_Žd“üæŽ©ŽÐŠÇ—ƒR[ƒh Ž©ŽÐŠÇ—_“X•Ü’PˆÊ "
+    xSql = xSql & "        ON S_“üo‰×—\’è“`•[HF.Šé‹ÆCD = Ž©ŽÐŠÇ—_“X•Ü’PˆÊ.Šé‹ÆCD "
+    xSql = xSql & "        AND S_“üo‰×—\’è“`•[HF.“X•ÜCD = Ž©ŽÐŠÇ—_“X•Ü’PˆÊ.“X•ÜCD "
+    xSql = xSql & "        AND Ž©ŽÐŠÇ—_“X•Ü’PˆÊ.•”–åCD = 0 "
+    xSql = xSql & "     LEFT JOIN M_Žd“üæŽ©ŽÐŠÇ—ƒR[ƒh Ž©ŽÐŠÇ—_•”–å’PˆÊ "
+    xSql = xSql & "        ON S_“üo‰×—\’è“`•[HF.Šé‹ÆCD = Ž©ŽÐŠÇ—_•”–å’PˆÊ.Šé‹ÆCD "
+    xSql = xSql & "        AND S_“üo‰×—\’è“`•[HF.“X•ÜCD = Ž©ŽÐŠÇ—_•”–å’PˆÊ.“X•ÜCD "
+    xSql = xSql & "        AND S_“üo‰×—\’è“`•[HF.•”–åCD = Ž©ŽÐŠÇ—_•”–å’PˆÊ.•”–åCD "
 	xSql = xSql & " ) AS VJ_Žó’ƒf[ƒ^DL2 "
 	
 	'**** JOIN **********************
@@ -6894,5 +6920,47 @@ Function afCreateSqlFromWhere_ReferenceableTenpo()
 	afCreateSqlFromWhere_ReferenceableTenpo = xSql
 End Function
 
+Function selectExistZisyaKanriCodeShiyouFlg()
+'************************************************************************
+'*  ŠÖ”–¼      : Function selectExistZisyaKanriCodeShiyouFlg
+'*  ‹@”\ŠT—v    : M_ŽæˆøÝ’è.Ž©ŽÐŠÇ—ƒR[ƒhŽg—pƒtƒ‰ƒO = 1 ‚ÌŠé‹Æ‚Ì”‚ðŽæ“¾
+'*  ˆø”        : –³‚µ
+'*  –ß‚è’l      : True:³íŽžAFalse:ˆÙíŽž
+'*  ”õl        :
+'*  XV—š—ð    : Rev 24.3.21  V2A9-470 Žd“üæŽ©ŽÐŠÇ—ƒR[ƒh‚Ì€–Ú’Ç‰Áis-1198j by ’ßŠÛ
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xResultCode
+    Dim xSystemDate
+    xSystemDate = LEFT(cfSetDatetime(),10)
+    
+    selectExistZisyaKanriCodeShiyouFlg = False
+    
+    Set xParameterList = New ParameterList
+    
+    'SQL•¶(•\Ž¦—pƒŠƒXƒgŽæ“¾)
+    xSql = "SELECT COUNT(*) FROM [M_ŽæˆøÝ’è] WITH(NOLOCK)" 
+	xSql = xSql & " WHERE [M_ŽæˆøÝ’è].[Žd“üæCD] = ?"
+	Call xParameterList.AddNumeric(Session("wk_ComCD"), 8, 0)			'Žd“üæCD:Numeric(8, 0)
+    xSql = xSql & " AND [M_ŽæˆøÝ’è].[Ž©ŽÐŠÇ—ƒR[ƒhŽg—pƒtƒ‰ƒO] = 1"
+    
+    xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, apZisyaKanriCodeFlg_Setting, "selectExistZisyaKanriCodeShiyouFlg(ajax.asp)", SESSION("PROCID"), apblnConst_DebugMode)
+    Select Case xResultCode
+    Case SQL_NG
+	    selectExistZisyaKanriCodeShiyouFlg = False
+    Case SQL_DATA_NONE
+        selectExistZisyaKanriCodeShiyouFlg = True
+    Case Else
+		'SQL_SUCCESS
+        apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = Nothing
+        Exit Function
+	End Select
+	Set xParameterList = Nothing
+    
+    selectExistZisyaKanriCodeShiyouFlg = True
+    
+End Function  
 
 %>
