@@ -334,9 +334,8 @@ Function afGetKigyoShiiresakiInfoList()
     xSql = xSql & " , ISNULL([M_仕入先].[事業者登録番号出力適用日],'') AS 事業者登録番号出力適用日 "                '101
     xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_事業者区分]," & P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON & ") AS 企業発行適格請求書_事業者区分 "                 '102
     xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_税額算定区分]," & P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL & ") AS 企業発行適格請求書_税額算定区分 "       '103
-    xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_事業者登録番号出力適用日], ?) AS 企業発行適格請求書_事業者登録番号出力適用日 "                     '104
+    xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_事業者登録番号出力適用日], ?) AS 企業発行適格請求書_事業者登録番号出力適用日 "                                                       '104
     Call xParameterList.addVarchar(apstrTekikakuSeikyuStartDate,10) '適格請求書開始日  , varchar(10, 0)
-
     xSql = xSql & " , [M_仕入先].[発注区分] AS 仕入先発注区分 "                     '105
     xSql = xSql & " , ISNULL([M_企業仕入先].[請求出力計算設定権限区分],1) AS 設定権限区分 "                     '106
     xSql = xSql & " , ISNULL([M_企業仕入先].[請求システム出力区分],'') AS 請求システム出力区分 "                     '107
