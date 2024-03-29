@@ -27,6 +27,7 @@ Response.Clear()
 '*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
 '*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '*              : Rev 24.3.15 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
+'*              : Rev 24.3.29 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 横尾
 '************************************************************************
     
     '--------------------------------------------------------
@@ -334,7 +335,7 @@ Function afGetKigyoShiiresakiInfoList()
     xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_事業者区分]," & P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON & ") AS 企業発行適格請求書_事業者区分 "                 '102
     xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_税額算定区分]," & P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL & ") AS 企業発行適格請求書_税額算定区分 "       '103
     xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_事業者登録番号出力適用日], ?) AS 企業発行適格請求書_事業者登録番号出力適用日 "                     '104
-        Call xParameterList.addVarchar(apstrTekikakuSeikyuStartDate,10) '企業CD  , numeric(8, 0)
+    Call xParameterList.addVarchar(apstrTekikakuSeikyuStartDate,10) '適格請求書開始日  , varchar(10, 0)
 
     xSql = xSql & " , [M_仕入先].[発注区分] AS 仕入先発注区分 "                     '105
     xSql = xSql & " , ISNULL([M_企業仕入先].[請求出力計算設定権限区分],1) AS 設定権限区分 "                     '106
