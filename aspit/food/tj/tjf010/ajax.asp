@@ -5919,7 +5919,10 @@ Function afDownLoad()
 	'	End If
         
     ' 自社管理コード使用フラグ = 1 の企業の数を取得
-    selectExistZisyaKanriCodeShiyouFlg() 
+    if selectExistZisyaKanriCodeShiyouFlg()  = false then
+       Call asErrorHTML(P_CON_ERR_DATABASE_ERROR)   			
+       Exit Function
+    end if
 	
 	'ﾌｨｰﾙﾄﾞ名取得(CSV出力分/ﾍｯﾀﾞ文字格納用として使用)
 	xSubQueryGyoshaSetteiSql = "SELECT * FROM M_受注照会DL項目設定 WHERE 業者CD = " & Session("WK_ComCD")
@@ -6948,14 +6951,11 @@ Function selectExistZisyaKanriCodeShiyouFlg()
     xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, apZisyaKanriCodeFlg_Setting, "selectExistZisyaKanriCodeShiyouFlg(ajax.asp)", SESSION("PROCID"), apblnConst_DebugMode)
     Select Case xResultCode
     Case SQL_NG
-	    selectExistZisyaKanriCodeShiyouFlg = False
-    Case SQL_DATA_NONE
-        selectExistZisyaKanriCodeShiyouFlg = True
+	     Call asOutputLogTxt(err.number, "selectExistZisyaKanriCodeShiyouFlg(ajax.asp):" & err.Description & "【SQL】" & xSql, "Error", SESSION("PROCID"))
+		 Exit Function
     Case Else
 		'SQL_SUCCESS
-        apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
-        Set xParameterList = Nothing
-        Exit Function
+        apZisyaKanriCodeFlg_Setting = CLng(apZisyaKanriCodeFlg_Setting) 
 	End Select
 	Set xParameterList = Nothing
     
