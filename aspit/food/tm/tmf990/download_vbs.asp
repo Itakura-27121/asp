@@ -483,10 +483,10 @@ Dim xTsuikaKomoku
 
         If (aplngFileType = P_CON_FILETYPE_KOTEI) Then
         '固定長
-			xSqlItem = xSqlItem & ",right('00000000' + ﾒﾆｭｰCD,8) as ﾒﾆｭｰCD"
+			xSqlItem = xSqlItem & ",right('00000000' + TBL_ﾒｲﾝ.ﾒﾆｭｰCD,8) as ﾒﾆｭｰCD"
 		Else
         'CSV
-			xSqlItem = xSqlItem & ",ﾒﾆｭｰCD"
+			xSqlItem = xSqlItem & ",TBL_ﾒｲﾝ.ﾒﾆｭｰCD"
 		End If
 
 
@@ -497,16 +497,38 @@ Dim xTsuikaKomoku
         '**-------------------------------------------**
             apstrFileNm = "menu"
 
-            xDLKoumoku="予約日,ﾒﾆｭｰ部門CD,ﾒﾆｭｰCD,ﾒﾆｭｰ名称,売価,原価,原価率,発注ﾘｰﾄﾞﾀｲﾑ,消費税区分,消費税率区分" & xDLPlusKoumokuNm
+            xDLKoumoku="予約日,ﾒﾆｭｰ部門CD,ﾒﾆｭｰCD,ﾒﾆｭｰ名称,売価,原価,原価率,発注ﾘｰﾄﾞﾀｲﾑ,消費税区分,消費税率区分,分類設定区分,ﾒﾆｭｰ分類1,メニュー分類2" & xDLPlusKoumokuNm
  		    
-            xSqlItem = xSqlItem & ",ﾒﾆｭｰ名称,売価,原価,原価率,発注ﾘｰﾄﾞﾀｲﾑ,消費税区分,消費税率区分" & xDLPlusKoumoku & xKeyNm & xTsuikaKomoku & " FROM M_ﾒﾆｭｰ TBL_ﾒｲﾝ"
+            xSqlItem = xSqlItem & ",ﾒﾆｭｰ名称,売価,原価,原価率,発注ﾘｰﾄﾞﾀｲﾑ,消費税区分,消費税率区分" 
+            xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL THEN 2 ELSE 1 END AS 分類設定区分"
+            xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL"
+            xSqlItem = xSqlItem & " THEN (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 1 AND Key区分 = 2 AND KeyCD = M_業態.業態CD)"
+            xSqlItem = xSqlItem & " ELSE (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 1 AND Key区分 = 0 AND KeyCD = M_業態.業態CD)"
+            xSqlItem = xSqlItem & " END AS ﾒﾆｭｰ分類1"
+            xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL"
+            xSqlItem = xSqlItem & " THEN (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 2 AND Key区分 = 2 AND KeyCD = M_業態.業態CD)"
+            xSqlItem = xSqlItem & " ELSE (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 2 AND Key区分 = 0 AND KeyCD = M_業態.業態CD)"
+            xSqlItem = xSqlItem & " END AS ﾒﾆｭｰ分類2"
+            xSqlItem = xSqlItem & xDLPlusKoumoku & xKeyNm & xTsuikaKomoku & " FROM M_ﾒﾆｭｰ TBL_ﾒｲﾝ"
 
-            If (aplngTenpoInfoItem <> P_CON_TENPO_ITEM_CD) then
 		    '店舗名、店舗ｺｰﾄﾞ/店舗名
-                xSqlItem = xSqlItem & " LEFT JOIN M_業態"
-			    xSqlItem = xSqlItem &   " ON TBL_ﾒｲﾝ.企業CD=M_業態.企業CD"
-			    xSqlItem = xSqlItem &  " AND TBL_ﾒｲﾝ.業態CD=M_業態.業態CD"
-		    End if
+            xSqlItem = xSqlItem & " LEFT JOIN M_業態"
+			xSqlItem = xSqlItem &   " ON TBL_ﾒｲﾝ.企業CD=M_業態.企業CD"
+			xSqlItem = xSqlItem &  " AND TBL_ﾒｲﾝ.業態CD=M_業態.業態CD"
+
+            '分類設定区分、ﾒﾆｭｰ分類1、ﾒﾆｭｰ分類2
+            xSqlItem = xSqlItem & " LEFT JOIN M_ﾒﾆｭｰ分類選択"
+			xSqlItem = xSqlItem &   " ON TBL_ﾒｲﾝ.企業CD=M_ﾒﾆｭｰ分類選択.企業CD"
+			xSqlItem = xSqlItem &  " AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD=M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD"
+			xSqlItem = xSqlItem &  " AND M_ﾒﾆｭｰ分類選択.Key区分 = 2"
+			xSqlItem = xSqlItem &  " AND M_ﾒﾆｭｰ分類選択.KeyCD = M_業態.業態CD"
+			xSqlItem = xSqlItem &  " AND NOT EXISTS ("
+			xSqlItem = xSqlItem &  "    SELECT * FROM M_ﾒﾆｭｰ分類選択"
+			xSqlItem = xSqlItem &  "    WHERE TBL_ﾒｲﾝ.企業CD=M_ﾒﾆｭｰ分類選択.企業CD"
+			xSqlItem = xSqlItem &  "    AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD=M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD"
+			xSqlItem = xSqlItem &  "    AND M_ﾒﾆｭｰ分類選択.Key区分 = 2"
+			xSqlItem = xSqlItem &  "    AND M_ﾒﾆｭｰ分類選択.KeyCD = M_業態.業態CD"
+			xSqlItem = xSqlItem &  "    )"
             
 		    xSqlItem = xSqlItem & " WHERE TBL_ﾒｲﾝ.企業CD = " & Request("selKigyo")
 		    xSqlItem = xSqlItem & " AND TBL_ﾒｲﾝ.業態CD IN (" & apstrSelectGyotaiCd & ")"   
@@ -546,10 +568,10 @@ Dim xTsuikaKomoku
 
         If (aplngFileType = P_CON_FILETYPE_KOTEI) Then
         '固定長
-			xSqlItem = xSqlItem & " AND DATALENGTH(ﾒﾆｭｰCD) <= 4"
-			xSqlItem = xSqlItem & " AND isnumeric(ﾒﾆｭｰCD) = 1"
-			xSqlItem = xSqlItem & " AND right('0000' + ﾒﾆｭｰCD,4) >='0001'"
-			xSqlItem = xSqlItem & " AND right('0000' + ﾒﾆｭｰCD,4) <='3072'"
+			xSqlItem = xSqlItem & " AND DATALENGTH(TBL_ﾒｲﾝ.ﾒﾆｭｰCD) <= 4"
+			xSqlItem = xSqlItem & " AND isnumeric(TBL_ﾒｲﾝ.ﾒﾆｭｰCD) = 1"
+			xSqlItem = xSqlItem & " AND right('0000' + TBL_ﾒｲﾝ.ﾒﾆｭｰCD,4) >='0001'"
+			xSqlItem = xSqlItem & " AND right('0000' + TBL_ﾒｲﾝ.ﾒﾆｭｰCD,4) <='3072'"
         End If
 
         '重複ﾒﾆｭｰ情報出力
@@ -565,24 +587,47 @@ Dim xTsuikaKomoku
 
         If (aplngFileType = P_CON_FILETYPE_KOTEI) Then
         '固定長
-			xSqlItem = xSqlItem & ",right('00000000' + ﾒﾆｭｰCD,8) as ﾒﾆｭｰCD"
+			xSqlItem = xSqlItem & ",right('00000000' + TBL_ﾒｲﾝ.ﾒﾆｭｰCD,8) as ﾒﾆｭｰCD"
 		Else
         'CSV
-			xSqlItem = xSqlItem & ",ﾒﾆｭｰCD"
+			xSqlItem = xSqlItem & ",TBL_ﾒｲﾝ.ﾒﾆｭｰCD"
 		End If
 
         If (aplngTani = P_CON_TANI_GYOTAI) Then
         '**-------------------------------------------**
         '                   業態
         '**-------------------------------------------**
-		    xSqlItem = xSqlItem & ",新ﾒﾆｭｰ名称,新売価,新原価,新原価率,新発注ﾘｰﾄﾞﾀｲﾑ,新消費税区分,新消費税率区分" & xDLPlusKoumoku & xKeyNm & xTsuikaKomoku & " FROM M_ﾒﾆｭｰ TBL_ﾒｲﾝ"
+		    xSqlItem = xSqlItem & ",新ﾒﾆｭｰ名称,新売価,新原価,新原価率,新発注ﾘｰﾄﾞﾀｲﾑ,新消費税区分,新消費税率区分"
+            xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL THEN 2 ELSE 1 END AS 分類設定区分"
+            xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL"
+            xSqlItem = xSqlItem & " THEN (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 1 AND Key区分 = 2 AND KeyCD = M_業態.業態CD)"
+            xSqlItem = xSqlItem & " ELSE (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 1 AND Key区分 = 0 AND KeyCD = M_業態.業態CD)"
+            xSqlItem = xSqlItem & " END AS ﾒﾆｭｰ分類1"
+            xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL"
+            xSqlItem = xSqlItem & " THEN (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 2 AND Key区分 = 2 AND KeyCD = M_業態.業態CD)"
+            xSqlItem = xSqlItem & " ELSE (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 2 AND Key区分 = 0 AND KeyCD = M_業態.業態CD)"
+            xSqlItem = xSqlItem & " END AS ﾒﾆｭｰ分類2"
+            xSqlItem = xSqlItem & xDLPlusKoumoku & xKeyNm & xTsuikaKomoku & " FROM M_ﾒﾆｭｰ TBL_ﾒｲﾝ"
        
-            If (aplngTenpoInfoItem <> P_CON_TENPO_ITEM_CD) then
+
             '店舗名、店舗ｺｰﾄﾞ/店舗名
-			    xSqlItem = xSqlItem & " LEFT JOIN M_業態"
-			    xSqlItem = xSqlItem &   " ON TBL_ﾒｲﾝ.企業CD=M_業態.企業CD"
-			    xSqlItem = xSqlItem &  " AND TBL_ﾒｲﾝ.業態CD=M_業態.業態CD"
-            End If
+			xSqlItem = xSqlItem & " LEFT JOIN M_業態"
+			xSqlItem = xSqlItem &   " ON TBL_ﾒｲﾝ.企業CD=M_業態.企業CD"
+			xSqlItem = xSqlItem &  " AND TBL_ﾒｲﾝ.業態CD=M_業態.業態CD"
+
+            '分類設定区分、ﾒﾆｭｰ分類1、ﾒﾆｭｰ分類2
+            xSqlItem = xSqlItem & " LEFT JOIN M_ﾒﾆｭｰ分類選択"
+			xSqlItem = xSqlItem &   " ON TBL_ﾒｲﾝ.企業CD=M_ﾒﾆｭｰ分類選択.企業CD"
+			xSqlItem = xSqlItem &  " AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD=M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD"
+			xSqlItem = xSqlItem &  " AND M_ﾒﾆｭｰ分類選択.Key区分 = 2"
+			xSqlItem = xSqlItem &  " AND M_ﾒﾆｭｰ分類選択.KeyCD = M_業態.業態CD"
+			xSqlItem = xSqlItem &  " AND NOT EXISTS ("
+			xSqlItem = xSqlItem &  "    SELECT * FROM M_ﾒﾆｭｰ分類選択"
+			xSqlItem = xSqlItem &  "    WHERE TBL_ﾒｲﾝ.企業CD=M_ﾒﾆｭｰ分類選択.企業CD"
+			xSqlItem = xSqlItem &  "    AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD=M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD"
+			xSqlItem = xSqlItem &  "    AND M_ﾒﾆｭｰ分類選択.Key区分 = 2"
+			xSqlItem = xSqlItem &  "    AND M_ﾒﾆｭｰ分類選択.KeyCD = M_業態.業態CD"
+			xSqlItem = xSqlItem &  "    )"
 
 		    xSqlItem = xSqlItem & " WHERE TBL_ﾒｲﾝ.企業CD = " & Request("selKigyo")
 		    xSqlItem = xSqlItem & " AND TBL_ﾒｲﾝ.業態CD IN (" & apstrSelectGyotaiCd & ")"      
@@ -619,10 +664,10 @@ Dim xTsuikaKomoku
 
         If (aplngFileType = P_CON_FILETYPE_KOTEI) Then
         '固定長
-			xSqlItem = xSqlItem & " AND DATALENGTH(ﾒﾆｭｰCD) <= 4"
-			xSqlItem = xSqlItem & " AND isnumeric(ﾒﾆｭｰCD) = 1"
-			xSqlItem = xSqlItem & " AND right('0000' + ﾒﾆｭｰCD,4) >='0001'"
-			xSqlItem = xSqlItem & " AND right('0000' + ﾒﾆｭｰCD,4) <='3072'"
+			xSqlItem = xSqlItem & " AND DATALENGTH(TBL_ﾒｲﾝ.ﾒﾆｭｰCD) <= 4"
+			xSqlItem = xSqlItem & " AND isnumeric(TBL_ﾒｲﾝ.ﾒﾆｭｰCD) = 1"
+			xSqlItem = xSqlItem & " AND right('0000' + TBL_ﾒｲﾝ.ﾒﾆｭｰCD,4) >='0001'"
+			xSqlItem = xSqlItem & " AND right('0000' + TBL_ﾒｲﾝ.ﾒﾆｭｰCD,4) <='3072'"
         End If
 
 		xSqlItem = xSqlItem & " ORDER BY"
