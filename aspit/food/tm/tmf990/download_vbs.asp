@@ -526,7 +526,7 @@ Dim xTsuikaKomoku
 			xSqlItem = xSqlItem &  "    SELECT * FROM M_ﾒﾆｭｰ分類選択"
 			xSqlItem = xSqlItem &  "    WHERE TBL_ﾒｲﾝ.企業CD=M_ﾒﾆｭｰ分類選択.企業CD"
 			xSqlItem = xSqlItem &  "    AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD=M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD"
-			xSqlItem = xSqlItem &  "    AND M_ﾒﾆｭｰ分類選択.Key区分 = 2"
+			xSqlItem = xSqlItem &  "    AND M_ﾒﾆｭｰ分類選択.Key区分 = 1"
 			xSqlItem = xSqlItem &  "    AND M_ﾒﾆｭｰ分類選択.KeyCD = M_業態.業態CD"
 			xSqlItem = xSqlItem &  "    )"
             
@@ -625,7 +625,7 @@ Dim xTsuikaKomoku
 			xSqlItem = xSqlItem &  "    SELECT * FROM M_ﾒﾆｭｰ分類選択"
 			xSqlItem = xSqlItem &  "    WHERE TBL_ﾒｲﾝ.企業CD=M_ﾒﾆｭｰ分類選択.企業CD"
 			xSqlItem = xSqlItem &  "    AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD=M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD"
-			xSqlItem = xSqlItem &  "    AND M_ﾒﾆｭｰ分類選択.Key区分 = 2"
+			xSqlItem = xSqlItem &  "    AND M_ﾒﾆｭｰ分類選択.Key区分 = 1"
 			xSqlItem = xSqlItem &  "    AND M_ﾒﾆｭｰ分類選択.KeyCD = M_業態.業態CD"
 			xSqlItem = xSqlItem &  "    )"
 
