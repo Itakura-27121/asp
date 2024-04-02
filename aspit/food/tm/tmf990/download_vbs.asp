@@ -480,7 +480,7 @@ Dim xTsuikaKomoku
     '           対象データ：メニュー
     '**********************************************
 
-        xSqlItem = "SELECT 予約日,ﾒﾆｭｰ部門CD"
+        xSqlItem = "SELECT DISTINCT 予約日,ﾒﾆｭｰ部門CD"
 
         If (aplngFileType = P_CON_FILETYPE_KOTEI) Then
         '固定長
@@ -606,7 +606,7 @@ Dim xTsuikaKomoku
 			xSqlItem = xSqlItem & " UNION"
         End If
 
-		xSqlItem = xSqlItem & " SELECT 新予約日,新ﾒﾆｭｰ部門CD"
+		xSqlItem = xSqlItem & " SELECT DISTINCT 新予約日,新ﾒﾆｭｰ部門CD"
 
         If (aplngFileType = P_CON_FILETYPE_KOTEI) Then
         '固定長
