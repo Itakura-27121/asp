@@ -266,6 +266,11 @@ Sub asMain()
 				Exit Sub
 			End If
 		Case "99" '¥’²®‹àŠz“ü—ÍŒã¥
+			If Not afUpdData() Then
+				Call csSetPGSTATUS_F()
+				Call asMsgHTML()
+				Exit Sub
+			End If
 		Case Else
 			'‰Šú•\¦
 			If Not afSetData() Then
@@ -937,7 +942,8 @@ On Error Resume Next
 			xSql=xSql & " AND D_¿‹‘—š—ğ.”­sÌ×¸Ş= 1 "
 		    xSql=xSql & " AND (LEFT(RIGHT(D_¿‹‘—š—ğ.’÷ID, 8), 6) < " & Replace(apZeroSeikyuSyoStopMonth, "/", "") & " "
 		    xSql=xSql & "     OR (LEFT(RIGHT(D_¿‹‘—š—ğ.’÷ID, 8), 6) >= " & Replace(apZeroSeikyuSyoStopMonth, "/", "") & " "
-		    xSql=xSql & "     AND (D_¿‹‘—š—ğ.ŒvZ—ñ_ƒ[ƒ‰~¿‹‘Ì×¸Ş= 0)))"
+		    xSql=xSql & "     AND (D_¿‹‘—š—ğ.ŒvZ—ñ_ƒ[ƒ‰~¿‹‘Ì×¸Ş= 0)"
+			xSql=xSql & "     OR (dbo.fn_Isƒ[ƒ‰~¿‹‘(D_¿‹‘—š—ğ.¿‹‘”Ô†) = 0)))"
         
             'ƒR[ƒh
 		    if apstrInKigyoCd_From <>"" and apstrInKigyoCd_To <> "" then
