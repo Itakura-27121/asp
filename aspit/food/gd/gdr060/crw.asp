@@ -842,7 +842,8 @@ Dim xWHERE
 	        xSQL = xSQL & "   AND ’÷ID = " & aplngSimeID
 			xSQL = xSQL & "   AND (LEFT(RIGHT(D_¿‹‘—š—ð.’÷ID, 8), 6) < " & Replace(apZeroSeikyuSyoStopMonth, "/", "") & " "
 		    xSQL = xSQL & "     OR (LEFT(RIGHT(D_¿‹‘—š—ð.’÷ID, 8), 6) >= " & Replace(apZeroSeikyuSyoStopMonth, "/", "") & " "
-		    xSQL = xSQL & "     AND (D_¿‹‘—š—ð.ŒvŽZ—ñ_ƒ[ƒ‰~¿‹‘Ì×¸Þ= 0)))"
+		    xSQL = xSQL & "     AND (D_¿‹‘—š—ð.ŒvŽZ—ñ_ƒ[ƒ‰~¿‹‘Ì×¸Þ= 0)"
+		    xSQL = xSQL & "     OR (dbo.fn_Isƒ[ƒ‰~¿‹‘(D_¿‹‘—š—ð.¿‹‘”Ô†) = 0)))"
 		    If (apintHakkoKbn="0") Then
 			    '”­s
 			    xSQL = xSQL & " AND D_¿‹‘—š—ð.”­sÌ×¸Þ=0 "
@@ -1196,7 +1197,8 @@ Dim xWHERE
 	        xSQL = xSQL & "   AND ¿‹‘”­s‹æ•ª=1"
 			xSQL = xSQL & "   AND (LEFT(RIGHT(D_¿‹‘—š—ð.’÷ID, 8), 6) < " & Replace(apZeroSeikyuSyoStopMonth, "/", "") & " "
 		    xSQL = xSQL & "     OR (LEFT(RIGHT(D_¿‹‘—š—ð.’÷ID, 8), 6) >= " & Replace(apZeroSeikyuSyoStopMonth, "/", "") & " "
-		    xSQL = xSQL & "     AND (D_¿‹‘—š—ð.ŒvŽZ—ñ_ƒ[ƒ‰~¿‹‘Ì×¸Þ= 0)))"
+		    xSQL = xSQL & "     AND (D_¿‹‘—š—ð.ŒvŽZ—ñ_ƒ[ƒ‰~¿‹‘Ì×¸Þ= 0)"
+            xSQL = xSQL & "     OR (dbo.fn_Isƒ[ƒ‰~¿‹‘(D_¿‹‘—š—ð.¿‹‘”Ô†) = 0)))"
 		    If (apintHakkoKbn = "0") Then
 			    '”­s
 			    xSQL = xSQL & " AND D_¿‹‘—š—ð.”­sÌ×¸Þ=0 "

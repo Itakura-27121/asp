@@ -53,6 +53,7 @@
 	Dim apintYusenzyuni		        '優先順位
 	Dim apstrInvoiceStartDate       '[M_ｺﾝﾄﾛｰﾙ].[適格請求書開始日]
 	Dim apZeroSeikyuSyoStopMonth	'ゼロ円請求書発行停止年月
+	Dim apIsZeroSeikyuSyoFlg	    'ゼロ円請求書判定ﾌﾗｸﾞ
 	
 	
 	Dim apWkTime
@@ -613,7 +614,8 @@ On Error Resume Next
 		    xSql=xSql & " AND D_請求書履歴.発行ﾌﾗｸﾞ= 1 "
 		    xSql=xSql & " AND (LEFT(RIGHT(D_請求書履歴.締ID, 8), 6) < " & Replace(apZeroSeikyuSyoStopMonth, "/", "") & " "
 		    xSql=xSql & "     OR (LEFT(RIGHT(D_請求書履歴.締ID, 8), 6) >= " & Replace(apZeroSeikyuSyoStopMonth, "/", "") & " "
-		    xSql=xSql & "     AND (D_請求書履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ= 0)))"
+		    xSql=xSql & "     AND (D_請求書履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ= 0)"
+		    xSql=xSql & "     OR (dbo.fn_Isゼロ円請求書(D_請求書履歴.請求書番号) = 0)))"
             'コード
 		    if apstrInKigyoCd_From <>"" and apstrInKigyoCd_To <> "" then
 			    xSql=xSql & " AND   D_請求書履歴.企業CD BETWEEN " & apstrInKigyoCd_From & " AND " & apstrInKigyoCd_To & " "
@@ -1362,7 +1364,7 @@ function Sentaku()
 						<tr height="10px" bgcolor="<% = GD_TABLE_FIELD %>">
 							<!--出力-->
 							<td width="4%" align="center">
-							<%If afZeroSeikyuCheck(CInt(agvalTblData(12,xIdx)), agvalTblData(3,xIdx)) Then%>
+							<%If afZeroSeikyuCheck(CInt(agvalTblData(12,xIdx)), agvalTblData(3,xIdx), agvalTblData(2,xIdx)) Then%>
 							    <%Response.Write "&nbsp;"%>
 							<%Else%>
 								<%If CInt(agvalTblData(9,xIdx)) = 0 then %>
@@ -1505,12 +1507,13 @@ End Sub
 %>
 
 <%
-function afZeroSeikyuCheck(vZeroSeikyuFlg, vShimeId)
+function afZeroSeikyuCheck(vZeroSeikyuFlg, vShimeId, vSeikyushoNo)
 '************************************************************************
 '*  関数名　　: afZeroSeikyuCheck 
 '*  機能概要　: ゼロ円請求書かつゼロ円請求書発行停止年月以降の請求書か判定を行う
 '*  引数　　　: vZeroSeikyuFlg ゼロ円請求書ﾌﾗｸﾞ
 '*  　　　　　: vShimeId 締ID
+'*  　　　　　: vSeikyushoNo 請求書番号
 '*  戻り値　　: True ゼロ円請求書かつゼロ円請求書発行停止年月以降の請求書
 '*  　　　　　: False それ以外
 '*  備考　　　:
@@ -1528,7 +1531,7 @@ function afZeroSeikyuCheck(vZeroSeikyuFlg, vShimeId)
 		Exit Function
 	End If
 
-	If vZeroSeikyuFlg = 0 Then
+	If vZeroSeikyuFlg = 0 OR afIsZeroSeikyu(vSeikyushoNo) = 0 Then
 		Exit Function
 	End If
 
@@ -1542,4 +1545,33 @@ function afZeroSeikyuCheck(vZeroSeikyuFlg, vShimeId)
 	End If
 
 End function
+%>
+
+<%
+Function afIsZeroSeikyu(vSeikyushoNo)
+'************************************************************************
+'*  関数名    : Function afIsZeroSeikyu() 
+'*  機能概要  : ゼロ円請求書か判定を行う
+'*  引数      : vSeikyushoNo: 請求書番号
+'*  戻り値    : 0:ゼロ円請求書ではない 1:ゼロ円請求書
+'*  備考      : 無し
+'*  更新履歴  : Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
+'************************************************************************
+    Dim xSql
+    
+    xSql = "SELECT dbo.fn_Isゼロ円請求書(" & vSeikyushoNo & ")"
+    Call csWriteDebugLog("afIsZeroSeikyu(meisai.asp)", "【SQL】" & xSql)
+    
+    'SQL実行
+    Select Case cfGetSearchData(xSql, apIsZeroSeikyuSyoFlg, False)
+    Case SQL_SUCCESS
+		afIsZeroSeikyu = apIsZeroSeikyuSyoFlg
+    Case Else
+        'SQL_DATA_NONE,SQL_NG
+        apintErrCd = 99
+        Call csOutputLogTxt(err.number, "afIsZeroSeikyu(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error", "gdr060")
+        Exit Function
+    End Select
+    
+End Function
 %>
