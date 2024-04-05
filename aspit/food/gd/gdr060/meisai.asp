@@ -1119,7 +1119,6 @@ Function afGetData()
 	xSql=xSql & "   , WD_請求書再発行.残高"
 	xSql=xSql & "   , WD_請求書再発行.WEB発行済ﾌﾗｸﾞ"
 	xSql=xSql & "   , WD_請求書再発行.ゼロ円請求書ﾌﾗｸﾞ"
-	' xSql=xSql & "   , dbo.fn_Isゼロ円請求書(請求書番号) AS ゼロ円請求書判定ﾌﾗｸﾞ"
 	xSql=xSql & "   , ISNULL(VD_請求残照会_適格請求書.残高, 0) AS ゼロ円請求書判定用残高"
 	xSql=xSql & "  FROM WD_請求書再発行 "
 	xSql=xSql & "  LEFT JOIN"
