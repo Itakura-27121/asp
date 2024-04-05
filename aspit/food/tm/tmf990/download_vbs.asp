@@ -500,9 +500,7 @@ Dim xTsuikaKomoku
 
             xDLKoumoku="予約日,ﾒﾆｭｰ部門CD,ﾒﾆｭｰCD,ﾒﾆｭｰ名称,売価,原価,原価率,発注ﾘｰﾄﾞﾀｲﾑ,消費税区分,消費税率区分" & xDLPlusKoumokuNm & ",分類設定区分,ﾒﾆｭｰ分類1,ﾒﾆｭｰ分類2" 
  		    
-            xSqlItem = xSqlItem & ",ﾒﾆｭｰ名称,売価" 
-            xSqlItem = xSqlItem & ",CASE ﾒﾆｭｰ原価小数入力ﾌﾗｸﾞ WHEN 0 THEN CAST(FLOOR(原価) as float) WHEN 1 THEN 原価 END AS 原価" 
-            xSqlItem = xSqlItem & ",原価率,発注ﾘｰﾄﾞﾀｲﾑ,消費税区分,消費税率区分" 
+            xSqlItem = xSqlItem & ",ﾒﾆｭｰ名称,売価,原価,原価率,発注ﾘｰﾄﾞﾀｲﾑ,消費税区分,消費税率区分"  
             xSqlItem = xSqlItem & xDLPlusKoumoku & xKeyNm & xTsuikaKomoku 
             xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL THEN M_ﾒﾆｭｰ分類選択.Key区分 ELSE ISNULL(M_ﾒﾆｭｰ分類選択.Key区分, 0) END AS 分類設定区分"
             xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL"
@@ -533,10 +531,6 @@ Dim xTsuikaKomoku
             xSqlItem = xSqlItem &  "    AND M_ﾒﾆｭｰ分類選択.Key区分 = 0"
             xSqlItem = xSqlItem &  "    AND M_ﾒﾆｭｰ分類選択.KeyCD = M_業態.業態CD"
             xSqlItem = xSqlItem &  "    )"
-
-            'ﾒﾆｭｰ原価小数入力ﾌﾗｸﾞによる原価の桁数(0:整数6桁、1:整数6桁、小数2桁)
-            xSqlItem = xSqlItem & " INNER JOIN M_企業修正"
-            xSqlItem = xSqlItem &   " ON TBL_ﾒｲﾝ.企業CD=M_企業修正.企業CD"
             
 		    xSqlItem = xSqlItem & " WHERE TBL_ﾒｲﾝ.企業CD = " & Request("selKigyo")
 		    xSqlItem = xSqlItem & " AND TBL_ﾒｲﾝ.業態CD IN (" & apstrSelectGyotaiCd & ")"   
@@ -548,13 +542,7 @@ Dim xTsuikaKomoku
             apstrFileNm = "tenpomenu"
             xDLKoumoku="予約日,ﾒﾆｭｰ部門CD,ﾒﾆｭｰCD,ﾒﾆｭｰ名称,売価,原価,原価率,発注ﾘｰﾄﾞﾀｲﾑ,消費税区分,消費税率区分" & xDLPlusKoumokuNm & ",分類設定区分,ﾒﾆｭｰ分類1,ﾒﾆｭｰ分類2"
 
- 		    xSqlItem = xSqlItem & ",ﾒﾆｭｰ名称,売価" 
- 		    If (aplngFileType = P_CON_FILETYPE_KOTEI) Then
- 		        xSqlItem = xSqlItem & ",原価" 
- 		    Else
- 		        xSqlItem = xSqlItem & ",CASE ﾒﾆｭｰ原価小数入力ﾌﾗｸﾞ WHEN 0 THEN CAST(FLOOR(原価) as float) WHEN 1 THEN 原価 END AS 原価" 
- 		    End If
- 		    xSqlItem = xSqlItem & ",原価率,発注ﾘｰﾄﾞﾀｲﾑ,消費税区分,消費税率区分" 
+ 		    xSqlItem = xSqlItem & ",ﾒﾆｭｰ名称,売価,原価,原価率,発注ﾘｰﾄﾞﾀｲﾑ,消費税区分,消費税率区分"
  		    xSqlItem = xSqlItem & xDLPlusKoumoku & xKeyNm & xTsuikaKomoku
  		    If (aplngFileType <> P_CON_FILETYPE_KOTEI) Then
  		        'CSV出力
@@ -590,9 +578,6 @@ Dim xTsuikaKomoku
  		        xSqlItem = xSqlItem &  "    AND M_ﾒﾆｭｰ分類選択.Key区分 = 1"
  		        xSqlItem = xSqlItem &  "    AND M_ﾒﾆｭｰ分類選択.KeyCD = M_店舗.店舗CD"
  		        xSqlItem = xSqlItem &  "    )"
- 		        'ﾒﾆｭｰ原価小数入力ﾌﾗｸﾞによる原価の桁数(0:整数6桁、1:整数6桁、小数2桁)
- 		        xSqlItem = xSqlItem & " INNER JOIN M_企業修正"
- 		        xSqlItem = xSqlItem &   " ON TBL_ﾒｲﾝ.企業CD=M_企業修正.企業CD"
  		    End If
             
 		    xSqlItem = xSqlItem & " WHERE TBL_ﾒｲﾝ.企業CD = " & Request("selKigyo")
@@ -643,9 +628,7 @@ Dim xTsuikaKomoku
         '**-------------------------------------------**
         '                   業態
         '**-------------------------------------------**
-		    xSqlItem = xSqlItem & ",新ﾒﾆｭｰ名称,新売価"
- 		    xSqlItem = xSqlItem & ",CASE ﾒﾆｭｰ原価小数入力ﾌﾗｸﾞ WHEN 0 THEN CAST(FLOOR(新原価) as float) WHEN 1 THEN 新原価 END AS 新原価" 
- 		    xSqlItem = xSqlItem & ",新原価率,新発注ﾘｰﾄﾞﾀｲﾑ,新消費税区分,新消費税率区分" 
+		    xSqlItem = xSqlItem & ",新ﾒﾆｭｰ名称,新売価,新原価,新原価率,新発注ﾘｰﾄﾞﾀｲﾑ,新消費税区分,新消費税率区分"
 		    xSqlItem = xSqlItem & xDLPlusKoumoku &xKeyNm & xTsuikaKomoku
 		    xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL THEN M_ﾒﾆｭｰ分類選択.Key区分 ELSE ISNULL(M_ﾒﾆｭｰ分類選択.Key区分, 0) END AS 分類設定区分"
 		    xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL"
@@ -678,10 +661,6 @@ Dim xTsuikaKomoku
 		    xSqlItem = xSqlItem &  "    AND M_ﾒﾆｭｰ分類選択.KeyCD = M_業態.業態CD"
 		    xSqlItem = xSqlItem &  "    )"
 
-		    'ﾒﾆｭｰ原価小数入力ﾌﾗｸﾞによる原価の桁数(0:整数6桁、1:整数6桁、小数2桁)
-		    xSqlItem = xSqlItem & " INNER JOIN M_企業修正"
-		    xSqlItem = xSqlItem &   " ON TBL_ﾒｲﾝ.企業CD=M_企業修正.企業CD"
-
 		    xSqlItem = xSqlItem & " WHERE TBL_ﾒｲﾝ.企業CD = " & Request("selKigyo")
 		    xSqlItem = xSqlItem & " AND TBL_ﾒｲﾝ.業態CD IN (" & apstrSelectGyotaiCd & ")"      
     
@@ -689,13 +668,7 @@ Dim xTsuikaKomoku
         '**-------------------------------------------**
         '                   店舗
         '**-------------------------------------------**
-		    xSqlItem = xSqlItem & ",新ﾒﾆｭｰ名称,新売価"
- 		    If (aplngFileType = P_CON_FILETYPE_KOTEI) Then
- 		        xSqlItem = xSqlItem & ",新原価" 
- 		    Else
- 		        xSqlItem = xSqlItem & ",CASE ﾒﾆｭｰ原価小数入力ﾌﾗｸﾞ WHEN 0 THEN CAST(FLOOR(新原価) as float) WHEN 1 THEN 新原価 END AS 新原価" 
- 		    End If
- 		    xSqlItem = xSqlItem & ",新原価率,新発注ﾘｰﾄﾞﾀｲﾑ,新消費税区分,新消費税率区分" 
+		    xSqlItem = xSqlItem & ",新ﾒﾆｭｰ名称,新売価,新原価,新原価率,新発注ﾘｰﾄﾞﾀｲﾑ,新消費税区分,新消費税率区分"
 		    xSqlItem = xSqlItem & xDLPlusKoumoku & xKeyNm & xTsuikaKomoku
  		    If (aplngFileType <> P_CON_FILETYPE_KOTEI) Then
  		        'CSV出力
@@ -730,9 +703,6 @@ Dim xTsuikaKomoku
 		        xSqlItem = xSqlItem &  "    AND M_ﾒﾆｭｰ分類選択.Key区分 = 1"
 		        xSqlItem = xSqlItem &  "    AND M_ﾒﾆｭｰ分類選択.KeyCD = M_店舗.店舗CD"
 		        xSqlItem = xSqlItem &  "    )"
- 		        'ﾒﾆｭｰ原価小数入力ﾌﾗｸﾞによる原価の桁数(0:整数6桁、1:整数6桁、小数2桁)
- 		        xSqlItem = xSqlItem & " INNER JOIN M_企業修正"
- 		        xSqlItem = xSqlItem &   " ON TBL_ﾒｲﾝ.企業CD=M_企業修正.企業CD"
 		    End If
 
 		    xSqlItem = xSqlItem & " WHERE TBL_ﾒｲﾝ.企業CD = " & Request("selKigyo")
