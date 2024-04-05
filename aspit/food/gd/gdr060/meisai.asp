@@ -53,7 +53,6 @@
 	Dim apintYusenzyuni		        '優先順位
 	Dim apstrInvoiceStartDate       '[M_ｺﾝﾄﾛｰﾙ].[適格請求書開始日]
 	Dim apZeroSeikyuSyoStopMonth	'ゼロ円請求書発行停止年月
-	Dim apIsZeroSeikyuSyoFlg	    'ゼロ円請求書判定ﾌﾗｸﾞ
 	
 	
 	Dim apWkTime
@@ -432,13 +431,13 @@ On Error Resume Next
         xSql=xSql & "     , D_請求書履歴.店舗CD"
         Select Case apintSelDispKbn
 		    Case 3
-			    xSql=xSql & "     , 企業略称"
-			    xSql=xSql & "     , 店舗名称"
+			    xSql=xSql & "     , M_企業.企業略称"
+			    xSql=xSql & "     , M_店舗.店舗名称"
 		    Case 2
-			    xSql=xSql & "     , 仕入先略称"
-			    xSql=xSql & "     , 営業所名称"
+			    xSql=xSql & "     , M_仕入先.仕入先略称"
+			    xSql=xSql & "     , M_仕入先営業所.営業所名称"
 		    Case Else
-			    xSql=xSql & "     , ﾒｰｶｰ略称"
+			    xSql=xSql & "     , M_ﾒｰｶｰ.ﾒｰｶｰ略称"
 			    xSql=xSql & "     , ''"
         End Select
             xSql=xSql & ",CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
@@ -527,6 +526,8 @@ On Error Resume Next
 	        xSql=xSql & " ) AS WK_請求書履歴 "
 	        xSql=xSql & " ON  D_請求.企業区分 = WK_請求書履歴.企業区分"
 	        xSql=xSql & " AND D_請求.企業CD = WK_請求書履歴.企業CD"
+	        xSql=xSql & " LEFT JOIN VD_請求残照会_適格請求書"
+			xSql=xSql & "      ON D_請求書履歴.請求書番号 = VD_請求残照会_適格請求書.請求書番号 "
             If apintDifferenceOfDepositFlg = "1" Then
                 '入金差異ありのみ
                 '【入金合計金額】
@@ -620,7 +621,7 @@ On Error Resume Next
 		    xSql=xSql & " AND (LEFT(RIGHT(D_請求書履歴.締ID, 8), 6) < " & Replace(apZeroSeikyuSyoStopMonth, "/", "") & " "
 		    xSql=xSql & "     OR (LEFT(RIGHT(D_請求書履歴.締ID, 8), 6) >= " & Replace(apZeroSeikyuSyoStopMonth, "/", "") & " "
 		    xSql=xSql & "     AND (D_請求書履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ= 0)"
-		    xSql=xSql & "     OR (dbo.fn_Isゼロ円請求書(D_請求書履歴.請求書番号) = 0)))"
+		    xSql=xSql & "     OR (ISNULL(VD_請求残照会_適格請求書.残高, 0) <> 0)))"
             'コード
 		    if apstrInKigyoCd_From <>"" and apstrInKigyoCd_To <> "" then
 			    xSql=xSql & " AND   D_請求書履歴.企業CD BETWEEN " & apstrInKigyoCd_From & " AND " & apstrInKigyoCd_To & " "
@@ -713,13 +714,13 @@ On Error Resume Next
 	        xSql=xSql & ",D_請求.得意先CD "
 		    Select Case apintSelDispKbn
 			    Case 3
-				    xSql=xSql & "     , 企業略称"
-				    xSql=xSql & "     , 店舗名称"
+				    xSql=xSql & "     , M_企業.企業略称"
+				    xSql=xSql & "     , M_店舗.店舗名称"
 			    Case 2
-				    xSql=xSql & "     , 仕入先略称"
-				    xSql=xSql & "     , 営業所名称"
+				    xSql=xSql & "     , M_仕入先.仕入先略称"
+				    xSql=xSql & "     , M_仕入先営業所.営業所名称"
 			    Case Else
-				    xSql=xSql & "     , ﾒｰｶｰ略称"
+				    xSql=xSql & "     , M_ﾒｰｶｰ.ﾒｰｶｰ略称"
 		    End Select
 		    xSql=xSql & "     , WEB発行済ﾌﾗｸﾞ"
 	        xSql=xSql & "     , D_請求書履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ"
@@ -742,13 +743,13 @@ On Error Resume Next
 		    xSql=xSql & "     , D_請求書履歴.店舗CD"
 		    Select Case apintSelDispKbn
 			    Case 3
-				    xSql=xSql & "     , 企業略称"
-				    xSql=xSql & "     , 店舗名称"
+				    xSql=xSql & "     , M_企業.企業略称"
+				    xSql=xSql & "     , M_店舗.店舗名称"
 			    Case 2
-				    xSql=xSql & "     , 仕入先略称"
-				    xSql=xSql & "     , 営業所名称"
+				    xSql=xSql & "     , M_仕入先.仕入先略称"
+				    xSql=xSql & "     , M_仕入先営業所.営業所名称"
 			    Case Else
-				    xSql=xSql & "     , ﾒｰｶｰ略称"
+				    xSql=xSql & "     , M_ﾒｰｶｰ.ﾒｰｶｰ略称"
 				    xSql=xSql & "     , ''"
 		    End Select
 	        xSql=xSql & ",CASE WHEN D_請求書履歴.締日 >= '" & apstrInvoiceStartDate & "' Then "
@@ -849,6 +850,8 @@ On Error Resume Next
 	        xSql=xSql & " ON  D_請求個別.企業区分 = WK_請求書履歴.企業区分"
 	        xSql=xSql & " AND D_請求個別.企業CD = WK_請求書履歴.企業CD"
 	        xSql=xSql & " AND D_請求個別.店舗CD = WK_請求書履歴.店舗CD"
+			xSql=xSql & " LEFT JOIN VD_請求残照会_適格請求書"
+			xSql=xSql & "      ON D_請求書履歴.請求書番号 = VD_請求残照会_適格請求書.請求書番号 "
             If apintDifferenceOfDepositFlg = "1" Then
                 '入金差異ありのみ
                 '【入金合計金額】
@@ -943,7 +946,7 @@ On Error Resume Next
 		    xSql=xSql & " AND (LEFT(RIGHT(D_請求書履歴.締ID, 8), 6) < " & Replace(apZeroSeikyuSyoStopMonth, "/", "") & " "
 		    xSql=xSql & "     OR (LEFT(RIGHT(D_請求書履歴.締ID, 8), 6) >= " & Replace(apZeroSeikyuSyoStopMonth, "/", "") & " "
 		    xSql=xSql & "     AND (D_請求書履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ= 0)"
-			xSql=xSql & "     OR (dbo.fn_Isゼロ円請求書(D_請求書履歴.請求書番号) = 0)))"
+			xSql=xSql & "     OR (ISNULL(VD_請求残照会_適格請求書.残高, 0) <> 0)))"
         
             'コード
 		    if apstrInKigyoCd_From <>"" and apstrInKigyoCd_To <> "" then
@@ -1050,13 +1053,13 @@ On Error Resume Next
 	        xSql=xSql & "     , CASE WHEN D_請求個別.得意先CD IS NULL THEN IsNull(D_請求.得意先CD,0) ELSE D_請求個別.得意先CD END "
 		    Select Case apintSelDispKbn
 			    Case 3
-				    xSql=xSql & "     , 企業略称"
-				    xSql=xSql & "     , 店舗名称"
+				    xSql=xSql & "     , M_企業.企業略称"
+				    xSql=xSql & "     , M_店舗.店舗名称"
 			    Case 2
-				    xSql=xSql & "     , 仕入先略称"
-				    xSql=xSql & "     , 営業所名称"
+				    xSql=xSql & "     , M_仕入先.仕入先略称"
+				    xSql=xSql & "     , M_仕入先営業所.営業所名称"
 			    Case Else
-				    xSql=xSql & "     , ﾒｰｶｰ略称"
+				    xSql=xSql & "     , M_ﾒｰｶｰ.ﾒｰｶｰ略称"
 		    End Select
 		    xSql=xSql & "     , WEB発行済ﾌﾗｸﾞ"
 	        xSql=xSql & "     , D_請求書履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ"
@@ -1095,14 +1098,32 @@ Function afGetData()
 '*  戻り値　　: True:成功 False:失敗
 '*  備考　　　:
 '*  更新履歴　: 2006/01/17 Ver 001 版数を001とする  by toho大森
+'*  　　　　　: Rev 24.2.9  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 	Dim xSql
 	
 	afGetData = False
 	
 	xSql=""
-	xSql=xSql & "SELECT *"
+	xSql=xSql & "SELECT"
+	xSql=xSql & "   WD_請求書再発行.SESSIONID"
+	xSql=xSql & "   , WD_請求書再発行.作成日時"
+	xSql=xSql & "   , WD_請求書再発行.請求書番号"
+	xSql=xSql & "   , WD_請求書再発行.締ID"
+	xSql=xSql & "   , WD_請求書再発行.企業CD"
+	xSql=xSql & "   , WD_請求書再発行.企業名称"
+	xSql=xSql & "   , WD_請求書再発行.店舗CD"
+	xSql=xSql & "   , WD_請求書再発行.店舗名称"
+	xSql=xSql & "   , WD_請求書再発行.請求金額"
+	xSql=xSql & "   , WD_請求書再発行.選択ﾌﾗｸﾞ"
+	xSql=xSql & "   , WD_請求書再発行.残高"
+	xSql=xSql & "   , WD_請求書再発行.WEB発行済ﾌﾗｸﾞ"
+	xSql=xSql & "   , WD_請求書再発行.ゼロ円請求書ﾌﾗｸﾞ"
+	xSql=xSql & "   , ISNULL(VD_請求残照会_適格請求書.残高, 0) AS ゼロ円請求書判定用残高"
 	xSql=xSql & "  FROM WD_請求書再発行 "
+	xSql=xSql & "  LEFT JOIN"
+	xSql=xSql & "       VD_請求残照会_適格請求書 "
+	xSql=xSql & "    ON WD_請求書再発行.請求書番号 = VD_請求残照会_適格請求書.請求書番号 "
 	xSql=xSql & " WHERE SESSIONID = '" & Session.SessionID & "'" 
 	xSql=xSql & "   AND 作成日時  = '" & apWkTime & "'" 
 	'SQL実行
@@ -1370,7 +1391,7 @@ function Sentaku()
 						<tr height="10px" bgcolor="<% = GD_TABLE_FIELD %>">
 							<!--出力-->
 							<td width="4%" align="center">
-							<%If afZeroSeikyuCheck(CInt(agvalTblData(12,xIdx)), agvalTblData(3,xIdx), agvalTblData(2,xIdx)) Then%>
+							<%If afZeroSeikyuCheck(CInt(agvalTblData(12,xIdx)), agvalTblData(3,xIdx), agvalTblData(13,xIdx)) Then%>
 							    <%Response.Write "&nbsp;"%>
 							<%Else%>
 								<%If CInt(agvalTblData(9,xIdx)) = 0 then %>
@@ -1513,13 +1534,13 @@ End Sub
 %>
 
 <%
-function afZeroSeikyuCheck(vZeroSeikyuFlg, vShimeId, vSeikyushoNo)
+function afZeroSeikyuCheck(vZeroSeikyuFlg, vShimeId, vZeroSeikyuZandaka)
 '************************************************************************
 '*  関数名　　: afZeroSeikyuCheck 
 '*  機能概要　: ゼロ円請求書かつゼロ円請求書発行停止年月以降の請求書か判定を行う
 '*  引数　　　: vZeroSeikyuFlg ゼロ円請求書ﾌﾗｸﾞ
 '*  　　　　　: vShimeId 締ID
-'*  　　　　　: vSeikyushoNo 請求書番号
+'*  　　　　　: vZeroSeikyuZandaka VD_請求残照会_適格請求書.残高
 '*  戻り値　　: True ゼロ円請求書かつゼロ円請求書発行停止年月以降の請求書
 '*  　　　　　: False それ以外
 '*  備考　　　:
@@ -1533,11 +1554,15 @@ function afZeroSeikyuCheck(vZeroSeikyuFlg, vShimeId, vSeikyushoNo)
 
 	afZeroSeikyuCheck = False
 
+	If IsNull(vZeroSeikyuZandaka) Then
+		vZeroSeikyuZandaka = "0"
+	End If
+
 	If apstrSelYM_To < apZeroSeikyuSyoStopMonth Then
 		Exit Function
 	End If
 
-	If vZeroSeikyuFlg = 0 OR afIsZeroSeikyu(vSeikyushoNo) = 0 Then
+	If vZeroSeikyuFlg = 0 OR vZeroSeikyuZandaka <> "0" Then
 		Exit Function
 	End If
 
@@ -1551,33 +1576,4 @@ function afZeroSeikyuCheck(vZeroSeikyuFlg, vShimeId, vSeikyushoNo)
 	End If
 
 End function
-%>
-
-<%
-Function afIsZeroSeikyu(vSeikyushoNo)
-'************************************************************************
-'*  関数名    : Function afIsZeroSeikyu() 
-'*  機能概要  : ゼロ円請求書か判定を行う
-'*  引数      : vSeikyushoNo: 請求書番号
-'*  戻り値    : 0:ゼロ円請求書ではない 1:ゼロ円請求書
-'*  備考      : 無し
-'*  更新履歴  : Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
-'************************************************************************
-    Dim xSql
-    
-    xSql = "SELECT dbo.fn_Isゼロ円請求書(" & vSeikyushoNo & ")"
-    Call csWriteDebugLog("afIsZeroSeikyu(meisai.asp)", "【SQL】" & xSql)
-    
-    'SQL実行
-    Select Case cfGetSearchData(xSql, apIsZeroSeikyuSyoFlg, False)
-    Case SQL_SUCCESS
-		afIsZeroSeikyu = apIsZeroSeikyuSyoFlg
-    Case Else
-        'SQL_DATA_NONE,SQL_NG
-        apintErrCd = 99
-        Call csOutputLogTxt(err.number, "afIsZeroSeikyu(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error", "gdr060")
-        Exit Function
-    End Select
-    
-End Function
 %>

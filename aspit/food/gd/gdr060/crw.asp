@@ -775,6 +775,8 @@ Dim xWHERE
 	        xSQL = xSQL & "       ) AS WK_請求書履歴 "
 	        xSQL = xSQL & "    ON D_請求.企業区分 = WK_請求書履歴.企業区分"
 	        xSQL = xSQL & "   AND D_請求.企業CD = WK_請求書履歴.企業CD"
+            xSQL = xSQL & " LEFT JOIN VD_請求残照会_適格請求書"
+			xSQL = xSQL & "      ON D_請求書履歴.請求書番号 = VD_請求残照会_適格請求書.請求書番号 "
             If apintHakkoKbn="0" And apintDifferenceOfDepositFlg = "1" Then
                 '入金差異ありのみ
                 '【入金合計金額】
@@ -843,7 +845,7 @@ Dim xWHERE
 			xSQL = xSQL & "   AND (LEFT(RIGHT(D_請求書履歴.締ID, 8), 6) < " & Replace(apZeroSeikyuSyoStopMonth, "/", "") & " "
 		    xSQL = xSQL & "     OR (LEFT(RIGHT(D_請求書履歴.締ID, 8), 6) >= " & Replace(apZeroSeikyuSyoStopMonth, "/", "") & " "
 		    xSQL = xSQL & "     AND (D_請求書履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ= 0)"
-		    xSQL = xSQL & "     OR (dbo.fn_Isゼロ円請求書(D_請求書履歴.請求書番号) = 0)))"
+		    xSQL = xSQL & "     OR (ISNULL(VD_請求残照会_適格請求書.残高, 0) <> 0)))"
 		    If (apintHakkoKbn="0") Then
 			    '発行
 			    xSQL = xSQL & " AND D_請求書履歴.発行ﾌﾗｸﾞ=0 "
@@ -1129,6 +1131,8 @@ Dim xWHERE
 	        xSQL = xSQL & "    ON D_請求個別.企業区分 = WK_請求書履歴.企業区分"
 	        xSQL = xSQL & "   AND D_請求個別.企業CD = WK_請求書履歴.企業CD"
 	        xSQL = xSQL & "   AND D_請求個別.店舗CD = WK_請求書履歴.店舗CD"
+            xSQL = xSQL & " LEFT JOIN VD_請求残照会_適格請求書"
+			xSQL = xSQL & "      ON D_請求書履歴.請求書番号 = VD_請求残照会_適格請求書.請求書番号 "
             If apintHakkoKbn="0" And apintDifferenceOfDepositFlg = "1" Then
                 '入金差異ありのみ
                 '【入金合計金額】
@@ -1198,7 +1202,7 @@ Dim xWHERE
 			xSQL = xSQL & "   AND (LEFT(RIGHT(D_請求書履歴.締ID, 8), 6) < " & Replace(apZeroSeikyuSyoStopMonth, "/", "") & " "
 		    xSQL = xSQL & "     OR (LEFT(RIGHT(D_請求書履歴.締ID, 8), 6) >= " & Replace(apZeroSeikyuSyoStopMonth, "/", "") & " "
 		    xSQL = xSQL & "     AND (D_請求書履歴.計算列_ゼロ円請求書ﾌﾗｸﾞ= 0)"
-            xSQL = xSQL & "     OR (dbo.fn_Isゼロ円請求書(D_請求書履歴.請求書番号) = 0)))"
+            xSQL = xSQL & "     OR (ISNULL(VD_請求残照会_適格請求書.残高, 0) <> 0)))"
 		    If (apintHakkoKbn = "0") Then
 			    '発行
 			    xSQL = xSQL & " AND D_請求書履歴.発行ﾌﾗｸﾞ=0 "
