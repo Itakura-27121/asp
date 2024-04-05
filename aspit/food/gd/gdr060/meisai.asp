@@ -1540,6 +1540,7 @@ function afZeroSeikyuCheck(vZeroSeikyuFlg, vShimeId, vZeroSeikyuZandaka)
 '*  機能概要　: ゼロ円請求書かつゼロ円請求書発行停止年月以降の請求書か判定を行う
 '*  引数　　　: vZeroSeikyuFlg ゼロ円請求書ﾌﾗｸﾞ
 '*  　　　　　: vShimeId 締ID
+'*  　　　　　: vZeroSeikyuZandaka VD_請求残照会_適格請求書.残高
 '*  戻り値　　: True ゼロ円請求書かつゼロ円請求書発行停止年月以降の請求書
 '*  　　　　　: False それ以外
 '*  備考　　　:
