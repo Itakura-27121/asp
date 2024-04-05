@@ -328,6 +328,7 @@ $(function(){
             case "imgDateZigyosyaNo_Calender":    <%' 『事業者登録番号出力適用日』（基本設定レイヤ・カレンダー） '%>
                 apDateZigyosyaNo = cfCreateDateObj("dateZigyosyaNo", "企業発行適格請求書_事業者登録番号出力適用日", "", $("#hidDateZigyosyaNo_MinYear").val(), $("#hidDateZigyosyaNo_MaxYear").val(), ($("#idZigyosyaKubun_Base").offset().top) - <% cwStr(P_CON_TOP_ZIGYOSYA_TOUROKU_NUM_CALENDER) %>);            
                 apDateZigyosyaNo.showCalendar();
+                $(".titleBgColor").css("font-size","9pt");
                 break;
 
             case "imgDateZigyosyaStart_Calender":    <%' 『新事業者区分開始日』（基本設定レイヤ・カレンダー） '%>
@@ -419,6 +420,8 @@ $(function(){
         $("#idSeikyusyoHakkouZigyosyaNo").prop("disabled",false);
         <%'基本設定レイヤの税額算定区分の表示設定'%>
         asToggle_BaseSettingTaxSanteiKubunSelectViewNew(xShowFlag);
+        <%'基本設定レイヤの適格請求書発行事業者登録番号の表示制御'%>
+        asToggle_BaseSettingZigyosyaNo();
     });
 
     $(document).on("change", ".dateZigyosyaStart", function() {
@@ -427,6 +430,8 @@ $(function(){
         asToggle_BaseSettingTaxSanteiKubunSelectViewNew(false);
         <%'基本設定レイヤの新税額算定区分の表示設定'%>
         asToggle_BaseSettingZigyosyaKubun_BaseSelectNew(xShowFlag);
+        <%'基本設定レイヤの適格請求書発行事業者登録番号の表示制御'%>
+        asToggle_BaseSettingZigyosyaNo();
     });
 
     $(document).on("click", "#idCalender", function() {
@@ -1229,10 +1234,10 @@ function afValidateInput_BaseSettingUpdate() {
         return false;
     }
 
-    <%'事業者区分が「課税事業者」かつ適格請求書発行事業者番号が未設定の場合チェック '%>
+    <%'事業者区分が「課税事業者」かつ適格請求書発行事業者登録番号が未設定の場合チェック '%>
     $xObj = $("#idZigyosyaKubun_Base");
     if($xObj.val() == 1 && $("#idSeikyusyoHakkouZigyosyaNo").val() == ""){
-        alert("事業者区分が「課税事業者」ですが、適格請求書発行事業者番号が未設定です。");
+        alert("事業者区分が「課税事業者」の場合は、適格請求書発行事業者登録番号を入力してください。");
         $("#idSeikyusyoHakkouZigyosyaNo").focus();
         return false;
     }
@@ -1280,10 +1285,10 @@ function afValidateInput_BaseSettingUpdate() {
         return false;
     }
 
-    <%'新事業者区分が「課税事業者」かつ適格請求書発行事業者番号が未設定の場合チェック '%>
+    <%'新事業者区分が「課税事業者」かつ適格請求書発行事業者登録番号が未設定の場合チェック '%>
     $xObj = $("#idZigyosyaKubun_BaseNew");
     if($xObj.val() == 1 && $("#idSeikyusyoHakkouZigyosyaNo").val() == ""){
-        alert("新事業者区分が「課税事業者」ですが、適格請求書発行事業者番号が未設定です。");
+        alert("新事業者区分が「課税事業者」の場合は、適格請求書発行事業者登録番号を入力してください。");
         $("#idSeikyusyoHakkouZigyosyaNo").focus();
         return false;
     }
@@ -1291,10 +1296,13 @@ function afValidateInput_BaseSettingUpdate() {
     <%'適格請求書発行事業者登録番号：数字のみ可（13桁）チェック'%>
     $xObj = $("#idSeikyusyoHakkouZigyosyaNo");
     var  intLength = $xObj.val().length ;
-    if(intLength != 13){
-        alert("適格請求書発行事業者番号は13桁で入力してください。");
-        $xObj.focus();
-        return false;
+    //活性　または　非活性かつ1桁以上の場合のみチェック
+    if(!$xObj.prop("disabled") || ($xObj.prop("disabled") && intLength >= 1)){
+        if(intLength != 13){
+            alert("適格請求書発行事業者登録番号は13桁で入力してください。");
+            $xObj.focus();
+            return false;
+        }
     }
     return true;
 }
@@ -2287,6 +2295,9 @@ function asInitBaseSettingDisplay(){
         break;
         }
 
+    <%'適格請求書発行事業者登録番号の表示制御 '%>
+    asToggle_BaseSettingZigyosyaNo();
+
     <%'閉じる前の確認要求(共通関数を上書き) '%>
     cfConfirmClosePopup = function() {
         var xFlgModify = false;
@@ -2502,6 +2513,47 @@ function asToggle_BaseSettingZigyosyaKubun_BaseSelectNew(vActiveFlag){
         $("#idZigyosyaKubun_BaseNew").removeAttr("disabled");
         $("#intTaxSanteiKubunNew").removeAttr("disabled");
     }
+}
+
+<%'
+'************************************************************************
+'*  JS関数名    : asToggle_BaseSettingZigyosyaNo
+'*  機能概要    : 基本設定レイヤの適格請求書発行事業者登録番号の表示制御（基本設定レイヤ）
+'*  引数        : なし
+'*  備考        : レイヤ読み込み時・新事業者区分開始日、新事業者区分セレクトボックス変更時に使用
+'*  更新履歴    : Rev 24.4.4   V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285）by 横尾
+'************************************************************************
+%>
+function asToggle_BaseSettingZigyosyaNo(){
+	if($("#dateZigyosyaStart_Y").val() != ""  && $("#dateZigyosyaStart_M").val() != "" && $("#dateZigyosyaStart_D").val() != ""){
+        var $xDateZigyosyaStart = "" + $("#dateZigyosyaStart_Y").val() + "/" + $("#dateZigyosyaStart_M").val() + "/" + $("#dateZigyosyaStart_D").val() + "";
+        var $xnowDate = $("#strBaseSettingWorkCreateDate").val().substring(0, 10);
+
+        if($xDateZigyosyaStart <= $xnowDate){
+            if($("#idZigyosyaKubun_BaseNew").val()-0 != 1){
+                $("#idSeikyusyoHakkouZigyosyaNo").attr("disabled", "disabled");
+            }
+            else{
+                $("#idSeikyusyoHakkouZigyosyaNo").removeAttr("disabled");
+            }
+        }
+        else{
+            if($("#idZigyosyaKubun_Base").val()-0 != 1){
+                $("#idSeikyusyoHakkouZigyosyaNo").attr("disabled", "disabled");
+            }
+            else{
+                $("#idSeikyusyoHakkouZigyosyaNo").removeAttr("disabled");
+            }
+        }
+	}
+	if($("#dateZigyosyaStart_Y").val() == ""  && $("#dateZigyosyaStart_M").val() == "" && $("#dateZigyosyaStart_D").val() == ""){
+	    if($("#idZigyosyaKubun_Base").val()-0 != 1){
+	        $("#idSeikyusyoHakkouZigyosyaNo").attr("disabled", "disabled");
+	    }
+	    else{
+	        $("#idSeikyusyoHakkouZigyosyaNo").removeAttr("disabled");
+	    }	
+	}
 }
 
 <%
