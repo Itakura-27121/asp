@@ -408,18 +408,18 @@ Dim xTsuikaKomoku
         Case P_CON_TENPO_ITEM_CD '業態ｺｰﾄﾞ
 		    xTsuikaKomoku = ",TBL_ﾒｲﾝ.業態CD"
             xDLPlusKoumokuNm = ",業態CD"
-		    xTenpoKeyNo=15
+		    xTenpoKeyNo=12
         Case P_CON_TENPO_ITEM_NM '業態名
  		    xTsuikaKomoku = ",M_業態.業態名称"
             xDLPlusKoumokuNm = ",業態名称"
-		    xTenpoKeyNo=15
+		    xTenpoKeyNo=12
         Case P_CON_TENPO_ITEM_CDNM '業態ｺｰﾄﾞ/業態名
 		    xTsuikaKomoku = ",TBL_ﾒｲﾝ.業態CD,M_業態.業態名称"
             xDLPlusKoumokuNm = ",業態CD,業態名称"
-		    xTenpoKeyNo=16
+		    xTenpoKeyNo=13
         Case Else
 		    xTsuikaKomoku = ""
-		    xTenpoKeyNo=14
+		    xTenpoKeyNo=11
         End Select
 
     Else
@@ -498,9 +498,10 @@ Dim xTsuikaKomoku
         '**-------------------------------------------**
             apstrFileNm = "menu"
 
-            xDLKoumoku="予約日,ﾒﾆｭｰ部門CD,ﾒﾆｭｰCD,ﾒﾆｭｰ名称,売価,原価,原価率,発注ﾘｰﾄﾞﾀｲﾑ,消費税区分,消費税率区分,分類設定区分,ﾒﾆｭｰ分類1,ﾒﾆｭｰ分類2" & xDLPlusKoumokuNm
+            xDLKoumoku="予約日,ﾒﾆｭｰ部門CD,ﾒﾆｭｰCD,ﾒﾆｭｰ名称,売価,原価,原価率,発注ﾘｰﾄﾞﾀｲﾑ,消費税区分,消費税率区分" & xDLPlusKoumokuNm & ",分類設定区分,ﾒﾆｭｰ分類1,ﾒﾆｭｰ分類2" 
  		    
             xSqlItem = xSqlItem & ",ﾒﾆｭｰ名称,売価,原価,原価率,発注ﾘｰﾄﾞﾀｲﾑ,消費税区分,消費税率区分" 
+            xSqlItem = xSqlItem & xDLPlusKoumoku & xKeyNm & xTsuikaKomoku 
             xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL THEN M_ﾒﾆｭｰ分類選択.Key区分 ELSE ISNULL(M_ﾒﾆｭｰ分類選択.Key区分, 0) END AS 分類設定区分"
             xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL"
             xSqlItem = xSqlItem & " THEN (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 1 AND Key区分 = 2 AND KeyCD = M_業態.業態CD)"
@@ -510,7 +511,7 @@ Dim xTsuikaKomoku
             xSqlItem = xSqlItem & " THEN (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 2 AND Key区分 = 2 AND KeyCD = M_業態.業態CD)"
             xSqlItem = xSqlItem & " ELSE (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 2 AND Key区分 = 0 AND KeyCD = M_業態.業態CD)"
             xSqlItem = xSqlItem & " END AS ﾒﾆｭｰ分類2"
-            xSqlItem = xSqlItem & xDLPlusKoumoku & xKeyNm & xTsuikaKomoku & " FROM M_ﾒﾆｭｰ TBL_ﾒｲﾝ"
+            xSqlItem = xSqlItem & " FROM M_ﾒﾆｭｰ TBL_ﾒｲﾝ"
 
 		    '店舗名、店舗ｺｰﾄﾞ/店舗名
             xSqlItem = xSqlItem & " LEFT JOIN M_業態"
@@ -621,6 +622,7 @@ Dim xTsuikaKomoku
         '                   業態
         '**-------------------------------------------**
 		    xSqlItem = xSqlItem & ",新ﾒﾆｭｰ名称,新売価,新原価,新原価率,新発注ﾘｰﾄﾞﾀｲﾑ,新消費税区分,新消費税率区分"
+		    xSqlItem = xSqlItem & xDLPlusKoumoku &xKeyNm & xTsuikaKomoku
 		    xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL THEN M_ﾒﾆｭｰ分類選択.Key区分 ELSE ISNULL(M_ﾒﾆｭｰ分類選択.Key区分, 0) END AS 分類設定区分"
 		    xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL"
 		    xSqlItem = xSqlItem & " THEN (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 1 AND Key区分 = 2 AND KeyCD = M_業態.業態CD)"
@@ -630,7 +632,7 @@ Dim xTsuikaKomoku
 		    xSqlItem = xSqlItem & " THEN (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 2 AND Key区分 = 2 AND KeyCD = M_業態.業態CD)"
 		    xSqlItem = xSqlItem & " ELSE (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 2 AND Key区分 = 0 AND KeyCD = M_業態.業態CD)"
 		    xSqlItem = xSqlItem & " END AS ﾒﾆｭｰ分類2"
-		    xSqlItem = xSqlItem & xDLPlusKoumoku & xKeyNm & xTsuikaKomoku & " FROM M_ﾒﾆｭｰ TBL_ﾒｲﾝ"
+		    xSqlItem = xSqlItem & " FROM M_ﾒﾆｭｰ TBL_ﾒｲﾝ"
        
 
             '店舗名、店舗ｺｰﾄﾞ/店舗名
