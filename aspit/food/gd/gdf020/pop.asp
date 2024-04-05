@@ -109,6 +109,7 @@ function ajSubmit(){
 	}
 	
 	frmUpdate.submit();
+	asOpenerReload();
 }
 
 function ajKeisan(){
@@ -1113,7 +1114,7 @@ Const CON_CHOSEISAGAKU    = 45  ' 前月調整金差額
 <%	next	%>
 	</table><br>
 	<center>
-		<input type="button" name="btnUpdate" value="更新" style="width:80px;height:25px" onclick="ajSubmit();asOpenerReload();">&nbsp;&nbsp;
+		<input type="button" name="btnUpdate" value="更新" style="width:80px;height:25px" onclick="ajSubmit();">&nbsp;&nbsp;
 		<input type="button" name="btnReset" value="リセット" style="width:80px;height:25px" onclick="asReset();">&nbsp;&nbsp;
 		<input type="button" name="btnClose" value="閉じる" style="width:80px;height:25px" onclick="parent.window.close();">
 		<input type="hidden" name="hidTaxRateTou" value="<%= apcurTaxRateTou %>">
