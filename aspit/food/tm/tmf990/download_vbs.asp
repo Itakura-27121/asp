@@ -500,15 +500,15 @@ Dim xTsuikaKomoku
 
             xDLKoumoku="—\–ñ“ú,ÒÆ­°•”–åCD,ÒÆ­°CD,ÒÆ­°–¼Ì,”„‰¿,Œ´‰¿,Œ´‰¿—¦,”­’Ø°ÄŞÀ²Ñ,Á”ïÅ‹æ•ª,Á”ïÅ—¦‹æ•ª" & xDLPlusKoumokuNm
             If (aplngTenpoInfoFormat <> P_CON_TENPO_FORMAT_ITEM) Then
-            Select Case aplngTenpoInfoItem
-                Case P_CON_TENPO_ITEM_CD '‹Æ‘Ôº°ÄŞ
-                    xDLKoumoku= xDLKoumoku & ", " 
-                Case P_CON_TENPO_ITEM_NM '‹Æ‘Ô–¼
-                    xDLKoumoku= xDLKoumoku & ", " 
-                Case P_CON_TENPO_ITEM_CDNM '‹Æ‘Ôº°ÄŞ/‹Æ‘Ô–¼
-                    xDLKoumoku= xDLKoumoku & ", , " 
-                End Select
-		    End If
+                Select Case aplngTenpoInfoItem
+                    Case P_CON_TENPO_ITEM_CD '‹Æ‘Ôº°ÄŞ
+                        xDLKoumoku= xDLKoumoku & ", " 
+                    Case P_CON_TENPO_ITEM_NM '‹Æ‘Ô–¼
+                        xDLKoumoku= xDLKoumoku & ", " 
+                    Case P_CON_TENPO_ITEM_CDNM '‹Æ‘Ôº°ÄŞ/‹Æ‘Ô–¼
+                        xDLKoumoku= xDLKoumoku & ", , " 
+                    End Select
+            End If
             xDLKoumoku= xDLKoumoku & ", ,•ª—Şİ’è‹æ•ª,ÒÆ­°•ª—Ş1,ÒÆ­°•ª—Ş2" 
  		    
             xSqlItem = xSqlItem & ",ÒÆ­°–¼Ì,”„‰¿,Œ´‰¿,Œ´‰¿—¦,”­’Ø°ÄŞÀ²Ñ,Á”ïÅ‹æ•ª,Á”ïÅ—¦‹æ•ª"  
