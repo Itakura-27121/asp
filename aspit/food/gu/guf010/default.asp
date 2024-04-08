@@ -14,6 +14,7 @@
 '*  　　　　　　　: 2019/05/27 Rev 19.5.27 No.18_015 軽減税率対応(s-57) by 石川
 '*				 : Rev 23.4.19 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '*				 : Rev 24.1.11 V2A9-861トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
+'*				 : Rev 24.4.5 V2A9-1037 Fullstar 、チャットBOT埋め込み対応の件(help-11339) by 阿部
 '************************************************************************
 %>
 <%
@@ -24,7 +25,7 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 
 <html>
-<!-- Rev 23.4.19 -->
+<!-- Rev 24.4.5 -->
 <head>
 	<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 	<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

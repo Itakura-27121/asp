@@ -12,6 +12,7 @@
 '*  　　　　　　　: 2011/09/16 Rev 11.9.16 金額非表示対応、カレンダー追加 by y.ikematsu
 '*				 : Rev 23.4.19 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '*				 : Rev 24.1.11 V2A9-861トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
+'*				 : Rev 24.4.5 V2A9-1037 Fullstar 、チャットBOT埋め込み対応の件(help-11339) by 阿部
 '************************************************************************
 
 '************************************************************************
@@ -50,7 +51,20 @@
 	<script src="../../common/javascript/calender.js"></script>
 </head>
 
+<!-- fullstar -->
+<script type="application/javascript" src="https://view.fullstar10.com/js/review.js"></script>
 <script Language="JavaScript">
+
+//チャットBOT
+(function (c, n, s) {
+    if (c[n] === void 0) {c['ULObject'] = n;
+        c[n] = c[n] || function () {(c[n].q = c[n].q || []).push(arguments)};
+        c[n].l = 1 * new Date();var e = document.createElement('script');
+        e.async = 1;e.src = s + "/chatbot.js";
+        var t = document.getElementsByTagName('script')[0];t.parentNode.insertBefore(e, t);}
+})(window, 'ul_widget', 'https://support-widget.userlocal.jp');
+ul_widget('init', { 'id': '8b8f9609164a451eb206', 'lg_id': '' });
+
 <!--
 //ブラウザの戻るボタンを無効化
 history.forward();
@@ -215,6 +229,9 @@ function asCloseCalenderFnc(){
 }
 // --- add end Rev 23.4.19 ---
 
+function asFullstar(){
+	fs.clear();fs.show("48452144-e98c-4903-af9c-43ec1ca8c41a", "ユーザーのUUID", { company_name: "ユーザーの会社名", user_name: "ユーザーの氏名", user_email: "ユーザーのEmail", plan_name: "ユーザーのプラン名", tags: "" });fs.tracking();fs.survey();fs.guide();fs.checklist();fs.tooltip();
+}
 -->
 </script>
 
@@ -247,6 +264,7 @@ Sub asMain()
 	<%if aglngKHKbnFlg = 1 then%>
 		asSetRadio();
 	<%end if%>	
+	asFullstar();
 	asSetFrameSize(1);">
 	
 <% ' --- add sta Rev 11.9.16 --- %>
