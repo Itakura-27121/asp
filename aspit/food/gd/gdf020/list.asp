@@ -4174,16 +4174,11 @@ function afZeroSeikyuCheck(vZeroSeikyuFlg, vZeroSeikyuZandaka)
 '************************************************************************
 
 	afZeroSeikyuCheck = False
-
-	If IsNull(vZeroSeikyuZandaka) Then
-		vZeroSeikyuZandaka = "0"
-	End If
-
-	If vZeroSeikyuZandaka <> "0" Then
-		Exit Function
-	End If
 	
 	If vZeroSeikyuFlg = 1 And apZeroSeikyuSyoStopMonth <= apMonth Then
+		If vZeroSeikyuZandaka <> "0" Then
+			Exit Function
+		End If
 	    afZeroSeikyuCheck = True
 	End if
 
