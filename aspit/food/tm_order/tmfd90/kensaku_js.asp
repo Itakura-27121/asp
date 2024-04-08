@@ -410,6 +410,8 @@ $(function(){
         var xShowFlag = ($(this).val() - 0 == 1);
         $(".dateZigyosyaNo").prop("disabled",false);
         $("#idSeikyusyoHakkouZigyosyaNo").prop("disabled",false);
+        <%'基本設定レイヤの適格請求書発行事業者登録番号の表示制御'%>
+        asToggle_BaseSettingZigyosyaNo();
         <%'基本設定レイヤの税額算定区分の表示設定'%>
         asToggle_BaseSettingTaxSanteiKubunSelectView(xShowFlag);
     });
@@ -418,20 +420,21 @@ $(function(){
         var xShowFlag = ($(this).val() - 0 == 1);
         $(".dateZigyosyaNo").prop("disabled",false);
         $("#idSeikyusyoHakkouZigyosyaNo").prop("disabled",false);
-        <%'基本設定レイヤの税額算定区分の表示設定'%>
-        asToggle_BaseSettingTaxSanteiKubunSelectViewNew(xShowFlag);
         <%'基本設定レイヤの適格請求書発行事業者登録番号の表示制御'%>
         asToggle_BaseSettingZigyosyaNo();
+        <%'基本設定レイヤの税額算定区分の表示設定'%>
+        asToggle_BaseSettingTaxSanteiKubunSelectViewNew(xShowFlag);
     });
 
     $(document).on("change", ".dateZigyosyaStart", function() {
         var xShowFlag = ($(this).val() == "");
         $("#idZigyosyaKubun_BaseNew").val(0);
-        asToggle_BaseSettingTaxSanteiKubunSelectViewNew(false);
-        <%'基本設定レイヤの新税額算定区分の表示設定'%>
-        asToggle_BaseSettingZigyosyaKubun_BaseSelectNew(xShowFlag);
         <%'基本設定レイヤの適格請求書発行事業者登録番号の表示制御'%>
         asToggle_BaseSettingZigyosyaNo();
+        <%'基本設定レイヤの新税額算定区分の表示設定'%>
+        asToggle_BaseSettingTaxSanteiKubunSelectViewNew(false);
+        <%'基本設定レイヤの新事業者区分の表示設定'%>
+        asToggle_BaseSettingZigyosyaKubun_BaseSelectNew(xShowFlag);
     });
 
     $(document).on("click", "#idCalender", function() {
@@ -2506,12 +2509,39 @@ function asToggle_BaseSettingTaxSanteiKubunSelectViewNew(vActiveFlag){
 '************************************************************************
 %>
 function asToggle_BaseSettingZigyosyaKubun_BaseSelectNew(vActiveFlag){
-    if(vActiveFlag) {
-        $("#idZigyosyaKubun_BaseNew").attr("disabled", "disabled");
-        $("#intTaxSanteiKubunNew").attr("disabled", "disabled");
-    } else {
-        $("#idZigyosyaKubun_BaseNew").removeAttr("disabled");
-        $("#intTaxSanteiKubunNew").removeAttr("disabled");
+    if($("#dateZigyosyaStart_Y").val() != ""  && $("#dateZigyosyaStart_M").val() != "" && $("#dateZigyosyaStart_D").val() != ""){
+        var $xDateZigyosyaStart = "" + $("#dateZigyosyaStart_Y").val() + "/" + $("#dateZigyosyaStart_M").val() + "/" + $("#dateZigyosyaStart_D").val() + "";
+        var $xnowDate = $("#strBaseSettingWorkCreateDate").val().substring(0, 10);
+
+        //新事業者区分開始日 <= システム日付の場合
+        if($xDateZigyosyaStart <= $xnowDate){
+            if($("#idZigyosyaKubun_BaseNew").val()-0 != 1){
+                $("#idSeikyusyoHakkouZigyosyaNo").attr("disabled", "disabled");
+                $(".dateZigyosyaNo").attr("disabled", "disabled");
+            }
+            else{
+                $("#idSeikyusyoHakkouZigyosyaNo").removeAttr("disabled");
+                $(".dateZigyosyaNo").removeAttr("disabled");
+            }
+        }
+        else{
+            if(vActiveFlag) {
+                $("#idZigyosyaKubun_BaseNew").attr("disabled", "disabled");
+                $("#intTaxSanteiKubunNew").attr("disabled", "disabled");
+            } else {
+                $("#idZigyosyaKubun_BaseNew").removeAttr("disabled");
+                $("#intTaxSanteiKubunNew").removeAttr("disabled");
+            }
+        }
+    }
+    else{
+        if(vActiveFlag) {
+            $("#idZigyosyaKubun_BaseNew").attr("disabled", "disabled");
+            $("#intTaxSanteiKubunNew").attr("disabled", "disabled");
+        } else {
+            $("#idZigyosyaKubun_BaseNew").removeAttr("disabled");
+            $("#intTaxSanteiKubunNew").removeAttr("disabled");
+        }
     }
 }
 
@@ -2529,30 +2559,17 @@ function asToggle_BaseSettingZigyosyaNo(){
         var $xDateZigyosyaStart = "" + $("#dateZigyosyaStart_Y").val() + "/" + $("#dateZigyosyaStart_M").val() + "/" + $("#dateZigyosyaStart_D").val() + "";
         var $xnowDate = $("#strBaseSettingWorkCreateDate").val().substring(0, 10);
 
+	    //新事業者区分開始日 <= システム日付の場合
         if($xDateZigyosyaStart <= $xnowDate){
             if($("#idZigyosyaKubun_BaseNew").val()-0 != 1){
                 $("#idSeikyusyoHakkouZigyosyaNo").attr("disabled", "disabled");
+                $(".dateZigyosyaNo").attr("disabled", "disabled");
             }
             else{
                 $("#idSeikyusyoHakkouZigyosyaNo").removeAttr("disabled");
+                $(".dateZigyosyaNo").removeAttr("disabled");
             }
         }
-        else{
-            if($("#idZigyosyaKubun_Base").val()-0 != 1){
-                $("#idSeikyusyoHakkouZigyosyaNo").attr("disabled", "disabled");
-            }
-            else{
-                $("#idSeikyusyoHakkouZigyosyaNo").removeAttr("disabled");
-            }
-        }
-	}
-	if($("#dateZigyosyaStart_Y").val() == ""  && $("#dateZigyosyaStart_M").val() == "" && $("#dateZigyosyaStart_D").val() == ""){
-	    if($("#idZigyosyaKubun_Base").val()-0 != 1){
-	        $("#idSeikyusyoHakkouZigyosyaNo").attr("disabled", "disabled");
-	    }
-	    else{
-	        $("#idSeikyusyoHakkouZigyosyaNo").removeAttr("disabled");
-	    }	
 	}
 }
 
