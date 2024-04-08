@@ -498,18 +498,29 @@ Dim xTsuikaKomoku
         '**-------------------------------------------**
             apstrFileNm = "menu"
 
-            xDLKoumoku="予約日,ﾒﾆｭｰ部門CD,ﾒﾆｭｰCD,ﾒﾆｭｰ名称,売価,原価,原価率,発注ﾘｰﾄﾞﾀｲﾑ,消費税区分,消費税率区分" & xDLPlusKoumokuNm & ",分類設定区分,ﾒﾆｭｰ分類1,ﾒﾆｭｰ分類2" 
+            xDLKoumoku="予約日,ﾒﾆｭｰ部門CD,ﾒﾆｭｰCD,ﾒﾆｭｰ名称,売価,原価,原価率,発注ﾘｰﾄﾞﾀｲﾑ,消費税区分,消費税率区分" & xDLPlusKoumokuNm
+            If (aplngTenpoInfoFormat <> P_CON_TENPO_FORMAT_ITEM) Then
+                Select Case aplngTenpoInfoItem
+                    Case P_CON_TENPO_ITEM_CD '業態ｺｰﾄﾞ
+                        xDLKoumoku= xDLKoumoku & ", " 
+                    Case P_CON_TENPO_ITEM_NM '業態名
+                        xDLKoumoku= xDLKoumoku & ", " 
+                    Case P_CON_TENPO_ITEM_CDNM '業態ｺｰﾄﾞ/業態名
+                        xDLKoumoku= xDLKoumoku & ", , " 
+                    End Select
+            End If
+            xDLKoumoku= xDLKoumoku & ", ,分類設定区分,ﾒﾆｭｰ分類1,ﾒﾆｭｰ分類2" 
  		    
             xSqlItem = xSqlItem & ",ﾒﾆｭｰ名称,売価,原価,原価率,発注ﾘｰﾄﾞﾀｲﾑ,消費税区分,消費税率区分"  
             xSqlItem = xSqlItem & xDLPlusKoumoku & xKeyNm & xTsuikaKomoku 
             xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL THEN M_ﾒﾆｭｰ分類選択.Key区分 ELSE ISNULL(M_ﾒﾆｭｰ分類選択.Key区分, 0) END AS 分類設定区分"
             xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL"
-            xSqlItem = xSqlItem & " THEN (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 1 AND Key区分 = 2 AND KeyCD = M_業態.業態CD)"
-            xSqlItem = xSqlItem & " ELSE (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 1 AND Key区分 = 0 AND KeyCD = M_業態.業態CD)"
+            xSqlItem = xSqlItem & " THEN (SELECT CAST(STRING_AGG(ﾒﾆｭｰ分類CD, ';') AS varchar) FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 1 AND Key区分 = 2 AND KeyCD = M_業態.業態CD)"
+            xSqlItem = xSqlItem & " ELSE (SELECT CAST(STRING_AGG(ﾒﾆｭｰ分類CD, ';') AS varchar) FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 1 AND Key区分 = 0 AND KeyCD = M_業態.業態CD)"
             xSqlItem = xSqlItem & " END AS ﾒﾆｭｰ分類1"
             xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL"
-            xSqlItem = xSqlItem & " THEN (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 2 AND Key区分 = 2 AND KeyCD = M_業態.業態CD)"
-            xSqlItem = xSqlItem & " ELSE (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 2 AND Key区分 = 0 AND KeyCD = M_業態.業態CD)"
+            xSqlItem = xSqlItem & " THEN (SELECT CAST(STRING_AGG(ﾒﾆｭｰ分類CD, ';') AS varchar) FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 2 AND Key区分 = 2 AND KeyCD = M_業態.業態CD)"
+            xSqlItem = xSqlItem & " ELSE (SELECT CAST(STRING_AGG(ﾒﾆｭｰ分類CD, ';') AS varchar) FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 2 AND Key区分 = 0 AND KeyCD = M_業態.業態CD)"
             xSqlItem = xSqlItem & " END AS ﾒﾆｭｰ分類2"
             xSqlItem = xSqlItem & " FROM M_ﾒﾆｭｰ TBL_ﾒｲﾝ"
 
@@ -548,12 +559,12 @@ Dim xTsuikaKomoku
  		        'CSV出力
  		        xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL THEN M_ﾒﾆｭｰ分類選択.Key区分 ELSE ISNULL(M_ﾒﾆｭｰ分類選択.Key区分, 1) END AS 分類設定区分"
  		        xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL"
- 		        xSqlItem = xSqlItem & " THEN (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 1 AND Key区分 = 2 AND KeyCD = M_店舗.業態CD)"
- 		        xSqlItem = xSqlItem & " ELSE (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 1 AND Key区分 = 1 AND KeyCD = M_店舗.店舗CD)"
+ 		        xSqlItem = xSqlItem & " THEN (SELECT CAST(STRING_AGG(ﾒﾆｭｰ分類CD, ';') AS varchar) FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 1 AND Key区分 = 2 AND KeyCD = M_店舗.業態CD)"
+ 		        xSqlItem = xSqlItem & " ELSE (SELECT CAST(STRING_AGG(ﾒﾆｭｰ分類CD, ';') AS varchar) FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 1 AND Key区分 = 1 AND KeyCD = M_店舗.店舗CD)"
  		        xSqlItem = xSqlItem & " END AS ﾒﾆｭｰ分類1"
  		        xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL"
- 		        xSqlItem = xSqlItem & " THEN (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 2 AND Key区分 = 2 AND KeyCD = M_店舗.業態CD)"
- 		        xSqlItem = xSqlItem & " ELSE (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 2 AND Key区分 = 1 AND KeyCD = M_店舗.店舗CD)"
+ 		        xSqlItem = xSqlItem & " THEN (SELECT CAST(STRING_AGG(ﾒﾆｭｰ分類CD, ';') AS varchar) FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 2 AND Key区分 = 2 AND KeyCD = M_店舗.業態CD)"
+ 		        xSqlItem = xSqlItem & " ELSE (SELECT CAST(STRING_AGG(ﾒﾆｭｰ分類CD, ';') AS varchar) FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 2 AND Key区分 = 1 AND KeyCD = M_店舗.店舗CD)"
  		        xSqlItem = xSqlItem & " END AS ﾒﾆｭｰ分類2"
  		    End If
  		    xSqlItem = xSqlItem & " FROM M_店舗ﾒﾆｭｰ TBL_ﾒｲﾝ"
@@ -632,12 +643,12 @@ Dim xTsuikaKomoku
 		    xSqlItem = xSqlItem & xDLPlusKoumoku &xKeyNm & xTsuikaKomoku
 		    xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL THEN M_ﾒﾆｭｰ分類選択.Key区分 ELSE ISNULL(M_ﾒﾆｭｰ分類選択.Key区分, 0) END AS 分類設定区分"
 		    xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL"
-		    xSqlItem = xSqlItem & " THEN (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 1 AND Key区分 = 2 AND KeyCD = M_業態.業態CD)"
-		    xSqlItem = xSqlItem & " ELSE (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 1 AND Key区分 = 0 AND KeyCD = M_業態.業態CD)"
+		    xSqlItem = xSqlItem & " THEN (SELECT CAST(STRING_AGG(ﾒﾆｭｰ分類CD, ';') AS varchar) FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 1 AND Key区分 = 2 AND KeyCD = M_業態.業態CD)"
+		    xSqlItem = xSqlItem & " ELSE (SELECT CAST(STRING_AGG(ﾒﾆｭｰ分類CD, ';') AS varchar) FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 1 AND Key区分 = 0 AND KeyCD = M_業態.業態CD)"
 		    xSqlItem = xSqlItem & " END AS ﾒﾆｭｰ分類1"
 		    xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL"
-		    xSqlItem = xSqlItem & " THEN (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 2 AND Key区分 = 2 AND KeyCD = M_業態.業態CD)"
-		    xSqlItem = xSqlItem & " ELSE (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 2 AND Key区分 = 0 AND KeyCD = M_業態.業態CD)"
+		    xSqlItem = xSqlItem & " THEN (SELECT CAST(STRING_AGG(ﾒﾆｭｰ分類CD, ';') AS varchar) FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 2 AND Key区分 = 2 AND KeyCD = M_業態.業態CD)"
+		    xSqlItem = xSqlItem & " ELSE (SELECT CAST(STRING_AGG(ﾒﾆｭｰ分類CD, ';') AS varchar) FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 2 AND Key区分 = 0 AND KeyCD = M_業態.業態CD)"
 		    xSqlItem = xSqlItem & " END AS ﾒﾆｭｰ分類2"
 		    xSqlItem = xSqlItem & " FROM M_ﾒﾆｭｰ TBL_ﾒｲﾝ"
        
@@ -674,12 +685,12 @@ Dim xTsuikaKomoku
  		        'CSV出力
 		        xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL THEN M_ﾒﾆｭｰ分類選択.Key区分 ELSE ISNULL(M_ﾒﾆｭｰ分類選択.Key区分, 1) END AS 分類設定区分"
 		        xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL"
-		        xSqlItem = xSqlItem & " THEN (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 1 AND Key区分 = 2 AND KeyCD = M_店舗.業態CD)"
-		        xSqlItem = xSqlItem & " ELSE (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 1 AND Key区分 = 1 AND KeyCD = M_店舗.店舗CD)"
+		        xSqlItem = xSqlItem & " THEN (SELECT CAST(STRING_AGG(ﾒﾆｭｰ分類CD, ';') AS varchar) FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 1 AND Key区分 = 2 AND KeyCD = M_店舗.業態CD)"
+		        xSqlItem = xSqlItem & " ELSE (SELECT CAST(STRING_AGG(ﾒﾆｭｰ分類CD, ';') AS varchar) FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 1 AND Key区分 = 1 AND KeyCD = M_店舗.店舗CD)"
 		        xSqlItem = xSqlItem & " END AS ﾒﾆｭｰ分類1"
 		        xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL"
-		        xSqlItem = xSqlItem & " THEN (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 2 AND Key区分 = 2 AND KeyCD = M_店舗.業態CD)"
-		        xSqlItem = xSqlItem & " ELSE (SELECT STRING_AGG(ﾒﾆｭｰ分類CD, ';') FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 2 AND Key区分 = 1 AND KeyCD = M_店舗.店舗CD)"
+		        xSqlItem = xSqlItem & " THEN (SELECT CAST(STRING_AGG(ﾒﾆｭｰ分類CD, ';') AS varchar) FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 2 AND Key区分 = 2 AND KeyCD = M_店舗.業態CD)"
+		        xSqlItem = xSqlItem & " ELSE (SELECT CAST(STRING_AGG(ﾒﾆｭｰ分類CD, ';') AS varchar) FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 2 AND Key区分 = 1 AND KeyCD = M_店舗.店舗CD)"
 		        xSqlItem = xSqlItem & " END AS ﾒﾆｭｰ分類2"
 		    End If
 		    xSqlItem = xSqlItem & " FROM M_店舗ﾒﾆｭｰ TBL_ﾒｲﾝ"
