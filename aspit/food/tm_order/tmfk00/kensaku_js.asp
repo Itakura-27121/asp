@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 16.1.6 新規作成 by　八太
 '*              : Rev 18.9.26  No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
 '*              : Rev 20.2.7   No.96 【保守】食材使用可否・取扱終了設定から食材承認一覧へ遷移時に旧画面(asp)が表示される対応 by tamura
+'*              : Rev 24.4.5 V2A9-1037 Fullstar 、チャットBOT埋め込み対応の件(help-11339) by 阿部
 '************************************************************************
 
 
@@ -18,6 +19,7 @@ Sub asCreateJavascriptHtml_Kensaku()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.6 新規作成 by　八太
+'*              : Rev 24.4.5 V2A9-1037 Fullstar 、チャットBOT埋め込み対応の件(help-11339) by 阿部
 '************************************************************************
     
     '-----------------------------------------------------------------------------------
@@ -113,6 +115,16 @@ var apSetEndDate;
 '******
 %>
 $(function(){
+    //チャットBOT
+    (function (c, n, s) {
+        if (c[n] === void 0) {c['ULObject'] = n;
+            c[n] = c[n] || function () {(c[n].q = c[n].q || []).push(arguments)};
+            c[n].l = 1 * new Date();var e = document.createElement('script');
+            e.async = 1;e.src = s + "/chatbot.js";
+            var t = document.getElementsByTagName('script')[0];t.parentNode.insertBefore(e, t);}
+    })(window, 'ul_widget', 'https://support-widget.userlocal.jp');
+    ul_widget('init', { 'id': '8b8f9609164a451eb206', 'lg_id': '' });
+
     <%
     '---------------------------------------------------'
     ' パラメータ用変数初期化処理                        '
