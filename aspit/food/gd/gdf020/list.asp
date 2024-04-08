@@ -288,6 +288,11 @@ Sub Main()
 			End If
 			Exit Sub
 		Case "99"  '▼調整金額入力後▼
+			Call csOutputLogTxt("【調整金額入力】Main(list.asp)",  xSql, "Error", "gdf020_" & Session("LOGONID"))
+			'処理対象データの更新
+			If Not(afUpdData) Then
+				Exit Sub
+			End If
 			
 	End Select
 		
