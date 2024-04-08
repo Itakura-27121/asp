@@ -288,6 +288,11 @@ Sub Main()
 			End If
 			Exit Sub
 		Case "99"  '▼調整金額入力後▼
+			Call csOutputLogTxt("【調整金額入力】Main(list.asp)",  xSql, "Error", "gdf020_" & Session("LOGONID"))
+			'処理対象データの更新
+			If Not(afUpdData) Then
+				Exit Sub
+			End If
 			
 	End Select
 		
@@ -3127,20 +3132,23 @@ On Error Resume Next
 	Select Case apSeikyuFlg
 		Case "3"	'企業請求
 			xSql = ""
-			xSql = xSql & "SELECT 請求先企業CD"
-			xSql = xSql & "     , 請求先企業名称"
-			xSql = xSql & "     , 店舗件数"
-			xSql = xSql & "     , 請求額"
-			xSql = xSql & "     , 処理ｽﾃｰﾀｽ"
-			xSql = xSql & "     , 処理対象ﾌﾗｸﾞ"
-			xSql = xSql & "     , 企業今回締年月"
-			xSql = xSql & "     , 請求書発行"
-			xSql = xSql & "     , 請求書番号"
-			xSql = xSql & "     , Web発行ﾌﾗｸﾞ"
-			xSql = xSql & "     , Web発行済ﾌﾗｸﾞ"
-			xSql = xSql & "     , ゼロ円請求書ﾌﾗｸﾞ"
-			xSql = xSql & "  FROM WD_請求処理"
-			xSql = xSql & "     , D_請求ｺﾝﾄﾛｰﾙ"
+			xSql = xSql & "SELECT WD_請求処理.請求先企業CD"
+			xSql = xSql & "     , WD_請求処理.請求先企業名称"
+			xSql = xSql & "     , WD_請求処理.店舗件数"
+			xSql = xSql & "     , WD_請求処理.請求額"
+			xSql = xSql & "     , WD_請求処理.処理ｽﾃｰﾀｽ"
+			xSql = xSql & "     , WD_請求処理.処理対象ﾌﾗｸﾞ"
+			xSql = xSql & "     , D_請求ｺﾝﾄﾛｰﾙ.企業今回締年月"
+			xSql = xSql & "     , WD_請求処理.請求書発行"
+			xSql = xSql & "     , WD_請求処理.請求書番号"
+			xSql = xSql & "     , WD_請求処理.Web発行ﾌﾗｸﾞ"
+			xSql = xSql & "     , WD_請求処理.Web発行済ﾌﾗｸﾞ"
+			xSql = xSql & "     , WD_請求処理.ゼロ円請求書ﾌﾗｸﾞ"
+			xSql = xSql & "     , ISNULL(VD_請求残照会_適格請求書.残高, 0) AS ゼロ円請求書判定用残高"
+			xSql = xSql & "  FROM D_請求ｺﾝﾄﾛｰﾙ"
+			xSql = xSql & "     , WD_請求処理"
+			xSql = xSql & "  LEFT JOIN VD_請求残照会_適格請求書"
+			xSql = xSql & "       ON WD_請求処理.請求書番号 = VD_請求残照会_適格請求書.請求書番号"
 			xSql = xSql & " WHERE SESSIONID = '" & Session.SessionID & "'"
 			xSql = xSql & "   AND 作成日時 = '" & apWkTime & "'"
 			xSql = xSql & " ORDER BY"
@@ -3148,29 +3156,32 @@ On Error Resume Next
 			xSql = xSql & "     , 請求書番号"
 		Case "2"	'仕入先請求
 			xSql = ""
-			xSql = xSql & "SELECT 請求先企業CD"
-			xSql = xSql & "     , 請求先企業名称"
-			xSql = xSql & "     , 企業CD"
-			xSql = xSql & "     , 企業名称"
-			xSql = xSql & "     , CASE WHEN 買掛締ﾌﾗｸﾞ=0 THEN '&nbsp;' ELSE '済' END"
-			xSql = xSql & "     , 検品済金額"
-			xSql = xSql & "     , 未検品金額"
-			xSql = xSql & "     , 合計金額"
-			xSql = xSql & "     , 売掛差額"
-			xSql = xSql & "     , 請求額"
-			xSql = xSql & "     , 処理ｽﾃｰﾀｽ"
-			xSql = xSql & "     , 処理対象ﾌﾗｸﾞ"
-			xSql = xSql & "     , 取引先今回締年月"
-			xSql = xSql & "     , 請求書発行"
-			xSql = xSql & "     , 請求書番号"
-			xSql = xSql & "     , 商品数"
-			xSql = xSql & "     , 買掛締ﾌﾗｸﾞ"
-			xSql = xSql & "     , 前月再集計ﾌﾗｸﾞ"
-			xSql = xSql & "     , Web発行ﾌﾗｸﾞ"
-			xSql = xSql & "     , Web発行済ﾌﾗｸﾞ"
-			xSql = xSql & "     , ゼロ円請求書ﾌﾗｸﾞ"
-			xSql = xSql & "  FROM WD_請求処理"
-			xSql = xSql & "     , D_請求ｺﾝﾄﾛｰﾙ"
+			xSql = xSql & "SELECT WD_請求処理.請求先企業CD"
+			xSql = xSql & "     , WD_請求処理.請求先企業名称"
+			xSql = xSql & "     , WD_請求処理.企業CD"
+			xSql = xSql & "     , WD_請求処理.企業名称"
+			xSql = xSql & "     , CASE WHEN WD_請求処理.買掛締ﾌﾗｸﾞ=0 THEN '&nbsp;' ELSE '済' END"
+			xSql = xSql & "     , WD_請求処理.検品済金額"
+			xSql = xSql & "     , WD_請求処理.未検品金額"
+			xSql = xSql & "     , WD_請求処理.合計金額"
+			xSql = xSql & "     , WD_請求処理.売掛差額"
+			xSql = xSql & "     , WD_請求処理.請求額"
+			xSql = xSql & "     , WD_請求処理.処理ｽﾃｰﾀｽ"
+			xSql = xSql & "     , WD_請求処理.処理対象ﾌﾗｸﾞ"
+			xSql = xSql & "     , D_請求ｺﾝﾄﾛｰﾙ.取引先今回締年月"
+			xSql = xSql & "     , WD_請求処理.請求書発行"
+			xSql = xSql & "     , WD_請求処理.請求書番号"
+			xSql = xSql & "     , WD_請求処理.商品数"
+			xSql = xSql & "     , WD_請求処理.買掛締ﾌﾗｸﾞ"
+			xSql = xSql & "     , WD_請求処理.前月再集計ﾌﾗｸﾞ"
+			xSql = xSql & "     , WD_請求処理.Web発行ﾌﾗｸﾞ"
+			xSql = xSql & "     , WD_請求処理.Web発行済ﾌﾗｸﾞ"
+			xSql = xSql & "     , WD_請求処理.ゼロ円請求書ﾌﾗｸﾞ"
+			xSql = xSql & "     , ISNULL(VD_請求残照会_適格請求書.残高, 0) AS ゼロ円請求書判定用残高"
+			xSql = xSql & "  FROM D_請求ｺﾝﾄﾛｰﾙ"
+			xSql = xSql & "     , WD_請求処理"
+			xSql = xSql & "  LEFT JOIN VD_請求残照会_適格請求書"
+			xSql = xSql & "       ON WD_請求処理.請求書番号 = VD_請求残照会_適格請求書.請求書番号"
 			xSql = xSql & " WHERE SESSIONID = '" & Session.SessionID & "'"
 			xSql = xSql & "   AND 作成日時 = '" & apWkTime & "'"
 			xSql = xSql & " ORDER BY"
@@ -3179,20 +3190,23 @@ On Error Resume Next
 			xSql = xSql & "     , 企業CD"
 		Case "6"	'メーカー請求
 			xSql = ""
-			xSql = xSql & "SELECT 請求先企業CD"
-			xSql = xSql & "     , 請求先企業名称"
-			xSql = xSql & "     , 商品数"
-			xSql = xSql & "     , 請求額"
-			xSql = xSql & "     , 処理ｽﾃｰﾀｽ"
-			xSql = xSql & "     , 処理対象ﾌﾗｸﾞ"
-			xSql = xSql & "     , ﾒｰｶｰ今回締年月"
-			xSql = xSql & "     , 請求書発行"
-			xSql = xSql & "     , 請求書番号"
-			xSql = xSql & "     , Web発行ﾌﾗｸﾞ"
-			xSql = xSql & "     , Web発行済ﾌﾗｸﾞ"
-			xSql = xSql & "     , ゼロ円請求書ﾌﾗｸﾞ"
-			xSql = xSql & "  FROM WD_請求処理"
-			xSql = xSql & "     , D_請求ｺﾝﾄﾛｰﾙ"
+			xSql = xSql & "SELECT WD_請求処理.請求先企業CD"
+			xSql = xSql & "     , WD_請求処理.請求先企業名称"
+			xSql = xSql & "     , WD_請求処理.商品数"
+			xSql = xSql & "     , WD_請求処理.請求額"
+			xSql = xSql & "     , WD_請求処理.処理ｽﾃｰﾀｽ"
+			xSql = xSql & "     , WD_請求処理.処理対象ﾌﾗｸﾞ"
+			xSql = xSql & "     , D_請求ｺﾝﾄﾛｰﾙ.ﾒｰｶｰ今回締年月"
+			xSql = xSql & "     , WD_請求処理.請求書発行"
+			xSql = xSql & "     , WD_請求処理.請求書番号"
+			xSql = xSql & "     , WD_請求処理.Web発行ﾌﾗｸﾞ"
+			xSql = xSql & "     , WD_請求処理.Web発行済ﾌﾗｸﾞ"
+			xSql = xSql & "     , WD_請求処理.ゼロ円請求書ﾌﾗｸﾞ"
+			xSql = xSql & "     , ISNULL(VD_請求残照会_適格請求書.残高, 0) AS ゼロ円請求書判定用残高"
+			xSql = xSql & "  FROM D_請求ｺﾝﾄﾛｰﾙ"
+			xSql = xSql & "     , WD_請求処理"
+			xSql = xSql & "  LEFT JOIN VD_請求残照会_適格請求書"
+			xSql = xSql & "       ON WD_請求処理.請求書番号 = VD_請求残照会_適格請求書.請求書番号"
 			xSql = xSql & " WHERE SESSIONID = '" & Session.SessionID & "'"
 			xSql = xSql & "   AND 作成日時 = '" & apWkTime & "'"
 			xSql = xSql & " ORDER BY"
@@ -3483,7 +3497,7 @@ Sub asEditHTML()
 <%
 		If CInt(apListDat(7,xIdx))=1 Then
 			Response.Write "済"
-		ElseIf afZeroSeikyuCheck(CInt(apListDat(11,xIdx))) Then
+		ElseIf afZeroSeikyuCheck(CInt(apListDat(11,xIdx)), apListDat(12,xIdx)) Then
 			'ゼロ円請求書かつゼロ円請求書発行停止年月以降の場合
 			Response.Write "不可"
 		Else			
@@ -3541,7 +3555,7 @@ Sub asEditHTML()
 				Else
 					Response.Write "&nbsp;"
 				End If
-			ElseIf afZeroSeikyuCheck(CInt(apListDat(11,xIdx))) Then
+			ElseIf afZeroSeikyuCheck(CInt(apListDat(11,xIdx)), apListDat(12,xIdx)) Then
 				'ゼロ円請求書かつゼロ円請求書発行停止年月以降の場合
 				Response.Write "&nbsp;"
 			Else
@@ -3722,7 +3736,7 @@ Sub asEditHTMLSIIRE()
 <%
 			If CInt(apListDat(13,xIdx))=1 Then
 				Response.Write "済"
-			ElseIf afZeroSeikyuCheck(CInt(apListDat(20,xIdx))) Then
+			ElseIf afZeroSeikyuCheck(CInt(apListDat(20,xIdx)), apListDat(21,xIdx)) Then
 				'ゼロ円請求書かつゼロ円請求書発行停止年月以降の場合
 				Response.Write "不可"
 			Else
@@ -3799,7 +3813,7 @@ Sub asEditHTMLSIIRE()
 				Else
 					Response.Write "&nbsp;"
 				End If
-			ElseIf afZeroSeikyuCheck(CInt(apListDat(20,xIdx))) Then
+			ElseIf afZeroSeikyuCheck(CInt(apListDat(20,xIdx)), apListDat(21,xIdx)) Then
 				'ゼロ円請求書かつゼロ円請求書発行停止年月以降の場合
 				Response.Write "&nbsp;"
 			Else
@@ -3967,7 +3981,7 @@ Sub asEditHTMLMAKER()
 <%
 		If CInt(apListDat(7,xIdx))=1 Then
 			Response.Write "済"
-		ElseIf afZeroSeikyuCheck(CInt(apListDat(11,xIdx))) Then
+		ElseIf afZeroSeikyuCheck(CInt(apListDat(11,xIdx)), apListDat(12,xIdx)) Then
 			'ゼロ円請求書かつゼロ円請求書発行停止年月以降の場合
 			Response.Write "不可"
 		Else
@@ -4026,7 +4040,7 @@ Sub asEditHTMLMAKER()
 			Else
 				Response.Write "&nbsp;"
 			End If
-		ElseIf afZeroSeikyuCheck(CInt(apListDat(11,xIdx))) Then
+		ElseIf afZeroSeikyuCheck(CInt(apListDat(11,xIdx)), apListDat(12,xIdx)) Then
 			'ゼロ円請求書かつゼロ円請求書発行停止年月以降の場合
 			Response.Write "&nbsp;"
 		Else
@@ -4147,21 +4161,25 @@ End Sub
 %>
 
 <%
-function afZeroSeikyuCheck(vZeroSeikyuFlg)
+function afZeroSeikyuCheck(vZeroSeikyuFlg, vZeroSeikyuZandaka)
 '************************************************************************
 '*  関数名　　: afZeroSeikyuCheck 
 '*  機能概要　: ゼロ円請求書かつゼロ円請求書発行停止年月以降の請求書か判定を行う
 '*  引数　　　: vZeroSeikyuFlg ゼロ円請求書ﾌﾗｸﾞ
+'*  　　　　　: vZeroSeikyuZandaka VD_請求残照会_適格請求書.残高
 '*  戻り値　　: True ゼロ円請求書かつゼロ円請求書発行停止年月以降の請求書
 '*  　　　　　: False それ以外
 '*  備考　　　:
 '*  更新履歴　: Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '************************************************************************
 
+	afZeroSeikyuCheck = False
+	
 	If vZeroSeikyuFlg = 1 And apZeroSeikyuSyoStopMonth <= apMonth Then
+		If vZeroSeikyuZandaka <> "0" Then
+			Exit Function
+		End If
 	    afZeroSeikyuCheck = True
-	Else
-		afZeroSeikyuCheck = False
 	End if
 
 End function
