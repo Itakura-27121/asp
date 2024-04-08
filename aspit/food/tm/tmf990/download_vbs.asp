@@ -502,17 +502,14 @@ Dim xTsuikaKomoku
             If (aplngTenpoInfoFormat <> P_CON_TENPO_FORMAT_ITEM) Then
             Select Case aplngTenpoInfoItem
                 Case P_CON_TENPO_ITEM_CD '‹Æ‘Ôº°ÄŞ
-                    xDLKoumoku= xDLKoumoku & ", , " 
+                    xDLKoumoku= xDLKoumoku & ", " 
                 Case P_CON_TENPO_ITEM_NM '‹Æ‘Ô–¼
-                    xDLKoumoku= xDLKoumoku & ", , " 
+                    xDLKoumoku= xDLKoumoku & ", " 
                 Case P_CON_TENPO_ITEM_CDNM '‹Æ‘Ôº°ÄŞ/‹Æ‘Ô–¼
-                    xDLKoumoku= xDLKoumoku & ", , , " 
-                Case Else
-		            xDLKoumoku = xDLKoumoku & ", "
+                    xDLKoumoku= xDLKoumoku & ", , " 
                 End Select
 		    End If
-            xDLKoumoku = xDLKoumoku & ", "
-            xDLKoumoku= xDLKoumoku & ",•ª—Şİ’è‹æ•ª,ÒÆ­°•ª—Ş1,ÒÆ­°•ª—Ş2" 
+            xDLKoumoku= xDLKoumoku & ", ,•ª—Şİ’è‹æ•ª,ÒÆ­°•ª—Ş1,ÒÆ­°•ª—Ş2" 
  		    
             xSqlItem = xSqlItem & ",ÒÆ­°–¼Ì,”„‰¿,Œ´‰¿,Œ´‰¿—¦,”­’Ø°ÄŞÀ²Ñ,Á”ïÅ‹æ•ª,Á”ïÅ—¦‹æ•ª"  
             xSqlItem = xSqlItem & xDLPlusKoumoku & xKeyNm & xTsuikaKomoku 
