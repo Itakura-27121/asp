@@ -513,7 +513,7 @@ Dim xTsuikaKomoku
  		    
             xSqlItem = xSqlItem & ",ﾒﾆｭｰ名称,売価,原価,原価率,発注ﾘｰﾄﾞﾀｲﾑ,消費税区分,消費税率区分"  
             xSqlItem = xSqlItem & xDLPlusKoumoku & xKeyNm & xTsuikaKomoku 
-            xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL THEN M_ﾒﾆｭｰ分類選択.Key区分 ELSE ISNULL(M_ﾒﾆｭｰ分類選択.Key区分, 0) END AS 分類設定区分"
+            xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL THEN M_ﾒﾆｭｰ分類選択.Key区分 ELSE 1 END AS 分類設定区分"
             xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL"
             xSqlItem = xSqlItem & " THEN (SELECT CAST(STRING_AGG(ﾒﾆｭｰ分類CD, ';') AS varchar) FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 1 AND Key区分 = 2 AND KeyCD = M_業態.業態CD)"
             xSqlItem = xSqlItem & " ELSE (SELECT CAST(STRING_AGG(ﾒﾆｭｰ分類CD, ';') AS varchar) FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 1 AND Key区分 = 0 AND KeyCD = M_業態.業態CD)"
@@ -652,7 +652,7 @@ Dim xTsuikaKomoku
         '**-------------------------------------------**
 		    xSqlItem = xSqlItem & ",新ﾒﾆｭｰ名称,新売価,新原価,新原価率,新発注ﾘｰﾄﾞﾀｲﾑ,新消費税区分,新消費税率区分"
 		    xSqlItem = xSqlItem & xDLPlusKoumoku &xKeyNm & xTsuikaKomoku
-		    xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL THEN M_ﾒﾆｭｰ分類選択.Key区分 ELSE ISNULL(M_ﾒﾆｭｰ分類選択.Key区分, 0) END AS 分類設定区分"
+		    xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL THEN M_ﾒﾆｭｰ分類選択.Key区分 ELSE 1 END AS 分類設定区分"
 		    xSqlItem = xSqlItem & ",CASE WHEN M_ﾒﾆｭｰ分類選択.企業CD IS NOT NULL"
 		    xSqlItem = xSqlItem & " THEN (SELECT CAST(STRING_AGG(ﾒﾆｭｰ分類CD, ';') AS varchar) FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 1 AND Key区分 = 2 AND KeyCD = M_業態.業態CD)"
 		    xSqlItem = xSqlItem & " ELSE (SELECT CAST(STRING_AGG(ﾒﾆｭｰ分類CD, ';') AS varchar) FROM M_ﾒﾆｭｰ分類選択 WHERE TBL_ﾒｲﾝ.企業CD = M_ﾒﾆｭｰ分類選択.企業CD AND TBL_ﾒｲﾝ.ﾒﾆｭｰCD = M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰCD AND M_ﾒﾆｭｰ分類選択.ﾒﾆｭｰ分類区分 = 1 AND Key区分 = 0 AND KeyCD = M_業態.業態CD)"
