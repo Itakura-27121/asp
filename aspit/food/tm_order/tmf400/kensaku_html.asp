@@ -271,7 +271,7 @@ Sub asCreateHtml_KensakuSettingLayer()
 '*        　　　: Rev 18.11.21 No.18_041 食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 藤本
 '************************************************************************
 %>
-<div id="divSettingLayer" class="PopupWrapper">
+<div id="divSettingLayer" class="PopupWrapper" style="width:820px;">
     <img src="<% cwStr(G_CON_IMG_BTN_CLOSE_LAYER) %>" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
 	<div class="divTitleBox1 divTitleBox1_ta">
 		<div class="divTitleBox2 divTitleBox2_ta">
