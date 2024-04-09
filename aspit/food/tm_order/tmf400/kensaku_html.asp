@@ -12,6 +12,7 @@ Sub asCreateHtml_Kensaku()
 '*  更新履歴    : Rev 15.7.3   新規作成 by 安田
 '*              : Rev 16.5.9   センターフィー設定の項目追加と全企業オープン（No.15_086 仕入データアップロード） by 高木
 '*              : Rev 21.12.22 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
+'*              : Rev 24.4.9   V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 横尾
 '************************************************************************
     Dim xIdx
 %>
@@ -271,7 +272,7 @@ Sub asCreateHtml_KensakuSettingLayer()
 '*        　　　: Rev 18.11.21 No.18_041 食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 藤本
 '************************************************************************
 %>
-<div id="divSettingLayer" class="PopupWrapper">
+<div id="divSettingLayer" class="PopupWrapper" style="width:820px;">
     <img src="<% cwStr(G_CON_IMG_BTN_CLOSE_LAYER) %>" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
 	<div class="divTitleBox1 divTitleBox1_ta">
 		<div class="divTitleBox2 divTitleBox2_ta">

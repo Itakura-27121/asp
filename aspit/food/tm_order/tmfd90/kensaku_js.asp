@@ -409,6 +409,7 @@ $(function(){
     $(document).on("change", "#idZigyosyaKubun_Base", function() {
         var xShowFlag = ($(this).val() - 0 == 1);
         $(".dateZigyosyaNo").prop("disabled",false);
+        $("#imgDateZigyosyaNo_Calender").show();
         $("#idSeikyusyoHakkouZigyosyaNo").prop("disabled",false);
         <%'Šî–{Ý’èƒŒƒCƒ„‚Ì“KŠi¿‹‘”­sŽ–‹ÆŽÒ“o˜^”Ô†‚Ì•\Ž¦§Œä'%>
         asToggle_BaseSettingZigyosyaNo();
@@ -419,6 +420,7 @@ $(function(){
     $(document).on("change", "#idZigyosyaKubun_BaseNew", function() {
         var xShowFlag = ($(this).val() - 0 == 1);
         $(".dateZigyosyaNo").prop("disabled",false);
+        $("#imgDateZigyosyaNo_Calender").show();
         $("#idSeikyusyoHakkouZigyosyaNo").prop("disabled",false);
         <%'Šî–{Ý’èƒŒƒCƒ„‚Ì“KŠi¿‹‘”­sŽ–‹ÆŽÒ“o˜^”Ô†‚Ì•\Ž¦§Œä'%>
         asToggle_BaseSettingZigyosyaNo();
@@ -2469,6 +2471,7 @@ function asToggle_BaseSettingTaxSanteiKubunSelectView(vActiveFlag){
         $("input[name='intTaxSanteiKubun']").prop("disabled",true);
         if($("#idZigyosyaKubun_Base").val()-0 !==1 && $("#idZigyosyaKubun_BaseNew").val()-0 !==1){
             $(".dateZigyosyaNo").prop("disabled",true);
+            $("#imgDateZigyosyaNo_Calender").hide();
             $("#idSeikyusyoHakkouZigyosyaNo").prop("disabled",true);
         }
     }
@@ -2492,6 +2495,7 @@ function asToggle_BaseSettingTaxSanteiKubunSelectViewNew(vActiveFlag){
         $("input[name='intTaxSanteiKubunNew']").prop("disabled",true);
         if($("#idZigyosyaKubun_Base").val()-0 !==1 && $("#idZigyosyaKubun_BaseNew").val()-0 !==1){
             $(".dateZigyosyaNo").prop("disabled",true);
+            $("#imgDateZigyosyaNo_Calender").hide();
             $("#idSeikyusyoHakkouZigyosyaNo").prop("disabled",true);
         }
     }
@@ -2518,10 +2522,12 @@ function asToggle_BaseSettingZigyosyaKubun_BaseSelectNew(vActiveFlag){
             if($("#idZigyosyaKubun_BaseNew").val()-0 != 1){
                 $("#idSeikyusyoHakkouZigyosyaNo").attr("disabled", "disabled");
                 $(".dateZigyosyaNo").attr("disabled", "disabled");
+                $("#imgDateZigyosyaNo_Calender").hide();
             }
             else{
                 $("#idSeikyusyoHakkouZigyosyaNo").removeAttr("disabled");
                 $(".dateZigyosyaNo").removeAttr("disabled");
+                $("#imgDateZigyosyaNo_Calender").show();
             }
         }
         else{
@@ -2564,12 +2570,26 @@ function asToggle_BaseSettingZigyosyaNo(){
             if($("#idZigyosyaKubun_BaseNew").val()-0 != 1){
                 $("#idSeikyusyoHakkouZigyosyaNo").attr("disabled", "disabled");
                 $(".dateZigyosyaNo").attr("disabled", "disabled");
+                $("#imgDateZigyosyaNo_Calender").hide();
             }
             else{
                 $("#idSeikyusyoHakkouZigyosyaNo").removeAttr("disabled");
                 $(".dateZigyosyaNo").removeAttr("disabled");
+                $("#imgDateZigyosyaNo_Calender").show();
             }
         }
+	}
+	if($("#dateZigyosyaStart_Y").val() == ""  && $("#dateZigyosyaStart_M").val() == "" && $("#dateZigyosyaStart_D").val() == ""){
+	    if($("#idZigyosyaKubun_Base").val()-0 != 1){
+	        $("#idSeikyusyoHakkouZigyosyaNo").attr("disabled", "disabled");
+	        $(".dateZigyosyaNo").attr("disabled", "disabled");
+	        $("#imgDateZigyosyaNo_Calender").hide();
+	    }
+	    else{
+	        $("#idSeikyusyoHakkouZigyosyaNo").removeAttr("disabled");
+	        $(".dateZigyosyaNo").removeAttr("disabled");
+	        $("#imgDateZigyosyaNo_Calender").show();
+	    }	
 	}
 }
 

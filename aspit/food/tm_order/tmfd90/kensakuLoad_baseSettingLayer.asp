@@ -555,7 +555,7 @@ End If
                         <% Call csMakeNumberList(1, 31, 2, cfDay(apMeisaiDBResult.RecordTbl(P_CON_BASE_SETTING_DATA_INDEX_DATE_ZIGYOSYA_NO,0)), NULL) %>
                     </select>日
                     <span id="dateZigyosyaNo_W" class="dateZigyosyaNo"></span>
-                <img name="imgDateZigyosyaNo_Calender" src="<% cwStr(G_CON_IMG_CALENDER) %>" class="point imgCalender img_button" alt="カレンダー" title="カレンダーを表示します" />
+                <img name="imgDateZigyosyaNo_Calender" id="imgDateZigyosyaNo_Calender" src="<% cwStr(G_CON_IMG_CALENDER) %>" class="point imgCalender img_button" alt="カレンダー" title="カレンダーを表示します" />
                 <input type="hidden" id="hidDateZigyosyaNo_MinYear" value="<%=cfYear(apstrTekikakuSeikyuStartDate)%>" />
                 <input type="hidden" id="hidDateZigyosyaNo_MaxYear" value="<%=cfYear(cfSetDatetime) + 1%>" />
             </td>

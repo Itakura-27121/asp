@@ -10,6 +10,6 @@
 	</div>
 
 	<div class="divDescriptionFrame" style="margin-top: 10px;">
-		新事業者区分、新税額算定区分へ切り替わる日付を設定します。
+		企業が発行する適格請求書に表示する新事業者区分開始日を設定します。
 	</div>
 </div>
