@@ -26,6 +26,7 @@
 '*                : Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '*                : Rev 23.12.19 V2A9-847 請求書システムへのマスタ連携仕様変更対応（s-1258） by 横尾
 '*                : Rev 24.2.3   V2A9-1024 【請求システム】発行側の利用登録ができない（help-10893） by 鈴木
+'*                : Rev 24.4.5   V2A9-1046 【請求書システム】P_ﾕｰｻﾞ_ﾛｰﾙ設定の呼び出しについて（help-11329） by 鈴木
 '************************************************************************
 %>
 <html>
@@ -485,11 +486,19 @@ Dim xModuleflg
 
     '請求モジュールの紐づけ判定
     If afIsIncludeSeikyuModule() Then
+        
+		'請求モジュール紐付けが存在する場合、請求システムのユーザーロール設定プロシージャをコール
+		If Not afInsertToSeikyuDB_UserRole() Then
+			 Call asErrorHTML(99)
+			 Exit Function
+		End If
+		
         '請求DBへの登録処理
         If Not afInsertToSeikyuDB() Then
             Call asErrorHTML(99)
             exit function
         End If
+        
     End If
 
 	afInsUserData = true
