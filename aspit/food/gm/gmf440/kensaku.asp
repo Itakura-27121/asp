@@ -12,7 +12,6 @@
 '*				 : 2001/05/01 Ver 003 新単価開始日に曜日追加、入力ﾘｾｯﾄの位置変更　by 田中
 '*				  : 2005/08/10 Rev5.8.10 検索条件追加に対応 by 安倍
 '*                : Rev 21.10.21 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
-'*                : Rev 24.4.5 V2A9-1037 Fullstar 、チャットBOT埋め込み対応の件(help-11339) by 阿部
 '****************************************************************************************
 %>
 <%
@@ -29,16 +28,6 @@
 <link rel="StyleSheet" type="text/css" href="<% = MASTER_STYLESHEET %>">
 
 <script Language="JavaScript">
-//チャットBOT
-(function (c, n, s) {
-    if (c[n] === void 0) {c['ULObject'] = n;
-        c[n] = c[n] || function () {(c[n].q = c[n].q || []).push(arguments)};
-        c[n].l = 1 * new Date();var e = document.createElement('script');
-        e.async = 1;e.src = s + "/chatbot.js";
-        var t = document.getElementsByTagName('script')[0];t.parentNode.insertBefore(e, t);}
-})(window, 'ul_widget', 'https://support-widget.userlocal.jp');
-ul_widget('init', { 'id': '8b8f9609164a451eb206', 'lg_id': '' });
-
 <!--
 
 //ブラウザの戻るボタンを無効化
