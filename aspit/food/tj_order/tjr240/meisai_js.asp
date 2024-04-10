@@ -11,7 +11,8 @@ Sub asCreateJavascriptHtml_Meisai()
 '*  備考        : 
 '*  更新履歴    : Rev 14.9.4 新規作成 by森川
 '*              : Rev 18.10.31 全営業所の受注予定照会DL機能(s-895) by 石川
-'*              :Rev 23.4.28 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*              : Rev 23.4.28 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*              : Rev 24.4.5 V2A9-1037 Fullstar 、チャットBOT埋め込み対応の件(help-11339) by 阿部
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -44,6 +45,16 @@ var apNouhinbiFrom;
 var apNouhinbiTo;
 
 $(function(){
+    //チャットBOT
+    (function (c, n, s) {
+        if (c[n] === void 0) {c['ULObject'] = n;
+            c[n] = c[n] || function () {(c[n].q = c[n].q || []).push(arguments)};
+            c[n].l = 1 * new Date();var e = document.createElement('script');
+            e.async = 1;e.src = s + "/chatbot.js";
+            var t = document.getElementsByTagName('script')[0];t.parentNode.insertBefore(e, t);}
+    })(window, 'ul_widget', 'https://support-widget.userlocal.jp');
+    ul_widget('init', { 'id': '8b8f9609164a451eb206', 'lg_id': '' });
+
 	<%'ParameterObj取得 '%>
 	apKensakuParameter = cfCreateParameterObj("frmKensaku");
 	apKensakuParameter.addCookieDef("intOutputTanni");

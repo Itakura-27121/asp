@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 24.1.4 default.asp -->
+<!-- Rev 24.4.5 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -20,6 +20,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 21.10.26 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
+'*              : Rev 24.4.5 V2A9-1037 Fullstar 、チャットBOT埋め込み対応の件(help-11339) by 阿部
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tur050/include_default.asp"-->
