@@ -7,6 +7,7 @@
 '*  機能概要　　　: 業者食材単価マスタのタイトル画面を作成
 '*  備考　　　　　:
 '*  更新履歴　　　: 2001/03/26 Ver 001 版数を001とする  by 白石
+'*                : Rev 24.4.5 V2A9-1037 Fullstar 、チャットBOT埋め込み対応の件(help-11339) by 阿部
 '************************************************************************
 %>
 <%
@@ -51,6 +52,15 @@
 </body>
 </html>
 <script Language="JavaScript">
+    //チャットBOT
+    (function (c, n, s) {
+        if (c[n] === void 0) {c['ULObject'] = n;
+            c[n] = c[n] || function () {(c[n].q = c[n].q || []).push(arguments)};
+            c[n].l = 1 * new Date();var e = document.createElement('script');
+            e.async = 1;e.src = s + "/chatbot.js";
+            var t = document.getElementsByTagName('script')[0];t.parentNode.insertBefore(e, t);}
+    })(window, 'ul_widget', 'https://support-widget.userlocal.jp');
+    ul_widget('init', { 'id': '8b8f9609164a451eb206', 'lg_id': '' });
 <!--
 	history.forward();		//ブラウザの戻るボタンを無効化
 -->
