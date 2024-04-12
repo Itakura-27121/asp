@@ -40,7 +40,19 @@
 /aspit/food/rdf/*
 !/aspit/food/rdf/.gitkeep
 
-# /aspit/food/サンプル、/aspit/food/テスト、/aspit/food/モック、/aspit/food/共通処理テスト 配下は管理外
+# /aspit/localfile 配下は基本的に管理外
+/aspit/localfile/*
+!/aspit/localfile/ServerVersion.xml
+
+# /aspit/safetyfood/fm_test 配下は基本的に管理外
+/aspit/safetyfood/fm_test/*
+
+# /aspit/管理/top 配下は基本的に管理外
+/aspit/管理/top/*
+
+
+# /aspit/food/test、/aspit/food/サンプル、/aspit/food/テスト、/aspit/food/モック、/aspit/food/共通処理テスト 配下は管理外
+/aspit/food/test
 /aspit/food/サンプル
 /aspit/food/テスト
 /aspit/food/モック
