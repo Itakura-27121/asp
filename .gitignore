@@ -31,6 +31,10 @@
 # /aspit/food/common_t/help/pos_mapping 配下のEXCELファイルをバージョン管理外とする
 /aspit/food/common_t/help/pos_mapping/*.xls
 
+# /aspit/food/dll 配下は基本的に管理外
+/aspit/food/dll/*
+!/aspit/food/dll/description.asp
+!/aspit/food/dll/レジストリ登録方法.txt
 
 # /aspit/tmpfile 配下は基本的に管理外
 /aspit/tmpfile/*
