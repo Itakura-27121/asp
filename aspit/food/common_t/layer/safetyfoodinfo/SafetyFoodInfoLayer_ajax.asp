@@ -241,7 +241,7 @@ Sub asGetShokuNoAnshinData()
         xSql = xSql & "    AND TMP_商品基本他.ﾒｰｶｰｺｰﾄﾞ = ? "
         xSql = xSql & "    AND TMP_商品基本他.ﾒｰｶｰﾌﾟﾗｲﾍﾞｰﾄｺｰﾄﾞ = ? "
         xSql = xSql & "    AND TMP_商品基本他.共通商品ｺｰﾄﾞ = ? "
-        Call xParameterList.AddVarchar(xTempTable(4,0), 9)    'メーカーコード
+        Call xParameterList.AddVarchar(xTempTable(4,0), 10)    'メーカーコード
         Call xParameterList.AddVarchar(xTempTable(5,0), 13)   'メーカープライベートコード
         Call xParameterList.AddVarchar(xTempTable(6,0), 13)   '共通商品コード
         
@@ -406,7 +406,7 @@ Sub asGetShokuNoAnshinData()
         xSql = xSql & "    AND TMP_商品基本他.ﾒｰｶｰｺｰﾄﾞ = ? "
         xSql = xSql & "    AND TMP_商品基本他.ﾒｰｶｰﾌﾟﾗｲﾍﾞｰﾄｺｰﾄﾞ = ? "
         xSql = xSql & "    AND TMP_商品基本他.共通商品ｺｰﾄﾞ = ? "
-        Call xParameterList.AddVarchar(xTempTable(4,0), 9)    'メーカーコード
+        Call xParameterList.AddVarchar(xTempTable(4,0), 10)    'メーカーコード
         Call xParameterList.AddVarchar(xTempTable(5,0), 13)   'メーカープライベートコード
         Call xParameterList.AddVarchar(xTempTable(6,0), 13)   '共通商品コード
         
@@ -447,7 +447,7 @@ Sub asGetShokuNoAnshinData()
             xSql = xSql & "    AND G.共通商品ｺｰﾄﾞ = ? "
             xSql = xSql & "    AND G.画像区分 = 'G01' "
             xSql = xSql & "    AND G.画像ファイル Is Not Null"
-            Call xParameterList.AddVarchar(xTempTable(4,0), 9)    'メーカーコード
+            Call xParameterList.AddVarchar(xTempTable(4,0), 10)    'メーカーコード
             Call xParameterList.AddVarchar(xTempTable(5,0), 13)   'メーカープライベートコード
             Call xParameterList.AddVarchar(xTempTable(6,0), 13)   '共通商品コード
 
