@@ -1472,15 +1472,22 @@ On Error Resume Next
     '--------------------------------------------------------
     'SQL文
     xSql = "UPDATE [dbo].[M_請求書発行個別設定] SET"
-    xSql = xSql & "[消費税計算区分] =" & apintShohizeiKubun
+    Select Case apintShohizeiKubun
+    Case 0
+        xSql = xSql & "[消費税計算区分] = 1 "
+    Case 1
+        xSql = xSql & "[消費税計算区分] = 2 "
+    Case Else
+        xSql = xSql & "[消費税計算区分] = 0 "
+    End Select
     xSql = xSql & ",[消費税端数処理区分] =" & (apintShohizeiHasuShoriKubun + 1)
     Select Case apintShohizeiKeisanKubun
     Case 0
-    xSql = xSql & ",[消費税計算単位] = 1 "
+        xSql = xSql & ",[消費税計算単位] = 1 "
     Case 1
-    xSql = xSql & ",[消費税計算単位] = 3 "
+        xSql = xSql & ",[消費税計算単位] = 3 "
     Case Else
-    xSql = xSql & ",[消費税計算単位] = 2 "
+        xSql = xSql & ",[消費税計算単位] = 2 "
     End Select
     xSql = xSql & ",[請求書出力ﾊﾟﾀｰﾝ] ='" & apstrSeikyuSystemSyutsuryokuKubun &"'"
     xSql = xSql & ",[更新ﾕｰｻﾞID] ='" & apstrLogonUserId &"'"
