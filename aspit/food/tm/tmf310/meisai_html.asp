@@ -13,6 +13,7 @@ Sub asCreateHtml_MenuMeisai()
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '*              : Rev 23.10.11 V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 	Dim xIdx
 	Dim xTblHeight
@@ -88,6 +89,17 @@ Sub asCreateHtml_MenuMeisai()
 				<input type="hidden" id="idTenpoSelector_InitValue"        value="">
 				<input type="hidden" id="idTenpoSelector_FlagNoSelect"     value="1">
 				<input type="hidden" id="idTenpoSelector_ValueType"        value="<% = G_CON_TENPO_SELECT_VALUE_TYPE_INDEX %>">
+			</td>
+		</tr>
+		<tr>
+			<td id="thSearch_<% = P_CON_GUIDANCE_ZEIHYOJI %>" class='common_search_cell_header classMenuRecipeGuidance3' height="<%=xColHeight%>">税表示区分</td>
+			<td class='cell_field' colspan="3" nowrap>
+				<label for="rdoZeiHyojiKbn_1">
+					<input type="radio" class="Search_Condition_rdo_Code" name="rdoZeiHyojiKbn" id="rdoZeiHyojiKbn_1" value="<%=P_CON_ZEIKOMI%>">
+					税込</label>
+				<label for="rdoZeiHyojiKbn_2">
+					<input type="radio" class="Search_Condition_rdo_Code" name="rdoZeiHyojiKbn" id="rdoZeiHyojiKbn_2" value="<%=P_CON_ZEINUKI%>">
+					税抜</label>
 			</td>
 		</tr>
 	</table>
@@ -354,6 +366,7 @@ Sub asCreateHtml_HanseihinMeisai()
 '*  備考        :
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 	Dim xIdx
 	Dim xTblHeight
@@ -389,13 +402,22 @@ Sub asCreateHtml_HanseihinMeisai()
 				    <td class="common_search_cell_header">
 				      表示件数
 				    </td>
-				    <td class="cell_field tbl_border" colspan="3">
+				    <td class="cell_field tbl_border">
 						<select id="selKensu" class="selNum2">
 						<% For xIdx = 0 To UBound(aparrDisplayCount) %>
 							<option value="<% = aparrDisplayCount(xIdx) %>" <% = cfCompareToSelected(apintHyojiKensu, aparrDisplayCount(xIdx)) %>><% = aparrDisplayCount(xIdx) %></option>
 						<% Next %>
 						</select>件
 				    </td>
+					<td id="thSearch_<% = P_CON_GUIDANCE_ZEIHYOJI %>" class='common_search_cell_header classMenuRecipeGuidance3' height="<%=xColHeight%>">税表示区分</td>
+					<td class='cell_field'>
+						<label for="rdoZeiHyojiKbn_1">
+							<input type="radio" class="Search_Condition_rdo_Code" name="rdoZeiHyojiKbn" id="rdoZeiHyojiKbn_1" value="<%=P_CON_ZEIKOMI%>">
+							税込</label>
+						<label for="rdoZeiHyojiKbn_2">
+							<input type="radio" class="Search_Condition_rdo_Code" name="rdoZeiHyojiKbn" id="rdoZeiHyojiKbn_2" value="<%=P_CON_ZEINUKI%>">
+							税抜</label>
+					</td>
 				</tr>
 				<tr>
 					<td id="thSearch_<% = P_CON_GUIDANCE_HANSEIHIN_RECIPETANI %>" class="common_search_cell_header" id="idTdHeaderMeisaiTani">
@@ -438,13 +460,22 @@ Sub asCreateHtml_HanseihinMeisai()
 			    <td class="common_search_cell_header">
 			      表示件数
 			    </td>
-			    <td class="cell_field tbl_border" colspan="3">
+			    <td class="cell_field tbl_border">
 					<select id="selKensu" class="selNum2">
 					<% For xIdx = 0 To UBound(aparrDisplayCount) %>
 						<option value="<% = aparrDisplayCount(xIdx) %>" <% = cfCompareToSelected(apintHyojiKensu, aparrDisplayCount(xIdx)) %>><% = aparrDisplayCount(xIdx) %></option>
 					<% Next %>
 					</select>件
 			    </td>
+				<td id="thSearch_<% = P_CON_GUIDANCE_ZEIHYOJI %>" class='common_search_cell_header classMenuRecipeGuidance3' height="<%=xColHeight%>">税表示区分</td>
+				<td class='cell_field'>
+					<label for="rdoZeiHyojiKbn_1">
+						<input type="radio" class="Search_Condition_rdo_Code" name="rdoZeiHyojiKbn" id="rdoZeiHyojiKbn_1" value="<%=P_CON_ZEIKOMI%>">
+						税込</label>
+					<label for="rdoZeiHyojiKbn_2">
+						<input type="radio" class="Search_Condition_rdo_Code" name="rdoZeiHyojiKbn" id="rdoZeiHyojiKbn_2" value="<%=P_CON_ZEINUKI%>">
+						税抜</label>
+				</td>
 			</tr>
 		<%end if%>
 		<tr>

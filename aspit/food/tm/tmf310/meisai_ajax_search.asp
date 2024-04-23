@@ -24,6 +24,7 @@
 '*              : Rev 18.11.30 食材指定変更を業態側で更新後、店舗側で原価更新を実施しても更新されない不具合を修正 by 末永
 '*              : Rev 23.1.23  V2A9-490【保守対応】新メニュー部門選択時の不具合対応 help-8928 by 西野
 '*              : Rev 23.3.17  V2A9-557【保守対応】レシピマスタでエラーが表示される(help-9210) by 末永
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 
 	Dim aplngRecNum
@@ -53,6 +54,7 @@
 	Dim apselChuBunruiList			'選択中分類
 	
 	Dim apintMenuMeisai_MaxCount	'データ表示件数
+	Dim apstrZeiHyojiKbn	        '税表示区分
 
 	Dim apTblUpdTaisyo()
 	Dim apintMeisaiPhase			  '明細ﾌｪｰｽﾞ（食材変更ボタン押下時ワークテーブル更新用/原価更新用）
@@ -460,6 +462,7 @@ Sub asRequestSet
 '*	備考		:
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by ishikawa
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 	Dim xYear
 	Dim xMonth
@@ -580,6 +583,7 @@ Sub asRequestSet
 	apstrSyokuzaiCodeMulti 		= cfRequestToCStr("hidSyokuzaiCodeMulti")
 	apstrSearchSyokuzaiNm		= cfRequestToCStrWithBASP("hidSearchSyokuzaiNm", objBASP)	
 	apstrSyokuzaiShiteiCd		= cfRequestToCStr("hidSyokuzaiShiteiCd")
+	apstrZeiHyojiKbn		    = cfRequestToCStr("hidZeiHyojiKbn")
 	'■食材変更
 	if cfRequestToCStr("hidBeforeSyokuzaiCd") <> "" then
 		apstrChangeBeforeSyokuzaiCd = cfRequestToCStr("hidBeforeSyokuzaiCd")

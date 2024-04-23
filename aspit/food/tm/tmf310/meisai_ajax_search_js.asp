@@ -424,6 +424,7 @@ function asSyokuzaiChangeSearch_CallBack(text, status) {
 '*	引数        : 無し
 '*	備考        : 無し
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 %>
 function asSyokuzaiChange() {
@@ -477,6 +478,7 @@ function asSyokuzaiChange() {
 			, hidMenuSiyoFlg			: $("#hidMenuSiyoFlg").val()
 		    , hidMenuPhase				: $("#hidMenuPhase").val()
     		, hidHanseihinRecipeTani	: $("#hidHanseihinRecipeTani").val()
+			, hidZeiHyojiKbn            : $("input[name=rdoZeiHyojiKbn]:checked").val()
 		   }
 	//asDebugShowMap(xDataMap);
 	$("#idRecipeChangeLayer").load

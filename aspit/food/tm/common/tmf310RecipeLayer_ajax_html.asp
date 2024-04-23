@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
 '*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 
 Const P_CON_TMF310_LAYER_RECIPE_INFO_WIDTH_FOODCD       = 120
@@ -47,6 +48,7 @@ Sub asTMF310LayerMeisaiMenuRecipeHtml
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
 '*              : Rev 17.1.11 [M_ﾚｼﾋﾟ食材_直接入力用]に[ﾚｼﾋﾟ登録数]追加 by 吉村
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 	Dim xIdx
 	Dim xIdx2
@@ -233,7 +235,10 @@ Sub asTMF310LayerMeisaiMenuRecipeHtml
 				</td>
 			</tr>	    
 			<tr>
-				<td class="common_search_cell_header">原価</td>
+				<td class="common_search_cell_header">
+					<img src="<%= G_CON_IMG_ICON_CONSTRUCTION %>" class="img_button" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka')" >
+					<span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka_Gokei')" >原価</span>
+				</td>
 				<td class="cell_field_odd">
 			    	<%=afCommaEdit(cfRoundFormatNumber(xMenuTbl(P_CON_TMF310_LAYER_MENU_GENKA,0), 2))%>
 				</td>
@@ -274,7 +279,10 @@ Sub asTMF310LayerMeisaiMenuRecipeHtml
 				<td class="cell_field_odd" rowspan="2">
 			    	<%=xMenuTbl(P_CON_TMF310_LAYER_HANSEIHIN_MEISYO,0)%>
 				</td>		
-				<td class="common_search_cell_header">原価</td>
+				<td class="common_search_cell_header">
+					<img src="<%= G_CON_IMG_ICON_CONSTRUCTION %>" class="img_button" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka')" >
+					<span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka_Gokei')" >原価</span>
+				</td>
 				<td class="cell_field_odd">
 			    	<%=afCommaEdit(cfRoundFormatNumber(xMenuTbl(P_CON_TMF310_LAYER_HANSEIHIN_GENKA,0),2))%>
 				</td>
@@ -644,7 +652,8 @@ Sub asTMF310LayerRecipeDetailHtml(byval xTbl,byval xNewOldKbn,byval xRecipeCnt)
 						<table width="100%" class="cell_noborder">
 						<tr>
 							<td class="common_search_cell_header cell_right" width="<%=xTotalWidth1%>px">
-						    	合計
+								<img src="<%= G_CON_IMG_ICON_CONSTRUCTION %>" class="img_button" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Gokei')" >
+						    	<span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka_Gokei')" >合計</span>
 							</td>
 							<td class="cell_field_odd cell_right" width="<%=xTotalWidth2%>px" style="word-break:break-all;">
 						    	<span id="spanTMF310Layer<%=xNewOldDisp%>FirstRecipeTotalKingaku">&nbsp;</span>
@@ -760,7 +769,8 @@ Sub asTMF310LayerRecipeDetailHtml(byval xTbl,byval xNewOldKbn,byval xRecipeCnt)
 					<table width="100%" class="cell_noborder">
 					<tr>
 						<td class="common_search_cell_header cell_right" width="<%=xTotalWidth1%>px">
-					    	合計
+							<img src="<%= G_CON_IMG_ICON_CONSTRUCTION %>" class="img_button" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Gokei')" >
+					    	<span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka_Gokei')" >合計</span>
 						</td>
 						<td class="cell_field_odd cell_right" width="<%=xTotalWidth2%>px" style="word-break:break-all;">
 					    	<span id="spanTMF310Layer<%=xParamDisp%>RecipeTotalKingaku">&nbsp;</span>
@@ -805,7 +815,8 @@ Sub asTMF310LayerRecipeDetailHtml(byval xTbl,byval xNewOldKbn,byval xRecipeCnt)
 				<table width="100%" class="cell_noborder">
 				<tr>
 					<td class="common_search_cell_header cell_right" width="<%=xTotalWidth1%>px">
-						合計
+						<img src="<%= G_CON_IMG_ICON_CONSTRUCTION %>" class="img_button" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Gokei')" >
+						<span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka_Gokei')" >合計</span>
 					</td>
 					<td class="cell_field_odd cell_right" width="<%=xTotalWidth2%>px" style="word-break:break-all;">
 						<span id="spanTMF310Layer<%=xParamDisp%>RecipeTotalKingaku">&nbsp;</span>
@@ -858,7 +869,8 @@ Sub asTMF310LayerRecipeDetailHtml(byval xTbl,byval xNewOldKbn,byval xRecipeCnt)
 			<table width="100%" class="cell_noborder">
 			<tr>
 				<td class="common_search_cell_header cell_right" width="<%=xTotalWidth1%>px">
-			    	合計
+					<img src="<%= G_CON_IMG_ICON_CONSTRUCTION %>" class="img_button" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Gokei')" >
+			    	<span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka_Gokei')" >合計</span>
 				</td>
 				<td class="cell_field_odd cell_right" width="<%=xTotalWidth2%>px" style="word-break:break-all;">
 			    	<span id="spanTMF310Layer<%=xNewOldDisp%>SecondRecipeTotalKingaku">&nbsp;</span>
@@ -904,7 +916,8 @@ Sub asTMF310LayerRecipeDetailHtml(byval xTbl,byval xNewOldKbn,byval xRecipeCnt)
 				<table width="100%" class="cell_noborder">
 				<tr>
 					<td class="common_search_cell_header cell_right" width="<%=xTotalWidth1%>px">
-				    	合計
+						<img src="<%= G_CON_IMG_ICON_CONSTRUCTION %>" class="img_button" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Gokei')" >
+				    	<span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka_Gokei')" >合計</span>
 					</td>
 					<td class="cell_field_odd cell_right" width="<%=xTotalWidth2%>px" style="word-break:break-all;">
 				    	<span id="spanTMF310Layer<%=xNewOldDisp%>FirstRecipeTotalKingaku">&nbsp;</span>
@@ -946,7 +959,8 @@ Sub asTMF310LayerRecipeDetailHtml(byval xTbl,byval xNewOldKbn,byval xRecipeCnt)
 		<table width="100%" class="cell_noborder">
 		<tr>
 			<td class="common_search_cell_header cell_right" width="<%=xTotalWidth1%>px" style="word-break:break-all;">
-		    	合計
+				<img src="<%= G_CON_IMG_ICON_CONSTRUCTION %>" class="img_button" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Gokei')" >
+		    	<span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka_Gokei')" >合計</span>
 			</td>
 			<td class="cell_field_odd cell_right" width="<%=xTotalWidth2%>px" style="word-break:break-all;">
 		    	<span id="spanTMF310Layer<%=xNewOldDisp%>SecondRecipeTotalKingaku">&nbsp;</span>
