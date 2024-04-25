@@ -7,6 +7,7 @@
 '*  更新履歴　　　: Rev 11.11.7 新規作成 by 高木
 '*                : Rev 19.11.28 No.26 会計連携ダウンロードタイムアウトエラーの改善（s-1011） by 松尾
 '*                : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
+'*                : Rev 24.4.19  V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 鶴丸
 '************************************************************************
 %>
 
@@ -19,6 +20,7 @@ Sub asCreateDLJyokenJavascript()
 '*  更新履歴　: Rev 11.11.7 新規作成 by 高木
 '*            : Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
 '*            : Rev 19.11.28 No.26 会計連携ダウンロードタイムアウトエラーの改善（s-1011） by 松尾
+'*            : Rev 24.4.19  V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 鶴丸
 '************************************************************************
     
     'エラー発生時はJavascriptを読み込まない
@@ -284,6 +286,24 @@ Sub asCreateDLJyokenJavascript()
                 }
             } else {
                 $("#idAreaTenpoSelect").hide();
+            }
+            //事業者区分
+            if (apResultDLPatternInfo.intShiiresakiFlg == 1) {
+                $("#idAreaZigyosyaKbn").show();
+            } else {
+                $("#idAreaZigyosyaKbn").hide();
+            }
+            //事業者登録番号
+            if (apResultDLPatternInfo.intShiiresakiFlg == 1) {
+                $("#idAreaZigyosyaTorokuBango").show();
+            } else {
+                $("#idAreaZigyosyaTorokuBango").hide();
+            }
+            //請求書システム承認済データ抽出
+            if (apResultDLPatternInfo.intSeikyusyoSystemSyoninzumiDataTyusyutsuHyoziFlg == 1 && apResultDLPatternInfo.intModuleUserKigyo_Setting >= 1) {
+                $("#idAreaSeikyusyoTyusyutsu").show();
+            } else {
+                $("#idAreaSeikyusyoTyusyutsu").hide();
             }
         } else {
             if (apResultDLPatternInfo.intKeihiKbnFlg == 1) {

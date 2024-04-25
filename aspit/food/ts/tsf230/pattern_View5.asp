@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 15.6.18  定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
 '*              : Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
 '*              : Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No26 by 吉村
+'*              : Rev 24.4.19  V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 鶴丸
 '************************************************************************
 
 Sub asCreatePatternHtml_5()
@@ -19,6 +20,7 @@ Sub asCreatePatternHtml_5()
 '*              : Rev 15.6.18  定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
 '*              : Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
 '*              : Rev 21.12.2  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No26 by 吉村
+'*              : Rev 24.4.19  V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 鶴丸
 '************************************************************************
 Dim xType				'[M_会計連携DLﾊﾟﾀｰﾝ].[区分]
 Dim xDLPatternName		'[M_会計連携DLﾊﾟﾀｰﾝ].[ﾊﾟﾀｰﾝ名称]
@@ -132,7 +134,7 @@ Dim xTsvFlg
     <div id="divDownloadOption" style="width:600px;">
 	<table width="600px;" class="tbl_radius tbl_shadow tbl_border" style="margin-top:10px;width:600px;">
 		<colgroup>
-			<col width="150px">
+			<col width="200px">
 			<col width="450px">
 		</colgroup>
 		<tr>
@@ -221,6 +223,51 @@ Dim xTsvFlg
 			</td>
 		</tr>
 <%	End If %>
+    <%If apintShiiresakiFlg = "1" Then %>
+		<tr id="idAreaZigyosyaKbn">
+			<td class="cell_header" rowspan="1">
+				事業者区分
+			</td>
+			<td class="cell_field">
+                <label for="cbZigyosyaKbn_<% cwStr(P_CON_ZIGYOSYA_KBN_MISETTEI) %>">
+                    <input type="checkbox" name="cbZigyosyaKbn" id="cbZigyosyaKbn_<% cwStr(P_CON_ZIGYOSYA_KBN_MISETTEI) %>" value="<% cwStr(P_CON_ZIGYOSYA_KBN_MISETTEI) %>" <% =cfCompareToChecked(P_CON_ZIGYOSYA_KBN_MISETTEI,Request("hidzigyosyoKbn")) %> checked>未設定
+                </label>
+                <label for="cbZigyosyaKbn_<% cwStr(P_CON_ZIGYOSYA_KBN_KAZEI) %>">
+                    <input type="checkbox" name="cbZigyosyaKbn" id="cbZigyosyaKbn_<% cwStr(P_CON_ZIGYOSYA_KBN_KAZEI) %>" value="<% cwStr(P_CON_ZIGYOSYA_KBN_KAZEI) %>" <% =cfCompareToChecked(P_CON_ZIGYOSYA_KBN_KAZEI,Request("hidzigyosyoKbn")) %> checked>課税事業者
+                </label>
+                <label for="cbZigyosyaKbn_<% cwStr(P_CON_ZIGYOSYA_KBN_MENZEI) %>">
+                    <input type="checkbox" name="cbZigyosyaKbn" id="cbZigyosyaKbn_<% cwStr(P_CON_ZIGYOSYA_KBN_MENZEI) %>" value="<% cwStr(P_CON_ZIGYOSYA_KBN_MENZEI) %>" <% =cfCompareToChecked(P_CON_ZIGYOSYA_KBN_MENZEI,Request("hidzigyosyoKbn")) %> checked>免許事業者
+                </label>
+			</td>
+		</tr>
+        <tr id="idAreaZigyosyaTorokuBango">
+			<td class="cell_header" rowspan="1">
+				事業者登録番号
+			</td>
+			<td class="cell_field">
+                <label for="cbZigyosyaTorokuBango_<% cwStr(P_CON_ZIGYOSYA_TOROKUARI_CHECK) %>">
+                    <input type="checkbox" name="cbZigyosyaTorokuBango" id="cbZigyosyaTorokuBango_<% cwStr(P_CON_ZIGYOSYA_TOROKUARI_CHECK) %>" value="<% cwStr(P_CON_ZIGYOSYA_TOROKUARI_CHECK) %>" <% =cfCompareToChecked(P_CON_ZIGYOSYA_TOROKUARI_CHECK,Request("hidzigyosyoTorokuBango")) %> checked>登録有り
+                </label>
+                <label for="cbZigyosyaTorokuBango_<% cwStr(P_CON_ZIGYOSYA_TOROKUNASHI_CHECK) %>">
+                    <input type="checkbox" name="cbZigyosyaTorokuBango" id="cbZigyosyaTorokuBango_<% cwStr(P_CON_ZIGYOSYA_TOROKUNASHI_CHECK) %>" value="<% cwStr(P_CON_ZIGYOSYA_TOROKUNASHI_CHECK) %>" <% =cfCompareToChecked(P_CON_ZIGYOSYA_TOROKUNASHI_CHECK,Request("hidzigyosyoTorokuBango")) %> checked>登録無し
+                </label>
+            </td>
+		</tr>
+    <% End If %>
+    <%If apintSeikyusyoSystemSyoninzumiDataTyusyutsuHyoziFlg = "1" AND apModuleUserKigyo_Setting >= 1 Then %>
+        <tr id="idAreaSeikyusyoTyusyutsu">
+			<td class="cell_header" rowspan="1">
+                <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TSF230_SeikyusyoSyoninzumi')">
+				  請求書システム承認データ抽出
+                </span>
+			</td>
+			<td class="cell_field">
+				<label for="cbSeikyusyoTyusyutsu_<% cwStr(P_CON_SEIKYUSYO_SYONINDATA_TYUSYUTSU) %>">
+                    <input type="checkbox" name="cbSeikyusyoTyusyutsu" id="cbSeikyusyoTyusyutsu_<% cwStr(P_CON_SEIKYUSYO_SYONINDATA_TYUSYUTSU) %>" value="<% cwStr(P_CON_SEIKYUSYO_SYONINDATA_TYUSYUTSU) %>" <% =cfCompareToChecked(P_CON_SEIKYUSYO_SYONINDATA_TYUSYUTSU,Request("hidzigyosyoTyusyutsu")) %>>請求書システム承認済データのみ抽出する
+                </label>
+			</td>
+		</tr>
+    <% End If %>
 
 	</table>
 	</div>

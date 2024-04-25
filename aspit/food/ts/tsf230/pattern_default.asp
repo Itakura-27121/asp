@@ -21,6 +21,7 @@ Response.Charset = "Shift_JIS"
 '*	更新履歴		: Rev 11.11.4  新規作成 by 吉村
 '*					: Rev 12.4.27  [ﾍｯﾀﾞﾃﾞｰﾀ有無区分]、[ﾍｯﾀﾞﾃﾞｰﾀ区分]、[固定出力区分]追加 by 吉村
 '*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*                  : Rev 24.4.19  V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 鶴丸
 '************************************************************************
 Const P_CON_LABEL_SPACE = "(半角ｽﾍﾟｰｽ)"
 Const P_CON_LABEL_INPUT = "(入力値)"
@@ -60,6 +61,7 @@ Dim apintKeihiKbnFlg
 Dim apintShiiresakiFlg
 Dim apintFcOwnerFlg 
 Dim apintTenpoFlg
+Dim apintSeikyusyoSystemSyoninzumiDataTyusyutsuHyoziFlg
 
 	apintDefault_ShoriMode  = 0
 	apintDefault_FcMode     = CInt(Right(Session("PROCID") ,1))
@@ -453,6 +455,7 @@ Sub asMainLogic_ConfigJoken()
 '*	引数			: 無し
 '*	備考			:
 '*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*                  : Rev 24.4.19  V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 鶴丸
 '************************************************************************
 	Dim xTo
 	apstrSessionId = Request("hidSessionId")
@@ -473,6 +476,13 @@ Sub asMainLogic_ConfigJoken()
 		Call cfCloseDatabase
 		Exit Sub
 	End If
+
+    ' M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ、M_ﾒﾆｭｰ管理、M_ユーザより必要情報を取得
+    If Not afGetModuleUserKigyo() Then	
+		Call cfCloseDatabase
+		Exit Sub
+	End If
+
 
 	If Right(Session("PROCID"), 1) = "1" Then
 	Else
