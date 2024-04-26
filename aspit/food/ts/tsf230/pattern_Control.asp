@@ -15,6 +15,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 21.6.25  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '*              : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 川上
 '*              : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 吉村
+'*              : Rev 24.4.19  V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 鶴丸
 '************************************************************************
 
 
@@ -2696,6 +2697,7 @@ Function afGetControlFlg()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 15.6.18 新規作成 by 末永
+'*              : Rev 24.4.19  V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 鶴丸
 '************************************************************************
 	Dim xSql 
 	Dim xParameterList
@@ -2712,6 +2714,7 @@ Function afGetControlFlg()
 	xSql = xSql & ",仕入先表示ﾌﾗｸﾞ"
 	xSql = xSql & ",FC企業表示ﾌﾗｸﾞ"
 	xSql = xSql & ",店舗表示ﾌﾗｸﾞ"
+    xSql = xSql & ",請求書ｼｽﾃﾑ承認済ﾃﾞｰﾀ抽出表示ﾌﾗｸﾞ"
 	xSql = xSql & " FROM M_会計連携DLﾊﾟﾀｰﾝ"
 	xSql = xSql & " WHERE 企業CD = ?"
 	xSql = xSql & " AND ﾊﾟﾀｰﾝCD = ?"
@@ -2726,12 +2729,14 @@ Function afGetControlFlg()
 		apintShiiresakiFlg = 0 
 		apintFcOwnerFlg = 0
 		apintTenpoFlg = 0
+        apintSeikyusyoSystemSyoninzumiDataTyusyutsuHyoziFlg = 0
 	Case Else
 		'SQL_SUCCESS
 		apintKeihiKbnFlg = xTempTbl(0,0)
 		apintShiiresakiFlg = xTempTbl(1,0)
 		apintFcOwnerFlg = xTempTbl(2,0)
 		apintTenpoFlg = xTempTbl(3,0)
+        apintSeikyusyoSystemSyoninzumiDataTyusyutsuHyoziFlg = xTempTbl(4,0)
 	End Select
 	
 	Set xParameterList = Nothing
@@ -2739,6 +2744,54 @@ Function afGetControlFlg()
 
 	afGetControlFlg = True
 
+End Function
+
+Function afGetModuleUserKigyo()
+'************************************************************************
+'*  関数名      : Function afGetModuleUserKigyo
+'*  機能概要    : M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ、M_ﾒﾆｭｰ管理、M_ユーザより必要情報を取得
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 24.4.19  V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 鶴丸
+'************************************************************************
+
+    Dim xSql
+    Dim xParameterList
+    Dim xResultCode
+    Dim xLogonKigyoCd
+    'パラメータ取得
+    xLogonKigyoCd		= Session("wk_ComCd")
+    
+    afGetModuleUserKigyo = False
+    
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & " SELECT COUNT(*) FROM [M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ] WITH(NOLOCK) " 
+    xSql = xSql & " LEFT JOIN [M_ﾒﾆｭｰ管理] ON [M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ].[ﾒﾆｭｰ番号] = [M_ﾒﾆｭｰ管理].[ﾒﾆｭｰ番号] "
+    xSql = xSql & " LEFT JOIN [M_ユーザ]  ON [M_ﾒﾆｭｰ管理].[企業CD] = [M_ユーザ].[企業CD] AND [M_ﾒﾆｭｰ管理].[ﾕｰｻﾞID] = [M_ユーザ].[ﾕｰｻﾞID] "           
+    xSql = xSql & " WHERE [M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ].[ｼｽﾃﾑID] = " & P_CON_SEIKYUSYSTEMMODULE 
+    xSql = xSql & "   AND [M_ﾒﾆｭｰ管理].[企業CD] = ? "
+    xSql = xSql & "   AND [M_ユーザ].[利用者区分] IN (3,4) "
+    Call xParameterList.AddNumeric(xLogonKigyoCd,8,0)   '企業CD
+    
+    xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, apModuleUserKigyo_Setting, "afGetModuleUserKigyo(pattern_redisplay_Ajax.asp)", P_CON_LOG_NAME, apblnDegugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+    
+    Case SQL_DATA_NONE
+        Erase apModuleUserKigyo_Setting
+    Case Else
+        'SQL_NG
+		Set xParameterList = Nothing
+        Exit Function
+    End Select
+
+    Set xParameterList = Nothing
+
+    afGetModuleUserKigyo = True
+    
 End Function
 
 Function afCompareToDisabled(vValue1, vValue2)

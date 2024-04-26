@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.2.21  変換表設定レイヤのレイアウトが崩れている部分を修正(help-3384) by 末永
 '*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '*              : Rev 22.9.22  V2A9-359 仕訳データダウンロード機能の追加（s-1157） by 吉村
+'*              : Rev 24.4.19  V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 鶴丸
 '************************************************************************
 '■定数宣言
 Const P_CON_LOG_NAME = "tsf230"
@@ -37,6 +38,22 @@ Const P_CON_OUTPUT_TYPE_SINGLE = 1  '単一仕訳
 
 Const P_CON_DATA_SOURCE_MEISAI = 0   '支払明細
 Const P_CON_DATA_SOURCE_TICKET = 1   'チケット
+
+'事業者区分
+Const P_CON_ZIGYOSYA_KBN_MISETTEI = "0" '未設定
+Const P_CON_ZIGYOSYA_KBN_KAZEI    = "1" '課税事業者
+Const P_CON_ZIGYOSYA_KBN_MENZEI   = "2" '免税事業者
+
+'事業者登録番号
+Const P_CON_ZIGYOSYA_TOROKUARI_CHECK = 0   '登録有り
+Const P_CON_ZIGYOSYA_TOROKUNASHI_CHECK = 1 '登録無し
+
+
+'請求書システム承認データ抽出
+Const P_CON_SEIKYUSYO_SYONINDATA_TYUSYUTSU = 1 '請求書システム承認済データのみ抽出する
+
+'M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀのｼｽﾃﾑID
+Const P_CON_SEIKYUSYSTEMMODULE = 29  '請求システムのモジュール
 
 '--- ﾛｸﾞｲﾝ情報による表示DLﾊﾟﾀｰﾝ区分
 Const P_CON_DL_PATTERN_KBN_HONBU		= "1,3,11,13,30,31,32,50,51,52,53"	'--- 本部ﾛｸﾞｲﾝ
@@ -76,6 +93,8 @@ Dim apstrDetail				'詳細
 
 Dim apintTenpoKbn
 apintTenpoKbn = G_CON_TENPO_KBN_ALL
+
+Dim apModuleUserKigyo_Setting '請求書発行システムのモジュールを利用するユーザが存在する企業のユーザ数取得用
 
 Dim apblnDegugMode			'デバッグモード
 

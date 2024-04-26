@@ -13,6 +13,7 @@ Sub asCreateDownloadHtml()
 '*              : Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
 '*              : Rev 19.9.18  No.18_015 軽減税率対応(s-57) パターン名拡張 by 岩武
 '*              : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
+'*              : Rev 24.4.19  V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 鶴丸
 '************************************************************************
 Dim xRowspan
 	
@@ -138,6 +139,9 @@ End If
 	<input type="hidden" name="hidtxtDlFileName"	value="<%= Request("txtDlFileName")%>">
 	<input type="hidden" name="hidrdoArchiveType"	value="<%= Request("rdoArchiveType")%>">
 	<input type="hidden" name="hidrdoKeihiKbn"		value="<%= Request("rdoKeihiKbn") %>" >
+    <input type="hidden" name="hidzigyosyoKbn"      value="<%= Request("cbZigyosyaKbn") %>" />
+    <input type="hidden" name="hidzigyosyoTorokuBango"value="<%= Request("cbZigyosyaTorokuBango") %>" />
+    <input type="hidden" name="hidzigyosyoTyusyutsu"value="<%= Request("cbSeikyusyoTyusyutsu") %>" />
 	<input type="hidden" id="hidKeihiKbnFlg" name="hidKeihiKbnFlg" value="<%= apintKeihiKbnDispFlg%>"/>
 	<input type="hidden" id="hidShiiresakiFlg" name="hidShiiresakiFlg" value="<%= apintShiiresakiDispFlg%>"/>
 	<input type="hidden" id="hidFcOwnerFlg" name="hidFcOwnerFlg" value="<%= apintFcOwnerDispFlg%>"/>
