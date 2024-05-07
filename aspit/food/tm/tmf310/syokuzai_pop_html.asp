@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.1.11 No.16_059 レシピPJ(調理工程表) by 力久
 '*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '*              : Rev 22.2.2   No.262 廃棄入力、レシピメニューマスタ画面で不使用食材・半製品を非表示にしたい（s-1123） by 鈴木
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 
 Sub asCreateSyokuzaiSearchHtml_Default
@@ -20,6 +21,7 @@ Sub asCreateSyokuzaiSearchHtml_Default
 '*  備考        :
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 Dim xIdx
 %>
@@ -157,6 +159,8 @@ Dim xIdx
 <input type="hidden" id="hidSyokuzaiSearchTaisyobi" 	value="<%=apStrTaisyoBi%>">
 <%'ウィンドウ区分%>
 <input type="hidden" id="hidWindowKbn" value="<%=apintWindowKbn%>">
+<%'税表示区分%>
+<input type="hidden" id="hidZeiHyojiKbn" value="<%=apintZeiHyojiKbn%>">
 
 <div id="idSyokuzaiSearchLayerMessageBlock" style="display:none; margin-top:20px; margin-bottom:20px;">
 	<div class="forMessage divMessage" id="spanSyokuzaiSearchLayerMessage" style="text-align:center;"></div>
