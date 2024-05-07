@@ -324,22 +324,12 @@ Const P_CON_SQL_PHASE_SYOKI  = 2			'初期画面用
 			Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
 			xSql = xSql & "              THEN CASE WHEN 調理倍率=0"
 			xSql = xSql & "                        THEN 0"
-			xSql = xSql & "                        ELSE ROUND(WK_企業食材.売価/調理倍率 * 100 / (100 + ("
-			xSql = xSql & "                             CASE WHEN CAST(GETDATE() as date) >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
-			xSql = xSql & "                                  THEN (CASE WHEN WK_企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ.新軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ.新消費税率 END)"
-			xSql = xSql & "                                  ELSE (CASE WHEN WK_企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ.旧軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧消費税率 END)"
-			xSql = xSql & "                             END"
-			xSql = xSql & "                        )), 2) END"
+			xSql = xSql & "                        ELSE ROUND(WK_企業食材.売価/調理倍率 * 100 / (100 + (CASE WHEN WK_企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)), 2) END"
 			xSql = xSql & "              WHEN ? = 1 AND WK_企業食材.消費税区分 = 0"
 			Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
 			xSql = xSql & "              THEN CASE WHEN 調理倍率=0 "
 			xSql = xSql & "                        THEN 0 "
-			xSql = xSql & "                        ELSE ROUND(WK_企業食材.売価/調理倍率 * (100 + ("
-			xSql = xSql & "                             CASE WHEN CAST(GETDATE() as date) >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
-			xSql = xSql & "                                  THEN (CASE WHEN WK_企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ.新軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ.新消費税率 END)"
-			xSql = xSql & "                                  ELSE (CASE WHEN WK_企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ.旧軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧消費税率 END)"
-			xSql = xSql & "                             END"
-			xSql = xSql & "                        )) / 100, 2) END"
+			xSql = xSql & "                        ELSE ROUND(WK_企業食材.売価/調理倍率 * (100 + (CASE WHEN WK_企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)) / 100, 2) END"
 			xSql = xSql & "              ELSE CASE WHEN 調理倍率=0 THEN 0 ELSE WK_企業食材.売価/調理倍率 END"
 			xSql = xSql & "         END, 0) AS 単価"
 			xSql = xSql & " ,調理単位CD "
@@ -361,23 +351,13 @@ Const P_CON_SQL_PHASE_SYOKI  = 2			'初期画面用
 				Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
 				xSql = xSql & "          THEN ROUND("
 				xSql = xSql & afGetBaikaSQL(xParameterList)
-				xSql = xSql & "           * 100 / (100 + ("
-				xSql = xSql & "                             CASE WHEN CAST(GETDATE() as date) >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
-				xSql = xSql & "                                  THEN (CASE WHEN WK_企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ.新軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ.新消費税率 END)"
-				xSql = xSql & "                                  ELSE (CASE WHEN WK_企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ.旧軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧消費税率 END)"
-				xSql = xSql & "                             END"
-				xSql = xSql & "                          )), 2)"
+				xSql = xSql & "           * 100 / (100 + (CASE WHEN WK_企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)), 2)"
 
 				xSql = xSql & "          WHEN ? = 1 AND WK_企業食材.消費税区分 = 0"
 				Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
 				xSql = xSql & "          THEN ROUND("
 				xSql = xSql & afGetBaikaSQL(xParameterList)
-				xSql = xSql & "           * (100 + ("
-				xSql = xSql & "                      CASE WHEN CAST(GETDATE() as date) >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
-				xSql = xSql & "                           THEN (CASE WHEN WK_企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ.新軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ.新消費税率 END)"
-				xSql = xSql & "                           ELSE (CASE WHEN WK_企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ.旧軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ.旧消費税率 END)"
-				xSql = xSql & "                      END"
-				xSql = xSql & "                    )) / 100, 2)"
+				xSql = xSql & "           * (100 + (CASE WHEN WK_企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)) / 100, 2)"
 				xSql = xSql & "          ELSE "
 				xSql = xSql & afGetBaikaSQL(xParameterList)
 				xSql = xSql & "     END "
@@ -392,30 +372,20 @@ Const P_CON_SQL_PHASE_SYOKI  = 2			'初期画面用
 				xSql = xSql & "   , 単位名称 "
 				xSql = xSql & "   , '' AS ｶﾛﾘｰ "
 				xSql = xSql & " , ( "
-				xSql = xSql & "   CASE WHEN 半製品区分 = 1 THEN "
-				xSql = xSql & "    CASE WHEN 新半製品開始日 > ? THEN 半製品原価 ELSE 新半製品原価 END "	'半製品
-				Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
-				xSql = xSql & "   ELSE CASE  "
-				xSql = xSql & "     WHEN 新単価開始日 > ?  "
-				Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
-				xSql = xSql & "     THEN CASE M_業者企業食材.店舗旧単価適用区分  "
-				xSql = xSql & "       WHEN 0 THEN ROUND(  "
-				xSql = xSql & "         M_業者企業食材.本部旧売価 * (1 + M_業者企業食材.店舗旧売価 / 100) * 100 "
-				xSql = xSql & "         , 0 "
-				xSql = xSql & "       ) / 100  "
-				xSql = xSql & "       WHEN 1 THEN M_業者企業食材.店舗旧売価 + M_業者企業食材.本部旧売価  "
-				xSql = xSql & "       ELSE M_業者企業食材.店舗旧売価  "
-				xSql = xSql & "       END  "
-				xSql = xSql & "     ELSE CASE M_業者企業食材.店舗新単価適用区分  "
-				xSql = xSql & "       WHEN 0 THEN ROUND(  "
-				xSql = xSql & "         M_業者企業食材.本部新売価 * (1 + M_業者企業食材.店舗新売価 / 100) * 100 "
-				xSql = xSql & "         , 0 "
-				xSql = xSql & "       ) / 100  "
-				xSql = xSql & "       WHEN 1 THEN M_業者企業食材.店舗新売価 + M_業者企業食材.本部新売価  "
-				xSql = xSql & "       ELSE M_業者企業食材.店舗新売価  "
-				xSql = xSql & "       END  "
+				xSql = xSql & "   CASE WHEN ? = 2 AND WK_企業食材.消費税区分 = 1"
+				Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
+				xSql = xSql & "          THEN ROUND("
+				xSql = xSql & afGetBaikaSQL(xParameterList)
+				xSql = xSql & "           * 100 / (100 + (CASE WHEN WK_企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)), 2)"
+
+				xSql = xSql & "          WHEN ? = 1 AND WK_企業食材.消費税区分 = 0"
+				Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
+				xSql = xSql & "          THEN ROUND("
+				xSql = xSql & afGetBaikaSQL(xParameterList)
+				xSql = xSql & "           * (100 + (CASE WHEN WK_企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)) / 100, 2)"
+				xSql = xSql & "          ELSE "
+				xSql = xSql & afGetBaikaSQL(xParameterList)
 				xSql = xSql & "     END "
-				xSql = xSql & "   END "
 				xSql = xSql & " ) AS 売価  "
 				
 				xSql = xSql & "   , WK_企業食材.調理単位CD "
@@ -433,7 +403,15 @@ Const P_CON_SQL_PHASE_SYOKI  = 2			'初期画面用
 			xSql = xSql & " ,WK_企業食材.調理単位CD AS 調理単位CD "
 			xSql = xSql & " ,'' AS 仕入先名称 "
 	end select
-	xSql = xSql & " FROM M_ｺﾝﾄﾛｰﾙ, ("
+	xSql = xSql & " FROM (SELECT CASE WHEN CAST(GETDATE() as date) >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+	xSql = xSql & "                   THEN M_ｺﾝﾄﾛｰﾙ.新軽減税率"
+	xSql = xSql & "                   ELSE M_ｺﾝﾄﾛｰﾙ.旧軽減税率"
+	xSql = xSql & "              END AS 軽減税率,"
+	xSql = xSql & "              CASE WHEN CAST(GETDATE() as date) >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+	xSql = xSql & "                   THEN M_ｺﾝﾄﾛｰﾙ.新消費税率"
+	xSql = xSql & "                   ELSE M_ｺﾝﾄﾛｰﾙ.旧消費税率"
+	xSql = xSql & "              END AS 消費税率"
+	xSql = xSql & "              FROM M_ｺﾝﾄﾛｰﾙ) AS M_ｺﾝﾄﾛｰﾙ_税率, ("
 
 	select case xSqlPhase 
 		case P_CON_SQL_PHASE_TANITU
