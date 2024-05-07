@@ -205,6 +205,7 @@ $(function(){
 '*                  , GyotaiTenpoTransitionFlg :業態店舗からの遷移フラグ 0:遷移なし 1:遷移あり (店舗CDを表示順としてみるのかの判断)
 '*                  , MenuMeisai_DisplayCount  :表示件数
 '*                  , DebugMode                :デバッグモード
+'*                  , ZeiHyojiKbn              :税表示区分
 '*                  }
 '*  備考        : 無し
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
@@ -242,6 +243,7 @@ function asTMF310LayerMeisaiRecipeSearch_PreProcess(vParameter) {
         , hidMenuMeisai_DisplayCount  : vParameter.MenuMeisai_DisplayCount
         , hidDebugMode                : vParameter.DebugMode
         , hidChkMenuGenkaKoshinFlg    : csGetCookie("chkMenuGenkaKoshinFlg")
+        , hidZeiHyojiKbn              : vParameter.ZeiHyojiKbn
     }
 
     //正常実行時:レシピレイヤ表示
@@ -323,6 +325,7 @@ function asTMF310LayerMeisaiRecipeSearch_CookieMsg() {
 '*                  , GyotaiTenpoTransitionFlg :業態店舗からの遷移フラグ 0:遷移なし 1:遷移あり (店舗CDを表示順としてみるのかの判断)
 '*                  , MenuMeisai_DisplayCount  :表示件数
 '*                  , DebugMode                :デバッグモード
+'*                  , ZeiHyojiKbn              :税表示区分
 '*                  }
 '*  戻り値      : true:チェックOK、false:チェックNG
 '*  備考        : 
@@ -401,6 +404,9 @@ function asTMF310LayerParameterCheck(vParameter)
             vParameter.DebugMode = 0;
         }
     }
+    if(vParameter.ZeiHyojiKbn == undefined || vParameter.ZeiHyojiKbn == null){
+        vParameter.ZeiHyojiKbn = 0;
+    }
 
     return true;
 }
@@ -452,6 +458,7 @@ function asTMF310LayerMeisaiRecipeSearch(vMenuCd,vRecipeSetteiTani,vMenuSiyoFlg)
                     , hidGyotaiTenpoTransitionFlg   : $("#hidTMF310LayerGyotaiTenpoTransitionFlg").val()
                     , hidDebugMode                  : $("#hidTMF310LayerDebugMode").val()
                     , hidChkMenuGenkaKoshinFlg      : $("#hidChkMenuGenkaKoshinFlg").val() 
+                    , hidZeiHyojiKbn                : $("#hidZeiHyojiKbn").val() 
                     }
     
     // Ajax実行

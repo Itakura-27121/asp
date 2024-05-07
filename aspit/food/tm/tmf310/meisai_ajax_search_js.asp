@@ -1024,13 +1024,14 @@ function asFoodChangeLayer_ShowMessage(message){
 '*	            : vTaisyobi                 :‘ÎÛ“ú
 '*	            : vGyotaiTenpoTransitionFlg :‹Æ‘Ô“X•Ü‚©‚ç‚Ì‘JˆÚƒtƒ‰ƒO 0:‘JˆÚ‚È‚µ 1:‘JˆÚ‚ ‚è (“X•ÜCD‚ð•\Ž¦‡‚Æ‚µ‚Ä‚Ý‚é‚Ì‚©‚Ì”»’f)
 '*	            : vMenuMeisai_DisplayCount  :•\Ž¦Œ”
+'*	            : vZeiHyojiKbn              :Å•\Ž¦‹æ•ª
 '*	”õl        : –³‚µ
 '*  XV—š—ð    : Rev 17.1.11 V‹Kì¬ by —Í‹v
 '************************************************************************
 %>
 function asRecipeLayerOpen(vMenuCd,vRecipeSetteiTani,vMenuSiyoFlg
     , vPhase, vLogName, vSyoriTime, vSelGyotaiCd, vSelTenpo, vMenuPhase
-    , vHanseihinRecipeTani, vKitenbi, vGetsudoTo, vTaisyobi, vGyotaiTenpoTransitionFlg, vMenuMeisai_DisplayCount){
+    , vHanseihinRecipeTani, vKitenbi, vGetsudoTo, vTaisyobi, vGyotaiTenpoTransitionFlg, vMenuMeisai_DisplayCount, vZeiHyojiKbn){
 
     var xParameter = {
         MenuCd                    : vMenuCd
@@ -1048,6 +1049,7 @@ function asRecipeLayerOpen(vMenuCd,vRecipeSetteiTani,vMenuSiyoFlg
         ,Taisyobi                 : vTaisyobi
         ,GyotaiTenpoTransitionFlg : vGyotaiTenpoTransitionFlg
         ,MenuMeisai_DisplayCount  : vMenuMeisai_DisplayCount
+        ,ZeiHyojiKbn              : vZeiHyojiKbn
     }
 
     asTMF310LayerMeisaiRecipeSearch_PreProcess(xParameter)

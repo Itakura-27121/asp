@@ -307,7 +307,10 @@ Sub asMeisaiMenuTanituDetailHtml
 			<%case else%>
 			<%end select%>
 	    <td class="cell_field_odd cell_center">
-		  <img src="<%= P_CON_IMG_BTN_CONFIG %>" class="img_button" id="btnPrevData" alt="ê›íË" onclick="asRecipeLayerOpen('<%=cstr(xListTbl(P_CON_CODE,xIdx))%>',<%=cint(xListTbl(P_CON_SETTEITANI,xIdx))%>,'<%=apMenuSiyoFlg%>', <%=apintPhase%>, '<%=apstrLogName%>', '<%=apStrSyoriTime%>', <%=aplngGyotaiCd%>, <%=aplngTenpoCd%>, <%=apintRecipePhase%>, <%=apintHanseihinRecipeTani%>, '<%=apstrKiten%>', '<%=apstrDateGetsudoTo%>', '<%=apstrTaisyobi%>', <%=apintGyotaiTenpoTransitionFlg%>, 10)" width="100%" height="100%">
+		  <img src="<%= P_CON_IMG_BTN_CONFIG %>" class="img_button" id="btnPrevData" alt="ê›íË" 
+		  	onclick="asRecipeLayerOpen('<%=cstr(xListTbl(P_CON_CODE,xIdx))%>',<%=cint(xListTbl(P_CON_SETTEITANI,xIdx))%>,'<%=apMenuSiyoFlg%>', <%=apintPhase%>, 
+										'<%=apstrLogName%>', '<%=apStrSyoriTime%>', <%=aplngGyotaiCd%>, <%=aplngTenpoCd%>, <%=apintRecipePhase%>, <%=apintHanseihinRecipeTani%>, 
+										'<%=apstrKiten%>', '<%=apstrDateGetsudoTo%>', '<%=apstrTaisyobi%>', <%=apintGyotaiTenpoTransitionFlg%>, 10, <%=apintZeiHyojiKbn%>)" width="100%" height="100%">
 	    </td>
 	</tr>
 	<input type="hidden" id="hidCode<%=xIdx%>" name="hidCode" value="<%=cstr(xListTbl(P_CON_CODE,xIdx))%>">
@@ -390,7 +393,10 @@ Sub asMeisaiHanseihinTanituDetailHtml
 			<%=afCommaEdit(cfRoundFormatNumber(CCur(xListTbl(P_CON_GENKA,xIdx)),2))%>
 	    </td>
 	    <td class="cell_field_odd cell_center">
-			<img src="<%= P_CON_IMG_BTN_CONFIG %>" class="img_button" id="btnPrevData" alt="ê›íË" onclick="asRecipeLayerOpen('<%=cstr(xListTbl(P_CON_CODE,xIdx))%>',<%=cint(xListTbl(P_CON_SETTEITANI,xIdx))%>,'<%=apMenuSiyoFlg%>', <%=apintPhase%>, '<%=apstrLogName%>', '<%=apStrSyoriTime%>', 0, <%=aplngTenpoCd%>, <%=apintRecipePhase%>, <%=apintHanseihinRecipeTani%>, '<%=apstrKiten%>', '<%=apstrDateGetsudoTo%>', '<%=apstrTaisyobi%>', <%=apintGyotaiTenpoTransitionFlg%>, 10)" width="100%" height="100%">
+			<img src="<%= P_CON_IMG_BTN_CONFIG %>" class="img_button" id="btnPrevData" alt="ê›íË" 
+				onclick="asRecipeLayerOpen('<%=cstr(xListTbl(P_CON_CODE,xIdx))%>',<%=cint(xListTbl(P_CON_SETTEITANI,xIdx))%>,'<%=apMenuSiyoFlg%>', <%=apintPhase%>, '<%=apstrLogName%>', 
+											'<%=apStrSyoriTime%>', 0, <%=aplngTenpoCd%>, <%=apintRecipePhase%>, <%=apintHanseihinRecipeTani%>, '<%=apstrKiten%>', '<%=apstrDateGetsudoTo%>', 
+											'<%=apstrTaisyobi%>', <%=apintGyotaiTenpoTransitionFlg%>, 10, <%=apintZeiHyojiKbn%>)" width="100%" height="100%">
 	    </td>
 	</tr>
 	<input type="hidden" id="hidCode<%=xIdx%>" name="hidCode" value="<%=cstr(xListTbl(P_CON_CODE,xIdx))%>">

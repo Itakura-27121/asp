@@ -135,6 +135,20 @@ Sub asTMF310LayerMeisaiMenuRecipeHtml
 <div id="divTMF310LayerMenuRecipeMeisai" style="width:<%=xWidth%>px;">
 		
 	<%'***** ヘッダ部 *****%>
+	<table width="100%">
+		<tr>
+			<td class="cell_right">
+			<%Select Case apintZeiHyojiKbn%>
+				<%Case 1%>
+					※売価・原価・単価・金額は税込で表示されています。
+				<%Case 2%>
+					※売価・原価・単価・金額は税抜で表示されています。
+				<%Case 0%>
+				テスト
+			<%End Select%>
+			</td>
+		</tr>
+	</table>
 	<table width="100%" class="tbl_radius tbl_shadow cell_noborder">
 		<tr>
 			<td class="cell_left" width="50%">

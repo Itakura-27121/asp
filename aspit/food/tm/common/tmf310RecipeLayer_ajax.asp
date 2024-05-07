@@ -56,6 +56,7 @@
     Dim apCookProcessTableUseFlg        '『その他使用食材使用区分』 True:使用する False:使用しない
     Dim apChkMenuGenkaKoshinFlg         '原価更新チェックボックスHTMLプロパティ用　"checked"
     Dim aplngGenkaKoushinShoriId        '[L_原価更新ﾛｸﾞF].[処理ID]
+    Dim apintZeiHyojiKbn	            '税表示区分
     '■ﾒﾆｭｰ情報
     Const P_CON_TMF310_LAYER_MENU_MEISYO        = 0     'ﾒﾆｭｰ名称
     Const P_CON_TMF310_LAYER_MENU_BAIKA         = 1     '売価
@@ -168,7 +169,7 @@ Sub asTMF310LayerRequestSet
     apMenuGenkaKoshinFlg            = cfRequestToCStr("chkMenuGenkaKoshinFlg")
     apintGyotaiTenpoTransitionFlg   = cfRequestToCLng("hidGyotaiTenpoTransitionFlg",0)
     agblnDebugMode                  = apRequestDataMap.GetBool("hidDebugMode")
-
+    apintZeiHyojiKbn	            = cfRequestToCLng("hidZeiHyojiKbn", 0)
     '半製品
     apintHanseihinRecipeTani        = cfRequestToCLng("hidHanseihinRecipeTani",0)
     '原価更新チェックボックス
