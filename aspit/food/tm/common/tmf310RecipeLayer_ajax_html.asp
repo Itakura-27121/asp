@@ -138,14 +138,27 @@ Sub asTMF310LayerMeisaiMenuRecipeHtml
 	<table width="100%">
 		<tr>
 			<td class="cell_right">
-			<%Select Case apintZeiHyojiKbn%>
-				<%Case 1%>
-					※売価・原価・単価・金額は税込で表示されています。
-				<%Case 2%>
-					※売価・原価・単価・金額は税抜で表示されています。
-				<%Case 0%>
-				テスト
-			<%End Select%>
+			<%
+			If apTMF310LayerintRecipePhase = P_CON_TMF310_LAYER_SHORI_MODE_MENU Then
+				Select Case apintZeiHyojiKbn
+					Case 1
+						Response.Write("※売価・原価・単価・金額は税込で表示されています。")
+					Case 2
+						Response.Write("※売価・原価・単価・金額は税抜で表示されています。")
+					Case Else
+						Response.Write("&nbsp;")
+				End Select
+			Else
+				Select Case apintZeiHyojiKbn
+					Case 1
+						Response.Write("※原価・単価・金額は税込で表示されています。")
+					Case 2
+						Response.Write("※原価・単価・金額は税抜で表示されています。")
+					Case Else
+						Response.Write("&nbsp;")
+				End Select
+			End If
+			%>
 			</td>
 		</tr>
 	</table>

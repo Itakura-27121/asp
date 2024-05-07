@@ -1027,6 +1027,7 @@ function asFoodChangeLayer_ShowMessage(message){
 '*	            : vZeiHyojiKbn              :税表示区分
 '*	備考        : 無し
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 %>
 function asRecipeLayerOpen(vMenuCd,vRecipeSetteiTani,vMenuSiyoFlg
