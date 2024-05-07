@@ -13,6 +13,7 @@ Sub asCreateJavascriptHtml_AjaxMeisai()
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 15.6.24  DLLからEXE起動に変更・処理状況表示対応 by 安田
 '*              : Rev 17.1.11  No.16_059 レシピPJ(調理工程表) by 力久
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 Dim xIdx
 %>
@@ -424,6 +425,7 @@ function asSyokuzaiChangeSearch_CallBack(text, status) {
 '*	引数        : 無し
 '*	備考        : 無し
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 %>
 function asSyokuzaiChange() {
@@ -477,6 +479,7 @@ function asSyokuzaiChange() {
 			, hidMenuSiyoFlg			: $("#hidMenuSiyoFlg").val()
 		    , hidMenuPhase				: $("#hidMenuPhase").val()
     		, hidHanseihinRecipeTani	: $("#hidHanseihinRecipeTani").val()
+			, hidZeiHyojiKbn            : $("input[name=rdoZeiHyojiKbn]:checked").val()
 		   }
 	//asDebugShowMap(xDataMap);
 	$("#idRecipeChangeLayer").load
@@ -624,6 +627,7 @@ function asSyokuzaiChangeSearchSecondInitial_CallBack(text, status) {
 '*	引数        : xPhase
 '*	備考        : 無し
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 %>
 function asSyokuzaiChangeSearchSecond(xPhase,xHyojiKbn){
@@ -649,6 +653,7 @@ function asSyokuzaiChangeSearchSecond(xPhase,xHyojiKbn){
 			, hidMenuSiyoFlg_SyokuzaiChange			: $("#hidMenuSiyoFlg_SyokuzaiChange").val()
 		    , hidMenuPhase_SyokuzaiChange			: $("#hidMenuPhase_SyokuzaiChange").val()
     		, hidHanseihinRecipeTani_SyokuzaiChange	: $("#hidHanseihinRecipeTani_SyokuzaiChange").val()
+			, hidZeiHyojiKbn	                    : $("#hidZeiHyojiKbn").val()
 			}
 	//asDebugShowMap(xDataMap);
 	

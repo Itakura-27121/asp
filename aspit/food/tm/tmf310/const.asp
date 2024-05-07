@@ -7,6 +7,7 @@
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by ishikawa
 '*              : Rev 22.2.2   No.262 廃棄入力、レシピメニューマスタ画面で不使用食材・半製品を非表示にしたい（s-1123） by 鈴木
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 Response.Charset = "Shift_JIS"
 
@@ -136,11 +137,16 @@ Const P_CON_RECIPEKBN_KIGYO = 3			'企業
 Const P_CON_RECIPE_COMMON = 0		'共通（新旧区分）
 Const P_CON_RECIPE_NEW = 2			'新（新旧区分）
 
+'税表示区分
+Const P_CON_ZEIKOMI = 1	                '税込
+Const P_CON_ZEINUKI = 2			        '税抜
+
 '【ガイダンス識別ID】
 Const P_CON_GUIDANCE_FIRST								=    0	'初期表示（未選択）
 Const P_CON_GUIDANCE_MEISAITANI							=    1	'明細単位
 Const P_CON_GUIDANCE_GYOTAI								=    2	'業態名
 Const P_CON_GUIDANCE_TENPO								=    3	'店舗名
+Const P_CON_GUIDANCE_ZEIHYOJI						    =    4	'税表示区分
 Const P_CON_GUIDANCE_MENUTYUSYUTUJOKEN					=    10	'ﾒﾆｭｰ抽出条件
 Const P_CON_GUIDANCE_MENUGROUP							=    11	'ﾒﾆｭｰｸﾞﾙｰﾌﾟ
 Const P_CON_GUIDANCE_MENUBUMON							=    12	'ﾒﾆｭｰ部門

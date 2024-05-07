@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 17.1.11 No.16_059 レシピPJ(調理工程表) by 力久
 '*              : Rev 22.2.2   No.262 廃棄入力、レシピメニューマスタ画面で不使用食材・半製品を非表示にしたい（s-1123） by 鈴木
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 
 Sub asCreateJavascriptHtml_DefaultSyokuzai()
@@ -106,6 +107,7 @@ function asMeisaiSyokuzaiSearchInitial(xPhase) {
 '*	引数        : 
 '*	備考        : 無し
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 %>
 function asMeisaiSyokuzaiSearch(xPhase) {
@@ -325,6 +327,7 @@ function asMeisaiSyokuzaiSearch(xPhase) {
 		  	, hidSelMenuCd 						: xMenuCd
 		  	, hidStrSyoriTime 					: $("#hidStrSyoriTime").val()
 		    , hidGyotaiTenpoTransitionFlg		: xGyotaiTenpoTransitionFlg
+		    , hidZeiHyojiKbn		            : $("#hidZeiHyojiKbn").val()
 			}
 	
 	//asDebugShowMap(xDataMap);

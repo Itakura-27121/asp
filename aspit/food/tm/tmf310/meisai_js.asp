@@ -14,6 +14,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
 '*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 %>
 <script type="text/javascript">
@@ -54,6 +55,7 @@ $(function(){
 				csSetCookie("rdoMenuCode", $("input[name=rdoMenuCode]:checked").val());
                 csSetCookie("rdoSyokuzaiCode", $("input[name=rdoSyokuzaiCode]:checked").val());
                 csSetCookie("selKensu", $("#selKensu").val());
+				csSetCookie("rdoZeiHyojiKbn", $("input[name=rdoZeiHyojiKbn]:checked").val());
 				
                 // 入力検索条件をチェック
                 if (asCheckInput() == false) {break;};
@@ -856,6 +858,7 @@ function asMeisaiSearch() {
 '*	備考        : 無し
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 23.10.11 V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 %>
 function asMeisaiSearchAjax(xPhase,xKensakuAfterFlg){
@@ -1101,6 +1104,7 @@ function asMeisaiSearchAjax(xPhase,xKensakuAfterFlg){
 		    , hidSyokuzaiShiteiCd  		: xSyokuzaiShiteiCd
 		    , hidGyotaiTenpoTransitionFlg : xGyotaiTenpoTransitionFlg
 		    , hidWkDeleteThroughFlg		  : $("#hidWkDeleteThroughFlg").val()
+			, hidZeiHyojiKbn            : $("input[name=rdoZeiHyojiKbn]:checked").val()
 	}
 	//asDebugShowMap(xDataMap);
 	$("#divMeisai").load
@@ -1372,6 +1376,7 @@ function asHanseihinMeisaiSearch() {
 '*	引数        : 無し
 '*	備考        : 無し
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 %>
 function asHanseihinMeisaiSearchAjax(xKensakuAfterFlg){
@@ -1555,7 +1560,7 @@ function asHanseihinMeisaiSearchAjax(xKensakuAfterFlg){
 		    , hidSelTenpoCd				: $("#hidSelTenpoCd").val()
 		    , hidPageHoukou 			: xHoukou
 		    , hidRecNum 				: xRcdNumber
-		    
+		    , hidZeiHyojiKbn            : $("input[name=rdoZeiHyojiKbn]:checked").val()
 		   }
 	//asDebugShowMap(xDataMap);
 	$("#divMeisai").load
@@ -1614,6 +1619,7 @@ function asHanseihinMeisaiSearchAjax_CallBack(text, status) {
 '*	備考        : 無し
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by ishikawa
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 %>
 function asReset(vResetFlg) {
@@ -1649,8 +1655,9 @@ function asReset(vResetFlg) {
 	xValue = asGetCookieWithDefault("rdoSyokuzaiCode", "<%=P_CON_SEARCH_KUBUN_CODE_SINGLE%>");
 	$("input[name=rdoSyokuzaiCode]").val([xValue]);
 	xValue = asGetCookieWithDefault("selKensu", "<% = P_CON_MAX_COUNT_DEFAULT %>");
-
 	$("#selKensu").val([xValue]);
+	xValue = asGetCookieWithDefault("rdoZeiHyojiKbn", "<% = P_CON_ZEINUKI %>");
+	$("input[name=rdoZeiHyojiKbn]").val([xValue]);
 
 	$("#spanSyokuzaiShitei").html(' ');
 	$("#hidSyokuzaiShiteiCd").val('');

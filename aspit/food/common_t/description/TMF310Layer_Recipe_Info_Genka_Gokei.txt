@@ -1,0 +1,40 @@
+<div style="width:750px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1">
+		<div class="divTitleBox2">
+			<div class="divTitleBox3">
+				「原価/合計」の説明
+			</div>
+		</div>
+	</div>
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		メニューマスタと食材マスタの消費税率区分の設定が異なる場合、</BR>
+		原価更新後のメニュー合計金額とレシピマスタ画面の共通レシピ情報で表示される合計金額は一致しない場合が御座います。</BR>
+		</BR>
+		例）</BR>
+		□設定内容</BR>
+		◇検索条件</BR>
+		　税表示区分：税込</BR>
+		◇マスタ</BR>
+		　食材マスタ（食材A、食材B）：軽減税率(8%)</BR>
+		　メニューマスタ：標準税率(10%)</BR>
+		</BR>
+		■共通レシピ情報</BR>
+		・レシピマスタの共通レシピ画面では、各食材の消費税率区分の税率で消費税を計算</BR>
+		◆食材A</BR>
+		使用数量：2</BR>
+		単価：108 (税抜：100)</BR>
+		金額：216 (税抜：200)</BR>
+		◆食材B</BR>
+		使用数量：3</BR>
+		単価：216 (税抜：200)</BR>
+		金額：648 (税抜：600)</BR>
+		□合計：864 (税抜：800 軽減税率(8%)：0.08 消費税：800*0.08=64)</BR>
+		</BR>
+		■原価更新後メニュー情報</BR>
+		・原価更新では食材の税抜単価で計算された後、メニューの消費税率区分の税率で消費税を計算</BR>
+		原価：800 (税抜合計：800 標準税率(10%)：0.10 消費税：800*0.10=80)</BR>
+
+	</div>
+</div>

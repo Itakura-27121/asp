@@ -22,6 +22,7 @@ Response.Charset = "Shift_JIS"
 	Dim apintFirstSecondKbn
 	Dim apintWindowKbn				'ウィンドウ区分(0:ポップアップ 1:レイヤ)
 	Dim apMenuSiyoFlg
+	Dim apintZeiHyojiKbn            '税表示区分
 	
 	call asInitialize_SyokuzaiSearchDefault
 	
@@ -111,6 +112,7 @@ Sub asSyokuzaiSearchRequestSet
 '*	機能概要	: リクエスト値のセット
 '*	備考		:
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 	
 	aplngKigyoCd				= cfTryCLng(Trim(Session("wk_ComCd")), 0)
@@ -125,6 +127,7 @@ Sub asSyokuzaiSearchRequestSet
 	aplngTenpoCd  				= cfRequestToCStr("hidSelTenpoCd_SyokuzaiChange")
 	apMenuSiyoFlg 				= cfRequestToCInt("hidMenuSiyoFlg_SyokuzaiChange",0)
 	apintWindowKbn 				= 1
+	apintZeiHyojiKbn            = cfRequestToCInt("hidZeiHyojiKbn", 0)
 	
 	if apStrTaisyoBi = "" then
 		apStrTaisyoBi = cfRequestToCStr("hidTaisyobi_SyokuzaiChange")

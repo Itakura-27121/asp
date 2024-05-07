@@ -70,6 +70,7 @@ Sub asMeisaiHeader
 '*	機能概要	: 明細画面(ﾍｯﾀﾞｰ)
 '*	備考		:
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*  　　　　    : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 	Dim xIdx
 	Dim xPage				'現在ページ
@@ -96,6 +97,28 @@ Sub asMeisaiHeader
 	call asCreateJavascriptHtml_AjaxMeisai()
 %>
 
+<table width="100%">
+<tr>
+	<td></td>
+	<td></td>
+	<td class="cell_right">
+	<%Select Case apintPhase%>
+		<%Case P_CON_SHORI_MODE_MEISAI_TANITU,P_CON_SHORI_MODE_MEISAI_TRANSITION_TANITU%>
+			<%'単一画面より%>
+			<%If apintRecipePhase = P_CON_SHORI_MODE_MENU Then%>
+				<%'■■■ﾒﾆｭｰﾚｼﾋﾟ■■■%>
+				<%Select Case apintZeiHyojiKbn%>
+					<%Case 1%>
+						※売価・原価は税込で表示されています。
+					<%Case 2%>
+						※売価・原価は税抜で表示されています。
+				<%End Select%>
+			<%End If%>
+			
+	<%End Select%>
+	</td>
+</tr>
+</table>
 <table width="100%">
 <tr>
 	<td class="cell_left" width="180px">
@@ -168,6 +191,7 @@ Sub asMeisaiHeader
 <input type="hidden" id="hidGyotaiTenpoTransitionFlg"   name="hidGyotaiTenpoTransitionFlg"  value="<%= apintGyotaiTenpoTransitionFlg%>">
 <input type="hidden" id="hidWkUpdAfterUpdFlg"   		name="hidWkUpdAfterUpdFlg"  		value="0">
 <input type="hidden" id="hidWkUpdMenuCd"   				name="hidWkUpdMenuCd"  				value="">
+<input type="hidden" id="hidZeiHyojiKbn"   				name="hidZeiHyojiKbn"  				value="<%= apintZeiHyojiKbn%>">
 
 <%
 End Sub
@@ -600,6 +624,7 @@ Sub asRecipeChangeHtml
 '*	備考		:
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 17.1.11 No.16_059 レシピPJ(調理工程表) by 力久
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 	
 	'横幅設定
@@ -621,7 +646,7 @@ Sub asRecipeChangeHtml
 %>
 
 <div id="idRecipeChangeMeisai">
-
+	
 	<%'メッセージ表示部%>
 	<table align="center">
 	<tr>
@@ -642,6 +667,16 @@ Sub asRecipeChangeHtml
 	
 		<table align="center">
 		<%'変更前食材選択部%>
+		<tr>
+			<td class="cell_right">
+				<%Select Case apintZeiHyojiKbn%>
+					<%Case 1%>
+						※単価は税込で表示されています。
+					<%Case 2%>
+						※単価は税抜で表示されています。
+				<%End Select%>
+			</td>
+		</tr>
 		<tr>
 			<td>
 				<table width="<%=xTotalWidth%>px">
@@ -757,6 +792,7 @@ Sub asRecipeChangeHtml
 		<input type="hidden" id="hidKitenbi_SyokuzaiChange"             name="hidKitenbi_SyokuzaiChange"             value="<%=apstrKiten%>">
 		<input type="hidden" id="hidGetsudoTo_SyokuzaiChange"           name="hidGetsudoTo_SyokuzaiChange"           value="<%=apstrDateGetsudoTo%>">
 		<input type="hidden" id="hidTaisyobi_SyokuzaiChange"            name="hidTaisyobi_SyokuzaiChange"            value="<%=apStrTaisyoBi%>">
+		<input type="hidden" id="hidZeiHyojiKbn"                        name="hidZeiHyojiKbn"                        value="<%=apintZeiHyojiKbn%>">
 	
 	</div>
 	

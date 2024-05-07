@@ -24,6 +24,7 @@
 '*              : Rev 18.11.30 食材指定変更を業態側で更新後、店舗側で原価更新を実施しても更新されない不具合を修正 by 末永
 '*              : Rev 23.1.23  V2A9-490【保守対応】新メニュー部門選択時の不具合対応 help-8928 by 西野
 '*              : Rev 23.3.17  V2A9-557【保守対応】レシピマスタでエラーが表示される(help-9210) by 末永
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 
 	Dim aplngRecNum
@@ -53,6 +54,7 @@
 	Dim apselChuBunruiList			'選択中分類
 	
 	Dim apintMenuMeisai_MaxCount	'データ表示件数
+	Dim apintZeiHyojiKbn	        '税表示区分
 
 	Dim apTblUpdTaisyo()
 	Dim apintMeisaiPhase			  '明細ﾌｪｰｽﾞ（食材変更ボタン押下時ワークテーブル更新用/原価更新用）
@@ -460,6 +462,7 @@ Sub asRequestSet
 '*	備考		:
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by ishikawa
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 	Dim xYear
 	Dim xMonth
@@ -580,6 +583,7 @@ Sub asRequestSet
 	apstrSyokuzaiCodeMulti 		= cfRequestToCStr("hidSyokuzaiCodeMulti")
 	apstrSearchSyokuzaiNm		= cfRequestToCStrWithBASP("hidSearchSyokuzaiNm", objBASP)	
 	apstrSyokuzaiShiteiCd		= cfRequestToCStr("hidSyokuzaiShiteiCd")
+	apintZeiHyojiKbn		    = cfRequestToCInt("hidZeiHyojiKbn", 0)
 	'■食材変更
 	if cfRequestToCStr("hidBeforeSyokuzaiCd") <> "" then
 		apstrChangeBeforeSyokuzaiCd = cfRequestToCStr("hidBeforeSyokuzaiCd")
@@ -659,6 +663,7 @@ function afCreateWkTanitu
 '*	              (半製品レシピダウンロード)
 '*	                recipe_csvDownload.asp afSelectMeisai_SHORI_MODE_HANSEIHIN
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 Dim xSql
 Dim xParameterList
@@ -751,13 +756,35 @@ Dim xMenuBunrui2
 		xSql = xSql & "  AS 新食材数 "
 		
 		xSql = xSql & " ,ﾒﾆｭｰﾏｽﾀ.新旧区分 新区分 "
-		xSql = xSql & " ,ﾒﾆｭｰﾏｽﾀ.売価 "
-		xSql = xSql & " ,ﾒﾆｭｰﾏｽﾀ.原価 "
+		xSql = xSql & " ,CASE WHEN ? = 2 AND ﾒﾆｭｰﾏｽﾀ.消費税区分 = 1"
+		Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
+		xSql = xSql & "       THEN ﾒﾆｭｰﾏｽﾀ.売価 * 100 / (100 + (CASE WHEN ﾒﾆｭｰﾏｽﾀ.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END))"
+		xSql = xSql & "       WHEN ? = 1 AND ﾒﾆｭｰﾏｽﾀ.消費税区分 = 0"
+		Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
+		xSql = xSql & "       THEN ﾒﾆｭｰﾏｽﾀ.売価 * (100 + (CASE WHEN ﾒﾆｭｰﾏｽﾀ.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)) / 100"
+		xSql = xSql & "       ELSE ﾒﾆｭｰﾏｽﾀ.売価"
+		xSql = xSql & " END AS 売価"
+		xSql = xSql & " ,CASE WHEN ? = 2 AND ﾒﾆｭｰﾏｽﾀ.消費税区分 = 1"
+		Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
+		xSql = xSql & "       THEN ROUND(ﾒﾆｭｰﾏｽﾀ.原価 * 100 / (100 + (CASE WHEN ﾒﾆｭｰﾏｽﾀ.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)), 2)"
+		xSql = xSql & "       WHEN ? = 1 AND ﾒﾆｭｰﾏｽﾀ.消費税区分 = 0"
+		Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
+		xSql = xSql & "       THEN ROUND(ﾒﾆｭｰﾏｽﾀ.原価 * (100 + (CASE WHEN ﾒﾆｭｰﾏｽﾀ.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)) / 100, 2)"
+		xSql = xSql & "       ELSE ﾒﾆｭｰﾏｽﾀ.原価"
+		xSql = xSql & " END AS 原価"
 		xSql = xSql & " ,ﾒﾆｭｰﾏｽﾀ.原価率 "
 		xSql = xSql & " ,0 as 更新対象ﾌﾗｸﾞ "
 		xSql = xSql & " ,CASE WHEN M_企業修正.企業CD IS NULL THEN 9 "
 		xSql = xSql & "  ELSE (CASE WHEN M_ﾒﾆｭｰﾚｼﾋﾟ添付.企業CD IS NULL THEN 0 ELSE 1 END) END AS 添付存在ﾌﾗｸﾞ"
-		xSql = xSql & " FROM "
+		xSql = xSql & " FROM (SELECT CASE WHEN CAST(GETDATE() as date) >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+		xSql = xSql & "                   THEN M_ｺﾝﾄﾛｰﾙ.新軽減税率"
+		xSql = xSql & "                   ELSE M_ｺﾝﾄﾛｰﾙ.旧軽減税率"
+		xSql = xSql & "              END AS 軽減税率,"
+		xSql = xSql & "              CASE WHEN CAST(GETDATE() as date) >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+		xSql = xSql & "                   THEN M_ｺﾝﾄﾛｰﾙ.新消費税率"
+		xSql = xSql & "                   ELSE M_ｺﾝﾄﾛｰﾙ.旧消費税率"
+		xSql = xSql & "              END AS 消費税率"
+		xSql = xSql & "              FROM M_ｺﾝﾄﾛｰﾙ) AS M_ｺﾝﾄﾛｰﾙ_税率,"
 		xSql = xSql & " (SELECT 企業CD "
 		
 		If apMenuSiyoFlg = P_CON_GYOTAIMENU Then
@@ -789,6 +816,8 @@ Dim xMenuBunrui2
 		xSql = xSql & " ,CASE WHEN 新予約日 <> '9999/99/99' THEN case when 新予約日 <= ?"
 		Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
 		xSql = xSql & " THEN 1 ELSE 0 END ELSE 0 END AS 新旧区分 "
+		xSql = xSql & " ,消費税区分 "
+		xSql = xSql & " ,消費税率区分 "
 				
 		If apMenuSiyoFlg = P_CON_GYOTAIMENU Then
 		'業態メニュー
