@@ -15,6 +15,7 @@
 '*  更新履歴　　　: 2006/06/20 Ver 001 版数を001とする  by 山村
 '*                : 2017/04/06 Ver 17.4.6 DL件数チェック追加 by 樋野
 '*          　    : Rev 22.6.13  V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153）by 横尾
+'*          　    : Rev 24.5.7   V2A9-993 請求CSVダウンロードの楽楽明細連携用フォーマットの仕様に関して by 村山
 '************************************************************************
 %>
 <html>
@@ -126,6 +127,7 @@ function afMakeSQL()
 '*  更新履歴　: 2006/06/21 Ver 001 版数を001とする  by 山村
 '*            : 2007/03/20 Ver 7.3.20 エラーログ出力追加  by 飯塚
 '*            : 2017/04/06 Ver 17.4.6 DL件数チェック追加 by 樋野
+'*            : Rev 24.5.7 V2A9-993 請求CSVダウンロードの楽楽明細連携用フォーマットの仕様に関して by 村山
 '************************************************************************
 Dim xSql		'SQL文
 Dim xSql2		'DL件数取得SQL文
@@ -186,19 +188,31 @@ On error resume next
 	'WHERE文作成
 	xWhere=""	'初期化
 	for xIdx=0 to 4
+
+        Dim xReplaceJouken
+        'VD_請求書_楽楽明細_〇〇.請求対象月の場合はフォーマットする
+        if (apstrTblNm = "VD_請求書_楽楽明細_企業" or _
+            apstrTblNm = "VD_請求書_楽楽明細_仕入先" or _
+            apstrTblNm = "VD_請求書_楽楽明細_メーカー") and _
+            apstrWhere(0,xIdx) = "請求対象月" then
+            xReplaceJouken = "REPLACE (REPLACE (" & apstrWhere(0,xIdx) & ", '年', ''), '月', '')"
+        else
+            xReplaceJouken = apstrWhere(0,xIdx)
+        end if
+
 		if apstrWhere(0,xIdx)<>"" and (apstrWhere(2,xIdx)<>"" or apstrWhere(3,xIdx)<>"") then
 			if apstrWhere(1,xIdx)="0" then
 			'範囲指定
 				if apstrWhere(2,xIdx)<>"" then
-					xWhere = xWhere & " AND " & apstrWhere(0,xIdx) & " >= '" & apstrWhere(2,xIdx) & "'"
+					xWhere = xWhere & " AND " & xReplaceJouken & " >= '" & apstrWhere(2,xIdx) & "'"
 				end if
 				if apstrWhere(3,xIdx)<>"" then
-					xWhere = xWhere & " AND " & apstrWhere(0,xIdx) & " <= '" & apstrWhere(3,xIdx) & "'"
+					xWhere = xWhere & " AND " & xReplaceJouken & " <= '" & apstrWhere(3,xIdx) & "'"
 				end if
 			else
 			'値指定
 				if apstrWhere(2,xIdx)<>"" then
-					xWhere = xWhere & " AND " & apstrWhere(0,xIdx) & " IN ('" & Replace(apstrWhere(2,xIdx),",","','") & "')"
+					xWhere = xWhere & " AND " & xReplaceJouken & " IN ('" & Replace(apstrWhere(2,xIdx),",","','") & "')"
 				end if
 			end if
 		end if
