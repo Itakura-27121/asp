@@ -191,10 +191,10 @@ On error resume next
 
         Dim xReplaceJouken
         'VD_請求書_楽楽明細_〇〇.請求対象月の場合はフォーマットする
-        if (apstrTblNm = "VD_請求書_楽楽明細_企業" or _
-            apstrTblNm = "VD_請求書_楽楽明細_仕入先" or _
-            apstrTblNm = "VD_請求書_楽楽明細_メーカー") and _
-            apstrWhere(0,xIdx) = "請求対象月" then
+        if apstrWhere(0,xIdx) = "請求対象年月" and _
+        (apstrTblNm = "VD_請求書_楽楽明細_企業" or _
+        apstrTblNm = "VD_請求書_楽楽明細_仕入先" or _
+        apstrTblNm = "VD_請求書_楽楽明細_メーカー") then
             xReplaceJouken = "REPLACE (REPLACE (" & apstrWhere(0,xIdx) & ", '年', ''), '月', '')"
         else
             xReplaceJouken = apstrWhere(0,xIdx)
