@@ -228,6 +228,11 @@ Sub asCreateDLJyokenJavascript()
             $("#hidFcOwnerFlg").val(apResultDLPatternInfo.intFcOwnerFlg);
             //店舗セレクト表示フラグ
             $("#hidTenpoFlg").val(apResultDLPatternInfo.intTenpoFlg);
+            //請求書システム承認データ抽出表示フラグ
+             //請求書ｼｽﾃﾑ承認済ﾃﾞｰﾀ抽出表示ﾌﾗｸﾞ= 1 のダウンロードパターン
+            $("#hidSeikyusyoTyusyutsuFlg").val(apResultDLPatternInfo.intSeikyusyoSystemSyoninzumiDataTyusyutsuHyoziFlg);
+             //請求書発行システムのモジュールを利用するユーザが存在する企業のユーザ
+            $("#hidModuleUserKigyoFlg").val(apResultDLPatternInfo.intModuleUserKigyo_Setting);
 
             if (apResultDLPatternInfo.intShiiresakiFlg == "1") { 
                 $("#idAreaShiiresakiSelect").show();
@@ -276,6 +281,58 @@ Sub asCreateDLJyokenJavascript()
             } else {
                 $("#chkSelectTenpo_Reverse").prop("checked", false);
             }
+            //事業者区分
+            if (apResultDLPatternInfo.intCheck_ZigyosyaKbn == "0") {
+                $("#chkZigyosyaKbnMisettei").prop("checked", true);
+                $("#chkZigyosyaKbnKazei").prop("checked", false);
+                $("#chkZigyosyaKbnMenzei").prop("checked", false);
+            } else if (apResultDLPatternInfo.intCheck_ZigyosyaKbn == "1") {
+                $("#chkZigyosyaKbnMisettei").prop("checked", false);
+                $("#chkZigyosyaKbnKazei").prop("checked", true);
+                $("#chkZigyosyaKbnMenzei").prop("checked", false);
+            } else if (apResultDLPatternInfo.intCheck_ZigyosyaKbn == "2") {
+                $("#chkZigyosyaKbnMisettei").prop("checked", false);
+                $("#chkZigyosyaKbnKazei").prop("checked", false);
+                $("#chkZigyosyaKbnMenzei").prop("checked", true);
+            } else if (apResultDLPatternInfo.intCheck_ZigyosyaKbn == "0,1") {
+                $("#chkZigyosyaKbnMisettei").prop("checked", true);
+                $("#chkZigyosyaKbnKazei").prop("checked", true);
+                $("#chkZigyosyaKbnMenzei").prop("checked", false);
+            } else if (apResultDLPatternInfo.intCheck_ZigyosyaKbn == "0,2") {
+                $("#chkZigyosyaKbnMisettei").prop("checked", true);
+                $("#chkZigyosyaKbnKazei").prop("checked", false);
+                $("#chkZigyosyaKbnMenzei").prop("checked", true);
+            } else if (apResultDLPatternInfo.intCheck_ZigyosyaKbn == "1,2") {
+                $("#chkZigyosyaKbnMisettei").prop("checked", false);
+                $("#chkZigyosyaKbnKazei").prop("checked", true);
+                $("#chkZigyosyaKbnMenzei").prop("checked", true);
+            } else if (apResultDLPatternInfo.intCheck_ZigyosyaKbn == "0,1,2") {
+                $("#chkZigyosyaKbnMisettei").prop("checked", true);
+                $("#chkZigyosyaKbnKazei").prop("checked", true);
+                $("#chkZigyosyaKbnMenzei").prop("checked", true);
+            } else {
+                $("#chkZigyosyaKbnMisettei").prop("checked", false);
+                $("#chkZigyosyaKbnKazei").prop("checked", false);
+                $("#chkZigyosyaKbnMenzei").prop("checked", false);
+            }
+            //事業者登録番号（登録有り）
+            if (apResultDLPatternInfo.intCheck_ZigyosyaNbAri == "1") {
+                $("#chkZigyosyaTorokuNbAri").prop("checked", true);
+            } else {
+                $("#chkZigyosyaTorokuNbAri").prop("checked", false);
+            }
+            //事業者登録番号（登録無し）
+            if (apResultDLPatternInfo.intCheck_ZigyosyaNbNashi == "1") {
+                $("#chkZigyosyaTorokuNbNashi").prop("checked", true);
+            } else {
+                $("#chkZigyosyaTorokuNbNashi").prop("checked", false);
+            }
+            //請求書システム承認データ抽出
+            if (apResultDLPatternInfo.intCheck_SeikyuTyusyutsu == "1") {
+                $("#chkSeikyusyoTyusyutsu").prop("checked", true);
+            } else {
+                $("#chkSeikyusyoTyusyutsu").prop("checked", false);
+            }
             //店舗セレクト
             if (apResultDLPatternInfo.intTenpoFlg == "1") { 
                 $("#idAreaTenpoSelect").show();
@@ -287,20 +344,20 @@ Sub asCreateDLJyokenJavascript()
             } else {
                 $("#idAreaTenpoSelect").hide();
             }
-            //事業者区分
+            //事業者区分の表示制御
             if (apResultDLPatternInfo.intShiiresakiFlg == 1) {
                 $("#idAreaZigyosyaKbn").show();
             } else {
                 $("#idAreaZigyosyaKbn").hide();
             }
-            //事業者登録番号
+            //事業者登録番号の表示制御
             if (apResultDLPatternInfo.intShiiresakiFlg == 1) {
-                $("#idAreaZigyosyaTorokuBango").show();
+                $("#idAreaZigyosyaTorokuNb").show();
             } else {
-                $("#idAreaZigyosyaTorokuBango").hide();
+                $("#idAreaZigyosyaTorokuNb").hide();
             }
-            //請求書システム承認済データ抽出
-            if (apResultDLPatternInfo.intSeikyusyoSystemSyoninzumiDataTyusyutsuHyoziFlg == 1 && apResultDLPatternInfo.intModuleUserKigyo_Setting >= 1) {
+            //請求書システム承認済データ抽出の表示制御
+            if (apResultDLPatternInfo.intSeikyusyoSystemSyoninzumiDataTyusyutsuHyoziFlg == 1 && frmJyoken.hidModuleUserKigyoSetting.value >= 1) {
                 $("#idAreaSeikyusyoTyusyutsu").show();
             } else {
                 $("#idAreaSeikyusyoTyusyutsu").hide();
@@ -503,6 +560,16 @@ Sub asCreateDLJyokenJavascript()
         // 『店舗チェック』
     if ( $("#idTenpoSelector").val() == null ) {
         alert("店舗を選択してください。");
+        return false;
+    }
+        //『事業者区分チェック』
+    if (apResultDLPatternInfo.intShiiresakiFlg == 1 && $("input[name=chkZigyosyaKbn]:checked").val() == null) {
+        alert("事業者区分のチェックは1つ以上選択してください。");
+        return false;
+    }
+        //『事業者登録番号チェック』
+    if (apResultDLPatternInfo.intShiiresakiFlg == 1 && $("input[name=chkZigyosyaTorokuNbAri]:checked").val() == null && $("input[name=chkZigyosyaTorokuNbNashi]:checked").val() == null) {
+        alert("事業者登録番号のチェックは1つ以上選択してください。");
         return false;
     }
         // チェックOK

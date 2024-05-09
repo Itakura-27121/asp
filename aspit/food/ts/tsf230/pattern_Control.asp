@@ -1757,6 +1757,9 @@ Function afInsertWorkPatternSearchData()
 	xStr = xStr & ",[対象仕入先選択区分]"
 	xStr = xStr & ",[対象FC企業選択区分]"
 	xStr = xStr & ",[対象店舗選択区分]"
+    'xStr = xStr & ",[事業者区分]"
+    xStr = xStr & ",[事業者登録番号有]"
+    xStr = xStr & ",[請求書システム承認済データ抽出]"
 
 	xStr = xStr & ") VALUES ("
 	xStr = xStr & " ?"
@@ -1783,6 +1786,12 @@ Function afInsertWorkPatternSearchData()
 	Call xParameterList.AddNumeric(cfNullToZero(Request("chkSelectFcOwner_Reverse")),1,0)	'対象FC企業選択区分
 	xStr = xStr & ",?"
 	Call xParameterList.AddNumeric(cfNullToZero(Request("chkSelectTenpo_Reverse")),1,0)	'対象店舗選択区分
+    'xStr = xStr & ",?"
+	'Call xParameterList.AddNumeric(cfNullToZero(Request("chkZigyosyaKbn")),1,0)	'事業者区分
+    xStr = xStr & ",?"
+	Call xParameterList.AddNumeric(cfNullToZero(Request("chkZigyosyaTorokuNbAri")),1,0)	'事業者登録番号有
+    xStr = xStr & ",?"
+	Call xParameterList.AddNumeric(cfNullToZero(Request("chkSeikyusyoTyusyutsu")),1,0)	'請求書システム承認データ抽出
 	xStr = xStr & ")"
 	
     'INSERT実行
@@ -2769,19 +2778,20 @@ Function afGetModuleUserKigyo()
     'SQL文
     xSql = ""
     xSql = xSql & " SELECT COUNT(*) FROM [M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ] WITH(NOLOCK) " 
-    xSql = xSql & " LEFT JOIN [M_ﾒﾆｭｰ管理] ON [M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ].[ﾒﾆｭｰ番号] = [M_ﾒﾆｭｰ管理].[ﾒﾆｭｰ番号] "
-    xSql = xSql & " LEFT JOIN [M_ユーザ]  ON [M_ﾒﾆｭｰ管理].[企業CD] = [M_ユーザ].[企業CD] AND [M_ﾒﾆｭｰ管理].[ﾕｰｻﾞID] = [M_ユーザ].[ﾕｰｻﾞID] "           
-    xSql = xSql & " WHERE [M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ].[ｼｽﾃﾑID] = " & P_CON_SEIKYUSYSTEMMODULE 
-    xSql = xSql & "   AND [M_ﾒﾆｭｰ管理].[企業CD] = ? "
-    xSql = xSql & "   AND [M_ユーザ].[利用者区分] IN (3,4) "
+    xSql = xSql & "   LEFT JOIN [M_ﾒﾆｭｰ管理] "
+    xSql = xSql & "     ON [M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ].[ﾒﾆｭｰ番号] = [M_ﾒﾆｭｰ管理].[ﾒﾆｭｰ番号] "
+    xSql = xSql & "   LEFT JOIN [M_ユーザ] "
+    xSql = xSql & "     ON [M_ﾒﾆｭｰ管理].[企業CD] = [M_ユーザ].[企業CD] "
+    xSql = xSql & "     AND [M_ﾒﾆｭｰ管理].[ﾕｰｻﾞID] = [M_ユーザ].[ﾕｰｻﾞID] "           
+    xSql = xSql & "   WHERE [M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ].[ｼｽﾃﾑID] = " & P_CON_SEIKYUSYSTEMMODULE 
+    xSql = xSql & "     AND [M_ﾒﾆｭｰ管理].[企業CD] = ? "
+    xSql = xSql & "     AND [M_ユーザ].[利用者区分] IN (3,4) "
     Call xParameterList.AddNumeric(xLogonKigyoCd,8,0)   '企業CD
     
     xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, apModuleUserKigyo_Setting, "afGetModuleUserKigyo(pattern_redisplay_Ajax.asp)", P_CON_LOG_NAME, apblnDegugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
-    
-    Case SQL_DATA_NONE
-        Erase apModuleUserKigyo_Setting
+
     Case Else
         'SQL_NG
 		Set xParameterList = Nothing

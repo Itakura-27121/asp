@@ -119,6 +119,7 @@ Function afInsertDLJyokenToWorkTable()
 '*  備考　　　:
 '*    更新履歴  : Rev 11.11.8  新規作成 by 高木
 '*              : Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*              : Rev 24.4.19  V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 鶴丸
 '************************************************************************
     Dim xSql
     Dim xTempCnt
@@ -322,6 +323,10 @@ On Error Resume Next
     xSql = xSql & "     , 対象仕入先選択区分"
     xSql = xSql & "     , 対象FC企業選択区分"
     xSql = xSql & "     , 対象店舗選択区分"
+    xSql = xSql & "     , 事業者区分"
+    xSql = xSql & "     , 事業者登録番号有"
+    xSql = xSql & "     , 事業者登録番号無"
+    xSql = xSql & "     , 請求書システム承認済データ抽出"
     xSql = xSql & "     , 機能区分"
     xSql = xSql & "     ) "
     xSql = xSql & "VALUES "
@@ -382,6 +387,26 @@ On Error Resume Next
     xSql = xSql & "     , " & cfNullToZero(Trim(CStr(Request("chkSelectFCOwner_Reverse"))))
     '▽ 対象店舗選択区分
     xSql = xSql & "     , " & cfNullToZero(Trim(CStr(Request("chkSelectTenpo_Reverse"))))
+    '▽ 事業者区分
+    If apintShiiresakiDispFlg = 1 Then
+        xSql = xSql & "     , '" & Trim(Replace(CStr(Request("chkZigyosyaKbn"))," ","")) & "'"
+    Else
+        xSql = xSql & "     , '0,1,2'"
+    End If
+    '▽ 事業者登録番号（登録有り）
+    If apintShiiresakiDispFlg = 1 Then
+        xSql = xSql & "     , " & cfNullToZero(Trim(CStr(Request("chkZigyosyaTorokuNbAri"))))
+    Else
+        xSql = xSql & "     , 1"
+    End If
+    '▽ 事業者登録番号（登録無し）
+    If apintShiiresakiDispFlg = 1 Then
+        xSql = xSql & "     , " & cfNullToZero(Trim(CStr(Request("chkZigyosyaTorokuNbNashi"))))
+    Else
+        xSql = xSql & "     , 1"
+    End If
+    '▽ 請求書システム承認データ抽出
+        xSql = xSql & "     , " & cfNullToZero(Trim(CStr(Request("chkSeikyusyoTyusyutsu"))))
     '▽ 機能区分
     xSql = xSql & "     , " & Right(Session("PROCID"), 1)
     xSql = xSql & "     ) "
@@ -681,6 +706,7 @@ Function afGetSelFCSorCode(ByRef rSelFCList)
 '*  備考        : 
 '*  更新履歴    : Rev 11.11.10 新規作成 By 高木
 '*              : Rev 17.6.6   No.17_003 会計連携ダウンロードの項目追加 by 力久
+'*              : Rev 24.4.19  V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 鶴丸
 '************************************************************************
 Dim xSql
 Dim xTempTbl()
@@ -936,6 +962,67 @@ Function afGetDispInfo_Tenpo()
 
 End Function
 
+'表示文字列取得 ⇒⇒⇒ 事業者区分
+Function afGetDispInfo_ZigyosyaKbn()
+
+    afGetDispInfo_ZigyosyaKbn = ""
+
+    Select Case Trim(CStr(Request("chkZigyosyaKbn")))
+        Case "0"
+            afGetDispInfo_ZigyosyaKbn = "未設定"
+        Case "1"
+            afGetDispInfo_ZigyosyaKbn = "課税事業者"
+        Case "2"
+            afGetDispInfo_ZigyosyaKbn = "免税事業者"
+        Case "0, 1"
+            afGetDispInfo_ZigyosyaKbn = "未設定、課税事業者"
+        Case "0, 2"
+            afGetDispInfo_ZigyosyaKbn = "未設定、免税事業者"
+        Case "1, 2"
+            afGetDispInfo_ZigyosyaKbn = "課税事業者、免税事業者"
+        Case "0, 1, 2"
+            afGetDispInfo_ZigyosyaKbn = " 未設定、課税事業者、免税事業者"
+    End Select
+
+End Function
+
+'表示文字列取得 ⇒⇒⇒ 事業者登録番号
+Function afGetDispInfo_ZigyosyaTorokuNb()
+
+    afGetDispInfo_ZigyosyaTorokuNb = ""
+
+    Select Case Trim(CStr(Request("chkZigyosyaTorokuNbAri")))
+        Case "0"
+            afGetDispInfo_ZigyosyaTorokuNb = ""
+        Case "1"
+            afGetDispInfo_ZigyosyaTorokuNb = "登録有り"
+    End Select
+
+    Select Case Trim(CStr(Request("chkZigyosyaTorokuNbNashi")))
+        Case "0"
+            afGetDispInfo_ZigyosyaTorokuNb = ""
+        Case "1"
+            afGetDispInfo_ZigyosyaTorokuNb = "登録無し"
+             If Trim(CStr(Request("chkZigyosyaTorokuNbAri"))) = "1" Then
+               afGetDispInfo_ZigyosyaTorokuNb = "登録有り、登録無し"
+             End If
+    End Select
+
+End Function
+
+'表示文字列取得 ⇒⇒⇒ 請求書システム承認済データ抽出
+Function afGetDispInfo_SeikyusyoTyusyutsu()
+
+    afGetDispInfo_SeikyusyoTyusyutsu = ""
+
+    Select Case Trim(CStr(Request("chkSeikyusyoTyusyutsu")))
+        Case "1"
+            afGetDispInfo_SeikyusyoTyusyutsu = "請求書システム承認済データのみを抽出する"
+        Case ELSE
+            afGetDispInfo_SeikyusyoTyusyutsu = "選択なし"
+    End Select
+
+End Function
 
 Function afExistsPatternInfo(ByRef rPatternFlg)
 '************************************************************************
@@ -986,6 +1073,55 @@ Function afExistsPatternInfo(ByRef rPatternFlg)
     Set xParameterList = Nothing
     
     afExistsPatternInfo = True    
+End Function
+
+Function afGetModuleUserKigyo()
+'************************************************************************
+'*  関数名      : Function afGetModuleUserKigyo
+'*  機能概要    : M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ、M_ﾒﾆｭｰ管理、M_ユーザより必要情報を取得
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 24.4.19  V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 鶴丸
+'************************************************************************
+
+    Dim xSql
+    Dim xParameterList
+    Dim xResultCode
+    Dim xLogonKigyoCd
+    'パラメータ取得
+    xLogonKigyoCd		= Session("wk_ComCd")
+    
+    afGetModuleUserKigyo = False
+    
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & " SELECT COUNT(*) FROM [M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ] WITH(NOLOCK) " 
+    xSql = xSql & "   LEFT JOIN [M_ﾒﾆｭｰ管理] "
+    xSql = xSql & "     ON [M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ].[ﾒﾆｭｰ番号] = [M_ﾒﾆｭｰ管理].[ﾒﾆｭｰ番号] "
+    xSql = xSql & "   LEFT JOIN [M_ユーザ] "
+    xSql = xSql & "     ON [M_ﾒﾆｭｰ管理].[企業CD] = [M_ユーザ].[企業CD] "
+    xSql = xSql & "     AND [M_ﾒﾆｭｰ管理].[ﾕｰｻﾞID] = [M_ユーザ].[ﾕｰｻﾞID] "           
+    xSql = xSql & "   WHERE [M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ].[ｼｽﾃﾑID] = " & P_CON_SEIKYUSYSTEMMODULE 
+    xSql = xSql & "     AND [M_ﾒﾆｭｰ管理].[企業CD] = ? "
+    xSql = xSql & "     AND [M_ユーザ].[利用者区分] IN (3,4) "
+    Call xParameterList.AddNumeric(xLogonKigyoCd,8,0)   '企業CD
+    
+    xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, apModuleUserKigyo_Setting, "afGetModuleUserKigyo(download_Control.asp)", P_CON_LOG_NAME, apblnDegugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+
+    Case Else
+        'SQL_NG
+		Set xParameterList = Nothing
+        Exit Function
+    End Select
+
+    Set xParameterList = Nothing
+
+    afGetModuleUserKigyo = True
+    
 End Function
 
 %>

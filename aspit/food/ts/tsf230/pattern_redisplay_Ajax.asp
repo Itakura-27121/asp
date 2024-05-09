@@ -90,7 +90,6 @@ Sub asMain_registLayer()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 15.5.21 新規作成 by 末永
-'*              : Rev 24.4.19  V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 鶴丸
 '************************************************************************
     
     '--------------------------------------------------------
@@ -109,14 +108,6 @@ Sub asMain_registLayer()
 		Exit Sub
 	End If
 
-    '--------------------------------------------------------
-    ' M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ、M_ﾒﾆｭｰ管理、M_ユーザより必要情報を取得
-    '--------------------------------------------------------
-	If Not afGetModuleUserKigyo() Then
-		apintResultCode = G_CON_RESULT_CODE_NG
-		Exit Sub
-	End If
-    
     '--------------------------------------------------------
     ' 検索条件を取得
     '--------------------------------------------------------
@@ -184,52 +175,6 @@ Function afGetControlFlg()
 
 End Function
 
-Function afGetModuleUserKigyo()
-'************************************************************************
-'*  関数名      : Function afGetModuleUserKigyo
-'*  機能概要    : M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ、M_ﾒﾆｭｰ管理、M_ユーザより必要情報を取得
-'*  引数        : 無し
-'*  戻り値      : True:正常時、False:異常時
-'*  備考        :
-'*  更新履歴    : Rev 24.4.19  V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 鶴丸
-'************************************************************************
-
-    Dim xSql
-    Dim xParameterList
-    Dim xResultCode
-    
-    afGetModuleUserKigyo = False
-    
-    Set xParameterList = New ParameterList
-    'SQL文
-    xSql = ""
-    xSql = xSql & " SELECT COUNT(*) FROM [M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ] WITH(NOLOCK) " 
-    xSql = xSql & " LEFT JOIN [M_ﾒﾆｭｰ管理] ON [M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ].[ﾒﾆｭｰ番号] = [M_ﾒﾆｭｰ管理].[ﾒﾆｭｰ番号] "
-    xSql = xSql & " LEFT JOIN [M_ユーザ]  ON [M_ﾒﾆｭｰ管理].[企業CD] = [M_ユーザ].[企業CD] AND [M_ﾒﾆｭｰ管理].[ﾕｰｻﾞID] = [M_ユーザ].[ﾕｰｻﾞID] "           
-    xSql = xSql & " WHERE [M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ].[ｼｽﾃﾑID] = " & P_CON_SEIKYUSYSTEMMODULE 
-    xSql = xSql & "   AND [M_ﾒﾆｭｰ管理].[企業CD] = ? "
-    xSql = xSql & "   AND [M_ユーザ].[利用者区分] IN (3,4) "
-    Call xParameterList.AddNumeric(xLogonKigyoCd,8,0)   '企業CD
-    
-    xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, apModuleUserKigyo_Setting, "afGetModuleUserKigyo(pattern_redisplay_Ajax.asp)", apstrLogName, apblnDegugMode)
-    Select Case xResultCode
-    Case SQL_SUCCESS
-    
-    Case SQL_DATA_NONE
-        Erase apModuleUserKigyo_Setting
-    Case Else
-        'SQL_NG
-		Set xParameterList = Nothing
-		apintResultCode = G_CON_RESULT_CODE_NG
-        Exit Function
-    End Select
-
-    Set xParameterList = Nothing
-
-    afGetModuleUserKigyo = True
-    
-End Function
-
 Function afGetKensakuJoken()
 '************************************************************************
 '*  関数名      : Sub afGetKensakuJoken()
@@ -237,6 +182,7 @@ Function afGetKensakuJoken()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 15.6.18 新規作成 by 末永
+'*              : Rev 24.4.19  V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 鶴丸
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -254,6 +200,10 @@ Function afGetKensakuJoken()
 	xSql = xSql & ",M_会計連携DLﾊﾟﾀｰﾝ抽出条件.対象仕入先選択区分"
 	xSql = xSql & ",M_会計連携DLﾊﾟﾀｰﾝ抽出条件.対象FC企業選択区分"
 	xSql = xSql & ",M_会計連携DLﾊﾟﾀｰﾝ抽出条件.対象店舗選択区分"
+    xSql = xSql & ",M_会計連携DLﾊﾟﾀｰﾝ抽出条件.事業者区分"
+    xSql = xSql & ",M_会計連携DLﾊﾟﾀｰﾝ抽出条件.事業者登録番号有"
+    xSql = xSql & ",M_会計連携DLﾊﾟﾀｰﾝ抽出条件.事業者登録番号無"
+    xSql = xSql & ",M_会計連携DLﾊﾟﾀｰﾝ抽出条件.請求書システム承認済データ抽出"
 	xSql = xSql & ",REPLACE(RTRIM((SELECT RIGHT('00000000' + LTRIM(STR(選択仕入先CD)),8) + ' '"
 	xSql = xSql & "		FROM M_会計連携DLﾊﾟﾀｰﾝ対象仕入先"
 	xSql = xSql & "		WHERE M_会計連携DLﾊﾟﾀｰﾝ対象仕入先.企業CD = M_会計連携DLﾊﾟﾀｰﾝ.企業CD"
@@ -330,16 +280,19 @@ Sub asCreateJSON()
 ,"intFcOwnerFlg"			: "<% cwStr(apintFcOwnerFlg) %>"
 ,"intTenpoFlg"				: "<% cwStr(apintTenpoFlg) %>"
 ,"intSeikyusyoSystemSyoninzumiDataTyusyutsuHyoziFlg" : "<% cwStr(apintSeikyusyoSystemSyoninzumiDataTyusyutsuHyoziFlg) %>"
-,"intModuleUserKigyo_Setting": "<% cwStr(apModuleUserKigyo_Setting) %>"
 ,"strDLFileName"			: "<% cwStr(aparrJokenTbl(0,0)) %>"
 ,"intAsshukuKbn"			: "<% cwStr(cfNullToDefault(cfIIf(aparrJokenTbl(1,0) = "2","3",aparrJokenTbl(1,0)),"3")) %>"
 ,"intKeihiKbn"				: "<% cwStr(cfNullToDefault(aparrJokenTbl(2,0),"9")) %>"
 ,"intSelectKbn_Shiiresaki"	: "<% cwStr(cfNullToDefault(aparrJokenTbl(3,0),"0")) %>"
 ,"intSelectKbn_FcOwner"		: "<% cwStr(cfNullToDefault(aparrJokenTbl(4,0),"0")) %>"
 ,"intSelectKbn_Tenpo"		: "<% cwStr(cfNullToDefault(aparrJokenTbl(5,0),"0")) %>"
-,"strShiiresakiCdList"		: "<% cwStr(cfNullToDefault(aparrJokenTbl(6,0),"0")) %>"
-,"strFcOwnerCdList"			: "<% cwStr(cfNullToDefault(aparrJokenTbl(7,0),"0")) %>"
-,"strTenpoCdList"			: "<% cwStr(cfNullToDefault(aparrJokenTbl(8,0),"0")) %>"
+,"intCheck_ZigyosyaKbn" 	: "<% cwStr(cfNullToDefault(aparrJokenTbl(6,0),"0,1,2")) %>"
+,"intCheck_ZigyosyaNbAri" 	: "<% cwStr(cfNullToDefault(aparrJokenTbl(7,0),"1")) %>"
+,"intCheck_ZigyosyaNbNashi" : "<% cwStr(cfNullToDefault(aparrJokenTbl(8,0),"1")) %>"
+,"intCheck_SeikyuTyusyutsu"	: "<% cwStr(cfNullToDefault(aparrJokenTbl(9,0),"0")) %>"
+,"strShiiresakiCdList"		: "<% cwStr(cfNullToDefault(aparrJokenTbl(10,0),"0")) %>"
+,"strFcOwnerCdList"			: "<% cwStr(cfNullToDefault(aparrJokenTbl(11,0),"0")) %>"
+,"strTenpoCdList"			: "<% cwStr(cfNullToDefault(aparrJokenTbl(12,0),"0")) %>"
 ,"intReturnFlg"				: "<% cwStr(apRequestDataMap.GetInt("intReturnFlg",0)) %>"
 }
 <%

@@ -40,17 +40,16 @@ Const P_CON_DATA_SOURCE_MEISAI = 0   '支払明細
 Const P_CON_DATA_SOURCE_TICKET = 1   'チケット
 
 '事業者区分
-Const P_CON_ZIGYOSYA_KBN_MISETTEI = "0" '未設定
-Const P_CON_ZIGYOSYA_KBN_KAZEI    = "1" '課税事業者
-Const P_CON_ZIGYOSYA_KBN_MENZEI   = "2" '免税事業者
+Const P_CON_ZIGYOSYA_KBN_MISETTEI = 0 '未設定
+Const P_CON_ZIGYOSYA_KBN_KAZEI    = 1 '課税事業者
+Const P_CON_ZIGYOSYA_KBN_MENZEI   = 2 '免税事業者
 
 '事業者登録番号
-Const P_CON_ZIGYOSYA_TOROKUARI_CHECK = 0   '登録有り
-Const P_CON_ZIGYOSYA_TOROKUNASHI_CHECK = 1 '登録無し
-
+Const P_CON_ZIGYOSYA_NUMBER_ARI   = 1 '登録有り
+Const P_CON_ZIGYOSYA_NUMBER_NASHI = 1 '登録無し
 
 '請求書システム承認データ抽出
-Const P_CON_SEIKYUSYO_SYONINDATA_TYUSYUTSU = 1 '請求書システム承認済データのみ抽出する
+Const P_CON_SEIKYUSYO_TYUSYUTSU = 1 '請求書システム承認データ抽出
 
 'M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀのｼｽﾃﾑID
 Const P_CON_SEIKYUSYSTEMMODULE = 29  '請求システムのモジュール
@@ -93,8 +92,6 @@ Dim apstrDetail				'詳細
 
 Dim apintTenpoKbn
 apintTenpoKbn = G_CON_TENPO_KBN_ALL
-
-Dim apModuleUserKigyo_Setting '請求書発行システムのモジュールを利用するユーザが存在する企業のユーザ数取得用
 
 Dim apblnDegugMode			'デバッグモード
 
