@@ -52,6 +52,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '*              : Rev 21.8.12  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾
 '*              : Rev 21.12.1  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21&23 by 吉村
+'*              : Rev 24.5.9   【保守対応】 help-11487 【週間発注入力】入力ができない日がある by 森口
 '************************************************************************
     '■変数宣言
     Dim apProcessingResult                                      '処理結果(P_CON_AJAX_RESULT_～～が格納される)
@@ -4236,7 +4237,7 @@ $(function () {
         <%'スマートフォン・タブレットの場合'%>
         //数値入力用InputNumberの紐付設定
         var MAX_IDX_Y = <% = UBound(aparrMeisaiData,2) + 1 %>
-        var MAX_IDX_X = <% = UBound(aparrHatchuHyojiKomoku,2) + 1 %>
+        var MAX_IDX_X = 7
         apInputNumber.clearInput();
         for (var xIdx_Y = 0; xIdx_Y < MAX_IDX_Y; xIdx_Y++) {
             for (var xIdx_X = 0; xIdx_X < MAX_IDX_X; xIdx_X++) {
