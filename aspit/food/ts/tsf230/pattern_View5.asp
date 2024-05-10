@@ -62,6 +62,14 @@ Dim xTenpoList
 Dim xShireReverseFlg
 Dim xFcReverseFlg
 Dim xTenpoReverseFlg
+
+Dim xZigyosyaKbnMisettei
+Dim xZigyosyaKbnKazei
+Dim xZigyosyaKbnMenzei
+Dim xZigyosyaTorokuNbAri
+Dim xZigyosyaTorokuNbNashi
+Dim xSeikyusyoTyusyutsu
+
 Dim xIdx
 Dim xIdx2
 Dim xZipFlg
@@ -95,6 +103,12 @@ Dim xTsvFlg
 		xShireReverseFlg	= "0"
 		xFcReverseFlg		= "0"
 		xTenpoReverseFlg	= "0"
+		xZigyosyaKbnMisettei= "0"
+		xZigyosyaKbnKazei	= "1"
+		xZigyosyaKbnMenzei	= "2"
+		xZigyosyaTorokuNbAri	= "1"
+		xZigyosyaTorokuNbNashi	= "1"
+		xSeikyusyoTyusyutsu	= "0"
 	Else
 		xKeihiKbn			= CInt(apSearchConfigListTbl(0,0))
 		xShireList			= apSearchConfigListTbl(1,0)
@@ -103,6 +117,12 @@ Dim xTsvFlg
 		xShireReverseFlg	= apSearchConfigListTbl(4,0)
 		xFcReverseFlg		= apSearchConfigListTbl(5,0)
 		xTenpoReverseFlg	= apSearchConfigListTbl(6,0)
+		xZigyosyaKbnMisettei	= cfIIf(Instr(apSearchConfigListTbl(7,0),P_CON_ZIGYOSYA_KBN_MISETTEI) > 0 ,P_CON_ZIGYOSYA_KBN_MISETTEI,"")
+		xZigyosyaKbnKazei	= cfIIf(Instr(apSearchConfigListTbl(7,0),P_CON_ZIGYOSYA_KBN_KAZEI) > 0 ,P_CON_ZIGYOSYA_KBN_KAZEI,"")
+		xZigyosyaKbnMenzei	= cfIIf(Instr(apSearchConfigListTbl(7,0),P_CON_ZIGYOSYA_KBN_MENZEI) > 0 ,P_CON_ZIGYOSYA_KBN_MENZEI,"")
+		xZigyosyaTorokuNbAri	= apSearchConfigListTbl(8,0)
+		xZigyosyaTorokuNbNashi	= apSearchConfigListTbl(9,0)
+		xSeikyusyoTyusyutsu	= apSearchConfigListTbl(10,0)
 	End If
 
 	If apstrMessage <> "" Then
@@ -229,11 +249,11 @@ Dim xTsvFlg
 				事業者区分
 			</td>
 			<td class="cell_field">
-                <input type="checkbox" name="chkZigyosyaKbn" id="chkZigyosyaKbnMisettei" value="<%= P_CON_ZIGYOSYA_KBN_MISETTEI %>" checked>
+                <input type="checkbox" name="chkZigyosyaKbn" id="chkZigyosyaKbnMisettei" value="<%= P_CON_ZIGYOSYA_KBN_MISETTEI %>"  <% = cfCompareToChecked(xZigyosyaKbnMisettei, "0") %>>
                 <label for="chkZigyosyaKbnMisettei">未設定</label>
-                <input type="checkbox" name="chkZigyosyaKbn" id="chkZigyosyaKbnKazei" value="<%= P_CON_ZIGYOSYA_KBN_KAZEI %>" checked>
+                <input type="checkbox" name="chkZigyosyaKbn" id="chkZigyosyaKbnKazei" value="<%= P_CON_ZIGYOSYA_KBN_KAZEI %>"  <% = cfCompareToChecked(xZigyosyaKbnKazei, "1") %>>
                 <label for="chkZigyosyaKbnKazei">課税事業者</label>
-                <input type="checkbox" name="chkZigyosyaKbn" id="chkZigyosyaKbnMenzei" value="<%= P_CON_ZIGYOSYA_KBN_MENZEI %>" checked>
+                <input type="checkbox" name="chkZigyosyaKbn" id="chkZigyosyaKbnMenzei" value="<%= P_CON_ZIGYOSYA_KBN_MENZEI %>"  <% = cfCompareToChecked(xZigyosyaKbnMenzei, "2") %>>
                 <label for="chkZigyosyaKbnMenzei">免税事業者</label>
             </td>
 		</tr>
@@ -242,9 +262,9 @@ Dim xTsvFlg
 				事業者登録番号
 			</td>
             <td class="cell_field">
-                <input type="checkbox" name="chkZigyosyaTorokuNbAri" id="chkZigyosyaTorokuNbAri" value="<%= P_CON_ZIGYOSYA_NUMBER_ARI %>" checked>
+                <input type="checkbox" name="chkZigyosyaTorokuNbAri" id="chkZigyosyaTorokuNbAri" value="<%= P_CON_ZIGYOSYA_NUMBER_ARI %>" <% = cfCompareToChecked(xZigyosyaTorokuNbAri, P_CON_ZIGYOSYA_NUMBER_ARI) %>>
                 <label for="chkZigyosyaTorokuNbAri">登録有り</label>
-                <input type="checkbox" name="chkZigyosyaTorokuNbNashi" id="chkZigyosyaTorokuNbNashi" value="<%= P_CON_ZIGYOSYA_NUMBER_NASHI %>" checked>
+                <input type="checkbox" name="chkZigyosyaTorokuNbNashi" id="chkZigyosyaTorokuNbNashi" value="<%= P_CON_ZIGYOSYA_NUMBER_NASHI %>" <% = cfCompareToChecked(xZigyosyaTorokuNbNashi, P_CON_ZIGYOSYA_NUMBER_NASHI) %>>
                 <label for="chkZigyosyaTorokuNbNashi">登録無し</label>
             </td>
 		</tr>
@@ -257,7 +277,7 @@ Dim xTsvFlg
                 </span>
 			</td>
 			<td class="cell_field">
-                <input type="checkbox" name="chkSeikyusyoTyusyutsu" id="chkSeikyusyoTyusyutsu" value="<%= P_CON_SEIKYUSYO_TYUSYUTSU %>">
+                <input type="checkbox" name="chkSeikyusyoTyusyutsu" id="chkSeikyusyoTyusyutsu" value="<%= P_CON_SEIKYUSYO_TYUSYUTSU %>" <% = cfCompareToChecked(xSeikyusyoTyusyutsu, P_CON_SEIKYUSYO_TYUSYUTSU) %>>
 				<label for="chkSeikyusyoTyusyutsu">請求書システム承認済データのみ抽出する</label>
 			</td>
 		</tr>
