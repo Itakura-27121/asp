@@ -283,28 +283,23 @@ Dim xDay
 				事業者区分
 			</td>
 			<td class="cell_field">
-                <label for="cbZigyosyaKbn_<% cwStr(P_CON_ZIGYOSYA_KBN_MISETTEI) %>">
-                    <input type="checkbox" name="cbZigyosyaKbn" id="cbZigyosyaKbn_<% cwStr(P_CON_ZIGYOSYA_KBN_MISETTEI) %>" value="<% cwStr(P_CON_ZIGYOSYA_KBN_MISETTEI) %>" <% =cfCompareToChecked(P_CON_ZIGYOSYA_KBN_MISETTEI,Request("hidzigyosyoKbn")) %> checked>未設定
-                </label>
-                <label for="cbZigyosyaKbn_<% cwStr(P_CON_ZIGYOSYA_KBN_KAZEI) %>">
-                    <input type="checkbox" name="cbZigyosyaKbn" id="cbZigyosyaKbn_<% cwStr(P_CON_ZIGYOSYA_KBN_KAZEI) %>" value="<% cwStr(P_CON_ZIGYOSYA_KBN_KAZEI) %>" <% =cfCompareToChecked(P_CON_ZIGYOSYA_KBN_KAZEI,Request("hidzigyosyoKbn")) %> checked>課税事業者
-                </label>
-                <label for="cbZigyosyaKbn_<% cwStr(P_CON_ZIGYOSYA_KBN_MENZEI) %>">
-                    <input type="checkbox" name="cbZigyosyaKbn" id="cbZigyosyaKbn_<% cwStr(P_CON_ZIGYOSYA_KBN_MENZEI) %>" value="<% cwStr(P_CON_ZIGYOSYA_KBN_MENZEI) %>" <% =cfCompareToChecked(P_CON_ZIGYOSYA_KBN_MENZEI,Request("hidzigyosyoKbn")) %> checked>免許事業者
-                </label>
-			</td>
+                <input type="checkbox" name="chkZigyosyaKbn" id="chkZigyosyaKbnMisettei" value="<%= P_CON_ZIGYOSYA_KBN_MISETTEI %>" <% =cfCompareToChecked("P_CON_ZIGYOSYA_KBN_MISETTEI",Request("hidzigyosyaKbnMisettei")) %>>
+                <label for="chkZigyosyaKbnMisettei">未設定</label>
+                <input type="checkbox" name="chkZigyosyaKbn" id="chkZigyosyaKbnKazei" value="<%= P_CON_ZIGYOSYA_KBN_KAZEI %>" <% =cfCompareToChecked("P_CON_ZIGYOSYA_KBN_KAZEI",Request("hidzigyosyaKbnKazei")) %>>
+                <label for="chkZigyosyaKbnKazei">課税事業者</label>
+                <input type="checkbox" name="chkZigyosyaKbn" id="chkZigyosyaKbnMenzei" value="<%= P_CON_ZIGYOSYA_KBN_MENZEI %>" <% =cfCompareToChecked("P_CON_ZIGYOSYA_KBN_MENZEI",Request("hidzigyosyaKbnMenzei")) %>>
+                <label for="chkZigyosyaKbnMenzei">免税事業者</label>
+            </td>
 		</tr>
-        <tr id="idAreaZigyosyaTorokuBango">
+        <tr id="idAreaZigyosyaTorokuNb">
 			<td class="cell_header" rowspan="1">
 				事業者登録番号
 			</td>
             <td class="cell_field">
-                <label for="cbZigyosyaTorokuBango_<% cwStr(P_CON_ZIGYOSYA_TOROKUARI_CHECK) %>">
-                    <input type="checkbox" name="cbZigyosyaTorokuBango" id="cbZigyosyaTorokuBango_<% cwStr(P_CON_ZIGYOSYA_TOROKUARI_CHECK) %>" value="<% cwStr(P_CON_ZIGYOSYA_TOROKUARI_CHECK) %>" <% =cfCompareToChecked(P_CON_ZIGYOSYA_TOROKUARI_CHECK,Request("hidzigyosyoTorokuBango")) %> checked>登録有り
-                </label>
-                <label for="cbZigyosyaTorokuBango_<% cwStr(P_CON_ZIGYOSYA_TOROKUNASHI_CHECK) %>">
-                    <input type="checkbox" name="cbZigyosyaTorokuBango" id="cbZigyosyaTorokuBango_<% cwStr(P_CON_ZIGYOSYA_TOROKUNASHI_CHECK) %>" value="<% cwStr(P_CON_ZIGYOSYA_TOROKUNASHI_CHECK) %>" <% =cfCompareToChecked(P_CON_ZIGYOSYA_TOROKUNASHI_CHECK,Request("hidzigyosyoTorokuBango")) %> checked>登録無し
-                </label>
+                <input type="checkbox" name="chkZigyosyaTorokuNbAri" id="chkZigyosyaTorokuNbAri" value="<%= P_CON_ZIGYOSYA_NUMBER_ARI %>" <% =cfCompareToChecked("1",Request("hidzigyosyaTorokuNbAri")) %>>
+                <label for="chkZigyosyaTorokuNbAri">登録有り</label>
+                <input type="checkbox" name="chkZigyosyaTorokuNbNashi" id="chkZigyosyaTorokuNbNashi" value="<%= P_CON_ZIGYOSYA_NUMBER_NASHI %>" <% =cfCompareToChecked("1",Request("hidzigyosyaTorokuNbNashi")) %>>
+                <label for="chkZigyosyaTorokuNbNashi">登録無し</label>
             </td>
 		</tr>
         <tr id="idAreaSeikyusyoTyusyutsu">
@@ -314,9 +309,8 @@ Dim xDay
                 </span>
 			</td>
 			<td class="cell_field">
-				<label for="cbSeikyusyoTyusyutsu_<% cwStr(P_CON_SEIKYUSYO_SYONINDATA_TYUSYUTSU) %>">
-                    <input type="checkbox" name="cbSeikyusyoTyusyutsu" id="cbSeikyusyoTyusyutsu_<% cwStr(P_CON_SEIKYUSYO_SYONINDATA_TYUSYUTSU) %>" value="<% cwStr(P_CON_SEIKYUSYO_SYONINDATA_TYUSYUTSU) %>" <% =cfCompareToChecked(P_CON_SEIKYUSYO_SYONINDATA_TYUSYUTSU,Request("hidzigyosyoTyusyutsu")) %>>請求書システム承認済データのみ抽出する
-                </label>
+                <input type="checkbox" name="chkSeikyusyoTyusyutsu" id="chkSeikyusyoTyusyutsu" value="<%= P_CON_SEIKYUSYO_TYUSYUTSU %>" <% =cfCompareToChecked("1",Request("hidseikyuTyusyutsu")) %>>
+				<label for="chkSeikyusyoTyusyutsu">請求書システム承認済データのみ抽出する</label>
 			</td>
 		</tr>
 
@@ -346,6 +340,7 @@ Dim xDay
 	<input type="hidden" name="hidKitenDay"   value="<%= apstrDefault_KitenDay%>">
 	<input type="hidden" name="hidShimeDay"   value="<%= apstrDefault_ShimeDay%>">
 	<input type="hidden" name="hidGatsudoFlg" value="<%= apintDefault_GatsudoFlg%>">
+    <input type="hidden" name="hidModuleUserKigyoSetting" value="<%= apModuleUserKigyo_Setting%>">
 	
 	<input type="hidden" name="hidYear"			value="<%= xYear %>">
 	<input type="hidden" name="hidMonth"		value="<%= cfZeroFmt(xMonth,2) %>">
@@ -359,6 +354,8 @@ Dim xDay
 	<input type="hidden" id="hidFcOwnerFlg" name="hidFcOwnerFlg" value="<%= Request("hidFcOwnerFlg") %>"/>
 	<input type="hidden" id="hidTenpoFlg" name="hidTenpoFlg" value="<%= Request("hidTenpoFlg") %>"/>
 	<input type="hidden" id="hidSelFCFlg" name="hidSelFCFlg" value="<%= apSelFCFlg %>"/>
+    <input type="hidden" id="hidSeikyusyoTyusyutsuFlg" name="hidSeikyusyoTyusyutsuFlg" value="<%= apintSeikyuTyusyutsuDispFlg%>"/>
+    <input type="hidden" id="hidModuleUserKigyoFlg" name="hidModuleUserKigyoFlg" value="<%= apintModuleUserKigyoDispFlg%>"/>
 <%	If apintJyoken_DLPatternCnt <> 0 Then
 		For xIdx = 0 To UBound(aparrJyoken_DLPatternTbl, 2)
 		'--- ﾊﾟﾀｰﾝ名

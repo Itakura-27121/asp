@@ -229,28 +229,23 @@ Dim xTsvFlg
 				事業者区分
 			</td>
 			<td class="cell_field">
-                <label for="cbZigyosyaKbn_<% cwStr(P_CON_ZIGYOSYA_KBN_MISETTEI) %>">
-                    <input type="checkbox" name="cbZigyosyaKbn" id="cbZigyosyaKbn_<% cwStr(P_CON_ZIGYOSYA_KBN_MISETTEI) %>" value="<% cwStr(P_CON_ZIGYOSYA_KBN_MISETTEI) %>" <% =cfCompareToChecked(P_CON_ZIGYOSYA_KBN_MISETTEI,Request("hidzigyosyoKbn")) %> checked>未設定
-                </label>
-                <label for="cbZigyosyaKbn_<% cwStr(P_CON_ZIGYOSYA_KBN_KAZEI) %>">
-                    <input type="checkbox" name="cbZigyosyaKbn" id="cbZigyosyaKbn_<% cwStr(P_CON_ZIGYOSYA_KBN_KAZEI) %>" value="<% cwStr(P_CON_ZIGYOSYA_KBN_KAZEI) %>" <% =cfCompareToChecked(P_CON_ZIGYOSYA_KBN_KAZEI,Request("hidzigyosyoKbn")) %> checked>課税事業者
-                </label>
-                <label for="cbZigyosyaKbn_<% cwStr(P_CON_ZIGYOSYA_KBN_MENZEI) %>">
-                    <input type="checkbox" name="cbZigyosyaKbn" id="cbZigyosyaKbn_<% cwStr(P_CON_ZIGYOSYA_KBN_MENZEI) %>" value="<% cwStr(P_CON_ZIGYOSYA_KBN_MENZEI) %>" <% =cfCompareToChecked(P_CON_ZIGYOSYA_KBN_MENZEI,Request("hidzigyosyoKbn")) %> checked>免許事業者
-                </label>
-			</td>
+                <input type="checkbox" name="chkZigyosyaKbn" id="chkZigyosyaKbnMisettei" value="<%= P_CON_ZIGYOSYA_KBN_MISETTEI %>" checked>
+                <label for="chkZigyosyaKbnMisettei">未設定</label>
+                <input type="checkbox" name="chkZigyosyaKbn" id="chkZigyosyaKbnKazei" value="<%= P_CON_ZIGYOSYA_KBN_KAZEI %>" checked>
+                <label for="chkZigyosyaKbnKazei">課税事業者</label>
+                <input type="checkbox" name="chkZigyosyaKbn" id="chkZigyosyaKbnMenzei" value="<%= P_CON_ZIGYOSYA_KBN_MENZEI %>" checked>
+                <label for="chkZigyosyaKbnMenzei">免税事業者</label>
+            </td>
 		</tr>
-        <tr id="idAreaZigyosyaTorokuBango">
+        <tr id="idAreaZigyosyaTorokuNb">
 			<td class="cell_header" rowspan="1">
 				事業者登録番号
 			</td>
-			<td class="cell_field">
-                <label for="cbZigyosyaTorokuBango_<% cwStr(P_CON_ZIGYOSYA_TOROKUARI_CHECK) %>">
-                    <input type="checkbox" name="cbZigyosyaTorokuBango" id="cbZigyosyaTorokuBango_<% cwStr(P_CON_ZIGYOSYA_TOROKUARI_CHECK) %>" value="<% cwStr(P_CON_ZIGYOSYA_TOROKUARI_CHECK) %>" <% =cfCompareToChecked(P_CON_ZIGYOSYA_TOROKUARI_CHECK,Request("hidzigyosyoTorokuBango")) %> checked>登録有り
-                </label>
-                <label for="cbZigyosyaTorokuBango_<% cwStr(P_CON_ZIGYOSYA_TOROKUNASHI_CHECK) %>">
-                    <input type="checkbox" name="cbZigyosyaTorokuBango" id="cbZigyosyaTorokuBango_<% cwStr(P_CON_ZIGYOSYA_TOROKUNASHI_CHECK) %>" value="<% cwStr(P_CON_ZIGYOSYA_TOROKUNASHI_CHECK) %>" <% =cfCompareToChecked(P_CON_ZIGYOSYA_TOROKUNASHI_CHECK,Request("hidzigyosyoTorokuBango")) %> checked>登録無し
-                </label>
+            <td class="cell_field">
+                <input type="checkbox" name="chkZigyosyaTorokuNbAri" id="chkZigyosyaTorokuNbAri" value="<%= P_CON_ZIGYOSYA_NUMBER_ARI %>" checked>
+                <label for="chkZigyosyaTorokuNbAri">登録有り</label>
+                <input type="checkbox" name="chkZigyosyaTorokuNbNashi" id="chkZigyosyaTorokuNbNashi" value="<%= P_CON_ZIGYOSYA_NUMBER_NASHI %>" checked>
+                <label for="chkZigyosyaTorokuNbNashi">登録無し</label>
             </td>
 		</tr>
     <% End If %>
@@ -262,9 +257,8 @@ Dim xTsvFlg
                 </span>
 			</td>
 			<td class="cell_field">
-				<label for="cbSeikyusyoTyusyutsu_<% cwStr(P_CON_SEIKYUSYO_SYONINDATA_TYUSYUTSU) %>">
-                    <input type="checkbox" name="cbSeikyusyoTyusyutsu" id="cbSeikyusyoTyusyutsu_<% cwStr(P_CON_SEIKYUSYO_SYONINDATA_TYUSYUTSU) %>" value="<% cwStr(P_CON_SEIKYUSYO_SYONINDATA_TYUSYUTSU) %>" <% =cfCompareToChecked(P_CON_SEIKYUSYO_SYONINDATA_TYUSYUTSU,Request("hidzigyosyoTyusyutsu")) %>>請求書システム承認済データのみ抽出する
-                </label>
+                <input type="checkbox" name="chkSeikyusyoTyusyutsu" id="chkSeikyusyoTyusyutsu" value="<%= P_CON_SEIKYUSYO_TYUSYUTSU %>">
+				<label for="chkSeikyusyoTyusyutsu">請求書システム承認済データのみ抽出する</label>
 			</td>
 		</tr>
     <% End If %>

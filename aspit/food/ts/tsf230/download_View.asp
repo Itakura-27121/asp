@@ -18,7 +18,7 @@ Sub asCreateDownloadHtml()
 Dim xRowspan
 	
 
-	xRowspan = CInt(apintKeihiKbnDispFlg) + CInt(apintFcOwnerDispFlg) + CInt(apintShiiresakiDispFlg) + CInt(apintTenpoDispFlg) + 4
+	xRowspan = CInt(apintKeihiKbnDispFlg) + CInt(apintFcOwnerDispFlg) + CInt(apintShiiresakiDispFlg) + CInt(apintTenpoDispFlg) + 7
 %>
 
 <form name="frmDownLoad" id="idfrmDownLoad" action="default.asp" target="_self" method="POST">
@@ -107,6 +107,30 @@ If apintTenpoDispFlg = "1" Then
 <%	End If
 End If
 %>
+
+    <%If apintShiiresakiDispFlg = "1" Then %>
+        <tr>
+			<td class="cell_field">
+				<div class="left" style="width:100px;">事業者区分</div>：　<%= afGetDispInfo_ZigyosyaKbn() %>
+			</td>
+		</tr>
+
+        <tr>
+			<td class="cell_field">
+				<div class="left" style="width:100px;">事業者登録番号</div>：　<%= afGetDispInfo_ZigyosyaTorokuNb()%>
+			</td>
+		</tr>
+    
+    <%End If %>
+
+    <%If apintSeikyuTyusyutsuDispFlg = "1" AND apModuleUserKigyo_Setting >= 1 Then %>
+        <tr>
+			<td class="cell_field">
+				<div class="left" style="width:200px;">請求書システム承認済データ抽出</div>：　<%= afGetDispInfo_SeikyusyoTyusyutsu() %>
+			</td>
+		</tr>
+    <%End If %>
+
 	</table>
 	
 	<%'戻るボタン%>
@@ -139,13 +163,16 @@ End If
 	<input type="hidden" name="hidtxtDlFileName"	value="<%= Request("txtDlFileName")%>">
 	<input type="hidden" name="hidrdoArchiveType"	value="<%= Request("rdoArchiveType")%>">
 	<input type="hidden" name="hidrdoKeihiKbn"		value="<%= Request("rdoKeihiKbn") %>" >
-    <input type="hidden" name="hidzigyosyoKbn"      value="<%= Request("cbZigyosyaKbn") %>" />
-    <input type="hidden" name="hidzigyosyoTorokuBango"value="<%= Request("cbZigyosyaTorokuBango") %>" />
-    <input type="hidden" name="hidzigyosyoTyusyutsu"value="<%= Request("cbSeikyusyoTyusyutsu") %>" />
+    <input type="hidden" name="hidzigyosyaKbn"      value="<%= Request("chkZigyosyaKbn") %>" />
+    <input type="hidden" name="hidzigyosyaTorokuNbAri"value="<%= Request("chkZigyosyaTorokuNbAri") %>" />
+    <input type="hidden" name="hidzigyosyaTorokuNbNashi"value="<%= Request("chkZigyosyaTorokuNbNashi") %>" />
+    <input type="hidden" name="hidseikyuTyusyutsu"value="<%= Request("chkSeikyusyoTyusyutsu") %>" />
 	<input type="hidden" id="hidKeihiKbnFlg" name="hidKeihiKbnFlg" value="<%= apintKeihiKbnDispFlg%>"/>
 	<input type="hidden" id="hidShiiresakiFlg" name="hidShiiresakiFlg" value="<%= apintShiiresakiDispFlg%>"/>
 	<input type="hidden" id="hidFcOwnerFlg" name="hidFcOwnerFlg" value="<%= apintFcOwnerDispFlg%>"/>
 	<input type="hidden" id="hidTenpoFlg" name="hidTenpoFlg" value="<%= apintTenpoDispFlg%>"/>
+    <input type="hidden" id="hidSeikyusyoTyusyutsuFlg" name="hidSeikyusyoTyusyutsuFlg" value="<%= apintSeikyuTyusyutsuDispFlg%>"/>
+    <input type="hidden" id="hidModuleUserKigyoFlg" name="hidModuleUserKigyoFlg" value="<%= apintModuleUserKigyoDispFlg%>"/>
 
 </form>
 

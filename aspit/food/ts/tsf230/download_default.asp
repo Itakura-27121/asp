@@ -22,6 +22,7 @@ Response.Charset = "Shift_JIS"
 '*	”õl		: 
 '*	XV—š—ğ	: Rev 11.11.4  V‹Kì¬ by ‚–Ø
 '*  XV—š—ğ    : Rev 12.3.30 FCŠé‹ÆƒZƒŒƒNƒgƒ{ƒbƒNƒX•\¦‘ÎÛ‚ğ[“X•Ü]¨[“X•Ü+–{•”]‚ÉC³ by “câ
+'*              : Rev 24.4.19  V2A9-981 ‰ïŒv˜AŒgƒ_ƒEƒ“ƒ[ƒh ³”FÏ‚İ¿‹ƒf[ƒ^‚Ì’Šois-1287j by ’ßŠÛ
 '************************************************************************
 
 '¡•Ï”éŒ¾
@@ -32,6 +33,7 @@ Dim apintDefault_ShoriMode		'ˆ—ƒ‚[ƒh (0:‰Šú•\¦A1:wğŒw’èx‰Ÿ‰ºA2:
 Dim apstrDefault_KitenDay		'Šî“_“ú
 Dim apstrDefault_ShimeDay		'’÷“ú
 Dim apintDefault_GatsudoFlg		'Œ“xƒtƒ‰ƒO
+Dim apModuleUserKigyo_Setting '¿‹‘”­sƒVƒXƒeƒ€‚Ìƒ‚ƒWƒ…[ƒ‹‚ğ—˜—p‚·‚éƒ†[ƒU‚ª‘¶İ‚·‚éŠé‹Æ‚Ìƒ†[ƒU”æ“¾—p
 
 Dim apintReturnFlg		'--- –ß‚éÎŞÀİ‰Ÿ‰ºÌ×¸Ş
 
@@ -60,6 +62,9 @@ Dim apintKeihiKbnDispFlg	'--- Œo”ï‹æ•ª•\¦ƒtƒ‰ƒO
 Dim apintShiiresakiDispFlg	'--- d“üæ•\¦ƒtƒ‰ƒO
 Dim apintFcOwnerDispFlg		'--- FCŠé‹Æ•\¦ƒtƒ‰ƒO
 Dim apintTenpoDispFlg		'--- “X•Ü•\¦ƒtƒ‰ƒO
+'¿‹‘ƒVƒXƒeƒ€³”Fƒf[ƒ^’Šo•\¦ƒtƒ‰ƒO
+Dim apintSeikyuTyusyutsuDispFlg'--- ¿‹‘¼½ÃÑ³”FÏÃŞ°À’Šo•\¦Ì×¸Ş= 1 ‚Ìƒ_ƒEƒ“ƒ[ƒhƒpƒ^[ƒ“
+Dim apintModuleUserKigyoDispFlg'--- ¿‹‘”­sƒVƒXƒeƒ€‚Ìƒ‚ƒWƒ…[ƒ‹‚ğ—˜—p‚·‚éƒ†[ƒU‚ª‘¶İ‚·‚éŠé‹Æ‚Ìƒ†[ƒU
 
 Dim apintPatternFlg			'--- ŒŸõğŒã‘‚«ƒtƒ‰ƒO
 
@@ -79,6 +84,7 @@ Sub asDownLoadInitialProcess()
 '*  XV—š—ğ@@: Rev 11.11.4 V‹Kì¬ by ‚–Ø
 '*  XV—š—ğ    : Rev 12.3.30 FCŠé‹ÆƒZƒŒƒNƒgƒ{ƒbƒNƒX•\¦‘ÎÛ‚ğ[“X•Ü]¨[“X•Ü+–{•”]‚ÉC³ by “câ
 '*				: Rev 15.6.18 ’èŠúo—ÍÀs—š—ğAÊßÀ°İİ’è½Ã¯Ìß4,5‚ğ’Ç‰Á by ––‰i
+'*              : Rev 24.4.19  V2A9-981 ‰ïŒv˜AŒgƒ_ƒEƒ“ƒ[ƒh ³”FÏ‚İ¿‹ƒf[ƒ^‚Ì’Šois-1287j by ’ßŠÛ
 '************************************************************************
 	
 	'‹¤’Ê•Ï”‚Ì‰Šú‰»
@@ -102,6 +108,9 @@ Sub asDownLoadInitialProcess()
 	End If
 	If Trim(CStr(Request("hidGatsudoFlg"))) <> "" Then
 		apintDefault_GatsudoFlg = Trim(CStr(Request("hidGatsudoFlg")))
+	End If
+    If Trim(CStr(Request("hidModuleUserKigyoSetting"))) <> "" Then
+		apModuleUserKigyo_Setting = Trim(CStr(Request("hidModuleUserKigyoSetting")))
 	End If
 	
 	apintReturnFlg = Trim(CStr(Request("hidReturnFlg")))
@@ -196,6 +205,8 @@ Sub asDownLoadInitialProcess()
 	apintShiiresakiDispFlg = cfNullToZero(Trim(CStr(Request("hidShiiresakiFlg"))))
 	apintFcOwnerDispFlg = cfNullToZero(Trim(CStr(Request("hidFcOwnerFlg"))))
 	apintTenpoDispFlg = cfNullToZero(Trim(CStr(Request("hidTenpoFlg"))))
+    apintSeikyuTyusyutsuDispFlg = cfNullToZero(Trim(CStr(Request("hidSeikyusyoTyusyutsuFlg"))))
+    apintModuleUserKigyoDispFlg = cfNullToZero(Trim(CStr(Request("hidModuleUserKigyoFlg"))))
 
 	'DBÚ‘±
 	If cfConnectDatabase = False Then
@@ -252,6 +263,12 @@ Sub asDownLoadInitialProcess()
 				Call cfCloseDatabase
 				Exit Sub
 			End If
+
+            ' M_Ó¼Ş­°ÙÒÆ­°Ï½ÀAM_ÒÆ­°ŠÇ—AM_ƒ†[ƒU‚æ‚è•K—vî•ñ‚ğæ“¾
+            If Not afGetModuleUserKigyo() Then	
+		        Call cfCloseDatabase
+		        Exit Sub
+	        End If
 			
 		Case 1	'ƒ_ƒEƒ“ƒ[ƒh‰æ–Ê•\¦
 			
