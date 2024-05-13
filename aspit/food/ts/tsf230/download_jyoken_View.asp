@@ -283,7 +283,6 @@ Dim xDay
 				Ž–‹ÆŽÒ‹æ•ª
 			</td>
 			<td class="cell_field">
-                <!--TODO cfCompareToChecked‚Å‚Í‚È‚­Js‚Å§Œä‚³‚ê‚Ä‚¢‚éHhid€–Ú‚à–³‚¢-->
                 <input type="checkbox" name="chkZigyosyaKbn" id="chkZigyosyaKbnMisettei" value="<%= P_CON_ZIGYOSYA_KBN_MISETTEI %>" <% =cfCompareToChecked("P_CON_ZIGYOSYA_KBN_MISETTEI",Request("hidzigyosyaKbnMisettei")) %>>
                 <label for="chkZigyosyaKbnMisettei">–¢Ý’è</label>
                 <input type="checkbox" name="chkZigyosyaKbn" id="chkZigyosyaKbnKazei" value="<%= P_CON_ZIGYOSYA_KBN_KAZEI %>" <% =cfCompareToChecked("P_CON_ZIGYOSYA_KBN_KAZEI",Request("hidzigyosyaKbnKazei")) %>>

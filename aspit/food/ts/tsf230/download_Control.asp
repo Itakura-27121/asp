@@ -406,7 +406,7 @@ On Error Resume Next
         xSql = xSql & "     , 1"
     End If
     '▽ 請求書システム承認データ抽出
-        xSql = xSql & "     , " & cfNullToZero(Trim(CStr(Request("chkSeikyusyoTyusyutsu"))))
+    xSql = xSql & "     , " & cfNullToZero(Trim(CStr(Request("chkSeikyusyoTyusyutsu"))))
     '▽ 機能区分
     xSql = xSql & "     , " & Right(Session("PROCID"), 1)
     xSql = xSql & "     ) "
@@ -981,7 +981,7 @@ Function afGetDispInfo_ZigyosyaKbn()
         Case "1, 2"
             afGetDispInfo_ZigyosyaKbn = "課税事業者、免税事業者"
         Case "0, 1, 2"
-            afGetDispInfo_ZigyosyaKbn = " 未設定、課税事業者、免税事業者"
+            afGetDispInfo_ZigyosyaKbn = "未設定、課税事業者、免税事業者"
     End Select
 
 End Function

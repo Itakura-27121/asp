@@ -1551,7 +1551,6 @@ Function afInsertPatternInfoWorkData()
 	xStr = xStr & ",[対象仕入先選択区分]"
 	xStr = xStr & ",[対象FC企業選択区分]"
 	xStr = xStr & ",[対象店舗選択区分]"
-    'TODO 確認済 あとでけす ここはパターン設定画面のみか？
 	xStr = xStr & ",[事業者区分]"
 	xStr = xStr & ",[事業者登録番号有]"
 	xStr = xStr & ",[事業者登録番号無]"
@@ -1798,7 +1797,6 @@ Function afInsertWorkPatternSearchData()
 	Call xParameterList.AddNumeric(cfNullToZero(Request("chkSelectFcOwner_Reverse")),1,0)	'対象FC企業選択区分
 	xStr = xStr & ",?"
 	Call xParameterList.AddNumeric(cfNullToZero(Request("chkSelectTenpo_Reverse")),1,0)	'対象店舗選択区分
-    'TODO ステップ5OK
     xStr = xStr & ",?"
 	Call xParameterList.AddVarchar(Replace(Request("chkZigyosyaKbn")," ",""),5)	'事業者区分
     xStr = xStr & ",?"
@@ -2036,12 +2034,10 @@ Function afGetWorkSearchConfigList(ByRef rListTbl, ByRef rListFlg)
 	xStr = xStr & ",[WS_会計連携DL抽出条件].[対象仕入先選択区分]"
 	xStr = xStr & ",[WS_会計連携DL抽出条件].[対象FC企業選択区分]"
 	xStr = xStr & ",[WS_会計連携DL抽出条件].[対象店舗選択区分]"
-    'TODO ステップ5確認済
 	xStr = xStr & ",[WS_会計連携DL抽出条件].[事業者区分]"
 	xStr = xStr & ",[WS_会計連携DL抽出条件].[事業者登録番号有]"
 	xStr = xStr & ",[WS_会計連携DL抽出条件].[事業者登録番号無]"
 	xStr = xStr & ",[WS_会計連携DL抽出条件].[請求書システム承認済データ抽出]"
-
 	xStr = xStr & " FROM WM_会計連携DLﾊﾟﾀｰﾝ"
 	xStr = xStr & " LEFT JOIN WS_会計連携DL抽出条件"
 	xStr = xStr & " ON [WS_会計連携DL抽出条件].[SESSIONID] = [WM_会計連携DLﾊﾟﾀｰﾝ].[SESSIONID]"
@@ -2280,7 +2276,6 @@ On Error Resume Next
     xStr = xStr & ",0"
     xStr = xStr & ",1"
     xStr = xStr & ",[対象期間制御区分]"
-    'TODO ステップ5確認済
     xStr = xStr & ",[請求書ｼｽﾃﾑ承認済ﾃﾞｰﾀ抽出表示ﾌﾗｸﾞ]"
     xStr = xStr & ",'" & SESSION("LogonID") & "'"
     xStr = xStr & ",'" & xCreateDate & "'"
@@ -2454,7 +2449,6 @@ On Error Resume Next
 	xStr = xStr & ",[対象仕入先選択区分]"
 	xStr = xStr & ",[対象FC企業選択区分]"
 	xStr = xStr & ",[対象店舗選択区分]"
-    'TODO ステップ5確認済
     xStr = xStr & ",[事業者区分]"
     xStr = xStr & ",[事業者登録番号有]"
     xStr = xStr & ",[事業者登録番号無]"
