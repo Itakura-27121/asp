@@ -1371,6 +1371,7 @@ Function afInsertPatternInfoWorkData()
 '*  備考            :
 '*  更新履歴        : Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
 '*                  : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
+'*                  : Rev 24.4.19 V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 阿部
 '************************************************************************
     Dim xParameterList
     Dim xRcdCount
@@ -1408,6 +1409,7 @@ Function afInsertPatternInfoWorkData()
     xStr = xStr & ",[会計ｿﾌﾄCD]"
     xStr = xStr & ",[DL前実行ｽﾄｱﾄﾞ名]"
     xStr = xStr & ",[対象期間制御区分]"
+    xStr = xStr & ",[請求書ｼｽﾃﾑ承認済ﾃﾞｰﾀ抽出表示ﾌﾗｸﾞ]"
     xStr = xStr & ")"
     xStr = xStr & " SELECT "
     xStr = xStr & " ?"
@@ -1440,6 +1442,7 @@ Function afInsertPatternInfoWorkData()
     xStr = xStr & ",[会計ｿﾌﾄCD]"
     xStr = xStr & ",[DL前実行ｽﾄｱﾄﾞ名]"
     xStr = xStr & ",[対象期間制御区分]"
+    xStr = xStr & ",[請求書ｼｽﾃﾑ承認済ﾃﾞｰﾀ抽出表示ﾌﾗｸﾞ]"
     xStr = xStr & " FROM [M_会計連携DLﾊﾟﾀｰﾝ] WITH(NOLOCK)"
     xStr = xStr & " WHERE 企業CD = ?"
     xStr = xStr & " AND ﾊﾟﾀｰﾝCD = ?"
@@ -1523,6 +1526,10 @@ Function afInsertPatternInfoWorkData()
 	xStr = xStr & ",[対象仕入先選択区分]"
 	xStr = xStr & ",[対象FC企業選択区分]"
 	xStr = xStr & ",[対象店舗選択区分]"
+	xStr = xStr & ",[事業者区分]"
+	xStr = xStr & ",[事業者登録番号有]"
+	xStr = xStr & ",[事業者登録番号無]"
+	xStr = xStr & ",[請求書システム承認済データ抽出]"
 	xStr = xStr & ",[機能区分])"
 	xStr = xStr & " SELECT "
  	xStr = xStr & " ?"
@@ -1544,6 +1551,10 @@ Function afInsertPatternInfoWorkData()
 	xStr = xStr & ",[対象仕入先選択区分]"
 	xStr = xStr & ",[対象FC企業選択区分]"
 	xStr = xStr & ",[対象店舗選択区分]"
+	xStr = xStr & ",[事業者区分]"
+	xStr = xStr & ",[事業者登録番号有]"
+	xStr = xStr & ",[事業者登録番号無]"
+	xStr = xStr & ",[請求書システム承認済データ抽出]"
 	xStr = xStr & ",?"
 	Call xParameterList.AddNumeric(Right(Session("PROCID"),1),1,0)	'機能区分
 	xStr = xStr & " FROM [M_会計連携DLﾊﾟﾀｰﾝ抽出条件] WITH(NOLOCK)"
@@ -1757,10 +1768,10 @@ Function afInsertWorkPatternSearchData()
 	xStr = xStr & ",[対象仕入先選択区分]"
 	xStr = xStr & ",[対象FC企業選択区分]"
 	xStr = xStr & ",[対象店舗選択区分]"
-    'xStr = xStr & ",[事業者区分]"
+    xStr = xStr & ",[事業者区分]"
     xStr = xStr & ",[事業者登録番号有]"
+    xStr = xStr & ",[事業者登録番号無]"
     xStr = xStr & ",[請求書システム承認済データ抽出]"
-
 	xStr = xStr & ") VALUES ("
 	xStr = xStr & " ?"
 	Call xParameterList.AddVarchar(apstrSessionId,20)	'SESSIONID
@@ -1786,10 +1797,12 @@ Function afInsertWorkPatternSearchData()
 	Call xParameterList.AddNumeric(cfNullToZero(Request("chkSelectFcOwner_Reverse")),1,0)	'対象FC企業選択区分
 	xStr = xStr & ",?"
 	Call xParameterList.AddNumeric(cfNullToZero(Request("chkSelectTenpo_Reverse")),1,0)	'対象店舗選択区分
-    'xStr = xStr & ",?"
-	'Call xParameterList.AddNumeric(cfNullToZero(Request("chkZigyosyaKbn")),1,0)	'事業者区分
+    xStr = xStr & ",?"
+	Call xParameterList.AddVarchar(Replace(Request("chkZigyosyaKbn")," ",""),5)	'事業者区分
     xStr = xStr & ",?"
 	Call xParameterList.AddNumeric(cfNullToZero(Request("chkZigyosyaTorokuNbAri")),1,0)	'事業者登録番号有
+    xStr = xStr & ",?"
+	Call xParameterList.AddNumeric(cfNullToZero(Request("chkZigyosyaTorokuNbNashi")),1,0)	'事業者登録番号無
     xStr = xStr & ",?"
 	Call xParameterList.AddNumeric(cfNullToZero(Request("chkSeikyusyoTyusyutsu")),1,0)	'請求書システム承認データ抽出
 	xStr = xStr & ")"
@@ -1983,6 +1996,7 @@ Function afGetWorkSearchConfigList(ByRef rListTbl, ByRef rListFlg)
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*					: Rev 24.4.19 V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 阿部
 '************************************************************************
 
 	Dim xParameterList
@@ -2020,6 +2034,10 @@ Function afGetWorkSearchConfigList(ByRef rListTbl, ByRef rListFlg)
 	xStr = xStr & ",[WS_会計連携DL抽出条件].[対象仕入先選択区分]"
 	xStr = xStr & ",[WS_会計連携DL抽出条件].[対象FC企業選択区分]"
 	xStr = xStr & ",[WS_会計連携DL抽出条件].[対象店舗選択区分]"
+	xStr = xStr & ",[WS_会計連携DL抽出条件].[事業者区分]"
+	xStr = xStr & ",[WS_会計連携DL抽出条件].[事業者登録番号有]"
+	xStr = xStr & ",[WS_会計連携DL抽出条件].[事業者登録番号無]"
+	xStr = xStr & ",[WS_会計連携DL抽出条件].[請求書システム承認済データ抽出]"
 	xStr = xStr & " FROM WM_会計連携DLﾊﾟﾀｰﾝ"
 	xStr = xStr & " LEFT JOIN WS_会計連携DL抽出条件"
 	xStr = xStr & " ON [WS_会計連携DL抽出条件].[SESSIONID] = [WM_会計連携DLﾊﾟﾀｰﾝ].[SESSIONID]"
@@ -2228,6 +2246,7 @@ On Error Resume Next
     xStr = xStr & ",[表示順]"
     xStr = xStr & ",[伝票ヘッダ出力位置区分]"
     xStr = xStr & ",[対象期間制御区分]"
+    xStr = xStr & ",[請求書ｼｽﾃﾑ承認済ﾃﾞｰﾀ抽出表示ﾌﾗｸﾞ]"
     xStr = xStr & ",[ﾕｰｻﾞID]"
     xStr = xStr & ",[更新日付])"
     xStr = xStr & "SELECT"
@@ -2257,6 +2276,7 @@ On Error Resume Next
     xStr = xStr & ",0"
     xStr = xStr & ",1"
     xStr = xStr & ",[対象期間制御区分]"
+    xStr = xStr & ",[請求書ｼｽﾃﾑ承認済ﾃﾞｰﾀ抽出表示ﾌﾗｸﾞ]"
     xStr = xStr & ",'" & SESSION("LogonID") & "'"
     xStr = xStr & ",'" & xCreateDate & "'"
     xStr = xStr & " FROM"
@@ -2429,6 +2449,10 @@ On Error Resume Next
 	xStr = xStr & ",[対象仕入先選択区分]"
 	xStr = xStr & ",[対象FC企業選択区分]"
 	xStr = xStr & ",[対象店舗選択区分]"
+    xStr = xStr & ",[事業者区分]"
+    xStr = xStr & ",[事業者登録番号有]"
+    xStr = xStr & ",[事業者登録番号無]"
+    xStr = xStr & ",[請求書システム承認済データ抽出]"
 	xStr = xStr & ",[ﾕｰｻﾞID]"
 	xStr = xStr & ",[更新日付]"
 	xStr = xStr & ")"
@@ -2439,6 +2463,10 @@ On Error Resume Next
 	xStr = xStr & ",[対象仕入先選択区分]"
 	xStr = xStr & ",[対象FC企業選択区分]"
 	xStr = xStr & ",[対象店舗選択区分]"
+    xStr = xStr & ",[事業者区分]"
+    xStr = xStr & ",[事業者登録番号有]"
+    xStr = xStr & ",[事業者登録番号無]"
+    xStr = xStr & ",[請求書システム承認済データ抽出]"
 	xStr = xStr & ",'" & SESSION("LogonID") & "'"
 	xStr = xStr & ",'" & xCreateDate & "'"
 	xStr = xStr & " FROM"

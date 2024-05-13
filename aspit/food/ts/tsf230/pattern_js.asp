@@ -2301,6 +2301,7 @@ function asjBackTStep4() {
 '*	引数			:
 '*	備考			:
 '*					: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
+'*					: Rev 24.4.19 V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 阿部
 '************************************************************************
 %>
 function asCheckStep5() {
@@ -2333,7 +2334,19 @@ function asCheckStep5() {
 	if ($("#hidTenpoDispFlg").val() == "1" && $("#idTenpoSelector").val() == null ) {
 		alert("店舗を選択してください。");
 		return false;
-	}	
+	}
+    
+
+	//『事業者区分チェック』
+	if ($("#hidShiiresakiDispFlg").val() == "1" && $("input[name=chkZigyosyaKbn]:checked").val() == null) {
+		alert("事業者区分のチェックは1つ以上選択してください。");
+		return false;
+	}
+	//『事業者登録番号チェック』
+	if ($("#hidShiiresakiDispFlg").val() == "1" && $("input[name=chkZigyosyaTorokuNbAri]:checked").val() == null && $("input[name=chkZigyosyaTorokuNbNashi]:checked").val() == null) {
+		alert("事業者登録番号のチェックは1つ以上選択してください。");
+		return false;
+	}
 	return true;
 }
 
