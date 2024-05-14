@@ -23,6 +23,7 @@
 '*              : Rev 17.1.11 廃棄率を金額に加味するための処理を追加 by 吉村
 '*              : Rev 22.2.2   No.262 廃棄入力、レシピメニューマスタ画面で不使用食材・半製品を非表示にしたい（s-1123） by 鈴木
 '*              : Rev 23.10.11 V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
     Dim apRequestDataMap
 	Dim apintDefault_ShoriMode
@@ -61,6 +62,9 @@
 	
 	Dim apStrEditSyokuzaiCd			'食材CD（レシピ画面食材検索テキストより）
 	Dim apintGyotaiTenpoTransitionFlg '業態店舗からの遷移フラグ 0:遷移なし 1:遷移あり (店舗CDを表示順としてみるのかの判断)
+
+	Dim apintZeiHyojiKbn            '税表示区分 1:税込 2:税抜 0:レシピマスタ画面以外からの呼出時
+	Dim apstrNewReserveDay
 	
 	Dim objBASP
 	Dim xstrPGID
@@ -144,6 +148,7 @@ Sub asTMF310LayerRequestSet
 '*	機能概要	: リクエスト値のセット
 '*	備考		:
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 	
 	on error resume next
@@ -163,6 +168,8 @@ Sub asTMF310LayerRequestSet
 	apStrSelZumiSyokuzaiCdComma = cfRequestToCStr("hidSelZumiSyokuzaiCdComma")
 	apintMeisaiPhase 			= cfRequestToCLng("hidMeisaiPhase",0)
 	agblnDebugMode              = apRequestDataMap.GetBool("hidDebugMode")
+	apintZeiHyojiKbn            = apRequestDataMap.GetInt("hidZeiHyojiKbn", 0)
+	apstrNewReserveDay          = cfRequestToCStr("hidNewReserveDay")
 
 	apintHyojiKensu = cfRequestToCLng("selSyokuzaiSearchDispCount", P_CON_TMF310_LAYER_MAX_COUNT_DEFAULT)
 	aplngRecNum      = Request("hidSyokuzaiSearchRecNum")		'ページのレコードナンバー
@@ -209,6 +216,7 @@ function afTMF310LayerGetSyokuzaiData()
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
 '*              : Rev 17.1.11 廃棄率を金額に加味するための処理を追加 by 吉村
 '*              : Rev 23.10.11 V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 Dim xSql
 Dim xParameterList
@@ -223,6 +231,7 @@ Dim xAllSelectNoFlg
 Dim xGyotaiSelectNoFlg
 Dim xTenpoSelectNoFlg
 Dim xJoinSu
+Dim xStartDate
 Const P_CON_TMF310_LAYER_SQL_PHASE_TANITU = 0			'単一業態or単一店舗用
 Const P_CON_TMF310_LAYER_SQL_PHASE_MULTI  = 1			'複数業態or複数店舗用
 Const P_CON_TMF310_LAYER_SQL_PHASE_SYOKI  = 2			'初期画面用
@@ -324,7 +333,18 @@ Const P_CON_TMF310_LAYER_SQL_PHASE_SYOKI  = 2			'初期画面用
 			xSql = xSql & " ,ISNULL(WK_企業食材.規格,'') AS 規格 "
 			xSql = xSql & " ,ISNULL(単位名称,'') "
 			xSql = xSql & " ,ISNULL(M_栄養成分計算.ｶﾛﾘｰ,0) / ISNULL(M_栄養成分計算.換算係数,1) AS ｶﾛﾘｰ "
-			xSql = xSql & " ,ISNULL(CASE WHEN WK_企業食材.調理倍率=0 THEN 0 ELSE WK_企業食材.売価/WK_企業食材.調理倍率 END,0) AS 単価 "
+			xSql = xSql & " ,ISNULL(CASE WHEN ? = 2 AND WK_企業食材.消費税区分 = 1"
+			Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
+			xSql = xSql & "              THEN CASE WHEN 調理倍率=0"
+			xSql = xSql & "                        THEN 0"
+			xSql = xSql & "                        ELSE ROUND(WK_企業食材.売価/調理倍率 * 100 / (100 + (CASE WHEN WK_企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)), 2) END"
+			xSql = xSql & "              WHEN ? = 1 AND WK_企業食材.消費税区分 = 0"
+			Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
+			xSql = xSql & "              THEN CASE WHEN 調理倍率=0 "
+			xSql = xSql & "                        THEN 0 "
+			xSql = xSql & "                        ELSE ROUND(WK_企業食材.売価/調理倍率 * (100 + (CASE WHEN WK_企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)) / 100, 2) END"
+			xSql = xSql & "              ELSE CASE WHEN 調理倍率=0 THEN 0 ELSE WK_企業食材.売価/調理倍率 END"
+			xSql = xSql & "         END, 0) AS 単価"
 			xSql = xSql & " ,WK_企業食材.調理単位CD "
 			xSql = xSql & " ,M_企業仕入先.仕入先略称 AS 仕入先名称 "
 			xSql = xSql & " ,WK_企業食材.廃棄率 "
@@ -421,7 +441,20 @@ Const P_CON_TMF310_LAYER_SQL_PHASE_SYOKI  = 2			'初期画面用
 			xSql = xSql & " ,WK_企業食材.廃棄率 "
 			xSql = xSql & " ,WK_企業食材.半製品区分 "
 	end select
-	xSql = xSql & " FROM ("
+	if apNewOldKbn = 2 Then
+        xStartDate = "'" & apstrNewReserveDay & "'"
+    Else
+        xStartDate = "CAST(GETDATE() as date)"
+    End If
+	xSql = xSql & " FROM (SELECT CASE WHEN " & xStartDate & " >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+	xSql = xSql & "                   THEN M_ｺﾝﾄﾛｰﾙ.新軽減税率"
+	xSql = xSql & "                   ELSE M_ｺﾝﾄﾛｰﾙ.旧軽減税率"
+	xSql = xSql & "              END AS 軽減税率,"
+	xSql = xSql & "              CASE WHEN " & xStartDate & " >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+	xSql = xSql & "                   THEN M_ｺﾝﾄﾛｰﾙ.新消費税率"
+	xSql = xSql & "                   ELSE M_ｺﾝﾄﾛｰﾙ.旧消費税率"
+	xSql = xSql & "              END AS 消費税率"
+	xSql = xSql & "              FROM M_ｺﾝﾄﾛｰﾙ) AS M_ｺﾝﾄﾛｰﾙ_税率, ("
 
 	select case xSqlPhase 
 		case P_CON_TMF310_LAYER_SQL_PHASE_TANITU
@@ -444,6 +477,8 @@ Const P_CON_TMF310_LAYER_SQL_PHASE_SYOKI  = 2			'初期画面用
 				xSql = xSql & "     ,半製品区分"
 				xSql = xSql & "     ,廃棄率"
 				xSql = xSql & "     ,取扱終了日"
+				xSql = xSql & "     ,消費税区分"
+				xSql = xSql & "     ,消費税率区分"
 				xSql = xSql & "  FROM "
 				xSql = xSql & "     (SELECT  "
 				xSql = xSql & "          M_企業食材.企業CD"
@@ -489,6 +524,8 @@ Const P_CON_TMF310_LAYER_SQL_PHASE_SYOKI  = 2			'初期画面用
 				xSql = xSql & "               THEN M_企業食材.半製品取扱終了日"
 				xSql = xSql & "               ELSE M_業者企業食材.取扱終了日"
 				xSql = xSql & "           END AS 取扱終了日"
+				xSql = xSql & "         ,M_業者企業食材.消費税区分 "
+				xSql = xSql & "         ,M_業者企業食材.消費税率区分 "
 				xSql = xSql & "      FROM M_企業食材 "
 				if apTMF310LayerintRecipePhase = P_CON_TMF310_LAYER_SHORI_MODE_MENU then
 					xSql = xSql & "  LEFT JOIN M_業態 "
@@ -541,6 +578,8 @@ Const P_CON_TMF310_LAYER_SQL_PHASE_SYOKI  = 2			'初期画面用
 				xSql = xSql & "     ,半製品区分"
 				xSql = xSql & "     ,廃棄率"
 				xSql = xSql & "     ,取扱終了日"
+				xSql = xSql & "     ,消費税区分"
+				xSql = xSql & "     ,消費税率区分"
 				xSql = xSql & "  FROM VM_店舗使用食材一覧 "
 
 				if apintGyotaiTenpoTransitionFlg = 0 then
@@ -588,6 +627,8 @@ Const P_CON_TMF310_LAYER_SQL_PHASE_SYOKI  = 2			'初期画面用
 				xSql = xSql & "       ,半製品区分 "
 				xSql = xSql & "       ,廃棄率"
 				xSql = xSql & "       ,半製品取扱終了日 AS 取扱終了日"
+				xSql = xSql & "       ,消費税区分"
+				xSql = xSql & "       ,消費税率区分"
 				xSql = xSql & "     FROM VM_店舗使用食材一覧 "
 				if apintGyotaiTenpoTransitionFlg = 0 then
 					xSql = xSql & " INNER JOIN MT_店舗選択表示 "

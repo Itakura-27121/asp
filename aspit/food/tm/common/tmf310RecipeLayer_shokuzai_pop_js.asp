@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
 '*              : Rev 22.2.2   No.262 廃棄入力、レシピメニューマスタ画面で不使用食材・半製品を非表示にしたい（s-1123） by 鈴木
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 
 Sub asTMF310LayerCreateJavascriptHtml_DefaultSyokuzai()
@@ -136,6 +137,7 @@ function asTMF310LayerMeisaiSyokuzaiSearchInitial(vPhase) {
 '*	備考        : 無し
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 %>
 function asTMF310LayerMeisaiSyokuzaiSearch(vPhase) {
@@ -167,6 +169,8 @@ function asTMF310LayerMeisaiSyokuzaiSearch(vPhase) {
 	var xMenuCd
 	var xGyotaiTenpoTransitionFlg
 	var xDebugMode
+	var xZeiHyojiKbn = 0;
+	var xNewReserveDay;
 
 	if(xParentFlg == 0){
 		//ポップアップウィンドウ
@@ -231,6 +235,7 @@ function asTMF310LayerMeisaiSyokuzaiSearch(vPhase) {
 	var xRecNum = $("#hidTMF310LayerSyokuzaiSearchRecNum").val();
 	var xSyokuzaiMeisai_Page = $("#selTMF310LayerSyokuzaiMeisai_Page" ).val();
 	var xSelPage = $("#hidTMF310LayerSyokuzaiSearchSelPage").val();
+	xNewReserveDay = $("#hidTMF310LayerSyokuzaiSearchNewReserveDay").val();
 	
 	if($("#hidTMF310LayerSyokuzaiPageHoukou").val() === undefined){
 		xPageHoukou = "";
@@ -252,6 +257,9 @@ function asTMF310LayerMeisaiSyokuzaiSearch(vPhase) {
 	}else{
 		xSelPage = $("#hidTMF310LayerSyokuzaiSearchSelPage").val();
 	}
+	if ($("#hidTMF310LayerSyokuzaiSearchZeiHyojiKbn").val() != undefined){
+        xZeiHyojiKbn = $("#hidTMF310LayerSyokuzaiSearchZeiHyojiKbn").val();
+    }
 	
 	//レイヤ用
 	if($("#hidTMF310LayerMeisaiPhaseSyokuzaiChange").val() === undefined){
@@ -364,6 +372,8 @@ function asTMF310LayerMeisaiSyokuzaiSearch(vPhase) {
 		  	, hidStrSyoriTime 					: $("#hidTMF310LayerStrSyoriTime").val()
 		    , hidGyotaiTenpoTransitionFlg		: xGyotaiTenpoTransitionFlg
 		    , hidDebugMode						: xDebugMode
+		    , hidZeiHyojiKbn					: xZeiHyojiKbn
+		    , hidNewReserveDay					: xNewReserveDay
 			}
 
 

@@ -567,6 +567,7 @@ function asTMF310LayerMeisaiRecipeSearch(vMenuCd,vRecipeSetteiTani,vMenuSiyoFlg)
 '*              : Rev 17.1.11 その他使用食材は数量0で登録可 by 吉村
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
 '*              : Rev 18.8.31 No.18_039 レシピ原価更新時のレスポンス改善(s-871) by 松尾
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 %>
 function asTMF310LayerRecipeSyokuzaiKoshin() {
@@ -582,6 +583,7 @@ function asTMF310LayerRecipeSyokuzaiKoshin() {
     var xDelFlgComma = "";
     var xTempDelFlg = 0;
     var xDebugMode = 0;
+    var xZeiHyojiKbn = 0;
     
     var xCommonSyokuzaiCdComma = "";
     var xCommonSuryoComma = "";
@@ -640,6 +642,9 @@ function asTMF310LayerRecipeSyokuzaiKoshin() {
     }
     if ($("#hidTMF310LayerDebugMode").val() != undefined){
         xDebugMode = $("#hidTMF310LayerDebugMode").val();
+    }
+    if ($("#hidZeiHyojiKbn").val() != undefined){
+        xZeiHyojiKbn = $("#hidZeiHyojiKbn").val();
     }
     
     for(xNewOldKbn = 0;xNewOldKbn <=2;xNewOldKbn = xNewOldKbn +2){
@@ -813,6 +818,12 @@ function asTMF310LayerRecipeSyokuzaiKoshin() {
         //新開始日チェック
         if(afTMF310LayerChkNewKaisibi() == false){return false;};
     }
+    // レシピ設定画面以外からの呼出時、アラート表示しないようにする
+    if (xZeiHyojiKbn == 1 || xZeiHyojiKbn == 2){
+       if($("input[name=chkMenuGenkaKoshinFlg]:checked").val()) {
+        alert("『共通レシピ情報』の「合計金額」が「メニュー情報」の「原価」に反映されます");
+        }
+    }
     if(!confirm("更新してもよろしいですか？")){
         return false;
     }
@@ -871,6 +882,7 @@ var xDataMap = {  hidPhase                          : <%=P_CON_TMF310_LAYER_SHOR
                 , hidNewOtherShokuzaiCount          : afAjaxSearch_EscapeSJIS(xNewOtherShokuzaiCount)
                 , hidNewOtherShokuzaiTaniCode       : afAjaxSearch_EscapeSJIS(xNewOtherShokuzaiTaniCode)
                 , hidDebugMode                      : xDebugMode
+                , hidZeiHyojiKbn                    : xZeiHyojiKbn
     }
     
     csAspitLoad({
@@ -899,6 +911,8 @@ var xDataMap = {  hidPhase                          : <%=P_CON_TMF310_LAYER_SHOR
                         asTMF310LayerRecipeSetteiLayer_ShowDisplayMessage("<%= MSG_INF003%>");
                     }
                     
+                    // 税表示区分
+                    $("#hidZeiHyojiKbn").val(xZeiHyojiKbn);
                     if ($("#hidTMF310LayerMenuPhase").val() == <%cwStr(P_CON_TMF310_LAYER_SHORI_MODE_MENU)%>){
                         //asMeisaiSearchAjax(<%=P_CON_TMF310_LAYER_SHORI_MODE_MEISAI_TANITU%>,1);
                         if ( typeof afMeisaiProcess == "function")  {
@@ -1358,6 +1372,7 @@ function asTMF310LayerRecipeDispChangeSetteiTani() {
 '*              : vActiveFirstSecondKbn : アクティブ状態の第一、第二区分(例:第一 業態/店舗 第二 業態など) 1:第一 2:第二
 '*  備考        : 無し
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
+'*              : RRev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 %>
 //企業食材検索ｳｨﾝﾄﾞｳオープン
@@ -1379,6 +1394,8 @@ function asTMF310LayerOpenSyokuzaiSubWin(vNewOldKbn,vActiveFirstSecondKbn){
     url = url + '&selKensu=' + $("#selTMF310LayerMenuMeisai_DisplayCount").val();
     url = url + '&hidStrSyoriTime=' + $("#hidTMF310LayerStrSyoriTime").val();
     url = url + '&hidDebugMode=' + $("#hidTMF310LayerDebugMode").val();
+    url = url + '&hidZeiHyojiKbn=' + $("#hidZeiHyojiKbn").val();
+    url = url + '&hidNewReserveDay=' + $("#selTMF310LayerNewStartYear").val() + "/" + $("#selTMF310LayerNewStartMonth").val() + "/" + $("#selTMF310LayerNewStartDay").val();
 
     var option
 
@@ -1475,13 +1492,15 @@ function asTMF310LayerRecipeSyokuzaiAllDelete(vNewOldKbn){
 '*  引数        : vNewOldKbn      : 共通、新区分 0:共通 2:新
 '*              : vFirstSecondKbn : 第一、第二区分(例:第一 業態/店舗 第二 業態など) 1:第一 2:第二
 '*              : vSyokuzaiCd     : 食材コード
+'*              : vNewReserveDay  : 新予約日
 '*  備考        : 無し
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
 '*              : Rev 17.1.11 Enter連打対策機能の改善 by 吉村
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 %>
-function asTMF310LayerTanituSearchSyokuzai(vNewOldKbn, vFirstSecondKbn, vSyokuzaiCd){
+function asTMF310LayerTanituSearchSyokuzai(vNewOldKbn, vFirstSecondKbn, vSyokuzaiCd, vNewReserveDay){
     $("#hidTMF310LayerHyojiKbn" ).val(<%=P_CON_TMF310_LAYER_SYOKUZAI_POP_HYOJIKBN_RECIPE%>);
     // ajaxWait画像を表示
     afAjaxWaitShow()
@@ -1501,6 +1520,8 @@ function asTMF310LayerTanituSearchSyokuzai(vNewOldKbn, vFirstSecondKbn, vSyokuza
             , hidHanseihinRecipeTani        : $("#hidTMF310LayerHanseihinRecipeTani" ).val()
             , hidGyotaiTenpoTransitionFlg   : $("#hidTMF310LayerGyotaiTenpoTransitionFlg").val()
             , hidDebugMode                  : $("#hidTMF310LayerDebugMode").val()
+            , hidZeiHyojiKbn                : $("#hidZeiHyojiKbn").val()
+            , hidNewReserveDay              : vNewReserveDay
             }
 
     csAspitLoad({
@@ -1622,6 +1643,7 @@ function asTMF310LayerCommonRecipeCopy(){
 '*  備考        : 無し
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
 '*              : Rev 17.1.11 Enter連打対策機能の改善 by 吉村
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 %>
 function asTMF310LayerEditSyokuzaiKeyPress(vcode,vNewOldKbn,vFirstSecondKbn){
@@ -1648,9 +1670,10 @@ function asTMF310LayerEditSyokuzaiKeyPress(vcode,vNewOldKbn,vFirstSecondKbn){
             return;
         }
         <% End If %>
-        
+
+        let xNewReserveDay = $("#selTMF310LayerNewStartYear").val() + "/" + $("#selTMF310LayerNewStartMonth").val() + "/" + $("#selTMF310LayerNewStartDay").val();
         <%'単一食材検索呼び出し（※完了時に「apblnTMF310LayerEditSearchSyokuzaiCtrlFlg = false」）'%>
-        asTMF310LayerTanituSearchSyokuzai(vNewOldKbn, vFirstSecondKbn, xSyokuzaiCd)
+        asTMF310LayerTanituSearchSyokuzai(vNewOldKbn, vFirstSecondKbn, xSyokuzaiCd, xNewReserveDay)
     }
 }   
 <%

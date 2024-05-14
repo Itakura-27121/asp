@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  備考		: ★★tmf310より移動★★
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
 '*              : Rev 22.2.2   No.262 廃棄入力、レシピメニューマスタ画面で不使用食材・半製品を非表示にしたい（s-1123） by 鈴木
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 
 '************************************************************************
@@ -45,6 +46,8 @@ Response.Charset = "Shift_JIS"
 	Dim apintWindowKbn				'ウィンドウ区分(0:ポップアップ 1:レイヤ)
 	Dim apMenuSiyoFlg
     Dim apRequestDataMap
+    Dim apintZeiHyojiKbn            '税表示区分 1:税込 2:税抜 0:レシピマスタ画面以外からの呼出時
+    Dim apstrNewReserveDay
 		
 	call asTMF310LayerInitialize_Default
 	
@@ -187,6 +190,7 @@ Sub asTMF310LayerRequestSet
 '*	機能概要	: リクエスト値のセット
 '*	備考		:
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 	
 	apstrLogonId				= Trim(Session("LogonId"))
@@ -205,6 +209,8 @@ Sub asTMF310LayerRequestSet
 	apStrSyoriTime 			    = cfRequestToCStr("hidStrSyoriTime")
 	apintWindowKbn 				= 0
 	agblnDebugMode 				= apRequestDataMap.GetBool("hidDebugMode")
+	apintZeiHyojiKbn 			= apRequestDataMap.GetInt("hidZeiHyojiKbn", 0)
+	apstrNewReserveDay          = cfRequestToCStr("hidNewReserveDay")
 end sub
 
 Sub asTMF310LayerDispHtml

@@ -47,6 +47,7 @@ Response.Clear()
     Dim apLngDebugMode
     Dim apChkMenuGenkaKoshinFlg
     Dim apIntZeiHyojiKbn
+    Dim apStrNewReserveDay
     Const P_CON_TMF310_LAYER_DEBUG_MODE_FALSE = 0
 
     '--------------------------------------------------------
@@ -79,6 +80,7 @@ Response.Clear()
 	apLngDebugMode              = apRequestDataMap.GetLng("hidDebugMode", P_CON_TMF310_LAYER_DEBUG_MODE_FALSE)
     apChkMenuGenkaKoshinFlg     = apRequestDataMap.GetStr("hidChkMenuGenkaKoshinFlg")   
     apIntZeiHyojiKbn            = apRequestDataMap.GetInt("hidZeiHyojiKbn", 0)
+    apStrNewReserveDay          = apRequestDataMap.GetStr("hidNewReserveDay")
     
     Set apRequestDataMap = Nothing
 
@@ -168,6 +170,7 @@ Dim xRecipeLayerWidth
         <input type="hidden" aspitignore="true" id="hidTMF310LayerDebugMode"                   value="<%cwStr(apLngDebugMode)%>">
         <input type="hidden" aspitignore="true" id="hidChkMenuGenkaKoshinFlg"                  value="<%cwStr(apChkMenuGenkaKoshinFlg)%>">
         <input type="hidden" aspitignore="true" id="hidZeiHyojiKbn"                            value="<%cwStr(apIntZeiHyojiKbn)%>">
+        <input type="hidden" aspitignore="true" id="hidTMF310LayerNewReserveDay"               value="<%cwStr(apStrNewReserveDay)%>">
 
         <div style="visibility:hidden">
         <img src="<%cwStr(G_CON_IMG_BTN_CLOSE_SEARCH_LAYER_TA)%>" id="idTMF310LayerSearchLayer" name="imgSearchLayer" alt="o—ÍðŒ‚ð”ñ•\Ž¦‚É‚µ‚Ü‚·" style="cursor:pointer;" class="img_button img_right" onclick="asTMF310LayerChangeKensakuDisplay();">

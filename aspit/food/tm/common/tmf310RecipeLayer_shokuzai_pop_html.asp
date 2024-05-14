@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
 '*              : Rev 22.1.27  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '*              : Rev 22.2.2   No.262 廃棄入力、レシピメニューマスタ画面で不使用食材・半製品を非表示にしたい（s-1123） by 鈴木
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 
 Sub asTMF310LayerCreateSyokuzaiSearchHtml_Default
@@ -148,6 +149,8 @@ Dim xIdx
 <input type="hidden" id="hidTMF310LayerHyojiKbn" 					value="<%=apintHyojiKbn%>">
 <input type="hidden" id="hidTMF310LayerSyokuzaiSearchTaisyobi" 	value="<%=apStrTaisyoBi%>">
 <input type="hidden" id="hidTMF310LayerStrSyoriTime" 	value="<%cwStr(apStrSyoriTime)%>">
+<input type="hidden" id="hidTMF310LayerSyokuzaiSearchZeiHyojiKbn" 	value="<%=apintZeiHyojiKbn%>">
+<input type="hidden" id="hidTMF310LayerSyokuzaiSearchNewReserveDay" 	value="<%=apstrNewReserveDay%>">
 <%'ウィンドウ区分%>
 <input type="hidden" id="hidTMF310LayerWindowKbn" value="<%=apintWindowKbn%>">
 
