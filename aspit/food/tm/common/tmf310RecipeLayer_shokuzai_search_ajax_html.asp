@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : ★★tmf310より作成★★
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
 '*              : Rev 17.1.11 廃棄率を金額に加味するための処理を追加 by 吉村
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 
 Sub asTMF310LayerMeisaiSyokuzaiDetailHtml
@@ -18,6 +19,7 @@ Sub asTMF310LayerMeisaiSyokuzaiDetailHtml
 '*  備考        : ★★tmf310より移動★★
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
 '*              : Rev 17.1.11 廃棄率を金額に加味するための処理を追加 by 吉村
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 Dim xIdx
 Dim xPage				'現在ページ
@@ -123,6 +125,8 @@ Dim xSelZumiFlg			'0:未選択 1:選択済
 			<input type="hidden" id="hidTMF310LayerSyokuzaiSearchCalory<%=xIdx%>" 			name="hidSyokuzaiSearchCalory" 			value="<%=xListTbl(P_CON_TMF310_LAYER_SYOKUZAI_CALORIE,xIdx)%>">
 			<input type="hidden" id="hidTMF310LayerSyokuzaiSearchTyoritaniCd<%=xIdx%>" 	name="hidSyokuzaiSearchTyoritaniCd" 	value="<%=xListTbl(P_CON_TMF310_LAYER_SYOKUZAI_TANICD,xIdx)%>">
 			<input type="hidden" id="hidTMF310LayerSyokuzaiSearchShiiresakiNm<%=xIdx%>"	name="hidSyokuzaiSearchShiiresakiNm" 	value="<%=xListTbl(P_CON_TMF310_LAYER_SYOKUZAI_SHIIRESAKINM,xIdx)%>">
+			<input type="hidden" id="hidTMF310LayerSyokuzaiSearchZeiHyojiKbn"           name="hidSyokuzaiSearchZeiHyojiKbn"     value="<%=apintZeiHyojiKbn%>">
+			<input type="hidden" id="hidTMF310LayerSyokuzaiSearchNewStartDate" name="hidSyokuzaiSearchNewStartDate" value="<%=apstrNewReserveDay%>">
 		</tr>
 	<%next%>
 	</table>
@@ -148,6 +152,7 @@ Sub asTMF310LayerRecipeDispSyokuzaiAdd
 '*  備考        : 
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
 '*              : Rev 17.1.11 廃棄率を金額に加味するための処理を追加 by 吉村
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 
 	on error resume next
@@ -168,6 +173,8 @@ Sub asTMF310LayerRecipeDispSyokuzaiAdd
 	<input type="hidden" id="hidTMF310LayerSyokuzaiSearchHaikiRate0" name="hidSyokuzaiSearchHaikiRate" value="<%=xListTbl(P_CON_TMF310_LAYER_SYOKUZAI_HAIKIRATE,0)%>">
 	<input type="hidden" id="hidTMF310LayerSyokuzaiSearchHanseihinKbn0" name="hidSyokuzaiSearchHanseihinKbn" value="<%=xListTbl(P_CON_TMF310_LAYER_SYOKUZAI_HANSEIHINKBN,0)%>">
 	<input type="hidden" id="hidTMF310LayerSyokuzaiSearchCalory0" name="hidSyokuzaiSearchCalory" value="<%=xListTbl(P_CON_TMF310_LAYER_SYOKUZAI_CALORIE,0)%>">
+	<input type="hidden" id="hidTMF310LayerSyokuzaiSearchZeiHyojiKbn" name="hidSyokuzaiSearchZeiHyojiKbn" value="<%=apintZeiHyojiKbn%>">
+	<input type="hidden" id="hidTMF310LayerSyokuzaiSearchNewStartDate" name="hidSyokuzaiSearchNewStartDate" value="<%=apstrNewReserveDay%>">
 	<%'ウィンドウ区分%>
 	<input type="hidden" id="hidTMF310LayerWindowKbn" value="<%=apintWindowKbn%>">
 			

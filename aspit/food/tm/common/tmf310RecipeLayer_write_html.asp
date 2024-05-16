@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*  備考		: 
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 
 %>
@@ -25,6 +26,7 @@ Response.Clear()
 '*  備考		: 
 '*  更新履歴    : Rev 17.1.11 新規作成 by 力久
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************    
     Dim apRequestDataMap
     Dim apSelMenuCd
@@ -44,6 +46,8 @@ Response.Clear()
     Dim apMenuMeisai_DisplayCount
     Dim apLngDebugMode
     Dim apChkMenuGenkaKoshinFlg
+    Dim apIntZeiHyojiKbn
+    Dim apStrNewReserveDay
     Const P_CON_TMF310_LAYER_DEBUG_MODE_FALSE = 0
 
     '--------------------------------------------------------
@@ -75,6 +79,8 @@ Response.Clear()
     apMenuMeisai_DisplayCount   = apRequestDataMap.GetLng("hidMenuMeisai_DisplayCount", P_CON_TMF310_LAYER_MAX_COUNT_DEFAULT)
 	apLngDebugMode              = apRequestDataMap.GetLng("hidDebugMode", P_CON_TMF310_LAYER_DEBUG_MODE_FALSE)
     apChkMenuGenkaKoshinFlg     = apRequestDataMap.GetStr("hidChkMenuGenkaKoshinFlg")   
+    apIntZeiHyojiKbn            = apRequestDataMap.GetInt("hidZeiHyojiKbn", 0)
+    apStrNewReserveDay          = apRequestDataMap.GetStr("hidNewReserveDay")
     
     Set apRequestDataMap = Nothing
 
@@ -90,6 +96,7 @@ Sub asTMF310LayerTMF310_Layer_Create_registLayer()
 '*  備考        : 
 '*  更新履歴    :  Rev 17.1.11 新規作成 by 力久
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
     
     Response.Clear()
@@ -162,6 +169,8 @@ Dim xRecipeLayerWidth
         <input type="hidden" aspitignore="true" id="selTMF310LayerMenuMeisai_DisplayCount"     value="<%cwStr(apMenuMeisai_DisplayCount)%>">
         <input type="hidden" aspitignore="true" id="hidTMF310LayerDebugMode"                   value="<%cwStr(apLngDebugMode)%>">
         <input type="hidden" aspitignore="true" id="hidChkMenuGenkaKoshinFlg"                  value="<%cwStr(apChkMenuGenkaKoshinFlg)%>">
+        <input type="hidden" aspitignore="true" id="hidZeiHyojiKbn"                            value="<%cwStr(apIntZeiHyojiKbn)%>">
+        <input type="hidden" aspitignore="true" id="hidTMF310LayerNewReserveDay"               value="<%cwStr(apStrNewReserveDay)%>">
 
         <div style="visibility:hidden">
         <img src="<%cwStr(G_CON_IMG_BTN_CLOSE_SEARCH_LAYER_TA)%>" id="idTMF310LayerSearchLayer" name="imgSearchLayer" alt="出力条件を非表示にします" style="cursor:pointer;" class="img_button img_right" onclick="asTMF310LayerChangeKensakuDisplay();">

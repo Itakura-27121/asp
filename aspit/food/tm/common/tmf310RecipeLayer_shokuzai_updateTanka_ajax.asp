@@ -15,6 +15,7 @@ Response.Clear()
 '*  機能概要    : 半製品の単価更新用に単価を取得するajax処理
 '*  備考        : この機能がDB上の値をUPDATEするわけではない
 '*  更新履歴    : Rev 17.1.11 廃棄率・振替単価を金額に加味するための処理を追加・新規作成 by 吉村
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
     Dim aplngKigyoCd        '企業CD
     Dim aplngGyotaiCd       '業態CD
@@ -26,6 +27,9 @@ Response.Clear()
     Dim apstrTanka          '単価
     Dim aplngHanseihinKbn   '半製品区分
     Dim apRequestDataMap
+    Dim apintZeiHyojiKbn    '税表示区分 1:税込 2:税抜 0:レシピマスタ画面以外からの呼出時
+    Dim apstrNewReserveDay  '新予約日
+    Dim aplngNewOldKbn      '共通、新区分 0:共通 2:新
     
     '--------------------------------------------------------
     ' セッションチェック
@@ -48,6 +52,9 @@ Response.Clear()
     apstrTanka          = apRequestDataMap.GetStr("strTanka")
     aplngHanseihinKbn   = apRequestDataMap.GetStr("lngHanseihinKbn")
     agblnDebugMode      = apRequestDataMap.GetBool("blnDebugMode")
+    apintZeiHyojiKbn    = apRequestDataMap.GetInt("intZeiHyojiKbn", 0)
+    apstrNewReserveDay  = apRequestDataMap.GetStr("strNewReserveDay")
+    aplngNewOldKbn      = apRequestDataMap.GetLng("lngNewOldKbn", 0)
     
     '--------------------------------------------------
     ' メイン処理
@@ -82,6 +89,7 @@ Sub asAjaxMain()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 17.1.11 廃棄率・振替単価を金額に加味するための処理を追加・新規作成 by 吉村
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
     Dim xblnNecessity   'レシピ展開要否
     
@@ -107,6 +115,10 @@ Sub asAjaxMain()
         End If
         '半製品の単価を取得する
         If Not afGetHanseihinTanka() Then
+            Exit Sub
+        End If
+        '取得した単価を税込/税抜に変換する
+        If Not afGetZeihyojiHanseihinTanka(apstrTanka) Then
             Exit Sub
         End If
     Else
@@ -501,10 +513,12 @@ Function afGetShokuzaiTanka()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 17.1.11 廃棄率・振替単価を金額に加味するための処理を追加・新規作成 by 吉村
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
     Dim xSql
     Dim xParameterList
     Dim xDBResult
+    Dim xStartDate
     
     afGetShokuzaiTanka = False
     
@@ -512,58 +526,30 @@ Function afGetShokuzaiTanka()
     'SQL文
     xSql = ""
     xSql = xSql & "SELECT"
-    xSql = xSql & " ISNULL("
-    xSql = xSql & "(CASE WHEN 企業食材WK.[新仕入先開始日] < '9999/99/99' AND 企業食材WK.[新仕入先開始日] <= ?"
-    xSql = xSql & " THEN (CASE WHEN 企業食材WK.[新新単価開始日] < '9999/99/99' AND 企業食材WK.[新新単価開始日] <= ? THEN 企業食材WK.[新店舗新売価] ELSE 企業食材WK.[新店舗旧売価] END)"
-    xSql = xSql & " ELSE (CASE WHEN 企業食材WK.[新単価開始日] < '9999/99/99' AND 企業食材WK.[新単価開始日] <= ? THEN 企業食材WK.[店舗新売価] ELSE 企業食材WK.[店舗旧売価] END)"
-    xSql = xSql & " END"
-    Call xParameterList.AddVarchar(apstrTargetDate, 10)   '新仕入先開始日
-    Call xParameterList.AddVarchar(apstrTargetDate, 10)   '新新単価開始日
-    Call xParameterList.AddVarchar(apstrTargetDate, 10)   '新単価開始日
-    xSql = xSql & " * "
-    xSql = xSql & "(CASE WHEN(CASE WHEN [M_企業食材].[配送区分] = 1 THEN IsNull([M_配送店舗設定].[配送部門CD], 0) ELSE [M_企業食材].[配送部門CD] END) = 0"
-    xSql = xSql & " THEN 1"
-    xSql = xSql & " ELSE"
-    xSql = xSql & "   CASE WHEN [M_企業食材].[新振替単価開始日] <= ?"
-    xSql = xSql & "   THEN"
-    xSql = xSql & "     CASE [M_企業食材].[新振替単価適用区分]"
-    xSql = xSql & "     WHEN 0 THEN ((100 + [M_企業食材].[新振替単価]) / 100)"
-    xSql = xSql & "     WHEN 1 THEN 1"
-    xSql = xSql & "     WHEN 2 THEN 0"
-    xSql = xSql & "     END"
-    xSql = xSql & "   ELSE"
-    xSql = xSql & "     CASE [M_企業食材].[振替単価適用区分]"
-    xSql = xSql & "     WHEN 0 THEN ((100 + [M_企業食材].[振替単価]) / 100)"
-    xSql = xSql & "     WHEN 1 THEN 1"
-    xSql = xSql & "     WHEN 2 THEN 0"
-    xSql = xSql & "     END"
-    xSql = xSql & "   END"
-    xSql = xSql & " END)"
-    Call xParameterList.AddVarchar(apstrTargetDate, 10)   '新振替単価開始日
-    xSql = xSql & " + "
-    xSql = xSql & "(CASE WHEN(CASE WHEN [M_企業食材].[配送区分] = 1 THEN IsNull([M_配送店舗設定].[配送部門CD], 0) ELSE [M_企業食材].[配送部門CD] END) = 0"
-    xSql = xSql & " THEN 0"
-    xSql = xSql & " ELSE"
-    xSql = xSql & "   CASE WHEN [M_企業食材].[新振替単価開始日] <= ?"
-    xSql = xSql & "   THEN"
-    xSql = xSql & "     CASE [M_企業食材].[新振替単価適用区分]"
-    xSql = xSql & "     WHEN 0 THEN 0"
-    xSql = xSql & "     WHEN 1 THEN [M_企業食材].[新振替単価]"
-    xSql = xSql & "     WHEN 2 THEN [M_企業食材].[新振替単価]"
-    xSql = xSql & "     END"
-    xSql = xSql & "   ELSE"
-    xSql = xSql & "     CASE [M_企業食材].[振替単価適用区分]"
-    xSql = xSql & "     WHEN 0 THEN 0"
-    xSql = xSql & "     WHEN 1 THEN [M_企業食材].[振替単価]"
-    xSql = xSql & "     WHEN 2 THEN [M_企業食材].[振替単価]"
-    xSql = xSql & "     END"
-    xSql = xSql & "   END"
-    xSql = xSql & " END)"
-    Call xParameterList.AddVarchar(apstrTargetDate, 10)   '新振替単価開始日
-    xSql = xSql & ") / NULLIF([M_企業食材].[調理倍率], 0), 0)"
-    xSql = xSql & " AS 売価"
+    xSql = xSql & " CASE WHEN ? = 2 AND 企業食材WK.消費税区分 = 1"
+    Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
+    xSql = xSql & "       THEN ROUND(" & afGetBaikaSQL(xParameterList) & " * 100 / (100 + (CASE WHEN 企業食材WK.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)), 2)"
+    xSql = xSql & "       WHEN ? = 1 AND 企業食材WK.消費税区分 = 0"
+    Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
+    xSql = xSql & "       THEN ROUND(" & afGetBaikaSQL(xParameterList) & " * (100 + (CASE WHEN 企業食材WK.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)) / 100, 2)"
+    xSql = xSql & "       ELSE " & afGetBaikaSQL(xParameterList) & ""
+    xSql = xSql & " END AS 売価"
+    If aplngNewOldKbn = 2 Then
+        xStartDate = "'" & apstrNewReserveDay & "'"
+    Else
+        xStartDate = "CAST(GETDATE() as date)"
+    End If
     '売価ココマデ
-    xSql = xSql & " FROM [M_企業食材] WITH(NOLOCK)"
+    xSql = xSql & " FROM (SELECT CASE WHEN " & xStartDate & " >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+	xSql = xSql & "                   THEN M_ｺﾝﾄﾛｰﾙ.新軽減税率"
+	xSql = xSql & "                   ELSE M_ｺﾝﾄﾛｰﾙ.旧軽減税率"
+	xSql = xSql & "              END AS 軽減税率,"
+	xSql = xSql & "              CASE WHEN " & xStartDate & " >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+	xSql = xSql & "                   THEN M_ｺﾝﾄﾛｰﾙ.新消費税率"
+	xSql = xSql & "                   ELSE M_ｺﾝﾄﾛｰﾙ.旧消費税率"
+	xSql = xSql & "              END AS 消費税率"
+	xSql = xSql & "              FROM M_ｺﾝﾄﾛｰﾙ) AS M_ｺﾝﾄﾛｰﾙ_税率,"
+    xSql = xSql & " [M_企業食材] WITH(NOLOCK)"
     xSql = xSql & " LEFT JOIN [M_配送店舗設定] WITH(NOLOCK)"
     xSql = xSql & " ON [M_配送店舗設定].[企業CD] = [M_企業食材].[企業CD]"
     xSql = xSql & " AND [M_配送店舗設定].[店舗CD] = ?"
@@ -633,6 +619,8 @@ Function afGetSQLQueryOfKigyoShokuzaiWK(ByVal vstrTargetDate, ByRef rParameterLi
     xSql = xSql & " WHEN 1 THEN 新_業者企業食材.店舗新売価+新_業者企業食材.本部新売価"
     xSql = xSql & " ELSE 新_業者企業食材.店舗新売価"
     xSql = xSql & " END AS 新店舗新売価 "
+    xSql = xSql & ",旧_業者企業食材.消費税区分 "
+    xSql = xSql & ",旧_業者企業食材.消費税率区分 "
     xSql = xSql & " FROM [M_業者企業食材] AS 新_業者企業食材 WITH(NOLOCK)"
     xSql = xSql & " RIGHT JOIN [M_業者企業食材] AS 旧_業者企業食材 WITH(NOLOCK)"
     xSql = xSql & " RIGHT JOIN"
@@ -663,4 +651,198 @@ Function afGetSQLQueryOfKigyoShokuzaiWK(ByVal vstrTargetDate, ByRef rParameterLi
     afGetSQLQueryOfKigyoShokuzaiWK = xSql
     
 End Function
+
+Function afGetZeihyojiHanseihinTanka(ByRef apstrTanka)
+'************************************************************************
+'*  関数名      : Function afGetZeihyojiHanseihinTanka
+'*  機能概要    : 単価 税込/税抜計算(半製品食材)
+'*  引数        : ByRef apstrTanka:単価
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
+'************************************************************************
+    Dim xSql
+    Dim xDBResult
+    Dim xParameterList
+    Dim xTable
+    Dim xStartDate
+    
+    Set xParameterList = New ParameterList
+
+    afGetZeihyojiHanseihinTanka = False
+
+    If aplngTenpoCd > 0 Or aplngGyotaiCd > 0 Then
+        If aplngTenpoCd = 0 Then
+            '■ 業態メニュー
+            xTable = "M_業者企業食材"
+        Else
+            '■ 店舗メニュー
+            xTable = "VM_店舗使用食材一覧"
+        End If
+    Else
+        '■ 半製品
+        xTable = "M_業者企業食材"
+    End If
+
+    'SQL文
+    xSql = xSql & "SELECT"
+    xSql = xSql & " CASE WHEN ? = 2 AND " & xTable & ".消費税区分 = 1"
+    Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
+    xSql = xSql & "      THEN ROUND(" & apstrTanka & " * 100 / (100 + (CASE WHEN " & xTable & ".消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)), 2)"
+    xSql = xSql & "      WHEN ? = 1 AND " & xTable & ".消費税区分 = 0"
+    Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
+    xSql = xSql & "      THEN ROUND(" & apstrTanka & " * (100 + (CASE WHEN " & xTable & ".消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)) / 100, 2)"
+    xSql = xSql & "      ELSE " & apstrTanka & ""
+    xSql = xSql & " END AS 単価"
+    If aplngNewOldKbn = 2 Then
+        xStartDate = "'" & apstrNewReserveDay & "'"
+    Else
+        xStartDate = "CAST(GETDATE() as date)"
+    End If
+	xSql = xSql & " FROM (SELECT CASE WHEN " & xStartDate & " >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+	xSql = xSql & "                   THEN M_ｺﾝﾄﾛｰﾙ.新軽減税率"
+	xSql = xSql & "                   ELSE M_ｺﾝﾄﾛｰﾙ.旧軽減税率"
+	xSql = xSql & "              END AS 軽減税率,"
+	xSql = xSql & "              CASE WHEN " & xStartDate & " >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+	xSql = xSql & "                   THEN M_ｺﾝﾄﾛｰﾙ.新消費税率"
+	xSql = xSql & "                   ELSE M_ｺﾝﾄﾛｰﾙ.旧消費税率"
+	xSql = xSql & "              END AS 消費税率"
+	xSql = xSql & "              FROM M_ｺﾝﾄﾛｰﾙ) AS M_ｺﾝﾄﾛｰﾙ_税率,"
+    xSql = xSql & "M_企業食材"
+    If aplngTenpoCd > 0 Or aplngGyotaiCd > 0 Then
+        If aplngTenpoCd = 0 Then
+            '■ 業態メニュー
+            xSql = xSql & " LEFT JOIN M_業者企業食材 "
+            xSql = xSql & " ON M_業者企業食材.企業CD = M_企業食材.企業CD "
+            xSql = xSql & " AND M_業者企業食材.食材ID = (CASE WHEN 新仕入先開始日 >= ? THEN 旧食材ID ELSE 新食材ID END) "
+            Call xParameterList.AddVarchar(apstrTargetDate, 10)  '開始日
+            xSql = xSql & " LEFT JOIN M_業態 "
+            xSql = xSql & " ON M_業態.企業CD = M_企業食材.企業CD "
+        Else
+            '■ 店舗メニュー
+            xSql = xSql & " LEFT JOIN VM_店舗使用食材一覧 WITH(NOLOCK)"
+            xSql = xSql & " ON  VM_店舗使用食材一覧.[企業CD] = M_企業食材.企業CD"
+            xSql = xSql & " AND VM_店舗使用食材一覧.[店舗CD] = ?"
+            xSql = xSql & " AND VM_店舗使用食材一覧.[企業食材CD] = ?"
+            xSql = xSql & " AND VM_店舗使用食材一覧.[半製品区分] = 0"
+            xSql = xSql & " AND VM_店舗使用食材一覧.[開始日] <= ?"
+            xSql = xSql & " AND VM_店舗使用食材一覧.[終了日] > ?"
+            Call xParameterList.AddNumeric(aplngTenpoCd, 4, 0)    '店舗CD, numeric(4, 0)
+            Call xParameterList.AddVarchar(apstrSyokuzaiCd, 13)   '企業食材CD, varchar(13)
+            Call xParameterList.AddVarchar(apstrTargetDate, 10)   '開始日
+            Call xParameterList.AddVarchar(apstrTargetDate, 10)   '終了日
+        End If
+    Else
+        '■ 半製品
+        xSql = xSql & " LEFT JOIN M_業者企業食材 "
+        xSql = xSql & " ON M_業者企業食材.企業CD = M_企業食材.企業CD "
+        xSql = xSql & " AND M_業者企業食材.食材ID = (CASE WHEN 新仕入先開始日 >= ? THEN 旧食材ID ELSE 新食材ID END) "
+        Call xParameterList.AddVarchar(apstrTargetDate, 10)  '開始日
+        xSql = xSql & " LEFT JOIN M_業態 "
+        xSql = xSql & " ON M_業態.企業CD = M_企業食材.企業CD "
+    End If
+
+    xSql = xSql & " WHERE M_企業食材.企業CD = ?"
+    xSql = xSql & " AND M_企業食材.企業食材CD = ?"
+    Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)      '企業CD, numeric(8, 0)
+    Call xParameterList.AddVarchar(apstrSyokuzaiCd, 13)     '企業食材CD, varchar(13)
+    
+    If aplngTenpoCd > 0 Or aplngGyotaiCd > 0 Then
+        If aplngTenpoCd = 0 Then
+            '■ 業態メニュー
+            xSql = xSql & " AND M_業態.業態CD = ?"
+            Call xParameterList.AddNumeric(aplngGyotaiCd, 4, 0)   '業態CD, numeric(4, 0)
+        Else
+            '■ 店舗メニュー
+        End If
+    Else
+        '■ 半製品
+        xSql = xSql & " AND M_業態.業態CD = ?"
+        Call xParameterList.AddNumeric(aplngGyotaiCd, 4, 0)   '業態CD, numeric(4, 0)
+    End If
+    
+
+    Set xDBResult = cfSelectFirstData(xSql, xParameterList, "afGetZeihyojiHanseihinTanka(tmf310RecipeLayer_shokuzai_updateTanka_ajax.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        '単価取得
+        apstrTanka = xDBResult.FirstData
+    Case Else
+        'SQL_DATA_NONE, SQL_NG
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+    
+    afGetZeihyojiHanseihinTanka = True
+
+end function
+
+function afGetBaikaSQL(xParameterList)
+'************************************************************************
+'*	ファイル名	: Sub afGetBaikaSQL
+'*	版数		: 001
+'*	機能概要	: 売価情報SQL(企業食材)
+'*	備考		: 
+'*  更新履歴    : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
+'************************************************************************
+
+Dim xSql
+
+    'SQL文	
+	xSql = "  "
+    xSql = xSql & " ISNULL("
+    xSql = xSql & "(CASE WHEN 企業食材WK.[新仕入先開始日] < '9999/99/99' AND 企業食材WK.[新仕入先開始日] <= ?"
+    xSql = xSql & " THEN (CASE WHEN 企業食材WK.[新新単価開始日] < '9999/99/99' AND 企業食材WK.[新新単価開始日] <= ? THEN 企業食材WK.[新店舗新売価] ELSE 企業食材WK.[新店舗旧売価] END)"
+    xSql = xSql & " ELSE (CASE WHEN 企業食材WK.[新単価開始日] < '9999/99/99' AND 企業食材WK.[新単価開始日] <= ? THEN 企業食材WK.[店舗新売価] ELSE 企業食材WK.[店舗旧売価] END)"
+    xSql = xSql & " END"
+    Call xParameterList.AddVarchar(apstrTargetDate, 10)   '新仕入先開始日
+    Call xParameterList.AddVarchar(apstrTargetDate, 10)   '新新単価開始日
+    Call xParameterList.AddVarchar(apstrTargetDate, 10)   '新単価開始日
+    xSql = xSql & " * "
+    xSql = xSql & "(CASE WHEN(CASE WHEN [M_企業食材].[配送区分] = 1 THEN IsNull([M_配送店舗設定].[配送部門CD], 0) ELSE [M_企業食材].[配送部門CD] END) = 0"
+    xSql = xSql & " THEN 1"
+    xSql = xSql & " ELSE"
+    xSql = xSql & "   CASE WHEN [M_企業食材].[新振替単価開始日] <= ?"
+    xSql = xSql & "   THEN"
+    xSql = xSql & "     CASE [M_企業食材].[新振替単価適用区分]"
+    xSql = xSql & "     WHEN 0 THEN ((100 + [M_企業食材].[新振替単価]) / 100)"
+    xSql = xSql & "     WHEN 1 THEN 1"
+    xSql = xSql & "     WHEN 2 THEN 0"
+    xSql = xSql & "     END"
+    xSql = xSql & "   ELSE"
+    xSql = xSql & "     CASE [M_企業食材].[振替単価適用区分]"
+    xSql = xSql & "     WHEN 0 THEN ((100 + [M_企業食材].[振替単価]) / 100)"
+    xSql = xSql & "     WHEN 1 THEN 1"
+    xSql = xSql & "     WHEN 2 THEN 0"
+    xSql = xSql & "     END"
+    xSql = xSql & "   END"
+    xSql = xSql & " END)"
+    Call xParameterList.AddVarchar(apstrTargetDate, 10)   '新振替単価開始日
+    xSql = xSql & " + "
+    xSql = xSql & "(CASE WHEN(CASE WHEN [M_企業食材].[配送区分] = 1 THEN IsNull([M_配送店舗設定].[配送部門CD], 0) ELSE [M_企業食材].[配送部門CD] END) = 0"
+    xSql = xSql & " THEN 0"
+    xSql = xSql & " ELSE"
+    xSql = xSql & "   CASE WHEN [M_企業食材].[新振替単価開始日] <= ?"
+    xSql = xSql & "   THEN"
+    xSql = xSql & "     CASE [M_企業食材].[新振替単価適用区分]"
+    xSql = xSql & "     WHEN 0 THEN 0"
+    xSql = xSql & "     WHEN 1 THEN [M_企業食材].[新振替単価]"
+    xSql = xSql & "     WHEN 2 THEN [M_企業食材].[新振替単価]"
+    xSql = xSql & "     END"
+    xSql = xSql & "   ELSE"
+    xSql = xSql & "     CASE [M_企業食材].[振替単価適用区分]"
+    xSql = xSql & "     WHEN 0 THEN 0"
+    xSql = xSql & "     WHEN 1 THEN [M_企業食材].[振替単価]"
+    xSql = xSql & "     WHEN 2 THEN [M_企業食材].[振替単価]"
+    xSql = xSql & "     END"
+    xSql = xSql & "   END"
+    xSql = xSql & " END)"
+    Call xParameterList.AddVarchar(apstrTargetDate, 10)   '新振替単価開始日
+    xSql = xSql & ") / NULLIF([M_企業食材].[調理倍率], 0), 0)"
+
+    afGetBaikaSQL = xSql
+
+end function
+
 %>

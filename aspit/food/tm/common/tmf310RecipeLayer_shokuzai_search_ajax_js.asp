@@ -61,6 +61,7 @@ function afTMF310LayerSelSyokuzai(vIdx){
 '*  引数        : vIdx : 食材明細のインデックス
 '*  備考        : 無し
 '*  更新履歴    : Rev 17.1.11 廃棄率を金額に加味するための処理を追加・新規作成 by 吉村
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 %>
 function asTMF310LayerUpdateTankaAndAddSyokuzai(vIdx) {
@@ -69,7 +70,11 @@ function asTMF310LayerUpdateTankaAndAddSyokuzai(vIdx) {
         ,strSyokuzaiCd  : $("#hidTMF310LayerSyokuzaiSearchSyokuzaiCd" + vIdx).val()
         ,strTanka       : $("#hidTMF310LayerSyokuzaiSearchTanka" + vIdx).val()
         ,lngHanseihinKbn: $("#hidTMF310LayerSyokuzaiSearchHanseihinKbn" + vIdx).val()
+        ,intZeiHyojiKbn : $("#hidTMF310LayerSyokuzaiSearchZeiHyojiKbn").val()
+        ,strNewReserveDay : $("#hidTMF310LayerSyokuzaiSearchNewStartDate").val()
+        ,lngNewOldKbn   : $("#hidTMF310LayerNewOldKbn").val()
     };
+	console.log($("#hidTMF310LayerSyokuzaiSearchNewStartDate").val());
     if ($("#hidTMF310LayerWindowKbn").val() == "0") {
         xDataMap["lngKigyoCd"] = window.opener.$("#hidTMF310LayerSelKigyoCd").val();
         xDataMap["lngGyotaiCd"] = window.opener.$("#hidTMF310LayerSelGyotaiCd").val();

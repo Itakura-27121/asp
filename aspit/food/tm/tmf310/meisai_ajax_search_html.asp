@@ -204,6 +204,7 @@ Sub asMeisaiMenuTanituDetailHtml
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 17.1.11 No.16_059 レシピPJ(調理工程表) by 力久
 '*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 	Dim xIdx
 	Dim xOldNewKbn
@@ -307,7 +308,10 @@ Sub asMeisaiMenuTanituDetailHtml
 			<%case else%>
 			<%end select%>
 	    <td class="cell_field_odd cell_center">
-		  <img src="<%= P_CON_IMG_BTN_CONFIG %>" class="img_button" id="btnPrevData" alt="設定" onclick="asRecipeLayerOpen('<%=cstr(xListTbl(P_CON_CODE,xIdx))%>',<%=cint(xListTbl(P_CON_SETTEITANI,xIdx))%>,'<%=apMenuSiyoFlg%>', <%=apintPhase%>, '<%=apstrLogName%>', '<%=apStrSyoriTime%>', <%=aplngGyotaiCd%>, <%=aplngTenpoCd%>, <%=apintRecipePhase%>, <%=apintHanseihinRecipeTani%>, '<%=apstrKiten%>', '<%=apstrDateGetsudoTo%>', '<%=apstrTaisyobi%>', <%=apintGyotaiTenpoTransitionFlg%>, 10)" width="100%" height="100%">
+		  <img src="<%= P_CON_IMG_BTN_CONFIG %>" class="img_button" id="btnPrevData" alt="設定" 
+		  	onclick="asRecipeLayerOpen('<%=cstr(xListTbl(P_CON_CODE,xIdx))%>',<%=cint(xListTbl(P_CON_SETTEITANI,xIdx))%>,'<%=apMenuSiyoFlg%>', <%=apintPhase%>, 
+										'<%=apstrLogName%>', '<%=apStrSyoriTime%>', <%=aplngGyotaiCd%>, <%=aplngTenpoCd%>, <%=apintRecipePhase%>, <%=apintHanseihinRecipeTani%>, 
+										'<%=apstrKiten%>', '<%=apstrDateGetsudoTo%>', '<%=apstrTaisyobi%>', <%=apintGyotaiTenpoTransitionFlg%>, 10, <%=apintZeiHyojiKbn%>)" width="100%" height="100%">
 	    </td>
 	</tr>
 	<input type="hidden" id="hidCode<%=xIdx%>" name="hidCode" value="<%=cstr(xListTbl(P_CON_CODE,xIdx))%>">
@@ -325,6 +329,7 @@ Sub asMeisaiHanseihinTanituDetailHtml
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 17.1.11 No.16_059 レシピPJ(調理工程表) by 力久
 '*              : Rev 22.1.18  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 	Dim xIdx
 	Dim xClass
@@ -390,7 +395,10 @@ Sub asMeisaiHanseihinTanituDetailHtml
 			<%=afCommaEdit(cfRoundFormatNumber(CCur(xListTbl(P_CON_GENKA,xIdx)),2))%>
 	    </td>
 	    <td class="cell_field_odd cell_center">
-			<img src="<%= P_CON_IMG_BTN_CONFIG %>" class="img_button" id="btnPrevData" alt="設定" onclick="asRecipeLayerOpen('<%=cstr(xListTbl(P_CON_CODE,xIdx))%>',<%=cint(xListTbl(P_CON_SETTEITANI,xIdx))%>,'<%=apMenuSiyoFlg%>', <%=apintPhase%>, '<%=apstrLogName%>', '<%=apStrSyoriTime%>', 0, <%=aplngTenpoCd%>, <%=apintRecipePhase%>, <%=apintHanseihinRecipeTani%>, '<%=apstrKiten%>', '<%=apstrDateGetsudoTo%>', '<%=apstrTaisyobi%>', <%=apintGyotaiTenpoTransitionFlg%>, 10)" width="100%" height="100%">
+			<img src="<%= P_CON_IMG_BTN_CONFIG %>" class="img_button" id="btnPrevData" alt="設定" 
+				onclick="asRecipeLayerOpen('<%=cstr(xListTbl(P_CON_CODE,xIdx))%>',<%=cint(xListTbl(P_CON_SETTEITANI,xIdx))%>,'<%=apMenuSiyoFlg%>', <%=apintPhase%>, '<%=apstrLogName%>', 
+											'<%=apStrSyoriTime%>', 0, <%=aplngTenpoCd%>, <%=apintRecipePhase%>, <%=apintHanseihinRecipeTani%>, '<%=apstrKiten%>', '<%=apstrDateGetsudoTo%>', 
+											'<%=apstrTaisyobi%>', <%=apintGyotaiTenpoTransitionFlg%>, 10, <%=apintZeiHyojiKbn%>)" width="100%" height="100%">
 	    </td>
 	</tr>
 	<input type="hidden" id="hidCode<%=xIdx%>" name="hidCode" value="<%=cstr(xListTbl(P_CON_CODE,xIdx))%>">
