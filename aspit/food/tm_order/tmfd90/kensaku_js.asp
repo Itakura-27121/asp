@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*              : Rev 24.02.21  V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285）by メーダーヴィ
 '*              : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
 
 
@@ -22,6 +23,7 @@ Sub asCreateJavascriptHtml_Kensaku()
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) by 田原
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
     
     '-----------------------------------------------------------------------------------
@@ -243,6 +245,13 @@ $(function(){
                 apEigyoshoSettingModifyFlg = false;
                 asOpenPopupEigyoshoSettingLayer($("#lngSelectedKigyoCode").val());
                 break;
+            case "imgJishaKanriCodeSetting":    <%'『設定』（取引設定レイヤ・ボタン） '%>
+                <%'自社管理コード設定レイヤの表示'%>
+                apEigyoshoSettingModifyFlg = false;
+                //TODO
+                //asOpenPopupJishaKanriCodeSettingLayer($("#").val());
+                alert("自社管理コード設定レイヤが表示される予定");
+                break;
                 
             case "imgKigyoSettingSakiEditNameShow":    <%'『編集』（取引設定レイヤ_請求先情報タブ・表示企業名称編集ボタン） '%>
                 <%'表示企業名称の制御'%>
@@ -453,6 +462,10 @@ $(function(){
 
     $(document).on("change", "input[name='idHacchuCommentKbn']", function() {
         asToggleKigyoSettingHacchuCommentKbn(false);
+    });
+
+    $(document).on("change", "input[name='idJishaKanriCodeUseKbn']", function() {
+        asToggleJishaKanriCodeUseKbn();
     });
 
     $(document).on("change", "#idBank_Kigyo", function() {
@@ -1320,6 +1333,7 @@ function afValidateInput_BaseSettingUpdate() {
 '*  戻り値      : true:チェックOK、false:チェックNG
 '*  備考        : 無し
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
 %>
 function afValidateInput_KigyoSettingUpdate() {
@@ -1371,6 +1385,12 @@ function afValidateInput_KigyoSettingUpdate() {
     <%'出荷ﾃﾞｰﾀ自動企業食材CD設定区分：必須チェック '%>
     if ($("input[name='idSyukkaDataAutoSyokuzaiCdKbn']:checked").val() === undefined) {
         alert("出荷ﾃﾞｰﾀ自動企業食材CD設定区分を選択してください。");
+        asChangeTab(<% cwstr(P_CON_TAB_TORIHIKI) %>);
+        return false;
+    }
+    <%'自社管理コード使用区分：必須チェック '%>
+    if ($("input[name='idJishaKanriCodeUseKbn']:checked").val() === undefined) {
+        alert("自社管理コード使用区分を選択してください。");
         asChangeTab(<% cwstr(P_CON_TAB_TORIHIKI) %>);
         return false;
     }
@@ -2606,6 +2626,7 @@ function asToggle_BaseSettingZigyosyaNo(){
 '*  備考        : 無し
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
 %>
 function asInitKigyoSettingDisplay(){
@@ -2632,6 +2653,8 @@ function asInitKigyoSettingDisplay(){
     asToggleKigyoSettingFtpDataKbn();
     <%'発注時コメント使用区分制 '%>
     asToggleKigyoSettingHacchuCommentKbn(true);
+    <%'自社管理コード使用区分の設定ボタン表示制御 '%>
+    asToggleJishaKanriCodeUseKbn();
     <%'注意書きを非表示 '%>
     $(".tab_caution").hide();
     <%'消費税計算区分のセレクトボックスchange処理を実行'%>
@@ -2985,6 +3008,28 @@ function asShohizeiKeisanKubunChange(){
     }else{
         <% '表示されている場合、選択値はそのまま' %>
         $("#strSeikyuSystemSyutsuryokuKubun").prop("selectedIndex", selectedIndexSeikyu)
+    }
+}
+
+<%
+'************************************************************************
+'*  JS関数名    : asToggleJishaKanriCodeUseKbn
+'*  機能概要    : 取引設定レイヤ_自社管理コード使用区分の設定ボタン表示制御
+'*  引数        : なし
+'*  備考        : なし
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
+'************************************************************************
+%>
+function asToggleJishaKanriCodeUseKbn() {
+    var xUseFlag = ($("input[name='idJishaKanriCodeUseKbn']:checked").val() - 0 !== 0);
+    <%'自社管理コード使用区分の設定ボタン制御'%>
+
+    if(xUseFlag) {
+        $("img[name='imgJishaKanriCodeSetting']").show();
+        $("img[name='imgJishaKanriCodeSettingGray']").hide();
+    } else {
+        $("img[name='imgJishaKanriCodeSetting']").hide();
+        $("img[name='imgJishaKanriCodeSettingGray']").show();
     }
 }
 
