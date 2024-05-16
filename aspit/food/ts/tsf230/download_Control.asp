@@ -389,7 +389,21 @@ On Error Resume Next
     xSql = xSql & "     , " & cfNullToZero(Trim(CStr(Request("chkSelectTenpo_Reverse"))))
     '▽ 事業者区分
     If apintShiiresakiDispFlg = 1 Then
-        xSql = xSql & "     , '" & Trim(Replace(CStr(Request("chkZigyosyaKbn"))," ","")) & "'"
+      If Trim(CStr(Request("chkZigyosyaKbnMisettei"))) = "0" AND Trim(CStr(Request("chkZigyosyaKbnKazei"))) = "1" AND Trim(CStr(Request("chkZigyosyaKbnMenzei"))) = "2" Then
+        xSql = xSql & "     , '0,1,2'"
+      ElseIf Trim(CStr(Request("chkZigyosyaKbnMisettei"))) = "0" AND Trim(CStr(Request("chkZigyosyaKbnKazei"))) = "1" Then
+        xSql = xSql & "     , '0,1'"
+      ElseIf Trim(CStr(Request("chkZigyosyaKbnMisettei"))) = "0" AND Trim(CStr(Request("chkZigyosyaKbnMenzei"))) = "2" Then
+        xSql = xSql & "     , '0,2'"
+      ElseIf Trim(CStr(Request("chkZigyosyaKbnKazei"))) = "1" AND Trim(CStr(Request("chkZigyosyaKbnMenzei"))) = "2" Then
+        xSql = xSql & "     , '1,2'"
+      ElseIf Trim(CStr(Request("chkZigyosyaKbnMisettei"))) = "0" Then
+       xSql = xSql & "     , '0'"
+      ElseIf Trim(CStr(Request("chkZigyosyaKbnKazei"))) = "1" Then
+       xSql = xSql & "     , '1'"
+      ElseIf Trim(CStr(Request("chkZigyosyaKbnMenzei"))) = "2" Then
+       xSql = xSql & "     , '2'"
+      End If
     Else
         xSql = xSql & "     , '0,1,2'"
     End If
@@ -967,22 +981,21 @@ Function afGetDispInfo_ZigyosyaKbn()
 
     afGetDispInfo_ZigyosyaKbn = ""
 
-    Select Case Trim(CStr(Request("chkZigyosyaKbn")))
-        Case "0"
-            afGetDispInfo_ZigyosyaKbn = "未設定"
-        Case "1"
-            afGetDispInfo_ZigyosyaKbn = "課税事業者"
-        Case "2"
-            afGetDispInfo_ZigyosyaKbn = "免税事業者"
-        Case "0, 1"
-            afGetDispInfo_ZigyosyaKbn = "未設定、課税事業者"
-        Case "0, 2"
-            afGetDispInfo_ZigyosyaKbn = "未設定、免税事業者"
-        Case "1, 2"
-            afGetDispInfo_ZigyosyaKbn = "課税事業者、免税事業者"
-        Case "0, 1, 2"
-            afGetDispInfo_ZigyosyaKbn = "未設定、課税事業者、免税事業者"
-    End Select
+    If Trim(CStr(Request("chkZigyosyaKbnMisettei"))) = "0" AND Trim(CStr(Request("chkZigyosyaKbnKazei"))) = "1" AND Trim(CStr(Request("chkZigyosyaKbnMenzei"))) = "2" Then
+        afGetDispInfo_ZigyosyaKbn = "未設定、課税事業者、免税事業者"
+    ElseIf Trim(CStr(Request("chkZigyosyaKbnMisettei"))) = "0" AND Trim(CStr(Request("chkZigyosyaKbnKazei"))) = "1" Then
+        afGetDispInfo_ZigyosyaKbn = "未設定、課税事業者"
+    ElseIf Trim(CStr(Request("chkZigyosyaKbnMisettei"))) = "0" AND Trim(CStr(Request("chkZigyosyaKbnMenzei"))) = "2" Then
+        afGetDispInfo_ZigyosyaKbn = "未設定、免税事業者"
+    ElseIf Trim(CStr(Request("chkZigyosyaKbnKazei"))) = "1" AND Trim(CStr(Request("chkZigyosyaKbnMenzei"))) = "2" Then
+        afGetDispInfo_ZigyosyaKbn = "課税事業者、免税事業者"
+    ElseIf Trim(CStr(Request("chkZigyosyaKbnMisettei"))) = "0" Then
+       afGetDispInfo_ZigyosyaKbn = "未設定"
+    ElseIf Trim(CStr(Request("chkZigyosyaKbnKazei"))) = "1" Then
+       afGetDispInfo_ZigyosyaKbn = "課税事業者"
+    ElseIf Trim(CStr(Request("chkZigyosyaKbnMenzei"))) = "2" Then
+       afGetDispInfo_ZigyosyaKbn = "免税事業者"
+    End If
 
 End Function
 
@@ -1098,9 +1111,9 @@ Function afGetModuleUserKigyo()
     'SQL文
     xSql = ""
     xSql = xSql & " SELECT COUNT(*) FROM [M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ] WITH(NOLOCK) " 
-    xSql = xSql & "   LEFT JOIN [M_ﾒﾆｭｰ管理] "
+    xSql = xSql & "   LEFT JOIN [M_ﾒﾆｭｰ管理] WITH(NOLOCK) "
     xSql = xSql & "     ON [M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ].[ﾒﾆｭｰ番号] = [M_ﾒﾆｭｰ管理].[ﾒﾆｭｰ番号] "
-    xSql = xSql & "   LEFT JOIN [M_ユーザ] "
+    xSql = xSql & "   LEFT JOIN [M_ユーザ] WITH(NOLOCK) "
     xSql = xSql & "     ON [M_ﾒﾆｭｰ管理].[企業CD] = [M_ユーザ].[企業CD] "
     xSql = xSql & "     AND [M_ﾒﾆｭｰ管理].[ﾕｰｻﾞID] = [M_ユーザ].[ﾕｰｻﾞID] "           
     xSql = xSql & "   WHERE [M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ].[ｼｽﾃﾑID] = " & P_CON_SEIKYUSYSTEMMODULE 

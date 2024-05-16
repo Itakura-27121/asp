@@ -283,11 +283,11 @@ Dim xDay
 				éñã∆é“ãÊï™
 			</td>
 			<td class="cell_field">
-                <input type="checkbox" name="chkZigyosyaKbn" id="chkZigyosyaKbnMisettei" value="<%= P_CON_ZIGYOSYA_KBN_MISETTEI %>" <% =cfCompareToChecked("P_CON_ZIGYOSYA_KBN_MISETTEI",Request("hidzigyosyaKbnMisettei")) %>>
+                <input type="checkbox" name="chkZigyosyaKbnMisettei" id="chkZigyosyaKbnMisettei" value="<%= P_CON_ZIGYOSYA_KBN_MISETTEI %>" <% =cfCompareToChecked("0",Request("hidzigyosyaKbnMisettei")) %>>
                 <label for="chkZigyosyaKbnMisettei">ñ¢ê›íË</label>
-                <input type="checkbox" name="chkZigyosyaKbn" id="chkZigyosyaKbnKazei" value="<%= P_CON_ZIGYOSYA_KBN_KAZEI %>" <% =cfCompareToChecked("P_CON_ZIGYOSYA_KBN_KAZEI",Request("hidzigyosyaKbnKazei")) %>>
+                <input type="checkbox" name="chkZigyosyaKbnKazei" id="chkZigyosyaKbnKazei" value="<%= P_CON_ZIGYOSYA_KBN_KAZEI %>" <% =cfCompareToChecked("1",Request("hidzigyosyaKbnKazei")) %>>
                 <label for="chkZigyosyaKbnKazei">â€ê≈éñã∆é“</label>
-                <input type="checkbox" name="chkZigyosyaKbn" id="chkZigyosyaKbnMenzei" value="<%= P_CON_ZIGYOSYA_KBN_MENZEI %>" <% =cfCompareToChecked("P_CON_ZIGYOSYA_KBN_MENZEI",Request("hidzigyosyaKbnMenzei")) %>>
+                <input type="checkbox" name="chkZigyosyaKbnMenzei" id="chkZigyosyaKbnMenzei" value="<%= P_CON_ZIGYOSYA_KBN_MENZEI %>" <% =cfCompareToChecked("2",Request("hidzigyosyaKbnMenzei")) %>>
                 <label for="chkZigyosyaKbnMenzei">ñ∆ê≈éñã∆é“</label>
             </td>
 		</tr>

@@ -385,6 +385,24 @@ Sub asCreateDLJyokenJavascript()
             } else {
                 $("#idAreaTenpoSelect").hide();
             }
+            //事業者区分の表示制御
+            if (apResultDLPatternInfo.intShiiresakiFlg == 1) {
+                $("#idAreaZigyosyaKbn").show();
+            } else {
+                $("#idAreaZigyosyaKbn").hide();
+            }
+            //事業者登録番号の表示制御
+            if (apResultDLPatternInfo.intShiiresakiFlg == 1) {
+                $("#idAreaZigyosyaTorokuNb").show();
+            } else {
+                $("#idAreaZigyosyaTorokuNb").hide();
+            }
+            //請求書システム承認済データ抽出の表示制御
+            if (apResultDLPatternInfo.intSeikyusyoSystemSyoninzumiDataTyusyutsuHyoziFlg == 1 && frmJyoken.hidModuleUserKigyoSetting.value >= 1) {
+                $("#idAreaSeikyusyoTyusyutsu").show();
+            } else {
+                $("#idAreaSeikyusyoTyusyutsu").hide();
+            }
         }
 
     }
@@ -563,7 +581,7 @@ Sub asCreateDLJyokenJavascript()
         return false;
     }
         //『事業者区分チェック』
-    if (apResultDLPatternInfo.intShiiresakiFlg == 1 && $("input[name=chkZigyosyaKbn]:checked").val() == null) {
+    if (apResultDLPatternInfo.intShiiresakiFlg == 1 && $("input[name=chkZigyosyaKbnMisettei]:checked").val() == null && $("input[name=chkZigyosyaKbnKazei]:checked").val() == null && $("input[name=chkZigyosyaKbnMenzei]:checked").val() == null){
         alert("事業者区分のチェックは1つ以上選択してください。");
         return false;
     }
