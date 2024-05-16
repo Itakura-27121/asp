@@ -163,7 +163,9 @@ End If
 	<input type="hidden" name="hidtxtDlFileName"	value="<%= Request("txtDlFileName")%>">
 	<input type="hidden" name="hidrdoArchiveType"	value="<%= Request("rdoArchiveType")%>">
 	<input type="hidden" name="hidrdoKeihiKbn"		value="<%= Request("rdoKeihiKbn") %>" >
-    <input type="hidden" name="hidzigyosyaKbn"      value="<%= Request("chkZigyosyaKbn") %>" />
+    <input type="hidden" name="hidzigyosyaKbnMisettei" value="<%= Request("chkZigyosyaKbnMisettei") %>" />
+    <input type="hidden" name="hidzigyosyaKbnKazei"    value="<%= Request("chkZigyosyaKbnKazei") %>" />
+    <input type="hidden" name="hidzigyosyaKbnMenzei"   value="<%= Request("chkZigyosyaKbnMenzei") %>" />
     <input type="hidden" name="hidzigyosyaTorokuNbAri"value="<%= Request("chkZigyosyaTorokuNbAri") %>" />
     <input type="hidden" name="hidzigyosyaTorokuNbNashi"value="<%= Request("chkZigyosyaTorokuNbNashi") %>" />
     <input type="hidden" name="hidseikyuTyusyutsu"value="<%= Request("chkSeikyusyoTyusyutsu") %>" />

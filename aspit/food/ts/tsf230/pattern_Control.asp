@@ -2806,9 +2806,9 @@ Function afGetModuleUserKigyo()
     'SQL文
     xSql = ""
     xSql = xSql & " SELECT COUNT(*) FROM [M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ] WITH(NOLOCK) " 
-    xSql = xSql & "   LEFT JOIN [M_ﾒﾆｭｰ管理] "
+    xSql = xSql & "   LEFT JOIN [M_ﾒﾆｭｰ管理] WITH(NOLOCK) "
     xSql = xSql & "     ON [M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ].[ﾒﾆｭｰ番号] = [M_ﾒﾆｭｰ管理].[ﾒﾆｭｰ番号] "
-    xSql = xSql & "   LEFT JOIN [M_ユーザ] "
+    xSql = xSql & "   LEFT JOIN [M_ユーザ] WITH(NOLOCK) "
     xSql = xSql & "     ON [M_ﾒﾆｭｰ管理].[企業CD] = [M_ユーザ].[企業CD] "
     xSql = xSql & "     AND [M_ﾒﾆｭｰ管理].[ﾕｰｻﾞID] = [M_ユーザ].[ﾕｰｻﾞID] "           
     xSql = xSql & "   WHERE [M_ﾓｼﾞｭｰﾙﾒﾆｭｰﾏｽﾀ].[ｼｽﾃﾑID] = " & P_CON_SEIKYUSYSTEMMODULE 
@@ -2816,7 +2816,7 @@ Function afGetModuleUserKigyo()
     xSql = xSql & "     AND [M_ユーザ].[利用者区分] IN (3,4) "
     Call xParameterList.AddNumeric(xLogonKigyoCd,8,0)   '企業CD
     
-    xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, apModuleUserKigyo_Setting, "afGetModuleUserKigyo(pattern_redisplay_Ajax.asp)", P_CON_LOG_NAME, apblnDegugMode)
+    xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, apModuleUserKigyo_Setting, "afGetModuleUserKigyo(pattern_Control.asp)", P_CON_LOG_NAME, apblnDegugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
 
