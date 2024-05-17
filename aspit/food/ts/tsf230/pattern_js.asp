@@ -315,12 +315,12 @@ function asjSort() {
 		return false;
 	}
     <%'詳細設定ボタンを押下不可にする %>
-	document.getElementById('SyosaiSettei').onclick = function(e) { 
-    e.preventDefault()
+    document.getElementById('SyosaiSettei').onclick = function(e) { 
+       e.preventDefault()
     };
     <%'下の詳細設定ボタンを押下不可にする %>
     document.getElementById('SyosaiSetteiBottom').onclick = function(e) { 
-    e.preventDefault()
+       e.preventDefault()
     };
 	frmMain.hidDispMode.value = 1;
 	frmMain.hidBackFlg.value = 1;
