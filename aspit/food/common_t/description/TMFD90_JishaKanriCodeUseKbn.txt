@@ -1,0 +1,18 @@
+<div style="width:800px;">
+	<input type="hidden" class="LayerHeight" value="60">
+	<img src="%G_CON_IMG_BTN_CLOSE_LAYER%" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser%SECOND%">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+			<div class="divTitleBox3">
+				「自社管理コード使用区分」の説明
+			</div>
+		</div>
+	</div>
+
+	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		各種ダウンロード等で出力する自社管理コードを使用するか、しないかの設定です。<br>
+		　使用する：ダウンロードの項目に自社管理コードを出力します。<br>
+		　使用しない：ダウンロードの項目に自社管理コードを出力しません。(初期値)<br>
+		※各機能で自社管理コードを使用する機能の有無はそれぞれの機能によります。
+	</div>
+</div>

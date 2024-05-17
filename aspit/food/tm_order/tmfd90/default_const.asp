@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*              : Rev 24.02.21  V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285）by メーダーヴィ
 '*              : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
 
 '【画面別固有情報のSpecificInfoオブジェクト】
@@ -135,6 +136,14 @@ aparrEigyoshoSearchMaxCount(1) = 10
 aparrEigyoshoSearchMaxCount(2) = 15
 aparrEigyoshoSearchMaxCount(3) = 20
 aparrEigyoshoSearchMaxCount(4) = 25
+
+'【自社管理コード設定表示件数リスト】
+Dim aparrJishaKanriCodeSearchMaxCount(4)
+aparrJishaKanriCodeSearchMaxCount(0) = 5
+aparrJishaKanriCodeSearchMaxCount(1) = 10
+aparrJishaKanriCodeSearchMaxCount(2) = 15
+aparrJishaKanriCodeSearchMaxCount(3) = 20
+aparrJishaKanriCodeSearchMaxCount(4) = 25
 
 '【画像パス】
 '検索条件開閉ボタン
@@ -261,6 +270,7 @@ Const P_CON_KIGYO_SETTING_DATA_INDEX_TAX_HASU_DIGIT = 23                    ' 消
 Const P_CON_KIGYO_SETTING_DATA_INDEX_TAX_HASU_EXEC_KBN = 24                 ' 消費税端数処理区分
 Const P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN = 75                 ' 請求出力計算設定権限区分
 Const P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYU_SYSTEM_SYUTSURYOKU_KBN = 76     ' 請求システム出力区分
+Const P_CON_KIGYO_SETTING_DATA_INDEX_JISHA_KANRI_CODE_USE_KUBUN = 77        ' 自社管理コード使用区分
 ' 請求先情報タブ
 Const P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_NAME_DISPLAY_KBN = 25             ' 企業名表示区分
 Const P_CON_KIGYO_SETTING_DATA_INDEX_SAKI_NAME = 26                         ' 表示企業名称
@@ -374,6 +384,7 @@ Const P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON = 1
 ' 発注ｺﾒﾝﾄﾒｰﾙ受信区分            受信しない/受信する
 ' 追加配送区分                   使用しない/使用する
 ' N価使用区分                    使用しない/使用する
+' 自社管理コード使用区分         使用しない/使用する
 ' 企業営業所設定区分             不可/可
 ' 出荷ﾃﾞｰﾀ自動企業食材CD設定区分 自動設定しない/自動設定する
 ' 企業名表示区分                 表示しない/表示する

@@ -3,6 +3,7 @@
 '*  機能概要　　: 取引設定マスタ
 '*  備考　　　　: 
 '*              : Rev 24.02.21  V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285）by メーダーヴィ
+'*              : Rev 24.5.15   V2A9-470 仕入先自社管理コードの項目追加（s-1198）by 村山
 '************************************************************************/
 
 
@@ -67,6 +68,13 @@ div.divMeisaiMain {
     text-align:left;
 }
 #divEigyoshoSettingLayer {
+    background-color:white;
+    width:720px;
+    height:auto;
+    padding: 20px 20px 20px 20px;
+    text-align:left;
+}
+#divJishaKanriCodeSettingLayer {
     background-color:white;
     width:720px;
     height:auto;
@@ -163,6 +171,47 @@ img.img_tree_icon {
     word-break:break-all;
 }
 
+/*
+    自社管理コード設定レイヤ
+*/
+#tblJishaKanriCodeSearch {
+    width:100%;
+}
+
+#divJishaKanriCodeSearchToggle {
+    color:white;
+    width: 650px;
+    height:30px;
+    text-align:center;
+	display: table-cell;
+	vertical-align: middle;
+    background:linear-gradient(to bottom, #ff7f50, #ff3333);
+	background:-webkit-gradient(linear, left top, left bottom, from(#ff7f50), to(#ff3333));
+	background:-moz-linear-gradient(#ff7f50, #ff3333);
+	-ms-filter: "progid:DXImageTransform.Microsoft.Gradient(Enabled=1,GradientType=0,StartColorStr=#ff7f50,EndColorStr=#ff3333)";
+    cursor:pointer;
+}
+#divJishaKanriCodeSearchToggle span.spanPMToggle {
+    margin-right:10px;
+    float:right;
+    color:black;
+    background-color:white;
+    cursor:pointer;
+}
+
+#idBumonSelector, idTenpoSelector {
+    width:99%;
+}
+
+.searchArea_jishaKanri {
+    width:120px;
+}
+
+.imgSearchGrass {
+    vertical-align:middle;
+    height:20px;
+    width:20px;
+}
 
 
 /***********************************************************************

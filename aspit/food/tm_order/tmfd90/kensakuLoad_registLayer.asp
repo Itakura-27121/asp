@@ -17,6 +17,7 @@ Response.Clear()
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) by 田原
 '*              : Rev 23.4.17   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
 '*              : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
     Dim apBlnUseNewJyuhacchuFlg
     '--------------------------------------------------------
@@ -290,6 +291,7 @@ Function afGetKigyoSettingData()
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) 代表消費税率区分,消費税計算方法切替月度,消費税計算方法区分,適格請求書発行事業者登録番号出力区分追加 by田原
 '*              : Rev 23.4.20   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -433,6 +435,7 @@ Function afGetKigyoSettingData()
     '請求書システムへのマスタ同期分 
     xSql = xSql & "    ,[M_企業仕入先].[請求出力計算設定権限区分] AS 設定権限区分 "        '75
     xSql = xSql & "    ,[M_企業仕入先].[請求システム出力区分] AS 請求システム出力区分 "    '76
+    xSql = xSql & "    ,CASE WHEN ISNULL([M_取引設定].[自社管理コード使用フラグ], 0) = 1 THEN 1 ELSE 0 END AS 自社管理コード使用区分 "    '77
     xSql = xSql & " FROM "
     xSql = xSql & "     M_企業 "
     xSql = xSql & " LEFT JOIN "
@@ -688,6 +691,7 @@ Sub asCreateHtml_KigyoSettingSearch()
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) 代表消費税率区分,消費税計算方法切替月度,消費税計算方法区分,適格請求書発行事業者登録番号出力区分追加 by田原
 '*              : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
     Dim xMessageHacchuKbn
     Dim xMessageHacchuKbnBody1
@@ -1513,6 +1517,33 @@ Sub asCreateHtml_KigyoSettingSearch()
             </td>
         </tr>
         <% End If %>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_JishaKanriCodeUseKbn')">
+                    自社管理コード使用区分
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <label for="idJishaKanriCodeUseKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>">
+                    <input type="radio" name="idJishaKanriCodeUseKbn" id="idJishaKanriCodeUseKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_JISHA_KANRI_CODE_USE_KUBUN, 0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)) %>/>
+                    使用しない
+                </label>
+                <label for="idJishaKanriCodeUseKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>">
+                    <input type="radio" name="idJishaKanriCodeUseKbn" id="idJishaKanriCodeUseKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_JISHA_KANRI_CODE_USE_KUBUN, 0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON)) %>/>
+                    使用する
+                </label>
+                <img src="<% cwStr(G_CON_IMG_ICON_TMF_SETTING_GRAY) %>" name="imgJishaKanriCodeSettingGray" class="img_button right" alt="自社管理コードを使用しない" title="自社管理コードを使用しない設定ボタン" 
+                    disabled="true" style="vertical-align: middle;cursor:default; display:none;">
+                <img src="<% cwStr(G_CON_IMG_ICON_TMF_SETTING) %>" name="imgJishaKanriCodeSetting" class="img_button right" alt="自社管理コードを使用する" title="自社管理コードを使用する設定ボタン"
+                    style="vertical-align: middle; display:none;">
+
+                <input type="hidden" id="idJishaKanriCodeUseKbn" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_JISHA_KANRI_CODE_USE_KUBUN,0)) %>" />
+            </td>
+        </tr>
     </table>
 
     <%'--------- 請求先情報タブ ---------- '%>

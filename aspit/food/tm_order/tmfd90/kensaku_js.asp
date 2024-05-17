@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*              : Rev 24.02.21  V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285）by メーダーヴィ
 '*              : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
 
 
@@ -22,6 +23,7 @@ Sub asCreateJavascriptHtml_Kensaku()
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) by 田原
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
     
     '-----------------------------------------------------------------------------------
@@ -29,12 +31,14 @@ Sub asCreateJavascriptHtml_Kensaku()
     ' (セレクトボックス・検索レイヤ用JavaScript等、必要な関数を追加・削除してください)
     ' (レイヤで使う検索レイヤもここで定義します)
     '-----------------------------------------------------------------------------------
-    '企業セレクト・検索レイヤを使用
+    '企業セレクト・検索レイヤを使用 TODO:不要なので後で消す
     Call csIncludeKigyoSelectHeader_Shiiresaki("strKigyoCd", agblnDebugMode)
     Call csIncludeKigyoSearchHeader_Shiiresaki(True, agblnDebugMode)
     '店舗セレクト・検索レイヤを使用
-    Call csIncludeTenpoSelectHeader_Shiiresaki("strTenpoCd", agblnDebugMode)
+    Call csIncludeTenpoSelectHeader_Shiiresaki("idTenpoSelector", agblnDebugMode)
     Call csIncludeTenpoSearchHeader_Shiiresaki(True, agblnDebugMode)
+    '部門セレクトを使用
+    Call csIncludeBumonSelectHeader_Shiiresaki("idBumonSelector", agblnDebugMode)
 
     '銀行セレクト・検索レイヤを使用
     Call csIncludeJavaScript_BankSelect()
@@ -112,6 +116,8 @@ var apConfirmCloseEigyoshoSettingCheckAll;
 var apConfirmCloseEigyoshoSettingCheckVal = [];
 <%'営業所設定変更時表示制御変数'%>
 var apEigyoshoSettingModifyFlg = false;
+<%'自社管理コード設定変更時表示制御変数'%>
+var apJishaKanriCodeSettingModifyFlg = false;
 <%'基本設定レイヤ用'%>
 var apDateZigyosyaNo;
 var apDateZigyosyaStart;
@@ -242,6 +248,14 @@ $(function(){
                 <%'営業所設定レイヤの表示'%>
                 apEigyoshoSettingModifyFlg = false;
                 asOpenPopupEigyoshoSettingLayer($("#lngSelectedKigyoCode").val());
+                break;
+            case "imgJishaKanriCodeSetting":    <%'『設定』（取引設定レイヤ・ボタン） '%>
+                <%'自社管理コード設定レイヤの表示'%>
+                apJishaKanriCodeSettingModifyFlg = false;
+                asOpenPopupJishaKanriCodeSettingLayer($("#lngSelectedKigyoCode").val());
+                break;
+            case "imgClear_JishaKanriCodeSettingSearch":    <%' 『クリア』（自社管理コード設定レイヤ・ボタン） '%>
+                asJishaKanriCodeSettingSearchInitialize();
                 break;
                 
             case "imgKigyoSettingSakiEditNameShow":    <%'『編集』（取引設定レイヤ_請求先情報タブ・表示企業名称編集ボタン） '%>
@@ -455,6 +469,10 @@ $(function(){
         asToggleKigyoSettingHacchuCommentKbn(false);
     });
 
+    $(document).on("change", "input[name='idJishaKanriCodeUseKbn']", function() {
+        asToggleJishaKanriCodeUseKbn();
+    });
+
     $(document).on("change", "#idBank_Kigyo", function() {
         asToggleKigyoSettingMotoBankDisplayByBankCd();
     });
@@ -508,6 +526,11 @@ $(function(){
 
     $(document).on("click", "#divEigyoshoSearchToggle", function() {
         <%'営業所検索条件の表示制御'%>
+        $('.group_0').toggle();
+    });
+
+    $(document).on("click", "#divJishaKanriCodeSearchToggle", function() {
+        <%'自社管理コード検索条件の表示制御'%>
         $('.group_0').toggle();
     });
 
@@ -953,6 +976,22 @@ function asEigyoshoInfoSettingSearchInitialize() {
 }
 
 <%
+'************************************************************************
+'*  JS関数名    : asJishaKanriCodeSettingSearchInitialize
+'*  機能概要    : 自社管理コード設定の検索条件をクリア(自社管理コード設定レイヤ)
+'*  引数        : 無し
+'*  戻り値      : 無し
+'*  備考        : 無し
+'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
+'************************************************************************
+%>
+function asJishaKanriCodeSettingSearchInitialize() {
+    $("#idTenpoSelector").val("0");
+    $("#idBumonSelector").val("0");
+    $("#lngJishaKanriCodeSettingDisplayCount").val(10);
+}
+
+<%
 '******
 '*----- 各種バリデーションのJavascript関数
 '******
@@ -1320,6 +1359,7 @@ function afValidateInput_BaseSettingUpdate() {
 '*  戻り値      : true:チェックOK、false:チェックNG
 '*  備考        : 無し
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
 %>
 function afValidateInput_KigyoSettingUpdate() {
@@ -1371,6 +1411,12 @@ function afValidateInput_KigyoSettingUpdate() {
     <%'出荷ﾃﾞｰﾀ自動企業食材CD設定区分：必須チェック '%>
     if ($("input[name='idSyukkaDataAutoSyokuzaiCdKbn']:checked").val() === undefined) {
         alert("出荷ﾃﾞｰﾀ自動企業食材CD設定区分を選択してください。");
+        asChangeTab(<% cwstr(P_CON_TAB_TORIHIKI) %>);
+        return false;
+    }
+    <%'自社管理コード使用区分：必須チェック '%>
+    if ($("input[name='idJishaKanriCodeUseKbn']:checked").val() === undefined) {
+        alert("自社管理コード使用区分を選択してください。");
         asChangeTab(<% cwstr(P_CON_TAB_TORIHIKI) %>);
         return false;
     }
@@ -2061,6 +2107,69 @@ function asOpenPopupEigyoshoSettingLayer(vSelectedKigyoCode) {
 
 <%'
 '************************************************************************
+'*  JS関数名    : asOpenPopupJishaKanriCodeSettingLayer
+'*  機能概要    : 自社管理コード設定レイヤ表示(ajax)
+'*  引数        : vSelectedKigyoCode : 選択した企業コード
+'*  備考        : 無し
+'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
+'************************************************************************
+%>
+function asOpenPopupJishaKanriCodeSettingLayer(vSelectedKigyoCode) {
+    <%' ajaxWait画像を表示 '%>
+    afAjaxWaitShow()
+    <%'パラメータ取得 '%>
+    var xDataMap = {  "strLogName" : $("#strLogName").val()
+                    , "lngSelectedKigyoCode" : vSelectedKigyoCode
+    }
+    xDataMap["strWorkCreateDate"] = $("#strKigyoSettingWorkCreateDate").val();
+    asDebugShowMap(xDataMap, "asOpenPopupJishaKanriCodeSettingLayer")
+    <%' レイヤ明細Divをクリア '%>
+    $("#divJishaKanriCode_Setting").html("");
+    $("#idMessageBlock_JishaKanriCodeSetting").hide();
+    <%'一番上にスクロールさせる '%>
+    $(window).scrollTop(0);
+    <%' Ajax実行 '%>
+    csAspitLoad({
+        selector   : "#divJishaKanriCode_Setting"
+        ,name       : "asOpenPopupJishaKanriCodeSettingLayer"
+        ,url        : "../tmfd90/kensakuLoad_jishaKanriCodeSettingLayer.asp"
+        ,data       : xDataMap
+        ,procid     : "<% cwStr(SESSION("PROCID")) %>"
+        ,success    : function(responseText, textStatus, jqXHR) { // 正常系処理
+            switch ($("#hidJishaKanriCodeSettingSearchLayer").val() - 0) {
+                case <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>:
+                    <%'明細Div・コマンドボタンを表示 '%>
+                    cfOpenPopupAtLevel("divJishaKanriCodeSettingLayer", <% cwStr(P_CON_BANK_SELECT_LAYER_LEVEL_TWO) %>);
+
+                    break;
+                case <% cwStr(G_CON_RESULT_CODE_NG_RETRY_POSSIBLE) %>:
+                    <%' タイムアウトエラー '%>
+                    asShowMessage_KigyoSetting("<% Response.Write MSG_ERR001 %>");
+                    break;
+                default:
+                    <%' サーバーエラー '%>
+                    asShowMessage_KigyoSetting("<% Response.Write MSG_ERR057 %>");
+                    break;
+            }
+        }
+        ,error      : function(responseText, textStatus, jqXHR) { // Ajaxエラー時処理
+            <%' ajaxエラー '%>
+            asShowMessage_KigyoSetting("<% Response.Write MSG_ERR001 %>");
+            <%'F12開発者ツールのコンソールにエラー内容を出力 '%>
+            asConsoleLog(responseText, "asOpenPopupJishaKanriCodeSettingLayer");
+            if (responseText && responseText.length > 1024) {
+                asConsoleLog(responseText.substr(responseText.length - 1024), "asOpenPopupJishaKanriCodeSettingLayer");
+            }
+        }
+        ,complete   : function(responseText, textStatus, jqXHR) { // 共通後処理
+            <%' ajaxWait画面非表示化 '%>
+            afAjaxWaitHide();
+        }
+});
+}
+
+<%'
+'************************************************************************
 '*  JS関数名    : asInitialize_BankSelect
 '*  機能概要    : 銀行・銀行支店セレクトボックス初期化処理
 '*  引数        : vLayerName : 銀行セレクトボックス用レイヤ名称
@@ -2606,6 +2715,7 @@ function asToggle_BaseSettingZigyosyaNo(){
 '*  備考        : 無し
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
 %>
 function asInitKigyoSettingDisplay(){
@@ -2632,6 +2742,8 @@ function asInitKigyoSettingDisplay(){
     asToggleKigyoSettingFtpDataKbn();
     <%'発注時コメント使用区分制 '%>
     asToggleKigyoSettingHacchuCommentKbn(true);
+    <%'自社管理コード使用区分の設定ボタン表示制御 '%>
+    asToggleJishaKanriCodeUseKbn();
     <%'注意書きを非表示 '%>
     $(".tab_caution").hide();
     <%'消費税計算区分のセレクトボックスchange処理を実行'%>
@@ -2985,6 +3097,28 @@ function asShohizeiKeisanKubunChange(){
     }else{
         <% '表示されている場合、選択値はそのまま' %>
         $("#strSeikyuSystemSyutsuryokuKubun").prop("selectedIndex", selectedIndexSeikyu)
+    }
+}
+
+<%
+'************************************************************************
+'*  JS関数名    : asToggleJishaKanriCodeUseKbn
+'*  機能概要    : 取引設定レイヤ_自社管理コード使用区分の設定ボタン表示制御
+'*  引数        : なし
+'*  備考        : なし
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
+'************************************************************************
+%>
+function asToggleJishaKanriCodeUseKbn() {
+    var xUseFlag = ($("input[name='idJishaKanriCodeUseKbn']:checked").val() - 0 !== 0);
+    <%'自社管理コード使用区分の設定ボタン制御'%>
+
+    if(xUseFlag) {
+        $("img[name='imgJishaKanriCodeSetting']").show();
+        $("img[name='imgJishaKanriCodeSettingGray']").hide();
+    } else {
+        $("img[name='imgJishaKanriCodeSetting']").hide();
+        $("img[name='imgJishaKanriCodeSettingGray']").show();
     }
 }
 
