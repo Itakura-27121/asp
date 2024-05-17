@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.9.18  No.18_015 軽減税率対応(s-57) パターン名拡張 by 岩武
 '*              : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 川上
 '*              : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 吉村
+'*              : Rev 24.4.19  V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 鶴丸
 '************************************************************************
 
 Sub asCreatePatternHtml_2()
@@ -25,6 +26,7 @@ Sub asCreatePatternHtml_2()
 '*              : Rev 15.6.18  定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
 '*              : Rev 19.9.18  No.18_015 軽減税率対応(s-57) パターン名拡張 by 岩武
 '*              : Rev 22.5.26  V2A9-300 ファームバンキング対応（s-1133） by 吉村
+'*              : Rev 24.4.19  V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 鶴丸
 '************************************************************************
 Dim xType				'[M_会計連携DLﾊﾟﾀｰﾝ].[区分]
 Dim xDLPatternName		'[M_会計連携DLﾊﾟﾀｰﾝ].[ﾊﾟﾀｰﾝ名称]
@@ -222,7 +224,7 @@ Dim xTsvFlg '選択したパターンの出力形式がTsvかどうか
 		</tr>
 		</table>
 		
-		<img src="<% = G_CON_IMG_BTN_SUB_GO_DETAIL %>" alt="詳細設定" class="img_button right" style="margin:5px;" onclick="asjGoDetail();" />
+		<img id="SyosaiSettei" src="<% = G_CON_IMG_BTN_SUB_GO_DETAIL %>" alt="詳細設定" class="img_button right" style="margin:5px;" onclick="asjGoDetail();" />
 	</div>
 	<%	If CInt(xExistHeaderData) > 0 Then %>
 	<div id="divPhase" class="clearfix" style="width: 800px; margin-bottom:5px;">
@@ -470,7 +472,7 @@ Dim xTsvFlg '選択したパターンの出力形式がTsvかどうか
 	<div class="clearfix" style="width: 780px; margin-top: 10px;">
 		<img src="<% = G_CON_IMG_BTN_SUB_RETURN %>" alt="戻る" class="img_button left" style="margin:5px;" onclick="asjBackToSelect();" />
 		
-		<img src="<% = G_CON_IMG_BTN_SUB_GO_DETAIL %>" alt="詳細設定" class="img_button right" style="margin:5px;" onclick="asjGoDetail();" />
+		<img id="SyosaiSetteiBottom" src="<% = G_CON_IMG_BTN_SUB_GO_DETAIL %>" alt="詳細設定" class="img_button right" style="margin:5px;" onclick="asjGoDetail();" />
 	</div>
 	<table class="tbl_radius tbl_shadow tbl_border" id="tblAddBase" style="display: none;">
 	<tbody id="tbodyAddBase">

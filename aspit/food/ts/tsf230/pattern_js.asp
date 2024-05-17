@@ -304,6 +304,7 @@ function asjGetNextOrder() {
 '*	備考			:
 '*	更新履歴		: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
 '*                  : Rev 19.9.18  No.18_015 軽減税率対応(s-57) ボタン押下不可制御を追加 by 岩武
+'*                  : Rev 24.4.19  V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 鶴丸
 '************************************************************************
 %>
 function asjSort() {
@@ -313,6 +314,14 @@ function asjSort() {
 		$(".img_button").prop("disabled", false);
 		return false;
 	}
+    <%'詳細設定ボタンを押下不可にする %>
+    document.getElementById('SyosaiSettei').onclick = function(e) { 
+       e.preventDefault()
+    };
+    <%'下の詳細設定ボタンを押下不可にする %>
+    document.getElementById('SyosaiSetteiBottom').onclick = function(e) { 
+       e.preventDefault()
+    };
 	frmMain.hidDispMode.value = 1;
 	frmMain.hidBackFlg.value = 1;
 	frmMain.hidStep.value = 2;
