@@ -31,12 +31,14 @@ Sub asCreateJavascriptHtml_Kensaku()
     ' (セレクトボックス・検索レイヤ用JavaScript等、必要な関数を追加・削除してください)
     ' (レイヤで使う検索レイヤもここで定義します)
     '-----------------------------------------------------------------------------------
-    '企業セレクト・検索レイヤを使用
+    '企業セレクト・検索レイヤを使用 TODO:不要なので後で消す
     Call csIncludeKigyoSelectHeader_Shiiresaki("strKigyoCd", agblnDebugMode)
     Call csIncludeKigyoSearchHeader_Shiiresaki(True, agblnDebugMode)
     '店舗セレクト・検索レイヤを使用
-    Call csIncludeTenpoSelectHeader_Shiiresaki("strTenpoCd", agblnDebugMode)
+    Call csIncludeTenpoSelectHeader_Shiiresaki("idTenpoSelector", agblnDebugMode)
     Call csIncludeTenpoSearchHeader_Shiiresaki(True, agblnDebugMode)
+    '部門セレクトを使用
+    Call csIncludeBumonSelectHeader_Shiiresaki("idBumonSelector", agblnDebugMode)
 
     '銀行セレクト・検索レイヤを使用
     Call csIncludeJavaScript_BankSelect()
@@ -114,6 +116,8 @@ var apConfirmCloseEigyoshoSettingCheckAll;
 var apConfirmCloseEigyoshoSettingCheckVal = [];
 <%'営業所設定変更時表示制御変数'%>
 var apEigyoshoSettingModifyFlg = false;
+<%'自社管理コード設定変更時表示制御変数'%>
+var apJishaKanriCodeSettingModifyFlg = false;
 <%'基本設定レイヤ用'%>
 var apDateZigyosyaNo;
 var apDateZigyosyaStart;
@@ -247,10 +251,11 @@ $(function(){
                 break;
             case "imgJishaKanriCodeSetting":    <%'『設定』（取引設定レイヤ・ボタン） '%>
                 <%'自社管理コード設定レイヤの表示'%>
-                apEigyoshoSettingModifyFlg = false;
-                //TODO
-                //asOpenPopupJishaKanriCodeSettingLayer($("#").val());
-                alert("自社管理コード設定レイヤが表示される予定");
+                apJishaKanriCodeSettingModifyFlg = false;
+                asOpenPopupJishaKanriCodeSettingLayer($("#lngSelectedKigyoCode").val());
+                break;
+            case "imgClear_JishaKanriCodeSettingSearch":    <%' 『クリア』（自社管理コード設定レイヤ・ボタン） '%>
+                asJishaKanriCodeSettingSearchInitialize();
                 break;
                 
             case "imgKigyoSettingSakiEditNameShow":    <%'『編集』（取引設定レイヤ_請求先情報タブ・表示企業名称編集ボタン） '%>
@@ -521,6 +526,11 @@ $(function(){
 
     $(document).on("click", "#divEigyoshoSearchToggle", function() {
         <%'営業所検索条件の表示制御'%>
+        $('.group_0').toggle();
+    });
+
+    $(document).on("click", "#divJishaKanriCodeSearchToggle", function() {
+        <%'自社管理コード検索条件の表示制御'%>
         $('.group_0').toggle();
     });
 
@@ -963,6 +973,22 @@ function asEigyoshoInfoSettingSearchInitialize() {
     $("#strEigyoshoCodeTo").val("");
     $("#strEigyoshoName").val("");
     $("#lngEigyoshoInfoSettingDisplayCount").val(10);
+}
+
+<%
+'************************************************************************
+'*  JS関数名    : asJishaKanriCodeSettingSearchInitialize
+'*  機能概要    : 自社管理コード設定の検索条件をクリア(自社管理コード設定レイヤ)
+'*  引数        : 無し
+'*  戻り値      : 無し
+'*  備考        : 無し
+'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
+'************************************************************************
+%>
+function asJishaKanriCodeSettingSearchInitialize() {
+    $("#idTenpoSelector").val("0");
+    $("#idBumonSelector").val("0");
+    $("#lngJishaKanriCodeSettingDisplayCount").val(10);
 }
 
 <%
@@ -2070,6 +2096,69 @@ function asOpenPopupEigyoshoSettingLayer(vSelectedKigyoCode) {
             asConsoleLog(responseText, "asOpenPopupEigyoshoSettingLayer");
             if (responseText && responseText.length > 1024) {
                 asConsoleLog(responseText.substr(responseText.length - 1024), "asOpenPopupEigyoshoSettingLayer");
+            }
+        }
+        ,complete   : function(responseText, textStatus, jqXHR) { // 共通後処理
+            <%' ajaxWait画面非表示化 '%>
+            afAjaxWaitHide();
+        }
+});
+}
+
+<%'
+'************************************************************************
+'*  JS関数名    : asOpenPopupJishaKanriCodeSettingLayer
+'*  機能概要    : 自社管理コード設定レイヤ表示(ajax)
+'*  引数        : vSelectedKigyoCode : 選択した企業コード
+'*  備考        : 無し
+'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
+'************************************************************************
+%>
+function asOpenPopupJishaKanriCodeSettingLayer(vSelectedKigyoCode) {
+    <%' ajaxWait画像を表示 '%>
+    afAjaxWaitShow()
+    <%'パラメータ取得 '%>
+    var xDataMap = {  "strLogName" : $("#strLogName").val()
+                    , "lngSelectedKigyoCode" : vSelectedKigyoCode
+    }
+    xDataMap["strWorkCreateDate"] = $("#strKigyoSettingWorkCreateDate").val();
+    asDebugShowMap(xDataMap, "asOpenPopupJishaKanriCodeSettingLayer")
+    <%' レイヤ明細Divをクリア '%>
+    $("#divJishaKanriCode_Setting").html("");
+    $("#idMessageBlock_JishaKanriCodeSetting").hide();
+    <%'一番上にスクロールさせる '%>
+    $(window).scrollTop(0);
+    <%' Ajax実行 '%>
+    csAspitLoad({
+        selector   : "#divJishaKanriCode_Setting"
+        ,name       : "asOpenPopupJishaKanriCodeSettingLayer"
+        ,url        : "../tmfd90/kensakuLoad_jishaKanriCodeSettingLayer.asp"
+        ,data       : xDataMap
+        ,procid     : "<% cwStr(SESSION("PROCID")) %>"
+        ,success    : function(responseText, textStatus, jqXHR) { // 正常系処理
+            switch ($("#hidJishaKanriCodeSettingSearchLayer").val() - 0) {
+                case <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>:
+                    <%'明細Div・コマンドボタンを表示 '%>
+                    cfOpenPopupAtLevel("divJishaKanriCodeSettingLayer", <% cwStr(P_CON_BANK_SELECT_LAYER_LEVEL_TWO) %>);
+
+                    break;
+                case <% cwStr(G_CON_RESULT_CODE_NG_RETRY_POSSIBLE) %>:
+                    <%' タイムアウトエラー '%>
+                    asShowMessage_KigyoSetting("<% Response.Write MSG_ERR001 %>");
+                    break;
+                default:
+                    <%' サーバーエラー '%>
+                    asShowMessage_KigyoSetting("<% Response.Write MSG_ERR057 %>");
+                    break;
+            }
+        }
+        ,error      : function(responseText, textStatus, jqXHR) { // Ajaxエラー時処理
+            <%' ajaxエラー '%>
+            asShowMessage_KigyoSetting("<% Response.Write MSG_ERR001 %>");
+            <%'F12開発者ツールのコンソールにエラー内容を出力 '%>
+            asConsoleLog(responseText, "asOpenPopupJishaKanriCodeSettingLayer");
+            if (responseText && responseText.length > 1024) {
+                asConsoleLog(responseText.substr(responseText.length - 1024), "asOpenPopupJishaKanriCodeSettingLayer");
             }
         }
         ,complete   : function(responseText, textStatus, jqXHR) { // 共通後処理

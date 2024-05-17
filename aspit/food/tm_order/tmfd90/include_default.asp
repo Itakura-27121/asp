@@ -5,7 +5,9 @@ Response.Charset = "Shift_JIS"
 '*  ファイル名  : include_default.asp
 '*  機能概要    : includeされるファイルを一括で呼び出す（default.asp用）
 '*  備考        : default.asp以外からの利用を禁止！！！
+'*              : 部門セレクト用includeの追加（Rev 24.5.15）
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）by 村山
 '************************************************************************
 '★★★INCLUDEは最小限になるように調整してください★★★
 '
@@ -44,6 +46,8 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/tenpo/TenpoSelect_js.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/tenpo/TenpoSearch.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/tenpo/TenpoSearch_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/bumon/BumonSelect.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/bumon/BumonSelect_js.asp"-->
 
 <%'個別機能INCLUDE'%>
 <!--#INCLUDE FILE="../defaultConnection.asp"-->

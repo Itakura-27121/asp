@@ -11,6 +11,7 @@ Sub asCreateHtml_Kensaku()
 '*  備考        : 
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 21.10.27 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）by 村山
 '************************************************************************
     Dim xIdx
 %>
@@ -237,6 +238,11 @@ Call asCreateHtml_EigyoshoInfoSettingLayer()
 '--------------------------------------------------
 Call asCreateHtml_EigyoshoSettingLayer()
 
+'--------------------------------------------------
+' 自社管理コード設定レイヤ
+'--------------------------------------------------
+Call asCreateHtml_JishaKanriCodeSettingLayer()
+
 End Sub
 
 Sub asCreateHtml_BaseSettingLayer()
@@ -346,6 +352,33 @@ Sub asCreateHtml_EigyoshoSettingLayer()
     <%'レイヤメイン領域'%>
     <div id="divEigyosho_Setting" style="margin-top: 10px;">
     </div>
+</div>
+
+<%
+End Sub
+
+Sub asCreateHtml_JishaKanriCodeSettingLayer()
+'************************************************************************
+'*  関数名      : Sub asCreateHtml_JishaKanriCodeSettingLayer()
+'*  機能概要    : 自社管理コード設定レイヤのHTMLを出力する
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
+'************************************************************************
+%>
+<div id="divJishaKanriCodeSettingLayer" class="PopupWrapper">
+    <img src="<% cwStr(G_CON_IMG_BTN_CLOSE_LAYER) %>" alt="閉じる" title="閉じる" class="img_button img_right PopupCloserSecond">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+            <div class="divTitleBox3">自社管理コード設定</div>
+        </div>
+    </div>
+    <%'レイヤ用メッセージ領域'%>
+    <div id="idMessageBlock_JishaKanriCodeSetting" class="nodisp messageBlock" style="width:100%; padding: 20px 20px 0px 200px;">
+        <div id="spanMessage_JishaKanriCodeSetting" class="forMessage"></div>
+    </div>
+    <%'レイヤメイン領域'%>
+    <div id="divJishaKanriCode_Setting" style="margin-top: 10px;"></div>
 </div>
 
 <%

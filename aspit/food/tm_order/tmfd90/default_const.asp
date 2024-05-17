@@ -137,6 +137,14 @@ aparrEigyoshoSearchMaxCount(2) = 15
 aparrEigyoshoSearchMaxCount(3) = 20
 aparrEigyoshoSearchMaxCount(4) = 25
 
+'【自社管理コード設定表示件数リスト】
+Dim aparrJishaKanriCodeSearchMaxCount(4)
+aparrJishaKanriCodeSearchMaxCount(0) = 5
+aparrJishaKanriCodeSearchMaxCount(1) = 10
+aparrJishaKanriCodeSearchMaxCount(2) = 15
+aparrJishaKanriCodeSearchMaxCount(3) = 20
+aparrJishaKanriCodeSearchMaxCount(4) = 25
+
 '【画像パス】
 '検索条件開閉ボタン
 Dim P_CON_IMG_BTN_CLOSE_SEARCH_LAYER
