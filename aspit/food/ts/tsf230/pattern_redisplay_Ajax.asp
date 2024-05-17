@@ -238,7 +238,7 @@ Function afGetKensakuJoken()
 	Call xParameterList.AddNumeric(aplngKigyoCd,8,0)   'Šé‹ÆCD
 	Call xParameterList.AddNumeric(apintPatternCd,4,0)	'ÊßÀ°ÝCD
 
-	Select Case cfMkArraySearchData_Param(xSql, xParameterList, xTempCnt, aparrJokenTbl, "afGetControlFlg(afGetControlFlg.asp)", apstrLogName, apblnDegugMode)
+	Select Case cfMkArraySearchData_Param(xSql, xParameterList, xTempCnt, aparrJokenTbl, "afGetControlFlg(pattern_redisplay_Ajax.asp)", apstrLogName, apblnDegugMode)
 	Case SQL_NG
 		Set xParameterList = Nothing
 		apintResultCode = G_CON_RESULT_CODE_NG		
