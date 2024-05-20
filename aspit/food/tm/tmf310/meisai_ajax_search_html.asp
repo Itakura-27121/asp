@@ -113,6 +113,14 @@ Sub asMeisaiHeader
 					<%Case 2%>
 						※売価・原価は税抜で表示されています。
 				<%End Select%>
+			<%Else%>
+				<%'■■■半製品ﾚｼﾋﾟ■■■%>
+				<%Select Case apintZeiHyojiKbn%>
+					<%Case 1%>
+						※原価は税込で表示されています。
+					<%Case 2%>
+						※原価は税抜で表示されています。
+				<%End Select%>
 			<%End If%>
 			
 	<%End Select%>
