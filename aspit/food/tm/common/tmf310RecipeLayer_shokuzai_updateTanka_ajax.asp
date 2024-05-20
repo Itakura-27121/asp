@@ -589,6 +589,7 @@ Function afGetSQLQueryOfKigyoShokuzaiWK(ByVal vstrTargetDate, ByRef rParameterLi
 '*  戻り値      : サブクエリSQL文字列
 '*  備考        :
 '*  更新履歴    : Rev 17.1.11 廃棄率・振替単価を金額に加味するための処理を追加・新規作成 by 吉村
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
     Dim xSql
     xSql = ""
@@ -619,8 +620,10 @@ Function afGetSQLQueryOfKigyoShokuzaiWK(ByVal vstrTargetDate, ByRef rParameterLi
     xSql = xSql & " WHEN 1 THEN 新_業者企業食材.店舗新売価+新_業者企業食材.本部新売価"
     xSql = xSql & " ELSE 新_業者企業食材.店舗新売価"
     xSql = xSql & " END AS 新店舗新売価 "
-    xSql = xSql & ",旧_業者企業食材.消費税区分 "
-    xSql = xSql & ",旧_業者企業食材.消費税率区分 "
+    xSql = xSql & ",CASE WHEN M_企業食材.新消費税区分開始日 <> '9999/99/99' THEN case when M_企業食材.新消費税区分開始日 <= ?"
+    Call rParameterList.AddVarchar(apstrTargetDate, 10)	'開始日
+    xSql = xSql & " THEN M_企業食材.新消費税区分 ELSE M_企業食材.消費税区分 END ELSE M_企業食材.消費税区分 END AS 消費税区分 "
+    xSql = xSql & ",M_企業食材.消費税率区分 "
     xSql = xSql & " FROM [M_業者企業食材] AS 新_業者企業食材 WITH(NOLOCK)"
     xSql = xSql & " RIGHT JOIN [M_業者企業食材] AS 旧_業者企業食材 WITH(NOLOCK)"
     xSql = xSql & " RIGHT JOIN"
@@ -674,14 +677,14 @@ Function afGetZeihyojiHanseihinTanka(ByRef apstrTanka)
     If aplngTenpoCd > 0 Or aplngGyotaiCd > 0 Then
         If aplngTenpoCd = 0 Then
             '■ 業態メニュー
-            xTable = "M_業者企業食材"
+            xTable = "業者企業食材"
         Else
             '■ 店舗メニュー
-            xTable = "VM_店舗使用食材一覧"
+            xTable = "店舗使用食材一覧"
         End If
     Else
         '■ 半製品
-        xTable = "M_業者企業食材"
+        xTable = "業者企業食材"
     End If
 
     'SQL文
@@ -712,21 +715,31 @@ Function afGetZeihyojiHanseihinTanka(ByRef apstrTanka)
     If aplngTenpoCd > 0 Or aplngGyotaiCd > 0 Then
         If aplngTenpoCd = 0 Then
             '■ 業態メニュー
-            xSql = xSql & " LEFT JOIN M_業者企業食材 "
-            xSql = xSql & " ON M_業者企業食材.企業CD = M_企業食材.企業CD "
-            xSql = xSql & " AND M_業者企業食材.食材ID = (CASE WHEN 新仕入先開始日 >= ? THEN 旧食材ID ELSE 新食材ID END) "
+            xSql = xSql & " LEFT JOIN ( "
+            xSql = xSql & "	     SELECT 食材ID, 企業CD, 消費税率区分"
+            xSql = xSql & "            ,CASE WHEN 新消費税区分開始日 <> '9999/99/99' THEN case when 新消費税区分開始日 <= ?"
+            Call xParameterList.AddVarchar(apstrTargetDate, 10)	'開始日
+            xSql = xSql & "             THEN 新消費税区分 ELSE 消費税区分 END ELSE 消費税区分 END AS 消費税区分 "
+            xSql = xSql & "	FROM M_業者企業食材) AS 業者企業食材"
+            xSql = xSql & " ON 業者企業食材.企業CD = M_企業食材.企業CD "
+            xSql = xSql & " AND 業者企業食材.食材ID = (CASE WHEN 新仕入先開始日 >= ? THEN 旧食材ID ELSE 新食材ID END) "
             Call xParameterList.AddVarchar(apstrTargetDate, 10)  '開始日
             xSql = xSql & " LEFT JOIN M_業態 "
             xSql = xSql & " ON M_業態.企業CD = M_企業食材.企業CD "
         Else
             '■ 店舗メニュー
-            xSql = xSql & " LEFT JOIN VM_店舗使用食材一覧 WITH(NOLOCK)"
-            xSql = xSql & " ON  VM_店舗使用食材一覧.[企業CD] = M_企業食材.企業CD"
-            xSql = xSql & " AND VM_店舗使用食材一覧.[店舗CD] = ?"
-            xSql = xSql & " AND VM_店舗使用食材一覧.[企業食材CD] = ?"
-            xSql = xSql & " AND VM_店舗使用食材一覧.[半製品区分] = 0"
-            xSql = xSql & " AND VM_店舗使用食材一覧.[開始日] <= ?"
-            xSql = xSql & " AND VM_店舗使用食材一覧.[終了日] > ?"
+            xSql = xSql & " LEFT JOIN ("
+            xSql = xSql & "	     SELECT 企業CD, 店舗CD, 企業食材CD, 半製品区分, 開始日, 終了日, 消費税率区分"
+            xSql = xSql & "            ,CASE WHEN 新消費税区分開始日 <> '9999/99/99' THEN case when 新消費税区分開始日 <= ?"
+            Call xParameterList.AddVarchar(apstrTargetDate, 10)	'開始日
+            xSql = xSql & "             THEN 新消費税区分 ELSE 消費税区分 END ELSE 消費税区分 END AS 消費税区分 "
+            xSql = xSql & "	VM_店舗使用食材一覧 WITH(NOLOCK)) AS 店舗使用食材一覧"
+            xSql = xSql & " ON  店舗使用食材一覧.[企業CD] = M_企業食材.企業CD"
+            xSql = xSql & " AND 店舗使用食材一覧.[店舗CD] = ?"
+            xSql = xSql & " AND 店舗使用食材一覧.[企業食材CD] = ?"
+            xSql = xSql & " AND 店舗使用食材一覧.[半製品区分] = 0"
+            xSql = xSql & " AND 店舗使用食材一覧.[開始日] <= ?"
+            xSql = xSql & " AND 店舗使用食材一覧.[終了日] > ?"
             Call xParameterList.AddNumeric(aplngTenpoCd, 4, 0)    '店舗CD, numeric(4, 0)
             Call xParameterList.AddVarchar(apstrSyokuzaiCd, 13)   '企業食材CD, varchar(13)
             Call xParameterList.AddVarchar(apstrTargetDate, 10)   '開始日
@@ -734,9 +747,14 @@ Function afGetZeihyojiHanseihinTanka(ByRef apstrTanka)
         End If
     Else
         '■ 半製品
-        xSql = xSql & " LEFT JOIN M_業者企業食材 "
-        xSql = xSql & " ON M_業者企業食材.企業CD = M_企業食材.企業CD "
-        xSql = xSql & " AND M_業者企業食材.食材ID = (CASE WHEN 新仕入先開始日 >= ? THEN 旧食材ID ELSE 新食材ID END) "
+        xSql = xSql & " LEFT JOIN ( "
+        xSql = xSql & "	     SELECT 食材ID, 企業CD, 消費税率区分"
+        xSql = xSql & "            ,CASE WHEN 新消費税区分開始日 <> '9999/99/99' THEN case when 新消費税区分開始日 <= ?"
+        Call xParameterList.AddVarchar(apstrTargetDate, 10)	'開始日
+        xSql = xSql & "             THEN 新消費税区分 ELSE 消費税区分 END ELSE 消費税区分 END AS 消費税区分 "
+        xSql = xSql & "	FROM M_業者企業食材) AS 業者企業食材"
+        xSql = xSql & " ON 業者企業食材.企業CD = M_企業食材.企業CD "
+        xSql = xSql & " AND 業者企業食材.食材ID = (CASE WHEN 新仕入先開始日 >= ? THEN 旧食材ID ELSE 新食材ID END) "
         Call xParameterList.AddVarchar(apstrTargetDate, 10)  '開始日
         xSql = xSql & " LEFT JOIN M_業態 "
         xSql = xSql & " ON M_業態.企業CD = M_企業食材.企業CD "

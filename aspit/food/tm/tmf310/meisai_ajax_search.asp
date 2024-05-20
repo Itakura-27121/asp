@@ -816,8 +816,12 @@ Dim xMenuBunrui2
 		xSql = xSql & " ,CASE WHEN 新予約日 <> '9999/99/99' THEN case when 新予約日 <= ?"
 		Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
 		xSql = xSql & " THEN 1 ELSE 0 END ELSE 0 END AS 新旧区分 "
-		xSql = xSql & " ,消費税区分 "
-		xSql = xSql & " ,消費税率区分 "
+		xSql = xSql & " ,CASE WHEN 新予約日 <> '9999/99/99' THEN case when 新予約日 <= ?"
+		Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
+		xSql = xSql & " THEN 新消費税区分 ELSE 消費税区分 END ELSE 消費税区分 END AS 消費税区分 "
+		xSql = xSql & " ,CASE WHEN 新予約日 <> '9999/99/99' THEN case when 新予約日 <= ?"
+		Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
+		xSql = xSql & " THEN 新消費税率区分 ELSE 消費税率区分 END ELSE 消費税率区分 END AS 消費税率区分 "
 				
 		If apMenuSiyoFlg = P_CON_GYOTAIMENU Then
 		'業態メニュー
@@ -1053,21 +1057,21 @@ Dim xMenuBunrui2
 		xSql = xSql & " ,CASE WHEN 新半製品開始日 <> '9999/99/99' AND 新半製品開始日 <= ?"
 		Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
 		xSql = xSql & " THEN "
-		xSql = xSql & "      CASE WHEN ? = 2 AND M_業者企業食材.消費税区分 = 1"
+		xSql = xSql & "      CASE WHEN ? = 2 AND 業者企業食材.消費税区分 = 1"
 		Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
-		xSql = xSql & "           THEN ROUND(新半製品原価 * 100 / (100 + (CASE WHEN M_業者企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)), 2)"
-		xSql = xSql & "           WHEN ? = 1 AND M_業者企業食材.消費税区分 = 0"
+		xSql = xSql & "           THEN ROUND(新半製品原価 * 100 / (100 + (CASE WHEN 業者企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)), 2)"
+		xSql = xSql & "           WHEN ? = 1 AND 業者企業食材.消費税区分 = 0"
 		Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
-		xSql = xSql & "           THEN ROUND(新半製品原価 * (100 + (CASE WHEN M_業者企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)) / 100, 2)"
+		xSql = xSql & "           THEN ROUND(新半製品原価 * (100 + (CASE WHEN 業者企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)) / 100, 2)"
 		xSql = xSql & "           ELSE 新半製品原価"
 		xSql = xSql & "      END "
 		xSql = xSql & " ELSE "
-		xSql = xSql & "      CASE WHEN ? = 2 AND M_業者企業食材.消費税区分 = 1"
+		xSql = xSql & "      CASE WHEN ? = 2 AND 業者企業食材.消費税区分 = 1"
 		Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
-		xSql = xSql & "           THEN ROUND(半製品原価 * 100 / (100 + (CASE WHEN M_業者企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)), 2)"
-		xSql = xSql & "           WHEN ? = 1 AND M_業者企業食材.消費税区分 = 0"
+		xSql = xSql & "           THEN ROUND(半製品原価 * 100 / (100 + (CASE WHEN 業者企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)), 2)"
+		xSql = xSql & "           WHEN ? = 1 AND 業者企業食材.消費税区分 = 0"
 		Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
-		xSql = xSql & "           THEN ROUND(半製品原価 * (100 + (CASE WHEN M_業者企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)) / 100, 2)"
+		xSql = xSql & "           THEN ROUND(半製品原価 * (100 + (CASE WHEN 業者企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)) / 100, 2)"
 		xSql = xSql & "           ELSE 半製品原価"
 		xSql = xSql & "      END "
 		xSql = xSql & " END AS 原価 "
@@ -1093,9 +1097,14 @@ Dim xMenuBunrui2
 		Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)	'企業CD
 		xSql = xSql & "  AND M_企業食材.半製品区分=1"
 		xSql = xSql & " ) AS マスタ"
-		xSql = xSql & " LEFT JOIN M_業者企業食材"
-		xSql = xSql & " ON M_業者企業食材.企業CD = マスタ.企業CD "
-		xSql = xSql & " AND M_業者企業食材.食材ID = (CASE WHEN 新仕入先開始日 >= ? THEN 旧食材ID ELSE 新食材ID END) "
+		xSql = xSql & " LEFT JOIN ("
+		xSql = xSql & "	     SELECT 食材ID, 企業CD, 消費税率区分"
+		xSql = xSql & "            ,CASE WHEN 新消費税区分開始日 <> '9999/99/99' THEN case when 新消費税区分開始日 <= ?"
+		Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
+		xSql = xSql & "             THEN 新消費税区分 ELSE 消費税区分 END ELSE 消費税区分 END AS 消費税区分 "
+		xSql = xSql & "	FROM M_業者企業食材) AS 業者企業食材"
+		xSql = xSql & " ON 業者企業食材.企業CD = マスタ.企業CD "
+		xSql = xSql & " AND 業者企業食材.食材ID = (CASE WHEN 新仕入先開始日 >= ? THEN 旧食材ID ELSE 新食材ID END) "
 		Call xParameterList.AddVarchar(apStrTaisyoBi, 10)  '対象日
 		xSql = xSql & " LEFT JOIN M_業態 "
 		xSql = xSql & " ON M_業態.企業CD = マスタ.企業CD "

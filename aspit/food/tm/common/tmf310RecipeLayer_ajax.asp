@@ -422,20 +422,20 @@ Dim xCnt
         xSql = xSql & " ,原価率 "
         xSql = xSql & " ,新予約日 "
         xSql = xSql & " ,新ﾒﾆｭｰ名称 "
-        xSql = xSql & " ,CASE WHEN ? = 2 AND 消費税区分 = 1"
+        xSql = xSql & " ,CASE WHEN ? = 2 AND 新消費税区分 = 1"
 		Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
-		xSql = xSql & "       THEN ROUND(新売価 * 100 / (100 + (CASE WHEN 消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)), 0)"
-		xSql = xSql & "       WHEN ? = 1 AND 消費税区分 = 0"
+		xSql = xSql & "       THEN ROUND(新売価 * 100 / (100 + (CASE WHEN 新消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)), 0)"
+		xSql = xSql & "       WHEN ? = 1 AND 新消費税区分 = 0"
 		Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
-		xSql = xSql & "       THEN ROUND(新売価 * (100 + (CASE WHEN 消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)) / 100, 0)"
+		xSql = xSql & "       THEN ROUND(新売価 * (100 + (CASE WHEN 新消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)) / 100, 0)"
 		xSql = xSql & "       ELSE 新売価"
 		xSql = xSql & " END AS 新売価"
-        xSql = xSql & " ,CASE WHEN ? = 2 AND 消費税区分 = 1"
+        xSql = xSql & " ,CASE WHEN ? = 2 AND 新消費税区分 = 1"
 		Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
-		xSql = xSql & "       THEN ROUND(新原価 * 100 / (100 + (CASE WHEN 消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)), 2)"
-		xSql = xSql & "       WHEN ? = 1 AND 消費税区分 = 0"
+		xSql = xSql & "       THEN ROUND(新原価 * 100 / (100 + (CASE WHEN 新消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)), 2)"
+		xSql = xSql & "       WHEN ? = 1 AND 新消費税区分 = 0"
 		Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
-		xSql = xSql & "       THEN ROUND(新原価 * (100 + (CASE WHEN 消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)) / 100, 2)"
+		xSql = xSql & "       THEN ROUND(新原価 * (100 + (CASE WHEN 新消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)) / 100, 2)"
 		xSql = xSql & "       ELSE 新原価"
 		xSql = xSql & " END AS 新原価"
         xSql = xSql & " ,新原価率 "
@@ -488,10 +488,10 @@ Dim xCnt
 		xSql = xSql & "       ELSE M_企業食材.半製品原価"
 		xSql = xSql & " END AS 半製品原価"
         xSql = xSql & " ,M_企業食材.新半製品開始日 "
-        xSql = xSql & " ,CASE WHEN ? = 2 AND 消費税区分 = 1"
+        xSql = xSql & " ,CASE WHEN ? = 2 AND 新消費税区分 = 1"
 		Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
 		xSql = xSql & "       THEN ROUND(M_企業食材.新半製品原価 * 100 / (100 + (CASE WHEN M_業者企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)), 2)"
-		xSql = xSql & "       WHEN ? = 1 AND 消費税区分 = 0"
+		xSql = xSql & "       WHEN ? = 1 AND 新消費税区分 = 0"
 		Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
 		xSql = xSql & "       THEN ROUND(M_企業食材.新半製品原価 * (100 + (CASE WHEN M_業者企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)) / 100, 2)"
 		xSql = xSql & "       ELSE M_企業食材.新半製品原価"
@@ -1511,7 +1511,9 @@ Dim xStartDate
         xSql = xSql & "         ,新単価開始日 "
         xSql = xSql & "         ,新半製品開始日 "
         xSql = xSql & "         ,半製品区分 "
-        xSql = xSql & "         ,M_業者企業食材.消費税区分"
+        xSql = xSql & "         ,CASE WHEN M_業者企業食材.新消費税区分開始日 <> '9999/99/99' THEN case when M_業者企業食材.新消費税区分開始日 <= ?"
+		Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
+		xSql = xSql & "          THEN M_業者企業食材.新消費税区分 ELSE M_業者企業食材.消費税区分 END ELSE M_業者企業食材.消費税区分 END AS 消費税区分 "
 		xSql = xSql & "         ,M_業者企業食材.消費税率区分"
         xSql = xSql & "     FROM M_企業食材 WITH(NOLOCK) "
         if apTMF310LayerintRecipePhase = P_CON_TMF310_LAYER_SHORI_MODE_MENU then
@@ -1608,7 +1610,9 @@ Dim xStartDate
         xSql = xSql & "     ,VM_店舗使用食材一覧.仕入先CD"
         xSql = xSql & "     ,CASE WHEN M_企業仕入先.企業CD IS NULL THEN 1 ELSE 0 END AS 食材削除ﾌﾗｸﾞ "
         xSql = xSql & "     ,VM_店舗使用食材一覧.廃棄率"
-        xSql = xSql & "     ,VM_店舗使用食材一覧.消費税区分"
+        xSql = xSql & "     ,CASE WHEN VM_店舗使用食材一覧.新消費税区分開始日 <> '9999/99/99' THEN case when VM_店舗使用食材一覧.新消費税区分開始日 <= ?"
+		Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
+		xSql = xSql & "      THEN VM_店舗使用食材一覧.新消費税区分 ELSE VM_店舗使用食材一覧.消費税区分 END ELSE VM_店舗使用食材一覧.消費税区分 END AS 消費税区分 "
         xSql = xSql & "     ,VM_店舗使用食材一覧.消費税率区分"
         xSql = xSql & "  FROM VM_店舗使用食材一覧 WITH(NOLOCK) "
         xSql = xSql & "  LEFT JOIN M_企業仕入先 WITH(NOLOCK) "
