@@ -422,8 +422,22 @@ Dim xCnt
         xSql = xSql & " ,原価率 "
         xSql = xSql & " ,新予約日 "
         xSql = xSql & " ,新ﾒﾆｭｰ名称 "
-        xSql = xSql & " ,新売価 "
-        xSql = xSql & " ,新原価 "
+        xSql = xSql & " ,CASE WHEN ? = 2 AND 消費税区分 = 1"
+		Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
+		xSql = xSql & "       THEN ROUND(新売価 * 100 / (100 + (CASE WHEN 消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)), 0)"
+		xSql = xSql & "       WHEN ? = 1 AND 消費税区分 = 0"
+		Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
+		xSql = xSql & "       THEN ROUND(新売価 * (100 + (CASE WHEN 消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)) / 100, 0)"
+		xSql = xSql & "       ELSE 新売価"
+		xSql = xSql & " END AS 新売価"
+        xSql = xSql & " ,CASE WHEN ? = 2 AND 消費税区分 = 1"
+		Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
+		xSql = xSql & "       THEN ROUND(新原価 * 100 / (100 + (CASE WHEN 消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)), 2)"
+		xSql = xSql & "       WHEN ? = 1 AND 消費税区分 = 0"
+		Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
+		xSql = xSql & "       THEN ROUND(新原価 * (100 + (CASE WHEN 消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)) / 100, 2)"
+		xSql = xSql & "       ELSE 新原価"
+		xSql = xSql & " END AS 新原価"
         xSql = xSql & " ,新原価率 "
         xSql = xSql & " ,'' AS 単価単位 "
         xSql = xSql & " ,ISNULL(予約日,'0000/00/00') AS 予約日"
@@ -474,7 +488,14 @@ Dim xCnt
 		xSql = xSql & "       ELSE M_企業食材.半製品原価"
 		xSql = xSql & " END AS 半製品原価"
         xSql = xSql & " ,M_企業食材.新半製品開始日 "
-        xSql = xSql & " ,M_企業食材.新半製品原価 "
+        xSql = xSql & " ,CASE WHEN ? = 2 AND 消費税区分 = 1"
+		Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
+		xSql = xSql & "       THEN ROUND(M_企業食材.新半製品原価 * 100 / (100 + (CASE WHEN M_業者企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)), 2)"
+		xSql = xSql & "       WHEN ? = 1 AND 消費税区分 = 0"
+		Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
+		xSql = xSql & "       THEN ROUND(M_企業食材.新半製品原価 * (100 + (CASE WHEN M_業者企業食材.消費税率区分 = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)) / 100, 2)"
+		xSql = xSql & "       ELSE M_企業食材.新半製品原価"
+		xSql = xSql & " END AS 新半製品原価"
         xSql = xSql & " ,isnull(M_単位.単位名称,'') AS 単価単位 "
         
         xSql = xSql & " FROM (SELECT CASE WHEN CAST(GETDATE() as date) >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
