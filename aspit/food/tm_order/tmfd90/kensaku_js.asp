@@ -39,6 +39,7 @@ Sub asCreateJavascriptHtml_Kensaku()
     Call csIncludeTenpoSearchHeader_Shiiresaki(True, agblnDebugMode)
     '部門セレクトを使用
     Call csIncludeBumonSelectHeader_Shiiresaki("idBumonSelector", agblnDebugMode)
+    Call csIncludeBumonSelectHeader_Shiiresaki(True, agblnDebugMode)
 
     '銀行セレクト・検索レイヤを使用
     Call csIncludeJavaScript_BankSelect()
@@ -388,6 +389,9 @@ $(function(){
                     asUpdate_EigyoshoSetting();
                 }
                 break;
+            case "imgCmdJishaKanriCodeDownload":    <%'『ダウンロード』（自社管理コード設定レイヤ・ボタン） '%>
+                //asJishaKanriCodeCsvDownload(false);
+                break;
 
         }
         
@@ -538,6 +542,11 @@ $(function(){
     $(document).on("change", ".input_eigyosho_info_table_td > select", function() {
         <%'営業所情報の銀行表示制御'%>
         asToggle_EigyoshoInfoSettingBankSelectView();
+    });
+
+    $(document).on("click", "#imgCmdJishaKanriCodeDownload", function() {
+        <%'自社管理コードダウンロードの押下時処理'%>
+        asJishaKanriCodeCsvDownload(true);
     });
 
     <%
@@ -4283,6 +4292,47 @@ function asGet_EigyoshoSettingMeisaiModify() {
         }
     }
     return xFlgModify;
+}
+
+<%'
+'************************************************************************
+'*  JS関数名    : asJishaKanriCodeCsvDownload
+'*  機能概要    : 自社管理コードCSVダウンロード
+'*  引数        : vFlg ： true:コマンドボタン呼び出し false:レイヤ内ボタン呼び出し
+'*  備考        : 
+'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
+'************************************************************************
+%>
+function asJishaKanriCodeCsvDownload(vFlg){
+    if (!afValidateJishaKanriCodeCsvDownload()){
+        return false;
+    }
+    <% 'CSVダウンロード用値を渡す' %>
+    $("#hidKigyoCd_csvDownload").val("");
+    $("#hidTenpoCd_csvDownload").val();
+    $("#hidBumonCd_csvDownload").val();
+
+    frmJishaKanriCodeCsvDownload.submit();
+    return true;
+
+}
+
+<%'
+'************************************************************************
+'*  JS関数名    : afValidateJishaKanriCodeCsvDownload
+'*  機能概要    : 自社管理コードCSVダウンロードの入力チェック
+'*  引数        : 無し
+'*  戻り値      : true:チェックOK、false:チェックNG
+'*  備考        : 
+'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
+'************************************************************************
+%>
+function afValidateJishaKanriCodeCsvDownload(){
+    if ($("#hidJishaKanriRecordCount").val() - 0 === 0) {
+        alert("自社管理コードの設定が存在しません。");
+        return false;
+    }
+    return true;
 }
 
 // -->

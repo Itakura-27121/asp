@@ -243,6 +243,11 @@ Call asCreateHtml_EigyoshoSettingLayer()
 '--------------------------------------------------
 Call asCreateHtml_JishaKanriCodeSettingLayer()
 
+'--------------------------------------------------
+' 自社管理コードダウンロード用フォーム
+'--------------------------------------------------
+Call asCreateHtml_JishaKanriCodeDownloadForm()
+
 End Sub
 
 Sub asCreateHtml_BaseSettingLayer()
@@ -488,6 +493,31 @@ Sub asCreateHtml_KensakuInsertLayer()
     </form>
     </div>
 </div>
+
+<%
+End Sub
+
+Sub asCreateHtml_JishaKanriCodeDownloadForm()
+'************************************************************************
+'*  関数名      : Sub asCreateHtml_JishaKanriCodeSettingLayer()
+'*  機能概要    : 自社管理コードダウンロード用のレイヤのHTMLを出力する
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
+'************************************************************************
+%>
+
+<% 'CSVファイルダウンロード用フォーム' %>
+<form name="frmJishaKanriCodeCsvDownload" id="frmJishaKanriCodeCsvDownload" action="./default.asp" method="POST" onsubmit="return false">
+	<%'セッションチェック用hidden項目%>
+	<%Call csSessionCheck_hiddenHtml()%>
+    <input type="hidden" id="hidShoriModeCSV" name="hidShoriModeCSV" value="<% cwStr(P_CON_SHORI_MODE_CSV_DOWNLOAD) %>">
+	<input type="hidden" name="hidShiireCd_download" id="hidShiireCd_download" value="<% =aplngLogonShiiresakiCd %>" />
+	<input type="hidden" name="hidKigyoCd_download" id="hidKigyoCd_download" value="" />
+	<input type="hidden" name="hidTenpoCd_download" id="hidTenpoCd_download" value="" />
+	<input type="hidden" name="hidBumonCd_download" id="hidBumonCd_download" value="" />
+	<input type="hidden" name="hidLogName"	  id="hidLogName"	 value="<% cwStr(agstrLogName) %>" />
+</form>
 
 <%
 End Sub

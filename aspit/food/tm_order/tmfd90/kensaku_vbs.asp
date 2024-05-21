@@ -6,7 +6,25 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 検索画面のVBScript
 '*  備考        : 
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
+
+
+    '--------------------------------------------------
+    ' 初期表示制御処理
+    '--------------------------------------------------
+    'DB接続
+    If cfConnectDatabase Then
+        'コマンドボタン表示判断処理
+        Call afCheckExistJishaKanriCodeUseFlg()
+        Call afSelectJishaKanriCodeRecordCount()
+        
+        'DB接続解除
+        Call cfCloseDatabase
+    Else
+        'DB接続エラー
+        aplngResultCode = G_CON_RESULT_CODE_NG
+    End If
 
 Sub asInitialize_Kensaku()
 '************************************************************************
@@ -15,6 +33,7 @@ Sub asInitialize_Kensaku()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
     
     Call csCollectOperationLog("初期表示")
@@ -52,4 +71,90 @@ Sub asInitialize_Kensaku()
 
     
 End Sub
+    
+Function afCheckExistJishaKanriCodeUseFlg()
+'************************************************************************
+'*  関数名      : Function afCheckExistJishaKanriCodeUseFlg
+'*  機能概要    : 自社管理コードを使用する企業設定の存在可否を判断
+'*  引数        : 
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xResultCode
+    
+    afCheckExistJishaKanriCodeUseFlg = False
+    apblnExistJishaKanriCodeUseKbn = False
+
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "SELECT TOP 1 * "
+    xSql = xSql & "FROM [M_取引設定] WITH (NOLOCK) "
+    xSql = xSql & "WHERE [仕入先CD] = ? "
+    xSql = xSql & "AND [自社管理コード使用フラグ] = 1"
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)   '仕入先CD, numeric(8, 0)
+
+    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afCheckExistJishaKanriCodeUseFlg(kensaku_vbs.asp)", agstrLogName, agblnDebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        apblnExistJishaKanriCodeUseKbn = True
+    Case SQL_DATA_NONE
+        apblnExistJishaKanriCodeUseKbn = False
+    Case Else
+        'SQL_NG
+        apintErrorCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+
+    afCheckExistJishaKanriCodeUseFlg = True
+
+    Set xParameterList = Nothing
+
+End Function
+
+Function afSelectJishaKanriCodeRecordCount()
+'************************************************************************
+'*  関数名      : Function afSelectJishaKanriCodeRecordCount
+'*  機能概要    : 自社管理コードのレコード数を確認
+'*  引数        : 
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xResultCode
+    
+    apintJishaKanriCodeRecordCount = 0
+    afSelectJishaKanriCodeRecordCount = False
+
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "SELECT COUNT(*) "
+    xSql = xSql & "FROM [M_仕入先自社管理コード] WITH (NOLOCK) "
+    xSql = xSql & "WHERE [仕入先CD] = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)   '仕入先CD, numeric(8, 0)
+
+    xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, apintJishaKanriCodeRecordCount, "afGetShiiresakiEigyousyoCount(kensakuAjax_registLayer.asp)", agstrLogName, agblnDebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        apintJishaKanriCodeRecordCount = CLng(apintJishaKanriCodeRecordCount) 
+    Case Else
+        'SQL_NG
+        apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+
+    afSelectJishaKanriCodeRecordCount = True
+
+    Set xParameterList = Nothing
+
+End Function
+
 %>
