@@ -468,7 +468,9 @@ Const P_CON_SQL_PHASE_SYOKI  = 2			'初期画面用
 				xSql = xSql & "       THEN M_企業食材.半製品取扱終了日"
 				xSql = xSql & "       ELSE M_業者企業食材.取扱終了日"
 				xSql = xSql & "   END AS 取扱終了日"
-				xSql = xSql & " ,M_業者企業食材.消費税区分"
+				xSql = xSql & " ,CASE WHEN M_業者企業食材.新消費税区分開始日 <> '9999/99/99' THEN case when M_業者企業食材.新消費税区分開始日 <= ?"
+				Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
+				xSql = xSql & "  THEN M_業者企業食材.新消費税区分 ELSE M_業者企業食材.消費税区分 END ELSE M_業者企業食材.消費税区分 END AS 消費税区分 "
 				xSql = xSql & " ,M_業者企業食材.消費税率区分"
 				xSql = xSql & " FROM M_企業食材 "
 				if apintRecipePhase = P_CON_SHORI_MODE_MENU then
@@ -515,7 +517,9 @@ Const P_CON_SQL_PHASE_SYOKI  = 2			'初期画面用
 				xSql = xSql & "  ,仕入先CD "
 				xSql = xSql & "  ,半製品区分 "
 				xSql = xSql & "  ,取扱終了日"
-				xSql = xSql & "  ,消費税区分"
+				xSql = xSql & "  ,CASE WHEN VM_店舗使用食材一覧.新消費税区分開始日 <> '9999/99/99' THEN case when VM_店舗使用食材一覧.新消費税区分開始日 <= ?"
+				Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
+				xSql = xSql & "   THEN VM_店舗使用食材一覧.新消費税区分 ELSE VM_店舗使用食材一覧.消費税区分 END ELSE VM_店舗使用食材一覧.消費税区分 END AS 消費税区分 "
 				xSql = xSql & "  ,消費税率区分"
 				xSql = xSql & "  FROM VM_店舗使用食材一覧 "
 
@@ -562,7 +566,9 @@ Const P_CON_SQL_PHASE_SYOKI  = 2			'初期画面用
 				xSql = xSql & "       , 0 AS 仕入先CD  "
 				xSql = xSql & "       , 半製品区分 "
 				xSql = xSql & "       , 半製品取扱終了日 AS 取扱終了日"
-				xSql = xSql & "       , 消費税区分"
+				xSql = xSql & "       ,CASE WHEN VM_店舗使用食材一覧.新消費税区分開始日 <> '9999/99/99' THEN case when VM_店舗使用食材一覧.新消費税区分開始日 <= ?"
+				Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
+				xSql = xSql & "        THEN VM_店舗使用食材一覧.新消費税区分 ELSE VM_店舗使用食材一覧.消費税区分 END ELSE VM_店舗使用食材一覧.消費税区分 END AS 消費税区分 "
 				xSql = xSql & "       , 消費税率区分"
 				xSql = xSql & "     FROM "
 				xSql = xSql & "       VM_店舗使用食材一覧 "
@@ -985,7 +991,9 @@ Dim xIdx
 	xJoinSql = xJoinSql & "   , M_業者企業食材.業者CD AS 仕入先CD "
 	xJoinSql = xJoinSql & "   , M_業者企業食材.規格 "
 	xJoinSql = xJoinSql & "   , M_業者企業食材.取扱終了日"
-	xJoinSql = xJoinSql & "   , M_業者企業食材.消費税区分"
+	xJoinSql = xJoinSql & "   ,CASE WHEN M_業者企業食材.新消費税区分開始日 <> '9999/99/99' THEN case when M_業者企業食材.新消費税区分開始日 <= ?"
+	Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
+	xJoinSql = xJoinSql & "    THEN M_業者企業食材.新消費税区分 ELSE M_業者企業食材.消費税区分 END ELSE M_業者企業食材.消費税区分 END AS 消費税区分 "
 	xJoinSql = xJoinSql & "   , M_業者企業食材.消費税率区分"
 	xJoinSql = xJoinSql & " FROM "
 	xJoinSql = xJoinSql & "   M_業態  "
@@ -1023,7 +1031,9 @@ Dim xIdx
 	xJoinSql = xJoinSql & "   	, 0 AS 仕入先CD "
 	xJoinSql = xJoinSql & "   	, '' AS 規格 "
 	xJoinSql = xJoinSql & "     , 半製品取扱終了日 AS 取扱終了日"
-	xJoinSql = xJoinSql & "     , VM_店舗使用食材一覧.消費税区分"
+	xJoinSql = xJoinSql & "     ,CASE WHEN VM_店舗使用食材一覧.新消費税区分開始日 <> '9999/99/99' THEN case when VM_店舗使用食材一覧.新消費税区分開始日 <= ?"
+	Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
+	xJoinSql = xJoinSql & "      THEN VM_店舗使用食材一覧.新消費税区分 ELSE VM_店舗使用食材一覧.消費税区分 END ELSE VM_店舗使用食材一覧.消費税区分 END AS 消費税区分 "
 	xJoinSql = xJoinSql & "     , VM_店舗使用食材一覧.消費税率区分"
 	xJoinSql = xJoinSql & " 	FROM "
 	xJoinSql = xJoinSql & " 	VM_店舗使用食材一覧  "
@@ -1200,7 +1210,9 @@ Dim xIdx
 	xJoinSql = xJoinSql & " 		  , VM_店舗使用食材一覧.仕入先CD "
 	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.規格  "
 	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.取扱終了日  "
-	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.消費税区分 "
+	xJoinSql = xJoinSql & "           ,CASE WHEN VM_店舗使用食材一覧.新消費税区分開始日 <> '9999/99/99' THEN case when VM_店舗使用食材一覧.新消費税区分開始日 <= ?"
+	Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
+	xJoinSql = xJoinSql & "            THEN VM_店舗使用食材一覧.新消費税区分 ELSE VM_店舗使用食材一覧.消費税区分 END ELSE VM_店舗使用食材一覧.消費税区分 END AS 消費税区分 "
 	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.消費税率区分 "
 	xJoinSql = xJoinSql & " 	  FROM VM_店舗使用食材一覧_2018 VM_店舗使用食材一覧 WITH(NOLOCK) "
 	xJoinSql = xJoinSql & "  INNER JOIN M_企業仕入先 WITH(NOLOCK) "
@@ -1225,7 +1237,9 @@ Dim xIdx
 	xJoinSql = xJoinSql & " 		  , 0 AS 仕入先CD	 "
 	xJoinSql = xJoinSql & " 	      , ISNULL(VM_店舗使用食材一覧.規格,'') AS 規格  "
 	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.半製品取扱終了日 AS 取扱終了日 "
-	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.消費税区分 "
+	xJoinSql = xJoinSql & "           ,CASE WHEN VM_店舗使用食材一覧.新消費税区分開始日 <> '9999/99/99' THEN case when VM_店舗使用食材一覧.新消費税区分開始日 <= ?"
+	Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
+	xJoinSql = xJoinSql & "            THEN VM_店舗使用食材一覧.新消費税区分 ELSE VM_店舗使用食材一覧.消費税区分 END ELSE VM_店舗使用食材一覧.消費税区分 END AS 消費税区分 "
 	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.消費税率区分 "
 	xJoinSql = xJoinSql & " 	  FROM VM_店舗使用食材一覧_2018 VM_店舗使用食材一覧 WITH(NOLOCK) "
 	xJoinSql = xJoinSql & " 	  WHERE 企業CD = ? "
@@ -1257,7 +1271,9 @@ Dim xIdx
 	xJoinSql = xJoinSql & " 		  , 0 AS 仕入先CD "
 	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.規格  "
 	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.取扱終了日 "
-	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.消費税区分 "
+	xJoinSql = xJoinSql & "           ,CASE WHEN VM_店舗使用食材一覧.新消費税区分開始日 <> '9999/99/99' THEN case when VM_店舗使用食材一覧.新消費税区分開始日 <= ?"
+	Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
+	xJoinSql = xJoinSql & "            THEN VM_店舗使用食材一覧.新消費税区分 ELSE VM_店舗使用食材一覧.消費税区分 END ELSE VM_店舗使用食材一覧.消費税区分 END AS 消費税区分 "
 	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.消費税率区分 "
 	xJoinSql = xJoinSql & " 	  FROM VM_店舗使用食材一覧_2018 VM_店舗使用食材一覧 WITH(NOLOCK) "
 	xJoinSql = xJoinSql & "  INNER JOIN M_企業仕入先 WITH(NOLOCK) "
@@ -1284,7 +1300,9 @@ Dim xIdx
 	xJoinSql = xJoinSql & " 		  , 0 AS 仕入先CD "
 	xJoinSql = xJoinSql & " 	      , ISNULL(VM_店舗使用食材一覧.規格 ,'') AS 規格 "
 	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.半製品取扱終了日 AS 取扱終了日 "
-	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.消費税区分 "
+	xJoinSql = xJoinSql & "           ,CASE WHEN VM_店舗使用食材一覧.新消費税区分開始日 <> '9999/99/99' THEN case when VM_店舗使用食材一覧.新消費税区分開始日 <= ?"
+	Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
+	xJoinSql = xJoinSql & "            THEN VM_店舗使用食材一覧.新消費税区分 ELSE VM_店舗使用食材一覧.消費税区分 END ELSE VM_店舗使用食材一覧.消費税区分 END AS 消費税区分 "
 	xJoinSql = xJoinSql & " 	      , VM_店舗使用食材一覧.消費税率区分 "
 	xJoinSql = xJoinSql & " 	  FROM VM_店舗使用食材一覧_2018 VM_店舗使用食材一覧  WITH(NOLOCK) "
 	xJoinSql = xJoinSql & " 	  WHERE 企業CD = ? "
