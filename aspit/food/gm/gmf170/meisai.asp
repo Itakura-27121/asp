@@ -113,7 +113,7 @@ sub asMain()
         'DB接続
         If cfConnectDatabase Then
             '企業食材/業者企業食材データが存在する
-            If Not (afCheckKigyoShokusaiData() OR afCheckGyoushaKigyoShokusaiData()) Then
+            If Not (afCheckKigyoShokuzaiData() OR afCheckGyoushaKigyoShokuzaiData()) Then
                 'DB接続解除
                 Call cfCloseDatabase
                 Exit Sub
@@ -607,9 +607,9 @@ End Function
 %>
 
 <%
-Function afCheckKigyoShokusaiData()
+Function afCheckKigyoShokuzaiData()
 '************************************************************************
-'*  関数名      : Function afCheckKigyoShokusaiData
+'*  関数名      : Function afCheckKigyoShokuzaiData
 '*  機能概要    :「M_企業食材」使用されているかチェック
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
@@ -620,7 +620,7 @@ Function afCheckKigyoShokusaiData()
     Dim xResultCode
     Dim xTemp
 
-    afCheckKigyoShokusaiData = False
+    afCheckKigyoShokuzaiData = False
     
     'SQL文
     xSql = ""
@@ -637,7 +637,7 @@ Function afCheckKigyoShokusaiData()
     Case SQL_SUCCESS
         Call asDisplayMsg(P_CON_RESULT_CODE_SHOKUZAI_DATA_EXIST)
     Case SQL_DATA_NONE
-        afCheckKigyoShokusaiData = True
+        afCheckKigyoShokuzaiData = True
     Case Else
         'SQL_NG
         Call asDisplayMsg(99)
@@ -647,9 +647,9 @@ End Function
 %>
 
 <%
-Function afCheckGyoushaKigyoShokusaiData()
+Function afCheckGyoushaKigyoShokuzaiData()
 '************************************************************************
-'*  関数名      : Function afCheckGyoushaKigyoShokusaiData
+'*  関数名      : Function afCheckGyoushaKigyoShokuzaiData
 '*  機能概要    :「M_業者企業食材」使用されているかチェック
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
@@ -660,7 +660,7 @@ Function afCheckGyoushaKigyoShokusaiData()
     Dim xResultCode
     Dim xTemp
 
-    afCheckGyoushaKigyoShokusaiData = False
+    afCheckGyoushaKigyoShokuzaiData = False
     
     'SQL文
     xSql = ""
@@ -677,7 +677,7 @@ Function afCheckGyoushaKigyoShokusaiData()
     Case SQL_SUCCESS
         Call asDisplayMsg(P_CON_RESULT_CODE_SHOKUZAI_DATA_EXIST)
     Case SQL_DATA_NONE
-        afCheckGyoushaKigyoShokusaiData = True
+        afCheckGyoushaKigyoShokuzaiData = True
     Case Else
         'SQL_NG
         Call asDisplayMsg(99)
