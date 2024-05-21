@@ -649,7 +649,7 @@ End Function
 <%
 Function afCheckGyoushaKigyoShokusaiData()
 '************************************************************************
-'*  関数名      : Function afCheckKigyoShokusaiData
+'*  関数名      : Function afCheckGyoushaKigyoShokusaiData
 '*  機能概要    :「M_業者企業食材」使用されているかチェック
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
