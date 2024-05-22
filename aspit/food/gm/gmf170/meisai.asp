@@ -927,7 +927,7 @@ Dim apstrMsg
 	case P_CON_RESULT_CODE_MISHIME_HACCHU_DATA_EXIST
 		apstrMsg = "該当の大分類を設定した未締の発注データが存在します。<br>発注を取り消すか、締め時間が過ぎてから改めて削除してください。"
     case P_CON_RESULT_CODE_SHOKUZAI_DATA_EXIST
-		apstrMsg = "企業食材マスタまたは業者企業食材マスタで使用されているため、削除できませんでした。"
+		apstrMsg = "企業食材マスタまたは業者企業食材マスタで使用されているため、削除できません。"
 	case 92
 		apstrMsg = "登録に失敗しました"
 	case 93
