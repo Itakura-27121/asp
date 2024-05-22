@@ -499,7 +499,7 @@ End Sub
 
 Sub asCreateHtml_JishaKanriCodeDownloadForm()
 '************************************************************************
-'*  関数名      : Sub asCreateHtml_JishaKanriCodeSettingLayer()
+'*  関数名      : Sub asCreateHtml_JishaKanriCodeDownloadForm()
 '*  機能概要    : 自社管理コードダウンロード用のレイヤのHTMLを出力する
 '*  引数        : 無し
 '*  備考        : 

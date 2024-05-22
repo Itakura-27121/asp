@@ -10,23 +10,16 @@ Response.Charset = "Shift_JIS"
 
 Sub asExecute_DownloadData()
 
-	Dim xintDownloadType
 	Dim xSql
 	Dim xParameterList
-	Dim objCommand
-	Dim xColCount
-    Dim apResultCnt
-    Dim apResultCode
-
     Dim xKigyoCode
     Dim xTenpoCode
     Dim xBumonCode
+
     xKigyoCode = apRequestDataMap.GetStr("hidKigyoCd_download")
     xTenpoCode = apRequestDataMap.GetStr("hidTenpoCd_download")
     xBumonCode = apRequestDataMap.GetStr("hidBumonCd_download")
-    '     = apRequestDataMap.GetStr("hidCreateDate")
-	'agstrLogName		    = apRequestDataMap.GetStr("hidLogName")
-	'aplngYoutoCSV           = apRequestDataMap.GetLng("hidYoutoCSV", P_CON_YOUTO_ALL)
+
 	'--------------------------------------------------------
 	' セッションチェック
 	'--------------------------------------------------------
@@ -36,8 +29,6 @@ Sub asExecute_DownloadData()
 	
     Call csCollectOperationLog("自社管理コード設定CSVダウンロード実施")
     Call csOutputLogDebug("MAIN(csvDownload_Config.asp)", "CSVダウンロード開始", agblnDebugMode)
-
-    Call csOutputLogTxt(-1, "【調査用】" & "出力したい内容", "Error", "調査用2024")
 
 	'--------------------------------------------------
 	' DB接続
@@ -59,14 +50,15 @@ Sub asExecute_DownloadData()
     xSql = xSql & "WHERE "
     xSql = xSql & "    [仕入先CD] = ? "
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)   '仕入先CD, numeric(8, 0)
-    If Not xKigyoCode = "" Then
-        xSql = xSql & " AND [企業CD] = ? "
-    End If
-        If Not xTenpoCode = "" Then
-        xSql = xSql & " AND [店舗CD] = ? "
-    End If
-        If Not xBumonCode = "" Then
-        xSql = xSql & " AND [部門CD] = ? "
+    '企業CD指定無し時はコマンドボタンによるダウンロード
+    If xKigyoCode <> "" Then
+        xSql = xSql & "AND [企業CD] = ? "
+        If xTenpoCode <> "0" Then
+            xSql = xSql & "AND [店舗CD] = ? "
+        End If
+        If xBumonCode <> "0" Then
+            xSql = xSql & "AND [部門CD] = ? "
+        End If
     End If
     xSql = xSql & "ORDER BY "
     xSql = xSql & "    [企業CD] "
@@ -147,13 +139,9 @@ Sub asWriteData(ByVal vstrLineEnd)
 '*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
 '************************************************************************
     Dim xIdx
-    If apintJishaKanriCodeRecordCount = 0 Then
-		'データ無し
-	Else
-		For xIdx = 0 To apMeisaiDBResult_JishaKanriCode.RecordCnt - 1
-    		Response.Write afReadLine(vstrLineEnd, xIdx)
-		Next
-	End If
+	For xIdx = 0 To apMeisaiDBResult_JishaKanriCode.RecordCnt - 1
+    	Response.Write afReadLine(vstrLineEnd, xIdx)
+	Next
     
 End Sub
 
@@ -164,7 +152,7 @@ Function afReadLine(ByVal vstrLineEnd, ByVal vIdx)
 '*  引数        : ByVal vstrLineEnd : 行末文字（vbCrLf か vbLf を想定）
 '*              : ByVal vIdx        : SQLヒット行
 '*  戻り値      : CSV文字列（行末改行アリ）
-'*  備考        : 【修正POINT：詳細項目追加】
+'*  備考        : 
 '*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
 '************************************************************************
 	Dim xIdx
@@ -184,59 +172,6 @@ Function afReadLine(ByVal vstrLineEnd, ByVal vIdx)
 	Next
     Call csOutputLogDebug("afReadLine(csvDownload_Config.asp)", "１行生成：" & xstrLine, agblnDebugMode)
 	afReadLine = xstrLine & vstrLineEnd
-End Function
-
-Function afGetStringByTorikomiUmu(byVal vstrBase, byVal vobjTorikomi, byVal vlngStatus)
-'************************************************************************
-'*  関数名      : Function afGetStringByTorikomiUmu()
-'*  機能概要    : CSVの文字変換、取込設定をもとに詳細ﾌﾗｸﾞ設定
-'*  引数        : ByVal vstrBase      : 詳細ﾌﾗｸﾞの値
-'*              : ByVal vobjTorikomi  : 取込設定の有無（NULLがあるのでOBJ）
-'*              : ByVal vlngStatus    : 対象のｽﾃｰﾀｽ値
-'*  戻り値      : 文字列
-'*  備考        : 
-'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
-'************************************************************************    
-    afGetStringByTorikomiUmu = vstrBase
-
-    If IsNull(vobjTorikomi) Then
-        'NULL→全店準拠
-        afGetStringByTorikomiUmu = aparrStatusName(P_CON_STATUS_FOLLOW_ZENTEN)
-    Else
-        If vlngStatus = P_CON_STATUS_FOLLOW_ZENTEN Or vlngStatus = P_CON_STATUS_ZENTEN_RESERVE Then
-            'ステータスが全店準拠でも全店準拠
-            afGetStringByTorikomiUmu = aparrStatusName(P_CON_STATUS_FOLLOW_ZENTEN)
-        ElseIf cLng(vobjTorikomi) = P_CON_KUBUN_NO_USE Or cLng(vobjTorikomi) = P_CON_KUBUN_NOT_COVERED Then
-            afGetStringByTorikomiUmu = ""
-        End If
-    End If
-End Function
-
-
-Function afGetStringByDetailFlag(ByVal vDetailIdx, byVal vstrData, byVal vobjTorikomi, byVal vlngStatus)
-'************************************************************************
-'*  関数名      : Function afGetStringByDetailFlag()
-'*  機能概要    : 詳細項目の文字列取得
-'*  引数        : ByVal vDetailIdx  : 詳細項目の順番
-'*              : ByVal vstrData    : 変換前の項目値
-'*              : ByVal vobjTorikomi: 上位の取込設定（NULLあり）
-'*              : ByVal vlngStatus  : ステータス値（全店設定かを使用）
-'*  戻り値      : 出力文字
-'*  備考        : 
-'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
-'************************************************************************
-    Dim xstrData
-
-    afGetStringByDetailFlag = ""
-    If vstrData = "9" Then
-        xstrData = ""
-    Else
-    
-        xstrData = afGetStringByTorikomiUmu(aparrDetailContents(vDetailIdx)(cLng(vstrData)), vobjTorikomi, vlngStatus)
-    End If
-
-    afGetStringByDetailFlag = xstrData
-
 End Function
 
 %>
