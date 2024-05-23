@@ -263,8 +263,8 @@ Sub asTMF310LayerMeisaiMenuRecipeHtml
 			</tr>	    
 			<tr>
 				<td class="common_search_cell_header">
-					<img src="<%= G_CON_IMG_ICON_CONSTRUCTION %>" class="img_button" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka')" >
 					<span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka_Gokei')" >Œ´‰¿</span>
+					<img src="<%= G_CON_IMG_ICON_CONSTRUCTION %>" class="img_button" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka')" >
 				</td>
 				<td class="cell_field_odd">
 			    	<%=afCommaEdit(cfRoundFormatNumber(xMenuTbl(P_CON_TMF310_LAYER_MENU_GENKA,0), 2))%>
@@ -307,8 +307,8 @@ Sub asTMF310LayerMeisaiMenuRecipeHtml
 			    	<%=xMenuTbl(P_CON_TMF310_LAYER_HANSEIHIN_MEISYO,0)%>
 				</td>		
 				<td class="common_search_cell_header">
-					<img src="<%= G_CON_IMG_ICON_CONSTRUCTION %>" class="img_button" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka')" >
 					<span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka_Gokei')" >Œ´‰¿</span>
+					<img src="<%= G_CON_IMG_ICON_CONSTRUCTION %>" class="img_button" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka')" >
 				</td>
 				<td class="cell_field_odd">
 			    	<%=afCommaEdit(cfRoundFormatNumber(xMenuTbl(P_CON_TMF310_LAYER_HANSEIHIN_GENKA,0),2))%>

@@ -412,10 +412,10 @@ Sub asCreateHtml_HanseihinMeisai()
 					<td id="thSearch_<% = P_CON_GUIDANCE_ZEIHYOJI %>" class='common_search_cell_header classMenuRecipeGuidance3' height="<%=xColHeight%>">Å•\¦‹æ•ª</td>
 					<td class='cell_field'>
 						<label for="rdoZeiHyojiKbn_1">
-							<input type="radio" class="Search_Condition_rdo_Code" name="rdoZeiHyojiKbn" id="rdoZeiHyojiKbn_1" value="<%=P_CON_ZEIKOMI%>">
+							<input type="radio" class="Search_Condition_rdo_Code" name="rdoZeiHyojiKbnHanseihin" id="rdoZeiHyojiKbn_1" value="<%=P_CON_ZEIKOMI%>">
 							Å</label>
 						<label for="rdoZeiHyojiKbn_2">
-							<input type="radio" class="Search_Condition_rdo_Code" name="rdoZeiHyojiKbn" id="rdoZeiHyojiKbn_2" value="<%=P_CON_ZEINUKI%>">
+							<input type="radio" class="Search_Condition_rdo_Code" name="rdoZeiHyojiKbnHanseihin" id="rdoZeiHyojiKbn_2" value="<%=P_CON_ZEINUKI%>">
 							Å”²</label>
 					</td>
 				</tr>
@@ -470,10 +470,10 @@ Sub asCreateHtml_HanseihinMeisai()
 				<td id="thSearch_<% = P_CON_GUIDANCE_ZEIHYOJI %>" class='common_search_cell_header classMenuRecipeGuidance3' height="<%=xColHeight%>">Å•\¦‹æ•ª</td>
 				<td class='cell_field'>
 					<label for="rdoZeiHyojiKbn_1">
-						<input type="radio" class="Search_Condition_rdo_Code" name="rdoZeiHyojiKbn" id="rdoZeiHyojiKbn_1" value="<%=P_CON_ZEIKOMI%>">
+						<input type="radio" class="Search_Condition_rdo_Code" name="rdoZeiHyojiKbnHanseihin" id="rdoZeiHyojiKbn_1" value="<%=P_CON_ZEIKOMI%>">
 						Å</label>
 					<label for="rdoZeiHyojiKbn_2">
-						<input type="radio" class="Search_Condition_rdo_Code" name="rdoZeiHyojiKbn" id="rdoZeiHyojiKbn_2" value="<%=P_CON_ZEINUKI%>">
+						<input type="radio" class="Search_Condition_rdo_Code" name="rdoZeiHyojiKbnHanseihin" id="rdoZeiHyojiKbn_2" value="<%=P_CON_ZEINUKI%>">
 						Å”²</label>
 				</td>
 			</tr>
