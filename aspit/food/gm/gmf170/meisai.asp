@@ -9,6 +9,7 @@
 '*                : 2002/04/02 Ver 002 科目ﾘｽﾄに集計科目を表示しない by Hayashida
 '*				　: 2012/08/27 Rev 12.8.27 集計分類登録機能追加　by 酒匂
 '*          　　　: Rev 17.9.5 No.17_020 発注締不正データ防止完全対応(s-14) by 吉村み
+'*          　　　: Rev 24.5.16 V2A9-846 大分類削除における食材マスタの内部エラー解消について（s-1260） by メーダーヴィ
 '************************************************************************
 %>
 <%
@@ -37,6 +38,7 @@
 	Dim aglngRecCnt				'更新件数
 
     Const P_CON_RESULT_CODE_MISHIME_HACCHU_DATA_EXIST = 7   '見締め発注データが存在する
+    Const P_CON_RESULT_CODE_SHOKUZAI_DATA_EXIST = 8   '企業食材/業者企業食材データが存在する
 	
 	'メイン
 	call asMain
@@ -110,8 +112,8 @@ sub asMain()
 	'データ削除終了
         'DB接続
         If cfConnectDatabase Then
-            '未締め発注データチェック
-            If Not afCheckMishimeHacchuData() Then
+            '企業食材/業者企業食材データが存在する
+            If Not (afCheckKigyoShokuzaiData() OR afCheckGyoushaKigyoShokuzaiData()) Then
                 'DB接続解除
                 Call cfCloseDatabase
                 Exit Sub
@@ -605,6 +607,86 @@ End Function
 %>
 
 <%
+Function afCheckKigyoShokuzaiData()
+'************************************************************************
+'*  関数名      : Function afCheckKigyoShokuzaiData
+'*  機能概要    :「M_企業食材」使用されているかチェック
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 24.5.16 V2A9-846 大分類削除における食材マスタの内部エラー解消について（s-1260） by メーダーヴィ
+'************************************************************************
+    Dim xSql
+    Dim xResultCode
+    Dim xTemp
+
+    afCheckKigyoShokuzaiData = False
+    
+    'SQL文
+    xSql = ""
+    xSql = xSql & " SELECT TOP 1 M_大分類.大分類CD "
+    xSql = xSql & " FROM M_大分類 "
+    xSql = xSql & " INNER JOIN M_企業食材 "
+    xSql = xSql & " ON M_大分類.企業CD　=　M_企業食材.企業CD"
+    xSql = xSql & " AND M_大分類.大分類CD　=　M_企業食材.大分類CD "
+    xSql = xSql & " WHERE M_大分類.企業CD = " & aglngKigyoCd
+    xSql = xSql & " AND M_大分類.大分類CD = " & aglngDaibunruiCd
+
+    xResultCode = cfGetSearchData(xSql,xTemp,False)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        Call asDisplayMsg(P_CON_RESULT_CODE_SHOKUZAI_DATA_EXIST)
+    Case SQL_DATA_NONE
+        afCheckKigyoShokuzaiData = True
+    Case Else
+        'SQL_NG
+        Call asDisplayMsg(99)
+    End Select
+    
+End Function
+%>
+
+<%
+Function afCheckGyoushaKigyoShokuzaiData()
+'************************************************************************
+'*  関数名      : Function afCheckGyoushaKigyoShokuzaiData
+'*  機能概要    :「M_業者企業食材」使用されているかチェック
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 24.5.16 V2A9-846 大分類削除における食材マスタの内部エラー解消について（s-1260） by メーダーヴィ
+'************************************************************************
+    Dim xSql
+    Dim xResultCode
+    Dim xTemp
+
+    afCheckGyoushaKigyoShokuzaiData = False
+    
+    'SQL文
+    xSql = ""
+    xSql = xSql & " SELECT TOP 1 M_大分類.大分類CD "
+    xSql = xSql & " FROM M_大分類 "
+    xSql = xSql & " INNER JOIN M_業者企業食材 "
+    xSql = xSql & " ON M_大分類.企業CD　=　M_業者企業食材.企業CD"
+    xSql = xSql & " AND M_大分類.大分類CD　=　M_業者企業食材.大分類CD "
+    xSql = xSql & " WHERE M_大分類.企業CD = " & aglngKigyoCd
+    xSql = xSql & " AND M_大分類.大分類CD = " & aglngDaibunruiCd
+
+    xResultCode = cfGetSearchData(xSql,xTemp,False)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        Call asDisplayMsg(P_CON_RESULT_CODE_SHOKUZAI_DATA_EXIST)
+    Case SQL_DATA_NONE
+        afCheckGyoushaKigyoShokuzaiData = True
+    Case Else
+        'SQL_NG
+        Call asDisplayMsg(99)
+    End Select
+    
+End Function
+%>
+
+<%
 Sub asDelHTML()
 '************************************************************************
 '*  関数名　　: Sub asDelHTML() 
@@ -844,6 +926,8 @@ Dim apstrMsg
 		apstrMsg = "大分類コード「" & aglngDaibunruiCd & "」は登録済みです"
 	case P_CON_RESULT_CODE_MISHIME_HACCHU_DATA_EXIST
 		apstrMsg = "該当の大分類を設定した未締の発注データが存在します。<br>発注を取り消すか、締め時間が過ぎてから改めて削除してください。"
+    case P_CON_RESULT_CODE_SHOKUZAI_DATA_EXIST
+		apstrMsg = "企業食材マスタまたは業者企業食材マスタで使用されているため、削除できません。"
 	case 92
 		apstrMsg = "登録に失敗しました"
 	case 93
