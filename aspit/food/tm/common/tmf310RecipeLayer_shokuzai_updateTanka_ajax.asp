@@ -620,10 +620,8 @@ Function afGetSQLQueryOfKigyoShokuzaiWK(ByVal vstrTargetDate, ByRef rParameterLi
     xSql = xSql & " WHEN 1 THEN 新_業者企業食材.店舗新売価+新_業者企業食材.本部新売価"
     xSql = xSql & " ELSE 新_業者企業食材.店舗新売価"
     xSql = xSql & " END AS 新店舗新売価 "
-    xSql = xSql & ",CASE WHEN M_企業食材.新消費税区分開始日 <> '9999/99/99' THEN case when M_企業食材.新消費税区分開始日 <= ?"
-    Call rParameterList.AddVarchar(apstrTargetDate, 10)	'開始日
-    xSql = xSql & " THEN M_企業食材.新消費税区分 ELSE M_企業食材.消費税区分 END ELSE M_企業食材.消費税区分 END AS 消費税区分 "
-    xSql = xSql & ",M_企業食材.消費税率区分 "
+    xSql = xSql & ",VM_企業食材WK.消費税区分"
+    xSql = xSql & ",VM_企業食材WK.消費税率区分 "
     xSql = xSql & " FROM [M_業者企業食材] AS 新_業者企業食材 WITH(NOLOCK)"
     xSql = xSql & " RIGHT JOIN [M_業者企業食材] AS 旧_業者企業食材 WITH(NOLOCK)"
     xSql = xSql & " RIGHT JOIN"
@@ -634,6 +632,10 @@ Function afGetSQLQueryOfKigyoShokuzaiWK(ByVal vstrTargetDate, ByRef rParameterLi
     xSql = xSql & ",M_企業食材.新仕入先開始日"
     xSql = xSql & ",M_企業食材.旧食材ID"
     xSql = xSql & ",M_企業食材.新食材ID"
+    xSql = xSql & ",CASE WHEN M_業者企業食材.新消費税区分開始日 <> '9999/99/99' THEN case when M_業者企業食材.新消費税区分開始日 <= ?"
+    Call rParameterList.AddVarchar(apstrTargetDate, 10)	'開始日
+    xSql = xSql & " THEN M_業者企業食材.新消費税区分 ELSE M_業者企業食材.消費税区分 END ELSE M_業者企業食材.消費税区分 END AS 消費税区分 "
+    xSql = xSql & ",M_業者企業食材.消費税率区分"
     xSql = xSql & " FROM [M_企業食材] WITH(NOLOCK)"
     xSql = xSql & " INNER JOIN [M_業者企業食材] WITH(NOLOCK)"
     xSql = xSql & " ON [M_企業食材].企業CD = [M_業者企業食材].企業CD"

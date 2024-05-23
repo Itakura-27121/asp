@@ -49,13 +49,14 @@ $(function(){
 		        
 				<%if apintRecipePhase = P_CON_SHORI_MODE_MENU then%>
 					csSetCookie("rdoMeisaiTani", $("input[name=rdoMeisaiTani]:checked").val());
+					csSetCookie("rdoZeiHyojiKbn", $("input[name=rdoZeiHyojiKbn]:checked").val());
                 <%else%>
 					csSetCookie("rdoRecipeTani", $("input[name=rdoRecipeTani]:checked").val());
+					csSetCookie("rdoZeiHyojiKbnHanseihin", $("input[name=rdoZeiHyojiKbnHanseihin]:checked").val());
                 <%end if%>
 				csSetCookie("rdoMenuCode", $("input[name=rdoMenuCode]:checked").val());
                 csSetCookie("rdoSyokuzaiCode", $("input[name=rdoSyokuzaiCode]:checked").val());
                 csSetCookie("selKensu", $("#selKensu").val());
-				csSetCookie("rdoZeiHyojiKbn", $("input[name=rdoZeiHyojiKbn]:checked").val());
 				
                 // 入力検索条件をチェック
                 if (asCheckInput() == false) {break;};
@@ -1560,7 +1561,7 @@ function asHanseihinMeisaiSearchAjax(xKensakuAfterFlg){
 		    , hidSelTenpoCd				: $("#hidSelTenpoCd").val()
 		    , hidPageHoukou 			: xHoukou
 		    , hidRecNum 				: xRcdNumber
-		    , hidZeiHyojiKbn            : $("input[name=rdoZeiHyojiKbn]:checked").val()
+		    , hidZeiHyojiKbn            : $("input[name=rdoZeiHyojiKbnHanseihin]:checked").val()
 		   }
 	//asDebugShowMap(xDataMap);
 	$("#divMeisai").load
@@ -1645,9 +1646,13 @@ function asReset(vResetFlg) {
 	<%if apintRecipePhase = P_CON_SHORI_MODE_MENU then%>
 		xValue = asGetCookieWithDefault("rdoMeisaiTani", "<%=P_CON_MENUTANI_GYOTAITENPO%>");
 		$("input[name=rdoMeisaiTani]").val([xValue]);
+		xValue = asGetCookieWithDefault("rdoZeiHyojiKbn", "<% = P_CON_ZEINUKI %>");
+		$("input[name=rdoZeiHyojiKbn]").val([xValue]);
 	<%else%>
 		xValue = asGetCookieWithDefault("rdoRecipeTani", "<%=P_CON_HANSEIHIN_RECIPE_SETTEI_TANI_KIGYO%>");
 		$("input[name=rdoRecipeTani]").val([xValue]);
+		xValue = asGetCookieWithDefault("rdoZeiHyojiKbnHanseihin", "<% = P_CON_ZEINUKI %>");
+		$("input[name=rdoZeiHyojiKbnHanseihin]").val([xValue]);
 	<%end if%>
 	asChangeSetteiTani(xValue);
 	xValue = asGetCookieWithDefault("rdoMenuCode", "<%=P_CON_SEARCH_KUBUN_CODE_SINGLE%>");
@@ -1656,8 +1661,6 @@ function asReset(vResetFlg) {
 	$("input[name=rdoSyokuzaiCode]").val([xValue]);
 	xValue = asGetCookieWithDefault("selKensu", "<% = P_CON_MAX_COUNT_DEFAULT %>");
 	$("#selKensu").val([xValue]);
-	xValue = asGetCookieWithDefault("rdoZeiHyojiKbn", "<% = P_CON_ZEINUKI %>");
-	$("input[name=rdoZeiHyojiKbn]").val([xValue]);
 
 	$("#spanSyokuzaiShitei").html(' ');
 	$("#hidSyokuzaiShiteiCd").val('');

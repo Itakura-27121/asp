@@ -488,7 +488,11 @@ function asSyokuzaiChange() {
 			, hidMenuSiyoFlg			: $("#hidMenuSiyoFlg").val()
 		    , hidMenuPhase				: $("#hidMenuPhase").val()
     		, hidHanseihinRecipeTani	: $("#hidHanseihinRecipeTani").val()
+			<%if apintRecipePhase = P_CON_SHORI_MODE_MENU then%>
 			, hidZeiHyojiKbn            : $("input[name=rdoZeiHyojiKbn]:checked").val()
+			<%else%>
+			, hidZeiHyojiKbn            : $("input[name=rdoZeiHyojiKbnHanseihin]:checked").val()
+			<%end if%>
 		   }
 	//asDebugShowMap(xDataMap);
 	$("#idRecipeChangeLayer").load
