@@ -625,8 +625,8 @@ Function afCheckKigyoShokuzaiData()
     'SQL文
     xSql = ""
     xSql = xSql & " SELECT TOP 1 M_大分類.大分類CD "
-    xSql = xSql & " FROM M_大分類 "
-    xSql = xSql & " INNER JOIN M_企業食材 "
+    xSql = xSql & " FROM M_大分類 WITH(NOLOCK) "
+    xSql = xSql & " INNER JOIN M_企業食材 WITH(NOLOCK) "
     xSql = xSql & " ON M_大分類.企業CD　=　M_企業食材.企業CD"
     xSql = xSql & " AND M_大分類.大分類CD　=　M_企業食材.大分類CD "
     xSql = xSql & " WHERE M_大分類.企業CD = " & aglngKigyoCd
@@ -665,8 +665,8 @@ Function afCheckGyoushaKigyoShokuzaiData()
     'SQL文
     xSql = ""
     xSql = xSql & " SELECT TOP 1 M_大分類.大分類CD "
-    xSql = xSql & " FROM M_大分類 "
-    xSql = xSql & " INNER JOIN M_業者企業食材 "
+    xSql = xSql & " FROM M_大分類 WITH(NOLOCK) "
+    xSql = xSql & " INNER JOIN M_業者企業食材 WITH(NOLOCK) "
     xSql = xSql & " ON M_大分類.企業CD　=　M_業者企業食材.企業CD"
     xSql = xSql & " AND M_大分類.大分類CD　=　M_業者企業食材.大分類CD "
     xSql = xSql & " WHERE M_大分類.企業CD = " & aglngKigyoCd
