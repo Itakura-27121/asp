@@ -74,7 +74,6 @@ function asTMF310LayerUpdateTankaAndAddSyokuzai(vIdx) {
         ,strNewReserveDay : $("#hidTMF310LayerSyokuzaiSearchNewStartDate").val()
         ,lngNewOldKbn   : $("#hidTMF310LayerNewOldKbn").val()
     };
-	console.log($("#hidTMF310LayerSyokuzaiSearchNewStartDate").val());
     if ($("#hidTMF310LayerWindowKbn").val() == "0") {
         xDataMap["lngKigyoCd"] = window.opener.$("#hidTMF310LayerSelKigyoCd").val();
         xDataMap["lngGyotaiCd"] = window.opener.$("#hidTMF310LayerSelGyotaiCd").val();
