@@ -74,7 +74,7 @@ Dim xIdx
 Call csIncludeCommonCssHtmlHeader()
 'Javascript読込
 Call csIncludeCommonJavascriptHtmlHeader()
-Call asCreateJavascriptHtml_UploadIframe
+Call asCreateJavascriptHtml_UploadIframe_tmfd90
 %>
 <title>自社管理コードアップロード</title>
 </head>

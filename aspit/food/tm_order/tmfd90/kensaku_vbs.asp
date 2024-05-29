@@ -13,18 +13,7 @@ Response.Charset = "Shift_JIS"
     '--------------------------------------------------
     ' 初期表示制御処理
     '--------------------------------------------------
-    'DB接続
-    If cfConnectDatabase Then
-        'コマンドボタン表示判断処理
-        Call afCheckExistJishaKanriCodeUseFlg()
-        Call afSelectJishaKanriCodeRecordCount()
-        
-        'DB接続解除
-        Call cfCloseDatabase
-    Else
-        'DB接続エラー
-        aplngResultCode = G_CON_RESULT_CODE_NG
-    End If
+    Call asInitialize_IsDisplayCommandButton()
 
 Sub asInitialize_Kensaku()
 '************************************************************************
@@ -70,6 +59,37 @@ Sub asInitialize_Kensaku()
     End If
 
     
+End Sub
+
+Sub asInitialize_IsDisplayCommandButton()
+'************************************************************************
+'*  関数名      : Sub asInitialize_IsDisplayCommandButton()
+'*  機能概要    : コマンドボタン表示判断処理
+'*  引数        : 無し
+'*  備考        :
+'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
+'************************************************************************
+
+    'DB接続
+    If Not cfConnectDatabase Then
+        'DB接続エラー
+        aplngResultCode = G_CON_RESULT_CODE_NG
+		Exit Sub
+	End If
+
+    If Not afCheckExistJishaKanriCodeUseFlg() Then
+        Call cfCloseDatabase
+        Exit Sub
+    End If
+
+    If Not afSelectJishaKanriCodeRecordCount() Then
+        Call cfCloseDatabase
+        Exit Sub
+    End If   
+        
+    'DB接続解除
+    Call cfCloseDatabase
+
 End Sub
     
 Function afCheckExistJishaKanriCodeUseFlg()

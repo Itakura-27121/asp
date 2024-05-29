@@ -2,9 +2,9 @@
 <%
 Response.Charset = "Shift_JIS"
 
-Sub asCreateJavascriptHtml_UploadIframe()
+Sub asCreateJavascriptHtml_UploadIframe_tmfd90()
 '************************************************************************
-'*  関数名      : asCreateJavascriptHtml_UploadIframe() 
+'*  関数名      : asCreateJavascriptHtml_UploadIframe_tmfd90() 
 '*  機能概要    : インラインフレーム用のJavascriptを出力する
 '*  引数        : 無し
 '*  備考        :
@@ -24,7 +24,7 @@ $(function(){
     //送信ボタンクリック時処理
     $("#idImgSend_upload").click(function(){
 	    //送信処理
-        asSend();
+        asSendUploadIframe();
 	})
 
     //入力リセットボタンクリック時処理
@@ -42,14 +42,14 @@ $(function(){
 
 <%
 '************************************************************************
-'*  JS関数名    : asSend
+'*  JS関数名    : asSendUploadIframe
 '*  機能概要    : 送信処理
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
 '************************************************************************
 %>
-function asSend(){
+function asSendUploadIframe(){
 
     //入力チェック
     if (!afValidateInput()) {
@@ -57,7 +57,7 @@ function asSend(){
     }
 
     //アップロード処理
-    asUpload();
+    asUploadJishaKanriCodeCsv();
 }
 
 <%
@@ -90,14 +90,14 @@ function afValidateInput(){
 
 <%
 '************************************************************************
-'*  JS関数名    : asUpload
+'*  JS関数名    : asUploadJishaKanriCodeCsv
 '*  機能概要    : アップロード(ajax)
 '*  引数        : 無し
 '*  備考        : 無し
 '*  更新履歴    : Rev 16.1.12 No.15_041 メニューマスタアップロード機能統合 by 佐藤
 '************************************************************************
 %>
-function asUpload() {
+function asUploadJishaKanriCodeCsv() {
     document.frmUploadLayer.submit();
     return;
 }
