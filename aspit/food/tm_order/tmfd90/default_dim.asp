@@ -191,4 +191,11 @@ Dim apintJishaKanriCodeRecordCount  '自社管理コードの設定レコード数
 Dim apMeisaiDBResult_JishaKanriCode '自社管理コードダウンロード用のDBResult
 Dim aplngCSVDownloadResultCode      'CSVダウンロードの終了値
 
+Dim apCsvHeaderNameList(4)
+apCsvHeaderNameList(0) = "仕入先CD"
+apCsvHeaderNameList(1) = "企業CD"
+apCsvHeaderNameList(2) = "店舗CD"
+apCsvHeaderNameList(3) = "部門CD"
+apCsvHeaderNameList(4) = "自社管理CD"
+
 %>

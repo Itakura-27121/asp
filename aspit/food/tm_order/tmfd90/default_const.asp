@@ -403,18 +403,30 @@ Const P_CON_CSV_DOWNLOAD_FILENAME = "jishakanri.csv"
 Const P_CON_CSV_DOWNLOAD_OK      = 0
 Const P_CON_CSV_DOWNLOAD_ERROR   = 9901
 
-'ダウンロード対象テーブルのIDX
+' ダウンロード対象テーブルのIDX
 Const P_CON_IDX_CSVDOWNLOAD_SHIIRESAKICD    = 0   '仕入先CD
 Const P_CON_IDX_CSVDOWNLOAD_KIGYOCD         = 1   '企業CD
 Const P_CON_IDX_CSVDOWNLOAD_TENPOCD         = 2   '店舗CD
 Const P_CON_IDX_CSVDOWNLOAD_BUMONCD         = 3   '部門CD
 Const P_CON_IDX_CSVDOWNLOAD_JISHAKANRICD    = 4   '自社管理CD
 
-Dim apCsvHeaderNameList(4)
-apCsvHeaderNameList(0) = "仕入先CD"
-apCsvHeaderNameList(1) = "企業CD"
-apCsvHeaderNameList(2) = "店舗CD"
-apCsvHeaderNameList(3) = "部門CD"
-apCsvHeaderNameList(4) = "自社管理CD"
+'【自社管理コードCSVアップロード】
+' アップロード対象テーブルのIDX
+Const P_CON_IDX_CSVUPLOAD_SHIIRESAKICD    = 0   '仕入先CD
+Const P_CON_IDX_CSVUPLOAD_KIGYOCD         = 1   '企業CD
+Const P_CON_IDX_CSVUPLOAD_TENPOCD         = 2   '店舗CD
+Const P_CON_IDX_CSVUPLOAD_BUMONCD         = 3   '部門CD
+Const P_CON_IDX_CSVUPLOAD_JISHAKANRICD    = 4   '自社管理CD
+
+Const P_CON_AJAX_TIMEOUT = 150000
+Const P_CON_FORREADING = 1 '読み込み
+Const P_CON_UPLOAD_FILENAME = "jishakanri.csv"
+Const P_CON_HEADER_FORMAT = "仕入先CD,企業CD,店舗CD,部門CD,自社管理CD"
+'ヘッダー名
+Const P_CON_HEADER_SHIIRESAKICD = "仕入先CD"
+Const P_CON_HEADER_KIGYOCD      = "企業CD"
+Const P_CON_HEADER_TENPOCD      = "店舗CD"
+Const P_CON_HEADER_BUMONCD      = "部門CD"
+Const P_CON_HEADER_JISHAKANRICD = "自社管理CD"
 
 %>

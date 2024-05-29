@@ -31,7 +31,7 @@ Sub asCreateJavascriptHtml_Kensaku()
     ' (セレクトボックス・検索レイヤ用JavaScript等、必要な関数を追加・削除してください)
     ' (レイヤで使う検索レイヤもここで定義します)
     '-----------------------------------------------------------------------------------
-    '企業セレクト・検索レイヤを使用 TODO:不要なので後で消す
+    '企業セレクト・検索レイヤを使用
     Call csIncludeKigyoSelectHeader_Shiiresaki("strKigyoCd", agblnDebugMode)
     Call csIncludeKigyoSearchHeader_Shiiresaki(True, agblnDebugMode)
     '店舗セレクト・検索レイヤを使用
@@ -545,8 +545,13 @@ $(function(){
     });
 
     $(document).on("click", "#imgCmdJishaKanriCodeDownload", function() {
-        <%'自社管理コードダウンロードの押下時処理'%>
+        <%'自社管理コードダウンロードコマンドボタンの押下時処理'%>
         asJishaKanriCodeCsvDownload(true);
+    });
+
+    $(document).on("click", "#imgCmdJishaKanriCodeUpload", function() {
+        <%'自社管理コードアップロードコマンドボタンの押下時処理'%>
+        asOpenPopupUploadLayer();
     });
 
     <%
@@ -4309,8 +4314,8 @@ function asJishaKanriCodeCsvDownload(vFlg){
     }
     <% 'CSVダウンロード用値を渡す' %>
     $("#hidKigyoCd_csvDownload").val("");
-    $("#hidTenpoCd_csvDownload").val();
-    $("#hidBumonCd_csvDownload").val();
+    $("#hidTenpoCd_csvDownload").val("");
+    $("#hidBumonCd_csvDownload").val("");
 
     frmJishaKanriCodeCsvDownload.submit();
     return true;
@@ -4334,6 +4339,134 @@ function afValidateJishaKanriCodeCsvDownload(){
     }
     return true;
 }
+
+<%'
+'************************************************************************
+'*  JS関数名    : asOpenPopupJishaKanriCodeUploadLayer
+'*  機能概要    : 自社管理コードアップロードレイヤ表示(ajax)
+'*  引数        : 無し
+'*  備考        : 無し
+'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
+'************************************************************************
+%>
+function asOpenPopupJishaKanriCodeUploadLayer() {
+    <%' ajaxWait画像を表示 '%>
+    afAjaxWaitShow()
+    <%'パラメータ取得 '%>
+    var xDataMap = {}
+    <%' レイヤ明細Divをクリア '%>
+    $("#divJishaKanriCode_UploadLayer").html("");
+    $("#idMessageBlock_JishaKanriCodeUploadLayer").hide();
+    <%'一番上にスクロールさせる '%>
+    $(window).scrollTop(0);
+    <%' Ajax実行 '%>
+    csAspitLoad({
+        selector   : "#divJishaKanriCode_UploadLayer"
+        ,name       : "asOpenPopupJishaKanriCodeUploadLayer"
+        ,url        : "../tmfd90/upload_iframe.asp"
+        ,data       : xDataMap
+        ,procid     : "<% cwStr(SESSION("PROCID")) %>"
+        ,success    : function(responseText, textStatus, jqXHR) { // 正常系処理
+            switch ($("#hidJishaKanriCodeUploadLayer").val() - 0) {
+                case <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>:
+                    <%'明細Div・コマンドボタンを表示 '%>
+                    cfOpenPopupAtLevel("divJishaKanriCodeUploadLayer", <% cwStr(P_CON_BANK_SELECT_LAYER_LEVEL_TWO) %>);
+
+                    break;
+                case <% cwStr(G_CON_RESULT_CODE_NG_RETRY_POSSIBLE) %>:
+                    <%' タイムアウトエラー '%>
+                    asShowMessage_KigyoSetting("<% Response.Write MSG_ERR001 %>");
+                    break;
+                default:
+                    <%' サーバーエラー '%>
+                    asShowMessage_KigyoSetting("<% Response.Write MSG_ERR057 %>");
+                    break;
+            }
+        }
+        ,error      : function(responseText, textStatus, jqXHR) { // Ajaxエラー時処理
+            <%' ajaxエラー '%>
+            asShowMessage_KigyoSetting("<% Response.Write MSG_ERR001 %>");
+            <%'F12開発者ツールのコンソールにエラー内容を出力 '%>
+            asConsoleLog(responseText, "asOpenPopupJishaKanriCodeUploadLayer");
+            if (responseText && responseText.length > 1024) {
+                asConsoleLog(responseText.substr(responseText.length - 1024), "asOpenPopupJishaKanriCodeUploadLayer");
+            }
+        }
+        ,complete   : function(responseText, textStatus, jqXHR) { // 共通後処理
+            <%' ajaxWait画面非表示化 '%>
+            afAjaxWaitHide();
+        }
+});
+    }
+<%'
+'************************************************************************
+'*  JS関数名    : asOpenPopupUploadLayer
+'*  機能概要    : アップロードレイヤ表示(ajax)
+'*  引数        : 無し
+'*  備考        : 無し
+'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
+'************************************************************************
+%>
+function asOpenPopupUploadLayer() {
+
+    <%' ajaxWait画像を表示 '%>
+	afAjaxWaitShow()
+    <%' パラメータ取得 '%>
+    var xDataMap = apMeisaiParameter.getDataMap();
+
+    <%' 明細Divをクリア '%>
+    csAspitLoad({
+        selector   : "#divJishaKanriCode_UploadLayer"
+        ,name       : "asOpenPopupUploadLayer"
+        ,url        : "../tmfd90/upload_layer_ajax.asp"
+        ,data       : xDataMap
+        ,procid     : "<% cwStr(SESSION("PROCID")) %>"
+        ,success    : function(responseText, textStatus, jqXHR) { // 正常系処理
+            cfOpenPopupAtLevel("divJishaKanriCodeUploadLayer", <% cwStr(P_CON_BANK_SELECT_LAYER_LEVEL_TWO) %>);
+        }
+        ,error      : function(responseText, textStatus, jqXHR) { // Ajaxエラー時処理
+            <%' ajaxエラー '%>
+            asShowMessage_KigyoSetting("<% Response.Write MSG_ERR001 %>");
+            <%'F12開発者ツールのコンソールにエラー内容を出力 '%>
+            asConsoleLog(responseText, "asOpenPopupUploadLayer");
+            if (responseText && responseText.length > 1024) {
+                asConsoleLog(responseText.substr(responseText.length - 1024), "asOpenPopupUploadLayer");
+            }
+        }
+        ,complete   : function(responseText, textStatus, jqXHR) { // 共通後処理
+            <%' ajaxWait画面非表示化 '%>
+            afAjaxWaitHide();
+        }
+    });
+}
+
+<%
+'************************************************************************
+'*  JS関数名    : asUploadJishaKanriCode
+'*  機能概要    : 自社管理コードアップロード(ajax)
+'*  引数        : 無し
+'*  備考        : 無し
+'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
+'************************************************************************
+%>
+function asUploadJishaKanriCode() {
+    document.frmUploadLayer.submit();
+    return;
+}
+
+<%
+'************************************************************************
+'*	JS関数名    : submitStop
+'*	機能概要    : Enter、Backspaceによるsubmit制御
+'*	引数        : 
+'*	備考        : 
+'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
+'***************************************************f*********************
+%>
+function submitStop(e){
+    return false;
+}
+
 
 // -->
 </script>

@@ -248,6 +248,11 @@ Call asCreateHtml_JishaKanriCodeSettingLayer()
 '--------------------------------------------------
 Call asCreateHtml_JishaKanriCodeDownloadForm()
 
+'--------------------------------------------------
+' 自社管理コードアップロードレイヤ
+'--------------------------------------------------
+Call asCreateHtml_JishaKanriCodeUploadSettingLayer()
+
 End Sub
 
 Sub asCreateHtml_BaseSettingLayer()
@@ -499,7 +504,7 @@ End Sub
 
 Sub asCreateHtml_JishaKanriCodeDownloadForm()
 '************************************************************************
-'*  関数名      : Sub asCreateHtml_JishaKanriCodeDownloadForm()
+'*  関数名      : Sub asCreateHtml_JishaKanriCodeSettingLayer()
 '*  機能概要    : 自社管理コードダウンロード用のレイヤのHTMLを出力する
 '*  引数        : 無し
 '*  備考        : 
@@ -518,6 +523,33 @@ Sub asCreateHtml_JishaKanriCodeDownloadForm()
 	<input type="hidden" name="hidBumonCd_download" id="hidBumonCd_download" value="" />
 	<input type="hidden" name="hidLogName"	  id="hidLogName"	 value="<% cwStr(agstrLogName) %>" />
 </form>
+
+<%
+End Sub
+
+Sub asCreateHtml_JishaKanriCodeUploadSettingLayer()
+'************************************************************************
+'*  関数名      : Sub asCreateHtml_JishaKanriCodeUploadSettingLayer()
+'*  機能概要    : 自社管理コードアップロードレイヤのHTMLを出力する
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
+'************************************************************************
+%>
+<div id="divJishaKanriCodeUploadLayer" class="PopupWrapper">
+    <img src="<% cwStr(G_CON_IMG_BTN_CLOSE_LAYER) %>" alt="閉じる" title="閉じる" class="img_button img_right PopupCloserSecond">
+	<div class="divTitleBox1 divTitleBox1_ta">
+		<div class="divTitleBox2 divTitleBox2_ta">
+            <div class="divTitleBox3">自社管理コードアップロード</div>
+        </div>
+    </div>
+    <%'レイヤ用メッセージ領域'%>
+    <div id="idMessageBlock_JishaKanriCodeUploadLayer" class="nodisp messageBlock" style="width:100%; padding: 20px 20px 0px 200px;">
+        <div id="spanMessage_JishaKanriCodeUploadLayer" class="forMessage"></div>
+    </div>
+    <%'レイヤメイン領域'%>
+    <div id="divJishaKanriCode_UploadLayer" style="margin-top: 10px;"></div>
+</div>
 
 <%
 End Sub
