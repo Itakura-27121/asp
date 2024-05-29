@@ -13,6 +13,7 @@ Response.Charset = "Shift_JIS"
 '*              : ・asCreateHtml_ByShoriMode   : JavaScript定義処理の振り分けを作成
 '*              : default_framework.aspから呼び出されます
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
 
 Sub asCreateHtml_Command()
@@ -22,6 +23,7 @@ Sub asCreateHtml_Command()
 '*  引数        : 無し
 '*  備考        : 必要があればaplngDefault_ShoriModeで判定すること
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
 %>
 <div class="divImageBox divImageBox_ta">
@@ -47,6 +49,16 @@ Sub asCreateHtml_Command()
          src="<% cwStr(G_CON_IMG_CMD_NOHIN_MEISAISHO) %>">
 	    <%'セッションチェック用hidden項目%>
 	    <%Call csSessionCheck_hiddenHtml()%>
+    </form>
+
+    <% If apblnExistJishaKanriCodeUseKbn Then %>
+        <img class="img_right img_butto" id="imgCmdJishaKanriCodeDownload" alt="自社管理コードダウンロード" title="自社管理コードダウンロード"
+            src="<% cwStr(G_CON_IMG_CMD_JISHA_KANRI_CODE_DOWNLOAD) %>">
+        <img class="img_right img_butto" id="imgCmdJishaKanriCodeUpload" alt="自社管理コードアップロード" title="自社管理コードアップロード"
+            src="<% cwStr(G_CON_IMG_CMD_JISHA_KANRI_CODE_UPLOAD) %>">
+    <% End If %>
+
+    <input type="hidden" id="hidJishaKanriRecordCount" value="<% = apintJishaKanriCodeRecordCount %>" />
     </form>
 </div>
 <%
@@ -125,12 +137,15 @@ Sub asInitialize_ByShoriMode()
 '*  引数        : 無し
 '*  備考        : aplngDefault_ShoriModeで判定すること
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
     '処理モードによって行う処理を制御
     Select Case aplngDefault_ShoriMode
     Case P_CON_SHORI_MODE_KENSAKU
         '明細検索・表示画面の表示前処理を実行
         Call asInitialize_Kensaku()
+    Case P_CON_SHORI_MODE_CSV_DOWNLOAD
+        Call asExecute_DownloadData()
         
         '※処理モードが増えた場合はCase句を増やしてください
         '※処理モードが減った場合はCase句を減らしてください

@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 23.6.12   V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*              : Rev 24.02.21  V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285）by メーダーヴィ
 '*              : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
 
 '【デバッグモードフラグ】※food/common/const.aspで定義
@@ -98,6 +99,11 @@ Dim apstrEigyoshoName
 Dim apstrLayerName
 Dim aplngSelectedKigyoCode
 
+'【自社管理コード明細検索画面用】
+Dim apstrTenpoCode
+Dim apstrBumonCode
+'Dim aplngSelectedKigyoCode このレイヤでも使用
+
 '【取引情報更新用】
 Dim aplngExistsSelectedKigyoSetting ' 取引設定ﾏｽﾀの有無（画面）
 Dim aplngExistsSelectedKigyoRecord  ' 取引設定ﾏｽﾀの有無（トランザクション内）
@@ -176,4 +182,20 @@ Dim aparrSeikyu_Setting()       '請求DB取得値保存用配列(請求発行個別設定)
 
 '【M_仕入先営業所取得用】
 Dim aparrShiiresakiEigyousyo_Setting     'M_仕入先営業所のカウント数保存用
+
+'【自社管理コード使用設定存在チェック用】
+Dim apblnExistJishaKanriCodeUseKbn  '自社管理コードを使用する設定の存在チェック用
+
+'【自社管理コードダウンロード用】
+Dim apintJishaKanriCodeRecordCount  '自社管理コードの設定レコード数
+Dim apMeisaiDBResult_JishaKanriCode '自社管理コードダウンロード用のDBResult
+Dim aplngCSVDownloadResultCode      'CSVダウンロードの終了値
+
+Dim apCsvHeaderNameList(4)
+apCsvHeaderNameList(0) = "仕入先CD"
+apCsvHeaderNameList(1) = "企業CD"
+apCsvHeaderNameList(2) = "店舗CD"
+apCsvHeaderNameList(3) = "部門CD"
+apCsvHeaderNameList(4) = "自社管理CD"
+
 %>

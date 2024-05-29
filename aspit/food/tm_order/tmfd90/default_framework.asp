@@ -56,6 +56,9 @@ Sub asInitialize_Default()
     If Trim(CStr(Request("hidShoriMode"))) <> "" Then
         aplngDefault_ShoriMode = CLng(Trim(CStr(Request("hidShoriMode"))))
     End If
+    If Trim(CStr(Request("hidShoriModeCSV"))) <> "" Then
+        aplngDefault_ShoriMode = CLng(Trim(CStr(Request("hidShoriModeCSV"))))
+    End If
     
     
     '--------------------------------------------------

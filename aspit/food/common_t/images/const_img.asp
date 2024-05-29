@@ -582,6 +582,8 @@ Const G_CON_IMG_CMD_GOTO_URIAGE_UPLOAD			= "../../../food/common_t/images/comman
 Const G_CON_IMG_CMD_ORDERS_PROSPECTS			= "../../../food/common_t/images/command/JuchuYotei.gif"			    'コマンドの『受注予定照会』ボタン
 Const G_CON_IMG_CMD_ORDERS_INQUIRY			    = "../../../food/common_t/images/command/JuchuShokai.gif"			    'コマンドの『受注照会』ボタン
 Const G_CON_IMG_CMD_URI_KOG_GEN_SHIWAKE_CONFIG  = "../../../food/common_t/images/command/UriKogGenShiwakeConfig.gif"    'コマンドの『売上・小口現金仕訳設定』ボタン
+Const G_CON_IMG_CMD_JISHA_KANRI_CODE_DOWNLOAD   = "../../../food/common_t/images/command/JishaKanriCodeDownload.gif"    'コマンドの『自社管理コードダウンロード』ボタン
+Const G_CON_IMG_CMD_JISHA_KANRI_CODE_UPLOAD     = "../../../food/common_t/images/command/JishaKanriCodeUpload.gif"      'コマンドの『自社管理コードアップロード』ボタン
 
 '↓定数命名違反
 Const G_CON_IMG_ICON_TMF_KYUJITSU						= "../../../food/common_t/images/button/tmfKyujitsu.gif"					'休日設定ボタン
