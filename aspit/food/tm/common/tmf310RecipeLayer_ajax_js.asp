@@ -820,9 +820,13 @@ function asTMF310LayerRecipeSyokuzaiKoshin() {
     }
     // レシピ設定画面以外からの呼出時、アラート表示しないようにする
     if (xZeiHyojiKbn == 1 || xZeiHyojiKbn == 2){
-       if($("input[name=chkMenuGenkaKoshinFlg]:checked").val()) {
-        alert("『共通レシピ情報』の「合計金額」が「メニュー情報」の「原価」に反映されます");
-        }
+        if($("input[name=chkMenuGenkaKoshinFlg]:checked").val()) {
+            if ($("#hidMenuPhase").val() == <%cwStr(P_CON_TMF310_LAYER_SHORI_MODE_MENU)%>) {
+                alert("『共通レシピ情報』の「合計金額」が「メニュー情報」の「原価」に反映されます");
+            }else{
+                alert("『共通レシピ情報』の「合計金額」が「半製品情報」の「原価」に反映されます");
+            }
+        }    
     }
     if(!confirm("更新してもよろしいですか？")){
         return false;

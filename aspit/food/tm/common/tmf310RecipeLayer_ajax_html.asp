@@ -151,9 +151,9 @@ Sub asTMF310LayerMeisaiMenuRecipeHtml
 			Else
 				Select Case apintZeiHyojiKbn
 					Case 1
-						Response.Write("※原価・単価・金額は税込で表示されています。")
+						Response.Write("※単価・金額は税込で表示されています。")
 					Case 2
-						Response.Write("※原価・単価・金額は税抜で表示されています。")
+						Response.Write("※単価・金額は税抜で表示されています。")
 					Case Else
 						Response.Write("&nbsp;")
 				End Select
@@ -306,10 +306,7 @@ Sub asTMF310LayerMeisaiMenuRecipeHtml
 				<td class="cell_field_odd" rowspan="2">
 			    	<%=xMenuTbl(P_CON_TMF310_LAYER_HANSEIHIN_MEISYO,0)%>
 				</td>		
-				<td class="common_search_cell_header">
-					<span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka_Gokei')" >原価</span>
-					<img src="<%= G_CON_IMG_ICON_CONSTRUCTION %>" class="img_button" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka')" >
-				</td>
+				<td class="common_search_cell_header">原価</td>
 				<td class="cell_field_odd">
 			    	<%=afCommaEdit(cfRoundFormatNumber(xMenuTbl(P_CON_TMF310_LAYER_HANSEIHIN_GENKA,0),2))%>
 				</td>
@@ -561,7 +558,7 @@ Sub asTMF310LayerMeisaiMenuRecipeHtml
 							<input type="checkbox" class="Search_Condition_rdo_Code" name="chkMenuGenkaKoshinFlg" <%=apChkMenuGenkaKoshinFlg%>
                                 id="chkTMF310LayerMenuGenkaKoshinFlg"
                                  onclick="$('#hidTMF310LayerInputMeisaiModify').val('true');">
-							レシピ設定によりメニュー原価を更新</label>
+							レシピ設定により<%If apTMF310LayerintRecipePhase = P_CON_TMF310_LAYER_SHORI_MODE_MENU Then%>メニュー<%ELSE%>半製品<%End If%>原価を更新</label>
 					<%else%>
 						&nbsp;
 					<%end if%>
@@ -680,7 +677,11 @@ Sub asTMF310LayerRecipeDetailHtml(byval xTbl,byval xNewOldKbn,byval xRecipeCnt)
 						<tr>
 							<td class="common_search_cell_header cell_right" width="<%=xTotalWidth1%>px">
 								<img src="<%= G_CON_IMG_ICON_CONSTRUCTION %>" class="img_button" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Gokei')" >
-						    	<span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka_Gokei')" >合計</span>
+								<%If apTMF310LayerintRecipePhase = P_CON_TMF310_LAYER_SHORI_MODE_HANSEIHIN Then%>
+									合計
+								<%Else%>
+									<span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka_Gokei')" >合計</span>
+								<%End If%>
 							</td>
 							<td class="cell_field_odd cell_right" width="<%=xTotalWidth2%>px" style="word-break:break-all;">
 						    	<span id="spanTMF310Layer<%=xNewOldDisp%>FirstRecipeTotalKingaku">&nbsp;</span>
@@ -797,7 +798,11 @@ Sub asTMF310LayerRecipeDetailHtml(byval xTbl,byval xNewOldKbn,byval xRecipeCnt)
 					<tr>
 						<td class="common_search_cell_header cell_right" width="<%=xTotalWidth1%>px">
 							<img src="<%= G_CON_IMG_ICON_CONSTRUCTION %>" class="img_button" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Gokei')" >
-					    	<span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka_Gokei')" >合計</span>
+							<%If apTMF310LayerintRecipePhase = P_CON_TMF310_LAYER_SHORI_MODE_HANSEIHIN Then%>
+								合計
+							<%Else%>
+								<span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka_Gokei')" >合計</span>
+							<%End If%>
 						</td>
 						<td class="cell_field_odd cell_right" width="<%=xTotalWidth2%>px" style="word-break:break-all;">
 					    	<span id="spanTMF310Layer<%=xParamDisp%>RecipeTotalKingaku">&nbsp;</span>
@@ -843,7 +848,11 @@ Sub asTMF310LayerRecipeDetailHtml(byval xTbl,byval xNewOldKbn,byval xRecipeCnt)
 				<tr>
 					<td class="common_search_cell_header cell_right" width="<%=xTotalWidth1%>px">
 						<img src="<%= G_CON_IMG_ICON_CONSTRUCTION %>" class="img_button" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Gokei')" >
-						<span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka_Gokei')" >合計</span>
+						<%If apTMF310LayerintRecipePhase = P_CON_TMF310_LAYER_SHORI_MODE_HANSEIHIN Then%>
+							合計
+						<%Else%>
+							<span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka_Gokei')" >合計</span>
+						<%End If%>
 					</td>
 					<td class="cell_field_odd cell_right" width="<%=xTotalWidth2%>px" style="word-break:break-all;">
 						<span id="spanTMF310Layer<%=xParamDisp%>RecipeTotalKingaku">&nbsp;</span>
@@ -897,7 +906,11 @@ Sub asTMF310LayerRecipeDetailHtml(byval xTbl,byval xNewOldKbn,byval xRecipeCnt)
 			<tr>
 				<td class="common_search_cell_header cell_right" width="<%=xTotalWidth1%>px">
 					<img src="<%= G_CON_IMG_ICON_CONSTRUCTION %>" class="img_button" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Gokei')" >
-			    	<span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka_Gokei')" >合計</span>
+					<%If apTMF310LayerintRecipePhase = P_CON_TMF310_LAYER_SHORI_MODE_HANSEIHIN Then%>
+						合計
+					<%Else%>
+						<span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka_Gokei')" >合計</span>
+					<%End If%>
 				</td>
 				<td class="cell_field_odd cell_right" width="<%=xTotalWidth2%>px" style="word-break:break-all;">
 			    	<span id="spanTMF310Layer<%=xNewOldDisp%>SecondRecipeTotalKingaku">&nbsp;</span>
@@ -944,7 +957,11 @@ Sub asTMF310LayerRecipeDetailHtml(byval xTbl,byval xNewOldKbn,byval xRecipeCnt)
 				<tr>
 					<td class="common_search_cell_header cell_right" width="<%=xTotalWidth1%>px">
 						<img src="<%= G_CON_IMG_ICON_CONSTRUCTION %>" class="img_button" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Gokei')" >
-				    	<span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka_Gokei')" >合計</span>
+						<%If apTMF310LayerintRecipePhase = P_CON_TMF310_LAYER_SHORI_MODE_HANSEIHIN Then%>
+							合計
+						<%Else%>
+							<span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka_Gokei')" >合計</span>
+						<%End If%>
 					</td>
 					<td class="cell_field_odd cell_right" width="<%=xTotalWidth2%>px" style="word-break:break-all;">
 				    	<span id="spanTMF310Layer<%=xNewOldDisp%>FirstRecipeTotalKingaku">&nbsp;</span>
@@ -987,7 +1004,11 @@ Sub asTMF310LayerRecipeDetailHtml(byval xTbl,byval xNewOldKbn,byval xRecipeCnt)
 		<tr>
 			<td class="common_search_cell_header cell_right" width="<%=xTotalWidth1%>px" style="word-break:break-all;">
 				<img src="<%= G_CON_IMG_ICON_CONSTRUCTION %>" class="img_button" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Gokei')" >
-		    	<span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka_Gokei')" >合計</span>
+				<%If apTMF310LayerintRecipePhase = P_CON_TMF310_LAYER_SHORI_MODE_HANSEIHIN Then%>
+					合計
+				<%Else%>
+					<span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF310Layer_Recipe_Info_Genka_Gokei')" >合計</span>
+				<%End If%>
 			</td>
 			<td class="cell_field_odd cell_right" width="<%=xTotalWidth2%>px" style="word-break:break-all;">
 		    	<span id="spanTMF310Layer<%=xNewOldDisp%>SecondRecipeTotalKingaku">&nbsp;</span>
