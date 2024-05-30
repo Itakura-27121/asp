@@ -282,7 +282,7 @@ function afMeisaiHanseihinProcess(xPhase) {
     var xMaxLoop
     var xId
     var xZenPhase
-	var xZeiHyojiKbn
+    var xZeiHyojiKbn
 
     if(xPhase != ""){
         //原価更新・食材変更で選択なしになった時用
@@ -310,11 +310,11 @@ function afMeisaiHanseihinProcess(xPhase) {
         xWkUpdMenuCd = $("#hidWkUpdMenuCd").val();
     }
 
-	if ($("#hidZeiHyojiKbn").val() == undefined){
-		xZeiHyojiKbn = 0;
-	}else{
-		xZeiHyojiKbn = $("#hidZeiHyojiKbn").val();
-	}
+    if ($("#hidZeiHyojiKbn").val() == undefined){
+        xZeiHyojiKbn = 0;
+    }else{
+        xZeiHyojiKbn = $("#hidZeiHyojiKbn").val();
+    }
 	
     // Wait画像表示
     $("#Ajax_divWait").show();	
@@ -324,28 +324,28 @@ function afMeisaiHanseihinProcess(xPhase) {
 
     // Ajax処理実施
     var xDataMap =
-			{ hidPhase					: xPhase
-		    , hidLogName				: "<%=apstrLogName%>"
-		    , hidMenuPhase				: $("#hidMenuPhase").val()
-		    , hidPageHoukou				: $("#hidPageHoukou").val()
-			, hidRecNum					: $("#hidRecNum").val()
-		    , selKensu					: $("#selMenuMeisai_DisplayCount").val()
-		    , hidSelPage				: $("#hidSelPage").val()
-		    , hidHanseihinRecipeTani	: $("#hidHanseihinRecipeTani").val()
-		  	, hidTaisyobi				: $("#hidTaisyobi" ).val()
-			, hidKitenbi				: $("#hidKitenbi").val()
-			, hidGetsudoTo				: $("#hidGetsudoTo").val()
-		    , hidStrSyoriTime			: $("#hidStrSyoriTime").val()
-		    , hidSelTenpoCd 			: $("#hidSelTenpoCd").val()
-		    , hidKoushinCnt				: $("#hidKoushinCnt").val()
-		    <%for xIdx = 0 to ubound(xListTbl,2)%>
-		    ,updTaisyo<%=xIdx%> 		: $("#updTaisyo<%=xIdx%>").attr("checked")
-		    ,hidCode<%=xIdx%> 	: afAjaxSearch_EscapeSJIS($("#hidCode<%=xIdx%>").val())
-		    <%next%>
-		    , hidWkUpdAfterUpdFlg		: $("#hidWkUpdAfterUpdFlg").val()
-		    , hidWkUpdMenuCd			: xWkUpdMenuCd
-			, hidZeiHyojiKbn			: xZeiHyojiKbn
-}
+            { hidPhase                  : xPhase
+            , hidLogName                : "<%=apstrLogName%>"
+            , hidMenuPhase              : $("#hidMenuPhase").val()
+            , hidPageHoukou             : $("#hidPageHoukou").val()
+            , hidRecNum                 : $("#hidRecNum").val()
+            , selKensu                  : $("#selMenuMeisai_DisplayCount").val()
+            , hidSelPage                : $("#hidSelPage").val()
+            , hidHanseihinRecipeTani    : $("#hidHanseihinRecipeTani").val()
+            , hidTaisyobi               : $("#hidTaisyobi" ).val()
+            , hidKitenbi                : $("#hidKitenbi").val()
+            , hidGetsudoTo              : $("#hidGetsudoTo").val()
+            , hidStrSyoriTime           : $("#hidStrSyoriTime").val()
+            , hidSelTenpoCd             : $("#hidSelTenpoCd").val()
+            , hidKoushinCnt             : $("#hidKoushinCnt").val()
+            <%for xIdx = 0 to ubound(xListTbl,2)%>
+            ,updTaisyo<%=xIdx%>         : $("#updTaisyo<%=xIdx%>").attr("checked")
+            ,hidCode<%=xIdx%> 	        : afAjaxSearch_EscapeSJIS($("#hidCode<%=xIdx%>").val())
+            <%next%>
+            , hidWkUpdAfterUpdFlg       : $("#hidWkUpdAfterUpdFlg").val()
+            , hidWkUpdMenuCd            : xWkUpdMenuCd
+            , hidZeiHyojiKbn            : xZeiHyojiKbn
+            }
 
 
 
