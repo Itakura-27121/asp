@@ -282,7 +282,7 @@ function afMeisaiHanseihinProcess(xPhase) {
     var xMaxLoop
     var xId
     var xZenPhase
-	var xZeiHyojiKbn
+    var xZeiHyojiKbn
 
     if(xPhase != ""){
         //原価更新・食材変更で選択なしになった時用
@@ -310,11 +310,11 @@ function afMeisaiHanseihinProcess(xPhase) {
         xWkUpdMenuCd = $("#hidWkUpdMenuCd").val();
     }
 
-	if ($("#hidZeiHyojiKbn").val() == undefined){
-		xZeiHyojiKbn = 0;
-	}else{
-		xZeiHyojiKbn = $("#hidZeiHyojiKbn").val();
-	}
+    if ($("#hidZeiHyojiKbn").val() == undefined){
+        xZeiHyojiKbn = 0;
+    }else{
+        xZeiHyojiKbn = $("#hidZeiHyojiKbn").val();
+    }
 	
     // Wait画像表示
     $("#Ajax_divWait").show();	
@@ -344,7 +344,7 @@ function afMeisaiHanseihinProcess(xPhase) {
 		    <%next%>
 		    , hidWkUpdAfterUpdFlg		: $("#hidWkUpdAfterUpdFlg").val()
 		    , hidWkUpdMenuCd			: xWkUpdMenuCd
-			, hidZeiHyojiKbn			: xZeiHyojiKbn
+            , hidZeiHyojiKbn			: xZeiHyojiKbn
 }
 
 
