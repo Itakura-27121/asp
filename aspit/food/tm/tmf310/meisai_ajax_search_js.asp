@@ -284,7 +284,6 @@ function afMeisaiHanseihinProcess(xPhase) {
     var xZenPhase
 	var xZeiHyojiKbn
 
-	
     if(xPhase != ""){
         //原価更新・食材変更で選択なしになった時用
         <%if apintRecipePhase = P_CON_SHORI_MODE_MENU then%>
@@ -312,10 +311,10 @@ function afMeisaiHanseihinProcess(xPhase) {
     }
 
 	if ($("#hidZeiHyojiKbn").val() == undefined){
-        xZeiHyojiKbn = 0;
-    }else{
-        xZeiHyojiKbn = $("#hidZeiHyojiKbn").val();
-    }
+		xZeiHyojiKbn = 0;
+	}else{
+		xZeiHyojiKbn = $("#hidZeiHyojiKbn").val();
+	}
 	
     // Wait画像表示
     $("#Ajax_divWait").show();	
@@ -1055,7 +1054,7 @@ function asFoodChangeLayer_ShowMessage(message){
 function asRecipeLayerOpen(vMenuCd,vRecipeSetteiTani,vMenuSiyoFlg
     , vPhase, vLogName, vSyoriTime, vSelGyotaiCd, vSelTenpo, vMenuPhase
     , vHanseihinRecipeTani, vKitenbi, vGetsudoTo, vTaisyobi, vGyotaiTenpoTransitionFlg, vMenuMeisai_DisplayCount, vZeiHyojiKbn){
-		console.log($("#hidZeiHyojiKbn").val());
+
     var xParameter = {
         MenuCd                    : vMenuCd
         ,RecipeSetteiTani         : vRecipeSetteiTani
