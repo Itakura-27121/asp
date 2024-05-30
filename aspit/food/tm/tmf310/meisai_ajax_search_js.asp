@@ -324,28 +324,28 @@ function afMeisaiHanseihinProcess(xPhase) {
 
     // Ajaxèàóùé¿é{
     var xDataMap =
-            { hidPhase					: xPhase
-            , hidLogName				: "<%=apstrLogName%>"
-            , hidMenuPhase				: $("#hidMenuPhase").val()
-            , hidPageHoukou				: $("#hidPageHoukou").val()
-            , hidRecNum					: $("#hidRecNum").val()
-            , selKensu					: $("#selMenuMeisai_DisplayCount").val()
-            , hidSelPage				: $("#hidSelPage").val()
-            , hidHanseihinRecipeTani	: $("#hidHanseihinRecipeTani").val()
-            , hidTaisyobi				: $("#hidTaisyobi" ).val()
-            , hidKitenbi				: $("#hidKitenbi").val()
-            , hidGetsudoTo				: $("#hidGetsudoTo").val()
-            , hidStrSyoriTime			: $("#hidStrSyoriTime").val()
-            , hidSelTenpoCd 			: $("#hidSelTenpoCd").val()
-            , hidKoushinCnt				: $("#hidKoushinCnt").val()
+            { hidPhase                  : xPhase
+            , hidLogName                : "<%=apstrLogName%>"
+            , hidMenuPhase              : $("#hidMenuPhase").val()
+            , hidPageHoukou             : $("#hidPageHoukou").val()
+            , hidRecNum                 : $("#hidRecNum").val()
+            , selKensu                  : $("#selMenuMeisai_DisplayCount").val()
+            , hidSelPage                : $("#hidSelPage").val()
+            , hidHanseihinRecipeTani    : $("#hidHanseihinRecipeTani").val()
+            , hidTaisyobi               : $("#hidTaisyobi" ).val()
+            , hidKitenbi                : $("#hidKitenbi").val()
+            , hidGetsudoTo              : $("#hidGetsudoTo").val()
+            , hidStrSyoriTime           : $("#hidStrSyoriTime").val()
+            , hidSelTenpoCd             : $("#hidSelTenpoCd").val()
+            , hidKoushinCnt             : $("#hidKoushinCnt").val()
             <%for xIdx = 0 to ubound(xListTbl,2)%>
-            ,updTaisyo<%=xIdx%> 		: $("#updTaisyo<%=xIdx%>").attr("checked")
-            ,hidCode<%=xIdx%> 	: afAjaxSearch_EscapeSJIS($("#hidCode<%=xIdx%>").val())
+            ,updTaisyo<%=xIdx%>         : $("#updTaisyo<%=xIdx%>").attr("checked")
+            ,hidCode<%=xIdx%> 	        : afAjaxSearch_EscapeSJIS($("#hidCode<%=xIdx%>").val())
             <%next%>
-            , hidWkUpdAfterUpdFlg		: $("#hidWkUpdAfterUpdFlg").val()
-            , hidWkUpdMenuCd			: xWkUpdMenuCd
-            , hidZeiHyojiKbn			: xZeiHyojiKbn
-}
+            , hidWkUpdAfterUpdFlg       : $("#hidWkUpdAfterUpdFlg").val()
+            , hidWkUpdMenuCd            : xWkUpdMenuCd
+            , hidZeiHyojiKbn            : xZeiHyojiKbn
+            }
 
 
 
