@@ -324,7 +324,7 @@ function afMeisaiHanseihinProcess(xPhase) {
 
     // Ajaxˆ—À{
     var xDataMap =
-			{ hidPhase					: xPhase
+            { hidPhase					: xPhase
             , hidLogName				: "<%=apstrLogName%>"
             , hidMenuPhase				: $("#hidMenuPhase").val()
             , hidPageHoukou				: $("#hidPageHoukou").val()
