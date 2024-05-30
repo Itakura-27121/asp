@@ -17,21 +17,21 @@ Sub asCreateJavascriptHtml_UploadIframe_tmfd90()
 <%'▼▼▼▼▼ 画面表示時に自動で実行する処理はここに記載して下さい ▼▼▼▼▼%>
 
 $(function(){
-	//---------------------------------------------------
-	// 画像ボタン押下イベントに処理をバインド
-	//---------------------------------------------------
+    //---------------------------------------------------
+    // 画像ボタン押下イベントに処理をバインド
+    //---------------------------------------------------
 
     //送信ボタンクリック時処理
     $("#idImgSend_upload").click(function(){
-	    //送信処理
+        //送信処理
         asSendUploadIframe();
-	})
+    })
 
     //入力リセットボタンクリック時処理
     $("#idImgReset_upload").click(function(){
-		frmUploadLayer.reset();
+        frmUploadLayer.reset();
 
-	})
+    })
 
 
 })
@@ -104,15 +104,15 @@ function asUploadJishaKanriCodeCsv() {
 
 <%
 '************************************************************************
-'*	JS関数名    : submitStop
-'*	機能概要    : Enter、Backspaceによるsubmit制御
-'*	引数        : 
-'*	備考        : 
+'*  JS関数名    : submitStop
+'*  機能概要    : Enter、Backspaceによるsubmit制御
+'*  引数        : 
+'*  備考        : 
 '*  更新履歴    : Rev 16.1.12 No.15_041 メニューマスタアップロード機能統合 by 佐藤
 '***************************************************f*********************
 %>
 function submitStop(e){
-	return false;
+    return false;
 }
 // -->
 </script>

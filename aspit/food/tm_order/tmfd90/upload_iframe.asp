@@ -86,12 +86,12 @@ Call asCreateJavascriptHtml_UploadIframe_tmfd90
             <td>
                 <table style="width:100%;" class="tbl_radius tbl_shadow tbl_border">
                     <tr>
-	                    <td class="common_search_cell_header cell_center" style="width:80px;">
-		                    送信ファイル
-	                    </td>
-	                    <td class="cell_field cell_center" style="text-align:left">
+                        <td class="common_search_cell_header cell_center" style="width:80px;">
+                            送信ファイル
+                        </td>
+                        <td class="cell_field cell_center" style="text-align:left">
                             <input type="file" id="idFilePath" name="nameFilePath" onKeyPress="return submitStop(event);" style="background-color:#ffe4b5; width:100%;"/>
-	                    </td>
+                        </td>
                     </tr>
                 </table>
                 <div style="margin: 5px;">
