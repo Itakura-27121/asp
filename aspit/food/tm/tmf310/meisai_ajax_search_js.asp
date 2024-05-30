@@ -274,6 +274,7 @@ function afMeisaiProcess_complete(responseText, textStatus, jqXHR){
 '*	備考        : 行数が可変のため meisai_ajax_searchにインクルード
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*              : Rev 17.1.11 No.16_059 レシピPJ(調理工程表) by 力久
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 %>
 function afMeisaiHanseihinProcess(xPhase) {
@@ -281,6 +282,7 @@ function afMeisaiHanseihinProcess(xPhase) {
     var xMaxLoop
     var xId
     var xZenPhase
+	var xZeiHyojiKbn
 
 	
     if(xPhase != ""){
@@ -307,6 +309,12 @@ function afMeisaiHanseihinProcess(xPhase) {
         xWkUpdMenuCd = "";
     }else{
         xWkUpdMenuCd = $("#hidWkUpdMenuCd").val();
+    }
+
+	if ($("#hidZeiHyojiKbn").val() == undefined){
+        xZeiHyojiKbn = 0;
+    }else{
+        xZeiHyojiKbn = $("#hidZeiHyojiKbn").val();
     }
 	
     // Wait画像表示
@@ -337,6 +345,7 @@ function afMeisaiHanseihinProcess(xPhase) {
 		    <%next%>
 		    , hidWkUpdAfterUpdFlg		: $("#hidWkUpdAfterUpdFlg").val()
 		    , hidWkUpdMenuCd			: xWkUpdMenuCd
+			, hidZeiHyojiKbn			: xZeiHyojiKbn
 }
 
 
@@ -1046,7 +1055,7 @@ function asFoodChangeLayer_ShowMessage(message){
 function asRecipeLayerOpen(vMenuCd,vRecipeSetteiTani,vMenuSiyoFlg
     , vPhase, vLogName, vSyoriTime, vSelGyotaiCd, vSelTenpo, vMenuPhase
     , vHanseihinRecipeTani, vKitenbi, vGetsudoTo, vTaisyobi, vGyotaiTenpoTransitionFlg, vMenuMeisai_DisplayCount, vZeiHyojiKbn){
-
+		console.log($("#hidZeiHyojiKbn").val());
     var xParameter = {
         MenuCd                    : vMenuCd
         ,RecipeSetteiTani         : vRecipeSetteiTani
