@@ -132,6 +132,13 @@ Sub asMain_registLayer()
     End If
 
     '--------------------------------------------------------
+    ' データ取得処理(M_店舗)
+    '--------------------------------------------------------
+    If Not afGetArrTenpoCount() Then
+        Exit Sub
+    End If
+
+    '--------------------------------------------------------
     ' データ取得処理(M_食材承認ルート(M_企業修正.食材承認ルート設定使用段階が0(:使用しない)以外の場合のみ))
     '--------------------------------------------------------
     If CDbl(aparrRecordTbl_Setting(P_CON_COL_SHOKUZAI_SHONIN_ROUTE_USE_KIGYO,0)) <> 0 Then
@@ -527,6 +534,48 @@ Function afGetShiiresakiEigyousyoCount()
 End Function
 
 
+Function afGetArrTenpoCount()
+'************************************************************************
+'*  関数名      : Function afGetIntFCOwnerExistFlg
+'*  機能概要    : M_店舗より必要情報を取得
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 24.5.31 V2A9-869 請求書システムのFC対応（s-1268） by 山下
+'************************************************************************
+
+    Dim xSql
+    Dim xParameterList
+    Dim xResultCode
+    
+    afGetArrTenpoCount = False
+    
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & " SELECT COUNT(*) FROM [M_店舗]"               
+    xSql = xSql & " WHERE [M_店舗].[企業CD] = ? "             
+    xSql = xSql & "   AND [M_店舗].[FCｵｰﾅｰ企業CD] <> 0 "
+    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8,0) '企業CD, numeric(8, 0)   
+
+    xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, aparrTenpo_Setting, "afGetArrTenpoCount(kensakuAjax_registLayer.asp)", apstrLogName, apblnConst_DebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        aparrTenpo_Setting = CLng(aparrTenpo_Setting) 
+    Case Else
+        'SQL_NG
+        apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+
+    Set xParameterList = Nothing
+
+    afGetArrTenpoCount = True
+    
+End Function
+
+
 Function afGetShokuzaiShoninRouteInfoList()
 '************************************************************************
 '*  関数名      : Function afGetShokuzaiShoninRouteInfoList
@@ -712,6 +761,7 @@ Sub asCreateHtml_MeisaiSearch()
 '*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
 '*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '*              : Rev 24.3.15 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
+'*              : Rev 24.5.31 V2A9-869 請求書システムのFC対応（s-1268） by 山下
 '************************************************************************
 Dim xintShokuchiToriatukaiKubun
 
@@ -1181,6 +1231,12 @@ Dim xintShokuchiToriatukaiKubun
                                 <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_E) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_E)) %> data-val='["2","1"]'>E：発行元営業所>発行先企業>発行先店舗</option>
                                 <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_F) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_F)) %> data-val='["3","1"]'>F：発行元営業所>発行先企業>発行先店舗>発行先部門</option>
                                 <%end if %>
+                                <% '店舗にFCオーナー企業設定が存在する場合、G～Iも表示%>
+                                <%if aparrTenpo_Setting >= 1 then%>
+                                <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_G) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_G)) %> data-val='["0","1"]'>G：発行先FCオーナー企業</option>
+                                <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_H) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_H)) %> data-val='["2","1"]'>H：発行先FCオーナー企業>発行先店舗</option>
+                                <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_I) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_I)) %> data-val='["3","1"]'>I：発行先FCオーナー企業>発行先店舗>発行先部門</option>
+                                <%end if %>
                             </select>
                             <% '設定権限区分が 仕入先の場合、ラベル表示 %>
                             <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
@@ -1190,7 +1246,10 @@ Dim xintShokuchiToriatukaiKubun
                              <% ElseIf CStr(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0)) = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_C Then %>C：発行先企業>発行先店舗>発行先部門
                              <% ElseIf CStr(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0)) = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_D Then %>D：発行元営業所>発行先企業
                              <% ElseIf CStr(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0)) = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_E Then %>E：発行元営業所>発行先企業>発行先店舗
-                             <% Else %>F：発行元営業所>発行先企業>発行先店舗>発行先部門
+                             <% ElseIf CStr(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0)) = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_F Then %>F：発行元営業所>発行先企業>発行先店舗>発行先部門
+                             <% ElseIf CStr(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0)) = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_G Then %>G：発行先FCオーナー企業
+                             <% ElseIf CStr(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0)) = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_H Then %>H：発行先FCオーナー企業>発行先店舗
+                             <% Else %>I：発行先FCオーナー企業>発行先店舗>発行先部門
                              <% End If %>
                             <% End Select %>
                         </td>

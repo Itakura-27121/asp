@@ -20,6 +20,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
 '*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '*              : Rev 24.3.15 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
+'*              : Rev 24.5.31 V2A9-869 請求書システムのFC対応（s-1268） by 山下
 '************************************************************************
 
 '【ポータルシステムID】
@@ -329,6 +330,9 @@ Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_C = "C"   'C：発行先企業>発行先店舗>
 Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_D = "D"   'D：発行元営業所>発行先企業
 Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_E = "E"   'E：発行元営業所>発行先企業>発行先店舗
 Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_F = "F"   'F：発行元営業所>発行先企業>発行先店舗>発行先部門
+Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_G = "G"   'G：発行先FCオーナー企業
+Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_H = "H"   'H：発行先FCオーナー企業>発行先店舗
+Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_I = "I"   'I：発行先FCオーナー企業>発行先店舗>発行先部門
 
 '発注区分
 Const P_CON_HACCHU_KUBUN_EOS     = 0   'EOS  (WEB(DAT))
