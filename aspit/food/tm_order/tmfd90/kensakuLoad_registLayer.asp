@@ -625,7 +625,7 @@ Function afGetArrTenpoCount()
         aparrTenpo_Setting = CLng(aparrTenpo_Setting) 
     Case Else
         'SQL_NG
-        apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        aplngResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
         Set xParameterList = Nothing
         Exit Function
     End Select
