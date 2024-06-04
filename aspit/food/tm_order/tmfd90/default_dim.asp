@@ -12,6 +12,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 24.02.21  V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285）by メーダーヴィ
 '*              : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
+'*              : Rev 24.5.31 V2A9-869 請求書システムのFC対応（s-1268） by 山下
 '************************************************************************
 
 '【デバッグモードフラグ】※food/common/const.aspで定義
@@ -182,6 +183,9 @@ Dim aparrSeikyu_Setting()       '請求DB取得値保存用配列(請求発行個別設定)
 
 '【M_仕入先営業所取得用】
 Dim aparrShiiresakiEigyousyo_Setting     'M_仕入先営業所のカウント数保存用
+
+'【M_店舗取得用】
+Dim aparrTenpo_Setting           'M_店舗のカウント数保存用
 
 '【自社管理コード使用設定存在チェック用】
 Dim apblnExistJishaKanriCodeUseKbn  '自社管理コードを使用する設定の存在チェック用

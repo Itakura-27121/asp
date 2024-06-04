@@ -12,6 +12,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 24.02.21  V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285）by メーダーヴィ
 '*              : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
+'*              : Rev 24.5.31 V2A9-869 請求書システムのFC対応（s-1268） by 山下
 '************************************************************************
 
 '【画面別固有情報のSpecificInfoオブジェクト】
@@ -363,6 +364,9 @@ Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_C = "C"   'C：発行先企業>発行先店舗>
 Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_D = "D"   'D：発行元営業所>発行先企業
 Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_E = "E"   'E：発行元営業所>発行先企業>発行先店舗
 Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_F = "F"   'F：発行元営業所>発行先企業>発行先店舗>発行先部門
+Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_G = "G"   'G：発行先FCオーナー企業
+Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_H = "H"   'H：発行先FCオーナー企業>発行先店舗
+Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_I = "I"   'I：発行先FCオーナー企業>発行先店舗>発行先部門
 
 '消費税端数処理区分
 Const P_CON_HASU_SHORIKUBUN_KIRISUTE     = 0       '切り捨て
