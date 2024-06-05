@@ -95,7 +95,7 @@ Dim aparrSeikyu_Setting()       '請求DB取得値保存用配列(請求発行個別設定)
 '【M_仕入先営業所取得用】
 Dim aparrShiiresakiEigyousyo_Setting     'M_仕入先営業所のカウント数保存用
 
-'【M_店舗取得用】
+'【FCｵｰﾅｰ企業の有無取得用】
 Dim apblnExistsFcOwner           'FCｵｰﾅｰ企業の有無
 
 '【企業仕入先設定レイヤの「承認ルート一括更新」処理用】

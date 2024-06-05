@@ -132,9 +132,9 @@ Sub asMain_registLayer()
     End If
 
     '--------------------------------------------------------
-    ' データ取得処理(M_店舗)
+    ' データ取得処理(FCｵｰﾅｰ企業の有無)
     '--------------------------------------------------------
-    If Not afGetArrTenpoCount() Then
+    If Not afExistsFcOwner() Then
         Exit Sub
     End If
 
@@ -534,10 +534,10 @@ Function afGetShiiresakiEigyousyoCount()
 End Function
 
 
-Function afGetArrTenpoCount()
+Function afExistsFcOwner()
 '************************************************************************
-'*  関数名      : Function afGetArrTenpoCount
-'*  機能概要    : M_店舗より必要情報を取得
+'*  関数名      : Function afExistsFcOwner
+'*  機能概要    : M_店舗よりFCｵｰﾅｰ企業の有無を取得
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
@@ -548,7 +548,7 @@ Function afGetArrTenpoCount()
     Dim xParameterList
     Dim xResultCode
     
-    afGetArrTenpoCount = False
+    afExistsFcOwner = False
     
     Set xParameterList = New ParameterList
     'SQL文
@@ -558,7 +558,7 @@ Function afGetArrTenpoCount()
     xSql = xSql & "   AND [M_店舗].[FCｵｰﾅｰ企業CD] <> 0 "
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8,0) '企業CD, numeric(8, 0)   
 
-    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afGetArrTenpoCount(kensakuAjax_registLayer.asp)", apstrLogName, apblnConst_DebugMode)
+    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afExistsFcOwner(kensakuAjax_registLayer.asp)", apstrLogName, apblnConst_DebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
         apblnExistsFcOwner = true 
@@ -573,7 +573,7 @@ Function afGetArrTenpoCount()
 
     Set xParameterList = Nothing
 
-    afGetArrTenpoCount = True
+    afExistsFcOwner = True
     
 End Function
 
