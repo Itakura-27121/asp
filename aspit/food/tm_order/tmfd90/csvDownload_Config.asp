@@ -16,9 +16,9 @@ Sub asExecute_DownloadData()
     Dim xTenpoCode
     Dim xBumonCode
 
-    xKigyoCode = apRequestDataMap.GetStr("hidKigyoCd_download")
-    xTenpoCode = apRequestDataMap.GetStr("hidTenpoCd_download")
-    xBumonCode = apRequestDataMap.GetStr("hidBumonCd_download")
+    xKigyoCode = apRequestDataMap.GetLng("hidKigyoCd_download", 0)
+    xTenpoCode = apRequestDataMap.GetLng("hidTenpoCd_download", 0)
+    xBumonCode = apRequestDataMap.GetLng("hidBumonCd_download", 0)
 
 	'--------------------------------------------------------
 	' セッションチェック
@@ -51,13 +51,16 @@ Sub asExecute_DownloadData()
     xSql = xSql & "    [仕入先CD] = ? "
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)   '仕入先CD, numeric(8, 0)
     '企業CD指定無し時はコマンドボタンによるダウンロード
-    If xKigyoCode <> "" Then
+    If xKigyoCode > 0 Then
         xSql = xSql & "AND [企業CD] = ? "
-        If xTenpoCode <> "0" Then
+        Call xParameterList.AddNumeric(xKigyoCode,8,0)  '企業CD, numeric(8, 0)
+        If xTenpoCode > 0 Then
             xSql = xSql & "AND [店舗CD] = ? "
+            Call xParameterList.AddNumeric(xTenpoCode,8,0)  '店舗CD, numeric(8, 0)
         End If
-        If xBumonCode <> "0" Then
+        If xBumonCode > 0 Then
             xSql = xSql & "AND [部門CD] = ? "
+            Call xParameterList.AddNumeric(xBumonCode,4,0)  '部門CD, numeric(4, 0)
         End If
     End If
     xSql = xSql & "ORDER BY "

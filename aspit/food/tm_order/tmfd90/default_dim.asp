@@ -103,6 +103,7 @@ Dim aplngSelectedKigyoCode
 Dim apstrTenpoCode
 Dim apstrBumonCode
 'Dim aplngSelectedKigyoCode このレイヤでも使用
+Dim apJishaKanriMeisaiDBResult
 
 '【取引情報更新用】
 Dim aplngExistsSelectedKigyoSetting ' 取引設定ﾏｽﾀの有無（画面）
@@ -125,6 +126,7 @@ Dim apintShohizeiKubun
 Dim apintShohizeiKeisanKubun
 Dim apstrSeikyuSystemSyutsuryokuKubun
 Dim apintShohizeiHasuShoriKubun
+Dim apintJishaKanriCodeUseKubun
 
 ' 請求先情報タブPOST値
 Dim aplngKigyoSakiNameDisplayKbn
@@ -165,6 +167,9 @@ Dim apblnEigyoshoInfoTempUpdateFlg
 '【営業所設定更新用】
 Dim apblnEigyoshoTempUpdateFlg
 Dim aplngEigyoshoCheckAll
+
+'【自社管理コード設定更新用】
+Dim apblnJishaKanriCodeTempUpdateFlg
 
 '【帳票出力用】
 Dim bHeaderAdded                'SendHTMLHeader内で使用するグローバル変数（※変数名固定）

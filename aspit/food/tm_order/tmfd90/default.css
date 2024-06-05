@@ -38,6 +38,7 @@ div.divMeisaiMain {
     divKigyoSettingLayer_main       : 取引設定レイヤ
     divEigyoshoInfoSettingLayer     : 営業所情報設定レイヤ
     divEigyoshoSettingLayer         : 営業所設定レイヤ
+    divJishaKanriCodeUploadLayer    : 自社管理コードアップロードレイヤ
 */
 #divInsertLayer {
     background-color:white;
@@ -187,7 +188,7 @@ img.img_tree_icon {
 
 #divJishaKanriCodeSearchToggle {
     color:white;
-    width: 650px;
+    width: 720px;
     height:30px;
     text-align:center;
 	display: table-cell;
@@ -220,6 +221,52 @@ img.img_tree_icon {
     width:20px;
 }
 
+#divJishaKanriCodeSettingMeisai {
+    color:white;
+    width: 650px;
+    height:30px;
+}
+
+td.cell_field_kigyo {
+    padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+    color: black;
+    border: 1px #bbbbbb solid;
+    background: linear-gradient(to bottom, #fff0f8, #ff4c4a);
+    background: -webkit-gradient(linear, left top, left bottom, from(#ffa079), to(#ff544e));
+    background: -moz-linear-gradient(#fff0f8, #ffe4b5);
+}
+
+td.cell_field_tenpo {
+    padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+    color: black;
+    border: 1px #bbbbbb solid;
+    background: linear-gradient(to bottom, #fff0f8, #ffe4b5);
+    background: -webkit-gradient(linear, left top, left bottom, from(#ffa178), to(#ffb284));
+    background: -moz-linear-gradient(#fff0f8, #ffe4b5);
+}
+
+td.cell_field_bumon {
+    padding: 0px 5px 0px 5px;
+	height: 28px;
+	vertical-align: middle;
+    color: black;
+    border: 1px #bbbbbb solid;
+    background: linear-gradient(to bottom, #fff0f8, #ff4c4a);
+    background: -webkit-gradient(linear, left top, left bottom, from(#fff0f6), to(#ffe5b9));
+    background: -moz-linear-gradient(#fff0f8, #ffe4b5);
+}
+
+.visibilityHidden {
+    visibility:hidden;
+}
+
+.visibilityVisible {
+    visibility:visible;
+}
 
 /***********************************************************************
  Ajax用CSS
