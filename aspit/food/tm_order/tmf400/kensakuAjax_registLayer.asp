@@ -553,15 +553,17 @@ Function afGetArrTenpoCount()
     Set xParameterList = New ParameterList
     'SQL文
     xSql = ""
-    xSql = xSql & " SELECT COUNT(*) FROM [M_店舗]"               
+    xSql = xSql & " SELECT * FROM [M_店舗]"               
     xSql = xSql & " WHERE [M_店舗].[企業CD] = ? "             
     xSql = xSql & "   AND [M_店舗].[FCｵｰﾅｰ企業CD] <> 0 "
     Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8,0) '企業CD, numeric(8, 0)   
 
-    xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, aparrTenpo_Setting, "afGetArrTenpoCount(kensakuAjax_registLayer.asp)", apstrLogName, apblnConst_DebugMode)
+    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afGetArrTenpoCount(kensakuAjax_registLayer.asp)", apstrLogName, apblnConst_DebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
-        aparrTenpo_Setting = CLng(aparrTenpo_Setting) 
+        apblnExistsFcOwner = true 
+    Case SQL_DATA_NONE
+        apblnExistsFcOwner = false
     Case Else
         'SQL_NG
         apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
@@ -1232,7 +1234,7 @@ Dim xintShokuchiToriatukaiKubun
                                 <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_F) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_F)) %> data-val='["3","1"]'>F：発行元営業所>発行先企業>発行先店舗>発行先部門</option>
                                 <%end if %>
                                 <% '店舗にFCオーナー企業設定が存在する場合、G～Iも表示%>
-                                <%if aparrTenpo_Setting >= 1 then%>
+                                <%if apblnExistsFcOwner then%>
                                 <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_G) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_G)) %> data-val='["0","1"]'>G：発行先FCオーナー企業</option>
                                 <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_H) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_H)) %> data-val='["2","1"]'>H：発行先FCオーナー企業>発行先店舗</option>
                                 <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_I) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_I)) %> data-val='["3","1"]'>I：発行先FCオーナー企業>発行先店舗>発行先部門</option>
