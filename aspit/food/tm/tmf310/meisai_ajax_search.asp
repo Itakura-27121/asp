@@ -5505,14 +5505,14 @@ End Function
 
 function afZeiKeisanSql(xParameterList, xKingaku, xZeikubun, xZeiritsukubun)
 '************************************************************************
-'*	ファイル名	: Sub afZeiKeisanSql
-'*	版数		: 001
-'*	機能概要	: 消費税計算SQL
-'*  引数        : xParameterList : パラメータ
+'*	ファイル名   : Sub afZeiKeisanSql
+'*	版数        : 001
+'*	機能概要    : 消費税計算SQL
+'*	引数        : xParameterList : パラメータ
 '*              : xKingaku       : 売価または原価
 '*              : xZeikubun      : 消費税区分
 '*              : xZeiritsukubun : 消費税率区分
-'*	備考		: 
+'*	備考        : 
 '*  更新履歴    : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
     Dim xIdx
