@@ -100,8 +100,8 @@ Dim apstrLayerName
 Dim aplngSelectedKigyoCode
 
 '【自社管理コード明細検索画面用】
-Dim apstrTenpoCode
-Dim apstrBumonCode
+Dim aplngTenpoCode
+Dim aplngBumonCode
 'Dim aplngSelectedKigyoCode このレイヤでも使用
 Dim apJishaKanriMeisaiDBResult
 

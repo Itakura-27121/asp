@@ -34,17 +34,13 @@ Response.Clear()
     ' POSTされた値を取得　　TODO
     '--------------------------------------------------------
     Set apRequestDataMap = New RequestDataMap
-    aplngSelectedKigyoCode = apRequestDataMap.GetStr("hidLngSelectedKigyoCode_JishaKanri")
     apstrLogName = SESSION("PROCID")
-    apstrTenpoCode = apRequestDataMap.GetLng("idTenpoSelector", 0)
-    apstrBumonCode = apRequestDataMap.GetLng("idBumonSelector", 0)
     aplngCurrentPage = apRequestDataMap.GetLng("lngJishaKanriCodeSettingCurrentPage", 1)
     aplngDisplayCount = apRequestDataMap.GetLng("lngJishaKanriCodeSettingDisplayCount", P_CON_MAX_COUNT_DEFAULT)
     apstrWorkCreateDate = apRequestDataMap.GetStrNullToDefault("hidStrJishKanriSettingWorkCreateDate", cfSetDatetime())
     ''aplngCurrentPage                    = apRequestDataMap.GetLng("lngJishaKanriSettingCurrentPage", 1)
     ''↑多分あとでいる
     apstrSourceId                       = apRequestDataMap.GetStr("strSourceId")
-    'aplngSelectedKigyoCode              = apRequestDataMap.GetStr("hidJishaKanriCodeSettingSelectedKigyoCode")
     apstrRedisplayFlg = apRequestDataMap.GetStrNullToDefault("blnRedisplayFlg", "0")
 
     aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
@@ -340,6 +336,10 @@ Function afInsertWork_MeisaiSearch()
     Dim xParameterList
     Dim xResultCode
     Dim xCnt
+
+    aplngSelectedKigyoCode = apRequestDataMap.GetLng("hidLngSelectedKigyoCode_JishaKanri", 0)
+    aplngTenpoCode = apRequestDataMap.GetLng("idTenpoSelector", 0)
+    aplngBumonCode = apRequestDataMap.GetLng("idBumonSelector", 0)
     
     afInsertWork_MeisaiSearch = False
     Set xParameterList = New ParameterList
@@ -415,12 +415,12 @@ Function afInsertWork_MeisaiSearch()
     xSql = xSql & "      AND [M_仕入先自社管理コード].[企業CD] = ? "
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)             '仕入先CD, numeric(8, 0)
     Call xParameterList.AddNumeric(aplngSelectedKigyoCode, 8,0)             '企業CD, numeric(8, 0)
-    If apstrTenpoCode <> "0" Then
+    If aplngTenpoCode > 0 Then
         xSql = xSql & "  AND [M_仕入先自社管理コード].[店舗CD] = ? "
-        Call xParameterList.AddNumeric(apstrTenpoCode, 8,0)                 '店舗CD, numeric(8, 0)
-        If apstrBumonCode <> "0" Then
+        Call xParameterList.AddNumeric(aplngTenpoCode, 8,0)                 '店舗CD, numeric(8, 0)
+        If aplngBumonCode > 0 Then
             xSql = xSql & " AND [M_仕入先自社管理コード].[部門CD] = ? "
-            Call xParameterList.AddNumeric(apstrBumonCode, 8,0)             '部門CD, numeric(8, 0)
+            Call xParameterList.AddNumeric(aplngBumonCode, 8,0)             '部門CD, numeric(8, 0)
         End If
     End If
     '未設定(企業)
@@ -469,8 +469,14 @@ Function afInsertWork_MeisaiSearch()
     xSql = xSql & cfGetSelectedTenpoSubQuery_Param(0, aplngLogonShiiresakiCd, Session("LogonID"), G_CON_TENPO_KBN_ALL, apstrKitenDay, aplngSelectedKigyoCode, "0", xParameterList)
     xSql = xSql & "        ) AS [TMP_店舗]"
     xSql = xSql & "            ON [M_企業仕入先].[企業CD] = [TMP_店舗].[企業CD] "
+    If aplngTenpoCode > 0 Then
+        xSql = xSql & "       AND [TMP_店舗].[店舗CD] = ? "
+        Call xParameterList.AddNumeric(aplngTenpoCode, 8,0)                 '店舗CD, numeric(8, 0)
+    End If
     xSql = xSql & "    WHERE [M_企業仕入先].[仕入先CD] = ? "
+    xSql = xSql & "      AND [M_企業仕入先].[企業CD] = ? "
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)             '仕入先CD, numeric(8, 0)
+    Call xParameterList.AddNumeric(aplngSelectedKigyoCode, 8,0)             '企業CD, numeric(8, 0)
     xSql = xSql & "      AND NOT EXISTS ( "
     xSql = xSql & "          SELECT * "
     xSql = xSql & "          FROM [M_仕入先自社管理コード] WITH (NOLOCK) "
@@ -505,11 +511,21 @@ Function afInsertWork_MeisaiSearch()
     xSql = xSql & cfGetSelectedTenpoSubQuery_Param(0, aplngLogonShiiresakiCd, Session("LogonID"), G_CON_TENPO_KBN_ALL, apstrKitenDay, aplngSelectedKigyoCode, "0", xParameterList)
     xSql = xSql & "        ) AS [TMP_店舗]"
     xSql = xSql & "            ON [M_企業仕入先].[企業CD] = [TMP_店舗].[企業CD] "
+    If aplngTenpoCode > 0 Then
+        xSql = xSql & "       AND [TMP_店舗].[店舗CD] = ? "
+        Call xParameterList.AddNumeric(aplngTenpoCode, 8,0)                 '店舗CD, numeric(8, 0)
+    End If
     xSql = xSql & "        INNER JOIN [M_部門] WITH (NOLOCK) "
     xSql = xSql & "            ON [TMP_店舗].[企業CD] = [M_部門].[企業CD] "
     xSql = xSql & "            AND [TMP_店舗].[店舗CD] = [M_部門].[店舗CD] "
+    If aplngBumonCode > 0 Then
+        xSql = xSql & "        AND [M_部門].[部門CD] = ? "
+        Call xParameterList.AddNumeric(aplngBumonCode, 8,0)                 '部門CD, numeric(8, 0)
+    End If
     xSql = xSql & "    WHERE [M_企業仕入先].[仕入先CD] = ? "
+    xSql = xSql & "      AND [M_企業仕入先].[企業CD] = ? "
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)             '仕入先CD, numeric(8, 0)
+    Call xParameterList.AddNumeric(aplngSelectedKigyoCode, 8,0)             '企業CD, numeric(8, 0)
     xSql = xSql & "      AND NOT EXISTS ( "
     xSql = xSql & "          SELECT * "
     xSql = xSql & "          FROM [M_仕入先自社管理コード] WITH (NOLOCK) "
@@ -518,7 +534,7 @@ Function afInsertWork_MeisaiSearch()
     xSql = xSql & "            AND [M_仕入先自社管理コード].[店舗CD] = [TMP_店舗].[店舗CD] "
     xSql = xSql & "            AND [M_仕入先自社管理コード].[部門CD] = [M_部門].[部門CD] "
     xSql = xSql & "      ) "
-    xSql = xSql & ") AS [TMP_仕入先自社管理コード]"
+    xSql = xSql & ") AS [TMP_仕入先自社管理コード] "
 
     xSql = xSql & "LEFT JOIN [WM_仕入先自社管理コード] AS [WK_一時保存] WITH (NOLOCK) "
     xSql = xSql & "    ON [TMP_仕入先自社管理コード].[仕入先CD] = [WK_一時保存].[仕入先CD] "
