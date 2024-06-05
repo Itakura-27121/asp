@@ -1829,7 +1829,7 @@ Dim xSql
 		xSql = xSql & " END AS 原価"
 		xSql = xSql & " ,CASE WHEN 新予約日 <> '9999/99/99' THEN case when 新予約日 <= ?"
 		Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
-        xSql = xSql & " THEN " & afZeiKeisanSql(xParameterList, "新売価", "新消費税区分", "新消費税率区分")
+		xSql = xSql & " THEN " & afZeiKeisanSql(xParameterList, "新売価", "新消費税区分", "新消費税率区分")
 		xSql = xSql & " ELSE " & afZeiKeisanSql(xParameterList, "売価", "消費税区分", "消費税率区分")
 		xSql = xSql & " END"
 		xSql = xSql & " ELSE " & afZeiKeisanSql(xParameterList, "売価", "消費税区分", "消費税率区分")
