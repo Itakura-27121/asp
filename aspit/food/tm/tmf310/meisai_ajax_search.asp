@@ -1773,6 +1773,7 @@ function afUpdAfterWkUpdCommonSql(xParameterList)
 '*	機能概要	: レシピデータ更新後ワークアップデート共通SQL作成
 '*	備考		: 
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 Dim xIdx
 Dim xSql
@@ -1821,10 +1822,18 @@ Dim xSql
 		xSql = xSql & " THEN 新ﾒﾆｭｰ名称 ELSE ﾒﾆｭｰ名称 END ELSE ﾒﾆｭｰ名称 END AS ﾒﾆｭｰ名称 "
 		xSql = xSql & " ,CASE WHEN 新予約日 <> '9999/99/99' THEN case when 新予約日 <= ?"
 		Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
-		xSql = xSql & " THEN 新原価 ELSE 原価 END ELSE 原価 END AS 原価 "
+		xSql = xSql & " THEN " & afZeiKeisanSql(xParameterList, "新原価", "新消費税区分", "新消費税率区分")
+		xSql = xSql & " ELSE " & afZeiKeisanSql(xParameterList, "原価", "消費税区分", "消費税率区分")
+		xSql = xSql & " END"
+		xSql = xSql & " ELSE " & afZeiKeisanSql(xParameterList, "原価", "消費税区分", "消費税率区分")
+		xSql = xSql & " END AS 原価"
 		xSql = xSql & " ,CASE WHEN 新予約日 <> '9999/99/99' THEN case when 新予約日 <= ?"
 		Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
-		xSql = xSql & " THEN 新売価 ELSE 売価 END ELSE 売価 END AS 売価 "
+		xSql = xSql & " THEN " & afZeiKeisanSql(xParameterList, "新売価", "新消費税区分", "新消費税率区分")
+		xSql = xSql & " ELSE " & afZeiKeisanSql(xParameterList, "売価", "消費税区分", "消費税率区分")
+		xSql = xSql & " END"
+		xSql = xSql & " ELSE " & afZeiKeisanSql(xParameterList, "売価", "消費税区分", "消費税率区分")
+		xSql = xSql & " END AS 売価"
 		xSql = xSql & " ,CASE WHEN 新予約日 <> '9999/99/99' THEN case when 新予約日 <= ?"
 		Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
 		xSql = xSql & " THEN 新原価率 ELSE 原価率 END ELSE 原価率 END AS 原価率 "
@@ -1835,7 +1844,15 @@ Dim xSql
 		Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
 		xSql = xSql & " THEN 1 ELSE 0 END ELSE 0 END AS 新旧区分 "
 		
-		xSql = xSql & " FROM "
+		xSql = xSql & " FROM (SELECT CASE WHEN CAST(GETDATE() as date) >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+		xSql = xSql & "                   THEN M_ｺﾝﾄﾛｰﾙ.新軽減税率"
+		xSql = xSql & "                   ELSE M_ｺﾝﾄﾛｰﾙ.旧軽減税率"
+		xSql = xSql & "              END AS 軽減税率,"
+		xSql = xSql & "              CASE WHEN CAST(GETDATE() as date) >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+		xSql = xSql & "                   THEN M_ｺﾝﾄﾛｰﾙ.新消費税率"
+		xSql = xSql & "                   ELSE M_ｺﾝﾄﾛｰﾙ.旧消費税率"
+		xSql = xSql & "              END AS 消費税率"
+		xSql = xSql & "              FROM M_ｺﾝﾄﾛｰﾙ) AS M_ｺﾝﾄﾛｰﾙ_税率,"
 		
 		If apMenuSiyoFlg = P_CON_GYOTAIMENU Then
 		'業態メニュー
@@ -5485,4 +5502,33 @@ Function afExecuteTWP320(ByVal vExeMode())
     Next
     Set wshShell = Nothing
 End Function
+
+function afZeiKeisanSql(xParameterList, xKingaku, xZeikubun, xZeiritsukubun)
+'************************************************************************
+'*  ファイル名   : Sub afZeiKeisanSql
+'*  版数        : 001
+'*  機能概要    : 消費税計算SQL
+'*  引数        : xParameterList : パラメータ
+'*              : xKingaku       : 売価または原価
+'*              : xZeikubun      : 消費税区分
+'*              : xZeiritsukubun : 消費税率区分
+'*  備考        : 
+'*  更新履歴    : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
+'************************************************************************
+    Dim xIdx
+    Dim xSql
+
+    xSql = ""
+    xSql = xSql & " CASE WHEN ? = 2 AND " & xZeikubun & " = 1 "
+    Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
+    xSql = xSql & "      THEN ROUND(" & xKingaku & " * 100 / (100 + (CASE WHEN " & xZeiritsukubun & " = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)), 2)"
+    xSql = xSql & "      WHEN ? = 1 AND " & xZeikubun & " = 0"
+    Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)	'税表示区分
+    xSql = xSql & "      THEN ROUND(" & xKingaku & " * (100 + (CASE WHEN " & xZeiritsukubun & " = 0 THEN M_ｺﾝﾄﾛｰﾙ_税率.軽減税率 ELSE M_ｺﾝﾄﾛｰﾙ_税率.消費税率 END)) / 100, 2)"
+    xSql = xSql & "      ELSE " & xKingaku & ""
+    xSql = xSql & " END"
+
+    afZeiKeisanSql = xSql
+
+end function
 %>
