@@ -7,6 +7,13 @@ Response.Charset = "Shift_JIS"
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tmfd90/include_ajax.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/common.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/common_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/common.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/tenpo/TenpoSelect_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/tenpo/TenpoSelect.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/bumon/BumonSelect.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/bumon/BumonSelect_js.asp"-->
 <%
 Response.Clear()
 '************************************************************************
@@ -769,6 +776,9 @@ Sub asCreateHtml_KigyoSettingSearch()
     Dim xMotoBankAccountNumberInput
     Dim xMotoBankAccountNameInput
 
+    '自社管理コード画面用
+    Dim xIdx
+
     Select Case Clng(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_DENPYO_SEIGYO_KBN,0))
     Case P_CON_KIGYO_SETTING_DATA_DENPYO_SEIGYO_NON
         xMessageHacchuKbn = "無し"
@@ -887,7 +897,7 @@ Sub asCreateHtml_KigyoSettingSearch()
                 <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_KIGYO_NAME,0)) %>
             </td>
         </tr>
-        <tr>
+        <tr class="displaySwitchMain">
             <td>
                 <img src="<% cwStr(G_CON_IMG_BTN_SUB_RESET) %>" name="imgReset_KigyoSetting" class="img_button right" style="margin: 10px 10px 0px 0px;"
             alt="入力リセット" title="入力リセット" />
@@ -899,6 +909,9 @@ Sub asCreateHtml_KigyoSettingSearch()
     <div style="width: 100%">
 
     </div>
+
+    <%'--自社管理コード設定レイヤを開く場合はメインタブ全体を一時的に非表示にする--%>
+    <div id="divRegistLayerTab" class="displaySwitchMain">
 
     <%'--------- タブヘッダ部分 ---------- '%>
 	<div id="divTab">
@@ -1586,7 +1599,7 @@ Sub asCreateHtml_KigyoSettingSearch()
             </td>
             <td class="cell_field" nowrap>
                 <label for="idJishaKanriCodeUseKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>">
-                    <input type="radio" name="idJishaKanriCodeUseKbn" id="idJishaKanriCodeUseKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                    <input type="radio" name="idJishaKanriCodeUseKbn" id="idJishaKanriCodeUseKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
                         value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
                         <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_JISHA_KANRI_CODE_USE_KUBUN, 0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)) %>/>
                     使用しない
@@ -1602,7 +1615,7 @@ Sub asCreateHtml_KigyoSettingSearch()
                 <img src="<% cwStr(G_CON_IMG_ICON_TMF_SETTING) %>" name="imgJishaKanriCodeSetting" class="img_button right" alt="自社管理コードを使用する" title="自社管理コードを使用する設定ボタン"
                     style="vertical-align: middle; display:none;">
 
-                <input type="hidden" id="idJishaKanriCodeUseKbn" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_JISHA_KANRI_CODE_USE_KUBUN,0)) %>" />
+                <input type="hidden" id="hidJishaKanriCodeUseKbn" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_JISHA_KANRI_CODE_USE_KUBUN,0)) %>" />
             </td>
         </tr>
     </table>
@@ -2315,6 +2328,8 @@ Sub asCreateHtml_KigyoSettingSearch()
         <img src="<% cwStr(G_CON_IMG_BTN_SUB_UPDATE) %>" name="imgKigyoSettingUpdate" class="img_button right" style="margin: 10px 10px 0px 0px;"
             alt="更新" title="更新" />
     </div>
+    
+    </div>
 
     <input type="hidden" id="lngSelectedKigyoCode"                          value="<% cwStr(aplngSelectedKigyoCode) %>" />
     <input type="hidden" id="lngExistsSelectedKigyoSetting"                 value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_EXIST_SELECTED_KIGYO_SETTING, 0)) %>" />
@@ -2327,6 +2342,102 @@ Sub asCreateHtml_KigyoSettingSearch()
 
 
 </form>
+
+<%'自社管理コード設定レイヤ用領域 %>
+<div class="displaySwitchJishaKanri">
+    <div id="divJishaKanriCodeSearchToggle">
+        自社管理コード検索
+        <span class="spanPMToggle">
+            <img src="<% cwStr(G_CON_IMG_ICON_TREE_CLOSE) %>" class="img_tree_icon group_0 img_button img_nodisp"/>
+            <img src="<% cwStr(G_CON_IMG_ICON_TREE_OPEN) %>" class="img_tree_icon group_0 img_button " />
+        </span>
+    </div>
+
+    <form id="frmJishaKanriSearch">
+        <table id="tblJishaKanriCodeSearch" class="tbl_radius tbl_shadow tbl_border group_0">
+            <tr>
+                <td class="cell_header" style="width:120px">
+                    表示件数
+                </td>
+                <td colspan="3" class="cell_field">
+                    <select id="lngJishaKanriCodeSettingDisplayCount" class="selNum3">
+                    <% For xIdx = 0 To UBound(aparrJishaKanriCodeSearchMaxCount) %>
+                        <option value="<% cwStr(aparrJishaKanriCodeSearchMaxCount(xIdx)) %>" <%If xIdx = 1 Then%>selected<%End If%>> <% cwStr(aparrEigyoshoSearchMaxCount(xIdx)) %></option>
+                    <% Next %>
+                    </select>
+                    件
+                </td>
+            </tr>
+            <tr>
+                <td class="cell_header_search TenpoSearchAreaOpener_Shiiresaki searchArea_jishaKanri" nowrap>
+                    店舗名
+                    <img src="<%=G_CON_IMG_ICON_SEARCH_GLASS%>" class="imgSearchGrass"/>
+                    <input type="hidden" class="Id_SelectBox" value="idTenpoSelector" />
+                    <input type="hidden" class="LayerTop" value="" />
+                    <input type="hidden" class="LayerLeft" value="350" />
+                </td>
+                <td class="cell_field" style="padding:3px; width:205px;">
+                    <input type="hidden" id="idKigyoSelector" value="<% = aplngSelectedKigyoCode %>" />
+                    <select id="idTenpoSelector" name="selTenpo" class="sel_100per"></select>
+                    <input type="hidden" id="idTenpoSelector_InitValue"         value="0">
+                    <input type="hidden" id="idTenpoSelector_FlagNoSelect"      value="1">
+                    <input type="hidden" id="idTenpoSelector_ValueType"         value="<% = G_CON_S_TENPO_SELECT_VALUE_TYPE_CODE %>">
+                    <input type="hidden" id="idTenpoSelector_IdKigyoSelect"     value="idKigyoSelector">
+                    <input type="hidden" id="idTenpoSelector_NoSelectLabelType" value="<% cwStr(G_CON_NOSELECT_LABEL_TYPE_EVERY_TENPO) %>">
+                </td>
+                <td class="cell_header_search BumonSearchAreaOpener searchArea_jishaKanri">
+                    部門名
+                    <img src="<% cwStr(G_CON_IMG_ICON_SEARCH_GLASS)%>" class="imgSearchGrass">
+                </td>
+                <td class="cell_field" style="padding:3px; width:205px;">
+                    <select id="idBumonSelector" name="selBumon" class="sel_100per">
+                    </select>
+                    <input type="hidden" id="idBumonSelector_InitValue"         value="0">
+                    <input type="hidden" id="idBumonSelector_NoSelectLabelType" value="<% = G_CON_NOSELECT_LABEL_TYPE_EVERY_BUMON %>">
+                    <input type="hidden" id="idBumonSelector_EnableNoConfige"   value="0">
+                    <input type="hidden" id="idBumonSelector_FlagNoSelect"      value="2">
+                    <input type="hidden" id="idBumonSelector_NoDataToNoConfig"  value="0">
+                    <input type="hidden" id="idBumonSelector_ValueType"         value="<% = G_CON_S_BUMON_SELECT_VALUE_TYPE_CODE %>">
+                    <input type="hidden" id="idBumonSelector_IdKigyoSelect"     value="idKigyoSelector">
+                    <input type="hidden" id="idBumonSelector_IdTenpoSelect"     value="idTenpoSelector">
+                </td>
+            </tr>
+            <%'店舗・部門のセレクト・検索レイヤを使用
+            Call csIncludeTenpoSelectHeader_Shiiresaki("idTenpoSelector", agblnDebugMode)
+            'Call csIncludeTenpoSearchHeader_Shiiresaki(True , agblnDebugMode)
+            Call csIncludeBumonSelectHeader_Shiiresaki("idBumonSelector", agblnDebugMode)
+            %>      
+        </table>
+
+        <div style="margin: 5px;">
+            <table style="width:100%">
+                <tbody><tr>
+                    <td style="width: 50%; text-align: left;">
+                        <img src="<% cwStr(G_CON_IMG_BTN_SUB_CLEAR) %>" class="img_button" name="imgClear_JishaKanriCodeSettingSearch" id="idPopupLayer_btnClear_JishaKanriCodeSetting" alt="クリア" title="クリア">
+                    </td>
+                    <td style="width: 50%; text-align: right;">
+                        <img src="<% cwStr(G_CON_IMG_BTN_SUB_DOWNLOAD) %>" class="img_button" name="imgJishaKanriCodeDownload_inLayer" id="idJishaKanriCodeDownloadInLayer" alt="ポップアップレイヤ内の自社管理コードダウンロード" title="ポップアップレイヤ内の自社管理コードダウンロード">
+                    </td>
+                    <td style="width: 50%; text-align: right;">
+                        <img src="<% cwStr(G_CON_IMG_BTN_SUB_SEARCH) %>" class="img_button" name="imgJishaKanriCodeSettingSearch" id="imgJishaKanriCodeSettingSearch" alt="検索" title="検索">
+                    </td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div id="divJishaKanriCodeSettingLayerMeisaiArea"></div>
+        <div style="width: 100%">
+            <img src="<% cwStr(G_CON_IMG_BTN_SUB_TEMPSAVE) %>" id="idImgJishaCodeTempSave" class="img_button right" style="margin: 10px 10px 0px 0px;"
+            alt="自社管理コード一時保存" title="自社管理コード一時保存" />
+        </div>
+        <input type="hidden" id="hidLngSelectedKigyoCode_JishaKanri" value="<% cwStr(aplngSelectedKigyoCode) %>" />
+        <input type="hidden" id="hidStrJishKanriSettingWorkCreateDate" value="<% cwStr(apstrWorkCreateDate) %>" />
+    </form>
+    </div>
+        <%'レイヤ用メッセージ領域'%>
+    <div id="idMessageBlock_JishaKanriCodeSetting" class="nodisp messageBlock" style="width:100%; padding: 20px 20px 0px 200px;">
+        <div id="spanMessage_JishaKanriCodeSetting" class="forMessage"></div>
+    </div>
+
 <%
 
 End Sub

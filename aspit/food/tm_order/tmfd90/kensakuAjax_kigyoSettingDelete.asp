@@ -14,6 +14,7 @@ Response.Clear()
 '*  機能概要    : 取引設定情報削除処理時のajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）by 村山
 '************************************************************************
     
     '--------------------------------------------------------
@@ -90,6 +91,7 @@ Function afMainTransLogic()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : 
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）by 村山
 '************************************************************************
     
     afMainTransLogic = False
@@ -112,6 +114,13 @@ Function afMainTransLogic()
     ' M_FTP出荷ﾃﾞｰﾀ営業所設定の削除
     '--------------------------------------------------------
     If Not afDeleteFTPEigyosho() Then
+        Exit Function
+    End If
+
+    '--------------------------------------------------------
+    ' M_仕入先自社管理コードの削除
+    '--------------------------------------------------------
+    If Not afDeleteJishaKanriCode() Then
         Exit Function
     End If
 
@@ -257,6 +266,49 @@ Function afDeleteFTPEigyosho()
     Set xParameterList = Nothing
     
     afDeleteFTPEigyosho = True
+    
+End Function
+
+Function afDeleteJishaKanriCode()
+'************************************************************************
+'*  関数名      : Function afDeleteJishaKanriCode
+'*  機能概要    : M_仕入先自社管理コード設定の削除
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xCnt
+    Dim xResultCode
+    
+    afDeleteJishaKanriCode = False
+
+    'SQL文生成
+    Set xParameterList = New ParameterList    
+    xSql = ""
+    xSql = xSql & "DELETE FROM [M_仕入先自社管理コード] "
+    xSql = xSql & "WHERE [仕入先CD] = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)     '仕入先CD, numeric(8, 0)
+
+    'SQL実行
+    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afDeleteJishaKanriCode(afDeleteJishaKanriCode.asp):削除対象レコードの削除", agstrLogName, agblnDebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+    Case Else
+        'SQL_NG
+        If cfSystemRetryPossible(xResultCode) Then
+            apstrMessage = MSG_ERR001
+        Else
+            apstrMessage = MSG_ERR057
+        End If
+        Exit Function
+    End Select
+    
+    Set xParameterList = Nothing
+    
+    afDeleteJishaKanriCode = True
     
 End Function
 

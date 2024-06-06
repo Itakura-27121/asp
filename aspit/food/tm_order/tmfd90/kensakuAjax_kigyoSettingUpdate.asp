@@ -16,6 +16,7 @@ Response.Clear()
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) 消費税率区分追加 by 田原
 '*              : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
 
     '--------------------------------------------------------
@@ -36,6 +37,7 @@ Response.Clear()
     aplngExistsSelectedKigyoSetting     = apRequestDataMap.Getlng("lngExistsSelectedKigyoSetting", P_CON_KIGYO_SETTING_UPDATE)
     apblnEigyoshoInfoTempUpdateFlg      = apRequestDataMap.GetBool("lngEigyoshoInfoTempUpdateFlg")
     apblnEigyoshoTempUpdateFlg          = apRequestDataMap.GetBool("lngEigyoshoTempUpdateFlg")
+    apblnJishaKanriCodeTempUpdateFlg    = apRequestDataMap.GetBool("lngJishaKanriCodeTempUpdateFlg")
 
     ' 取引設定情報タブPOST値
     aplngKigyoJidoSyukkaKbn                 = apRequestDataMap.GetLng("idJidoSyukkaKbn", P_CON_KIGYO_SETTING_DATA_VALUE_JIDO_SYUKKA_NON)
@@ -58,6 +60,7 @@ Response.Clear()
     apintShohizeiKeisanKubun                = apRequestDataMap.GetInt("selShohizeiKeisanKubun",P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO)
     apstrSeikyuSystemSyutsuryokuKubun       = apRequestDataMap.GetStr("strSeikyuSystemSyutsuryokuKubun")
     apintShohizeiHasuShoriKubun             = apRequestDataMap.GetInt("selShohizeiHasuShoriKubun",P_CON_HASU_SHORIKUBUN_KIRISUTE)
+    apintJishaKanriCodeUseKubun             = apRequestDataMap.GetInt("idJishaKanriCodeUseKbn",P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)
 
     ' 請求先情報タブPOST値
     aplngKigyoSakiNameDisplayKbn            = apRequestDataMap.GetLng("idSakiNameDisplayKbn", P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)
@@ -310,6 +313,15 @@ Function afMainTransLogic()
         End If
     End If
 
+    If apblnJishaKanriCodeTempUpdateFlg Then
+        '--------------------------------------------------------
+        ' M_仕入先自社管理コードの登録・更新・削除
+        '--------------------------------------------------------
+        If Not afUpdateJishaKanriCode() Then
+            Exit Function
+        End If
+    End If
+
        '--------------------------------------------------------
        ' M_企業仕入先 更新
        '--------------------------------------------------------
@@ -421,6 +433,9 @@ Function afUpdateTorihikiSrtting()
         xSql = xSql & "     ,M_取引設定.消費税率区分 = ? "
         Call xParameterList.AddNumeric(apintTaxRateKubun, 1,0)                      '消費税率区分, numeric(1, 0)
     End If
+    xSql = xSql & "     ,M_取引設定.自社管理コード使用フラグ = ? "
+    Call xParameterList.AddNumeric(apintJishaKanriCodeUseKubun, 1,0)                '自社管理コード使用フラグ, numeric(1, 0)
+
     xSql = xSql & "     ,M_取引設定.ﾕｰｻﾞID = ? "
     Call xParameterList.AddVarchar(Session("LogonID"), 8)                           'ﾕｰｻﾞID, varchar(8)
     xSql = xSql & "     ,M_取引設定.更新日付 = ? "
@@ -644,6 +659,7 @@ Function afInsertTorihikiSrtting()
     xSql = xSql & "     ,請求元口座名 "
     xSql = xSql & "     ,営業所指定出力時設定区分 "
     xSql = xSql & "     ,消費税率区分 "
+    xSql = xSql & "     ,自社管理コード使用フラグ "
     xSql = xSql & "     ,ﾕｰｻﾞID "
     xSql = xSql & "     ,更新日付 "
     xSql = xSql & " ) VALUES ( "
@@ -725,6 +741,8 @@ Function afInsertTorihikiSrtting()
         xSql = xSql & "     ,? "
         Call xParameterList.AddNumeric(apintTaxRateKubun, 1,0)                      '消費税率区分, numeric(1, 0)        
     End If
+    xSql = xSql & "     ,? "
+    Call xParameterList.AddNumeric(apintJishaKanriCodeUseKubun, 1,0)                '自社管理コード使用区分, numeric(1, 0)
     xSql = xSql & "     ,? "
     Call xParameterList.AddVarchar(Session("LogonID"), 8)                           'ﾕｰｻﾞID, varchar(8)
     xSql = xSql & "     ,? "
@@ -1347,7 +1365,166 @@ Function afInsertFTPEigyosho()
     
     afInsertFTPEigyosho = True
     
+End Function
 
+Function afUpdateJishaKanriCode()
+'************************************************************************
+'*  関数名    : function afUpdateJishaKanriCode
+'*  機能概要  : [M_仕入先自社管理コード]登録・更新・削除処理
+'*  引数      : 無し
+'*  戻り値    : True:正常時、False:異常時 
+'*  備考      : 
+'*  更新履歴  : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xCnt
+    Dim xResultCode
+
+    afUpdateJishaKanriCode = False
+
+    'ワークテーブルの結果をマスタにセットする
+
+    '---------------------------------------------------------------
+    ' M_仕入先自社管理コードに一時保存していたワークデータを反映する
+    '---------------------------------------------------------------
+    
+    'SQL文生成
+    Set xParameterList = New ParameterList    
+    xSql = ""
+    xSql = xSql & "MERGE "
+    xSql = xSql & "INTO [M_仕入先自社管理コード] AS [MAIN] "
+    xSql = xSql & "    USING ( "
+    xSql = xSql & "        SELECT "
+    xSql = xSql & "            [仕入先CD] "
+    xSql = xSql & "            , [企業CD] "
+    xSql = xSql & "            , [店舗CD] "
+    xSql = xSql & "            , [部門CD] "
+    xSql = xSql & "            , [自社管理CD] "
+    xSql = xSql & "        FROM "
+    xSql = xSql & "            [WM_仕入先自社管理コード] WITH (NOLOCK) "
+    xSql = xSql & "        WHERE "
+    xSql = xSql & "            [作成日時] = ? "
+    xSql = xSql & "            AND [SESSIONID] = ? "
+    xSql = xSql & "            AND [サーバー名] = ? "
+    xSql = xSql & "            AND [仕入先CD] = ? "
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
+    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバー名, varchar(20)
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)     '仕入先CD, numeric(8, 0)
+    xSql = xSql & "    ) AS [SUB] "
+    xSql = xSql & "        ON ( "
+    xSql = xSql & "            [SUB].[仕入先CD] = [MAIN].[仕入先CD] "
+    xSql = xSql & "            AND [SUB].[企業CD] = [MAIN].[企業CD] "
+    xSql = xSql & "            AND [SUB].[店舗CD] = [MAIN].[店舗CD] "
+    xSql = xSql & "            AND [SUB].[部門CD] = [MAIN].[部門CD] "
+    xSql = xSql & "        ) WHEN MATCHED THEN UPDATE "
+    xSql = xSql & "SET "
+    xSql = xSql & "    [自社管理CD] = [SUB].[自社管理CD] "
+    xSql = xSql & "    , [ﾕｰｻﾞID] = ? "
+    xSql = xSql & "    , [更新日付] = ? WHEN NOT MATCHED THEN "
+    Call xParameterList.AddVarchar(Session("LogonID"), 8)  'ﾕｰｻﾞID varchar(8)
+    Call xParameterList.AddVarchar(cfSetDatetime(), 19)    '更新日付, varchar(19)
+    xSql = xSql & "INSERT ( "
+    xSql = xSql & "    [仕入先CD] "
+    xSql = xSql & "    , [企業CD] "
+    xSql = xSql & "    , [店舗CD] "
+    xSql = xSql & "    , [部門CD] "
+    xSql = xSql & "    , [自社管理CD] "
+    xSql = xSql & "    , [ﾕｰｻﾞID] "
+    xSql = xSql & "    , [更新日付] "
+    xSql = xSql & ") "
+    xSql = xSql & "VALUES ( "
+    xSql = xSql & "    [SUB].[仕入先CD] "
+    xSql = xSql & "    , [SUB].[企業CD] "
+    xSql = xSql & "    , [SUB].[店舗CD] "
+    xSql = xSql & "    , [SUB].[部門CD] "
+    xSql = xSql & "    , [SUB].[自社管理CD] "
+    xSql = xSql & "    , ? "   
+    xSql = xSql & "    , ? "
+    Call xParameterList.AddVarchar(Session("LogonID"), 8)  'ﾕｰｻﾞID varchar(8)
+    Call xParameterList.AddVarchar(cfSetDatetime(), 19)    '更新日付, varchar(19)
+    xSql = xSql & "); "
+
+    'SQL実行
+    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afUpdateJishaKanriCode(kensakuAjax_kigyoSettingUpdate.asp):merge", agstrLogName, agblnDebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+    Case Else
+        'SQL_NG
+        If cfSystemRetryPossible(xResultCode) Then
+            apstrMessage = MSG_ERR001
+        Else
+            apstrMessage = MSG_ERR057
+        End If
+        Exit Function
+    End Select
+
+    Set xParameterList = Nothing
+
+    '-----------------------------------------------------------------------------
+    ' ワークテーブルから自社管理CD=0で反映したレコードは削除対象なので削除する
+    '-----------------------------------------------------------------------------
+
+    'SQL文生成
+    Set xParameterList = New ParameterList    
+    xSql = ""
+    xSql = xSql & "DELETE FROM [M_仕入先自社管理コード] "
+    xSql = xSql & "WHERE [仕入先CD] = ? "
+    xSql = xSql & "  AND [自社管理CD] = 0 "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)     '仕入先CD, numeric(8, 0)
+
+    'SQL実行
+    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afUpdateJishaKanriCode(kensakuAjax_kigyoSettingUpdate.asp):削除対象レコードの削除", agstrLogName, agblnDebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+    Case Else
+        'SQL_NG
+        If cfSystemRetryPossible(xResultCode) Then
+            apstrMessage = MSG_ERR001
+        Else
+            apstrMessage = MSG_ERR057
+        End If
+        Exit Function
+    End Select
+
+    Set xParameterList = Nothing
+
+    '--------------------------------
+    ' ワークテーブルのレコードを削除
+    '--------------------------------
+
+    'SQL文生成
+    Set xParameterList = New ParameterList    
+    xSql = ""
+    xSql = xSql & "DELETE FROM [WM_仕入先自社管理コード] "
+    xSql = xSql & "WHERE [作成日時] = ? "
+    xSql = xSql & "  AND [SESSIONID] = ? "
+    xSql = xSql & "  AND [サーバー名] = ? "
+    xSql = xSql & "  AND [仕入先CD] = ? "
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
+    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバー名, varchar(20)
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)     '仕入先CD, numeric(8, 0)
+
+    'SQL実行
+    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afUpdateJishaKanriCode(kensakuAjax_kigyoSettingUpdate.asp):ワークデータの削除", agstrLogName, agblnDebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+    Case Else
+        'SQL_NG
+        If cfSystemRetryPossible(xResultCode) Then
+            apstrMessage = MSG_ERR001
+        Else
+            apstrMessage = MSG_ERR057
+        End If
+        Exit Function
+    End Select
+
+    Set xParameterList = Nothing
+    
+    '正常終了
+    afUpdateJishaKanriCode = True
     
 End Function
 
