@@ -188,9 +188,9 @@ Dim aparrSeikyu_Setting()       '請求DB取得値保存用配列(請求発行個別設定)
 
 '【M_仕入先営業所取得用】
 Dim aparrShiiresakiEigyousyo_Setting     'M_仕入先営業所のカウント数保存用
-
-'【M_店舗取得用】
-Dim aparrTenpo_Setting           'M_店舗のカウント数保存用
+    
+'【FCｵｰﾅｰ企業の有無取得用】
+Dim apblnExistsFcOwner           'FCｵｰﾅｰ企業の有無
 
 '【自社管理コード使用設定存在チェック用】
 Dim apblnExistJishaKanriCodeUseKbn  '自社管理コードを使用する設定の存在チェック用
