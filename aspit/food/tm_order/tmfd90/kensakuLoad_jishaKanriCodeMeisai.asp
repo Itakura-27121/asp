@@ -21,7 +21,7 @@ Response.Clear()
     Dim aparrWorkJishaKanri()
     Dim apintWorkJishaKanriPageCnt
     Dim apintWorkJishaKanriAllCnt
-    Dim apstrRedisplayFlg
+    Dim apblnIsRedisplay
 
     '--------------------------------------------------------
     ' セッションチェック
@@ -38,10 +38,8 @@ Response.Clear()
     aplngCurrentPage = apRequestDataMap.GetLng("lngJishaKanriCodeSettingCurrentPage", 1)
     aplngDisplayCount = apRequestDataMap.GetLng("lngJishaKanriCodeSettingDisplayCount", P_CON_MAX_COUNT_DEFAULT)
     apstrWorkCreateDate = apRequestDataMap.GetStrNullToDefault("hidStrJishKanriSettingWorkCreateDate", cfSetDatetime())
-    ''aplngCurrentPage                    = apRequestDataMap.GetLng("lngJishaKanriSettingCurrentPage", 1)
-    ''↑多分あとでいる
-    apstrSourceId                       = apRequestDataMap.GetStr("strSourceId")
-    apstrRedisplayFlg = apRequestDataMap.GetStrNullToDefault("blnRedisplayFlg", "0")
+    apblnIsRedisplay = apRequestDataMap.GetBool("blnRedisplayFlg")
+    apstrSourceId = apRequestDataMap.GetStr("strSourceId")
 
     aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
     
@@ -76,19 +74,28 @@ Sub asAjaxMain()
     ''--------------------------------------------------------
     '' ワークデータ登録処理
     ''--------------------------------------------------------
-    If Not afDeleteWork_MeisaiSearch() Then
-        Call cfCloseDatabase
-        Exit Sub
-    End If
 
-    If Not afInsertWork_MeisaiSearch() Then
-        Call cfCloseDatabase
-        Exit Sub
-    End If
+    If Not apblnIsRedisplay Then
+        objConn.BeginTrans 'トランザクション開始
+        If Not afDeleteWork_MeisaiSearch() Then
+            objConn.RollbackTrans 'ロールバック
+            Call cfCloseDatabase
+            Exit Sub
+        End If
+        
+        If Not afInsertWork_MeisaiSearch() Then
+            objConn.RollbackTrans 'ロールバック
+            Call cfCloseDatabase
+            Exit Sub
+        End If
+        
+        If Not afUpdateWork_RowNumber() Then
+            objConn.RollbackTrans 'ロールバック
+            Call cfCloseDatabase
+            Exit Sub
+        End If
 
-    If Not afUpdateWork_RowNumber() Then
-        Call cfCloseDatabase
-        Exit Sub
+        objConn.CommitTrans 'コミット
     End If
 
     If Not afGetWorkDataList() Then
@@ -329,7 +336,7 @@ Function afInsertWork_MeisaiSearch()
 '*  機能概要    : 検索結果をワークテーブルに登録
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
-'*  備考        :
+'*  備考        : 一時保存レコードを考慮する
 '*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
 '************************************************************************
     Dim xSql
@@ -344,7 +351,7 @@ Function afInsertWork_MeisaiSearch()
     afInsertWork_MeisaiSearch = False
     Set xParameterList = New ParameterList
 
-    xSql = xSql & ""
+    xSql = ""
 
     '一時保存ワークとマージして登録する
     xSql = xSql & "INSERT "
@@ -356,11 +363,11 @@ Function afInsertWork_MeisaiSearch()
     xSql = xSql & "    , [企業CD] "
     xSql = xSql & "    , [店舗CD] "
     xSql = xSql & "    , [部門CD] "
-    xSql = xSql & "    , [一時保存ﾌﾗｸﾞ] "
+    xSql = xSql & "    , [一時保存ﾌﾗｸﾞ] " '1:一時保存 0:明細表示用
     xSql = xSql & "    , [自社管理CD] "
-    xSql = xSql & "    , [設定単位区分] "
-    xSql = xSql & "    , [名称] "
-    xSql = xSql & "    , [有効設定区分] "
+    xSql = xSql & "    , [設定単位区分] " '1:企業 2:店舗 3:部門
+    xSql = xSql & "    , [名称] "         '企業名称 or 店舗名称 or 部門名称
+    xSql = xSql & "    , [有効設定区分] " '1:企業 2:店舗 3:部門
     xSql = xSql & ") "
     xSql = xSql & "SELECT "
     xSql = xSql & "    ? AS [作成日時] "
@@ -375,8 +382,8 @@ Function afInsertWork_MeisaiSearch()
     xSql = xSql & "    , [TMP_仕入先自社管理コード].[部門CD] "
     xSql = xSql & "    , 0 AS [一時保存ﾌﾗｸﾞ] "
     xSql = xSql & "    , COALESCE([WK_一時保存].[自社管理CD], [TMP_仕入先自社管理コード].[自社管理CD]) AS [自社管理CD] "
-    xSql = xSql & "    , COALESCE([WK_一時保存].[設定単位区分], [TMP_仕入先自社管理コード].[設定単位区分]) AS [設定単位区分] "
-    xSql = xSql & "    , COALESCE([WK_一時保存].[名称], [TMP_仕入先自社管理コード].[名称]) AS [名称] "
+    xSql = xSql & "    , [TMP_仕入先自社管理コード].[設定単位区分] "
+    xSql = xSql & "    , [TMP_仕入先自社管理コード].[名称] "
     xSql = xSql & "    , COALESCE([WK_一時保存].[有効設定区分], [TMP_仕入先自社管理コード].[有効設定区分]) AS [有効設定区分] "
     xSql = xSql & "FROM ( "
     xSql = xSql & "    SELECT "
@@ -386,27 +393,21 @@ Function afInsertWork_MeisaiSearch()
     xSql = xSql & "        , [M_仕入先自社管理コード].[部門CD] "
     xSql = xSql & "        , 0 AS [一時保存ﾌﾗｸﾞ] "
     xSql = xSql & "        , [M_仕入先自社管理コード].[自社管理CD] "
-    xSql = xSql & "        , CASE WHEN [M_部門].[部門CD] > 0 "
-    xSql = xSql & "              THEN 3 "
-    xSql = xSql & "              ELSE CASE WHEN [TMP_店舗].[店舗CD] > 0 "
-    xSql = xSql & "                  THEN 2 "
+    xSql = xSql & "        , CASE WHEN [M_仕入先自社管理コード].[部門CD] > 0 THEN 3 "
+    xSql = xSql & "              ELSE CASE WHEN [M_仕入先自社管理コード].[店舗CD] > 0 THEN 2 "
     xSql = xSql & "                  ELSE 1 END "
     xSql = xSql & "            END AS [設定単位区分] "
-    xSql = xSql & "        , COALESCE([M_部門].[部門名称], [TMP_店舗].[店舗名称], [M_企業].[企業名称]) AS [名称] "
-    xSql = xSql & "        , CASE WHEN [M_仕入先自社管理コード].[部門CD] > 0 "
-    xSql = xSql & "             THEN 3 "
-    xSql = xSql & "             ELSE CASE WHEN [M_仕入先自社管理コード].[店舗CD] > 0 "
-    xSql = xSql & "                 THEN 2 "
+    xSql = xSql & "        , COALESCE([M_部門].[部門名称], [M_店舗].[店舗名称], [M_企業].[企業名称]) AS [名称] "
+    xSql = xSql & "        , CASE WHEN [M_仕入先自社管理コード].[部門CD] > 0 THEN 3 "
+    xSql = xSql & "             ELSE CASE WHEN [M_仕入先自社管理コード].[店舗CD] > 0 THEN 2 "
     xSql = xSql & "                 ELSE 1 END "
     xSql = xSql & "            END AS [有効設定区分] "
     xSql = xSql & "    FROM [M_仕入先自社管理コード] WITH (NOLOCK) "
     xSql = xSql & "        INNER JOIN [M_企業] WITH (NOLOCK) "
     xSql = xSql & "            ON [M_仕入先自社管理コード].[企業CD] = [M_企業].[企業CD] "
-    xSql = xSql & "        LEFT JOIN ( "
-    xSql = xSql & cfGetSelectedTenpoSubQuery_Param(0, aplngLogonShiiresakiCd, Session("LogonID"), G_CON_TENPO_KBN_ALL, apstrKitenDay, aplngSelectedKigyoCode, "0", xParameterList)
-    xSql = xSql & "        ) AS [TMP_店舗]"
-    xSql = xSql & "            ON [M_仕入先自社管理コード].[企業CD] = [TMP_店舗].[企業CD] "
-    xSql = xSql & "            AND [M_仕入先自社管理コード].[店舗CD] = [TMP_店舗].[店舗CD] "
+    xSql = xSql & "        LEFT JOIN [M_店舗] WITH (NOLOCK)"
+    xSql = xSql & "            ON [M_仕入先自社管理コード].[企業CD] = [M_店舗].[企業CD] "
+    xSql = xSql & "            AND [M_仕入先自社管理コード].[店舗CD] = [M_店舗].[店舗CD] "
     xSql = xSql & "        LEFT JOIN [M_部門] WITH (NOLOCK) "
     xSql = xSql & "            ON [M_仕入先自社管理コード].[企業CD] = [M_部門].[企業CD] "
     xSql = xSql & "            AND [M_仕入先自社管理コード].[店舗CD] = [M_部門].[店舗CD] "
@@ -416,10 +417,10 @@ Function afInsertWork_MeisaiSearch()
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)             '仕入先CD, numeric(8, 0)
     Call xParameterList.AddNumeric(aplngSelectedKigyoCode, 8,0)             '企業CD, numeric(8, 0)
     If aplngTenpoCode > 0 Then
-        xSql = xSql & "  AND [M_仕入先自社管理コード].[店舗CD] = ? "
+        xSql = xSql & "  AND [M_仕入先自社管理コード].[店舗CD] IN (0, ?) "
         Call xParameterList.AddNumeric(aplngTenpoCode, 8,0)                 '店舗CD, numeric(8, 0)
         If aplngBumonCode > 0 Then
-            xSql = xSql & " AND [M_仕入先自社管理コード].[部門CD] = ? "
+            xSql = xSql & " AND [M_仕入先自社管理コード].[部門CD] IN (0, ?) "
             Call xParameterList.AddNumeric(aplngBumonCode, 8,0)             '部門CD, numeric(8, 0)
         End If
     End If
@@ -470,7 +471,7 @@ Function afInsertWork_MeisaiSearch()
     xSql = xSql & "        ) AS [TMP_店舗]"
     xSql = xSql & "            ON [M_企業仕入先].[企業CD] = [TMP_店舗].[企業CD] "
     If aplngTenpoCode > 0 Then
-        xSql = xSql & "       AND [TMP_店舗].[店舗CD] = ? "
+        xSql = xSql & "       AND [TMP_店舗].[店舗CD] IN (0, ?) "
         Call xParameterList.AddNumeric(aplngTenpoCode, 8,0)                 '店舗CD, numeric(8, 0)
     End If
     xSql = xSql & "    WHERE [M_企業仕入先].[仕入先CD] = ? "
@@ -503,6 +504,7 @@ Function afInsertWork_MeisaiSearch()
     xSql = xSql & "            WHERE [M_仕入先自社管理コード].[仕入先CD] = [M_企業仕入先].[仕入先CD] "
     xSql = xSql & "              AND [M_仕入先自社管理コード].[企業CD] = [M_企業仕入先].[企業CD] "
     xSql = xSql & "              AND [M_仕入先自社管理コード].[店舗CD] = [TMP_店舗].[店舗CD] "
+    xSql = xSql & "              AND [M_仕入先自社管理コード].[部門CD] = 0 "
     xSql = xSql & "            ) THEN 2 "
     xSql = xSql & "            ELSE 1 "
     xSql = xSql & "            END AS [有効設定区分] "
@@ -512,14 +514,14 @@ Function afInsertWork_MeisaiSearch()
     xSql = xSql & "        ) AS [TMP_店舗]"
     xSql = xSql & "            ON [M_企業仕入先].[企業CD] = [TMP_店舗].[企業CD] "
     If aplngTenpoCode > 0 Then
-        xSql = xSql & "       AND [TMP_店舗].[店舗CD] = ? "
+        xSql = xSql & "       AND [TMP_店舗].[店舗CD] IN (0, ?) "
         Call xParameterList.AddNumeric(aplngTenpoCode, 8,0)                 '店舗CD, numeric(8, 0)
     End If
     xSql = xSql & "        INNER JOIN [M_部門] WITH (NOLOCK) "
     xSql = xSql & "            ON [TMP_店舗].[企業CD] = [M_部門].[企業CD] "
     xSql = xSql & "            AND [TMP_店舗].[店舗CD] = [M_部門].[店舗CD] "
     If aplngBumonCode > 0 Then
-        xSql = xSql & "        AND [M_部門].[部門CD] = ? "
+        xSql = xSql & "        AND [M_部門].[部門CD] IN (0, ?) "
         Call xParameterList.AddNumeric(aplngBumonCode, 8,0)                 '部門CD, numeric(8, 0)
     End If
     xSql = xSql & "    WHERE [M_企業仕入先].[仕入先CD] = ? "
@@ -538,13 +540,13 @@ Function afInsertWork_MeisaiSearch()
 
     xSql = xSql & "LEFT JOIN [WM_仕入先自社管理コード] AS [WK_一時保存] WITH (NOLOCK) "
     xSql = xSql & "    ON [TMP_仕入先自社管理コード].[仕入先CD] = [WK_一時保存].[仕入先CD] "
-    xSql = xSql & "    AND [TMP_仕入先自社管理コード].[企業CD] = [WK_一時保存].[企業CD] "
-    xSql = xSql & "    AND [TMP_仕入先自社管理コード].[店舗CD] = [WK_一時保存].[店舗CD] "
-    xSql = xSql & "    AND [TMP_仕入先自社管理コード].[部門CD] = [WK_一時保存].[部門CD] "
-    xSql = xSql & "    AND [WK_一時保存].[作成日時] = ? "
-    xSql = xSql & "    AND [WK_一時保存].[SESSIONID] = ? "
-    xSql = xSql & "    AND [WK_一時保存].[サーバー名] = ? "
-    xSql = xSql & "    AND [WK_一時保存].[一時保存ﾌﾗｸﾞ] = 1 "
+    xSql = xSql & "   AND [TMP_仕入先自社管理コード].[企業CD] = [WK_一時保存].[企業CD] "
+    xSql = xSql & "   AND [TMP_仕入先自社管理コード].[店舗CD] = [WK_一時保存].[店舗CD] "
+    xSql = xSql & "   AND [TMP_仕入先自社管理コード].[部門CD] = [WK_一時保存].[部門CD] "
+    xSql = xSql & "   AND [WK_一時保存].[作成日時] = ? "
+    xSql = xSql & "   AND [WK_一時保存].[SESSIONID] = ? "
+    xSql = xSql & "   AND [WK_一時保存].[サーバー名] = ? "
+    xSql = xSql & "   AND [WK_一時保存].[一時保存ﾌﾗｸﾞ] = 1 "
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
     Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバー名, varchar(20)
@@ -660,6 +662,7 @@ Function afGetWorkDataList()
     xSql = xSql & "  AND [SESSIONID] = ? "
     xSql = xSql & "  AND [サーバー名] = ? "
     xSql = xSql & "  AND [仕入先CD] = ? "
+    xSql = xSql & "  AND [一時保存ﾌﾗｸﾞ] = 0 "
     xSql = xSql & "  AND [行番号] > 0 "
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
     Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
