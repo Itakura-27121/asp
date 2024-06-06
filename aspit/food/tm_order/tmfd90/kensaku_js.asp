@@ -4288,12 +4288,12 @@ function asJishaKanriSettingMeisaiSearch() {
     $("#divJishaKanriCodeSettingLayerMeisaiArea").hide();
     <%' ajaxWait画像を表示 '%>
     afAjaxWaitShow()
+    <%' 自社管理コード明細Divをクリア '%>
+    $("#divJishaKanriCodeSettingLayerMeisaiArea").html("");
     <%'パラメータ取得 '%>
     apJishaKanriCodeSettingKensakuParameter = cfCreateParameterObj("frmJishaKanriSearch");
     var xDataMap = apJishaKanriCodeSettingKensakuParameter.getDataMap();
     asDebugShowMap(xDataMap, "asJishaKanriSettingMeisaiSearch")
-    <%' 自社管理コード明細Divをクリア '%>
-    $("#divJishaKanriCodeSettingLayerMeisaiArea").html("");
     <%' Ajax実行 '%>
     csAspitLoad({
         selector   : "#divJishaKanriCodeSettingLayerMeisaiArea"

@@ -299,9 +299,9 @@ Function afDeleteJishaKanriCode()
     Case Else
         'SQL_NG
         If cfSystemRetryPossible(xResultCode) Then
-            apstrMessage = MSG_ERR001
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
         Else
-            apstrMessage = MSG_ERR057
+            aplngResultCode = G_CON_RESULT_CODE_NG
         End If
         Exit Function
     End Select

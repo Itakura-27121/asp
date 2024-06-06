@@ -83,6 +83,13 @@ Sub asAjaxMain()
         Exit Sub
     End If
 
+    '一時保存処理
+    If Not afUpdateWork_TempSave() Then
+        objConn.RollbackTrans 'ロールバック
+        Call cfCloseDatabase
+        Exit Sub
+    End If
+
     objConn.CommitTrans 'コミット
     
 End Sub
@@ -140,21 +147,26 @@ End Function
 Function afUpdateWork_Input()
 '************************************************************************
 '*  関数名      : Function afUpdateWork_Input
-'*  機能概要    : 画面の内容をワークテーブルに反映
+'*  機能概要    : 現在のページ画面の内容をワークテーブルに反映
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
-'*  備考        :
+'*  備考        : ページネーション時と一時保存ボタン押下時に使用
 '*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
 '************************************************************************
     Dim xlngRecordCnt
     Dim xIdx
+    Dim xlngFrom
+    Dim xlngTo
     
     afUpdateWork_Input = False
-    
+
+    xlngFrom = apRequestDataMap.GetLng("hidRowNumberFrom", 0)
+    xlngTo   = apRequestDataMap.GetLng("hidRowNumberTo", 0)
     xlngRecordCnt = apRequestDataMap.GetLng("hidRowCount_jishaKanri", 0)
+
     Call csOutputLogDebug("afUpdateWork_Input(kensakuAjax_jishaKanriCodeSettingTempSave.asp)", err.Description & ":レコード数=" & xlngRecordCnt, agblnDebugMode)
     If xlngRecordCnt > 0 Then
-        For xIdx = 1 To xlngRecordCnt
+        For xIdx = xlngFrom To xlngTo
             If Not afUpdateWork_Input_Sub(xIdx) Then
                 Exit Function
             End If
@@ -169,7 +181,7 @@ End Function
 Function afUpdateWork_Input_Sub(ByVal vIdx)
 '************************************************************************
 '*  関数名      : Function afUpdateWork_Input_Sub
-'*  機能概要    : 画面の内容をワークテーブルに反映(レコード単位の処理)
+'*  機能概要    : afUpdateWork_Input のサブ関数(レコード単位の処理)
 '*  引数        : ByVal vIdx : 行番号
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
@@ -183,18 +195,23 @@ Function afUpdateWork_Input_Sub(ByVal vIdx)
     
     afUpdateWork_Input_Sub = False
 
-    xJishaKanriCode = apRequestDataMap.GetLng("idInputJishaKanriCode_" & vIdx, 0)
+    xJishaKanriCode = apRequestDataMap.GetStr("idInputJishaKanriCode_" & vIdx)
     
     Set xParameterList = New ParameterList
     'SQL文
     xSql = ""
     xSql = xSql & "UPDATE [WM_仕入先自社管理コード] "
-    xSql = xSql & "SET [自社管理CD] = ? "
-    xSql = xSql & "   ,[一時保存ﾌﾗｸﾞ] = 1 "
-    xSql = xSql & "   ,[行番号] = 0 "
-    Call xParameterList.AddNumeric(xJishaKanriCode, 8,0)          '自社管理CD, numeric(8, 0)
-    xSql = xSql & "WHERE "
-    xSql = xSql & "    [作成日時] = ? "
+    xSql = xSql & "SET [一時保存ﾌﾗｸﾞ] = 1 "
+    If xJishaKanriCode = "" Then
+        xSql = xSql & ",[自社管理CD] = 0 "
+        xSql = xSql & ",[空欄ﾌﾗｸﾞ] = 1 "
+    Else
+        xSql = xSql & ",[自社管理CD] = ? "
+        xSql = xSql & ",[空欄ﾌﾗｸﾞ] = 0 "
+        Call xParameterList.AddNumeric(xJishaKanriCode, 8,0)      '自社管理CD, numeric(8, 0)
+    End If
+    xSql = xSql & "    ,[行番号] = 0 "
+    xSql = xSql & "WHERE [作成日時] = ? "
     xSql = xSql & "    AND [SESSIONID] = ? "
     xSql = xSql & "    AND [サーバー名] = ? "
     xSql = xSql & "    AND [仕入先CD] = ? "
@@ -217,6 +234,72 @@ Function afUpdateWork_Input_Sub(ByVal vIdx)
     Set xParameterList = Nothing
 
     afUpdateWork_Input_Sub = True
+    
+End Function
+
+Function afUpdateWork_TempSave()
+'************************************************************************
+'*  関数名      : Function afUpdateWork_TempSave
+'*  機能概要    : ワークデータの一時保存処理
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xCnt
+    Dim xResultCode
+    
+    afUpdateWork_TempSave = False
+    
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "UPDATE [WM_仕入先自社管理コード] "
+    xSql = xSql & "SET [一時保存ﾌﾗｸﾞ] = 1 "
+    xSql = xSql & "    , [行番号] = 0 "
+    xSql = xSql & "FROM "
+    xSql = xSql & "    ( "
+    xSql = xSql & "        SELECT "
+    xSql = xSql & "            [作成日時] "
+    xSql = xSql & "            , [SESSIONID] "
+    xSql = xSql & "            , [サーバー名] "
+    xSql = xSql & "            , [仕入先CD] "
+    xSql = xSql & "            , [企業CD] "
+    xSql = xSql & "            , [店舗CD] "
+    xSql = xSql & "            , [部門CD] "
+    xSql = xSql & "        FROM [WM_仕入先自社管理コード] "
+    xSql = xSql & "        WHERE [作成日時] = ? "
+    xSql = xSql & "          AND [SESSIONID] = ? "
+    xSql = xSql & "          AND [サーバー名] = ? "
+    xSql = xSql & "          AND [仕入先CD] = ? "
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)       '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)         'SESSIONID, varchar(20)
+    Call xParameterList.AddVarchar(apstrServerName, 20)           'サーバー名, varchar(20)
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)  '仕入先CD, numeric(8, 0)
+    xSql = xSql & "          AND [一時保存ﾌﾗｸﾞ] = 0 "
+    xSql = xSql & "    ) [TMP] "
+    xSql = xSql & "WHERE [WM_仕入先自社管理コード].[作成日時] = [TMP].[作成日時] "
+    xSql = xSql & "  AND [WM_仕入先自社管理コード].[SESSIONID] = [TMP].[SESSIONID] "
+    xSql = xSql & "  AND [WM_仕入先自社管理コード].[サーバー名] = [TMP].[サーバー名] "
+    xSql = xSql & "  AND [WM_仕入先自社管理コード].[仕入先CD] = [TMP].[仕入先CD] "
+    xSql = xSql & "  AND [WM_仕入先自社管理コード].[企業CD] = [TMP].[企業CD] "
+    xSql = xSql & "  AND [WM_仕入先自社管理コード].[店舗CD] = [TMP].[店舗CD] "
+    xSql = xSql & "  AND [WM_仕入先自社管理コード].[部門CD] = [TMP].[部門CD] "
+    xSql = xSql & "  AND [一時保存ﾌﾗｸﾞ] = 0 "
+
+    'UPDATE実行
+    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afUpdateWork_TempSave(kensakuAjax_jishaKanriCodeSettingTempSave.asp)", apstrLogName, agblnDebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+    Case Else
+        'SQL_NG
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+
+    afUpdateWork_TempSave = True
     
 End Function
 

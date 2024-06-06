@@ -1408,6 +1408,7 @@ Function afUpdateJishaKanriCode()
     xSql = xSql & "            AND [SESSIONID] = ? "
     xSql = xSql & "            AND [サーバー名] = ? "
     xSql = xSql & "            AND [仕入先CD] = ? "
+    xSql = xSql & "            AND [空欄ﾌﾗｸﾞ] = 0 "
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
     Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバー名, varchar(20)
@@ -1453,9 +1454,9 @@ Function afUpdateJishaKanriCode()
     Case Else
         'SQL_NG
         If cfSystemRetryPossible(xResultCode) Then
-            apstrMessage = MSG_ERR001
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
         Else
-            apstrMessage = MSG_ERR057
+            aplngResultCode = G_CON_RESULT_CODE_NG
         End If
         Exit Function
     End Select
@@ -1463,16 +1464,31 @@ Function afUpdateJishaKanriCode()
     Set xParameterList = Nothing
 
     '-----------------------------------------------------------------------------
-    ' ワークテーブルから自社管理CD=0で反映したレコードは削除対象なので削除する
+    ' ワークテーブルで空欄ﾌﾗｸﾞ=1のレコードは削除対象なので削除する
     '-----------------------------------------------------------------------------
 
     'SQL文生成
     Set xParameterList = New ParameterList    
     xSql = ""
     xSql = xSql & "DELETE FROM [M_仕入先自社管理コード] "
-    xSql = xSql & "WHERE [仕入先CD] = ? "
-    xSql = xSql & "  AND [自社管理CD] = 0 "
+    xSql = xSql & "WHERE [M_仕入先自社管理コード].[仕入先CD] = ? "
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)     '仕入先CD, numeric(8, 0)
+    xSql = xSql & "  AND EXISTS ( "
+    xSql = xSql & "      SELECT * "
+    xSql = xSql & "      FROM [WM_仕入先自社管理コード] WITH (NOLOCK) "
+    xSql = xSql & "      WHERE [WM_仕入先自社管理コード].[作成日時] = ? "
+    xSql = xSql & "        AND [WM_仕入先自社管理コード].[SESSIONID] = ? "
+    xSql = xSql & "        AND [WM_仕入先自社管理コード].[サーバー名] = ? "
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
+    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバー名, varchar(20)
+    xSql = xSql & "        AND [WM_仕入先自社管理コード].[一時保存ﾌﾗｸﾞ] = 1 "
+    xSql = xSql & "        AND [WM_仕入先自社管理コード].[空欄ﾌﾗｸﾞ] = 1 "
+    xSql = xSql & "        AND [WM_仕入先自社管理コード].[仕入先CD] = [M_仕入先自社管理コード].[仕入先CD] "
+    xSql = xSql & "        AND [WM_仕入先自社管理コード].[企業CD] = [M_仕入先自社管理コード].[企業CD] "
+    xSql = xSql & "        AND [WM_仕入先自社管理コード].[店舗CD] = [M_仕入先自社管理コード].[店舗CD] "
+    xSql = xSql & "        AND [WM_仕入先自社管理コード].[部門CD] = [M_仕入先自社管理コード].[部門CD] "
+    xSql = xSql & "  ) "
 
     'SQL実行
     xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afUpdateJishaKanriCode(kensakuAjax_kigyoSettingUpdate.asp):削除対象レコードの削除", agstrLogName, agblnDebugMode)
@@ -1481,9 +1497,9 @@ Function afUpdateJishaKanriCode()
     Case Else
         'SQL_NG
         If cfSystemRetryPossible(xResultCode) Then
-            apstrMessage = MSG_ERR001
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
         Else
-            apstrMessage = MSG_ERR057
+            aplngResultCode = G_CON_RESULT_CODE_NG
         End If
         Exit Function
     End Select
@@ -1514,9 +1530,9 @@ Function afUpdateJishaKanriCode()
     Case Else
         'SQL_NG
         If cfSystemRetryPossible(xResultCode) Then
-            apstrMessage = MSG_ERR001
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
         Else
-            apstrMessage = MSG_ERR057
+            aplngResultCode = G_CON_RESULT_CODE_NG
         End If
         Exit Function
     End Select
