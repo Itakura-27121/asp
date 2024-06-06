@@ -75,8 +75,10 @@ Sub asAjaxMain()
     '' ワークデータ登録処理
     ''--------------------------------------------------------
 
+    objConn.BeginTrans 'トランザクション開始
+
     If Not apblnIsRedisplay Then
-        objConn.BeginTrans 'トランザクション開始
+
         If Not afDeleteWork_MeisaiSearch() Then
             objConn.RollbackTrans 'ロールバック
             Call cfCloseDatabase
@@ -95,8 +97,15 @@ Sub asAjaxMain()
             Exit Sub
         End If
 
-        objConn.CommitTrans 'コミット
     End If
+
+    If Not afUpdateWork_ValidSetting() Then
+        objConn.RollbackTrans 'ロールバック
+        Call cfCloseDatabase
+        Exit Sub
+    End If
+
+    objConn.CommitTrans 'コミット
 
     If Not afGetWorkDataList() Then
         Call cfCloseDatabase
@@ -367,7 +376,6 @@ Function afInsertWork_MeisaiSearch()
     xSql = xSql & "    , [自社管理CD] "
     xSql = xSql & "    , [設定単位区分] " '1:企業 2:店舗 3:部門
     xSql = xSql & "    , [名称] "         '企業名称 or 店舗名称 or 部門名称
-    xSql = xSql & "    , [有効設定区分] " '1:企業 2:店舗 3:部門
     xSql = xSql & ") "
     xSql = xSql & "SELECT "
     xSql = xSql & "    ? AS [作成日時] "
@@ -384,7 +392,6 @@ Function afInsertWork_MeisaiSearch()
     xSql = xSql & "    , COALESCE([WK_一時保存].[自社管理CD], [TMP_仕入先自社管理コード].[自社管理CD]) AS [自社管理CD] "
     xSql = xSql & "    , [TMP_仕入先自社管理コード].[設定単位区分] "
     xSql = xSql & "    , [TMP_仕入先自社管理コード].[名称] "
-    xSql = xSql & "    , COALESCE([WK_一時保存].[有効設定区分], [TMP_仕入先自社管理コード].[有効設定区分]) AS [有効設定区分] "
     xSql = xSql & "FROM ( "
     xSql = xSql & "    SELECT "
     xSql = xSql & "        [M_仕入先自社管理コード].[仕入先CD] "
@@ -398,10 +405,6 @@ Function afInsertWork_MeisaiSearch()
     xSql = xSql & "                  ELSE 1 END "
     xSql = xSql & "            END AS [設定単位区分] "
     xSql = xSql & "        , COALESCE([M_部門].[部門名称], [M_店舗].[店舗名称], [M_企業].[企業名称]) AS [名称] "
-    xSql = xSql & "        , CASE WHEN [M_仕入先自社管理コード].[部門CD] > 0 THEN 3 "
-    xSql = xSql & "             ELSE CASE WHEN [M_仕入先自社管理コード].[店舗CD] > 0 THEN 2 "
-    xSql = xSql & "                 ELSE 1 END "
-    xSql = xSql & "            END AS [有効設定区分] "
     xSql = xSql & "    FROM [M_仕入先自社管理コード] WITH (NOLOCK) "
     xSql = xSql & "        INNER JOIN [M_企業] WITH (NOLOCK) "
     xSql = xSql & "            ON [M_仕入先自社管理コード].[企業CD] = [M_企業].[企業CD] "
@@ -436,7 +439,6 @@ Function afInsertWork_MeisaiSearch()
     xSql = xSql & "        , 0 AS [自社管理CD] "
     xSql = xSql & "        , 1 AS [設定単位区分] "
     xSql = xSql & "        , [M_企業].[企業名称] AS [名称] "
-    xSql = xSql & "        , 1 AS [有効設定区分] "
     xSql = xSql & "    FROM [M_企業仕入先] WITH (NOLOCK) "
     xSql = xSql & "        INNER JOIN [M_企業] WITH (NOLOCK) "
     xSql = xSql & "            ON [M_企業仕入先].[企業CD] = [M_企業].[企業CD] "
@@ -464,7 +466,6 @@ Function afInsertWork_MeisaiSearch()
     xSql = xSql & "        , 0 AS [自社管理CD] "
     xSql = xSql & "        , 2 AS [設定単位区分] "
     xSql = xSql & "        , [TMP_店舗].[店舗名称] AS [名称] "
-    xSql = xSql & "        , 1 AS [有効設定区分] "
     xSql = xSql & "    FROM [M_企業仕入先] WITH (NOLOCK) "
     xSql = xSql & "        INNER JOIN ( "
     xSql = xSql & cfGetSelectedTenpoSubQuery_Param(0, aplngLogonShiiresakiCd, Session("LogonID"), G_CON_TENPO_KBN_ALL, apstrKitenDay, aplngSelectedKigyoCode, "0", xParameterList)
@@ -498,16 +499,6 @@ Function afInsertWork_MeisaiSearch()
     xSql = xSql & "        , 0 AS [自社管理CD] "
     xSql = xSql & "        , 3 AS [設定単位区分] "
     xSql = xSql & "        , [M_部門].[部門名称] AS [名称] "
-    xSql = xSql & "        , CASE WHEN EXISTS ( "
-    xSql = xSql & "            SELECT * "
-    xSql = xSql & "            FROM [M_仕入先自社管理コード] WITH (NOLOCK) "
-    xSql = xSql & "            WHERE [M_仕入先自社管理コード].[仕入先CD] = [M_企業仕入先].[仕入先CD] "
-    xSql = xSql & "              AND [M_仕入先自社管理コード].[企業CD] = [M_企業仕入先].[企業CD] "
-    xSql = xSql & "              AND [M_仕入先自社管理コード].[店舗CD] = [TMP_店舗].[店舗CD] "
-    xSql = xSql & "              AND [M_仕入先自社管理コード].[部門CD] = 0 "
-    xSql = xSql & "            ) THEN 2 "
-    xSql = xSql & "            ELSE 1 "
-    xSql = xSql & "            END AS [有効設定区分] "
     xSql = xSql & "    FROM [M_企業仕入先] WITH (NOLOCK) "
     xSql = xSql & "        INNER JOIN ( "
     xSql = xSql & cfGetSelectedTenpoSubQuery_Param(0, aplngLogonShiiresakiCd, Session("LogonID"), G_CON_TENPO_KBN_ALL, apstrKitenDay, aplngSelectedKigyoCode, "0", xParameterList)
@@ -565,6 +556,86 @@ Function afInsertWork_MeisaiSearch()
     
 End Function
 
+Function afUpdateWork_ValidSetting()
+'************************************************************************
+'*  関数名      : Function afUpdateWork_ValidSetting
+'*  機能概要    : 有効設定区分を更新
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        : 1:企業 2:店舗 3:部門
+'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xResultCode
+    Dim xCnt
+
+    
+    afUpdateWork_ValidSetting = False 
+    Set xParameterList = New ParameterList  
+    
+    'SQL文
+    xSql = ""
+    xSql = xSql & "UPDATE [WM_仕入先自社管理コード] "
+    xSql = xSql & "SET [有効設定区分] = TMP.[有効設定区分] "
+    xSql = xSql & "FROM ( "
+    xSql = xSql & "        SELECT "
+    xSql = xSql & "            [作成日時] "
+    xSql = xSql & "            , [SESSIONID] "
+    xSql = xSql & "            , [サーバー名] "
+    xSql = xSql & "            , [仕入先CD] "
+    xSql = xSql & "            , [企業CD] "
+    xSql = xSql & "            , [店舗CD] "
+    xSql = xSql & "            , [部門CD] "
+    xSql = xSql & "            , CASE [設定単位区分] "
+    xSql = xSql & "                WHEN 1 THEN 1 "
+    xSql = xSql & "                WHEN 2 THEN CASE WHEN [自社管理CD] > 0 THEN 2 ELSE 1 END "
+    xSql = xSql & "                WHEN 3 THEN CASE WHEN [自社管理CD] > 0 THEN 3 "
+    xSql = xSql & "                    ELSE CASE WHEN EXISTS ( "
+    xSql = xSql & "                            SELECT * "
+    xSql = xSql & "                            FROM [WM_仕入先自社管理コード] AS [WK_店舗単位設定] "
+    xSql = xSql & "                            WHERE [WK_店舗単位設定].[自社管理CD] > 0 "
+    xSql = xSql & "                              AND [WK_店舗単位設定].[部門CD] = 0 "
+    xSql = xSql & "                              AND [WK_店舗単位設定].[一時保存ﾌﾗｸﾞ] = 0 "
+    xSql = xSql & "                              AND [WM_仕入先自社管理コード].[仕入先CD] = [WK_店舗単位設定].[仕入先CD] "
+    xSql = xSql & "                              AND [WM_仕入先自社管理コード].[企業CD] = [WK_店舗単位設定].[企業CD] "
+    xSql = xSql & "                              AND [WM_仕入先自社管理コード].[店舗CD] = [WK_店舗単位設定].[店舗CD] "
+    xSql = xSql & "                      ) THEN 2 ELSE 1 END "
+    xSql = xSql & "                    END "
+    xSql = xSql & "                END AS [有効設定区分] "
+    xSql = xSql & "        FROM [WM_仕入先自社管理コード] "
+    xSql = xSql & "        WHERE [作成日時] = ? "
+    xSql = xSql & "          AND [SESSIONID] = ? "
+    xSql = xSql & "          AND [サーバー名] = ? "
+    xSql = xSql & "          AND [仕入先CD] = ? "
+    xSql = xSql & "          AND [一時保存ﾌﾗｸﾞ] = 0 "
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
+    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバー名, varchar(20)
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)     '仕入先CD, numeric(8, 0)
+    xSql = xSql & "    ) AS TMP "
+    xSql = xSql & "WHERE "
+    xSql = xSql & "    [WM_仕入先自社管理コード].[作成日時] = TMP.[作成日時] "
+    xSql = xSql & "    AND [WM_仕入先自社管理コード].[SESSIONID] = TMP.[SESSIONID] "
+    xSql = xSql & "    AND [WM_仕入先自社管理コード].[サーバー名] = TMP.[サーバー名] "
+    xSql = xSql & "    AND [WM_仕入先自社管理コード].[企業CD] = TMP.[企業CD] "
+    xSql = xSql & "    AND [WM_仕入先自社管理コード].[店舗CD] = TMP.[店舗CD] "
+    xSql = xSql & "    AND [WM_仕入先自社管理コード].[部門CD] = TMP.[部門CD] "
+    xSql = xSql & "    AND [WM_仕入先自社管理コード].[一時保存ﾌﾗｸﾞ] = 0 "
+    'UPDATE実行
+    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afUpdateWork_ValidSetting(kensakuLoad_JishaKanriCodeMeisai.asp)", apstrLogName, agblnDebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+    Case Else
+        'SQL_NG
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+
+    afUpdateWork_ValidSetting = True
+    
+End Function
+
 Function afUpdateWork_RowNumber()
 '************************************************************************
 '*  関数名      : Function afUpdateWork_RowNumber
@@ -598,25 +669,24 @@ Function afUpdateWork_RowNumber()
     xSql = xSql & "            , [店舗CD] "
     xSql = xSql & "            , [部門CD] "
     xSql = xSql & "            , ROW_NUMBER() OVER (ORDER BY [企業CD], [店舗CD], [部門CD]) AS [行番号] "
-    xSql = xSql & "        FROM "
-    xSql = xSql & "            [WM_仕入先自社管理コード] "
-    xSql = xSql & "        WHERE "
-    xSql = xSql & "            [作成日時] = ? "
+    xSql = xSql & "        FROM [WM_仕入先自社管理コード] "
+    xSql = xSql & "        WHERE [作成日時] = ? "
     xSql = xSql & "            AND [SESSIONID] = ? "
     xSql = xSql & "            AND [サーバー名] = ? "
     xSql = xSql & "            AND [仕入先CD] = ? "
+    xSql = xSql & "            AND [一時保存ﾌﾗｸﾞ] = 0 "
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
     Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバー名, varchar(20)
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)     '仕入先CD, numeric(8, 0)
     xSql = xSql & "    ) AS TMP "
-    xSql = xSql & "WHERE "
-    xSql = xSql & "    [WM_仕入先自社管理コード].[作成日時] = TMP.[作成日時] "
+    xSql = xSql & "WHERE [WM_仕入先自社管理コード].[作成日時] = TMP.[作成日時] "
     xSql = xSql & "    AND [WM_仕入先自社管理コード].[SESSIONID] = TMP.[SESSIONID] "
     xSql = xSql & "    AND [WM_仕入先自社管理コード].[サーバー名] = TMP.[サーバー名] "
     xSql = xSql & "    AND [WM_仕入先自社管理コード].[企業CD] = TMP.[企業CD] "
     xSql = xSql & "    AND [WM_仕入先自社管理コード].[店舗CD] = TMP.[店舗CD] "
     xSql = xSql & "    AND [WM_仕入先自社管理コード].[部門CD] = TMP.[部門CD] "
+    xSql = xSql & "    AND [WM_仕入先自社管理コード].[一時保存ﾌﾗｸﾞ] = 0 "
     'UPDATE実行
     xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afUpdateWork_RowNumber(kensakuLoad_JishaKanriCodeMeisai.asp)", apstrLogName, agblnDebugMode)
     Select Case xResultCode
