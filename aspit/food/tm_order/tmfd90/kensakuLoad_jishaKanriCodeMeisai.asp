@@ -84,48 +84,36 @@ Sub asAjaxMain()
     '' ワークデータ登録処理
     ''--------------------------------------------------------
 
-    objConn.BeginTrans 'トランザクション開始
-
     If Not apblnIsRedisplay Then
 
         If Not afDeleteWork_MeisaiSearch() Then
-            objConn.RollbackTrans 'ロールバック
             Call cfCloseDatabase
             Exit Sub
         End If
         
         If Not afInsertWork_MeisaiSearch() Then
-            objConn.RollbackTrans 'ロールバック
             Call cfCloseDatabase
             Exit Sub
         End If
         
         If Not afUpdateWork_RowNumber() Then
-            objConn.RollbackTrans 'ロールバック
             Call cfCloseDatabase
             Exit Sub
         End If
-    End If
 
     Else
 
         If Not afUpdateWork_Pagination() Then
-            objConn.RollbackTrans 'ロールバック
             Call cfCloseDatabase
             Exit Sub
         End If
 
     End If
 
-
-
     If Not afUpdateWork_ValidSetting() Then
-        objConn.RollbackTrans 'ロールバック
         Call cfCloseDatabase
         Exit Sub
     End If
-
-    objConn.CommitTrans 'コミット
 
     If Not afGetWorkDataList() Then
         Call cfCloseDatabase
