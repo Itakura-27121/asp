@@ -114,7 +114,7 @@ Sub asDownLoadInitialProcess()
 		apModuleUserKigyo_Setting = Trim(CStr(Request("hidModuleUserKigyoSetting")))
 	End If
     If Trim(CStr(Request("hidSyoninRouteSetting"))) <> "" Then
-		apModuleUserKigyo_Setting = Trim(CStr(Request("hidSyoninRouteSetting")))
+		apSyoninRoute_Setting = Trim(CStr(Request("hidSyoninRouteSetting")))
 	End If
 	
 	apintReturnFlg = Trim(CStr(Request("hidReturnFlg")))
@@ -274,7 +274,7 @@ Sub asDownLoadInitialProcess()
 		        Exit Sub
 	        End If
 
-            'M_承認ﾙｰﾄ必要情報を取得
+            'M_承認ﾙｰﾄ データ存在チェック
             If Not afGetShoninRoute() Then
                 Call cfCloseDatabase
                 Exit Sub

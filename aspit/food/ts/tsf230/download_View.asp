@@ -123,7 +123,7 @@ End If
     
     <%End If %>
 
-    <%If apintSeikyuTyusyutsuDispFlg = "1" AND apModuleUserKigyo_Setting >= 1 AND apModuleUserKigyo_Setting >= 1 Then %>
+    <%If apintSeikyuTyusyutsuDispFlg = "1" AND apModuleUserKigyo_Setting >= 1 AND apSyoninRoute_Setting >= 1 Then %>
         <tr>
 			<td class="cell_field">
 				<div class="left" style="width:200px;">請求書システム承認済データ抽出</div>：　<%= afGetDispInfo_SeikyusyoTyusyutsu() %>

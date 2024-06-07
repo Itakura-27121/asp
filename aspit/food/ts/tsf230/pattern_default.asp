@@ -483,7 +483,7 @@ Sub asMainLogic_ConfigJoken()
 		Exit Sub
 	End If
 
-    'M_承認ﾙｰﾄ必要情報を取得
+    'M_承認ﾙｰﾄ データ存在チェック
     If Not afGetShoninRoute() Then
         Call cfCloseDatabase
         Exit Sub
