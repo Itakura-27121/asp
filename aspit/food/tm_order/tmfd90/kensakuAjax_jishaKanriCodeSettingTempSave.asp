@@ -67,30 +67,23 @@ Sub asAjaxMain()
 '*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
 '************************************************************************
 
-    objConn.BeginTrans 'トランザクション開始
-
     '一時保存データ事前削除
     If Not afDeleteWorkData() Then
-        objConn.RollbackTrans 'ロールバック
         Call cfCloseDatabase
         Exit Sub
     End If
     
     '表示されている画面のワークを更新
     If Not afUpdateWork_Input() Then
-        objConn.RollbackTrans 'ロールバック
         Call cfCloseDatabase
         Exit Sub
     End If
 
     '一時保存処理
     If Not afUpdateWork_TempSave() Then
-        objConn.RollbackTrans 'ロールバック
         Call cfCloseDatabase
         Exit Sub
     End If
-
-    objConn.CommitTrans 'コミット
     
 End Sub
 
@@ -202,13 +195,11 @@ Function afUpdateWork_Input_Sub(ByVal vIdx)
     xSql = ""
     xSql = xSql & "UPDATE [WM_仕入先自社管理コード] "
     xSql = xSql & "SET [一時保存ﾌﾗｸﾞ] = 1 "
-    If xJishaKanriCode = "" Then
-        xSql = xSql & ",[自社管理CD] = 0 "
-        xSql = xSql & ",[空欄ﾌﾗｸﾞ] = 1 "
-    Else
+    If xJishaKanriCode = "" Or (xJishaKanriCode <> "" And IsNumeric(xJishaKanriCode)) Then
         xSql = xSql & ",[自社管理CD] = ? "
-        xSql = xSql & ",[空欄ﾌﾗｸﾞ] = 0 "
-        Call xParameterList.AddNumeric(xJishaKanriCode, 8,0)      '自社管理CD, numeric(8, 0)
+        Call xParameterList.AddVarchar(xJishaKanriCode, 8)        '自社管理CD, varchar(8)
+    Else
+        xSql = xSql & ",[自社管理CD] = '' "
     End If
     xSql = xSql & "    ,[行番号] = 0 "
     xSql = xSql & "WHERE [作成日時] = ? "
@@ -259,35 +250,15 @@ Function afUpdateWork_TempSave()
     xSql = xSql & "UPDATE [WM_仕入先自社管理コード] "
     xSql = xSql & "SET [一時保存ﾌﾗｸﾞ] = 1 "
     xSql = xSql & "    , [行番号] = 0 "
-    xSql = xSql & "FROM "
-    xSql = xSql & "    ( "
-    xSql = xSql & "        SELECT "
-    xSql = xSql & "            [作成日時] "
-    xSql = xSql & "            , [SESSIONID] "
-    xSql = xSql & "            , [サーバー名] "
-    xSql = xSql & "            , [仕入先CD] "
-    xSql = xSql & "            , [企業CD] "
-    xSql = xSql & "            , [店舗CD] "
-    xSql = xSql & "            , [部門CD] "
-    xSql = xSql & "        FROM [WM_仕入先自社管理コード] "
-    xSql = xSql & "        WHERE [作成日時] = ? "
-    xSql = xSql & "          AND [SESSIONID] = ? "
-    xSql = xSql & "          AND [サーバー名] = ? "
-    xSql = xSql & "          AND [仕入先CD] = ? "
+    xSql = xSql & "WHERE [作成日時] = ? "
+    xSql = xSql & "  AND [SESSIONID] = ? "
+    xSql = xSql & "  AND [サーバー名] = ? "
+    xSql = xSql & "  AND [仕入先CD] = ? "
+    xSql = xSql & "  AND [一時保存ﾌﾗｸﾞ] = 0 "
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)       '作成日時, varchar(19)
     Call xParameterList.AddVarchar(Session.SessionID, 20)         'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)           'サーバー名, varchar(20)
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)  '仕入先CD, numeric(8, 0)
-    xSql = xSql & "          AND [一時保存ﾌﾗｸﾞ] = 0 "
-    xSql = xSql & "    ) [TMP] "
-    xSql = xSql & "WHERE [WM_仕入先自社管理コード].[作成日時] = [TMP].[作成日時] "
-    xSql = xSql & "  AND [WM_仕入先自社管理コード].[SESSIONID] = [TMP].[SESSIONID] "
-    xSql = xSql & "  AND [WM_仕入先自社管理コード].[サーバー名] = [TMP].[サーバー名] "
-    xSql = xSql & "  AND [WM_仕入先自社管理コード].[仕入先CD] = [TMP].[仕入先CD] "
-    xSql = xSql & "  AND [WM_仕入先自社管理コード].[企業CD] = [TMP].[企業CD] "
-    xSql = xSql & "  AND [WM_仕入先自社管理コード].[店舗CD] = [TMP].[店舗CD] "
-    xSql = xSql & "  AND [WM_仕入先自社管理コード].[部門CD] = [TMP].[部門CD] "
-    xSql = xSql & "  AND [一時保存ﾌﾗｸﾞ] = 0 "
 
     'UPDATE実行
     xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afUpdateWork_TempSave(kensakuAjax_jishaKanriCodeSettingTempSave.asp)", apstrLogName, agblnDebugMode)

@@ -2362,7 +2362,7 @@ Sub asCreateHtml_KigyoSettingSearch()
                 <td colspan="3" class="cell_field">
                     <select id="lngJishaKanriCodeSettingDisplayCount" class="selNum3">
                     <% For xIdx = 0 To UBound(aparrJishaKanriCodeSearchMaxCount) %>
-                        <option value="<% cwStr(aparrJishaKanriCodeSearchMaxCount(xIdx)) %>" <%If xIdx = 1 Then%>selected<%End If%>> <% cwStr(aparrEigyoshoSearchMaxCount(xIdx)) %></option>
+                        <option value="<% cwStr(aparrJishaKanriCodeSearchMaxCount(xIdx)) %>"><% cwStr(aparrJishaKanriCodeSearchMaxCount(xIdx)) %></option>
                     <% Next %>
                     </select>
                     åè

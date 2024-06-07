@@ -1916,6 +1916,7 @@ function asOpenPopupKigyoSettingLayer(vKigyoCode) {
                     <%'取引設定レイヤ読み込み時の初期表示制御 '%>
                     asInitKigyoSettingDisplay()
                     $(".displaySwitchJishaKanri").hide();
+                    $("#lngJishaKanriCodeSettingDisplayCount").val(10);
                     
                     <%'一時保存ﾌﾗｸﾞをリセット '%>
                     asEigyoshoInfoTempUpdateFlg = false;
@@ -2764,6 +2765,9 @@ function asInitKigyoSettingDisplay(){
         if ($("input[name=idSyukkaDataAutoSyokuzaiCdKbn]:checked").val() !== cfConfirmClosePopup.intSyukkaDataAutoSyokuzaiCdKbn) {
             xFlgModify = true;
         }
+        if ($("input[name=idJishaKanriCodeUseKbn]:checked").val() !== cfConfirmClosePopup.intJishaKanriCodeUseKbn) {
+            xFlgModify = true;
+        }
 
         <%'請求先情報タブ '%>
         if ($("input[name=idSakiNameDisplayKbn]:checked").val() !== cfConfirmClosePopup.intSakiNameDisplayKbn) {
@@ -2858,6 +2862,7 @@ function asInitKigyoSettingDisplay(){
     cfConfirmClosePopup.intNKaUseKbn = $("input[name=idNKaUseKbn]:checked").val();
     cfConfirmClosePopup.intKigyoEigyoshoKbn = $("input[name=idKigyoEigyoshoKbn]:checked").val();
     cfConfirmClosePopup.intSyukkaDataAutoSyokuzaiCdKbn = $("input[name=idSyukkaDataAutoSyokuzaiCdKbn]:checked").val();
+    cfConfirmClosePopup.intJishaKanriCodeUseKbn = $("input[name=idJishaKanriCodeUseKbn]:checked").val();
 
     cfConfirmClosePopup.intSakiNameDisplayKbn = $("input[name=idSakiNameDisplayKbn]:checked").val();
     cfConfirmClosePopup.strSakiName = $("#idSakiName").val();

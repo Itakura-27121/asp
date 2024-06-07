@@ -1400,7 +1400,8 @@ Function afUpdateJishaKanriCode()
     xSql = xSql & "            , [企業CD] "
     xSql = xSql & "            , [店舗CD] "
     xSql = xSql & "            , [部門CD] "
-    xSql = xSql & "            , [自社管理CD] "
+    xSql = xSql & "            , CASE WHEN [自社管理CD] = '' THEN 0 "
+    xSql = xSql & "              ELSE CAST([自社管理CD] AS NUMERIC) END AS [自社管理CD] "
     xSql = xSql & "        FROM "
     xSql = xSql & "            [WM_仕入先自社管理コード] WITH (NOLOCK) "
     xSql = xSql & "        WHERE "
@@ -1408,7 +1409,6 @@ Function afUpdateJishaKanriCode()
     xSql = xSql & "            AND [SESSIONID] = ? "
     xSql = xSql & "            AND [サーバー名] = ? "
     xSql = xSql & "            AND [仕入先CD] = ? "
-    xSql = xSql & "            AND [空欄ﾌﾗｸﾞ] = 0 "
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
     Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバー名, varchar(20)
@@ -1464,7 +1464,7 @@ Function afUpdateJishaKanriCode()
     Set xParameterList = Nothing
 
     '-----------------------------------------------------------------------------
-    ' ワークテーブルで空欄ﾌﾗｸﾞ=1のレコードは削除対象なので削除する
+    ' ワークテーブルで自社管理CDが空文字のレコードは削除対象なので削除する
     '-----------------------------------------------------------------------------
 
     'SQL文生成
@@ -1483,7 +1483,7 @@ Function afUpdateJishaKanriCode()
     Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバー名, varchar(20)
     xSql = xSql & "        AND [WM_仕入先自社管理コード].[一時保存ﾌﾗｸﾞ] = 1 "
-    xSql = xSql & "        AND [WM_仕入先自社管理コード].[空欄ﾌﾗｸﾞ] = 1 "
+    xSql = xSql & "        AND [WM_仕入先自社管理コード].[自社管理CD] = '' "
     xSql = xSql & "        AND [WM_仕入先自社管理コード].[仕入先CD] = [M_仕入先自社管理コード].[仕入先CD] "
     xSql = xSql & "        AND [WM_仕入先自社管理コード].[企業CD] = [M_仕入先自社管理コード].[企業CD] "
     xSql = xSql & "        AND [WM_仕入先自社管理コード].[店舗CD] = [M_仕入先自社管理コード].[店舗CD] "
