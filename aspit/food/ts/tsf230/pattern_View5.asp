@@ -269,7 +269,7 @@ Dim xTsvFlg
             </td>
 		</tr>
     <% End If %>
-    <%If apintSeikyusyoSystemSyoninzumiDataTyusyutsuHyoziFlg = "1" AND apModuleUserKigyo_Setting >= 1 Then %>
+    <%If apintSeikyusyoSystemSyoninzumiDataTyusyutsuHyoziFlg = "1" AND apModuleUserKigyo_Setting >= 1 AND apSyoninRoute_Setting >= 1 Then %>
         <tr id="idAreaSeikyusyoTyusyutsu">
 			<td class="cell_header" rowspan="1">
                 <span class="spanDescriptionLink" onclick="cfShowDescription(this, 'TSF230_SeikyusyoSyoninzumi')">

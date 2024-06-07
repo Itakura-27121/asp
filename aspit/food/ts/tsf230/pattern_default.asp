@@ -483,6 +483,11 @@ Sub asMainLogic_ConfigJoken()
 		Exit Sub
 	End If
 
+    'M_承認ﾙｰﾄ データ存在チェック
+    If Not afGetShoninRoute() Then
+        Call cfCloseDatabase
+        Exit Sub
+    End If
 
 	If Right(Session("PROCID"), 1) = "1" Then
 	Else

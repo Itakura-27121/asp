@@ -34,6 +34,7 @@ Dim apstrDefault_KitenDay		'基点日
 Dim apstrDefault_ShimeDay		'締日
 Dim apintDefault_GatsudoFlg		'月度フラグ
 Dim apModuleUserKigyo_Setting '請求書発行システムのモジュールを利用するユーザが存在する企業のユーザ数取得用
+Dim apSyoninRoute_Setting     '承認フロー設定を行ったユーザ数取得用
 
 Dim apintReturnFlg		'--- 戻るﾎﾞﾀﾝ押下ﾌﾗｸﾞ
 
@@ -111,6 +112,9 @@ Sub asDownLoadInitialProcess()
 	End If
     If Trim(CStr(Request("hidModuleUserKigyoSetting"))) <> "" Then
 		apModuleUserKigyo_Setting = Trim(CStr(Request("hidModuleUserKigyoSetting")))
+	End If
+    If Trim(CStr(Request("hidSyoninRouteSetting"))) <> "" Then
+		apSyoninRoute_Setting = Trim(CStr(Request("hidSyoninRouteSetting")))
 	End If
 	
 	apintReturnFlg = Trim(CStr(Request("hidReturnFlg")))
@@ -269,6 +273,12 @@ Sub asDownLoadInitialProcess()
 		        Call cfCloseDatabase
 		        Exit Sub
 	        End If
+
+            'M_承認ﾙｰﾄ データ存在チェック
+            If Not afGetShoninRoute() Then
+                Call cfCloseDatabase
+                Exit Sub
+            End If
 			
 		Case 1	'ダウンロード画面表示時
 			

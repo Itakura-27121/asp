@@ -341,6 +341,7 @@ Dim xDay
 	<input type="hidden" name="hidShimeDay"   value="<%= apstrDefault_ShimeDay%>">
 	<input type="hidden" name="hidGatsudoFlg" value="<%= apintDefault_GatsudoFlg%>">
     <input type="hidden" name="hidModuleUserKigyoSetting" value="<%= apModuleUserKigyo_Setting%>">
+    <input type="hidden" name="hidSyoninRouteSetting"     value="<%= apSyoninRoute_Setting%>">
 	
 	<input type="hidden" name="hidYear"			value="<%= xYear %>">
 	<input type="hidden" name="hidMonth"		value="<%= cfZeroFmt(xMonth,2) %>">
