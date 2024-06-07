@@ -2348,8 +2348,8 @@ Sub asCreateHtml_KigyoSettingSearch()
     <div id="divJishaKanriCodeSearchToggle">
         é©é–ä«óùÉRÅ[Éhåüçı
         <span class="spanPMToggle">
-            <img src="<% cwStr(G_CON_IMG_ICON_TREE_CLOSE) %>" class="img_tree_icon group_0 img_button img_nodisp"/>
-            <img src="<% cwStr(G_CON_IMG_ICON_TREE_OPEN) %>" class="img_tree_icon group_0 img_button " />
+            <img src="<% cwStr(G_CON_IMG_ICON_TREE_CLOSE) %>" id="idImgJishaKanriToggleOpen" class="img_tree_icon img_button img_nodisp"/>
+            <img src="<% cwStr(G_CON_IMG_ICON_TREE_OPEN) %>" id="idImgJishaKanriToggleClose" class="img_tree_icon img_button " />
         </span>
     </div>
 

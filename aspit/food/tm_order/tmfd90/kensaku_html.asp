@@ -294,7 +294,7 @@ Sub asCreateHtml_KigyoSettingLayer()
 %>
 <div id="divKigyoSettingLayer_main" class="PopupWrapper">
     <img src="<% cwStr(G_CON_IMG_BTN_CLOSE_LAYER) %>" alt="•Â‚¶‚é" title="•Â‚¶‚é" class="img_button img_right PopupCloser">
-    <img src="<% cwStr(G_CON_IMG_BTN_SUB_RETURN) %>" alt="–ß‚é" title="–ß‚é" class="img_right img_button displayNone" name="imgCmdBack_JishaKanri">
+    <img src="<% cwStr(G_CON_IMG_BTN_SUB_RETURN) %>" alt="–ß‚é" title="–ß‚é" class="img_right img_button" name="imgCmdBack_JishaKanri">
 	<div class="divTitleBox1 divTitleBox1_ta">
 		<div class="divTitleBox2 divTitleBox2_ta">
             <div class="divTitleBox3">ŽæˆøÝ’è</div>

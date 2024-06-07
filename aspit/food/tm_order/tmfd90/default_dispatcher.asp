@@ -58,7 +58,6 @@ Sub asCreateHtml_Command()
             src="<% cwStr(G_CON_IMG_CMD_JISHA_KANRI_CODE_UPLOAD) %>">
     <% End If %>
 
-    <input type="hidden" id="hidJishaKanriRecordCount" value="<% = apintJishaKanriCodeRecordCount %>" />
     </form>
 </div>
 <%

@@ -789,12 +789,11 @@ Function afUpdateWork_Pagination_Sub(vIdx)
     'SQL文
     xSql = ""
     xSql = xSql & "UPDATE [WM_仕入先自社管理コード] "
-    xSql = xSql & "SET [行番号] = 0 "
     If xJishaKanriCode = "" Or (xJishaKanriCode <> "" And IsNumeric(xJishaKanriCode)) Then
-        xSql = xSql & ",[自社管理CD] = ? "
+        xSql = xSql & "SET [自社管理CD] = ? "
         Call xParameterList.AddVarchar(xJishaKanriCode, 8)        '自社管理CD, varchar(8)
     Else
-        xSql = xSql & ",[自社管理CD] = '' "
+        xSql = xSql & "SET [自社管理CD] = '' "
     End If
     xSql = xSql & "WHERE [作成日時] = ? "
     xSql = xSql & "  AND [SESSIONID] = ? "
@@ -854,7 +853,7 @@ Function afGetWorkDataList()
     Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバー名, varchar(20)
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)     '仕入先CD, numeric(8, 0)
 
-    xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, apintWorkJishaKanriAllCnt, "afGetWorkDataList(kensakuLoad_JishaKanriCodeMeisai.asp)", apstrLogName, agblnDebugMode)
+    xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, apintWorkJishaKanriAllCnt, "afGetWorkDataList(kensakuLoad_JishaKanriCodeMeisai.asp)", apstrLogName, true)
     Select Case xResultCode
     Case SQL_SUCCESS
         apintWorkJishaKanriAllCnt = CLng(apintWorkJishaKanriAllCnt) 
