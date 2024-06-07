@@ -357,7 +357,7 @@ Sub asCreateDLJyokenJavascript()
                 $("#idAreaZigyosyaTorokuNb").hide();
             }
             //請求書システム承認済データ抽出の表示制御
-            if (apResultDLPatternInfo.intSeikyusyoSystemSyoninzumiDataTyusyutsuHyoziFlg == 1 && frmJyoken.hidModuleUserKigyoSetting.value >= 1) {
+            if (apResultDLPatternInfo.intSeikyusyoSystemSyoninzumiDataTyusyutsuHyoziFlg == 1 && frmJyoken.hidModuleUserKigyoSetting.value >= 1 && frmJyoken.hidSyoninRouteSetting.value >= 1) {
                 $("#idAreaSeikyusyoTyusyutsu").show();
             } else {
                 $("#idAreaSeikyusyoTyusyutsu").hide();
@@ -398,7 +398,7 @@ Sub asCreateDLJyokenJavascript()
                 $("#idAreaZigyosyaTorokuNb").hide();
             }
             //請求書システム承認済データ抽出の表示制御
-            if (apResultDLPatternInfo.intSeikyusyoSystemSyoninzumiDataTyusyutsuHyoziFlg == 1 && frmJyoken.hidModuleUserKigyoSetting.value >= 1) {
+            if (apResultDLPatternInfo.intSeikyusyoSystemSyoninzumiDataTyusyutsuHyoziFlg == 1 && frmJyoken.hidModuleUserKigyoSetting.value >= 1 && frmJyoken.hidSyoninRouteSetting.value >= 1) {
                 $("#idAreaSeikyusyoTyusyutsu").show();
             } else {
                 $("#idAreaSeikyusyoTyusyutsu").hide();

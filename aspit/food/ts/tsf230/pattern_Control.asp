@@ -2832,6 +2832,46 @@ Function afGetModuleUserKigyo()
     
 End Function
 
+Function afGetShoninRoute()
+'************************************************************************
+'*  関数名      : Function afGetShoninRoute
+'*  機能概要    : M_承認ﾙｰﾄ必要情報を取得
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 24.4.19  V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 鶴丸
+'************************************************************************
+
+    Dim xSql
+    Dim xParameterList
+    Dim xResultCode
+    
+    afGetShoninRoute = False
+    
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & " SELECT COUNT(*) FROM " & LINK_SERVER_SEIKYU & "[M_承認ﾙｰﾄ] WITH(NOLOCK)"             
+    xSql = xSql & " WHERE [M_承認ﾙｰﾄ].[階層1CD] = ? "
+    xSql = xSql & "   AND [M_承認ﾙｰﾄ].[利用者区分] = 3 "
+    Call xParameterList.AddNumeric(Session("wk_ComCd"),8,0)   '企業CD  
+    
+    xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, apSyoninRoute_Setting, "afGetShoninRoute(pattern_Control.asp)", P_CON_LOG_NAME, apblnDegugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+
+    Case Else
+        'SQL_NG
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+
+    Set xParameterList = Nothing
+
+    afGetShoninRoute = True
+    
+End Function  
+
 Function afCompareToDisabled(vValue1, vValue2)
 '************************************************************************
 '*  関数名      : Function cfCompareToChecked
