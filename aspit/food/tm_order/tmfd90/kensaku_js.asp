@@ -4617,15 +4617,10 @@ function asJishaKanriCodeCsvDownload(vFlg){
     <% 'CSVダウンロード用値を渡す' %>
     if (vFlg) {
         $("#hidKigyoCd_download").val("");
+        frmJishaKanriCodeCsvDownload.submit();
     } else {
-        asJishaKanriSettingMeisaiSearch(<%=P_CON_IDX_JISHAKANRICODE_AJAX_DOWNLOAD%>);
-        $("#hidKigyoCd_download").val($("#lngSelectedKigyoCode").val());
-        $("#hidTenpoCd_download").val($("#idTenpoSelector").val());
-        $("#hidBumonCd_download").val($("#idBumonSelector").val());
-        $("#hidCreateDateTime_download").val($("#hidStrJishKanriSettingWorkCreateDate").val());
-    }
-
-    frmJishaKanriCodeCsvDownload.submit();
+        asJishaKanriCodeMeisaiDownLoad();
+    } 
 }
 
 <%'
@@ -4644,7 +4639,7 @@ function asJishaKanriCodeMeisaiDownLoad() {
     apJishaKanriCodeSettingKensakuParameter = cfCreateParameterObj("frmJishaKanriSearch");
     var xDataMap = apJishaKanriCodeSettingKensakuParameter.getDataMap();
     xDataMap["intAjaxMode"] = <%=P_CON_IDX_JISHAKANRICODE_AJAX_DOWNLOAD%>;
-    asDebugShowMap(xDataMap, "asJishaKanriSettingMeisaiSearch")
+    asDebugShowMap(xDataMap, "asJishaKanriCodeMeisaiDownLoad")
     <%' Ajax実行 '%>
     csAspitLoad({
         selector   : "#divJishaKanriCodeSettingLayerMeisaiArea"
@@ -4652,13 +4647,19 @@ function asJishaKanriCodeMeisaiDownLoad() {
         ,url        : "../tmfd90/kensakuLoad_jishaKanriCode.asp"
         ,data       : xDataMap
         ,procid     : PROCID
-        ,success    : function(responseText, textStatus, jqXHR) {
-            asJishaKanriCodeCsvDownload(false);
+        ,success    : function(json, textStatus, jqXHR) {
+            if ($("#hidDownloadMeisaiResult").val() == <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>) {
+                $("#hidKigyoCd_download").val($("#lngSelectedKigyoCode").val());
+                $("#hidTenpoCd_download").val($("#idTenpoSelector").val());
+                $("#hidBumonCd_download").val($("#idBumonSelector").val());
+                $("#hidCreateDateTime_download").val($("#hidStrJishKanriSettingWorkCreateDate").val());
+                frmJishaKanriCodeCsvDownload.submit();
+            }
         }
-        ,error      : function(responseText, textStatus, jqXHR) {
+        ,error      : function(json, textStatus, jqXHR) {
             asShowMessage_JishaKanriCodeSetting("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG) %>");
         }
-        ,complete   : function(responseText, textStatus, jqXHR) {
+        ,complete   : function(json, textStatus, jqXHR) {     
             afAjaxWaitHide();
         }
     });

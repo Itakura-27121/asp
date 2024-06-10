@@ -16,7 +16,7 @@ Response.Clear()
 '*  備考        : 
 '*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
 '************************************************************************
-    Dim aplngShoriMode '1:検索実行 2:ページネーション 3:一時保存処理
+    Dim aplngShoriMode '1:検索実行 2:ページネーション 3:一時保存処理 4:明細ダウンロード
     Dim apstrLogName
 
     '明細用変数
@@ -95,7 +95,7 @@ Response.Clear()
         Case P_CON_IDX_JISHAKANRICODE_AJAX_TEMPSAVE
             Call asCreateJSON()
         Case P_CON_IDX_JISHAKANRICODE_AJAX_DOWNLOAD
-            Call asCreateJSON()
+            %><input type="hidden" id="hidDownloadMeisaiResult" value="<%=aplngResultCode%>" /><%
     End Select
 
     Set apRequestDataMap = Nothing
