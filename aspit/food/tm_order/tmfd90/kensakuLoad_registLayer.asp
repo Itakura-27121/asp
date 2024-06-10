@@ -11,9 +11,13 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/common_js.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/common.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/tenpo/TenpoSelect_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/tenpo/TenpoSearch_js.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/tenpo/TenpoSelect.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/tenpo/TenpoSearch.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/bumon/BumonSelect.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/bumon/BumonSelect_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/bumon/BumonSearch.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/bumon/BumonSearch_js.asp"-->
 <%
 Response.Clear()
 '************************************************************************
@@ -2354,7 +2358,7 @@ Sub asCreateHtml_KigyoSettingSearch()
     </div>
 
     <form id="frmJishaKanriSearch">
-        <table id="tblJishaKanriCodeSearch" class="tbl_radius tbl_shadow tbl_border group_0">
+        <table id="tblJishaKanriCodeSearch" class="tbl_radius tbl_shadow tbl_border">
             <tr>
                 <td class="cell_header" style="width:120px">
                     •\¦Œ”

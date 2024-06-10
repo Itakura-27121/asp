@@ -34,13 +34,6 @@ Sub asCreateJavascriptHtml_Kensaku()
     '企業セレクト・検索レイヤを使用
     Call csIncludeKigyoSelectHeader_Shiiresaki("strKigyoCd", agblnDebugMode)
     Call csIncludeKigyoSearchHeader_Shiiresaki(True, agblnDebugMode)
-    '店舗セレクト・検索レイヤを使用
-    Call csIncludeTenpoSelectHeader_Shiiresaki("idTenpoSelector", agblnDebugMode)
-    Call csIncludeTenpoSearchHeader_Shiiresaki(True, agblnDebugMode)
-    '部門セレクトを使用
-    Call csIncludeBumonSelectHeader_Shiiresaki("idBumonSelector", agblnDebugMode)
-    Call csIncludeBumonSelectHeader_Shiiresaki(True, agblnDebugMode)
-
     '銀行セレクト・検索レイヤを使用
     Call csIncludeJavaScript_BankSelect()
     Call csIncludeJavaScript_BankSearch()
@@ -276,16 +269,15 @@ $(function(){
                 asJishaKanriCodeSettingSearchInitialize();
                 break;
             case "imgJishaKanriCodeSettingSearch":    <%' 『検索』（自社管理コード設定レイヤ・ボタン） '%>
-
-                //if(asGet_JishaKanriCodeSettingMeisaiModify()) {
-                //    if (!confirm(MSG_COMF010)) {
-                //        break;
-                //    }
-                //} else {
-                asJishaKanriSettingMeisaiSearch($("#lngSelectedKigyoCode").val());
-                //}
-                break;
-                
+                if (asGet_JishaKanriCodeSettingMeisaiModify()) {
+                    if (confirm(MSG_COMF010)) {
+                        asJishaKanriSettingMeisaiSearch(<%=P_CON_IDX_JISHAKANRICODE_AJAX_SEARCH%>);
+                        break;
+                    }
+                } else {
+                    asJishaKanriSettingMeisaiSearch(<%=P_CON_IDX_JISHAKANRICODE_AJAX_SEARCH%>);
+                }
+                break;             
             case "imgKigyoSettingSakiEditNameShow":    <%'『編集』（取引設定レイヤ_請求先情報タブ・表示企業名称編集ボタン） '%>
                 <%'表示企業名称の制御'%>
                 asToggleKigyoSettingSakiEditName(true);
@@ -4304,7 +4296,7 @@ function asJishaKanriSettingMeisaiSearch() {
     <%'パラメータ取得 '%>
     apJishaKanriCodeSettingKensakuParameter = cfCreateParameterObj("frmJishaKanriSearch");
     var xDataMap = apJishaKanriCodeSettingKensakuParameter.getDataMap();
-    xDataMap["intAjaxMode"] = "1";
+    xDataMap["intAjaxMode"] = <%=P_CON_IDX_JISHAKANRICODE_AJAX_SEARCH%>;
     asDebugShowMap(xDataMap, "asJishaKanriSettingMeisaiSearch")
     <%' Ajax実行 '%>
     csAspitLoad({
@@ -4327,7 +4319,6 @@ function asJishaKanriSettingMeisaiSearch_success(responseText, textStatus, jqXHR
             <%'自社管理コード検索条件の表示制御'%>
             asToggle_JishaKanriCodeSetting(true);
             $("#idMessageBlock_JishaKanriCodeSetting").hide();
-
             $("#idImgJishaCodeTempSave").show();
 
             break;
@@ -4442,7 +4433,7 @@ function asReDisplay_JishaKanriCodeSettingMeisaiSearch(vObj) {
     xDataMap["lngJishaKanriCodeSettingDisplayCount"] = $("#hidJishaKanriCodeSettingDisplayCount").val();
     xDataMap["lngJishaKanriCodeSettingCurrentPage"] = $("#lngJishaKanriCodeSettingCurrentPage").val();
     xDataMap["strJishaKanriCodeSettingWorkCreateDate"] = $("#hidStrJishKanriSettingWorkCreateDate").val();
-    xDataMap["intAjaxMode"] = "2";
+    xDataMap["intAjaxMode"] = <%=P_CON_IDX_JISHAKANRICODE_AJAX_PAGINATION%>;
     asDebugShowMap(xDataMap, "asReDisplay_MeisaiSearch");
     <%' 明細の検索条件部以外をクリア '%>
     $("#divResult_JishaKanriCodeSettingMeisaiSearch").html("");
@@ -4539,7 +4530,7 @@ function asInsert_TempJishaKanriCodeSetting() {
     asConsoleLog("パラメータ取得");
     apJishaKanriCodeSettingKensakuParameter = cfCreateParameterObj("frmJishaKanriSearch");
     var xDataMap = apJishaKanriCodeSettingKensakuParameter.getDataMap();
-    xDataMap["intAjaxMode"] = "3";
+    xDataMap["intAjaxMode"] = <%=P_CON_IDX_JISHAKANRICODE_AJAX_TEMPSAVE%>;
     asConsoleLog("パラメータ取得完了");
     asDebugShowMap(xDataMap, "asInsert_TempJishaKanriCodeSetting");
     asConsoleLog("Ajax実行");
@@ -4618,18 +4609,59 @@ function asShowMessage_JishaKanriSetting(vMessage) {
 %>
 function asJishaKanriCodeCsvDownload(vFlg){
 
+    if (vFlg && $("#hidJishaKanriCodeRecordCount").val() - 0 === 0) {
+        alert("自社管理コードの設定が存在しません");
+        return false;
+    }
+
     <% 'CSVダウンロード用値を渡す' %>
     if (vFlg) {
         $("#hidKigyoCd_download").val("");
     } else {
+        asJishaKanriSettingMeisaiSearch(<%=P_CON_IDX_JISHAKANRICODE_AJAX_DOWNLOAD%>);
         $("#hidKigyoCd_download").val($("#lngSelectedKigyoCode").val());
+        $("#hidTenpoCd_download").val($("#idTenpoSelector").val());
+        $("#hidBumonCd_download").val($("#idBumonSelector").val());
+        $("#hidCreateDateTime_download").val($("#hidStrJishKanriSettingWorkCreateDate").val());
     }
-    $("#hidTenpoCd_download").val($("#idTenpoSelector").val());
-    $("#hidBumonCd_download").val($("#idBumonSelector").val());
 
     frmJishaKanriCodeCsvDownload.submit();
-    return true;
+}
 
+<%'
+'************************************************************************
+'*  JS関数名    : asJishaKanriCodeMeisaiDownLoad
+'*  機能概要    : 自社管理コード明細ダウンロード実行(ajax)
+'*  引数        : 無し
+'*  備考        : 無し
+'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
+'************************************************************************
+%>
+function asJishaKanriCodeMeisaiDownLoad() {
+    <%' ajaxWait画像を表示 '%>
+    afAjaxWaitShow();
+    <%'パラメータ取得 '%>
+    apJishaKanriCodeSettingKensakuParameter = cfCreateParameterObj("frmJishaKanriSearch");
+    var xDataMap = apJishaKanriCodeSettingKensakuParameter.getDataMap();
+    xDataMap["intAjaxMode"] = <%=P_CON_IDX_JISHAKANRICODE_AJAX_DOWNLOAD%>;
+    asDebugShowMap(xDataMap, "asJishaKanriSettingMeisaiSearch")
+    <%' Ajax実行 '%>
+    csAspitLoad({
+        selector   : "#divJishaKanriCodeSettingLayerMeisaiArea"
+        ,name       : "asJishaKanriCodeMeisaiDownLoad"
+        ,url        : "../tmfd90/kensakuLoad_jishaKanriCode.asp"
+        ,data       : xDataMap
+        ,procid     : PROCID
+        ,success    : function(responseText, textStatus, jqXHR) {
+            asJishaKanriCodeCsvDownload(false);
+        }
+        ,error      : function(responseText, textStatus, jqXHR) {
+            asShowMessage_JishaKanriCodeSetting("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG) %>");
+        }
+        ,complete   : function(responseText, textStatus, jqXHR) {
+            afAjaxWaitHide();
+        }
+    });
 }
 
 <%'

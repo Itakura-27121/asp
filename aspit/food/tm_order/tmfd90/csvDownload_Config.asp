@@ -15,10 +15,12 @@ Sub asExecute_DownloadData()
     Dim xKigyoCode
     Dim xTenpoCode
     Dim xBumonCode
+    DIm xCreateDateTime
 
     xKigyoCode = apRequestDataMap.GetLng("hidKigyoCd_download", 0)
     xTenpoCode = apRequestDataMap.GetLng("hidTenpoCd_download", 0)
     xBumonCode = apRequestDataMap.GetLng("hidBumonCd_download", 0)
+    xCreateDateTime = apRequestDataMap.GetStr("hidCreateDateTime_download")
 
 	'--------------------------------------------------------
 	' セッションチェック
@@ -46,14 +48,20 @@ Sub asExecute_DownloadData()
     xSql = xSql & "    , [店舗CD] "
     xSql = xSql & "    , [部門CD] "
     xSql = xSql & "    , [自社管理CD] "
-    xSql = xSql & "FROM [M_仕入先自社管理コード] WITH (NOLOCK) "
-    xSql = xSql & "WHERE "
-    xSql = xSql & "    [仕入先CD] = ? "
+    If xCreateDateTime <> "" Then
+        xSql = xSql & "FROM [WM_仕入先自社管理コード] WITH (NOLOCK) "
+    Else
+        xSql = xSql & "FROM [M_仕入先自社管理コード] WITH (NOLOCK) "
+    End If
+
+    xSql = xSql & "WHERE [仕入先CD] = ? "
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)   '仕入先CD, numeric(8, 0)
-    '企業CD指定無し時はコマンドボタンによるダウンロード
-    If xKigyoCode > 0 Then
-        xSql = xSql & "AND [企業CD] = ? "
-        Call xParameterList.AddNumeric(xKigyoCode,8,0)  '企業CD, numeric(8, 0)
+
+    If xCreateDateTime <> "" Then
+        If xKigyoCode > 0 Then
+            xSql = xSql & "AND [企業CD] = ? "
+            Call xParameterList.AddNumeric(xKigyoCode,8,0)  '企業CD, numeric(8, 0)
+        End If
         If xTenpoCode > 0 Then
             xSql = xSql & "AND [店舗CD] = ? "
             Call xParameterList.AddNumeric(xTenpoCode,8,0)  '店舗CD, numeric(8, 0)
@@ -62,6 +70,13 @@ Sub asExecute_DownloadData()
             xSql = xSql & "AND [部門CD] = ? "
             Call xParameterList.AddNumeric(xBumonCode,4,0)  '部門CD, numeric(4, 0)
         End If
+        xSql = xSql & "AND [作成日時] = ? "
+        xSql = xSql & "AND [SESSIONID] = ? "
+        xSql = xSql & "AND [サーバー名] = ? "
+        Call xParameterList.AddVarchar(xCreateDateTime, 19)       '作成日時, varchar(19)
+        Call xParameterList.AddVarchar(Session.SessionID, 20)         'SESSIONID, varchar(20)
+        Call xParameterList.AddVarchar(apstrServerName, 20)           'サーバー名, varchar(20)
+        xSql = xSql & "AND [一時保存ﾌﾗｸﾞ] = 0 "
     End If
     xSql = xSql & "ORDER BY "
     xSql = xSql & "    [企業CD] "

@@ -403,6 +403,11 @@ Const P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON = 1
 Const P_CON_EIGYOSHO_SETTING_CHECK_ALL_ON = 1                    ' 「全ての営業所」選択_あり
 
 '【自社管理コード設定レイヤ】
+Const P_CON_IDX_JISHAKANRICODE_AJAX_SEARCH           = 1   '検索実行
+Const P_CON_IDX_JISHAKANRICODE_AJAX_PAGINATION       = 2   'ページネーション
+Const P_CON_IDX_JISHAKANRICODE_AJAX_TEMPSAVE         = 3   '一時保存
+Const P_CON_IDX_JISHAKANRICODE_AJAX_DOWNLOAD         = 4   'レイヤ内ダウンロードボタン
+
 'テーブルカラム用
 Const P_CON_IDX_JISHAKANRICODE_SETTING_KIGYOCD       = 0   '企業CD
 Const P_CON_IDX_JISHAKANRICODE_SETTING_TENPOCD       = 1   '店舗CD
