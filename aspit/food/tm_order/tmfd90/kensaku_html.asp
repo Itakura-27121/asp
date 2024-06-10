@@ -206,12 +206,14 @@ Call asCreateHtml_Common_Message
 '--------------------------------------------------
 '企業検索レイヤー用
 Call csCreateKigyoSearchLayerHtml_Shiiresaki(True)
-'店舗検索レイヤー用
-Call csCreateTenpoSearchLayerHtml_Shiiresaki(True)
 '銀行検索レイヤ用
 Call csCreateLayerHtml_BankSearch()
 '銀行支店検索レイヤ用
 Call csCreateLayerHtml_BankBranchSearch()
+'店舗検索レイヤー用
+Call csCreateTenpoSearchLayerHtml_Shiiresaki(True)
+'部門検索レイヤー用
+Call csCreateBumonSearchLayerHtml_Param(True)
 
 '--------------------------------------------------
 ' 新規登録レイヤ
