@@ -7,13 +7,22 @@ Response.Charset = "Shift_JIS"
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tmfd90/include_ajax.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/vbs_html.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/common.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/common_js.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/common.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/kigyo/KigyoSelect_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/kigyo/KigyoSearch_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/kigyo/KigyoSelect.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/kigyo/KigyoSearch.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/tenpo/TenpoSelect_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/tenpo/TenpoSearch_js.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/tenpo/TenpoSelect.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/tenpo/TenpoSearch.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/bumon/BumonSelect.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/bumon/BumonSelect_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/bumon/BumonSearch.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/bumon/BumonSearch_js.asp"-->
 <%
 Response.Clear()
 '************************************************************************
@@ -2350,13 +2359,20 @@ Sub asCreateHtml_KigyoSettingSearch()
     <div id="divJishaKanriCodeSearchToggle">
         自社管理コード検索
         <span class="spanPMToggle">
-            <img src="<% cwStr(G_CON_IMG_ICON_TREE_CLOSE) %>" class="img_tree_icon group_0 img_button img_nodisp"/>
-            <img src="<% cwStr(G_CON_IMG_ICON_TREE_OPEN) %>" class="img_tree_icon group_0 img_button " />
+            <img src="<% cwStr(G_CON_IMG_ICON_TREE_CLOSE) %>" id="idImgJishaKanriToggleOpen" class="img_tree_icon img_button img_nodisp"/>
+            <img src="<% cwStr(G_CON_IMG_ICON_TREE_OPEN) %>" id="idImgJishaKanriToggleClose" class="img_tree_icon img_button " />
         </span>
     </div>
 
     <form id="frmJishaKanriSearch">
-        <table id="tblJishaKanriCodeSearch" class="tbl_radius tbl_shadow tbl_border group_0">
+        <%'店舗・部門セレクトボックス用で非表示の企業セレクトボックスを配置 %>
+        <div style="display:none">
+            <select id="idKigyoSelector"></select>
+            <input type="hidden" id="idKigyoSelector_InitValue"     value="<%= aplngSelectedKigyoCode %>">
+            <input type="hidden" id="idKigyoSelector_FlagNoSelect"  value="0">
+            <input type="hidden" id="idKigyoSelector_ValueType"     value="0">
+        </div>
+        <table id="tblJishaKanriCodeSearch" class="tbl_radius tbl_shadow tbl_border">
             <tr>
                 <td class="cell_header" style="width:120px">
                     表示件数
@@ -2364,32 +2380,34 @@ Sub asCreateHtml_KigyoSettingSearch()
                 <td colspan="3" class="cell_field">
                     <select id="lngJishaKanriCodeSettingDisplayCount" class="selNum3">
                     <% For xIdx = 0 To UBound(aparrJishaKanriCodeSearchMaxCount) %>
-                        <option value="<% cwStr(aparrJishaKanriCodeSearchMaxCount(xIdx)) %>" <%If xIdx = 1 Then%>selected<%End If%>> <% cwStr(aparrEigyoshoSearchMaxCount(xIdx)) %></option>
+                        <option value="<% cwStr(aparrJishaKanriCodeSearchMaxCount(xIdx)) %>"><% cwStr(aparrJishaKanriCodeSearchMaxCount(xIdx)) %></option>
                     <% Next %>
                     </select>
                     件
                 </td>
             </tr>
             <tr>
-                <td class="cell_header_search TenpoSearchAreaOpener_Shiiresaki searchArea_jishaKanri" nowrap>
+                <td class="cell_header_search TenpoSearchAreaOpenerSecond_Shiiresaki" nowrap>
                     店舗名
                     <img src="<%=G_CON_IMG_ICON_SEARCH_GLASS%>" class="imgSearchGrass"/>
                     <input type="hidden" class="Id_SelectBox" value="idTenpoSelector" />
                     <input type="hidden" class="LayerTop" value="" />
-                    <input type="hidden" class="LayerLeft" value="350" />
+                    <input type="hidden" class="LayerLeft" value="50" />
                 </td>
                 <td class="cell_field" style="padding:3px; width:205px;">
-                    <input type="hidden" id="idKigyoSelector" value="<% = aplngSelectedKigyoCode %>" />
                     <select id="idTenpoSelector" name="selTenpo" class="sel_100per"></select>
                     <input type="hidden" id="idTenpoSelector_InitValue"         value="0">
                     <input type="hidden" id="idTenpoSelector_FlagNoSelect"      value="1">
                     <input type="hidden" id="idTenpoSelector_ValueType"         value="<% = G_CON_S_TENPO_SELECT_VALUE_TYPE_CODE %>">
-                    <input type="hidden" id="idTenpoSelector_IdKigyoSelect"     value="idKigyoSelector">
                     <input type="hidden" id="idTenpoSelector_NoSelectLabelType" value="<% cwStr(G_CON_NOSELECT_LABEL_TYPE_EVERY_TENPO) %>">
+                    <input type="hidden" id="idTenpoSelector_IdKigyoSelect"     value="idKigyoSelector">
                 </td>
-                <td class="cell_header_search BumonSearchAreaOpener searchArea_jishaKanri">
+                <td class="cell_header_search BumonSearchAreaOpenerSecond">
                     部門名
-                    <img src="<% cwStr(G_CON_IMG_ICON_SEARCH_GLASS)%>" class="imgSearchGrass">
+                    <img src="<%=G_CON_IMG_ICON_SEARCH_GLASS%>" class="imgSearchGrass"/>
+                    <input type="hidden" class="Id_SelectBox" value="idBumonSelector" />
+                    <input type="hidden" class="LayerTop" value="" />
+                    <input type="hidden" class="LayerLeft" value="50" />
                 </td>
                 <td class="cell_field" style="padding:3px; width:205px;">
                     <select id="idBumonSelector" name="selBumon" class="sel_100per">
@@ -2405,9 +2423,11 @@ Sub asCreateHtml_KigyoSettingSearch()
                 </td>
             </tr>
             <%'店舗・部門のセレクト・検索レイヤを使用
+            Call csIncludeKigyoSelectHeader_Shiiresaki("idKigyoSelector", agblnDebugMode)
             Call csIncludeTenpoSelectHeader_Shiiresaki("idTenpoSelector", agblnDebugMode)
-            'Call csIncludeTenpoSearchHeader_Shiiresaki(True , agblnDebugMode)
+            Call csIncludeTenpoSearchHeader_Shiiresaki(True , agblnDebugMode)
             Call csIncludeBumonSelectHeader_Shiiresaki("idBumonSelector", agblnDebugMode)
+            'Call csIncludeBumonSearchHeader_Param(True , agblnDebugMode)
             %>      
         </table>
 
@@ -2433,6 +2453,7 @@ Sub asCreateHtml_KigyoSettingSearch()
         </div>
         <input type="hidden" id="hidLngSelectedKigyoCode_JishaKanri" value="<% cwStr(aplngSelectedKigyoCode) %>" />
         <input type="hidden" id="hidStrJishKanriSettingWorkCreateDate" value="<% cwStr(apstrWorkCreateDate) %>" />
+
     </form>
     </div>
         <%'レイヤ用メッセージ領域'%>

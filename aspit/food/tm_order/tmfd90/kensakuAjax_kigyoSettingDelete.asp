@@ -124,7 +124,6 @@ Function afMainTransLogic()
         Exit Function
     End If
 
-
     aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
     
     afMainTransLogic = True
@@ -293,15 +292,15 @@ Function afDeleteJishaKanriCode()
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)     '仕入先CD, numeric(8, 0)
 
     'SQL実行
-    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afDeleteJishaKanriCode(afDeleteJishaKanriCode.asp):削除対象レコードの削除", agstrLogName, agblnDebugMode)
+    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afDeleteJishaKanriCode(kensakuAjax_kigyoSettingDelete.asp):削除対象レコードの削除", agstrLogName, agblnDebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
     Case Else
         'SQL_NG
         If cfSystemRetryPossible(xResultCode) Then
-            apstrMessage = MSG_ERR001
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
         Else
-            apstrMessage = MSG_ERR057
+            aplngResultCode = G_CON_RESULT_CODE_NG
         End If
         Exit Function
     End Select
@@ -319,6 +318,7 @@ Sub asCreateJSON()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
     Dim xMessage
     Select Case aplngResultCode
@@ -337,6 +337,7 @@ Sub asCreateJSON()
 {
  "lngResultCode"    : <% cwStr(aplngResultCode) %>
 ,"strResultMessage" : "<% Response.Write xMessage %>"
+,"lngJishaKanriCodeCount" : <% cwStr(apintJishaKanriCodeRecordCount) %>
 }
 <%
 End Sub

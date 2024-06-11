@@ -81,11 +81,6 @@ Sub asInitialize_IsDisplayCommandButton()
         Call cfCloseDatabase
         Exit Sub
     End If
-
-    If Not afSelectJishaKanriCodeRecordCount() Then
-        Call cfCloseDatabase
-        Exit Sub
-    End If   
         
     'DB接続解除
     Call cfCloseDatabase
@@ -131,47 +126,6 @@ Function afCheckExistJishaKanriCodeUseFlg()
     End Select
 
     afCheckExistJishaKanriCodeUseFlg = True
-
-    Set xParameterList = Nothing
-
-End Function
-
-Function afSelectJishaKanriCodeRecordCount()
-'************************************************************************
-'*  関数名      : Function afSelectJishaKanriCodeRecordCount
-'*  機能概要    : 自社管理コードのレコード数を確認
-'*  引数        : 
-'*  戻り値      : True:正常時、False:異常時
-'*  備考        :
-'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
-'************************************************************************
-    Dim xSql
-    Dim xParameterList
-    Dim xResultCode
-    
-    apintJishaKanriCodeRecordCount = 0
-    afSelectJishaKanriCodeRecordCount = False
-
-    Set xParameterList = New ParameterList
-    'SQL文
-    xSql = ""
-    xSql = xSql & "SELECT COUNT(*) "
-    xSql = xSql & "FROM [M_仕入先自社管理コード] WITH (NOLOCK) "
-    xSql = xSql & "WHERE [仕入先CD] = ? "
-    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)   '仕入先CD, numeric(8, 0)
-
-    xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, apintJishaKanriCodeRecordCount, "afGetShiiresakiEigyousyoCount(kensakuAjax_registLayer.asp)", agstrLogName, agblnDebugMode)
-    Select Case xResultCode
-    Case SQL_SUCCESS
-        apintJishaKanriCodeRecordCount = CLng(apintJishaKanriCodeRecordCount) 
-    Case Else
-        'SQL_NG
-        aplngResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
-        Set xParameterList = Nothing
-        Exit Function
-    End Select
-
-    afSelectJishaKanriCodeRecordCount = True
 
     Set xParameterList = Nothing
 

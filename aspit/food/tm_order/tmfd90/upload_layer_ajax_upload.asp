@@ -395,7 +395,7 @@ Sub asUploadFileCommonCheck(vHeaderKbn, vintRowCount, vstrTarget, rErrCnt)
 
     If Len(CStr(vstrTarget)) > 4 Then
         'ïâêî¡™Ø∏éûÇÃCLngïœä∑µ∞ ﬁ∞Ã€∞ëŒçÙ
-        xFormatNm = Right(CStr(xContentList(i)), Len(Left(CStr(vstrTarget), 4)))
+        xFormatNm = Right(CStr(vstrTarget), Len(Left(CStr(vstrTarget), 4)))
     Else
         xFormatNm = vstrTarget
     End If
@@ -613,7 +613,7 @@ Function afExistTenpoCode(vKigyoCd, vTenpoCd, vBumonCd)
     Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  'äÈã∆CD   numeric(8, 0)
     xSql = xSql & "  AND EXISTS ( "
     xSql = xSql & "     SELECT * FROM ( "
-    xSql = xSql & cfGetSelectedTenpoSubQuery_Param(0, aplngLogonShiiresakiCd, Session("LogonID"), G_CON_TENPO_KBN_ALL, apstrKitenDay, vKigyoCd, "0", xParameterList)
+    xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE2(aplngMstReferType, "0", aplngLogonShiiresakiCd, aplngLogonEigyoshoCd, aplngTenpoKbn, "0000/00/00", vKigyoCd, "0", xParameterList, "0")
     xSql = xSql & "     ) AS TMP_ìXï‹"
     xSql = xSql & "     WHERE TMP_ìXï‹.[ìXï‹CD] = ? "
     Call xParameterList.AddNumeric(vTenpoCd, 8, 0)                  'ìXï‹CD   numeric(8, 0)
@@ -679,7 +679,7 @@ Function afExistBumonCode(vKigyoCd, vTenpoCd, vBumonCd)
     Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  'äÈã∆CD   numeric(8, 0)
     xSql = xSql & "  AND EXISTS ( "
     xSql = xSql & "     SELECT * FROM ( "
-    xSql = xSql & cfGetSelectedTenpoSubQuery_Param(0, aplngLogonShiiresakiCd, Session("LogonID"), G_CON_TENPO_KBN_ALL, apstrKitenDay, vKigyoCd, "0", xParameterList)
+    xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE2(aplngMstReferType, "0", aplngLogonShiiresakiCd, aplngLogonEigyoshoCd, aplngTenpoKbn, "0000/00/00", vKigyoCd, "0", xParameterList, "0")
     xSql = xSql & "     ) AS TMP_ìXï‹"
     xSql = xSql & "     WHERE TMP_ìXï‹.[ìXï‹CD] = ? "
     Call xParameterList.AddNumeric(vTenpoCd, 8, 0)                  'ìXï‹CD   numeric(8, 0)

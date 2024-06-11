@@ -173,7 +173,7 @@ Sub asCreateHtml_Kensaku()
     <input type="hidden" id="idSelect_Common_LogonShiiresakiCd" value="<% cwStr(aplngLogonShiiresakiCd) %>" />
     <input type="hidden" id="idSelect_Common_LogonEigyoshoCd"   value="<% cwStr(aplngLogonEigyoshoCd) %>" />
     <input type="hidden" id="idSelect_Common_TenpoKubun"        value="<% cwStr(aplngTenpoKbn) %>" />
-    <input type="hidden" id="idSelect_Common_KitenDay"          value="<% cwStr(apstrKitenDay) %>" />
+    <input type="hidden" id="idSelect_Common_KitenDay"          value="0000/00/00" />
     <input type="hidden" id="idSelect_Common_FormId"            aspitignore="true" value="frmKensaku" />
     <input type="hidden" id="idSelect_Common_Func_AjaxWaitShow" aspitignore="true" value="afAjaxWaitShow" />
     <input type="hidden" id="idSelect_Common_Func_AjaxWaitHide" aspitignore="true" value="afAjaxWaitHide" />
@@ -206,12 +206,14 @@ Call asCreateHtml_Common_Message
 '--------------------------------------------------
 '企業検索レイヤー用
 Call csCreateKigyoSearchLayerHtml_Shiiresaki(True)
-'店舗検索レイヤー用
-Call csCreateTenpoSearchLayerHtml_Shiiresaki(True)
 '銀行検索レイヤ用
 Call csCreateLayerHtml_BankSearch()
 '銀行支店検索レイヤ用
 Call csCreateLayerHtml_BankBranchSearch()
+'店舗検索レイヤー用
+Call csCreateTenpoSearchLayerHtml_Shiiresaki(True)
+'部門検索レイヤー用
+Call csCreateBumonSearchLayerHtml_Param(True)
 
 '--------------------------------------------------
 ' 新規登録レイヤ
@@ -237,11 +239,6 @@ Call asCreateHtml_EigyoshoInfoSettingLayer()
 ' 営業所設定レイヤ
 '--------------------------------------------------
 Call asCreateHtml_EigyoshoSettingLayer()
-
-'--------------------------------------------------
-' 自社管理コード設定レイヤ
-'--------------------------------------------------
-Call asCreateHtml_JishaKanriCodeSettingLayer()
 
 '--------------------------------------------------
 ' 自社管理コードダウンロード用フォーム
@@ -294,7 +291,7 @@ Sub asCreateHtml_KigyoSettingLayer()
 %>
 <div id="divKigyoSettingLayer_main" class="PopupWrapper">
     <img src="<% cwStr(G_CON_IMG_BTN_CLOSE_LAYER) %>" alt="閉じる" title="閉じる" class="img_button img_right PopupCloser">
-    <img src="<% cwStr(G_CON_IMG_BTN_SUB_RETURN) %>" alt="戻る" title="戻る" class="img_right img_button displayNone" name="imgCmdBack_JishaKanri">
+    <img src="<% cwStr(G_CON_IMG_BTN_SUB_RETURN) %>" alt="戻る" title="戻る" class="img_right img_button" name="imgCmdBack_JishaKanri">
 	<div class="divTitleBox1 divTitleBox1_ta">
 		<div class="divTitleBox2 divTitleBox2_ta">
             <div class="divTitleBox3">取引設定</div>
@@ -367,34 +364,6 @@ Sub asCreateHtml_EigyoshoSettingLayer()
 
 <%
 End Sub
-
-Sub asCreateHtml_JishaKanriCodeSettingLayer()
-'************************************************************************
-'*  関数名      : Sub asCreateHtml_JishaKanriCodeSettingLayer()
-'*  機能概要    : 自社管理コード設定レイヤのHTMLを出力する
-'*  引数        : 無し
-'*  備考        : 
-'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
-'************************************************************************
-%>
-<div id="divJishaKanriCodeSettingLayer" class="PopupWrapper">
-    <img src="<% cwStr(G_CON_IMG_BTN_CLOSE_LAYER) %>" alt="閉じる" title="閉じる" class="img_button img_right PopupCloserSecond">
-	<div class="divTitleBox1 divTitleBox1_ta">
-		<div class="divTitleBox2 divTitleBox2_ta">
-            <div class="divTitleBox3">自社管理コード設定</div>
-        </div>
-    </div>
-    <%'レイヤ用メッセージ領域'%>
-    <div id="idMessageBlock_JishaKanriCodeSetting" class="nodisp messageBlock" style="width:100%; padding: 20px 20px 0px 200px;">
-        <div id="spanMessage_JishaKanriCodeSetting" class="forMessage"></div>
-    </div>
-    <%'レイヤメイン領域'%>
-    <div id="divJishaKanriCode_Setting" style="margin-top: 10px;"></div>
-</div>
-
-<%
-End Sub
-
 
 Sub asCreateHtml_KensakuInsertLayer()
 '************************************************************************
@@ -518,11 +487,10 @@ Sub asCreateHtml_JishaKanriCodeDownloadForm()
 	<%'セッションチェック用hidden項目%>
 	<%Call csSessionCheck_hiddenHtml()%>
     <input type="hidden" id="hidShoriModeCSV" name="hidShoriModeCSV" value="<% cwStr(P_CON_SHORI_MODE_CSV_DOWNLOAD) %>">
-	<input type="hidden" name="hidShiireCd_download" id="hidShiireCd_download" value="<% =aplngLogonShiiresakiCd %>" />
 	<input type="hidden" name="hidKigyoCd_download" id="hidKigyoCd_download" value="" />
 	<input type="hidden" name="hidTenpoCd_download" id="hidTenpoCd_download" value="" />
 	<input type="hidden" name="hidBumonCd_download" id="hidBumonCd_download" value="" />
-	<input type="hidden" name="hidLogName"	  id="hidLogName"	 value="<% cwStr(agstrLogName) %>" />
+	<input type="hidden" name="hidCreateDateTime_download" id="hidCreateDateTime_download" value="" />
 </form>
 
 <%

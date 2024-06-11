@@ -34,13 +34,6 @@ Sub asCreateJavascriptHtml_Kensaku()
     '企業セレクト・検索レイヤを使用
     Call csIncludeKigyoSelectHeader_Shiiresaki("strKigyoCd", agblnDebugMode)
     Call csIncludeKigyoSearchHeader_Shiiresaki(True, agblnDebugMode)
-    '店舗セレクト・検索レイヤを使用
-    Call csIncludeTenpoSelectHeader_Shiiresaki("idTenpoSelector", agblnDebugMode)
-    Call csIncludeTenpoSearchHeader_Shiiresaki(True, agblnDebugMode)
-    '部門セレクトを使用
-    Call csIncludeBumonSelectHeader_Shiiresaki("idBumonSelector", agblnDebugMode)
-    Call csIncludeBumonSelectHeader_Shiiresaki(True, agblnDebugMode)
-
     '銀行セレクト・検索レイヤを使用
     Call csIncludeJavaScript_BankSelect()
     Call csIncludeJavaScript_BankSearch()
@@ -254,7 +247,8 @@ $(function(){
                 break;
             case "imgJishaKanriCodeSetting":    <%'『設定』（取引設定レイヤ・ボタン） '%>
                 <%'自社管理コード設定レイヤの表示'%>
-                //apJishaKanriCodeSettingModifyFlg = false;
+                apJishaKanriCodeSettingModifyFlg = false;
+                $("#divKigyoSettingLayer_main").find("div.divTitleBox3").html("自社管理コード");
                 $(".displaySwitchMain").hide();
                 $(".displaySwitchJishaKanri").show();
                 $("#divKigyoSettingLayer_main").children(".PopupCloser").hide();
@@ -265,6 +259,7 @@ $(function(){
                 break;
             case "imgCmdBack_JishaKanri":    <%' 『戻る』（自社管理コード設定レイヤ・ボタン） '%>
                 <%'取引設定レイヤ表示に戻る'%>
+                $("#divKigyoSettingLayer_main").find("div.divTitleBox3").html("取引設定");
                 $(".displaySwitchMain").show();
                 $(".displaySwitchJishaKanri").hide();
                 $("#divKigyoSettingLayer_main").children(".PopupCloser").show();
@@ -276,16 +271,15 @@ $(function(){
                 asJishaKanriCodeSettingSearchInitialize();
                 break;
             case "imgJishaKanriCodeSettingSearch":    <%' 『検索』（自社管理コード設定レイヤ・ボタン） '%>
-
-                //if(asGet_JishaKanriCodeSettingMeisaiModify()) {
-                //    if (!confirm(MSG_COMF010)) {
-                //        break;
-                //    }
-                //} else {
-                asJishaKanriSettingMeisaiSearch($("#lngSelectedKigyoCode").val());
-                //}
-                break;
-                
+                if (asGet_JishaKanriCodeSettingMeisaiModify()) {
+                    if (confirm(MSG_COMF010)) {
+                        asJishaKanriSettingMeisaiSearch();
+                        break;
+                    }
+                } else {
+                    asJishaKanriSettingMeisaiSearch();
+                }
+                break;             
             case "imgKigyoSettingSakiEditNameShow":    <%'『編集』（取引設定レイヤ_請求先情報タブ・表示企業名称編集ボタン） '%>
                 <%'表示企業名称の制御'%>
                 asToggleKigyoSettingSakiEditName(true);
@@ -562,7 +556,11 @@ $(function(){
 
     $(document).on("click", "#divJishaKanriCodeSearchToggle", function() {
         <%'自社管理コード検索条件の表示制御'%>
-        $('.group_0').toggle();
+        if ($("#idImgJishaKanriToggleOpen").css("display") === "none") {
+            asToggle_JishaKanriCodeSetting(false);
+        } else {
+            asToggle_JishaKanriCodeSetting(true);
+        }
     });
     
     $(document).on("change", ".input_eigyosho_info_table_td > select", function() {
@@ -1916,6 +1914,8 @@ function asOpenPopupKigyoSettingLayer(vKigyoCode) {
                     <%'取引設定レイヤ読み込み時の初期表示制御 '%>
                     asInitKigyoSettingDisplay()
                     $(".displaySwitchJishaKanri").hide();
+                    $("[name=imgCmdBack_JishaKanri]").hide();
+                    $("#lngJishaKanriCodeSettingDisplayCount").val(10);
                     
                     <%'一時保存ﾌﾗｸﾞをリセット '%>
                     asEigyoshoInfoTempUpdateFlg = false;
@@ -2711,6 +2711,9 @@ function asInitKigyoSettingDisplay(){
     var xMotoAddressShowFlag = $("input[name='idMotoAddressDisplayKbn']:checked").val() - 0 !== 0 ? true : false;
     var xMotoBankShowFlag = $("input[name='idMotoFurikomiDisplayKbn']:checked").val() - 0 !== 0 ? true : false;
 
+    <%'タイトルの表示 '%>
+    $("#divKigyoSettingLayer_main").find("div.divTitleBox3").html("取引設定");
+
     <%'請求先企業名の表示設定 '%>
     asToggleKigyoSettingSakiEditNameDisplayKbn(xSakiNameShowFlag);
     <%'請求先住所の表示設定 '%>
@@ -2762,6 +2765,9 @@ function asInitKigyoSettingDisplay(){
             xFlgModify = true;
         }
         if ($("input[name=idSyukkaDataAutoSyokuzaiCdKbn]:checked").val() !== cfConfirmClosePopup.intSyukkaDataAutoSyokuzaiCdKbn) {
+            xFlgModify = true;
+        }
+        if ($("input[name=idJishaKanriCodeUseKbn]:checked").val() !== cfConfirmClosePopup.intJishaKanriCodeUseKbn) {
             xFlgModify = true;
         }
 
@@ -2840,6 +2846,9 @@ function asInitKigyoSettingDisplay(){
         if (asEigyoshoTempUpdateFlg === true) {
             xFlgModify = true;
         }
+        if (asJishaKanriCodeTempUpdateFlg === true) {
+            xFlgModify = true;
+        }
         if (xFlgModify) {
             if (!confirm(MSG_COMF010)) {
                 return false;
@@ -2858,6 +2867,7 @@ function asInitKigyoSettingDisplay(){
     cfConfirmClosePopup.intNKaUseKbn = $("input[name=idNKaUseKbn]:checked").val();
     cfConfirmClosePopup.intKigyoEigyoshoKbn = $("input[name=idKigyoEigyoshoKbn]:checked").val();
     cfConfirmClosePopup.intSyukkaDataAutoSyokuzaiCdKbn = $("input[name=idSyukkaDataAutoSyokuzaiCdKbn]:checked").val();
+    cfConfirmClosePopup.intJishaKanriCodeUseKbn = $("input[name=idJishaKanriCodeUseKbn]:checked").val();
 
     cfConfirmClosePopup.intSakiNameDisplayKbn = $("input[name=idSakiNameDisplayKbn]:checked").val();
     cfConfirmClosePopup.strSakiName = $("#idSakiName").val();
@@ -2938,6 +2948,7 @@ function asShowMessage_KigyoSetting(vMessage) {
     $("#spanMessage_KigyoSetting").html(vMessage);
     $("#idMessageBlock_KigyoSetting").show();
     asShowLayer("divKigyoSettingLayer_main");
+    $("[name=imgCmdBack_JishaKanri]").hide();
     afAjaxWaitHide();
 }
 
@@ -3372,6 +3383,7 @@ function asToggleKigyoSettingMotoBankDisplayByBankCd(){
 '*  引数        : 無し
 '*  備考        : 無し
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
 %>
 function asUpdate_KigyoSetting() {
@@ -3433,6 +3445,7 @@ function asUpdate_KigyoSetting() {
 '*  引数        : 無し
 '*  備考        : 無し
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
 %>
 function asDelete_KigyoSetting() {
@@ -4288,17 +4301,18 @@ function asJishaKanriSettingMeisaiSearch() {
     $("#divJishaKanriCodeSettingLayerMeisaiArea").hide();
     <%' ajaxWait画像を表示 '%>
     afAjaxWaitShow()
+    <%' 自社管理コード明細Divをクリア '%>
+    $("#divJishaKanriCodeSettingLayerMeisaiArea").html("");
     <%'パラメータ取得 '%>
     apJishaKanriCodeSettingKensakuParameter = cfCreateParameterObj("frmJishaKanriSearch");
     var xDataMap = apJishaKanriCodeSettingKensakuParameter.getDataMap();
+    xDataMap["intAjaxMode"] = <%=P_CON_IDX_JISHAKANRICODE_AJAX_SEARCH%>;
     asDebugShowMap(xDataMap, "asJishaKanriSettingMeisaiSearch")
-    <%' 自社管理コード明細Divをクリア '%>
-    $("#divJishaKanriCodeSettingLayerMeisaiArea").html("");
     <%' Ajax実行 '%>
     csAspitLoad({
         selector   : "#divJishaKanriCodeSettingLayerMeisaiArea"
         ,name       : "asJishaKanriSettingMeisaiSearch"
-        ,url        : "../tmfd90/kensakuLoad_jishaKanriCodeMeisai.asp"
+        ,url        : "../tmfd90/kensakuLoad_jishaKanriCode.asp"
         ,data       : xDataMap
         ,procid     : PROCID
         ,success    : asJishaKanriSettingMeisaiSearch_success
@@ -4313,8 +4327,8 @@ function asJishaKanriSettingMeisaiSearch_success(responseText, textStatus, jqXHR
             $("#idImgJishaCodeTempSave").show();
             $("#divJishaKanriCodeSettingLayerMeisaiArea").show();
             <%'自社管理コード検索条件の表示制御'%>
+            asToggle_JishaKanriCodeSetting(true);
             $("#idMessageBlock_JishaKanriCodeSetting").hide();
-
             $("#idImgJishaCodeTempSave").show();
 
             break;
@@ -4346,6 +4360,27 @@ function asJishaKanriSettingMeisaiSearch_complete(responseText, textStatus, jqXH
     //    asToggleDivKensaku(false);
     $('.group_0').toggle();
     afAjaxWaitHide();
+}
+
+<%'
+'************************************************************************
+'*  JS関数名    : asToggle_JishaKanriCodeSetting
+'*  機能概要    : 自社管理コード設定レイヤ内の検索条件表示制御
+'*  引数        : vFlg true:閉じる false:開く
+'*  備考        : 
+'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
+'************************************************************************
+%>
+function asToggle_JishaKanriCodeSetting(vFlg){
+    if (vFlg) {
+        $("#tblJishaKanriCodeSearch").show();
+        $("#idImgJishaKanriToggleClose").removeClass("img_nodisp");
+        $("#idImgJishaKanriToggleOpen").addClass("img_nodisp");
+    } else {
+        $("#tblJishaKanriCodeSearch").hide();
+        $("#idImgJishaKanriToggleClose").addClass("img_nodisp");
+        $("#idImgJishaKanriToggleOpen").removeClass("img_nodisp");
+    }
 }
 
 <%'
@@ -4408,7 +4443,7 @@ function asReDisplay_JishaKanriCodeSettingMeisaiSearch(vObj) {
     xDataMap["lngJishaKanriCodeSettingDisplayCount"] = $("#hidJishaKanriCodeSettingDisplayCount").val();
     xDataMap["lngJishaKanriCodeSettingCurrentPage"] = $("#lngJishaKanriCodeSettingCurrentPage").val();
     xDataMap["strJishaKanriCodeSettingWorkCreateDate"] = $("#hidStrJishKanriSettingWorkCreateDate").val();
-    xDataMap["blnRedisplayFlg"] = "1";
+    xDataMap["intAjaxMode"] = <%=P_CON_IDX_JISHAKANRICODE_AJAX_PAGINATION%>;
     asDebugShowMap(xDataMap, "asReDisplay_MeisaiSearch");
     <%' 明細の検索条件部以外をクリア '%>
     $("#divResult_JishaKanriCodeSettingMeisaiSearch").html("");
@@ -4416,7 +4451,7 @@ function asReDisplay_JishaKanriCodeSettingMeisaiSearch(vObj) {
     csAspitLoad({
         selector   : "#divJishaKanriCodeSettingLayerMeisaiArea"
         ,name       : "asReDisplay_JishaKanriCodeSettingMeisaiSearch"
-        ,url        : "../tmfd90/kensakuLoad_JishaKanriCodeMeisai.asp"
+        ,url        : "../tmfd90/kensakuLoad_jishaKanriCode.asp"
         ,data       : xDataMap
         ,procid     : PROCID
         ,success    : asJishaKanriSettingMeisaiSearch_success
@@ -4505,12 +4540,13 @@ function asInsert_TempJishaKanriCodeSetting() {
     asConsoleLog("パラメータ取得");
     apJishaKanriCodeSettingKensakuParameter = cfCreateParameterObj("frmJishaKanriSearch");
     var xDataMap = apJishaKanriCodeSettingKensakuParameter.getDataMap();
+    xDataMap["intAjaxMode"] = <%=P_CON_IDX_JISHAKANRICODE_AJAX_TEMPSAVE%>;
     asConsoleLog("パラメータ取得完了");
     asDebugShowMap(xDataMap, "asInsert_TempJishaKanriCodeSetting");
     asConsoleLog("Ajax実行");
     csAspitAjaxJSON({
         name       : "asInsert_TempJishaKanriCodeSetting"
-        ,url        : "../tmfd90/kensakuAjax_jishaKanriCodeSettingTempSave.asp"
+        ,url        : "../tmfd90/kensakuLoad_JishaKanriCode.asp"
         ,data       : xDataMap
         ,procid     : PROCID
         ,success    : function(json, textStatus, jqXHR) { // 正常系処理
@@ -4520,14 +4556,14 @@ function asInsert_TempJishaKanriCodeSetting() {
             $(".displaySwitchJishaKanri").hide();
             $("#idImgJishaCodeTempSave").hide();
             $("#idMessageBlock_JishaKanriCodeSetting").show();
-
+            <%'編集ﾌﾗｸﾞをON '%>
+            apblnModified = true;
             <%'一時保存ﾌﾗｸﾞをON '%>
             asJishaKanriCodeTempUpdateFlg = true;
-            //cfConfirmClosePopup = apConfirmClosePopupFirstLayer;
         }
         ,error      : function(jqXHR, textStatus, errorThrown) { // Ajaxエラー時処理
             <%' ajaxエラー '%>
-            asShowMessage_EigyoshoSetting("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG) %>");
+            asShowMessage_JishaKanriCodeSetting("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG) %>");
             <%If agblnDebugMode Then%>
             <%'エラー内容を明細部に表示 '%>
             $("#idMessageBlock_JishaKanriCodeSetting").html(jqXHR.responseText);
@@ -4583,39 +4619,56 @@ function asShowMessage_JishaKanriSetting(vMessage) {
 '************************************************************************
 %>
 function asJishaKanriCodeCsvDownload(vFlg){
-    if (!afValidateJishaKanriCodeCsvDownload()){
-        return false;
-    }
+
     <% 'CSVダウンロード用値を渡す' %>
     if (vFlg) {
         $("#hidKigyoCd_download").val("");
+        frmJishaKanriCodeCsvDownload.submit();
     } else {
-        $("#hidKigyoCd_download").val($("#lngSelectedKigyoCode").val());
-    }
-    $("#hidTenpoCd_download").val($("#idTenpoSelector").val());
-    $("#hidBumonCd_download").val($("#idBumonSelector").val());
-
-    frmJishaKanriCodeCsvDownload.submit();
-    return true;
-
+        asJishaKanriCodeMeisaiDownLoad();
+    } 
 }
 
 <%'
 '************************************************************************
-'*  JS関数名    : afValidateJishaKanriCodeCsvDownload
-'*  機能概要    : 自社管理コードCSVダウンロードの入力チェック
+'*  JS関数名    : asJishaKanriCodeMeisaiDownLoad
+'*  機能概要    : 自社管理コード明細ダウンロード実行(ajax)
 '*  引数        : 無し
-'*  戻り値      : true:チェックOK、false:チェックNG
-'*  備考        : 
+'*  備考        : 無し
 '*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
 %>
-function afValidateJishaKanriCodeCsvDownload(){
-    if ($("#hidJishaKanriRecordCount").val() - 0 === 0) {
-        alert("自社管理コードの設定が存在しません。");
-        return false;
-    }
-    return true;
+function asJishaKanriCodeMeisaiDownLoad() {
+    <%' ajaxWait画像を表示 '%>
+    afAjaxWaitShow();
+    <%'パラメータ取得 '%>
+    apJishaKanriCodeSettingKensakuParameter = cfCreateParameterObj("frmJishaKanriSearch");
+    var xDataMap = apJishaKanriCodeSettingKensakuParameter.getDataMap();
+    xDataMap["intAjaxMode"] = <%=P_CON_IDX_JISHAKANRICODE_AJAX_DOWNLOAD%>;
+    asDebugShowMap(xDataMap, "asJishaKanriCodeMeisaiDownLoad")
+    <%' Ajax実行 '%>
+    csAspitLoad({
+        selector   : "#divJishaKanriCodeSettingLayerMeisaiArea"
+        ,name       : "asJishaKanriCodeMeisaiDownLoad"
+        ,url        : "../tmfd90/kensakuLoad_jishaKanriCode.asp"
+        ,data       : xDataMap
+        ,procid     : PROCID
+        ,success    : function(json, textStatus, jqXHR) {
+            if ($("#hidDownloadMeisaiResult").val() == <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>) {
+                $("#hidKigyoCd_download").val($("#lngSelectedKigyoCode").val());
+                $("#hidTenpoCd_download").val($("#idTenpoSelector").val());
+                $("#hidBumonCd_download").val($("#idBumonSelector").val());
+                $("#hidCreateDateTime_download").val($("#hidStrJishKanriSettingWorkCreateDate").val());
+                frmJishaKanriCodeCsvDownload.submit();
+            }
+        }
+        ,error      : function(json, textStatus, jqXHR) {
+            asShowMessage_JishaKanriCodeSetting("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG) %>");
+        }
+        ,complete   : function(json, textStatus, jqXHR) {     
+            afAjaxWaitHide();
+        }
+    });
 }
 
 <%'
