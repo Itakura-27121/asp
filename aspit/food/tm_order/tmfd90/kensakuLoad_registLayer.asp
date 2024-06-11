@@ -11,6 +11,10 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/common.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/common_js.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/common.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/kigyo/KigyoSelect_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/kigyo/KigyoSearch_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/kigyo/KigyoSelect.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/kigyo/KigyoSearch.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/tenpo/TenpoSelect_js.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/tenpo/TenpoSearch_js.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/tenpo/TenpoSelect.asp"-->
@@ -2359,6 +2363,13 @@ Sub asCreateHtml_KigyoSettingSearch()
     </div>
 
     <form id="frmJishaKanriSearch">
+        <%'店舗・部門セレクトボックス用で非表示の企業セレクトボックスを配置 %>
+        <div style="display:none">
+            <select id="idKigyoSelector"></select>
+            <input type="hidden" id="idKigyoSelector_InitValue"     value="<%= aplngSelectedKigyoCode %>">
+            <input type="hidden" id="idKigyoSelector_FlagNoSelect"  value="0">
+            <input type="hidden" id="idKigyoSelector_ValueType"     value="0">
+        </div>
         <table id="tblJishaKanriCodeSearch" class="tbl_radius tbl_shadow tbl_border">
             <tr>
                 <td class="cell_header" style="width:120px">
@@ -2382,13 +2393,12 @@ Sub asCreateHtml_KigyoSettingSearch()
                     <input type="hidden" class="LayerLeft" value="50" />
                 </td>
                 <td class="cell_field" style="padding:3px; width:205px;">
-                    <input type="hidden" id="idKigyoSelector" value="<% = aplngSelectedKigyoCode %>" />
                     <select id="idTenpoSelector" name="selTenpo" class="sel_100per"></select>
                     <input type="hidden" id="idTenpoSelector_InitValue"         value="0">
                     <input type="hidden" id="idTenpoSelector_FlagNoSelect"      value="1">
                     <input type="hidden" id="idTenpoSelector_ValueType"         value="<% = G_CON_S_TENPO_SELECT_VALUE_TYPE_CODE %>">
-                    <input type="hidden" id="idTenpoSelector_IdKigyoSelect"     value="idKigyoSelector">
                     <input type="hidden" id="idTenpoSelector_NoSelectLabelType" value="<% cwStr(G_CON_NOSELECT_LABEL_TYPE_EVERY_TENPO) %>">
+                    <input type="hidden" id="idTenpoSelector_IdKigyoSelect"     value="idKigyoSelector">
                 </td>
                 <td class="cell_header_search BumonSearchAreaOpenerSecond">
                     部門名
@@ -2411,10 +2421,11 @@ Sub asCreateHtml_KigyoSettingSearch()
                 </td>
             </tr>
             <%'店舗・部門のセレクト・検索レイヤを使用
+            Call csIncludeKigyoSelectHeader_Shiiresaki("idKigyoSelector", agblnDebugMode)
             Call csIncludeTenpoSelectHeader_Shiiresaki("idTenpoSelector", agblnDebugMode)
             Call csIncludeTenpoSearchHeader_Shiiresaki(True , agblnDebugMode)
             Call csIncludeBumonSelectHeader_Shiiresaki("idBumonSelector", agblnDebugMode)
-            Call csIncludeBumonSearchHeader_Param(True , agblnDebugMode)
+            'Call csIncludeBumonSearchHeader_Param(True , agblnDebugMode)
             %>      
         </table>
 
@@ -2440,20 +2451,6 @@ Sub asCreateHtml_KigyoSettingSearch()
         </div>
         <input type="hidden" id="hidLngSelectedKigyoCode_JishaKanri" value="<% cwStr(aplngSelectedKigyoCode) %>" />
         <input type="hidden" id="hidStrJishKanriSettingWorkCreateDate" value="<% cwStr(apstrWorkCreateDate) %>" />
-
-        <%'セッションチェック用hidden項目%>
-        <%Call csSessionCheck_hiddenHtml()%>
-        <%'共通セレクトボックス・レイヤー用hidden項目 %>
-        <input type="hidden" id="idSelect_Common_MstReferType"      value="<% cwStr(aplngMstReferType) %>" />
-        <input type="hidden" id="idSelect_Common_LogonShiiresakiCd" value="<% cwStr(aplngLogonShiiresakiCd) %>" />
-        <input type="hidden" id="idSelect_Common_LogonKigyoCd"      value="<% cwStr(aplngLogonShiiresakiCd) %>">
-        <input type="hidden" id="idSelect_Common_LogonUserId"       value="<% cwStr(apstrLogonUserId) %>">
-        <input type="hidden" id="idSelect_Common_TenpoKubun"        value="<% cwStr(aplngTenpoKbn) %>" />
-        <input type="hidden" id="idSelect_Common_KitenDay"          value="<% cwStr(apstrKitenDay) %>" />
-        <input type="hidden" id="idSelect_Common_FormId"            aspitignore="true" value="frmJishaKanriSearch" />
-        <input type="hidden" id="idSelect_Common_Func_AjaxWaitShow" aspitignore="true" value="afAjaxWaitShow" />
-        <input type="hidden" id="idSelect_Common_Func_AjaxWaitHide" aspitignore="true" value="afAjaxWaitHide" />
-        <input type="hidden" id="idSelect_Common_Func_EscapeSJIS"   aspitignore="true" value="afAjaxSearch_EscapeSJIS" />
 
     </form>
     </div>

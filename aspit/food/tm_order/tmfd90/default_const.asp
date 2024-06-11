@@ -424,8 +424,6 @@ Const P_CON_IDX_JISHAKANRICODE_SETTINGTANI_BUMON     = "3"   '部門
 
 '【自社管理コードCSVダウンロード】
 Const P_CON_CSV_DOWNLOAD_FILENAME = "jishakanri.csv"
-Const P_CON_CSV_DOWNLOAD_OK      = 0
-Const P_CON_CSV_DOWNLOAD_ERROR   = 9901
 
 ' ダウンロード対象テーブルのIDX
 Const P_CON_IDX_CSVDOWNLOAD_SHIIRESAKICD    = 0   '仕入先CD

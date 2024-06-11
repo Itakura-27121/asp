@@ -3417,7 +3417,6 @@ function asUpdate_KigyoSetting() {
                 $("#divMain_Setting").html("");
                 cfConfirmClosePopup = function() {return true};
                 $("#tdKigyoMeisaiSettingFlg_" + apClickedKigyoIndex).html("済");
-                $("#hidJishaKanriCodeRecordCount").val(json.lngJishaKanriCodeCount);
             }
             asShowMessage_KigyoSetting(json.strResultMessage);
         }
@@ -3472,7 +3471,6 @@ function asDelete_KigyoSetting() {
                 $("#divMain_Setting").html("");
                 cfConfirmClosePopup = function() {return true};
                 $("#tdKigyoMeisaiSettingFlg_" + apClickedKigyoIndex).html("");
-                $("#hidJishaKanriCodeRecordCount").val(json.lngJishaKanriCodeCount);
             }
             asShowMessage_KigyoSetting(json.strResultMessage);
         }
@@ -4621,11 +4619,6 @@ function asShowMessage_JishaKanriSetting(vMessage) {
 '************************************************************************
 %>
 function asJishaKanriCodeCsvDownload(vFlg){
-
-    if (vFlg && $("#hidJishaKanriCodeRecordCount").val() - 0 === 0) {
-        alert("自社管理コードの設定が存在しません");
-        return false;
-    }
 
     <% 'CSVダウンロード用値を渡す' %>
     if (vFlg) {

@@ -597,7 +597,7 @@ Function afInsertWork_MeisaiSearch()
     xSql = xSql & "        , [TMP_“X•Ü].[“X•Ü–¼Ì] AS [–¼Ì] "
     xSql = xSql & "    FROM [M_Šé‹ÆŽd“üæ] WITH (NOLOCK) "
     xSql = xSql & "        INNER JOIN ( "
-    xSql = xSql & cfGetSelectedTenpoSubQuery_Param(0, aplngLogonShiiresakiCd, Session("LogonID"), G_CON_TENPO_KBN_ALL, apstrKitenDay, aplngSelectedKigyoCode, "0", xParameterList)
+    xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE2(aplngMstReferType, "0", aplngLogonShiiresakiCd, aplngLogonEigyoshoCd, aplngTenpoKbn, "0000/00/00", aplngSelectedKigyoCode, "0", xParameterList, "0")
     xSql = xSql & "        ) AS [TMP_“X•Ü]"
     xSql = xSql & "            ON [M_Šé‹ÆŽd“üæ].[Šé‹ÆCD] = [TMP_“X•Ü].[Šé‹ÆCD] "
     If aplngTenpoCode > 0 Then
@@ -630,7 +630,7 @@ Function afInsertWork_MeisaiSearch()
     xSql = xSql & "        , [M_•”–å].[•”–å–¼Ì] AS [–¼Ì] "
     xSql = xSql & "    FROM [M_Šé‹ÆŽd“üæ] WITH (NOLOCK) "
     xSql = xSql & "        INNER JOIN ( "
-    xSql = xSql & cfGetSelectedTenpoSubQuery_Param(0, aplngLogonShiiresakiCd, Session("LogonID"), G_CON_TENPO_KBN_ALL, apstrKitenDay, aplngSelectedKigyoCode, "0", xParameterList)
+    xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE2(aplngMstReferType, "0", aplngLogonShiiresakiCd, aplngLogonEigyoshoCd, aplngTenpoKbn, "0000/00/00", aplngSelectedKigyoCode, "0", xParameterList, "0")
     xSql = xSql & "        ) AS [TMP_“X•Ü]"
     xSql = xSql & "            ON [M_Šé‹ÆŽd“üæ].[Šé‹ÆCD] = [TMP_“X•Ü].[Šé‹ÆCD] "
     If aplngTenpoCode > 0 Then

@@ -7,6 +7,8 @@ Response.Charset = "Shift_JIS"
 '*  備考		: 
 '*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
 '************************************************************************
+    Dim aplngMeisaiCount
+    Dim aparrMeisai()
 
 Sub asExecute_DownloadData()
 
@@ -16,7 +18,11 @@ Sub asExecute_DownloadData()
     Dim xTenpoCode
     Dim xBumonCode
     DIm xCreateDateTime
+    Dim xResultCode
 
+    '--------------------------------------------------------
+    ' POSTされた値を取得
+    '--------------------------------------------------------
     xKigyoCode = apRequestDataMap.GetLng("hidKigyoCd_download", 0)
     xTenpoCode = apRequestDataMap.GetLng("hidTenpoCd_download", 0)
     xBumonCode = apRequestDataMap.GetLng("hidBumonCd_download", 0)
@@ -74,8 +80,8 @@ Sub asExecute_DownloadData()
         xSql = xSql & "AND [SESSIONID] = ? "
         xSql = xSql & "AND [サーバー名] = ? "
         Call xParameterList.AddVarchar(xCreateDateTime, 19)       '作成日時, varchar(19)
-        Call xParameterList.AddVarchar(Session.SessionID, 20)         'SESSIONID, varchar(20)
-        Call xParameterList.AddVarchar(apstrServerName, 20)           'サーバー名, varchar(20)
+        Call xParameterList.AddVarchar(Session.SessionID, 20)     'SESSIONID, varchar(20)
+        Call xParameterList.AddVarchar(apstrServerName, 20)       'サーバー名, varchar(20)
         xSql = xSql & "AND [一時保存ﾌﾗｸﾞ] = 0 "
     End If
     xSql = xSql & "ORDER BY "
@@ -83,25 +89,22 @@ Sub asExecute_DownloadData()
     xSql = xSql & "    , [店舗CD] "
     xSql = xSql & "    , [部門CD] "
 
-    Set apMeisaiDBResult_JishaKanriCode = cfSelectArrayData(xSql, xParameterList, "MAIN(csvDownload_Config.asp)")
-    Select Case apMeisaiDBResult_JishaKanriCode.Code
-        Case SQL_SUCCESS
-            Call csOutputLogDebug("MAIN(csvDownload_Config.asp)", "SQL発行OK：" & xSql, agblnDebugMode)
-        Case Else
-            'SQL_NG
-            Call csOutputLogDebug("MAIN(csvDownload_Config.asp)", "SQLエラー：エラーコード：" & apMeisaiDBResult_JishaKanriCode.Code, agblnDebugMode)
-            If apMeisaiDBResult_JishaKanriCode.IsSystemRetryPossible() Then
-                aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-            Else
-                aplngResultCode = G_CON_RESULT_CODE_NG
-            End If
+    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, aplngMeisaiCount, aparrMeisai, "csvDownload_Config.asp(SQL)", SESSION("PROCID"), agblnDebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
+    Case SQL_DATA_NONE
+        Erase aparrMeisai
+    Case Else
+        'SQL_NG
+        aplngResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = Nothing
     End Select
     Set xParameterList = Nothing
 	
 	'--------------------------------------------------------
 	' HTTPレスポンスの生成
 	'--------------------------------------------------------
-
     If aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL Then
 	    '--------------------------------------------------
 	    ' DB接続解除
@@ -115,13 +118,11 @@ Sub asExecute_DownloadData()
 
         Call asWriteHeader(vbCrLf)
         Call asWriteData(vbCrLf)
-        aplngCSVDownloadResultCode = P_CON_CSV_DOWNLOAD_OK
     	Response.End()
     Else
         Response.Clear()
         Response.ContentType = "text/html"
         Response.Charset = "Shift_JIS"
-        aplngCSVDownloadResultCode = P_CON_CSV_DOWNLOAD_ERROR
         aplngResultCode = G_CON_RESULT_CODE_NG
     End If
 End Sub
@@ -157,7 +158,7 @@ Sub asWriteData(ByVal vstrLineEnd)
 '*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
 '************************************************************************
     Dim xIdx
-	For xIdx = 0 To apMeisaiDBResult_JishaKanriCode.RecordCnt - 1
+	For xIdx = 0 To aplngMeisaiCount - 1
     	Response.Write afReadLine(vstrLineEnd, xIdx)
 	Next
     
@@ -184,7 +185,7 @@ Function afReadLine(ByVal vstrLineEnd, ByVal vIdx)
 		If xIdx > P_CON_IDX_CSVDOWNLOAD_SHIIRESAKICD Then
 			xstrLine = xstrLine & ","
 		End If
-        xstrData = apMeisaiDBResult_JishaKanriCode.RecordTbl(xIdx, vIdx)
+        xstrData = aparrMeisai(xIdx, vIdx)
 
 		xstrLine = xstrLine & xstrData
 	Next
