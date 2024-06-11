@@ -247,7 +247,8 @@ $(function(){
                 break;
             case "imgJishaKanriCodeSetting":    <%'『設定』（取引設定レイヤ・ボタン） '%>
                 <%'自社管理コード設定レイヤの表示'%>
-                //apJishaKanriCodeSettingModifyFlg = false;
+                apJishaKanriCodeSettingModifyFlg = false;
+                $("#divKigyoSettingLayer_main").find("div.divTitleBox3").html("自社管理コード");
                 $(".displaySwitchMain").hide();
                 $(".displaySwitchJishaKanri").show();
                 $("#divKigyoSettingLayer_main").children(".PopupCloser").hide();
@@ -258,6 +259,7 @@ $(function(){
                 break;
             case "imgCmdBack_JishaKanri":    <%' 『戻る』（自社管理コード設定レイヤ・ボタン） '%>
                 <%'取引設定レイヤ表示に戻る'%>
+                $("#divKigyoSettingLayer_main").find("div.divTitleBox3").html("取引設定");
                 $(".displaySwitchMain").show();
                 $(".displaySwitchJishaKanri").hide();
                 $("#divKigyoSettingLayer_main").children(".PopupCloser").show();
@@ -271,11 +273,11 @@ $(function(){
             case "imgJishaKanriCodeSettingSearch":    <%' 『検索』（自社管理コード設定レイヤ・ボタン） '%>
                 if (asGet_JishaKanriCodeSettingMeisaiModify()) {
                     if (confirm(MSG_COMF010)) {
-                        asJishaKanriSettingMeisaiSearch(<%=P_CON_IDX_JISHAKANRICODE_AJAX_SEARCH%>);
+                        asJishaKanriSettingMeisaiSearch();
                         break;
                     }
                 } else {
-                    asJishaKanriSettingMeisaiSearch(<%=P_CON_IDX_JISHAKANRICODE_AJAX_SEARCH%>);
+                    asJishaKanriSettingMeisaiSearch();
                 }
                 break;             
             case "imgKigyoSettingSakiEditNameShow":    <%'『編集』（取引設定レイヤ_請求先情報タブ・表示企業名称編集ボタン） '%>
@@ -2709,6 +2711,9 @@ function asInitKigyoSettingDisplay(){
     var xMotoAddressShowFlag = $("input[name='idMotoAddressDisplayKbn']:checked").val() - 0 !== 0 ? true : false;
     var xMotoBankShowFlag = $("input[name='idMotoFurikomiDisplayKbn']:checked").val() - 0 !== 0 ? true : false;
 
+    <%'タイトルの表示 '%>
+    $("#divKigyoSettingLayer_main").find("div.divTitleBox3").html("取引設定");
+
     <%'請求先企業名の表示設定 '%>
     asToggleKigyoSettingSakiEditNameDisplayKbn(xSakiNameShowFlag);
     <%'請求先住所の表示設定 '%>
@@ -2839,6 +2844,9 @@ function asInitKigyoSettingDisplay(){
             xFlgModify = true;
         }
         if (asEigyoshoTempUpdateFlg === true) {
+            xFlgModify = true;
+        }
+        if (asJishaKanriCodeTempUpdateFlg === true) {
             xFlgModify = true;
         }
         if (xFlgModify) {
@@ -4550,7 +4558,8 @@ function asInsert_TempJishaKanriCodeSetting() {
             $(".displaySwitchJishaKanri").hide();
             $("#idImgJishaCodeTempSave").hide();
             $("#idMessageBlock_JishaKanriCodeSetting").show();
-
+            <%'編集ﾌﾗｸﾞをON '%>
+            apblnModified = true;
             <%'一時保存ﾌﾗｸﾞをON '%>
             asJishaKanriCodeTempUpdateFlg = true;
         }
