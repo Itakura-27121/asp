@@ -879,17 +879,17 @@ Function afUpdateWork_CurrentPage_Sub(vIdx)
     afUpdateWork_CurrentPage_Sub = False
 
     xJishaKanriCode = apRequestDataMap.GetStr("idInputJishaKanriCode_" & vIdx)
+
+    If xJishaKanriCode <> "" And Not IsNumeric(xJishaKanriCode) Then
+        Exit Function
+    End If
     
     Set xParameterList = New ParameterList
     'SQL文
     xSql = ""
     xSql = xSql & "UPDATE [WM_仕入先自社管理コード] "
-    If xJishaKanriCode = "" Or (xJishaKanriCode <> "" And IsNumeric(xJishaKanriCode)) Then
-        xSql = xSql & "SET [自社管理CD] = ? "
-        Call xParameterList.AddVarchar(xJishaKanriCode, 8)        '自社管理CD, varchar(8)
-    Else
-        xSql = xSql & "SET [自社管理CD] = '' "
-    End If
+    xSql = xSql & "SET [自社管理CD] = ? "
+    Call xParameterList.AddVarchar(xJishaKanriCode, 8)            '自社管理CD, varchar(8)
     xSql = xSql & "WHERE [作成日時] = ? "
     xSql = xSql & "  AND [SESSIONID] = ? "
     xSql = xSql & "  AND [サーバー名] = ? "
