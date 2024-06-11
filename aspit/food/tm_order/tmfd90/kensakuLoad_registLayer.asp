@@ -2390,8 +2390,12 @@ Sub asCreateHtml_KigyoSettingSearch()
                     <input type="hidden" id="idTenpoSelector_IdKigyoSelect"     value="idKigyoSelector">
                     <input type="hidden" id="idTenpoSelector_NoSelectLabelType" value="<% cwStr(G_CON_NOSELECT_LABEL_TYPE_EVERY_TENPO) %>">
                 </td>
-                <td class="cell_header">
+                <td class="cell_header_search BumonSearchAreaOpenerSecond">
                     部門名
+                    <img src="<%=G_CON_IMG_ICON_SEARCH_GLASS%>" class="imgSearchGrass"/>
+                    <input type="hidden" class="Id_SelectBox" value="idBumonSelector" />
+                    <input type="hidden" class="LayerTop" value="" />
+                    <input type="hidden" class="LayerLeft" value="50" />
                 </td>
                 <td class="cell_field" style="padding:3px; width:205px;">
                     <select id="idBumonSelector" name="selBumon" class="sel_100per">
@@ -2442,10 +2446,11 @@ Sub asCreateHtml_KigyoSettingSearch()
         <%'共通セレクトボックス・レイヤー用hidden項目 %>
         <input type="hidden" id="idSelect_Common_MstReferType"      value="<% cwStr(aplngMstReferType) %>" />
         <input type="hidden" id="idSelect_Common_LogonShiiresakiCd" value="<% cwStr(aplngLogonShiiresakiCd) %>" />
-        <input type="hidden" id="idSelect_Common_LogonEigyoshoCd"   value="<% cwStr(aplngLogonEigyoshoCd) %>" />
+        <input type="hidden" id="idSelect_Common_LogonKigyoCd"      value="<% cwStr(aplngLogonShiiresakiCd) %>">
+        <input type="hidden" id="idSelect_Common_LogonUserId"       value="<% cwStr(apstrLogonUserId) %>">
         <input type="hidden" id="idSelect_Common_TenpoKubun"        value="<% cwStr(aplngTenpoKbn) %>" />
         <input type="hidden" id="idSelect_Common_KitenDay"          value="<% cwStr(apstrKitenDay) %>" />
-        <input type="hidden" id="idSelect_Common_FormId"            aspitignore="true" value="frmKensaku" />
+        <input type="hidden" id="idSelect_Common_FormId"            aspitignore="true" value="frmJishaKanriSearch" />
         <input type="hidden" id="idSelect_Common_Func_AjaxWaitShow" aspitignore="true" value="afAjaxWaitShow" />
         <input type="hidden" id="idSelect_Common_Func_AjaxWaitHide" aspitignore="true" value="afAjaxWaitHide" />
         <input type="hidden" id="idSelect_Common_Func_EscapeSJIS"   aspitignore="true" value="afAjaxSearch_EscapeSJIS" />

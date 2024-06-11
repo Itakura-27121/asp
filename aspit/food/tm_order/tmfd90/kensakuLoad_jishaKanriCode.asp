@@ -923,7 +923,7 @@ Function afGetWorkDataList()
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1012,7 +1012,7 @@ Sub asCreateHtml_JishaKanri_Error()
 '*  機能概要    : 処理結果HTMLの出力処理（エラー時）
 '*  引数        : 無し
 '*  備考        : 
-'*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
 '************************************************************************
     Dim xMessage
     Select Case aplngResultCode
@@ -1059,6 +1059,14 @@ Function afDeleteWorkData()
     xSql = ""
     xSql = xSql & "DELETE FROM [WM_仕入先自社管理コード] "
     xSql = xSql & "WHERE [一時保存ﾌﾗｸﾞ] = 1 "
+    xSql = xSql & "    AND [作成日時] = ? "
+    xSql = xSql & "    AND [SESSIONID] = ? "
+    xSql = xSql & "    AND [サーバー名] = ? "
+    xSql = xSql & "    AND [仕入先CD] = ? "
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
+    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバー名, varchar(20)
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)     '仕入先CD, numeric(8, 0)
     xSql = xSql & "    AND EXISTS ( "
     xSql = xSql & "        SELECT * "
     xSql = xSql & "        FROM [WM_仕入先自社管理コード] AS [WK_明細] "

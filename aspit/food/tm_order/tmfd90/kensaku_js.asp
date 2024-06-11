@@ -3375,6 +3375,7 @@ function asToggleKigyoSettingMotoBankDisplayByBankCd(){
 '*  引数        : 無し
 '*  備考        : 無し
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
 %>
 function asUpdate_KigyoSetting() {
@@ -3408,6 +3409,7 @@ function asUpdate_KigyoSetting() {
                 $("#divMain_Setting").html("");
                 cfConfirmClosePopup = function() {return true};
                 $("#tdKigyoMeisaiSettingFlg_" + apClickedKigyoIndex).html("済");
+                $("#hidJishaKanriCodeRecordCount").val(json.lngJishaKanriCodeCount);
             }
             asShowMessage_KigyoSetting(json.strResultMessage);
         }
@@ -3436,6 +3438,7 @@ function asUpdate_KigyoSetting() {
 '*  引数        : 無し
 '*  備考        : 無し
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
 %>
 function asDelete_KigyoSetting() {
@@ -3461,6 +3464,7 @@ function asDelete_KigyoSetting() {
                 $("#divMain_Setting").html("");
                 cfConfirmClosePopup = function() {return true};
                 $("#tdKigyoMeisaiSettingFlg_" + apClickedKigyoIndex).html("");
+                $("#hidJishaKanriCodeRecordCount").val(json.lngJishaKanriCodeCount);
             }
             asShowMessage_KigyoSetting(json.strResultMessage);
         }

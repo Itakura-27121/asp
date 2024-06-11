@@ -124,6 +124,9 @@ Function afMainTransLogic()
         Exit Function
     End If
 
+    If Not afSelectJishaKanriCodeSettingCount() Then
+        Exit Function
+    End If
 
     aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
     
@@ -293,7 +296,7 @@ Function afDeleteJishaKanriCode()
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)     '仕入先CD, numeric(8, 0)
 
     'SQL実行
-    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afDeleteJishaKanriCode(afDeleteJishaKanriCode.asp):削除対象レコードの削除", agstrLogName, agblnDebugMode)
+    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afDeleteJishaKanriCode(kensakuAjax_kigyoSettingDelete.asp):削除対象レコードの削除", agstrLogName, agblnDebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
     Case Else
@@ -312,6 +315,44 @@ Function afDeleteJishaKanriCode()
     
 End Function
 
+Function afSelectJishaKanriCodeSettingCount()
+'************************************************************************
+'*  関数名      : Function afSelectJishaKanriCodeSettingCount
+'*  機能概要    : 自社管理コードダウンロード可否判断用件数を取得
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xResultCode
+    
+    afSelectJishaKanriCodeSettingCount = False
+
+    Set xParameterList = New ParameterList
+    'SQL文(件数取得)
+    xSql = ""
+    xSql = xSql & "SELECT COUNT(*) AS [件数] "
+    xSql = xSql & "FROM [M_仕入先自社管理コード] WITH (NOLOCK) "
+    xSql = xSql & "WHERE [仕入先CD] = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)     '仕入先CD, numeric(8, 0)
+
+    xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, apintJishaKanriCodeRecordCount, "afSelectJishaKanriCodeSettingCount(kensakuAjax_kigyoSettingDelete.asp)", agstrLogName, agblnDebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        apintJishaKanriCodeRecordCount = CLng(apintJishaKanriCodeRecordCount) 
+    Case Else
+        'SQL_NG
+        aplngResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+
+    afSelectJishaKanriCodeSettingCount = True
+    
+End Function
+
 Sub asCreateJSON()
 '************************************************************************
 '*  関数名      : Sub asCreateJSON()
@@ -319,6 +360,7 @@ Sub asCreateJSON()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
     Dim xMessage
     Select Case aplngResultCode
@@ -337,6 +379,7 @@ Sub asCreateJSON()
 {
  "lngResultCode"    : <% cwStr(aplngResultCode) %>
 ,"strResultMessage" : "<% Response.Write xMessage %>"
+,"lngJishaKanriCodeCount" : <% cwStr(apintJishaKanriCodeRecordCount) %>
 }
 <%
 End Sub
