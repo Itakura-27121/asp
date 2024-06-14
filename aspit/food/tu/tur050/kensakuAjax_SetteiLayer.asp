@@ -16,6 +16,7 @@ Response.Clear()
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
+'*              : Rev 24.6.13  V2A9-1000 調整伝票における科目CD、部門CD指定の件（s-1308） by 山下
 '************************************************************************
     Dim apDBResult
     Dim apKigyoCd
@@ -80,6 +81,7 @@ Sub asAjaxMain()
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
+'*              : Rev 24.6.13  V2A9-1000 調整伝票における科目CD、部門CD指定の件（s-1308） by 山下
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -131,6 +133,22 @@ Sub asAjaxMain()
     xSql = xSql & " CASE WHEN ([M_企業仕入先].[調整伝票出力店舗] IS NULL OR [M_企業仕入先].[調整伝票出力店舗] = 0)  "
     xSql = xSql & " THEN [M_店舗_最小].[店舗名称] "
     xSql = xSql & " ELSE [M_店舗].[店舗名称] END "
+    xSql = xSql & "END, "
+
+    xSql = xSql & "CASE WHEN [M_企業仕入先].[消費税計算区分] <> 0 THEN "
+    xSql = xSql & " '－' "
+    xSql = xSql & "ELSE "
+    xSql = xSql & " CASE WHEN ([M_企業仕入先].[調整伝票出力部門] IS NULL OR [M_企業仕入先].[調整伝票出力部門] = 0)  "
+    xSql = xSql & " THEN '選択無し' "
+    xSql = xSql & " ELSE [M_部門].[部門名称] END "
+    xSql = xSql & "END, "
+
+    xSql = xSql & "CASE WHEN [M_企業仕入先].[消費税計算区分] = 1 THEN "
+    xSql = xSql & " '－' "
+    xSql = xSql & "ELSE "
+    xSql = xSql & " CASE WHEN ([M_企業仕入先].[調整伝票出力科目] IS NULL OR [M_企業仕入先].[調整伝票出力科目] = 0)  "
+    xSql = xSql & " THEN '選択無し' "
+    xSql = xSql & " ELSE [M_科目].[科目名称] END "
     xSql = xSql & "END, "
 
     xSql = xSql & "CASE [M_企業仕入先].[残高管理区分] "
@@ -199,6 +217,15 @@ Sub asAjaxMain()
     xSql = xSql & " LEFT JOIN [M_店舗] WITH(NOLOCK)"
     xSql = xSql & " ON  [M_企業仕入先].[企業CD] = [M_店舗].[企業CD]"
     xSql = xSql & " AND [M_企業仕入先].[調整伝票出力店舗] = [M_店舗].[店舗CD]"
+
+    xSql = xSql & " LEFT JOIN [M_部門] WITH(NOLOCK)"
+    xSql = xSql & " ON  [M_企業仕入先].[企業CD] = [M_部門].[企業CD]"
+    xSql = xSql & " AND [M_企業仕入先].[調整伝票出力店舗] = [M_部門].[店舗CD]"
+    xSql = xSql & " AND [M_企業仕入先].[調整伝票出力部門] = [M_部門].[部門CD]"
+
+    xSql = xSql & " LEFT JOIN [M_科目] WITH(NOLOCK)"
+    xSql = xSql & " ON  [M_企業仕入先].[企業CD] = [M_店舗].[企業CD]"
+    xSql = xSql & " AND [M_企業仕入先].[調整伝票出力科目] = [M_科目].[科目CD]"
 
     xSql = xSql & " LEFT JOIN ("
     xSql = xSql & "     SELECT TOP 1 [企業CD],[店舗名称]"
@@ -274,6 +301,7 @@ Sub asCreateHtml_KingakuSetteiLayer()
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
+'*              : Rev 24.6.13  V2A9-1000 調整伝票における科目CD、部門CD指定の件（s-1308） by 山下
 '************************************************************************
 
 Const IDX_GOKEI_HASU_KETA                           = 0
@@ -283,25 +311,27 @@ Const IDX_SHOHIZEI_KEISAN_KBN                       = 3
 Const IDX_SHOHIZEI_HASU_KETA                        = 4
 Const IDX_SHOHIZEI_HASU_KBN                         = 5
 Const IDX_CHOSEI_TENPO                              = 6
-Const IDX_ZANDAKA_KANRI_KBN                         = 7
-Const IDX_TAX_RATE_CALCULATE_METHOD_CHANGE_GATSUDO  = 8
-Const IDX_TAX_RATE_CALCULATE_METHOD_KUBUN           = 9
-Const IDX_INVOICE_REGISTRATION_NUMBER               = 10
+Const IDX_CHOSEI_BUMON                              = 7
+Const IDX_CHOSEI_KAMOKU                             = 8
+Const IDX_ZANDAKA_KANRI_KBN                         = 9
+Const IDX_TAX_RATE_CALCULATE_METHOD_CHANGE_GATSUDO  = 10
+Const IDX_TAX_RATE_CALCULATE_METHOD_KUBUN           = 11
+Const IDX_INVOICE_REGISTRATION_NUMBER               = 12
 
 '-----------------↓↓↓請求書のみ↓↓↓-----------------
-Const IDX_JISHA_HYOJI_NM                            = 11
-Const IDX_JISHA_SHOZAI_KBN                          = 12
-Const IDX_JISHA_HURIKOMI_KBN                        = 13
-Const IDX_KIGYO_NM                                  = 14
-Const IDX_FC_ORNER_KBN                              = 15
-Const IDX_KIGYO_SHOZAI_KBN                          = 16
-Const IDX_FC_TENPO                                  = 17
+Const IDX_JISHA_HYOJI_NM                            = 13
+Const IDX_JISHA_SHOZAI_KBN                          = 14
+Const IDX_JISHA_HURIKOMI_KBN                        = 15
+Const IDX_KIGYO_NM                                  = 16
+Const IDX_FC_ORNER_KBN                              = 17
+Const IDX_KIGYO_SHOZAI_KBN                          = 18
+Const IDX_FC_TENPO                                  = 19
 Dim   IDX_SHIIRESAKI_NAME
     If apblnIsChoai Then
         If (aplngMenuPhase = P_CON_MENU_SEIKYUSHO) Then
-            IDX_SHIIRESAKI_NAME = 18
+            IDX_SHIIRESAKI_NAME = 20
         Else
-            IDX_SHIIRESAKI_NAME = 11
+            IDX_SHIIRESAKI_NAME = 13
         End If
     End If
 
@@ -397,6 +427,22 @@ Dim   IDX_SHIIRESAKI_NAME
         </td>
         <td class="cell_field cell_left" nowrap>
             <% cwStr(apDBResult.RecordTbl(IDX_CHOSEI_TENPO, 0)) %>
+        </td>
+    </tr>
+    <tr>
+        <td class="cell_header cell_left">
+            消費税調整伝票出力部門
+        </td>
+        <td class="cell_field cell_left" nowrap>
+            <% cwStr(apDBResult.RecordTbl(IDX_CHOSEI_BUMON, 0)) %>
+        </td>
+    </tr>
+    <tr>
+        <td class="cell_header cell_left">
+            消費税調整伝票出力科目
+        </td>
+        <td class="cell_field cell_left" nowrap>
+            <% cwStr(apDBResult.RecordTbl(IDX_CHOSEI_KAMOKU, 0)) %>
         </td>
     </tr>
     <tr>
