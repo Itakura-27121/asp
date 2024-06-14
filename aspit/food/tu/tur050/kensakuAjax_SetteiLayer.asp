@@ -138,7 +138,7 @@ Sub asAjaxMain()
     xSql = xSql & " '－' "
     xSql = xSql & "ELSE "
     xSql = xSql & " CASE WHEN ([M_企業仕入先].[調整伝票出力部門] IS NULL OR [M_企業仕入先].[調整伝票出力部門] = 0)  "
-    xSql = xSql & " THEN '未選択' "
+    xSql = xSql & " THEN '選択無し' "
     xSql = xSql & " ELSE [M_部門].[部門名称] END "
     xSql = xSql & "END, "
 
@@ -146,7 +146,7 @@ Sub asAjaxMain()
     xSql = xSql & " '－' "
     xSql = xSql & "ELSE "
     xSql = xSql & " CASE WHEN ([M_企業仕入先].[調整伝票出力科目] IS NULL OR [M_企業仕入先].[調整伝票出力科目] = 0)  "
-    xSql = xSql & " THEN '未選択' "
+    xSql = xSql & " THEN '選択無し' "
     xSql = xSql & " ELSE [M_科目].[科目名称] END "
     xSql = xSql & "END, "
 
