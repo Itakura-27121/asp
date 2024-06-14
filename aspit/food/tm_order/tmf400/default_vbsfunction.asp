@@ -259,46 +259,6 @@ Function afIsExistTorihikiSetteiNkaUseKubun(ByRef vExistFlgResult)
 
 End Function
 
-Function afGetTenpoList()
-'************************************************************************
-'*  ŠÖ”–¼      : Function afGetTenpoList
-'*  ‹@”\ŠT—v    : M_“X•Ü‚ÌƒŠƒXƒgæ“¾
-'*  ˆø”        : –³‚µ
-'*  –ß‚è’l      : True:¬Œ÷ False:¸”s
-'*  ”õl        :
-'*  XV—š—ğ    : Rev 15.7.13   V‹Kì¬ by “¡–{
-'*              : Rev 15.11.10 No.15_055 “`•[§Œä‚Ì‹æ•ª’Ç‰Á by ––‰i
-'************************************************************************
-    Dim xSql
-    Dim xParameterList
-    Dim xResultCode
-    
-    afGetTenpoList = False
-    
-    Set xParameterList = New ParameterList
-    'SQL•¶
-    xSql = ""
-    xSql = xSql & "SELECT [“X•ÜCD],[“X•Ü–¼Ì] "
-    xSql = xSql & " FROM [M_“X•Ü] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [M_“X•Ü].[Šé‹ÆCD] = ? "
-    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8,0)   'Šé‹ÆCD, numeric(8, 0)
-    
-    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, aplngTenpoCnt, aparrTenpoTbl, "afGetTenpoList(default_vbsfunction.asp)", apstrLogName, apblnConst_DebugMode)
-    Select Case xResultCode
-    Case SQL_SUCCESS
-        afGetTenpoList = True
-    Case SQL_DATA_NONE
-        Call csOutputSqlLogError_Param("afGetTenpoList(default_vbsfunction.asp):SQL_DATA_NONE", xSql, xParameterList)
-        apintResultCode = G_CON_RESULT_CODE_NG
-    Case Else
-        'SQL_NG
-        apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG) 
-    End Select
-
-    Set xParameterList = Nothing
-
-End Function
-
 
 Sub asCenterFeeFlgValueSetting()
 '************************************************************************

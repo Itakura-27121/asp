@@ -19,6 +19,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '*              : Rev 24.3.15 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
 '*              : Rev 24.5.31 V2A9-869 請求書システムのFC対応（s-1268） by 山下
+'*              : Rev 24.6.13 V2A9-1000 調整伝票における科目CD、部門CD指定の件（s-1308） by 山下
 '************************************************************************
 
 '【デバッグモードフラグ】
@@ -82,9 +83,6 @@ Dim aplngRecordCnt_Setting       '表示レコード件数(企業仕入先設定)
 Dim aparrRecordTbl_Setting()     '表示レコード配列(企業仕入先設定)
 Dim apDBResult_ShoninRoute       '表示レコードオブジェクト(食材承認ルート)
 Dim aplngDefault_ShoninRouteCode '食材承認ルートセレクトの初期値
-'   -----店舗セレクト
-Dim aplngTenpoCnt               '調整伝票出力店舗リスト件数
-Dim aparrTenpoTbl()             '調整伝票出力店舗リスト配列
 
 Dim apblnCenterFeeKigyo         'ﾛｸﾞｲﾝ企業がｾﾝﾀｰﾌｨｰ企業かどうかを判別
 
@@ -145,6 +143,8 @@ Dim aplngTenpogotoTankaUseKubun	            '店舗毎単価使用区分
 Dim apintOBmaintKubun			            'OBﾒﾝﾃ区分
 Dim apintShoninNijukaUseFlg	                '承認２重化仕様ﾌﾗｸﾞ
 Dim apintChoseiDenpyoOutputTenpo	        '調整伝票出力店舗
+Dim apintChoseiDenpyoOutputBumon	        '調整伝票出力部門
+Dim apintChoseiDenpyoOutputKamoku	        '調整伝票出力科目
 Dim apintHacchuMishiyoKubun                 '発注未使用区分
 Dim apintTenpoTankaKyoseiKubun              '店舗単価強制自動反映区分
 Dim apintDenpyoTankaControlKubun	        '伝票単価制御区分

@@ -28,6 +28,7 @@ Response.Clear()
 '*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '*              : Rev 24.3.15 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
 '*              : Rev 24.3.29 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 横尾
+'*              : Rev 24.6.13 V2A9-1000 調整伝票における科目CD、部門CD指定の件（s-1308） by 山下
 '************************************************************************
     
     '--------------------------------------------------------
@@ -146,13 +147,6 @@ Sub asMain_registLayer()
             Exit Sub
         End If
     End If
-   
-    '--------------------------------------------------------
-    ' 調整伝票出力店舗用の店舗リストの取得
-    '--------------------------------------------------------
-    If Not afGetTenpoList() Then
-        Exit Sub
-    End If
 
     '--------------------------------------------------------
     ' 'M_FTP企業管理_新の存在チェック(店舗毎単価使用区分 表示用)
@@ -192,6 +186,7 @@ Function afGetKigyoShiiresakiInfoList()
 '*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
 '*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '*              : Rev 24.3.15 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
+'*              : Rev 24.6.13 V2A9-1000 調整伝票における科目CD、部門CD指定の件（s-1308） by 山下
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -352,6 +347,8 @@ Function afGetKigyoShiiresakiInfoList()
     xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_新事業者区分開始日], '') AS 企業発行適格請求書_新事業者区分開始日 " '111
     xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_新事業者区分]," & P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_ZIGYOSYA_KUBUN_NON & ") AS 企業発行適格請求書_新事業者区分 "           '112
     xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_新税額算定区分]," & P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL & ") AS 企業発行適格請求書_新税額算定区分 "  '113
+    xSql = xSql & " , ISNULL([M_企業仕入先].[調整伝票出力部門],0) AS 調整伝票出力部門 "                 '114
+    xSql = xSql & " , ISNULL([M_企業仕入先].[調整伝票出力科目],0) AS 調整伝票出力科目 "                 '115
 
     xSql = xSql & " FROM [M_仕入先] WITH(NOLOCK)"
     xSql = xSql & " INNER JOIN [M_企業選択] WITH(NOLOCK) "
@@ -764,6 +761,7 @@ Sub asCreateHtml_MeisaiSearch()
 '*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '*              : Rev 24.3.15 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
 '*              : Rev 24.5.31 V2A9-869 請求書システムのFC対応（s-1268） by 山下
+'*              : Rev 24.6.13 V2A9-1000 調整伝票における科目CD、部門CD指定の件（s-1308） by 山下
 '************************************************************************
 Dim xintShokuchiToriatukaiKubun
 
@@ -1603,9 +1601,48 @@ Dim xintShokuchiToriatukaiKubun
                 </span>
             </td>
             <td class="cell_field" nowrap>
-                <select id="selChoseiDenpyoOutputTenpo" style="HEIGHT: 22px; WIDTH: 180px">
-                    <% Call csMakeList(aparrTenpoTbl,P_CON_COL_TENPOARR_CODE,P_CON_COL_TENPOARR_NAME,aparrRecordTbl_Setting(P_CON_COL_CHOSEIDENPYO_OUTPUT_TENPO,0),False,aplngTenpoCnt) %>
+                <select id="selChoseiDenpyoOutputTenpo" style="HEIGHT: 22px; WIDTH: 180px" disabled>
                 </select>
+                <input type="hidden" aspitignore="true" id="selChoseiDenpyoOutputTenpo_InitValue"          value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_CHOSEIDENPYO_OUTPUT_TENPO,0)) %>">
+                <input type="hidden" aspitignore="true" id="selChoseiDenpyoOutputTenpo_FlagNoSelect"       value="0">
+                <input type="hidden" aspitignore="true" id="selChoseiDenpyoOutputTenpo_ValueType"          value="<% cwStr(G_CON_TENPO_SELECT_VALUE_TYPE_INDEX) %>">
+            
+                <input type="hidden" id="hidSelChoseiDenpyoOutputTenpo" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_CHOSEIDENPYO_OUTPUT_TENPO,0)) %>" />
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_ChoseiDenpyoOutputBumon')">
+                    調整伝票出力部門
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <select id="selChoseiDenpyoOutputBumon" style="HEIGHT: 22px; WIDTH: 180px" disabled>
+                </select>
+				<input type="hidden" id="selChoseiDenpyoOutputBumon_InitValue"			value="<% = aparrRecordTbl_Setting(P_CON_COL_CHOSEIDENPYO_OUTPUT_BUMON,0) %>">
+				<input type="hidden" id="selChoseiDenpyoOutputBumon_FlagNoSelect"		value="1">
+				<input type="hidden" id="selChoseiDenpyoOutputBumon_NoSelectLabelType"	value="<% = G_CON_NOSELECT_LABEL_TYPE_DEFAULT %>">
+				<input type="hidden" id="selChoseiDenpyoOutputBumon_ValueType"			value="<% = G_CON_BUMON_SELECT_VALUE_TYPE_CODE %>">
+				<input type="hidden" id="selChoseiDenpyoOutputBumon_IdTenpoSelect"   	value="selChoseiDenpyoOutputTenpo">
+                
+                <input type="hidden" id="hidSelChoseiDenpyoOutputBumon" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_CHOSEIDENPYO_OUTPUT_BUMON,0)) %>" />
+            </td>
+        </tr>
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_ChoseiDenpyoOutputKamoku')">
+                    調整伝票出力科目
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <select id="selChoseiDenpyoOutputKamoku" style="HEIGHT: 22px; WIDTH: 180px" disabled>
+                </select>
+                <input type="hidden" aspitignore="true" id="selChoseiDenpyoOutputKamoku_InitValue"          value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_CHOSEIDENPYO_OUTPUT_KAMOKU,0)) %>">
+                <input type="hidden" aspitignore="true" id="selChoseiDenpyoOutputKamoku_FlagNoSelect"       value="1">
+                <input type="hidden" aspitignore="true" id="selChoseiDenpyoOutputKamoku__NoSelectLabelType" value="<% = G_CON_NOSELECT_LABEL_TYPE_DEFAULT %>">
+                <input type="hidden" aspitignore="true" id="selChoseiDenpyoOutputKamoku_ValueType"          value="<% cwStr(G_CON_KAMOKU_SELECT_VALUE_TYPE_CODE) %>">
+                
+                <input type="hidden" id="hidSelChoseiDenpyoOutputKamoku" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_CHOSEIDENPYO_OUTPUT_KAMOKU,0)) %>" />
             </td>
         </tr>
         <tr>
@@ -2206,9 +2243,14 @@ Dim xintShokuchiToriatukaiKubun
 </form>
 <%
 
-'店舗セレクト、部門セレクトを使用
+'店舗セレクト、部門セレクト、科目セレクトを使用
+'--割戻伝票出力
 Call csIncludeTenpoSelectHeader_Param("lngTenpo", agblnDebugMode)
 Call csIncludeBumonSelectHeader_Param("lngBumon", agblnDebugMode)
+'--調整伝票出力
+Call csIncludeTenpoSelectHeader_Param("selChoseiDenpyoOutputTenpo", agblnDebugMode)
+Call csIncludeBumonSelectHeader_Param("selChoseiDenpyoOutputBumon", agblnDebugMode)
+Call csIncludeKamokuSelectHeader_Param("selChoseiDenpyoOutputKamoku", agblnDebugMode)
 
 End Sub
 

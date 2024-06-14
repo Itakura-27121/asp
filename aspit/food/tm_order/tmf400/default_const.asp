@@ -21,6 +21,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 24.2.26 V2A9-949 ¿‹‘ƒVƒXƒeƒ€‚Ö‚Ìƒ}ƒXƒ^“¯Šúis-1286j by ’ßŠÛ
 '*              : Rev 24.3.15 V2A9-935 “KŠi¿‹‘”­sŽ–‹ÆŽÒî•ñ “o˜^Žd—l‚Ì•ÏXis-1285j by ˆÉ“¡
 '*              : Rev 24.5.31 V2A9-869 ¿‹‘ƒVƒXƒeƒ€‚ÌFC‘Î‰žis-1268j by ŽR‰º
+'*              : Rev 24.6.13 V2A9-1000 ’²®“`•[‚É‚¨‚¯‚é‰È–ÚCDA•”–åCDŽw’è‚ÌŒis-1308j by ŽR‰º
 '************************************************************************
 
 'yƒ|[ƒ^ƒ‹ƒVƒXƒeƒ€IDz
@@ -224,6 +225,8 @@ Const P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN         = 107 '¿‹ƒVƒXƒeƒ€o—Í‹
 Const P_CON_COL_KIGYO_INVOICE_DATE_SHIN_ZIGYOSYA_KUBUN  = 111 'Šé‹Æ”­s“KŠi¿‹‘_VŽ–‹ÆŽÒ‹æ•ªŠJŽn“ú
 Const P_CON_COL_KIGYO_INVOICE_SHIN_ZIGYOSYA_KUBUN       = 112 'Šé‹Æ”­s“KŠi¿‹‘_VŽ–‹ÆŽÒ‹æ•ª
 Const P_CON_COL_KIGYO_INVOICE_SHIN_TAX_SANTEI_KUBUN     = 113 'Šé‹Æ”­s“KŠi¿‹‘_VÅŠzŽZ’è‹æ•ª
+Const P_CON_COL_CHOSEIDENPYO_OUTPUT_BUMON               = 114 '’²®“`•[o—Í•”–å
+Const P_CON_COL_CHOSEIDENPYO_OUTPUT_KAMOKU              = 115 '’²®“`•[o—Í‰È–Ú
 
 'ZŠ„–ßÝ’èƒ^ƒu
 Const P_CON_COL_REBATE_SETTINGS_USE_KUBUN    = 58           'Š„–ßÝ’èŽg—p‹æ•ª

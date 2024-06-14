@@ -29,6 +29,7 @@ Response.Clear()
 '*              : Rev 23.12.18 V2A9-847 請求書システムへのマスタ連携仕様変更対応（s-1258）by メーダーヴィ
 '*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '*              : Rev 24.3.15 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
+'*              : Rev 24.6.13 V2A9-1000 調整伝票における科目CD、部門CD指定の件（s-1308） by 山下
 '************************************************************************
     
     '--------------------------------------------------------
@@ -80,6 +81,8 @@ Response.Clear()
     apintMasterTenpoShiireTankaSetteiKubun  = apRequestDataMap.GetInt("selTenpoShiireTankaSetteiKubun",P_CON_TENPOSHIIRE_TANKA_KUBUN_NASHI)
     apintOBmaintKubun                       = apRequestDataMap.GetInt("selOBmaintKubun",P_CON_OB_MAINT_KUBUN_OK)
     apintChoseiDenpyoOutputTenpo            = apRequestDataMap.GetInt("selChoseiDenpyoOutputTenpo",0)
+    apintChoseiDenpyoOutputBumon            = apRequestDataMap.GetInt("selChoseiDenpyoOutputBumon",0)
+    apintChoseiDenpyoOutputKamoku           = apRequestDataMap.GetInt("selChoseiDenpyoOutputKamoku",0)
     apintHacchuMishiyoKubun                 = apRequestDataMap.GetInt("selHacchuMishiyoKubun",P_CON_HACCHU_MISHIYO_KUBUN_SHIYO)
     apintTenpoTankaKyoseiKubun              = apRequestDataMap.GetInt("rdoTenpoTankaKyoseiKubun",P_CON_TENPOTANKA_KYOSEI_KUBUN_OFF)
     apintDenpyoTankaControlKubun            = apRequestDataMap.GetInt("selDenpyoTankaControlKubun",P_CON_DENPYO_TANKA_CONTROL_KUBUN_MISHONIN_TANKA_OK)
@@ -697,6 +700,8 @@ Function afInsertTable_KigyoShiiresaki()
     xSql = xSql & ",[店舗仕入単価設定区分] "
     xSql = xSql & ",[OBﾒﾝﾃ区分] "
     xSql = xSql & ",[調整伝票出力店舗] "
+    xSql = xSql & ",[調整伝票出力部門] "
+    xSql = xSql & ",[調整伝票出力科目] "
     xSql = xSql & ",[発注未使用区分] "
     xSql = xSql & ",[店舗単価強制自動反映区分] "
     xSql = xSql & ",[伝票単価制御区分] "
@@ -814,6 +819,10 @@ Function afInsertTable_KigyoShiiresaki()
     Call xParameterList.AddNumeric(apintOBmaintKubun, 1, 0)                 'OBﾒﾝﾃ区分        , numeric(1, 0)
     xSql = xSql & " ,? "
     Call xParameterList.AddNumeric(apintChoseiDenpyoOutputTenpo, 4, 0)      '調整伝票出力店舗 , numeric(4, 0)
+    xSql = xSql & " ,? "
+    Call xParameterList.AddNumeric(apintChoseiDenpyoOutputBumon, 4, 0)      '調整伝票出力部門 , numeric(4, 0)
+    xSql = xSql & " ,? "
+    Call xParameterList.AddNumeric(apintChoseiDenpyoOutputKamoku, 4, 0)     '調整伝票出力科目 , numeric(4, 0)
     xSql = xSql & " ,? "
     Call xParameterList.AddNumeric(apintHacchuMishiyoKubun, 1, 0)           '発注未使用区分   , numeric(1, 0)
     xSql = xSql & " ,? "
@@ -1174,6 +1183,10 @@ Function afUpdateTable_KigyoShiiresaki()
     Call xParameterList.AddNumeric(apintOBmaintKubun, 1, 0)                 'OBﾒﾝﾃ区分        , numeric(1, 0)
     xSql = xSql & ",[調整伝票出力店舗] = ?  "
     Call xParameterList.AddNumeric(apintChoseiDenpyoOutputTenpo, 4, 0)      '調整伝票出力店舗 , numeric(4, 0)
+    xSql = xSql & ",[調整伝票出力部門] = ?  "
+    Call xParameterList.AddNumeric(apintChoseiDenpyoOutputBumon, 4, 0)      '調整伝票出力部門 , numeric(4, 0)
+    xSql = xSql & ",[調整伝票出力科目] = ?  "
+    Call xParameterList.AddNumeric(apintChoseiDenpyoOutputKamoku, 4, 0)     '調整伝票出力科目 , numeric(4, 0)
     xSql = xSql & ",[発注未使用区分] = ?  "
     Call xParameterList.AddNumeric(apintHacchuMishiyoKubun, 1, 0)           '発注未使用区分   , numeric(1, 0)
     xSql = xSql & ",[店舗単価強制自動反映区分] = ?  "
