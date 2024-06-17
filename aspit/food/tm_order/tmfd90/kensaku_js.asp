@@ -255,6 +255,7 @@ $(function(){
                 $("[name='imgCmdBack_JishaKanri']").show();
                 $("#idMessageBlock_JishaKanriCodeSetting").hide();
                 $("#idImgJishaCodeTempSave").hide();
+                asJishaKanriCodeSettingSearchInitialize();
                 $(window).scrollTop(0);
                 break;
             case "imgCmdBack_JishaKanri":    <%' 『戻る』（自社管理コード設定レイヤ・ボタン） '%>
