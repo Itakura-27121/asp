@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 15.7.3   新規作成 by 安田
 '*              : Rev 15.7.13  引き継ぎ製造 by 藤本
 '*              : Rev 16.5.9   センターフィー設定の項目追加と全企業オープン（No.15_086 仕入データアップロード） by 高木
+'*              : Rev 24.6.13 V2A9-1000 調整伝票における科目CD、部門CD指定の件（s-1308） by 山下
 '************************************************************************
 '★★★INCLUDEは最小限になるように調整してください★★★
 '
@@ -35,6 +36,10 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/tenpo/TenpoSearch_js.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/Shiiresaki/ShiiresakiSelect.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/Shiiresaki/ShiiresakiSelect_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/bumon/BumonSelect.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/bumon/BumonSelect_js.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/kamoku/KamokuSelect.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/kamoku/KamokuSelect_js.asp"-->
 
 
 <%'個別機能INCLUDE'%>

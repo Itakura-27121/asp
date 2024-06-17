@@ -16,6 +16,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 23.10.27 V2A9-963 企業仕入先マスタにて項目が増え適格事業者番号が出力できない by 吉田
 '*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '*              : Rev 24.3.15 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
+'*              : Rev 24.6.13 V2A9-1000 調整伝票における科目CD、部門CD指定の件（s-1308） by 山下
 '************************************************************************
 
 
@@ -727,6 +728,7 @@ function asOpenPopupSettingLayer(ShiiresakiCode,vSetteiZumiFlg) {
 '*              : Rev 19.3.27  No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*              : Rev 24.3.15 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
+'*              : Rev 24.6.13 V2A9-1000 調整伝票における科目CD、部門CD指定の件（s-1308） by 山下
 '************************************************************************
 %>
 function asInitialize_Setting(vResetFlg) {
@@ -857,6 +859,12 @@ function asInitialize_Setting(vResetFlg) {
                 xFlgModify = true;
             }
             if ($("#selChoseiDenpyoOutputTenpo").val() !== cfConfirmClosePopup.selChoseiDenpyoOutputTenpo) {
+                xFlgModify = true;
+            }
+            if ($("#selChoseiDenpyoOutputBumon").val() !== cfConfirmClosePopup.selChoseiDenpyoOutputBumon) {
+                xFlgModify = true;
+            }
+            if ($("#selChoseiDenpyoOutputKamoku").val() !== cfConfirmClosePopup.selChoseiDenpyoOutputKamoku) {
                 xFlgModify = true;
             }
             if ($("#selHacchuMishiyoKubun").val() !== cfConfirmClosePopup.selHacchuMishiyoKubun) {
@@ -1004,7 +1012,9 @@ function asInitialize_Setting(vResetFlg) {
         cfConfirmClosePopup.selMasterTankaJidoHaneiKubun = $("#selMasterTankaJidoHaneiKubun").val();
         cfConfirmClosePopup.selTenpoShiireTankaSetteiKubun = $("#selTenpoShiireTankaSetteiKubun").val();
         cfConfirmClosePopup.selOBmaintKubun = $("#selOBmaintKubun").val();
-        cfConfirmClosePopup.selChoseiDenpyoOutputTenpo = $("#selChoseiDenpyoOutputTenpo").val();
+        cfConfirmClosePopup.selChoseiDenpyoOutputTenpo = $("#hidSelChoseiDenpyoOutputTenpo").val();
+        cfConfirmClosePopup.selChoseiDenpyoOutputBumon = $("#hidSelChoseiDenpyoOutputBumon").val();
+        cfConfirmClosePopup.selChoseiDenpyoOutputKamoku = $("#hidSelChoseiDenpyoOutputKamoku").val();
         cfConfirmClosePopup.selHacchuMishiyoKubun = $("#selHacchuMishiyoKubun").val();
         cfConfirmClosePopup.selDenpyoTankaControlKubun = $("#selDenpyoTankaControlKubun").val();
         cfConfirmClosePopup.selShokuzaiJidoKirikaeKubun = $("#selShokuzaiJidoKirikaeKubun").val();
@@ -1156,6 +1166,7 @@ function asChangeselTaxKeisanHouhouKirikaeGatsudo(){
 '*  備考        : 無し
 '*  更新履歴　　: Rev 19.3.27 No.18_041 No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'*              : Rev 24.6.13 V2A9-1000 調整伝票における科目CD、部門CD指定の件（s-1308） by 山下
 '************************************************************************
 %>
 function asShohizeiKeisanKubunChange(){
@@ -1200,6 +1211,52 @@ function asShohizeiKeisanKubunChange(){
     }else{
         <% '表示されている場合、選択値はそのまま %>
         $("#strSeikyuSystemSyutsuryokuKubun").prop("selectedIndex", selectedIndexSeikyu)
+    }
+
+    <% '消費税計算区分に応じて調整伝票出力店舗・部門・科目の制御処理を実施 %>
+    asSelChoseiDenpyoOutputDisabled();
+}
+<%
+'************************************************************************
+'*  JS関数名    : asSelChoseiDenpyoOutputDisabled()
+'*  機能概要    : 消費税計算区分のセレクトボックス変更による調整伝票出力店舗・部門・科目の活性制御
+'*  引数        : 無し
+'*  戻り値      : 無し
+'*  備考        : 無し
+'*  更新履歴    : Rev 24.6.13 V2A9-1000 調整伝票における科目CD、部門CD指定の件（s-1308） by 山下
+'************************************************************************
+%>
+function asSelChoseiDenpyoOutputDisabled(){
+
+    <% '消費税計算区分の選択値を取得 %>
+    var selectedValShohizei = $("#selShohizeiKeisanKubun").val();
+
+    <% '消費税計算区分に応じて調整伝票出力店舗・部門・科目の活性制御をする %>
+    switch (Number(selectedValShohizei)){
+        case <% cwstr(P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO) %>:
+            <% '店舗・部門・科目の活性 %>
+            $("#selChoseiDenpyoOutputTenpo").prop("disabled",false);
+            $("#selChoseiDenpyoOutputBumon").prop("disabled",false);
+            $("#selChoseiDenpyoOutputKamoku").prop("disabled",false);
+            break;
+        case <% cwstr(P_CON_SHOHIZEI_KEISAN_KUBUN_DENPYO) %>:
+            <% '店舗・部門・科目の非活性 %>
+            $("#selChoseiDenpyoOutputTenpo").prop("disabled",true);
+            $("#selChoseiDenpyoOutputBumon").prop("disabled",true);
+            $("#selChoseiDenpyoOutputKamoku").prop("disabled",true);
+            break;
+        case <% cwstr(P_CON_SHOHIZEI_KEISAN_KUBUN_TENPO) %>:
+            <% '科目の活性、店舗・部門の非活性 %>
+            $("#selChoseiDenpyoOutputTenpo").prop("disabled",true);
+            $("#selChoseiDenpyoOutputBumon").prop("disabled",true);
+            $("#selChoseiDenpyoOutputKamoku").prop("disabled",false);
+            break;
+        case <% cwstr(P_CON_SHOHIZEI_KEISAN_KUBUN_BUMON) %>:
+            <% '科目の活性、店舗・部門の非活性 %>
+            $("#selChoseiDenpyoOutputTenpo").prop("disabled",true);
+            $("#selChoseiDenpyoOutputBumon").prop("disabled",true);
+            $("#selChoseiDenpyoOutputKamoku").prop("disabled",false);
+            break;
     }
 }
 
