@@ -1,4 +1,4 @@
-<!-- Rev 20.3.13 noframe.asp-->
+<!-- Rev 24.6.17 noframe.asp-->
 
 <%
 '************************************************************************
@@ -114,8 +114,11 @@ Call asHeaderJavascript_ForSmartPhone()
 	<iframe id="idPortalWrapper" name="PortalWrapper" style="width:100%; height:<%= xHeight %>; border:none; padding:0 0 0 0;" src="<%= Request("hidPortalPagePass")%>">
 	</iframe>
 	
+    <%'フッター表示のためのダミー表示部%>
+    <div style="height:400px;"></div>
+
 	<%'下部メニューボタン表示部%>
-	<div id="idMenuButton2Wrapper" class="MenuButtonArea">
+	<div id="idMenuButton2Wrapper" class="MenuButtonArea" style="position: fixed; bottom: 0; width: 100%;">
 		<%Call asHeaderHtml_ForSmartPhone()%>
 	</div>
 	
