@@ -265,6 +265,10 @@ Function afMain_Update()
         '--------------------------------------------------------
         ' M_Šé‹Æd“üæ  “o˜^/XV
         '--------------------------------------------------------
+        
+        'ˆøŒp’l‚Ì“X•ÜIndex‚©‚ç“X•ÜCD‚ğæ“¾‚·‚é(’²®“`•[o—Í“X•Ü)
+        aplngTenpoCode_ChoseiDenpyo = cfGetTenpoCd_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, aplngLogonKigyoCd, apintChoseiDenpyoOutputTenpo, apblnConst_DebugMode)
+
         If apblnExistMaster_KigyoShiiresaki Then
             'XV
             If Not afUpdateTable_KigyoShiiresaki() Then
@@ -306,7 +310,7 @@ Function afMain_Update()
         '--------------------------------------------------------
         If aplngRebateSettingsUseKubun = P_CON_REBATE_SETTINGS_USE_KUBUN_ON Then
 
-            'ˆøŒp’l‚Ì“X•ÜIndex‚©‚ç“X•ÜCD‚ğæ“¾‚·‚é
+            'ˆøŒp’l‚Ì“X•ÜIndex‚©‚ç“X•ÜCD‚ğæ“¾‚·‚é(Š„–ß“`•[o—Í“X•Ü)
             aplngTenpoCode_RebateDenpyo = cfGetTenpoCd_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, aplngLogonKigyoCd, aplngTenpoIndex_RebateDenpyo, apblnConst_DebugMode)
 
             If apblnExistMaster_RebateSettings Then
@@ -818,7 +822,7 @@ Function afInsertTable_KigyoShiiresaki()
     xSql = xSql & " ,? "
     Call xParameterList.AddNumeric(apintOBmaintKubun, 1, 0)                 'OBÒİÃ‹æ•ª        , numeric(1, 0)
     xSql = xSql & " ,? "
-    Call xParameterList.AddNumeric(apintChoseiDenpyoOutputTenpo, 4, 0)      '’²®“`•[o—Í“X•Ü , numeric(4, 0)
+    Call xParameterList.AddNumeric(aplngTenpoCode_ChoseiDenpyo, 4, 0)       '’²®“`•[o—Í“X•Ü , numeric(4, 0)
     xSql = xSql & " ,? "
     Call xParameterList.AddNumeric(apintChoseiDenpyoOutputBumon, 4, 0)      '’²®“`•[o—Í•”–å , numeric(4, 0)
     xSql = xSql & " ,? "
@@ -1182,7 +1186,7 @@ Function afUpdateTable_KigyoShiiresaki()
     xSql = xSql & ",[OBÒİÃ‹æ•ª] = ?  "
     Call xParameterList.AddNumeric(apintOBmaintKubun, 1, 0)                 'OBÒİÃ‹æ•ª        , numeric(1, 0)
     xSql = xSql & ",[’²®“`•[o—Í“X•Ü] = ?  "
-    Call xParameterList.AddNumeric(apintChoseiDenpyoOutputTenpo, 4, 0)      '’²®“`•[o—Í“X•Ü , numeric(4, 0)
+    Call xParameterList.AddNumeric(aplngTenpoCode_ChoseiDenpyo, 4, 0)       '’²®“`•[o—Í“X•Ü , numeric(4, 0)
     xSql = xSql & ",[’²®“`•[o—Í•”–å] = ?  "
     Call xParameterList.AddNumeric(apintChoseiDenpyoOutputBumon, 4, 0)      '’²®“`•[o—Í•”–å , numeric(4, 0)
     xSql = xSql & ",[’²®“`•[o—Í‰È–Ú] = ?  "
