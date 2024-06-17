@@ -224,7 +224,7 @@ Sub asAjaxMain()
     xSql = xSql & " AND [M_企業仕入先].[調整伝票出力部門] = [M_部門].[部門CD]"
 
     xSql = xSql & " LEFT JOIN [M_科目] WITH(NOLOCK)"
-    xSql = xSql & " ON  [M_企業仕入先].[企業CD] = [M_店舗].[企業CD]"
+    xSql = xSql & " ON  [M_企業仕入先].[企業CD] = [M_科目].[企業CD]"
     xSql = xSql & " AND [M_企業仕入先].[調整伝票出力科目] = [M_科目].[科目CD]"
 
     xSql = xSql & " LEFT JOIN ("
