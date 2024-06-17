@@ -46,11 +46,6 @@ Sub asInitialize_Kensaku()
     '--------------------------------------------------
     'セレクトボックス・検索レイヤー用
     '--------------------------------------------------
-    '起点日を取得
-    If Not(cfGetKitenDay_Shiiresaki(aplngLogonShiiresakiCd, cfSetDatetime, apstrKitenDay, agblnDebugMode)) Then
-        aplngResultCode = P_CON_RESULT_CODE_JUCHU_KIHON_MASTER_NONE
-        Exit Sub
-    End If
     
     '企業リストの存在チェック
     If Not cfIsExistKigyoList_Shiiresaki(aplngMstReferType, apblnFlagMaintenanceOnly, aplngLogonShiiresakiCd, aplngTenpoKbn, apstrKitenDay, agblnDebugMode) Then

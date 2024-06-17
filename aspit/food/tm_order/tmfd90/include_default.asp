@@ -36,10 +36,6 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/bank_branch/BankBranchSelect_js.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/bank_branch/BankBranchSearch.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_param/bank_branch/BankBranchSearch_js.asp"-->
-<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/tenpo/TenpoSearch.asp"-->
-<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/tenpo/TenpoSearch_js.asp"-->
-<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/bumon/BumonSearch.asp"-->
-<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/bumon/BumonSearch_js.asp"-->
 
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/common.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/kigyo/KigyoSelect.asp"-->
@@ -64,5 +60,8 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../tmfd90/kensaku_html.asp"-->
 <!--#INCLUDE FILE="../tmfd90/kensaku_js.asp"-->
 <!--#INCLUDE FILE="../tmfd90/kensaku_vbs.asp"-->
+
+<!--#INCLUDE FILE="../tmfd90/bumon/BumonSearch.asp"-->
+<!--#INCLUDE FILE="../tmfd90/bumon/BumonSearch_js.asp"-->
 
 <!--#INCLUDE FILE="../tmfd90/csvDownload_Config.asp"-->
