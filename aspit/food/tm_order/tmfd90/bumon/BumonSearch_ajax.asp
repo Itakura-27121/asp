@@ -184,8 +184,6 @@ Function cfGetBumonListQuery_Param(rParameterList)
     xSql = xSql & " ORDER BY"
     xSql = xSql & " [部門CD]"
     xSql = xSql & ",[部門名称]"
-
-    Call csOutputLogTxt(-1, "ログオン仕入先CD:" & xlngLogonShiiresakiCd, "Error", "調査用")
     
     cfGetBumonListQuery_Param = xSql
     
