@@ -21,8 +21,8 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/tenpo/TenpoSearch.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/bumon/BumonSelect.asp"-->
 <!--#INCLUDE FILE="../../../food/common_t/selectbox_shiiresaki/bumon/BumonSelect_js.asp"-->
-<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/bumon/BumonSearch.asp"-->
-<!--#INCLUDE FILE="../../../food/common_t/selectbox_param/bumon/BumonSearch_js.asp"-->
+<!--#INCLUDE FILE="../tmfd90/bumon/BumonSearch.asp"-->
+<!--#INCLUDE FILE="../tmfd90/bumon/BumonSearch_js.asp"-->
 <%
 Response.Clear()
 '************************************************************************
@@ -2417,7 +2417,6 @@ Sub asCreateHtml_KigyoSettingSearch()
                     <input type="hidden" id="idBumonSelector_EnableNoConfige"   value="0">
                     <input type="hidden" id="idBumonSelector_FlagNoSelect"      value="2">
                     <input type="hidden" id="idBumonSelector_NoDataToNoConfig"  value="0">
-                    <input type="hidden" id="idBumonSelector_ValueType"         value="<% = G_CON_S_BUMON_SELECT_VALUE_TYPE_CODE %>">
                     <input type="hidden" id="idBumonSelector_IdKigyoSelect"     value="idKigyoSelector">
                     <input type="hidden" id="idBumonSelector_IdTenpoSelect"     value="idTenpoSelector">
                 </td>
@@ -2427,7 +2426,7 @@ Sub asCreateHtml_KigyoSettingSearch()
             Call csIncludeTenpoSelectHeader_Shiiresaki("idTenpoSelector", agblnDebugMode)
             Call csIncludeTenpoSearchHeader_Shiiresaki(True , agblnDebugMode)
             Call csIncludeBumonSelectHeader_Shiiresaki("idBumonSelector", agblnDebugMode)
-            'Call csIncludeBumonSearchHeader_Param(True , agblnDebugMode)
+            Call csIncludeBumonSearchHeader_Param(agblnDebugMode)
             %>      
         </table>
 

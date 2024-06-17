@@ -47,6 +47,7 @@ Dim apRequestDataMap            'パラメータリスト取得用
 Dim apPageMoveUtil              'プログラム間画面遷移用
 '・セレクト・レイヤ向け
 Dim apstrKitenDay               '基点日
+    apstrKitenDay = "0000/00/00"
 '・Ajax処理で頻出
 Dim apstrWorkCreateDate         'ワーク作成日時
 Dim apstrUpdateDate             '更新日付

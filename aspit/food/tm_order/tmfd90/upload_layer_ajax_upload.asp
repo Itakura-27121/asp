@@ -613,7 +613,7 @@ Function afExistTenpoCode(vKigyoCd, vTenpoCd, vBumonCd)
     Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  'Šé‹ÆCD   numeric(8, 0)
     xSql = xSql & "  AND EXISTS ( "
     xSql = xSql & "     SELECT * FROM ( "
-    xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE2(aplngMstReferType, "0", aplngLogonShiiresakiCd, aplngLogonEigyoshoCd, aplngTenpoKbn, "0000/00/00", vKigyoCd, "0", xParameterList, "0")
+    xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE2(aplngMstReferType, "0", aplngLogonShiiresakiCd, aplngLogonEigyoshoCd, aplngTenpoKbn, apstrKitenDay, vKigyoCd, "0", xParameterList, "0")
     xSql = xSql & "     ) AS TMP_“X•Ü"
     xSql = xSql & "     WHERE TMP_“X•Ü.[“X•ÜCD] = ? "
     Call xParameterList.AddNumeric(vTenpoCd, 8, 0)                  '“X•ÜCD   numeric(8, 0)
@@ -679,7 +679,7 @@ Function afExistBumonCode(vKigyoCd, vTenpoCd, vBumonCd)
     Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  'Šé‹ÆCD   numeric(8, 0)
     xSql = xSql & "  AND EXISTS ( "
     xSql = xSql & "     SELECT * FROM ( "
-    xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE2(aplngMstReferType, "0", aplngLogonShiiresakiCd, aplngLogonEigyoshoCd, aplngTenpoKbn, "0000/00/00", vKigyoCd, "0", xParameterList, "0")
+    xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE2(aplngMstReferType, "0", aplngLogonShiiresakiCd, aplngLogonEigyoshoCd, aplngTenpoKbn, apstrKitenDay, vKigyoCd, "0", xParameterList, "0")
     xSql = xSql & "     ) AS TMP_“X•Ü"
     xSql = xSql & "     WHERE TMP_“X•Ü.[“X•ÜCD] = ? "
     Call xParameterList.AddNumeric(vTenpoCd, 8, 0)                  '“X•ÜCD   numeric(8, 0)

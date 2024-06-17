@@ -49,7 +49,7 @@ apblnIsAspit    = (apstrComType = CON_ASPIT)                    '¦”ñajax‚Å‚ÍƒZƒ
 '3:G_CON_MASTER_REFER_TYPE_TENPO_SHIIRE_SELECTION                   i[M_“X•ÜŽd“üæ‘I‘ð]‚ðŽQÆj
 '4:G_CON_MASTER_REFER_TYPE_TENPO_SHIIRE_SELECTION_SHIIRE_EIGYOSHO   i[M_“X•ÜŽd“üæ‘I‘ð]‚Æ[M_Žd“üæ‰c‹ÆŠÝ’è]‚ðŽQÆj
 Dim aplngMstReferType
-aplngMstReferType = G_CON_MASTER_REFER_TYPE_TENPO_SHIIRE_SELECTION_SHIIRE_EIGYOSHO
+aplngMstReferType = G_CON_MASTER_REFER_TYPE_KIGYO_SHIIRESAKI
 
 'yƒƒ“ƒeƒiƒ“ƒXŠé‹ÆŒÀ’èƒtƒ‰ƒOz
 Dim apblnFlagMaintenanceOnly

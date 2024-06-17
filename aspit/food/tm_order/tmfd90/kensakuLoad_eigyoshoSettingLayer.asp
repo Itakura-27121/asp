@@ -14,6 +14,7 @@ Response.Clear()
 '*  機能概要    : 営業所設定レイヤのajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
     
     '--------------------------------------------------------
@@ -130,17 +131,6 @@ Dim xIdx
     <input type="hidden" id="strEigyoshoSettingWorkCreateDate"      value="<% cwStr(apstrWorkCreateDate) %>" />
     <input type="hidden" id="hidEigyoshoSettingSearchLayer"         value="<% cwStr(aplngResultCode) %>" />
     <input type="hidden" id="hidEigyoshoSettingSelectedKigyoCode"   value="<% cwStr(aplngSelectedKigyoCode) %>" />
-
-    <%'共通セレクトボックス・レイヤー用hidden項目 %>
-    <input type="hidden" id="idSelect_Common_MstReferType"      value="<% cwStr(aplngMstReferType) %>" />
-    <input type="hidden" id="idSelect_Common_LogonShiiresakiCd" value="<% cwStr(aplngLogonShiiresakiCd) %>" />
-    <input type="hidden" id="idSelect_Common_LogonEigyoshoCd"   value="<% cwStr(aplngLogonEigyoshoCd) %>" />
-    <input type="hidden" id="idSelect_Common_TenpoKubun"        value="<% cwStr(aplngTenpoKbn) %>" />
-    <input type="hidden" id="idSelect_Common_KitenDay"          value="<% cwStr(apstrKitenDay) %>" />
-    <input type="hidden" id="idSelect_Common_FormId"            aspitignore="true" value="frmEigyoshoSettingKensaku" />
-    <input type="hidden" id="idSelect_Common_Func_AjaxWaitShow" aspitignore="true" value="afAjaxWaitShow" />
-    <input type="hidden" id="idSelect_Common_Func_AjaxWaitHide" aspitignore="true" value="afAjaxWaitHide" />
-    <input type="hidden" id="idSelect_Common_Func_EscapeSJIS"   aspitignore="true" value="afAjaxSearch_EscapeSJIS" />
 
 </div>
 </form>

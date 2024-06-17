@@ -173,7 +173,7 @@ Sub asCreateHtml_Kensaku()
     <input type="hidden" id="idSelect_Common_LogonShiiresakiCd" value="<% cwStr(aplngLogonShiiresakiCd) %>" />
     <input type="hidden" id="idSelect_Common_LogonEigyoshoCd"   value="<% cwStr(aplngLogonEigyoshoCd) %>" />
     <input type="hidden" id="idSelect_Common_TenpoKubun"        value="<% cwStr(aplngTenpoKbn) %>" />
-    <input type="hidden" id="idSelect_Common_KitenDay"          value="0000/00/00" />
+    <input type="hidden" id="idSelect_Common_KitenDay"          value="<% cwStr(apstrKitenDay) %>" />
     <input type="hidden" id="idSelect_Common_FormId"            aspitignore="true" value="frmKensaku" />
     <input type="hidden" id="idSelect_Common_Func_AjaxWaitShow" aspitignore="true" value="afAjaxWaitShow" />
     <input type="hidden" id="idSelect_Common_Func_AjaxWaitHide" aspitignore="true" value="afAjaxWaitHide" />
@@ -213,7 +213,7 @@ Call csCreateLayerHtml_BankBranchSearch()
 '店舗検索レイヤー用
 Call csCreateTenpoSearchLayerHtml_Shiiresaki(True)
 '部門検索レイヤー用
-Call csCreateBumonSearchLayerHtml_Param(True)
+Call csCreateBumonSearchLayerHtml_Param()
 
 '--------------------------------------------------
 ' 新規登録レイヤ

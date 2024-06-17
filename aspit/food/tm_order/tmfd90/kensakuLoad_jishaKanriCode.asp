@@ -42,6 +42,7 @@ Response.Clear()
     apstrSourceId = apRequestDataMap.GetStr("strSourceId")
     aplngShoriMode = apRequestDataMap.GetLng("intAjaxMode", 1)
     apstrWorkCreateDate = apRequestDataMap.GetStrNullToDefault("hidStrJishKanriSettingWorkCreateDate", cfSetDatetime())
+    aplngSelectedKigyoCode = apRequestDataMap.GetLng("hidLngSelectedKigyoCode_JishaKanri", 0)
 
     aplngCurrentPage = apRequestDataMap.GetLng("hidJishaKanriCodeSettingCurrentPage", 1)
     aplngDisplayCount = apRequestDataMap.GetLng("lngJishaKanriCodeSettingDisplayCount", P_CON_MAX_COUNT_DEFAULT)
@@ -62,13 +63,13 @@ Response.Clear()
     If cfConnectDatabase Then
         'メイン処理呼び出し
         Select Case aplngShoriMode
-        Case 1
+        Case P_CON_IDX_JISHAKANRICODE_AJAX_SEARCH
             Call asAjaxSearchMeisai()
-        Case 2
+        Case P_CON_IDX_JISHAKANRICODE_AJAX_PAGINATION
             Call asAjaxPagination()
-        Case 3
+        Case P_CON_IDX_JISHAKANRICODE_AJAX_TEMPSAVE
             Call asAjaxTempSave()
-        Case 4
+        Case P_CON_IDX_JISHAKANRICODE_AJAX_DOWNLOAD
             Call asAjaxDownload()
         End Select
         'DB接続解除
@@ -214,11 +215,6 @@ Sub asAjaxDownload()
     End If
     
     If Not afInsertWork_MeisaiSearch() Then
-        Call cfCloseDatabase
-        Exit Sub
-    End If
-
-    If Not afGetWorkDataList() Then
         Call cfCloseDatabase
         Exit Sub
     End If
@@ -482,7 +478,6 @@ Function afInsertWork_MeisaiSearch()
     Dim xResultCode
     Dim xCnt
 
-    aplngSelectedKigyoCode = apRequestDataMap.GetLng("hidLngSelectedKigyoCode_JishaKanri", 0)
     aplngTenpoCode = apRequestDataMap.GetLng("idTenpoSelector", 0)
     aplngBumonCode = apRequestDataMap.GetLng("idBumonSelector", 0)
     
@@ -518,7 +513,13 @@ Function afInsertWork_MeisaiSearch()
     xSql = xSql & "    , [TMP_仕入先自社管理コード].[店舗CD] "
     xSql = xSql & "    , [TMP_仕入先自社管理コード].[部門CD] "
     xSql = xSql & "    , 0 AS [一時保存ﾌﾗｸﾞ] "
-    xSql = xSql & "    , COALESCE([WK_一時保存].[自社管理CD], [TMP_仕入先自社管理コード].[自社管理CD]) AS [自社管理CD] "
+    If aplngShoriMode = P_CON_IDX_JISHAKANRICODE_AJAX_SEARCH Then
+        '明細表示の場合は一時保存データを優先する
+        xSql = xSql & ", COALESCE([WK_一時保存].[自社管理CD], [TMP_仕入先自社管理コード].[自社管理CD]) AS [自社管理CD] "
+    Else 'P_CON_IDX_JISHAKANRICODE_AJAX_DOWNLOAD
+        'CSVダウンロードの場合は登録済みのマスタ情報を出力する
+        xSql = xSql & ", [TMP_仕入先自社管理コード].[自社管理CD] "
+    End If
     xSql = xSql & "    , [TMP_仕入先自社管理コード].[設定単位区分] "
     xSql = xSql & "    , [TMP_仕入先自社管理コード].[名称] "
     xSql = xSql & "FROM ( "
@@ -597,7 +598,7 @@ Function afInsertWork_MeisaiSearch()
     xSql = xSql & "        , [TMP_店舗].[店舗名称] AS [名称] "
     xSql = xSql & "    FROM [M_企業仕入先] WITH (NOLOCK) "
     xSql = xSql & "        INNER JOIN ( "
-    xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE2(aplngMstReferType, "0", aplngLogonShiiresakiCd, aplngLogonEigyoshoCd, aplngTenpoKbn, "0000/00/00", aplngSelectedKigyoCode, "0", xParameterList, "0")
+    xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE2(aplngMstReferType, "0", aplngLogonShiiresakiCd, aplngLogonEigyoshoCd, aplngTenpoKbn, apstrKitenDay, aplngSelectedKigyoCode, "0", xParameterList, "0")
     xSql = xSql & "        ) AS [TMP_店舗]"
     xSql = xSql & "            ON [M_企業仕入先].[企業CD] = [TMP_店舗].[企業CD] "
     If aplngTenpoCode > 0 Then
@@ -630,7 +631,7 @@ Function afInsertWork_MeisaiSearch()
     xSql = xSql & "        , [M_部門].[部門名称] AS [名称] "
     xSql = xSql & "    FROM [M_企業仕入先] WITH (NOLOCK) "
     xSql = xSql & "        INNER JOIN ( "
-    xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE2(aplngMstReferType, "0", aplngLogonShiiresakiCd, aplngLogonEigyoshoCd, aplngTenpoKbn, "0000/00/00", aplngSelectedKigyoCode, "0", xParameterList, "0")
+    xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE2(aplngMstReferType, "0", aplngLogonShiiresakiCd, aplngLogonEigyoshoCd, aplngTenpoKbn, apstrKitenDay, aplngSelectedKigyoCode, "0", xParameterList, "0")
     xSql = xSql & "        ) AS [TMP_店舗]"
     xSql = xSql & "            ON [M_企業仕入先].[企業CD] = [TMP_店舗].[企業CD] "
     If aplngTenpoCode > 0 Then
@@ -736,11 +737,13 @@ Function afUpdateWork_ValidSetting()
     xSql = xSql & "          AND [SESSIONID] = ? "
     xSql = xSql & "          AND [サーバー名] = ? "
     xSql = xSql & "          AND [仕入先CD] = ? "
+    xSql = xSql & "          AND [企業CD] = ? "
     xSql = xSql & "          AND [一時保存ﾌﾗｸﾞ] = 0 "
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
     Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバー名, varchar(20)
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)     '仕入先CD, numeric(8, 0)
+    Call xParameterList.AddNumeric(aplngSelectedKigyoCode, 8,0)     '企業CD, numeric(8, 0)
     xSql = xSql & "    ) AS TMP "
     xSql = xSql & "WHERE "
     xSql = xSql & "    [WM_仕入先自社管理コード].[作成日時] = TMP.[作成日時] "
@@ -801,11 +804,13 @@ Function afUpdateWork_RowNumber()
     xSql = xSql & "            AND [SESSIONID] = ? "
     xSql = xSql & "            AND [サーバー名] = ? "
     xSql = xSql & "            AND [仕入先CD] = ? "
+    xSql = xSql & "            AND [企業CD] = ? "
     xSql = xSql & "            AND [一時保存ﾌﾗｸﾞ] = 0 "
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
     Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバー名, varchar(20)
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)     '仕入先CD, numeric(8, 0)
+    Call xParameterList.AddNumeric(aplngSelectedKigyoCode, 8,0)     '企業CD, numeric(8, 0)
     xSql = xSql & "    ) AS TMP "
     xSql = xSql & "WHERE [WM_仕入先自社管理コード].[作成日時] = TMP.[作成日時] "
     xSql = xSql & "    AND [WM_仕入先自社管理コード].[SESSIONID] = TMP.[SESSIONID] "
@@ -894,12 +899,14 @@ Function afUpdateWork_CurrentPage_Sub(vIdx)
     xSql = xSql & "  AND [SESSIONID] = ? "
     xSql = xSql & "  AND [サーバー名] = ? "
     xSql = xSql & "  AND [仕入先CD] = ? "
+    xSql = xSql & "  AND [企業CD] = ? "
     xSql = xSql & "  AND [行番号] = ? "
     xSql = xSql & "  AND [一時保存ﾌﾗｸﾞ] = 0 "
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)       '作成日時, varchar(19)
     Call xParameterList.AddVarchar(Session.SessionID, 20)         'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)           'サーバー名, varchar(20)
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)  '仕入先CD, numeric(8, 0)
+    Call xParameterList.AddNumeric(aplngSelectedKigyoCode, 8,0)   '企業CD, numeric(8, 0)
     Call xParameterList.AddNumeric(vIdx, 3, 0)                    '行番号, numeric(3, 0)
 
     'UPDATE実行
@@ -941,12 +948,14 @@ Function afGetWorkDataList()
     xSql = xSql & "  AND [SESSIONID] = ? "
     xSql = xSql & "  AND [サーバー名] = ? "
     xSql = xSql & "  AND [仕入先CD] = ? "
+    xSql = xSql & "  AND [企業CD] = ? "
     xSql = xSql & "  AND [一時保存ﾌﾗｸﾞ] = 0 "
     xSql = xSql & "  AND [行番号] > 0 "
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
     Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバー名, varchar(20)
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)     '仕入先CD, numeric(8, 0)
+    Call xParameterList.AddNumeric(aplngSelectedKigyoCode, 8,0)     '企業CD, numeric(8, 0)
 
     xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, apintWorkJishaKanriAllCnt, "afGetWorkDataList(kensakuLoad_JishaKanriCodeMeisai.asp)", apstrLogName, agblnDebugMode)
     Select Case xResultCode
@@ -977,6 +986,7 @@ Function afGetWorkDataList()
     xSql = xSql & "  AND [SESSIONID] = ? "
     xSql = xSql & "  AND [サーバー名] = ? "
     xSql = xSql & "  AND [仕入先CD] = ? "
+    xSql = xSql & "  AND [企業CD] = ? "
     xSql = xSql & "  AND [一時保存ﾌﾗｸﾞ] = 0 "
     xSql = xSql & "  AND [行番号] >= ? "
     xSql = xSql & "  AND [行番号] <= ? "
@@ -985,8 +995,9 @@ Function afGetWorkDataList()
     Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバー名, varchar(20)
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)     '仕入先CD, numeric(8, 0)
-    Call xParameterList.AddNumeric(aplngRecordFrom, 3, 0)            '行番号(FROM), numeric(4, 0)
-    Call xParameterList.AddNumeric(aplngRecordTo, 3, 0)              '行番号(TO), numeric(4, 0)
+    Call xParameterList.AddNumeric(aplngSelectedKigyoCode, 8,0)     '企業CD, numeric(8, 0)
+    Call xParameterList.AddNumeric(aplngRecordFrom, 3, 0)           '行番号(FROM), numeric(4, 0)
+    Call xParameterList.AddNumeric(aplngRecordTo, 3, 0)             '行番号(TO), numeric(4, 0)
 
     xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, apintWorkJishaKanriPageCnt, aparrWorkJishaKanri, "afGetWorkDataList(kensakuLoad_JishaKanriCodeMeisai.asp)", apstrLogName, agblnDebugMode)
     Select Case xResultCode
@@ -1063,10 +1074,12 @@ Function afDeleteWorkData()
     xSql = xSql & "    AND [SESSIONID] = ? "
     xSql = xSql & "    AND [サーバー名] = ? "
     xSql = xSql & "    AND [仕入先CD] = ? "
+    xSql = xSql & "    AND [企業CD] = ? "
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
     Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバー名, varchar(20)
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)     '仕入先CD, numeric(8, 0)
+    Call xParameterList.AddNumeric(aplngSelectedKigyoCode, 8,0)     '企業CD, numeric(8, 0)
     xSql = xSql & "    AND EXISTS ( "
     xSql = xSql & "        SELECT * "
     xSql = xSql & "        FROM [WM_仕入先自社管理コード] AS [WK_明細] "
@@ -1121,11 +1134,13 @@ Function afUpdateWork_TempSave()
     xSql = xSql & "  AND [SESSIONID] = ? "
     xSql = xSql & "  AND [サーバー名] = ? "
     xSql = xSql & "  AND [仕入先CD] = ? "
+    xSql = xSql & "  AND [企業CD] = ? "
     xSql = xSql & "  AND [一時保存ﾌﾗｸﾞ] = 0 "
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)       '作成日時, varchar(19)
     Call xParameterList.AddVarchar(Session.SessionID, 20)         'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrServerName, 20)           'サーバー名, varchar(20)
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)  '仕入先CD, numeric(8, 0)
+    Call xParameterList.AddNumeric(aplngSelectedKigyoCode, 8,0)   '企業CD, numeric(8, 0)
 
     'UPDATE実行
     xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afUpdateWork_TempSave(kensakuAjax_jishaKanriCodeSettingTempSave.asp)", apstrLogName, agblnDebugMode)
