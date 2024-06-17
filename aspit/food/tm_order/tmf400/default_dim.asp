@@ -143,7 +143,7 @@ Dim aplngTenpogotoTankaUseKubun	            '店舗毎単価使用区分
 Dim apintOBmaintKubun			            'OBﾒﾝﾃ区分
 Dim apintShoninNijukaUseFlg	                '承認２重化仕様ﾌﾗｸﾞ
 Dim apintChoseiDenpyoOutputTenpo	        '調整伝票出力店舗
-Dim aplngTenpoCode_ChoseiDenpyo	            '調整伝票出力店舗コード
+Dim aplngTenpoCode_ChoseiDenpyo             '調整伝票出力店舗コード
 Dim apintChoseiDenpyoOutputBumon	        '調整伝票出力部門
 Dim apintChoseiDenpyoOutputKamoku	        '調整伝票出力科目
 Dim apintHacchuMishiyoKubun                 '発注未使用区分
