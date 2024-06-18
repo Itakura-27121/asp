@@ -4630,6 +4630,7 @@ function asJishaKanriCodeCsvDownload(vFlg){
     <% 'CSVダウンロード用値を渡す' %>
     if (vFlg) {
         $("#hidKigyoCd_download").val("");
+        $("#hidCreateDateTime_download").val("");
         frmJishaKanriCodeCsvDownload.submit();
     } else {
         asJishaKanriCodeMeisaiDownLoad();
@@ -4672,7 +4673,8 @@ function asJishaKanriCodeMeisaiDownLoad() {
         ,error      : function(json, textStatus, jqXHR) {
             asShowMessage_JishaKanriCodeSetting("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG) %>");
         }
-        ,complete   : function(json, textStatus, jqXHR) {     
+        ,complete   : function(json, textStatus, jqXHR) {
+            $("#idImgJishaCodeTempSave").hide();
             afAjaxWaitHide();
         }
     });
