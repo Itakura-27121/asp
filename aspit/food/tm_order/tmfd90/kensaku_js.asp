@@ -4630,6 +4630,7 @@ function asJishaKanriCodeCsvDownload(vFlg){
     <% 'CSVダウンロード用値を渡す' %>
     if (vFlg) {
         $("#hidKigyoCd_download").val("");
+        $("#hidCreateDateTime_download").val("");
         frmJishaKanriCodeCsvDownload.submit();
     } else {
         asJishaKanriCodeMeisaiDownLoad();

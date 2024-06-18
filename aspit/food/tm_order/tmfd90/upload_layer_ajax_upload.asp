@@ -286,7 +286,7 @@ Function afUploadFile
                     Select Case i
                         Case P_CON_IDX_CSVUPLOAD_SHIIRESAKICD
                             Call asUploadFileCommonCheck(i, xRowCount, xContentList(i), xFormatErrCnt)
-                            If CStr(xContentList(i)) <> Cstr(aplngLogonShiiresakiCd) Then
+                            If CStr(xContentList(i)) <> "" And CStr(xContentList(i)) <> Cstr(aplngLogonShiiresakiCd) Then
                                 Call asMessageFormat(i, xRowCount, "ÉçÉOÉIÉìÉÜÅ[ÉUÇÃédì¸êÊCDÇ∆àŸÇ»ÇËÇ‹Ç∑")
                                 xFormatErrCnt = xFormatErrCnt + 1                        
                             End If
@@ -386,16 +386,18 @@ Sub asUploadFileCommonCheck(vHeaderKbn, vintRowCount, vstrTarget, rErrCnt)
     If CStr(vstrTarget) = "" Then
         Call asMessageFormat(vHeaderKbn, vintRowCount, "ÅyçÄñ⁄ñºÅzÇÕïKê{çÄñ⁄Ç≈Ç∑")
         rErrCnt = rErrCnt + 1
+        Exit Sub
     End If
 
     If Not IsNumeric(vstrTarget) Then
         Call asMessageFormat(vHeaderKbn, vintRowCount, "ÅyçÄñ⁄ñºÅzÇ…êîílà»äOÇ™ì¸óÕÇ≥ÇÍÇƒÇ¢Ç‹Ç∑")
         rErrCnt = rErrCnt + 1
+        Exit Sub
     End If
 
     If Len(CStr(vstrTarget)) > 4 Then
         'ïâêî¡™Ø∏éûÇÃCLngïœä∑µ∞ ﬁ∞Ã€∞ëŒçÙ
-        xFormatNm = Right(CStr(vstrTarget), Len(Left(CStr(vstrTarget), 4)))
+        xFormatNm = Left(CStr(vstrTarget), 4)
     Else
         xFormatNm = vstrTarget
     End If
@@ -409,7 +411,7 @@ Sub asUploadFileCommonCheck(vHeaderKbn, vintRowCount, vstrTarget, rErrCnt)
         rErrCnt = rErrCnt + 1
     End If
 
-    If vHeaderKbn = P_CON_IDX_CSVUPLOAD_BUMONCD Then
+    If vHeaderKbn = P_CON_IDX_CSVUPLOAD_TENPOCD Or vHeaderKbn = P_CON_IDX_CSVUPLOAD_BUMONCD Then
         If Len(CStr(vstrTarget)) > 4 Then
             Call asMessageFormat(vHeaderKbn, vintRowCount, "ÅyçÄñ⁄ñºÅzÇÕ4åÖà»ì‡Ç≈Ç∑")
             rErrCnt = rErrCnt + 1
@@ -563,7 +565,7 @@ Function afCheckExistKigyoCode(vFileKigyoCd)
     Dim xRecord
     afCheckExistKigyoCode = False
 
-    If apintKigyoListCnt = 0 Or CStr(vFileKigyoCd) = "0" Then
+    If apintKigyoListCnt = 0 Or CStr(vFileKigyoCd) = "0" Or CStr(vFileKigyoCd) = "" Then
         Exit Function
     End If
 
@@ -593,6 +595,11 @@ Function afExistTenpoCode(vKigyoCd, vTenpoCd, vBumonCd)
     
     afExistTenpoCode = False
     apblnExistTenpo = False
+
+    If vKigyoCd = "" Or vTenpoCd = "" Or vBumonCd = "" Then
+        afExistTenpoCode = True
+        Exit Function
+    End If
 
     If CStr(vTenpoCd) = "0" Then
         afExistTenpoCode = True
@@ -654,6 +661,11 @@ Function afExistBumonCode(vKigyoCd, vTenpoCd, vBumonCd)
     
     afExistBumonCode = False
     apblnExistBumon = False
+
+    If vKigyoCd = "" Or vTenpoCd = "" Or vBumonCd = "" Then
+        afExistBumonCode = True
+        Exit Function
+    End If
 
     If CStr(vBumonCd) = "0" Then
         afExistBumonCode = True
