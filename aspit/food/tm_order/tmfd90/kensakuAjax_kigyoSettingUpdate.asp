@@ -315,15 +315,19 @@ Function afMainTransLogic()
 
     '--------------------------------------------------------
     ' M_仕入先自社管理コードの登録・更新・削除
-    '--------------------------------------------------------
-    If apblnJishaKanriCodeTempUpdateFlg Then
-        If Not afUpdateJishaKanriCode() Then
-            Exit Function
+    '--------------------------------------------------------    
+    If apintJishaKanriCodeUseKubun = 1 Then
+        '使用する設定の場合は更新処理を行う 
+        If apblnJishaKanriCodeTempUpdateFlg Then
+            If Not afUpdateJishaKanriCode() Then
+                Exit Function
+            End If
         End If
-    End If
-
-    If Not afSelectJishaKanriCodeSettingCount() Then
-        Exit Function
+    Else
+        '使用しない設定の場合はマスタ設定も削除する
+        If Not afDeleteJishaKanriCode() Then
+            Exit Function
+        End If    
     End If
 
        '--------------------------------------------------------
@@ -1552,42 +1556,84 @@ Function afUpdateJishaKanriCode()
     
 End Function
 
-Function afSelectJishaKanriCodeSettingCount()
+Function afDeleteJishaKanriCode()
 '************************************************************************
-'*  関数名      : Function afSelectJishaKanriCodeSettingCount
-'*  機能概要    : 自社管理コードダウンロード可否判断用件数を取得
-'*  引数        : 無し
-'*  戻り値      : True:正常時、False:異常時
-'*  備考        :
-'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
+'*  関数名    : function afDeleteJishaKanriCode
+'*  機能概要  : [M_仕入先自社管理コード]の削除処理
+'*  引数      : 無し
+'*  戻り値    : True:正常時、False:異常時 
+'*  備考      : 自社管理コード使用区分が使用しないに更新される場合に実施する
+'*  更新履歴  : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
 '************************************************************************
     Dim xSql
     Dim xParameterList
+    Dim xCnt
     Dim xResultCode
-    
-    afSelectJishaKanriCodeSettingCount = False
 
-    Set xParameterList = New ParameterList
-    'SQL文(件数取得)
+    afDeleteJishaKanriCode = False
+
+    'SQL文生成
+    Set xParameterList = New ParameterList    
     xSql = ""
-    xSql = xSql & "SELECT COUNT(*) AS [件数] "
-    xSql = xSql & "FROM [M_仕入先自社管理コード] WITH (NOLOCK) "
-    xSql = xSql & "WHERE [仕入先CD] = ? "
+    xSql = xSql & "DELETE FROM [M_仕入先自社管理コード] "
+    xSql = xSql & "WHERE [M_仕入先自社管理コード].[仕入先CD] = ? "
+    xSql = xSql & "  AND [M_仕入先自社管理コード].[企業CD] = ? "
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)     '仕入先CD, numeric(8, 0)
+    Call xParameterList.AddNumeric(aplngSelectedKigyoCode, 8,0)     '企業CD, numeric(8, 0)
 
-    xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, apintJishaKanriCodeRecordCount, "afSelectJishaKanriCodeSettingCount(kensakuAjax_kigyoSettingUpdate.asp)", agstrLogName, agblnDebugMode)
+    'SQL実行
+    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afDeleteJishaKanriCode(kensakuAjax_kigyoSettingUpdate.asp):マスタデータの削除", agstrLogName, agblnDebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
-        apintJishaKanriCodeRecordCount = CLng(apintJishaKanriCodeRecordCount) 
     Case Else
         'SQL_NG
-        aplngResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
-        Set xParameterList = Nothing
+        If cfSystemRetryPossible(xResultCode) Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
         Exit Function
     End Select
 
-    afSelectJishaKanriCodeSettingCount = True
-    
+    Set xParameterList = Nothing
+
+    '--------------------------------
+    ' ワークテーブルのレコードを削除
+    '--------------------------------
+
+    'SQL文生成
+    Set xParameterList = New ParameterList    
+    xSql = ""
+    xSql = xSql & "DELETE FROM [WM_仕入先自社管理コード] "
+    xSql = xSql & "WHERE [作成日時] = ? "
+    xSql = xSql & "  AND [SESSIONID] = ? "
+    xSql = xSql & "  AND [サーバー名] = ? "
+    xSql = xSql & "  AND [仕入先CD] = ? "
+    xSql = xSql & "  AND [企業CD] = ? "
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
+    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバー名, varchar(20)
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)     '仕入先CD, numeric(8, 0)
+    Call xParameterList.AddNumeric(aplngSelectedKigyoCode, 8,0)     '企業CD, numeric(8, 0)
+
+    'SQL実行
+    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afDeleteJishaKanriCode(kensakuAjax_kigyoSettingUpdate.asp):ワークデータの削除", agstrLogName, agblnDebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+    Case Else
+        'SQL_NG
+        If cfSystemRetryPossible(xResultCode) Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Exit Function
+    End Select
+
+    Set xParameterList = Nothing
+
+    afDeleteJishaKanriCode = True
+
 End Function
 
 Sub asCreateJSON()
@@ -1621,7 +1667,6 @@ Sub asCreateJSON()
 {
  "lngResultCode"    : <% cwStr(aplngResultCode) %>
 ,"strResultMessage" : "<% Response.Write xMessage %>"
-,"lngJishaKanriCodeCount" : <%=apintJishaKanriCodeRecordCount %>
 }
 <%
 End Sub

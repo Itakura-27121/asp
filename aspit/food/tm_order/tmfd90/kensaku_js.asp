@@ -412,9 +412,15 @@ $(function(){
                 }
                 break;
             case "imgJishaKanriCodeDownload_inLayer":    <%'『ダウンロード』（自社管理コード設定レイヤ・ボタン） '%>
-                asJishaKanriCodeCsvDownload(false);
-                break;
 
+                if (asGet_JishaKanriCodeSettingMeisaiModify()) {
+                    if (confirm(MSG_COMF010)) {
+                        asJishaKanriCodeCsvDownload(false);
+                    }
+                } else {
+                    asJishaKanriCodeCsvDownload(false);
+                }
+                break;
         }
         
         <%'全画像ボタンのDisabled解除 '%>
