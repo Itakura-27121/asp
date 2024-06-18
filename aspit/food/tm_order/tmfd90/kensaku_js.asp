@@ -4673,7 +4673,8 @@ function asJishaKanriCodeMeisaiDownLoad() {
         ,error      : function(json, textStatus, jqXHR) {
             asShowMessage_JishaKanriCodeSetting("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG) %>");
         }
-        ,complete   : function(json, textStatus, jqXHR) {     
+        ,complete   : function(json, textStatus, jqXHR) {
+            $("#idImgJishaCodeTempSave").hide();
             afAjaxWaitHide();
         }
     });
