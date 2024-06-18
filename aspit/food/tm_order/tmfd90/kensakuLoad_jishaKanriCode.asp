@@ -110,10 +110,6 @@ Sub asAjaxSearchMeisai()
 '*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
 '************************************************************************
 
-    ''--------------------------------------------------------
-    '' ワークデータ登録処理
-    ''--------------------------------------------------------
-
     If Not afDeleteWork_MeisaiSearch() Then
         Call cfCloseDatabase
         Exit Sub
@@ -140,6 +136,7 @@ Sub asAjaxSearchMeisai()
     End If
 
     aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
+    Call csCollectOperationLog("自社管理コードの検索実行")
 
 End Sub
 
@@ -168,6 +165,7 @@ Sub asAjaxPagination()
     End If
 
     aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
+    Call csCollectOperationLog("自社管理コードのページネーション")
 
 End Sub
 
@@ -197,6 +195,8 @@ Sub asAjaxTempSave()
         Call cfCloseDatabase
         Exit Sub
     End If
+
+    Call csCollectOperationLog("自社管理コードの一時保存")
     
 End Sub
 
@@ -220,6 +220,7 @@ Sub asAjaxDownload()
     End If
 
     aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
+    Call csCollectOperationLog("自社管理コードのレイヤ内ダウンロード用明細登録処理実行")
 
 End Sub
 

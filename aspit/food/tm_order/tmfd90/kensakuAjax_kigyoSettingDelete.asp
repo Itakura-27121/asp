@@ -289,7 +289,9 @@ Function afDeleteJishaKanriCode()
     xSql = ""
     xSql = xSql & "DELETE FROM [M_仕入先自社管理コード] "
     xSql = xSql & "WHERE [仕入先CD] = ? "
+    xSql = xSql & "  AND [企業CD] = ? "
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)     '仕入先CD, numeric(8, 0)
+    Call xParameterList.AddNumeric(aplngSelectedKigyoCode, 8,0)     '企業CD, numeric(8, 0)
 
     'SQL実行
     xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afDeleteJishaKanriCode(kensakuAjax_kigyoSettingDelete.asp):削除対象レコードの削除", agstrLogName, agblnDebugMode)
@@ -337,7 +339,6 @@ Sub asCreateJSON()
 {
  "lngResultCode"    : <% cwStr(aplngResultCode) %>
 ,"strResultMessage" : "<% Response.Write xMessage %>"
-,"lngJishaKanriCodeCount" : <% cwStr(apintJishaKanriCodeRecordCount) %>
 }
 <%
 End Sub
