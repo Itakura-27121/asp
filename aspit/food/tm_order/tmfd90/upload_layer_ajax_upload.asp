@@ -33,8 +33,6 @@
     Dim apintDeleteRowCnt
     Dim apstrKigyoList()    '自社管理CD設定可能企業リスト用配列
     Dim apintKigyoListCnt
-    Dim apblnExistTenpo     '店舗存在フラグ
-    Dim apblnExistBumon     '部門存在フラグ
 
     Set apobjFSO  = Server.CreateObject("Scripting.FileSystemObject")
     Set apobjBASP = Server.CreateObject("BASP21")
@@ -235,7 +233,6 @@ Function afUploadFile
     Else
         aplngErrCd = 0
         apstrErrMsg = "正常に送信されました"
-        Call csOutputLogTxt(err.number, "afUploadFile(upload_layer_ajax_upload.asp):ファイルアップロードに成功", "Error", apstrLogName)
     End If
 
     '------------------------------------
@@ -285,34 +282,43 @@ Function afUploadFile
 
                     Select Case i
                         Case P_CON_IDX_CSVUPLOAD_SHIIRESAKICD
-                            Call asUploadFileCommonCheck(i, xRowCount, xContentList(i), xFormatErrCnt)
-                            If CStr(xContentList(i)) <> "" And CStr(xContentList(i)) <> Cstr(aplngLogonShiiresakiCd) Then
-                                Call asMessageFormat(i, xRowCount, "ログオンユーザの仕入先CDと異なります")
-                                xFormatErrCnt = xFormatErrCnt + 1                        
+                            If afUploadFileCommonCheck(i, xRowCount, xContentList(i), xFormatErrCnt) Then
+                                If CStr(xContentList(i)) <> CStr(aplngLogonShiiresakiCd) Then
+                                    Call asMessageFormat(i, xRowCount, "ログオンユーザの仕入先CDと異なります")
+                                    xFormatErrCnt = xFormatErrCnt + 1
+                                    Exit For
+                                End If
+                            Else
+                                Exit For
                             End If
                         Case P_CON_IDX_CSVUPLOAD_KIGYOCD
-                            Call asUploadFileCommonCheck(i, xRowCount, xContentList(i), xFormatErrCnt)
-                            If Not afCheckExistKigyoCode(xContentList(i)) Then
-                                Call asMessageFormat(i, xRowCount, "取引設定されていない企業です")
-                                xFormatErrCnt = xFormatErrCnt + 1
+                            If afUploadFileCommonCheck(i, xRowCount, xContentList(i), xFormatErrCnt) Then
+                                If Not afCheckExistKigyoCode(xContentList(i), xRowCount) Then
+                                    xFormatErrCnt = xFormatErrCnt + 1
+                                    Exit For
+                                End If
+                            Else
+                                Exit For
                             End If
                         Case P_CON_IDX_CSVUPLOAD_TENPOCD
-                            Call asUploadFileCommonCheck(i, xRowCount, xContentList(i), xFormatErrCnt)
-                            If Not afExistTenpoCode(xContentList(P_CON_IDX_CSVUPLOAD_KIGYOCD), xContentList(P_CON_IDX_CSVUPLOAD_TENPOCD), xContentList(P_CON_IDX_CSVUPLOAD_BUMONCD)) Then
-                                Exit Function
-                            End If
-                            If CStr(xContentList(P_CON_IDX_CSVUPLOAD_KIGYOCD)) = "0" Or Not apblnExistTenpo Then
-                                Call asMessageFormat(i, xRowCount, "店舗CDがマスタに存在しません")
-                                xFormatErrCnt = xFormatErrCnt + 1
+                            If afUploadFileCommonCheck(i, xRowCount, xContentList(i), xFormatErrCnt) Then
+                                If Not afExistTenpoCode(xContentList(P_CON_IDX_CSVUPLOAD_KIGYOCD), xContentList(P_CON_IDX_CSVUPLOAD_TENPOCD)) Then
+                                    Call asMessageFormat(i, xRowCount, "店舗CDがマスタに存在しません")
+                                    xFormatErrCnt = xFormatErrCnt + 1
+                                    Exit For
+                                End If
+                            Else
+                                Exit For
                             End If
                         Case P_CON_IDX_CSVUPLOAD_BUMONCD
-                            Call asUploadFileCommonCheck(i, xRowCount, xContentList(i), xFormatErrCnt)
-                            If Not afExistBumonCode(xContentList(P_CON_IDX_CSVUPLOAD_KIGYOCD), xContentList(P_CON_IDX_CSVUPLOAD_TENPOCD), xContentList(P_CON_IDX_CSVUPLOAD_BUMONCD)) Then
-                                Exit Function
-                            End If
-                            If CStr(xContentList(P_CON_IDX_CSVUPLOAD_KIGYOCD)) = "0" Or Not apblnExistBumon Then
-                                Call asMessageFormat(i, xRowCount, "部門CDがマスタに存在しません")
-                                xFormatErrCnt = xFormatErrCnt + 1
+                            If afUploadFileCommonCheck(i, xRowCount, xContentList(i), xFormatErrCnt) Then
+                                If Not afExistBumonCode(xContentList(P_CON_IDX_CSVUPLOAD_KIGYOCD), xContentList(P_CON_IDX_CSVUPLOAD_TENPOCD), xContentList(P_CON_IDX_CSVUPLOAD_BUMONCD)) Then
+                                    Call asMessageFormat(i, xRowCount, "部門CDがマスタに存在しません")
+                                    xFormatErrCnt = xFormatErrCnt + 1
+                                    Exit For
+                                End If
+                            Else
+                                Exit For
                             End If
                         Case P_CON_IDX_CSVUPLOAD_JISHAKANRICD
                             '空文字の場合は削除処理となるので内容のチェックを行わない
@@ -326,15 +332,16 @@ Function afUploadFile
                                 End If
                                 apintDeleteRowCnt = apintDeleteRowCnt + 1
                             Else
-                                Call asUploadFileCommonCheck(i, xRowCount, xContentList(i), xFormatErrCnt)
-                                '要素を配列に格納(登録・更新用)
-                                If apintUpdateRowCnt = 0 Then
-                                    apstrArrayUpdate(0) = CStr(xstrLine)
-                                Else
-                                    Redim Preserve apstrArrayUpdate(apintUpdateRowCnt)
-                                    apstrArrayUpdate(apintUpdateRowCnt) = CStr(xstrLine)
-                                End If                        
-                                apintUpdateRowCnt = apintUpdateRowCnt + 1
+                                If afUploadFileCommonCheck(i, xRowCount, xContentList(i), xFormatErrCnt) Then
+                                    '要素を配列に格納(登録・更新用)
+                                    If apintUpdateRowCnt = 0 Then
+                                        apstrArrayUpdate(0) = CStr(xstrLine)
+                                    Else
+                                        Redim Preserve apstrArrayUpdate(apintUpdateRowCnt)
+                                        apstrArrayUpdate(apintUpdateRowCnt) = CStr(xstrLine)
+                                    End If                        
+                                    apintUpdateRowCnt = apintUpdateRowCnt + 1
+                                End If
                             End If
                     End Select
                 Next
@@ -369,30 +376,48 @@ Function afUploadFile
     
 End Function
 
-Sub asUploadFileCommonCheck(vHeaderKbn, vintRowCount, vstrTarget, rErrCnt)
+Function afUploadFileCommonCheck(vHeaderKbn, vintRowCount, vstrTarget, rErrCnt)
 '************************************************************************
-'*  関数名    : function asUploadFileCommonCheck
+'*  関数名    : function afUploadFileCommonCheck
 '*  機能概要  : 共通するエラーチェック処理を行う
 '*  引数      : vHeaderKbn    ヘッダー項目名区分
 '*            : vintRowCount  現在の明細行数
 '*            : vstrTarget    チェック対象
 '*            : rErrCnt       エラーカウンタ
-'*  戻り値    : 無し
+'*  戻り値    : true:チェックOK false:チェックNG
 '*  備考      :
 '*  更新履歴  : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
 '************************************************************************
     Dim xFormatNm
+    Dim xIsErrFusuSyosu
+    xIsErrFusuSyosu = False
+
+    afUploadFileCommonCheck = False
 
     If CStr(vstrTarget) = "" Then
         Call asMessageFormat(vHeaderKbn, vintRowCount, "【項目名】は必須項目です")
         rErrCnt = rErrCnt + 1
-        Exit Sub
+        Exit Function
     End If
 
     If Not IsNumeric(vstrTarget) Then
         Call asMessageFormat(vHeaderKbn, vintRowCount, "【項目名】に数値以外が入力されています")
         rErrCnt = rErrCnt + 1
-        Exit Sub
+        Exit Function
+    End If
+
+    If vHeaderKbn = P_CON_IDX_CSVUPLOAD_TENPOCD Or vHeaderKbn = P_CON_IDX_CSVUPLOAD_BUMONCD Then
+        If Len(CStr(vstrTarget)) > 4 Then
+            Call asMessageFormat(vHeaderKbn, vintRowCount, "【項目名】は4桁以内です")
+            rErrCnt = rErrCnt + 1
+            Exit Function
+        End If
+    Else
+        If Len(CStr(vstrTarget)) > 8 Then
+            Call asMessageFormat(vHeaderKbn, vintRowCount, "【項目名】は8桁以内です")
+            rErrCnt = rErrCnt + 1
+            Exit Function
+        End If
     End If
 
     If Len(CStr(vstrTarget)) > 4 Then
@@ -401,29 +426,26 @@ Sub asUploadFileCommonCheck(vHeaderKbn, vintRowCount, vstrTarget, rErrCnt)
     Else
         xFormatNm = vstrTarget
     End If
-
     If CLng(xFormatNm) < 0 Then
         Call asMessageFormat(vHeaderKbn, vintRowCount, "【項目名】に負数は入力できません")
         rErrCnt = rErrCnt + 1
+        xIsErrFusuSyosu = True
     End If
+
     If InStr(CStr(vstrTarget), ".") > 0 Then
         Call asMessageFormat(vHeaderKbn, vintRowCount, "【項目名】に小数は入力できません")
         rErrCnt = rErrCnt + 1
+        xIsErrFusuSyosu = True
     End If
 
-    If vHeaderKbn = P_CON_IDX_CSVUPLOAD_TENPOCD Or vHeaderKbn = P_CON_IDX_CSVUPLOAD_BUMONCD Then
-        If Len(CStr(vstrTarget)) > 4 Then
-            Call asMessageFormat(vHeaderKbn, vintRowCount, "【項目名】は4桁以内です")
-            rErrCnt = rErrCnt + 1
-        End If
-    Else
-        If Len(CStr(vstrTarget)) > 8 Then
-            Call asMessageFormat(vHeaderKbn, vintRowCount, "【項目名】は8桁以内です")
-            rErrCnt = rErrCnt + 1
-        End If
+    If xIsErrFusuSyosu Then
+        '負数or小数チェックエラー
+        Exit Function
     End If
 
-End Sub
+    afUploadFileCommonCheck = True
+
+End Function
 
 Sub asMessageFormat(vHeaderKbn, vintRowCount, vstrMessage)
 '************************************************************************
@@ -530,13 +552,12 @@ Function afSelectKigyoCodeList()
     
     'SQL文(表示用リスト取得)
     xSql = ""
-    xSql = xSql & "SELECT [企業CD] "
+    xSql = xSql & "SELECT [企業CD], [自社管理コード使用フラグ] "
     xSql = xSql & "FROM [M_取引設定] WITH (NOLOCK) "
     xSql = xSql & "WHERE [仕入先CD] = ? "
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    '仕入先CD numeric(8, 0)
-    xSql = xSql & "  AND [自社管理コード使用フラグ] = 1 "
 
-    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, apintKigyoListCnt, apstrKigyoList, "afSelectKigyoCodeList(upload_layer_ajax_upload.asp)", agstrLogName, agblnDebugMode)
+    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, apintKigyoListCnt, apstrKigyoList, "afSelectKigyoCodeList(upload_layer_ajax_upload.asp)", apstrLogName, agblnDebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
 
@@ -553,38 +574,56 @@ Function afSelectKigyoCodeList()
 
 End Function
 
-Function afCheckExistKigyoCode(vFileKigyoCd)
+Function afCheckExistKigyoCode(vFileKigyoCd, vRowCount)
 '************************************************************************
 '*  関数名    : Function afCheckExistKigyoCode
 '*  機能概要  : 設定可能企業一覧とファイル内企業CDを比較する
 '*  引数      : vFileKigyoCd ファイル明細行企業CD
+'*            : vRowCount ファイル明細行番号
 '*  戻り値    : true:設定可能 false:設定不可
 '*  備考      : 無し
 '*  更新履歴  : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
 '************************************************************************
-    Dim xRecord
+    Dim xIdx
+    Dim xIsExistKigyo
+    Dim xRecordNum
+    xIsExistKigyo = False
+
     afCheckExistKigyoCode = False
 
-    If apintKigyoListCnt = 0 Or CStr(vFileKigyoCd) = "0" Or CStr(vFileKigyoCd) = "" Then
+    If apintKigyoListCnt = 0 Then
+        Call asMessageFormat(P_CON_IDX_CSVUPLOAD_KIGYOCD, vRowCount, "取引設定されていない企業です")
         Exit Function
     End If
 
-    For Each xRecord In apstrKigyoList
-        If CStr(vFileKigyoCd) = CStr(xRecord) Then
-            afCheckExistKigyoCode = True
-            Exit Function
+    For xIdx = 0 To apintKigyoListCnt - 1   
+        If CStr(vFileKigyoCd) = CStr(apstrKigyoList(0, xIdx)) Then
+            xIsExistKigyo = True
+            xRecordNum = xIdx
+            Exit For
         End If
     Next
 
+    If Not xIsExistKigyo Then
+        Call asMessageFormat(P_CON_IDX_CSVUPLOAD_KIGYOCD, vRowCount, "取引設定されていない企業です")
+        Exit Function
+    End If
+
+    If Not CBool(apstrKigyoList(1 ,xRecordNum)) Then      
+        Call asMessageFormat(P_CON_IDX_CSVUPLOAD_KIGYOCD, vRowCount, "自社管理コードが使用できない企業です")
+        Exit Function
+    End If
+
+    afCheckExistKigyoCode = True
+
 End Function
 
-Function afExistTenpoCode(vKigyoCd, vTenpoCd, vBumonCd)
+Function afExistTenpoCode(vKigyoCd, vTenpoCd)
 '************************************************************************
 '*  関数名    : Function afExistTenpoCode
 '*  機能概要  : 設定可能店舗CDであるかをチェックする
 '*  引数      : vKigyoCd ファイル行企業CD
 '*            : vTenpoCd ファイル行店舗CD
-'*            : vBumonCd ファイル行部門CD
 '*  戻り値    : True:正常時、False:異常時
 '*  備考      : 無し
 '*  更新履歴  : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
@@ -594,16 +633,10 @@ Function afExistTenpoCode(vKigyoCd, vTenpoCd, vBumonCd)
     Dim xResultCode
     
     afExistTenpoCode = False
-    apblnExistTenpo = False
-
-    If vKigyoCd = "" Or vTenpoCd = "" Or vBumonCd = "" Then
-        afExistTenpoCode = True
-        Exit Function
-    End If
 
     If CStr(vTenpoCd) = "0" Then
+        '部門CDのチェックに委ねる
         afExistTenpoCode = True
-        apblnExistTenpo = True
         Exit Function
     End If
 
@@ -627,12 +660,13 @@ Function afExistTenpoCode(vKigyoCd, vTenpoCd, vBumonCd)
     xSql = xSql & "       AND [M_取引設定].[企業CD] = TMP_店舗.[企業CD] "
     xSql = xSql & "  ) "
     
-    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afExistTenpoCode(upload_layer_ajax_upload.asp)", agstrLogName, agblnDebugMode)
+    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afExistTenpoCode(upload_layer_ajax_upload.asp)", apstrLogName, agblnDebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
-        apblnExistTenpo = True
+
     Case SQL_DATA_NONE
-        apblnExistTenpo = False
+        Set xParameterList = Nothing
+        Exit Function
     Case Else
         'SQL_NG
         aplngResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
@@ -660,21 +694,15 @@ Function afExistBumonCode(vKigyoCd, vTenpoCd, vBumonCd)
     Dim xResultCode
     
     afExistBumonCode = False
-    apblnExistBumon = False
-
-    If vKigyoCd = "" Or vTenpoCd = "" Or vBumonCd = "" Then
-        afExistBumonCode = True
-        Exit Function
-    End If
 
     If CStr(vBumonCd) = "0" Then
+        '企業単位 or 店舗単位 の設定のため正常データ
         afExistBumonCode = True
-        apblnExistBumon = True
         Exit Function
     End If
 
     If CStr(vTenpoCd) = "0" And CStr(vBumonCd) <> "0" Then
-        afExistBumonCode = True
+        '店舗CD = 0 かつ 部門CD > 0 は不正データ
         Exit Function
     End If
 
@@ -706,12 +734,13 @@ Function afExistBumonCode(vKigyoCd, vTenpoCd, vBumonCd)
     xSql = xSql & "     ) "
     xSql = xSql & "  ) "
     
-    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afExistBumonCode(upload_layer_ajax_upload.asp)", agstrLogName, agblnDebugMode)
+    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afExistBumonCode(upload_layer_ajax_upload.asp)", apstrLogName, agblnDebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
-        apblnExistBumon = True
+
     Case SQL_DATA_NONE
-        apblnExistBumon = False
+        Set xParameterList = Nothing
+        Exit Function
     Case Else
         'SQL_NG
         aplngResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
