@@ -612,9 +612,6 @@ function afOpenCommentInputArea_CallBack(text, status) {
 	// コメント入力画面をポップアップ
 	cfOpenPopup('idCommentInputWrapper');
 
-	//-- 表示位置調整
-	var jTop	= $("#idCalendarCommentImage_" + xIndex).position().top - 130;
-	$("#idCommentInputWrapper").css("top",jTop);
 
 
 }
