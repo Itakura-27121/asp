@@ -7,7 +7,7 @@
  * 改修時の変更ファイル検出用（リリース済のものは時々消すこと）
  *
  * @version  Rev 22.1.31  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
- *
+ * @version  Rev 24.6.17  V2A9-856 iOS17・Android13対応（s-1248） by 横尾
  ************************************************************************/
 
 /* システムメニューアイコンの表示部 */
@@ -155,7 +155,7 @@
 /* 機能メニューボタン */
 .MenuListArea_MenuButton {
 	background-image:url("../common_t/images/button/PortalMenulist.gif");
-	width:180px;	/* ←ボタン画像ファイルと合わせる */
+	width:200px;	/* ←ボタン画像ファイルと合わせる */
 	height:35px;	/* ←ボタン画像ファイルと合わせる */
 	margin:5px 5px 5px 5px;
 	float:left;
