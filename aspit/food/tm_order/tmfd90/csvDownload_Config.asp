@@ -14,18 +14,12 @@ Sub asExecute_DownloadData()
 
 	Dim xSql
 	Dim xParameterList
-    Dim xKigyoCode
-    Dim xTenpoCode
-    Dim xBumonCode
     DIm xCreateDateTime
     Dim xResultCode
 
     '--------------------------------------------------------
     ' POSTされた値を取得
     '--------------------------------------------------------
-    xKigyoCode = apRequestDataMap.GetLng("hidKigyoCd_download", 0)
-    xTenpoCode = apRequestDataMap.GetLng("hidTenpoCd_download", 0)
-    xBumonCode = apRequestDataMap.GetLng("hidBumonCd_download", 0)
     xCreateDateTime = apRequestDataMap.GetStr("hidCreateDateTime_download")
 
 	'--------------------------------------------------------
@@ -64,18 +58,6 @@ Sub asExecute_DownloadData()
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)   '仕入先CD, numeric(8, 0)
 
     If xCreateDateTime <> "" Then
-        If xKigyoCode > 0 Then
-            xSql = xSql & "AND [企業CD] = ? "
-            Call xParameterList.AddNumeric(xKigyoCode,8,0)  '企業CD, numeric(8, 0)
-        End If
-        If xTenpoCode > 0 Then
-            xSql = xSql & "AND [店舗CD] = ? "
-            Call xParameterList.AddNumeric(xTenpoCode,8,0)  '店舗CD, numeric(8, 0)
-        End If
-        If xBumonCode > 0 Then
-            xSql = xSql & "AND [部門CD] = ? "
-            Call xParameterList.AddNumeric(xBumonCode,4,0)  '部門CD, numeric(4, 0)
-        End If
         xSql = xSql & "AND [作成日時] = ? "
         xSql = xSql & "AND [SESSIONID] = ? "
         xSql = xSql & "AND [サーバー名] = ? "

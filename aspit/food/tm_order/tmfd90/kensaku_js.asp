@@ -113,6 +113,7 @@ var apConfirmCloseEigyoshoSettingCheckVal = [];
 <%'営業所設定変更時表示制御変数'%>
 var apEigyoshoSettingModifyFlg = false;
 <%'自社管理コード設定変更時表示制御変数'%>
+var apBeforeJishaKanriCodeSettingDisplayCount = 10;
 var apJishaKanriCodeSettingModifyFlg = false;
 <%'基本設定レイヤ用'%>
 var apDateZigyosyaNo;
@@ -4500,7 +4501,10 @@ function asGet_JishaKanriCodeSettingMeisaiModify() {
 function asTempSaveJishaKanriCode(){
     //入力チェック
     if (afValidateJishaKanriCodeMeisai()) {
-        asInsert_TempJishaKanriCodeSetting()
+
+        if (confirm("更新してよろしいですか？")) {
+            asInsert_TempJishaKanriCodeSetting()
+        }
     }  
 }
 
@@ -4520,6 +4524,11 @@ function afValidateJishaKanriCodeMeisai(){
     $(".inputJishaKanriCode").each(function (i) {
         //数値チェック
         if (!cfValidateIsNumeric2_ById($(this).attr("id"), 8, 0, "")) {
+            xFlg = false;
+            return false;
+        }
+        if ($("#" + $(this).attr("id")).val() - 0 < 0 || ($("#" + $(this).attr("id")).val()).indexOf("-") >= 0) {
+            alert("負数は入力できません。");
             xFlg = false;
             return false;
         }
@@ -4629,7 +4638,6 @@ function asJishaKanriCodeCsvDownload(vFlg){
 
     <% 'CSVダウンロード用値を渡す' %>
     if (vFlg) {
-        $("#hidKigyoCd_download").val("");
         $("#hidCreateDateTime_download").val("");
         frmJishaKanriCodeCsvDownload.submit();
     } else {
@@ -4663,9 +4671,6 @@ function asJishaKanriCodeMeisaiDownLoad() {
         ,procid     : PROCID
         ,success    : function(json, textStatus, jqXHR) {
             if ($("#hidDownloadMeisaiResult").val() == <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>) {
-                $("#hidKigyoCd_download").val($("#lngSelectedKigyoCode").val());
-                $("#hidTenpoCd_download").val($("#idTenpoSelector").val());
-                $("#hidBumonCd_download").val($("#idBumonSelector").val());
                 $("#hidCreateDateTime_download").val($("#hidStrJishKanriSettingWorkCreateDate").val());
                 frmJishaKanriCodeCsvDownload.submit();
             }
