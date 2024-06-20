@@ -1,4 +1,4 @@
-<!-- Rev 20.3.13 noframe.asp-->
+<!-- Rev 24.6.17 noframe.asp-->
 
 <%
 '************************************************************************
@@ -52,18 +52,8 @@ Sub asCreateHTML()
 '*  更新履歴	: Rev 12.10.22 Android4対応 by 田坂
 '*				: Rev 12.11.06 新iOS対応 by 高木
 '*              : Rev 20.3.13  No.118 縦に長いスマホ画面で各ポータル画面で余白が出来てしまう(help-5385) by 川村
+'*              : Rev 24.6.17  V2A9-856 iOS17・Android13対応（s-1248） by 横尾
 '************************************************************************
-Dim xHeight
-	
-	'-- メニュー別ポータル画面表示部のheight制御
-	If cfEqDeviceType(G_CON_DEVICE_IPHONE) Then
-		'-- iPhone
-		xHeight = "calc(100% - 340px)" //残りのdivの高さ分上に
-	Else
-		'-- Android携帯
-		xHeight = "100%"
-	End If
-
 %>
 <html>
 <head>
@@ -111,11 +101,11 @@ Call asHeaderJavascript_ForSmartPhone()
 	</div>
 
 	<%'メニュー別ポータル画面表示部%>
-	<iframe id="idPortalWrapper" name="PortalWrapper" style="width:100%; height:<%= xHeight %>; border:none; padding:0 0 0 0;" src="<%= Request("hidPortalPagePass")%>">
+	<iframe id="idPortalWrapper" name="PortalWrapper" style="width:100%; height:100%; border:none; padding:0 0 0 0;" src="<%= Request("hidPortalPagePass")%>">
 	</iframe>
 	
 	<%'下部メニューボタン表示部%>
-	<div id="idMenuButton2Wrapper" class="MenuButtonArea">
+	<div id="idMenuButton2Wrapper" class="MenuButtonArea" style="position: sticky; bottom: 0; width: 100%;">
 		<%Call asHeaderHtml_ForSmartPhone()%>
 	</div>
 	

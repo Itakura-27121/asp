@@ -1,4 +1,4 @@
-<!-- Rev 16.12.13 meisai_js.asp -->
+<!-- Rev 24.6.17 meisai_js.asp -->
 <%
 Response.Charset = "Shift_JIS"
 %>
@@ -14,6 +14,7 @@ Sub asMeisaiJavascript()
 '*				: Rev 15.8.28 コメント入力改修 by 末永
 '*				: Rev 16.10.6 No.16_050 売上カレンダーコメント入力数の拡大対応 by 力久
 '*				: Rev 16.12.13 No.16_064 特定企業における勤怠レスポンス低下の原因究明(s-270) by 土井
+'*				: Rev 24.6.17  V2A9-856 iOS17・Android13対応（s-1248） by 横尾
 '************************************************************************
 
 	'エラー発生時はJavascriptを読み込まない
@@ -612,9 +613,6 @@ function afOpenCommentInputArea_CallBack(text, status) {
 	// コメント入力画面をポップアップ
 	cfOpenPopup('idCommentInputWrapper');
 
-	//-- 表示位置調整
-	var jTop	= $("#idCalendarCommentImage_" + xIndex).position().top - 130;
-	$("#idCommentInputWrapper").css("top",jTop);
 
 
 }
