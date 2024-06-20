@@ -349,6 +349,7 @@ Function afGetKigyoShiiresakiInfoList()
     xSql = xSql & " , ISNULL([M_企業仕入先].[企業発行適格請求書_新税額算定区分]," & P_CON_DATA_VALUE_KIGYO_TEKIKAKU_SEIKYUSYO_TAX_SANTEI_KUBUN_GENERAL & ") AS 企業発行適格請求書_新税額算定区分 "  '113
     xSql = xSql & " , ISNULL([M_企業仕入先].[調整伝票出力部門],0) AS 調整伝票出力部門 "                 '114
     xSql = xSql & " , ISNULL([M_企業仕入先].[調整伝票出力科目],0) AS 調整伝票出力科目 "                 '115
+    xSql = xSql & " , [WK_店舗].表示順 "                 '116
 
     xSql = xSql & " FROM [M_仕入先] WITH(NOLOCK)"
     xSql = xSql & " INNER JOIN [M_企業選択] WITH(NOLOCK) "
@@ -413,6 +414,11 @@ Function afGetKigyoShiiresakiInfoList()
     xSql = xSql & " ) WK_食材 "
     xSql = xSql & "   ON WK_食材.[企業CD] = [M_企業選択].[企業CD] "
     xSql = xSql & "  AND WK_食材.[業者CD] = [M_企業選択].[仕入先CD] "
+	xSql = xSql & " LEFT JOIN ( "
+	xSql = xSql & cfGetSelectedTenpoSubQuery_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apintTenpoKbn, apstrKitenDay, aplngLogonKigyoCd, "0", xParameterList)
+	xSql = xSql & ") AS [WK_店舗]"
+	xSql = xSql & "  ON [WK_店舗].[企業CD] = [M_企業仕入先].[企業CD]"
+	xSql = xSql & " AND [WK_店舗].[店舗CD] = [M_企業仕入先].[調整伝票出力店舗]"
 
     xSql = xSql & " WHERE [M_企業選択].[企業CD] = ? "
     xSql = xSql & "   AND [M_企業選択].[仕入先CD] = ? "
@@ -1603,7 +1609,7 @@ Dim xintShokuchiToriatukaiKubun
             <td class="cell_field" nowrap>
                 <select id="selChoseiDenpyoOutputTenpo" style="HEIGHT: 22px; WIDTH: 180px" disabled>
                 </select>
-                <input type="hidden" aspitignore="true" id="selChoseiDenpyoOutputTenpo_InitValue"          value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_CHOSEIDENPYO_OUTPUT_TENPO,0)) %>">
+                <input type="hidden" aspitignore="true" id="selChoseiDenpyoOutputTenpo_InitValue"          value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_CHOSEIDENPYO_OUTPUT_KAMOKU_HYOJIJYUN,0)) %>">
                 <input type="hidden" aspitignore="true" id="selChoseiDenpyoOutputTenpo_FlagNoSelect"       value="0">
                 <input type="hidden" aspitignore="true" id="selChoseiDenpyoOutputTenpo_ValueType"          value="<% cwStr(G_CON_TENPO_SELECT_VALUE_TYPE_INDEX) %>">
             

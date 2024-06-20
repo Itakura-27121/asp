@@ -227,6 +227,7 @@ Const P_CON_COL_KIGYO_INVOICE_SHIN_ZIGYOSYA_KUBUN       = 112 'Šé‹Æ”­s“KŠi¿‹
 Const P_CON_COL_KIGYO_INVOICE_SHIN_TAX_SANTEI_KUBUN     = 113 'Šé‹Æ”­s“KŠi¿‹‘_VÅŠzŽZ’è‹æ•ª
 Const P_CON_COL_CHOSEIDENPYO_OUTPUT_BUMON               = 114 '’²®“`•[o—Í•”–å
 Const P_CON_COL_CHOSEIDENPYO_OUTPUT_KAMOKU              = 115 '’²®“`•[o—Í‰È–Ú
+Const P_CON_COL_CHOSEIDENPYO_OUTPUT_KAMOKU_HYOJIJYUN    = 116 '’²®“`•[o—Í“X•Ü•\Ž¦‡
 
 'ZŠ„–ßÝ’èƒ^ƒu
 Const P_CON_COL_REBATE_SETTINGS_USE_KUBUN    = 58           'Š„–ßÝ’èŽg—p‹æ•ª
