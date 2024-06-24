@@ -1,4 +1,4 @@
-<!-- Rev 13.9.26 jyoken_C1_01_Allergen.asp -->
+<!-- Rev 24.06.17 jyoken_C1_01_Allergen.asp -->
 <%
 Response.Charset = "Shift_JIS"
 
@@ -246,12 +246,7 @@ Function afConvertAllergenCodeToName(xCode)
 		Case "7"  : xAllergenName = "いか"
 		Case "8"  : xAllergenName = "いくら"
 		Case "10" : xAllergenName = "オレンジ"
-		Case "12"
-			If cfEqDeviceType(G_CON_DEVICE_PC) Then
-				xAllergenName = "キウイフルーツ"
-			Else
-				xAllergenName = "ｷｳｲﾌﾙｰﾂ"
-			End If
+		Case "12" : xAllergenName = "ｷｳｲﾌﾙｰﾂ"
 		Case "13" : xAllergenName = "牛肉"
 		Case "14" : xAllergenName = "くるみ"
 		Case "15" : xAllergenName = "さけ"

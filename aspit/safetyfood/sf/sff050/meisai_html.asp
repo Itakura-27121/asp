@@ -1,4 +1,4 @@
-<!-- Rev22.7.7 meisai_html.asp -->
+<!-- Rev24.06.17 meisai_html.asp -->
 <%
 Response.Charset = "Shift_JIS"
 %>
@@ -19,6 +19,7 @@ Sub asCreateHtml_Meisai()
 '*              : Rev 19.1.7  No.18_050 国分様商品情報検索機能改修(s-892) by 松尾み
 '*              : Rev 22.7.7   V2A9-301 iOS15・iPadOS15対応 by 中間
 '*              : Rev 23.2.22   V2A9-419 ios16-android12対応 by メーダーヴィ
+'*  			: Rev 24.06.17 No.856_ios17android13対応 by メーダーヴィ
 '************************************************************************	
 	
 	'-------------------------------------------------------
@@ -602,13 +603,15 @@ Sub asCreateHtml_Meisai_Shohin()
     <%Call asCreateHtml_Meisai_PageHeaderFooter() %>
 </div>
 
-<%'ページ情報部%>
-<div class="LargeSegmentBlock HalfWidth" style="float:left; margin-bottom:5px;">
-	<%Call asCreateHtml_Meisai_PageInfo()%>
-</div>
-<%'選択済商品部%>
-<div class="LargeSegmentBlock HalfWidth" style="float:left; margin-bottom:5px;">
-	<%Call asCreateHtml_Meisai_SelectedList("商品")%>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr;">
+    <%'ページ情報部%>
+    <div class="LargeSegmentBlock HalfWidth" style="float:left; margin-bottom:5px;">
+	    <%Call asCreateHtml_Meisai_PageInfo()%>
+    </div>
+    <%'選択済商品部%>
+    <div class="LargeSegmentBlock HalfWidth" style="float:left; margin-bottom:5px;">
+	    <%Call asCreateHtml_Meisai_SelectedList("商品")%>
+    </div>
 </div>
 <div style="clear:both;">
 </div>
@@ -628,62 +631,64 @@ Sub asCreateHtml_Meisai_Maker()
 '************************************************************************
 	Dim xIdx
 %>
-<div class="HalfWidth" style="float:left; margin-top:8px;">
-	<%'見出し%>
-	<div class="LargeSegmentMidashi">
-		<%
-		If CInt(Trim(CStr(Request("hidMeisaiKubun")))) = P_CON_MEISAI_KUBUN_MAKER Then
-			Call asCreateHtml_Meisai_Midashi("JANメーカー")
-		Else
-			Call asCreateHtml_Meisai_Midashi("メーカー")
-		End If
-		%>
-	</div>
-	<%'メーカー明細%>
-	<div class="ShohinMeisaiBlock_Even">
-		<table width="98%">
-		<tr>
-			<td width="100%" style="text-align:right;">商品数</td>
-		</tr>
-		</table>
-	</div>
-	<%For xIdx = 0 To UBound(apMeisai_InfoTbl,2)%>
-	<div class="ShohinMeisaiBlock_<%If xIdx Mod 2 = 1 Then%>Even<%Else%>Odd<%End If%>">
-		<table width="98%">
-		<colgroup>
-			<col width="17%">
-			<col width="72%">
-			<col width="*">
-		</colgroup>
-		<tr>
-			<td>
-				<input type="checkbox" class="MeisaiCheckBox" id="idMeisaiCheckBox_<%= apMeisai_InfoTbl(P_CON_MEISAI_MAKER_ORDER, xIdx)%>" <%= cfCompareToChecked(apMeisai_InfoTbl(P_CON_MEISAI_MAKER_SELECTED_FLAG, xIdx), "1")%>>
-				<label for="idMeisaiCheckBox_<%= apMeisai_InfoTbl(P_CON_MEISAI_MAKER_ORDER, xIdx)%>"><%= apMeisai_InfoTbl(P_CON_MEISAI_MAKER_ORDER, xIdx)%>．</label>
-			</td>
-			<td width>
-				<%If CInt(Trim(CStr(Request("hidMeisaiKubun")))) = P_CON_MEISAI_KUBUN_MAKER_KOKUBU Then%>
-				<span class="MakerMeisaiName forLinkText" onclick="afShohinMeisai_JyokenKokubuMaker('<%= apMeisai_InfoTbl(P_CON_MEISAI_MAKER_CODE, xIdx)%>');"><%= apMeisai_InfoTbl(P_CON_MEISAI_MAKER_CODE, xIdx)%>&nbsp;<%= apMeisai_InfoTbl(P_CON_MEISAI_MAKER_NAME, xIdx)%></span>
-				<%Else%>
-				<span class="MakerMeisaiName forLinkText" onclick="afShohinMeisai_JyokenJanMaker('<%= apMeisai_InfoTbl(P_CON_MEISAI_MAKER_CODE, xIdx)%>');"><%= apMeisai_InfoTbl(P_CON_MEISAI_MAKER_CODE, xIdx)%>&nbsp;<%= apMeisai_InfoTbl(P_CON_MEISAI_MAKER_NAME, xIdx)%></span>
-				<%End If%>
-			</td>
-			<td class="cell_right">
-				<%= FormatNumber(apMeisai_InfoTbl(P_CON_MEISAI_MAKER_SHN_COUNT, xIdx), 0, 0, 0, -1)%>
-			</td>
-		</tr>
-		</table>
-	</div>
-	<%Next%>
-</div>
-<div class="HalfWidth" style="float:left;">
-	<%'ページ情報%>
-	<div class="LargeSegmentBlock">
-		<%Call asCreateHtml_Meisai_PageInfo()%>
-	</div>
-	<%'選択済メーカー%>
-	<div class="LargeSegmentBlock" style="margin-top:10px;">
-		<%Call asCreateHtml_Meisai_SelectedList("メーカー")%>
-	</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr;">
+    <div class="HalfWidth" style="float:left; margin-top:8px;">
+	    <%'見出し%>
+	    <div class="LargeSegmentMidashi">
+		    <%
+		    If CInt(Trim(CStr(Request("hidMeisaiKubun")))) = P_CON_MEISAI_KUBUN_MAKER Then
+			    Call asCreateHtml_Meisai_Midashi("JANメーカー")
+		    Else
+			    Call asCreateHtml_Meisai_Midashi("メーカー")
+		    End If
+		    %>
+	    </div>
+	    <%'メーカー明細%>
+	    <div class="ShohinMeisaiBlock_Even">
+		    <table width="98%">
+		    <tr>
+			    <td width="100%" style="text-align:right;">商品数</td>
+		    </tr>
+		    </table>
+	    </div>
+	    <%For xIdx = 0 To UBound(apMeisai_InfoTbl,2)%>
+	    <div class="ShohinMeisaiBlock_<%If xIdx Mod 2 = 1 Then%>Even<%Else%>Odd<%End If%>">
+		    <table width="98%">
+		    <colgroup>
+			    <col width="17%">
+			    <col width="72%">
+			    <col width="*">
+		    </colgroup>
+		    <tr>
+			    <td>
+				    <input type="checkbox" class="MeisaiCheckBox" id="idMeisaiCheckBox_<%= apMeisai_InfoTbl(P_CON_MEISAI_MAKER_ORDER, xIdx)%>" <%= cfCompareToChecked(apMeisai_InfoTbl(P_CON_MEISAI_MAKER_SELECTED_FLAG, xIdx), "1")%>>
+				    <label for="idMeisaiCheckBox_<%= apMeisai_InfoTbl(P_CON_MEISAI_MAKER_ORDER, xIdx)%>"><%= apMeisai_InfoTbl(P_CON_MEISAI_MAKER_ORDER, xIdx)%>．</label>
+			    </td>
+			    <td width>
+				    <%If CInt(Trim(CStr(Request("hidMeisaiKubun")))) = P_CON_MEISAI_KUBUN_MAKER_KOKUBU Then%>
+				    <span class="MakerMeisaiName forLinkText" onclick="afShohinMeisai_JyokenKokubuMaker('<%= apMeisai_InfoTbl(P_CON_MEISAI_MAKER_CODE, xIdx)%>');"><%= apMeisai_InfoTbl(P_CON_MEISAI_MAKER_CODE, xIdx)%>&nbsp;<%= apMeisai_InfoTbl(P_CON_MEISAI_MAKER_NAME, xIdx)%></span>
+				    <%Else%>
+				    <span class="MakerMeisaiName forLinkText" onclick="afShohinMeisai_JyokenJanMaker('<%= apMeisai_InfoTbl(P_CON_MEISAI_MAKER_CODE, xIdx)%>');"><%= apMeisai_InfoTbl(P_CON_MEISAI_MAKER_CODE, xIdx)%>&nbsp;<%= apMeisai_InfoTbl(P_CON_MEISAI_MAKER_NAME, xIdx)%></span>
+				    <%End If%>
+			    </td>
+			    <td class="cell_right">
+				    <%= FormatNumber(apMeisai_InfoTbl(P_CON_MEISAI_MAKER_SHN_COUNT, xIdx), 0, 0, 0, -1)%>
+			    </td>
+		    </tr>
+		    </table>
+	    </div>
+	    <%Next%>
+    </div>
+    <div class="HalfWidth" style="float:left;">
+	    <%'ページ情報%>
+	    <div class="LargeSegmentBlock">
+		    <%Call asCreateHtml_Meisai_PageInfo()%>
+	    </div>
+	    <%'選択済メーカー%>
+	    <div class="LargeSegmentBlock" style="margin-top:10px;">
+		    <%Call asCreateHtml_Meisai_SelectedList("メーカー")%>
+	    </div>
+    </div>
 </div>
 <div style="clear:both;">
 </div>
@@ -840,7 +845,7 @@ Sub asCreateHtml_Meisai_Midashi(xMidashiTitle)
 			<td>
 				<img src="<%= P_CON_IMG_ICON_GOGLE%>">
 			</td>
-			<td>
+			<td nowrap>
 				&nbsp;<%= xMidashiTitle%>一覧
 			</td>
 		</tr>
