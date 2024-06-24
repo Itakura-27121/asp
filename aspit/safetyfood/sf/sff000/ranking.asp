@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*	備考			: 
 '*	更新履歴		: Rev 11.6.17  新規作成 by 吉村
 '*                  : Rev 20.7.10  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
+'*  			    : Rev 24.06.17 No.856_ios17android13対応 by メーダーヴィ
 '************************************************************************
 
 
@@ -170,7 +171,7 @@ Dim xIdx2
 		<%	Call csMakeList(apKikanTbl, 0, 1, Null, False, apKikanCnt) %>
 	</select>
 </div>
-<div class="clearfix">
+<div class="clearfix" style="display: grid; grid-template-columns: 1fr 1fr 1fr;">
 	<table id="tblAccess" class="tbl_radius tbl_shadow tbl_border">
 	<tr>
 		<td class="cell_header cell_center" id="headAccessRank" nowrap>

@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 12.10.26 No.12_008 国分(見積作成支援) 新規作成 by 吉村
 '*              : Rev 13.9.17  No.13_017 国分(商品検索改修) 見積情報更新後リンクを追加 by 吉村
 '*              : Rev 23.3.9   V2A9-419 iOS16・Android12対応(s-1161) by 川上
+'*  			: Rev 24.06.17 No.856_ios17android13対応 by メーダーヴィ
 '************************************************************************
 
 '************************************************************************
@@ -2424,7 +2425,7 @@ function asjOpenPopupInputMeisaiLayer_CallBack(text, status) {
 			<%	If afIsScrollTopEnabled() Then %>
 			cfOpenPopup("idInputMeisaiLayer", (document.documentElement.scrollTop || document.body.scrollTop) + 30, 30);
 			<%	Else %>
-			cfOpenPopup("idInputMeisaiLayer", apTmpTop - 80, 0);
+			cfOpenPopup("idInputMeisaiLayer", apTmpTop - 800, 0);
 			<%	End If %>
 		} else {
 			asjShowMessage($("#estimate_InputMeisai_Ajax_Message").val());

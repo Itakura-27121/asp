@@ -1,4 +1,4 @@
-<!-- Rev 13.9.26 jyoken_C1_01_Allergen.asp -->
+<!-- Rev 24.06.17 jyoken_C1_01_Allergen.asp -->
 <%
 Response.Charset = "Shift_JIS"
 
@@ -248,7 +248,7 @@ Function afConvertAllergenCodeToName(xCode)
 		Case "10" : xAllergenName = "オレンジ"
 		Case "12"
 			If cfEqDeviceType(G_CON_DEVICE_PC) Then
-				xAllergenName = "キウイフルーツ"
+				xAllergenName = "ｷｳｲﾌﾙｰﾂ"
 			Else
 				xAllergenName = "ｷｳｲﾌﾙｰﾂ"
 			End If

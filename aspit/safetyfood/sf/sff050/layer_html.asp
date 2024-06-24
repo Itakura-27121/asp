@@ -1,4 +1,4 @@
-<!-- Rev13.9.24 layer_html.asp -->
+<!-- Rev24.06.17 layer_html.asp -->
 <%
 Response.Charset = "Shift_JIS"
 %>
@@ -91,9 +91,10 @@ Sub asCreateHtml_SelectDownloadLayer()
 '*  備考		:
 '*  更新履歴	: Rev13.9.24 新規作成 by 成尾
 '*  			: Rev 17.11.27 No.17_065 商品情報検索システム改修_2次 by 矢俣
+'*  			: Rev 24.06.17 No.856_ios17android13対応 by メーダーヴィ
 '************************************************************************
 %>
-<div id="idSelectDownloadLayer" class="PopupWrapper">
+<div id="idSelectDownloadLayer" class="PopupWrapper" style="width:auto;">
     
 
     <img src="<% = G_CON_IMG_BTN_CLOSE_LAYER %>"  alt="閉じる" class="img_button PopupCloser" style="float:right; margin-top:2px; margin-left:20px;">

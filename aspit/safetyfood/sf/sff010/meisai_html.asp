@@ -1,4 +1,4 @@
-<!-- Rev20.7.23 meisai_html.asp -->
+<!-- Rev24.06.17 meisai_html.asp -->
 <%
 Response.Charset = "Shift_JIS"
 
@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 
 '*  備考        : 更新履歴コメント部追記（Rev 20.7.23）
 '*  更新履歴    : Rev 20.7.23  No.148 商品情報検索機能の税率項目追加とデータ連携仕様改修（s-1064） by 鈴木
+'*  			: Rev 24.06.17 No.856_ios17android13対応 by メーダーヴィ
 '************************************************************************
 
 Dim apPopTenkaiName
@@ -627,7 +628,7 @@ Sub asCreateHtml_MeisaiDefault()
         <td class="cell_field cell_border_sp" colspan=3><% = apMeisai_InfoTbl(P_CON_FUTEIKAN, 0) %></td>
     </tr>
     <tr>    <!-- 酒類属性・種別度数～ -->
-        <td class="cell_header cell_border_sp vertical" rowspan=4 nowrap style="padding:0px"><% = afKomoku_Reference(24) %></td>
+        <td class="cell_header cell_border_sp" rowspan=4 nowrap style="padding:0px"><% = afKomoku_Reference(24) %></td>
         <td class="cell_header cell_border_sp" colspan=2 align="center" nowrap><% = afKomoku_Reference(25) %></td>
         <td class="cell_field cell_border_sp" colspan=9><% = apMeisai_InfoTbl(P_CON_SYUBETU_DOSU, 0) %></td>
         <td class="cell_header cell_border_sp" colspan=2 align="center" nowrap><% = afKomoku_Reference(26) %></td>
