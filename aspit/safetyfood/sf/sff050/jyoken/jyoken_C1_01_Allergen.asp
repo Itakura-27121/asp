@@ -246,12 +246,7 @@ Function afConvertAllergenCodeToName(xCode)
 		Case "7"  : xAllergenName = "‚¢‚©"
 		Case "8"  : xAllergenName = "‚¢‚­‚ç"
 		Case "10" : xAllergenName = "ƒIƒŒƒ“ƒW"
-		Case "12"
-			If cfEqDeviceType(G_CON_DEVICE_PC) Then
-				xAllergenName = "·³²ÌÙ°Â"
-			Else
-				xAllergenName = "·³²ÌÙ°Â"
-			End If
+		Case "12" : xAllergenName = "·³²ÌÙ°Â"
 		Case "13" : xAllergenName = "‹“÷"
 		Case "14" : xAllergenName = "‚­‚é‚İ"
 		Case "15" : xAllergenName = "‚³‚¯"
