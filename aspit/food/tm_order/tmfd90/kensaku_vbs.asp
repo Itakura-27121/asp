@@ -46,6 +46,12 @@ Sub asInitialize_Kensaku()
     '--------------------------------------------------
     'セレクトボックス・検索レイヤー用
     '--------------------------------------------------
+
+    '起点日を取得
+    If Not(cfGetKitenDay_Shiiresaki(aplngLogonShiiresakiCd, cfSetDatetime, apstrKitenDay, agblnDebugMode)) Then
+        aplngResultCode = P_CON_RESULT_CODE_JUCHU_KIHON_MASTER_NONE
+        Exit Sub
+    End If
     
     '企業リストの存在チェック
     If Not cfIsExistKigyoList_Shiiresaki(aplngMstReferType, apblnFlagMaintenanceOnly, aplngLogonShiiresakiCd, aplngTenpoKbn, apstrKitenDay, agblnDebugMode) Then
@@ -94,6 +100,8 @@ Function afCheckExistJishaKanriCodeUseFlg()
     Dim xSql
     Dim xParameterList
     Dim xResultCode
+    Dim xstrLogName
+    xstrLogName = SESSION("PROCID") & "_DebugMode"
     
     afCheckExistJishaKanriCodeUseFlg = False
     apblnExistJishaKanriCodeUseKbn = False
@@ -107,7 +115,7 @@ Function afCheckExistJishaKanriCodeUseFlg()
     xSql = xSql & "AND [自社管理コード使用フラグ] = 1"
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)   '仕入先CD, numeric(8, 0)
 
-    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afCheckExistJishaKanriCodeUseFlg(kensaku_vbs.asp)", agstrLogName, agblnDebugMode)
+    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afCheckExistJishaKanriCodeUseFlg(kensaku_vbs.asp)", xstrLogName, agblnDebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
         apblnExistJishaKanriCodeUseKbn = True

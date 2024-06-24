@@ -1622,7 +1622,7 @@ Sub asCreateHtml_KigyoSettingSearch()
                     使用する
                 </label>
                 <img src="<% cwStr(G_CON_IMG_ICON_TMF_SETTING_GRAY) %>" name="imgJishaKanriCodeSettingGray" class="img_button right" alt="自社管理コードを使用しない" title="自社管理コードを使用しない設定ボタン" 
-                    disabled="true" style="vertical-align: middle;cursor:default; display:none;">
+                    style="vertical-align: middle;cursor:default; display:none;">
                 <img src="<% cwStr(G_CON_IMG_ICON_TMF_SETTING) %>" name="imgJishaKanriCodeSetting" class="img_button right" alt="自社管理コードを使用する" title="自社管理コードを使用する設定ボタン"
                     style="vertical-align: middle; display:none;">
 

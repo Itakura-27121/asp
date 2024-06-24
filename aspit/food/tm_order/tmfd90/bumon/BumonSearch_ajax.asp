@@ -174,6 +174,9 @@ Function cfGetBumonListQuery_Param(rParameterList)
 		xSql = xSql & " AND [M_部門].[部門名称] LIKE ? "
 		Call xParameterList.AddVarchar("%" & xstrName & "%", 32) '部門名称…Varchar(30)
 	End If
+    xSql = xSql & "  AND [M_部門].[終了日付] >= ? "
+    Call xParameterList.AddVarchar(xstrKitenDay, 10)             '基点日…Varchar(30)
+
     xSql = xSql & "  AND EXISTS "
     xSql = xSql & "(SELECT * FROM ("
     xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE2(xintMstReferType, "0", xlngLogonShiiresakiCd, 0, xintTenpoKubun, xstrKitenDay, xlngSelectedKigyoCd, xstrSelTenpo, rParameterList, "0")

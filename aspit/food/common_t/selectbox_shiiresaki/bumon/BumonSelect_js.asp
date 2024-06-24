@@ -6,6 +6,7 @@
 '*  備考            : 
 '*  更新履歴        : Rev 14.3.17  仕入先ログイン用追加 新規作成 by 吉村
 '*                  : Rev 14.4.15  新しいjQueryライブラリに対応 by 吉村
+'*                  : Rev 24.5.15  V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
 
 Sub csIncludeBumonSelectHeader_Shiiresaki(ByVal vstrSelectBoxId, ByVal vblnDebugMode)
@@ -23,6 +24,7 @@ Sub csIncludeBumonSelectHeader_Shiiresaki(ByVal vstrSelectBoxId, ByVal vblnDebug
 '*              : ・(ID名)_IdKigyoSelect    : 連動させる企業セレクトボックスのID(例："idKigyoSelector"・省略時連動無し)
 '*              : ・(ID名)_IdTenpoSelect    : 連動させる店舗セレクトボックスのID(例："idTenpoSelector"・省略時連動無し)
 '*              : ・(ID名)_FlagKeepSelected : 連動時値保持フラグ(0:保持しない 1:保持する)
+'*              : ・(ID名)_NoSelectLabelType : 選択なし項目のラベル区分
 '*              : セレクトボックスの中身について、以下の通り
 '*              : ・vintValueType＝100(G_CON_S_BUMON_SELECT_VALUE_TYPE_CODE)
 '*              :   Value : 部門CD
@@ -31,6 +33,7 @@ Sub csIncludeBumonSelectHeader_Shiiresaki(ByVal vstrSelectBoxId, ByVal vblnDebug
 '*              :   Value : 部門CD4桁+部門名称
 '*              :   Text  : (部門CD)+部門名称
 '*  更新履歴    : Rev 14.3.17  仕入先ログイン用追加 新規作成 by 吉村
+'*              : Rev 24.5.15  V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
 '■定数（Ajaxタイムアウト(msec)）
 Const X_CON_AJAX_TIMEOUT = 10000
@@ -51,6 +54,7 @@ Dim xId_ValueType
 Dim xId_IdKigyoSelect
 Dim xId_IdTenpoSelect
 Dim xId_FlagKeepSelected
+Dim xId_NoSelectLabelType
 	xId_InitValue			= xId_SelectBox & "_InitValue"
 	xId_FlagNoSelect		= xId_SelectBox & "_FlagNoSelect"
 	xId_EnableNoConfig		= xId_SelectBox & "_EnableNoConfig"
@@ -59,6 +63,7 @@ Dim xId_FlagKeepSelected
 	xId_IdKigyoSelect		= xId_SelectBox & "_IdKigyoSelect"
 	xId_IdTenpoSelect		= xId_SelectBox & "_IdTenpoSelect"
 	xId_FlagKeepSelected	= xId_SelectBox & "_FlagKeepSelected"
+    xId_NoSelectLabelType	= xId_SelectBox & "_NoSelectLabelType"
 
 '■変数（javaScript変数）
 Dim xAg_InitValue
@@ -74,6 +79,7 @@ Dim xAg_IsValueUnique		'ValueTypeが一意性を持ち、日本語を含まない場合True(主キー
 Dim xAg_InitFlag			'初期表示フラグ
 Dim xAg_DisabledFlag		'不活性フラグ
 Dim xAg_LoadFlag			'ロード中フラグ
+Dim xAg_NoSelectLabelType
 	xAg_InitValue			= "ag_" & xId_SelectBox & "_InitValue"
 	xAg_FlagNoSelect		= "ag_" & xId_SelectBox & "_FlagNoSelect"
 	xAg_EnableNoConfig		= "ag_" & xId_SelectBox & "_EnableNoConfig"
@@ -87,6 +93,7 @@ Dim xAg_LoadFlag			'ロード中フラグ
 	xAg_InitFlag			= "ag_" & xId_SelectBox & "_InitFlag"
 	xAg_DisabledFlag		= "ag_" & xId_SelectBox & "_DisabledFlag"
 	xAg_LoadFlag			= "ag_" & xId_SelectBox & "_LoadFlag"
+    xAg_NoSelectLabelType	= "ag_" & xId_SelectBox & "_NoSelectLabelType"
 	
 	Call csIncludeCommon_Param()
 %>
@@ -105,6 +112,7 @@ var <% = xAg_IsValueUnique		%> = false;
 var <% = xAg_InitFlag			%> = true;
 var <% = xAg_DisabledFlag		%> = false;
 var <% = xAg_LoadFlag			%> = false;
+var <% = xAg_NoSelectLabelType	%> = "<% = G_CON_NOSELECT_LABEL_TYPE_DEFAULT %>";
 
 $(function(){
 	<%' HTMLの指定値を取得し、JavaScript変数初期化 %>
@@ -118,6 +126,7 @@ $(function(){
 		if ($("#<% = xId_IdKigyoSelect		%>").size() != 0) {<% = xAg_IdKigyoSelect		%> = $("#<% = xId_IdKigyoSelect		%>").val();}
 		if ($("#<% = xId_IdTenpoSelect		%>").size() != 0) {<% = xAg_IdTenpoSelect		%> = $("#<% = xId_IdTenpoSelect		%>").val();}
 		if ($("#<% = xId_FlagKeepSelected	%>").size() != 0) {<% = xAg_FlagKeepSelected	%> = $("#<% = xId_FlagKeepSelected	%>").val();}
+		if ($("#<% = xId_NoSelectLabelType	%>").size() != 0) {<% = xAg_NoSelectLabelType	%> = $("#<% = xId_NoSelectLabelType	%>").val();}
 		switch (<% = xAg_ValueType %>) {
 		case "<% = G_CON_S_BUMON_SELECT_VALUE_TYPE_CODE %>":
 		case "<% = G_CON_BUMON_SELECT_VALUE_TYPE_CODE %>":
@@ -235,6 +244,7 @@ function cfLoadSelect_<% = xId_SelectBox %>() {
 			, intEnableNoConfig			: <% = xAg_EnableNoConfig %>
 			, intNoDataToNoConfig		: <% = xAg_NoDataToNoConfig %>
 			, intValueType				: <% = xAg_ValueType %>
+			, intNoSelectLabelType		: <% = xAg_NoSelectLabelType %>
 			, blnDebugMode				: "<% = vblnDebugMode %>"
 			, intDefaultDBConnection	: "<% = agintDefaultDBConnection %>"
 			}

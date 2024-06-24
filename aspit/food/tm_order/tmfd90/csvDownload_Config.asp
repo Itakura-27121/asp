@@ -71,7 +71,7 @@ Sub asExecute_DownloadData()
     xSql = xSql & "    , [“X•ÜCD] "
     xSql = xSql & "    , [•”–åCD] "
 
-    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, aplngMeisaiCount, aparrMeisai, "csvDownload_Config.asp(SQL)", SESSION("PROCID"), agblnDebugMode)
+    xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, aplngMeisaiCount, aparrMeisai, "csvDownload_Config.asp(SQL)", agstrLogName, agblnDebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
         aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
