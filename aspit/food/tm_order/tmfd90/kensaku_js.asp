@@ -268,18 +268,19 @@ $(function(){
                 $("[name='imgCmdBack_JishaKanri']").hide();
                 $("#idMessageBlock_JishaKanriCodeSetting").hide();
                 $("#divJishaKanriCodeSettingLayerMeisaiArea").html("");
+
                 break;
             case "imgClear_JishaKanriCodeSettingSearch":    <%' 『クリア』（自社管理コード設定レイヤ・ボタン） '%>
                 asJishaKanriCodeSettingSearchInitialize();
                 break;
             case "imgJishaKanriCodeSettingSearch":    <%' 『検索』（自社管理コード設定レイヤ・ボタン） '%>
-                if (asGet_JishaKanriCodeSettingMeisaiModify()) {
+                if (apJishaKanriCodeSettingModifyFlg || asGet_JishaKanriCodeSettingMeisaiModify()) {
                     if (confirm(MSG_COMF010)) {
                         asJishaKanriSettingMeisaiSearch();
                         break;
                     }
                 } else {
-                    asJishaKanriSettingMeisaiSearch();
+                    asJishaKanriSettingMeisaiSearch();                
                 }
                 break;             
             case "imgKigyoSettingSakiEditNameShow":    <%'『編集』（取引設定レイヤ_請求先情報タブ・表示企業名称編集ボタン） '%>
@@ -414,7 +415,7 @@ $(function(){
                 break;
             case "imgJishaKanriCodeDownload_inLayer":    <%'『ダウンロード』（自社管理コード設定レイヤ・ボタン） '%>
 
-                if (asGet_JishaKanriCodeSettingMeisaiModify()) {
+                if (apJishaKanriCodeSettingModifyFlg || asGet_JishaKanriCodeSettingMeisaiModify()) {
                     if (confirm(MSG_COMF010)) {
                         asJishaKanriCodeCsvDownload(false);
                     }
@@ -2857,6 +2858,12 @@ function asInitKigyoSettingDisplay(){
         if (asJishaKanriCodeTempUpdateFlg === true) {
             xFlgModify = true;
         }
+        if (apJishaKanriCodeSettingModifyFlg === true) {
+            xFlgModify = true;
+        }
+        if (asGet_JishaKanriCodeSettingMeisaiModify()) {
+            xFlgModify = true;
+        }
         if (xFlgModify) {
             if (!confirm(MSG_COMF010)) {
                 return false;
@@ -4350,7 +4357,11 @@ function asJishaKanriSettingMeisaiSearch_success(responseText, textStatus, jqXHR
             break;
         default:
             <%' エラー '%>
-            asShowMessage_JishaKanriSetting("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG) %>");
+            <%'自社管理コード明細Divを表示 '%>
+            $("#divJishaKanriCodeSettingLayerMeisaiArea").show();
+            <%'自社管理コード検索条件の表示制御'%>
+            asToggle_JishaKanriCodeSetting(true);
+            $("#idImgJishaCodeTempSave").hide();
             break;
     }
 }
@@ -4365,7 +4376,6 @@ function asJishaKanriSettingMeisaiSearch_error(responseText, textStatus, jqXHR) 
 }
 function asJishaKanriSettingMeisaiSearch_complete(responseText, textStatus, jqXHR) {
     <%' 検索条件入力部非表示化・ajaxWait画面非表示化 '%>
-    //    asToggleDivKensaku(false);
     $('.group_0').toggle();
     afAjaxWaitHide();
 }
@@ -4401,14 +4411,13 @@ function asToggle_JishaKanriCodeSetting(vFlg){
 '************************************************************************
 %>
 function asReDisplay_JishaKanriCodeSettingMeisaiSearch(vObj) {
+
     <%'入力チェック'%>
     if (!afValidateJishaKanriCodeMeisai()) {
-
         <%'入力チェックNGの場合、表示ページと表示件数のセレクトボックスの値を戻す'%>
         $("#lngJishaKanriCodeSettingCurrentPage").val($("#hidJishaKanriCodeSettingCurrentPage").val());
         var xDisplayCountSelectedIndex = $("#hidJishaKanriCodeSettingDisplayCount").val(apBeforeJishaKanriCodeSettingDisplayCount).prop("selectedIndex");
         $("#hidJishaKanriCodeSettingDisplayCount option:eq("+xDisplayCountSelectedIndex+")").prop('selected', true);
-
         return ;
     }
 
@@ -4480,11 +4489,14 @@ function asReDisplay_JishaKanriCodeSettingMeisaiSearch(vObj) {
 %>
 function asGet_JishaKanriCodeSettingMeisaiModify() {
     var xModifyFlg = false;
+    var xFirstRowNumber = $("#hidPageFirstRowNumber").val() - 0;
+
     $(".inputJishaKanriCode").each(function (i) {
-        if ($(this).val() !== $("#idJishaKanriCodeOriginal_" + (i + 1)).val()) {
+        if ($(this).val() !== $("#idJishaKanriCodeOriginal_" + xFirstRowNumber).val()) {
             xModifyFlg = true;
             return false; 
         }
+        xFirstRowNumber += 1;
     });
     return xModifyFlg;
 }
@@ -4572,8 +4584,6 @@ function asInsert_TempJishaKanriCodeSetting() {
             $(".displaySwitchJishaKanri").hide();
             $("#idImgJishaCodeTempSave").hide();
             $("#idMessageBlock_JishaKanriCodeSetting").show();
-            <%'編集ﾌﾗｸﾞをON '%>
-            apblnModified = true;
             <%'一時保存ﾌﾗｸﾞをON '%>
             asJishaKanriCodeTempUpdateFlg = true;
         }

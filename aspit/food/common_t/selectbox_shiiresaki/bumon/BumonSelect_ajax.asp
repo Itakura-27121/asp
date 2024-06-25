@@ -15,6 +15,7 @@
 '*  機能概要        : 部門セレクトボックスの中身を変更する
 '*  備考            : 
 '*  更新履歴        : Rev 14.3.17  仕入先ログイン用追加 新規作成 by 吉村
+'*                  : Rev 24.5.15  V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
 	'■変数宣言
 	'・引継パラメータ
@@ -56,8 +57,7 @@
 	xlngSelKigyoCd				= cfRequestToCLng("lngSelKigyoCd", 0)
 	xstrSelTenpo				= cfRequestToCStr("strSelTenpo")
 	xintFlgNoSelect				= cfRequestToCInt("intFlgNoSelect", 0)
-'	xintNoSelectLabelType		= cfRequestToCInt("intNoSelectLabelType", G_CON_NOSELECT_LABEL_TYPE_DEFAULT)
-	xintNoSelectLabelType		= G_CON_NOSELECT_LABEL_TYPE_DEFAULT
+    xintNoSelectLabelType		= cfRequestToCInt("intNoSelectLabelType", G_CON_NOSELECT_LABEL_TYPE_DEFAULT)
 	xintEnableNoConfig			= cfRequestToCInt("intEnableNoConfig", 0)
 	xintNoDataToNoConfig		= cfRequestToCInt("intNoDataToNoConfig", 0)
 	xintValueType				= cfRequestToCInt("intValueType", G_CON_MENU_BUMON_SELECT_VALUE_TYPE_CODE)

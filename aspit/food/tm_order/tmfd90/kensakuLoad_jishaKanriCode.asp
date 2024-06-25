@@ -38,7 +38,7 @@ Response.Clear()
     ' POSTされた値を取得
     '--------------------------------------------------------
     Set apRequestDataMap = New RequestDataMap
-    apstrLogName = SESSION("PROCID")
+    apstrLogName = SESSION("PROCID") & "_DebugMode"
     apstrSourceId = apRequestDataMap.GetStr("strSourceId")
     aplngShoriMode = apRequestDataMap.GetLng("intAjaxMode", 1)
     apstrWorkCreateDate = apRequestDataMap.GetStrNullToDefault("hidStrJishKanriSettingWorkCreateDate", cfSetDatetime())
@@ -370,6 +370,9 @@ Sub asCreateHtml_JishaKanri()
                         <%'自社管理コード %>
                         <input type="text" id="idInputJishaKanriCode_<%=aparrWorkJishaKanri(P_CON_IDX_JISHAKANRICODE_SETTING_ROWNUMBER, xIdx) %>" class="inputJishaKanriCode" style="width:100%;ime-mode:disabled;" maxlength="8" value="<% cwStr(xstrInputJishaCode) %>" />
                         <input type="hidden" id="idJishaKanriCodeOriginal_<%=aparrWorkJishaKanri(P_CON_IDX_JISHAKANRICODE_SETTING_ROWNUMBER, xIdx) %>" value="<% cwStr(xstrInputJishaCode) %>" />
+                        <%If xIdx = 0 Then %>
+                            <input type="hidden" id="hidPageFirstRowNumber" value="<%=aparrWorkJishaKanri(P_CON_IDX_JISHAKANRICODE_SETTING_ROWNUMBER, xIdx) %>" />
+                        <%End If %>
                     </td>
                 </tr>
             <% Next %>
@@ -472,6 +475,7 @@ Function afInsertWork_MeisaiSearch()
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : 一時保存レコードを考慮する
+'*              : 閉店店舗・終了部門も全て登録する
 '*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
 '************************************************************************
     Dim xSql
@@ -599,7 +603,7 @@ Function afInsertWork_MeisaiSearch()
     xSql = xSql & "        , [TMP_店舗].[店舗名称] AS [名称] "
     xSql = xSql & "    FROM [M_企業仕入先] WITH (NOLOCK) "
     xSql = xSql & "        INNER JOIN ( "
-    xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE2(aplngMstReferType, "0", aplngLogonShiiresakiCd, aplngLogonEigyoshoCd, aplngTenpoKbn, apstrKitenDay, aplngSelectedKigyoCode, "0", xParameterList, "0")
+    xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE2(aplngMstReferType, "0", aplngLogonShiiresakiCd, aplngLogonEigyoshoCd, aplngTenpoKbn, "0000/00/00", aplngSelectedKigyoCode, "0", xParameterList, "0")
     xSql = xSql & "        ) AS [TMP_店舗]"
     xSql = xSql & "            ON [M_企業仕入先].[企業CD] = [TMP_店舗].[企業CD] "
     If aplngTenpoCode > 0 Then
@@ -632,7 +636,7 @@ Function afInsertWork_MeisaiSearch()
     xSql = xSql & "        , [M_部門].[部門名称] AS [名称] "
     xSql = xSql & "    FROM [M_企業仕入先] WITH (NOLOCK) "
     xSql = xSql & "        INNER JOIN ( "
-    xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE2(aplngMstReferType, "0", aplngLogonShiiresakiCd, aplngLogonEigyoshoCd, aplngTenpoKbn, apstrKitenDay, aplngSelectedKigyoCode, "0", xParameterList, "0")
+    xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE2(aplngMstReferType, "0", aplngLogonShiiresakiCd, aplngLogonEigyoshoCd, aplngTenpoKbn, "0000/00/00", aplngSelectedKigyoCode, "0", xParameterList, "0")
     xSql = xSql & "        ) AS [TMP_店舗]"
     xSql = xSql & "            ON [M_企業仕入先].[企業CD] = [TMP_店舗].[企業CD] "
     If aplngTenpoCode > 0 Then
@@ -679,6 +683,8 @@ Function afInsertWork_MeisaiSearch()
     Case SQL_SUCCESS
     Case Else
         'SQL_NG
+        aplngResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = Nothing
         Exit Function
     End Select
     Set xParameterList = Nothing
@@ -724,7 +730,17 @@ Function afUpdateWork_ValidSetting()
     xSql = xSql & "                    ELSE CASE WHEN EXISTS ( "
     xSql = xSql & "                            SELECT * "
     xSql = xSql & "                            FROM [WM_仕入先自社管理コード] AS [WK_店舗単位設定] "
-    xSql = xSql & "                            WHERE [WK_店舗単位設定].[自社管理CD] <> '' "
+    xSql = xSql & "                            WHERE [WK_店舗単位設定].[作成日時] = ? "
+    xSql = xSql & "                              AND [WK_店舗単位設定].[SESSIONID] = ? "
+    xSql = xSql & "                              AND [WK_店舗単位設定].[サーバー名] = ? "
+    xSql = xSql & "                              AND [WK_店舗単位設定].[仕入先CD] = ? "
+    xSql = xSql & "                              AND [WK_店舗単位設定].[企業CD] = ? "
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
+    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバー名, varchar(20)
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)     '仕入先CD, numeric(8, 0)
+    Call xParameterList.AddNumeric(aplngSelectedKigyoCode, 8,0)     '企業CD, numeric(8, 0)
+    xSql = xSql & "                              AND [WK_店舗単位設定].[自社管理CD] <> '' "
     xSql = xSql & "                              AND [WK_店舗単位設定].[部門CD] = 0 "
     xSql = xSql & "                              AND [WK_店舗単位設定].[一時保存ﾌﾗｸﾞ] = 0 "
     xSql = xSql & "                              AND [WM_仕入先自社管理コード].[仕入先CD] = [WK_店舗単位設定].[仕入先CD] "
@@ -760,6 +776,8 @@ Function afUpdateWork_ValidSetting()
     Case SQL_SUCCESS
     Case Else
         'SQL_NG
+        aplngResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = Nothing
         Exit Function
     End Select
     Set xParameterList = Nothing
@@ -826,6 +844,8 @@ Function afUpdateWork_RowNumber()
     Case SQL_SUCCESS
     Case Else
         'SQL_NG
+        aplngResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = Nothing
         Exit Function
     End Select
     Set xParameterList = Nothing
@@ -916,6 +936,8 @@ Function afUpdateWork_CurrentPage_Sub(vIdx)
     Case SQL_SUCCESS
     Case Else
         'SQL_NG
+        aplngResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = Nothing
         Exit Function
     End Select
     Set xParameterList = Nothing
@@ -1046,7 +1068,7 @@ Sub asCreateHtml_JishaKanri_Error()
 <div class="messageBlock" style="width:100%; padding: 20px 20px 0px 20px;">
     <div class="forMessage" style="width:100%; text-align:center;"><% Response.Write xMessage %></div>
 </div>
-<input type="hidden" id="hidJishaKanriCodeSettingMeisaiSearchResult" value="<% cwStr(aplngResultCode) %>" />
+<input type="hidden" id="hidJishaKanriSettingMeisaiSearchResult" value="<% cwStr(aplngResultCode) %>" />
 <%  
 End Sub
 
@@ -1101,6 +1123,8 @@ Function afDeleteWorkData()
     Case SQL_SUCCESS
     Case Else
         'SQL_NG
+        aplngResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = Nothing
         Exit Function
     End Select
     Set xParameterList = Nothing
@@ -1149,6 +1173,8 @@ Function afUpdateWork_TempSave()
     Case SQL_SUCCESS
     Case Else
         'SQL_NG
+        aplngResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = Nothing
         Exit Function
     End Select
     Set xParameterList = Nothing

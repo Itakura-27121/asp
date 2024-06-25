@@ -487,9 +487,6 @@ Sub asCreateHtml_JishaKanriCodeDownloadForm()
 	<%'セッションチェック用hidden項目%>
 	<%Call csSessionCheck_hiddenHtml()%>
     <input type="hidden" id="hidShoriModeCSV" name="hidShoriModeCSV" value="<% cwStr(P_CON_SHORI_MODE_CSV_DOWNLOAD) %>">
-	<input type="hidden" name="hidKigyoCd_download" id="hidKigyoCd_download" value="" />
-	<input type="hidden" name="hidTenpoCd_download" id="hidTenpoCd_download" value="" />
-	<input type="hidden" name="hidBumonCd_download" id="hidBumonCd_download" value="" />
 	<input type="hidden" name="hidCreateDateTime_download" id="hidCreateDateTime_download" value="" />
 </form>
 
