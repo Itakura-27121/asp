@@ -30,7 +30,6 @@ $(function(){
     //入力リセットボタンクリック時処理
     $("#idImgReset_upload").click(function(){
         frmUploadLayer.reset();
-
     })
 
 
@@ -94,11 +93,20 @@ function afValidateInput(){
 '*  機能概要    : アップロード(ajax)
 '*  引数        : 無し
 '*  備考        : 無し
-'*  更新履歴    : Rev 16.1.12 No.15_041 メニューマスタアップロード機能統合 by 佐藤
+'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
 '************************************************************************
 %>
 function asUploadJishaKanriCodeCsv() {
+    //ajaxWait画像を表示
+    $("#idAjaxWaitBlock",parent.document).show();
+    $("#imgAjaxWait",parent.document).show();
+    //送信
     document.frmUploadLayer.submit();
+    //Wait画像の裏の表示を変更
+    $("#idUploadLayerTable").hide();
+    $("#idImgSend_upload").hide();
+    $("#idImgReset_upload").hide();
+    $("#idTableUploadWaitMessage").show();
     return;
 }
 
@@ -108,7 +116,7 @@ function asUploadJishaKanriCodeCsv() {
 '*  機能概要    : Enter、Backspaceによるsubmit制御
 '*  引数        : 
 '*  備考        : 
-'*  更新履歴    : Rev 16.1.12 No.15_041 メニューマスタアップロード機能統合 by 佐藤
+'*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
 '***************************************************f*********************
 %>
 function submitStop(e){

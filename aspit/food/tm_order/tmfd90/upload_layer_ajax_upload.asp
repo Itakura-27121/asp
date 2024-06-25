@@ -34,10 +34,14 @@
     Dim apstrKigyoList()    '自社管理CD設定可能企業リスト用配列
     Dim apintKigyoListCnt
 
+    If agblnDebugMode Then
+        apstrLogName = SESSION("PROCID") & "_DebugMode"
+    Else
+        apstrLogName = SESSION("PROCID")
+    End If
+
     Set apobjFSO  = Server.CreateObject("Scripting.FileSystemObject")
     Set apobjBASP = Server.CreateObject("BASP21")
-
-    apstrLogName = SESSION("PROCID") & "_DebugMode"
 
     '--------------------------------------------------------
     '主処理
@@ -942,7 +946,6 @@ Call csIncludeCommonCssHtmlHeader()
 <title>自社管理コードアップロード</title>
 </head>
 <body>
-
 <table style="width:100%;height:70%;">
 <tr>
     <td class="forMessage cell_center">
@@ -950,8 +953,12 @@ Call csIncludeCommonCssHtmlHeader()
     </td>
 </tr>
 </table>
-
 </body>
+<script type="text/javascript">
+    window.parent.document.getElementById("idAjaxWaitBlock").style.display = "none";
+    window.parent.document.getElementById("imgAjaxWait").style.display = "none";
+</script>
+
 </html>
 <%
 End Sub

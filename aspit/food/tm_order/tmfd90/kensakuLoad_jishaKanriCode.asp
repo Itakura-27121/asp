@@ -40,6 +40,7 @@ Response.Clear()
     Set apRequestDataMap = New RequestDataMap
     apstrLogName = SESSION("PROCID") & "_DebugMode"
     apstrSourceId = apRequestDataMap.GetStr("strSourceId")
+    apstrLogName = apRequestDataMap.GetStr("hidLogName_JishaKanri")
     aplngShoriMode = apRequestDataMap.GetLng("intAjaxMode", 1)
     apstrWorkCreateDate = apRequestDataMap.GetStrNullToDefault("hidStrJishKanriSettingWorkCreateDate", cfSetDatetime())
     aplngSelectedKigyoCode = apRequestDataMap.GetLng("hidLngSelectedKigyoCode_JishaKanri", 0)

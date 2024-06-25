@@ -101,7 +101,11 @@ Function afCheckExistJishaKanriCodeUseFlg()
     Dim xParameterList
     Dim xResultCode
     Dim xstrLogName
-    xstrLogName = SESSION("PROCID") & "_DebugMode"
+    If agblnDebugMode Then
+        xstrLogName = SESSION("PROCID") & "_DebugMode"
+    Else
+        xstrLogName = SESSION("PROCID")
+    End If
     
     afCheckExistJishaKanriCodeUseFlg = False
     apblnExistJishaKanriCodeUseKbn = False

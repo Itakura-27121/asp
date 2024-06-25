@@ -48,7 +48,6 @@ Response.Clear()
     Else
         Call asCreateHtml_JishaKanriCodeUploadLayer_Error()
     End If
-    'Set apRequestDataMap = Nothing
     
 
 Sub asCreateHtml_JishaKanriCodeUploadLayer()
@@ -74,14 +73,14 @@ Dim xIdx
 Call csIncludeCommonCssHtmlHeader()
 'Javascript読込
 Call csIncludeCommonJavascriptHtmlHeader()
-Call asCreateJavascriptHtml_UploadIframe_tmfd90
+Call asCreateJavascriptHtml_UploadIframe_tmfd90()
 %>
 <title>自社管理コードアップロード</title>
 </head>
 <body>
 
 <form enctype="multipart/form-data" id="frmUploadLayer" name="frmUploadLayer" action="upload_layer_ajax_upload.asp" method="post">
-    <table style ="width:720px;">
+    <table id="idUploadLayerTable" style ="width:720px;">
         <tr>
             <td>
                 <table style="width:100%;" class="tbl_radius tbl_shadow tbl_border">
@@ -112,9 +111,19 @@ Call asCreateJavascriptHtml_UploadIframe_tmfd90
     </table>
  
     <input type="hidden" id="hidCreateDate_upload" value="<% cwStr(apstrCreateDate) %>" />
-    <input type="hidden" id="hidLogName_upload" value="<% cwStr(apstrLogName) %>" />
+    <input type="hidden" id="hidLogName_upload" name="hidDebugMode_upload" value="<% cwStr(apstrLogName) %>" />
 
 </form>
+
+<div>
+    <table id="idTableUploadWaitMessage" style="width:100%;height:70%;display:none;">
+        <tr>
+            <td class="forMessage cell_center">
+                更新中です。<br>処理が終了するまでしばらくお待ちください。
+            </td>
+        </tr>
+    </table>
+</div>
 
 </body>
 </html>
@@ -136,7 +145,9 @@ Sub asCreateHtml_JishaKanriCodeUploadLayer_Error()
     Response.ContentType = "text/html"
     Response.Charset = "Shift_JIS"
 %>
-<input type="hidden" id="Hidden1" value="<% cwStr(aplngResultCode) %>" />
+    <div class="messageBlock" style="width:100%; padding: 20px 20px 0px 20px;">
+        <div class="forMessage" style="width:100%; text-align:center;"><% afGetMessage(G_CON_RESULT_CODE_NG) %></div>
+    </div>
 <%  
 End Sub
 %>

@@ -261,14 +261,21 @@ $(function(){
                 break;
             case "imgCmdBack_JishaKanri":    <%' 『戻る』（自社管理コード設定レイヤ・ボタン） '%>
                 <%'取引設定レイヤ表示に戻る'%>
-                $("#divKigyoSettingLayer_main").find("div.divTitleBox3").html("取引設定");
-                $(".displaySwitchMain").show();
-                $(".displaySwitchJishaKanri").hide();
-                $("#divKigyoSettingLayer_main").children(".PopupCloser").show();
-                $("[name='imgCmdBack_JishaKanri']").hide();
-                $("#idMessageBlock_JishaKanriCodeSetting").hide();
-                $("#divJishaKanriCodeSettingLayerMeisaiArea").html("");
-
+                var xModifyFlgJishaKanri;
+                if ((apJishaKanriCodeSettingModifyFlg || asGet_JishaKanriCodeSettingMeisaiModify())) {
+                    xModifyFlgJishaKanri = true;
+                } else {
+                    xModifyFlgJishaKanri = false;
+                }
+                if (!xModifyFlgJishaKanri || (xModifyFlgJishaKanri && confirm(MSG_COMF010))) {
+                    $("#divKigyoSettingLayer_main").find("div.divTitleBox3").html("取引設定");
+                    $(".displaySwitchMain").show();
+                    $(".displaySwitchJishaKanri").hide();
+                    $("#divKigyoSettingLayer_main").children(".PopupCloser").show();
+                    $("[name='imgCmdBack_JishaKanri']").hide();
+                    $("#idMessageBlock_JishaKanriCodeSetting").hide();
+                    $("#divJishaKanriCodeSettingLayerMeisaiArea").html("");
+                }
                 break;
             case "imgClear_JishaKanriCodeSettingSearch":    <%' 『クリア』（自社管理コード設定レイヤ・ボタン） '%>
                 asJishaKanriCodeSettingSearchInitialize();
