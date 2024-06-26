@@ -37,7 +37,8 @@
     Set apobjFSO  = Server.CreateObject("Scripting.FileSystemObject")
     Set apobjBASP = Server.CreateObject("BASP21")
 
-    apstrLogName = SESSION("PROCID") & "_DebugMode"
+    apBarray = Request.BinaryRead(Request.TotalBytes)
+    apstrLogName = apobjBASP.Form(apBarray,"hidLogName_upload") 
 
     '--------------------------------------------------------
     '主処理
@@ -114,8 +115,6 @@ Function afBinaryRead
 '*  備考      :
 '*  更新履歴  : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
 '************************************************************************
-
-    apBarray = Request.BinaryRead(Request.TotalBytes)
 
     'エラー検出
     If err <> 0 Then
@@ -942,7 +941,6 @@ Call csIncludeCommonCssHtmlHeader()
 <title>自社管理コードアップロード</title>
 </head>
 <body>
-
 <table style="width:100%;height:70%;">
 <tr>
     <td class="forMessage cell_center">
@@ -950,8 +948,12 @@ Call csIncludeCommonCssHtmlHeader()
     </td>
 </tr>
 </table>
-
 </body>
+<script type="text/javascript">
+    window.parent.document.getElementById("idAjaxWaitBlock").style.display = "none";
+    window.parent.document.getElementById("imgAjaxWait").style.display = "none";
+</script>
+
 </html>
 <%
 End Sub

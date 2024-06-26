@@ -9,12 +9,6 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
 
-
-    '--------------------------------------------------
-    ' 初期表示制御処理
-    '--------------------------------------------------
-    Call asInitialize_IsDisplayCommandButton()
-
 Sub asInitialize_Kensaku()
 '************************************************************************
 '*  関数名      : Function asInitialize_Kensaku()
@@ -101,7 +95,6 @@ Function afCheckExistJishaKanriCodeUseFlg()
     Dim xParameterList
     Dim xResultCode
     Dim xstrLogName
-    xstrLogName = SESSION("PROCID") & "_DebugMode"
     
     afCheckExistJishaKanriCodeUseFlg = False
     apblnExistJishaKanriCodeUseKbn = False
@@ -115,7 +108,7 @@ Function afCheckExistJishaKanriCodeUseFlg()
     xSql = xSql & "AND [自社管理コード使用フラグ] = 1"
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8,0)   '仕入先CD, numeric(8, 0)
 
-    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afCheckExistJishaKanriCodeUseFlg(kensaku_vbs.asp)", xstrLogName, agblnDebugMode)
+    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afCheckExistJishaKanriCodeUseFlg(kensaku_vbs.asp)", agstrLogName, agblnDebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
         apblnExistJishaKanriCodeUseKbn = True

@@ -1609,18 +1609,20 @@ Sub asCreateHtml_KigyoSettingSearch()
                 </span>
             </td>
             <td class="cell_field" nowrap>
-                <label for="idJishaKanriCodeUseKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>">
-                    <input type="radio" name="idJishaKanriCodeUseKbn" id="idJishaKanriCodeUseKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
-                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
-                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_JISHA_KANRI_CODE_USE_KUBUN, 0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)) %>/>
-                    使用しない
-                </label>
-                <label for="idJishaKanriCodeUseKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>">
-                    <input type="radio" name="idJishaKanriCodeUseKbn" id="idJishaKanriCodeUseKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
-                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
-                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_JISHA_KANRI_CODE_USE_KUBUN, 0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON)) %>/>
-                    使用する
-                </label>
+                <div style="display: inline-block; margin-top: 4px;"> 
+                    <label for="idJishaKanriCodeUseKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>">
+                        <input type="radio" name="idJishaKanriCodeUseKbn" id="idJishaKanriCodeUseKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                            value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF) %>"
+                            <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_JISHA_KANRI_CODE_USE_KUBUN, 0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)) %>/>
+                        使用しない
+                    </label>
+                    <label for="idJishaKanriCodeUseKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>">
+                        <input type="radio" name="idJishaKanriCodeUseKbn" id="idJishaKanriCodeUseKbn_<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                            value="<% cwStr(P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON) %>"
+                            <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_JISHA_KANRI_CODE_USE_KUBUN, 0), P_CON_KIGYO_SETTING_DATA_VALUE_KBN_ON)) %>/>
+                        使用する
+                    </label>
+                </div>
                 <img src="<% cwStr(G_CON_IMG_ICON_TMF_SETTING_GRAY) %>" name="imgJishaKanriCodeSettingGray" class="img_button right" alt="自社管理コードを使用しない" title="自社管理コードを使用しない設定ボタン" 
                     style="vertical-align: middle;cursor:default; display:none;">
                 <img src="<% cwStr(G_CON_IMG_ICON_TMF_SETTING) %>" name="imgJishaKanriCodeSetting" class="img_button right" alt="自社管理コードを使用する" title="自社管理コードを使用する設定ボタン"
@@ -2452,6 +2454,7 @@ Sub asCreateHtml_KigyoSettingSearch()
         </div>
         <input type="hidden" id="hidLngSelectedKigyoCode_JishaKanri" value="<% cwStr(aplngSelectedKigyoCode) %>" />
         <input type="hidden" id="hidStrJishKanriSettingWorkCreateDate" value="<% cwStr(apstrWorkCreateDate) %>" />
+        <input type="hidden" id="hidLogName_JishaKanri" value="<% cwStr(agstrLogName) %>" />
 
     </form>
     </div>
