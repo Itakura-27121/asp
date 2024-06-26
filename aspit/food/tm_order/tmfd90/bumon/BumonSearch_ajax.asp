@@ -36,6 +36,7 @@
     Dim xintPageHoukou          '初回(=0),次ページ処理(=1),前ページ処理(=0,1以外)
     Dim xlngRcdNumber           '検索開始レコード位置
     Dim xblnDebugMode           'デバッグモードフラグ
+    Dim xstrLogName             'ログファイル名
     '・その他
     Dim xRequestDataMap
     Dim xDataListCnt
@@ -77,6 +78,7 @@ Sub asMain()
     xintPageHoukou              = xRequestDataMap.GetLng("intPageHoukou", 0)
     xlngRcdNumber               = xRequestDataMap.GetLng("lngRcdNumber", 0)
     xblnDebugMode               = (xRequestDataMap.GetStr("blnDebugMode") = "True")
+    xstrLogName                 = xRequestDataMap.GetStr("strLogName")
     agintDefaultDBConnection    = xRequestDataMap.GetLng("intDefaultDBConnection", G_CON_DBCONNECTION_STANDARD)
     If xstrCodeFrom = "" Then
         xstrCodeFrom = "0"
@@ -106,7 +108,7 @@ Sub asMain()
         xSql = cfGetBumonListQuery_Param(xParameterList)
         
         'SQL実行
-        xResult = cfMkSearchTbl_Param(xSql, xParameterList, xintPageHoukou, xintDispMaxCnt, xlngRcdNumber, xDataListCnt, xDataListTbl, "(BumonSearch_ajax.asp)", "tmfd90", true)
+        xResult = cfMkSearchTbl_Param(xSql, xParameterList, xintPageHoukou, xintDispMaxCnt, xlngRcdNumber, xDataListCnt, xDataListTbl, "(BumonSearch_ajax.asp)", xstrLogName, xblnDebugMode)
         Set xParameterList = Nothing
         'DB接続解除
         Call cfCloseDatabase
