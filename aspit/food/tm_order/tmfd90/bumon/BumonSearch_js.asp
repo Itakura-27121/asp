@@ -8,11 +8,12 @@
 '*  更新履歴        : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
 '************************************************************************
 
-Sub csIncludeBumonSearchHeader_Param(ByVal vblnDebugMode)
+Sub csIncludeBumonSearchHeader_Param(ByVal vblnDebugMode, ByVal vstrLogName)
 '************************************************************************
 '*  関数名      : Sub csIncludeBumonSearchHeader_Param()
 '*  機能概要    : 部門検索レイヤー用のJavascript定義文を作成
 '*  引数        : ByVal vblnDebugMode : デバッグモードフラグ
+'*              : ByVal vstrLogName   : ログファイル名
 '*  備考        :
 '*  更新履歴    : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
 '************************************************************************
@@ -211,6 +212,7 @@ function cfExecuteBumonSearchSecond(vPageHoukou, vRcdNumber) {
             , strSelectedVal            : agSelect_Common_Func_EscapeSJIS($("#" + agBumonSearchSecond_Id_SelectBox).val() + "")
             , strSecond                 : "Second"
             , blnDebugMode              : "<% = vblnDebugMode %>"
+            , strLogName                : "<% = vstrLogName %>"
             , intDefaultDBConnection    : "<% = agintDefaultDBConnection %>"
             }
           , function(text, status) {cfExecuteBumonSearchSecond_CallBack(text, status);}

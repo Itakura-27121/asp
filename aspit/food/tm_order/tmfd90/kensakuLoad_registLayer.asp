@@ -2428,7 +2428,7 @@ Sub asCreateHtml_KigyoSettingSearch()
             Call csIncludeTenpoSelectHeader_Shiiresaki("idTenpoSelector", agblnDebugMode)
             Call csIncludeTenpoSearchHeader_Shiiresaki(True , agblnDebugMode)
             Call csIncludeBumonSelectHeader_Shiiresaki("idBumonSelector", agblnDebugMode)
-            Call csIncludeBumonSearchHeader_Param(agblnDebugMode)
+            Call csIncludeBumonSearchHeader_Param(agblnDebugMode, agstrLogName)
             %>      
         </table>
 
