@@ -34,14 +34,11 @@
     Dim apstrKigyoList()    '自社管理CD設定可能企業リスト用配列
     Dim apintKigyoListCnt
 
-    If agblnDebugMode Then
-        apstrLogName = SESSION("PROCID") & "_DebugMode"
-    Else
-        apstrLogName = SESSION("PROCID")
-    End If
-
     Set apobjFSO  = Server.CreateObject("Scripting.FileSystemObject")
     Set apobjBASP = Server.CreateObject("BASP21")
+
+    apBarray = Request.BinaryRead(Request.TotalBytes)
+    apstrLogName = apobjBASP.Form(apBarray,"hidLogName_upload") 
 
     '--------------------------------------------------------
     '主処理
@@ -118,8 +115,6 @@ Function afBinaryRead
 '*  備考      :
 '*  更新履歴  : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
 '************************************************************************
-
-    apBarray = Request.BinaryRead(Request.TotalBytes)
 
     'エラー検出
     If err <> 0 Then

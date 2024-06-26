@@ -38,7 +38,6 @@ Response.Clear()
     ' POST‚³‚ê‚½’l‚ðŽæ“¾
     '--------------------------------------------------------
     Set apRequestDataMap = New RequestDataMap
-    apstrLogName = SESSION("PROCID") & "_DebugMode"
     apstrSourceId = apRequestDataMap.GetStr("strSourceId")
     apstrLogName = apRequestDataMap.GetStr("hidLogName_JishaKanri")
     aplngShoriMode = apRequestDataMap.GetLng("intAjaxMode", 1)

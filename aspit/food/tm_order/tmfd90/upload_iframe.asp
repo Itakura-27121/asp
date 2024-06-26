@@ -111,7 +111,7 @@ Call asCreateJavascriptHtml_UploadIframe_tmfd90()
     </table>
  
     <input type="hidden" id="hidCreateDate_upload" value="<% cwStr(apstrCreateDate) %>" />
-    <input type="hidden" id="hidLogName_upload" name="hidDebugMode_upload" value="<% cwStr(apstrLogName) %>" />
+    <input type="hidden" id="hidLogName_upload" name="hidLogName_upload" value="<% cwStr(apstrLogName) %>" />
 
 </form>
 

@@ -52,9 +52,9 @@ Sub asCreateHtml_Command()
     </form>
 
     <% If apblnExistJishaKanriCodeUseKbn Then %>
-        <img class="img_right img_butto" id="imgCmdJishaKanriCodeDownload" alt="自社管理コードダウンロード" title="自社管理コードダウンロード"
+        <img class="img_right img_button" id="imgCmdJishaKanriCodeDownload" alt="自社管理コードダウンロード" title="自社管理コードダウンロード"
             src="<% cwStr(G_CON_IMG_CMD_JISHA_KANRI_CODE_DOWNLOAD) %>">
-        <img class="img_right img_butto" id="imgCmdJishaKanriCodeUpload" alt="自社管理コードアップロード" title="自社管理コードアップロード"
+        <img class="img_right img_button" id="imgCmdJishaKanriCodeUpload" alt="自社管理コードアップロード" title="自社管理コードアップロード"
             src="<% cwStr(G_CON_IMG_CMD_JISHA_KANRI_CODE_UPLOAD) %>">
     <% End If %>
     <input type="hidden" id="hidJishaKanriCodeRecordCount" value="<%=apintJishaKanriCodeRecordCount %>" />

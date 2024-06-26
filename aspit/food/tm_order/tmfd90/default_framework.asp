@@ -115,6 +115,11 @@ Dim xDivCommandClass
         'コマンド部を固定にするとAndroidで端末回転時にボタンが消える為、PCのみ固定とする
         xDivCommandClass = "divCommand"
     End If
+
+    '--------------------------------------------------
+    ' 初期表示制御処理
+    '--------------------------------------------------
+    Call asInitialize_IsDisplayCommandButton()
 %>
 <html>
 <head>
