@@ -664,6 +664,7 @@ Function afBlnTenpogotoTankaUseKubunFlg(ByRef vExistFlgResult)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 23.4.20   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
+'*              : Rev 24.5.15   V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -692,7 +693,7 @@ Function afBlnTenpogotoTankaUseKubunFlg(ByRef vExistFlgResult)
         vExistFlgResult = False
     Case Else
         'SQL_NG
-        apintErrorCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        aplngResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
         Set xParameterList = Nothing
         Exit Function
     End Select
@@ -713,6 +714,7 @@ Function afBlnFTPKigyoKanriNewFlg(ByRef vExistFlgResult)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 23.4.20   V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 徳永
+'*              : Rev 24.5.15   V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -738,7 +740,7 @@ Function afBlnFTPKigyoKanriNewFlg(ByRef vExistFlgResult)
         vExistFlgResult = False
     Case Else
         'SQL_NG
-        apintErrorCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        aplngResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
         Set xParameterList = Nothing
         Exit Function
     End Select
