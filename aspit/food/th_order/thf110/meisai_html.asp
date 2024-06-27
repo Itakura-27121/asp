@@ -15,6 +15,7 @@ Sub asCreateHtml_Meisai()
 '*              : Rev 16.11.9  発注分類の連動設定を修正 by 吉村
 '*              : Rev 16.11.25 発注分類セレクトの初期値指定処理を修正 by 吉村
 '*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
+'*  			: Rev 24.06.17 No.856_ios17android13対応 by メーダーヴィ
 '************************************************************************
 	Dim xIdx
     Dim xColSpan
@@ -157,20 +158,21 @@ Sub asCreateHtml_Meisai()
                     End If%>
 
                     <!--発注想定日・表示順-->
-		                <td class="cell_header" <%cwStr(xWidth1)%>>
+                    <tr class="HideSearchCondition">
+		                <td class="cell_header" style="white-space:nowrap;width:15%">
 			                発注想定日
 		                </td>
-		                <td class="cell_field" style="white-space:nowrap;" <%cwStr(xWidth2)%>>
+		                <td class="cell_field" style="white-space:nowrap;width:20%;" >
                             <%=apHatchuSoteibiForDisplay %>
 		                </td>
                         <%If cfGetDeviceTypeWithoutOS() = G_CON_DEVICE_SMARTPHONE Then%>
 	                        </tr>
 	                        <tr class="HideSearchCondition">
                         <%End If%>
-		                <td class="cell_header" <%cwStr(xWidth3)%>>
+		                <td class="cell_header" style="white-space:nowrap;width:15%">
 			                表示順
 		                </td>
-		                <td class="cell_field" <%cwStr(xWidth4)%>>
+		                <td class="cell_field" style="white-space:nowrap;width:50%">
                              <%=apHyojijunMeisho %>
 		                </td>
 	                </tr>

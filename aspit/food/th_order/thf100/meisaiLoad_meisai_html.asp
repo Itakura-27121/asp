@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 16.9.8   No.16_028 スマホ一発発注　他 レスポンス改善対応等 by 吉村
 '*              : Rev 21.12.1  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No20 by 吉村
 '*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
+'*  			: Rev 24.06.17 No.856_ios17android13対応 by メーダーヴィ
 '************************************************************************
 
 Sub asCreateHtml_Meisai_Search()
@@ -197,7 +198,7 @@ Sub asCreateHtml_Meisai_Search()
     <table class="tbl_radius tbl_shadow tbl_border" style="width:<%=xDivWidth1%>;">
     <!--明細ヘッダ-->
 	        <tr>
-	            <td class="meisai_cell_header cell_center" rowspan="2" width='<%=xShiiresakiCDWidth%>'>
+	            <td class="meisai_cell_header cell_center" nowrap rowspan="2" width='<%=xShiiresakiCDWidth%>'>
 	                <span>仕入先ｺｰﾄﾞ</span>
 	            </td>
 	            <td class="meisai_cell_header cell_center" rowspan="2" width='<%=xShiiresakiMeiWidth%>'>
