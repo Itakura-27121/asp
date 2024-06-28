@@ -4427,7 +4427,7 @@ function asReDisplay_JishaKanriCodeSettingMeisaiSearch(vObj) {
         $("#lngJishaKanriCodeSettingCurrentPage").val($("#hidJishaKanriCodeSettingCurrentPage").val());
         var xDisplayCountSelectedIndex = $("#hidJishaKanriCodeSettingDisplayCount").val(apBeforeJishaKanriCodeSettingDisplayCount).prop("selectedIndex");
         $("#hidJishaKanriCodeSettingDisplayCount option:eq("+xDisplayCountSelectedIndex+")").prop('selected', true);
-        return ;
+        return false;
     }
 
     <%'入力内容の変更の有無のチェック'%>
