@@ -336,7 +336,7 @@ Function afUploadFile
                                         Else
                                             Redim Preserve apstrArrayUpdate(apintUpdateRowCnt)
                                             apstrArrayUpdate(apintUpdateRowCnt) = CStr(xstrLine)
-                                            apstrRowNumberUpdate = apstrRowNumberUpdate + "," & CStr(xRowCount)
+                                            apstrRowNumberUpdate = apstrRowNumberUpdate & "," & CStr(xRowCount)
                                         End If                        
                                         apintUpdateRowCnt = apintUpdateRowCnt + 1
                                     End If
