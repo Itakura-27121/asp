@@ -489,7 +489,6 @@ Function afExecuteQuery()
     Dim xstrLine
     Dim xColumnList
     Dim xUpdateRecord(4)
-    Dim xDeleteRecord(3)
     Dim xCount
     DIm xRowNumberList
 
@@ -652,7 +651,7 @@ Function afUpdateJishaKanriCode(vRecord, vRowCount)
     xSql = xSql & "            , ? AS [“X•ÜCD] "
     xSql = xSql & "            , ? AS [•”–åCD] "
     Call xParameterList.AddNumeric(vRecord(P_CON_IDX_CSVUPLOAD_TENPOCD), 4, 0)      '“X•ÜCD numeric(4, 0)
-    Call xParameterList.AddNumeric(vRecord(P_CON_IDX_CSVUPLOAD_BUMONCD), 4, 0)      '•”–åCD   numeric(4, 0)
+    Call xParameterList.AddNumeric(vRecord(P_CON_IDX_CSVUPLOAD_BUMONCD), 4, 0)      '•”–åCD numeric(4, 0)
     xSql = xSql & "        FROM [M_æˆøİ’è] WITH (NOLOCK) "
     If vRecord(P_CON_IDX_CSVUPLOAD_TENPOCD) > 0 Then
         xSql = xSql & "    INNER JOIN [M_“X•Ü] WITH (NOLOCK) "
@@ -667,7 +666,7 @@ Function afUpdateJishaKanriCode(vRecord, vRowCount)
         xSql = xSql & "       AND [M_“X•Ü].[“X•ÜCD] = ? "
         xSql = xSql & "       AND [M_•”–å].[•”–åCD] = ? "
         Call xParameterList.AddNumeric(vRecord(P_CON_IDX_CSVUPLOAD_TENPOCD), 4, 0)  '“X•ÜCD numeric(4, 0)
-        Call xParameterList.AddNumeric(vRecord(P_CON_IDX_CSVUPLOAD_BUMONCD), 4, 0)  '•”–åCD   numeric(4, 0)
+        Call xParameterList.AddNumeric(vRecord(P_CON_IDX_CSVUPLOAD_BUMONCD), 4, 0)  '•”–åCD numeric(4, 0)
     End If
     xSql = xSql & "        WHERE [M_æˆøİ’è].[d“üæCD] = ? "
     xSql = xSql & "          AND [M_æˆøİ’è].[Šé‹ÆCD] = ? "
@@ -751,8 +750,6 @@ Function afDeleteJishaKanriCode(vKigyoCd, vTenpoCd, vBumonCd)
     Dim xParameterList
     Dim xCnt
     Dim xResultCode
-    Dim i
-    Dim xColumnList
 
     afDeleteJishaKanriCode = False
     
