@@ -1195,7 +1195,7 @@ Sub asCreateJSON()
     Select Case aplngResultCode
     Case G_CON_RESULT_CODE_SUCCESSFUL
         '"一時保存を行いました。"
-        xMessage = "<p>一時保存を行いました。</p>" + "<p>閉じるボタン押下後の画面で「更新」を押下すると設定完了となります。</p>"
+        xMessage = "<p>一時保存を行いました。</p>" + "<p>「戻る」ボタン押下後の画面で「更新」を押下すると設定完了となります。</p>"
     Case Else
         'エラーメッセージ
         xMessage = afGetMessage(aplngResultCode)

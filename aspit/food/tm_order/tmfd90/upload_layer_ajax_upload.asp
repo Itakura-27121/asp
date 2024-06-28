@@ -31,6 +31,7 @@
     Dim apstrArrayDelete()  'アップロード用データ配列(削除用)
     Dim apintUpdateRowCnt
     Dim apintDeleteRowCnt
+    Dim apstrRowNumberUpdate
     Dim apstrKigyoList()    '自社管理CD設定可能企業リスト用配列
     Dim apintKigyoListCnt
 
@@ -300,23 +301,11 @@ Function afUploadFile
                                 Exit For
                             End If
                         Case P_CON_IDX_CSVUPLOAD_TENPOCD
-                            If afUploadFileCommonCheck(i, xRowCount, xContentList(i), xFormatErrCnt) Then
-                                If Not afExistTenpoCode(xContentList(P_CON_IDX_CSVUPLOAD_KIGYOCD), xContentList(P_CON_IDX_CSVUPLOAD_TENPOCD)) Then
-                                    Call asMessageFormat(i, xRowCount, "店舗CDがマスタに存在しません")
-                                    xFormatErrCnt = xFormatErrCnt + 1
-                                    Exit For
-                                End If
-                            Else
+                            If Not afUploadFileCommonCheck(i, xRowCount, xContentList(i), xFormatErrCnt) Then
                                 Exit For
                             End If
                         Case P_CON_IDX_CSVUPLOAD_BUMONCD
-                            If afUploadFileCommonCheck(i, xRowCount, xContentList(i), xFormatErrCnt) Then
-                                If Not afExistBumonCode(xContentList(P_CON_IDX_CSVUPLOAD_KIGYOCD), xContentList(P_CON_IDX_CSVUPLOAD_TENPOCD), xContentList(P_CON_IDX_CSVUPLOAD_BUMONCD)) Then
-                                    Call asMessageFormat(i, xRowCount, "部門CDがマスタに存在しません")
-                                    xFormatErrCnt = xFormatErrCnt + 1
-                                    Exit For
-                                End If
-                            Else
+                            If Not afUploadFileCommonCheck(i, xRowCount, xContentList(i), xFormatErrCnt) Then
                                 Exit For
                             End If
                         Case P_CON_IDX_CSVUPLOAD_JISHAKANRICD
@@ -335,9 +324,11 @@ Function afUploadFile
                                     '要素を配列に格納(登録・更新用)
                                     If apintUpdateRowCnt = 0 Then
                                         apstrArrayUpdate(0) = CStr(xstrLine)
+                                        apstrRowNumberUpdate = CStr(xRowCount)
                                     Else
                                         Redim Preserve apstrArrayUpdate(apintUpdateRowCnt)
                                         apstrArrayUpdate(apintUpdateRowCnt) = CStr(xstrLine)
+                                        apstrRowNumberUpdate = apstrRowNumberUpdate + "," & CStr(xRowCount)
                                     End If                        
                                     apintUpdateRowCnt = apintUpdateRowCnt + 1
                                 End If
@@ -498,10 +489,18 @@ Function afExecuteQuery()
     Dim xstrLine
     Dim xColumnList
     Dim xUpdateRecord(4)
+    Dim xDeleteRecord(3)
+    Dim xCount
+    DIm xRowNumberList
 
     afExecuteQuery = False
 
     objConn.BeginTrans 'トランザクション開始
+
+    If apstrRowNumberUpdate <> "" Then
+        xRowNumberList = split(apstrRowNumberUpdate, ",")
+    End If
+    xCount = 0
 
     If apintUpdateRowCnt > 0 Then
         '登録・更新クエリ呼出
@@ -512,19 +511,29 @@ Function afExecuteQuery()
             xUpdateRecord(P_CON_IDX_CSVUPLOAD_TENPOCD)      = CLng(xColumnList(P_CON_IDX_CSVUPLOAD_TENPOCD))
             xUpdateRecord(P_CON_IDX_CSVUPLOAD_BUMONCD)      = CLng(xColumnList(P_CON_IDX_CSVUPLOAD_BUMONCD))
             xUpdateRecord(P_CON_IDX_CSVUPLOAD_JISHAKANRICD) = CLng(xColumnList(P_CON_IDX_CSVUPLOAD_JISHAKANRICD))
-            If Not afUpdateJishaKanriCode(xUpdateRecord) Then
+            If Not afUpdateJishaKanriCode(xUpdateRecord, CLng(xRowNumberList(xCount))) Then
+                objConn.RollbackTrans 'ロールバック
+                Exit Function
+            End If
+            xCount = xCount + 1
+        Next
+    End If
+
+    Set xColumnList = Nothing
+
+    If apintDeleteRowCnt > 0 Then
+        '削除クエリ呼出
+        For Each xstrLine In apstrArrayDelete
+            xColumnList = split(xstrLine, ",")
+            xDeleteRecord(P_CON_IDX_CSVUPLOAD_SHIIRESAKICD) = CLng(xColumnList(P_CON_IDX_CSVUPLOAD_SHIIRESAKICD))
+            xDeleteRecord(P_CON_IDX_CSVUPLOAD_KIGYOCD)      = CLng(xColumnList(P_CON_IDX_CSVUPLOAD_KIGYOCD))
+            xDeleteRecord(P_CON_IDX_CSVUPLOAD_TENPOCD)      = CLng(xColumnList(P_CON_IDX_CSVUPLOAD_TENPOCD))
+            xDeleteRecord(P_CON_IDX_CSVUPLOAD_BUMONCD)      = CLng(xColumnList(P_CON_IDX_CSVUPLOAD_BUMONCD))
+            If Not afDeleteJishaKanriCode(xDeleteRecord) Then
                 objConn.RollbackTrans 'ロールバック
                 Exit Function
             End If
         Next
-    End If
-
-    If apintDeleteRowCnt > 0 Then
-        '削除クエリ呼出
-        If Not afDeleteJishaKanriCode() Then
-            objConn.RollbackTrans 'ロールバック
-            Exit Function
-        End If
     End If
 
     objConn.CommitTrans 'コミット
@@ -617,147 +626,15 @@ Function afCheckExistKigyoCode(vFileKigyoCd, vRowCount)
 
 End Function
 
-Function afExistTenpoCode(vKigyoCd, vTenpoCd)
-'************************************************************************
-'*  関数名    : Function afExistTenpoCode
-'*  機能概要  : 設定可能店舗CDであるかをチェックする
-'*  引数      : vKigyoCd ファイル行企業CD
-'*            : vTenpoCd ファイル行店舗CD
-'*  戻り値    : True:正常時、False:異常時
-'*  備考      : 無し
-'*  更新履歴  : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
-'************************************************************************
-    Dim xSql
-    Dim xParameterList
-    Dim xResultCode
-    
-    afExistTenpoCode = False
-
-    If CStr(vTenpoCd) = "0" Then
-        '部門CDのチェックに委ねる
-        afExistTenpoCode = True
-        Exit Function
-    End If
-
-    Set xParameterList = New ParameterList
-    
-    'SQL文(表示用リスト取得)
-    xSql = ""
-    xSql = xSql & "SELECT TOP 1 * "
-    xSql = xSql & "FROM [M_取引設定] WITH (NOLOCK) "
-    xSql = xSql & "WHERE [仕入先CD] = ? "
-    xSql = xSql & "  AND [企業CD] = ? "
-    xSql = xSql & "  AND [自社管理コード使用フラグ] = 1 "
-    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    '仕入先CD numeric(8, 0)
-    Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  '企業CD   numeric(8, 0)
-    xSql = xSql & "  AND EXISTS ( "
-    xSql = xSql & "     SELECT * FROM ( "
-    xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE2(aplngMstReferType, "0", aplngLogonShiiresakiCd, aplngLogonEigyoshoCd, aplngTenpoKbn, "0000/00/00", vKigyoCd, "0", xParameterList, "0")
-    xSql = xSql & "     ) AS TMP_店舗"
-    xSql = xSql & "     WHERE TMP_店舗.[店舗CD] = ? "
-    Call xParameterList.AddNumeric(vTenpoCd, 8, 0)                  '店舗CD   numeric(8, 0)
-    xSql = xSql & "       AND [M_取引設定].[企業CD] = TMP_店舗.[企業CD] "
-    xSql = xSql & "  ) "
-    
-    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afExistTenpoCode(upload_layer_ajax_upload.asp)", apstrLogName, agblnDebugMode)
-    Select Case xResultCode
-    Case SQL_SUCCESS
-
-    Case SQL_DATA_NONE
-        Set xParameterList = Nothing
-        Exit Function
-    Case Else
-        'SQL_NG
-        aplngResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
-        Set xParameterList = Nothing
-        Exit Function
-    End Select
-
-    afExistTenpoCode = True
-
-End Function
-
-Function afExistBumonCode(vKigyoCd, vTenpoCd, vBumonCd)
-'************************************************************************
-'*  関数名    : Function afExistBumonCode
-'*  機能概要  : 設定可能部門CDであるかをチェックする
-'*  引数      : vKigyoCd ファイル行企業CD
-'*            : vTenpoCd ファイル行店舗CD
-'*            : vBumonCd ファイル行部門CD
-'*  戻り値    : True:正常時、False:異常時
-'*  備考      : 無し
-'*  更新履歴  : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
-'************************************************************************
-    Dim xSql
-    Dim xParameterList
-    Dim xResultCode
-    
-    afExistBumonCode = False
-
-    If CStr(vBumonCd) = "0" Then
-        '企業単位 or 店舗単位 の設定のため正常データ
-        afExistBumonCode = True
-        Exit Function
-    End If
-
-    If CStr(vTenpoCd) = "0" And CStr(vBumonCd) <> "0" Then
-        '店舗CD = 0 かつ 部門CD > 0 は不正データ
-        Exit Function
-    End If
-
-    Set xParameterList = New ParameterList
-    
-    'SQL文(表示用リスト取得)
-    xSql = ""
-    xSql = xSql & "SELECT TOP 1 * "
-    xSql = xSql & "FROM [M_取引設定] WITH (NOLOCK) "
-    xSql = xSql & "WHERE [仕入先CD] = ? "
-    xSql = xSql & "  AND [企業CD] = ? "
-    xSql = xSql & "  AND [自社管理コード使用フラグ] = 1 "
-    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    '仕入先CD numeric(8, 0)
-    Call xParameterList.AddNumeric(vKigyoCd, 8, 0)                  '企業CD   numeric(8, 0)
-    xSql = xSql & "  AND EXISTS ( "
-    xSql = xSql & "     SELECT * FROM ( "
-    xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE2(aplngMstReferType, "0", aplngLogonShiiresakiCd, aplngLogonEigyoshoCd, aplngTenpoKbn, "0000/00/00", vKigyoCd, "0", xParameterList, "0")
-    xSql = xSql & "     ) AS TMP_店舗"
-    xSql = xSql & "     WHERE TMP_店舗.[店舗CD] = ? "
-    Call xParameterList.AddNumeric(vTenpoCd, 8, 0)                  '店舗CD   numeric(8, 0)
-    xSql = xSql & "     AND [M_取引設定].[企業CD] = TMP_店舗.[企業CD] "
-    xSql = xSql & "     AND EXISTS ( "
-    xSql = xSql & "         SELECT * "
-    xSql = xSql & "         FROM [M_部門] WITH (NOLOCK) "
-    xSql = xSql & "         WHERE [M_部門].[部門CD] = ? "
-    Call xParameterList.AddNumeric(vBumonCd, 4, 0)                  '部門CD   numeric(4, 0)
-    xSql = xSql & "           AND TMP_店舗.[企業CD] = [M_部門].[企業CD] "
-    xSql = xSql & "           AND TMP_店舗.[店舗CD] = [M_部門].[店舗CD] "
-    xSql = xSql & "     ) "
-    xSql = xSql & "  ) "
-    
-    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afExistBumonCode(upload_layer_ajax_upload.asp)", apstrLogName, agblnDebugMode)
-    Select Case xResultCode
-    Case SQL_SUCCESS
-
-    Case SQL_DATA_NONE
-        Set xParameterList = Nothing
-        Exit Function
-    Case Else
-        'SQL_NG
-        aplngResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
-        Set xParameterList = Nothing
-        Exit Function
-    End Select
-
-    afExistBumonCode = True
-
-End Function
-
-Function afUpdateJishaKanriCode(vRecord)
+Function afUpdateJishaKanriCode(vRecord, vRowCount)
 '************************************************************************
 '*  関数名    : function afUpdateJishaKanriCode
 '*  機能概要  : [M_仕入先自社管理コード]登録・更新処理
 '*  引数      : vRecord アップロード用レコード
+'*            : vRowCount 行番号
 '*  戻り値    : True:正常時、False:異常時 
 '*  備考      : 明細行ごとに呼出実行する
+'*            : 更新件数変数 xCnt = 0 の場合は店舗または部門が存在しないため不正データとなる
 '*  更新履歴  : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
 '************************************************************************
     Dim xSql
@@ -773,20 +650,45 @@ Function afUpdateJishaKanriCode(vRecord)
     xSql = xSql & "MERGE "
     xSql = xSql & "INTO [M_仕入先自社管理コード] AS [MAIN] "
     xSql = xSql & "    USING ( "
-    xSql = xSql & "        SELECT "
+    xSql = xSql & "        SELECT TOP 1 "
     xSql = xSql & "            ? AS [仕入先CD] "
     xSql = xSql & "            , ? AS [企業CD] "
     xSql = xSql & "            , ? AS [店舗CD] "
     xSql = xSql & "            , ? AS [部門CD] "
-    xSql = xSql & "            , ? AS [自社管理CD] "
-    xSql = xSql & "            , ? AS [ﾕｰｻﾞID] "
-    xSql = xSql & "            , format(getdate(), 'yyyy/MM/dd HH:mm:ss') AS [更新日付] "
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)                    '仕入先CD numeric(8, 0)
     Call xParameterList.AddNumeric(vRecord(P_CON_IDX_CSVUPLOAD_KIGYOCD), 8, 0)      '企業CD numeric(8, 0)
-    Call xParameterList.AddNumeric(vRecord(P_CON_IDX_CSVUPLOAD_TENPOCD), 8, 0)      '店舗CD numeric(8, 0)
-    Call xParameterList.AddNumeric(vRecord(P_CON_IDX_CSVUPLOAD_BUMONCD), 4, 0)      '部門CD numeric(4, 0)
-    Call xParameterList.AddNumeric(vRecord(P_CON_IDX_CSVUPLOAD_JISHAKANRICD), 8, 0) '自社管理CD numeric(8, 0)
-    Call xParameterList.AddVarchar(Session("LogonID"), 8)  'ﾕｰｻﾞID varchar(8)
+    Call xParameterList.AddNumeric(vRecord(P_CON_IDX_CSVUPLOAD_TENPOCD), 4, 0)      '店舗CD numeric(4, 0)
+    Call xParameterList.AddNumeric(vRecord(P_CON_IDX_CSVUPLOAD_BUMONCD), 4, 0)      '部門CD numeric(4, 0)   
+
+    If vRecord(P_CON_IDX_CSVUPLOAD_TENPOCD) <> 0 Then
+        xSql = xSql & "    FROM [M_取引設定] WITH (NOLOCK) "
+        xSql = xSql & "    WHERE [仕入先CD] = ? "
+        xSql = xSql & "      AND [企業CD] = ? "
+        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)                    '仕入先CD numeric(8, 0)
+        Call xParameterList.AddNumeric(vRecord(P_CON_IDX_CSVUPLOAD_KIGYOCD), 8, 0)      '企業CD numeric(8, 0)
+        xSql = xSql & "      AND [自社管理コード使用フラグ] = 1 "
+        '店舗存在チェック
+        xSql = xSql & "AND EXISTS ( "
+        xSql = xSql & "   SELECT * FROM ( "
+        xSql = xSql & cfGetSelectedTenpoSubQuery_ShiiresakiE2(aplngMstReferType, "0", aplngLogonShiiresakiCd, aplngLogonEigyoshoCd, aplngTenpoKbn, "0000/00/00", vRecord(P_CON_IDX_CSVUPLOAD_KIGYOCD), "0", xParameterList, "0")
+        xSql = xSql & "   ) AS TMP_店舗"
+        xSql = xSql & "   WHERE TMP_店舗.[店舗CD] = ? "
+        Call xParameterList.AddNumeric(vRecord(P_CON_IDX_CSVUPLOAD_TENPOCD), 4, 0) '店舗CD numeric(4, 0)
+        xSql = xSql & "     AND [M_取引設定].[企業CD] = TMP_店舗.[企業CD] "
+        '部門存在チェック
+        If vRecord(P_CON_IDX_CSVUPLOAD_BUMONCD) <> 0 Then
+            xSql = xSql & " AND EXISTS ( "
+            xSql = xSql & "     SELECT * "
+            xSql = xSql & "     FROM [M_部門] WITH (NOLOCK) "
+            xSql = xSql & "     WHERE [M_部門].[部門CD] = ? "
+            Call xParameterList.AddNumeric(vRecord(P_CON_IDX_CSVUPLOAD_BUMONCD), 4, 0) '部門CD   numeric(4, 0)
+            xSql = xSql & "       AND TMP_店舗.[企業CD] = [M_部門].[企業CD] "
+            xSql = xSql & "       AND TMP_店舗.[店舗CD] = [M_部門].[店舗CD] "
+            xSql = xSql & " ) "
+        End If
+        xSql = xSql & ") "
+    End If
+
     xSql = xSql & "    ) AS [SUB] "
     xSql = xSql & "        ON ( "
     xSql = xSql & "            [SUB].[仕入先CD] = [MAIN].[仕入先CD] "
@@ -795,9 +697,11 @@ Function afUpdateJishaKanriCode(vRecord)
     xSql = xSql & "            AND [SUB].[部門CD] = [MAIN].[部門CD] "
     xSql = xSql & "        ) WHEN MATCHED THEN UPDATE "
     xSql = xSql & "SET "
-    xSql = xSql & "    [自社管理CD] = [SUB].[自社管理CD] "
-    xSql = xSql & "    , [ﾕｰｻﾞID] = [SUB].[ﾕｰｻﾞID] "
-    xSql = xSql & "    , [更新日付] = [SUB].[更新日付] WHEN NOT MATCHED THEN "
+    xSql = xSql & "    [自社管理CD] = ?"
+    xSql = xSql & "    , [ﾕｰｻﾞID] = ?"
+    Call xParameterList.AddNumeric(vRecord(P_CON_IDX_CSVUPLOAD_JISHAKANRICD), 8, 0) '自社管理CD numeric(8, 0)
+    Call xParameterList.AddVarchar(Session("LogonID"), 8)                           'ﾕｰｻﾞID varchar(8)
+    xSql = xSql & "    , [更新日付] = format(getdate(), 'yyyy/MM/dd HH:mm:ss') WHEN NOT MATCHED THEN "
     xSql = xSql & "INSERT ( "
     xSql = xSql & "    [仕入先CD] "
     xSql = xSql & "    , [企業CD] "
@@ -812,15 +716,24 @@ Function afUpdateJishaKanriCode(vRecord)
     xSql = xSql & "    , [SUB].[企業CD] "
     xSql = xSql & "    , [SUB].[店舗CD] "
     xSql = xSql & "    , [SUB].[部門CD] "
-    xSql = xSql & "    , [SUB].[自社管理CD] "
-    xSql = xSql & "    , [SUB].[ﾕｰｻﾞID] "
-    xSql = xSql & "    , [SUB].[更新日付] "
-    xSql = xSql & "); "
+    xSql = xSql & "    , ? "
+    xSql = xSql & "    , ? "
+    Call xParameterList.AddNumeric(vRecord(P_CON_IDX_CSVUPLOAD_JISHAKANRICD), 8, 0) '自社管理CD numeric(8, 0)
+    Call xParameterList.AddVarchar(Session("LogonID"), 8)                           'ﾕｰｻﾞID varchar(8)
+    xSql = xSql & "    , format(getdate(), 'yyyy/MM/dd HH:mm:ss') "
+    xSql = xSql & ");"
+
+    'RECOMPILE無しに設定する
+    xParameterList.RecompileOption = G_CON_RECOMPILE_NONE
 
     'SQL実行
-    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afUpdateJishaKanriCode(upload_layer_ajax_upload.asp):insert", apstrLogName, agblnDebugMode)
+    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afUpdateJishaKanriCode(upload_layer_ajax_upload.asp)", apstrLogName, agblnDebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
+        If xCnt = 0 Then
+            Call asMessageFormat(0, vRowCount, "店舗または部門が存在しません")
+            Exit Function
+        End If
     Case Else
         'SQL_NG
         If cfSystemRetryPossible(xResultCode) Then
@@ -838,11 +751,11 @@ Function afUpdateJishaKanriCode(vRecord)
     
 End Function
 
-Function afDeleteJishaKanriCode()
+Function afDeleteJishaKanriCode(vRecord)
 '************************************************************************
 '*  関数名    : function afDeleteJishaKanriCode
 '*  機能概要  : [M_仕入先自社管理コード]削除処理
-'*  引数      : 無し
+'*  引数      : vRecord 削除用レコード
 '*  戻り値    : True:正常時、False:異常時 
 '*  備考      : 削除は一括実行
 '*  更新履歴  : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198）新規作成 by 村山
@@ -861,22 +774,19 @@ Function afDeleteJishaKanriCode()
     xSql = ""
     xSql = xSql & "DELETE FROM [M_仕入先自社管理コード] "
     xSql = xSql & "WHERE [仕入先CD] = ? "
-    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0) '仕入先CD numeric(8, 0)
-    xSql = xSql & "    AND ( "
-    For i = 0 to apintDeleteRowCnt - 1
-        xColumnList = split(apstrArrayDelete(i), ",")
-        If i > 0 Then
-            xSql = xSql & "OR "
-        End If
-        xSql = xSql & "([企業CD] = ? AND [店舗CD] = ? AND [部門CD] = ? ) "
-        Call xParameterList.AddNumeric(xColumnList(P_CON_IDX_CSVUPLOAD_KIGYOCD), 8, 0)  '企業CD numeric(8, 0)
-        Call xParameterList.AddNumeric(xColumnList(P_CON_IDX_CSVUPLOAD_TENPOCD), 8, 0)  '店舗CD numeric(8, 0)
-        Call xParameterList.AddNumeric(xColumnList(P_CON_IDX_CSVUPLOAD_BUMONCD), 4, 0)  '部門CD numeric(4, 0)
-    Next
-    xSql = xSql & ") "
+    xSql = xSql & "  AND [企業CD] = ? "
+    xSql = xSql & "  AND [店舗CD] = ? "
+    xSql = xSql & "  AND [部門CD] = ? "
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)                    '仕入先CD numeric(8, 0)
+    Call xParameterList.AddNumeric(vRecord(P_CON_IDX_CSVUPLOAD_KIGYOCD), 8, 0)      '企業CD numeric(8, 0)
+    Call xParameterList.AddNumeric(vRecord(P_CON_IDX_CSVUPLOAD_TENPOCD), 4, 0)      '店舗CD numeric(4, 0)
+    Call xParameterList.AddNumeric(vRecord(P_CON_IDX_CSVUPLOAD_BUMONCD), 4, 0)      '部門CD numeric(4, 0)
+
+    'RECOMPILE無しに設定する
+    xParameterList.RecompileOption = G_CON_RECOMPILE_NONE
 
     'SQL実行
-    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afDeleteJishaKanriCode(upload_layer_ajax_upload.asp):insert", apstrLogName, agblnDebugMode)
+    xResultCode = cfExecuteSql_CPT(xSql, xParameterList, xCnt, "afDeleteJishaKanriCode(upload_layer_ajax_upload.asp)", apstrLogName, agblnDebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
     Case Else
