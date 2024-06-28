@@ -368,7 +368,7 @@ Sub asCreateHtml_JishaKanri()
                         %>
         
                         <%'Ž©ŽÐŠÇ—ƒR[ƒh %>
-                        <input type="text" id="idInputJishaKanriCode_<%=aparrWorkJishaKanri(P_CON_IDX_JISHAKANRICODE_SETTING_ROWNUMBER, xIdx) %>" class="inputJishaKanriCode" style="width:100%;ime-mode:disabled;" maxlength="8" value="<% cwStr(xstrInputJishaCode) %>" />
+                        <input type="text" id="idInputJishaKanriCode_<%=aparrWorkJishaKanri(P_CON_IDX_JISHAKANRICODE_SETTING_ROWNUMBER, xIdx) %>" class="inputJishaKanriCode" style="width:100%;ime-mode:disabled;text-align:right;" maxlength="8" value="<% cwStr(xstrInputJishaCode) %>" />
                         <input type="hidden" id="idJishaKanriCodeOriginal_<%=aparrWorkJishaKanri(P_CON_IDX_JISHAKANRICODE_SETTING_ROWNUMBER, xIdx) %>" value="<% cwStr(xstrInputJishaCode) %>" />
                         <%If xIdx = 0 Then %>
                             <input type="hidden" id="hidPageFirstRowNumber" value="<%=aparrWorkJishaKanri(P_CON_IDX_JISHAKANRICODE_SETTING_ROWNUMBER, xIdx) %>" />
