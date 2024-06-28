@@ -366,7 +366,7 @@ Function afUploadFile
     
 End Function
 
-Function afUploadFileCommonCheck(vHeaderKbn, vintRowCount, vstrTarget, rErrCnt)
+Function afUploadFileCommonCheck(vHeaderKbn, vintRowCount, vstrTarget, ByRef rErrCnt)
 '************************************************************************
 '*  関数名    : function afUploadFileCommonCheck
 '*  機能概要  : 共通するエラーチェック処理を行う
@@ -491,11 +491,13 @@ Function afExecuteQuery()
     Dim xUpdateRecord(4)
     Dim xCount
     DIm xRowNumberList
+    Dim xblnNotExist
 
     afExecuteQuery = False
 
     objConn.BeginTrans 'トランザクション開始
 
+    xblnNotExist = False
     If apstrRowNumberUpdate <> "" Then
         xRowNumberList = split(apstrRowNumberUpdate, ",")
     End If
@@ -510,12 +512,18 @@ Function afExecuteQuery()
             xUpdateRecord(P_CON_IDX_CSVUPLOAD_TENPOCD)      = CLng(xColumnList(P_CON_IDX_CSVUPLOAD_TENPOCD))
             xUpdateRecord(P_CON_IDX_CSVUPLOAD_BUMONCD)      = CLng(xColumnList(P_CON_IDX_CSVUPLOAD_BUMONCD))
             xUpdateRecord(P_CON_IDX_CSVUPLOAD_JISHAKANRICD) = CLng(xColumnList(P_CON_IDX_CSVUPLOAD_JISHAKANRICD))
-            If Not afUpdateJishaKanriCode(xUpdateRecord, CLng(xRowNumberList(xCount))) Then
+            If Not afUpdateJishaKanriCode(xUpdateRecord, CLng(xRowNumberList(xCount)), xblnNotExist) Then
                 objConn.RollbackTrans 'ロールバック
                 Exit Function
             End If
             xCount = xCount + 1
         Next
+    End If
+
+    '店舗・部門が存在しない場合は処理をロールバックする
+    If xblnNotExist Then
+        objConn.RollbackTrans 'ロールバック
+        Exit Function
     End If
 
     Set xColumnList = Nothing
@@ -621,12 +629,13 @@ Function afCheckExistKigyoCode(vFileKigyoCd, vRowCount)
 
 End Function
 
-Function afUpdateJishaKanriCode(vRecord, vRowCount)
+Function afUpdateJishaKanriCode(vRecord, vRowCount, ByRef vblnNotExist)
 '************************************************************************
 '*  関数名    : function afUpdateJishaKanriCode
 '*  機能概要  : [M_仕入先自社管理コード]登録・更新処理
 '*  引数      : vRecord アップロード用レコード
 '*            : vRowCount 行番号
+'*            : vblnNotExist 店舗or部門が存在しなかった場合はtrue
 '*  戻り値    : True:正常時、False:異常時 
 '*  備考      : 明細行ごとに呼出実行する
 '*            : 更新件数変数 xCnt = 0 の場合は店舗または部門が存在しないため不正データとなる
@@ -716,7 +725,7 @@ Function afUpdateJishaKanriCode(vRecord, vRowCount)
     Case SQL_SUCCESS
         If xCnt = 0 Then
             Call asMessageFormat(0, vRowCount, "店舗または部門が存在しません")
-            Exit Function
+            vblnNotExist = True
         End If
     Case Else
         'SQL_NG
