@@ -4595,6 +4595,8 @@ function asInsert_TempJishaKanriCodeSetting() {
             $("#idMessageBlock_JishaKanriCodeSetting").show();
             <%'一時保存ﾌﾗｸﾞをON '%>
             asJishaKanriCodeTempUpdateFlg = true;
+            <%'入力内容変更ﾌﾗｸﾞをOFF '%>
+            apJishaKanriCodeSettingModifyFlg = false;
         }
         ,error      : function(jqXHR, textStatus, errorThrown) { // Ajaxエラー時処理
             <%' ajaxエラー '%>

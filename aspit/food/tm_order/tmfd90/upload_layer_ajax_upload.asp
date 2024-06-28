@@ -97,7 +97,11 @@ Sub asMain
         Call asMsgHtml(afDispMsgFormat(apstrMessage))
         Exit Sub
     Else
-        Call asMsgHtml("正常に更新されました。")
+        If apstrMessage <> "" Then
+            Call asMsgHtml("正常に更新されました。<br>エラーにより更新されていないデータが存在します。<br>" & apstrMessage)
+        Else
+            Call asMsgHtml("正常に更新されました。")
+        End If
     End If
 
     '--------------------------------------------------
@@ -253,7 +257,8 @@ Function afUploadFile
     End If
 
     Do While Not xobjFile.AtEndOfStream
-        xstrLine = xobjFile.ReadLine     
+        xstrLine = xobjFile.ReadLine
+        xFormatErrCnt = 0
         If xRowCount = 0 Then
             '---------------------------
             'ヘッダー行の内容チェック
@@ -310,27 +315,31 @@ Function afUploadFile
                             End If
                         Case P_CON_IDX_CSVUPLOAD_JISHAKANRICD
                             '空文字の場合は削除処理となるので内容のチェックを行わない
-                            If CStr(xContentList(i)) = "" Then                    
-                                '要素を配列に格納(削除用)
-                                If apintDeleteRowCnt = 0 Then
-                                    apstrArrayDelete(0) = CStr(xstrLine)
-                                Else
-                                    Redim Preserve apstrArrayDelete(apintDeleteRowCnt)
-                                    apstrArrayDelete(apintDeleteRowCnt) = CStr(xstrLine)
+                            If CStr(xContentList(i)) = "" Then  
+                                If xFormatErrCnt = 0 Then                  
+                                    '要素を配列に格納(削除用)
+                                    If apintDeleteRowCnt = 0 Then
+                                        apstrArrayDelete(0) = CStr(xstrLine)
+                                    Else
+                                        Redim Preserve apstrArrayDelete(apintDeleteRowCnt)
+                                        apstrArrayDelete(apintDeleteRowCnt) = CStr(xstrLine)
+                                    End If
+                                    apintDeleteRowCnt = apintDeleteRowCnt + 1
                                 End If
-                                apintDeleteRowCnt = apintDeleteRowCnt + 1
                             Else
                                 If afUploadFileCommonCheck(i, xRowCount, xContentList(i), xFormatErrCnt) Then
-                                    '要素を配列に格納(登録・更新用)
-                                    If apintUpdateRowCnt = 0 Then
-                                        apstrArrayUpdate(0) = CStr(xstrLine)
-                                        apstrRowNumberUpdate = CStr(xRowCount)
-                                    Else
-                                        Redim Preserve apstrArrayUpdate(apintUpdateRowCnt)
-                                        apstrArrayUpdate(apintUpdateRowCnt) = CStr(xstrLine)
-                                        apstrRowNumberUpdate = apstrRowNumberUpdate + "," & CStr(xRowCount)
-                                    End If                        
-                                    apintUpdateRowCnt = apintUpdateRowCnt + 1
+                                    If xFormatErrCnt = 0 Then
+                                        '要素を配列に格納(登録・更新用)
+                                        If apintUpdateRowCnt = 0 Then
+                                            apstrArrayUpdate(0) = CStr(xstrLine)
+                                            apstrRowNumberUpdate = CStr(xRowCount)
+                                        Else
+                                            Redim Preserve apstrArrayUpdate(apintUpdateRowCnt)
+                                            apstrArrayUpdate(apintUpdateRowCnt) = CStr(xstrLine)
+                                            apstrRowNumberUpdate = apstrRowNumberUpdate & "," & CStr(xRowCount)
+                                        End If                        
+                                        apintUpdateRowCnt = apintUpdateRowCnt + 1
+                                    End If
                                 End If
                             End If
                     End Select
@@ -356,17 +365,12 @@ Function afUploadFile
         apobjFSO.GetFile(xstrFromPath).Name = P_CON_UPLOAD_FILENAME
     End If
 
-    'フォーマットエラーあり
-    If xFormatErrCnt > 0 Then
-        Exit Function
-    End If
-
     '正常終了
     afUploadFile = True
     
 End Function
 
-Function afUploadFileCommonCheck(vHeaderKbn, vintRowCount, vstrTarget, rErrCnt)
+Function afUploadFileCommonCheck(vHeaderKbn, vintRowCount, vstrTarget, ByRef rErrCnt)
 '************************************************************************
 '*  関数名    : function afUploadFileCommonCheck
 '*  機能概要  : 共通するエラーチェック処理を行う
@@ -716,7 +720,6 @@ Function afUpdateJishaKanriCode(vRecord, vRowCount)
     Case SQL_SUCCESS
         If xCnt = 0 Then
             Call asMessageFormat(0, vRowCount, "店舗または部門が存在しません")
-            Exit Function
         End If
     Case Else
         'SQL_NG
