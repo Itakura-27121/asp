@@ -98,7 +98,7 @@ Sub asMain
         Exit Sub
     Else
         If apstrMessage <> "" Then
-            Call asMsgHtml("エラーにより更新されていないデータが存在します。<br>" & apstrMessage)
+            Call asMsgHtml("正常に更新されました。<br>エラーにより更新されていないデータが存在します。<br>" & apstrMessage)
         Else
             Call asMsgHtml("正常に更新されました。")
         End If
