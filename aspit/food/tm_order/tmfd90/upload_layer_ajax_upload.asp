@@ -97,7 +97,11 @@ Sub asMain
         Call asMsgHtml(afDispMsgFormat(apstrMessage))
         Exit Sub
     Else
-        Call asMsgHtml("正常に更新されました。")
+        If apstrMessage <> "" Then
+            Call asMsgHtml("エラーにより更新されていないデータが存在します。<br>" & apstrMessage)
+        Else
+            Call asMsgHtml("正常に更新されました。")
+        End If
     End If
 
     '--------------------------------------------------
@@ -253,7 +257,8 @@ Function afUploadFile
     End If
 
     Do While Not xobjFile.AtEndOfStream
-        xstrLine = xobjFile.ReadLine     
+        xstrLine = xobjFile.ReadLine
+        xFormatErrCnt = 0
         If xRowCount = 0 Then
             '---------------------------
             'ヘッダー行の内容チェック
@@ -310,27 +315,31 @@ Function afUploadFile
                             End If
                         Case P_CON_IDX_CSVUPLOAD_JISHAKANRICD
                             '空文字の場合は削除処理となるので内容のチェックを行わない
-                            If CStr(xContentList(i)) = "" Then                    
-                                '要素を配列に格納(削除用)
-                                If apintDeleteRowCnt = 0 Then
-                                    apstrArrayDelete(0) = CStr(xstrLine)
-                                Else
-                                    Redim Preserve apstrArrayDelete(apintDeleteRowCnt)
-                                    apstrArrayDelete(apintDeleteRowCnt) = CStr(xstrLine)
+                            If CStr(xContentList(i)) = "" Then  
+                                If xFormatErrCnt = 0 Then                  
+                                    '要素を配列に格納(削除用)
+                                    If apintDeleteRowCnt = 0 Then
+                                        apstrArrayDelete(0) = CStr(xstrLine)
+                                    Else
+                                        Redim Preserve apstrArrayDelete(apintDeleteRowCnt)
+                                        apstrArrayDelete(apintDeleteRowCnt) = CStr(xstrLine)
+                                    End If
+                                    apintDeleteRowCnt = apintDeleteRowCnt + 1
                                 End If
-                                apintDeleteRowCnt = apintDeleteRowCnt + 1
                             Else
                                 If afUploadFileCommonCheck(i, xRowCount, xContentList(i), xFormatErrCnt) Then
-                                    '要素を配列に格納(登録・更新用)
-                                    If apintUpdateRowCnt = 0 Then
-                                        apstrArrayUpdate(0) = CStr(xstrLine)
-                                        apstrRowNumberUpdate = CStr(xRowCount)
-                                    Else
-                                        Redim Preserve apstrArrayUpdate(apintUpdateRowCnt)
-                                        apstrArrayUpdate(apintUpdateRowCnt) = CStr(xstrLine)
-                                        apstrRowNumberUpdate = apstrRowNumberUpdate + "," & CStr(xRowCount)
-                                    End If                        
-                                    apintUpdateRowCnt = apintUpdateRowCnt + 1
+                                    If xFormatErrCnt = 0 Then
+                                        '要素を配列に格納(登録・更新用)
+                                        If apintUpdateRowCnt = 0 Then
+                                            apstrArrayUpdate(0) = CStr(xstrLine)
+                                            apstrRowNumberUpdate = CStr(xRowCount)
+                                        Else
+                                            Redim Preserve apstrArrayUpdate(apintUpdateRowCnt)
+                                            apstrArrayUpdate(apintUpdateRowCnt) = CStr(xstrLine)
+                                            apstrRowNumberUpdate = apstrRowNumberUpdate + "," & CStr(xRowCount)
+                                        End If                        
+                                        apintUpdateRowCnt = apintUpdateRowCnt + 1
+                                    End If
                                 End If
                             End If
                     End Select
@@ -354,11 +363,6 @@ Function afUploadFile
 
     If apobjFSO.GetFile(xstrFromPath).Name <> P_CON_UPLOAD_FILENAME Then
         apobjFSO.GetFile(xstrFromPath).Name = P_CON_UPLOAD_FILENAME
-    End If
-
-    'フォーマットエラーあり
-    If xFormatErrCnt > 0 Then
-        Exit Function
     End If
 
     '正常終了
@@ -491,13 +495,11 @@ Function afExecuteQuery()
     Dim xUpdateRecord(4)
     Dim xCount
     DIm xRowNumberList
-    Dim xblnNotExist
 
     afExecuteQuery = False
 
     objConn.BeginTrans 'トランザクション開始
 
-    xblnNotExist = False
     If apstrRowNumberUpdate <> "" Then
         xRowNumberList = split(apstrRowNumberUpdate, ",")
     End If
@@ -512,18 +514,12 @@ Function afExecuteQuery()
             xUpdateRecord(P_CON_IDX_CSVUPLOAD_TENPOCD)      = CLng(xColumnList(P_CON_IDX_CSVUPLOAD_TENPOCD))
             xUpdateRecord(P_CON_IDX_CSVUPLOAD_BUMONCD)      = CLng(xColumnList(P_CON_IDX_CSVUPLOAD_BUMONCD))
             xUpdateRecord(P_CON_IDX_CSVUPLOAD_JISHAKANRICD) = CLng(xColumnList(P_CON_IDX_CSVUPLOAD_JISHAKANRICD))
-            If Not afUpdateJishaKanriCode(xUpdateRecord, CLng(xRowNumberList(xCount)), xblnNotExist) Then
+            If Not afUpdateJishaKanriCode(xUpdateRecord, CLng(xRowNumberList(xCount))) Then
                 objConn.RollbackTrans 'ロールバック
                 Exit Function
             End If
             xCount = xCount + 1
         Next
-    End If
-
-    '店舗・部門が存在しない場合は処理をロールバックする
-    If xblnNotExist Then
-        objConn.RollbackTrans 'ロールバック
-        Exit Function
     End If
 
     Set xColumnList = Nothing
@@ -629,13 +625,12 @@ Function afCheckExistKigyoCode(vFileKigyoCd, vRowCount)
 
 End Function
 
-Function afUpdateJishaKanriCode(vRecord, vRowCount, ByRef vblnNotExist)
+Function afUpdateJishaKanriCode(vRecord, vRowCount)
 '************************************************************************
 '*  関数名    : function afUpdateJishaKanriCode
 '*  機能概要  : [M_仕入先自社管理コード]登録・更新処理
 '*  引数      : vRecord アップロード用レコード
 '*            : vRowCount 行番号
-'*            : vblnNotExist 店舗or部門が存在しなかった場合はtrue
 '*  戻り値    : True:正常時、False:異常時 
 '*  備考      : 明細行ごとに呼出実行する
 '*            : 更新件数変数 xCnt = 0 の場合は店舗または部門が存在しないため不正データとなる
@@ -725,7 +720,6 @@ Function afUpdateJishaKanriCode(vRecord, vRowCount, ByRef vblnNotExist)
     Case SQL_SUCCESS
         If xCnt = 0 Then
             Call asMessageFormat(0, vRowCount, "店舗または部門が存在しません")
-            vblnNotExist = True
         End If
     Case Else
         'SQL_NG
