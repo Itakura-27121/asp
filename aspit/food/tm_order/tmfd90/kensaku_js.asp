@@ -4352,6 +4352,8 @@ function asJishaKanriSettingMeisaiSearch_success(responseText, textStatus, jqXHR
             asToggle_JishaKanriCodeSetting(true);
             $("#idMessageBlock_JishaKanriCodeSetting").hide();
             $("#idImgJishaCodeTempSave").show();
+            <%'ŒŸõŠ®—¹Žž‚Ì•\Ž¦ðŒ‚ð•ÛŽ'%>
+            apBeforeJishaKanriCodeSettingDisplayCount = $("#hidJishaKanriCodeSettingDisplayCount").val();
 
             break;
         case <% cwStr(G_CON_RESULT_CODE_NO_DATA) %>:
