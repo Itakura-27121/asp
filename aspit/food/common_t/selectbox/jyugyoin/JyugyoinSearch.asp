@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*	備考			: 
 '*	更新履歴		: Rev 12.1.5 No.303 新勤怠管理 by 吉村
 '*                  : Rev 14.10.9  No.14_003 勤怠シフト改修 文言変更 by 内田
+'*                  : Rev 24.7.2   V2A9-856 iOS17・Android13対応（s-1248） by 横尾
 '************************************************************************
 
 Sub csCreateJyugyoinSearchHtml()
@@ -101,9 +102,13 @@ Dim xstrDay
 					従業員CD
 				</td>
 				<td class="cell_field">
-					<input type="text" name="txtCodeFrom" maxlength="8" class="txtNum8" value="">
-					～
-					<input type="text" name="txtCodeTo" maxlength="8" class="txtNum8" value="">
+					<table>
+						<tr>
+							<td><input type="text" name="txtCodeFrom" maxlength="8" class="txtNum8" value=""></td>
+							<td style="text-align:center;">～</td>
+							<td><input type="text" name="txtCodeTo" maxlength="8" class="txtNum8" value=""></td>
+						</tr>
+					</table>
 					<label for="idJyugyoinSearch_rdoCodeType_1">
 						<input type="radio" name="rdoCodeType" id="idJyugyoinSearch_rdoCodeType_1" value="1" onclick="cfOnChangeCodeTypeJyugyoinSearch()"
 						 <% = cfCompareToChecked(xintDefaultCodeType, 1) %> />値指定

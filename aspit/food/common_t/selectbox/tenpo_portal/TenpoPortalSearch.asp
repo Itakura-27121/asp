@@ -6,6 +6,7 @@
 '*  機能概要		: 店舗検索レイヤー共通処理
 '*  備考			: 
 '*  更新履歴		: Rev 11.6.20 新規作成 By 鈴木
+'*  				: Rev 24.7.2  V2A9-856 iOS17・Android13対応（s-1248） by 横尾
 '************************************************************************
 %>
 
@@ -156,9 +157,13 @@ Sub csCreateTenpoPortalSearchHtml_NoFrame()
 					コード
 				</td>
 				<td class="common_search_cell_field">
-					<input type="text" name="txtCodeFrom" maxlength="4" class="txtNum4">
-					～
-					<input type="text" name="txtCodeTo" maxlength="4" class="txtNum4">
+					<table style="width:40%">
+						<tr>
+							<td style="width:36px"><input type="text" name="txtCodeFrom" maxlength="4" class="txtNum4"></td>
+							<td style="text-align:center;">～</td>
+							<td style="width:36px"><input type="text" name="txtCodeTo" maxlength="4" class="txtNum4"></td>
+						</tr>
+					</table>
 				</td>
 			</tr>
 			<tr>
