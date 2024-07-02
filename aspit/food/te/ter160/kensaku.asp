@@ -8,6 +8,7 @@
 '*                  : Rev15.9.14  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*                  : Rev15.10.7  №15_035 店舗ごとに部署作成・時間表記対応 部署セレクト連動対応 by 佐藤
 '*                  : Rev15.10.13 №15_035 スマホ版従業員検索レイヤ位置調整 by 西野
+'*                  : Rev 24.7.2  V2A9-856 iOS17・Android13対応（s-1248） by 横尾
 '************************************************************************
 %>
 <%
@@ -152,7 +153,7 @@ end if
 	<%if aplngShiftMode = "1" then %>
 	<% 'スマートフォン/通常モードのみ表示%>
 	<tr>
-		<td class="cell_header" width="100px">検索条件</td>
+		<td class="cell_header" style="width:20%;">検索条件</td>
 
 		<td class="cell_field">
 			<input type="radio" value="0" name="rdoSearch" id="rdoSearch_0" checked>
@@ -170,7 +171,7 @@ end if
 	
 	
 	<tr>
-		<td class="cell_header" width="100px">対象日</td>
+		<td class="cell_header">対象日</td>
 		<td class="cell_field cell_select_field">
 			<span id="idTargetKikanArea_From">
 				<!-- 年 -->
@@ -178,7 +179,7 @@ end if
 				<% if Trim(CStr(Session("ComType"))) = 1 then %>
 					<input type="text" id="idFromYear" name="selFromYear" class="txtNum4" value='<%=apintYear%>' maxlength="4" onchange="afGetYoubi_F();">
 				<%else%>
-					<select size="1" name="selFromYear" id="idFromYear" class="selNum4" onchange="afGetYoubi_F();">
+					<select size="1" name="selFromYear" id="idFromYear" onchange="afGetYoubi_F();">
 					<%
 					for aplngIdx = apintYear - 2 to  apintYear + 2
 						if aplngIdx = apintSelYear then%>
@@ -194,7 +195,7 @@ end if
 				年
 				
 				<!--月-->
-				<select name="selFromMonth" id="idFromMonth" size="1" class="selNum2" onchange="afGetYoubi_F();">
+				<select name="selFromMonth" id="idFromMonth" size="1" onchange="afGetYoubi_F();">
 				<%
 				for aplngIdx = 1 to  12
 					if aplngIdx = apintSelMonth then%>
@@ -208,7 +209,7 @@ end if
 				月
 				
 				<!--日-->
-				<select name="selFromDay" id="idFromDay" size="1" class="selNum2" onchange="afGetYoubi_F();">
+				<select name="selFromDay" id="idFromDay" size="1" onchange="afGetYoubi_F();">
 				<%
 				for aplngIdx = 1 to 31
 					if aplngIdx = apintSelDate then%>
@@ -222,7 +223,7 @@ end if
 				日
 				<!-- カレンダー -->	
 				<!--曜日-->
-				<span id="idFromYoubi"></span>&nbsp;
+				<span id="idFromYoubi"></span>
 				<!-- カレンダー -->
 				<% if Trim(CStr(Session("ComType"))) = 1 then %>
 					<img id="idCalenderFrom1" src="<%= G_CON_IMG_CALENDER%>" class="point imgCalender" alt="カレンダーを表示します" 

@@ -17,6 +17,7 @@ Dim iWhichRpt
 '*                  : Rev 16.3.31  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
 '*                  : Rev 17.9.29  No.17_055 シフト休憩対応 by 松尾
 '*                  : Rev 21.8.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 倉元
+'*                  : Rev 24.7.2   V2A9-856 iOS17・Android13対応（s-1248） by 横尾
 '************************************************************************
 %>
 <%
@@ -1676,7 +1677,7 @@ Dim xBGColor
 
 	<div id="divMeisaiTable">
 	
-		<table style="width:94%; margin-left:3%; margin-right:3%;" class="tbl_radius tbl_shadow tbl_center">
+		<table style="width:100%; padding-left:5px; padding-right:5px;" class="tbl_radius tbl_shadow tbl_center">
 
 		<!-- タイトル部 -->
 		<tr>
@@ -1692,11 +1693,11 @@ Dim xBGColor
 				'ｼﾞｰ・ｻﾞｰのときのみ企業名を表示
 				%>
 				<tr>
-					<td class="cell_header2 cell_left" colspan="3">企業名：<%=apstrMeisaiData(P_CON_COL_KIGYONM, xIdx)%></td>
+					<td class="cell_header2 cell_left" colspan="3" nowrap>企業名：<%=apstrMeisaiData(P_CON_COL_KIGYONM, xIdx)%></td>
 				</tr>
 				<%end if%>
 				<tr>
-					<td class="cell_header3 cell_left" colspan="3">店舗名：<%=apstrMeisaiData(P_CON_COL_TENPONM, xIdx)%>
+					<td class="cell_header3 cell_left" colspan="3" nowrap>店舗名：<%=apstrMeisaiData(P_CON_COL_TENPONM, xIdx)%>
 						【シフト人数 <%=apstrMeisaiData(P_CON_COL_SHIFUTO_TENPONINZU, xIdx)%>人】</td>
 				</tr>			
 			
@@ -1704,7 +1705,7 @@ Dim xBGColor
 			
 			<%if (Clng(xBushoCd) <> Clng(apstrMeisaiData(P_CON_COL_BUSHOCD, xIdx))) then%>
 				<tr>
-					<td class="cell_header4 cell_left" colspan="3">部署名：<%=apstrMeisaiData(P_CON_COL_BUSHONM, xIdx)%>
+					<td class="cell_header4 cell_left" colspan="3" nowrap>部署名：<%=apstrMeisaiData(P_CON_COL_BUSHONM, xIdx)%>
 						【シフト人数 <%=apstrMeisaiData(P_CON_COL_SHIFUTO_BUSHONINZU, xIdx)%>人】</td>
 				</tr>			
 			
