@@ -98,16 +98,6 @@ function asjSetImgPdfSetDisplay(jFlg){
 }
 
 // ==========================================
-// 機能概要: ｺﾏﾝﾄﾞ(検索実行)ﾎﾞﾀﾝ表示切替
-// ==========================================
-function asjSetImgSearchSetDisplay(jFlg){
-	if (jFlg == 0){
-		$("#imgSearch").hide();
-	}else{
-		$("#imgSearch").show();
-	}
-}
-// ==========================================
 // 機能概要: コマンドボタン押下
 // ==========================================
  function asjPrepareExecute(jBtnMode){
