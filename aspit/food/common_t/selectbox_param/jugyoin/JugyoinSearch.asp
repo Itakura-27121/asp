@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴        : Rev 14.9.11  No.14_003 勤怠シフト改修 新規作成 by 吉村
 '*                  : Rev 14.10.9  No.14_003 勤怠シフト改修 旧レイヤーと処理をあわせる by 内田
 '*                  : Rev 15.10.5  部署管理単位が１つ以上店舗単位管理の場合、部署セレクトが店舗連動するように修正 by 吉村
+'*                  : Rev 24.7.2   V2A9-856 iOS17・Android13対応（s-1248） by 横尾
 '************************************************************************
 
 Sub csCreateJugyoinSearchLayerHtml_Param(ByVal vblnIsSecond)
@@ -365,9 +366,13 @@ Dim xstrIdKigyoSelect
                     従業員CD
                 </td>
                 <td class="cell_field">
-                    <input type="text" id="idJugyoinSearch<% = xSecond %>_Param_strCodeFrom" maxlength="8" class="txtNum8">
-                    ～
-                    <input type="text" id="idJugyoinSearch<% = xSecond %>_Param_strCodeTo" maxlength="8" class="txtNum8">
+                    <table>
+                        <tr>
+                            <td><input type="text" id="idJugyoinSearch<% = xSecond %>_Param_strCodeFrom" maxlength="8" class="txtNum8"></td>
+                            <td style="text-align:center;">～</td>
+                            <td><input type="text" id="idJugyoinSearch<% = xSecond %>_Param_strCodeTo" maxlength="8" class="txtNum8"></td>
+                        </tr>
+                    </table>
                 </td>
             </tr>
             <tr class="<% = xConditionClass %>">
