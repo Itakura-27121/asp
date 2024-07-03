@@ -91,7 +91,7 @@ Sub asCreateHtml_SelectDownloadLayer()
 '*  備考		:
 '*  更新履歴	: Rev13.9.24 新規作成 by 成尾
 '*  			: Rev 17.11.27 No.17_065 商品情報検索システム改修_2次 by 矢俣
-'*  			: Rev 24.06.17 No.856_ios17android13対応 by メーダーヴィ
+'*  			: Rev 24.06.17 V2A9-856 iOS17・Android13対応 by メーダーヴィ
 '************************************************************************
 %>
 <div id="idSelectDownloadLayer" class="PopupWrapper" style="width:auto;">
