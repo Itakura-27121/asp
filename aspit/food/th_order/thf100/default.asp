@@ -29,7 +29,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 22.2.3   No.329 発注コメント入力の不具合改修 (s-1148) by tamura
 '*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
 '*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
-'*  			: Rev 24.06.17 No.856_ios17android13対応 by メーダーヴィ
+'*  			: Rev 24.06.17 V2A9-856 iOS17・Android13対応 by メーダーヴィ
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../thf100/include_default.asp"-->
