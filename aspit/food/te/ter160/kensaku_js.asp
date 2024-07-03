@@ -8,6 +8,7 @@
 '*              : Rev 15.9.14  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*              : Rev 15.10.7  №15_035 店舗ごとに部署作成・時間表記対応 部署セレクト連動対応 by 佐藤
 '*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No13 by 吉村
+'*              : Rev 24.7.2   V2A9-856 iOS17・Android13対応（s-1248） by 横尾
 '************************************************************************
 
 %>
@@ -97,16 +98,6 @@ function asjSetImgPdfSetDisplay(jFlg){
 }
 
 // ==========================================
-// 機能概要: ｺﾏﾝﾄﾞ(検索実行)ﾎﾞﾀﾝ表示切替
-// ==========================================
-function asjSetImgSearchSetDisplay(jFlg){
-	if (jFlg == 0){
-		$("#imgSearch").hide();
-	}else{
-		$("#imgSearch").show();
-	}
-}
-// ==========================================
 // 機能概要: コマンドボタン押下
 // ==========================================
  function asjPrepareExecute(jBtnMode){
@@ -138,10 +129,6 @@ function asjSetImgSearchSetDisplay(jFlg){
 	
 		asjSetImgPdfSetDisplay(0);		// 帳票設定ボタン
 				
-	}else{
-	//2:検索実行
-	
-		asjSetImgSearchSetDisplay(0);	// 検索実行ボタン		
 	}
 
 	asjExecute(jBtnMode);
@@ -234,12 +221,6 @@ function asjExecute_CallBack(text, status,jBtnMode) {
 		//ｺﾏﾝﾄﾞﾎﾞﾀﾝ使用可
 		asjSetImgPrevDisplay(1);	 // プレビューボタン
 		asjSetImgPdfSetDisplay(1);   // 帳票設定ボタン
-	
-	}else{
-	
-		//ｺﾏﾝﾄﾞﾎﾞﾀﾝ使用可
-		asjSetImgSearchSetDisplay(1);	 // 検索ボタン
-	
 	}
 
 }
