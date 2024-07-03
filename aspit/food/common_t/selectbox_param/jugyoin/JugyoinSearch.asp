@@ -366,6 +366,7 @@ Dim xstrIdKigyoSelect
                     従業員CD
                 </td>
                 <td class="cell_field">
+                <%'テキストボックスに値を入力するとテキストボックスが上にずれる現象が起きたので本来不要なテーブルタグを記載%>
                     <table>
                         <tr>
                             <td><input type="text" id="idJugyoinSearch<% = xSecond %>_Param_strCodeFrom" maxlength="8" class="txtNum8"></td>

@@ -157,6 +157,7 @@ Sub csCreateTenpoPortalSearchHtml_NoFrame()
 					コード
 				</td>
 				<td class="common_search_cell_field">
+				<%'テキストボックスに値を入力するとテキストボックスが上にずれる現象が起きたので本来不要なテーブルタグを記載%>
 					<table style="width:40%">
 						<tr>
 							<td style="width:36px"><input type="text" name="txtCodeFrom" maxlength="4" class="txtNum4"></td>
