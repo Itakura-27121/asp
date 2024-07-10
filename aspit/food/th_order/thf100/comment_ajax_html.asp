@@ -299,7 +299,7 @@ Const CON_NYURYOKUKENSU  = 7	'入力件数
 		</tr>
 		<tr>
 			<td align="right">
-				<span style="padding:3px;color:red" class="FontLarge">※入力文字に、特殊文字や絵文字等は対応しておりません。</span>
+				<span style="color:red;white-space:nowrap;font-size:small" class="FontLarge">※入力文字に、特殊文字や絵文字等は対応しておりません。</span>
 			</td>
 		</tr>
 		
