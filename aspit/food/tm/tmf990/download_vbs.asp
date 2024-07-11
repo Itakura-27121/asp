@@ -500,17 +500,6 @@ Dim xTsuikaKomoku
             apstrFileNm = "menu"
 
             xDLKoumoku="—\–ñ“ú,ÒÆ­°•”–åCD,ÒÆ­°CD,ÒÆ­°–¼Ì,”„‰¿,Œ´‰¿,Œ´‰¿—¦,”­’Ø°ÄŞÀ²Ñ,Á”ïÅ‹æ•ª,Á”ïÅ—¦‹æ•ª,•ª—Şİ’è‹æ•ª,ÒÆ­°•ª—Ş1,ÒÆ­°•ª—Ş2" & xDLPlusKoumokuNm
-            If (aplngTenpoInfoFormat <> P_CON_TENPO_FORMAT_ITEM) Then
-                Select Case aplngTenpoInfoItem
-                    Case P_CON_TENPO_ITEM_CD '‹Æ‘Ôº°ÄŞ
-                        xDLKoumoku= xDLKoumoku & ", " 
-                    Case P_CON_TENPO_ITEM_NM '‹Æ‘Ô–¼
-                        xDLKoumoku= xDLKoumoku & ", " 
-                    Case P_CON_TENPO_ITEM_CDNM '‹Æ‘Ôº°ÄŞ/‹Æ‘Ô–¼
-                        xDLKoumoku= xDLKoumoku & ", , " 
-                    End Select
-            End If
-            xDLKoumoku= xDLKoumoku & ", " 
  		    
             xSqlItem = xSqlItem & ",ÒÆ­°–¼Ì,”„‰¿,Œ´‰¿,Œ´‰¿—¦,”­’Ø°ÄŞÀ²Ñ,Á”ïÅ‹æ•ª,Á”ïÅ—¦‹æ•ª"
             xSqlItem = xSqlItem & ",CASE WHEN M_ÒÆ­°•ª—Ş‘I‘ğ.Šé‹ÆCD IS NOT NULL THEN 1 ELSE 2 END AS •ª—Şİ’è‹æ•ª"
@@ -553,17 +542,6 @@ Dim xTsuikaKomoku
         '**-------------------------------------------**
             apstrFileNm = "tenpomenu"
             xDLKoumoku="—\–ñ“ú,ÒÆ­°•”–åCD,ÒÆ­°CD,ÒÆ­°–¼Ì,”„‰¿,Œ´‰¿,Œ´‰¿—¦,”­’Ø°ÄŞÀ²Ñ,Á”ïÅ‹æ•ª,Á”ïÅ—¦‹æ•ª,•ª—Şİ’è‹æ•ª,ÒÆ­°•ª—Ş1,ÒÆ­°•ª—Ş2" & xDLPlusKoumokuNm
-            If (aplngTenpoInfoFormat <> P_CON_TENPO_FORMAT_ITEM) Then
-                Select Case aplngTenpoInfoItem
-                    Case P_CON_TENPO_ITEM_CD '“X•Üº°ÄŞ
-                        xDLKoumoku= xDLKoumoku & ", " 
-                    Case P_CON_TENPO_ITEM_NM '“X•Ü–¼
-                        xDLKoumoku= xDLKoumoku & ", "
-                    Case P_CON_TENPO_ITEM_CDNM '“X•Üº°ÄŞ/“X•Ü–¼
-		                xDLKoumoku= xDLKoumoku & ", , "
-                    End Select
-            End If
-            xDLKoumoku= xDLKoumoku & ", " 
 
  		    xSqlItem = xSqlItem & ",ÒÆ­°–¼Ì,”„‰¿,Œ´‰¿,Œ´‰¿—¦,”­’Ø°ÄŞÀ²Ñ,Á”ïÅ‹æ•ª,Á”ïÅ—¦‹æ•ª"
  		    If (aplngFileType <> P_CON_FILETYPE_KOTEI) Then
