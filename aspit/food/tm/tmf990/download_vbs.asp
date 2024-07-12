@@ -446,7 +446,13 @@ Dim xTsuikaKomoku
 		    xTenpoKeyNo=16
         Case Else'”ñŠˆ«
 		    xTsuikaKomoku = ""
-		    xTenpoKeyNo=14
+            If (aplngFileType = P_CON_FILETYPE_KOTEI) Then
+            'ŒÅ’è’·
+			    xTenpoKeyNo=11
+		    Else
+            'CSV
+			    xTenpoKeyNo=14
+		    End If
         End Select
     End If  
 
