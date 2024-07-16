@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 22.1.6 default.asp -->
+<!-- Rev 24.7.10 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
