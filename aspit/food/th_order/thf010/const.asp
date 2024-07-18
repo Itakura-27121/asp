@@ -17,7 +17,7 @@ Dim apSpec
     apSpec.lngSystemPortalId = SYS_PORTAL_ID_ORDER                  'ポータルシステムID
     apSpec.strTitleBrowser   = "発注条件設定"                       'ブラウザのタイトルバーに表示されるタイトル
     apSpec.strSystemCss      = TH_CSS '画面に合わせて'              '機能別スタイルCSS'
-    apSpec.strProgramCss     = "../thf010/program.css"              'プログラム固有CSS'
+    apSpec.strProgramCss     = "../thf010/program.css?Rev=24.7.18"              'プログラム固有CSS'
     apSpec.strProgramJs      = ""                                   'プログラム固有JS'
 
 

@@ -8,10 +8,6 @@ div.divCommandLock {
 	top: 0px;
 	left: 0px;
 	margin-top:0px;
-	 
-	/* IE‚Ìposition:fixed‚ðŽÀŒ» */
-	position: expression('absolute');
-	top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
 }
 
 div.divMain {
