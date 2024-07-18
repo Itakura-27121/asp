@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 23.2.28 default.asp -->
+<!-- Rev 24.7.18 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -18,6 +18,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '*              : Rev 21.12.16 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
+'*              : Rev 24.7.18  V2A9-856 iOS17・Android13対応（s-1248） by 高柳
 '************************************************************************
 ' ⇒PCでしか使用しない機能の場合、vbs_multidevice.aspを削除してください
 ' ⇒共通セレクトボックス・検索レイヤーを使用しない場合、selectbox_paramを削除してください

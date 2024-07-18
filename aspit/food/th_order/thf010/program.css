@@ -8,10 +8,6 @@ div.divCommandLock {
 	top: 0px;
 	left: 0px;
 	margin-top:0px;
-	 
-	/* IE‚Ìposition:fixed‚ðŽÀŒ» */
-	position: expression('absolute');
-	top: expression((documentElement.scrollTop || document.body.scrollTop) + 'px');
 }
 
 div.divMain {
@@ -53,7 +49,7 @@ div.divMeisaiMain {
 }
 #idAjaxWaitBlock {
 	z-index:50;
-	position:absolute;
+	position:fixed;
 	top:0px; left:0px;
 	width:100%;
 	height:100%;
@@ -65,7 +61,7 @@ div.divMeisaiMain {
 }
 #idAjaxWaitBlockIFrame {
 	z-index:50;
-	position:absolute;
+	position:fixed;
 	top:0px; left:0px;
 	width:100%;
 	height:100%;
