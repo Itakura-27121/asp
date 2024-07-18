@@ -976,7 +976,7 @@ function asOpenNewWindowTMFG20(vIdx){
     = window.open("../../../food/common_t/vbs_null.asp"
                 , "WindowTMFG20"
                 , apPopUpStyle);
-    frmOpenTMFG20.hidStartMode.value = 2;
+    frmOpenTMFG20.popup.value = 1;
     frmOpenTMFG20.submit();
 }
 
