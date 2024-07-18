@@ -3,6 +3,7 @@
 '*  機能概要　　: tj用ｽﾏｰﾄﾌｫﾝ共通スタイルシート
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 11.11.14 新規作成 by 神田
+'*          　　: Rev 24.7.18 V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************/
 
 body {
@@ -131,6 +132,7 @@ table.tbl_foodmeisai {
     vertical-align: middle;
 //  background: -webkit-gradient(linear, left top, left bottom, from(#0000ff), to(#191970));
     background: -webkit-gradient(linear, left top, left bottom, from(#008000), to(#2f4f4f));
+    white-space:nowrap;
 }
 
 .cell_headerSub_1{

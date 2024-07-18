@@ -36,6 +36,7 @@
 '*              : Rev 21.12.20 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
 '*              : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 吉村
+'*              : Rev 24.7.18  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 
 'ポータルのシステムID
@@ -293,7 +294,7 @@ Dim INPUT_NUMBER_CSS	'数値入力用
 	TH_CSS				= "../../../food/common_t/ss_th.css?Rev=14.4.14"				'発注用
 	TJ_CSS				= "../../../food/common_t/ss_tj.css?Rev=14.4.14"				'業者_受注管理用
 	TJ_TABRET_CSS		= "../../../food/common_t/ss_tj_tablet.css?Rev=11.12.07"		'業者_受注管理用(タブレット用)
-	TJ_SMARTPHONE_CSS	= "../../../food/common_t/ss_tj_smartphone.css?Rev=11.12.07"	'業者_受注管理用(スマートフォン用)
+	TJ_SMARTPHONE_CSS	= "../../../food/common_t/ss_tj_smartphone.css?Rev=24.7.18"		'業者_受注管理用(スマートフォン用)
 	TM_CSS				= "../../../food/common_t/ss_tm.css?Rev=14.4.14"				'マスタメンテ用
 	TN_CSS				= "../../../food/common_t/ss_tn.css?Rev=14.4.14"				'仕入先発注用
 	TS_CSS				= "../../../food/common_t/ss_ts.css?Rev=14.4.14"				'仕入用
@@ -306,7 +307,7 @@ Dim INPUT_NUMBER_CSS	'数値入力用
 		COMMON_CSS		  = "../../../food/common_t/ss_common_tablet.css?Rev=20.1.20"
     ElseIf cfEqDeviceType(G_CON_DEVICE_IPHONE) Then
 		'iPhone
-		COMMON_CSS		  = "../../../food/common_t/ss_common_smartphone.css?Rev=22.7.7"
+		COMMON_CSS		  = "../../../food/common_t/ss_common_smartphone.css?Rev=24.7.18"
 		COMMON_SEARCH_CSS = "../../../food/common_t/ss_common_search_smartphone.css"
     ElseIf cfEqDeviceType(G_CON_DEVICE_ANDROID) Then
         'Android
@@ -315,7 +316,7 @@ Dim INPUT_NUMBER_CSS	'数値入力用
 			COMMON_CSS		  = "../../../food/common_t/ss_common_tablet.css?Rev=20.1.20"
         Else
 			'スマートフォン
-			COMMON_CSS		  = "../../../food/common_t/ss_common_smartphone.css?Rev=22.7.7"
+			COMMON_CSS		  = "../../../food/common_t/ss_common_smartphone.css?Rev=24.7.18"
 			COMMON_SEARCH_CSS = "../../../food/common_t/ss_common_search_smartphone.css"
         End If
 	End If
