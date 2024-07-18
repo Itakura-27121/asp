@@ -275,7 +275,7 @@ Sub asCreateHtml_Kensaku()
 </form>
 
 <% '“X•Ü‰¿Šiƒ}ƒXƒ^form %>
-<form name="frmOpenTMFG20" action="<%=LOAD_MAPPATH_2%>/food/master/tmfg20" target="WindowTMFG20" method="post">
+<form name="frmOpenTMFG20" action="<%=LOAD_MAPPATH_2%>/food/master/tmfg20" target="WindowTMFG20" method="get">
     <input type="hidden" name="popup" id="popup" value="" />
 </form>
 
