@@ -276,9 +276,7 @@ Sub asCreateHtml_Kensaku()
 
 <% '店舗価格マスタform %>
 <form name="frmOpenTMFG20" action="<%=LOAD_MAPPATH_2%>/food/master/tmfg20" target="WindowTMFG20" method="post">
-    <%'セッションチェック用hidden項目%>
-	<%Call csSessionCheck_hiddenHtml()%>
-    <input type="hidden" name="popup" id="popup" value="1" />
+    <input type="hidden" name="popup" id="popup" value="" />
 </form>
 
 
