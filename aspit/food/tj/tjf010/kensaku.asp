@@ -11,6 +11,7 @@
 '*	 　　　　 : Rev 14.8.12  DLフォーマット(配送パターン項目)選択機能追加 by 福岡
 '*	 　　　　 : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '*            : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
+'*            : Rev 24.7.18  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 Dim apintHattyuCommentUseFlg
 Dim apintHattyuCommentDisp
@@ -28,6 +29,7 @@ Dim apExistTohoTradeKigyoFlg
 '*	 　　　　 : Rev 14.8.12  DLフォーマット(配送パターン項目)選択機能追加 by 福岡
 '*	 　　　　 : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '*            : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
+'*            : Rev 24.7.18  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 Sub asMakehtml_Kensaku()
 
@@ -36,6 +38,7 @@ Sub asMakehtml_Kensaku()
 	Dim xIdx
     Dim xstrKitenDay
     Dim xInitcheck
+    Dim xNowrap
     
     'ﾄｰﾎｰ発注グループ利用フラグ = 1 の企業仕入先が存在フラグ
     apExistTohoOrderingGroupUseFlg = false
@@ -92,6 +95,12 @@ Sub asMakehtml_Kensaku()
         apintDefault_ErrCd = 99
     End If
 
+    xNowrap = ""
+    If cfGetDeviceTypeWithoutOS = G_CON_DEVICE_SMARTPHONE Then
+        xNowrap = "nowrap"
+    End If
+
+
 %>
 <form name="frmKensaku" id="idFrmKensaku" action="ajax.asp" method="post" target="_self">
 <%Select Case cfGetDeviceTypeWithoutOS
@@ -112,7 +121,7 @@ Sub asMakehtml_Kensaku()
 							</tr>
 <%						End Select%>
 						<tr>
-							<td class="cell_header">出力単位</td>
+							<td class="cell_header" <%=xNowrap%>>出力単位</td>
 							<td class="cell_field" colspan=3>
 								<input type="radio" value="1" name="rdoShuturyokuTanni" id="rdoShuturyokuTanni_1" checked>
 									<label for="rdoShuturyokuTanni_1">企業別受注状況</label>
@@ -159,7 +168,7 @@ Sub asMakehtml_Kensaku()
 							</td>
 						</tr>
 						<tr>
-							<td class="cell_header">科目名</td>
+							<td class="cell_header" <%=xNowrap%>>科目名</td>
 							<td class="cell_field" colspan=3>
 								<select name="selKamoku" id="idSKamokuSelector" style="width:100%">
 								</select>
@@ -167,7 +176,7 @@ Sub asMakehtml_Kensaku()
 							</td>
 						</tr>
 						<tr>
-							<td class="cell_header">配送パターン名</td>
+							<td class="cell_header" <%=xNowrap%>>配送パターン名</td>
 							<td class="cell_field" colspan=2 style="border-right:none;">
                                 <%If cfGetDeviceTypeWithoutOS = G_CON_DEVICE_PC Then%>
     								<select name="selHaiso" id="idShiiresakiHaisouPatternSelector" size=5 multiple  style="width:300px;" disabled>
@@ -197,7 +206,7 @@ Sub asMakehtml_Kensaku()
                             <%End If%>
 						</tr>
 						<tr>
-							<td class="cell_header" rowspan=4>日付指定</td>
+							<td class="cell_header" rowspan=4 <%=xNowrap%>>日付指定</td>
 							<td class="cell_field" colspan=3>
 								<input type="radio" value="1" name="rdoHidukeSitei" id="rdoHidukeSitei_1" checked>
 									<label for="rdoHidukeSitei_1"><% = apstrLabelJuchubi %></label>
@@ -236,7 +245,7 @@ Sub asMakehtml_Kensaku()
 							</td>
 						</tr>
 						<tr>
-							<td class="cell_header">改ページ条件</td>
+							<td class="cell_header" <%=xNowrap%>>改ページ条件</td>
 							<td class="cell_field">
 								<input type="radio" value="1" name="rdoKaiPage" id="rdoKaiPage_1" checked>
 									<label for="rdoKaiPage_1">なし(プレビュー時のみ有効)</label>
@@ -251,7 +260,7 @@ Sub asMakehtml_Kensaku()
 							</tr>
 							<tr>
 <%						End Select%>
-							<td class="cell_header">出力条件</td>
+							<td class="cell_header" <%=xNowrap%>>出力条件</td>
 							<td class="cell_field">
 								<%If cfEqDeviceType(G_CON_DEVICE_ANDROID) Then%>
 									<input type="checkbox" id="chkShuturyokuJouken" class="chk_vis"/>
@@ -296,7 +305,7 @@ Sub asMakehtml_Kensaku()
 <%						Case G_CON_DEVICE_SMARTPHONE%>
 	<%						if apintHattyuCommentUseFlg = 0 then%>
 							<tr>
-								<td class="cell_header">受注内容出力単位</td>
+								<td class="cell_header" nowrap>受注内容出力単位</td>
 								<td class="cell_field" colspan=3>
 									<table BORDER="0" CELLSPACING="0" CELLPADDING="0">
 										<tr>
@@ -314,7 +323,7 @@ Sub asMakehtml_Kensaku()
 							</tr>
 	<%						else%>
 							<tr>
-								<td class="cell_header" rowspan="2">受注内容出力単位</td>
+								<td class="cell_header" rowspan="2" nowrap>受注内容出力単位</td>
 								<td class="cell_field" colspan=3>
 									<table BORDER="0" CELLSPACING="0" CELLPADDING="0">
 										<tr>
@@ -348,7 +357,7 @@ Sub asMakehtml_Kensaku()
 <%							end if%>
 <%						End Select%>
 						<tr>
-							<td class="cell_header">食材表示単位</td>
+							<td class="cell_header" <%=xNowrap%>">食材表示単位</td>
 							<td class="cell_field" colspan=3>
 								<input type="radio" value="1" name="rdoShokuzaiTanni" id="rdoShokuzaiTanni_1" checked>
 									<label for="rdoShokuzaiTanni_1">単価単位</label>
