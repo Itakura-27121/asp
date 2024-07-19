@@ -6,6 +6,7 @@
 '*  機能概要        : 営業所検索レイヤー(仕入先ログイン用)共通処理
 '*  備考            : 
 '*  更新履歴        : Rev 13.10.24 新規作成 by 吉村
+'*                  : Rev 24.7.17 V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 
 Sub csCreateEigyoshoSearchLayerHtml_Shiiresaki(ByVal vblnIsSecond)
@@ -15,11 +16,18 @@ Sub csCreateEigyoshoSearchLayerHtml_Shiiresaki(ByVal vblnIsSecond)
 '*  引数        : ByVal vblnIsSecond  : 二番名のレイヤになりうる場合True
 '*  備考        :
 '*  更新履歴    : Rev 13.10.24 新規作成 by 吉村
+'*              : Rev 24.7.17 V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 Dim xSecond
+Dim xWidth
 	xSecond = cfIIf(vblnIsSecond, "Second", "")
+
+    xWidth = "width:400px;"
+    If cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then
+        xWidth = ""
+    End If
 %>
-<div id="idEigyoshoSearchArea<% = xSecond %>_Shiiresaki" class="PopupWrapper<% = xSecond %> common_search_background" style="width:400px; height:auto;">
+<div id="idEigyoshoSearchArea<% = xSecond %>_Shiiresaki" class="PopupWrapper<% = xSecond %> common_search_background" style="<% = xWidth %> height:auto;">
 	
 	<%'タイトル部%>
 	<div class="common_search_div_title clearfix">
