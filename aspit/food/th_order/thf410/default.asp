@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 22.7.7 default.asp -->
+<!-- Rev 24.7.19 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -18,24 +18,27 @@ Response.Charset = "Shift_JIS"
 '*	            :                 - 年リストが空白となる不具合対応（取得データがリスト範囲外） by 高木
 '*              : Rev 17.1.26  No.16_055 iOS10対応(ダブルタップやピンチ操作での拡大操作を禁止・ソフトウェアキーボード導入) by 藤本
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
-'*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by 村山
+'*              : Rev 22.7.7   V2A9-301 iOS15・iPadOS15対応(s-1139) by 村山
+'*              : Rev 24.7.19  V2A9-856 iOS17・Android13対応（s-1248）by 吉村
 '************************************************************************
 %>
+<!--#INCLUDE FILE="../../common_t/include_core.asp"-->
 <%
 	SESSION("PROCID") = "THF410"
-	
+	Call cfSessionSet
 
 	'使用ﾃﾞﾊﾞｲｽﾁｪｯｸ
 	If cfEqDeviceType(G_CON_DEVICE_TABLET) Then
 		'ﾀﾌﾞﾚｯﾄ
 		Response.Redirect("kensaku_ipad.asp")
 		Response.End
-	End If
-	If cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then
+	ElseIf cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then
 		'ｽﾏｰﾄﾌｫﾝ
 		Response.Redirect("kensaku_iphone.asp")
 		Response.End
+	Else
+		'PC
+		Response.Redirect("default_ctrl.asp")
+		Response.End
 	End If
-
 %>
-<!--#INCLUDE FILE="../thf410/default_ctrl.asp"-->
