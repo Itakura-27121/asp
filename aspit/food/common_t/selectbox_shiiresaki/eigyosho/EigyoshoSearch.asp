@@ -23,7 +23,7 @@ Dim xWidth
 	xSecond = cfIIf(vblnIsSecond, "Second", "")
 
     xWidth = "width:400px;"
-    If cfGetDeviceTypeWithoutOS = G_CON_DEVICE_SMARTPHONE Then
+    If cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then
         xWidth = ""
     End If
 %>
