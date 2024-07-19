@@ -97,7 +97,7 @@ Sub asMakehtml_Kensaku()
     End If
 
     xNowrap = ""
-    If cfGetDeviceTypeWithoutOS = G_CON_DEVICE_SMARTPHONE Then
+    If cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then
         xNowrap = "nowrap"
     End If
     
