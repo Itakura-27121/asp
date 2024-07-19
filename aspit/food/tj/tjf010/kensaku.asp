@@ -39,6 +39,7 @@ Sub asMakehtml_Kensaku()
     Dim xstrKitenDay
     Dim xInitcheck
     Dim xNowrap
+    Dim xVis
     
     'ﾄｰﾎｰ発注グループ利用フラグ = 1 の企業仕入先が存在フラグ
     apExistTohoOrderingGroupUseFlg = false
@@ -98,6 +99,11 @@ Sub asMakehtml_Kensaku()
     xNowrap = ""
     If cfGetDeviceTypeWithoutOS = G_CON_DEVICE_SMARTPHONE Then
         xNowrap = "nowrap"
+    End If
+    
+    xVis = ""
+    If cfEqDeviceType(G_CON_DEVICE_ANDROID) Then
+        xVis = "visibility: visible;"
     End If
 
 
@@ -221,12 +227,7 @@ Sub asMakehtml_Kensaku()
 						</tr>
 						<tr>
 							<td class="cell_field" colspan=3>
-								<%If cfEqDeviceType(G_CON_DEVICE_ANDROID) Then%>
-									<input type="checkbox" id="chkDenpyo" class="chk_vis" checked>
-								<%Else%>
-									<input type="checkbox" id="chkDenpyo" checked>
-								<%End If%>
-								<label for="chkDenpyo">修正・追加伝票を含む</label>
+							    <input type="checkbox" id="chkDenpyo" style="<% = xVis %>" checked><label for="chkDenpyo">修正・追加伝票を含む</label>
 							</td>
 						</tr>
 						<tr>
@@ -262,11 +263,7 @@ Sub asMakehtml_Kensaku()
 <%						End Select%>
 							<td class="cell_header" <%=xNowrap%>>出力条件</td>
 							<td class="cell_field">
-								<%If cfEqDeviceType(G_CON_DEVICE_ANDROID) Then%>
-									<input type="checkbox" id="chkShuturyokuJouken" class="chk_vis"/>
-								<%Else%>
-									<input type="checkbox" id="chkShuturyokuJouken"/>
-								<%End If%>	
+								<input type="checkbox" id="chkShuturyokuJouken" style="<% = xVis %>"/>
 								<label for="chkShuturyokuJouken">科目単位での出力有</label>
 							</td>
 						</tr>
@@ -283,12 +280,7 @@ Sub asMakehtml_Kensaku()
 										</td>
 										<td>
 											<div id="divHattyuCommentCheckbox" style="display:<%=apintHattyuCommentDisp%>;">
-												&nbsp;(
-												<%If cfEqDeviceType(G_CON_DEVICE_ANDROID) Then%>
-													<input type="checkbox" name="chkHattyuCommentDisp" id="HattyuCommentCheckbox" class="chk_vis"/>
-												<%Else%>
-													<input type="checkbox" name="chkHattyuCommentDisp" id="HattyuCommentCheckbox"/>
-												<%End If%>	
+												&nbsp;(<input type="checkbox" name="chkHattyuCommentDisp" id="HattyuCommentCheckbox" style="<% = xVis %>"/>
 												<label for="HattyuCommentCheckbox">
 													発注コメント表示)
 												</label>
@@ -333,12 +325,7 @@ Sub asMakehtml_Kensaku()
 											</td>
 											<td>
 												<div id="divHattyuCommentCheckbox" style="display:<%=apintHattyuCommentDisp%>;">
-													&nbsp;&nbsp;&#040;
-													<%If cfEqDeviceType(G_CON_DEVICE_ANDROID) Then%>
-														<input type="checkbox" name="chkHattyuCommentDisp" id="HattyuCommentCheckbox" class="chk_vis"/>
-													<%Else%>
-														<input type="checkbox" name="chkHattyuCommentDisp" id="HattyuCommentCheckbox"/>
-													<%End If%>
+													&nbsp;&nbsp;&#040;<input type="checkbox" name="chkHattyuCommentDisp" id="HattyuCommentCheckbox" style="<% = xVis %>"/>
 													<label for="HattyuCommentCheckbox">
 														発注ｺﾒﾝﾄ表示&#041;
 													</label>
