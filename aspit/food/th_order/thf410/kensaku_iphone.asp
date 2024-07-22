@@ -26,6 +26,7 @@
 '*              : Rev 14.7.2   確認処理の追加対応 by 吉村
 '*              : Rev 15.1.5   No.14_040 新受発注対応 by 安田
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 24.7.22  V2A9-856 iOS17・Android13対応（s-1248）by 高栁
 '************************************************************************
 	
 	call asKensakuMain_iPhone()
@@ -79,6 +80,7 @@ sub asMakeHTML
 '*              : Rev 14.7.2   確認処理の追加対応 by 吉村
 '*              : Rev 15.1.5   No.14_040 新受発注対応 by 安田
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 24.7.22  V2A9-856 iOS17・Android13対応（s-1248）by 高栁
 '************************************************************************
 Dim xIdx
 '日付
@@ -224,7 +226,7 @@ Dim xDayReferenceTo
 
     <div class="global-main">
     
-    <form action="meisai_ctrl.asp" method="post" name="frmSearch" target="_self" onsubmit="return false;">
+    <form action="meisai_ctrl.asp" method="post" name="frmSearch" target="_self" onsubmit="return false;" style="-webkit-tap-highlight-color:transparent">
         <table width="100%" cellpadding="0" cellspacing="0" style="cursor:pointer;">
         <tr>
             <td colspan="2">
