@@ -42,7 +42,7 @@ div.divMain {
 }
 #idAjaxWaitBlock {
 	z-index:50;
-	position:absolute;
+	position:fixed;
 	top:0px; left:0px;
 	width:100%;
 	height:100%;
@@ -54,7 +54,7 @@ div.divMain {
 }
 #idAjaxWaitBlockIFrame {
 	z-index:50;
-	position:absolute;
+	position:fixed;
 	top:0px; left:0px;
 	width:100%;
 	height:100%;
