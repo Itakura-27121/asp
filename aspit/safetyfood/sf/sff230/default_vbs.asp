@@ -1,4 +1,4 @@
-<!-- Rev 17.10.5 default_vbs.asp -->
+<!-- Rev 24.06.17 default_vbs.asp -->
 <%
 Response.Charset = "Shift_JIS"
 %>
