@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*	更新履歴		: Rev 12.10.22  新規作成 by tamura
 '*	           		: Rev 14.2.14   文言修正(予測納品⇒発注量計算) by tamura
 '*                  : Rev 15.1.5    No.14_040 新受発注対応 by 安田
+'*                  : Rev 24.7.22  V2A9-856 iOS17・Android13対応（s-1248）by 高栁
 '************************************************************************
 
 Sub asMakeHtml_CalenderSet()
@@ -18,6 +19,7 @@ Sub asMakeHtml_CalenderSet()
 '*  備考　　　: 
 '*  更新履歴  : Rev 12.10.22 新規作成 by tamura
 '*            : Rev 15.1.5   No.14_040 新受発注対応 by 安田
+'*            : Rev 24.7.22  V2A9-856 iOS17・Android13対応（s-1248）by 高栁
 '************************************************************************
 
 Dim xLastMonth	'先月ボタン表示名
@@ -163,6 +165,7 @@ Dim xStrNextControlMonthYearMonth
 	border: 0px;
 }
 .day_field {
+    height:24px;
 	font-size:13px;
 }
 .dayHead {
@@ -366,8 +369,9 @@ Dim xStrNextControlMonthYearMonth
 														</td>
 													</tr>
 													<tr>
-														<td<%if apintSelCalender = 1 then%>
-															 style="height:40px;"
+														<td class=day_field
+															<%if apintSelCalender = 1 then%>
+															style="height:40px;"
 															<%end if%>>
 															&nbsp;
 														</td>
@@ -391,8 +395,9 @@ Dim xStrNextControlMonthYearMonth
 														<%xDateIdx = xDateIdx +1%>
 													</tr>
 													<tr>
-														<td <%if apintSelCalender = 1 then%>
-															class="day_field" style="height:40px;text-align:right;"
+														<td class="day_field" 
+															<%if apintSelCalender = 1 then%>
+															style="height:40px;text-align:right;"
 															<%end if%>>
 															<%'実績or予算↑%>
 															&nbsp;<%=xStrSuryoUp%>
@@ -400,7 +405,7 @@ Dim xStrNextControlMonthYearMonth
 													</tr>
 													<%if apintSelCalender = 0 then%>
 													<tr>
-														<td align="right" class="day_field">
+														<td class="day_field" style="height:26px;">
 															<%'実績or予算↓%>
 															&nbsp;<%=xStrSuryoLow%>
 														</td>								
