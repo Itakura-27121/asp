@@ -370,8 +370,8 @@ Dim xStrNextControlMonthYearMonth
 													</tr>
 													<tr>
 														<td class=day_field
-                                                            <%if apintSelCalender = 1 then%>
-                                                            style="height:40px;"
+															<%if apintSelCalender = 1 then%>
+															style="height:40px;"
 															<%end if%>>
 															&nbsp;
 														</td>
@@ -396,7 +396,7 @@ Dim xStrNextControlMonthYearMonth
 													</tr>
 													<tr>
 														<td class="day_field" 
-                                                            <%if apintSelCalender = 1 then%>
+															<%if apintSelCalender = 1 then%>
 															style="height:40px;text-align:right;"
 															<%end if%>>
 															<%'ŽÀÑor—\ŽZª%>
