@@ -27,6 +27,7 @@
 '*              : Rev 14.2.14  棚卸未実施、未検品/使用数ﾏｲﾅｽチェック機能追加 by tamura
 '*              : Rev 14.7.2   確認処理の追加対応 by 吉村
 '*              : Rev 15.1.5   No.14_040 新受発注対応 by 安田
+'*              : Rev 24.7.24  V2A9-856 iOS17・Android13対応（s-1248）by 高栁
 '************************************************************************
 
 	call asKensakuMain()
@@ -76,6 +77,7 @@ sub asMakeHTML_iPad
 '*              : Rev 14.2.14  棚卸未実施、未検品/使用数ﾏｲﾅｽチェック機能追加 by tamura
 '*              : Rev 14.7.2   確認処理の追加対応 by 吉村
 '*              : Rev 15.1.5   No.14_040 新受発注対応 by 安田
+'*              : Rev 24.7.24  V2A9-856 iOS17・Android13対応（s-1248）by 高栁
 '************************************************************************
 Dim xIdx
 '初期値
@@ -396,17 +398,20 @@ Dim xDayReferenceTo
 					<td class="cell_field">
 						<select id="idHacchuBunruiSelector" name="selBunrui" style="width:100%;">
 						</select>
-						<input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_InitValue"               value="0">
-			            <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_IdTenpoSelect"           value="idTenpoSelector">
-			            <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_IdBumonSelect"           value="idBumonSelector">
-			            <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_IdShiiresakiSelect"      value="idShiiresakiSelector">
-			            <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_TenpoCD"                 value="">
-			            <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_BumonCD"                 value="">
-			            <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_ShiiresakiCD"            value="0">
-			            <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_KiteiYusenFlag"          value="1">
-						<input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_FlagKeepSelected"        value="1">
-						<input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_OutputType"              value="2">
-						<input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_IdShiiresakiSelectMode"  value="1">
+            		<input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_InitValue"               value="0">
+            		<%If Trim(Session("wk_ComType")) = CON_TENPO Then %>
+		                <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_TenpoCD"             value="<%= cfTryCInt(Trim(Session("wk_BrcCd")), 0) %>">
+		            <%Else%>
+		                <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_IdTenpoSelect"       value="idTenpoSelector">
+		            <%End If%>
+		            <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_IdBumonSelect"           value="idBumonSelector">
+		            <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_IdShiiresakiSelect"      value="idShiiresakiSelector">
+		            <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_BumonCD"                 value="">
+		            <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_ShiiresakiCD"            value="0">
+		            <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_KiteiYusenFlag"          value="1">
+					<input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_FlagKeepSelected"        value="1">
+					<input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_OutputType"              value="2">
+					<input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_IdShiiresakiSelectMode"  value="1">
 					</td>
                 <%'仕入先選択(selShiire) - NOSELECT:選択無し、その他:選択仕入先CD%>
 
