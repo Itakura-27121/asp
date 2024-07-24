@@ -53,3 +53,11 @@
 	-webkit-transform:rotate(-90deg);
 	display:inline-block;
 }
+
+/***********************************************************************
+ displayêßå‰óp
+	display-none
+*/
+.display-none {
+    display:none;
+}

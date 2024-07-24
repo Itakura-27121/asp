@@ -70,3 +70,11 @@
 	vertical-align: middle;
 	background: -webkit-gradient(linear, left top, left bottom, from(#f0f8ff), to(#b0c4de));
 }
+
+/***********************************************************************
+ displayêßå‰óp
+	display-none
+*/
+.display-none {
+    display:none;
+}
