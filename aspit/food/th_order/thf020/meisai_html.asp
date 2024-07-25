@@ -21,6 +21,7 @@ Sub asCreateHtml_Meisai()
 '*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
 '*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '*              : Rev 23.3.3   V2A9-447 発注支援システムにおける発注入力自動更新機能（s-1204） by 吉村
+'*              : Rev 24.06.17 V2A9-856 iOS17・Android13対応 by メーダーヴィ
 '************************************************************************
 	Dim xIdx
     Dim xColSpan
@@ -96,7 +97,7 @@ Sub asCreateHtml_Meisai()
 	                <table width="100%" class="tbl_radius tbl_shadow">
                 <%Case G_CON_DEVICE_SMARTPHONE
                     xColSpan = ""%>
-	                <table class="tbl_radius tbl_shadow">
+	                <table width="350px" class="tbl_radius tbl_shadow">
                 <%End Select%>
                         
                         
@@ -442,29 +443,49 @@ Sub asCreateHtml_Meisai()
 		            <td class="cell_header">
 			            食材コード
 		            </td>
-		            <td <%=xColSpan%> class="cell_field">
-			            <span style="width:150px;">
-				            <textarea name="txtSyokuzaiCode" id="txtSyokuzaiCode" rows="5" style="display:none;width:140px; ime-mode:disabled;"></textarea>
-                            <input type="hidden" id="hidSyokuzaiCodeTmp" />
-				            <input type="text" name="txtSyokuzaiCode_From" id="txtSyokuzaiCode_From" value="" maxlength="13" style="width:140px; ime-mode:disabled;">
-			            </span>
-			            <span style="vertical-align: top;">
-				            &nbsp;～&nbsp;
-				            <input type="text" name="txtSyokuzaiCode_To" id="txtSyokuzaiCode_To" value="" maxlength="13" style="width:140px; ime-mode:disabled;">
-			            </span>
-                        <%If cfGetDeviceTypeWithoutOS() = G_CON_DEVICE_SMARTPHONE Then%>
-                            <br />
-                        <%End If%>
-                        <span style="vertical-align: top; white-space: nowrap;">
-			            <input type="radio" value="0" name="rdoShokuzai" id="rdoShokuzai_0" checked>
-			            <label for="rdoShokuzai_0">値指定</label>
-			            <input type="radio" value="1" name="rdoShokuzai" id="rdoShokuzai_1">
-			            <label for="rdoShokuzai_1">複数指定</label>
-			            <input type="radio" value="2" name="rdoShokuzai" id="rdoShokuzai_2">
-			            <label for="rdoShokuzai_2">前方一致</label>			
-			            <input type="radio" value="3" name="rdoShokuzai" id="rdoShokuzai_3">
-			            <label for="rdoShokuzai_3">範囲指定</label>
-                        </span>
+                    <td <%=xColSpan%> class="cell_field">
+                 <%If cfGetDeviceTypeWithoutOS() <> G_CON_DEVICE_SMARTPHONE Then%>
+			         <span style="width:150px;">
+				         <textarea name="txtSyokuzaiCode" id="txtSyokuzaiCode" rows="5" style="display:none;width:140px; ime-mode:disabled;"></textarea>
+                         <input type="hidden" id="hidSyokuzaiCodeTmp" />
+				         <input type="text" name="txtSyokuzaiCode_From" id="txtSyokuzaiCode_From" value="" maxlength="13" style="width:140px; ime-mode:disabled;">
+			         </span>
+			         <span style="vertical-align: top;">
+				         &nbsp;～&nbsp;
+				         <input type="text" name="txtSyokuzaiCode_To" id="txtSyokuzaiCode_To" value="" maxlength="13" style="width:140px; ime-mode:disabled;">
+			         </span>
+                     <span style="vertical-align: top; white-space: nowrap;">
+			         <input type="radio" value="0" name="rdoShokuzai" id="rdoShokuzai_0" checked>
+			         <label for="rdoShokuzai_0">値指定</label>
+			         <input type="radio" value="1" name="rdoShokuzai" id="rdoShokuzai_1">
+			         <label for="rdoShokuzai_1">複数指定</label>
+			         <input type="radio" value="2" name="rdoShokuzai" id="rdoShokuzai_2">
+			         <label for="rdoShokuzai_2">前方一致</label>			
+			         <input type="radio" value="3" name="rdoShokuzai" id="rdoShokuzai_3">
+			         <label for="rdoShokuzai_3">範囲指定</label>
+                     </span>
+                  <%Else%>
+                     <span style="width:150px;">
+				        <textarea name="txtSyokuzaiCode" id="txtSyokuzaiCode" rows="5" style="display:none;width:140px; ime-mode:disabled;"></textarea>
+                        <input type="hidden" id="hidSyokuzaiCodeTmp" />
+				        <input type="text" name="txtSyokuzaiCode_From" id="txtSyokuzaiCode_From" value="" maxlength="13" style="width:140px; ime-mode:disabled;">
+			         </span>
+			         <span style="vertical-align: top;">
+				         &nbsp;～&nbsp;
+				         <input type="text" name="txtSyokuzaiCode_To" id="txtSyokuzaiCode_To" value="" maxlength="13" style="width:140px; ime-mode:disabled;">
+			         </span>
+                     <span style="vertical-align: top; white-space: nowrap;">
+			         <input type="radio" value="0" name="rdoShokuzai" id="rdoShokuzai_0" checked>
+			         <label for="rdoShokuzai_0">値指定</label>
+			         <input type="radio" value="1" name="rdoShokuzai" id="rdoShokuzai_1">
+			         <label for="rdoShokuzai_1">複数指定</label>
+                     <br/>
+			         <input type="radio" value="2" name="rdoShokuzai" id="rdoShokuzai_2">
+			         <label for="rdoShokuzai_2">前方一致</label>			
+			         <input type="radio" value="3" name="rdoShokuzai" id="rdoShokuzai_3">
+			         <label for="rdoShokuzai_3">範囲指定</label>
+                     </span>
+                  <%End If%>
 		            </td>
 	            </tr>
             <!--食材名称-->
