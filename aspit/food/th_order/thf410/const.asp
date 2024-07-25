@@ -8,7 +8,6 @@ Response.Charset = "Shift_JIS"
 '*              : とりあえず、common_vbs.aspから移動
 '*  更新履歴    : Rev 14.7.4 新規作成 by 吉村
 '*              : Rev 15.1.5   No.14_040 新受発注対応 by 安田
-'*              : Rev 24.7.24  V2A9-856 iOS17・Android13対応（s-1248）by 高栁
 '************************************************************************
 '分岐できるように変数にする
 Dim P_CON_CSS_THF410
@@ -16,11 +15,11 @@ Dim P_CON_CSS_THF410
 	
 	If cfEqDeviceType(G_CON_DEVICE_TABLET) Then
 		'ﾀﾌﾞﾚｯﾄ
-		P_CON_CSS_THF410 = "../thf410/thf410_tablet.css?Rev=24.7.24"
+		P_CON_CSS_THF410 = "../thf410/thf410_tablet.css?Rev=201501011500a"
 	End If
 	If cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then
 		'ｽﾏｰﾄﾌｫﾝ
-		P_CON_CSS_THF410 = "../thf410/thf410_smartphone.css?Rev=24.7.24"
+		P_CON_CSS_THF410 = "../thf410/thf410_smartphone.css?201501011100a"
 	End If
 
 Const G_CON_IMG_ICON_COMMENT = "../thf410/image/comment.gif"

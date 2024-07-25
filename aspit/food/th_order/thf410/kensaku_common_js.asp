@@ -100,7 +100,7 @@ $(function () {
 		//部門リスト変更時、棚卸日を抽出
 		afGetOldTanaoroshibi();
 	})
-	$(".tblPreviewBtn").addClass("display-none");
+	$(".tblPreviewBtn").addClass("nodisp");
 	$("#idHacchuBunruiSelector").prop("disabled", true)
 	afHattyuBunruiSyokiProcess();
 	
@@ -172,7 +172,7 @@ function afHattyuBunruiSyokiProcess() {
 			timer = true;			
 			//発注分類をロード
 			$("#idHacchuBunruiSelector").prop("disabled", false)
-			$(".tblPreviewBtn").removeClass("display-none");
+			$(".tblPreviewBtn").removeClass("nodisp");
 		} else {
 			//300ミリ秒後に関数()を呼び出す。ただし5回まで。
 			xCount = parseInt($("#hidCountHattyuBunruiSyokiProcess").val()) + 1;
@@ -182,7 +182,7 @@ function afHattyuBunruiSyokiProcess() {
 				agHacchuBunruiSelect_LoadFlag = false;
 				//発注分類をロード
 				$("#idHacchuBunruiSelector").prop("disabled", false)
-				$(".tblPreviewBtn").removeClass("display-none");
+				$(".tblPreviewBtn").removeClass("nodisp");
 			} else {
 				setTimeout( function() {
 					afHattyuBunruiSyokiProcess();
