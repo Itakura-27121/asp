@@ -15,7 +15,7 @@ Dim P_CON_CSS_THF410
 	
 	If cfEqDeviceType(G_CON_DEVICE_TABLET) Then
 		'ÀÌÞÚ¯Ä
-		P_CON_CSS_THF410 = "../thf410/thf410_tablet.css?Rev=201501011500a"
+		P_CON_CSS_THF410 = "../thf410/thf410_tablet.css?201501011500a"
 	End If
 	If cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then
 		'½Ï°ÄÌ«Ý
