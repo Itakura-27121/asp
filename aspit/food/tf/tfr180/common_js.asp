@@ -5,6 +5,7 @@
 '*  機能概要　　　: 共通JavaScript関数を作成
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 12.12.3 新規作成 by 福岡
+'*                : Rev 24.7.26  V2A9-856 iOS17・Android13対応（s-1248）by 高栁
 '************************************************************************
 %>
 
@@ -16,6 +17,7 @@ Sub asJavaScript_Common()
 '*  引数　　　　: 無し
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.12.3 新規作成 by 福岡
+'*              : Rev 24.7.26  V2A9-856 iOS17・Android13対応（s-1248）by 高栁
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -41,7 +43,7 @@ function asExecute_CallBack(text, status) {
 	$("#Ajax_divWait").hide();
 
 	//ボタン表示
-	$("#imgSearch").show();
+	$(".img_left").show();
 
 	if (status == "success") {
 		// 通信成功
