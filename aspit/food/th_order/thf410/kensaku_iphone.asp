@@ -379,21 +379,24 @@ Dim xDayReferenceTo
                     <td class="cell_header" width="15%">
                         発注分類
                     </td>
-					<td class="cell_field">
+                    <td class="cell_field">
 						<select id="idHacchuBunruiSelector" name="selBunrui" style="width:100%;">
 						</select>
-	            		<input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_InitValue"               value="0">
-			            <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_IdTenpoSelect"           value="idTenpoSelector">
-			            <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_IdBumonSelect"           value="idBumonSelector">
-			            <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_IdShiiresakiSelect"      value="idShiiresakiSelector">
-			            <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_TenpoCD"                 value="">
-			            <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_BumonCD"                 value="">
-			            <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_ShiiresakiCD"            value="0">
-			            <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_KiteiYusenFlag"          value="1">
-						<input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_FlagKeepSelected"        value="1">
-						<input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_OutputType"              value="2">
-						<input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_IdShiiresakiSelectMode"  value="1">
-					</td>
+                    <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_InitValue"               value="0">
+                    <%If Trim(Session("wk_ComType")) = CON_TENPO Then %>
+						<input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_TenpoCD"             value="<%= cfTryCInt(Trim(Session("wk_BrcCd")), 0) %>">
+                    <%Else%>
+						<input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_IdTenpoSelect"       value="idTenpoSelector">
+                    <%End If%>
+                    <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_IdBumonSelect"           value="idBumonSelector">
+                    <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_IdShiiresakiSelect"      value="idShiiresakiSelector">
+                    <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_BumonCD"                 value="">
+                    <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_ShiiresakiCD"            value="0">
+                    <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_KiteiYusenFlag"          value="1">
+                    <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_FlagKeepSelected"        value="1">
+                    <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_OutputType"              value="2">
+                    <input type="hidden" aspitignore="true" id="idHacchuBunruiSelector_IdShiiresakiSelectMode"  value="1">
+                    </td>
                 </tr>
                 <tr>
                 <%'仕入先選択(selShiire) - NOSELECT:選択無し、その他:選択仕入先CD%>

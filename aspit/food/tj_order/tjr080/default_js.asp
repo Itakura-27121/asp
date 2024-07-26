@@ -10,6 +10,7 @@ Sub asCreateJavascriptHtml_Default()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 14.2.17 新規作成 by森川
+'*              : Rev 24.7.25  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -79,13 +80,15 @@ function afShowMessage(vMessage) {
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 14.2.17 新規作成 by森川
+'*              : Rev 24.7.25  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 %>
 function afAjaxWaitShow() {
 	$("#imgAjaxWait").show();
 	$("#idAjaxWaitBlock").show();
 	//$("#idAjaxWaitBlockIFrame").show(); ←https環境で警告が出るため表示切替方法を修正
-	$("#idAjaxWaitBlockIFrame").css("display", "block");
+	$("#idAjaxWaitBlockIFrame").css("display", "block")
+        .height($(document).height());
 	// メッセージ表示部を非表示に
 	$("#idCommonMessageBlock").hide();
 }
