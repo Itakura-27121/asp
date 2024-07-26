@@ -10,7 +10,7 @@
 %>
 <div class="divImageBox">
 <!--【左側】-->
-	<img src="<%=G_CON_IMG_CMD_SEARCHEXECUTE%>" id="imgSearch" name="imgSearch" class="img_left img_button img_nodisp" alt="検索実行">
+	<img src="<%=G_CON_IMG_CMD_SEARCHEXECUTE%>" id="imgSearch" name="imgSearch" class="img_left img_button img_nodisp imgSearch" alt="検索実行">
 
     <%	
     'iOSの場合、検索実行ボタン押下後に検索実行ボタンが正常に表示されない
@@ -20,7 +20,7 @@
 	'　2024/07/26 高栁
     %>
     <%If cfEqDeviceType(G_CON_DEVICE_IOS) Then%>
-	<span class="img_left"/>
+	<span class="imgSearch"/>
     <%End If%>
 <!--【右側】-->
 	<!--共通関数で閉じる(メニューに戻る)、ヘルプボタンを表示-->

@@ -46,7 +46,7 @@ $(function () {
 	});
 
 	//ƒ{ƒ^ƒ“‚Ì•\Ž¦
-	$('.img_left').show();
+	$('.imgSearch').show();
 
 	afChgOutputOrder()
 

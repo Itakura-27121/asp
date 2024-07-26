@@ -52,7 +52,7 @@ var jTenpoCd = $('#idTenpoSelector').val();
 	asSaveCookieData();
 
 	 //ボタン非表示
-	$('.img_left').hide();
+	$('.imgSearch').hide();
 	//検索画面非表示
 	if ($('#divKensaku').is(':visible')){
 		$('#imgSearchLayer').click();

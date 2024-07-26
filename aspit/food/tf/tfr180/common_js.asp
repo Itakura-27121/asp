@@ -43,7 +43,7 @@ function asExecute_CallBack(text, status) {
 	$("#Ajax_divWait").hide();
 
 	//ボタン表示
-	$(".img_left").show();
+	$(".imgSearch").show();
 
 	if (status == "success") {
 		// 通信成功
