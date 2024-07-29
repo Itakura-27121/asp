@@ -12,6 +12,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 14.9.24  No.14_030 アメイズ発注量制限対応 by 吉村
 '*              : Rev 15.1.5   No.14_040 新受発注対応 by 安田
 '*              : Rev 17.1.26  No.16_055 iOS10対応(ソフトウェアキーボード導入) by 藤本
+'*              : Rev 24.7.22  V2A9-856 iOS17・Android13対応（s-1248）by 高栁
 '************************************************************************
 
 Sub asHTMLMeisai_iphone
@@ -364,6 +365,7 @@ Sub asMakeMeisaiHTML_iPhone()
 '*              : Rev 14.2.14  棚卸未実施、発注数不正チェック機能追加 by tamura
 '*              : Rev 14.7.2   前回実行時刻の取得を追加 by 吉村
 '*              : Rev 15.1.5   No.14_040 新受発注対応 by 安田
+'*              : Rev 24.7.22  V2A9-856 iOS17・Android13対応（s-1248）by 高栁
 '************************************************************************
 	Dim xButtonNext
 	Dim xButtonBack
@@ -458,7 +460,7 @@ Call csCommonAjaxWaitHtml()
 	    </div>
 	</div>
 	<%'フッタ部%>
-	<div id="footer">
+	<div id="footer" style="padding-bottom:10px;">
 	    <table height="100%" width="97%">
 	    <tr>
 
