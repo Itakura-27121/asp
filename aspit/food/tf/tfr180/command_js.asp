@@ -5,6 +5,7 @@
 '*  機能概要　　　: コマンドボタンJavaScript関数を作成
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 12.12.3 新規作成 by 福岡
+'*                : Rev 24.7.26  V2A9-856 iOS17・Android13対応（s-1248）by 高栁
 '************************************************************************
 %>
 
@@ -16,6 +17,7 @@ Sub asJavaScript_Command()
 '*  引数　　　　: 無し
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.12.3 新規作成 by 福岡
+'*                : Rev 24.7.26  V2A9-856 iOS17・Android13対応（s-1248）by 高栁
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -50,7 +52,7 @@ var jTenpoCd = $('#idTenpoSelector').val();
 	asSaveCookieData();
 
 	 //ボタン非表示
-	$('#imgSearch').hide();
+	$('.imgSearch').hide();
 	//検索画面非表示
 	if ($('#divKensaku').is(':visible')){
 		$('#imgSearchLayer').click();

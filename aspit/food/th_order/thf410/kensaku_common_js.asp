@@ -11,6 +11,7 @@
 '*              : Rev 15.1.5   No.14_040 新受発注対応 by 安田
 '*              : Rev 17.1.26  No.16_055 iOS10対応(ダブルタップやピンチ操作での拡大操作を禁止) by 藤本
 '*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by 村山
+'*              : Rev 24.7.24  V2A9-856 iOS17・Android13対応（s-1248）by 高栁
 '************************************************************************
 
 Sub asJavaScript_PC()
@@ -81,6 +82,7 @@ Sub asJavaScript_iPadiPhone()
 '*              : Rev 15.1.5    No.14_040 新受発注対応 by 安田
 '*              : Rev 17.1.26  No.16_055 iOS10対応(ダブルタップやピンチ操作での拡大操作を禁止) by 藤本
 '*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by 村山
+'*              : Rev 24.7.24  V2A9-856 iOS17・Android13対応（s-1248）by 高栁
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -98,7 +100,7 @@ $(function () {
 		//部門リスト変更時、棚卸日を抽出
 		afGetOldTanaoroshibi();
 	})
-	
+	$(".tblPreviewBtn").addClass("nodisp");
 	$("#idHacchuBunruiSelector").prop("disabled", true)
 	afHattyuBunruiSyokiProcess();
 	
@@ -170,7 +172,7 @@ function afHattyuBunruiSyokiProcess() {
 			timer = true;			
 			//発注分類をロード
 			$("#idHacchuBunruiSelector").prop("disabled", false)
-			
+			$(".tblPreviewBtn").removeClass("nodisp");
 		} else {
 			//300ミリ秒後に関数()を呼び出す。ただし5回まで。
 			xCount = parseInt($("#hidCountHattyuBunruiSyokiProcess").val()) + 1;
@@ -180,6 +182,7 @@ function afHattyuBunruiSyokiProcess() {
 				agHacchuBunruiSelect_LoadFlag = false;
 				//発注分類をロード
 				$("#idHacchuBunruiSelector").prop("disabled", false)
+				$(".tblPreviewBtn").removeClass("nodisp");
 			} else {
 				setTimeout( function() {
 					afHattyuBunruiSyokiProcess();
