@@ -1,4 +1,4 @@
-<!-- Rev 18.10.3 MenuCategory_js.asp -->
+<!-- Rev 24.6.17 MenuCategory_js.asp -->
 <%
 Response.Charset = "Shift_JIS"
 %>
@@ -14,6 +14,7 @@ Sub asCategoryJavascript()
 '*  更新履歴    : Rev 11.4.25 新規作成 by 鈴木
 '*              : Rev 12.9.25 機能説明をステータスバーに表示する処理追加 by 鈴木
 '*              : Rev 18.10.3  No.18_033  日別メニュー別、時間帯別売上一覧の帳票(s-760)・PHP画面をポップアップする場合はPOSTでなくGET＆「popup=1」を追加 by 吉村
+'*              : Rev 24.6.17  V2A9-856 iOS17・Android13対応（s-1248） by 横尾
 '************************************************************************
 %>
 <script type="text/javascript">
@@ -35,7 +36,7 @@ $(function(){
 	// メニューボタンのマウスオーバー時処理
 	$(".MenuListArea_MenuButton").mouseover(function(){
 		// 背景画像を変更
-		$(this).css("background-image", "url('../common_t/images/button/PortalMenulist_On.gif')");
+		$(this).css("background-image", "url('<%= G_CON_IMG_BTN_PORTAL_MENU_LIST_ON%>')");
 		// ステータスバーへのコメント表示処理開始
 		agStatusMessage = $("hidden", this)[0].value;
 		agTimer = setInterval(afRefreshStatusMessage, 100);
@@ -43,7 +44,7 @@ $(function(){
     // メニューボタンのマウスアウト時処理
     $(".MenuListArea_MenuButton").mouseout(function(){
 		// 背景画像を変更
-		$(this).css("background-image", "url('../common_t/images/button/PortalMenulist.gif')");
+		$(this).css("background-image", "url('<%= G_CON_IMG_BTN_PORTAL_MENU_LIST%>')");
 		// ステータスバーへのコメント表示処理解除
 		clearInterval(agTimer);
 		window.status = '';

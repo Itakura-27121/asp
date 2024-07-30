@@ -1,4 +1,4 @@
-<!-- common.asp Rev 11.4.25-->
+<!-- common.asp Rev 24.6.17-->
 
 <%
 '************************************************************************
@@ -6,13 +6,17 @@
 '*  機能概要	: 共通処理を定義
 '*  備考		:
 '*  更新履歴	: Rev 11.4.25 新規作成 by 鈴木
+'*              : Rev 24.6.17 V2A9-856 iOS17・Android13対応（s-1248） by 横尾
 '************************************************************************
 	'■変数宣言
 	Const G_CON_IMG_BG_FOLDER     = "../common_t/images/background/"
 	Const G_CON_IMG_PORTAL_FOLDER = "../common_t/images/portal/"
 	Const G_CON_IMG_LOGO_FOLDER   = "../common_t/images/company_logo/"
 	Const G_CON_FILENM_ASPIT_LOGO  = "aspit.gif"
-	
+	Const G_CON_IMG_BTN_PORTAL_MENU_LIST = "../common_t/images/button/PortalMenulist.gif?20240617"
+	Const G_CON_IMG_BTN_PORTAL_MENU_LIST_ON = "../common_t/images/button/PortalMenulist_On.gif?20240617"
+	Const G_CONL_CSS_FRAME  = "ss_frame.css?20240617"
+
 %>
 
 

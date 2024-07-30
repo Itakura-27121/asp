@@ -28,9 +28,10 @@
 '*              : Rev 20.2.21 No.19_017  警告機能追加(s-939、s-1006) by 田中(瑞)
 '*              : Rev 20.5.28  No.112  テストデータ作成自動化 by 力久
 '*              : Rev 22.2.2 【保守対応】 No.327 新勤怠2018利用で勤怠ポータルから旧勤怠の勤怠入力に遷移制御追加(help-7454) by tamura
+'*              : Rev 24.6.17 V2A9-856 iOS17・Android13対応（s-1248） by 横尾
 '************************************************************************
 %>
-<!-- Rev 22.2.2 meisai_Ajax_Calendar.asp -->
+<!-- Rev 24.6.17 meisai_Ajax_Calendar.asp -->
 <%
     Const P_CON_JIKAN_HYOJI_10SHIN = 1      '時間表示方法(10進(99.99)表示)
     Const P_CON_JIKAN_HYOJI_60SHIN = 2      '時間表示方法(60進(00:00)表示)
@@ -244,7 +245,7 @@
 			apSettingTbl(0 , 0) = "1"
 			apSettingTbl(1 , 0) = "2"
 			apSettingTbl(2 , 0) = "error.gif"
-			apSettingTbl(3 , 0) = "warning.gif"
+			apSettingTbl(3 , 0) = P_CON_IMG_WARNING
 			apSettingTbl(4 , 0) = ""
 	End Select
 	'遷移先URLが現在のデバイスで利用可能かどうかチェック
