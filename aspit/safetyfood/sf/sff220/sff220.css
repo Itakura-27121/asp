@@ -1,3 +1,8 @@
+/**
+ * ファイル名  : ss_sff220.css
+ *
+ * @version （更新履歴）:Rev 24.06.17 V2A9-856 iOS17・Android13対応 by メーダーヴィ
+ */
 body {
 	background: url(null) fixed;
 }
@@ -35,7 +40,7 @@ body {
 }
 #idAjaxWaitBlock {
 	z-index:50;
-	position:absolute;
+	position:fixed;
 	top:0px; left:0px;
 	width:100%;
 	height:100%;
@@ -47,7 +52,7 @@ body {
 }
 #idAjaxWaitBlockIFrame {
 	z-index:50;
-	position:absolute;
+	position:fixed;
 	top:0px; left:0px;
 	width:100%;
 	height:100%;
