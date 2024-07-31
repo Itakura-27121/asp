@@ -177,7 +177,7 @@ End If
 %>
 <link rel="StyleSheet" type="text/css" href="<%= SF_CSS%>">
 <%If cfEqDeviceType(G_CON_DEVICE_ANDROID) Then%>
-<link rel="StyleSheet" type="text/css" href="../sff050/ss_sff050_androidTablet.css?20161006">
+<link rel="StyleSheet" type="text/css" href="../sff050/ss_sff050_androidTablet.css?20240731">
 <%Else%>
 <link rel="StyleSheet" type="text/css" href="../sff050/ss_sff050.css?20220106">
 <%End If%>
