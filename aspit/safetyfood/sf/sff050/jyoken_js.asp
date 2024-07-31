@@ -1,4 +1,4 @@
-<!-- Rev16.9.26 jyoken_js.asp -->
+<!-- Rev 24.7.31 jyoken_js.asp -->
 <%
 Response.Charset = "Shift_JIS"
 %>
@@ -18,6 +18,7 @@ Sub asCreateJavascriptHtml_Jyoken()
 '*              : Rev 16.9.26  No.16_037 国分商品検索画面改修 表示順に「指定コード順(該当無し表示)」追加 by 末永
 '*              : Rev 16.11.16 No.16_037 国分商品検索画面改修(クッキー保存の追加・検索条件日付関連の修正) by 藤本
 '*              : Rev 17.11.13 No.17_065 商品情報検索システム改修_2次(hidCommandInitFlagを追加) by 矢俣
+'*              : Rev 24.7.31  V2A9-856 iOS17・Android13対応（s-1248）  by 堺
 '************************************************************************
 
 	'エラー発生時はJavascriptを読み込まない
@@ -658,6 +659,31 @@ function afChkInputCodeCount() {
     return true;
 }
 
+<%
+'************************************************************************
+'*  Javascript関数名: asjSetCalender
+'*  機能概要        : カレンダーボタン押下時処理
+'*  引数            : vIdName：カレンダーIDの固有名部分
+'*                  : vName：カレンダー名称
+'*                  : vCallBackFnc：日付選択時に実行する関数
+'*  備考            :
+'*  更新履歴        : Rev 24.7.31 V2A9-856 iOS17・Android13対応（s-1248） 新規作成 by 堺
+'************************************************************************
+%>
+function asjSetCalender(vIdName, vName, vCallBackFnc) {
+    var xTop;
+    var xLeft;
+    xTop = $("#idCalender"+vIdName).position().top - 100;
+    xLeft = 400;
+    <%	If cfEqDeviceType(G_CON_DEVICE_PC) Then %>
+    csSetCalender("txt"+vIdName+"Year", "sel"+vIdName+"Month", "sel"+vIdName+"Day", vName, "", vCallBackFnc, "0", "9999", xTop, xLeft);
+    <%	Else %>
+    csSetCalender("txt"+vIdName+"Year", "sel"+vIdName+"Month", "sel"+vIdName+"Day", vName, "", vCallBackFnc, "0", "9999", 0, 0);
+    agTopPosition = xTop;
+    agLeftPosition = xLeft
+    csSetPosition();
+    <%	End If %>
+}
 // -->
 </script>
 <%

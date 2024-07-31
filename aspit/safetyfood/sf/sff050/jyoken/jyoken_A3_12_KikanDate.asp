@@ -1,4 +1,4 @@
-<!-- Rev 20.1.20 jyoken_A3_12_KikanDate.asp -->
+<!-- Rev 24.7.31 jyoken_A3_12_KikanDate.asp -->
 <%
 Response.Charset = "Shift_JIS"
 
@@ -76,6 +76,7 @@ End Function
 '*  備考        :
 '*  更新履歴    : Rev 16.11.16 No.16_037 国分商品検索画面改修(新規作成) by 藤本 
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 24.7.31  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 Sub asCreateHtml_JyokenInput_KikanDate()
 	Dim xIdx
@@ -97,7 +98,7 @@ Sub asCreateHtml_JyokenInput_KikanDate()
 	        <%Next%>
         </select>日
         <font id="idKikanDateFromYoubi"></font>&nbsp;
-        <img id="idCalenderKikanDateFrom" src="<%= G_CON_IMG_CALENDER%>" class="img_button imgCalender" alt="カレンダーを表示します" onclick="csSetCalender('txtKikanDateFromYear', 'selKikanDateFromMonth', 'selKikanDateFromDay', '期間From', '', cfGetYoubi_KikanDateFrom, '0', '9999', $(this).position().top-100, 400);">
+        <img id="idCalenderKikanDateFrom" src="<%= G_CON_IMG_CALENDER%>" class="img_button imgCalender" alt="カレンダーを表示します" onclick="asjSetCalender('KikanDateFrom', '期間From', cfGetYoubi_KikanDateFrom);">
 　        ～　
         <input type="text" name="txtKikanDateToYear" id="txtKikanDateToYear" class="txtNum4" maxlength="4" value="" onchange="cfGetYoubi_KikanDateTo();">年
         <select name="selKikanDateToMonth" id="selKikanDateToMonth" onchange="cfGetYoubi_KikanDateTo();">
@@ -113,7 +114,7 @@ Sub asCreateHtml_JyokenInput_KikanDate()
 	        <%Next%>
         </select>日
         <font id="idKikanDateToYoubi"></font>&nbsp;
-        <img id="idCalenderKikanDateTo" src="<%= G_CON_IMG_CALENDER%>" class="img_button imgCalender" alt="カレンダーを表示します" onclick="csSetCalender('txtKikanDateToYear', 'selKikanDateToMonth', 'selKikanDateToDay', '期間To', '', cfGetYoubi_KikanDateTo, '0', '9999', $(this).position().top-100, 400);">
+        <img id="idCalenderKikanDateTo" src="<%= G_CON_IMG_CALENDER%>" class="img_button imgCalender" alt="カレンダーを表示します" onclick="asjSetCalender('KikanDateTo', '期間To', cfGetYoubi_KikanDateTo);">
     </td>
 </tr>
 <tr>

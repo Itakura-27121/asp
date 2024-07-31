@@ -1,4 +1,4 @@
-<!-- Rev 20.1.20 jyoken_A1_12_KijyunDate.asp -->
+<!-- Rev 24.7.31 jyoken_A1_12_KijyunDate.asp -->
 <%
 Response.Charset = "Shift_JIS"
 
@@ -44,7 +44,7 @@ Sub asCreateHtml_JyokenInput_KijyunDate()
 	<%Next%>
 </select>日
 <font id="idKijyunYoubi"></font>&nbsp;
-<img id="idCalenderKijyun" src="<%= G_CON_IMG_CALENDER%>" class="img_button imgCalender" alt="カレンダーを表示します" onclick="csSetCalender('txtKijyunYear', 'selKijyunMonth', 'selKijyunDay', '基準日', '', cfGetYoubi_Kijyun, '0', '9999', $(this).position().top-100, 400);">
+<img id="idCalenderKijyun" src="<%= G_CON_IMG_CALENDER%>" class="img_button imgCalender" alt="カレンダーを表示します" onclick="asjSetCalender('Kijyun', '基準日', cfGetYoubi_Kijyun);">
 <%
 End Sub
 %>
