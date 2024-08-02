@@ -342,3 +342,7 @@ span.vertical_align_top label {
 {
     height:20px;
 }
+
+.divHeader table {
+    width: 100%;
+}

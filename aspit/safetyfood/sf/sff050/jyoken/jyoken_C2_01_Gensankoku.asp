@@ -1,4 +1,4 @@
-<!-- Rev 13.9.26 jyoken_C2_01_Gensankoku.asp -->
+<!-- Rev 24.7.31 jyoken_C2_01_Gensankoku.asp -->
 <%
 Response.Charset = "Shift_JIS"
 
@@ -122,7 +122,10 @@ $(function(){
 	})
 	// セレクトボックス項目削除処理
 	$("*[name=imgClearGensanList]").click(function(){
-		$("#selGensankoku").children(":selected").remove();
+		$("#selGensankoku option:selected").each(function(index, ele) {
+			ele.selected = false;
+			ele.remove();
+		});
 	})
 	// ブロックのクリアボタン押下時処理
 	$("*[name=imgClear_C]").click(function(){
