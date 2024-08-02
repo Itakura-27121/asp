@@ -5,6 +5,7 @@
  *  更新履歴    : Rev 16.3.25  新規作成 by 吉村
  *              : Rev 16.7.6   ＋/－ボタンを－ボタンに修正 by 末永
  *              : Rev 16.11.29 overwritableフラグの解除漏れを修正・桁数をキャッシュしないように修正 by 吉村
+ *              : Rev 24.8.2  V2A9-856 iOS17・Android13対応（s-1248）by 高栁
  ************************************************************************/
 
 
@@ -169,7 +170,7 @@ function InputNumber() {
 					var $divInputNumber = $("#divInputNumber");
 					var xCss = {};
 					if (xTop == 0) {
-						xCss["top"] = "50%";
+					    xCss["top"] = window.parent.screen.height / 2 + "px";
 						xCss["margin-top"] = ($("body").scrollTop() - ($divInputNumber.height() / 2)) + "px";
 					}
 					if (xLeft == 0) {

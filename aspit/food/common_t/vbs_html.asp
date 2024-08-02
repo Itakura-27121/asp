@@ -1,4 +1,4 @@
-<!-- Rev 23.4.26 vbs_html.asp -->
+<!-- Rev 24.8.2 vbs_html.asp -->
 <%
 '************************************************************************
 '*  ファイル名  : vbs_html.asp
@@ -49,6 +49,7 @@
 '*              : Rev 21.12.24 No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '*              : Rev 23.3.9  V2A9-419 iOS16・Android12対応(s-1161)  by 川上
 '*              : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 吉村
+'*              : Rev 24.8.2  V2A9-856 iOS17・Android13対応（s-1248）by 高栁
 '************************************************************************
 
 'jQueryのバージョン指定用定数(vbs_const.aspから移動)
@@ -238,7 +239,7 @@ Sub csIncludeCommonJavaScriptHtml_MainByProcId(ByVal vCommonT, ByVal vVersionFor
 <%	End If %>
 <%  If cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Or cfEqDeviceType(G_CON_DEVICE_TABLET) Then %>
 <%      If vVersionForJQuery = G_CON_VERSION4JQUERY_OLD Then %>
-<script type="text/javascript" src="../../../food/common_t/js_input_number_ie5.js?20161129a"></script>
+<script type="text/javascript" src="../../../food/common_t/js_input_number_ie5.js?20240802a"></script>
 <%      Else %>
 <script type="text/javascript" src="../../../food/common_t/js_input_number.js?20170208a"></script>
 <%      End If %>
