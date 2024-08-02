@@ -1,4 +1,4 @@
-<!-- Rev 24.8.2 vbs_html.asp -->
+<!-- Rev 24.7.25 vbs_html.asp -->
 <%
 '************************************************************************
 '*  ファイル名  : vbs_html.asp
@@ -50,6 +50,7 @@
 '*              : Rev 23.3.9  V2A9-419 iOS16・Android12対応(s-1161)  by 川上
 '*              : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 吉村
 '*              : Rev 24.8.2  V2A9-856 iOS17・Android13対応（s-1248）by 高栁
+'*              : Rev 24.7.25  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 
 'jQueryのバージョン指定用定数(vbs_const.aspから移動)
@@ -245,7 +246,7 @@ Sub csIncludeCommonJavaScriptHtml_MainByProcId(ByVal vCommonT, ByVal vVersionFor
 <%      End If %>
 <%  End If %>
 <script type="text/javascript" src="../../../food/common_t/js_check.js?20230309b"></script>
-<script type="text/javascript" src="../../../food/common_t/js_common.js?20230426"></script>
+<script type="text/javascript" src="../../../food/common_t/js_common.js?20240725"></script>
 <%  If agCookieType = G_CON_COOKIE_FIXKEY Then %>
 <script type="text/javascript" src="../../../food/common_t/js_common_Cookie.js"></script>
 <%  End If %>
@@ -353,15 +354,12 @@ Sub csCommonDivHtml()
 '*              : Rev 13.10.29 項目説明用DIVを追加 by 吉村
 '*              : Rev 15.3.6   モバイルデバイス向けに数値入力表示DIVを追加 by 吉村
 '*              : Rev 21.10.27 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-3 by 吉村
+'*              : Rev 24.7.25  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 %>
 <%'ポップアップ表示時操作ブロック%>
 <div id="idPopupBackgroundWrapper" class="PopupBackgroundWrapper">&nbsp;
 </div>
-<%If cfEqDeviceType(G_CON_DEVICE_PC) Then%>
-<iframe src="../../../food/common_t/vbs_null.asp" id="idPopupBackgroundIFrame" class="PopupBackgroundIFrame">
-</iframe>
-<%End If%>
 
 <%'カレンダー表示%>
 <div id="divCalender" class="PopupWrapper" style="width:350px; top:0px; left:0px; background-color:white;">
@@ -394,22 +392,15 @@ Sub csCommonDivHtmlSecond()
 '*              : Rev 15.3.6   モバイルデバイス向けに数値入力表示DIVを追加 by 吉村
 '*              : Rev 17.3.29  案件No.16_074による銀行・銀行支店セレクト追加対応・idPopupBackgroundWrapperThirdを追加 by 吉村
 '*              : Rev 21.10.27 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-3 by 吉村
+'*              : Rev 24.7.25  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 %>
 <%'ポップアップ表示時操作ブロック%>
 <div id="idPopupBackgroundWrapper" class="PopupBackgroundWrapper">&nbsp;
 </div>
-<%If cfEqDeviceType(G_CON_DEVICE_PC) Then%>
-<iframe src="../../../food/common_t/vbs_null.asp" id="idPopupBackgroundIFrame" class="PopupBackgroundIFrame">
-</iframe>
-<%End If%>
 <%'ポップアップ表示時操作ブロック%>
 <div id="idPopupBackgroundWrapperSecond" class="PopupBackgroundWrapperSecond">&nbsp;
 </div>
-<%If cfEqDeviceType(G_CON_DEVICE_PC) Then%>
-<iframe src="../../../food/common_t/vbs_null.asp" id="idPopupBackgroundIFrameSecond" class="PopupBackgroundIFrameSecond">
-</iframe>
-<%End If%>
 <%'ポップアップ表示時操作ブロック%>
 <div id="idPopupBackgroundWrapperThird" class="PopupBackgroundWrapperThird">&nbsp;
 </div>

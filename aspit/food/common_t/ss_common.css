@@ -8,6 +8,7 @@
  *
  * @version  Rev 21.10.27 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
  * @version  Rev 21.12.20 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
+ * @version  Rev 24.7.25  V2A9-856 iOS17・Android13対応（s-1248） by 堺
  *
  ************************************************************************/
 /*
@@ -89,30 +90,14 @@ ul, ol, li {
 
 /* **********************************************************************
  疑似ポップアップ用クラス（１番目・２番目）
-    PopupBackgroundIFrame        : IE6のバグ対応IFrame用クラス ※廃止予定
     PopupBackgroundWrapper       : ポップアップ時背景のラッパー
     PopupWrapper                 : ポップアップのラッパー
     PopupCloser                  : ポップアップを閉じるオブジェクト
-    PopupBackgroundIFrameSecond  : 二重目のIE6のバグ対応IFrame用クラス ※廃止予定
     PopupBackgroundWrapperSecond : 二重目のポップアップ時背景のラッパー
     PopupWrapperSecond           : 二重目のポップアップのラッパー
     PopupCloserSecond            : 二重目のポップアップを閉じるオブジェクト
     PopupBackgroundWrapperThird  : 三番目のポップアップ時背景のラッパー（※IE=Edge対応の画面でのみ使用可能）
 */
-
-/* IE6のバグ対応IFrame用クラス */
-.PopupBackgroundIFrame {
-	z-index:10;
-	position:absolute;
-	top:0px; left:0px;
-	width:100%;
-	height:100%;
-	display:none;
-	background-color:black;
-	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
-	filter:alpha( opacity=0 );			/*IE7以前用*/
-	opacity:0;							/*IE以外用*/
-}
 
 /* ポップアップ時背景のラッパー */
 .PopupBackgroundWrapper {
@@ -140,20 +125,6 @@ ul, ol, li {
 
 /* ポップアップを閉じるオブジェクト */
 .PopupCloser {
-}
-
-/* 二重目のIE6のバグ対応IFrame用クラス */
-.PopupBackgroundIFrameSecond {
-	z-index:20;
-	position:absolute;
-	top:0px; left:0px;
-	width:100%;
-	height:100%;
-	display:none;
-	background-color:black;
-	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
-	filter:alpha( opacity=0 );			/*IE7以前用*/
-	opacity:0;							/*IE以外用*/
 }
 
 /* 二重目のポップアップ時背景のラッパー */

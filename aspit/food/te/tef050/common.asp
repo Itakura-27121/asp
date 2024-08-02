@@ -7,6 +7,7 @@
 '*  更新履歴　　　: Rev 12.8.17 新規作成 by 神田
 '*				  : Rev 14.10.29 勤怠シフト改善３次対応：期間シフト入力帳票出力機能を追加 by森川
 '*              　: Rev 21.7.16  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
+'*                : Rev 24.7.25  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 %>
 
@@ -48,16 +49,13 @@ Sub asMakeDivHtmlSecond()
 '*  引数		: 無し
 '*  備考		: 
 '*  更新履歴	: Rev 12.8.17 新規作成 by 神田
+'*              : Rev 24.7.25 V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 %>
 
 <%'ポップアップ表示時操作ブロック%>
 <div id="idPopupBackgroundWrapperSecond" class="PopupBackgroundWrapperSecond">&nbsp;
 </div>
-<%If cfEqDeviceType(G_CON_DEVICE_PC) Then%>
-<iframe src="../..../food/common_t/vbs_null.asp" id="idPopupBackgroundIFrameSecond" class="PopupBackgroundIFrameSecond">
-</iframe>
-<%End If%>
 
 <%
 End Sub

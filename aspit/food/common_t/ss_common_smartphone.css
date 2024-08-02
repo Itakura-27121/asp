@@ -16,6 +16,7 @@
 '*                  : Rev 20.1.22  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '*                  : Rev 20.2.5   No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '*                  : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
+'*                  : Rev 24.7.25  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************/
 /*
  基本タグ関連
@@ -55,11 +56,9 @@ ul, ol, li {
 
 /* **********************************************************************
  疑似ポップアップ用クラス（１番目・２番目）
-    PopupBackgroundIFrame        : IE6のバグ対応IFrame用クラス ※廃止予定
     PopupBackgroundWrapper       : ポップアップ時背景のラッパー
     PopupWrapper                 : ポップアップのラッパー
     PopupCloser                  : ポップアップを閉じるオブジェクト
-    PopupBackgroundIFrameSecond  : 二重目のIE6のバグ対応IFrame用クラス ※廃止予定
     PopupBackgroundWrapperSecond : 二重目のポップアップ時背景のラッパー
     PopupWrapperSecond           : 二重目のポップアップのラッパー
     PopupCloserSecond            : 二重目のポップアップを閉じるオブジェクト
