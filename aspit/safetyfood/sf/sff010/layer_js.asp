@@ -1,4 +1,4 @@
-<!-- Rev13.9.18 layer_js.asp -->
+<!-- Rev24.7.25 layer_js.asp -->
 <%
 Response.Charset = "Shift_JIS"
 %>
@@ -12,6 +12,7 @@ Sub asCreateJavascriptHtml_ItemPopupLayer()
 '*  引数		: 無し
 '*  備考		: 
 '*  更新履歴	: Rev11.10.11 新規作成 by 土井
+'*              : Rev 24.7.25 V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 %>
 <script type="text/javascript">
@@ -27,9 +28,6 @@ function afOpenPopupItemLayer() {
 	// 表示切替
 	$("#idKomokuLayer").show();
 	$(".PopupBackgroundWrapper").show();
-	if ($(".PopupBackgroundIFrame").size != 0) {
-		$(".PopupBackgroundIFrame").css("display", "block");
-	}
 	//画面ｻｲｽﾞを設定
 	csSetPopupSize();
 }

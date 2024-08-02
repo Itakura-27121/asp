@@ -14,6 +14,7 @@
 '*                  : Rev 17.9.5   障害対応・ss_common.cssのRev 17.3.29の検索レイヤ用CSSを追加 by 吉村
 '*                  : Rev 19.10.25 タブレットでの説明レイヤの赤枠がはみ出ていたレイアウトバグの修正 by 小川
 '*                  : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） bodyに「-webkit-text-size-adjust: none」追加 by 川村
+ *                  : Rev 24.7.25  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************/
 /*
  基本タグ関連
@@ -72,30 +73,14 @@ ul, ol, li {
 
 /* **********************************************************************
  疑似ポップアップ用クラス（１番目・２番目）
-    PopupBackgroundIFrame        : IE6のバグ対応IFrame用クラス ※廃止予定
     PopupBackgroundWrapper       : ポップアップ時背景のラッパー
     PopupWrapper                 : ポップアップのラッパー
     PopupCloser                  : ポップアップを閉じるオブジェクト
-    PopupBackgroundIFrameSecond  : 二重目のIE6のバグ対応IFrame用クラス ※廃止予定
     PopupBackgroundWrapperSecond : 二重目のポップアップ時背景のラッパー
     PopupWrapperSecond           : 二重目のポップアップのラッパー
     PopupCloserSecond            : 二重目のポップアップを閉じるオブジェクト
     PopupBackgroundWrapperThird  : 三番目のポップアップ時背景のラッパー（※IE=Edge対応の画面でのみ使用可能）
 */
-
-/* IE6のバグ対応IFrame用クラス */
-.PopupBackgroundIFrame {
-	z-index:10;
-	position:absolute;
-	top:0px; left:0px;
-	width:100%;
-	height:100%;
-	display:none;
-	background-color:black;
-	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
-	filter:alpha( opacity=0 );			/*IE7以前用*/
-	opacity:0;							/*IE以外用*/
-}
 
 /* ポップアップ時背景のラッパー */
 .PopupBackgroundWrapper {
@@ -124,20 +109,6 @@ ul, ol, li {
 
 /* ポップアップを閉じるオブジェクト */
 .PopupCloser {
-}
-
-/* 二重目のIE6のバグ対応IFrame用クラス */
-.PopupBackgroundIFrameSecond {
-	z-index:20;
-	position:absolute;
-	top:0px; left:0px;
-	width:100%;
-	height:100%;
-	display:none;
-	background-color:black;
-	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
-	filter:alpha( opacity=0 );			/*IE7以前用*/
-	opacity:0;							/*IE以外用*/
 }
 
 /* 二重目のポップアップ時背景のラッパー */

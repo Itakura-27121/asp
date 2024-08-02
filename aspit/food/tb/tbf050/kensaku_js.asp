@@ -8,6 +8,7 @@
 '*  　　　  　　　: Rev 15.9.1 店舗ごとに部署作成・時間表記対応 by 江崎
 '*	              : Rev 15.11.13   No15-053 勤怠強制更新 by 力久
 '*	              : Rev 17.8.17   No17-043 エラーデータ検索時の対象期間項目修正 by 松尾
+'*                : Rev 24.7.25   V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 %>
 
@@ -22,6 +23,7 @@ Sub asKensakuJavaScript()
 '*  　　　  　　　: Rev 15.9.1 店舗ごとに部署作成・時間表記対応 by 江崎
 '*	              : Rev 15.11.13   No15-053 勤怠強制更新 by 力久
 '*	              : Rev 17.8.17   No17-043 エラーデータ検索時における処理の修正 by 松尾
+'*                : Rev 24.7.25   V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -506,14 +508,12 @@ function asCommandUpdate(vFlg){
     //ｺﾏﾝﾄﾞﾎﾞﾀﾝ非表示
 	asDisplayCommand(0,1,0);
 	$(".PopupBackgroundWrapper").show();
-	$(".PopupBackgroundIFrame").show();
 
 	//更新処理
 	if(afCheck(vFlg)==false){
 		asDisplayCommand(1,1,1);
 		//背景色変更
 		$(".PopupBackgroundWrapper").hide();
-		$(".PopupBackgroundIFrame").hide();
 	}else{
 		//Waite画像表示
 		var jTop = ($("body").height() - $("#divUpdateWait").height()) / 2;

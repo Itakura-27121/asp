@@ -7,6 +7,7 @@
  * 改修時の変更ファイル検出用（リリース済のものは時々消すこと）
  *
  * @version  Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 吉村
+ * @version  Rev 24.7.25  V2A9-856 iOS17・Android13対応（s-1248） by 堺
  *
  ************************************************************************/
 
@@ -404,10 +405,6 @@ function cfOpenPopup(xPopupId, xTop, xLeft) {
     // 表示切替
     $("#" + xPopupId).show();
     $(".PopupBackgroundWrapper").show();
-    if ($(".PopupBackgroundIFrame").size != 0) {
-        // $(".PopupBackgroundIFrame").show();
-        $(".PopupBackgroundIFrame").css("display", "block");
-    }
     //画面ｻｲｽﾞを設定
     csSetPopupSize();
 
@@ -466,11 +463,6 @@ function cfClosePopup() {
     $(".PopupBackgroundWrapper").css("height","100%");
     $(".PopupBackgroundWrapper").css("width","100%");
     $(".PopupBackgroundWrapper").hide();
-    if ($(".PopupBackgroundIFrame").size != 0) {
-        $(".PopupBackgroundIFrame").css("height","100%");
-        $(".PopupBackgroundIFrame").css("width","100%");
-        $(".PopupBackgroundIFrame").hide();
-    }
     if (cfEqDeviceType(G_CON_DEVICE_ANDROID_PHONE)){
         //Android SmartPhone の場合のみ
         //ｾﾚｸﾄﾎﾞｯｸｽ無効化をﾘｾｯﾄ
@@ -545,10 +537,6 @@ function cfOpenPopupSecond(xPopupId, xTop, xLeft) {
     // 表示切替
     $("#" + xPopupId).show();
     $(".PopupBackgroundWrapperSecond").show();
-    if ($(".PopupBackgroundIFrameSecond").size != 0) {
-        // $(".PopupBackgroundIFrameSecond").show();
-        $(".PopupBackgroundIFrameSecond").css("display", "block");
-    }
     //画面ｻｲｽﾞを設定
     csSetPopupSizeSecond();
     
@@ -577,11 +565,6 @@ function cfClosePopupSecond() {
     $(".PopupBackgroundWrapperSecond").css("height","100%");
     $(".PopupBackgroundWrapperSecond").css("width","100%");
     $(".PopupBackgroundWrapperSecond").hide();
-    if ($(".PopupBackgroundIFrameSecond").size != 0) {
-        $(".PopupBackgroundIFrameSecond").css("height","100%");
-        $(".PopupBackgroundIFrameSecond").css("width","100%");
-        $(".PopupBackgroundIFrameSecond").hide();
-    }
     if (cfEqDeviceType(G_CON_DEVICE_ANDROID_PHONE)){
         //Android SmartPhone の場合のみ
         //ｾﾚｸﾄﾎﾞｯｸｽ無効化をﾘｾｯﾄ
@@ -626,14 +609,8 @@ function csSetPopupSize() {
         if ($(".PopupBackgroundWrapper").size != 0 && $(".PopupBackgroundWrapper").css("display") === "block") {
             $(".PopupBackgroundWrapper").css({"height":xHeight, "width":xWidth});
         }
-        if ($(".PopupBackgroundIFrame").size != 0 && $(".PopupBackgroundIFrame").css("display") === "block") {
-            $(".PopupBackgroundIFrame").css({"height":xHeight, "width":xWidth});
-        }
         if ($(".PopupBackgroundWrapperSecond").size != 0 && $(".PopupBackgroundWrapperSecond").css("display") === "block") {
             $(".PopupBackgroundWrapperSecond").css({"height":xHeight, "width":xWidth});
-        }
-        if ($(".PopupBackgroundIFrameSecond").size != 0 && $(".PopupBackgroundIFrameSecond").css("display") === "block") {
-            $(".PopupBackgroundIFrameSecond").css({"height":xHeight, "width":xWidth});
         }
         if ($(".PopupBackgroundWrapperThird").size != 0 && $(".PopupBackgroundWrapperThird").css("display") === "block") {
             $(".PopupBackgroundWrapperThird").css({"height":xHeight, "width":xWidth});

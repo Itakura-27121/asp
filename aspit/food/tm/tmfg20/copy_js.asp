@@ -6,6 +6,7 @@
 '*  更新履歴　: Rev 11.10.15 新規作成 by 吉村
 '*          　: Rev 13.10.11 複写元店舗ｺｰﾄﾞを引数に追加 by 土井
 '*            : Rev 18.9.26 【保守対応】タイムアウトエラー対応(help-3166) by tamura
+'*            : Rev 24.7.25 V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 '************************************************************************
 ' 定数定義
@@ -26,6 +27,7 @@ Sub asCreateJavascriptForCopy()
 '*  引数　　　: 無し
 '*	備考	  :
 '*	更新履歴  : Rev11.10.15 新規作成 by 吉村
+'*            : Rev 24.7.25 V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 
 %>
@@ -67,9 +69,6 @@ $(function() {
 		$("#divKensakuReset").show();
 		asIntialize();
 		//$(".PopupBackgroundWrapper").css("height", document.body.clientHeight);
-		///if ($(".PopupBackgroundIFrame").size != 0) {
-		//	$(".PopupBackgroundIFrame").css("height", document.body.clientHeight);
-		//}
 		//csSetPopupSize();
 	});
 

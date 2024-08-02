@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.7.26  No.17_042  ソフメリ発注データ取込時のキー項目 by 力久
 '*              : Rev 17.10.4  No.17_060 ソフメリ連携利用時の発注入力画面の検索条件追加(s-749) by 吉村
 '*              : Rev 21.12.9  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
+'*              : Rev 24.7.25  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 
 
@@ -928,6 +929,7 @@ var apdetailLayer_DecimalHacchu = 0;
 '*  引数        : 無し
 '*  備考        : thisは設定ボタン
 '*  更新履歴    : Rev 16.5.11  No.16_007 ホンダ開発 新規作成 by 吉村
+'*              : Rev 24.7.25  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 %>
 function asShowDetailLayer() {
@@ -969,7 +971,7 @@ function asShowDetailLayer() {
             <%' レイヤ非表示確認処理の設定 '%>
             apModifiedDetailLayer = false;
             cfConfirmClosePopup = function() {
-                if ($(".PopupBackgroundIFrameSecond").css("display") == "none") {
+                if ($(".PopupBackgroundWrapperSecond").css("display") == "none") {
                     if (apModifiedDetailLayer) {
                         if (!confirm(MSG_COMF010)) {
                             return false;

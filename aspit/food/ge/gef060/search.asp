@@ -18,6 +18,7 @@
 '*              : 2007/02/15 Rev6.2.16 新勤怠対応 by 安倍
 '*              : Rev 11.10.4 警告条件・休憩などを追加 by 神田
 '*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4のみ修正 by 吉村
+'*              : Rev 24.7.25  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 %>
 
@@ -68,22 +69,6 @@
 history.forward();
 -->
 </script>
-<style type="text/css">
-<!-- 
-.PopupBackgroundIFrame {
-	z-index:10;
-	position:absolute;
-	top:0px; left:0px;
-	width:100%;
-	height:100%;
-	display:none;
-	background-color:black;
-	-ms-filter:'alpha( opacity=0 )';	/*IE8以降用*/
-	filter:alpha( opacity=0 );			/*IE7以前用*/
-	opacity:0;							/*IE以外用*/
-}
--->
-</style>
 
 <%'JavaScript関数の書出し
 'Call asMakeJavaScript()
@@ -170,6 +155,7 @@ Sub asMakeHtml()
 '*  引数　　　: 無し
 '*  備考　　　:
 '*  更新履歴　: Rev 11.10.4 ﾃﾞｰﾀ取得処理とHTML書出し処理を分割 by 神田
+'*            : Rev 24.7.25 V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 Const CON_SHUKKIN  = 1	'出勤時間まるめ(1分)
 Const CON_REST     = 1	'休憩時間まるめ(1分)
@@ -184,8 +170,6 @@ Const CON_KIRISUTE = 1	'Toは切捨て
 </div>
 <div id="divCalender" height="100%" class="PopupWrapper" align="center" style="display:none; width:350px; z-index:12;position:absolute; top:0px; background-color:white;">
 </div>
-<iframe src="../..../food/common_t/vbs_null.asp" id="idPopupBackgroundIFrame" class="PopupBackgroundIFrame">
-</iframe>
 
 	<table width="410px" border="1" cellspacing="1" cellpadding="1" 
 		bordercolor	="<% = GE_TABLE_BORDERCOLOR %>" bordercolordark	="<% = GE_TABLE_BORDERCOLORDARK %>" bordercolorlight="<% = GE_TABLE_BORDERCOLORLIGHT %>">
