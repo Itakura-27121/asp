@@ -72,7 +72,7 @@ Sub asErrorHtmlFrame()
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
-<link rel="StyleSheet" type="text/css" href="ss_frame.css">
+<link rel="StyleSheet" type="text/css" href="<%= G_CONL_CSS_FRAME%>">
 <script Language="JavaScript">
 <!--
 // ブラウザの戻るボタンを無効化

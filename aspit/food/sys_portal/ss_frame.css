@@ -154,7 +154,7 @@
 
 /* 機能メニューボタン */
 .MenuListArea_MenuButton {
-	background-image:url("../common_t/images/button/PortalMenulist.gif");
+	background-image:url("../common_t/images/button/PortalMenulist.gif?20240617");
 	width:200px;	/* ←ボタン画像ファイルと合わせる */
 	height:35px;	/* ←ボタン画像ファイルと合わせる */
 	margin:5px 5px 5px 5px;

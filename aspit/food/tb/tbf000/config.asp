@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴	: Rev 12.9.4 新規作成　by 高木
 '*				: Rev 16.10.6 No.16_050 売上カレンダーコメント入力数の拡大対応 by 力久
 '*              : Rev 18.7.20  No.18_014 勤怠応援エラー表示フラグ削除 by 松尾み
+'*              : Rev 24.6.17  V2A9-856 iOS17・Android13対応（s-1248） by 横尾
 '************************************************************************
 	'■定数宣言
     'A_日別ｺﾒﾝﾄF
@@ -93,7 +94,7 @@ Function afGetSettingData()
 		apintConfig_DispItem1       = 1
 		apintConfig_DispItem2       = 2
 		apstrConfig_ImgKOError      = "error.gif"
-		apstrConfig_ImgWarning      = "warning.gif"
+		apstrConfig_ImgWarning      = P_CON_IMG_WARNING
 		apstrConfig_WarningFlg      = 0
 		apstrConfig_CalendarLinkID	= ""
 	Case SQL_SUCCESS
