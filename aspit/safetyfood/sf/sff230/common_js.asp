@@ -1,4 +1,4 @@
-<!-- Rev12.11.6 common_js.asp -->
+<!-- Rev24.8.5 common_js.asp -->
 <%
 Response.Charset = "Shift_JIS"
 %>
@@ -11,6 +11,7 @@ Sub asCreateJavascriptHtml_Common()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 12.11.6 新規作成 by 神田
+'*              : Rev 24.8.5  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 
 	'エラー発生時はJavascriptを読み込まない
