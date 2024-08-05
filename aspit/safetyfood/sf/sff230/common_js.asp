@@ -46,7 +46,8 @@ function afAjaxWaitShow() {
 	$("#imgAjaxWait").show();
 	$("#idAjaxWaitBlock").show();
 	//$("#idAjaxWaitBlockIFrame").show(); ←https環境で警告が出るため表示切替方法を修正
-	$("#idAjaxWaitBlockIFrame").css("display", "block");
+	$("#idAjaxWaitBlockIFrame").css("display", "block")
+	.height($(document).height());
 	// メッセージ表示部を非表示に
 	$("#idJyokenMessageBlock").hide();
 }
