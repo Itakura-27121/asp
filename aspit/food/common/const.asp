@@ -1,9 +1,10 @@
-<!-- Rev 23.2.15 const.asp -->
+<!-- Rev 24.7.25 const.asp -->
 <%
 '**************************************************************
 '* 改修時の変更ファイル検出用
 '*
 '* @version  Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
+'* @version  Rev 24.7.25  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '**************************************************************
 
 '**************************************************************
@@ -523,7 +524,7 @@
 	CHECK_JS_PATH      = "../../../food/common/javascript/check.js"
 	TABLET_JS_PATH     = "../../../food/common/javascript/tablet.js"
 	JS_CHECK_JS_PATH   = "../../../food/common_t/js_check.js?201207201300"
-	JS_COMMON_JS_PATH  = "../../../food/common_t/js_common.js?201211121051"
+	JS_COMMON_JS_PATH  = "../../../food/common_t/js_common.js?202407251051"
 	JS_MESSAGE_JS_PATH = "../../../food/common_t/js_message.js?201111221056"
 
 	CONST LOAD_ALIAS_EKIBEN = "../../../food/gs/ekiben"	'ADD Rev 13.02.18

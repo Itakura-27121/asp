@@ -1,4 +1,4 @@
-<!-- Rev 24.6.17 MenuHead_html.asp -->
+<!-- Rev 24.7.25 MenuHead_html.asp -->
 
 <%
 Sub asHeaderHtml()
@@ -9,6 +9,7 @@ Sub asHeaderHtml()
 '*  備考		: 
 '*  更新履歴	: Rev 11.4.25 新規作成 by 鈴木
 '*				: Rev 24.6.17 V2A9-856 iOS17・Android13対応（s-1248） by 横尾
+'*				: Rev 24.7.25 V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 	Dim xIdx
 %>
@@ -21,9 +22,9 @@ Sub asHeaderHtml()
 <meta http-equiv="Expires" content="0">
 <link rel="StyleSheet" type="text/css" href="<%= G_CONL_CSS_FRAME%>">
 <link rel="StyleSheet" type="text/css" href="<%= Request("hidCssFilePass")%>">
-<link rel="StyleSheet" type="text/css" href="../common_t/ss_common.css">
+<link rel="StyleSheet" type="text/css" href="../common_t/ss_common.css?Rev=24.7.25">
 <script type="text/javascript" src="../common/javascript/jquery.js"></script>
-<script type="text/javascript" src="../common_t/js_common.js"></script>
+<script type="text/javascript" src="../common_t/js_common.js?Rev=24.7.25"></script>
 <%
 Call asHeaderJavascript()
 %>

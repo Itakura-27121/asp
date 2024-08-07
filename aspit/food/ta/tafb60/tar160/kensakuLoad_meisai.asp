@@ -13,6 +13,7 @@ Response.Clear()
 '*  ”õl        : 
 '*  XV—š—ð    : Rev 16.10.7 V‹Kì¬ by ‹g‘º‚Ý
 '               : Rev 19.8.29 No.18_015 ŒyŒ¸Å—¦‘Î‰ž‡E”„ãŠÇ— by œA£
+'*              : Rev 24.7.25 V2A9-856 iOS17EAndroid13‘Î‰žis-1248j by ä
 '************************************************************************
     Const IDX_JUNI                   = 0
     Const IDX_MENYU_CD               = 1
@@ -316,13 +317,14 @@ Sub asIncludeCommonCssHtmlHeader()
 '*  ˆø”        : –³‚µ
 '*  ”õl        :
 '*  XV—š—ð    : Rev 16.10.7 V‹Kì¬ by ‹g‘º‚Ý
+'*              : Rev 24.7.25 V2A9-856 iOS17EAndroid13‘Î‰žis-1248j by ä
 '************************************************************************
 %>
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="format-detection" content="telephone=no">
-<link rel="StyleSheet" type="text/css" href="../../../../food/common_t/ss_common.css?Rev=15.2.6">
+<link rel="StyleSheet" type="text/css" href="../../../../food/common_t/ss_common.css?Rev=24.7.25">
 
 <%  If cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Or cfEqDeviceType(G_CON_DEVICE_TABLET) Then %>
 <link rel="StyleSheet" type="text/css" href="../<% = INPUT_NUMBER_CSS %>">
