@@ -237,8 +237,6 @@
 '------------------------------------------------------
 ' JavaScript
 '------------------------------------------------------
-Const COMMON_T_JS_REVISION = "24.7.25"   '更新リビジョン
-
 Dim CALENDER_JS			'カレンダーJavaScript
 
 	CALENDER_JS = "../../../food/common_t/js_calender.js?Rev=21.7.14"	'カレンダーJavaScript
