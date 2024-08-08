@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 21.1.21  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
 '*              : Rev 21.12.21 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 鶴丸
 '************************************************************************
 
 Sub asCreateJavascriptHtml_Meisai()
@@ -18,6 +19,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*  備考        : 
 '*  更新履歴    : Rev 13.7.24 新規作成 by 高木
 '*			    : Rev 15.2.5  在庫照会からの遷移機能追加 by 末永
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 鶴丸
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -69,6 +71,7 @@ $(function(){
 				csSetCookie("selKensu", $("#idSelKensu").val());
 				csSetCookie("rdoInputType", $("input[name=rdoInputType]:checked").val());
 				csSetCookie("rdoSort", $("input[name=rdoSort]:checked").val());
+				csSetCookie("rdoZeihyoji", $("input[name=rdoZeihyoji]:checked").val());
 
 				// 入力検索条件をチェック
 				if (!afValidate_Search(<%= P_CON_SHORI_MODE_MEISAI %>)) {
@@ -87,6 +90,7 @@ $(function(){
 				csSetCookie("selKensu", $("#idSelKensu").val());
 				csSetCookie("rdoInputType", $("input[name=rdoInputType]:checked").val());
 				csSetCookie("rdoSort", $("input[name=rdoSort]:checked").val());
+				csSetCookie("rdoZeihyoji", $("input[name=rdoZeihyoji]:checked").val());
 				
 				// 入力検索条件をチェック
 				if (!afValidate_Search(<%= P_CON_SHORI_MODE_PREVIEW %>)) {
@@ -285,6 +289,7 @@ function asChangeSyokuzaiCodeShiteiMethod() {
 '*	備考        : 無し
 '*  更新履歴    : Rev 13.7.24 新規作成 by 高木
 '*			    : Rev 15.2.5  在庫照会からの遷移機能追加 by 末永
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 鶴丸
 '************************************************************************
 %>
 function asReset(vResetFlg) {
@@ -324,6 +329,9 @@ function asReset(vResetFlg) {
 	}
 	$("input[name=rdoSort]").val([xValue]);
 	$("#rdoSort_<%= P_CON_MEISAI_SORT_OB_ORDER %>").attr("disabled", true);
+	<%' 税表示区分 %>
+	xValue = asGetCookieWithDefault("rdoZeihyoji", "<%= P_CON_RAD_ZEIHYOJI_DEFAULT %>");
+	$("input[name=rdoZeihyoji]").val([xValue]);
 	
 	<%' 食材コード %>
 	asChangeSyokuzaiCodeShiteiMethod();
