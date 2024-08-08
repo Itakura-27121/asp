@@ -14,6 +14,8 @@
 ' プレフィックスを他と合わせること
 ' コマンドボタンなどアクションと起点となるボタンの固有部分は原則「動詞」+「名詞」とすること
 
+'更新リビジョン
+Const COMMON_T_GIF_REVISION = "24.7.25"
 '------------------------------------------------------
 ' 画像ファイルパス
 '------------------------------------------------------
@@ -134,7 +136,7 @@ Const G_CON_IMG_BTN_GOTO_TCF080					= "../../../food/common_t/images/button/Goto
 
 '↓以下未整理
 Const G_CON_IMG_BTN_APPEND						        = "../../../food/common_t/images/button/Append.gif" 
-Const G_CON_IMG_BTN_PORTAL_MENU					        = "../../../food/common_t/images/button/PortalMenulist.gif?20240617"	        'ポータルのメニューボタン
+Const G_CON_IMG_BTN_PORTAL_MENU					        = "../../../food/common_t/images/button/PortalMenulist.gif?Rev=" & COMMON_T_GIF_REVISION	        'ポータルのメニューボタン
 Const G_CON_IMG_BTN_PORTAL_TOGGLE_DW			        = "../../../food/common_t/images/button/PortalToggleDown.gif"			        'ポータルの表示切替ボタン(down)
 Const G_CON_IMG_BTN_PORTAL_TOGGLE_UP			        = "../../../food/common_t/images/button/PortalToggleUp.gif"				        'ポータルの表示切替ボタン(up)
 Const G_CON_IMG_BTN_SUB_NEXT_DATA				        = "../../../food/common_t/images/button/SubNextData.gif"				        'サブ画面の次データボタン(up)

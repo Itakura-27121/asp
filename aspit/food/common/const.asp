@@ -512,6 +512,9 @@
 'CSVダウンロード件数上限
 	CONST CSV_LIMIT_ERROR = -510
 	CONST CSV_LIMIT_COUNT = 300000
+
+'更新リビジョン
+    Const COMMON_T_JS_REVISION = "24.7.25"
 	
 'JavaScriptのjsファイル名・common_t/vbs_html.aspと同期をとること
 	Dim JQUERY_JS_PATH
@@ -524,7 +527,7 @@
 	CHECK_JS_PATH      = "../../../food/common/javascript/check.js"
 	TABLET_JS_PATH     = "../../../food/common/javascript/tablet.js"
 	JS_CHECK_JS_PATH   = "../../../food/common_t/js_check.js?201207201300"
-	JS_COMMON_JS_PATH  = "../../../food/common_t/js_common.js?202407251051"
+	JS_COMMON_JS_PATH  = "../../../food/common_t/js_common.js?Rev=" & COMMON_T_JS_REVISION
 	JS_MESSAGE_JS_PATH = "../../../food/common_t/js_message.js?201111221056"
 
 	CONST LOAD_ALIAS_EKIBEN = "../../../food/gs/ekiben"	'ADD Rev 13.02.18

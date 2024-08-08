@@ -67,9 +67,9 @@ Sub asCreateHTML()
 <title><%= agstrDefault_HeaderTitle%></title>
 <link rel="StyleSheet" type="text/css" href="ss_noframe.css">
 <link rel="StyleSheet" type="text/css" href="<%= Request("hidCssFilePass")%>">
-<link rel="StyleSheet" type="text/css" href="../common_t/ss_common.css?Rev=24.7.25">
+<link rel="StyleSheet" type="text/css" href="../common_t/ss_common.css?Rev=<%= COMMON_T_CSS_REVISION %>">
 <script type="text/javascript" src="../common/javascript/jquery.js"></script>
-<script type="text/javascript" src="../common_t/js_common.js?Rev=24.7.25"></script>
+<script type="text/javascript" src="../common_t/js_common.js?Rev=<%= COMMON_T_JS_REVISION %>"></script>
 <%
 Call csIncludeCommonJavascriptHtmlHeaderMain(False)
 Call csCreateTenpoMultiSearchForPortalIncludeHtml()

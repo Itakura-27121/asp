@@ -237,6 +237,8 @@
 '------------------------------------------------------
 ' JavaScript
 '------------------------------------------------------
+Const COMMON_T_JS_REVISION = "24.7.25"   '更新リビジョン
+
 Dim CALENDER_JS			'カレンダーJavaScript
 
 	CALENDER_JS = "../../../food/common_t/js_calender.js?Rev=21.7.14"	'カレンダーJavaScript
@@ -264,6 +266,8 @@ Dim CALENDER_JS			'カレンダーJavaScript
 '------------------------------------------------------
 ' スタイルシート
 '------------------------------------------------------
+Const COMMON_T_CSS_REVISION = "24.7.25"   '更新リビジョン
+
 Dim COMMON_CSS			'共通用
 Dim COMMON_LTE_IE9_CSS	'IE9以下共通用
 Dim COMMON_SEARCH_CSS	'共通検索画面用
@@ -283,7 +287,7 @@ Dim TU_CSS				'売掛用
 Dim SF_CSS				'食の安心用
 Dim INPUT_NUMBER_CSS	'数値入力用
 
-	COMMON_CSS			= "../../../food/common_t/ss_common.css?Rev=24.7.25"			'共通用
+	COMMON_CSS			= "../../../food/common_t/ss_common.css?Rev=" & COMMON_T_CSS_REVISION			'共通用
 	COMMON_LTE_IE9_CSS	= "../../../food/common_t/ss_common_lteIE9.css?Rev=15.3.16"		'IE9以下共通用
 	COMMON_SEARCH_CSS	= "../../../food/common_t/ss_common_search.css?Rev=14.3.20"		'共通検索画面用
 	TA_CSS				= "../../../food/common_t/ss_ta.css?Rev=14.4.14"				'売上管理機能用
@@ -304,19 +308,19 @@ Dim INPUT_NUMBER_CSS	'数値入力用
 	'必要に応じて上書き
     If cfEqDeviceType(G_CON_DEVICE_IPAD) Then
 		'iPad
-		COMMON_CSS		  = "../../../food/common_t/ss_common_tablet.css?Rev=24.7.25"
+		COMMON_CSS		  = "../../../food/common_t/ss_common_tablet.css?Rev=" & COMMON_T_CSS_REVISION
     ElseIf cfEqDeviceType(G_CON_DEVICE_IPHONE) Then
 		'iPhone
-		COMMON_CSS		  = "../../../food/common_t/ss_common_smartphone.css?Rev=24.7.25"
+		COMMON_CSS		  = "../../../food/common_t/ss_common_smartphone.css?Rev=" & COMMON_T_CSS_REVISION
 		COMMON_SEARCH_CSS = "../../../food/common_t/ss_common_search_smartphone.css"
     ElseIf cfEqDeviceType(G_CON_DEVICE_ANDROID) Then
         'Android
         if cfEqDeviceType(G_CON_DEVICE_TABLET) Then
 			'タブレット
-			COMMON_CSS		  = "../../../food/common_t/ss_common_tablet.css?Rev=24.7.25"
+			COMMON_CSS		  = "../../../food/common_t/ss_common_tablet.css?Rev=" & COMMON_T_CSS_REVISION
         Else
 			'スマートフォン
-			COMMON_CSS		  = "../../../food/common_t/ss_common_smartphone.css?Rev=24.7.25"
+			COMMON_CSS		  = "../../../food/common_t/ss_common_smartphone.css?Rev=" & COMMON_T_CSS_REVISION
 			COMMON_SEARCH_CSS = "../../../food/common_t/ss_common_search_smartphone.css"
         End If
 	End If

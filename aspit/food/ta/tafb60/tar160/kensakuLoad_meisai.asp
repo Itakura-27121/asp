@@ -324,7 +324,7 @@ Sub asIncludeCommonCssHtmlHeader()
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <meta name="format-detection" content="telephone=no">
-<link rel="StyleSheet" type="text/css" href="../../../../food/common_t/ss_common.css?Rev=24.7.25">
+<link rel="StyleSheet" type="text/css" href="../../../../food/common_t/ss_common.css?Rev=<%= COMMON_T_CSS_REVISION %>">
 
 <%  If cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Or cfEqDeviceType(G_CON_DEVICE_TABLET) Then %>
 <link rel="StyleSheet" type="text/css" href="../<% = INPUT_NUMBER_CSS %>">

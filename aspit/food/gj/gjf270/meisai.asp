@@ -748,7 +748,7 @@ Dim xCurrentPage
     </form>
 </body>
 <script type="text/javascript" src="../../common/javascript/jquery.js"></script>
-<script type="text/javascript" src="../../../food/common_t/js_common.js?20240725"></script>
+<script type="text/javascript" src="../../../food/common_t/js_common.js?Rev=<%= COMMON_T_JS_REVISION %>"></script>
 <%cfChgNumToStr%>  <!--数値をカンマ編集する-->
 <script type="text/javascript">
 var jForcusIdx  //フォーカス用インデックス
