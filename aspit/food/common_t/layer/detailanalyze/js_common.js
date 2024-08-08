@@ -5,9 +5,6 @@ $(function(){
 	});
 })
 
-// 更新リビジョン
-var COMMON_T_GIF_REVISION = "24.7.25";
-
 //画面作成
 function csMakeDetailAnalyzeDisplay(){
 
@@ -68,7 +65,7 @@ var jHtml = "";
 		for (j=k; j<l; j++) {
 			var btURL = document.frmShousai['btURL['+ j + ']'].value;
 			jHtml = jHtml + "            <td align='center'>"
-			jHtml = jHtml + "            <div style='background-image:url(../../../food/common_t/images/button/PortalMenulist.gif?Rev=" & COMMON_T_GIF_REVISION & ");width:180px;height:35px;margin:5px 5px 5px 5px;float:left;' >"
+			jHtml = jHtml + "            <div style='background-image:url(../../../food/common_t/images/button/PortalMenulist.gif?20240617);width:180px;height:35px;margin:5px 5px 5px 5px;float:left;' >"
 			jHtml = jHtml + "            <table onclick=asSubmitNexpage('" +  btURL + "');><tr><td style='font-size:10pt; height:35px; color:navy; font-weight:bold; text-align:center; vertical-align:middle;cursor:pointer;'>" + document.frmShousai['btName['+ j + ']'].value + "</td></tr></table>"
 			jHtml = jHtml + "            </div>"
 			jHtml = jHtml + "            </td>"
