@@ -1,4 +1,4 @@
-<!-- Rev 24.7.25 vbs_const.asp -->
+<!-- Rev 24.8.7 vbs_const.asp -->
 <%
 '************************************************************************
 '*  ファイル名  : vbs_const.asp
@@ -37,6 +37,7 @@
 '*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
 '*              : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 吉村
 '*              : Rev 24.7.25  V2A9-856 iOS17・Android13対応（s-1248） by 堺
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 鶴丸
 '************************************************************************
 
 'ポータルのシステムID
@@ -211,6 +212,10 @@
 
     '適格請求書仕入先登録番号の固定頭文字
     Const G_CON_CHAR_REGISTRATION_NUMBER_INITIAL = "T"
+
+'税表示区分
+    Const G_CON_TAX_HYOJI_KUBUN_INCLUDE = 1       '税込
+	Const G_CON_TAX_HYOJI_KUBUN_EXCLUDE = 2       '税抜
 
 'CommandTypeEnum
 ' 参考：<a href="http://msdn.microsoft.com/ja-jp/library/cc389765.aspx">http://msdn.microsoft.com/ja-jp/library/cc389765.aspx</a>
