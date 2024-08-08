@@ -7,6 +7,7 @@
 '*              : ★更新履歴の２行目以降は定期的に削除して差し替えること
 '*  更新履歴    : Rev 14.10.30 新規作成 vbs_const.asp から分離 吉村
 '*              : Rev 22.9.22  V2A9-359 仕訳データダウンロード機能の追加（s-1157） by 吉村
+'*              : Rev 24.6.17 V2A9-856 iOS17・Android13対応（s-1248） by 横尾
 '************************************************************************
 '★★★ 注意事項 ★★★
 ' ファイル名・定数名の命名時はすでにあるものを参考にすること
@@ -133,7 +134,7 @@ Const G_CON_IMG_BTN_GOTO_TCF080					= "../../../food/common_t/images/button/Goto
 
 '↓以下未整理
 Const G_CON_IMG_BTN_APPEND						        = "../../../food/common_t/images/button/Append.gif" 
-Const G_CON_IMG_BTN_PORTAL_MENU					        = "../../../food/common_t/images/button/PortalMenulist.gif"				        'ポータルのメニューボタン
+Const G_CON_IMG_BTN_PORTAL_MENU					        = "../../../food/common_t/images/button/PortalMenulist.gif?20240617"	        'ポータルのメニューボタン
 Const G_CON_IMG_BTN_PORTAL_TOGGLE_DW			        = "../../../food/common_t/images/button/PortalToggleDown.gif"			        'ポータルの表示切替ボタン(down)
 Const G_CON_IMG_BTN_PORTAL_TOGGLE_UP			        = "../../../food/common_t/images/button/PortalToggleUp.gif"				        'ポータルの表示切替ボタン(up)
 Const G_CON_IMG_BTN_SUB_NEXT_DATA				        = "../../../food/common_t/images/button/SubNextData.gif"				        'サブ画面の次データボタン(up)

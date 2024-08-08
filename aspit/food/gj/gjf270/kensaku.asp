@@ -13,6 +13,7 @@
 '*  備考        :
 '*  更新履歴    : Rev.12.6.22 新規作成 by 田坂
 '*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
+'*              : Rev 24.7.25  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 	if cfConnectDatabase = false then	'DB接続
 		agintError = 99
@@ -41,6 +42,7 @@ Sub asCreateHTML()
 '*  備考        :
 '*  更新履歴    : Rev 12.6.11 新規作成 by 田坂
 '*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
+'*              : Rev 24.7.25  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 Dim xJavaSelIdx
 Dim xHBunrui
@@ -255,7 +257,7 @@ Dim xHBunrui
 	</form>
 </body>
 <script type="text/javascript" src="../../common/javascript/jquery.js"></script>
-<script type="text/javascript" src="../../../food/common_t/js_common.js?201203272040"></script>
+<script type="text/javascript" src="../../../food/common_t/js_common.js?Rev=<%= COMMON_T_JS_REVISION %>"></script>
 <script type="text/javascript">
 
     //=================================================

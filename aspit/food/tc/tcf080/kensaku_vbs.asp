@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 検索画面のVBScript
 '*  備考        : 
 '*  更新履歴    : Rev 17.2.6 No.16_059 レシピPJ(調理工程表) 新規作成 by 森川
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
 
 Sub asInitialize_Kensaku()
@@ -15,6 +16,7 @@ Sub asInitialize_Kensaku()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 17.2.6 No.16_059 レシピPJ(調理工程表) 新規作成 by 森川
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
     
     Call csCollectOperationLog("初期表示")
@@ -33,7 +35,7 @@ Sub asInitialize_Kensaku()
     apdateKijunDate                     = cfFormatDateYMD(Now)
     aplngShokuzaiCodeShiteiMethod       = G_CON_SHITEI_METHOD_VALUE
     aplngResultCode                     = G_CON_RESULT_CODE_SUCCESSFUL
-    
+    aplngZeihyojiKubun                  = P_CON_ZEIHYOJI_KBN_ZEIKOMI
     
     '--------------------------------------------------
     'マスタから起点日取得

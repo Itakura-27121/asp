@@ -246,7 +246,7 @@ Sub csIncludeCommonJavaScriptHtml_MainByProcId(ByVal vCommonT, ByVal vVersionFor
 <%      End If %>
 <%  End If %>
 <script type="text/javascript" src="../../../food/common_t/js_check.js?20230309b"></script>
-<script type="text/javascript" src="../../../food/common_t/js_common.js?20240725"></script>
+<script type="text/javascript" src="../../../food/common_t/js_common.js?Rev=<%= COMMON_T_JS_REVISION %>"></script>
 <%  If agCookieType = G_CON_COOKIE_FIXKEY Then %>
 <script type="text/javascript" src="../../../food/common_t/js_common_Cookie.js"></script>
 <%  End If %>
