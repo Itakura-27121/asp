@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 17.2.6 No.16_059 レシピPJ(調理工程表) 新規作成 by 森川
 '*              : Rev 22.1.7   No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
 '*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
 
 
@@ -120,6 +121,7 @@ $(function(){
     apKensakuParameter.addCookieDef("lngMenuCodeShiteiMethod");
     apKensakuParameter.addCookieDef("lngHanseihinCodeShiteiMethod");
     apKensakuParameter.addCookieDef("lngShokuzaiCodeShiteiMethod");
+    apKensakuParameter.addCookieDef("lngZeihyojiKubun");
 
     apMeisaiParameter = cfCreateParameterObj();
 
@@ -318,6 +320,7 @@ $(function(){
 '*  引数        : vResetFlg : リセットフラグ
 '*  備考        : 
 '*  更新履歴    : Rev 17.2.6 No.16_059 レシピPJ(調理工程表) 新規作成 by 森川
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
 %>
 function asInitialize(vResetFlg) {
@@ -352,6 +355,7 @@ function asInitialize(vResetFlg) {
     $("input[name='lngMenuCodeShiteiMethod']").val([csLoadCookie("lngMenuCodeShiteiMethod", <% cwStr(aplngMenuCodeShiteiMethod) %>)]);
     $("input[name='lngHanseihinCodeShiteiMethod']").val([csLoadCookie("lngHanseihinCodeShiteiMethod", <% cwStr(aplngHanseihinCodeShiteiMethod) %>)]);
     $("input[name='lngShokuzaiCodeShiteiMethod']").val([csLoadCookie("lngShokuzaiCodeShiteiMethod", <% cwStr(aplngShokuzaiCodeShiteiMethod) %>)]);
+    $("input[name='lngZeihyojiKubun']").val([csLoadCookie("lngZeihyojiKubun", <% cwStr(aplngZeihyojiKubun) %>)]);
     
     <%'表示制御 '%>
     asChangeKouteihyoSearchTarget();
@@ -1160,6 +1164,7 @@ function asMeisaiSearch_success(responseText, textStatus, jqXHR) {
         apMeisaiParameter.addFormDefById("hidMeisaiIsDisplay_MenuNewOldKubun");     
         apMeisaiParameter.addFormDefById("hidMeisaiIsDisplay_StartDate");       
         apMeisaiParameter.addFormDefById("hidMeisaiIsDisplay_SelectedLayout");      
+        apMeisaiParameter.addFormDefById("hidMeisaiZeihyojiKubun");
         asConsoleLog("明細ParameterObjの初期化完了");
         break;
     case <% cwStr(G_CON_RESULT_CODE_NO_DATA) %>:
@@ -1263,6 +1268,7 @@ function afValidateInput_MeisaiSearch() {
 '*  引数        : vObj : イベント発生元オブジェクト
 '*  備考        : 無し
 '*  更新履歴    : Rev 17.2.6 No.16_059 レシピPJ(調理工程表) 新規作成 by 森川
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
 %>
 function asReDisplay_MeisaiSearch(vObj) {
@@ -1321,6 +1327,7 @@ function asReDisplay_MeisaiSearch(vObj) {
     xDataMap["blnIsDisplay_MenuNewOldKubun"]        = xDataMap["hidMeisaiIsDisplay_MenuNewOldKubun"];
     xDataMap["blnIsDisplay_StartDate"]          	= xDataMap["hidMeisaiIsDisplay_StartDate"];
     xDataMap["blnIsDisplay_SelectedLayout"]         = xDataMap["hidMeisaiIsDisplay_SelectedLayout"];
+    xDataMap["lngZeihyojiKubun"]                    = xDataMap["hidMeisaiZeihyojiKubun"];
     asDebugShowMap(xDataMap, "asReDisplay_MeisaiSearch");
     <%' 明細の検索条件部以外をクリア '%>
     $("#divResult_MeisaiSearch").html("");
@@ -1344,6 +1351,7 @@ function asReDisplay_MeisaiSearch(vObj) {
 '*  引数        : 無し
 '*  備考        : 無し
 '*  更新履歴    : Rev 17.2.6 No.16_059 レシピPJ(調理工程表) 新規作成 by 吉村
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
 %>
 function asReDisplay_ByWatchTCP130Layer() {
@@ -1395,6 +1403,7 @@ function asReDisplay_ByWatchTCP130Layer() {
 '*              : vIdx : 明細インデックス
 '*  備考        : 無し
 '*  更新履歴    : Rev 17.2.6 No.16_059 レシピPJ(調理工程表) 新規作成 by 森川
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
 %>
 function afOpenPopup_TCF090(vObj_Name, vIdx) {
@@ -1408,7 +1417,7 @@ function afOpenPopup_TCF090(vObj_Name, vIdx) {
     var xMenuCode = $("#strMenuCode_"+vIdx).val();
     var xNewOldKubun = $("#lngMenuNewOldKubun_"+vIdx).val();
     var xTenpoGyotaiCode;
-
+    var xZeihyojiKubun = $("#hidMeisaiZeihyojiKubun").val()-0;
 
     switch (vObj_Name){
     case "imgOpenTCF090_New":   <%'新規作成'%>
@@ -1438,6 +1447,7 @@ function afOpenPopup_TCF090(vObj_Name, vIdx) {
            ,strTenpoGyotaiName      : $("#strGyotaiTenpoName_"+vIdx).val()
            ,lngNewOldKubun          : xNewOldKubun
            ,strMenuCd               : xMenuCode
+           ,lngZeihyojiKubun        : xZeihyojiKubun
         });
         
         break;
@@ -1463,6 +1473,7 @@ function afOpenPopup_TCF090(vObj_Name, vIdx) {
         frmOpenTCF090.menukubun.value = xMenuKubun;
         frmOpenTCF090.menucode.value = xMenuCode;
         frmOpenTCF090.newoldkubun.value = xNewOldKubun;
+        frmOpenTCF090.zeihyojiKubun.value = xZeihyojiKubun;
     
         frmOpenTCF090.submit();
 
@@ -1496,6 +1507,7 @@ function afOpenPopup_TCF090(vObj_Name, vIdx) {
            ,strMenuName             : $("#strMenuName_"+vIdx).val()
            ,lngLayoutCd             : xLayoutCd
            ,strLayoutName           : $("#strLayoutName_"+vIdx).val()
+           ,lngZeihyojiKubun        : xZeihyojiKubun
         });
         break;
     }
@@ -1746,6 +1758,7 @@ function asWatch_TCP130(vButtonKubun, vShoriId) {
 '*              : vIdx : 明細インデックス
 '*  備考        : チェックOKの場合、帳票出力処理を呼び出し
 '*  更新履歴    : Rev 17.2.6 No.16_059 レシピPJ(調理工程表) 新規作成 by 森川
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
 %>
 function asDataCheck_TCR120(vObj_Name, vIdx) {
@@ -1831,12 +1844,14 @@ function asDataCheck_TCR120(vObj_Name, vIdx) {
                         asTCR120_Preview({
                             procid    : PROCID
                            ,arrKouteiHistId   : xArray
+                           ,lngZeiHyojiKbn    : $("#hidMeisaiZeihyojiKubun").val()
                         });
                     <%Else%>
                         asTCR120_Preview({
                             procid    : PROCID
                            ,arrKouteihyoId    : xArray
                            ,blnLatestSnapshot : (json.strPreviewButtonName == "imgPreview_KoukaiData")
+                           ,lngZeiHyojiKbn    : $("#hidMeisaiZeihyojiKubun").val()
                         });
                     <%End If%>
                     break;
@@ -1867,6 +1882,7 @@ function asDataCheck_TCR120(vObj_Name, vIdx) {
 '*  引数        : vIdx : 明細インデックス
 '*  備考        : 無し
 '*  更新履歴    : Rev 17.2.6 No.16_059 レシピPJ(調理工程表) 新規作成 by 森川
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
 %>
 function afOpenPopup_TCF100(vIdx) {

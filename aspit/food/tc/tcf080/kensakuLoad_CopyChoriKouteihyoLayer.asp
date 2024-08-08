@@ -20,6 +20,7 @@ Response.Clear()
 '*  機能概要    : 調理工程表の複写レイヤのajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 17.2.3   No.16_059 レシピPJ(調理工程表) 新規作成 by 吉村
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
     Dim aplngLayoutCd   '選択レイアウトコード
     Dim apstrLayoutName '選択レイアウト名称
@@ -143,6 +144,7 @@ Sub asCreateHtml_Layer()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 17.2.3   No.16_059 レシピPJ(調理工程表) 新規作成 by 吉村
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
     Dim xIdx
 %>
@@ -422,6 +424,7 @@ Sub asCreateHtml_Layer()
     <input type="hidden" name="menucode"        value="" />
     <input type="hidden" name="newoldkubun"     value="" />
     <input type="hidden" name="copykouteihyoid" value="<% cwStr(apRequestDataMap.GetStr("strChouriKouteihyoId")) %>" id="hidCopyChoriKouteihyoLayer_CopyKouteihyoId" />
+    <input type="hidden" name="zeihyojiKubun"   value="<% cwStr(apRequestDataMap.GetStr("lngZeihyojiKubun")) %>" />
     <%'セッションチェック用hidden項目%>
     <%Call csSessionCheck_hiddenHtml()%>
 </form>
