@@ -214,8 +214,8 @@
     Const G_CON_CHAR_REGISTRATION_NUMBER_INITIAL = "T"
 
 '税表示区分
-    Const G_CON_TAX_HYOJI_KUBUN_INCLUDE = 1       '税込
-	Const G_CON_TAX_HYOJI_KUBUN_EXCLUDE = 2       '税抜
+    Const G_CON_TAX_HYOJI_KUBUN_INCLUDE = 1   '税込
+    Const G_CON_TAX_HYOJI_KUBUN_EXCLUDE = 2   '税抜
 
 'CommandTypeEnum
 ' 参考：<a href="http://msdn.microsoft.com/ja-jp/library/cc389765.aspx">http://msdn.microsoft.com/ja-jp/library/cc389765.aspx</a>
