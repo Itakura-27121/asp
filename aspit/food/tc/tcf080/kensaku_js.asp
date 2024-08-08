@@ -1840,7 +1840,6 @@ function asDataCheck_TCR120(vObj_Name, vIdx) {
                 case <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>:
                     <%'’²—H’ö•\o—Íˆ—‚ðŒÄ‚Ño‚µ%>
                     var xArray = json.strTargetIdList.split(",");
-                    console.log();
                     <%If apblnIsTenpo Then%>
                         asTCR120_Preview({
                             procid    : PROCID
