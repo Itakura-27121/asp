@@ -246,12 +246,12 @@ Dim xBumon
                 ê≈ï\é¶ãÊï™
                 </td>
             <td class="cell_field" col="3">
-                <input type="radio" name="rdoZeihyoji" id="rdoZeihyoji_<%= P_CON_MEISAI_ZEIKOMI %>" 
-                    value="<%= P_CON_MEISAI_ZEIKOMI %>" <% = cfCompareToChecked(apintZeihyoji, P_CON_MEISAI_ZEIKOMI) %> />
-                <label for="rdoZeihyoji_<%= P_CON_MEISAI_ZEIKOMI %>">ê≈çû</label>
-                <input type="radio" name="rdoZeihyoji" id="rdoZeihyoji_<%= P_CON_MEISAI_ZEINUKI %>" 
-                    value="<%= P_CON_MEISAI_ZEINUKI %>" <% = cfCompareToChecked(apintZeihyoji, P_CON_MEISAI_ZEINUKI) %> />
-                <label for="rdoZeihyoji_<%= P_CON_MEISAI_ZEINUKI %>">ê≈î≤</label>
+                <input type="radio" name="rdoZeihyoji" id="rdoZeihyoji_<%= G_CON_TAX_HYOJI_KUBUN_INCLUDE %>" 
+                    value="<%= G_CON_TAX_HYOJI_KUBUN_INCLUDE %>" <% = cfCompareToChecked(apintZeihyoji, G_CON_TAX_HYOJI_KUBUN_INCLUDE) %> />
+                <label for="rdoZeihyoji_<%= G_CON_TAX_HYOJI_KUBUN_INCLUDE %>">ê≈çû</label>
+                <input type="radio" name="rdoZeihyoji" id="rdoZeihyoji_<%= G_CON_TAX_HYOJI_KUBUN_EXCLUDE %>" 
+                    value="<%= G_CON_TAX_HYOJI_KUBUN_EXCLUDE %>" <% = cfCompareToChecked(apintZeihyoji, G_CON_TAX_HYOJI_KUBUN_EXCLUDE) %> />
+                <label for="rdoZeihyoji_<%= G_CON_TAX_HYOJI_KUBUN_EXCLUDE %>">ê≈î≤</label>
             </td>
         </tr>
 	</table>

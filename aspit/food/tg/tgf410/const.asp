@@ -101,10 +101,6 @@ Const P_CON_MEISAI_SORT_DAIBUNRUI_SYOKUZAI				= 2	'-- 大分類ＣＤ、食材ＣＤ
 Const P_CON_MEISAI_SORT_DAIBUNRUI_CHUBUNRUI_SYOKUZAI	= 3	'-- 大分類ＣＤ、中分類ＣＤ、食材ＣＤ
 Const P_CON_MEISAI_SORT_OB_ORDER						= 4	'-- ＯＢ優先順
 
-'-- 税表示区分
-Const P_CON_MEISAI_ZEIKOMI = 1 '-- 税込
-Const P_CON_MEISAI_ZEINUKI = 2 '-- 税抜
-
 
 '【テキスト入力制御】
 Const P_CON_MEISAI_TEXT_INT	= 6		'-- 整数
