@@ -311,21 +311,21 @@ Sub asCreateHtml_Meisai_Search_Main()
 
 		</table>		
 				
-		<%'更新処理用hidden項目 %>
-		<input type="hidden" id="hidKessanDay"				value="<%= apintKessanDay %>" />
-		<input type="hidden" id="hidGatsudoFlg"				value="<%= apintGatsudoFlg %>" />
-		<input type="hidden" id="hidZaikoShimeYM"			value="<%= apstrZaikoShimeYM %>" />
-		<input type="hidden" id="hidMZaikoCtrlFlg"			value="<%= apintMZaikoCtrlFlg %>" />
-		<input type="hidden" id="hidNextZaikoShimeDay"		value="<%= apstrNextZaikoShimeDay %>" />
-<!--		<input type="hidden" id="hidTenpoCd"			value="<%= aplngTenpoCd %>">
-		<input type="hidden" id="hidBumonCd"				value="<%= xintBumon %>">
-		<input type="hidden" id="hidProductionDate"			value="<%= xstrProductionDate %>" />
--->		<input type="hidden" id="hidTenpoID"				value="<%= xintTenpoID %>">
-		<input type="hidden" id="hidInputType"				value="<%= xintInputType %>" />
-		<input type="hidden" id="hidSort"					value="<%= xintSort %>" />
+        <%'更新処理用hidden項目 %>
+        <input type="hidden" id="hidKessanDay"              value="<%= apintKessanDay %>" />
+        <input type="hidden" id="hidGatsudoFlg"             value="<%= apintGatsudoFlg %>" />
+        <input type="hidden" id="hidZaikoShimeYM"           value="<%= apstrZaikoShimeYM %>" />
+        <input type="hidden" id="hidMZaikoCtrlFlg"          value="<%= apintMZaikoCtrlFlg %>" />
+        <input type="hidden" id="hidNextZaikoShimeDay"      value="<%= apstrNextZaikoShimeDay %>" />
+<!--    <input type="hidden" id="hidTenpoCd"                value="<%= aplngTenpoCd %>">
+        <input type="hidden" id="hidBumonCd"                value="<%= xintBumon %>">
+		<input type="hidden" id="hidProductionDate"         value="<%= xstrProductionDate %>" />
+-->     <input type="hidden" id="hidTenpoID"                value="<%= xintTenpoID %>">
+        <input type="hidden" id="hidInputType"              value="<%= xintInputType %>" />
+        <input type="hidden" id="hidSort"                   value="<%= xintSort %>" />
         <input type="hidden" id="hidZeihyojiKbn"            value="<%= xintZeihyojiKbn %>" />
-		<input type="hidden" id="hidZaikoShimeJyokyoYM"		value="<%= apstrZaikoShimeJyokyoYM %>" />
-		<input type="hidden" id="hidZaikoShimeJyokyoStatus"	value="<%= apstrZaikoShimeJyokyoStatus %>" />
+        <input type="hidden" id="hidZaikoShimeJyokyoYM"     value="<%= apstrZaikoShimeJyokyoYM %>" />
+        <input type="hidden" id="hidZaikoShimeJyokyoStatus" value="<%= apstrZaikoShimeJyokyoStatus %>" />
 
 	</div>
 

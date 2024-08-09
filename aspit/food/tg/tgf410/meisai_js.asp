@@ -646,94 +646,94 @@ function afChgTab(vRow,vColId)
 '************************************************************************
 %>
 function asMeisaiSearch(xSearchMode) {
-	if (xSearchMode == <% = P_CON_SHORI_MODE_TRANSIT %>) {
-		// 変数セット
-		//-- 生産日
-		var xProductionDate = $("#hidSeisanbi").val();
+    if (xSearchMode == <% = P_CON_SHORI_MODE_TRANSIT %>) {
+        // 変数セット
+        //-- 生産日
+        var xProductionDate = $("#hidSeisanbi").val();
 
-		// 引継ぎデータ作成
-		var xDataMap = {
-			  strLogName			: $("#idLogName").val()
-			, hidKessanDay			: $("#hidKessanDay").val()
-			, hidGatsudoFlg			: $("#hidGatsudoFlg").val()
-			, strKitenDay			: $("#idKitenDay").val()
+        // 引継ぎデータ作成
+        var xDataMap = {
+			  strLogName            : $("#idLogName").val()
+            , hidKessanDay          : $("#hidKessanDay").val()
+            , hidGatsudoFlg         : $("#hidGatsudoFlg").val()
+            , strKitenDay           : $("#idKitenDay").val()
 			
-			, intOutputPDFFlg		: xSearchMode
-			, strStartUpDateTime	: $("#idStartUpDateTime").val()
+            , intOutputPDFFlg       : xSearchMode
+            , strStartUpDateTime    : $("#idStartUpDateTime").val()
 			
-			, intTenpo				: $("#hidtempo").val()
-			, intBumon				: $("#hidbumon").val()
-			, strProductionDate		: xProductionDate
+            , intTenpo              : $("#hidtempo").val()
+            , intBumon              : $("#hidbumon").val()
+            , strProductionDate     : xProductionDate
 
-			, strShokuzaiCd_From	: $("#hidShokuzaiCd").val()
-			, strShokuzaiCd_To		: ""
-			, intShokuzaiKbn		: $("input[name=rdoShokuzai]:checked").val()
-			, strShokuzaiNm			: ""
-			, intHacchuBunrui		: "0"
-			, strDaiBunrui			: "0"
-			, strChuBunrui			: "0"
-			, intInputData    		: $("input[name=rdoInput]:checked").val()
+            , strShokuzaiCd_From    : $("#hidShokuzaiCd").val()
+            , strShokuzaiCd_To      : ""
+            , intShokuzaiKbn        : $("input[name=rdoShokuzai]:checked").val()
+            , strShokuzaiNm	        : ""
+            , intHacchuBunrui       : "0"
+            , strDaiBunrui          : "0"
+            , strChuBunrui          : "0"
+            , intInputData          : $("input[name=rdoInput]:checked").val()
 			
-			, intSelKensu			: "20"
-			, intInputType    		: $("input[name=rdoInputType]:checked").val()
-			, intSort	    		: $("input[name=rdoSort]:checked").val()
-			, intZeihyojiKbn        : $("input[name=rdoZeihyoji]:checked").val()
+            , intSelKensu           : "20"
+            , intInputType          : $("input[name=rdoInputType]:checked").val()
+            , intSort               : $("input[name=rdoSort]:checked").val()
+            , intZeihyojiKbn        : $("input[name=rdoZeihyoji]:checked").val()
 			
-			, lngDispPage			: 1
-			, lngMeisaiDispCnt		: "20"
-			, lngHanseihinAllCnt	: 0
-		}	
-	} else { 
-		// 変数セット
-		//-- 生産日
-		var xProductionDate = $("#idSelYearFrom").val() + "/" + $("#idSelMonthFrom").val() + "/" + $("#idSelDayFrom").val();
-		//-- 食材コード
-		var xShokuzaiCd_From
-		if($("input[name=rdoShokuzai]:checked").val() == <%= P_CON_MEISAI_SYOKUZAI_VALUES %>){
-			// 複数選択時
-			xShokuzaiCd_From = $("#txtSyokuzaiCode").val();
-			xShokuzaiCd_From = xShokuzaiCd_From.replace(/\r\n/g, ",");
-			xShokuzaiCd_From = xShokuzaiCd_From.replace(/\r/g, ",");
-			xShokuzaiCd_From = xShokuzaiCd_From.replace(/\n/g, ",");
-			xShokuzaiCd_From = xShokuzaiCd_From.replace(",,", ",");
+            , lngDispPage           : 1
+            , lngMeisaiDispCnt      : "20"
+            , lngHanseihinAllCnt    : 0
+        }	
+    } else { 
+        // 変数セット
+        //-- 生産日
+        var xProductionDate = $("#idSelYearFrom").val() + "/" + $("#idSelMonthFrom").val() + "/" + $("#idSelDayFrom").val();
+        //-- 食材コード
+        var xShokuzaiCd_From
+        if($("input[name=rdoShokuzai]:checked").val() == <%= P_CON_MEISAI_SYOKUZAI_VALUES %>){
+            // 複数選択時
+            xShokuzaiCd_From = $("#txtSyokuzaiCode").val();
+            xShokuzaiCd_From = xShokuzaiCd_From.replace(/\r\n/g, ",");
+            xShokuzaiCd_From = xShokuzaiCd_From.replace(/\r/g, ",");
+            xShokuzaiCd_From = xShokuzaiCd_From.replace(/\n/g, ",");
+            xShokuzaiCd_From = xShokuzaiCd_From.replace(",,", ",");
 			
-		}else{
-			// 複数選択以外
-			xShokuzaiCd_From = $("#txtSyokuzaiCode_From").val();
-		}
+        }else{
+            // 複数選択以外
+            xShokuzaiCd_From = $("#txtSyokuzaiCode_From").val();
+        }
 
-		// 引継ぎデータ作成
-		var xDataMap = {
-			  strLogName			: $("#idLogName").val()
-			, hidKessanDay			: $("#hidKessanDay").val()
-			, hidGatsudoFlg			: $("#hidGatsudoFlg").val()
-			, strKitenDay			: $("#idKitenDay").val()
+        // 引継ぎデータ作成
+        var xDataMap = {
+              strLogName            : $("#idLogName").val()
+            , hidKessanDay          : $("#hidKessanDay").val()
+            , hidGatsudoFlg         : $("#hidGatsudoFlg").val()
+            , strKitenDay           : $("#idKitenDay").val()
 			
-			, intOutputPDFFlg		: xSearchMode
-			, strStartUpDateTime	: $("#idStartUpDateTime").val()
+            , intOutputPDFFlg       : xSearchMode
+            , strStartUpDateTime    : $("#idStartUpDateTime").val()
 			
-			, intTenpo				: $("#idTenpoSelector" ).val()
-			, intBumon				: $("#idBumonSelector" ).val()
-			, strProductionDate		: xProductionDate
+            , intTenpo              : $("#idTenpoSelector" ).val()
+            , intBumon              : $("#idBumonSelector" ).val()
+            , strProductionDate     : xProductionDate
 
-			, strShokuzaiCd_From	: xShokuzaiCd_From
-			, strShokuzaiCd_To		: $("#txtSyokuzaiCode_To").val()	
-			, intShokuzaiKbn		: $("input[name=rdoShokuzai]:checked").val()
-			, strShokuzaiNm			: afAjaxSearch_EscapeSJIS($("#txtSyokuzaiNm").val())
-			, intHacchuBunrui		: $("#idHacchuBunruiSelector" ).val()
-			, strDaiBunrui			: $("#idDaiBunruiSelector").val().join(",")
-			, strChuBunrui			: $("#idChuBunruiSelector").val().join(",")
-			, intInputData    		: $("input[name=rdoInput]:checked").val()
+            , strShokuzaiCd_From    : xShokuzaiCd_From
+            , strShokuzaiCd_To      : $("#txtSyokuzaiCode_To").val()	
+            , intShokuzaiKbn        : $("input[name=rdoShokuzai]:checked").val()
+            , strShokuzaiNm         : afAjaxSearch_EscapeSJIS($("#txtSyokuzaiNm").val())
+            , intHacchuBunrui       : $("#idHacchuBunruiSelector" ).val()
+            , strDaiBunrui          : $("#idDaiBunruiSelector").val().join(",")
+            , strChuBunrui          : $("#idChuBunruiSelector").val().join(",")
+            , intInputData          : $("input[name=rdoInput]:checked").val()
 			
-			, intSelKensu			: $("#idSelKensu" ).val()
-			, intInputType    		: $("input[name=rdoInputType]:checked").val()
-			, intSort	    		: $("input[name=rdoSort]:checked").val()
-			, intZeihyojiKbn        : $("input[name=rdoZeihyoji]:checked").val()
+            , intSelKensu           : $("#idSelKensu" ).val()
+            , intInputType          : $("input[name=rdoInputType]:checked").val()
+            , intSort               : $("input[name=rdoSort]:checked").val()
+            , intZeihyojiKbn        : $("input[name=rdoZeihyoji]:checked").val()
 			
-			, lngDispPage			: 1
-			, lngMeisaiDispCnt		: $("#idSelKensu" ).val()
-			, lngHanseihinAllCnt	: 0
-		}
+            , lngDispPage           : 1
+            , lngMeisaiDispCnt      : $("#idSelKensu" ).val()
+            , lngHanseihinAllCnt    : 0
+        }
         if (xSearchMode == <% = P_CON_SHORI_MODE_PREVIEW %>) {
             xDataMap["hidPage"] = csLoadCookie("hidPage");
             xDataMap["hidDate"] = csLoadCookie("hidDate");
@@ -793,40 +793,40 @@ function afPageMove(vObj) {
 
 	// 引継ぎデータ作成
 	var xDataMap = {
-		  strLogName				: afAjaxSearch_EscapeSJIS($("#idLogName").val())
-		, hidKessanDay				: $("#hidKessanDay").val()
-		, hidGatsudoFlg				: $("#hidGatsudoFlg").val()
-		, strKitenDay				: $("#idKitenDay").val()
-		, hidZaikoShimeYM			: $("#hidZaikoShimeYM").val()
-		, hidMZaikoCtrlFlg			: $("#hidMZaikoCtrlFlg").val()
-		, hidNextZaikoShimeDay		: $("#hidNextZaikoShimeDay").val()
-
-		, intOutputPDFFlg			: <%= P_CON_SHORI_MODE_PAGEMOVE %>
-		, strStartUpDateTime		: afAjaxSearch_EscapeSJIS($("#idStartUpDateTime").val())
-		
-		, hidTenpoID				: $("#hidTenpoID").val()
-		, intTenpo					: $("#hidTenpoCd").val()
-		, strTenpoNm				: afAjaxSearch_EscapeSJIS($("#hidTenpoNm").val())
-		, intBumon					: $("#hidBumonCd").val()
-		, strBumonNm				: afAjaxSearch_EscapeSJIS($("#hidBumonNm").val())
-		, strProductionDate			: afAjaxSearch_EscapeSJIS($("#hidProductionDate").val())
-		, intInputType    			: $("input[name=rdoInputType]:checked").val()
-
-		, lngDispPage				: xDispPage
-		, lngMeisaiDispCnt			: $("#selMeisaiDispCnt").val()
-		, lngHanseihinAllCnt		: $("#hidHanseihinAllCnt").val()
-		, intSort					: $("#hidSort").val()
-		, intZeihyojiKbn	        : $("#hidZeihyojiKbn").val()
-		
-		, strDataList_SyokuzaiCd	: xstrDataList_SyokuzaiCd.join("\n")
-		, strDataList_Input_Recip	: xstrDataList_Input_Recip.join("\n")
-		, strDataList_Input_Zaiko	: xstrDataList_Input_Zaiko.join("\n")
-		
-		, hidZaikoShimeJyokyoYM		: $("#hidZaikoShimeJyokyoYM").val()
-		, hidZaikoShimeJyokyoStatus	: $("#hidZaikoShimeJyokyoStatus").val()
-	}
+          strLogName                : afAjaxSearch_EscapeSJIS($("#idLogName").val())
+        , hidKessanDay              : $("#hidKessanDay").val()
+        , hidGatsudoFlg             : $("#hidGatsudoFlg").val()
+        , strKitenDay               : $("#idKitenDay").val()
+        , hidZaikoShimeYM           : $("#hidZaikoShimeYM").val()
+        , hidMZaikoCtrlFlg          : $("#hidMZaikoCtrlFlg").val()
+        , hidNextZaikoShimeDay      : $("#hidNextZaikoShimeDay").val()
+        
+        , intOutputPDFFlg           : <%= P_CON_SHORI_MODE_PAGEMOVE %>
+        , strStartUpDateTime        : afAjaxSearch_EscapeSJIS($("#idStartUpDateTime").val())
+        
+        , hidTenpoID                : $("#hidTenpoID").val()
+        , intTenpo                  : $("#hidTenpoCd").val()
+        , strTenpoNm                : afAjaxSearch_EscapeSJIS($("#hidTenpoNm").val())
+        , intBumon                  : $("#hidBumonCd").val()
+        , strBumonNm                : afAjaxSearch_EscapeSJIS($("#hidBumonNm").val())
+        , strProductionDate         : afAjaxSearch_EscapeSJIS($("#hidProductionDate").val())
+        , intInputType              : $("input[name=rdoInputType]:checked").val()
+        
+        , lngDispPage               : xDispPage
+        , lngMeisaiDispCnt          : $("#selMeisaiDispCnt").val()
+        , lngHanseihinAllCnt        : $("#hidHanseihinAllCnt").val()
+        , intSort                   : $("#hidSort").val()
+        , intZeihyojiKbn            : $("#hidZeihyojiKbn").val()
+        
+        , strDataList_SyokuzaiCd    : xstrDataList_SyokuzaiCd.join("\n")
+        , strDataList_Input_Recip   : xstrDataList_Input_Recip.join("\n")
+        , strDataList_Input_Zaiko   : xstrDataList_Input_Zaiko.join("\n")
+        
+        , hidZaikoShimeJyokyoYM     : $("#hidZaikoShimeJyokyoYM").val()
+        , hidZaikoShimeJyokyoStatus : $("#hidZaikoShimeJyokyoStatus").val()
+    }
 //	asDebugShowMap(xDataMap);
-	asMeisaiDisplay(xDataMap, <%= P_CON_SHORI_MODE_PAGEMOVE %>);
+    asMeisaiDisplay(xDataMap, <%= P_CON_SHORI_MODE_PAGEMOVE %>);
 }
 
 <%
@@ -1051,18 +1051,18 @@ function asMeisaiDisplay_Update(vDataMap) {
 %>
 function afRecipeInfoLayer(vMenuKbn, vSyokuzaiCd, vSansyoFlg, vRecipeTenpoCD) {
 
-	var xDataMap = {
-		  hidMenuPhase				: vMenuKbn
-		, hidSelTenpoCd				: $("#hidTenpoID").val()
-		, hidSelMenuCd				: vSyokuzaiCd
-		, hidReferenceFlg 			: vSansyoFlg
-		, hidTaisyobi				: $("#hidProductionDate").val()
+    var xDataMap = {
+          hidMenuPhase              : vMenuKbn
+        , hidSelTenpoCd             : $("#hidTenpoID").val()
+        , hidSelMenuCd              : vSyokuzaiCd
+        , hidReferenceFlg           : vSansyoFlg
+        , hidTaisyobi               : $("#hidProductionDate").val()
         , hidZeihyojiKbn            : $("#hidZeihyojiKbn").val()
-		, hidHanseihinRecipeTani	: vRecipeTenpoCD
-		, hidLogName 				: $("#idLogName").val()
-	}
+        , hidHanseihinRecipeTani    : vRecipeTenpoCD
+        , hidLogName                : $("#idLogName").val()
+    }
 //	asDebugShowMap(xDataMap);
-	asMeisaiDisplay_RecipeLayer(xDataMap);
+    asMeisaiDisplay_RecipeLayer(xDataMap);
 
 }
 

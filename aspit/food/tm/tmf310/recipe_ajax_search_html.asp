@@ -115,10 +115,10 @@ On Error Resume Next
 <div id="divMenuRecipeMeisai" style="width:<%=xWidth%>px;">
 		
 	<%'***** ヘッダ部 *****%>
-	<table width="100%" class="tbl_radius tbl_shadow cell_noborder">
-		<tr>
-			<td class="cell_left" width="50%">
-				<%
+    <table width="100%" class="tbl_radius tbl_shadow cell_noborder">
+        <tr>
+            <td class="cell_left" width="50%">
+                <%
 				If apintRecipePhase = P_CON_SHORI_MODE_MENU Then
 					If apMenuSiyoFlg = P_CON_GYOTAIMENU Then
 						Response.Write("業態名：" & apstrSelGyotaiTenpoNm)
@@ -132,29 +132,28 @@ On Error Resume Next
 						Response.Write("店舗名：" & apstrSelGyotaiTenpoNm)
 					End If
 				End If
-				%>
-			</td>
-			<td class="cell_right" width="50%">
-				<%If apintRecipePhase = P_CON_SHORI_MODE_MENU Then%>
-				<table class="cell_right">
-					<tr>
-						<td class="cell_right" style="padding-left:290px;">
-							レシピ設定単位&nbsp;
-						</td>
-						<td>
-							<select id="selRecipeSetteiTani" name="selRecipeSetteiTani" onchange="asRecipeDispChangeSetteiTani();">
-								<%If apMenuSiyoFlg = P_CON_GYOTAIMENU Then%>
-								<option value="<%=P_CON_RECIPEKBN_GYOTAI%>" <%if cint(apintDefaultRecipeSetteiTani) = P_CON_RECIPEKBN_GYOTAI then%>selected<%end if%>>業態</option>
-								<option value="<%=P_CON_RECIPEKBN_GYOTAITENPO%>" <%if cint(apintDefaultRecipeSetteiTani) = P_CON_RECIPEKBN_GYOTAITENPO then%>selected<%end if%>>業態/店舗</option>
-								<%Else%>
-								<option value="<%=P_CON_RECIPEKBN_GYOTAITENPO%>" <%if cint(apintDefaultRecipeSetteiTani) = P_CON_RECIPEKBN_GYOTAITENPO then%>selected<%end if%>>業態/店舗</option>
-								<option value="<%=P_CON_RECIPEKBN_TENPO%>" <%if cint(apintDefaultRecipeSetteiTani) = P_CON_RECIPEKBN_TENPO then%>selected<%end if%>>店舗</option>
-								<%End If%>
-							</select>
-						</td>
-					</tr>
-				</table>
-				<%Else%>
+                %>
+            </td>
+            <td class="cell_right" width="50%">
+                <%If apintRecipePhase = P_CON_SHORI_MODE_MENU Then%>
+                <table class="cell_right">
+                    <tr>
+                        <td class="cell_right" style="padding-left: 290px;">レシピ設定単位&nbsp;
+                        </td>
+                        <td>
+                            <select id="selRecipeSetteiTani" name="selRecipeSetteiTani" onchange="asRecipeDispChangeSetteiTani();">
+                                <%If apMenuSiyoFlg = P_CON_GYOTAIMENU Then%>
+                                <option value="<%=P_CON_RECIPEKBN_GYOTAI%>" <%if cint(apintDefaultRecipeSetteiTani) = P_CON_RECIPEKBN_GYOTAI then%>selected<%end if%>>業態</option>
+                                <option value="<%=P_CON_RECIPEKBN_GYOTAITENPO%>" <%if cint(apintDefaultRecipeSetteiTani) = P_CON_RECIPEKBN_GYOTAITENPO then%>selected<%end if%>>業態/店舗</option>
+                                <%Else%>
+                                <option value="<%=P_CON_RECIPEKBN_GYOTAITENPO%>" <%if cint(apintDefaultRecipeSetteiTani) = P_CON_RECIPEKBN_GYOTAITENPO then%>selected<%end if%>>業態/店舗</option>
+                                <option value="<%=P_CON_RECIPEKBN_TENPO%>" <%if cint(apintDefaultRecipeSetteiTani) = P_CON_RECIPEKBN_TENPO then%>selected<%end if%>>店舗</option>
+                                <%End If%>
+                            </select>
+                        </td>
+                    </tr>
+                </table>
+                <%Else%>
 				&nbsp;
 				<%End If%>
 
@@ -163,9 +162,9 @@ On Error Resume Next
                 <%ElseIf apintZeihyoji = G_CON_TAX_HYOJI_KUBUN_EXCLUDE Then %>
                         ※単価・金額は税抜で表示されています。
                 <%End If%>
-			</td>
-		</tr>
-	</table>
+            </td>
+        </tr>
+    </table>
 
 	<%'***** メニュー情報部 *****%>
 	<div class="LargeSegmentBlock" style="width:100%">
