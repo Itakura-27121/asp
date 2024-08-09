@@ -1180,6 +1180,7 @@ Sub asCreateHtmlTabShokuzai(ByVal vlngShokuzaiTabWidth)
 '*  引数        : vlngShokuzaiTabWidth：最新、公開の両テーブルを考慮した横幅
 '*  備考        :
 '*  更新履歴    : Rev 16.12.16 新規作成 by 八太
+'*              : Rev 24.8.9   V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
     Dim xIdxRow
     Dim xIdxCol
@@ -1215,7 +1216,12 @@ Sub asCreateHtmlTabShokuzai(ByVal vlngShokuzaiTabWidth)
     <div id="divShokuzaiLatest" class="left">
         <div style="margin: 1px 0px 3px;">
             最新のレシピ情報を表示しています。<br>
-            レシピマスタの更新が必要な場合は「レシピマスタ画面へ」を押して更新を行ってください。
+            レシピマスタの更新が必要な場合は「レシピマスタ画面へ」を押して更新を行ってください。<br>
+            <% If aplngBaseZeihyojiKubun = 1 Then %>
+                単価・原価は税込で表示されています。
+            <% Else %>
+                単価・原価は税抜で表示されています。
+            <% End If %>
         </div>
         <% '最新データ %>
         <div class="div_PreShokuzaiTable">
