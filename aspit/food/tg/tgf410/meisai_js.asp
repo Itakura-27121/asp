@@ -642,6 +642,7 @@ function afChgTab(vRow,vColId)
 '*  更新履歴    : Rev 13.7.24 新規作成 by 高木
 '*              : Rev 15.2.5 在庫照会からの遷移追加 by 末永
 '*              : Rev 21.12.21 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 鶴丸
 '************************************************************************
 %>
 function asMeisaiSearch(xSearchMode) {
@@ -676,6 +677,7 @@ function asMeisaiSearch(xSearchMode) {
 			, intSelKensu			: "20"
 			, intInputType    		: $("input[name=rdoInputType]:checked").val()
 			, intSort	    		: $("input[name=rdoSort]:checked").val()
+			, intZeihyojiKbn	    : $("input[name=rdoZeihyoji]:checked").val()
 			
 			, lngDispPage			: 1
 			, lngMeisaiDispCnt		: "20"
@@ -726,6 +728,7 @@ function asMeisaiSearch(xSearchMode) {
 			, intSelKensu			: $("#idSelKensu" ).val()
 			, intInputType    		: $("input[name=rdoInputType]:checked").val()
 			, intSort	    		: $("input[name=rdoSort]:checked").val()
+			, intZeihyojiKbn	    : $("input[name=rdoZeihyoji]:checked").val()
 			
 			, lngDispPage			: 1
 			, lngMeisaiDispCnt		: $("#idSelKensu" ).val()
@@ -748,6 +751,7 @@ function asMeisaiSearch(xSearchMode) {
 '*  引数        : vObj : ページ遷移アクション起点オブジェクト
 '*	備考        : 処理ﾌﾗｸﾞ(2：更新処理)
 '*  更新履歴    : Rev 13.7.24 新規作成 by 高木
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 鶴丸
 '************************************************************************
 %>
 function afPageMove(vObj) {
@@ -812,6 +816,7 @@ function afPageMove(vObj) {
 		, lngMeisaiDispCnt			: $("#selMeisaiDispCnt").val()
 		, lngHanseihinAllCnt		: $("#hidHanseihinAllCnt").val()
 		, intSort					: $("#hidSort").val()
+		, intZeihyojiKbn	        : $("#hidZeihyojiKbn").val()
 		
 		, strDataList_SyokuzaiCd	: xstrDataList_SyokuzaiCd.join("\n")
 		, strDataList_Input_Recip	: xstrDataList_Input_Recip.join("\n")
@@ -1041,6 +1046,7 @@ function asMeisaiDisplay_Update(vDataMap) {
 '*	備考        : hidHanseihinRecipeTani（0:企業単位、1:店舗単位）
 '*		        : hidLogName（ログファイル名）
 '*  更新履歴    : Rev 13.7.24 新規作成 by 高木
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 鶴丸
 '************************************************************************
 %>
 function afRecipeInfoLayer(vMenuKbn, vSyokuzaiCd, vSansyoFlg, vRecipeTenpoCD) {
@@ -1051,6 +1057,7 @@ function afRecipeInfoLayer(vMenuKbn, vSyokuzaiCd, vSansyoFlg, vRecipeTenpoCD) {
 		, hidSelMenuCd				: vSyokuzaiCd
 		, hidReferenceFlg 			: vSansyoFlg
 		, hidTaisyobi				: $("#hidProductionDate").val()
+        , hidZeihyojiKbn            : $("#hidZeihyojiKbn").val()
 		, hidHanseihinRecipeTani	: vRecipeTenpoCD
 		, hidLogName 				: $("#idLogName").val()
 	}

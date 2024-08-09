@@ -29,6 +29,7 @@ Response.Charset = "Shift_JIS"
 '*			    : Rev 15.2.5  在庫照会からの遷移機能追加 by 末永
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 21.1.21  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 鶴丸
 '************************************************************************
 	'■変数宣言
 	Dim objBASP
@@ -57,6 +58,7 @@ Response.Charset = "Shift_JIS"
 	Dim xintSelKensu			'-- 表示件数
 	Dim xintInputType			'-- 生産数入力方法
 	Dim xintSort				'-- 表示順
+    Dim xintZeihyojiKbn         '-- 税表示区分
 
 	'＜検索結果表示用＞
 	'-- ページ制御
@@ -158,6 +160,7 @@ Sub asRequestDataSet
 '*  引数        : 無し
 '*  備考        : JavaScriptのAjax呼出時に「afAjaxSearch_EscapeSJIS」で変換した項目はobjBASPを使用する必要があります
 '*  更新履歴    : Rev 13.7.24 新規作成 by 高木
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 鶴丸
 '************************************************************************
 	Dim xstrRequest
 	
@@ -221,6 +224,7 @@ Sub asRequestDataSet
 		xintSelKensu		= cfRequestToCLng("intSelKensu", 0)
 		xintInputType		= cfRequestToCLng("intInputType", 0)
 		xintSort			= cfRequestToCLng("intSort", 0)
+		xintZeihyojiKbn		= cfRequestToCInt("intZeihyojiKbn", 0)
 
 	Case P_CON_SHORI_MODE_PAGEMOVE
 	'◆ページ遷移◆
@@ -236,6 +240,7 @@ Sub asRequestDataSet
 		xstrProductionDate			= cfRequestToCStr("strProductionDate")
 		xintInputType				= cfRequestToCLng("intInputType", 0)
 		xintSort					= cfRequestToCLng("intSort", 0)
+		xintZeihyojiKbn				= cfRequestToCInt("intZeihyojiKbn", 0)
 
 		xstrDataList_SyokuzaiCd		= cfRequestToCStr("strDataList_SyokuzaiCd")
 		xstrDataList_Input_Recip	= cfRequestToCStr("strDataList_Input_Recip")

@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 
 '*  備考        : 
 '*  更新履歴    : Rev 21.1.21  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 鶴丸
 '************************************************************************
 
 Sub asCreateHtml_Meisai_Search()
@@ -104,6 +105,7 @@ Sub asCreateHtml_Meisai_Search_Main()
 '*  更新履歴    : Rev 13.7.24 新規作成 by 高木
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 21.1.21  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 鶴丸
 '************************************************************************
 	Dim xIdx
 	Dim xBGColor
@@ -321,6 +323,7 @@ Sub asCreateHtml_Meisai_Search_Main()
 -->		<input type="hidden" id="hidTenpoID"				value="<%= xintTenpoID %>">
 		<input type="hidden" id="hidInputType"				value="<%= xintInputType %>" />
 		<input type="hidden" id="hidSort"					value="<%= xintSort %>" />
+        <input type="hidden" id="hidZeihyojiKbn"            value="<%= xintZeihyojiKbn %>" />
 		<input type="hidden" id="hidZaikoShimeJyokyoYM"		value="<%= apstrZaikoShimeJyokyoYM %>" />
 		<input type="hidden" id="hidZaikoShimeJyokyoStatus"	value="<%= apstrZaikoShimeJyokyoStatus %>" />
 
