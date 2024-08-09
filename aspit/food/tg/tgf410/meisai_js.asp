@@ -677,7 +677,7 @@ function asMeisaiSearch(xSearchMode) {
 			, intSelKensu			: "20"
 			, intInputType    		: $("input[name=rdoInputType]:checked").val()
 			, intSort	    		: $("input[name=rdoSort]:checked").val()
-			, intZeihyojiKbn	    : $("input[name=rdoZeihyoji]:checked").val()
+			, intZeihyojiKbn        : $("input[name=rdoZeihyoji]:checked").val()
 			
 			, lngDispPage			: 1
 			, lngMeisaiDispCnt		: "20"
@@ -728,7 +728,7 @@ function asMeisaiSearch(xSearchMode) {
 			, intSelKensu			: $("#idSelKensu" ).val()
 			, intInputType    		: $("input[name=rdoInputType]:checked").val()
 			, intSort	    		: $("input[name=rdoSort]:checked").val()
-			, intZeihyojiKbn	    : $("input[name=rdoZeihyoji]:checked").val()
+			, intZeihyojiKbn        : $("input[name=rdoZeihyoji]:checked").val()
 			
 			, lngDispPage			: 1
 			, lngMeisaiDispCnt		: $("#idSelKensu" ).val()
