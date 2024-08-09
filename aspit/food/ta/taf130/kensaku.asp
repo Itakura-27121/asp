@@ -14,6 +14,7 @@
 '*              : Rev 11.11.22 管理者ログイン時のバグ対応　by 土井
 '*              : Rev 16.12.9  店舗ログイン時、MT_店舗選択表示の先頭行店舗を参照するバグ修正 by tamura
 '*              : Rev 21.12.7  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
+'*  			: Rev 24.8.8   V2A9-856 iOS17・Android13対応 by 高柳
 '************************************************************************
 
 '変数宣言
@@ -841,7 +842,7 @@ Sub asMakeKensakuHTMLForSmartPhone()
       </tr>
       <% End If %>
       <tr>
-        <td class="common_search_cell_header">
+        <td class="common_search_cell_header" nowrap>
           メニュー部門
         </td>
         <td class="cell_field tbl_border">

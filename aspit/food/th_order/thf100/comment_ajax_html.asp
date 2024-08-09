@@ -22,6 +22,7 @@ Sub asCreateHtml_Comment()
 '*  更新履歴    : Rev 13.12.4 新規作成 by tamura
 '*              : Rev 15.8.27  No.15_050 エラー検知、操作ログ取得 コードチェックツール反映 by 吉村
 '*              : Rev 22.2.3   No.329 発注コメント入力の不具合改修 (s-1148) by tamura
+'*  			: Rev 24.8.8   V2A9-856 iOS17・Android13対応 by 高柳
 '************************************************************************
 %>
 <%Select Case cfGetDeviceTypeWithoutOS()%>
@@ -236,7 +237,8 @@ Const CON_NYURYOKUKENSU  = 7	'入力件数
 <%Case G_CON_DEVICE_SMARTPHONE%>
     <%'ｽﾏｰﾄﾌｫﾝ端末%>
 	<div id="divCommentMeisai" class="global-main">
-		<table width="95%" align="center" border="0" cellspacing="0" cellpadding="0">
+		<table width="95%" align="center" border="0" cellspacing="0" cellpadding="0"
+            <%If cfEqDeviceType(G_CON_DEVICE_ANDROID) Then%>style="table-layout:fixed;"<%End If%>>
 		<%'▼検索▼▼%>
 		<tr>
 			<td>
@@ -299,7 +301,7 @@ Const CON_NYURYOKUKENSU  = 7	'入力件数
 		</tr>
 		<tr>
 			<td align="right">
-				<span style="color:red;white-space:nowrap;font-size:small" class="FontLarge">※入力文字に、特殊文字や絵文字等は対応しておりません。</span>
+				<span style="color:red;white-space:nowrap;font-size:11px;" class="FontLarge">※入力文字に、特殊文字や絵文字等は対応しておりません。</span>
 			</td>
 		</tr>
 		
