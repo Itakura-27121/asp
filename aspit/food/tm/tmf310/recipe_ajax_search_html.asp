@@ -30,7 +30,6 @@ Sub asMeisaiMenuRecipeHtml
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*          　　: Rev 14.10.17 共通ﾚｼﾋﾟを複写する場合、削除済み食材は省く by 西野
 '*              : Rev 17.1.11 No.16_059 レシピPJ(調理工程表) by 力久
-'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 鶴丸
 '************************************************************************
 	Dim xIdx
 	Dim xNewStartDate					'新開始日
@@ -115,10 +114,10 @@ On Error Resume Next
 <div id="divMenuRecipeMeisai" style="width:<%=xWidth%>px;">
 		
 	<%'***** ヘッダ部 *****%>
-    <table width="100%" class="tbl_radius tbl_shadow cell_noborder">
-        <tr>
-            <td class="cell_left" width="50%">
-                <%
+	<table width="100%" class="tbl_radius tbl_shadow cell_noborder">
+		<tr>
+			<td class="cell_left" width="50%">
+				<%
 				If apintRecipePhase = P_CON_SHORI_MODE_MENU Then
 					If apMenuSiyoFlg = P_CON_GYOTAIMENU Then
 						Response.Write("業態名：" & apstrSelGyotaiTenpoNm)
@@ -132,39 +131,34 @@ On Error Resume Next
 						Response.Write("店舗名：" & apstrSelGyotaiTenpoNm)
 					End If
 				End If
-                %>
-            </td>
-            <td class="cell_right" width="50%">
-                <%If apintRecipePhase = P_CON_SHORI_MODE_MENU Then%>
-                <table class="cell_right">
-                    <tr>
-                        <td class="cell_right" style="padding-left: 290px;">レシピ設定単位&nbsp;
-                        </td>
-                        <td>
-                            <select id="selRecipeSetteiTani" name="selRecipeSetteiTani" onchange="asRecipeDispChangeSetteiTani();">
-                                <%If apMenuSiyoFlg = P_CON_GYOTAIMENU Then%>
-                                <option value="<%=P_CON_RECIPEKBN_GYOTAI%>" <%if cint(apintDefaultRecipeSetteiTani) = P_CON_RECIPEKBN_GYOTAI then%>selected<%end if%>>業態</option>
-                                <option value="<%=P_CON_RECIPEKBN_GYOTAITENPO%>" <%if cint(apintDefaultRecipeSetteiTani) = P_CON_RECIPEKBN_GYOTAITENPO then%>selected<%end if%>>業態/店舗</option>
-                                <%Else%>
-                                <option value="<%=P_CON_RECIPEKBN_GYOTAITENPO%>" <%if cint(apintDefaultRecipeSetteiTani) = P_CON_RECIPEKBN_GYOTAITENPO then%>selected<%end if%>>業態/店舗</option>
-                                <option value="<%=P_CON_RECIPEKBN_TENPO%>" <%if cint(apintDefaultRecipeSetteiTani) = P_CON_RECIPEKBN_TENPO then%>selected<%end if%>>店舗</option>
-                                <%End If%>
-                            </select>
-                        </td>
-                    </tr>
-                </table>
-                <%Else%>
+				%>
+			</td>
+			<td class="cell_right" width="50%">
+				<%If apintRecipePhase = P_CON_SHORI_MODE_MENU Then%>
+				<table class="cell_right">
+					<tr>
+						<td class="cell_right" style="padding-left:290px;">
+							レシピ設定単位&nbsp;
+						</td>
+						<td>
+							<select id="selRecipeSetteiTani" name="selRecipeSetteiTani" onchange="asRecipeDispChangeSetteiTani();">
+								<%If apMenuSiyoFlg = P_CON_GYOTAIMENU Then%>
+								<option value="<%=P_CON_RECIPEKBN_GYOTAI%>" <%if cint(apintDefaultRecipeSetteiTani) = P_CON_RECIPEKBN_GYOTAI then%>selected<%end if%>>業態</option>
+								<option value="<%=P_CON_RECIPEKBN_GYOTAITENPO%>" <%if cint(apintDefaultRecipeSetteiTani) = P_CON_RECIPEKBN_GYOTAITENPO then%>selected<%end if%>>業態/店舗</option>
+								<%Else%>
+								<option value="<%=P_CON_RECIPEKBN_GYOTAITENPO%>" <%if cint(apintDefaultRecipeSetteiTani) = P_CON_RECIPEKBN_GYOTAITENPO then%>selected<%end if%>>業態/店舗</option>
+								<option value="<%=P_CON_RECIPEKBN_TENPO%>" <%if cint(apintDefaultRecipeSetteiTani) = P_CON_RECIPEKBN_TENPO then%>selected<%end if%>>店舗</option>
+								<%End If%>
+							</select>
+						</td>
+					</tr>
+				</table>
+				<%Else%>
 				&nbsp;
 				<%End If%>
-
-                <%If apintZeihyoji = G_CON_TAX_HYOJI_KUBUN_INCLUDE Then %>
-                        ※単価・金額は税込で表示されています。
-                <%ElseIf apintZeihyoji = G_CON_TAX_HYOJI_KUBUN_EXCLUDE Then %>
-                        ※単価・金額は税抜で表示されています。
-                <%End If%>
-            </td>
-        </tr>
-    </table>
+			</td>
+		</tr>
+	</table>
 
 	<%'***** メニュー情報部 *****%>
 	<div class="LargeSegmentBlock" style="width:100%">

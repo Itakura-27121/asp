@@ -677,7 +677,6 @@ function asMeisaiSearch(xSearchMode) {
             , intSelKensu           : "20"
             , intInputType          : $("input[name=rdoInputType]:checked").val()
             , intSort               : $("input[name=rdoSort]:checked").val()
-            , intZeihyojiKbn        : $("input[name=rdoZeihyoji]:checked").val()
 			
             , lngDispPage           : 1
             , lngMeisaiDispCnt      : "20"
@@ -728,7 +727,6 @@ function asMeisaiSearch(xSearchMode) {
             , intSelKensu           : $("#idSelKensu" ).val()
             , intInputType          : $("input[name=rdoInputType]:checked").val()
             , intSort               : $("input[name=rdoSort]:checked").val()
-            , intZeihyojiKbn        : $("input[name=rdoZeihyoji]:checked").val()
 			
             , lngDispPage           : 1
             , lngMeisaiDispCnt      : $("#idSelKensu" ).val()
@@ -816,7 +814,6 @@ function afPageMove(vObj) {
         , lngMeisaiDispCnt          : $("#selMeisaiDispCnt").val()
         , lngHanseihinAllCnt        : $("#hidHanseihinAllCnt").val()
         , intSort                   : $("#hidSort").val()
-        , intZeihyojiKbn            : $("#hidZeihyojiKbn").val()
         
         , strDataList_SyokuzaiCd    : xstrDataList_SyokuzaiCd.join("\n")
         , strDataList_Input_Recip   : xstrDataList_Input_Recip.join("\n")
@@ -1057,7 +1054,6 @@ function afRecipeInfoLayer(vMenuKbn, vSyokuzaiCd, vSansyoFlg, vRecipeTenpoCD) {
         , hidSelMenuCd              : vSyokuzaiCd
         , hidReferenceFlg           : vSansyoFlg
         , hidTaisyobi               : $("#hidProductionDate").val()
-        , hidZeihyojiKbn            : $("#hidZeihyojiKbn").val()
         , hidHanseihinRecipeTani    : vRecipeTenpoCD
         , hidLogName                : $("#idLogName").val()
     }

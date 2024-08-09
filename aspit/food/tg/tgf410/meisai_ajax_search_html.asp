@@ -323,7 +323,6 @@ Sub asCreateHtml_Meisai_Search_Main()
 -->     <input type="hidden" id="hidTenpoID"                value="<%= xintTenpoID %>">
         <input type="hidden" id="hidInputType"              value="<%= xintInputType %>" />
         <input type="hidden" id="hidSort"                   value="<%= xintSort %>" />
-        <input type="hidden" id="hidZeihyojiKbn"            value="<%= xintZeihyojiKbn %>" />
         <input type="hidden" id="hidZaikoShimeJyokyoYM"     value="<%= apstrZaikoShimeJyokyoYM %>" />
         <input type="hidden" id="hidZaikoShimeJyokyoStatus" value="<%= apstrZaikoShimeJyokyoStatus %>" />
 
