@@ -15,6 +15,7 @@
 '*  備考        :
 '*  更新履歴    : Rev.12.6.22 新規作成 by 田坂
 '*              : Rev.13.2.8 数量入力後すぐにページ遷移使用とすると出来ないバグ修正 by 鈴木
+'*              : Rev 24.7.25 V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 Dim xButtonDisplayDivision      'ボタン表示区分
 Dim xSearchStartRecordNumber    '検索開始レコード位置
@@ -519,6 +520,7 @@ End Function
 '*	引数	  : vMeisaiData():データ格納用配列
 '*	備考	  :
 '*	更新履歴  : Rev.12.6.22 新規作成 by 田坂
+'*            : Rev 24.7.25 V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 Sub asCreateHtml(ByVal vButtonDisplayDivision,ByVal vSearchStartRecordNumber,ByVal vMeisaiDataCount,ByVal vMeisaiData())
 Dim xButtonNext
@@ -746,7 +748,7 @@ Dim xCurrentPage
     </form>
 </body>
 <script type="text/javascript" src="../../common/javascript/jquery.js"></script>
-<script type="text/javascript" src="../../../food/common_t/js_common.js?201203272040"></script>
+<script type="text/javascript" src="../../../food/common_t/js_common.js?Rev=<%= COMMON_T_JS_REVISION %>"></script>
 <%cfChgNumToStr%>  <!--数値をカンマ編集する-->
 <script type="text/javascript">
 var jForcusIdx  //フォーカス用インデックス

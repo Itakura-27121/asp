@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 16.9.8   No.16_028 スマホ一発発注　他 処理を整理 by 吉村
 '*              : Rev 16.11.2  共通関数の引数変更対応 by 吉村
 '*              : Rev 21.12.1  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No20 by 吉村
+'*              : Rev 24.06.17 V2A9-856 iOS17・Android13対応 by メーダーヴィ
 '************************************************************************
 
 '【画面別固有情報のSpecificInfoオブジェクト】
@@ -18,7 +19,7 @@ Dim apSpec
     apSpec.lngSystemPortalId = SYS_PORTAL_ID_ORDER                  'ポータルシステムID
     apSpec.strTitleBrowser   = "発注状況一覧"                       'ブラウザのタイトルバーに表示されるタイトル
     apSpec.strSystemCss      = TH_CSS '画面に合わせて'              '機能別スタイルCSS'
-    apSpec.strProgramCss     = "../thf100/program.css?20211201a"    'プログラム固有CSS'
+    apSpec.strProgramCss     = "../thf100/program.css?20240617a"    'プログラム固有CSS'
     apSpec.strProgramJs      = ""                                   'プログラム固有JS'
 
 

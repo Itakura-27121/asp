@@ -14,6 +14,7 @@ Response.Clear()
 '*  機能概要    : 検索処理時のajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 17.2.6 No.16_059 レシピPJ(調理工程表) 新規作成 by 森川
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
     Dim aplngReferChorikouteiKubun   '参照元区分（1:半製品 2:業態メニュー 3:店舗メニュー）※店舗ログイン時の参照元も含めて判断
     Dim apblnSearchRecipeShokuzaiCodeFlg    'レシピ食材コード検索ﾌﾗｸﾞ
@@ -90,6 +91,8 @@ Response.Clear()
     apblnIsDisplay_MenuNewOldKubun              = apRequestDataMap.GetBool("blnIsDisplay_MenuNewOldKubun")
     apblnIsDisplay_StartDate                	= apRequestDataMap.GetBool("blnIsDisplay_StartDate")
     apblnIsDisplay_SelectedLayout               = apRequestDataMap.GetBool("blnIsDisplay_SelectedLayout")
+
+    aplngZeihyojiKubun                          = apRequestDataMap.GetLng("lngZeihyojiKubun",P_CON_ZEIHYOJI_KBN_ZEIKOMI) '税表示区分
 
     If apblnIsTenpo Then
         '店舗ログイン時表示項目を設定
@@ -2787,6 +2790,7 @@ Sub asCreateHtml_MeisaiSearch_Result()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 17.2.6 No.16_059 レシピPJ(調理工程表) 新規作成 by 森川
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
     Dim xIdx
     Dim xTempSubHeaderKeyCode    'ﾒﾆｭｰ検索時のサブヘッダ表示判断用
@@ -2907,6 +2911,8 @@ End If
 <input type="hidden" id="hidMeisaiIsDisplay_MenuNewOldKubun"        value="<% cwStr(cfIIf(apblnIsDisplay_MenuNewOldKubun,1,0)) %>" />
 <input type="hidden" id="hidMeisaiIsDisplay_StartDate"              value="<% cwStr(cfIIf(apblnIsDisplay_StartDate,1,0)) %>" />
 <input type="hidden" id="hidMeisaiIsDisplay_SelectedLayout"         value="<% cwStr(cfIIf(apblnIsDisplay_SelectedLayout,1,0)) %>" />
+<input type="hidden" id="hidMeisaiZeihyojiKubun"     value="<% cwStr(aplngZeihyojiKubun) %>" />
+
 <%
 End Sub
 

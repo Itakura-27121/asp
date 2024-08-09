@@ -1,4 +1,4 @@
-<!-- Rev 23.4.26 vbs_const.asp -->
+<!-- Rev 24.8.7 vbs_const.asp -->
 <%
 '************************************************************************
 '*  ファイル名  : vbs_const.asp
@@ -36,6 +36,8 @@
 '*              : Rev 21.12.20 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
 '*              : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 吉村
+'*              : Rev 24.7.25  V2A9-856 iOS17・Android13対応（s-1248） by 堺
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 鶴丸
 '************************************************************************
 
 'ポータルのシステムID
@@ -211,6 +213,10 @@
     '適格請求書仕入先登録番号の固定頭文字
     Const G_CON_CHAR_REGISTRATION_NUMBER_INITIAL = "T"
 
+'税表示区分
+    Const G_CON_TAX_HYOJI_KUBUN_INCLUDE = 1   '税込
+    Const G_CON_TAX_HYOJI_KUBUN_EXCLUDE = 2   '税抜
+
 'CommandTypeEnum
 ' 参考：<a href="http://msdn.microsoft.com/ja-jp/library/cc389765.aspx">http://msdn.microsoft.com/ja-jp/library/cc389765.aspx</a>
 	Const adCmdUnspecified = -1		'コマンド タイプ引数を指定しません。
@@ -263,6 +269,8 @@ Dim CALENDER_JS			'カレンダーJavaScript
 '------------------------------------------------------
 ' スタイルシート
 '------------------------------------------------------
+Const COMMON_T_CSS_REVISION = "24.7.25"   '更新リビジョン
+
 Dim COMMON_CSS			'共通用
 Dim COMMON_LTE_IE9_CSS	'IE9以下共通用
 Dim COMMON_SEARCH_CSS	'共通検索画面用
@@ -282,7 +290,7 @@ Dim TU_CSS				'売掛用
 Dim SF_CSS				'食の安心用
 Dim INPUT_NUMBER_CSS	'数値入力用
 
-	COMMON_CSS			= "../../../food/common_t/ss_common.css?Rev=21.12.20"			'共通用
+	COMMON_CSS			= "../../../food/common_t/ss_common.css?Rev=" & COMMON_T_CSS_REVISION			'共通用
 	COMMON_LTE_IE9_CSS	= "../../../food/common_t/ss_common_lteIE9.css?Rev=15.3.16"		'IE9以下共通用
 	COMMON_SEARCH_CSS	= "../../../food/common_t/ss_common_search.css?Rev=14.3.20"		'共通検索画面用
 	TA_CSS				= "../../../food/common_t/ss_ta.css?Rev=14.4.14"				'売上管理機能用
@@ -303,19 +311,19 @@ Dim INPUT_NUMBER_CSS	'数値入力用
 	'必要に応じて上書き
     If cfEqDeviceType(G_CON_DEVICE_IPAD) Then
 		'iPad
-		COMMON_CSS		  = "../../../food/common_t/ss_common_tablet.css?Rev=20.1.20"
+		COMMON_CSS		  = "../../../food/common_t/ss_common_tablet.css?Rev=" & COMMON_T_CSS_REVISION
     ElseIf cfEqDeviceType(G_CON_DEVICE_IPHONE) Then
 		'iPhone
-		COMMON_CSS		  = "../../../food/common_t/ss_common_smartphone.css?Rev=22.7.7"
+		COMMON_CSS		  = "../../../food/common_t/ss_common_smartphone.css?Rev=" & COMMON_T_CSS_REVISION
 		COMMON_SEARCH_CSS = "../../../food/common_t/ss_common_search_smartphone.css"
     ElseIf cfEqDeviceType(G_CON_DEVICE_ANDROID) Then
         'Android
         if cfEqDeviceType(G_CON_DEVICE_TABLET) Then
 			'タブレット
-			COMMON_CSS		  = "../../../food/common_t/ss_common_tablet.css?Rev=20.1.20"
+			COMMON_CSS		  = "../../../food/common_t/ss_common_tablet.css?Rev=" & COMMON_T_CSS_REVISION
         Else
 			'スマートフォン
-			COMMON_CSS		  = "../../../food/common_t/ss_common_smartphone.css?Rev=22.7.7"
+			COMMON_CSS		  = "../../../food/common_t/ss_common_smartphone.css?Rev=" & COMMON_T_CSS_REVISION
 			COMMON_SEARCH_CSS = "../../../food/common_t/ss_common_search_smartphone.css"
         End If
 	End If

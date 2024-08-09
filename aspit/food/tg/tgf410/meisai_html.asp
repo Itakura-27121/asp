@@ -12,6 +12,7 @@ Sub asCreateHtml_Meisai()
 '*  更新履歴    : Rev 13.7.24 新規作成 by 高木
 '*			    : Rev 15.2.5  在庫照会からの遷移機能追加 by 末永
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 鶴丸
 '************************************************************************
 Dim xIdx
 
@@ -240,6 +241,19 @@ Dim xBumon
 					<label for="rdoSort_<%= P_CON_MEISAI_SORT_OB_ORDER %>">ＯＢ優先順</label>
 			</td>
 		</tr>
+        <tr>
+            <td class="cell_header">
+                税表示区分
+                </td>
+            <td class="cell_field" col="3">
+                <input type="radio" name="rdoZeihyoji" id="rdoZeihyoji_<%= G_CON_TAX_HYOJI_KUBUN_INCLUDE %>" 
+                    value="<%= G_CON_TAX_HYOJI_KUBUN_INCLUDE %>" <% = cfCompareToChecked(apintZeihyoji, G_CON_TAX_HYOJI_KUBUN_INCLUDE) %> />
+                <label for="rdoZeihyoji_<%= G_CON_TAX_HYOJI_KUBUN_INCLUDE %>">税込</label>
+                <input type="radio" name="rdoZeihyoji" id="rdoZeihyoji_<%= G_CON_TAX_HYOJI_KUBUN_EXCLUDE %>" 
+                    value="<%= G_CON_TAX_HYOJI_KUBUN_EXCLUDE %>" <% = cfCompareToChecked(apintZeihyoji, G_CON_TAX_HYOJI_KUBUN_EXCLUDE) %> />
+                <label for="rdoZeihyoji_<%= G_CON_TAX_HYOJI_KUBUN_EXCLUDE %>">税抜</label>
+            </td>
+        </tr>
 	</table>
 	<table width="100%">
 		<tr>

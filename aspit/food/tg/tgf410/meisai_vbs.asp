@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 
 '*  備考        : 
 '*  更新履歴    : Rev 21.1.21  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 鶴丸
 '************************************************************************
 	'■変数宣言
 	Dim apstrSysDate			'-- システム日付
@@ -19,6 +20,7 @@ Response.Charset = "Shift_JIS"
 	Dim apintSelKensu			'-- 表示件数
 	Dim apintInputType			'-- 生産数入力方法
 	Dim apintSort				'-- 表示順
+    Dim apintZeihyoji           '-- 税表示区分
 		
 	Dim apintHanseihinListCnt	'-- 検索結果表示件数
 	Dim apstrHanseihinList()	'-- 検索結果リスト配列

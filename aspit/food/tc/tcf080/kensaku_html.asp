@@ -10,6 +10,7 @@ Sub asCreateHtml_Kensaku()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 17.2.6 No.16_059 レシピPJ(調理工程表) 新規作成 by 森川
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
     Dim xIdx
 %>
@@ -271,6 +272,23 @@ Sub asCreateHtml_Kensaku()
             </td>
         </tr>
         <%End If %>
+                <tr>
+            <td class="cell_header" width="180px">
+               税表示区分
+            </td>
+            <td class="cell_field" colspan="3">
+                <label for="lngZeihyojiKubun_<% cwStr(P_CON_ZEIHYOJI_KBN_ZEINUKI) %>">
+                    <input type="radio" name="lngZeihyojiKubun" id="lngZeihyojiKubun_<% cwStr(P_CON_ZEIHYOJI_KBN_ZEINUKI) %>" 
+                           value="<% cwStr(P_CON_ZEIHYOJI_KBN_ZEINUKI) %>" <% cwStr(cfCompareToChecked(aplngZeihyojiKubun, P_CON_ZEIHYOJI_KBN_ZEINUKI)) %> />
+                    税込
+                </label>
+                <label for="lngZeihyojiKubun_<% cwStr(P_CON_ZEIHYOJI_KBN_ZEIKOMI) %>">
+                    <input type="radio" name="lngZeihyojiKubun" id="lngZeihyojiKubun_<% cwStr(P_CON_ZEIHYOJI_KBN_ZEIKOMI) %>" 
+                           value="<% cwStr(P_CON_ZEIHYOJI_KBN_ZEIKOMI) %>" <% cwStr(cfCompareToChecked(aplngZeihyojiKubun, P_CON_ZEIHYOJI_KBN_ZEIKOMI)) %> />
+                    税抜
+                </label>
+            </td>
+        </tr>
     </table>
     
     <table width="100%" class="tbl_radius tbl_shadow tbl_border" style="margin-top: 6px;">
@@ -744,6 +762,8 @@ Call asCreateHtml_Common_Message
     <input type="hidden" name="menukubun" value="">
     <input type="hidden" name="menucode"  value="">
     <input type="hidden" name="newoldkubun"  value="">
+    <input type="hidden" name="zeihyojiKubun"  value="">
+
 </form>
 
 <%

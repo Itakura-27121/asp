@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : モジュールグローバル変数の宣言
 '*  備考        : 定数はdefault_const.asp
 '*  更新履歴    : Rev 17.2.6 No.16_059 レシピPJ(調理工程表) 新規作成 by 森川
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
 
 '【デバッグモードフラグ】※food/common/const.aspで定義
@@ -62,6 +63,7 @@ Dim aplngKouteihyoLayoutCode                    '調理工程表レイアウトCD
 Dim apdateLatestUpdateDateFrom                  '最終更新日（最終公開日）From
 Dim apdateLatestUpdateDateTo          	        '最終更新日（最終公開日）To
 Dim aplngChouriKouteiKubun                      '調理工程区分(1:半製品食材、2:業態メニュー、3:店舗メニュー)　※ 検索条件部では「検索対象」
+Dim aplngZeihyojiKubun                          '税表示区分
 
 '明細部の表示制御用
 Dim apblnIsDisplay_CreateStatus         '作成ステータス表示ﾌﾗｸﾞ

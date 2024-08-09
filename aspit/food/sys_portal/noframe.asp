@@ -1,4 +1,4 @@
-<!-- Rev 24.6.17 noframe.asp-->
+<!-- Rev 24.7.25 noframe.asp-->
 
 <%
 '************************************************************************
@@ -53,6 +53,7 @@ Sub asCreateHTML()
 '*				: Rev 12.11.06 新iOS対応 by 高木
 '*              : Rev 20.3.13  No.118 縦に長いスマホ画面で各ポータル画面で余白が出来てしまう(help-5385) by 川村
 '*              : Rev 24.6.17  V2A9-856 iOS17・Android13対応（s-1248） by 横尾
+'*              : Rev 24.7.25 V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 %>
 <html>
@@ -66,9 +67,9 @@ Sub asCreateHTML()
 <title><%= agstrDefault_HeaderTitle%></title>
 <link rel="StyleSheet" type="text/css" href="ss_noframe.css">
 <link rel="StyleSheet" type="text/css" href="<%= Request("hidCssFilePass")%>">
-<link rel="StyleSheet" type="text/css" href="../common_t/ss_common.css">
+<link rel="StyleSheet" type="text/css" href="../common_t/ss_common.css?Rev=<%= COMMON_T_CSS_REVISION %>">
 <script type="text/javascript" src="../common/javascript/jquery.js"></script>
-<script type="text/javascript" src="../common_t/js_common.js"></script>
+<script type="text/javascript" src="../common_t/js_common.js?Rev=<%= COMMON_T_JS_REVISION %>"></script>
 <%
 Call csIncludeCommonJavascriptHtmlHeaderMain(False)
 Call csCreateTenpoMultiSearchForPortalIncludeHtml()
