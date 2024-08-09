@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 16.12.16 新規作成 by 八太
 '*              : Rev 23.4.11  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
+'*              : Rev 24.8.9   V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
 
 
@@ -1420,6 +1421,7 @@ function asGotoKoukaiSettei(){
 '*  引数        : vstrSourceButtonName：実行コマンドボタン名
 '*  備考        : 無し
 '*  更新履歴    : Rev 16.12.16 新規作成 by 八太
+'*              : Rev 24.8.9   V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
 %>
 function asRunCommand(vstrSourceButtonName) {
@@ -1479,7 +1481,7 @@ function asRunCommand(vstrSourceButtonName) {
                     case <% cwStr(P_CON_RESULT_CODE_SAVE_PREVIEW_OK) %>:
                         $("#divMeisai").show();
                         asSetFileIds(json);
-                        asTCR120_Preview({procid : PROCID, strWorkCreateDate : json.strWorkCreateDate});
+                        asTCR120_Preview({procid : PROCID, strWorkCreateDate : json.strWorkCreateDate, lngZeiHyojiKbn : $("#zeihyojiKubun").val()});
                         break;
                     default:
                         asShowMessage(json.strResultMessage);

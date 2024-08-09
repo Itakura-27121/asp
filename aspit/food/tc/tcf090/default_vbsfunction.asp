@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 16.12.16 新規作成 by 八太
 '*              : Rev 23.4.11  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
+'*              : Rev 24.8.9   V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
 
 Function afGetMessage(ByVal vErrorCode)
@@ -1426,6 +1427,7 @@ Function afGetMenuInformation()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 16.12.16 新規作成 by 八太
+'*              : Rev 24.8.9   V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1449,7 +1451,20 @@ Function afGetMenuInformation()
             xSql = xSql & "  , ISNULL(CONVERT(VARCHAR, MAIN_VIEW.[原価率]), '') AS 原価率 "
         Case P_CON_KOUTEI_KUBUN_GYOTAI, P_CON_KOUTEI_KUBUN_TENPO
             xSql = xSql & "  , MAIN_VIEW.[売価] "
-            xSql = xSql & "  , MAIN_VIEW.[原価] "
+            xSql = xSql & "  , CASE WHEN MAIN_VIEW.[新旧区分] = 0 "
+            xSql = xSql & "         THEN CASE WHEN (? = 1 AND メニューマスタ.[消費税区分] = 0) OR (? = 2 AND メニューマスタ.[消費税区分] = 1) "
+            xSql = xSql & "                   THEN ROUND(MAIN_VIEW.[原価] " & afGetZeiCalculationSQL("メニューマスタ.[消費税率区分]",aplngBaseZeihyojiKubun) & ", 2) "
+            Call xParameterList.AddNumeric(aplngBaseZeihyojiKubun, 1, 0)    '税表示区分
+            Call xParameterList.AddNumeric(aplngBaseZeihyojiKubun, 1, 0)    '税表示区分
+            xSql = xSql & "                   ELSE MAIN_VIEW.[原価] "
+            xSql = xSql & "              END "
+            xSql = xSql & "         ELSE CASE WHEN (? = 1 AND メニューマスタ.[消費税区分]  = 0) OR (? = 2 AND メニューマスタ.[消費税区分] = 1) "
+            xSql = xSql & "                   THEN ROUND(MAIN_VIEW.[原価] " & afGetZeiCalculationSQL("メニューマスタ.[消費税率区分]",aplngBaseZeihyojiKubun) & ", 2) "
+            Call xParameterList.AddNumeric(aplngBaseZeihyojiKubun, 1, 0)    '税表示区分
+            Call xParameterList.AddNumeric(aplngBaseZeihyojiKubun, 1, 0)    '税表示区分
+            xSql = xSql & "                   ELSE MAIN_VIEW.[原価]"
+            xSql = xSql & "              END "
+            xSql = xSql & "    END AS 原価"
             xSql = xSql & "  , MAIN_VIEW.[原価率] "
     End Select
     xSql = xSql & "  , MAIN_VIEW.[新旧区分] "
@@ -1472,7 +1487,13 @@ Function afGetMenuInformation()
             xSql = xSql & "  INNER JOIN [M_業態] WITH(NOLOCK) "
             xSql = xSql & "    ON  MAIN_VIEW.[企業CD] = [M_業態].[企業CD] "
             xSql = xSql & "    AND MAIN_VIEW.[業態CD] = [M_業態].[業態CD] "
-        Case P_CON_KOUTEI_KUBUN_TENPO
+            xSql = xSql & "  INNER JOIN [M_ﾒﾆｭｰ] AS メニューマスタ WITH(NOLOCK) "
+            xSql = xSql & "    ON  MAIN_VIEW.[企業CD] = メニューマスタ.[企業CD] "
+            xSql = xSql & "    AND MAIN_VIEW.[業態CD] = メニューマスタ.[業態CD] "
+            xSql = xSql & "    AND MAIN_VIEW.[ﾒﾆｭｰCD] = メニューマスタ.[ﾒﾆｭｰCD] "
+             xSql = xSql & "  INNER JOIN [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) "
+            xSql = xSql & "    ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
+       Case P_CON_KOUTEI_KUBUN_TENPO
             xSql = xSql & "  , 0 AS [業態CD] "
             xSql = xSql & "  , '' AS [業態名称] "
             xSql = xSql & "  , [M_店舗].[店舗CD] "
@@ -1481,6 +1502,12 @@ Function afGetMenuInformation()
             xSql = xSql & "  INNER JOIN [M_店舗] WITH(NOLOCK) "
             xSql = xSql & "    ON  MAIN_VIEW.[企業CD] = [M_店舗].[企業CD] "
             xSql = xSql & "    AND MAIN_VIEW.[店舗CD] = [M_店舗].[店舗CD] "
+            xSql = xSql & "  INNER JOIN [M_店舗ﾒﾆｭｰ] AS メニューマスタ WITH(NOLOCK) "
+            xSql = xSql & "    ON  MAIN_VIEW.[企業CD] = メニューマスタ.[企業CD] "
+            xSql = xSql & "    AND MAIN_VIEW.[店舗CD] = メニューマスタ.[店舗CD] "
+            xSql = xSql & "    AND MAIN_VIEW.[ﾒﾆｭｰCD] = メニューマスタ.[ﾒﾆｭｰCD] "
+            xSql = xSql & "  INNER JOIN [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) "
+            xSql = xSql & "    ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
     End Select
     xSql = xSql & "  INNER JOIN [M_企業] WITH(NOLOCK) "
     xSql = xSql & "    ON  MAIN_VIEW.[企業CD] = [M_企業].[企業CD] "
@@ -2426,5 +2453,64 @@ Sub asSetKoukaiStatus()
 
 End Sub
 
+function afGetZeiCalculationSQL(ByVal vZeirituKbn, ByVal vZeiHyojiKbn)
+'************************************************************************
+'*	ファイル名	: Sub afGetZeiCalculationSQL
+'*	版数		: 001
+'*	機能概要	: 税抜・税込計算するSQLを作成
+'*  戻り値      : SQL
+'*	備考		: 
+'*  更新履歴    : Rev 24.8.9 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
+'************************************************************************
 
+Dim xSql
+
+    'SQL文	
+     xSql = "  "
+
+    If vZeiHyojiKbn = 2 Then
+        xSql = xSql & " * 100 / (100 + " & afGetZeirituSQL(vZeirituKbn) & ") "
+    Else
+        xSql = xSql & "  *  (100 + " & afGetZeirituSQL(vZeirituKbn) & ") / 100 "
+    End If
+
+    afGetZeiCalculationSQL = xSql
+
+end function
+
+function afGetZeirituSQL(ByVal vZeirituKbn)
+'************************************************************************
+'*	ファイル名	: Sub afGetZeirituSQL
+'*	版数		: 001
+'*	機能概要	: 税率（消費税率・軽減税率）を取得するSQLを作成
+'*  戻り値      : SQL
+'*	備考		: 
+'*  更新履歴    : Rev 24.8.9 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
+'************************************************************************
+
+Dim xSql
+
+    'SQL文
+    xSql = "  "
+    xSql = xSql & " (CASE WHEN " & vZeirituKbn & " = 1"
+    xSql = xSql & "       THEN "
+    xSql = xSql & "       (CASE WHEN [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] <= CONVERT(VARCHAR, GETDATE(), 111) "
+    xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[新消費税率] "
+    xSql = xSql & "             WHEN [M_ｺﾝﾄﾛｰﾙ].[旧消費税開始日] <= CONVERT(VARCHAR, GETDATE(), 111) "
+    xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[旧消費税率] "
+    xSql = xSql & "             ELSE 0 "
+    xSql = xSql & "        END "
+    xSql = xSql & "       ) "
+    xSql = xSql & "       ELSE "
+    xSql = xSql & "       (CASE WHEN [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] <= CONVERT(VARCHAR, GETDATE(), 111)"
+    xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[新軽減税率] "
+    xSql = xSql & "             ELSE [M_ｺﾝﾄﾛｰﾙ].[旧軽減税率] "
+    xSql = xSql & "        END "
+    xSql = xSql & "       ) "
+    xSql = xSql & " END "
+    xSql = xSql & ") "
+
+    afGetZeirituSQL = xSql
+
+end function
 %>

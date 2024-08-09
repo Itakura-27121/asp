@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : モジュールグローバル変数の宣言
 '*  備考        : 定数はdefault_const.asp
 '*  更新履歴    : Rev 16.12.16 新規作成 by 八太
+'*              : Rev 24.8.9   V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
 
 '【デバッグモードフラグ】※food/common/const.aspで定義
@@ -46,6 +47,7 @@ Dim aplngBaseLayoutCode         'レイアウトCD
 Dim aplngBaseKouteiKubun        '調理工程区分（店舗CD（0か否か）とﾒﾆｭｰ区分（半製品か否か）で決める）
 Dim apstrKoukaiLogShoriId       'L_調理工程表公開処理ログの処理ID
 Dim apstrCopyKouteihyoId        '複写元の調理工程表ID
+Dim aplngBaseZeihyojiKubun      '税表示区分
 
 '【基本データ：メニュー】（C_調理工程表のUniqueKey）
 Dim aplngBaseKigyoCode          '企業CD

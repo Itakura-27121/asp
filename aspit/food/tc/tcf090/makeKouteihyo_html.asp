@@ -9,6 +9,7 @@ Sub asCreateHtml_Kensaku()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 16.12.16 新規作成 by 八太
+'*              : Rev 24.8.9   V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
     Dim xIdx
     Dim xlngShokuzaiTabWidth
@@ -114,6 +115,7 @@ End If
         <input type="hidden" id="masteramount"  value="<% cwStr(apcurMasterAmount) %>" />
         <input type="hidden" id="createamount"  value="<% cwStr(Trim(CStr(apDicInitialValues.Item("R02_02c_0")))) %>" />
         <input type="hidden" id="createstatus"  value="<% cwStr(aplngCreateStatus) %>" />
+        <input type="hidden" id="zeihyojiKubun"  value="<% cwStr(aplngBaseZeihyojiKubun) %>" />
     </form>
 
     <form id="frmMenu" name="frmMenu">
