@@ -653,7 +653,7 @@ function asMeisaiSearch(xSearchMode) {
 
         // à¯åpÇ¨ÉfÅ[É^çÏê¨
         var xDataMap = {
-			  strLogName            : $("#idLogName").val()
+              strLogName            : $("#idLogName").val()
             , hidKessanDay          : $("#hidKessanDay").val()
             , hidGatsudoFlg         : $("#hidGatsudoFlg").val()
             , strKitenDay           : $("#idKitenDay").val()
@@ -668,7 +668,7 @@ function asMeisaiSearch(xSearchMode) {
             , strShokuzaiCd_From    : $("#hidShokuzaiCd").val()
             , strShokuzaiCd_To      : ""
             , intShokuzaiKbn        : $("input[name=rdoShokuzai]:checked").val()
-            , strShokuzaiNm	        : ""
+            , strShokuzaiNm         : ""
             , intHacchuBunrui       : "0"
             , strDaiBunrui          : "0"
             , strChuBunrui          : "0"

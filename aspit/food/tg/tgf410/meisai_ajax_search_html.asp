@@ -319,7 +319,7 @@ Sub asCreateHtml_Meisai_Search_Main()
         <input type="hidden" id="hidNextZaikoShimeDay"      value="<%= apstrNextZaikoShimeDay %>" />
 <!--    <input type="hidden" id="hidTenpoCd"                value="<%= aplngTenpoCd %>">
         <input type="hidden" id="hidBumonCd"                value="<%= xintBumon %>">
-		<input type="hidden" id="hidProductionDate"         value="<%= xstrProductionDate %>" />
+        <input type="hidden" id="hidProductionDate"         value="<%= xstrProductionDate %>" />
 -->     <input type="hidden" id="hidTenpoID"                value="<%= xintTenpoID %>">
         <input type="hidden" id="hidInputType"              value="<%= xintInputType %>" />
         <input type="hidden" id="hidSort"                   value="<%= xintSort %>" />

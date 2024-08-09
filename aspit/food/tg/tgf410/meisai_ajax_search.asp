@@ -37,34 +37,34 @@ Response.Charset = "Shift_JIS"
     Dim xSQL_Preview
 
     '＜検索条件表示用＞
-    Dim xintTenpoID				'-- 店舗ID
-    Dim xintTenpo				'-- 店舗CD
-    Dim xstrTenpoNm				'-- 店舗名称
-    Dim xintBumon				'-- 部門CD
-    Dim xstrBumonNm				'-- 部門名称
-    Dim xstrProductionDate		'-- 生産日
+    Dim xintTenpoID             '-- 店舗ID
+    Dim xintTenpo               '-- 店舗CD
+    Dim xstrTenpoNm             '-- 店舗名称
+    Dim xintBumon               '-- 部門CD
+    Dim xstrBumonNm             '-- 部門名称
+    Dim xstrProductionDate      '-- 生産日
 
-    Dim xstrShokuzaiCd_FromList	'-- 食材ｺｰﾄﾞFrom
-    Dim xstrShokuzaiCd_To		'-- 食材ｺｰﾄﾞTo
-    Dim xintShokuzaiKbn			'-- 食材ｺｰﾄﾞ条件
-    Dim xstrShokuzaiNm			'-- 食材名称
-    Dim xintHacchuBunrui		'-- 発注分類
-    Dim xstrHacchuBunruiNm		'-- 発注分類名称
-    Dim xintHBunruiKbn			'-- 発注分類区分
-    Dim xintDaiBunruiList		'-- 食材大分類
-    Dim xintChuBunruiList		'-- 食材中分類
-    Dim xintInputData			'-- 入力
+    Dim xstrShokuzaiCd_FromList '-- 食材ｺｰﾄﾞFrom
+    Dim xstrShokuzaiCd_To       '-- 食材ｺｰﾄﾞTo
+    Dim xintShokuzaiKbn         '-- 食材ｺｰﾄﾞ条件
+    Dim xstrShokuzaiNm          '-- 食材名称
+    Dim xintHacchuBunrui        '-- 発注分類
+    Dim xstrHacchuBunruiNm      '-- 発注分類名称
+    Dim xintHBunruiKbn          '-- 発注分類区分
+    Dim xintDaiBunruiList       '-- 食材大分類
+    Dim xintChuBunruiList       '-- 食材中分類
+    Dim xintInputData           '-- 入力
 
-    Dim xintSelKensu			'-- 表示件数
-    Dim xintInputType			'-- 生産数入力方法
-    Dim xintSort				'-- 表示順
+    Dim xintSelKensu            '-- 表示件数
+    Dim xintInputType           '-- 生産数入力方法
+    Dim xintSort                '-- 表示順
     Dim xintZeihyojiKbn         '-- 税表示区分
 
     '＜検索結果表示用＞
     '-- ページ制御
-    Dim aplngDispPage			'-- 表示のページ数
-    Dim aplngMeisaiDispCnt		'-- 表示件数（明細セレクト）
-    Dim aparrDisplayCount(6)	'-- 表示件数セレクト
+    Dim aplngDispPage           '-- 表示のページ数
+    Dim aplngMeisaiDispCnt      '-- 表示件数（明細セレクト）
+    Dim aparrDisplayCount(6)    '-- 表示件数セレクト
     aparrDisplayCount(0) = 5
     aparrDisplayCount(1) = 10
     aparrDisplayCount(2) = 15
@@ -75,7 +75,7 @@ Response.Charset = "Shift_JIS"
 		
     Dim apintHanseihinAllCnt
 	
-    Dim xobjSvf		'帳票エンジン
+    Dim xobjSvf     '帳票エンジン
     Dim rptServer
     Dim fName
     Dim bRunSuccess
@@ -202,7 +202,7 @@ Sub asRequestDataSet
         xintShokuzaiKbn         = cfRequestToCLng("intShokuzaiKbn", 0)
         xstrShokuzaiNm          = cfRequestToCStrWithBASP("strShokuzaiNm", objBASP)
 
-		xstrRequest             = cfRequestToCStr("intHacchuBunrui")    '-- 業態CD(4)+店舗CD(4)+発注分類CD(4)
+        xstrRequest             = cfRequestToCStr("intHacchuBunrui")    '-- 業態CD(4)+店舗CD(4)+発注分類CD(4)
         If xstrRequest = "0" Then
             xintHacchuBunrui    = 0
             xintHBunruiKbn      = 0
@@ -218,13 +218,13 @@ Sub asRequestDataSet
         End If
 				
         xintDaiBunruiList   = cfRequestToCStrWithBASP("strDaiBunrui", objBASP)
-		xintChuBunruiList   = cfRequestToCStr("strChuBunrui")
-		xintInputData       = cfRequestToCLng("intInputData", 0)
-
-		xintSelKensu        = cfRequestToCLng("intSelKensu", 0)
-		xintInputType       = cfRequestToCLng("intInputType", 0)
-		xintSort            = cfRequestToCLng("intSort", 0)
-		xintZeihyojiKbn     = cfRequestToCInt("intZeihyojiKbn", 0)
+        xintChuBunruiList   = cfRequestToCStr("strChuBunrui")
+        xintInputData       = cfRequestToCLng("intInputData", 0)
+        
+        xintSelKensu        = cfRequestToCLng("intSelKensu", 0)
+        xintInputType       = cfRequestToCLng("intInputType", 0)
+        xintSort            = cfRequestToCLng("intSort", 0)
+        xintZeihyojiKbn     = cfRequestToCInt("intZeihyojiKbn", 0)
 
     Case P_CON_SHORI_MODE_PAGEMOVE
     '◆ページ遷移◆
@@ -240,7 +240,7 @@ Sub asRequestDataSet
         xstrProductionDate          = cfRequestToCStr("strProductionDate")
         xintInputType               = cfRequestToCLng("intInputType", 0)
         xintSort                    = cfRequestToCLng("intSort", 0)
-		xintZeihyojiKbn             = cfRequestToCInt("intZeihyojiKbn", 0)
+        xintZeihyojiKbn             = cfRequestToCInt("intZeihyojiKbn", 0)
 
         xstrDataList_SyokuzaiCd	    = cfRequestToCStr("strDataList_SyokuzaiCd")
         xstrDataList_Input_Recip    = cfRequestToCStr("strDataList_Input_Recip")
