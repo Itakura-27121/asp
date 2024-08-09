@@ -1,4 +1,4 @@
-<!-- Rev 24.06.17 default_vbs.asp -->
+<!-- Rev 24.8.9 default_vbs.asp -->
 <%
 Response.Charset = "Shift_JIS"
 %>
@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 12.11.6 新規作成 by 神田
 '*              : Rev 17.10.5  No.17_050 セッションチェックを cfSessionCheck_sf() に置き換え by 松尾
 '*              : Rev 24.06.17 V2A9-856 iOS17・Android13対応 by メーダーヴィ
+'*              : Rev 24.8.9   V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 	'■変数宣言
 	Dim agintDefault_ErrCd			'エラーコード
@@ -116,6 +117,7 @@ Sub asCreateDefaultHtml()
 '*  引数		: 無し
 '*  備考		:
 '*  更新履歴	: Rev 12.11.6 新規作成 by 神田
+'*              : Rev 24.8.9  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 %>
 <html>
@@ -143,7 +145,7 @@ End If
 %>
 <link rel="StyleSheet" type="text/css" href="<%= SF_CSS%>">
 <%If cfEqDeviceType(G_CON_DEVICE_ANDROID) Then%>
-<link rel="StyleSheet" type="text/css" href="../sff230/ss_sff230_androidTablet.css?20120413j">
+<link rel="StyleSheet" type="text/css" href="../sff230/ss_sff230_androidTablet.css?20240809">
 <%Else%>
 <link rel="StyleSheet" type="text/css" href="../sff230/ss_sff230.css?20240722">
 <%End If%>

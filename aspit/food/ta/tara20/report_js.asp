@@ -14,6 +14,7 @@ Response.Charset = "Shift_JIS"
 '*	引数			: なし
 '*	備考			:
 '*  更新履歴		: Rev 13.3.28  No.12_043 虎コーポレーション 新規作成 by 吉村
+'*                  : Rev 24.8.9   V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 Sub asCreateReportJavascript()
 	'JavaScriptライブラリインポート
@@ -37,6 +38,14 @@ Sub asCreateReportJavascript()
 		Call asCreateReportJavascript_Sub()
 	End If
 %>
+
+<% 
+'****** 
+'*----- モジュールグローバル変数の宣言 
+'****** 
+%> 
+    // 除外日選択リセット確認で[キャンセル]選択済みフラグ
+    let xCancelConfirmedFlg = false;
 //-->
 </script>
 <%
@@ -377,6 +386,7 @@ function asjOnOpenTenpoSearchArea() {
 '*	引数			: なし
 '*	備考			:
 '*  更新履歴		: Rev 13.3.28  No.12_043 虎コーポレーション 新規作成 by 吉村
+'*                  : Rev 24.8.9   V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 %>
 function asjCheckChange() {
@@ -386,6 +396,10 @@ function asjCheckChange() {
 			$("#lblExcludeSetting").html("選択なし");
 			$("#divExcludeSetting").html("");
 		} else {
+			if (xCancelConfirmedFlg) {
+				xCancelConfirmedFlg = false;
+				return false;
+			}
 			if (confirm("除外日選択をリセットしますがよろしいですか？")) {
 				$("#hidExcludeSetting").val(0);
 				$("#lblExcludeSetting").html("選択なし");
@@ -408,6 +422,7 @@ function asjCancelChange() {
 	$("input[name=rdoUriage]").val([$("#hidBackupUriage").val()])
 	<%	If Not(apblnIsTenpo) Then %>
 	$("#idTenpoSelector").val($("#hidBackupTenpo").val().split(","));
+	xCancelConfirmedFlg = true;
 	<%	End If %>
 }
 <%
