@@ -237,8 +237,7 @@ Const CON_NYURYOKUKENSU  = 7	'“ü—ÍŒ”
 <%Case G_CON_DEVICE_SMARTPHONE%>
     <%'½Ï°ÄÌ«İ’[––%>
 	<div id="divCommentMeisai" class="global-main">
-		<table width="95%" align="center" border="0" cellspacing="0" cellpadding="0"
-            <%If cfEqDeviceType(G_CON_DEVICE_ANDROID) Then%>style="table-layout:fixed;"<%End If%>>
+		<table width="95%" align="center" border="0" cellspacing="0" cellpadding="0" style="table-layout:fixed;">
 		<%'¥ŒŸõ¥¥%>
 		<tr>
 			<td>
