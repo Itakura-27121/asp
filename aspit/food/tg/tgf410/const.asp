@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 13.7.24 新規作成 by 高木
 '*              : Rev 21.1.21  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 鶴丸
 '************************************************************************
 
 '【デバッグモードフラグ】
@@ -157,6 +158,8 @@ Const P_CON_SEL_COUNT_DEFAULT = 20
 Const P_CON_RAD_INPUTTYPE_DEFAULT = 3
 '表示順初期値
 Const P_CON_RAD_SORT_DEFAULT = 1
+'税表示区分初期値
+Const P_CON_RAD_ZEIHYOJI_DEFAULT = 2
 
 
 '【画像パス】
