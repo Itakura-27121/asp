@@ -20,28 +20,30 @@
 '*          　　: Rev 14.10.17 共通ﾚｼﾋﾟを複写する場合、削除済み食材は省く by 西野
 '*              : Rev 17.1.11 No.16_059 レシピPJ(調理工程表) by 力久
 '*              : Rev 23.10.11 V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 鶴丸
 '************************************************************************
-	Dim apstrMenuCd						'引継ﾒﾆｭｰｺｰﾄﾞ
-	Dim apintDefaultRecipeSetteiTani	'初期表示レシピ設定単位
-	Dim apMenuSiyoFlg					'ﾒﾆｭｰ使用ﾌﾗｸﾞ(0:業態ﾒﾆｭｰ 1:店舗ﾒﾆｭｰ 9:未定(業態/店舗 使用しないが仮))
-	Dim xMenuTbl()						'ﾒﾆｭｰ情報
-	Dim xCommonRecipeTbl()				'共通ﾚｼﾋﾟ情報
-	Dim xCommonRecipeCnt				'共通ﾚｼﾋﾟ情報ｶｳﾝﾄ
-	Dim xNewRecipeTbl()					'新ﾚｼﾋﾟ情報
-	Dim xNewRecipeCnt					'新ﾚｼﾋﾟ情報ｶｳﾝﾄ
-	Dim apSearchResult
-	Dim apReferenceFlg					'参照ﾌﾗｸﾞ 0:通常 1:参照のみ
-	Dim apintActiveRecipeTani			'更新対象となるレシピ設定単位
-	Dim apstrNewReserveDay				'新予約日（画面）
-	Dim apstrSelGyotaiTenpoNm			'選択した業態 or 店舗 の名称
-	Dim apintMenuUpdFlg					'メニューマスタ更新フラグ (0:しない 1:する)
-	Dim apintHanseihinRecipeTani		'半製品レシピ単位(0:企業 1:店舗)
-	Dim apstrMasterKousinTime			'マスタ更新時間
-	Dim apMenuGenkaKoshinFlg			'ﾒﾆｭｰ原価更新ﾌﾗｸﾞ (true or false)
-	Dim aplngSeiTenpoCd					'正店舗CD(表示順より求めた店舗CD)
-	Dim apstrKaisibi					'開始日 (新開始日チェック用)
-	Dim apstrSyoryobi					'終了日 (新開始日チェック用)
-	Dim apintGyotaiTenpoTransitionFlg   '業態店舗からの遷移フラグ 0:遷移なし 1:遷移あり (店舗CDを表示順としてみるのかの判断)
+    Dim apstrMenuCd                     '引継ﾒﾆｭｰｺｰﾄﾞ
+    Dim apintDefaultRecipeSetteiTani    '初期表示レシピ設定単位
+    Dim apMenuSiyoFlg                   'ﾒﾆｭｰ使用ﾌﾗｸﾞ(0:業態ﾒﾆｭｰ 1:店舗ﾒﾆｭｰ 9:未定(業態/店舗 使用しないが仮))
+    Dim xMenuTbl()                      'ﾒﾆｭｰ情報
+    Dim xCommonRecipeTbl()              '共通ﾚｼﾋﾟ情報
+    Dim xCommonRecipeCnt                '共通ﾚｼﾋﾟ情報ｶｳﾝﾄ
+    Dim xNewRecipeTbl()                 '新ﾚｼﾋﾟ情報
+    Dim xNewRecipeCnt                   '新ﾚｼﾋﾟ情報ｶｳﾝﾄ
+    Dim apSearchResult
+    Dim apReferenceFlg                  '参照ﾌﾗｸﾞ 0:通常 1:参照のみ
+    Dim apintActiveRecipeTani           '更新対象となるレシピ設定単位
+    Dim apstrNewReserveDay              '新予約日（画面）
+    Dim apstrSelGyotaiTenpoNm           '選択した業態 or 店舗 の名称
+    Dim apintMenuUpdFlg                 'メニューマスタ更新フラグ (0:しない 1:する)
+    Dim apintHanseihinRecipeTani        '半製品レシピ単位(0:企業 1:店舗)
+    Dim apstrMasterKousinTime           'マスタ更新時間
+    Dim apMenuGenkaKoshinFlg            'ﾒﾆｭｰ原価更新ﾌﾗｸﾞ (true or false)
+    Dim aplngSeiTenpoCd                 '正店舗CD(表示順より求めた店舗CD)
+    Dim apstrKaisibi                    '開始日 (新開始日チェック用)
+    Dim apstrSyoryobi                   '終了日 (新開始日チェック用)
+    Dim apintGyotaiTenpoTransitionFlg   '業態店舗からの遷移フラグ 0:遷移なし 1:遷移あり (店舗CDを表示順としてみるのかの判断)
+    Dim apintZeihyoji                   '税表示区分 1:税込 2:税抜
     
 	'■ﾒﾆｭｰ情報
 	Const P_CON_MENU_MEISYO = 0			'ﾒﾆｭｰ名称
@@ -173,6 +175,7 @@ Sub asRequestSet
 '*	機能概要	: リクエスト値のセット
 '*	備考		:
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 鶴丸
 '************************************************************************
 	Dim xNewReserveDayYear
 	Dim xNewReserveDayMonth
@@ -181,21 +184,22 @@ Sub asRequestSet
 	
 	'フェーズフラグ取得
 	
-	apintPhase 						= cfRequestToCInt("hidPhase",P_CON_SHORI_MODE_RECIPE_SETTEI)
-	apstrLogName 					= cfRequestToCStr("hidLogName")
-	apstrSessionId 					= Session.SessionID
-	aplngKigyoCd 					= Trim(CStr(Session("wk_ComCD")))
-	apStrSyoriTime 					= request("hidStrSyoriTime")
-	aplngGyotaiCd 					= cfRequestToCInt("hidSelGyotaiCd",0)
-	aplngTenpoCd  					= cfRequestToCInt("hidSelTenpoCd",0)
-	apintRecipePhase  				= cint(Request("hidMenuPhase"))
-	apMenuSiyoFlg 					= cfRequestToCInt("hidMenuSiyoFlg",0)
-	apstrMenuCd 					= cfRequestToCStr("hidSelMenuCd")	
-	apReferenceFlg 					= cfRequestToCInt("hidReferenceFlg",0)
-	apintActiveRecipeTani 			= cfRequestToCInt("hidActiveRecipeTani",9)
-	apstrSysDate 					= left(cfSetDatetime(),10)
-	apMenuGenkaKoshinFlg 			= cfRequestToCStr("chkMenuGenkaKoshinFlg")
-	apintGyotaiTenpoTransitionFlg 	= cfRequestToCInt("hidGyotaiTenpoTransitionFlg",0)
+    apintPhase                      = cfRequestToCInt("hidPhase",P_CON_SHORI_MODE_RECIPE_SETTEI)
+    apstrLogName                    = cfRequestToCStr("hidLogName")
+    apstrSessionId                  = Session.SessionID
+    aplngKigyoCd                    = Trim(CStr(Session("wk_ComCD")))
+    apStrSyoriTime                  = request("hidStrSyoriTime")
+    aplngGyotaiCd                   = cfRequestToCInt("hidSelGyotaiCd",0)
+    aplngTenpoCd                    = cfRequestToCInt("hidSelTenpoCd",0)
+    apintRecipePhase                = cint(Request("hidMenuPhase"))
+    apMenuSiyoFlg                   = cfRequestToCInt("hidMenuSiyoFlg",0)
+    apstrMenuCd                     = cfRequestToCStr("hidSelMenuCd")	
+    apReferenceFlg                  = cfRequestToCInt("hidReferenceFlg",0)
+    apintActiveRecipeTani           = cfRequestToCInt("hidActiveRecipeTani",9)
+    apstrSysDate                    = left(cfSetDatetime(),10)
+    apMenuGenkaKoshinFlg            = cfRequestToCStr("chkMenuGenkaKoshinFlg")
+    apintGyotaiTenpoTransitionFlg   = cfRequestToCInt("hidGyotaiTenpoTransitionFlg",0)
+    apintZeihyoji                   = cfRequestToCInt("hidZeihyojiKbn",0)
 	
 	'半製品
 	apintHanseihinRecipeTani 		= cfRequestToCInt("hidHanseihinRecipeTani",0)

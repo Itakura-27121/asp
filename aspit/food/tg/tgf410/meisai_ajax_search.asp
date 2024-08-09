@@ -29,56 +29,58 @@ Response.Charset = "Shift_JIS"
 '*			    : Rev 15.2.5  在庫照会からの遷移機能追加 by 末永
 '*              : Rev 15.9.3  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 21.1.21  No.181 在庫締と在庫操作のタイミング重複時の不正データ生成回避対応（s-1078） by 鈴木
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 鶴丸
 '************************************************************************
-	'■変数宣言
-	Dim objBASP
-	Dim xstrMsg
-	Dim xSQL_Preview
+    '■変数宣言
+    Dim objBASP
+    Dim xstrMsg
+    Dim xSQL_Preview
 
-	'＜検索条件表示用＞
-	Dim xintTenpoID				'-- 店舗ID
-	Dim xintTenpo				'-- 店舗CD
-	Dim xstrTenpoNm				'-- 店舗名称
-	Dim xintBumon				'-- 部門CD
-	Dim xstrBumonNm				'-- 部門名称
-	Dim xstrProductionDate		'-- 生産日
+    '＜検索条件表示用＞
+    Dim xintTenpoID             '-- 店舗ID
+    Dim xintTenpo               '-- 店舗CD
+    Dim xstrTenpoNm             '-- 店舗名称
+    Dim xintBumon               '-- 部門CD
+    Dim xstrBumonNm             '-- 部門名称
+    Dim xstrProductionDate      '-- 生産日
 
-	Dim xstrShokuzaiCd_FromList	'-- 食材ｺｰﾄﾞFrom
-	Dim xstrShokuzaiCd_To		'-- 食材ｺｰﾄﾞTo
-	Dim xintShokuzaiKbn			'-- 食材ｺｰﾄﾞ条件
-	Dim xstrShokuzaiNm			'-- 食材名称
-	Dim xintHacchuBunrui		'-- 発注分類
-	Dim xstrHacchuBunruiNm		'-- 発注分類名称
-	Dim xintHBunruiKbn			'-- 発注分類区分
-	Dim xintDaiBunruiList		'-- 食材大分類
-	Dim xintChuBunruiList		'-- 食材中分類
-	Dim xintInputData			'-- 入力
+    Dim xstrShokuzaiCd_FromList '-- 食材ｺｰﾄﾞFrom
+    Dim xstrShokuzaiCd_To       '-- 食材ｺｰﾄﾞTo
+    Dim xintShokuzaiKbn         '-- 食材ｺｰﾄﾞ条件
+    Dim xstrShokuzaiNm          '-- 食材名称
+    Dim xintHacchuBunrui        '-- 発注分類
+    Dim xstrHacchuBunruiNm      '-- 発注分類名称
+    Dim xintHBunruiKbn          '-- 発注分類区分
+    Dim xintDaiBunruiList       '-- 食材大分類
+    Dim xintChuBunruiList       '-- 食材中分類
+    Dim xintInputData           '-- 入力
 
-	Dim xintSelKensu			'-- 表示件数
-	Dim xintInputType			'-- 生産数入力方法
-	Dim xintSort				'-- 表示順
+    Dim xintSelKensu            '-- 表示件数
+    Dim xintInputType           '-- 生産数入力方法
+    Dim xintSort                '-- 表示順
+    Dim xintZeihyojiKbn         '-- 税表示区分
 
-	'＜検索結果表示用＞
-	'-- ページ制御
-	Dim aplngDispPage			'-- 表示のページ数
-	Dim aplngMeisaiDispCnt		'-- 表示件数（明細セレクト）
-	Dim aparrDisplayCount(6)	'-- 表示件数セレクト
-	aparrDisplayCount(0) = 5
-	aparrDisplayCount(1) = 10
-	aparrDisplayCount(2) = 15
-	aparrDisplayCount(3) = 20
-	aparrDisplayCount(4) = 25
-	aparrDisplayCount(5) = 50
-	aparrDisplayCount(6) = 100
+    '＜検索結果表示用＞
+    '-- ページ制御
+    Dim aplngDispPage           '-- 表示のページ数
+    Dim aplngMeisaiDispCnt      '-- 表示件数（明細セレクト）
+    Dim aparrDisplayCount(6)    '-- 表示件数セレクト
+    aparrDisplayCount(0) = 5
+    aparrDisplayCount(1) = 10
+    aparrDisplayCount(2) = 15
+    aparrDisplayCount(3) = 20
+    aparrDisplayCount(4) = 25
+    aparrDisplayCount(5) = 50
+    aparrDisplayCount(6) = 100
 		
-	Dim apintHanseihinAllCnt
+    Dim apintHanseihinAllCnt
 	
-	Dim xobjSvf		'帳票エンジン
-	Dim rptServer
-	Dim fName
-	Dim bRunSuccess
-	Dim bHeaderAdded
-	Dim iWhichRpt
+    Dim xobjSvf     '帳票エンジン
+    Dim rptServer
+    Dim fName
+    Dim bRunSuccess
+    Dim bHeaderAdded
+    Dim iWhichRpt
 
 	'--------------------------------------------------------
 	' セッションチェック
@@ -158,98 +160,101 @@ Sub asRequestDataSet
 '*  引数        : 無し
 '*  備考        : JavaScriptのAjax呼出時に「afAjaxSearch_EscapeSJIS」で変換した項目はobjBASPを使用する必要があります
 '*  更新履歴    : Rev 13.7.24 新規作成 by 高木
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 鶴丸
 '************************************************************************
-	Dim xstrRequest
+    Dim xstrRequest
 	
-	'----------------------------------------------
-	'　セッション/システム値/初期値を取得
-	'----------------------------------------------
-	apstrSessionID		= Session.SessionID
-	apstrSysDate		= cfSetDatetime()	
-	aplngTenpoCd		= Trim(CStr(Session("wk_BrcCD")))
-	apintFcMode			= G_CON_FC_MODE_NORMAL
+    '----------------------------------------------
+    '　セッション/システム値/初期値を取得
+    '----------------------------------------------
+    apstrSessionID      = Session.SessionID
+    apstrSysDate        = cfSetDatetime()	
+    aplngTenpoCd        = Trim(CStr(Session("wk_BrcCD")))
+    apintFcMode         = G_CON_FC_MODE_NORMAL
 	
-	apintResult			= ""
+    apintResult	        = ""
 
-	'----------------------------------------------
-	'　リクエスト値の取得
-	'----------------------------------------------
-	Set objBASP = Server.CreateObject("BASP21")
+    '----------------------------------------------
+    '　リクエスト値の取得
+    '----------------------------------------------
+    Set objBASP = Server.CreateObject("BASP21")
 
-	apstrLogName   			= cfRequestToCStr("strLogName")
-	apintKessanDay   		= cfRequestToCStr("hidKessanDay")
-	apintGatsudoFlg   		= cfRequestToCStr("hidGatsudoFlg")
-	apstrKitenDay   		= cfRequestToCStr("strKitenDay")
+    apstrLogName            = cfRequestToCStr("strLogName")
+    apintKessanDay          = cfRequestToCStr("hidKessanDay")
+    apintGatsudoFlg         = cfRequestToCStr("hidGatsudoFlg")
+    apstrKitenDay           = cfRequestToCStr("strKitenDay")
 	
-	apintOutputPDFFlg		= cfRequestToCLng("intOutputPDFFlg", 0)
-	apstrStartUpDateTime	= cfRequestToCStrWithBASP("strStartUpDateTime", objBASP)
+    apintOutputPDFFlg       = cfRequestToCLng("intOutputPDFFlg", 0)
+    apstrStartUpDateTime    = cfRequestToCStrWithBASP("strStartUpDateTime", objBASP)
 	
 
-	Select Case apintOutputPDFFlg
-	Case P_CON_SHORI_MODE_MEISAI, P_CON_SHORI_MODE_PREVIEW, P_CON_SHORI_MODE_TRANSIT
-	'◆検索実行、プレビュー◆
-		xintTenpoID				= cfRequestToCLng("intTenpo", 0)
-		xintTenpo				= cfRequestToCLng("intTenpo", 0)
-		xintBumon				= cfRequestToCLng("intBumon", 0)
-		If xintBumon = -1 Then xintBumon = 0
-		xstrProductionDate		= cfRequestToCStr("strProductionDate")
+    Select Case apintOutputPDFFlg
+    Case P_CON_SHORI_MODE_MEISAI, P_CON_SHORI_MODE_PREVIEW, P_CON_SHORI_MODE_TRANSIT
+    '◆検索実行、プレビュー◆
+        xintTenpoID             = cfRequestToCLng("intTenpo", 0)
+        xintTenpo               = cfRequestToCLng("intTenpo", 0)
+        xintBumon               = cfRequestToCLng("intBumon", 0)
+        If xintBumon = -1 Then xintBumon = 0
+        xstrProductionDate      = cfRequestToCStr("strProductionDate")
 
-		xstrShokuzaiCd_FromList	= cfRequestToCStr("strShokuzaiCd_From")
-		xstrShokuzaiCd_To		= cfRequestToCStr("strShokuzaiCd_To")
-		xintShokuzaiKbn			= cfRequestToCLng("intShokuzaiKbn", 0)
-		xstrShokuzaiNm			= cfRequestToCStrWithBASP("strShokuzaiNm", objBASP)
+        xstrShokuzaiCd_FromList = cfRequestToCStr("strShokuzaiCd_From")
+        xstrShokuzaiCd_To       = cfRequestToCStr("strShokuzaiCd_To")
+        xintShokuzaiKbn         = cfRequestToCLng("intShokuzaiKbn", 0)
+        xstrShokuzaiNm          = cfRequestToCStrWithBASP("strShokuzaiNm", objBASP)
 
-		xstrRequest				= cfRequestToCStr("intHacchuBunrui")	'-- 業態CD(4)+店舗CD(4)+発注分類CD(4)
-		If xstrRequest = "0" Then
-			xintHacchuBunrui	= 0
-			xintHBunruiKbn		= 0
-		Else
-			xintHacchuBunrui = CLng(Right(xstrRequest, 4))
-			If CLng(Left(xstrRequest, 4)) = 0 Then
-			'-- 店舗発注分類
-				xintHBunruiKbn = 1
-			Else
-			'-- 業態発注分類
-				xintHBunruiKbn = 2
-			End If
-		End If
+        xstrRequest             = cfRequestToCStr("intHacchuBunrui")    '-- 業態CD(4)+店舗CD(4)+発注分類CD(4)
+        If xstrRequest = "0" Then
+            xintHacchuBunrui    = 0
+            xintHBunruiKbn      = 0
+        Else
+            xintHacchuBunrui = CLng(Right(xstrRequest, 4))
+            If CLng(Left(xstrRequest, 4)) = 0 Then
+            '-- 店舗発注分類
+                xintHBunruiKbn = 1
+            Else
+            '-- 業態発注分類
+                xintHBunruiKbn = 2
+            End If
+        End If
 				
-		xintDaiBunruiList	= cfRequestToCStrWithBASP("strDaiBunrui", objBASP)
-		xintChuBunruiList	= cfRequestToCStr("strChuBunrui")
-		xintInputData		= cfRequestToCLng("intInputData", 0)
+        xintDaiBunruiList   = cfRequestToCStrWithBASP("strDaiBunrui", objBASP)
+        xintChuBunruiList   = cfRequestToCStr("strChuBunrui")
+        xintInputData       = cfRequestToCLng("intInputData", 0)
+        
+        xintSelKensu        = cfRequestToCLng("intSelKensu", 0)
+        xintInputType       = cfRequestToCLng("intInputType", 0)
+        xintSort            = cfRequestToCLng("intSort", 0)
+        xintZeihyojiKbn     = cfRequestToCInt("intZeihyojiKbn", 0)
 
-		xintSelKensu		= cfRequestToCLng("intSelKensu", 0)
-		xintInputType		= cfRequestToCLng("intInputType", 0)
-		xintSort			= cfRequestToCLng("intSort", 0)
+    Case P_CON_SHORI_MODE_PAGEMOVE
+    '◆ページ遷移◆
+        apstrZaikoShimeYM           = cfRequestToCStr("hidZaikoShimeYM")
+        apintMZaikoCtrlFlg          = cfRequestToCStr("hidMZaikoCtrlFlg")
+        apstrNextZaikoShimeDay      = cfRequestToCStr("hidNextZaikoShimeDay")
 
-	Case P_CON_SHORI_MODE_PAGEMOVE
-	'◆ページ遷移◆
-		apstrZaikoShimeYM			= cfRequestToCStr("hidZaikoShimeYM")
-		apintMZaikoCtrlFlg			= cfRequestToCStr("hidMZaikoCtrlFlg")
-		apstrNextZaikoShimeDay		= cfRequestToCStr("hidNextZaikoShimeDay")
+        xintTenpoID                 = cfRequestToCLng("hidTenpoID", 0)
+        aplngTenpoCd                = cfRequestToCLng("intTenpo", 0)
+        xstrTenpoNm                 = cfRequestToCStrWithBASP("strTenpoNm", objBASP)
+        xintBumon                   = cfRequestToCLng("intBumon", 0)
+        xstrBumonNm                 = cfRequestToCStrWithBASP("strBumonNm", objBASP)
+        xstrProductionDate          = cfRequestToCStr("strProductionDate")
+        xintInputType               = cfRequestToCLng("intInputType", 0)
+        xintSort                    = cfRequestToCLng("intSort", 0)
+        xintZeihyojiKbn             = cfRequestToCInt("intZeihyojiKbn", 0)
 
-		xintTenpoID					= cfRequestToCLng("hidTenpoID", 0)
-		aplngTenpoCd				= cfRequestToCLng("intTenpo", 0)
-		xstrTenpoNm					= cfRequestToCStrWithBASP("strTenpoNm", objBASP)
-		xintBumon					= cfRequestToCLng("intBumon", 0)
-		xstrBumonNm					= cfRequestToCStrWithBASP("strBumonNm", objBASP)
-		xstrProductionDate			= cfRequestToCStr("strProductionDate")
-		xintInputType				= cfRequestToCLng("intInputType", 0)
-		xintSort					= cfRequestToCLng("intSort", 0)
-
-		xstrDataList_SyokuzaiCd		= cfRequestToCStr("strDataList_SyokuzaiCd")
-		xstrDataList_Input_Recip	= cfRequestToCStr("strDataList_Input_Recip")
-		xstrDataList_Input_Zaiko	= cfRequestToCStr("strDataList_Input_Zaiko")
+        xstrDataList_SyokuzaiCd	    = cfRequestToCStr("strDataList_SyokuzaiCd")
+        xstrDataList_Input_Recip    = cfRequestToCStr("strDataList_Input_Recip")
+        xstrDataList_Input_Zaiko    = cfRequestToCStr("strDataList_Input_Zaiko")
 		
-		apstrZaikoShimeJyokyoYM		= cfRequestToCStr("hidZaikoShimeJyokyoYM")
-		apstrZaikoShimeJyokyoStatus	= cfRequestToCStr("hidZaikoShimeJyokyoStatus")
+        apstrZaikoShimeJyokyoYM     = cfRequestToCStr("hidZaikoShimeJyokyoYM")
+        apstrZaikoShimeJyokyoStatus = cfRequestToCStr("hidZaikoShimeJyokyoStatus")
 
-	End Select
+    End Select
 	
-	'-- ページ遷移による表示ページの制御用変数セット
-	aplngDispPage			= cfRequestToCLng("lngDispPage", 0)			'-- 表示のページ数
-	aplngMeisaiDispCnt		= cfRequestToCLng("lngMeisaiDispCnt", 0)	'-- 表示件数（明細セレクト）
-	apintHanseihinAllCnt	= cfRequestToCLng("lngHanseihinAllCnt", 0)	'-- 検索結果データ件数
+    '-- ページ遷移による表示ページの制御用変数セット
+    aplngDispPage           = cfRequestToCLng("lngDispPage", 0)         '-- 表示のページ数
+    aplngMeisaiDispCnt      = cfRequestToCLng("lngMeisaiDispCnt", 0)    '-- 表示件数（明細セレクト）
+    apintHanseihinAllCnt    = cfRequestToCLng("lngHanseihinAllCnt", 0)  '-- 検索結果データ件数
 	
 	
 	Set objBASP = Nothing
