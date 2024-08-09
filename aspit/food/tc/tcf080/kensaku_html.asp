@@ -277,14 +277,14 @@ Sub asCreateHtml_Kensaku()
                ê≈ï\é¶ãÊï™
             </td>
             <td class="cell_field" colspan="3">
-                <label for="lngZeihyojiKubun_<% cwStr(P_CON_ZEIHYOJI_KBN_ZEINUKI) %>">
-                    <input type="radio" name="lngZeihyojiKubun" id="lngZeihyojiKubun_<% cwStr(P_CON_ZEIHYOJI_KBN_ZEINUKI) %>" 
-                           value="<% cwStr(P_CON_ZEIHYOJI_KBN_ZEINUKI) %>" <% cwStr(cfCompareToChecked(aplngZeihyojiKubun, P_CON_ZEIHYOJI_KBN_ZEINUKI)) %> />
+                <label for="lngZeihyojiKubun_<% cwStr(G_CON_TAX_HYOJI_KUBUN_INCLUDE) %>">
+                    <input type="radio" name="lngZeihyojiKubun" id="lngZeihyojiKubun_<% cwStr(G_CON_TAX_HYOJI_KUBUN_INCLUDE) %>" 
+                           value="<% cwStr(G_CON_TAX_HYOJI_KUBUN_INCLUDE) %>" <% cwStr(cfCompareToChecked(aplngZeihyojiKubun, G_CON_TAX_HYOJI_KUBUN_INCLUDE)) %> />
                     ê≈çû
                 </label>
-                <label for="lngZeihyojiKubun_<% cwStr(P_CON_ZEIHYOJI_KBN_ZEIKOMI) %>">
-                    <input type="radio" name="lngZeihyojiKubun" id="lngZeihyojiKubun_<% cwStr(P_CON_ZEIHYOJI_KBN_ZEIKOMI) %>" 
-                           value="<% cwStr(P_CON_ZEIHYOJI_KBN_ZEIKOMI) %>" <% cwStr(cfCompareToChecked(aplngZeihyojiKubun, P_CON_ZEIHYOJI_KBN_ZEIKOMI)) %> />
+                <label for="lngZeihyojiKubun_<% cwStr(G_CON_TAX_HYOJI_KUBUN_EXCLUDE ) %>">
+                    <input type="radio" name="lngZeihyojiKubun" id="lngZeihyojiKubun_<% cwStr(G_CON_TAX_HYOJI_KUBUN_EXCLUDE ) %>" 
+                           value="<% cwStr(G_CON_TAX_HYOJI_KUBUN_EXCLUDE ) %>" <% cwStr(cfCompareToChecked(aplngZeihyojiKubun, G_CON_TAX_HYOJI_KUBUN_EXCLUDE )) %> />
                     ê≈î≤
                 </label>
             </td>

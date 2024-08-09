@@ -92,7 +92,7 @@ Response.Clear()
     apblnIsDisplay_StartDate                	= apRequestDataMap.GetBool("blnIsDisplay_StartDate")
     apblnIsDisplay_SelectedLayout               = apRequestDataMap.GetBool("blnIsDisplay_SelectedLayout")
 
-    aplngZeihyojiKubun                          = apRequestDataMap.GetLng("lngZeihyojiKubun",P_CON_ZEIHYOJI_KBN_ZEIKOMI) '税表示区分
+    aplngZeihyojiKubun                          = apRequestDataMap.GetLng("lngZeihyojiKubun",G_CON_TAX_HYOJI_KUBUN_EXCLUDE ) '税表示区分
 
     If apblnIsTenpo Then
         '店舗ログイン時表示項目を設定
