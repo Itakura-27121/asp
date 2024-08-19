@@ -1727,6 +1727,7 @@ Function afGetRecipeListForRecipeInfo(ByVal vstrBaseDate)
 '*  備考        :
 '*  更新履歴    : Rev 16.12.16 新規作成 by 八太
 '*              : Rev 16.12.16 食材使用量は0の場合空文字に変換する by 吉村
+'*              : Rev 24.8.9   V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1755,27 +1756,34 @@ Function afGetRecipeListForRecipeInfo(ByVal vstrBaseDate)
 
     '集計前（金額計算後）のSELECT
     xSql = xSql & " SELECT"
-    xSql = xSql & " 企業食材CD"
-    xSql = xSql & ",企業食材名称"
+    xSql = xSql & " 金額計算前.企業食材CD"
+    xSql = xSql & ",金額計算前.企業食材名称"
     xSql = xSql & ",仕入先名称 "
     xSql = xSql & ",食材使用量 * ? AS 食材使用量"
     Call xParameterList.AddNumeric(apcurMasterAmount, 9, 3)               'レシピ登録量:numeric(9, 3)
 
     xSql = xSql & ",食材調理単位 "
-    xSql = xSql & ",食材単価 "
+    xSql = xSql & ",CASE WHEN (? = 1 AND M_業者企業食材.[消費税区分]  = 0) OR (? = 2 AND M_業者企業食材.[消費税区分] = 1) "
+    xSql = xSql & "      THEN ROUND(食材単価 " & afGetZeiCalculationSQL("M_業者企業食材.[消費税率区分]",aplngBaseZeihyojiKubun) & ", 2) "
+    Call xParameterList.AddNumeric(aplngBaseZeihyojiKubun, 1, 0)    '税表示区分
+    Call xParameterList.AddNumeric(aplngBaseZeihyojiKubun, 1, 0)    '税表示区分
+    xSql = xSql & "      ELSE 食材単価"
+    xSql = xSql & " END AS 食材単価"
     xSql = xSql & ",ISNULL(食材単価 * ? * 食材使用量 * 100000000 / NULLIF(食材歩留率 * ISNULL(上位半製品1歩留率,100) * ISNULL(上位半製品2歩留率,100) * ISNULL(上位半製品3歩留率,100), 0), 0) AS 食材金額"
     Call xParameterList.AddNumeric(apcurMasterAmount, 9, 3)               'レシピ登録量:numeric(9, 3)
 
     xSql = xSql & ",食材廃棄率 "
     xSql = xSql & ",食材歩留率 "
-    xSql = xSql & ",規格 "
-    xSql = xSql & ",自社管理項目 "
+    xSql = xSql & ",金額計算前.規格 "
+    xSql = xSql & ",金額計算前.自社管理項目 "
     xSql = xSql & ",食材備考"
     xSql = xSql & " FROM ("
 
     '金額計算前のSELECT
     xSql = xSql & " SELECT"
     xSql = xSql & " VIEW_BASE.企業食材CD"
+    xSql = xSql & ",VIEW_BASE.企業CD"
+    xSql = xSql & ",VIEW_BASE.半製品区分"
     xSql = xSql & ",VIEW_BASE.企業食材名称"
     xSql = xSql & ",CASE WHEN VIEW_BASE.[新仕入先開始日] <= ? THEN VIEW_BASE.[新仕入先名称] ELSE VIEW_BASE.[旧仕入先名称] END AS 仕入先名称"
     Call xParameterList.AddVarchar(vstrBaseDate, 10)               '新仕入先開始日:varchar(10)
@@ -1917,7 +1925,16 @@ Function afGetRecipeListForRecipeInfo(ByVal vstrBaseDate)
     End If
     xSql = xSql & "          )) "
     xSql = xSql & "      ) "
-    xSql = xSql & ") AS 金額計算前"
+    xSql = xSql & " ) AS 金額計算前"
+    xSql = xSql & " LEFT JOIN [M_企業食材] WITH(NOLOCK)"
+    xSql = xSql & " ON [M_企業食材].[企業CD] = 金額計算前.[企業CD] "
+    xSql = xSql & " AND [M_企業食材].[企業食材CD] = 金額計算前.[企業食材CD] "
+    xSql = xSql & " LEFT JOIN [M_業者企業食材] WITH(NOLOCK)"
+    xSql = xSql & " ON [M_業者企業食材].[企業CD] = 金額計算前.[企業CD] "
+    xSql = xSql & " AND [M_業者企業食材].[企業食材CD] = 金額計算前.[企業食材CD]"
+    xSql = xSql & " AND [M_業者企業食材].[食材ID] = (CASE WHEN CONVERT(VARCHAR, GETDATE(), 111) >= [M_企業食材].[新仕入先開始日] THEN [M_企業食材].[新食材ID]  ELSE [M_企業食材].[旧食材ID] END)"
+    xSql = xSql & " INNER JOIN [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) "
+    xSql = xSql & " ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
     xSql = xSql & ") AS 集計前"
     xSql = xSql & " GROUP BY"
     xSql = xSql & " 企業食材CD"
