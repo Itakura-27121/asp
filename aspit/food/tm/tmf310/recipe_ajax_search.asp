@@ -43,6 +43,7 @@
     Dim apstrKaisibi                    '開始日 (新開始日チェック用)
     Dim apstrSyoryobi                   '終了日 (新開始日チェック用)
     Dim apintGyotaiTenpoTransitionFlg   '業態店舗からの遷移フラグ 0:遷移なし 1:遷移あり (店舗CDを表示順としてみるのかの判断)
+    Dim apintZeihyoji                   '税表示区分 1:税込 2:税抜
     
     '■ﾒﾆｭｰ情報
     Const P_CON_MENU_MEISYO = 0         'ﾒﾆｭｰ名称
@@ -198,6 +199,7 @@ Sub asRequestSet
     apstrSysDate                    = left(cfSetDatetime(),10)
     apMenuGenkaKoshinFlg            = cfRequestToCStr("chkMenuGenkaKoshinFlg")
     apintGyotaiTenpoTransitionFlg   = cfRequestToCInt("hidGyotaiTenpoTransitionFlg",0)
+    apintZeihyoji                   = cfRequestToCInt("hidZeihyojiKbn",0)
 	
     '半製品
     apintHanseihinRecipeTani        = cfRequestToCInt("hidHanseihinRecipeTani",0)
