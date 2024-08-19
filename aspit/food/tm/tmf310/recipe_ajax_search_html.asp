@@ -157,6 +157,13 @@ On Error Resume Next
                 <%Else%>
                 &nbsp;
                 <%End If%>
+                <%
+                If apintZeihyoji = G_CON_TAX_HYOJI_KUBUN_INCLUDE Then
+                    Response.Write("※単価・金額は税込で表示されています。")
+                Else
+                    Response.Write("※単価・金額は税抜で表示されています。")
+                End If 
+                %>
             </td>
         </tr>
     </table>
