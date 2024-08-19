@@ -1687,6 +1687,7 @@ function asWatchingExe(vstrShoriId){
 '*  引数        : 無し
 '*  備考        : 無し
 '*  更新履歴    : Rev 16.12.16 新規作成 by 八太
+'*              : Rev 24.8.9   V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
 %>
 function asDisplayRecipeMasterLayer(){
@@ -1720,6 +1721,7 @@ function asDisplayRecipeMasterLayer(){
         ,GyotaiTenpoTransitionFlg : 0
         ,MenuMeisai_DisplayCount  : 10
         ,DebugMode                : "<% cwStr(agblnDebugMode) %>"
+        ,ZeiHyojiKbn              : $("#zeihyojiKubun").val()
     }
     asTMF310LayerMeisaiRecipeSearch_PreProcess(xParameter);
 
