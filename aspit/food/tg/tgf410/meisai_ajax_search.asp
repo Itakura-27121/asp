@@ -58,6 +58,7 @@ Response.Charset = "Shift_JIS"
     Dim xintSelKensu            '-- 表示件数
     Dim xintInputType           '-- 生産数入力方法
     Dim xintSort                '-- 表示順
+    Dim xintZeihyojiKbn         '-- 税表示区分
 
     '＜検索結果表示用＞
     '-- ページ制御
@@ -223,6 +224,7 @@ Sub asRequestDataSet
         xintSelKensu        = cfRequestToCLng("intSelKensu", 0)
         xintInputType       = cfRequestToCLng("intInputType", 0)
         xintSort            = cfRequestToCLng("intSort", 0)
+        xintZeihyojiKbn     = cfRequestToCInt("intZeihyojiKbn", 0)
 
     Case P_CON_SHORI_MODE_PAGEMOVE
     '◆ページ遷移◆
@@ -238,6 +240,7 @@ Sub asRequestDataSet
         xstrProductionDate          = cfRequestToCStr("strProductionDate")
         xintInputType               = cfRequestToCLng("intInputType", 0)
         xintSort                    = cfRequestToCLng("intSort", 0)
+        xintZeihyojiKbn             = cfRequestToCInt("intZeihyojiKbn", 0)
 
         xstrDataList_SyokuzaiCd	    = cfRequestToCStr("strDataList_SyokuzaiCd")
         xstrDataList_Input_Recip    = cfRequestToCStr("strDataList_Input_Recip")
