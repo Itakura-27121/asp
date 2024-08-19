@@ -35,7 +35,7 @@ Sub asInitialize_Kensaku()
     apdateKijunDate                     = cfFormatDateYMD(Now)
     aplngShokuzaiCodeShiteiMethod       = G_CON_SHITEI_METHOD_VALUE
     aplngResultCode                     = G_CON_RESULT_CODE_SUCCESSFUL
-    aplngZeihyojiKubun                  = P_CON_ZEIHYOJI_KBN_ZEIKOMI
+    aplngZeihyojiKubun                  = G_CON_TAX_HYOJI_KUBUN_EXCLUDE 
     
     '--------------------------------------------------
     'マスタから起点日取得

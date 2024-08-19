@@ -6,7 +6,6 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 定数および、実質的に定数であるモジュールグローバル変数の宣言
 '*  備考        : 
 '*  更新履歴    : Rev 17.2.6 No.16_059 レシピPJ(調理工程表) 新規作成 by 森川
-'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
 
 '【画面別固有情報のSpecificInfoオブジェクト】
@@ -106,10 +105,6 @@ Const P_CON_CHOURI_KBN_TENPO        = 3 '店舗メニュー
 '【新区分値】
 Const P_CON_NEWOLD_KBN_OLD          = 0 '現
 Const P_CON_NEWOLD_KBN_NEW          = 2 '新
-
-'【税表示区分】
-Const P_CON_ZEIHYOJI_KBN_ZEINUKI    = 1 '税抜
-Const P_CON_ZEIHYOJI_KBN_ZEIKOMI    = 2 '税込
 
 '【検索ワード_検索条件区分】
 Const P_CON_KEY_WORD_SEARCH_METHOD_AND  = 0 'AND検索
