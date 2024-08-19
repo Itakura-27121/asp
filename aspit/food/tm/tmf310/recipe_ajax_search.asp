@@ -20,66 +20,67 @@
 '*          　　: Rev 14.10.17 共通ﾚｼﾋﾟを複写する場合、削除済み食材は省く by 西野
 '*              : Rev 17.1.11 No.16_059 レシピPJ(調理工程表) by 力久
 '*              : Rev 23.10.11 V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 鶴丸
 '************************************************************************
-	Dim apstrMenuCd						'引継ﾒﾆｭｰｺｰﾄﾞ
-	Dim apintDefaultRecipeSetteiTani	'初期表示レシピ設定単位
-	Dim apMenuSiyoFlg					'ﾒﾆｭｰ使用ﾌﾗｸﾞ(0:業態ﾒﾆｭｰ 1:店舗ﾒﾆｭｰ 9:未定(業態/店舗 使用しないが仮))
-	Dim xMenuTbl()						'ﾒﾆｭｰ情報
-	Dim xCommonRecipeTbl()				'共通ﾚｼﾋﾟ情報
-	Dim xCommonRecipeCnt				'共通ﾚｼﾋﾟ情報ｶｳﾝﾄ
-	Dim xNewRecipeTbl()					'新ﾚｼﾋﾟ情報
-	Dim xNewRecipeCnt					'新ﾚｼﾋﾟ情報ｶｳﾝﾄ
-	Dim apSearchResult
-	Dim apReferenceFlg					'参照ﾌﾗｸﾞ 0:通常 1:参照のみ
-	Dim apintActiveRecipeTani			'更新対象となるレシピ設定単位
-	Dim apstrNewReserveDay				'新予約日（画面）
-	Dim apstrSelGyotaiTenpoNm			'選択した業態 or 店舗 の名称
-	Dim apintMenuUpdFlg					'メニューマスタ更新フラグ (0:しない 1:する)
-	Dim apintHanseihinRecipeTani		'半製品レシピ単位(0:企業 1:店舗)
-	Dim apstrMasterKousinTime			'マスタ更新時間
-	Dim apMenuGenkaKoshinFlg			'ﾒﾆｭｰ原価更新ﾌﾗｸﾞ (true or false)
-	Dim aplngSeiTenpoCd					'正店舗CD(表示順より求めた店舗CD)
-	Dim apstrKaisibi					'開始日 (新開始日チェック用)
-	Dim apstrSyoryobi					'終了日 (新開始日チェック用)
-	Dim apintGyotaiTenpoTransitionFlg   '業態店舗からの遷移フラグ 0:遷移なし 1:遷移あり (店舗CDを表示順としてみるのかの判断)
+    Dim apstrMenuCd                     '引継ﾒﾆｭｰｺｰﾄﾞ
+    Dim apintDefaultRecipeSetteiTani    '初期表示レシピ設定単位
+    Dim apMenuSiyoFlg                   'ﾒﾆｭｰ使用ﾌﾗｸﾞ(0:業態ﾒﾆｭｰ 1:店舗ﾒﾆｭｰ 9:未定(業態/店舗 使用しないが仮))
+    Dim xMenuTbl()                      'ﾒﾆｭｰ情報
+    Dim xCommonRecipeTbl()              '共通ﾚｼﾋﾟ情報
+    Dim xCommonRecipeCnt                '共通ﾚｼﾋﾟ情報ｶｳﾝﾄ
+    Dim xNewRecipeTbl()                 '新ﾚｼﾋﾟ情報
+    Dim xNewRecipeCnt                   '新ﾚｼﾋﾟ情報ｶｳﾝﾄ
+    Dim apSearchResult
+    Dim apReferenceFlg                  '参照ﾌﾗｸﾞ 0:通常 1:参照のみ
+    Dim apintActiveRecipeTani           '更新対象となるレシピ設定単位
+    Dim apstrNewReserveDay              '新予約日（画面）
+    Dim apstrSelGyotaiTenpoNm           '選択した業態 or 店舗 の名称
+    Dim apintMenuUpdFlg                 'メニューマスタ更新フラグ (0:しない 1:する)
+    Dim apintHanseihinRecipeTani        '半製品レシピ単位(0:企業 1:店舗)
+    Dim apstrMasterKousinTime           'マスタ更新時間
+    Dim apMenuGenkaKoshinFlg            'ﾒﾆｭｰ原価更新ﾌﾗｸﾞ (true or false)
+    Dim aplngSeiTenpoCd                 '正店舗CD(表示順より求めた店舗CD)
+    Dim apstrKaisibi                    '開始日 (新開始日チェック用)
+    Dim apstrSyoryobi                   '終了日 (新開始日チェック用)
+    Dim apintGyotaiTenpoTransitionFlg   '業態店舗からの遷移フラグ 0:遷移なし 1:遷移あり (店舗CDを表示順としてみるのかの判断)
     
-	'■ﾒﾆｭｰ情報
-	Const P_CON_MENU_MEISYO = 0			'ﾒﾆｭｰ名称
-	Const P_CON_MENU_BAIKA = 1			'売価
-	Const P_CON_MENU_GENKA = 2			'原価
-	Const P_CON_MENU_GENKARITU = 3		'原価率
-	Const P_CON_MENU_NEW_YOYAKUBI = 4	'新予約日
-	Const P_CON_MENU_NEW_MEISYO = 5		'新ﾒﾆｭｰ名称
-	Const P_CON_MENU_NEW_BAIKA = 6		'新売価
-	Const P_CON_MENU_NEW_GENKA = 7		'新原価
-	Const P_CON_MENU_NEW_GENKARITU = 8	'新原価率
-	Const P_CON_MENU_TANKATANI = 9		'単価単位 (半製品 在庫管理単位)
-	Const P_CON_MENU_YOYAKUBI = 10		'予約日   (半製品 開始日)
-	Const P_CON_MENU_SYURYOBI = 11		'終了日   
+    '■ﾒﾆｭｰ情報
+    Const P_CON_MENU_MEISYO = 0         'ﾒﾆｭｰ名称
+    Const P_CON_MENU_BAIKA = 1          '売価
+    Const P_CON_MENU_GENKA = 2          '原価
+    Const P_CON_MENU_GENKARITU = 3      '原価率
+    Const P_CON_MENU_NEW_YOYAKUBI = 4   '新予約日
+    Const P_CON_MENU_NEW_MEISYO = 5     '新ﾒﾆｭｰ名称
+    Const P_CON_MENU_NEW_BAIKA = 6      '新売価
+    Const P_CON_MENU_NEW_GENKA = 7      '新原価
+    Const P_CON_MENU_NEW_GENKARITU = 8  '新原価率
+    Const P_CON_MENU_TANKATANI = 9      '単価単位 (半製品 在庫管理単位)
+    Const P_CON_MENU_YOYAKUBI = 10      '予約日   (半製品 開始日)
+    Const P_CON_MENU_SYURYOBI = 11      '終了日   
+    
+    '■半製品情報
+    Const P_CON_HANSEIHIN_MEISYO = 0                '食材名称
+    Const P_CON_HANSEIHIN_GENKA = 1                 '半製品原価
+    Const P_CON_HANSEIHIN_NEW_KAISIBI = 2           '新半製品開始日
+    Const P_CON_HANSEIHIN_NEW_GENKA = 3             '新半製品原価
+    Const P_CON_HANSEIHIN_ZAIKOKANRITANI = 4        '在庫管理単位(単価単位)
+    
+    '■ﾚｼﾋﾟ情報
+    Const P_CON_RECIPE_SYOKUZAICD = 0           '食材CD
+    Const P_CON_RECIPE_SYOKUZAINM = 1           '食材名称
+    Const P_CON_RECIPE_RECIPEKBN = 2            'ﾚｼﾋﾟ区分
+    Const P_CON_RECIPE_NEWOLDKBN = 3            '新旧区分
+    Const P_CON_RECIPE_KIKAKU = 4               '規格
+    Const P_CON_RECIPE_SIYOSURYO = 5            '使用数量
+    Const P_CON_RECIPE_TANINM = 6               '単位名称
+    Const P_CON_RECIPE_CALORIE = 7              'ｶﾛﾘｰ
+    Const P_CON_RECIPE_TANKA = 8                '単価
+    Const P_CON_RECIPE_HATTYUCNTLKBN = 9        '発注制御区分
+    Const P_CON_RECIPE_TOROKURYO = 10           'レシピ登録量
+    Const P_CON_RECIPE_TENPOMISYOKUZAIFLG = 11  '店舗未設定食材ﾌﾗｸﾞ (0:設定済、1:未設定)
+    Const P_CON_RECIPE_SYOKUZAIDELFLG = 12      '食材削除ﾌﾗｸﾞ       (0:通常食材、1:削除済)
 	
-	'■半製品情報
-	Const P_CON_HANSEIHIN_MEISYO = 0				'食材名称
-	Const P_CON_HANSEIHIN_GENKA = 1					'半製品原価
-	Const P_CON_HANSEIHIN_NEW_KAISIBI = 2			'新半製品開始日
-	Const P_CON_HANSEIHIN_NEW_GENKA = 3				'新半製品原価
-	Const P_CON_HANSEIHIN_ZAIKOKANRITANI = 4		'在庫管理単位(単価単位)
-	
-	'■ﾚｼﾋﾟ情報
-	Const P_CON_RECIPE_SYOKUZAICD = 0			'食材CD
-	Const P_CON_RECIPE_SYOKUZAINM = 1			'食材名称
-	Const P_CON_RECIPE_RECIPEKBN = 2			'ﾚｼﾋﾟ区分
-	Const P_CON_RECIPE_NEWOLDKBN = 3			'新旧区分
-	Const P_CON_RECIPE_KIKAKU = 4				'規格
-	Const P_CON_RECIPE_SIYOSURYO = 5			'使用数量
-	Const P_CON_RECIPE_TANINM = 6				'単位名称
-	Const P_CON_RECIPE_CALORIE = 7				'ｶﾛﾘｰ
-	Const P_CON_RECIPE_TANKA = 8				'単価
-	Const P_CON_RECIPE_HATTYUCNTLKBN = 9		'発注制御区分
-	Const P_CON_RECIPE_TOROKURYO = 10			'レシピ登録量
-	Const P_CON_RECIPE_TENPOMISYOKUZAIFLG = 11	'店舗未設定食材ﾌﾗｸﾞ (0:設定済、1:未設定)
-	Const P_CON_RECIPE_SYOKUZAIDELFLG = 12	    '食材削除ﾌﾗｸﾞ       (0:通常食材、1:削除済)
-	
-	call asMain
+    call asMain
 	
 	
 Sub asMain
@@ -173,69 +174,70 @@ Sub asRequestSet
 '*	機能概要	: リクエスト値のセット
 '*	備考		:
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 鶴丸
 '************************************************************************
-	Dim xNewReserveDayYear
-	Dim xNewReserveDayMonth
-	Dim xNewReserveDayDay
-	Dim xDefRecipeTani
+    Dim xNewReserveDayYear
+    Dim xNewReserveDayMonth
+    Dim xNewReserveDayDay
+    Dim xDefRecipeTani
+    
+    'フェーズフラグ取得
+    
+    apintPhase                      = cfRequestToCInt("hidPhase",P_CON_SHORI_MODE_RECIPE_SETTEI)
+    apstrLogName                    = cfRequestToCStr("hidLogName")
+    apstrSessionId                  = Session.SessionID
+    aplngKigyoCd                    = Trim(CStr(Session("wk_ComCD")))
+    apStrSyoriTime                  = request("hidStrSyoriTime")
+    aplngGyotaiCd                   = cfRequestToCInt("hidSelGyotaiCd",0)
+    aplngTenpoCd                    = cfRequestToCInt("hidSelTenpoCd",0)
+    apintRecipePhase                = cint(Request("hidMenuPhase"))
+    apMenuSiyoFlg                   = cfRequestToCInt("hidMenuSiyoFlg",0)
+    apstrMenuCd                     = cfRequestToCStr("hidSelMenuCd")	
+    apReferenceFlg                  = cfRequestToCInt("hidReferenceFlg",0)
+    apintActiveRecipeTani           = cfRequestToCInt("hidActiveRecipeTani",9)
+    apstrSysDate                    = left(cfSetDatetime(),10)
+    apMenuGenkaKoshinFlg            = cfRequestToCStr("chkMenuGenkaKoshinFlg")
+    apintGyotaiTenpoTransitionFlg   = cfRequestToCInt("hidGyotaiTenpoTransitionFlg",0)
 	
-	'フェーズフラグ取得
+    '半製品
+    apintHanseihinRecipeTani        = cfRequestToCInt("hidHanseihinRecipeTani",0)
 	
-	apintPhase 						= cfRequestToCInt("hidPhase",P_CON_SHORI_MODE_RECIPE_SETTEI)
-	apstrLogName 					= cfRequestToCStr("hidLogName")
-	apstrSessionId 					= Session.SessionID
-	aplngKigyoCd 					= Trim(CStr(Session("wk_ComCD")))
-	apStrSyoriTime 					= request("hidStrSyoriTime")
-	aplngGyotaiCd 					= cfRequestToCInt("hidSelGyotaiCd",0)
-	aplngTenpoCd  					= cfRequestToCInt("hidSelTenpoCd",0)
-	apintRecipePhase  				= cint(Request("hidMenuPhase"))
-	apMenuSiyoFlg 					= cfRequestToCInt("hidMenuSiyoFlg",0)
-	apstrMenuCd 					= cfRequestToCStr("hidSelMenuCd")	
-	apReferenceFlg 					= cfRequestToCInt("hidReferenceFlg",0)
-	apintActiveRecipeTani 			= cfRequestToCInt("hidActiveRecipeTani",9)
-	apstrSysDate 					= left(cfSetDatetime(),10)
-	apMenuGenkaKoshinFlg 			= cfRequestToCStr("chkMenuGenkaKoshinFlg")
-	apintGyotaiTenpoTransitionFlg 	= cfRequestToCInt("hidGyotaiTenpoTransitionFlg",0)
+    '基点日
+    if cfRequestToCStr("hidKitenbi") <> "" then
+        apstrKiten = cfRequestToCStr("hidKitenbi")
+    else
+        '半製品生産入力より来た時用 セレクトボックス使用しないので、一応値を入れておく
+        apstrKiten = apstrSysDate
+    end if
+    
+    '終了日
+    if cfRequestToCStr("hidGetsudoTo") <> "" then
+        apstrDateGetsudoTo = request("hidGetsudoTo")
+    else
+        '半製品生産入力より来た時用 セレクトボックス使用しないので、一応値を入れておく
+        apstrDateGetsudoTo = apstrSysDate
+    end if
+    
+    apStrTaisyoBi           = request("hidTaisyobi")
+    apintMenuUpdFlg         = 0	
+    xNewReserveDayYear      = request("selNewStartYear")
+    xNewReserveDayMonth     = request("selNewStartMonth")
+    xNewReserveDayDay       = request("selNewStartDay")
+    apstrNewReserveDay      = right("0000" & xNewReserveDayYear,4) & "/" & right("00" & xNewReserveDayMonth,2) & "/" & right("00" & xNewReserveDayDay,2)
 	
-	'半製品
-	apintHanseihinRecipeTani 		= cfRequestToCInt("hidHanseihinRecipeTani",0)
-	
-	'基点日
-	if cfRequestToCStr("hidKitenbi") <> "" then
-		apstrKiten = cfRequestToCStr("hidKitenbi")
-	else
-		'半製品生産入力より来た時用 セレクトボックス使用しないので、一応値を入れておく
-		apstrKiten = apstrSysDate
-	end if
-	
-	'終了日
-	if cfRequestToCStr("hidGetsudoTo") <> "" then
-		apstrDateGetsudoTo = request("hidGetsudoTo")
-	else
-		'半製品生産入力より来た時用 セレクトボックス使用しないので、一応値を入れておく
-		apstrDateGetsudoTo = apstrSysDate
-	end if
-	
-	apStrTaisyoBi 			= request("hidTaisyobi")
-	apintMenuUpdFlg 		= 0	
-	xNewReserveDayYear 		= request("selNewStartYear")
-	xNewReserveDayMonth 	= request("selNewStartMonth")
-	xNewReserveDayDay 		= request("selNewStartDay")
-	apstrNewReserveDay 		= right("0000" & xNewReserveDayYear,4) & "/" & right("00" & xNewReserveDayMonth,2) & "/" & right("00" & xNewReserveDayDay,2)
-	
-	'◆◆◆半製品生産入力用(始)◆◆◆
-	if apintRecipePhase = P_CON_SHORI_MODE_HANSEIHIN then
-		if apintHanseihinRecipeTani = P_CON_HANSEIHIN_RECIPE_SETTEI_TANI_KIGYO then
-			xDefRecipeTani = P_CON_RECIPEKBN_KIGYO
-		else
-			xDefRecipeTani = P_CON_RECIPEKBN_TENPO
-		end if
-	else
-		xDefRecipeTani = 0
-	end if
-	'◆◆◆半製品生産入力用(終)◆◆◆
-	apintDefaultRecipeSetteiTani 	= cfRequestToCInt("hidDefRecipeTani",xDefRecipeTani)
-	
+    '◆◆◆半製品生産入力用(始)◆◆◆
+    if apintRecipePhase = P_CON_SHORI_MODE_HANSEIHIN then
+        if apintHanseihinRecipeTani = P_CON_HANSEIHIN_RECIPE_SETTEI_TANI_KIGYO then
+            xDefRecipeTani = P_CON_RECIPEKBN_KIGYO
+        else
+            xDefRecipeTani = P_CON_RECIPEKBN_TENPO
+        end if
+    else
+        xDefRecipeTani = 0
+    end if
+    '◆◆◆半製品生産入力用(終)◆◆◆
+    apintDefaultRecipeSetteiTani    = cfRequestToCInt("hidDefRecipeTani",xDefRecipeTani)
+    
 end sub
 
 function afGetSelGyotaiTenpoNm
