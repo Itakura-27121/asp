@@ -11,6 +11,7 @@ Sub asCreateHtml_Default()
 '*  備考        : 
 '*  更新履歴    : Rev 14.2.17 新規作成 by森川
 '*              : Rev 19.7.9  No.18_015 軽減税率対応(s-57) - ②受発注：入力機能 PHP機能からの遷移に対応 by 鈴木
+'*              : Rev 24.8.19  V2A9-856 iOS17・Android13対応（s-1248） by 高柳
 '************************************************************************
 Dim xDivHeaderWidth
 Dim xDivCommandClass
@@ -38,7 +39,7 @@ Dim xDivCommandClass
 Call csIncludeCommonCssHtmlHeader()
 %>
 <link rel="StyleSheet" type="text/css" href="<%= TJ_CSS %>">
-<link rel="StyleSheet" type="text/css" href="../tjr080/program.css?20130823a">
+<link rel="StyleSheet" type="text/css" href="../tjr080/program.css?20240819">
 <title><%= P_CON_TITLE_BROWSER%></title>
 </head>
 <body>

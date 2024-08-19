@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 24.7.25 default.asp -->
+<!-- Rev 24.8.19 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -26,6 +26,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 24.3.4   V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285）by 伊藤
 '*              : Rev 24.4.5   V2A9-1037 Fullstar 、チャットBOT埋め込み対応の件(help-11339) by 阿部
 '*              : Rev 24.7.25  V2A9-856 iOS17・Android13対応（s-1248） by 堺
+'*              : Rev 24.8.19  V2A9-856 iOS17・Android13対応（s-1248） by 高柳
 '************************************************************************
 ' ⇒PCでしか使用しない機能の場合、vbs_multidevice.aspを削除してください
 ' ⇒共通セレクトボックス・検索レイヤーを使用しない場合、selectbox_paramを削除してください
