@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev19.1.25 No.18_058 食の安心の改善要件(s-902) ｱﾚﾙｹﾞﾝ情報に[*:後日登録]追加 by 酒匂
 '*              : Rev 19.8.6  No.19_020 調理工程表の栄養成分値表示不具合の対応 by tamura
 '*              : Rev 23.4.11  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
+'*              : Rev 24.8.9   V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
 
 Sub asInitialize_InitialLoad()
@@ -18,6 +19,7 @@ Sub asInitialize_InitialLoad()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 16.12.16 新規作成 by 八太
+'*              : Rev 24.8.9   V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
     
     Dim xblnExpandResipe
@@ -44,7 +46,9 @@ Sub asInitialize_InitialLoad()
     aplngBaseNewOldKubun    = apRequestDataMap.GetLng("newoldkubun", 0)
     aplngBaseRecipeKubun    = apRequestDataMap.GetLng("recipekubun", 0)
     aplngBaseSubMenuCode    = apRequestDataMap.GetLng("submenukubun", 0)
-    '工程区分の取得
+    aplngBaseZeihyojiKubun    = apRequestDataMap.GetLng("zeihyojiKubun", 0)
+ 
+       '工程区分の取得
     If aplngBaseMenuKubun = P_CON_MENU_KUBUN_HANSEIHIN Then    
         aplngBaseKouteiKubun = P_CON_KOUTEI_KUBUN_HANSEIHIN
     Else
