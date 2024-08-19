@@ -1217,7 +1217,7 @@ Sub asCreateHtmlTabShokuzai(ByVal vlngShokuzaiTabWidth)
         <div style="margin: 1px 0px 3px;">
             最新のレシピ情報を表示しています。<br>
             レシピマスタの更新が必要な場合は「レシピマスタ画面へ」を押して更新を行ってください。<br>
-            <% If aplngBaseZeihyojiKubun = 1 Then %>
+            <% If aplngBaseZeihyojiKubun = G_CON_TAX_HYOJI_KUBUN_INCLUDE Then %>
                 単価・原価は税込で表示されています。
             <% Else %>
                 単価・原価は税抜で表示されています。
