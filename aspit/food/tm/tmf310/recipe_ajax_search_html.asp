@@ -30,72 +30,73 @@ Sub asMeisaiMenuRecipeHtml
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
 '*          　　: Rev 14.10.17 共通ﾚｼﾋﾟを複写する場合、削除済み食材は省く by 西野
 '*              : Rev 17.1.11 No.16_059 レシピPJ(調理工程表) by 力久
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 鶴丸
 '************************************************************************
-	Dim xIdx
-	Dim xNewStartDate					'新開始日
-	Dim xCommonRecipeTorokuryo 			'共通レシピ登録量
-	Dim xNewRecipeTorokuryo 			'新レシピ登録量
-	Dim xMenuKubunName
-	Dim xWidth
-	Dim xNewRecipeDisp					'新レシピ表示(半製品レシピで店舗単位の場合新レシピ非表示)
-	Dim xYoyakubiEndDay
-	Dim xYoyakubiEndDayChkDate
-	Dim xChkMenuGenkaKoshinFlgSyokiDisp	'更新ボタン横チェックボックス表示するかの判断 (業態ﾒﾆｭｰで、業態/店舗が初期表示の時非表示となる)
+    Dim xIdx
+    Dim xNewStartDate                   '新開始日
+    Dim xCommonRecipeTorokuryo          '共通レシピ登録量
+    Dim xNewRecipeTorokuryo             '新レシピ登録量
+    Dim xMenuKubunName
+    Dim xWidth
+    Dim xNewRecipeDisp                  '新レシピ表示(半製品レシピで店舗単位の場合新レシピ非表示)
+    Dim xYoyakubiEndDay
+    Dim xYoyakubiEndDayChkDate
+    Dim xChkMenuGenkaKoshinFlgSyokiDisp '更新ボタン横チェックボックス表示するかの判断 (業態ﾒﾆｭｰで、業態/店舗が初期表示の時非表示となる)
 	
 On Error Resume Next
 
-	'編集可否判断
-	apRecipeHtml_IsEditable = True
-	If apReferenceFlg = 1 Then
-		apRecipeHtml_IsEditable = False
-	End If
-	
-	if apintRecipePhase = P_CON_SHORI_MODE_MENU then
-	'■■■ﾒﾆｭｰﾚｼﾋﾟ■■■
-		If xMenuTbl(P_CON_MENU_NEW_YOYAKUBI,0) <> "9999/99/99" Then
-			xNewStartDate = xMenuTbl(P_CON_MENU_NEW_YOYAKUBI,0)
-		Else
-			xNewStartDate = apstrSysDate
-		End If
-	else
-	'■■■半製品ﾚｼﾋﾟ■■■
-		If xMenuTbl(P_CON_HANSEIHIN_NEW_KAISIBI,0) <> "9999/99/99" Then
-			xNewStartDate = xMenuTbl(P_CON_HANSEIHIN_NEW_KAISIBI,0)
-		Else
-			xNewStartDate = apstrSysDate
-		End If
-		if apintHanseihinRecipeTani = P_CON_HANSEIHIN_RECIPE_SETTEI_TANI_TENPO Then
-			xNewRecipeDisp = "display:none;"
-		end if
-	end if
+    '編集可否判断
+    apRecipeHtml_IsEditable = True
+    If apReferenceFlg = 1 Then
+        apRecipeHtml_IsEditable = False
+    End If
+    
+    if apintRecipePhase = P_CON_SHORI_MODE_MENU then
+    '■■■ﾒﾆｭｰﾚｼﾋﾟ■■■
+        If xMenuTbl(P_CON_MENU_NEW_YOYAKUBI,0) <> "9999/99/99" Then
+            xNewStartDate = xMenuTbl(P_CON_MENU_NEW_YOYAKUBI,0)
+        Else
+            xNewStartDate = apstrSysDate
+        End If
+    else
+    '■■■半製品ﾚｼﾋﾟ■■■
+        If xMenuTbl(P_CON_HANSEIHIN_NEW_KAISIBI,0) <> "9999/99/99" Then
+            xNewStartDate = xMenuTbl(P_CON_HANSEIHIN_NEW_KAISIBI,0)
+        Else
+            xNewStartDate = apstrSysDate
+        End If
+        if apintHanseihinRecipeTani = P_CON_HANSEIHIN_RECIPE_SETTEI_TANI_TENPO Then
+            xNewRecipeDisp = "display:none;"
+        end if
+    end if
 
-	If apintRecipePhase = P_CON_SHORI_MODE_MENU Then
-		xMenuKubunName = "メニュー情報"
-		xWidth = 950
-		if apMenuSiyoFlg = P_CON_GYOTAIMENU and apintDefaultRecipeSetteiTani = P_CON_RECIPEKBN_GYOTAITENPO and apintDefaultRecipeSetteiTani = P_CON_RECIPEKBN_GYOTAI then
-			xChkMenuGenkaKoshinFlgSyokiDisp = "display:none;"
-		end if
-	Else
-		if apRecipeHtml_IsEditable then
-			xWidth = 1100
-		else
-			xWidth = 1000
-		end if
-		xMenuKubunName = "半製品情報"
-		If xCommonRecipeCnt > 0 Then
-			xCommonRecipeTorokuryo = xCommonRecipeTbl(P_CON_RECIPE_TOROKURYO,0)
-		Else
-			xCommonRecipeTorokuryo = 1
-		End If
-		If xNewRecipeCnt > 0 Then
-			xNewRecipeTorokuryo = xNewRecipeTbl(P_CON_RECIPE_TOROKURYO,0)
-		Else
-			xNewRecipeTorokuryo = 1
-		End If
-	End If
+    If apintRecipePhase = P_CON_SHORI_MODE_MENU Then
+        xMenuKubunName = "メニュー情報"
+        xWidth = 950
+        if apMenuSiyoFlg = P_CON_GYOTAIMENU and apintDefaultRecipeSetteiTani = P_CON_RECIPEKBN_GYOTAITENPO and apintDefaultRecipeSetteiTani = P_CON_RECIPEKBN_GYOTAI then
+            xChkMenuGenkaKoshinFlgSyokiDisp = "display:none;"
+        end if
+    Else
+        if apRecipeHtml_IsEditable then
+            xWidth = 1100
+        else
+            xWidth = 1000
+        end if
+        xMenuKubunName = "半製品情報"
+        If xCommonRecipeCnt > 0 Then
+            xCommonRecipeTorokuryo = xCommonRecipeTbl(P_CON_RECIPE_TOROKURYO,0)
+        Else
+            xCommonRecipeTorokuryo = 1
+        End If
+        If xNewRecipeCnt > 0 Then
+            xNewRecipeTorokuryo = xNewRecipeTbl(P_CON_RECIPE_TOROKURYO,0)
+        Else
+            xNewRecipeTorokuryo = 1
+        End If
+    End If
 	
-	xYoyakubiEndDay = DateAdd("d",180,left(cfSetDatetime(),10))
-	xYoyakubiEndDayChkDate = replace(xYoyakubiEndDay,"/","")
+    xYoyakubiEndDay = DateAdd("d",180,left(cfSetDatetime(),10))
+    xYoyakubiEndDayChkDate = replace(xYoyakubiEndDay,"/","")
 		
 	
 %>
@@ -103,414 +104,414 @@ On Error Resume Next
 
 <%'***** メッセージ表示部 *****%>
 <div id="divRacipeSetteiLayer_Message" style="display:none; width:<%=xWidth%>px;">
-	<table width="100%" height="100%">
-	<tr>
-		<td class="forMessage divMessage cell_center" style="vertical-align:middle;" id="cellRacipeSetteiLayer_Message">
-		</td>
-	</tr>
-	</table>
+    <table width="100%" height="100%">
+    <tr>
+        <td class="forMessage divMessage cell_center" style="vertical-align:middle;" id="cellRacipeSetteiLayer_Message">
+        </td>
+    </tr>
+    </table>
 </div>
 
 <div id="divMenuRecipeMeisai" style="width:<%=xWidth%>px;">
 		
-	<%'***** ヘッダ部 *****%>
-	<table width="100%" class="tbl_radius tbl_shadow cell_noborder">
-		<tr>
-			<td class="cell_left" width="50%">
-				<%
-				If apintRecipePhase = P_CON_SHORI_MODE_MENU Then
-					If apMenuSiyoFlg = P_CON_GYOTAIMENU Then
-						Response.Write("業態名：" & apstrSelGyotaiTenpoNm)
-					Else
-						Response.Write("店舗名：" & apstrSelGyotaiTenpoNm)
-					End If
-				Else
-					If apintHanseihinRecipeTani = P_CON_HANSEIHIN_RECIPE_SETTEI_TANI_KIGYO Then
-						Response.Write("&nbsp;")
-					Else
-						Response.Write("店舗名：" & apstrSelGyotaiTenpoNm)
-					End If
-				End If
-				%>
-			</td>
-			<td class="cell_right" width="50%">
-				<%If apintRecipePhase = P_CON_SHORI_MODE_MENU Then%>
-				<table class="cell_right">
-					<tr>
-						<td class="cell_right" style="padding-left:290px;">
-							レシピ設定単位&nbsp;
-						</td>
-						<td>
-							<select id="selRecipeSetteiTani" name="selRecipeSetteiTani" onchange="asRecipeDispChangeSetteiTani();">
-								<%If apMenuSiyoFlg = P_CON_GYOTAIMENU Then%>
-								<option value="<%=P_CON_RECIPEKBN_GYOTAI%>" <%if cint(apintDefaultRecipeSetteiTani) = P_CON_RECIPEKBN_GYOTAI then%>selected<%end if%>>業態</option>
-								<option value="<%=P_CON_RECIPEKBN_GYOTAITENPO%>" <%if cint(apintDefaultRecipeSetteiTani) = P_CON_RECIPEKBN_GYOTAITENPO then%>selected<%end if%>>業態/店舗</option>
-								<%Else%>
-								<option value="<%=P_CON_RECIPEKBN_GYOTAITENPO%>" <%if cint(apintDefaultRecipeSetteiTani) = P_CON_RECIPEKBN_GYOTAITENPO then%>selected<%end if%>>業態/店舗</option>
-								<option value="<%=P_CON_RECIPEKBN_TENPO%>" <%if cint(apintDefaultRecipeSetteiTani) = P_CON_RECIPEKBN_TENPO then%>selected<%end if%>>店舗</option>
-								<%End If%>
-							</select>
-						</td>
-					</tr>
-				</table>
-				<%Else%>
-				&nbsp;
-				<%End If%>
-			</td>
-		</tr>
-	</table>
+    <%'***** ヘッダ部 *****%>
+    <table width="100%" class="tbl_radius tbl_shadow cell_noborder">
+        <tr>
+            <td class="cell_left" width="50%">
+                <%
+                If apintRecipePhase = P_CON_SHORI_MODE_MENU Then
+                    If apMenuSiyoFlg = P_CON_GYOTAIMENU Then
+                        Response.Write("業態名：" & apstrSelGyotaiTenpoNm)
+                    Else
+                        Response.Write("店舗名：" & apstrSelGyotaiTenpoNm)
+                    End If
+                Else
+                    If apintHanseihinRecipeTani = P_CON_HANSEIHIN_RECIPE_SETTEI_TANI_KIGYO Then
+                        Response.Write("&nbsp;")
+                    Else
+                        Response.Write("店舗名：" & apstrSelGyotaiTenpoNm)
+                    End If
+                End If
+                %>
+            </td>
+            <td class="cell_right" width="50%">
+                <%If apintRecipePhase = P_CON_SHORI_MODE_MENU Then%>
+                <table class="cell_right">
+                    <tr>
+                        <td class="cell_right" style="padding-left:290px;">
+                            レシピ設定単位&nbsp;
+                        </td>
+                        <td>
+                            <select id="selRecipeSetteiTani" name="selRecipeSetteiTani" onchange="asRecipeDispChangeSetteiTani();">
+                                <%If apMenuSiyoFlg = P_CON_GYOTAIMENU Then%>
+                                <option value="<%=P_CON_RECIPEKBN_GYOTAI%>" <%if cint(apintDefaultRecipeSetteiTani) = P_CON_RECIPEKBN_GYOTAI then%>selected<%end if%>>業態</option>
+                                <option value="<%=P_CON_RECIPEKBN_GYOTAITENPO%>" <%if cint(apintDefaultRecipeSetteiTani) = P_CON_RECIPEKBN_GYOTAITENPO then%>selected<%end if%>>業態/店舗</option>
+                                <%Else%>
+                                <option value="<%=P_CON_RECIPEKBN_GYOTAITENPO%>" <%if cint(apintDefaultRecipeSetteiTani) = P_CON_RECIPEKBN_GYOTAITENPO then%>selected<%end if%>>業態/店舗</option>
+                                <option value="<%=P_CON_RECIPEKBN_TENPO%>" <%if cint(apintDefaultRecipeSetteiTani) = P_CON_RECIPEKBN_TENPO then%>selected<%end if%>>店舗</option>
+                                <%End If%>
+                            </select>
+                        </td>
+                    </tr>
+                </table>
+                <%Else%>
+                &nbsp;
+                <%End If%>
+            </td>
+        </tr>
+    </table>
 
-	<%'***** メニュー情報部 *****%>
-	<div class="LargeSegmentBlock" style="width:100%">
-		<div class="LargeSegmentTitleHeader" style="width:100%">
-			<table width="100%">
-			<tbody>
-			<tr>
-				<td class="cell_left">
-					<%=xMenuKubunName%>
-				</td>
-				<td class="cell_right">
-					<img src="<%=G_CON_IMG_BTN_MINIMIZE_BLACK%>" id="idMenuHeader" class="img_button img_right" width="20px" height="20px" alt="<%=xMenuKubunName%>の表示切替">
-				</td>
-			</tr>
-			</tbody>
-			</table>
-		</div>
-		<div class="LargeSegmentMeisai" style="width:100%" id="divMenuInfo">
-			<%If apintRecipePhase = P_CON_SHORI_MODE_MENU Then%>
-			<table width="650px">
-			<tr>
-				<td style="width:18%" class="common_search_cell_header">メニューコード</td>
-				<td style="width:33%" class="cell_field_odd">
-			    	<%=apstrMenuCd%>
-				</td>
-				<td style="width:18%" class="common_search_cell_header">新メニュー開始日</td>
-				<td style="width:33%" class="cell_field_odd">
-					<%if xMenuTbl(P_CON_MENU_NEW_YOYAKUBI,0) <> "9999/99/99" then%>
-			    		<%=xMenuTbl(P_CON_MENU_NEW_YOYAKUBI,0)%>
-			    	<%else%>
-			    		&nbsp;
-			    	<%end if%>
-				</td>
-			</tr>
-			<tr>
-				<td class="common_search_cell_header">メニュー名称</td>
-				<td class="cell_field_odd">
-			    	<%=xMenuTbl(P_CON_MENU_MEISYO,0)%>
-				</td>
-				<td class="common_search_cell_header">新メニュー名称</td>
-				<td class="cell_field_odd">
-			    	<%=xMenuTbl(P_CON_MENU_NEW_MEISYO,0)%>
-				</td>
-			</tr>	    
-			<tr>
-				<td class="common_search_cell_header">売価</td>
-				<td class="cell_field_odd">
-			    	<%=afCommaEdit(xMenuTbl(P_CON_MENU_BAIKA,0))%>
-				</td>
-				<td class="common_search_cell_header">新売価</td>
-				<td class="cell_field_odd">
-			    	<%=afCommaEdit(xMenuTbl(P_CON_MENU_NEW_BAIKA,0))%>
-				</td>
-			</tr>	    
-			<tr>
-				<td class="common_search_cell_header">原価</td>
-				<td class="cell_field_odd">
-			    	<%=afCommaEdit(cfRoundFormatNumber(xMenuTbl(P_CON_MENU_GENKA,0), 2))%>
-				</td>
-				<td class="common_search_cell_header">新原価</td>
-				<td class="cell_field_odd">
-			    	<%=afCommaEdit(cfRoundFormatNumber(xMenuTbl(P_CON_MENU_NEW_GENKA,0), 2))%>
-				</td>
-			</tr>	    
-			<tr>
-				<td class="common_search_cell_header">原価率</td>
-				<td class="cell_field_odd">
-			    	<%=afCommaEdit(cfRoundFormatNumber(xMenuTbl(P_CON_MENU_GENKARITU,0),2))%>
-				</td>
-				<td class="common_search_cell_header">新原価率</td>
-				<td class="cell_field_odd">
-			    	<%=afCommaEdit(cfRoundFormatNumber(xMenuTbl(P_CON_MENU_NEW_GENKARITU,0),2))%>
-				</td>
-			</tr>	
-			</table>
-			<%Else%>
-			<table width="650px">
-			<tr>
-				<td style="width:18%" class="common_search_cell_header">食材コード</td>
-				<td style="width:33%" class="cell_field_odd">
-			    	<%=apstrMenuCd%>
-				</td>
-				<td style="width:18%" class="common_search_cell_header">新開始日</td>
-				<td style="width:33%" class="cell_field_odd">
-					<%if xMenuTbl(P_CON_HANSEIHIN_NEW_KAISIBI,0) <> "9999/99/99" then%>
-			    		<%=xMenuTbl(P_CON_HANSEIHIN_NEW_KAISIBI,0)%>
-			    	<%else%>
-			    		&nbsp;
-			    	<%end if%>
-				</td>
-			</tr>
-			<tr>
-				<td class="common_search_cell_header" rowspan="2">食材名称</td>
-				<td class="cell_field_odd" rowspan="2">
-			    	<%=xMenuTbl(P_CON_HANSEIHIN_MEISYO,0)%>
-				</td>		
-				<td class="common_search_cell_header">原価</td>
-				<td class="cell_field_odd">
-			    	<%=afCommaEdit(cfRoundFormatNumber(xMenuTbl(P_CON_HANSEIHIN_GENKA,0),2))%>
-				</td>
-			</tr>
-			<tr>
-				<td class="common_search_cell_header">新原価</td>
-				<td class="cell_field_odd">
-					<%=afCommaEdit(cfRoundFormatNumber(xMenuTbl(P_CON_HANSEIHIN_NEW_GENKA,0),2))%>
-				</td>
-			</tr>
-			</table>
-			<%End If%>
-		</div>
-	</div>
-		
-		
-	<%'***** 共通レシピ情報部 *****%>
-	<div class="LargeSegmentBlock" style="width:100%">
-		<div class="LargeSegmentTitleHeader" style="width:100%">
-			<table width="100%">
-			<tbody>
-			<tr>
-				<td class="cell_left">
-					共通レシピ情報
-				</td>
-				<td class="cell_right">
-					<img src="<%=G_CON_IMG_BTN_MINIMIZE_BLACK%>" id="idCommonRecipeHeader" class="img_button img_right" width="20px" height="20px" alt="共通レシピ情報の表示切替">
-				</td>
-			</tr>
-			</tbody>
-			</table>
-		</div>
-			
-		<div class="LargeSegmentMeisai" style="width:100%" id="divCommonRecipe">
-				
-			<table>
-			<tr>
-				<td>
-					<table align="center" class="cell_noborder">
-					<tr>
-						<td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_FOODCD)%>" class="common_search_cell_header cell_center">食材コード</td>
-						<td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_FOODNM)%>" class="common_search_cell_header cell_center">食材名称【規格】</td>
-						<td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_AMOUNT)%>" class="common_search_cell_header cell_center">使用数量</td>
-						<td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_COOK_TANNI)%>" class="common_search_cell_header cell_center">調理<br>単位</td>
-						<td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_TANKA)%>" class="common_search_cell_header cell_center">単価</td>
-						<td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_MONEY)%>" class="common_search_cell_header cell_center">金額</td>
-						<td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_CALORIE)%>" class="common_search_cell_header cell_center">ｶﾛﾘｰ</td>
-						<%If apRecipeHtml_IsEditable then%>
-						<td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_HACCHU)%>" class="common_search_cell_header cell_center">発注<br>制御</td>
-						<td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_DELETE)%>" class="common_search_cell_header cell_center">
-							<img src="<%=P_CON_IMG_BTN_ALLDELETE%>" id="imgCommonRecipeSyokuzaiAllDelete" 
-								 class="img_button img_right referenceClass" height="100%">
-						</td>
-						<%End If%>
-					</tr>
-					</table>
-					<div id="divCommonRecipeDetail">
-						<%Call asRecipeDetailHtml(xCommonRecipeTbl,P_CON_RECIPE_COMMON,xCommonRecipeCnt)%>
-					</div>
-				</td>
-				<td width="5px">
-					&nbsp;
-				</td>
-				<td style="vertical-align:bottom;">
-					<%If apintRecipePhase = P_CON_SHORI_MODE_HANSEIHIN Then%>
-					<table class="RecipeMeisai">
-					<tr>
-						<td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_REGISTAMOUNT)%>" class="common_search_cell_header cell_center">レシピ<br>登録量</td>
-						<td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_ZAIKO_TANNI)%>" class="common_search_cell_header cell_center">在庫<br>管理単位</td>
-						<td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_GENKA)%>" class="common_search_cell_header cell_center">原価</td>
-					</tr>
-					<tr>
-						<td class="cell_field_odd cell_center">
-							<%If apRecipeHtml_IsEditable then%>
-								<input type="text" id="hidCommonRecipeTorokuryo" name="hidCommonRecipeTorokuryo" value="<%=cfRoundFormatNumber(xCommonRecipeTorokuryo,3)%>" onBlur="asMathTotalKingaku(0,1)" style="width:100%; text-align:right;ime-mode:disabled;" maxlength="10" onchange="$('#hidInputMeisaiModify').val('true');">
-							<%else%>
-								<%=cfRoundFormatNumber(xCommonRecipeTorokuryo,3)%>
-								<input type="hidden" id="hidCommonRecipeTorokuryo" name="hidCommonRecipeTorokuryo" value="<%=cfRoundFormatNumber(xCommonRecipeTorokuryo,3)%>">
-							<%end if%>
-						</td>
-						<td class="cell_field_odd cell_center">
-							<%=xMenuTbl(P_CON_HANSEIHIN_ZAIKOKANRITANI,0)%>
-						</td>
-						<td class="cell_field_odd cell_right" style="word-break:break-all;">
-							<span id="spanCommonRecipeTorokuryoGenka">&nbsp;</span>
-						</td>
-					</tr>
-					</table>
-					<%Else%>
-					&nbsp;
-					<%End If%>
-				</td>
-			</tr>
-			</table>
-		</div>
-	</div>
-		
-		
-	<%'***** 新レシピ情報部 *****%>
-	<div class="LargeSegmentBlock" style="width:100%;<%=xNewRecipeDisp%>">
-		<div class="LargeSegmentTitleHeader" style="width:100%">
-			<table width="100%">
-			<tbody>
-			<tr>
-				<td class="cell_left">
-					新レシピ情報
-				</td>
-				<td class="cell_right">
-					<img src="<%=G_CON_IMG_BTN_MINIMIZE_BLACK%>" id="idNewRecipeHeader" class="img_button img_right" width="20px" height="20px" alt="新レシピ情報の表示切替">
-				</td>
-			</tr>
-			</tbody>
-			</table>
-		</div>
-			
-		<div class="LargeSegmentMeisai" style="width:100%" id="divNewRecipe">
-			<%If apRecipeHtml_IsEditable Then%>
-			<table>
-			<tr>
-				<td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_FOODCD)%>" class="cell_left">
-					<div id="divCommonRecipeCopy"><span class="divLinkClass referenceClass" id="spanCommonRecipeCopy" style="width:120px;"> 共通レシピを複写</span></div>
-				</td>
-				<td class="cell_left">&nbsp;</td>
-				<td class="cell_left">&nbsp;</td>
-			</tr>
-			<tr>
-				<td class="common_search_cell_header cell_center">
-					新開始日
-				</td>
-				<td class="cell_field_odd cell_left">
-					<input type="text" id="selNewStartYear" class="txtNum4" maxlength="4" onchange="afGetYoubiRecipeSetteiDisp();$('#hidInputMeisaiModify').val('true');" value="<%=Cint(Left(xNewStartDate,4))%>">
-					年&nbsp;
-					<select name="selNewStartMonth" id="selNewStartMonth" size="1" class="selNum2" onchange="afGetYoubiRecipeSetteiDisp();$('#hidInputMeisaiModify').val('true');" value="<%=Cint(Left(apstrKiten,4))%>">
-					    <%For xIdx = 1 To 12%>
-						<option value='<% = cfZeroFmt(xIdx,2) %>' <%If xIdx = Cint(Mid(xNewStartDate,6,2)) Then Response.Write("selected") End If%>><%=xIdx%></option>
-					    <%Next%>		
-					</select>&nbsp;月&nbsp;
-					<select name="selNewStartDay" id="selNewStartDay" size="1" class="selNum2" onchange="afGetYoubiRecipeSetteiDisp();$('#hidInputMeisaiModify').val('true');" value="<%=Cint(Left(apstrKiten,4))%>">
-					    <%For xIdx = 1 To 31%>
-						<option value='<% = cfZeroFmt(xIdx,2) %>' <%If xIdx = Cint(Right(xNewStartDate,2)) Then Response.Write("selected") End If%>><%=xIdx%></option>
-					    <%Next%>
-					</select>&nbsp;日&nbsp;
-					<font id='YoubiRecipeSettei'></font>&nbsp;&nbsp;
-					<img id="idNewStartCalender" src="<%=G_CON_IMG_CALENDER%>" class="point imgCalender" alt="カレンダーを表示します" onclick="csSetCalender('selNewStartYear','selNewStartMonth','selNewStartDay','新開始日','',afGetYoubiRecipeSetteiDisp,'<%= Cint(Left(xNewStartDate,4)) - URIAGE_YEARRANGE_INPUT %>','<%=xYoyakubiEndDay%>',document.body.scrollTop+this.getBoundingClientRect().top,document.body.scrollLeft+this.getBoundingClientRect().left);csSetPopupSizeSecond();">
-				</td>
-				<td class="cell_left">
-					<font color="red">&nbsp;※新開始日は<%If apintRecipePhase = P_CON_SHORI_MODE_MENU Then%>メニューマスタの新開始日<%Else%>企業食材マスタの新半製品開始日<%End If%>と連動しています</font>
-				</td>
-			</tr>
-			</table>
-			<%End If%>
-				
-				
-			<table>
-			<tr>
-				<td>
-					<table align="center" class="cell_noborder">
-					<tr>
-						<td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_FOODCD)%>" class="common_search_cell_header cell_center">食材コード</td>
-						<td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_FOODNM)%>" class="common_search_cell_header cell_center">食材名称【規格】</td>
-						<td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_AMOUNT)%>" class="common_search_cell_header cell_center">使用数量</td>
-						<td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_COOK_TANNI)%>" class="common_search_cell_header cell_center">調理<br>単位</td>
-						<td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_TANKA)%>" class="common_search_cell_header cell_center">単価</td>
-						<td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_MONEY)%>" class="common_search_cell_header cell_center">金額</td>
-						<td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_CALORIE)%>" class="common_search_cell_header cell_center">ｶﾛﾘｰ</td>
-						<%If apRecipeHtml_IsEditable then%>
-						<td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_HACCHU)%>" class="common_search_cell_header cell_center">発注<br>制御</td>
-						<td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_DELETE)%>" class="common_search_cell_header cell_center">
-							<img src="<%=P_CON_IMG_BTN_ALLDELETE%>" id="imgNewRecipeSyokuzaiAllDelete" 
-								 class="img_button img_right referenceClass" height="100%">
-						</td>
-						<%End If%>
-					</tr>
-					</table>
-						
-					<div id="divNewRecipeDetail">
-						<%Call asRecipeDetailHtml(xNewRecipeTbl,P_CON_RECIPE_NEW,xNewRecipeCnt)%>
-					</div>
-					
-				</td>
-				<td width="5px">
-					&nbsp;
-				</td>
-				<td style="vertical-align:bottom;">
-					<%If apintRecipePhase = P_CON_SHORI_MODE_HANSEIHIN Then%>
-					<table class="RecipeMeisai">
-					<tr>
-						<td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_REGISTAMOUNT)%>" class="common_search_cell_header cell_center">レシピ<br>登録量</td>
-						<td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_ZAIKO_TANNI)%>" class="common_search_cell_header cell_center">在庫<br>管理単位</td>
-						<td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_GENKA)%>" class="common_search_cell_header cell_center">原価</td>
-					</tr>
-					<tr>
-						<td class="cell_field_odd cell_center">
-							<%If apRecipeHtml_IsEditable then%>
-								<input type="text" id="hidNewRecipeTorokuryo" name="hidNewRecipeTorokuryo" style="width:100%; text-align:right;ime-mode:disabled;" maxlength="10" value="<%=cfRoundFormatNumber(xNewRecipeTorokuryo,3)%>" onBlur="asMathTotalKingaku(2,1)" onchange="$('#hidInputMeisaiModify').val('true');">
-							<%else%>
-								<%=cfRoundFormatNumber(xNewRecipeTorokuryo,3)%>
-								<input type="hidden" id="hidNewRecipeTorokuryo" name="hidNewRecipeTorokuryo" value="<%=cfRoundFormatNumber(xNewRecipeTorokuryo,3)%>">
-							<%end if%>
-						</td>
-						<td class="cell_field_odd cell_center">
-							<%=xMenuTbl(P_CON_HANSEIHIN_ZAIKOKANRITANI,0)%>
-						</td>
-						<td class="cell_field_odd cell_right" style="word-break:break-all;">
-							<span id="spanNewRecipeTorokuryoGenka">&nbsp;</span>
-						</td>
-					</tr>
-					</table>
-					<%Else%>
-					&nbsp;
-					<%End If%>
-				</td>
-			</tr>
-			</table>
-		</div>
-	</div>
+    <%'***** メニュー情報部 *****%>
+    <div class="LargeSegmentBlock" style="width:100%">
+        <div class="LargeSegmentTitleHeader" style="width:100%">
+            <table width="100%">
+            <tbody>
+            <tr>
+                <td class="cell_left">
+                    <%=xMenuKubunName%>
+                </td>
+                <td class="cell_right">
+                    <img src="<%=G_CON_IMG_BTN_MINIMIZE_BLACK%>" id="idMenuHeader" class="img_button img_right" width="20px" height="20px" alt="<%=xMenuKubunName%>の表示切替">
+                </td>
+            </tr>
+            </tbody>
+            </table>
+        </div>
+        <div class="LargeSegmentMeisai" style="width:100%" id="divMenuInfo">
+            <%If apintRecipePhase = P_CON_SHORI_MODE_MENU Then%>
+            <table width="650px">
+            <tr>
+                <td style="width:18%" class="common_search_cell_header">メニューコード</td>
+                <td style="width:33%" class="cell_field_odd">
+                    <%=apstrMenuCd%>
+                </td>
+                <td style="width:18%" class="common_search_cell_header">新メニュー開始日</td>
+                <td style="width:33%" class="cell_field_odd">
+                    <%if xMenuTbl(P_CON_MENU_NEW_YOYAKUBI,0) <> "9999/99/99" then%>
+                        <%=xMenuTbl(P_CON_MENU_NEW_YOYAKUBI,0)%>
+                    <%else%>
+                        &nbsp;
+                    <%end if%>
+                </td>
+            </tr>
+            <tr>
+                <td class="common_search_cell_header">メニュー名称</td>
+                <td class="cell_field_odd">
+                    <%=xMenuTbl(P_CON_MENU_MEISYO,0)%>
+                </td>
+                <td class="common_search_cell_header">新メニュー名称</td>
+                <td class="cell_field_odd">
+                    <%=xMenuTbl(P_CON_MENU_NEW_MEISYO,0)%>
+                </td>
+            </tr>	    
+            <tr>
+                <td class="common_search_cell_header">売価</td>
+                <td class="cell_field_odd">
+                    <%=afCommaEdit(xMenuTbl(P_CON_MENU_BAIKA,0))%>
+                </td>
+                <td class="common_search_cell_header">新売価</td>
+                <td class="cell_field_odd">
+                    <%=afCommaEdit(xMenuTbl(P_CON_MENU_NEW_BAIKA,0))%>
+                </td>
+            </tr>	    
+            <tr>
+                <td class="common_search_cell_header">原価</td>
+                <td class="cell_field_odd">
+                    <%=afCommaEdit(cfRoundFormatNumber(xMenuTbl(P_CON_MENU_GENKA,0), 2))%>
+                </td>
+                <td class="common_search_cell_header">新原価</td>
+                <td class="cell_field_odd">
+                    <%=afCommaEdit(cfRoundFormatNumber(xMenuTbl(P_CON_MENU_NEW_GENKA,0), 2))%>
+                </td>
+            </tr>	    
+            <tr>
+                <td class="common_search_cell_header">原価率</td>
+                <td class="cell_field_odd">
+                    <%=afCommaEdit(cfRoundFormatNumber(xMenuTbl(P_CON_MENU_GENKARITU,0),2))%>
+                </td>
+                <td class="common_search_cell_header">新原価率</td>
+                <td class="cell_field_odd">
+                    <%=afCommaEdit(cfRoundFormatNumber(xMenuTbl(P_CON_MENU_NEW_GENKARITU,0),2))%>
+                </td>
+            </tr>	
+            </table>
+            <%Else%>
+            <table width="650px">
+            <tr>
+                <td style="width:18%" class="common_search_cell_header">食材コード</td>
+                <td style="width:33%" class="cell_field_odd">
+                    <%=apstrMenuCd%>
+                </td>
+                <td style="width:18%" class="common_search_cell_header">新開始日</td>
+                <td style="width:33%" class="cell_field_odd">
+                    <%if xMenuTbl(P_CON_HANSEIHIN_NEW_KAISIBI,0) <> "9999/99/99" then%>
+                        <%=xMenuTbl(P_CON_HANSEIHIN_NEW_KAISIBI,0)%>
+                    <%else%>
+                        &nbsp;
+                    <%end if%>
+                </td>
+            </tr>
+            <tr>
+                <td class="common_search_cell_header" rowspan="2">食材名称</td>
+                <td class="cell_field_odd" rowspan="2">
+                    <%=xMenuTbl(P_CON_HANSEIHIN_MEISYO,0)%>
+                </td>		
+                <td class="common_search_cell_header">原価</td>
+                <td class="cell_field_odd">
+                    <%=afCommaEdit(cfRoundFormatNumber(xMenuTbl(P_CON_HANSEIHIN_GENKA,0),2))%>
+                </td>
+            </tr>
+            <tr>
+                <td class="common_search_cell_header">新原価</td>
+                <td class="cell_field_odd">
+                    <%=afCommaEdit(cfRoundFormatNumber(xMenuTbl(P_CON_HANSEIHIN_NEW_GENKA,0),2))%>
+                </td>
+            </tr>
+            </table>
+            <%End If%>
+        </div>
+    </div>
+
+
+    <%'***** 共通レシピ情報部 *****%>
+    <div class="LargeSegmentBlock" style="width:100%">
+        <div class="LargeSegmentTitleHeader" style="width:100%">
+            <table width="100%">
+            <tbody>
+            <tr>
+                <td class="cell_left">
+                    共通レシピ情報
+                </td>
+                <td class="cell_right">
+                    <img src="<%=G_CON_IMG_BTN_MINIMIZE_BLACK%>" id="idCommonRecipeHeader" class="img_button img_right" width="20px" height="20px" alt="共通レシピ情報の表示切替">
+                </td>
+            </tr>
+            </tbody>
+            </table>
+        </div>
+
+        <div class="LargeSegmentMeisai" style="width:100%" id="divCommonRecipe">
+
+            <table>
+            <tr>
+                <td>
+                    <table align="center" class="cell_noborder">
+                    <tr>
+                        <td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_FOODCD)%>" class="common_search_cell_header cell_center">食材コード</td>
+                        <td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_FOODNM)%>" class="common_search_cell_header cell_center">食材名称【規格】</td>
+                        <td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_AMOUNT)%>" class="common_search_cell_header cell_center">使用数量</td>
+                        <td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_COOK_TANNI)%>" class="common_search_cell_header cell_center">調理<br>単位</td>
+                        <td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_TANKA)%>" class="common_search_cell_header cell_center">単価</td>
+                        <td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_MONEY)%>" class="common_search_cell_header cell_center">金額</td>
+                        <td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_CALORIE)%>" class="common_search_cell_header cell_center">ｶﾛﾘｰ</td>
+                        <%If apRecipeHtml_IsEditable then%>
+                        <td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_HACCHU)%>" class="common_search_cell_header cell_center">発注<br>制御</td>
+                        <td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_DELETE)%>" class="common_search_cell_header cell_center">
+                            <img src="<%=P_CON_IMG_BTN_ALLDELETE%>" id="imgCommonRecipeSyokuzaiAllDelete" 
+                                 class="img_button img_right referenceClass" height="100%">
+                        </td>
+                        <%End If%>
+                    </tr>
+                    </table>
+                    <div id="divCommonRecipeDetail">
+                        <%Call asRecipeDetailHtml(xCommonRecipeTbl,P_CON_RECIPE_COMMON,xCommonRecipeCnt)%>
+                    </div>
+                </td>
+                <td width="5px">
+                    &nbsp;
+                </td>
+                <td style="vertical-align:bottom;">
+                    <%If apintRecipePhase = P_CON_SHORI_MODE_HANSEIHIN Then%>
+                    <table class="RecipeMeisai">
+                    <tr>
+                        <td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_REGISTAMOUNT)%>" class="common_search_cell_header cell_center">レシピ<br>登録量</td>
+                        <td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_ZAIKO_TANNI)%>" class="common_search_cell_header cell_center">在庫<br>管理単位</td>
+                        <td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_GENKA)%>" class="common_search_cell_header cell_center">原価</td>
+                    </tr>
+                    <tr>
+                        <td class="cell_field_odd cell_center">
+                            <%If apRecipeHtml_IsEditable then%>
+                                <input type="text" id="hidCommonRecipeTorokuryo" name="hidCommonRecipeTorokuryo" value="<%=cfRoundFormatNumber(xCommonRecipeTorokuryo,3)%>" onBlur="asMathTotalKingaku(0,1)" style="width:100%; text-align:right;ime-mode:disabled;" maxlength="10" onchange="$('#hidInputMeisaiModify').val('true');">
+                            <%else%>
+                                <%=cfRoundFormatNumber(xCommonRecipeTorokuryo,3)%>
+                                <input type="hidden" id="hidCommonRecipeTorokuryo" name="hidCommonRecipeTorokuryo" value="<%=cfRoundFormatNumber(xCommonRecipeTorokuryo,3)%>">
+                            <%end if%>
+                        </td>
+                        <td class="cell_field_odd cell_center">
+                            <%=xMenuTbl(P_CON_HANSEIHIN_ZAIKOKANRITANI,0)%>
+                        </td>
+                        <td class="cell_field_odd cell_right" style="word-break:break-all;">
+                            <span id="spanCommonRecipeTorokuryoGenka">&nbsp;</span>
+                        </td>
+                    </tr>
+                    </table>
+                    <%Else%>
+                    &nbsp;
+                    <%End If%>
+                </td>
+            </tr>
+            </table>
+        </div>
+    </div>
+
+
+    <%'***** 新レシピ情報部 *****%>
+    <div class="LargeSegmentBlock" style="width:100%;<%=xNewRecipeDisp%>">
+        <div class="LargeSegmentTitleHeader" style="width:100%">
+            <table width="100%">
+            <tbody>
+            <tr>
+                <td class="cell_left">
+                    新レシピ情報
+                </td>
+                <td class="cell_right">
+                    <img src="<%=G_CON_IMG_BTN_MINIMIZE_BLACK%>" id="idNewRecipeHeader" class="img_button img_right" width="20px" height="20px" alt="新レシピ情報の表示切替">
+                </td>
+            </tr>
+            </tbody>
+            </table>
+        </div>
+
+        <div class="LargeSegmentMeisai" style="width:100%" id="divNewRecipe">
+            <%If apRecipeHtml_IsEditable Then%>
+            <table>
+            <tr>
+                <td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_FOODCD)%>" class="cell_left">
+                    <div id="divCommonRecipeCopy"><span class="divLinkClass referenceClass" id="spanCommonRecipeCopy" style="width:120px;"> 共通レシピを複写</span></div>
+                </td>
+                <td class="cell_left">&nbsp;</td>
+                <td class="cell_left">&nbsp;</td>
+            </tr>
+            <tr>
+                <td class="common_search_cell_header cell_center">
+                    新開始日
+                </td>
+                <td class="cell_field_odd cell_left">
+                    <input type="text" id="selNewStartYear" class="txtNum4" maxlength="4" onchange="afGetYoubiRecipeSetteiDisp();$('#hidInputMeisaiModify').val('true');" value="<%=Cint(Left(xNewStartDate,4))%>">
+                    年&nbsp;
+                    <select name="selNewStartMonth" id="selNewStartMonth" size="1" class="selNum2" onchange="afGetYoubiRecipeSetteiDisp();$('#hidInputMeisaiModify').val('true');" value="<%=Cint(Left(apstrKiten,4))%>">
+                        <%For xIdx = 1 To 12%>
+                        <option value='<% = cfZeroFmt(xIdx,2) %>' <%If xIdx = Cint(Mid(xNewStartDate,6,2)) Then Response.Write("selected") End If%>><%=xIdx%></option>
+                        <%Next%>		
+                    </select>&nbsp;月&nbsp;
+                    <select name="selNewStartDay" id="selNewStartDay" size="1" class="selNum2" onchange="afGetYoubiRecipeSetteiDisp();$('#hidInputMeisaiModify').val('true');" value="<%=Cint(Left(apstrKiten,4))%>">
+                        <%For xIdx = 1 To 31%>
+                        <option value='<% = cfZeroFmt(xIdx,2) %>' <%If xIdx = Cint(Right(xNewStartDate,2)) Then Response.Write("selected") End If%>><%=xIdx%></option>
+                        <%Next%>
+                    </select>&nbsp;日&nbsp;
+                    <font id='YoubiRecipeSettei'></font>&nbsp;&nbsp;
+                    <img id="idNewStartCalender" src="<%=G_CON_IMG_CALENDER%>" class="point imgCalender" alt="カレンダーを表示します" onclick="csSetCalender('selNewStartYear','selNewStartMonth','selNewStartDay','新開始日','',afGetYoubiRecipeSetteiDisp,'<%= Cint(Left(xNewStartDate,4)) - URIAGE_YEARRANGE_INPUT %>','<%=xYoyakubiEndDay%>',document.body.scrollTop+this.getBoundingClientRect().top,document.body.scrollLeft+this.getBoundingClientRect().left);csSetPopupSizeSecond();">
+                </td>
+                <td class="cell_left">
+                    <font color="red">&nbsp;※新開始日は<%If apintRecipePhase = P_CON_SHORI_MODE_MENU Then%>メニューマスタの新開始日<%Else%>企業食材マスタの新半製品開始日<%End If%>と連動しています</font>
+                </td>
+            </tr>
+            </table>
+            <%End If%>
+                	
+                
+            <table>
+            <tr>
+                <td>
+                    <table align="center" class="cell_noborder">
+                    <tr>
+                        <td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_FOODCD)%>" class="common_search_cell_header cell_center">食材コード</td>
+                        <td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_FOODNM)%>" class="common_search_cell_header cell_center">食材名称【規格】</td>
+                        <td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_AMOUNT)%>" class="common_search_cell_header cell_center">使用数量</td>
+                        <td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_COOK_TANNI)%>" class="common_search_cell_header cell_center">調理<br>単位</td>
+                        <td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_TANKA)%>" class="common_search_cell_header cell_center">単価</td>
+                        <td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_MONEY)%>" class="common_search_cell_header cell_center">金額</td>
+                        <td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_CALORIE)%>" class="common_search_cell_header cell_center">ｶﾛﾘｰ</td>
+                        <%If apRecipeHtml_IsEditable then%>
+                        <td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_HACCHU)%>" class="common_search_cell_header cell_center">発注<br>制御</td>
+                        <td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_DELETE)%>" class="common_search_cell_header cell_center">
+                            <img src="<%=P_CON_IMG_BTN_ALLDELETE%>" id="imgNewRecipeSyokuzaiAllDelete" 
+                                 class="img_button img_right referenceClass" height="100%">
+                        </td>
+                        <%End If%>
+                    </tr>
+                    </table>
+                        
+                    <div id="divNewRecipeDetail">
+                        <%Call asRecipeDetailHtml(xNewRecipeTbl,P_CON_RECIPE_NEW,xNewRecipeCnt)%>
+                    </div>
+
+                </td>
+                <td width="5px">
+                    &nbsp;
+                </td>
+                <td style="vertical-align:bottom;">
+                    <%If apintRecipePhase = P_CON_SHORI_MODE_HANSEIHIN Then%>
+                    <table class="RecipeMeisai">
+                    <tr>
+                        <td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_REGISTAMOUNT)%>" class="common_search_cell_header cell_center">レシピ<br>登録量</td>
+                        <td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_ZAIKO_TANNI)%>" class="common_search_cell_header cell_center">在庫<br>管理単位</td>
+                        <td style="width:<%cwStr(P_CON_RECIPE_INFO_WIDTH_GENKA)%>" class="common_search_cell_header cell_center">原価</td>
+                    </tr>
+                    <tr>
+                        <td class="cell_field_odd cell_center">
+                            <%If apRecipeHtml_IsEditable then%>
+                                <input type="text" id="hidNewRecipeTorokuryo" name="hidNewRecipeTorokuryo" style="width:100%; text-align:right;ime-mode:disabled;" maxlength="10" value="<%=cfRoundFormatNumber(xNewRecipeTorokuryo,3)%>" onBlur="asMathTotalKingaku(2,1)" onchange="$('#hidInputMeisaiModify').val('true');">
+                            <%else%>
+                                <%=cfRoundFormatNumber(xNewRecipeTorokuryo,3)%>
+                                <input type="hidden" id="hidNewRecipeTorokuryo" name="hidNewRecipeTorokuryo" value="<%=cfRoundFormatNumber(xNewRecipeTorokuryo,3)%>">
+                            <%end if%>
+                        </td>
+                        <td class="cell_field_odd cell_center">
+                            <%=xMenuTbl(P_CON_HANSEIHIN_ZAIKOKANRITANI,0)%>
+                        </td>
+                        <td class="cell_field_odd cell_right" style="word-break:break-all;">
+                            <span id="spanNewRecipeTorokuryoGenka">&nbsp;</span>
+                        </td>
+                    </tr>
+                    </table>
+                    <%Else%>
+                    &nbsp;
+                    <%End If%>
+                </td>
+            </tr>
+            </table>
+        </div>
+    </div>
 	
-	<input type="hidden" id="hidMenuPhase"                 name="hidMenuPhase"                 value="<%=apintRecipePhase%>">
-	<input type="hidden" id="hidSelMenuCd"                 name="hidSelMenuCd"                 value="<%=apstrMenuCd%>">
-	<input type="hidden" id="hidDefRecipeTani"             name="hidDefRecipeTani"             value="<%=apintDefaultRecipeSetteiTani%>">
-	<input type="hidden" id="hidMenuSiyoFlg"               name="hidMenuSiyoFlg"               value="<%=apMenuSiyoFlg%>">
-	<input type="hidden" id="hidActiveRecipeTani"          name="hidActiveRecipeTani"          value="<%=apintDefaultRecipeSetteiTani%>">
-	<input type="hidden" id="hidActiveFirstSecondKbn"      name="hidActiveFirstSecondKbn"      value="1">
-	<input type="hidden" id="hidHanseihinRecipeTani"       name="hidHanseihinRecipeTani"       value="<%=apintHanseihinRecipeTani%>">
-	<input type="hidden" id="hidEditSearchSyokuzaiCtrlFlg" name="hidEditSearchSyokuzaiCtrlFlg" value="0">
-	<input type="hidden" id="hidKaisibi"                   name="hidKaisibi"                   value="<%=apstrKaisibi%>">
-	<input type="hidden" id="hidSyuryobi"                  name="hidSyuryobi"                  value="<%=apstrSyoryobi%>">
-	<input type="hidden" id="hidYoyakubiEndDay"            name="hidYoyakubiEndDay"            value="<%=xYoyakubiEndDayChkDate%>">
-	<input type="hidden" id="hidInputMeisaiModify"		   name="hidInputMeisaiModify"		   value="false" />
-	<div id="divTanituSyokuzaiSearch" style="display:none;"></div>
-		
-		
-	<%'***** フッタ部 *****%>	
-	<div id="divUpdControl" style="width:100%;" class="referenceClass">
-		<%If apRecipeHtml_IsEditable then%>
-			<table width="100%" class="tbl_radius tbl_shadow cell_noborder">
-			<tr>
-				<td width="*" class="cell_right">
-					<div id="divChkMenuGenkaKoshinFlg" style="<%=xChkMenuGenkaKoshinFlgSyokiDisp%>">
-					<%If (apintRecipePhase = P_CON_SHORI_MODE_MENU) or (apintRecipePhase = P_CON_SHORI_MODE_HANSEIHIN and apintHanseihinRecipeTani = P_CON_HANSEIHIN_RECIPE_SETTEI_TANI_KIGYO) Then%>
-						<label for="chkMenuGenkaKoshinFlg">
-							<input type="checkbox" class="Search_Condition_rdo_Code" name="chkMenuGenkaKoshinFlg" id="chkMenuGenkaKoshinFlg" onclick="$('#hidInputMeisaiModify').val('true');">
-							レシピ設定によりメニュー原価を更新</label>
-					<%else%>
-						&nbsp;
-					<%end if%>
-					</div>
-				</td>
-				<td width="90px">
-	    			<img src="<% = G_CON_IMG_BTN_SUB_UPDATE %>" id="imgRecipeSyokuzaiKoshin" alt="更新" class="img_right img_button">
-				</td>
-			</tr>
-			</table>
-		<%end if%>
-	</div>
+    <input type="hidden" id="hidMenuPhase"                 name="hidMenuPhase"                 value="<%=apintRecipePhase%>">
+    <input type="hidden" id="hidSelMenuCd"                 name="hidSelMenuCd"                 value="<%=apstrMenuCd%>">
+    <input type="hidden" id="hidDefRecipeTani"             name="hidDefRecipeTani"             value="<%=apintDefaultRecipeSetteiTani%>">
+    <input type="hidden" id="hidMenuSiyoFlg"               name="hidMenuSiyoFlg"               value="<%=apMenuSiyoFlg%>">
+    <input type="hidden" id="hidActiveRecipeTani"          name="hidActiveRecipeTani"          value="<%=apintDefaultRecipeSetteiTani%>">
+    <input type="hidden" id="hidActiveFirstSecondKbn"      name="hidActiveFirstSecondKbn"      value="1">
+    <input type="hidden" id="hidHanseihinRecipeTani"       name="hidHanseihinRecipeTani"       value="<%=apintHanseihinRecipeTani%>">
+    <input type="hidden" id="hidEditSearchSyokuzaiCtrlFlg" name="hidEditSearchSyokuzaiCtrlFlg" value="0">
+    <input type="hidden" id="hidKaisibi"                   name="hidKaisibi"                   value="<%=apstrKaisibi%>">
+    <input type="hidden" id="hidSyuryobi"                  name="hidSyuryobi"                  value="<%=apstrSyoryobi%>">
+    <input type="hidden" id="hidYoyakubiEndDay"            name="hidYoyakubiEndDay"            value="<%=xYoyakubiEndDayChkDate%>">
+    <input type="hidden" id="hidInputMeisaiModify"         name="hidInputMeisaiModify"         value="false" />
+    <div id="divTanituSyokuzaiSearch" style="display:none;"></div>
+	
+	
+    <%'***** フッタ部 *****%>	
+    <div id="divUpdControl" style="width:100%;" class="referenceClass">
+        <%If apRecipeHtml_IsEditable then%>
+            <table width="100%" class="tbl_radius tbl_shadow cell_noborder">
+            <tr>
+                <td width="*" class="cell_right">
+                    <div id="divChkMenuGenkaKoshinFlg" style="<%=xChkMenuGenkaKoshinFlgSyokiDisp%>">
+                    <%If (apintRecipePhase = P_CON_SHORI_MODE_MENU) or (apintRecipePhase = P_CON_SHORI_MODE_HANSEIHIN and apintHanseihinRecipeTani = P_CON_HANSEIHIN_RECIPE_SETTEI_TANI_KIGYO) Then%>
+                        <label for="chkMenuGenkaKoshinFlg">
+                            <input type="checkbox" class="Search_Condition_rdo_Code" name="chkMenuGenkaKoshinFlg" id="chkMenuGenkaKoshinFlg" onclick="$('#hidInputMeisaiModify').val('true');">
+                            レシピ設定によりメニュー原価を更新</label>
+                    <%else%>
+                        &nbsp;
+                    <%end if%>
+                    </div>
+                </td>
+                <td width="90px">
+                    <img src="<% = G_CON_IMG_BTN_SUB_UPDATE %>" id="imgRecipeSyokuzaiKoshin" alt="更新" class="img_right img_button">
+                </td>
+             </tr>
+            </table>
+        <%end if%>
+    </div>
 		
 </div>
 
