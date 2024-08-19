@@ -1451,11 +1451,9 @@ Function afGetMenuInformation()
             xSql = xSql & "  , ISNULL(CONVERT(VARCHAR, MAIN_VIEW.[原価率]), '') AS 原価率 "
         Case P_CON_KOUTEI_KUBUN_GYOTAI, P_CON_KOUTEI_KUBUN_TENPO
             xSql = xSql & "  , MAIN_VIEW.[売価] "
-            xSql = xSql & "  , CASE WHEN (? = ? AND メニューマスタ.[消費税区分] = 0) OR (? = ? AND メニューマスタ.[消費税区分] = 1) "
+            xSql = xSql & "  , CASE WHEN (? = " & G_CON_TAX_HYOJI_KUBUN_INCLUDE & "  AND メニューマスタ.[消費税区分] = 0) OR (? = " & G_CON_TAX_HYOJI_KUBUN_EXCLUDE & " AND メニューマスタ.[消費税区分] = 1) "
             Call xParameterList.AddNumeric(aplngBaseZeihyojiKubun, 1, 0)           '税表示区分
-            Call xParameterList.AddNumeric(G_CON_TAX_HYOJI_KUBUN_INCLUDE, 1, 0)    '税込
             Call xParameterList.AddNumeric(aplngBaseZeihyojiKubun, 1, 0)           '税表示区分
-            Call xParameterList.AddNumeric(G_CON_TAX_HYOJI_KUBUN_EXCLUDE, 1, 0)    '税抜
             xSql = xSql & "         THEN ROUND(MAIN_VIEW.[原価] " & afGetZeiCalculationSQL("メニューマスタ.[消費税率区分]",aplngBaseZeihyojiKubun) & ", 2) "
             xSql = xSql & "         ELSE MAIN_VIEW.[原価] "
             xSql = xSql & "    END AS 原価"
@@ -1757,12 +1755,10 @@ Function afGetRecipeListForRecipeInfo(ByVal vstrBaseDate)
     Call xParameterList.AddNumeric(apcurMasterAmount, 9, 3)               'レシピ登録量:numeric(9, 3)
 
     xSql = xSql & ",食材調理単位 "
-    xSql = xSql & ",CASE WHEN (? = ? AND M_業者企業食材.[消費税区分]  = 0) OR (? = ? AND M_業者企業食材.[消費税区分] = 1) "
+    xSql = xSql & ",CASE WHEN (? = " & G_CON_TAX_HYOJI_KUBUN_INCLUDE & " AND M_業者企業食材.[消費税区分]  = 0) OR (? = " & G_CON_TAX_HYOJI_KUBUN_EXCLUDE & " AND M_業者企業食材.[消費税区分] = 1) "
     xSql = xSql & "      THEN ROUND(食材単価 " & afGetZeiCalculationSQL("M_業者企業食材.[消費税率区分]",aplngBaseZeihyojiKubun) & ", 2) "
     Call xParameterList.AddNumeric(aplngBaseZeihyojiKubun, 1, 0)           '税表示区分
-    Call xParameterList.AddNumeric(G_CON_TAX_HYOJI_KUBUN_INCLUDE, 1, 0)    '税込
     Call xParameterList.AddNumeric(aplngBaseZeihyojiKubun, 1, 0)           '税表示区分
-    Call xParameterList.AddNumeric(G_CON_TAX_HYOJI_KUBUN_EXCLUDE, 1, 0)    '税抜
     xSql = xSql & "      ELSE 食材単価"
     xSql = xSql & " END AS 食材単価"
     xSql = xSql & ",ISNULL(食材単価 * ? * 食材使用量 * 100000000 / NULLIF(食材歩留率 * ISNULL(上位半製品1歩留率,100) * ISNULL(上位半製品2歩留率,100) * ISNULL(上位半製品3歩留率,100), 0), 0) AS 食材金額"
