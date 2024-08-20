@@ -1,10 +1,11 @@
-<!-- Rev 24.7.25 const.asp -->
+<!-- Rev 24.8.19 const.asp -->
 <%
 '**************************************************************
 '* 改修時の変更ファイル検出用
 '*
 '* @version  Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '* @version  Rev 24.7.25  V2A9-856 iOS17・Android13対応（s-1248） by 堺
+'* @version  Rev 24.8.19  V2A9-956 ASPITシステム 画面毎の利用頻度収集機能追加の件（s-1288） by 吉村
 '**************************************************************
 
 '**************************************************************
@@ -542,6 +543,7 @@
 '*              : 必ず呼び出されるファイルで非常に早く呼び出されるため
 '*              : この処理をここに定義する。
 '*  更新履歴    : Rev 17.11.27 No.17_034 PHPログオン対応 by 吉村
+'*              : Rev 24.8.19  V2A9-956 ASPITシステム 画面毎の利用頻度収集機能追加の件（s-1288） by 吉村
 '************************************************************************
 Sub csSessionSetByAspitId()
     Dim xstrAspitId
@@ -560,6 +562,8 @@ On Error Resume Next
             Call csSessionSetLog("テーブルからログオン情報取得→SESSIONに設定", "Debug")
             Call csGetLogonInfoAndSetToSession(xstrAspitId, xstrSessionUpdate)
         End If
+        'ASPITシステム ユーザ利用動向収集
+        Call csUpdateTestPageAccessCount()
         '・メニューIDセッション値 の更新
         If IsNumeric(xstrMenuId) Then
             SESSION("MenuId") = xstrMenuId
@@ -703,6 +707,107 @@ On Error Resume Next
     '・DB接続解放
     xobjRS.Close
     Set xobjRS = Nothing
+    Set xobjCommand = Nothing
+    xobjConn.Close
+    Set xobjConn = Nothing
+End Sub
+
+'************************************************************************
+'*  関数名      : Sub csUpdateTestPageAccessCount()
+'*  機能概要    : ASPITシステム ユーザ利用動向収集
+'*  引数        : 無し
+'*  備考        : "default.asp"または、"default_n.asp"または、"default_alert.asp" の場合に[L_画面アクセス回数]の更新処理呼び出し
+'*  更新履歴    : Rev 24.8.19  V2A9-956 ASPITシステム 画面毎の利用頻度収集機能追加の件（s-1288） by 吉村
+'************************************************************************
+Sub csUpdateTestPageAccessCount()
+    Dim xstrUrl
+    xstrUrl = Request.ServerVariables("SCRIPT_NAME")
+    Call csSessionSetLog("xstrUrl=" & xstrUrl, "Debug")
+    If Right(xstrUrl, 11) = "default.asp" Then
+        Call csUpdatePageAccessCount(xstrUrl)
+    ElseIf Right(xstrUrl, 13) = "default_n.asp" Then
+        Call csUpdatePageAccessCount(xstrUrl)
+    ElseIf Right(xstrUrl, 17) = "default_alert.asp" Then
+        Call csUpdatePageAccessCount(xstrUrl)
+    End If
+End Sub
+
+'************************************************************************
+'*  関数名      : Sub csUpdatePageAccessCount()
+'*  機能概要    : [L_画面アクセス回数]の更新処理呼び出し
+'*  引数        : ByVal vstrUrl : URL
+'*  備考        : 
+'*  更新履歴    : Rev 24.8.19  V2A9-956 ASPITシステム 画面毎の利用頻度収集機能追加の件（s-1288） by 吉村
+'************************************************************************
+Sub csUpdatePageAccessCount(ByVal vstrUrl)
+    Dim xobjConn
+    Dim xSql
+    Dim xobjCommand
+    Dim xobjParameter
+On Error Resume Next
+    Call csSessionSetLog("ASPITシステム ユーザ利用動向収集", "Debug")
+    '・DB接続
+    Set xobjConn = CreateObject("ADODB.Connection")
+    xobjConn.Provider = "SQLOLEDB"
+    xobjConn.ConnectionString = DB_CONNECTSTRING_MSSQL
+    xobjConn.Open
+    If err <> 0 Then
+        'DB接続失敗
+        Call csSessionSetLog("DB接続失敗", "Error")
+        Exit Sub
+    End If
+    
+    xSql = ""
+    xSql = xSql & "MERGE INTO [L_画面アクセス回数] USING ("
+    xSql = xSql & " SELECT"
+    xSql = xSql & " ? AS [URL]"
+    xSql = xSql & ",FORMAT(GETDATE(), 'yyyy/MM/dd') AS [年月日]"
+    If SESSION("ComType") = CON_ASPIT Or SESSION("Admin_ComType") = CON_ASPIT Then
+        xSql = xSql & ",1 AS [管理者アクセスフラグ]"
+    Else
+        xSql = xSql & ",0 AS [管理者アクセスフラグ]"
+    End If
+    xSql = xSql & ",1 AS [プログラム区分]"
+    xSql = xSql & ",FORMAT(GETDATE(), 'HH:mm:ss') AS [最終アクセス時刻]"
+    xSql = xSql & ") AS WORK"
+    xSql = xSql & " ON [L_画面アクセス回数].[URL] = WORK.[URL]"
+    xSql = xSql & " AND [L_画面アクセス回数].[年月日] = WORK.[年月日]"
+    xSql = xSql & " AND [L_画面アクセス回数].[管理者アクセスフラグ] = WORK.[管理者アクセスフラグ]"
+    xSql = xSql & " WHEN MATCHED THEN"
+    xSql = xSql & " UPDATE SET"
+    xSql = xSql & " [最終アクセス時刻] = WORK.[最終アクセス時刻]"
+    xSql = xSql & ",[回数] = [L_画面アクセス回数].[回数] + 1"
+    xSql = xSql & " WHEN NOT MATCHED THEN"
+    xSql = xSql & " INSERT ("
+    xSql = xSql & " [URL]"
+    xSql = xSql & ",[年月日]"
+    xSql = xSql & ",[管理者アクセスフラグ]"
+    xSql = xSql & ",[プログラム区分]"
+    xSql = xSql & ",[最終アクセス時刻]"
+    xSql = xSql & ",[回数]"
+    xSql = xSql & ") VALUES ("
+    xSql = xSql & " WORK.[URL]"
+    xSql = xSql & ",WORK.[年月日]"
+    xSql = xSql & ",WORK.[管理者アクセスフラグ]"
+    xSql = xSql & ",WORK.[プログラム区分]"
+    xSql = xSql & ",WORK.[最終アクセス時刻]"
+    xSql = xSql & ",1"
+    xSql = xSql & ");"
+    'URLをパラメータに渡してSQL実行
+    Set xobjCommand = CreateObject("ADODB.Command")
+    Set xobjCommand.activeconnection = xobjConn
+    xobjCommand.CommandText = xSql
+    xobjCommand.CommandType = 1 'adCmdText
+    xobjCommand.Prepared = True
+    Set xobjParameter = xobjCommand.CreateParameter("Param1", 200, 1, 100, vstrUrl)
+    xobjCommand.Parameters.Append xobjParameter
+    Call xobjCommand.Execute
+    If err <> 0 Then
+        'DBエラー
+        Call csSessionSetLog("DBエラー", "Error")
+    End If
+    
+    '・DB接続解放
     Set xobjCommand = Nothing
     xobjConn.Close
     Set xobjConn = Nothing
