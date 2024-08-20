@@ -563,7 +563,7 @@ On Error Resume Next
             Call csGetLogonInfoAndSetToSession(xstrAspitId, xstrSessionUpdate)
         End If
         'ASPITシステム ユーザ利用動向収集
-        Call csTestPageAccessCount()
+        Call csUpdateTestPageAccessCount()
         '・メニューIDセッション値 の更新
         If IsNumeric(xstrMenuId) Then
             SESSION("MenuId") = xstrMenuId
@@ -713,13 +713,13 @@ On Error Resume Next
 End Sub
 
 '************************************************************************
-'*  関数名      : Sub csTestPageAccessCount()
+'*  関数名      : Sub csUpdateTestPageAccessCount()
 '*  機能概要    : ASPITシステム ユーザ利用動向収集
 '*  引数        : 無し
 '*  備考        : "default.asp"または、"default_n.asp"または、"default_alert.asp" の場合に[L_画面アクセス回数]の更新処理呼び出し
 '*  更新履歴    : Rev 24.8.19  V2A9-956 ASPITシステム 画面毎の利用頻度収集機能追加の件（s-1288） by 吉村
 '************************************************************************
-Sub csTestPageAccessCount()
+Sub csUpdateTestPageAccessCount()
     Dim xstrUrl
     xstrUrl = Request.ServerVariables("SCRIPT_NAME")
     Call csSessionSetLog("xstrUrl=" & xstrUrl, "Debug")
