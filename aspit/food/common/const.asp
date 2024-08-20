@@ -759,7 +759,7 @@ On Error Resume Next
     End If
     
     xSql = ""
-    xSql = xSql & "MERGE INTO [L_画面アクセス回数] USING ("
+    xSql = xSql & "MERGE INTO [L_画面アクセス回数] WITH(ROWLOCK, UPDLOCK) USING ("
     xSql = xSql & " SELECT"
     xSql = xSql & " ? AS [URL]"
     xSql = xSql & ",FORMAT(GETDATE(), 'yyyy/MM/dd') AS [年月日]"
