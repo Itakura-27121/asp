@@ -21,6 +21,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 20.6.15  No.159 シフト入力で2桁の勤務区分を対応（s-1068） by 吉村み
 '*              : Rev 21.10.6  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 松尾
 '*              : Rev 23.4.6  V2A9-616 期間シフト入力の社員シフト人件費修正対応(help-9199) by 末永
+'*              : Rev 24.8.20  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 
 
@@ -3524,6 +3525,7 @@ Function afGetCellHeight(ByVal vRow)
 '*              : (休憩入力表示数:高さ)→(1,50), (2,74), (3,98)
 '*  更新履歴    : Rev 15.1.15  No.14_003 勤怠シフト改修５次 時間入力・画面遷移追加対応 by 吉村
 '*              : Rev 17.9.27  No.17_055 シフト休憩対応（s-759） 休憩時間入力対応 by 吉村
+'*              : Rev 24.8.20  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
     Dim xLen
     Dim xCount
@@ -3608,17 +3610,17 @@ Function afGetCellHeight(ByVal vRow)
     If cfEqDeviceType(G_CON_DEVICE_ANDROID_TABLET) Then
         Select Case xCount
         Case 2
-            afGetCellHeight = 35
+            afGetCellHeight = 40
         Case 3
-            afGetCellHeight = 50
+            afGetCellHeight = 60
         Case 4
-            afGetCellHeight = 65
+            afGetCellHeight = 80
         Case 5
-            afGetCellHeight = 82
+            afGetCellHeight = 100
         Case 6
-            afGetCellHeight = 98
+            afGetCellHeight = 120
         Case Else
-            afGetCellHeight = 31
+            afGetCellHeight = 33
         End Select
         Select Case apintInputRestTime
         Case P_CON_INPUT_REST_TIME_1TO1
