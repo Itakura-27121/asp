@@ -721,6 +721,7 @@ End Sub
 '************************************************************************
 Sub csUpdateTestPageAccessCount()
     Dim xstrUrl
+On Error Resume Next
     xstrUrl = Request.ServerVariables("SCRIPT_NAME")
     Call csSessionSetLog("xstrUrl=" & xstrUrl, "Debug")
     If Right(xstrUrl, 11) = "default.asp" Then
