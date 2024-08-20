@@ -16,6 +16,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*              : Rev 17.9.27  No.17_055 シフト休憩対応（s-759） 休憩時間入力対応 by 吉村
 '*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No14 by 吉村
 '*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
+'*              : Rev 24.8.20  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
     
     '--------------------------------------------------
@@ -927,6 +928,7 @@ function asOnWindowResize() {
 '*  更新履歴    : Rev 14.9.17  No.14_003 勤怠シフト改修 新規作成 by 吉村
 '*              : Rev 15.1.15  No.14_003 勤怠シフト改修５次 時間入力・画面遷移追加対応 by 吉村
 '*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No14 by 吉村
+'*              : Rev 24.8.20  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 %>
 function asResizeMeisai() {
@@ -1000,12 +1002,15 @@ function asResizeMeisai() {
     var WIDTH_Hyouka = 67;
     var WIDTH_CheckAll = 32;
     var DATACELL_WIDTH;
+    var DATECELL_WIDTH;
     switch (apMeisaiSearchResult.intInputMethod) {
     case <% = P_CON_INPUT_METHOD_SHIFT_PATTERN %>:
         DATACELL_WIDTH = 65;
+        DATECELL_WIDTH = 54;
         break;
     case <% = P_CON_INPUT_METHOD_TIME_HHMM %>:
         DATACELL_WIDTH = 150;
+        DATECELL_WIDTH = 150;
         break;
     }
     var xMinHeaderMargin = 93;
@@ -1058,7 +1063,7 @@ function asResizeMeisai() {
     <%'右側各セルの幅'%>
     $("td.cell_PatternMeisai").css("width", DATACELL_WIDTH + "px");
     $("td.cell_DataRight").css("width", DATACELL_WIDTH + "px");
-    $("td.cell_Date").css("width", DATACELL_WIDTH + "px");
+    $("td.cell_Date").css("width", DATECELL_WIDTH + "px");
     <%'右下テーブルの幅'%>
     $("table.tblPatternData").css("width", (DATACELL_WIDTH * apMeisaiSearchResult.DAY_COUNT) + "px");
     <%'右下スクロール用divの幅'%>
@@ -1083,6 +1088,7 @@ function asResizeMeisai() {
 '*              : ・その他の画面崩れ対応の幅調整
 '*  更新履歴    : Rev 14.9.17  No.14_003 勤怠シフト改修 新規作成 by 吉村
 '*              : Rev 15.1.15  No.14_003 勤怠シフト改修５次 時間入力・画面遷移追加対応 by 吉村
+'*              : Rev 24.8.20  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '************************************************************************
 %>
 function asResizeMeisai() {
@@ -1145,8 +1151,8 @@ function asResizeMeisai() {
         break;
     case <% = P_CON_INPUT_METHOD_TIME_HHMM %>:
         PATTERN_MEISAI_CELL_WIDTH = 121;
-        DATACELL_WIDTH = 140;
-        DATECELL_WIDTH = 129;
+        DATACELL_WIDTH = 150;
+        DATECELL_WIDTH = 139;
         break;
     }
     var DATAJUGYOIN_WIDTH = 200;
