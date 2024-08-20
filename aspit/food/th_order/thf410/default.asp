@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 24.7.19 default.asp -->
+<!-- Rev 24.8.20 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -20,6 +20,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '*              : Rev 22.7.7   V2A9-301 iOS15・iPadOS15対応(s-1139) by 村山
 '*              : Rev 24.7.19  V2A9-856 iOS17・Android13対応（s-1248）by 吉村
+'*              : Rev 24.8.20  V2A9-856 iOS17・Android13対応（s-1248）by 高柳
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../../common_t/include_core.asp"-->
