@@ -404,8 +404,7 @@ call csIncludeCommonJavaScriptHtml()
 %>
 </head>
 <body>
-	<div id="divMeisai"
-    <%If cfEqDeviceType(G_CON_DEVICE_ANDROID) Then%>style="height:1vh;"<%End If%>>
+    <div id="divMeisai" <%= cfIIf(cfEqDeviceType(G_CON_DEVICE_ANDROID), "style='height:1vh;'", "") %>>
 	<%'ƒwƒbƒ_•”%>
 	<div id="header">
 		<!--#INCLUDE FILE="arrowbtn/arrowbtn_meisai_ipad.asp"-->
