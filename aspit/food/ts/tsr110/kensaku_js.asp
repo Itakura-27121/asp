@@ -243,7 +243,13 @@ function afValidateInput(){
           alert("実績種別を選択してください。");
           return false;
       }
-    
+
+    <%' 表示単価  全てチェック無し不可チェック '%>
+    if( $("#blnIsCheck_HyojiTankaHonbu").prop("checked") == false
+        && $("#blnIsCheck_HyojiTankaTenpo").prop("checked") == false){
+            alert("表示単価を選択してください。");
+            return false;
+        }
     <%'コード：コードチェック・半角文字数チェック(8)・大小比較チェック '%>
     var $xObj;
     var $xObj2;
@@ -531,6 +537,8 @@ function asMeisaiSearch_success(responseText, textStatus, jqXHR) {
         apMeisaiParameter.addFormDefById("hidHyojijun");
         apMeisaiParameter.addFormDefById("hidMeisaiTanni");
         apMeisaiParameter.addFormDefById("hidlngKouseihi");
+        apMeisaiParameter.addFormDefById("hidblnHyojiTanka_Honbu");
+        apMeisaiParameter.addFormDefById("hidblnHyojiTanka_Tenpo");
         asConsoleLog("明細ParameterObjの初期化完了");
 
         <%'次のデータ・前のデータボタン  表示制御 '%>

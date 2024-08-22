@@ -363,19 +363,19 @@ Sub asCreateHtml_Kensaku()
             </label>
         </td>
     </tr>
-    <%'todo label名の確認,idの確認,nameの確認,<％％>の中身を修正,if文にsvrの条件も追加'%>
+    <%'todo label名の確認,idの確認,nameの確認,<％％>の中身を修正,if文にsvrの条件も追加もしくわ一つにまとめる?'%>
     <% If apblnIsHonbu Then %>
     <tr>
         <td class="cell_header" width="120px">
             表示単価
         </td>
         <td class="cell_field" width="*" colspan="3">
-            <label for="blnIsCheck_HyojitankaHonbu">
-                <input type="checkbox" id="blnIsCheck_HyojitankaHonbu" name="chkHyojiTanka" value="1" <% cwStr(cfCompareToChecked(aplngHyojiTanka_Honbu, True)) %> />
+            <label for="blnIsCheck_HyojiTankaHonbu">
+                <input type="checkbox" id="blnIsCheck_HyojiTankaHonbu" name="chkHyojiTanka" value="1" <% cwStr(cfCompareToChecked(apblnHyojiTanka_Honbu, True)) %> />
                 本部単価
             </label>
             <label for="blnIsCheck_HyojiTankaTenpo">
-                <input type="checkbox" id="blnIsCheck_HyojiTankaTenpo" name="chkHyojiTanka" value="1" <% cwStr(cfCompareToChecked(aplngHyojiTanka_Tenpo, True)) %> />
+                <input type="checkbox" id="blnIsCheck_HyojiTankaTenpo" name="chkHyojiTanka" value="1" <% cwStr(cfCompareToChecked(apblnHyojiTanka_Tenpo, True)) %> />
                 店舗単価
             </label>
         </td>

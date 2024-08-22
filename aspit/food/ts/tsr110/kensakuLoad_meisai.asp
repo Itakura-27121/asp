@@ -61,6 +61,10 @@ Response.Clear()
     apstrShokuzaiName           = apRequestDataMap.GetStr("strShokuzaiName")
     aplngKouseihi               = apRequestDataMap.GetLng("hidlngKouseihi", apRequestDataMap.GetLng("lngKouseihi", P_CON_KOUSEIHI_TENPO_TANNI))
     aplngHyojijun               = apRequestDataMap.GetLng("hidHyojijun", apRequestDataMap.GetLng("lngHyojijun",P_CON_HYOJIJUN_SHOKUZAI_CODE))
+    apblnHyojiTanka_Honbu        = apRequestDataMap.GetLng("hidblnHyojiTanka_Honbu",apRequestDataMap.GetLng("blnIsCheck_HyojiTankaHonbu",1))
+    apblnHyojiTanka_Tenpo        = apRequestDataMap.GetLng("hidblnHyojiTanka_Tenpo",apRequestDataMap.GetLng("blnIsCheck_HyojiTankaTenpo",1))
+'    apblnHyojiTanka_Honbu        = apRequestDataMap.GetLng("hidblnHyojiTanka_Honbu",apRequestDataMap.GetLng("blnIsCheck_HyojiTankaHonbu",1))=1)
+'    apblnHyojiTanka_Tenpo        = apRequestDataMap.GetLng("hidblnHyojiTanka_Tenpo",apRequestDataMap.GetLng("blnIsCheck_HyojiTankaTenpo",1))=1)
     apstrWorkCreateDate         = apRequestDataMap.GetStrNullToDefault("strWorkCreateDate", cfSetDatetime())
     apstrMeisaiSelect_TenpoKeyCode = cfNulltodefault(apRequestDataMap.GetStr("strTenpoCd_Meisai"),"")
     apstrMeisaiSelect_BumonCode    = cfNulltodefault(apRequestDataMap.GetStr("strBumonCd_Meisai"),"")
@@ -635,16 +639,24 @@ Sub asCreateHtml_MeisaiSearch()
                 数量順
             <% End Select %>
             </td>
-            <%'todo 表示制御,表示単価の受け渡し'%>
-            <%'If ~~~ Then'%>
-            <td>
-                表示単価
-            </td>
-            <td>：</td>
-            <td style="padding:3px;">
-            testtest
-            </td>
-            <%'End If'%>
+            <%'todo 表示制御　一旦本部の場合のみ表示'%>
+            <% If apblnIsHonbu Then %>
+                <td>
+                    表示単価
+                </td>
+                <td>：</td>
+                <td style="padding:3px;">
+                    <%If apblnHyojiTanka_Honbu Then%>
+                        本部単価
+                        <%If apblnHyojiTanka_Tenpo Then%>
+                            、店舗単価
+                        <%End If%>
+                    <%ElseIf apblnHyojiTanka_Tenpo Then%>
+                        店舗単価
+                    <%End If%>
+                    
+                </td>
+            <%End If%>
         </tr>
         </table>
     </div>
@@ -706,6 +718,8 @@ End If
 <input type="hidden" id="hidblnJisseki_Suryo"        value="<% cwStr(cfIIf(apblnJisseki_Suryo,1,0)) %>" />
 <input type="hidden" id="hidblnJisseki_Kingaku"      value="<% cwStr(cfIIf(apblnJisseki_Kingaku,1,0)) %>" />
 <input type="hidden" id="hidblnJisseki_HeikinTanka"  value="<% cwStr(cfIIf(apblnJisseki_HeikinTanka,1,0)) %>" />
+<input type="hidden" id="hidblnHyojiTanka_Honbu"  value="<% cwStr(cfIIf(apblnHyojiTanka_Honbu,1,0)) %>" />
+<input type="hidden" id="hidblnHyojiTanka_Tenpo"  value="<% cwStr(cfIIf(apblnHyojiTanka_Tenpo,1,0)) %>" />
 
 <%' 検索条件保持 '%>
 <input type="hidden" id="hiddateShiireDateFrom"  value="<% cwStr(apdateShiireDateFrom) %>" />
