@@ -323,91 +323,91 @@ Dim xSql
 Dim xParameterList
 Dim xCnt
 
-	afGetMenuData = False
+    afGetMenuData = False
 
-	on error resume next
-	
-	Set xParameterList = New ParameterList
-	
-	'SQL文	
-	xSql = xSql & " SELECT "
-	if apintRecipePhase = P_CON_SHORI_MODE_MENU then
-	'■■■ﾒﾆｭｰﾚｼﾋﾟ■■■
-		xSql = xSql & "  ﾒﾆｭｰ名称 "
-		xSql = xSql & " ,売価 "
-		xSql = xSql & " ,原価 "
-		xSql = xSql & " ,原価率 "
-		xSql = xSql & " ,新予約日 "
-		xSql = xSql & " ,新ﾒﾆｭｰ名称 "
-		xSql = xSql & " ,新売価 "
-		xSql = xSql & " ,新原価 "
-		xSql = xSql & " ,新原価率 "
-		xSql = xSql & " ,'' AS 単価単位 "
-		xSql = xSql & " ,ISNULL(予約日,'0000/00/00') AS 予約日"
-		xSql = xSql & " ,ISNULL(終了日,'9999/99/99') AS 終了日"
-		xSql = xSql & "  "
-		
-		if cint(apMenuSiyoFlg) = P_CON_GYOTAIMENU then
-		'■業態ﾒﾆｭｰ
-			xSql = xSql & "  FROM M_ﾒﾆｭｰ "
-		else
-		'■店舗ﾒﾆｭｰ
-			xSql = xSql & "  FROM M_店舗ﾒﾆｭｰ "
-		end if
-		xSql = xSql & "  WHERE 企業CD=? "
-		Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)			'企業CD
-		if cint(apMenuSiyoFlg) = P_CON_GYOTAIMENU then
-		'■業態ﾒﾆｭｰ
-			xSql = xSql & "  AND 業態CD=? "
-			Call xParameterList.AddNumeric(aplngGyotaiCd, 4, 0)		'業態CD
-		else
-		'■店舗ﾒﾆｭｰ
-			xSql = xSql & " AND 店舗CD = ?"
-			Call xParameterList.AddNumeric(aplngSeiTenpoCd, 4, 0)	'店舗CD
-		end if
-		xSql = xSql & "  AND ﾒﾆｭｰCD=? "
-		Call xParameterList.AddVarchar(apstrMenuCd, 20)				'ﾒﾆｭｰCD
-	else
-	'■■■半製品ﾚｼﾋﾟ■■■
-		xSql = xSql & "  top 1 " 
-		xSql = xSql & "  企業食材名称 "
-		xSql = xSql & " ,半製品原価 "
-		xSql = xSql & " ,新半製品開始日 "
-		xSql = xSql & " ,新半製品原価 "
-		xSql = xSql & " ,isnull(M_単位.単位名称,'') AS 単価単位 "
-		
-		xSql = xSql & "  FROM M_企業食材 "
-		xSql = xSql & " LEFT JOIN M_単位 "
-		xSql = xSql & " ON M_企業食材.本部在庫単位 = M_単位.単位CD "
-		
-		xSql = xSql & "  WHERE 企業CD=? "
-		Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)			'企業CD
-		xSql = xSql & "   AND 企業食材CD = ?"
-		Call xParameterList.AddVarchar(apstrMenuCd, 20)				'企業食材CD
-	end if
-	
-	select case cfMkArraySearchData_Param(xSql,xParameterList,xCnt, xMenuTbl,"afGetMenuData(recipe_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
-	case SQL_NG
-		Response.Write("err")
-		Exit function
-	case SQL_DATA_NONE,SQL_DATA_DEL
-		Response.Write("data_none")
-		Exit function
-	case SQL_SUCCESS
-		'新開始日チェック用 開始日終了日設定(ﾒﾆｭｰﾚｼﾋﾟのみ使用)
-		if apintRecipePhase = P_CON_SHORI_MODE_MENU then
-			apstrKaisibi 	= replace(xMenuTbl(P_CON_MENU_YOYAKUBI,0),"/","")
-			apstrSyoryobi 	= replace(xMenuTbl(P_CON_MENU_SYURYOBI,0),"/","")
-		end if
+    on error resume next
+
+    Set xParameterList = New ParameterList
+
+    'SQL文	
+    xSql = xSql & " SELECT "
+    if apintRecipePhase = P_CON_SHORI_MODE_MENU then
+    '■■■ﾒﾆｭｰﾚｼﾋﾟ■■■
+        xSql = xSql & "  ﾒﾆｭｰ名称 "
+        xSql = xSql & " ,売価 "
+        xSql = xSql & " ,原価 "
+        xSql = xSql & " ,原価率 "
+        xSql = xSql & " ,新予約日 "
+        xSql = xSql & " ,新ﾒﾆｭｰ名称 "
+        xSql = xSql & " ,新売価 "
+        xSql = xSql & " ,新原価 "
+        xSql = xSql & " ,新原価率 "
+        xSql = xSql & " ,'' AS 単価単位 "
+        xSql = xSql & " ,ISNULL(予約日,'0000/00/00') AS 予約日"
+        xSql = xSql & " ,ISNULL(終了日,'9999/99/99') AS 終了日"
+        xSql = xSql & "  "
+
+        if cint(apMenuSiyoFlg) = P_CON_GYOTAIMENU then
+        '■業態ﾒﾆｭｰ
+            xSql = xSql & "  FROM M_ﾒﾆｭｰ "
+        else
+        '■店舗ﾒﾆｭｰ
+            xSql = xSql & "  FROM M_店舗ﾒﾆｭｰ "
+        end if
+        xSql = xSql & "  WHERE 企業CD=? "
+        Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)          '企業CD
+        if cint(apMenuSiyoFlg) = P_CON_GYOTAIMENU then
+        '■業態ﾒﾆｭｰ
+            xSql = xSql & "  AND 業態CD=? "
+            Call xParameterList.AddNumeric(aplngGyotaiCd, 4, 0)     '業態CD
+        else
+        '■店舗ﾒﾆｭｰ
+            xSql = xSql & " AND 店舗CD = ?"
+            Call xParameterList.AddNumeric(aplngSeiTenpoCd, 4, 0)   '店舗CD
+        end if
+        xSql = xSql & "  AND ﾒﾆｭｰCD=? "
+        Call xParameterList.AddVarchar(apstrMenuCd, 20)             'ﾒﾆｭｰCD
+    else
+    '■■■半製品ﾚｼﾋﾟ■■■
+        xSql = xSql & "  top 1 " 
+        xSql = xSql & "  企業食材名称 "
+        xSql = xSql & " ,半製品原価 "
+        xSql = xSql & " ,新半製品開始日 "
+        xSql = xSql & " ,新半製品原価 "
+        xSql = xSql & " ,isnull(M_単位.単位名称,'') AS 単価単位 "
+        
+        xSql = xSql & "  FROM M_企業食材 "
+        xSql = xSql & " LEFT JOIN M_単位 "
+        xSql = xSql & " ON M_企業食材.本部在庫単位 = M_単位.単位CD "
+        
+        xSql = xSql & "  WHERE 企業CD=? "
+        Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)          '企業CD
+        xSql = xSql & "   AND 企業食材CD = ?"
+        Call xParameterList.AddVarchar(apstrMenuCd, 20)             '企業食材CD
+    end if
+    
+    select case cfMkArraySearchData_Param(xSql,xParameterList,xCnt, xMenuTbl,"afGetMenuData(recipe_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
+    case SQL_NG
+        Response.Write("err")
+        Exit function
+    case SQL_DATA_NONE,SQL_DATA_DEL
+        Response.Write("data_none")
+        Exit function
+    case SQL_SUCCESS
+        '新開始日チェック用 開始日終了日設定(ﾒﾆｭｰﾚｼﾋﾟのみ使用)
+        if apintRecipePhase = P_CON_SHORI_MODE_MENU then
+            apstrKaisibi    = replace(xMenuTbl(P_CON_MENU_YOYAKUBI,0),"/","")
+            apstrSyoryobi   = replace(xMenuTbl(P_CON_MENU_SYURYOBI,0),"/","")
+        end if
         '新開始日取得
         if cstr(xMenuTbl(P_CON_HANSEIHIN_NEW_KAISIBI,0)) = "9999/99/99" then
             apNewStartDate = Date()
         Else
             apNewStartDate = xMenuTbl(P_CON_HANSEIHIN_NEW_KAISIBI,0)
         End If
-	end select
-		
-	afGetMenuData = true
+    end select
+
+    afGetMenuData = true
 end function
 
 function afGetRecipeData(xNewOldKbn)
@@ -426,38 +426,38 @@ Dim xParameterList
 Dim xCnt
 Dim xStartDate
 
-	afGetRecipeData = False
+    afGetRecipeData = False
 
-	on error resume next
-	
-	Set xParameterList = New ParameterList
-	
-	'SQL文	
-	xSql = " SELECT  "
-	xSql = xSql & "  ISNULL(ﾚｼﾋﾟﾏｽﾀ.食材CD,'')  as 企業食材CD"
-	if (apintRecipePhase = P_CON_SHORI_MODE_MENU and cint(apMenuSiyoFlg) = P_CON_GYOTAIMENU) or (apintRecipePhase = P_CON_SHORI_MODE_HANSEIHIN and apintHanseihinRecipeTani = P_CON_HANSEIHIN_RECIPE_SETTEI_TANI_KIGYO) then
-	'■■■業態メニュー■■■ ﾒﾆｭｰﾚｼﾋﾟ：業態ﾒﾆｭｰ  半製品ﾚｼﾋﾟ：企業単位
-		xSql = xSql & " ,ISNULL(WK_企業食材.企業食材名称,'') "
-	else
-	'■■■店舗メニュー■■■ ﾒﾆｭｰﾚｼﾋﾟ：店舗ﾒﾆｭｰ  半製品ﾚｼﾋﾟ：店舗単位
-		xSql = xSql & " ,ISNULL(M_企業食材.企業食材名称,'') "
-	end if
-	xSql = xSql & " ,ISNULL(ﾚｼﾋﾟﾏｽﾀ.ﾚｼﾋﾟ区分,0) "
-	xSql = xSql & " ,ISNULL(ﾚｼﾋﾟﾏｽﾀ.新旧区分,0) "
-	xSql = xSql & " ,ISNULL(WK_企業食材.規格,'') AS 規格 "
-	xSql = xSql & " ,ISNULL(ﾚｼﾋﾟﾏｽﾀ.ﾚｼﾋﾟ登録数使用数量,0) "
-	xSql = xSql & " ,ISNULL(単位名称,'') "
-	xSql = xSql & " ,ISNULL(M_栄養成分計算.ｶﾛﾘｰ,0) / ISNULL(M_栄養成分計算.換算係数,1) AS ｶﾛﾘｰ "
-	xSql = xSql & " ," & afGetTankaSQL(xParameterList) & " AS 単価 "
-	xSql = xSql & " ,ISNULL(ﾚｼﾋﾟﾏｽﾀ.発注制御区分,0) "
-	xSql = xSql & " ,ISNULL(ﾚｼﾋﾟﾏｽﾀ.ﾚｼﾋﾟ登録数,0) "
-	if (apintRecipePhase = P_CON_SHORI_MODE_MENU and cint(apMenuSiyoFlg) = P_CON_GYOTAIMENU) or (apintRecipePhase = P_CON_SHORI_MODE_HANSEIHIN and apintHanseihinRecipeTani = P_CON_HANSEIHIN_RECIPE_SETTEI_TANI_KIGYO) then
-	'■■■業態メニュー■■■ ﾒﾆｭｰﾚｼﾋﾟ：業態ﾒﾆｭｰ  半製品ﾚｼﾋﾟ：企業単位
-		xSql = xSql & " ,0 AS 店舗未設定食材ﾌﾗｸﾞ "
-	else
-	'■■■店舗メニュー■■■ ﾒﾆｭｰﾚｼﾋﾟ：店舗ﾒﾆｭｰ  半製品ﾚｼﾋﾟ：店舗単位
-		xSql = xSql & " ,CASE WHEN WK_企業食材.企業CD IS NULL THEN 1 ELSE 0 END AS 店舗未設定食材ﾌﾗｸﾞ "
-	end if
+    on error resume next
+
+    Set xParameterList = New ParameterList
+
+    'SQL文	
+    xSql = " SELECT  "
+    xSql = xSql & "  ISNULL(ﾚｼﾋﾟﾏｽﾀ.食材CD,'')  as 企業食材CD"
+    if (apintRecipePhase = P_CON_SHORI_MODE_MENU and cint(apMenuSiyoFlg) = P_CON_GYOTAIMENU) or (apintRecipePhase = P_CON_SHORI_MODE_HANSEIHIN and apintHanseihinRecipeTani = P_CON_HANSEIHIN_RECIPE_SETTEI_TANI_KIGYO) then
+    '■■■業態メニュー■■■ ﾒﾆｭｰﾚｼﾋﾟ：業態ﾒﾆｭｰ  半製品ﾚｼﾋﾟ：企業単位
+        xSql = xSql & " ,ISNULL(WK_企業食材.企業食材名称,'') "
+    else
+    '■■■店舗メニュー■■■ ﾒﾆｭｰﾚｼﾋﾟ：店舗ﾒﾆｭｰ  半製品ﾚｼﾋﾟ：店舗単位
+        xSql = xSql & " ,ISNULL(M_企業食材.企業食材名称,'') "
+    end if
+    xSql = xSql & " ,ISNULL(ﾚｼﾋﾟﾏｽﾀ.ﾚｼﾋﾟ区分,0) "
+    xSql = xSql & " ,ISNULL(ﾚｼﾋﾟﾏｽﾀ.新旧区分,0) "
+    xSql = xSql & " ,ISNULL(WK_企業食材.規格,'') AS 規格 "
+    xSql = xSql & " ,ISNULL(ﾚｼﾋﾟﾏｽﾀ.ﾚｼﾋﾟ登録数使用数量,0) "
+    xSql = xSql & " ,ISNULL(単位名称,'') "
+    xSql = xSql & " ,ISNULL(M_栄養成分計算.ｶﾛﾘｰ,0) / ISNULL(M_栄養成分計算.換算係数,1) AS ｶﾛﾘｰ "
+    xSql = xSql & " ," & afGetTankaSQL(xParameterList) & " AS 単価 "
+    xSql = xSql & " ,ISNULL(ﾚｼﾋﾟﾏｽﾀ.発注制御区分,0) "
+    xSql = xSql & " ,ISNULL(ﾚｼﾋﾟﾏｽﾀ.ﾚｼﾋﾟ登録数,0) "
+    if (apintRecipePhase = P_CON_SHORI_MODE_MENU and cint(apMenuSiyoFlg) = P_CON_GYOTAIMENU) or (apintRecipePhase = P_CON_SHORI_MODE_HANSEIHIN and apintHanseihinRecipeTani = P_CON_HANSEIHIN_RECIPE_SETTEI_TANI_KIGYO) then
+    '■■■業態メニュー■■■ ﾒﾆｭｰﾚｼﾋﾟ：業態ﾒﾆｭｰ  半製品ﾚｼﾋﾟ：企業単位
+        xSql = xSql & " ,0 AS 店舗未設定食材ﾌﾗｸﾞ "
+    else
+    '■■■店舗メニュー■■■ ﾒﾆｭｰﾚｼﾋﾟ：店舗ﾒﾆｭｰ  半製品ﾚｼﾋﾟ：店舗単位
+        xSql = xSql & " ,CASE WHEN WK_企業食材.企業CD IS NULL THEN 1 ELSE 0 END AS 店舗未設定食材ﾌﾗｸﾞ "
+    end if
     xSql = xSql & " ,食材削除ﾌﾗｸﾞ "
 	
     '新旧区分が新の場合、新開始日を代入
@@ -475,251 +475,251 @@ Dim xStartDate
     xSql = xSql & "                   ELSE M_ｺﾝﾄﾛｰﾙ.旧消費税率"
     xSql = xSql & "              END AS 消費税率"
     xSql = xSql & "              FROM M_ｺﾝﾄﾛｰﾙ) AS M_ｺﾝﾄﾛｰﾙ_税率, ("
-	if apintRecipePhase = P_CON_SHORI_MODE_MENU then
-	'■■■ﾒﾆｭｰﾚｼﾋﾟ■■■
-		if cint(apMenuSiyoFlg) = P_CON_GYOTAIMENU then
-		'■■■業態メニュー■■■
-			xSql = xSql & " SELECT * "
-			xSql = xSql & " FROM M_ﾚｼﾋﾟ "
-			xSql = xSql & " WHERE M_ﾚｼﾋﾟ.企業CD=? "
-			Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)	'企業CD
-			xSql = xSql & " AND M_ﾚｼﾋﾟ.業態CD=? "
-			Call xParameterList.AddNumeric(aplngGyotaiCd, 4, 0)	'業態CD
-			xSql = xSql & " AND M_ﾚｼﾋﾟ.ﾒﾆｭｰCD=? "
-			Call xParameterList.AddVarchar(apstrMenuCd, 20)		'ﾒﾆｭｰｺｰﾄﾞ
-			xSql = xSql & " AND (ﾚｼﾋﾟ区分=0 OR ﾚｼﾋﾟ区分=1) "
-			xSql = xSql & " AND 新旧区分 =" & xNewOldKbn
-			
-		else
-		'■■■店舗メニュー■■■
-			xSql = xSql & " SELECT M_ﾚｼﾋﾟ.企業CD,M_店舗.店舗CD,M_ﾚｼﾋﾟ.ﾒﾆｭｰCD,新旧区分,食材CD,ﾚｼﾋﾟ区分,ﾚｼﾋﾟ登録数使用数量,発注制御区分,ﾚｼﾋﾟ登録数 "
-			xSql = xSql & "  FROM M_ﾚｼﾋﾟ "
-			xSql = xSql & " LEFT JOIN M_店舗 "
-			xSql = xSql & " ON M_ﾚｼﾋﾟ.企業CD = M_店舗.企業CD "
-			xSql = xSql & " AND M_ﾚｼﾋﾟ.業態CD = M_店舗.業態CD "
-			xSql = xSql & " WHERE M_ﾚｼﾋﾟ.企業CD=? "
-			Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)		'企業CD
-			xSql = xSql & " AND M_店舗.店舗CD = ? "
-			Call xParameterList.AddNumeric(aplngSeiTenpoCd, 4, 0)	'店舗CD
-			xSql = xSql & " AND ﾚｼﾋﾟ区分 = 1 "
-			xSql = xSql & " AND M_ﾚｼﾋﾟ.ﾒﾆｭｰCD=? "
-			Call xParameterList.AddVarchar(apstrMenuCd, 20)			'ﾒﾆｭｰｺｰﾄﾞ
-			xSql = xSql & " AND 新旧区分 =" & xNewOldKbn
-			xSql = xSql & " UNION  "
-			xSql = xSql & " SELECT 企業CD,店舗CD,ﾒﾆｭｰCD,新旧区分,食材CD,2 AS ﾚｼﾋﾟ区分,ﾚｼﾋﾟ登録数使用数量,発注制御区分,ﾚｼﾋﾟ登録数 "
-			xSql = xSql & "  FROM M_店舗ﾚｼﾋﾟ "
-			xSql = xSql & " WHERE M_店舗ﾚｼﾋﾟ.企業CD=? "
-			Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)		'企業CD
-			xSql = xSql & " AND M_店舗ﾚｼﾋﾟ.店舗CD = ? "
-			Call xParameterList.AddNumeric(aplngSeiTenpoCd, 4, 0)	'店舗CD
-			xSql = xSql & " AND M_店舗ﾚｼﾋﾟ.ﾒﾆｭｰCD=? "
-			Call xParameterList.AddVarchar(apstrMenuCd, 20)			'ﾒﾆｭｰｺｰﾄﾞ
-			xSql = xSql & " AND 新旧区分 =" & xNewOldKbn
-		end if
-	else
-	'■■■半製品ﾚｼﾋﾟ■■■
-		if apintHanseihinRecipeTani = P_CON_HANSEIHIN_RECIPE_SETTEI_TANI_KIGYO then
-		'■■■企業単位■■■
-			xSql = xSql & " SELECT * "
-			xSql = xSql & " FROM M_ﾚｼﾋﾟ "
-			xSql = xSql & " WHERE M_ﾚｼﾋﾟ.企業CD=? "
-			Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)	'企業CD
-			xSql = xSql & " AND M_ﾚｼﾋﾟ.業態CD=0 "
-			xSql = xSql & " AND M_ﾚｼﾋﾟ.ﾒﾆｭｰCD=? "
-			Call xParameterList.AddVarchar(apstrMenuCd, 20)	'ﾒﾆｭｰｺｰﾄﾞ
-			xSql = xSql & " AND ﾚｼﾋﾟ区分 = 3 "
-			xSql = xSql & " AND 新旧区分 =" & xNewOldKbn
-		else
-		'■■■店舗単位■■■
-			xSql = xSql & " SELECT 企業CD,店舗CD,ﾒﾆｭｰCD,新旧区分,食材CD,2 AS ﾚｼﾋﾟ区分,ﾚｼﾋﾟ登録数使用数量,発注制御区分,ﾚｼﾋﾟ登録数 "
-			xSql = xSql & "  FROM M_店舗ﾚｼﾋﾟ "
-			xSql = xSql & " WHERE M_店舗ﾚｼﾋﾟ.企業CD=? "
-			Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)		'企業CD
-			xSql = xSql & " AND M_店舗ﾚｼﾋﾟ.店舗CD = ? "
-			Call xParameterList.AddNumeric(aplngSeiTenpoCd, 4, 0)	'店舗CD
-			xSql = xSql & " AND M_店舗ﾚｼﾋﾟ.ﾒﾆｭｰCD=? "
-			Call xParameterList.AddVarchar(apstrMenuCd, 20)			'ﾒﾆｭｰｺｰﾄﾞ
-			xSql = xSql & " AND 新旧区分 =" & xNewOldKbn
-		end if
-	end if
-	xSql = xSql & " AND ﾒﾆｭｰ区分 = ? "
-	Call xParameterList.AddNumeric(apintRecipePhase, 1, 0)	'ﾒﾆｭｰ区分
-	
-	xSql = xSql & " ) AS ﾚｼﾋﾟﾏｽﾀ "	
-	
-	xSql = xSql & " LEFT JOIN  "
-	if (apintRecipePhase = P_CON_SHORI_MODE_MENU and cint(apMenuSiyoFlg) = P_CON_GYOTAIMENU) or (apintRecipePhase = P_CON_SHORI_MODE_HANSEIHIN and apintHanseihinRecipeTani = P_CON_HANSEIHIN_RECIPE_SETTEI_TANI_KIGYO) then
-	'■■■業態メニュー■■■ ﾒﾆｭｰﾚｼﾋﾟ：業態ﾒﾆｭｰ  半製品ﾚｼﾋﾟ：企業単位
-		xSql = xSql & " (SELECT W_業態食材.企業CD,企業食材CD,大分類CD,調理単位CD,調理倍率,企業食材名称,半製品区分 "
-		xSql = xSql & "  ,CASE WHEN 新単価開始日 > ? THEN 旧売価 ELSE 新売価 END AS 売価 "
-		Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
-		xSql = xSql & "  ,規格 "
-		xSql = xSql & "  ,業者食材CD "
-		xSql = xSql & "  ,W_業態食材.仕入先CD "
+    if apintRecipePhase = P_CON_SHORI_MODE_MENU then
+    '■■■ﾒﾆｭｰﾚｼﾋﾟ■■■
+        if cint(apMenuSiyoFlg) = P_CON_GYOTAIMENU then
+        '■■■業態メニュー■■■
+            xSql = xSql & " SELECT * "
+            xSql = xSql & " FROM M_ﾚｼﾋﾟ "
+            xSql = xSql & " WHERE M_ﾚｼﾋﾟ.企業CD=? "
+            Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)  '企業CD
+            xSql = xSql & " AND M_ﾚｼﾋﾟ.業態CD=? "
+            Call xParameterList.AddNumeric(aplngGyotaiCd, 4, 0) '業態CD
+            xSql = xSql & " AND M_ﾚｼﾋﾟ.ﾒﾆｭｰCD=? "
+            Call xParameterList.AddVarchar(apstrMenuCd, 20)     'ﾒﾆｭｰｺｰﾄﾞ
+            xSql = xSql & " AND (ﾚｼﾋﾟ区分=0 OR ﾚｼﾋﾟ区分=1) "
+            xSql = xSql & " AND 新旧区分 =" & xNewOldKbn
+
+        else
+        '■■■店舗メニュー■■■
+            xSql = xSql & " SELECT M_ﾚｼﾋﾟ.企業CD,M_店舗.店舗CD,M_ﾚｼﾋﾟ.ﾒﾆｭｰCD,新旧区分,食材CD,ﾚｼﾋﾟ区分,ﾚｼﾋﾟ登録数使用数量,発注制御区分,ﾚｼﾋﾟ登録数 "
+            xSql = xSql & "  FROM M_ﾚｼﾋﾟ "
+            xSql = xSql & " LEFT JOIN M_店舗 "
+            xSql = xSql & " ON M_ﾚｼﾋﾟ.企業CD = M_店舗.企業CD "
+            xSql = xSql & " AND M_ﾚｼﾋﾟ.業態CD = M_店舗.業態CD "
+            xSql = xSql & " WHERE M_ﾚｼﾋﾟ.企業CD=? "
+            Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)      '企業CD
+            xSql = xSql & " AND M_店舗.店舗CD = ? "
+            Call xParameterList.AddNumeric(aplngSeiTenpoCd, 4, 0)   '店舗CD
+            xSql = xSql & " AND ﾚｼﾋﾟ区分 = 1 "
+            xSql = xSql & " AND M_ﾚｼﾋﾟ.ﾒﾆｭｰCD=? "
+            Call xParameterList.AddVarchar(apstrMenuCd, 20)         'ﾒﾆｭｰｺｰﾄﾞ
+            xSql = xSql & " AND 新旧区分 =" & xNewOldKbn
+            xSql = xSql & " UNION  "
+            xSql = xSql & " SELECT 企業CD,店舗CD,ﾒﾆｭｰCD,新旧区分,食材CD,2 AS ﾚｼﾋﾟ区分,ﾚｼﾋﾟ登録数使用数量,発注制御区分,ﾚｼﾋﾟ登録数 "
+            xSql = xSql & "  FROM M_店舗ﾚｼﾋﾟ "
+            xSql = xSql & " WHERE M_店舗ﾚｼﾋﾟ.企業CD=? "
+            Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)      '企業CD
+            xSql = xSql & " AND M_店舗ﾚｼﾋﾟ.店舗CD = ? "
+            Call xParameterList.AddNumeric(aplngSeiTenpoCd, 4, 0)   '店舗CD
+            xSql = xSql & " AND M_店舗ﾚｼﾋﾟ.ﾒﾆｭｰCD=? "
+            Call xParameterList.AddVarchar(apstrMenuCd, 20)         'ﾒﾆｭｰｺｰﾄﾞ
+            xSql = xSql & " AND 新旧区分 =" & xNewOldKbn
+        end if
+    else
+    '■■■半製品ﾚｼﾋﾟ■■■
+        if apintHanseihinRecipeTani = P_CON_HANSEIHIN_RECIPE_SETTEI_TANI_KIGYO then
+        '■■■企業単位■■■
+            xSql = xSql & " SELECT * "
+            xSql = xSql & " FROM M_ﾚｼﾋﾟ "
+            xSql = xSql & " WHERE M_ﾚｼﾋﾟ.企業CD=? "
+            Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)  '企業CD
+            xSql = xSql & " AND M_ﾚｼﾋﾟ.業態CD=0 "
+            xSql = xSql & " AND M_ﾚｼﾋﾟ.ﾒﾆｭｰCD=? "
+            Call xParameterList.AddVarchar(apstrMenuCd, 20)     'ﾒﾆｭｰｺｰﾄﾞ
+            xSql = xSql & " AND ﾚｼﾋﾟ区分 = 3 "
+            xSql = xSql & " AND 新旧区分 =" & xNewOldKbn
+        else
+       '■■■店舗単位■■■
+            xSql = xSql & " SELECT 企業CD,店舗CD,ﾒﾆｭｰCD,新旧区分,食材CD,2 AS ﾚｼﾋﾟ区分,ﾚｼﾋﾟ登録数使用数量,発注制御区分,ﾚｼﾋﾟ登録数 "
+            xSql = xSql & "  FROM M_店舗ﾚｼﾋﾟ "
+            xSql = xSql & " WHERE M_店舗ﾚｼﾋﾟ.企業CD=? "
+            Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)      '企業CD
+            xSql = xSql & " AND M_店舗ﾚｼﾋﾟ.店舗CD = ? "
+            Call xParameterList.AddNumeric(aplngSeiTenpoCd, 4, 0)   '店舗CD
+            xSql = xSql & " AND M_店舗ﾚｼﾋﾟ.ﾒﾆｭｰCD=? "
+            Call xParameterList.AddVarchar(apstrMenuCd, 20)         'ﾒﾆｭｰｺｰﾄﾞ
+            xSql = xSql & " AND 新旧区分 =" & xNewOldKbn
+        end if
+    end if
+    xSql = xSql & " AND ﾒﾆｭｰ区分 = ? "
+    Call xParameterList.AddNumeric(apintRecipePhase, 1, 0)	'ﾒﾆｭｰ区分
+
+    xSql = xSql & " ) AS ﾚｼﾋﾟﾏｽﾀ "	
+
+    xSql = xSql & " LEFT JOIN  "
+    if (apintRecipePhase = P_CON_SHORI_MODE_MENU and cint(apMenuSiyoFlg) = P_CON_GYOTAIMENU) or (apintRecipePhase = P_CON_SHORI_MODE_HANSEIHIN and apintHanseihinRecipeTani = P_CON_HANSEIHIN_RECIPE_SETTEI_TANI_KIGYO) then
+    '■■■業態メニュー■■■ ﾒﾆｭｰﾚｼﾋﾟ：業態ﾒﾆｭｰ  半製品ﾚｼﾋﾟ：企業単位
+        xSql = xSql & " (SELECT W_業態食材.企業CD,企業食材CD,大分類CD,調理単位CD,調理倍率,企業食材名称,半製品区分 "
+        xSql = xSql & "  ,CASE WHEN 新単価開始日 > ? THEN 旧売価 ELSE 新売価 END AS 売価 "
+        Call xParameterList.AddVarchar(apStrTaisyoBi, 10)   '対象日
+        xSql = xSql & "  ,規格 "
+        xSql = xSql & "  ,業者食材CD "
+        xSql = xSql & "  ,W_業態食材.仕入先CD "
         xSql = xSql & "  ,W_業態食材.消費税区分 "
         xSql = xSql & "  ,W_業態食材.消費税率区分 "
-		xSql = xSql & "  ,CASE WHEN M_企業仕入先.企業CD IS NULL THEN 1 ELSE 0 END AS 食材削除ﾌﾗｸﾞ "
-		xSql = xSql & "  FROM "
-		
-		xSql = xSql & " (SELECT  "
-		xSql = xSql & " M_企業食材.企業CD "
-		if apintRecipePhase = P_CON_SHORI_MODE_MENU then
-			xSql = xSql & " ,M_業態.業態CD "
-		end if
-		xSql = xSql & " ,M_企業食材.企業食材CD "
-		xSql = xSql & " ,M_企業食材.企業食材名称 "
-		xSql = xSql & " ,M_企業食材.大分類CD "
-		xSql = xSql & " ,M_企業食材.中分類CD "
-		xSql = xSql & " ,M_企業食材.調理単位CD "
-		xSql = xSql & " ,M_企業食材.調理倍率 "
-		xSql = xSql & " ,M_業者企業食材.業者食材CD "
-		xSql = xSql & " ,M_業者企業食材.業者CD AS 仕入先CD "
-		xSql = xSql & " ,M_業者企業食材.規格 "
-		xSql = xSql & " ,CASE WHEN 半製品区分 = 1  "
-		xSql = xSql & " THEN 半製品原価 ELSE "
-		xSql = xSql & " CASE M_業者企業食材.店舗旧単価適用区分 "
-		xSql = xSql & "           WHEN 0 THEN ROUND(M_業者企業食材.本部旧売価*(1+M_業者企業食材.店舗旧売価/100)*100,0)/100 "
-		xSql = xSql & "           WHEN 1 THEN M_業者企業食材.店舗旧売価+M_業者企業食材.本部旧売価 "
-		xSql = xSql & "                  ELSE M_業者企業食材.店舗旧売価 "
-		xSql = xSql & "       END  "
-		xSql = xSql & " END "
-		xSql = xSql & " AS 旧売価 "
-		xSql = xSql & " ,CASE WHEN 半製品区分 = 1 "
-		xSql = xSql & " THEN 新半製品原価 ELSE  "
-		xSql = xSql & " CASE M_業者企業食材.店舗新単価適用区分  "
-		xSql = xSql & "           WHEN 0 THEN ROUND(M_業者企業食材.本部新売価*(1+M_業者企業食材.店舗新売価/100)*100,0)/100 "
-		xSql = xSql & "           WHEN 1 THEN M_業者企業食材.店舗新売価+M_業者企業食材.本部新売価 "
-		xSql = xSql & "                  ELSE M_業者企業食材.店舗新売価 "
-		xSql = xSql & "       END  "
-		xSql = xSql & " END "
-		xSql = xSql & " AS 新売価 "
-		xSql = xSql & " ,新単価開始日 "
-		xSql = xSql & " ,新半製品開始日 "
-		xSql = xSql & " ,半製品区分 "
+        xSql = xSql & "  ,CASE WHEN M_企業仕入先.企業CD IS NULL THEN 1 ELSE 0 END AS 食材削除ﾌﾗｸﾞ "
+        xSql = xSql & "  FROM "
+        
+        xSql = xSql & " (SELECT  "
+        xSql = xSql & " M_企業食材.企業CD "
+        if apintRecipePhase = P_CON_SHORI_MODE_MENU then
+            xSql = xSql & " ,M_業態.業態CD "
+        end if
+        xSql = xSql & " ,M_企業食材.企業食材CD "
+        xSql = xSql & " ,M_企業食材.企業食材名称 "
+        xSql = xSql & " ,M_企業食材.大分類CD "
+        xSql = xSql & " ,M_企業食材.中分類CD "
+        xSql = xSql & " ,M_企業食材.調理単位CD "
+        xSql = xSql & " ,M_企業食材.調理倍率 "
+        xSql = xSql & " ,M_業者企業食材.業者食材CD "
+        xSql = xSql & " ,M_業者企業食材.業者CD AS 仕入先CD "
+        xSql = xSql & " ,M_業者企業食材.規格 "
+        xSql = xSql & " ,CASE WHEN 半製品区分 = 1  "
+        xSql = xSql & " THEN 半製品原価 ELSE "
+        xSql = xSql & " CASE M_業者企業食材.店舗旧単価適用区分 "
+        xSql = xSql & "           WHEN 0 THEN ROUND(M_業者企業食材.本部旧売価*(1+M_業者企業食材.店舗旧売価/100)*100,0)/100 "
+        xSql = xSql & "           WHEN 1 THEN M_業者企業食材.店舗旧売価+M_業者企業食材.本部旧売価 "
+        xSql = xSql & "                  ELSE M_業者企業食材.店舗旧売価 "
+        xSql = xSql & "       END  "
+        xSql = xSql & " END "
+        xSql = xSql & " AS 旧売価 "
+        xSql = xSql & " ,CASE WHEN 半製品区分 = 1 "
+        xSql = xSql & " THEN 新半製品原価 ELSE  "
+        xSql = xSql & " CASE M_業者企業食材.店舗新単価適用区分  "
+        xSql = xSql & "           WHEN 0 THEN ROUND(M_業者企業食材.本部新売価*(1+M_業者企業食材.店舗新売価/100)*100,0)/100 "
+        xSql = xSql & "           WHEN 1 THEN M_業者企業食材.店舗新売価+M_業者企業食材.本部新売価 "
+        xSql = xSql & "                  ELSE M_業者企業食材.店舗新売価 "
+        xSql = xSql & "       END  "
+        xSql = xSql & " END "
+        xSql = xSql & " AS 新売価 "
+        xSql = xSql & " ,新単価開始日 "
+        xSql = xSql & " ,新半製品開始日 "
+        xSql = xSql & " ,半製品区分 "
         '対象日が新消費税区分開始日以上の場合は新消費税区分、対象日が新消費税区分開始日未満の場合は消費税区分
         xSql = xSql & "         ,CASE WHEN M_業者企業食材.新消費税区分開始日 <> '9999/99/99' THEN case when M_業者企業食材.新消費税区分開始日 <= ?"
         Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
         xSql = xSql & "          THEN M_業者企業食材.新消費税区分 ELSE M_業者企業食材.消費税区分 END ELSE M_業者企業食材.消費税区分 END AS 消費税区分 "
         xSql = xSql & "         ,M_業者企業食材.消費税率区分"
         xSql = xSql & " FROM M_企業食材 WITH(NOLOCK) "
-		if apintRecipePhase = P_CON_SHORI_MODE_MENU then
-			xSql = xSql & " LEFT JOIN M_業態 "
-			xSql = xSql & " ON M_業態.企業CD = M_企業食材.企業CD "
-		end if
-		xSql = xSql & " LEFT JOIN M_業者企業食材 "
-		xSql = xSql & " ON M_業者企業食材.企業CD = M_企業食材.企業CD "
-		xSql = xSql & " AND M_業者企業食材.食材ID = (CASE WHEN 新仕入先開始日 >= ? THEN 旧食材ID ELSE 新食材ID END) "
-		Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
-		
-		if apintRecipePhase = P_CON_SHORI_MODE_MENU then
-			xSql = xSql & " LEFT JOIN "
-			xSql = xSql & "    (SELECT * FROM M_使用食材選択 WHERE 区分=0) WK_業態食材 "
-			xSql = xSql & " ON M_企業食材.企業CD = WK_業態食材.企業CD "
-			xSql = xSql & " AND M_業態.業態CD = WK_業態食材.KeyCD "
-			xSql = xSql & " AND M_企業食材.企業食材CD = WK_業態食材.企業食材CD "
-			
-			xSql = xSql & " WHERE WK_業態食材.企業CD IS NULL "
-		end if
-		xSql = xSql & " ) W_業態食材 "
-		xSql = xSql & " LEFT JOIN M_企業仕入先 "
-		xSql = xSql & "   ON W_業態食材.企業CD   = M_企業仕入先.企業CD "
-		xSql = xSql & "  AND W_業態食材.仕入先CD = M_企業仕入先.仕入先CD "
-		xSql = xSql & "WHERE W_業態食材.企業CD= ? "
-		Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)	'企業CD
-		if (apintRecipePhase = P_CON_SHORI_MODE_MENU and cint(apMenuSiyoFlg) = P_CON_GYOTAIMENU) then
-			xSql = xSql & "   AND 業態CD= ? "
-			Call xParameterList.AddNumeric(aplngGyotaiCd, 4, 0)	'業態CD
-		end if
-		xSql = xSql & "   AND 半製品区分=0   "
-		
-		xSql = xSql & "  UNION   "
-		xSql = xSql & "  SELECT 企業CD,企業食材CD,大分類CD,調理単位CD,調理倍率,企業食材名称,半製品区分 "
-		xSql = xSql & "  ,CASE WHEN 新半製品開始日 > ? THEN 半製品原価 ELSE 新半製品原価 END  売価 "
-		Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
-		xSql = xSql & "  ,'' 規格,'',0 "
-		xSql = xSql & "  ,0 AS 食材削除ﾌﾗｸﾞ "
+        if apintRecipePhase = P_CON_SHORI_MODE_MENU then
+            xSql = xSql & " LEFT JOIN M_業態 "
+            xSql = xSql & " ON M_業態.企業CD = M_企業食材.企業CD "
+        end if
+        xSql = xSql & " LEFT JOIN M_業者企業食材 "
+        xSql = xSql & " ON M_業者企業食材.企業CD = M_企業食材.企業CD "
+        xSql = xSql & " AND M_業者企業食材.食材ID = (CASE WHEN 新仕入先開始日 >= ? THEN 旧食材ID ELSE 新食材ID END) "
+        Call xParameterList.AddVarchar(apStrTaisyoBi, 10)   '対象日
+
+        if apintRecipePhase = P_CON_SHORI_MODE_MENU then
+            xSql = xSql & " LEFT JOIN "
+            xSql = xSql & "    (SELECT * FROM M_使用食材選択 WHERE 区分=0) WK_業態食材 "
+            xSql = xSql & " ON M_企業食材.企業CD = WK_業態食材.企業CD "
+            xSql = xSql & " AND M_業態.業態CD = WK_業態食材.KeyCD "
+            xSql = xSql & " AND M_企業食材.企業食材CD = WK_業態食材.企業食材CD "
+
+            xSql = xSql & " WHERE WK_業態食材.企業CD IS NULL "
+        end if
+        xSql = xSql & " ) W_業態食材 "
+        xSql = xSql & " LEFT JOIN M_企業仕入先 "
+        xSql = xSql & "   ON W_業態食材.企業CD   = M_企業仕入先.企業CD "
+        xSql = xSql & "  AND W_業態食材.仕入先CD = M_企業仕入先.仕入先CD "
+        xSql = xSql & "WHERE W_業態食材.企業CD= ? "
+        Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)	'企業CD
+        if (apintRecipePhase = P_CON_SHORI_MODE_MENU and cint(apMenuSiyoFlg) = P_CON_GYOTAIMENU) then
+            xSql = xSql & "   AND 業態CD= ? "
+            Call xParameterList.AddNumeric(aplngGyotaiCd, 4, 0)	'業態CD
+        end if
+        xSql = xSql & "   AND 半製品区分=0   "
+
+        xSql = xSql & "  UNION   "
+        xSql = xSql & "  SELECT 企業CD,企業食材CD,大分類CD,調理単位CD,調理倍率,企業食材名称,半製品区分 "
+        xSql = xSql & "  ,CASE WHEN 新半製品開始日 > ? THEN 半製品原価 ELSE 新半製品原価 END  売価 "
+        Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
+        xSql = xSql & "  ,'' 規格,'',0 "
+        xSql = xSql & "  ,0 AS 食材削除ﾌﾗｸﾞ "
         xSql = xSql & "  ,0 AS 消費税区分"
         xSql = xSql & "  ,0 AS 消費税率区分"
         xSql = xSql & "  FROM M_企業食材 WITH(NOLOCK) "
-		xSql = xSql & "   WHERE 企業CD = ? "
-		Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)	'企業CD
-		xSql = xSql & "   AND 半製品区分=1   "
-	else
-	'■■■店舗メニュー■■■ ﾒﾆｭｰﾚｼﾋﾟ：店舗ﾒﾆｭｰ  半製品ﾚｼﾋﾟ：店舗単位
-		xSql = xSql & "  (SELECT VM_店舗使用食材一覧.企業CD,企業食材CD,大分類CD,調理単位CD,調理倍率,企業食材名称 "
-		xSql = xSql & "  ,CASE WHEN 新単価開始日 > ? THEN 店舗旧売価 ELSE 店舗新売価 END 売価 "
-		Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
-		xSql = xSql & "  ,規格 "
-		xSql = xSql & "  ,業者食材CD "
-		xSql = xSql & "  ,VM_店舗使用食材一覧.仕入先CD "
-		xSql = xSql & "  ,CASE WHEN M_企業仕入先.企業CD IS NULL THEN 1 ELSE 0 END AS 食材削除ﾌﾗｸﾞ "
-		xSql = xSql & "  FROM VM_店舗使用食材一覧 "
-		xSql = xSql & "  LEFT JOIN M_企業仕入先 "
-		xSql = xSql & "         ON VM_店舗使用食材一覧.企業CD   = M_企業仕入先.企業CD "
-		xSql = xSql & "        AND VM_店舗使用食材一覧.仕入先CD = M_企業仕入先.仕入先CD "
-		xSql = xSql & " WHERE VM_店舗使用食材一覧.企業CD= ? "
-		Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)		'企業CD
-		xSql = xSql & "   AND 店舗CD = ? "
-		Call xParameterList.AddNumeric(aplngSeiTenpoCd, 4, 0)	'店舗CD
-		xSql = xSql & "   AND 開始日<= ?"
-		Call xParameterList.AddVarchar(apStrTaisyoBi, 10)		'対象日
-		xSql = xSql & "   AND 終了日> ?"
-		Call xParameterList.AddVarchar(apStrTaisyoBi, 10)		'対象日
-		xSql = xSql & "   AND 半製品区分=0   "
-		xSql = xSql & "  UNION   "
-		xSql = xSql & "  SELECT 企業CD,企業食材CD,大分類CD,調理単位CD,調理倍率,企業食材名称 "
-		xSql = xSql & "  ,CASE WHEN 新半製品開始日 > ? THEN 半製品原価 ELSE 新半製品原価 END  売価 "
-		Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
-		xSql = xSql & "  ,'' 規格,'',0 "
-		xSql = xSql & "  ,0 AS 食材削除ﾌﾗｸﾞ "
-		xSql = xSql & "  FROM M_企業食材 "
-		xSql = xSql & "   WHERE 企業CD = ? "
-		Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)	'企業CD
-		xSql = xSql & "   AND 半製品区分=1   "
-	end if
-	xSql = xSql & "  ) WK_企業食材 "		
-	xSql = xSql & "   ON ﾚｼﾋﾟﾏｽﾀ.企業CD=WK_企業食材.企業CD "
-	xSql = xSql & "  AND ﾚｼﾋﾟﾏｽﾀ.食材CD=WK_企業食材.企業食材CD "
-	
-	if (apintRecipePhase = P_CON_SHORI_MODE_MENU and cint(apMenuSiyoFlg) = P_CON_GYOTAIMENU) or (apintRecipePhase = P_CON_SHORI_MODE_HANSEIHIN and apintHanseihinRecipeTani = P_CON_HANSEIHIN_RECIPE_SETTEI_TANI_KIGYO) then
-	'■■■業態メニュー■■■ ﾒﾆｭｰﾚｼﾋﾟ：業態ﾒﾆｭｰ  半製品ﾚｼﾋﾟ：企業単位
-		xSql = xSql & " LEFT JOIN M_単位 "
-		xSql = xSql & " ON WK_企業食材.調理単位CD = M_単位.単位CD "
-	else
-	'■■■店舗メニュー■■■ ﾒﾆｭｰﾚｼﾋﾟ：店舗ﾒﾆｭｰ  半製品ﾚｼﾋﾟ：店舗単位
-		xSql = xSql & "  LEFT JOIN M_企業食材 "
-		xSql = xSql & "  ON  ﾚｼﾋﾟﾏｽﾀ.企業CD = M_企業食材.企業CD "
-		xSql = xSql & "  AND ﾚｼﾋﾟﾏｽﾀ.食材CD = M_企業食材.企業食材CD "
-		xSql = xSql & " LEFT JOIN M_単位 "
-		xSql = xSql & " ON M_企業食材.調理単位CD = M_単位.単位CD "
-	end if	
-	xSql = xSql & " LEFT JOIN M_栄養成分計算 "
-	xSql = xSql & " ON WK_企業食材.企業CD=M_栄養成分計算.企業CD "
-	xSql = xSql & " AND WK_企業食材.企業食材CD=M_栄養成分計算.企業食材CD "
-	xSql = xSql & " AND IsNull(WK_企業食材.業者食材CD,'')=M_栄養成分計算.業者食材CD "
-	xSql = xSql & " AND IsNull(WK_企業食材.仕入先CD,0)=M_栄養成分計算.業者CD "
-	
-	if apMenuSiyoFlg = P_CON_GYOTAIMENU then
-		xSql = xSql & " ORDER BY レシピ区分,WK_企業食材.企業食材CD "
-	else
-		xSql = xSql & " ORDER BY レシピ区分 desc,企業食材CD "
-	end if
-	
-	if xNewOldKbn = 0 then
-		apSearchResult = cfMkArraySearchData_Param(xSql,xParameterList,xCommonRecipeCnt, xCommonRecipeTbl,"afGetRecipeData(0)(recipe_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
-	else
-		apSearchResult = cfMkArraySearchData_Param(xSql,xParameterList,xNewRecipeCnt, xNewRecipeTbl,"afGetRecipeData(2)(recipe_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
-	end if
-	
-	select case apSearchResult
-	case SQL_NG
-		Response.Write("err")
-		Exit function
-	case SQL_DATA_NONE,SQL_DATA_DEL
-	case SQL_SUCCESS
-	end select
-		
-	afGetRecipeData = true
+        xSql = xSql & "   WHERE 企業CD = ? "
+        Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)   '企業CD
+        xSql = xSql & "   AND 半製品区分=1   "
+    else
+    '■■■店舗メニュー■■■ ﾒﾆｭｰﾚｼﾋﾟ：店舗ﾒﾆｭｰ  半製品ﾚｼﾋﾟ：店舗単位
+        xSql = xSql & "  (SELECT VM_店舗使用食材一覧.企業CD,企業食材CD,大分類CD,調理単位CD,調理倍率,企業食材名称 "
+        xSql = xSql & "  ,CASE WHEN 新単価開始日 > ? THEN 店舗旧売価 ELSE 店舗新売価 END 売価 "
+        Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
+        xSql = xSql & "  ,規格 "
+        xSql = xSql & "  ,業者食材CD "
+        xSql = xSql & "  ,VM_店舗使用食材一覧.仕入先CD "
+        xSql = xSql & "  ,CASE WHEN M_企業仕入先.企業CD IS NULL THEN 1 ELSE 0 END AS 食材削除ﾌﾗｸﾞ "
+        xSql = xSql & "  FROM VM_店舗使用食材一覧 "
+        xSql = xSql & "  LEFT JOIN M_企業仕入先 "
+        xSql = xSql & "         ON VM_店舗使用食材一覧.企業CD   = M_企業仕入先.企業CD "
+        xSql = xSql & "        AND VM_店舗使用食材一覧.仕入先CD = M_企業仕入先.仕入先CD "
+        xSql = xSql & " WHERE VM_店舗使用食材一覧.企業CD= ? "
+        Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)      '企業CD
+        xSql = xSql & "   AND 店舗CD = ? "
+        Call xParameterList.AddNumeric(aplngSeiTenpoCd, 4, 0)   '店舗CD
+        xSql = xSql & "   AND 開始日<= ?"
+        Call xParameterList.AddVarchar(apStrTaisyoBi, 10)       '対象日
+        xSql = xSql & "   AND 終了日> ?"
+        Call xParameterList.AddVarchar(apStrTaisyoBi, 10)       '対象日
+        xSql = xSql & "   AND 半製品区分=0   "
+        xSql = xSql & "  UNION   "
+        xSql = xSql & "  SELECT 企業CD,企業食材CD,大分類CD,調理単位CD,調理倍率,企業食材名称 "
+        xSql = xSql & "  ,CASE WHEN 新半製品開始日 > ? THEN 半製品原価 ELSE 新半製品原価 END  売価 "
+        Call xParameterList.AddVarchar(apStrTaisyoBi, 10)   '対象日
+        xSql = xSql & "  ,'' 規格,'',0 "
+        xSql = xSql & "  ,0 AS 食材削除ﾌﾗｸﾞ "
+        xSql = xSql & "  FROM M_企業食材 "
+        xSql = xSql & "   WHERE 企業CD = ? "
+        Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)  '企業CD
+        xSql = xSql & "   AND 半製品区分=1   "
+    end if
+    xSql = xSql & "  ) WK_企業食材 "		
+    xSql = xSql & "   ON ﾚｼﾋﾟﾏｽﾀ.企業CD=WK_企業食材.企業CD "
+    xSql = xSql & "  AND ﾚｼﾋﾟﾏｽﾀ.食材CD=WK_企業食材.企業食材CD "
+
+    if (apintRecipePhase = P_CON_SHORI_MODE_MENU and cint(apMenuSiyoFlg) = P_CON_GYOTAIMENU) or (apintRecipePhase = P_CON_SHORI_MODE_HANSEIHIN and apintHanseihinRecipeTani = P_CON_HANSEIHIN_RECIPE_SETTEI_TANI_KIGYO) then
+    '■■■業態メニュー■■■ ﾒﾆｭｰﾚｼﾋﾟ：業態ﾒﾆｭｰ  半製品ﾚｼﾋﾟ：企業単位
+        xSql = xSql & " LEFT JOIN M_単位 "
+        xSql = xSql & " ON WK_企業食材.調理単位CD = M_単位.単位CD "
+    else
+    '■■■店舗メニュー■■■ ﾒﾆｭｰﾚｼﾋﾟ：店舗ﾒﾆｭｰ  半製品ﾚｼﾋﾟ：店舗単位
+        xSql = xSql & "  LEFT JOIN M_企業食材 "
+        xSql = xSql & "  ON  ﾚｼﾋﾟﾏｽﾀ.企業CD = M_企業食材.企業CD "
+        xSql = xSql & "  AND ﾚｼﾋﾟﾏｽﾀ.食材CD = M_企業食材.企業食材CD "
+        xSql = xSql & " LEFT JOIN M_単位 "
+        xSql = xSql & " ON M_企業食材.調理単位CD = M_単位.単位CD "
+    end if	
+    xSql = xSql & " LEFT JOIN M_栄養成分計算 "
+    xSql = xSql & " ON WK_企業食材.企業CD=M_栄養成分計算.企業CD "
+    xSql = xSql & " AND WK_企業食材.企業食材CD=M_栄養成分計算.企業食材CD "
+    xSql = xSql & " AND IsNull(WK_企業食材.業者食材CD,'')=M_栄養成分計算.業者食材CD "
+    xSql = xSql & " AND IsNull(WK_企業食材.仕入先CD,0)=M_栄養成分計算.業者CD "
+
+    if apMenuSiyoFlg = P_CON_GYOTAIMENU then
+        xSql = xSql & " ORDER BY レシピ区分,WK_企業食材.企業食材CD "
+    else
+        xSql = xSql & " ORDER BY レシピ区分 desc,企業食材CD "
+    end if
+
+    if xNewOldKbn = 0 then
+        apSearchResult = cfMkArraySearchData_Param(xSql,xParameterList,xCommonRecipeCnt, xCommonRecipeTbl,"afGetRecipeData(0)(recipe_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
+    else
+        apSearchResult = cfMkArraySearchData_Param(xSql,xParameterList,xNewRecipeCnt, xNewRecipeTbl,"afGetRecipeData(2)(recipe_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
+    end if
+
+    select case apSearchResult
+    case SQL_NG
+        Response.Write("err")
+        Exit function
+    case SQL_DATA_NONE,SQL_DATA_DEL
+    case SQL_SUCCESS
+    end select
+
+    afGetRecipeData = true
 end function
 
 function afRegistRecipe()
@@ -1817,7 +1817,7 @@ function afGetTankaSQL(ByVal xParameterList)
 Dim xSqlTanka
 
     'SQL文	
-	xSqlTanka = "  "
+    xSqlTanka = "  "
 
     '税表示区分が税込 かつ 消費税区分が外税 かつ 半製品区分が0の場合
     xSqlTanka = xSqlTanka & " ISNULL(CASE WHEN ? = 1 AND WK_企業食材.消費税区分 = 0 AND WK_企業食材.半製品区分 = 0"
