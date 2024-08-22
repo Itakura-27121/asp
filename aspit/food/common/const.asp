@@ -847,9 +847,9 @@ End Sub
 '************************************************************************
 '*  関数名      : Sub csInnerLogicLog()
 '*  機能概要    : デバッグ用ログ出力機能
-'*  引数        : ByVal vstrMessage : ｴﾗｰﾒｯｾｰｼﾞ
+'*  引数        : ByVal vstrMessage   : ｴﾗｰﾒｯｾｰｼﾞ
 '*              : ByVal vstrErrorType : "Error":ｴﾗｰ、"Debug":ﾃﾞﾊﾞｯｸﾞ、"":出力なし
-'*              : ByVal vblnWrite   : 出力フラグ
+'*              : ByVal vblnWrite     : 出力フラグ
 '*  備考        : putlog.asp の csOutputLogTxt()をcommon.logで出力する処理
 '*              : ただし、他の共通関数を使用しない。
 '*  更新履歴    : Rev 24.8.19  V2A9-956 ASPITシステム 画面毎の利用頻度収集機能追加の件（s-1288） by 吉村
