@@ -16,6 +16,7 @@ Response.Clear()
 '*  機能概要    : レシピマスタレイヤから戻った際の食材タブ再表示ajax処理
 '*  備考        : 
 '*  更新履歴    : Rev 16.12.16 新規作成 by 八太
+'*              : Rev 24.8.9   V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
 
     Dim xlngIdIndex
@@ -46,6 +47,7 @@ Response.Clear()
     aplngBaseNewOldKubun    = apRequestDataMap.GetLng("newoldkubun", 0)
     aplngBaseRecipeKubun    = apRequestDataMap.GetLng("recipekubun", 0)
     aplngBaseSubMenuCode    = apRequestDataMap.GetLng("submenukubun", 0)
+    aplngBaseZeihyojiKubun    = apRequestDataMap.GetLng("hidZeiHyojiKbn", 0)
 
     apcurMasterAmount       = apRequestDataMap.GetCur("masteramount", 1)
 
