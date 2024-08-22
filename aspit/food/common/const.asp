@@ -723,7 +723,7 @@ Sub csUpdateTestPageAccessCount()
     Dim xstrUrl
 On Error Resume Next
     xstrUrl = Request.ServerVariables("SCRIPT_NAME")
-    Call csSessionSetLog("xstrUrl=" & xstrUrl, "Debug")
+    Call csPageAccessCountLog("xstrUrl=" & xstrUrl, "Debug")
     If Right(xstrUrl, 11) = "default.asp" Then
         Call csUpdatePageAccessCount(xstrUrl)
     ElseIf Right(xstrUrl, 13) = "default_n.asp" Then
@@ -746,7 +746,7 @@ Sub csUpdatePageAccessCount(ByVal vstrUrl)
     Dim xobjCommand
     Dim xobjParameter
 On Error Resume Next
-    Call csSessionSetLog("ASPITシステム ユーザ利用動向収集", "Debug")
+    Call csPageAccessCountLog("ASPITシステム ユーザ利用動向収集", "Debug")
     '・DB接続
     Set xobjConn = CreateObject("ADODB.Connection")
     xobjConn.Provider = "SQLOLEDB"
@@ -754,7 +754,7 @@ On Error Resume Next
     xobjConn.Open
     If err <> 0 Then
         'DB接続失敗
-        Call csSessionSetLog("DB接続失敗", "Error")
+        Call csPageAccessCountLog("DB接続失敗：" & Err.Number & ":" & Err.Description, "Error")
         Exit Sub
     End If
     
@@ -802,10 +802,11 @@ On Error Resume Next
     xobjCommand.Prepared = True
     Set xobjParameter = xobjCommand.CreateParameter("Param1", 200, 1, 100, vstrUrl)
     xobjCommand.Parameters.Append xobjParameter
+    xobjCommand.CommandTimeout = 3 'タイムアウト３秒
     Call xobjCommand.Execute
     If err <> 0 Then
         'DBエラー
-        Call csSessionSetLog("DBエラー", "Error")
+        Call csPageAccessCountLog("DBエラー：" & Err.Number & ":" & Err.Description, "Error")
     End If
     
     '・DB接続解放
@@ -816,15 +817,44 @@ End Sub
 
 '************************************************************************
 '*  関数名      : Sub csSessionSetLog()
-'*  機能概要    : デバッグ用ログ出力機能
-'*  引数        : ByVal vstrMessage : ｴﾗｰﾒｯｾｰｼﾞ
-'*              : ByVal vstrMessage : "Error":ｴﾗｰ、"Debug":ﾃﾞﾊﾞｯｸﾞ、"":出力なし
+'*  機能概要    : デバッグ用ログ出力機能（※SESSION設定関連処理用）
+'*  引数        : ByVal vstrMessage   : ｴﾗｰﾒｯｾｰｼﾞ
+'*              : ByVal vstrErrorType : "Error":ｴﾗｰ、"Debug":ﾃﾞﾊﾞｯｸﾞ、"":出力なし
 '*  備考        : putlog.asp の csOutputLogTxt()をcommon.logで出力する処理
 '*              : ただし、他の共通関数を使用しない。
 '*  更新履歴    : Rev 17.11.27 No.17_034 PHPログオン対応 by 吉村
+'*              : Rev 24.8.19  V2A9-956 ASPITシステム 画面毎の利用頻度収集機能追加の件（s-1288） by 吉村
 '************************************************************************
 Sub csSessionSetLog(vstrMessage, ByVal vstrErrorType)
-    Const X_CON_DEBUG = False
+    Const X_CON_WRITE_FLAG = False
+    Call csInnerLogicLog(vstrMessage, vstrErrorType, X_CON_WRITE_FLAG)
+End Sub
+
+'************************************************************************
+'*  関数名      : Sub csPageAccessCountLog()
+'*  機能概要    : デバッグ用ログ出力機能（※ASPITシステム ユーザ利用動向収集用）
+'*  引数        : ByVal vstrMessage   : ｴﾗｰﾒｯｾｰｼﾞ
+'*              : ByVal vstrErrorType : "Error":ｴﾗｰ、"Debug":ﾃﾞﾊﾞｯｸﾞ、"":出力なし
+'*  備考        : putlog.asp の csOutputLogTxt()をcommon.logで出力する処理
+'*              : ただし、他の共通関数を使用しない。
+'*  更新履歴    : Rev 24.8.19  V2A9-956 ASPITシステム 画面毎の利用頻度収集機能追加の件（s-1288） by 吉村
+'************************************************************************
+Sub csPageAccessCountLog(vstrMessage, ByVal vstrErrorType)
+    Const X_CON_WRITE_FLAG = False
+    Call csInnerLogicLog(vstrMessage, vstrErrorType, X_CON_WRITE_FLAG)
+End Sub
+
+'************************************************************************
+'*  関数名      : Sub csInnerLogicLog()
+'*  機能概要    : デバッグ用ログ出力機能
+'*  引数        : ByVal vstrMessage : ｴﾗｰﾒｯｾｰｼﾞ
+'*              : ByVal vstrErrorType : "Error":ｴﾗｰ、"Debug":ﾃﾞﾊﾞｯｸﾞ、"":出力なし
+'*              : ByVal vblnWrite   : 出力フラグ
+'*  備考        : putlog.asp の csOutputLogTxt()をcommon.logで出力する処理
+'*              : ただし、他の共通関数を使用しない。
+'*  更新履歴    : Rev 24.8.19  V2A9-956 ASPITシステム 画面毎の利用頻度収集機能追加の件（s-1288） by 吉村
+'************************************************************************
+Sub csInnerLogicLog(vstrMessage, ByVal vstrErrorType, ByVal vblnWrite)
     Const ForAppending = 8      'ファイルを開き、ファイルの最後に追加して書き込みます。
     Const CreateNew = True      'ファイルが存在しなかった場合に新しいファイルを作成します。
     Const TristateFalse = 0     'ファイルを ASCII ファイルとして開きます。
@@ -835,7 +865,7 @@ Sub csSessionSetLog(vstrMessage, ByVal vstrErrorType)
     Dim objFSO
     Dim objTextFile
 On Error Resume Next
-    If Not X_CON_DEBUG Then
+    If Not vblnWrite Then
         Exit Sub
     End If
     If vstrErrorType <> "Debug" Then
