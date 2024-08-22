@@ -200,7 +200,7 @@ Sub asRequestSet
     apstrSysDate                    = left(cfSetDatetime(),10)
     apMenuGenkaKoshinFlg            = cfRequestToCStr("chkMenuGenkaKoshinFlg")
     apintGyotaiTenpoTransitionFlg   = cfRequestToCInt("hidGyotaiTenpoTransitionFlg",0)
-    apintZeiHyojiKbn                  = cfRequestToCInt("hidZeihyojiKbn",0)
+    apintZeiHyojiKbn                = cfRequestToCInt("hidZeihyojiKbn",0)
 	
     'îºêªïi
     apintHanseihinRecipeTani        = cfRequestToCInt("hidHanseihinRecipeTani",0)
