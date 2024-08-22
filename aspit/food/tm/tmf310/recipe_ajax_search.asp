@@ -557,7 +557,7 @@ Dim xStartDate
 		xSql = xSql & "  ,業者食材CD "
 		xSql = xSql & "  ,W_業態食材.仕入先CD "
         xSql = xSql & "  ,W_業態食材.消費税区分 "
-	    xSql = xSql & "  ,W_業態食材.消費税率区分 "
+        xSql = xSql & "  ,W_業態食材.消費税率区分 "
 		xSql = xSql & "  ,CASE WHEN M_企業仕入先.企業CD IS NULL THEN 1 ELSE 0 END AS 食材削除ﾌﾗｸﾞ "
 		xSql = xSql & "  FROM "
 		
@@ -598,10 +598,10 @@ Dim xStartDate
 		xSql = xSql & " ,半製品区分 "
         '対象日が新消費税区分開始日以上の場合は新消費税区分、対象日が新消費税区分開始日未満の場合は消費税区分
         xSql = xSql & "         ,CASE WHEN M_業者企業食材.新消費税区分開始日 <> '9999/99/99' THEN case when M_業者企業食材.新消費税区分開始日 <= ?"
-		Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
-		xSql = xSql & "          THEN M_業者企業食材.新消費税区分 ELSE M_業者企業食材.消費税区分 END ELSE M_業者企業食材.消費税区分 END AS 消費税区分 "
-		xSql = xSql & "         ,M_業者企業食材.消費税率区分"
-		xSql = xSql & " FROM M_企業食材 WITH(NOLOCK) "
+        Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
+        xSql = xSql & "          THEN M_業者企業食材.新消費税区分 ELSE M_業者企業食材.消費税区分 END ELSE M_業者企業食材.消費税区分 END AS 消費税区分 "
+        xSql = xSql & "         ,M_業者企業食材.消費税率区分"
+        xSql = xSql & " FROM M_企業食材 WITH(NOLOCK) "
 		if apintRecipePhase = P_CON_SHORI_MODE_MENU then
 			xSql = xSql & " LEFT JOIN M_業態 "
 			xSql = xSql & " ON M_業態.企業CD = M_企業食材.企業CD "
@@ -640,7 +640,7 @@ Dim xStartDate
 		xSql = xSql & "  ,0 AS 食材削除ﾌﾗｸﾞ "
         xSql = xSql & "  ,0 AS 消費税区分"
         xSql = xSql & "  ,0 AS 消費税率区分"
-		xSql = xSql & "  FROM M_企業食材 WITH(NOLOCK) "
+        xSql = xSql & "  FROM M_企業食材 WITH(NOLOCK) "
 		xSql = xSql & "   WHERE 企業CD = ? "
 		Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)	'企業CD
 		xSql = xSql & "   AND 半製品区分=1   "
