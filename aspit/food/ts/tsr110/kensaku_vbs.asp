@@ -37,6 +37,8 @@ Sub asInitialize_Kensaku()
     apstrShokuzaiName           = ""
     aplngKouseihi               = P_CON_KOUSEIHI_TENPO_TANNI
     aplngHyojijun               = P_CON_HYOJIJUN_SHOKUZAI_CODE
+    aplngHyojiTanka_Honbu       = True
+    aplngHyojiTanka_Tenpo       = True
     apdateShiireDateFrom        = cfFormatDateYMD(DateAdd("m",-11,Now))
     apdateShiireDateTo          = cfFormatDateYMD(Now)
     aplngDisplayCount           = P_CON_MAX_COUNT_DEFAULT

@@ -107,6 +107,7 @@ $(function(){
             <%'プレビュー実行'%>
             asPreview(this);
             break;
+            <%'todo　ダウンロード　thr060meisai_js.asp参考'%>
         case "imgBtnSearchLayer":    <%' 『検索条件開閉ボタン』（ボタン） '%>
             asChangeKensakuDisplay();
             break;
@@ -133,7 +134,10 @@ $(function(){
     
     <%' 実績種別チェックボックス変更時  表示順 活性非活性制御'%>
     $(document).on("click", "input[name=chkJissekiSyubetsu]", asControlDisp_Hyojijun);
-    
+
+    <%' 実績種別チェックボックス変更時  表示単価 活性非活性制御'%>
+    $(document).on("click", "input[name=chkJissekiSyubetsu]", asControlDisp_HyojiTanka);
+
     <%'表示初期化処理 '%>
     asInitialize(false);
 })
@@ -215,12 +219,12 @@ function afValidateInput(){
         return false;
     }
 
-    <%'仕入日：12ヶ月以内チェック '%>
+    <%'仕入日：13ヶ月以内チェック '%>
     var xDateFromAfterTwelveMonth = new Date($("#dateShiireDateFrom_Y").val(),$("#dateShiireDateFrom_M").val()-0+1);
     var xDateTo = new Date($("#dateShiireDateTo_Y").val(),$("#dateShiireDateTo_M").val()-0+1);
-    xDateFromAfterTwelveMonth.setMonth(xDateFromAfterTwelveMonth.getMonth() -0 + 12)
+    xDateFromAfterTwelveMonth.setMonth(xDateFromAfterTwelveMonth.getMonth() -0 + 13)
     if( xDateFromAfterTwelveMonth <= xDateTo ){
-        alert("仕入日は12ヶ月以内の範囲で入力してください。");
+        alert("仕入日は13ヶ月以内の範囲で入力してください。");
         return false;
     }
     
@@ -408,6 +412,22 @@ function asControlDisp_Hyojijun() {
         if( $("input[name=lngHyojijun]:checked").val() == "<% cwStr(P_CON_HYOJIJUN_SURYO) %>" ){
             $("input[name=lngHyojijun]").val([<% cwStr(P_CON_HYOJIJUN_SHOKUZAI_CODE) %>]);
         }
+    }
+    }
+<%'
+'************************************************************************
+'*  JS関数名    : asControlDisp_HyojiTanka
+'*  機能概要    : 表示単価の表示制御
+'*  引数        : 無し
+'*  備考        : 無し
+'*  更新履歴    : Rev 24.8.21 新規作成 by 高柳
+'************************************************************************
+%>
+function asControlDisp_HyojiTanka() {
+    if( $("#blnIsCheck_JissekiSyubetsuKingaku").prop("checked") || $("#blnIsCheck_JissekiSyubetsuHeikinTanka").prop("checked")){
+        $("input[name=chkHyojiTanka]").prop("disabled",false);
+    }else{
+        $("input[name=chkHyojiTanka]").prop("disabled",true);
     }
 }
 <%'

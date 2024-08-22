@@ -35,10 +35,12 @@ Dim apstrComType
 Dim apstrWkComType
 Dim apblnIsAspit    'Aspit管理者の場合True（年のテキスト表示判定など）
 Dim apblnIsTenpo    '店舗ユーザログインの場合True
+Dim apblnIsHonbu    '本部ユーザーログインの場合True
 apstrComType    = Trim(Session("ComType"))
 apstrWkComType  = Trim(Session("wk_ComType"))
 apblnIsAspit    = (apstrComType = CON_ASPIT)
 apblnIsTenpo    = (apstrWkComType = CON_TENPO)
+apblnIsHonbu    = (apstrWkComType = CON_HONBU)
 
 '【ログオン企業CD】
 Dim aplngLogonKigyoCd
@@ -112,6 +114,7 @@ Const P_CON_KOUSEIHI_KENSAKU_HANNI  = 2    '検索範囲内で算出
 Const P_CON_HYOJIJUN_SHOKUZAI_CODE  = 1    '食材CD順
 Const P_CON_HYOJIJUN_KINGAKU        = 2    '金額順
 Const P_CON_HYOJIJUN_SURYO          = 3    '数量順
+'todo表示単価いる?'
 
 '''[ワーク登録時使用]ワーク登録の集約単位の区分
 Const P_CON_REGIST_WORK_SYUYAKU_BUMON        = 1   '部門単位の集約
@@ -144,7 +147,7 @@ Const P_CON_MAX_COUNT_DEFAULT = 10
 '年最小値・最大値
 Dim P_CON_MIN_YEAR
 Dim P_CON_MAX_YEAR
-P_CON_MIN_YEAR = (Year(Now)-SHIIRE_YEARRANGE_PREV)
+P_CON_MIN_YEAR = (Year(Now)-(SHIIRE_YEARRANGE_PREV+1))
 P_CON_MAX_YEAR = (Year(Now))
 ' 店舗CD , 地区CD の値における計を示す値
 Const P_CON_SYUKEI_VALUE = 99999
@@ -171,4 +174,19 @@ Dim P_CON_IMG_BTN_OPEN_SEARCH_LAYER
 '【明細上部のセレクトに表示される総合計用の★マーク】
 Const P_CON_STR_STAR = "★"
 
+'【明細表示用リスト】
+Const IDX_KIGYO_NAME                = 1
+Const IDX_SHOKUZAI_CODE             = 13
+Const IDX_SHOKUZAI_NAME             = 14
+Const IDX_KEI_KINGAKU_01            = 16
+Const IDX_KEI_SURYO_01              = 29
+Const IDX_HEIKIN_TANKA_01           = 42
+Const IDX_KOUSEI_HI                 = 55
+Const IDX_TSUKI_01                  = 56
+Const IDX_GENZAI_TANKA              = 69
+Const IDX_MEISAI_NAME               = 71
+Const IDX_GOUKEI_KIN                = 72
+Const IDX_GOUKEI_SURYO              = 73
+Const IDX_TANNI                     = 74
+Const IDX_KIKAKU                    = 75
 %>

@@ -70,6 +70,8 @@ Dim aplngShokuzaiCodeMethod     '食材コード(指定条件)
 Dim apstrShokuzaiName           '食材名称
 Dim aplngKouseihi               '構成比
 Dim aplngHyojijun               '表示順
+Dim aplngHyojiTanka_Honbu       '表示単価_本部単価
+Dim aplngHyojiTanka_Tenpo       '表示単価_店舗単価
 
 Dim aplngDisplayCount           '表示件数
 Dim aplngResultCode             '結果コード

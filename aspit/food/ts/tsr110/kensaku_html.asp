@@ -51,7 +51,7 @@ Sub asCreateHtml_Kensaku()
             <select id="dateShiireDateTo_M">
                 <% Call csMakeNumberList(1, 12, 2, cfMonth(apdateShiireDateTo), NULL) %>
             </select>
-            <span style="vertical-align:sub;">月まで　（最大期間12カ月）</span>
+            <span style="vertical-align:sub;">月まで　（最大期間13カ月）</span>
         </td>
     </tr>
     <tr>
@@ -363,6 +363,24 @@ Sub asCreateHtml_Kensaku()
             </label>
         </td>
     </tr>
+    <%'todo label名の確認,idの確認,nameの確認,<％％>の中身を修正,if文にsvrの条件も追加'%>
+    <% If apblnIsHonbu Then %>
+    <tr>
+        <td class="cell_header" width="120px">
+            表示単価
+        </td>
+        <td class="cell_field" width="*" colspan="3">
+            <label for="blnIsCheck_HyojitankaHonbu">
+                <input type="checkbox" id="blnIsCheck_HyojitankaHonbu" name="chkHyojiTanka" value="1" <% cwStr(cfCompareToChecked(aplngHyojiTanka_Honbu, True)) %> />
+                本部単価
+            </label>
+            <label for="blnIsCheck_HyojiTankaTenpo">
+                <input type="checkbox" id="blnIsCheck_HyojiTankaTenpo" name="chkHyojiTanka" value="1" <% cwStr(cfCompareToChecked(aplngHyojiTanka_Tenpo, True)) %> />
+                店舗単価
+            </label>
+        </td>
+    </tr>
+    <%End If%>
     </table>
     <div style="width: 100%; height:35px;">
         <img src="<% cwStr(G_CON_IMG_BTN_SUB_RESET) %>" name="imgReset" class="img_button right" style="margin-top: 10px;"
