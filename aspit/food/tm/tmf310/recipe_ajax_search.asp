@@ -467,14 +467,14 @@ Dim xStartDate
         xStartDate = "CAST(GETDATE() as date)"
     End If
     xSql = xSql & " FROM (SELECT CASE WHEN " & xStartDate & " >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
-	xSql = xSql & "                   THEN M_ｺﾝﾄﾛｰﾙ.新軽減税率"
-	xSql = xSql & "                   ELSE M_ｺﾝﾄﾛｰﾙ.旧軽減税率"
-	xSql = xSql & "              END AS 軽減税率,"
-	xSql = xSql & "              CASE WHEN " & xStartDate & " >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
-	xSql = xSql & "                   THEN M_ｺﾝﾄﾛｰﾙ.新消費税率"
-	xSql = xSql & "                   ELSE M_ｺﾝﾄﾛｰﾙ.旧消費税率"
-	xSql = xSql & "              END AS 消費税率"
-	xSql = xSql & "              FROM M_ｺﾝﾄﾛｰﾙ) AS M_ｺﾝﾄﾛｰﾙ_税率, ("
+    xSql = xSql & "                   THEN M_ｺﾝﾄﾛｰﾙ.新軽減税率"
+    xSql = xSql & "                   ELSE M_ｺﾝﾄﾛｰﾙ.旧軽減税率"
+    xSql = xSql & "              END AS 軽減税率,"
+    xSql = xSql & "              CASE WHEN " & xStartDate & " >= M_ｺﾝﾄﾛｰﾙ.新消費税開始日"
+    xSql = xSql & "                   THEN M_ｺﾝﾄﾛｰﾙ.新消費税率"
+    xSql = xSql & "                   ELSE M_ｺﾝﾄﾛｰﾙ.旧消費税率"
+    xSql = xSql & "              END AS 消費税率"
+    xSql = xSql & "              FROM M_ｺﾝﾄﾛｰﾙ) AS M_ｺﾝﾄﾛｰﾙ_税率, ("
 	if apintRecipePhase = P_CON_SHORI_MODE_MENU then
 	'■■■ﾒﾆｭｰﾚｼﾋﾟ■■■
 		if cint(apMenuSiyoFlg) = P_CON_GYOTAIMENU then
