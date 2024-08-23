@@ -80,6 +80,7 @@ Dim aplngDataCount              'データ件数
 Dim apTenpoListMeisaiDBResult   '明細上部店舗セレクト用のDBResult
 Dim apBumonListMeisaiDBResult   '明細上部部門セレクト用のDBResult
 Dim apMeisaiDBResult            '明細表示用のDBResult
+Dim apHyojiTankaDBResult        '表示単価用のDBResult
 Dim aplngCurrentPage            '現在ページ
 Dim apstrSourceId               'イベント起動元ID
 Dim apRequestDataMap

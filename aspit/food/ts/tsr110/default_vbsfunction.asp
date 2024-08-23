@@ -1256,4 +1256,55 @@ Function afGetHyoujijun()
     
 End Function
 
+Function afGetHyoujiTanka()
+'************************************************************************
+'*  関数名      : Function afGetHyoujiTanka
+'*  機能概要    : 表示単価の利用者区分を取得
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 24.8.23 新規作成 by 高柳
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+
+    afGetHyoujiTanka = False
+    
+    Set xParameterList = New ParameterList
+
+    'SQL文(件数取得)
+    xSql = ""
+    xSql = xSql & "SELECT"
+    xSql = xSql & " 本部単価"
+    xSql = xSql & ",店舗単価"
+    xSql = xSql & " FROM [MNT_食材別推移表_SVR表示単価]"
+    xSql = xSql & " WHERE [企業CD] = ?"
+    Call xParameterList.AddNumeric(2,18,0) '企業CD, numeric(18,0)
+    xSql = xSql & "   AND [利用者区分] = ?"
+    Call xParameterList.AddNumeric(5,10,0) '利用者区分, numeric(10,0)
+    xSql = xSql & "   AND [ﾕｰｻﾞID] = ?"
+    Call xParameterList.AddVarchar("svr00001", 8) 'ﾕｰｻﾞID, varchar(8)
+
+
+    
+    Set apHyojiTankaDBResult = cfSelectArrayData(xSql, xParameterList, "afGetHyoujiTanka(default_vbsfunction.asp)")
+    Select Case apHyojiTankaDBResult.Code
+    Case SQL_SUCCESS
+    Case Else
+        'SQL_NG & SQL_DATA_NONE
+        If xDBResult.IsSystemRetryPossible() Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+    
+    afGetHyoujiTanka = True
+    
+End Function
+
 %>
