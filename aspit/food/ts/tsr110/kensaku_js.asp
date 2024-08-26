@@ -108,6 +108,18 @@ $(function(){
             asPreview(this);
             break;
             <%'todo　ダウンロード　thr060meisai_js.asp参考'%>
+            case "imgCmdDownload":    <%'『ダウンロード』（コマンド） '%>
+            <%'一番上にスクロールさせる '%>
+            $(window).scrollTop(0);
+
+            <%'入力検索条件を検証する '%>
+            if (!afValidateInput()) {
+                break;
+            }
+
+            <%'プレビュー実行'%>
+            asDownload(this);
+            break;
         case "imgBtnSearchLayer":    <%' 『検索条件開閉ボタン』（ボタン） '%>
             asChangeKensakuDisplay();
             break;
@@ -173,6 +185,7 @@ function asInitialize(vResetFlg) {
         $("img[name=imgCmdSearch]").show();
         $("img[name=imgCmdPreview]").show();
         $("img[name=imgCmdInsert]").show();
+        $("img[name=imgCmdDownload]").show();
         
         <%'コマンド部の横幅調整 '%>
         csSetCommandWidth();
@@ -246,9 +259,9 @@ function afValidateInput(){
 
     <%' 表示単価  全てチェック無し不可チェック '%>
     if( $("#blnIsCheck_HyojiTankaHonbu").prop("checked") == false
-        && $("#blnIsCheck_HyojiTankaTenpo").prop("checked") == false){
-            alert("表示単価を選択してください。");
-            return false;
+       && $("#blnIsCheck_HyojiTankaTenpo").prop("checked") == false){
+          alert("表示単価を選択してください。");
+         return false;
         }
     <%'コード：コードチェック・半角文字数チェック(8)・大小比較チェック '%>
     var $xObj;
@@ -430,6 +443,7 @@ function asControlDisp_Hyojijun() {
 '************************************************************************
 %>
 function asControlDisp_HyojiTanka() {
+    <%'実績種別:金額と平均単価を選択していないとき非活性'%>
     if( $("#blnIsCheck_JissekiSyubetsuKingaku").prop("checked") || $("#blnIsCheck_JissekiSyubetsuHeikinTanka").prop("checked")){
         $("input[name=chkHyojiTanka]").prop("disabled",false);
     }else{
@@ -744,6 +758,19 @@ function asPreview(vObj) {
             afAjaxWaitHide();
         }
     });
+}
+
+<%'
+'************************************************************************
+'*  JS関数名    : asDownload
+'*  機能概要    : csvダウンロード処理
+'*  引数        : vObj : イベント発生元オブジェクト
+'*  備考        : 無し
+'*  更新履歴    : Rev 24.8.26 新規作成 by 高柳
+'************************************************************************
+%>
+function asDownload(vObj) {
+    location.href = "../tsr110/download.asp";
 }
 // -->
 </script>

@@ -371,11 +371,11 @@ Sub asCreateHtml_Kensaku()
         </td>
         <td class="cell_field" width="*" colspan="3">
             <label for="blnIsCheck_HyojiTankaHonbu">
-                <input type="checkbox" id="blnIsCheck_HyojiTankaHonbu" name="chkHyojiTanka" value="1" <% cwStr(cfCompareToChecked(apblnHyojiTanka_Honbu, True)) %> />
+                <input type="checkbox" id="blnIsCheck_HyojiTankaHonbu" name="chkHyojiTanka" <% cwStr(cfCompareToChecked(apblnHyojiTanka_Honbu, True)) %> />
                 –{•”’P‰¿
             </label>
             <label for="blnIsCheck_HyojiTankaTenpo">
-                <input type="checkbox" id="blnIsCheck_HyojiTankaTenpo" name="chkHyojiTanka" value="1" <% cwStr(cfCompareToChecked(apblnHyojiTanka_Tenpo, True)) %> />
+                <input type="checkbox" id="blnIsCheck_HyojiTankaTenpo" name="chkHyojiTanka" <% cwStr(cfCompareToChecked(apblnHyojiTanka_Tenpo, True)) %> />
                 “X•Ü’P‰¿
             </label>
         </td>
