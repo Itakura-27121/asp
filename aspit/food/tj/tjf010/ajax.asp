@@ -37,6 +37,7 @@ Response.Charset = "Shift_JIS"
 '*            : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '*            : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '*            : Rev 24.3.21  V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 鶴丸
+'*            : Rev 24.8.27 【保守対応】受注照会のアクセス集中エラー（help-12254）  by 村山
 '************************************************************************
 '■定数宣言
 Const P_CON_SHITEIBI      = 0	'指定日
@@ -859,10 +860,8 @@ On Error Resume Next
 		xSql = xSql & "   AND H_発注コメントF.店舗CD = M_店舗仕入先選択.店舗CD "
 		xSql = xSql & "   AND H_発注コメントF.仕入先CD = M_取引設定.仕入先CD"
 		xSql = xSql & "   AND H_発注コメントF." & afGetPdfHidukeTitle() & " = 日付範囲.日付"
-		If apintSelectEigyoshoCD = 0 Then
-			xSql = xSql & "   AND H_発注コメントF.営業所CD = " & apintSelectEigyoshoCD
-		ElseIf apintSelectEigyoshoCD <> 9999 Then
-			xSql = xSql & "   AND H_発注コメントF.営業所CD = TMP_営業所.営業所CD "
+		If Request("EigyoshoSelector") <> "" And apintSelectEigyoshoCD <> 9999 Then
+			xSql = xSql & " AND H_発注コメントF.営業所CD = " & apintSelectEigyoshoCD
 		End If
 	end if
 	
