@@ -860,7 +860,7 @@ On Error Resume Next
 		xSql = xSql & "   AND H_発注コメントF.店舗CD = M_店舗仕入先選択.店舗CD "
 		xSql = xSql & "   AND H_発注コメントF.仕入先CD = M_取引設定.仕入先CD"
 		xSql = xSql & "   AND H_発注コメントF." & afGetPdfHidukeTitle() & " = 日付範囲.日付"
-        If Request("EigyoshoSelector") <> "" And apintSelectEigyoshoCD <> 9999 Then
+		If Request("EigyoshoSelector") <> "" And apintSelectEigyoshoCD <> 9999 Then
 			xSql = xSql & " AND H_発注コメントF.営業所CD = " & apintSelectEigyoshoCD
 		End If
 	end if
