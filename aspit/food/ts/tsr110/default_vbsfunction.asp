@@ -1273,7 +1273,7 @@ Function afGetHyoujiTanka()
     
     Set xParameterList = New ParameterList
 
-    'SQL文(件数取得)
+    'SQL文(件数取得) todo テーブルに登録されていないユーザーの時にエラーになるのを何とかする
     xSql = ""
     xSql = xSql & "SELECT"
     xSql = xSql & " 本部単価"
@@ -1284,7 +1284,7 @@ Function afGetHyoujiTanka()
     xSql = xSql & "   AND [利用者区分] = ?"
     Call xParameterList.AddNumeric(5,10,0) '利用者区分, numeric(10,0)
     xSql = xSql & "   AND [ﾕｰｻﾞID] = ?"
-    Call xParameterList.AddVarchar("svr00001", 8) 'ﾕｰｻﾞID, varchar(8)
+    Call xParameterList.AddVarchar("svr00003", 8) 'ﾕｰｻﾞID, varchar(8)
 
 
     

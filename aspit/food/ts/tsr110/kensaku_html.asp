@@ -363,24 +363,7 @@ Sub asCreateHtml_Kensaku()
             </label>
         </td>
     </tr>
-    <%'todo label名の確認,idの確認,nameの確認,<％％>の中身を修正,if文にsvrの条件も追加もしくわ一つにまとめる?'%>
-    <% If apblnIsHonbu Then %>
-    <tr>
-        <td class="cell_header" width="120px">
-            表示単価
-        </td>
-        <td class="cell_field" width="*" colspan="3">
-            <label for="blnIsCheck_HyojiTankaHonbu">
-                <input type="checkbox" id="blnIsCheck_HyojiTankaHonbu" name="chkHyojiTanka" <% cwStr(cfCompareToChecked(apblnHyojiTanka_Honbu, True)) %> />
-                本部単価
-            </label>
-            <label for="blnIsCheck_HyojiTankaTenpo">
-                <input type="checkbox" id="blnIsCheck_HyojiTankaTenpo" name="chkHyojiTanka" <% cwStr(cfCompareToChecked(apblnHyojiTanka_Tenpo, True)) %> />
-                店舗単価
-            </label>
-        </td>
-    </tr>
-    <%End If%>
+    <%Call asCreateHtml_HyojiTanka()%>
     </table>
     <div style="width: 100%; height:35px;">
         <img src="<% cwStr(G_CON_IMG_BTN_SUB_RESET) %>" name="imgReset" class="img_button right" style="margin-top: 10px;"
@@ -435,4 +418,48 @@ Call csCreateShiiresakiSearchLayerHtml_Param(True)
 Call csCreateDaiBunruiSearchLayerHtml_Param(True)
 
 End Sub
+%>
+
+<%
+Sub asCreateHtml_HyojiTanka()
+'************************************************************************
+'*  関数名      : Sub asCreateHtml_HyojiTanka()
+'*  機能概要    : 検索条件に表示単価を表示する
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 24.8.26 新規作成 by 高柳
+'************************************************************************
+
+select case apstrComType
+    '本部の場合
+    case 3
+        apblnHyojiTanka_Flag=True
+    '店舗の場合表示単価店舗(いる?)
+    case 4
+    'svrの場合
+    case 5
+        If apHyojiTankaDBResult.RecordTbl(0,0) and apHyojiTankaDBResult.RecordTbl(1,0) Then'本部単価trueの時
+            apblnHyojiTanka_Flag=True
+        End If
+End Select
+%>
+<%If apblnHyojiTanka_Flag Then%>
+<tr>
+    <td class="cell_header" width="120px">
+        表示単価
+    </td>
+    <td class="cell_field" width="*" colspan="3">
+        <label for="blnIsCheck_HyojiTankaHonbu">
+            <input type="checkbox" id="blnIsCheck_HyojiTankaHonbu" name="chkHyojiTanka" <% cwStr(cfCompareToChecked(apblnHyojiTanka_Honbu, True)) %> />
+                本部単価
+        </label>
+        <label for="blnIsCheck_HyojiTankaTenpo">
+            <input type="checkbox" id="blnIsCheck_HyojiTankaTenpo" name="chkHyojiTanka" <% cwStr(cfCompareToChecked(apblnHyojiTanka_Tenpo, True)) %> />
+            店舗単価
+        </label>
+    </td>
+</tr>
+<%End If%>
+<%
+    End Sub
 %>
