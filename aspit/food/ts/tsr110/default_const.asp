@@ -115,13 +115,6 @@ Const P_CON_HYOJIJUN_SHOKUZAI_CODE  = 1    '食材CD順
 Const P_CON_HYOJIJUN_KINGAKU        = 2    '金額順
 Const P_CON_HYOJIJUN_SURYO          = 3    '数量順
 
-'''[検索条件]表示単価いる？ todo ちゃんと命名
-Const P_CON_HYOJITANKA_1            = 1    '明細に本部単価,店舗単価
-Const P_CON_HYOJITANKA_2            = 2    '明細に本部単価
-Const P_CON_HYOJITANKA_3            = 3    '明細に店舗単価
-Const P_CON_HYOJITANKA_4            = 4    '従来通り←消していいかも
-
-
 '''[ワーク登録時使用]ワーク登録の集約単位の区分
 Const P_CON_REGIST_WORK_SYUYAKU_BUMON        = 1   '部門単位の集約
 Const P_CON_REGIST_WORK_SYUYAKU_TENPO        = 2   '店舗単位の集約
