@@ -15,6 +15,7 @@ Sub asCreateJavascriptHtml_AjaxRecipe()
 '*              : Rev 14.10.17 共通ﾚｼﾋﾟを複写する場合、削除済み食材は省く by 西野
 '*              : Rev 17.1.11 No.16_059 レシピPJ(調理工程表) by 力久
 '*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 鶴丸
 '************************************************************************
 %>
 <script type="text/javascript">
@@ -845,6 +846,7 @@ Sub asCreateJavascriptHtml_AjaxRecipeCommon()
 '*  引数        : 無し
 '*  備考        : 他のプログラムからも使用される(tgf410)
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 鶴丸
 '************************************************************************
 	//丸め共通関数(金額計算用)
 	call csRoundNumber
@@ -931,6 +933,7 @@ function asMathKingaku(xIdx,xNewOldKbn,xFirstSecondKbn){
 '*	引数        : 無し
 '*	備考        : 無し
 '*  更新履歴    : Rev 13.5.30 新規作成 by tamura
+'*              : Rev 24.8.7 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 鶴丸
 '************************************************************************
 %>
 function asMathTotalKingaku(xNewOldKbn,xFirstSecondKbn){
@@ -939,11 +942,8 @@ function asMathTotalKingaku(xNewOldKbn,xFirstSecondKbn){
 	var xParamNm
 	var xTorokuryoGenka
 
-	if(xNewOldKbn == 0 ){
-		xNewOldDisp = "Common";
-	}else{
-		xNewOldDisp = "New";
-	}
+    //共通レシピ情報
+	xNewOldDisp = "Common";
 	
 	if(xFirstSecondKbn == 1){
 		xParamNm = xNewOldDisp + "First";
@@ -996,6 +996,61 @@ function asMathTotalKingaku(xNewOldKbn,xFirstSecondKbn){
 
 			$("#span" + xNewOldDisp + "RecipeTorokuryoGenka").html(cfChgNumToStr(xTorokuryoGenka.toFixed(2)));
 		}
+	}
+    
+    //新レシピ情報
+	xNewOldDisp = "New";
+	
+	if(xFirstSecondKbn == 1){
+	    xParamNm = xNewOldDisp + "First";
+	}else{
+	    xParamNm = xNewOldDisp + "Second";
+	}
+
+	xSu = $("#hid" + xParamNm + "RecipeAddKaisu").val() -0;
+	xTotalKingaku = 0
+	xTotalCalory  = 0;
+	xTempKingaku  = 0;
+	xTempCalory   = 0;
+	for ( var xIdx = 0; xIdx < xSu; xIdx++ ){
+	    if($("#hid" + xParamNm + "RecipeDelFlg" + xIdx).val() -0 == 0){
+	        xTempKingaku = $("#hid" + xParamNm + "RecipeKingaku" + xIdx).val() -0;
+	        xTempCalory  = $("#hid" + xParamNm + "RecipeSumCalory" + xIdx).val() -0;
+	        xTotalKingaku = xTotalKingaku + xTempKingaku;
+	        xTotalCalory = xTotalCalory + xTempCalory;
+	    }
+	}
+	
+	xTotalKingaku = (csRoundNumber(xTotalKingaku * 100, 1, 1)/100);
+	xTotalCalory  = (csRoundNumber(xTotalCalory * 100, 1, 1)/100);
+	
+	$("#span" + xParamNm + "RecipeTotalKingaku").html(cfChgNumToStr(xTotalKingaku.toFixed(2)));
+	$("#id" + xParamNm + "RecipeTotalKingaku").val(xTotalKingaku);
+	$("#span" + xParamNm + "RecipeTotalCalory").html(cfChgNumToStr(xTotalCalory.toFixed(2)));
+	$("#id" + xParamNm + "RecipeTotalCalory").val(xTotalCalory);
+
+	if(xFirstSecondKbn == 1){
+	    if($("#hidMenuPhase").val() -0 == 1){
+	        //半製品レシピの場合、登録量部計算
+	        xTorokuryo = 1;
+	        xTorokuryoGenka = '';
+			
+	        if($("#hid" + xNewOldDisp + "RecipeTorokuryo").val()!=''){
+	            $("#hid" + xNewOldDisp + "RecipeTorokuryo").val() == 0;
+	        }
+	        if (afNumCheck(document.frmRecipeSettei.elements["hid" + xNewOldDisp + "RecipeTorokuryo"], 6, 3)==false){
+	            xTorokuryo = 0;
+	        }else{
+	            xTorokuryo = $("#hid" + xNewOldDisp + "RecipeTorokuryo").val() -0;
+	        }
+	        if(xTorokuryo == 0){
+	            xTorokuryoGenka = 0;
+	        }else{
+	            xTorokuryoGenka = csRoundNumber(((xTotalKingaku -0) / (xTorokuryo -0)) * 100, 1, 1)/100;
+	        }
+
+	        $("#span" + xNewOldDisp + "RecipeTorokuryoGenka").html(cfChgNumToStr(xTorokuryoGenka.toFixed(2)));
+	    }
 	}
 }
 

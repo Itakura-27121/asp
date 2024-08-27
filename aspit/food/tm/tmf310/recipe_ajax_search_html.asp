@@ -158,7 +158,7 @@ On Error Resume Next
                 &nbsp;
                 <%End If%>
                 <%
-                If apintZeihyoji = G_CON_TAX_HYOJI_KUBUN_INCLUDE Then
+                If apintZeiHyojiKbn = G_CON_TAX_HYOJI_KUBUN_INCLUDE Then
                     Response.Write("※単価・金額は税込で表示されています。")
                 Else
                     Response.Write("※単価・金額は税抜で表示されています。")
@@ -785,7 +785,7 @@ Sub asRecipeDetailHtml(byval xTbl,byval xNewOldKbn,byval xRecipeCnt)
 				<table width="100%" class="cell_noborder">
 				<tr>
 					<td class="common_search_cell_header cell_right" width="<%=xTotalWidth1%>px">
-						合計
+						合計<!--TODO 新レシピ情報の合計と原価が表示されない原因を調査中-->
 					</td>
 					<td class="cell_field_odd cell_right" width="<%=xTotalWidth2%>px" style="word-break:break-all;">
 						<span id="span<%=xParamDisp%>RecipeTotalKingaku">&nbsp;</span>
@@ -884,7 +884,7 @@ Sub asRecipeDetailHtml(byval xTbl,byval xNewOldKbn,byval xRecipeCnt)
 				<table width="100%" class="cell_noborder">
 				<tr>
 					<td class="common_search_cell_header cell_right" width="<%=xTotalWidth1%>px">
-				    	合計
+				    	合計<!--TODO 新レシピ情報の合計と原価が表示されない原因を調査中-->
 					</td>
 					<td class="cell_field_odd cell_right" width="<%=xTotalWidth2%>px" style="word-break:break-all;">
 				    	<span id="span<%=xNewOldDisp%>FirstRecipeTotalKingaku">&nbsp;</span>
