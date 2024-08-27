@@ -107,6 +107,19 @@ $(function(){
             <%'プレビュー実行'%>
             asPreview(this);
             break;
+            <%'todo　ダウンロード　thr060meisai_js.asp参考'%>
+            case "imgCmdDownload":    <%'『ダウンロード』（コマンド） '%>
+            <%'一番上にスクロールさせる '%>
+            $(window).scrollTop(0);
+
+            <%'入力検索条件を検証する '%>
+            if (!afValidateInput()) {
+                break;
+            }
+
+            <%'プレビュー実行'%>
+            asDownload(this);
+            break;
         case "imgBtnSearchLayer":    <%' 『検索条件開閉ボタン』（ボタン） '%>
             asChangeKensakuDisplay();
             break;
@@ -133,7 +146,10 @@ $(function(){
     
     <%' 実績種別チェックボックス変更時  表示順 活性非活性制御'%>
     $(document).on("click", "input[name=chkJissekiSyubetsu]", asControlDisp_Hyojijun);
-    
+
+    <%' 実績種別チェックボックス変更時  表示単価 活性非活性制御'%>
+    $(document).on("click", "input[name=chkJissekiSyubetsu]", asControlDisp_HyojiTanka);
+
     <%'表示初期化処理 '%>
     asInitialize(false);
 })
@@ -169,6 +185,7 @@ function asInitialize(vResetFlg) {
         $("img[name=imgCmdSearch]").show();
         $("img[name=imgCmdPreview]").show();
         $("img[name=imgCmdInsert]").show();
+        $("img[name=imgCmdDownload]").show();
         
         <%'コマンド部の横幅調整 '%>
         csSetCommandWidth();
@@ -215,12 +232,12 @@ function afValidateInput(){
         return false;
     }
 
-    <%'仕入日：12ヶ月以内チェック '%>
+    <%'仕入日：13ヶ月以内チェック '%>
     var xDateFromAfterTwelveMonth = new Date($("#dateShiireDateFrom_Y").val(),$("#dateShiireDateFrom_M").val()-0+1);
     var xDateTo = new Date($("#dateShiireDateTo_Y").val(),$("#dateShiireDateTo_M").val()-0+1);
-    xDateFromAfterTwelveMonth.setMonth(xDateFromAfterTwelveMonth.getMonth() -0 + 12)
+    xDateFromAfterTwelveMonth.setMonth(xDateFromAfterTwelveMonth.getMonth() -0 + 13)
     if( xDateFromAfterTwelveMonth <= xDateTo ){
-        alert("仕入日は12ヶ月以内の範囲で入力してください。");
+        alert("仕入日は13ヶ月以内の範囲で入力してください。");
         return false;
     }
     
@@ -239,7 +256,13 @@ function afValidateInput(){
           alert("実績種別を選択してください。");
           return false;
       }
-    
+
+    <%' 表示単価  全てチェック無し不可チェック '%>
+    if( $("#blnIsCheck_HyojiTankaHonbu").prop("checked") == false
+       && $("#blnIsCheck_HyojiTankaTenpo").prop("checked") == false){
+          alert("表示単価を選択してください。");
+         return false;
+        }
     <%'コード：コードチェック・半角文字数チェック(8)・大小比較チェック '%>
     var $xObj;
     var $xObj2;
@@ -409,6 +432,23 @@ function asControlDisp_Hyojijun() {
             $("input[name=lngHyojijun]").val([<% cwStr(P_CON_HYOJIJUN_SHOKUZAI_CODE) %>]);
         }
     }
+    }
+<%'
+'************************************************************************
+'*  JS関数名    : asControlDisp_HyojiTanka
+'*  機能概要    : 表示単価の表示制御
+'*  引数        : 無し
+'*  備考        : 無し
+'*  更新履歴    : Rev 24.8.21 新規作成 by 高柳
+'************************************************************************
+%>
+function asControlDisp_HyojiTanka() {
+    <%'実績種別:金額と平均単価を選択していないとき非活性'%>
+    if( $("#blnIsCheck_JissekiSyubetsuKingaku").prop("checked") || $("#blnIsCheck_JissekiSyubetsuHeikinTanka").prop("checked")){
+        $("input[name=chkHyojiTanka]").prop("disabled",false);
+    }else{
+        $("input[name=chkHyojiTanka]").prop("disabled",true);
+    }
 }
 <%'
 '************************************************************************
@@ -511,6 +551,8 @@ function asMeisaiSearch_success(responseText, textStatus, jqXHR) {
         apMeisaiParameter.addFormDefById("hidHyojijun");
         apMeisaiParameter.addFormDefById("hidMeisaiTanni");
         apMeisaiParameter.addFormDefById("hidlngKouseihi");
+        apMeisaiParameter.addFormDefById("hidblnHyojiTanka_Honbu");
+        apMeisaiParameter.addFormDefById("hidblnHyojiTanka_Tenpo");
         asConsoleLog("明細ParameterObjの初期化完了");
 
         <%'次のデータ・前のデータボタン  表示制御 '%>
@@ -716,6 +758,19 @@ function asPreview(vObj) {
             afAjaxWaitHide();
         }
     });
+}
+
+<%'
+'************************************************************************
+'*  JS関数名    : asDownload
+'*  機能概要    : csvダウンロード処理
+'*  引数        : vObj : イベント発生元オブジェクト
+'*  備考        : 無し
+'*  更新履歴    : Rev 24.8.26 新規作成 by 高柳
+'************************************************************************
+%>
+function asDownload(vObj) {
+    location.href = "../tsr110/download.asp";
 }
 // -->
 </script>

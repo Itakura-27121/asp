@@ -36,6 +36,9 @@ Sub asCreateHtml_Command()
     %>
     <img class="img_right img_button" id="imgPdfBase" alt="帳票設定" title="帳票設定"
      src="<% cwStr(G_CON_IMG_CMD_PDF) %>">
+    <%'todo　classの確認'%>
+    <img class="img_right img_button CommandButton" name="imgCmdDownload" alt="ダウンロード" title="ダウンロード"
+     src="<% = G_CON_IMG_CMD_DOWNLOAD %>">
 </div>
 <%
 End Sub

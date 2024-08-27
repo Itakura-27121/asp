@@ -1,5 +1,5 @@
 <!-- default_vbsfunction.asp -->
-<%
+<%'todo 12→13への変更が正しいか確認'
 Response.Charset = "Shift_JIS"
 '************************************************************************
 '*  ファイル名  : default_vbsfunction.asp
@@ -306,16 +306,16 @@ Function afInsertWork_MeisaiSearch_FromJisseki(ByVal vSyuyakuTanni)
     xSql = xSql & "  , [食材CD] "
     xSql = xSql & "  , [食材名称] "
     xSql = xSql & "  , [構成比母数金額] "
-    For xIdx = 1 to 12
+    For xIdx = 1 to 13
         xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計金額] "
     Next
-    For xIdx = 1 to 12
+    For xIdx = 1 to 13
         xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計数量] "
     Next
-    For xIdx = 1 to 12
+    For xIdx = 1 to 13
         xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計平均単価] "
     Next
-    For xIdx = 1 to 12
+    For xIdx = 1 to 13
         xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "] "
     Next
     xSql = xSql & "  , [単価] "
@@ -349,19 +349,19 @@ Function afInsertWork_MeisaiSearch_FromJisseki(ByVal vSyuyakuTanni)
     xSql = xSql & "  , TMP_実績.[企業食材CD] "
     xSql = xSql & "  , TMP_実績.[企業食材名称] "
     xSql = xSql & "  , TMP_集計.[構成比母数金額] "
-    For xIdx = 1 to 12
+    For xIdx = 1 to 13
         xSql = xSql & "  , TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計金額] "
     Next
-    For xIdx = 1 to 12
+    For xIdx = 1 to 13
         xSql = xSql & "  , ROUND(TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計数量],0) "
     Next
-    For xIdx = 1 to 12
+    For xIdx = 1 to 13
         xSql = xSql & "  , CASE WHEN TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計金額] <> 0 AND TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計数量] <> 0"
         xSql = xSql & "         THEN ROUND(TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計金額] / TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計数量],0) "
         xSql = xSql & "         ELSE 0 "
         xSql = xSql & "         END    AS [月" & RIGHT("0" & xIdx,2) & "計平均単価] "
     Next
-    For xIdx = 1 to 12
+    For xIdx = 1 to 13
         xSql = xSql & "  , TMP_実績.[月" & RIGHT("0" & xIdx,2) & "] "
     Next
     xSql = xSql & "  , TMP_実績.[単価] "
@@ -373,13 +373,13 @@ Function afInsertWork_MeisaiSearch_FromJisseki(ByVal vSyuyakuTanni)
         xSql = xSql & "  , '店舗' AS [明細名称] "
     End Select
     xSql = xSql & "  , "
-    For xIdx = 1 to 12
+    For xIdx = 1 to 13
         xSql = xSql & cfIIf( xIdx <> 1 ," + ","")
         xSql = xSql & "  TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計金額] "
     Next
     xSql = xSql & " AS [合計金額] "
     xSql = xSql & "  , "
-    For xIdx = 1 to 12
+    For xIdx = 1 to 13
         xSql = xSql & cfIIf( xIdx <> 1 ," + ","")
         xSql = xSql & "  TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計数量] "
     Next
@@ -426,13 +426,13 @@ Function afInsertWork_MeisaiSearch_FromJisseki(ByVal vSyuyakuTanni)
     xSql = xSql & ",仕入月次実績集約.大分類CD "
     xSql = xSql & ",仕入月次実績集約.中分類CD "
 
-    For xIdx = 1 to 12
+    For xIdx = 1 to 13
         xSql = xSql & ",SUM(仕入月次実績集約.月" & RIGHT("0" & xIdx,2) & "仕入実績金額) AS 月" & RIGHT("0" & xIdx,2) & "計金額 "
     Next
-    For xIdx = 1 to 12
+    For xIdx = 1 to 13
         xSql = xSql & ",SUM(仕入月次実績集約.月" & RIGHT("0" & xIdx,2) & "仕入実績数量) AS 月" & RIGHT("0" & xIdx,2) & "計数量 "
     Next
-    For xIdx = 1 to 12
+    For xIdx = 1 to 13
         If Left(DateAdd("m",xIdx-1,apdateShiireDateFrom),7) <= apdateShiireDateTo Then
             xSql = xSql & ",? AS 月" & RIGHT("0" & xIdx,2)
             Call xParameterList.AddNumeric(Mid(DateAdd("m",xIdx-1,apdateShiireDateFrom),6,2), 2,0) '仕入年月(From), numeric(2,0)
@@ -453,7 +453,7 @@ Function afInsertWork_MeisaiSearch_FromJisseki(ByVal vSyuyakuTanni)
     xSql = xSql & "       , 0 AS 大分類CD "
     xSql = xSql & "       , 0 AS 中分類CD "
     If Not ( apblnIsTenpo Or aplngFcMode = G_CON_FC_MODE_SVR ) Then
-        For xIdx = 1 to 12
+        For xIdx = 1 to 13
             xSql = xsql & "      , SUM( CASE WHEN 仕入年月 = ? "
             xSql = xsql & "             THEN S_仕入月次実績F.仕入実績金額 "
             xSql = xsql & "             ELSE 0 END "
@@ -461,7 +461,7 @@ Function afInsertWork_MeisaiSearch_FromJisseki(ByVal vSyuyakuTanni)
             Call xParameterList.AddVarchar(LEFT(DateAdd("m",xIdx-1,apdateShiireDateFrom),7), 7) '仕入年月(From), varchar(7))
         Next
     Else
-        For xIdx = 1 to 12
+        For xIdx = 1 to 13
             xSql = xsql & "      , SUM( CASE WHEN 仕入年月 = ? "
             xSql = xsql & "             THEN S_仕入月次実績F.店舗仕入実績金額 "
             xSql = xsql & "             ELSE 0 END "
@@ -469,7 +469,7 @@ Function afInsertWork_MeisaiSearch_FromJisseki(ByVal vSyuyakuTanni)
             Call xParameterList.AddVarchar(LEFT(DateAdd("m",xIdx-1,apdateShiireDateFrom),7), 7) '仕入年月(From), varchar(7))
         Next
     End If
-    For xIdx = 1 to 12
+    For xIdx = 1 to 13
         xSql = xSql & ",SUM(CASE WHEN 仕入年月 = ? THEN S_仕入月次実績F.仕入実績数量 ELSE 0 END) AS 月" & RIGHT("0" & xIdx,2) & "仕入実績数量 "
         Call xParameterList.AddVarchar(LEFT(DateAdd("m",xIdx-1,apdateShiireDateFrom),7), 7) '仕入年月(From), varchar(7))
     Next
@@ -918,16 +918,16 @@ Function afInsertWork_MeisaiSearch_FromWkTbl(ByVal vSyuyakuTanni)
     xSql = xSql & "  , [食材CD] "
     xSql = xSql & "  , [食材名称] "
     xSql = xSql & "  , [構成比母数金額] "
-    For xIdx = 1 to 12
+    For xIdx = 1 to 13
         xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計金額] "
     Next
-    For xIdx = 1 to 12
+    For xIdx = 1 to 13
         xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計数量] "
     Next
-    For xIdx = 1 to 12
+    For xIdx = 1 to 13
         xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計平均単価] "
     Next
-    For xIdx = 1 to 12
+    For xIdx = 1 to 13
         xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "] "
     Next
     xSql = xSql & "  , [単価] "
@@ -1013,19 +1013,19 @@ Function afInsertWork_MeisaiSearch_FromWkTbl(ByVal vSyuyakuTanni)
     xSql = xSql & "  , [SVS_食材別仕入高推移_2016].[食材CD] "
     xSql = xSql & "  , [SVS_食材別仕入高推移_2016].[食材名称] "
     xSql = xSql & "  , MAX(TMP_集計.[構成比母数金額]) AS [構成比母数金額] "
-    For xIdx = 1 to 12
+    For xIdx = 1 to 13
         xSql = xSql & "  , SUM([SVS_食材別仕入高推移_2016].[月" & RIGHT("0" & xIdx,2) & "計金額]) "
     Next
-    For xIdx = 1 to 12
+    For xIdx = 1 to 13
         xSql = xSql & "  , SUM([SVS_食材別仕入高推移_2016].[月" & RIGHT("0" & xIdx,2) & "計数量]) "
     Next
-    For xIdx = 1 to 12
+    For xIdx = 1 to 13
         xSql = xSql & "  , CASE WHEN SUM(SVS_食材別仕入高推移_2016.[月" & RIGHT("0" & xIdx,2) & "計金額]) <> 0 AND SUM(SVS_食材別仕入高推移_2016.[月" & RIGHT("0" & xIdx,2) & "計数量]) <> 0"
         xSql = xSql & "         THEN ROUND(SUM(SVS_食材別仕入高推移_2016.[月" & RIGHT("0" & xIdx,2) & "計金額]) / SUM(SVS_食材別仕入高推移_2016.[月" & RIGHT("0" & xIdx,2) & "計数量]),0) "
         xSql = xSql & "         ELSE 0 "
         xSql = xSql & "         END    AS [月" & RIGHT("0" & xIdx,2) & "計平均単価] "
     Next
-    For xIdx = 1 to 12
+    For xIdx = 1 to 13
         xSql = xSql & "  , [SVS_食材別仕入高推移_2016].[月" & RIGHT("0" & xIdx,2) & "] "
     Next
 
@@ -1186,7 +1186,7 @@ Function afInsertWork_MeisaiSearch_FromWkTbl(ByVal vSyuyakuTanni)
     xSql = xSql & "  , [SVS_食材別仕入高推移_2016].[中分類CD] "
     xSql = xSql & "  , [SVS_食材別仕入高推移_2016].[食材CD] "
     xSql = xSql & "  , [SVS_食材別仕入高推移_2016].[食材名称] "
-    For xIdx = 1 to 12
+    For xIdx = 1 to 13
         xSql = xSql & "  , [SVS_食材別仕入高推移_2016].[月" & RIGHT("0" & xIdx,2) & "] "
     Next
 
@@ -1253,6 +1253,57 @@ Function afGetHyoujijun()
     Set xParameterList = Nothing
     
     afGetHyoujijun = True
+    
+End Function
+
+Function afGetHyoujiTanka()
+'************************************************************************
+'*  関数名      : Function afGetHyoujiTanka
+'*  機能概要    : 表示単価の利用者区分を取得
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 24.8.23 新規作成 by 高柳
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+
+    afGetHyoujiTanka = False
+    
+    Set xParameterList = New ParameterList
+
+    'SQL文(件数取得) todo テーブルに登録されていないユーザーの時にエラーになるのを何とかする
+    xSql = ""
+    xSql = xSql & "SELECT"
+    xSql = xSql & " 本部単価"
+    xSql = xSql & ",店舗単価"
+    xSql = xSql & " FROM [MNT_食材別推移表_SVR表示単価]"
+    xSql = xSql & " WHERE [企業CD] = ?"
+    Call xParameterList.AddNumeric(2,18,0) '企業CD, numeric(18,0)
+    xSql = xSql & "   AND [利用者区分] = ?"
+    Call xParameterList.AddNumeric(5,10,0) '利用者区分, numeric(10,0)
+    xSql = xSql & "   AND [ﾕｰｻﾞID] = ?"
+    Call xParameterList.AddVarchar("svr00003", 8) 'ﾕｰｻﾞID, varchar(8)
+
+
+    
+    Set apHyojiTankaDBResult = cfSelectArrayData(xSql, xParameterList, "afGetHyoujiTanka(default_vbsfunction.asp)")
+    Select Case apHyojiTankaDBResult.Code
+    Case SQL_SUCCESS
+    Case Else
+        'SQL_NG & SQL_DATA_NONE
+        If xDBResult.IsSystemRetryPossible() Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+    
+    afGetHyoujiTanka = True
     
 End Function
 

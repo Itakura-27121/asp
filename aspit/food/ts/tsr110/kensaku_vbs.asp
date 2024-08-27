@@ -37,6 +37,8 @@ Sub asInitialize_Kensaku()
     apstrShokuzaiName           = ""
     aplngKouseihi               = P_CON_KOUSEIHI_TENPO_TANNI
     aplngHyojijun               = P_CON_HYOJIJUN_SHOKUZAI_CODE
+    apblnHyojiTanka_Honbu       = True
+    apblnHyojiTanka_Tenpo       = True
     apdateShiireDateFrom        = cfFormatDateYMD(DateAdd("m",-11,Now))
     apdateShiireDateTo          = cfFormatDateYMD(Now)
     aplngDisplayCount           = P_CON_MAX_COUNT_DEFAULT
@@ -62,6 +64,13 @@ Sub asInitialize_Kensaku()
     Call csGetGetudo(cfSetDatetime, aplngKessanDay, aplngGatsudoFlg, apstrGatsudo)
     Call csGetGetudoDate(apstrGatsudo, aplngKessanDay, aplngGatsudoFlg, apstrKitenDay, apstrEndDay)
     
+    'svrの表示単価の利用区分を取得 todo　svrの条件分岐　
+    '今のif文はDB接続できてるか確認するために仮でおいてるから変えなきゃダメ true falseもつかう？
+    If Not(afGetHyoujiTanka()) Then
+        aplngErrorCode = P_CON_RESULT_CODE_KIGYO_MASTER_NONE
+        Exit Sub
+    End If
+
     '企業リストの存在チェック
     If Not cfIsExistKigyoList_Param(aplngFcMode, aplngLogonKigyoCd, apstrLogonUserId, aplngTenpoKbn, apstrKitenDay, agblnDebugMode) Then
         aplngErrorCode = P_CON_RESULT_CODE_KIGYO_MASTER_NONE

@@ -61,6 +61,8 @@ Response.Clear()
     apstrShokuzaiName           = apRequestDataMap.GetStr("strShokuzaiName")
     aplngKouseihi               = apRequestDataMap.GetLng("hidlngKouseihi", apRequestDataMap.GetLng("lngKouseihi", P_CON_KOUSEIHI_TENPO_TANNI))
     aplngHyojijun               = apRequestDataMap.GetLng("hidHyojijun", apRequestDataMap.GetLng("lngHyojijun",P_CON_HYOJIJUN_SHOKUZAI_CODE))
+    apblnHyojiTanka_Honbu       = apRequestDataMap.GetLng("hidblnHyojiTanka_Honbu",apRequestDataMap.GetLng("blnIsCheck_HyojiTankaHonbu",1))
+    apblnHyojiTanka_Tenpo       = apRequestDataMap.GetLng("hidblnHyojiTanka_Tenpo",apRequestDataMap.GetLng("blnIsCheck_HyojiTankaTenpo",1))
     apstrWorkCreateDate         = apRequestDataMap.GetStrNullToDefault("strWorkCreateDate", cfSetDatetime())
     apstrMeisaiSelect_TenpoKeyCode = cfNulltodefault(apRequestDataMap.GetStr("strTenpoCd_Meisai"),"")
     apstrMeisaiSelect_BumonCode    = cfNulltodefault(apRequestDataMap.GetStr("strBumonCd_Meisai"),"")
@@ -397,49 +399,105 @@ Function afGetWorkDataList()
     xSql = xSql & "  , [月10計金額] "
     xSql = xSql & "  , [月11計金額] "
     xSql = xSql & "  , [月12計金額] "
+    xSql = xSql & "  , [月13計金額] "
+    xSql = xSql & "  , [月01店舗計金額] "
+    xSql = xSql & "  , [月02店舗計金額] " '30
+    xSql = xSql & "  , [月03店舗計金額] "
+    xSql = xSql & "  , [月04店舗計金額] "
+    xSql = xSql & "  , [月05店舗計金額] "     
+    xSql = xSql & "  , [月06店舗計金額] "
+    xSql = xSql & "  , [月07店舗計金額] "
+    xSql = xSql & "  , [月08店舗計金額] "
+    xSql = xSql & "  , [月09店舗計金額] "
+    xSql = xSql & "  , [月10店舗計金額] "
+    xSql = xSql & "  , [月11店舗計金額] "
+    xSql = xSql & "  , [月12店舗計金額] " '40
+    xSql = xSql & "  , [月13店舗計金額] "
+    xSql = xSql & "  , [月01本部計金額] "
+    xSql = xSql & "  , [月02本部計金額] "
+    xSql = xSql & "  , [月03本部計金額] "
+    xSql = xSql & "  , [月04本部計金額] "
+    xSql = xSql & "  , [月05本部計金額] "
+    xSql = xSql & "  , [月06本部計金額] "
+    xSql = xSql & "  , [月07本部計金額] "
+    xSql = xSql & "  , [月08本部計金額] "
+    xSql = xSql & "  , [月09本部計金額] " '50
+    xSql = xSql & "  , [月10本部計金額] "
+    xSql = xSql & "  , [月11本部計金額] "
+    xSql = xSql & "  , [月12本部計金額] "
+    xSql = xSql & "  , [月13本部計金額] "
     xSql = xSql & "  , [月01計数量] "
-    xSql = xSql & "  , [月02計数量] "
-    xSql = xSql & "  , [月03計数量] "     '30
+    xSql = xSql & "  , [月02計数量] "     
+    xSql = xSql & "  , [月03計数量] "
     xSql = xSql & "  , [月04計数量] "
     xSql = xSql & "  , [月05計数量] " 
-    xSql = xSql & "  , [月06計数量] "
+    xSql = xSql & "  , [月06計数量] "     '60
     xSql = xSql & "  , [月07計数量] "
     xSql = xSql & "  , [月08計数量] "
     xSql = xSql & "  , [月09計数量] "
     xSql = xSql & "  , [月10計数量] "
     xSql = xSql & "  , [月11計数量] "
-    xSql = xSql & "  , [月12計数量] "
-    xSql = xSql & "  , [月01計平均単価] " '40
+    xSql = xSql & "  , [月12計数量] "     
+    xSql = xSql & "  , [月13計数量] "
+    xSql = xSql & "  , [月01計平均単価] "
     xSql = xSql & "  , [月02計平均単価] "
-    xSql = xSql & "  , [月03計平均単価] "
+    xSql = xSql & "  , [月03計平均単価] "  '70
     xSql = xSql & "  , [月04計平均単価] "
     xSql = xSql & "  , [月05計平均単価] "
     xSql = xSql & "  , [月06計平均単価] "
     xSql = xSql & "  , [月07計平均単価] "
     xSql = xSql & "  , [月08計平均単価] "
-    xSql = xSql & "  , [月09計平均単価] "
+    xSql = xSql & "  , [月09計平均単価] " 
     xSql = xSql & "  , [月10計平均単価] "
-    xSql = xSql & "  , [月11計平均単価] " '50
+    xSql = xSql & "  , [月11計平均単価] "
     xSql = xSql & "  , [月12計平均単価] "
+    xSql = xSql & "  , [月13計平均単価] "  '80
+    xSql = xSql & "  , [月01店舗計平均単価] "
+    xSql = xSql & "  , [月02店舗計平均単価] "
+    xSql = xSql & "  , [月03店舗計平均単価] "
+    xSql = xSql & "  , [月04店舗計平均単価] "
+    xSql = xSql & "  , [月05店舗計平均単価] "
+    xSql = xSql & "  , [月06店舗計平均単価] "
+    xSql = xSql & "  , [月07店舗計平均単価] "
+    xSql = xSql & "  , [月08店舗計平均単価] "
+    xSql = xSql & "  , [月09店舗計平均単価] "
+    xSql = xSql & "  , [月10店舗計平均単価] " '90
+    xSql = xSql & "  , [月11店舗計平均単価] "
+    xSql = xSql & "  , [月12店舗計平均単価] "
+    xSql = xSql & "  , [月13店舗計平均単価] "
+    xSql = xSql & "  , [月01本部計平均単価] "
+    xSql = xSql & "  , [月02本部計平均単価] "
+    xSql = xSql & "  , [月03本部計平均単価] "
+    xSql = xSql & "  , [月04本部計平均単価] "
+    xSql = xSql & "  , [月05本部計平均単価] "
+    xSql = xSql & "  , [月06本部計平均単価] "
+    xSql = xSql & "  , [月07本部計平均単価] " '100
+    xSql = xSql & "  , [月08本部計平均単価] "
+    xSql = xSql & "  , [月09本部計平均単価] "
+    xSql = xSql & "  , [月10本部計平均単価] "
+    xSql = xSql & "  , [月11本部計平均単価] "
+    xSql = xSql & "  , [月12本部計平均単価] "
+    xSql = xSql & "  , [月13本部計平均単価] "
     xSql = xSql & "  , ROUND([構成比],2) AS 構成比 "
     xSql = xSql & "  , [月01] "
     xSql = xSql & "  , [月02] "
-    xSql = xSql & "  , [月03] "
+    xSql = xSql & "  , [月03] "               '110
     xSql = xSql & "  , [月04] "
-    xSql = xSql & "  , [月05] "
+    xSql = xSql & "  , [月05] "           
     xSql = xSql & "  , [月06] "
     xSql = xSql & "  , [月07] "
-    xSql = xSql & "  , [月08] "           '60
+    xSql = xSql & "  , [月08] "
     xSql = xSql & "  , [月09] "
     xSql = xSql & "  , [月10] "
     xSql = xSql & "  , [月11] "
     xSql = xSql & "  , [月12] "
+    xSql = xSql & "  , [月13] "               '120
     xSql = xSql & "  , [単価] "
-    xSql = xSql & "  , [種別名称] "
+    xSql = xSql & "  , [種別名称] "       
     xSql = xSql & "  , [明細名称] "
     xSql = xSql & "  , [合計金額] "
     xSql = xSql & "  , [合計数量] "
-    xSql = xSql & "  , [単位] "           '70
+    xSql = xSql & "  , [単位] "
     xSql = xSql & "  , [規格] "
     xSql = xSql & " FROM [SVS_食材別仕入高推移_2016] "
     xSql = xSql & " WHERE [SESSIONID] = ?"
@@ -507,7 +565,6 @@ Sub asCreateHtml_MeisaiSearch()
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.22 新規作成 by 藤本
 '************************************************************************
-Const IDX_KIGYO_NAME = 1
 %>
 <div id="divResult_MeisaiSearch">
 <div style="margin-top:5px;">
@@ -632,12 +689,55 @@ Const IDX_KIGYO_NAME = 1
                 数量順
             <% End Select %>
             </td>
+            <%call asCreateHtml_SearchConditionsHyojiTanka()%>
         </tr>
         </table>
     </div>
 </div>
 <% Call asCreateHtml_MeisaiSearch_Result() %>
 </div>
+<%
+End Sub
+
+
+Sub asCreateHtml_SearchConditionsHyojiTanka()
+'************************************************************************
+'*  関数名      : Sub asCreateHtml_SearchConditionsHyojiTanka()
+'*  機能概要    : 検索条件に表示単価を表示する
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 24.8.26 新規作成 by 高柳
+'************************************************************************
+'todo 2回書くの冗長だから、apblnHyojiTanka_Flagをhiddenでもらう ←svrの時なぜかここでRecordTblがnullだからhiddenで渡さなきゃダメ
+select case apstrComType
+    '本部の場合
+    case 3
+        apblnHyojiTanka_Flag=True
+    '店舗の場合表示単価店舗(いる?)
+    case 4
+    'svrの場合
+    case 5
+        If apHyojiTankaDBResult.RecordTbl(0,0) and apHyojiTankaDBResult.RecordTbl(1,0) Then'本部単価trueの時
+            apblnHyojiTanka_Flag=True
+        End If
+End Select
+%>
+<%If apblnHyojiTanka_Flag Then%>
+<td>
+    表示単価
+</td>
+<td>：</td>
+<td style="padding:3px;">
+    <%If apblnHyojiTanka_Honbu Then%>
+        本部単価
+        <%If apblnHyojiTanka_Tenpo Then%>
+            、店舗単価
+        <%End If%>
+    <%ElseIf apblnHyojiTanka_Tenpo Then%>
+        店舗単価
+    <%End If%>
+</td>
+<%End If%>
 <%
 End Sub
 
@@ -693,6 +793,8 @@ End If
 <input type="hidden" id="hidblnJisseki_Suryo"        value="<% cwStr(cfIIf(apblnJisseki_Suryo,1,0)) %>" />
 <input type="hidden" id="hidblnJisseki_Kingaku"      value="<% cwStr(cfIIf(apblnJisseki_Kingaku,1,0)) %>" />
 <input type="hidden" id="hidblnJisseki_HeikinTanka"  value="<% cwStr(cfIIf(apblnJisseki_HeikinTanka,1,0)) %>" />
+<input type="hidden" id="hidblnHyojiTanka_Honbu"  value="<% cwStr(cfIIf(apblnHyojiTanka_Honbu,1,0)) %>" />
+<input type="hidden" id="hidblnHyojiTanka_Tenpo"  value="<% cwStr(cfIIf(apblnHyojiTanka_Tenpo,1,0)) %>" />
 
 <%' 検索条件保持 '%>
 <input type="hidden" id="hiddateShiireDateFrom"  value="<% cwStr(apdateShiireDateFrom) %>" />
@@ -717,7 +819,6 @@ Sub asCreateHtml_MeisaiSearch_TableHeader()
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.22 新規作成 by 藤本
 '************************************************************************
-Const IDX_TSUKI_01             = 53
 Dim xIdx
 %>
 <tr>
@@ -744,18 +845,6 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.22 新規作成 by 藤本
 '************************************************************************
-    Const IDX_SHOKUZAI_CODE             = 13
-    Const IDX_GENZAI_TANKA              = 65
-    Const IDX_TANNI                     = 70
-    Const IDX_SHOKUZAI_NAME             = 14
-    Const IDX_KIKAKU                    = 71
-    Const IDX_KEI_KINGAKU_01            = 16
-    Const IDX_KEI_SURYO_01              = 28
-    Const IDX_HEIKIN_TANKA_01           = 40
-    Const IDX_GOUKEI_KIN                = 68
-    Const IDX_GOUKEI_SURYO              = 69
-    Const IDX_KOUSEI_HI                 = 52
-
     Dim xIdx
     Dim xRowSpan
     xRowSpan = 0
@@ -791,6 +880,7 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
             <% aplngMeisaiKingakuSum(xIdx) = aplngMeisaiKingakuSum(xIdx) + CDbl(apMeisaiDBResult.RecordTbl(IDX_KEI_KINGAKU_01 + xIdx, vIdx)) %>
         <% Next %>
         <td class="cell_field cell_right" nowrap><% cwStr(cfFormatCommaNumberTrimZero(CDbl(apMeisaiDBResult.RecordTbl(IDX_GOUKEI_KIN, vIdx)),2)) %></td>
+    　　<%'todo rowspanの削除?'%>
         <td class="cell_field cell_right" rowspan="<% cwStr(xRowSpan) %>" nowrap><% cwStr(CDbl(apMeisaiDBResult.RecordTbl(IDX_KOUSEI_HI, vIdx)) & "%") %></td>
     </tr>
     <tr>
@@ -805,6 +895,7 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
             </td>
         <% Next %>
         <td class="cell_field cell_right" nowrap><% cwStr(cfFormatCommaNumberTrimZero(CDbl(apMeisaiDBResult.RecordTbl(IDX_GOUKEI_SURYO, vIdx)),2)) %></td>
+        <%'todo rowspan削除に伴い、tdの追加'%>
     </tr>
     <tr>
     <% End If %>
@@ -818,6 +909,7 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
             </td>
         <% Next %>
         <td class="cell_field cell_right" nowrap></td>
+        <%'todo rowspan削除に伴い、tdの追加'%>
     <% End If %>
 </tr>
 <%
@@ -832,14 +924,13 @@ Sub asCreateHtml_MeisaiSearch_TableFooter()
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.22 新規作成 by 藤本
 '************************************************************************
-Const IDX_TSUKI_01             = 53
-Const IDX_MEISAI_NAME          = 67
 Dim xIdx
 %>
 <tr>
     <td style="height:25px;"></td>
 </tr>
 <tr>
+    <%'todo ここにrowspanつける?表示単価両方チェックで行が2になるときが出てくる'%>
     <td class="cell_header cell_left"><% cwStr(apMeisaiDBResult.RecordTbl(IDX_MEISAI_NAME, 0)) %>合計</td>
     <td class="cell_field cell_left" nowrap>金額</td>
     <% For xIdx = 0 to aplngMonthCnt - 1 %>
