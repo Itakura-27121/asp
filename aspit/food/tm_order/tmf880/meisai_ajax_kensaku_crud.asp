@@ -27,6 +27,7 @@
 '*  備考        : 
 '*  更新履歴    : Rev 13.12.18 新規作成 by minenaga
 '*              : Rev 23.5.11 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
+'*              : Rev 24.8.28 V2A9-1113 配送・締時間設定(臨時）更新時のエラー対応 (help-12231) by 川村
 '************************************************************************
 	'■変数宣言
 	Dim xintList				'選択データの値（企業CD）
@@ -41,10 +42,6 @@
     Dim xReqHaisoCD ''request("xHaisoCD")
     Dim xReqJuchuDate   ''request("xJuchuDate")
     Dim xReqShimetime   ''request("xShimeTime")
-    
-    Dim xReqKigyoCDList
-    Dim xReqEigyoshoCDList
-    Dim xReqTenpoCDList
     
     Dim xReqQKubun      ''request("xQKubun")    ''12:締時間解除時追加
     Dim xReqNohinBi     ''request("xNohinBi")
@@ -71,10 +68,9 @@
     Dim apListTblHaisoShimejikan()      'ワークテーブルのデータ格納用配列
     Dim xstrErrorTenpoName              'アラート作成用店舗名称
     Dim xNohinbiAdd1Day                 'アラート作成用納品日
-    Dim xIsExecuteRollBack              'ロールバック処理を実行するかのステータス  
+
     apListTblCnt = 0
     xstrErrorTenpoName = ""
-    xIsExecuteRollBack = False
 	
 	'POSTされた値を取得
 	'JavaScriptのAjax呼出時に「afAjaxSearch_EscapeSJIS」で変換した項目はobjBASPを使用する必要があります
@@ -85,10 +81,6 @@ On Error Resume Next
 	xReqEigyoshoCD  = Split(cfRequestToCStr("xEigyoshoCD"),",")
 	xReqKigyoCD     = Split(cfRequestToCStr("xKigyoCD"),",")
 	xReqTenpoCD     = Split(cfRequestToCStr("xTenpoCD"),",")
-
-    xReqEigyoshoCDList = cfRequestToCStr("xEigyoshoCD")
-    xReqKigyoCDList = cfRequestToCStr("xKigyoCD")
-    xReqTenpoCDList = cfRequestToCStr("xTenpoCD")
 
     xReqHaisoCD     = cfRequestToCStr("xHaisoCD")
     
@@ -165,6 +157,8 @@ On Error GoTo 0
 '*	引数        : 無し
 '*	備考        : true:取得OK、false:取得NG
 '*  更新履歴    : Rev 13.12.18 新規作成 by minenaga
+'*              : Rev 23.5.11  V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
+'*              : Rev 24.8.28  V2A9-1113 配送・締時間設定(臨時）更新時のエラー対応 (help-12231) by 川村
 '************************************************************************
 
 Function afUpdateKensakuData()
@@ -492,17 +486,13 @@ Function afUpdateKensakuData()
 
     'ストアドプロシージャ[PM_WM_配送締時間設定_仕入先作成]の実行
     If Not afExecuteProcedure_ShimeTime_Setting() Then
-        xIsExecuteRollBack = True
+        objConn.RollbackTrans           'ロールバック
+        apintResult = P_CON_MEISAI_KENSAKU_ERROR
+        Exit Function
     End If
-
-    If Not xIsExecuteRollBack Then
-        'ﾘｰﾄﾞﾀｲﾑと発注締時間の組み合わせを取得
-        If Not afCheckHaisoShimejikanSQL() Then
-            xIsExecuteRollBack = True
-        End If
-    End If
-
-    If xIsExecuteRollBack Then
+    
+    'ﾘｰﾄﾞﾀｲﾑと発注締時間の組み合わせを取得
+    If Not afCheckHaisoShimejikanSQL() Then
         objConn.RollbackTrans           'ロールバック
         apintResult = P_CON_LAYER_NG_DATA_ROLLBACK
     Else
@@ -526,40 +516,23 @@ Function afExecuteProcedure_ShimeTime_Setting()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 23.5.11 新規作成 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
+'*              : Rev 24.8.28 V2A9-1113 配送・締時間設定(臨時）更新時のエラー対応 (help-12231) by 川村
 '************************************************************************
     Dim xCommand
 	Dim xIdx
-    Dim xIsResetKigyo
-    Dim xIsResetEigyosho
-    Dim xIsResetTenpo
-
-    xIsResetKigyo = False
-    xIsResetEigyosho = False
-    xIsResetTenpo = False
+    Dim xKigyoList
+    Dim xEigyoshoList
+    Dim xTenpoList
 
 	afExecuteProcedure_ShimeTime_Setting = False
 
-    For xIdx = 0 to Ubound(xReqKigyoCD)
-        If xReqKigyoCD(xIdx) = "0" Then
-            xIsResetKigyo = True
-            Exit For
-        End If
-    Next
-    
-    For xIdx = 0 to Ubound(xReqEigyoshoCD)
-        If xReqEigyoshoCD(xIdx) = "0" Then
-            xIsResetEigyosho = True
-            Exit For
-        End If
-    Next
-
-    For xIdx = 0 to Ubound(xReqTenpoCD)
-        If xReqTenpoCD(xIdx) = "0" Then
-            xIsResetTenpo = True
-            Exit For
-        End If
-    Next
+    'カンマ区切りに編集
+    xKigyoList = Join(xReqKigyoCD, ",")
+    xEigyoshoList = Join(xReqEigyoshoCD, ",")
+    xTenpoList =Join(xReqTenpoCD, ",")
 	
+On Error Resume Next
+
 	Set xCommand = Server.CreateObject ("ADODB.Command")
 	
 	With xCommand
@@ -577,28 +550,36 @@ Function afExecuteProcedure_ShimeTime_Setting()
         .Parameters.Append .CreateParameter("varAspitID", 200, 1, 60, SESSION("AspitID"))	    'AspitID
         .Parameters.Append .CreateParameter("numShiiresakiCode",3,1,,aplngLogonShiiresakiCd)    '仕入先CD
         '企業CD
-        If xIsResetKigyo Then
-            .Parameters.Append .CreateParameter("varKigyoCodes", 200, 1, 1, "")
+        If UBound(xReqKigyoCD) + 1 > 0 Then
+            .Parameters.Append .CreateParameter("varKigyoCodes", 200, 1, Len(xKigyoList), xKigyoList)
         Else
-            .Parameters.Append .CreateParameter("varKigyoCodes", 200, 1, Len(xReqKigyoCDList), xReqKigyoCDList)         
+            '更新対象の企業が無い場合、空文字
+            .Parameters.Append .CreateParameter("varKigyoCodes", 200, 1, 1, "")
         End If
         '営業所CD
-        If xIsResetEigyosho Then
-            .Parameters.Append .CreateParameter("varEigyoshoCodes", 200, 1, 1, "")
+        If UBound(xReqEigyoshoCD) + 1 > 0 Then
+		    .Parameters.Append .CreateParameter("varEigyoshoCodes", 200, 1, Len(xEigyoshoList), xEigyoshoList)
         Else
-		    .Parameters.Append .CreateParameter("varEigyoshoCodes", 200, 1, Len(xReqEigyoshoCDList), xReqEigyoshoCDList)       
+            '更新対象の営業所が無い場合、空文字
+            .Parameters.Append .CreateParameter("varEigyoshoCodes", 200, 1, 1, "")
         End If
         '店舗CD 
-        If xIsResetTenpo Then
-            .Parameters.Append .CreateParameter("varTenpoCodes", 200, 1, 1, "")
+        If UBound(xReqTenpoCD) + 1 > 0 Then
+            .Parameters.Append .CreateParameter("varTenpoCodes", 200, 1, Len(xTenpoList), xTenpoList)
         Else
-            .Parameters.Append .CreateParameter("varTenpoCodes", 200, 1, Len(xReqTenpoCDList), xReqTenpoCDList)
+            '更新対象の店舗が無い場合、空文字
+            .Parameters.Append .CreateParameter("varTenpoCodes", 200, 1, 1, "")
         End If
         .Parameters.Append .CreateParameter("numHaisouPatternCode",3,1,,xReqHaisoCD)        '配送パターンCD
 		'実行
 		.Execute
-		
+
 	End With
+
+    If Err.number <> 0 Then
+        Call csOutputLogTxt(Err.number, "afExecuteProcedure_ShimeTime_Setting(meisai_ajax_kensaku_crud.asp):" & err.Description, "Error", apstrLogName)
+        Exit Function
+    End If
 	
 	Set xCommand = Nothing
 	
