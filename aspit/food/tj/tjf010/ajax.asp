@@ -844,7 +844,7 @@ On Error Resume Next
 		xSql = xSql & "   AND M_取引設定.仕入先CD = M_企業仕入先.仕入先CD"
 		xSql = xSql & "   AND M_取引設定.発注時コメント使用区分 = 1"
 		xSql = xSql & " LEFT JOIN"
-        xSql = xSql & " ( SELECT"
+		xSql = xSql & " ( SELECT"
 		If Request("EigyoshoSelector") <> "" And apintSelectEigyoshoCD = 9999 Then
 			'全ての営業所が選択されている場合は営業所CDごとのレコードは取得しない
 			xSql = xSql & " 企業CD,店舗CD,仕入先CD"
