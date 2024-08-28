@@ -844,25 +844,34 @@ On Error Resume Next
 		xSql = xSql & "   AND M_取引設定.仕入先CD = M_企業仕入先.仕入先CD"
 		xSql = xSql & "   AND M_取引設定.発注時コメント使用区分 = 1"
 		xSql = xSql & " LEFT JOIN"
-		xSql = xSql & "       (SELECT 企業CD,店舗CD,仕入先CD,営業所CD"
+        xSql = xSql & " ( SELECT"
+        If Request("EigyoshoSelector") <> "" And apintSelectEigyoshoCD = 9999 Then
+            '全ての営業所が選択されている場合は営業所CDごとのレコードは取得しない
+            xSql = xSql & " 企業CD,店舗CD,仕入先CD"
+        Else
+    		xSql = xSql & " 企業CD,店舗CD,仕入先CD,営業所CD"
+        End If
 		xSql = xSql & "       ," & afGetPdfHidukeTitle() & " FROM H_発注コメントF "
 		xSql = xSql & "				WHERE H_発注コメントF.仕入先CD = " & Session("wk_ComCD")
 		xSql = xSql & " 			AND H_発注コメントF." & afGetPdfHidukeTitle() & " BETWEEN '" & xDateFrom & "' AND '" & xDateTo & "'"
 		xSql = xSql & "				AND H_発注コメントF.締フラグ = 1"
-
 	    '発注区分対象 絞り込み
 	    xSql = xSql & asStrJyokenHacchuKbnTaisho(P_CON_TABLE_HACCHU_COMMENT)
-
-		xSql = xSql & "				GROUP BY 企業CD,店舗CD,仕入先CD,営業所CD"
+        If Request("EigyoshoSelector") <> "" And apintSelectEigyoshoCD = 9999 Then
+		    xSql = xSql & "	GROUP BY 企業CD,店舗CD,仕入先CD"
+        Else
+            xSql = xSql & "	GROUP BY 企業CD,店舗CD,仕入先CD,営業所CD"
+        End If
 		xSql = xSql & "				 ," & afGetPdfHidukeTitle() & " "
 		xSql = xSql & "		  ) AS H_発注コメントF "
 		xSql = xSql & "    ON H_発注コメントF.企業CD = M_取引設定.企業CD"
 		xSql = xSql & "   AND H_発注コメントF.店舗CD = M_店舗仕入先選択.店舗CD "
 		xSql = xSql & "   AND H_発注コメントF.仕入先CD = M_取引設定.仕入先CD"
 		xSql = xSql & "   AND H_発注コメントF." & afGetPdfHidukeTitle() & " = 日付範囲.日付"
-		If Request("EigyoshoSelector") <> "" And apintSelectEigyoshoCD <> 9999 Then
-			xSql = xSql & " AND H_発注コメントF.営業所CD = " & apintSelectEigyoshoCD
-		End If
+        If apintSelectEigyoshoCD <> 9999 Then
+            xSql = xSql & " AND H_発注コメントF.営業所CD = " & apintSelectEigyoshoCD
+        End If
+
 	end if
 	
 	'**** WHERE ****************
