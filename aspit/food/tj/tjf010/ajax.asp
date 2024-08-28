@@ -869,7 +869,13 @@ On Error Resume Next
 		xSql = xSql & "   AND H_発注コメントF.仕入先CD = M_取引設定.仕入先CD"
 		xSql = xSql & "   AND H_発注コメントF." & afGetPdfHidukeTitle() & " = 日付範囲.日付"
 		If apintSelectEigyoshoCD <> 9999 Then
-			xSql = xSql & " AND H_発注コメントF.営業所CD = " & apintSelectEigyoshoCD
+			If Request("EigyoshoSelector") = "" Then
+				'営業所セレクトボックス無し
+				xSql = xSql & " AND H_発注コメントF.営業所CD = TMP_営業所.営業所CD "
+			Else
+				'営業所セレクトボックス有り
+				xSql = xSql & " AND H_発注コメントF.営業所CD = " & apintSelectEigyoshoCD
+			End If
 		End If
 
 	end if
