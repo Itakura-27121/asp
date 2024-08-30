@@ -47,7 +47,7 @@ Response.Clear()
     aplngBaseNewOldKubun    = apRequestDataMap.GetLng("newoldkubun", 0)
     aplngBaseRecipeKubun    = apRequestDataMap.GetLng("recipekubun", 0)
     aplngBaseSubMenuCode    = apRequestDataMap.GetLng("submenukubun", 0)
-    aplngBaseZeihyojiKubun    = apRequestDataMap.GetLng("hidZeiHyojiKbn", 0)
+    aplngBaseZeihyojiKubun    = apRequestDataMap.GetLng("zeihyojiKubun", 0)
 
     apcurMasterAmount       = apRequestDataMap.GetCur("masteramount", 1)
 

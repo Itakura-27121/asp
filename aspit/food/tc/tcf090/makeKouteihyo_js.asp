@@ -1378,6 +1378,7 @@ function afErrorFocus($vObj){
 '*  引数        : 無し
 '*  備考        : 無し
 '*  更新履歴    : Rev 16.12.16 新規作成 by 八太
+'*              : Rev 24.8.9   V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
 %>
 function asRestartCreate(){
@@ -1392,6 +1393,7 @@ function asRestartCreate(){
     frmRestartTCF090.newoldkubun.value = $("#newoldkubun").val() ;
     frmRestartTCF090.recipekubun.value = $("#recipekubun").val() ;
     frmRestartTCF090.submenukubun.value = $("#submenukubun").val() ;
+    frmRestartTCF090.zeihyojiKubun.value = $("#zeihyojiKubun").val() ;
     frmRestartTCF090.submit();
 }
 
