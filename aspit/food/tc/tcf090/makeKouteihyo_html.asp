@@ -210,6 +210,7 @@ End If
     <input type="hidden" name="newoldkubun" />
     <input type="hidden" name="recipekubun" />
     <input type="hidden" name="submenukubun" />
+    <input type="hidden" name="zeihyojiKubun" />
     <%'セッションチェック用hidden項目%>
 	<%Call csSessionCheck_hiddenHtml()%>
 </form>
