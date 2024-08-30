@@ -64,6 +64,7 @@ Response.Clear()
     aplngHyojijun               = apRequestDataMap.GetLng("hidHyojijun", apRequestDataMap.GetLng("lngHyojijun",P_CON_HYOJIJUN_SHOKUZAI_CODE))
     apblnHyojiTanka_Honbu       = apRequestDataMap.GetLng("hidblnHyojiTanka_Honbu",apRequestDataMap.GetLng("blnIsCheck_HyojiTankaHonbu",1))
     apblnHyojiTanka_Tenpo       = apRequestDataMap.GetLng("hidblnHyojiTanka_Tenpo",apRequestDataMap.GetLng("blnIsCheck_HyojiTankaTenpo",1))
+    apblnHyojiTanka_Flag        = apRequestDataMap.GetStr("hidblnHyojiTanka_Flag")
     apstrWorkCreateDate         = apRequestDataMap.GetStrNullToDefault("strWorkCreateDate", cfSetDatetime())
     apstrMeisaiSelect_TenpoKeyCode = cfNulltodefault(apRequestDataMap.GetStr("strTenpoCd_Meisai"),"")
     apstrMeisaiSelect_BumonCode    = cfNulltodefault(apRequestDataMap.GetStr("strBumonCd_Meisai"),"")
@@ -717,15 +718,6 @@ Sub asCreateHtml_SearchConditionsHyojiTanka()
 '*  備考        : 
 '*  更新履歴    : Rev 24.8.27 V2A9-991 食材別推移表のCSV出力対応 by 高柳
 '************************************************************************
-'todo 2回書くの冗長だから、apblnHyojiTanka_Flagをhiddenでもらう ←svrの時なぜかここでRecordTblがnullだからhiddenで渡さなきゃダメ
-select case apstrComType
-    '本部の場合
-    case CON_HONBU
-        apblnHyojiTanka_Flag=True
-    'svrの場合
-    case CON_SV
-
-End Select
 %>
 <%If apblnHyojiTanka_Flag Then%>
 <td>
@@ -742,7 +734,7 @@ End Select
         店舗単価
     <%End If%>
 </td>
-<%End If%>
+<%End If %>
 <%
 End Sub
 

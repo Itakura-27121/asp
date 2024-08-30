@@ -554,6 +554,7 @@ function asMeisaiSearch_success(responseText, textStatus, jqXHR) {
         apMeisaiParameter.addFormDefById("hidHyojijun");
         apMeisaiParameter.addFormDefById("hidMeisaiTanni");
         apMeisaiParameter.addFormDefById("hidlngKouseihi");
+        apMeisaiParameter.addFormDefById("hidblnHyojiTanka_Flag");
         apMeisaiParameter.addFormDefById("hidblnHyojiTanka_Honbu");
         apMeisaiParameter.addFormDefById("hidblnHyojiTanka_Tenpo");
         asConsoleLog("–¾×ParameterObj‚Ì‰Šú‰»Š®—¹");

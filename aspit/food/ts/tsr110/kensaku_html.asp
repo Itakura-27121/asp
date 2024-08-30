@@ -480,10 +480,12 @@ End Select
         </label>
     </td>
 </tr>
+
 <%Else%>
-<input type="hidden" id="hidblnHyojiTanka_Honbu"  value="<% cwStr(cfIIf(apblnHyojiTanka_Honbu,1,0)) %>" />
-<input type="hidden" id="hidblnHyojiTanka_Tenpo"  value="<% cwStr(cfIIf(apblnHyojiTanka_Tenpo,1,0)) %>" />
+<input type="hidden" id="hidblnHyojiTanka_Honbu" value="<% cwStr(cfIIf(apblnHyojiTanka_Honbu,1,0)) %>" />
+<input type="hidden" id="hidblnHyojiTanka_Tenpo" value="<% cwStr(cfIIf(apblnHyojiTanka_Tenpo,1,0)) %>" />
 <%End If%>
+<input type="hidden" id="hidblnHyojiTanka_Flag" value="<% cwStr(apblnHyojiTanka_Flag) %>" />
 <%
     End Sub
 %>
