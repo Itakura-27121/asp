@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 検索画面のJavaScript
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.22 新規作成 by 藤本
+'*                Rev 24.8.27 V2A9-991 食材別推移表のCSV出力対応 by 高柳
 '************************************************************************
 
 
@@ -16,6 +17,7 @@ Sub asCreateJavascriptHtml_Kensaku()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.22 新規作成 by 藤本
+'*                Rev 24.8.27 V2A9-991 食材別推移表のCSV出力対応 by 高柳
 '************************************************************************
     
     '-----------------------------------------------------------------------------------
@@ -108,7 +110,7 @@ $(function(){
             asPreview(this);
             break;
             <%'todo　ダウンロード　thr060meisai_js.asp参考'%>
-            case "imgCmdDownload":    <%'『ダウンロード』（コマンド） '%>
+        case "imgCmdDownload":    <%'『ダウンロード』（コマンド） '%>
             <%'一番上にスクロールさせる '%>
             $(window).scrollTop(0);
 
@@ -117,7 +119,7 @@ $(function(){
                 break;
             }
 
-            <%'プレビュー実行'%>
+            <%'ダウンロード実行'%>
             asDownload(this);
             break;
         case "imgBtnSearchLayer":    <%' 『検索条件開閉ボタン』（ボタン） '%>
@@ -256,13 +258,14 @@ function afValidateInput(){
           alert("実績種別を選択してください。");
           return false;
       }
-
+    <% If apstrComType = CON_HONBU or apstrComType = CON_SV Then %>
     <%' 表示単価  全てチェック無し不可チェック '%>
     if( $("#blnIsCheck_HyojiTankaHonbu").prop("checked") == false
        && $("#blnIsCheck_HyojiTankaTenpo").prop("checked") == false){
           alert("表示単価を選択してください。");
          return false;
-        }
+    }
+    <% End If %>
     <%'コード：コードチェック・半角文字数チェック(8)・大小比較チェック '%>
     var $xObj;
     var $xObj2;
@@ -439,7 +442,7 @@ function asControlDisp_Hyojijun() {
 '*  機能概要    : 表示単価の表示制御
 '*  引数        : 無し
 '*  備考        : 無し
-'*  更新履歴    : Rev 24.8.21 新規作成 by 高柳
+'*  更新履歴    : Rev 24.8.27 V2A9-991 食材別推移表のCSV出力対応 by 高柳
 '************************************************************************
 %>
 function asControlDisp_HyojiTanka() {
@@ -551,6 +554,7 @@ function asMeisaiSearch_success(responseText, textStatus, jqXHR) {
         apMeisaiParameter.addFormDefById("hidHyojijun");
         apMeisaiParameter.addFormDefById("hidMeisaiTanni");
         apMeisaiParameter.addFormDefById("hidlngKouseihi");
+        apMeisaiParameter.addFormDefById("hidblnHyojiTanka_Flag");
         apMeisaiParameter.addFormDefById("hidblnHyojiTanka_Honbu");
         apMeisaiParameter.addFormDefById("hidblnHyojiTanka_Tenpo");
         asConsoleLog("明細ParameterObjの初期化完了");
@@ -766,11 +770,11 @@ function asPreview(vObj) {
 '*  機能概要    : csvダウンロード処理
 '*  引数        : vObj : イベント発生元オブジェクト
 '*  備考        : 無し
-'*  更新履歴    : Rev 24.8.26 新規作成 by 高柳
+'*  更新履歴    : Rev 24.8.27 V2A9-991 食材別推移表のCSV出力対応 by 高柳
 '************************************************************************
 %>
 function asDownload(vObj) {
-    location.href = "../tsr110/download.asp";
+    frmDownload_DownloadExecuteHistoryLayer.submit()
 }
 // -->
 </script>

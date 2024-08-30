@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : モジュールグローバル変数の宣言
 '*  備考        : 定数はdefault_const.asp
 '*  更新履歴    : Rev 16.2.22 新規作成 by 藤本
+'*                Rev 24.8.27 V2A9-991 食材別推移表のCSV出力対応 by 高柳
 '************************************************************************
 
 '【デバッグモードフラグ】※food/common/const.aspで定義
@@ -91,14 +92,21 @@ Dim aplngPageMove
 Dim aplngMonthCnt               '検索画面で指定された仕入日範囲の月数
 
 Dim apblnIsBumonExist          '部門が存在するかどうかの判定ﾌﾗｸﾞ
+Dim apblnIsSvrExist            'Svrがテーブルに存在するかどうかの判定ﾌﾗｸﾞ
 Dim aplngWorkRegistFirst_Jisseki '実績からワークへ登録されたタイミングを区分値で保持
 
 Dim apstrMeisaiSelect_TenpoKeyCode   '明細上部の店舗セレクトのKey値(企業CD(8ｹﾀ)+地区CD(5ｹﾀ)+店舗CD(5ｹﾀ))
 Dim apstrMeisaiSelect_BumonCode      '明細上部の部門セレクトの値
 
-Dim aplngMeisaiKingakuSum()          '明細テーブルフッター部分の金額合計変数(月01～月12)
-Dim aplngMeisaiKingakuSum_Soukei     '明細テーブルフッター部分の金額合計変数(横計分の縦計)
-Dim aplngMeisaiKingakuSum_Kouseihi   '明細テーブルフッター部分の金額合計変数(構成比計)
+Dim aplngMeisaiKingakuSum()               '明細テーブルフッター部分の金額合計変数(月01～月12)
+Dim aplngMeisaiHonbuKingakuSum()          '明細テーブルフッター部分の本部金額合計変数(月01～月12)
+Dim aplngMeisaiTenpoKingakuSum()          '明細テーブルフッター部分の店舗金額合計変数(月01～月12)
+Dim aplngMeisaiKingakuSum_Soukei          '明細テーブルフッター部分の金額合計変数(横計分の縦計)
+Dim aplngMeisaiHonbuKingakuSum_Soukei     '明細テーブルフッター部分の本部金額合計変数(横計分の縦計)
+Dim aplngMeisaiTenpoKingakuSum_Soukei     '明細テーブルフッター部分の店舗金額合計変数(横計分の縦計)
+Dim aplngMeisaiKingakuSum_Kouseihi        '明細テーブルフッター部分の金額合計変数(構成比計)
+Dim aplngMeisaiHonbuKingakuSum_Kouseihi   '明細テーブルフッター部分の本部金額合計変数(構成比計)
+Dim aplngMeisaiTenpoKingakuSum_Kouseihi   '明細テーブルフッター部分の店舗金額合計変数(構成比計)
 
 '【帳票出力用】
 Dim bHeaderAdded                'SendHTMLHeader内で使用するグローバル変数（※変数名固定）

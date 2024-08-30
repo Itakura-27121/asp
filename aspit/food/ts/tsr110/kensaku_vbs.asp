@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 検索画面のVBScript
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.22 新規作成 by 藤本
+'*                Rev 24.8.27 V2A9-991 食材別推移表のCSV出力対応 by 高柳
 '************************************************************************
 
 Sub asInitialize_Kensaku()
@@ -15,6 +16,7 @@ Sub asInitialize_Kensaku()
 '*  引数        : 無し
 '*  備考        :
 '*  更新履歴    : Rev 16.2.22 新規作成 by 藤本
+'*                Rev 24.8.27 V2A9-991 食材別推移表のCSV出力対応 by 高柳
 '************************************************************************
     
     Call csCollectOperationLog("初期表示")
@@ -39,10 +41,12 @@ Sub asInitialize_Kensaku()
     aplngHyojijun               = P_CON_HYOJIJUN_SHOKUZAI_CODE
     apblnHyojiTanka_Honbu       = True
     apblnHyojiTanka_Tenpo       = True
+    apblnHyojiTanka_Flag        = False
     apdateShiireDateFrom        = cfFormatDateYMD(DateAdd("m",-11,Now))
     apdateShiireDateTo          = cfFormatDateYMD(Now)
     aplngDisplayCount           = P_CON_MAX_COUNT_DEFAULT
     apblnIsBumonExist          = False
+    apblnIsSvrExist            = True
     
     
     '--------------------------------------------------
@@ -64,9 +68,8 @@ Sub asInitialize_Kensaku()
     Call csGetGetudo(cfSetDatetime, aplngKessanDay, aplngGatsudoFlg, apstrGatsudo)
     Call csGetGetudoDate(apstrGatsudo, aplngKessanDay, aplngGatsudoFlg, apstrKitenDay, apstrEndDay)
     
-    'svrの表示単価の利用区分を取得 todo　svrの条件分岐　
     '今のif文はDB接続できてるか確認するために仮でおいてるから変えなきゃダメ true falseもつかう？
-    If Not(afGetHyoujiTanka()) Then
+    If Not (afGetHyoujiTanka()) Then
         aplngErrorCode = P_CON_RESULT_CODE_KIGYO_MASTER_NONE
         Exit Sub
     End If
