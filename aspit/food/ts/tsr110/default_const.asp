@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*  機能概要    : 定数および、実質的に定数であるモジュールグローバル変数の宣言
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.22 新規作成 by 藤本
+'*                Rev 24.8.27 V2A9-991 食材別推移表のCSV出力対応 by 高柳
 '************************************************************************
 
 '【ポータルシステムID】
@@ -35,12 +36,10 @@ Dim apstrComType
 Dim apstrWkComType
 Dim apblnIsAspit    'Aspit管理者の場合True（年のテキスト表示判定など）
 Dim apblnIsTenpo    '店舗ユーザログインの場合True
-Dim apblnIsHonbu    '本部ユーザーログインの場合True
 apstrComType    = Trim(Session("ComType"))
 apstrWkComType  = Trim(Session("wk_ComType"))
 apblnIsAspit    = (apstrComType = CON_ASPIT)
 apblnIsTenpo    = (apstrWkComType = CON_TENPO)
-apblnIsHonbu    = (apstrWkComType = CON_HONBU)
 
 '【ログオン企業CD】
 Dim aplngLogonKigyoCd
@@ -177,15 +176,23 @@ Const P_CON_STR_STAR = "★"
 Const IDX_KIGYO_NAME                = 1
 Const IDX_SHOKUZAI_CODE             = 13
 Const IDX_SHOKUZAI_NAME             = 14
-Const IDX_KEI_KINGAKU_01            = 16
-Const IDX_KEI_SURYO_01              = 55
-Const IDX_HEIKIN_TANKA_01           = 68
-Const IDX_KOUSEI_HI                 = 107
-Const IDX_TSUKI_01                  = 108
-Const IDX_GENZAI_TANKA              = 121
-Const IDX_MEISAI_NAME               = 123
-Const IDX_GOUKEI_KIN                = 124
-Const IDX_GOUKEI_SURYO              = 125
-Const IDX_TANNI                     = 126
-Const IDX_KIKAKU                    = 127
+Const IDX_KEI_KINGAKU_01            = 18
+Const IDX_TENPO_KEI_KINGAKU_01      = 31
+Const IDX_HONBU_KEI_KINGAKU_01      = 44
+Const IDX_KEI_SURYO_01              = 57
+Const IDX_HEIKIN_TANKA_01           = 70
+Const IDX_TENPO_HEIKIN_TANKA_01     = 83
+Const IDX_HONBU_HEIKIN_TANKA_01     = 96
+Const IDX_KOUSEI_HI                 = 109
+Const IDX_TENPO_KOUSEI_HI           = 110
+Const IDX_HONBU_KOUSEI_HI           = 111
+Const IDX_TSUKI_01                  = 112
+Const IDX_GENZAI_TANKA              = 125
+Const IDX_MEISAI_NAME               = 127
+Const IDX_GOUKEI_KIN                = 128
+Const IDX_TENPO_GOUKEI_KIN          = 129
+Const IDX_HONBU_GOUKEI_KIN          = 130
+Const IDX_GOUKEI_SURYO              = 131
+Const IDX_TANNI                     = 132
+Const IDX_KIKAKU                    = 133
 %>

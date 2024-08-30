@@ -258,13 +258,14 @@ function afValidateInput(){
           alert("実績種別を選択してください。");
           return false;
       }
-
+    <% If apstrComType = CON_HONBU or apstrComType = CON_SV Then %>
     <%' 表示単価  全てチェック無し不可チェック '%>
     if( $("#blnIsCheck_HyojiTankaHonbu").prop("checked") == false
        && $("#blnIsCheck_HyojiTankaTenpo").prop("checked") == false){
           alert("表示単価を選択してください。");
          return false;
-        }
+    }
+    <% End If %>
     <%'コード：コードチェック・半角文字数チェック(8)・大小比較チェック '%>
     var $xObj;
     var $xObj2;
@@ -768,45 +769,11 @@ function asPreview(vObj) {
 '*  機能概要    : csvダウンロード処理
 '*  引数        : vObj : イベント発生元オブジェクト
 '*  備考        : 無し
-'*  更新履歴    : Rev 24.8.26 新規作成 by 高柳
+'*  更新履歴    : Rev 24.8.27 V2A9-991 食材別推移表のCSV出力対応 by 高柳
 '************************************************************************
 %>
 function asDownload(vObj) {
-    var xDataMap = apKensakuParameter.getDataMap();
-    $("#divMeisai").html("");
-    asDebugShowMap(xDataMap, "asDownload")
-    <%' Ajax実行 '%>
-    csAspitAjaxJSON({
-        name       : "asDownload"
-        ,url        : "../tsr110/download.asp"
-        ,data       : xDataMap
-        ,procid     : PROCID
-        ,success    : function(json, textStatus, jqXHR) { // 正常系処理
-            switch (json.lngResultCode) {
-                case <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>:
-                    break;
-                default:
-                    <%' エラー '%>
-                    asShowMessage(json.strResultMessage);
-                    break;
-            }
-        }
-        ,error      : function(jqXHR, textStatus, errorThrown) { // Ajaxエラー時処理
-            <%' ajaxエラー '%>
-            asShowMessage("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG) %>");
-            <%If agblnDebugMode Then%>
-            <%'エラー内容を明細部に表示 '%>
-            $("#divMeisai").html(jqXHR.responseText);
-            <%End If%>
-            <%' 検索条件入力部非表示化 '%>
-            asToggleDivKensaku(false);
-        }
-        ,complete   : function(jqXHR, textStatus) { // 共通後処理
-            <%' 検索条件入力部非表示化・ajaxWait画面非表示化 '%>
-            asToggleDivKensaku(false);
-            afAjaxWaitHide();
-        }
-    });
+    frmDownload_DownloadExecuteHistoryLayer.submit()
 }
 // -->
 </script>

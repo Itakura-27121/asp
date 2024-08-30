@@ -10,6 +10,7 @@ Sub asCreateHtml_Kensaku()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.22 新規作成 by 藤本
+'*                Rev 24.8.27 V2A9-991 食材別推移表のCSV出力対応 by 高柳
 '************************************************************************
     Dim xIdx
 %>
@@ -19,6 +20,13 @@ Sub asCreateHtml_Kensaku()
 ' 検索条件入力部
 '--------------------------------------------------
 %>
+<%'ファイルダウンロード用フォーム%>
+<form name="frmDownload_DownloadExecuteHistoryLayer" action="../tsr110/download.asp" method="post">
+    <%'セッションチェック用hidden項目%>
+    <%Call csSessionCheck_hiddenHtml()%>
+    <input type="hidden" name="strLogName" id="hidDownloadExecuteHistoryLayer_LogName" value="<% = agstrLogName %>" />
+    <input type="hidden" name="dateShiireDateFrom_Y"/>
+</form>
 <form id="frmKensaku" name="frmKensaku">
 <div id="divKensaku" class="divKensakuFrame" style="height:auto; width:800px">
     <table width="100%" class="tbl_radius tbl_shadow tbl_border">
@@ -427,20 +435,33 @@ Sub asCreateHtml_HyojiTanka()
 '*  機能概要    : 検索条件に表示単価を表示する
 '*  引数        : 無し
 '*  備考        : 
-'*  更新履歴    : Rev 24.8.26 新規作成 by 高柳
+'*  更新履歴    : Rev 24.8.27 V2A9-991 食材別推移表のCSV出力対応 by 高柳
 '************************************************************************
 
 select case apstrComType
     '本部の場合
-    case 3
-        apblnHyojiTanka_Flag=True
-    '店舗の場合表示単価店舗(いる?)
-    case 4
+    case CON_HONBU
+        apblnHyojiTanka_Flag = True
     'svrの場合
-    case 5
-        If apHyojiTankaDBResult.RecordTbl(0,0) and apHyojiTankaDBResult.RecordTbl(1,0) Then'本部単価trueの時
-            apblnHyojiTanka_Flag=True
+    case CON_SV
+        If (apblnIsSvrExist) Then
+            If apHyojiTankaDBResult.RecordTbl(0,0) and apHyojiTankaDBResult.RecordTbl(1,0) Then
+                apblnHyojiTanka_Flag = True
+            ElseIf apHyojiTankaDBResult.RecordTbl(0,0) Then
+                apblnHyojiTanka_Honbu = True
+                apblnHyojiTanka_Tenpo = False
+            Else 
+                apblnHyojiTanka_Honbu = False
+                apblnHyojiTanka_Tenpo = True
+            End If
+        Else
+            apblnHyojiTanka_Honbu = False
+            apblnHyojiTanka_Tenpo = True
         End If
+    case else
+        apblnHyojiTanka_Honbu = False
+        apblnHyojiTanka_Tenpo = False
+
 End Select
 %>
 <%If apblnHyojiTanka_Flag Then%>
@@ -459,6 +480,9 @@ End Select
         </label>
     </td>
 </tr>
+<%Else%>
+<input type="hidden" id="hidblnHyojiTanka_Honbu"  value="<% cwStr(cfIIf(apblnHyojiTanka_Honbu,1,0)) %>" />
+<input type="hidden" id="hidblnHyojiTanka_Tenpo"  value="<% cwStr(cfIIf(apblnHyojiTanka_Tenpo,1,0)) %>" />
 <%End If%>
 <%
     End Sub

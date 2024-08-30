@@ -13,6 +13,7 @@ Response.Charset = "Shift_JIS"
 '*              : ・asCreateHtml_ByShoriMode   : JavaScript定義処理の振り分けを作成
 '*              : default_framework.aspから呼び出されます
 '*  更新履歴    : Rev 16.2.22 新規作成 by 藤本
+'*                Rev 24.8.27 V2A9-991 食材別推移表のCSV出力対応 by 高柳
 '************************************************************************
 
 Sub asCreateHtml_Command()
@@ -22,6 +23,7 @@ Sub asCreateHtml_Command()
 '*  引数        : 無し
 '*  備考        : 必要があればaplngDefault_ShoriModeで判定すること
 '*  更新履歴    : Rev 16.2.22 新規作成 by 藤本
+'*                Rev 24.8.27 V2A9-991 食材別推移表のCSV出力対応 by 高柳
 '************************************************************************
 %>
 <div class="divImageBox">
