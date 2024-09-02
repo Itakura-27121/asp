@@ -25,6 +25,11 @@ Sub asCreateHtml_Kensaku()
 	<!--ダウンロード条件用hidden項目-->
 	<input type="hidden" id="hidMonthCnt" name="hidMonthCnt" value>
 	<input type="hidden" id="hidWorkCreateDate" name="hidWorkCreateDate" value>
+    <input type="hidden" id="hidJissekiKingaku" name="hidJissekiKingaku" value>
+    <input type="hidden" id="hidJissekiSuryo" name="hidJissekiSuryo" value>
+    <input type="hidden" id="hidJissekiHeikinTanka" name="hidJissekiHeikinTanka" value>
+    <input type="hidden" id="hidblnHyojiTanka_Honbu" name="hidblnHyojiTanka_Honbu" value>
+    <input type="hidden" id="hidblnHyojiTanka_Tenpo" name="hidblnHyojiTanka_Tenpo" value>
 </form>
 <form id="frmKensaku" name="frmKensaku">
 <div id="divKensaku" class="divKensakuFrame" style="height:auto; width:800px">

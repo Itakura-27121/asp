@@ -1148,6 +1148,11 @@ Sub asCreateJavascript_Download()
     $(function() {
         $("#hidMonthCnt").val("<%=aplngMonthCnt %>");
         $("#hidWorkCreateDate").val("<%=apstrWorkCreateDate %>");
+        $("#hidJissekiKingaku").val("<%=apblnJisseki_Kingaku %>");
+        $("#hidJissekiSuryo").val("<%=apblnJisseki_Suryo %>");
+        $("#hidJissekiHeikinTanka").val("<%=apblnJisseki_HeikinTanka %>");
+        $("#hidblnHyojiTanka_Honbu").val("<%=apblnHyojiTanka_Honbu %>");
+        $("#hidblnHyojiTanka_Tenpo").val("<%=apblnHyojiTanka_Tenpo %>");
         
     }
     )

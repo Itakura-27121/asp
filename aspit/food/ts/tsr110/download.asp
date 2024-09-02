@@ -33,17 +33,15 @@ Response.Charset = "Shift_JIS"
 
     aplngMonthCnt = Cint(Request("hidMonthCnt"))
     apstrWorkCreateDate = Request("hidWorkCreateDate")
-    Set apRequestDataMap = New RequestDataMap
-    apblnJisseki_Kingaku        = (apRequestDataMap.GetLng("hidblnJisseki_Kingaku",apRequestDataMap.GetLng("blnIsCheck_JissekiSyubetsuKingaku",1))=1)
-'    agstrLogName        = apRequestDataMap.GetStr("strLogName")
-'    apdateShiireDateFrom = Cstr(Request("hidDay")) & "/" & Cstr(Request("hidDay1"))
-'    apdateShiireDateTo = Cstr(Request("hidDay2")) & "/" & Cstr(Request("hidDay3"))
-'    aplngMonthCnt = DateDiff("m",apdateShiireDateFrom,apdateShiireDateTo) + 1
-'
+    apblnJisseki_Kingaku = Request("hidJissekiKingaku")
+    apblnJisseki_Suryo = Request("hidJissekiSuryo")
+    apblnJisseki_Heikintanka = Request("hidJissekiHeikintanka")
+    apblnHyojiTanka_Honbu = Request("hidblnHyojiTanka_Honbu")
+    apblnHyojiTanka_Tenpo = Request("hidblnHyojiTanka_Tenpo")
 
     
     '--------------------------------------------------
-	' DBÚ‘±
+	' DBÚ‘± todo thr060‚©‚çŽ‚Á‚Ä‚«‚½‚©‚ç‘‚«Š·‚¦‚é
 	'--------------------------------------------------
 	If cfConnectDatabase = False Then
 		Call asInitialize_Default(P_CON_ERR_CODE_ERROR_ELSE)
@@ -251,6 +249,36 @@ Response.Charset = "Shift_JIS"
     Dim xStrCsv
     Dim xHeader
     Dim xIdx
+    Dim xKingaku_Label
+    Dim xKingaku_Value
+    Dim xKingaku_Goukei
+    Dim xKingaku_Kouseihi
+    Dim xHeikinTanka_Label
+    Dim xHeikinTanka_Value
+
+    If apblnHyojiTanka_Honbu Then
+        xKingaku_Label = "–{•”‹àŠz"
+        xKingaku_Value = IDX_HONBU_KEI_KINGAKU_01
+        xKingaku_Goukei = IDX_HONBU_GOUKEI_KIN
+        xKingaku_Kouseihi = IDX_HONBU_KOUSEI_HI
+        xHeikinTanka_Label = "–{•”•½‹Ï’P‰¿"
+        xHeikinTanka_Value = IDX_HONBU_HEIKIN_TANKA_01
+    ElseIf apblnHyojiTanka_Tenpo Then
+        xKingaku_Label = "“X•Ü‹àŠz"
+        xKingaku_Value = IDX_TENPO_KEI_KINGAKU_01
+        xKingaku_Goukei = IDX_TENPO_GOUKEI_KIN
+        xKingaku_Kouseihi = IDX_TENPO_KOUSEI_HI
+        xHeikinTanka_Label = "“X•Ü•½‹Ï’P‰¿"
+        xHeikinTanka_Value = IDX_TENPO_HEIKIN_TANKA_01
+    Else
+        xKingaku_Label = "‹àŠz"
+        xKingaku_Value = IDX_KEI_KINGAKU_01
+        xKingaku_Goukei = IDX_GOUKEI_KIN
+        xKingaku_Kouseihi = IDX_KOUSEI_HI
+        xHeikinTanka_Label = "•½‹Ï’P‰¿"
+        xHeikinTanka_Value = IDX_HEIKIN_TANKA_01
+    End If
+ 
 
     'Í¯ÀÞ°‚Éî•ñ“ü—Í'
     xHeader = "Šé‹ÆCD,Šé‹Æ–¼,ŠúŠÔ,’n‹æCD,’n‹æ–¼,“X•ÜCD,“X•Ü–¼,HÞCD,Œ»Ý’P‰¿,’PˆÊ,HÞ–¼Ì(‹KŠi),ŽÀÑŽí•Ê"
@@ -273,7 +301,80 @@ Response.Charset = "Shift_JIS"
     '–¾×so—Í
     xIdx_r = 0
     Do until xIdx_r > ubound(xDataTbl,2)
-		xstrCsv = xstrCsv & xDataTbl(IDX_KIGYO_CODE,xIdx_r) & ","
+        'ŽÀÑŽí•Ê‹àŠz
+        If apblnJisseki_Kingaku Then
+            If apblnHyojiTanka_Honbu and apblnHyojiTanka_Tenpo Then
+                call asCreate()
+                xstrCsv = xstrCsv & "–{•”‹àŠz,"
+                For xIdx = 0 to aplngMonthCnt - 1
+                    xstrCsv = xstrCsv & xDataTbl(IDX_HONBU_KEI_KINGAKU_01 + xIdx ,xIdx_r) & ","
+                Next
+                xstrCsv = xstrCsv & xDataTbl(IDX_HONBU_GOUKEI_KIN,xIdx_r) & ","
+                xstrCsv = xstrCsv & xDataTbl(IDX_HONBU_KOUSEI_HI,xIdx_r) & ","
+                xstrCsv = xstrCsv & VbNewLine
+                call asCreate()
+                xstrCsv = xstrCsv & "“X•Ü‹àŠz,"
+                For xIdx = 0 to aplngMonthCnt - 1
+                    xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_KEI_KINGAKU_01 + xIdx ,xIdx_r) & ","
+                Next
+                xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_GOUKEI_KIN,xIdx_r) & ","
+                xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_KOUSEI_HI,xIdx_r) & ","
+                xstrCsv = xstrCsv & VbNewLine
+            Else
+                call asCreate()
+                xstrCsv = xstrCsv & xKingaku_Label & ","
+                For xIdx = 0 to aplngMonthCnt - 1
+                    xstrCsv = xstrCsv & xDataTbl(xKingaku_Value + xIdx ,xIdx_r) & ","
+                Next
+                xstrCsv = xstrCsv & xDataTbl(xKingaku_Goukei,xIdx_r) & ","
+                xstrCsv = xstrCsv & xDataTbl(xKingaku_Kouseihi,xIdx_r) & ","
+                xstrCsv = xstrCsv & VbNewLine
+            End If
+        End If
+        'ŽÀÑŽí•Ê”—Ê
+        If apblnJisseki_Suryo Then
+            call asCreate()
+            xstrCsv = xstrCsv & "”—Ê,"
+            For xIdx = 0 to aplngMonthCnt - 1
+                xstrCsv = xstrCsv & xDataTbl(IDX_KEI_SURYO_01 + xIdx ,xIdx_r) & ","
+            Next
+            xstrCsv = xstrCsv & VbNewLine
+        End If
+        'ŽÀÑŽí•Ê•½‹Ï’P‰¿
+        If apblnJisseki_Heikintanka Then
+            If apblnHyojiTanka_Honbu and apblnHyojiTanka_Tenpo Then
+                call asCreate()
+                xstrCsv = xstrCsv & "–{•”•½‹Ï’P‰¿,"
+                For xIdx = 0 to aplngMonthCnt - 1
+                    xstrCsv = xstrCsv & xDataTbl(IDX_HONBU_HEIKIN_TANKA_01 + xIdx ,xIdx_r) & ","
+                Next
+                xstrCsv = xstrCsv & VbNewLine
+                call asCreate()
+                xstrCsv = xstrCsv & "“X•Ü•½‹Ï’P‰¿,"
+                For xIdx = 0 to aplngMonthCnt - 1
+                    xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_HEIKIN_TANKA_01 + xIdx ,xIdx_r) & ","
+                Next
+                xstrCsv = xstrCsv & VbNewLine
+            Else
+                call asCreate()
+                xstrCsv = xstrCsv & xHeikintanka_Label & ","
+                For xIdx = 0 to aplngMonthCnt - 1
+                    xstrCsv = xstrCsv & xDataTbl(xHeikintanka_Value + xIdx ,xIdx_r) & ","
+                Next
+                xstrCsv = xstrCsv & VbNewLine
+            End If
+        End If
+        '“X•Ü‚ª•Ï‚í‚Á‚½‚Æ‚«“X•Ü‡Œv•\Ž¦
+        xIdx_r = xIdx_r + 1
+	    Response.Write xstrCsv
+	    Response.flush
+		xstrCsv=""
+    loop
+
+        
+    Response.End
+Sub asCreate()
+    	xstrCsv = xstrCsv & xDataTbl(IDX_KIGYO_CODE,xIdx_r) & ","
         xstrCsv = xstrCsv & xDataTbl(IDX_KIGYO_NAMEL,xIdx_r) & ","
         xstrCsv = xstrCsv & "‚±‚±‚ÉŠúŠÔ,"
         xstrCsv = xstrCsv & xDataTbl(IDX_CHIKU_CODE,xIdx_r) & ","
@@ -284,18 +385,20 @@ Response.Charset = "Shift_JIS"
         xstrCsv = xstrCsv & xDataTbl(IDX_GENZAI_TANKA,xIdx_r) & ","
         xstrCsv = xstrCsv & xDataTbl(IDX_TANNI,xIdx_r) & ","
         xstrCsv = xstrCsv & xDataTbl(IDX_SHOKUZAI_NAME,xIdx_r) & ","
-        If apblnJisseki_Kingaku Then
-            xstrCsv = xstrCsv & "‹àŠz,"
-        End If
-        xstrCsv = xstrCsv & VbNewLine
-        xIdx_r = xIdx_r + 1
-	    Response.Write xstrCsv
-	    Response.flush
-		xstrCsv=""
-    loop
-
-        
-    Response.End
+End Sub
+Sub asCreateTenpoGoukei()
+    	xstrCsv = xstrCsv & xDataTbl(IDX_KIGYO_CODE,xIdx_r) & ","
+        xstrCsv = xstrCsv & xDataTbl(IDX_KIGYO_NAMEL,xIdx_r) & ","
+        xstrCsv = xstrCsv & "‚±‚±‚ÉŠúŠÔ,"
+        xstrCsv = xstrCsv & xDataTbl(IDX_CHIKU_CODE,xIdx_r) & ","
+        xstrCsv = xstrCsv & xDataTbl(IDX_CHIKU_NAME,xIdx_r) & ","
+        xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_CODE,xIdx_r) & ","
+        xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_NAME,xIdx_r) & ","
+        xstrCsv = xstrCsv & ","
+        xstrCsv = xstrCsv & ","
+        xstrCsv = xstrCsv & ","
+        xstrCsv = xstrCsv & "“X•Ü‡Œv,"
+End Sub
 
 
 %>

@@ -795,22 +795,28 @@ function asMeisaiSearch_Download_CallBack(text, status) {
                 break;
             default:	// 正常終了
                 //ダウンロード・抽出条件の取得
-                var jCnt = $("#hidMonthCnt").val();
-                var jCreateDate = $("#hidWorkCreateDate").val();
-                location.href = "../tsr110/download.asp?hidMonthCnt=" + jId + "&hidWorkCreateDate=" + jDate;
+                var jMonthCnt = $("#hidMonthCnt").val();
+                var jWorkCreateDate = $("#hidWorkCreateDate").val();
+                var jKingaku = $("#hidJissekiKingaku").val();
+                var jSuryo = $("#hidJissekiSuryo").val();
+                var jHeikinTanka = $("#hidJissekiHeikinTanka").val();
+                var jHyojiTanka_Honbu = $("#hidblnHyojiTanka_Honbu").val();
+                var jHyojiTanka_Tenpo = $("#hidblnHyojiTanka_Tenpo").val();
+                location.href = "../tsr110/download.asp?hidMonthCnt=" + jMonthCnt + "&hidWorkCreateDate=" + jWorkCreateDate
+                                + "&hidJissekiKingaku=" + jKingaku + "&hidJissekiSuryo=" + jSuryo + "&hidJissekiHeikinTanka=" + jHeikinTanka
+                                + "&hidblnHyojiTanka_Honbu=" + jHyojiTanka_Honbu + "&hidblnHyojiTanka_Tenpo=" + jHyojiTanka_Tenpo ;
                 // 明細Divを表示化
                 $("#divMeisai").show();
                 break;
         }
     } else {
         // ajaxエラー
-        afShowMessage("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG) %>");
+        afShowMessage("<%= MSG_ERR001%>");
         <%If agblnDebugMode Then%>
-        <%'エラー内容を明細部に表示 '%>
-            $("#divMeisai").html(jqXHR.responseText);
+        // エラー内容をHTML表示
+		$("#divMeisai").html(text);
+        $("#divMeisai").show();
         <%End If%>
-        <%' 検索条件入力部非表示化 '%>
-        asToggleDivKensaku(false);
         }
     // 検索条件入力部非表示化
     asSetKensakuDisplay(0);
