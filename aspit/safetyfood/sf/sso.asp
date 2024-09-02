@@ -13,8 +13,8 @@
 '************************************************************************
 
     Dim agintDefault_SystemId	'システムID
-    Dim agintDefault_URL		'システム単位の遷移先URL
-    Dim agintSso_LogName		'システム単位のログ名
+    Dim agintDefault_URL        'システム単位の遷移先URL
+    Dim agintSso_LogName        'システム単位のログ名
     Dim agstrKokubuGroupType    '国分グループタイプのセッション情報保持用
 
 	'■変数セット
