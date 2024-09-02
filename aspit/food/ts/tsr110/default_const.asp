@@ -173,7 +173,13 @@ Dim P_CON_IMG_BTN_OPEN_SEARCH_LAYER
 Const P_CON_STR_STAR = "★"
 
 '【明細表示用リスト】
+Const IDX_KIGYO_CODE                = 0
 Const IDX_KIGYO_NAME                = 1
+Const IDX_KIGYO_NAMEL               = 3
+Const IDX_CHIKU_CODE                = 4
+Const IDX_CHIKU_NAME                = 5
+Const IDX_TENPO_CODE                = 6
+Const IDX_TENPO_NAME                = 7
 Const IDX_SHOKUZAI_CODE             = 13
 Const IDX_SHOKUZAI_NAME             = 14
 Const IDX_KEI_KINGAKU_01            = 18

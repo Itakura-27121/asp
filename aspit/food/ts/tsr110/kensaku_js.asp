@@ -774,8 +774,50 @@ function asPreview(vObj) {
 '************************************************************************
 %>
 function asDownload(vObj) {
-    frmDownload_DownloadExecuteHistoryLayer.submit()
+    var xDataMap = apKensakuParameter.getDataMap();
+    $("#divMeisai").load
+        (  "../tsr110/kensakuLoad_meisai.asp"
+	           , xDataMap
+	           , function(text, status) {asMeisaiSearch_Download_CallBack(text, status);}
+	            );
 }
+function asMeisaiSearch_Download_CallBack(text, status) {
+    // セッション切れチェック
+    if (!csSessionCheck_Ajax(text)) {return;}
+    // 処理結果確認
+    if (status == "success") {
+        switch (text) {
+            case 'err':	// エラー
+                afShowMessage("<%= MSG_ERR001%>");
+                break;
+            case 'data_none':	// 検索データ無し
+                afShowMessage("<%= MSG_INF007%>");
+                break;
+            default:	// 正常終了
+                //ダウンロード・抽出条件の取得
+                var jCnt = $("#hidMonthCnt").val();
+                var jCreateDate = $("#hidWorkCreateDate").val();
+                location.href = "../tsr110/download.asp?hidMonthCnt=" + jId + "&hidWorkCreateDate=" + jDate;
+                // 明細Divを表示化
+                $("#divMeisai").show();
+                break;
+        }
+    } else {
+        // ajaxエラー
+        afShowMessage("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG) %>");
+        <%If agblnDebugMode Then%>
+        <%'エラー内容を明細部に表示 '%>
+            $("#divMeisai").html(jqXHR.responseText);
+        <%End If%>
+        <%' 検索条件入力部非表示化 '%>
+        asToggleDivKensaku(false);
+        }
+    // 検索条件入力部非表示化
+    asSetKensakuDisplay(0);
+    // ajaxWait画面非表示化
+    afAjaxWaitHide();
+}
+
 // -->
 </script>
 <%
