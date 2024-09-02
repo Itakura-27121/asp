@@ -9,11 +9,13 @@
 '*  備考		:
 '*  更新履歴	: 2011/06/02 Ver 001 版数を001とする by 山村
 '*              : Rev 13.8.8   国分ｸﾞﾙｰﾌﾟ外表示対応 by tamura
+'*              : Rev 24.9.2   V2A9-1013 商品情報検索 ユーザ判定仕様の変更（s-1313）by 村山
 '************************************************************************
 
     Dim agintDefault_SystemId	'システムID
     Dim agintDefault_URL		'システム単位の遷移先URL
     Dim agintSso_LogName		'システム単位のログ名
+    Dim agstrKokubuGroupType    '国分グループタイプのセッション情報保持用
 
 	'■変数セット
     agintDefault_SystemId =	SYS_PORTAL_ID_ANSHIN	'システムID
@@ -37,6 +39,9 @@
 		Call asErrMessageHTML()
 		Response.end
 	End If
+
+    '国分グループタイプを遷移先用情報として保持
+    agstrKokubuGroupType = SESSION("KokubuGroupType")
 	
 	Call cfCloseDatabase
 
