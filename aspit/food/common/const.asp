@@ -562,8 +562,6 @@ On Error Resume Next
             'テーブルからログオン情報取得→SESSIONに設定
             Call csSessionSetLog("テーブルからログオン情報取得→SESSIONに設定", "Debug")
             Call csGetLogonInfoAndSetToSession(xstrAspitId, xstrSessionUpdate)
-            Call csSessionSetLog("拡張テーブルからログオン情報取得→SESSIONに設定", "Debug")
-            Call csGetLogonInfoASPExpansion(xstrAspitId)
         End If
         'ASPITシステム ユーザ利用動向収集
         Call csUpdateTestPageAccessCount()
@@ -583,6 +581,7 @@ End Sub
 '*              : ただし、DB接続・SQL発行・DB切断で他の共通関数を使用しない。
 '*  更新履歴    : Rev 17.11.27 No.17_034 PHPログオン対応 by 吉村
 '*              : Rev 18.3.20  SESSION("OutPdfKbn")の設定漏れ対応 by 吉村
+'*              : Rev 24.9.2   V2A9-1013 商品情報検索 ユーザ判定仕様の変更（s-1313）by 村山
 '************************************************************************
 Sub csGetLogonInfoAndSetToSession(ByVal vstrAspitId, ByVal vstrSessionUpdate)
     Const X_CON_DEVICE_IPHONE           =  20   'iPhone（＝4(スマートフォン)＋16（iOS））
@@ -707,53 +706,18 @@ On Error Resume Next
     If X_CON_DEVICE_ANDROID_TABLET = CInt(X_CON_DEVICE_ANDROID_TABLET And CInt(Session("DeviceNumber"))) Then
         Session("LogonDevice") = G_CON_ANDROID_TABLET
     End If
-    '・DB接続解放
-    xobjRS.Close
-    Set xobjRS = Nothing
-    Set xobjCommand = Nothing
-    xobjConn.Close
-    Set xobjConn = Nothing
-End Sub
 
-'************************************************************************
-'*  関数名      : Sub csGetLogonInfoASPExpansion()
-'*  機能概要    : [Z_ログオン情報_ASP拡張]のkey:valueを取得し、SESSIONに設定する
-'*  引数        : ByVal vstrAspitId : AspitID
-'*  備考        : 
-'*  更新履歴    : Rev 24.9.2   V2A9-1013 商品情報検索 ユーザ判定仕様の変更（s-1313）by 村山
-'************************************************************************
-Sub csGetLogonInfoASPExpansion(ByVal vstrAspitId)
-
-    Dim xobjConn
-    Dim xSql
-    Dim xobjCommand
-    Dim xobjParameter
-    Dim xobjRS
-On Error Resume Next
-    '・DB接続
-    Set xobjConn = CreateObject("ADODB.Connection")
-    xobjConn.Provider = "SQLOLEDB"
-    xobjConn.ConnectionString = DB_CONNECTSTRING_MSSQL
-    xobjConn.Open
-    If err <> 0 Then
-        'DB接続失敗
-        Call csSessionSetLog("DB接続失敗", "Error")
-        Exit Sub
-    End If
-
+    '・[Z_ログオン情報_ASP拡張]からセッション情報を取得
     xSql = ""
     xSql = xSql & "SELECT"
-    xSql = xSql & " [Z_ログオン情報_ASP拡張].[キー]"
-    xSql = xSql & ",[Z_ログオン情報_ASP拡張].[値]"
+    xSql = xSql & " [キー]"
+    xSql = xSql & ",[値]"
     xSql = xSql & " FROM [Z_ログオン情報_ASP拡張] WITH (NOLOCK)"
-    xSql = xSql & " WHERE EXISTS ("
-    xSql = xSql & " SELECT *"
-    xSql = xSql & " FROM [Z_ログオン情報] WITH (NOLOCK)"
     xSql = xSql & " WHERE [AspitID] = ?"
-    xSql = xSql & "   AND [有効期限日時] > GETDATE()"
-    xSql = xSql & "   AND [Z_ログオン情報_ASP拡張].[AspitID] = [Z_ログオン情報].[AspitID]"
-    xSql = xSql & " )"
 
+    Set xobjRS = Nothing
+    Set xobjCommand = Nothing
+    
     Set xobjCommand = CreateObject("ADODB.Command")
     Set xobjCommand.activeconnection = xobjConn
     xobjCommand.CommandText = xSql
@@ -768,6 +732,7 @@ On Error Resume Next
         Exit Sub
     End If
 
+    '・SESSIONに設定
     If Not xobjRS.EOF Then
         Do Until xobjRS.EOF
             SESSION(CStr(xobjRS(0))) = Trim(CStr(xobjRS(1)))
@@ -781,7 +746,6 @@ On Error Resume Next
     Set xobjCommand = Nothing
     xobjConn.Close
     Set xobjConn = Nothing
-
 End Sub
 
 '************************************************************************
