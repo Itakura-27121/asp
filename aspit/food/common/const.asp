@@ -1,4 +1,4 @@
-<!-- Rev 24.8.19 const.asp -->
+<!-- Rev 24.9.2 const.asp -->
 <%
 '**************************************************************
 '* 改修時の変更ファイル検出用
@@ -6,6 +6,7 @@
 '* @version  Rev 23.2.15  V2A9-458 請求システムID発行・紐付け機能の開発（s-1203） by 吉村
 '* @version  Rev 24.7.25  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '* @version  Rev 24.8.19  V2A9-956 ASPITシステム 画面毎の利用頻度収集機能追加の件（s-1288） by 吉村
+'* @version  Rev 24.9.2   V2A9-1013 商品情報検索 ユーザ判定仕様の変更（s-1313）by 村山
 '**************************************************************
 
 '**************************************************************
@@ -580,6 +581,7 @@ End Sub
 '*              : ただし、DB接続・SQL発行・DB切断で他の共通関数を使用しない。
 '*  更新履歴    : Rev 17.11.27 No.17_034 PHPログオン対応 by 吉村
 '*              : Rev 18.3.20  SESSION("OutPdfKbn")の設定漏れ対応 by 吉村
+'*              : Rev 24.9.2   V2A9-1013 商品情報検索 ユーザ判定仕様の変更（s-1313）by 村山
 '************************************************************************
 Sub csGetLogonInfoAndSetToSession(ByVal vstrAspitId, ByVal vstrSessionUpdate)
     Const X_CON_DEVICE_IPHONE           =  20   'iPhone（＝4(スマートフォン)＋16（iOS））
@@ -704,6 +706,40 @@ On Error Resume Next
     If X_CON_DEVICE_ANDROID_TABLET = CInt(X_CON_DEVICE_ANDROID_TABLET And CInt(Session("DeviceNumber"))) Then
         Session("LogonDevice") = G_CON_ANDROID_TABLET
     End If
+
+    '・[Z_ログオン情報_ASP拡張]からセッション情報を取得
+    xSql = ""
+    xSql = xSql & "SELECT"
+    xSql = xSql & " [キー]"
+    xSql = xSql & ",[値]"
+    xSql = xSql & " FROM [Z_ログオン情報_ASP拡張] WITH (NOLOCK)"
+    xSql = xSql & " WHERE [AspitID] = ?"
+
+    Set xobjRS = Nothing
+    Set xobjCommand = Nothing
+    
+    Set xobjCommand = CreateObject("ADODB.Command")
+    Set xobjCommand.activeconnection = xobjConn
+    xobjCommand.CommandText = xSql
+    xobjCommand.CommandType = 1 'adCmdText
+    xobjCommand.Prepared = True
+    Set xobjParameter = xobjCommand.CreateParameter("Param1", 200, 1, 60, vstrAspitId)
+    xobjCommand.Parameters.Append xobjParameter
+    Set xobjRS = xobjCommand.Execute
+    If err <> 0 Then
+        'DBエラー
+        Call csSessionSetLog("DBエラー", "Error")
+        Exit Sub
+    End If
+
+    '・SESSIONに設定
+    If Not xobjRS.EOF Then
+        Do Until xobjRS.EOF
+            SESSION(CStr(xobjRS(0))) = Trim(CStr(xobjRS(1)))
+            xobjRS.MoveNext
+        Loop
+    End If
+
     '・DB接続解放
     xobjRS.Close
     Set xobjRS = Nothing
