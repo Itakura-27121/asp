@@ -774,6 +774,10 @@ function asPreview(vObj) {
 '************************************************************************
 %>
 function asDownload(vObj) {
+    $("#divMeisai").html("");
+    $("#divMeisai").hide();
+    <%' ajaxWait画像を表示 '%>
+    afAjaxWaitShow()
     var xDataMap = apKensakuParameter.getDataMap();
     $("#divMeisai").load
         (  "../tsr110/kensakuLoad_meisai.asp"
@@ -788,10 +792,10 @@ function asMeisaiSearch_Download_CallBack(text, status) {
     if (status == "success") {
         switch (text) {
             case 'err':	// エラー
-                afShowMessage("<%= MSG_ERR001%>");
+                asShowMessage("<%= MSG_ERR001%>");
                 break;
             case 'data_none':	// 検索データ無し
-                afShowMessage("<%= MSG_INF007%>");
+                asShowMessage("<%= MSG_INF007%>");
                 break;
             default:	// 正常終了
                 //ダウンロード・抽出条件の取得
@@ -802,26 +806,28 @@ function asMeisaiSearch_Download_CallBack(text, status) {
                 var jHeikinTanka = $("#hidJissekiHeikinTanka").val();
                 var jHyojiTanka_Honbu = $("#hidblnHyojiTanka_Honbu").val();
                 var jHyojiTanka_Tenpo = $("#hidblnHyojiTanka_Tenpo").val();
+                var jDay = $("#hidDay").val();
                 location.href = "../tsr110/download.asp?hidMonthCnt=" + jMonthCnt + "&hidWorkCreateDate=" + jWorkCreateDate
                                 + "&hidJissekiKingaku=" + jKingaku + "&hidJissekiSuryo=" + jSuryo + "&hidJissekiHeikinTanka=" + jHeikinTanka
-                                + "&hidblnHyojiTanka_Honbu=" + jHyojiTanka_Honbu + "&hidblnHyojiTanka_Tenpo=" + jHyojiTanka_Tenpo ;
+                                + "&hidblnHyojiTanka_Honbu=" + jHyojiTanka_Honbu + "&hidblnHyojiTanka_Tenpo=" + jHyojiTanka_Tenpo
+                                + "&hidDay=" + jDay ;
                 // 明細Divを表示化
                 $("#divMeisai").show();
+                afAjaxWaitHide();
                 break;
         }
     } else {
         // ajaxエラー
-        afShowMessage("<%= MSG_ERR001%>");
+        asShowMessage("<%= MSG_ERR001%>");
         <%If agblnDebugMode Then%>
         // エラー内容をHTML表示
 		$("#divMeisai").html(text);
         $("#divMeisai").show();
         <%End If%>
         }
-    // 検索条件入力部非表示化
-    asSetKensakuDisplay(0);
-    // ajaxWait画面非表示化
-    afAjaxWaitHide();
+    asToggleDivKensaku(false);
+
+
 }
 
 // -->

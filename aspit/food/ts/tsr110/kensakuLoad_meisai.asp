@@ -101,14 +101,27 @@ Response.Clear()
     End If
     
     '--------------------------------------------------------
-    ' 返却データ作成 todo ダウンロードの時の分岐
+    ' 返却データ作成 todo ダウンロードの時の分岐←何で判断するの...?
     '--------------------------------------------------------
     Response.Clear()
     Response.ContentType = "text/html"
     Response.Charset = "Shift_JIS"
+
+'    todo ダウンロードの時↓したい    
+'    Select Case aplngResultCode
+'    Case G_CON_RESULT_CODE_NG
+'        Response.Write("err")
+'    Case G_CON_RESULT_CODE_NO_DATA
+'        Response.Write("data_none")
+'    Case G_CON_RESULT_CODE_SUCCESSFUL
+'        Call asCreateJavascript_Download()
+'    End Select
+'    Response.End
+
+
     If aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL Then
         Call asCreateHtml_MeisaiSearch()
-        Call asCreateJavascript_Download()
+        Call asCreateJavascript_Download()'todo 一旦ここに置く ←消す
     Else
         Call asCreateHtml_MeisaiSearch_Error()
     End If
@@ -1129,6 +1142,7 @@ Sub asCreateHtml_MeisaiSearch_Error()
     Response.Clear()
     Response.ContentType = "text/html"
     Response.Charset = "Shift_JIS"
+
 %>
 <input type="hidden" id="hidMeisaiSearchResult" value="<% cwStr(aplngResultCode) %>" />
 <%
@@ -1143,7 +1157,11 @@ Sub asCreateJavascript_Download()
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.22 新規作成 by 藤本
 '************************************************************************
-%>    
+    Dim xDate
+    xDate = Year(apdateShiireDateFrom) & "年" & Month(apdateShiireDateFrom) & "月 ～ " & Year(apdateShiireDateTo) & "年" & Month(apdateShiireDateTo) & "月"
+%>
+   <input type="hidden" id="hidblnHyojiTanka_Honbu"  value="<% cwStr(cfIIf(apblnHyojiTanka_Honbu,1,0)) %>" />
+   <input type="hidden" id="hidblnHyojiTanka_Tenpo"  value="<% cwStr(cfIIf(apblnHyojiTanka_Tenpo,1,0)) %>" />
    <script type="text/javascript">
     $(function() {
         $("#hidMonthCnt").val("<%=aplngMonthCnt %>");
@@ -1153,7 +1171,8 @@ Sub asCreateJavascript_Download()
         $("#hidJissekiHeikinTanka").val("<%=apblnJisseki_HeikinTanka %>");
         $("#hidblnHyojiTanka_Honbu").val("<%=apblnHyojiTanka_Honbu %>");
         $("#hidblnHyojiTanka_Tenpo").val("<%=apblnHyojiTanka_Tenpo %>");
-        
+        $("#hidDay").val("<%=xDate %>");
+
     }
     )
     </script>
