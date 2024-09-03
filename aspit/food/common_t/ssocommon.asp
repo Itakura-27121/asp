@@ -1,4 +1,4 @@
-<!-- Rev 24.9.2 -->
+<!-- Rev 17.11.27 -->
 <%
 '************************************************************************
 ' INCLUDE 
@@ -16,7 +16,6 @@
 '*              : Rev 15.6.22  デバイス判定対応 by 樋野
 '*              : Rev 16.12.2  No.16_058 ログオン履歴情報の改修  by 力久
 '*              : Rev 17.11.27 No.17_034 PHPログオン対応 by 吉村
-'*              : Rev 24.9.2   V2A9-1013 商品情報検索 ユーザ判定仕様の変更（s-1313）by 村山
 '************************************************************************
     '処理の一切をPHPに任せるため、単に転送する。
 %>
@@ -38,7 +37,6 @@
         <input type="hidden" name="ssoUrlKbn"       value="<% = Trim(CStr(Request("ssoUrlKbn"))) %>">
         <input type="hidden" name="ssoSystemId"     value="<% = agintDefault_SystemId %>">
         <input type="hidden" name="ssoDefaultUrl"   value="<% = agintDefault_URL %>">
-        <input type="hidden" name="ssoKokubuGroupType" value="<% = Trim(CStr(agstrKokubuGroupType)) %>">
     </form>
     <script Language="JavaScript">
         frmSso.submit();
