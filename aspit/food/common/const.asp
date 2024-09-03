@@ -562,6 +562,8 @@ On Error Resume Next
             'テーブルからログオン情報取得→SESSIONに設定
             Call csSessionSetLog("テーブルからログオン情報取得→SESSIONに設定", "Debug")
             Call csGetLogonInfoAndSetToSession(xstrAspitId, xstrSessionUpdate)
+            Call csSessionSetLog("拡張テーブルからログオン情報取得→SESSIONに設定", "Debug")
+            Call csGetLogonInfoASPExpansion(xstrAspitId)
         End If
         'ASPITシステム ユーザ利用動向収集
         Call csUpdateTestPageAccessCount()
@@ -581,7 +583,6 @@ End Sub
 '*              : ただし、DB接続・SQL発行・DB切断で他の共通関数を使用しない。
 '*  更新履歴    : Rev 17.11.27 No.17_034 PHPログオン対応 by 吉村
 '*              : Rev 18.3.20  SESSION("OutPdfKbn")の設定漏れ対応 by 吉村
-'*              : Rev 24.9.2   V2A9-1013 商品情報検索 ユーザ判定仕様の変更（s-1313）by 村山
 '************************************************************************
 Sub csGetLogonInfoAndSetToSession(ByVal vstrAspitId, ByVal vstrSessionUpdate)
     Const X_CON_DEVICE_IPHONE           =  20   'iPhone（＝4(スマートフォン)＋16（iOS））
@@ -607,7 +608,7 @@ On Error Resume Next
     '・ログオン情報取得
     xSql = ""
     xSql = xSql & "SELECT"
-    xSql = xSql & " [Z_ログオン情報].[AspitID]"
+    xSql = xSql & " [AspitID]"
     xSql = xSql & ",[Session_LogonId]"
     xSql = xSql & ",[Session_UserName]"
     xSql = xSql & ",[Session_ComType]"
@@ -630,15 +631,11 @@ On Error Resume Next
     xSql = xSql & ",[Session_WK_BrcName]"
     xSql = xSql & ",[Session_SSOLogonID]"
     xSql = xSql & ",ISNULL([M_帳票出力特殊企業].[企業CD],0) AS 帳票出力特殊企業CD"
-    xSql = xSql & ",ISNULL([Z_ログオン情報_ASP拡張].[値], '') AS [KokubuGroupType]"
     xSql = xSql & " FROM [Z_ログオン情報] WITH(NOLOCK)"
-    xSql = xSql & " LEFT JOIN [Z_ログオン情報_ASP拡張] WITH(NOLOCK)"
-    xSql = xSql & " ON [Z_ログオン情報].[AspitID] = [Z_ログオン情報_ASP拡張].[AspitID]"
-    xSql = xSql & " AND [Z_ログオン情報_ASP拡張].[キー] = 'KokubuGroupType'"    
     xSql = xSql & " LEFT JOIN [M_帳票出力特殊企業] WITH(NOLOCK)"
     xSql = xSql & " ON [M_帳票出力特殊企業].[企業区分] = [Session_WK_ComType]"
     xSql = xSql & " AND [M_帳票出力特殊企業].[企業CD] = [Session_WK_ComCD]"
-    xSql = xSql & " WHERE [Z_ログオン情報].[AspitID] = ?"
+    xSql = xSql & " WHERE [AspitID] = ?"
     xSql = xSql & " AND [有効期限日時] > GETDATE()"
     Set xobjCommand = CreateObject("ADODB.Command")
     Set xobjCommand.activeconnection = xobjConn
@@ -692,7 +689,6 @@ On Error Resume Next
     SESSION("WK_BrcName")       = Trim(Cstr(xobjRS(20)))
     SESSION("SSOLogonID")       = Trim(Cstr(xobjRS(21)))
     SESSION("OutPdfKbn")        = Trim(Cstr(xobjRS(22)))
-    SESSION("KokubuGroupType")  = Trim(Cstr(xobjRS(23)))
     SESSION("SessionUpdate")    = vstrSessionUpdate
     '以下は固定値
     Session("DB_CONNECTSTRING_MSSQL") = DB_CONNECTSTRING_MSSQL
@@ -717,6 +713,75 @@ On Error Resume Next
     Set xobjCommand = Nothing
     xobjConn.Close
     Set xobjConn = Nothing
+End Sub
+
+'************************************************************************
+'*  関数名      : Sub csGetLogonInfoASPExpansion()
+'*  機能概要    : [Z_ログオン情報_ASP拡張]のkey:valueを取得し、SESSIONに設定する
+'*  引数        : ByVal vstrAspitId : AspitID
+'*  備考        : 
+'*  更新履歴    : Rev 24.9.2   V2A9-1013 商品情報検索 ユーザ判定仕様の変更（s-1313）by 村山
+'************************************************************************
+Sub csGetLogonInfoASPExpansion(ByVal vstrAspitId)
+
+    Dim xobjConn
+    Dim xSql
+    Dim xobjCommand
+    Dim xobjParameter
+    Dim xobjRS
+On Error Resume Next
+    '・DB接続
+    Set xobjConn = CreateObject("ADODB.Connection")
+    xobjConn.Provider = "SQLOLEDB"
+    xobjConn.ConnectionString = DB_CONNECTSTRING_MSSQL
+    xobjConn.Open
+    If err <> 0 Then
+        'DB接続失敗
+        Call csSessionSetLog("DB接続失敗", "Error")
+        Exit Sub
+    End If
+
+    xSql = ""
+    xSql = xSql & "SELECT"
+    xSql = xSql & " [Z_ログオン情報_ASP拡張].[キー]"
+    xSql = xSql & ",[Z_ログオン情報_ASP拡張].[値]"
+    xSql = xSql & " FROM [Z_ログオン情報_ASP拡張] WITH (NOLOCK)"
+    xSql = xSql & " WHERE EXISTS ("
+    xSql = xSql & " SELECT *"
+    xSql = xSql & " FROM [Z_ログオン情報] WITH (NOLOCK)"
+    xSql = xSql & " WHERE [AspitID] = ?"
+    xSql = xSql & "   AND [有効期限日時] > GETDATE()"
+    xSql = xSql & "   AND [Z_ログオン情報_ASP拡張].[AspitID] = [Z_ログオン情報].[AspitID]"
+    xSql = xSql & " )"
+
+    Set xobjCommand = CreateObject("ADODB.Command")
+    Set xobjCommand.activeconnection = xobjConn
+    xobjCommand.CommandText = xSql
+    xobjCommand.CommandType = 1 'adCmdText
+    xobjCommand.Prepared = True
+    Set xobjParameter = xobjCommand.CreateParameter("Param1", 200, 1, 60, vstrAspitId)
+    xobjCommand.Parameters.Append xobjParameter
+    Set xobjRS = xobjCommand.Execute
+    If err <> 0 Then
+        'DBエラー
+        Call csSessionSetLog("DBエラー", "Error")
+        Exit Sub
+    End If
+
+    If Not xobjRS.EOF Then
+        Do Until xobjRS.EOF
+            SESSION(CStr(xobjRS(0))) = Trim(CStr(xobjRS(1)))
+            xobjRS.MoveNext
+        Loop
+    End If
+
+    '・DB接続解放
+    xobjRS.Close
+    Set xobjRS = Nothing
+    Set xobjCommand = Nothing
+    xobjConn.Close
+    Set xobjConn = Nothing
+
 End Sub
 
 '************************************************************************

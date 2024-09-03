@@ -37,6 +37,7 @@
         <input type="hidden" name="ssoUrlKbn"       value="<% = Trim(CStr(Request("ssoUrlKbn"))) %>">
         <input type="hidden" name="ssoSystemId"     value="<% = agintDefault_SystemId %>">
         <input type="hidden" name="ssoDefaultUrl"   value="<% = agintDefault_URL %>">
+        <input type="hidden" name="ssoKokubuGroupType" value="<% = Session("KokubuGroupType") %>">
     </form>
     <script Language="JavaScript">
         frmSso.submit();
