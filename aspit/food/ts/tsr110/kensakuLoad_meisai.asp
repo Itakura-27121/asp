@@ -101,13 +101,14 @@ Response.Clear()
     End If
     
     '--------------------------------------------------------
-    ' 返却データ作成
+    ' 返却データ作成 todo ダウンロードの時の分岐
     '--------------------------------------------------------
     Response.Clear()
     Response.ContentType = "text/html"
     Response.Charset = "Shift_JIS"
     If aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL Then
         Call asCreateHtml_MeisaiSearch()
+        Call asCreateJavascript_Download()
     Else
         Call asCreateHtml_MeisaiSearch_Error()
     End If
@@ -1130,6 +1131,32 @@ Sub asCreateHtml_MeisaiSearch_Error()
     Response.Charset = "Shift_JIS"
 %>
 <input type="hidden" id="hidMeisaiSearchResult" value="<% cwStr(aplngResultCode) %>" />
+<%
+End Sub
+
+
+Sub asCreateJavascript_Download()
+'************************************************************************
+'*  関数名      : Sub asCreateJavascript_Download()
+'*  機能概要    : ダウンロード用の抽出条件をhidden項目にセットする
+'*  引数        : 無し
+'*  備考        : 
+'*  更新履歴    : Rev 16.2.22 新規作成 by 藤本
+'************************************************************************
+%>    
+   <script type="text/javascript">
+    $(function() {
+        $("#hidMonthCnt").val("<%=aplngMonthCnt %>");
+        $("#hidWorkCreateDate").val("<%=apstrWorkCreateDate %>");
+        $("#hidJissekiKingaku").val("<%=apblnJisseki_Kingaku %>");
+        $("#hidJissekiSuryo").val("<%=apblnJisseki_Suryo %>");
+        $("#hidJissekiHeikinTanka").val("<%=apblnJisseki_HeikinTanka %>");
+        $("#hidblnHyojiTanka_Honbu").val("<%=apblnHyojiTanka_Honbu %>");
+        $("#hidblnHyojiTanka_Tenpo").val("<%=apblnHyojiTanka_Tenpo %>");
+        
+    }
+    )
+    </script>
 <%  
 End Sub
 %>

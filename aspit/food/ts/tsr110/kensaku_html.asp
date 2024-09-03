@@ -20,12 +20,16 @@ Sub asCreateHtml_Kensaku()
 ' 検索条件入力部
 '--------------------------------------------------
 %>
-<%'ファイルダウンロード用フォーム%>
-<form name="frmDownload_DownloadExecuteHistoryLayer" action="../tsr110/download.asp" method="post">
-    <%'セッションチェック用hidden項目%>
-    <%Call csSessionCheck_hiddenHtml()%>
-    <input type="hidden" name="strLogName" id="hidDownloadExecuteHistoryLayer_LogName" value="<% = agstrLogName %>" />
-    <input type="hidden" name="dateShiireDateFrom_Y"/>
+<%'画面リロード用フォーム%>
+<form name="frmReload" action="./kensaku_html.asp" method="POST" target="_self" onsubmit="return false">
+	<!--ダウンロード条件用hidden項目-->
+	<input type="hidden" id="hidMonthCnt" name="hidMonthCnt" value>
+	<input type="hidden" id="hidWorkCreateDate" name="hidWorkCreateDate" value>
+    <input type="hidden" id="hidJissekiKingaku" name="hidJissekiKingaku" value>
+    <input type="hidden" id="hidJissekiSuryo" name="hidJissekiSuryo" value>
+    <input type="hidden" id="hidJissekiHeikinTanka" name="hidJissekiHeikinTanka" value>
+    <input type="hidden" id="hidblnHyojiTanka_Honbu" name="hidblnHyojiTanka_Honbu" value>
+    <input type="hidden" id="hidblnHyojiTanka_Tenpo" name="hidblnHyojiTanka_Tenpo" value>
 </form>
 <form id="frmKensaku" name="frmKensaku">
 <div id="divKensaku" class="divKensakuFrame" style="height:auto; width:800px">

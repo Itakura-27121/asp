@@ -177,12 +177,18 @@ Sub asAjaxMain()
     xRowSpan = 0
     If apblnJisseki_Kingaku Then
         xRowSpan = xRowSpan + 1
+        If apblnHyojiTanka_Honbu and apblnHyojiTanka_Tenpo Then
+            xRowSpan = xRowSpan + 1
+        End If
     End If
     If apblnJisseki_Suryo Then
         xRowSpan = xRowSpan + 1
     End If
     If apblnJisseki_HeikinTanka Then
         xRowSpan = xRowSpan + 1
+        If apblnHyojiTanka_Honbu and apblnHyojiTanka_Tenpo Then
+            xRowSpan = xRowSpan + 1
+        End If
     End If
     
     '--------------------------------------------------------
@@ -196,6 +202,8 @@ Sub asAjaxMain()
     xobjSvfAccessor.AddItemAssign "実績種別_金額" , cfIIf(apblnJisseki_Kingaku,1,0)
     xobjSvfAccessor.AddItemAssign "実績種別_数量" , cfIIf(apblnJisseki_Suryo,1,0)
     xobjSvfAccessor.AddItemAssign "実績種別_平均単価" , cfIIf(apblnJisseki_HeikinTanka,1,0)
+    xobjSvfAccessor.AddItemAssign "表示単価_本部単価" , cfIIf(apblnHyojiTanka_Honbu,1,0)
+    xobjSvfAccessor.AddItemAssign "表示単価_店舗単価" , cfIIf(apblnHyojiTanka_Tenpo,1,0)
 	xobjSvfAccessor.AddItemAssign "仕入日",Year(apdateShiireDateFrom) & "年" & Month(apdateShiireDateFrom) & "月 ～ " & Year(apdateShiireDateTo) & "年" & Month(apdateShiireDateTo) & "月"
     xobjSvfAccessor.AddItemAssign "構成比条件" , cfIIf(aplngKouseihi=P_CON_KOUSEIHI_TENPO_TANNI,P_CON_STR_KOUSEIHI_TENPO,P_CON_STR_KOUSEIHI_KENSAKU)
 
