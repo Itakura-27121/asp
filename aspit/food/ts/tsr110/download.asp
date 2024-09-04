@@ -468,46 +468,46 @@ Sub asCreateGoukeiMeisai()
 '*  çXêVóöó    : Rev 24.9.3 V2A9-991 êHçﬁï êÑà⁄ï\ÇÃCSVèoóÕëŒâû by çÇñˆ
 '************************************************************************
     If apblnJisseki_Kingaku Then
-    asCreateTenpoGoukeiHeader()
-    If apblnHyojiTanka_Honbu and apblnHyojiTanka_Tenpo Then
-        xstrCsv = xstrCsv & "ñ{ïîã‡äz,"
-        For xIdx = 0 to aplngMonthCnt - 1
-            xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum(xIdx) & ","
-        Next
-        xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum_Soukei & ","
-        xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum_Kouseihi & ","
-        xstrCsv = xstrCsv & VbNewLine
         asCreateTenpoGoukeiHeader()
-        xstrCsv = xstrCsv & "ìXï‹ã‡äz,"
-        For xIdx = 0 to aplngMonthCnt - 1
-            xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum(xIdx) & ","
-        Next
-        xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum_Soukei & ","
-        xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum_Kouseihi & ","
-    ElseIf apblnHyojiTanka_Honbu Then
-        xstrCsv = xstrCsv & "ñ{ïîã‡äz,"
-        For xIdx = 0 to aplngMonthCnt - 1
-            xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum(xIdx) & ","
-        Next
-        xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum_Soukei & ","
-        xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum_Kouseihi & ","
-    ElseIf apblnHyojiTanka_Tenpo Then
-        xstrCsv = xstrCsv & "ìXï‹ã‡äz,"
-        For xIdx = 0 to aplngMonthCnt - 1
-            xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum(xIdx) & ","
-        Next
-        xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum_Soukei & ","
-        xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum_Kouseihi & ","
-    Else
-        xstrCsv = xstrCsv & "ã‡äz,"
-        For xIdx = 0 to aplngMonthCnt - 1
-            xstrCsv = xstrCsv & aplngMeisaiKingakuSum(xIdx) & ","
-        Next
-        xstrCsv = xstrCsv & aplngMeisaiKingakuSum_Soukei & ","
-        xstrCsv = xstrCsv & aplngMeisaiKingakuSum_Kouseihi & ","
-    End If
-    asClear()
-    xstrCsv = xstrCsv & VbNewLine
+        If apblnHyojiTanka_Honbu and apblnHyojiTanka_Tenpo Then
+            xstrCsv = xstrCsv & "ñ{ïîã‡äz,"
+            For xIdx = 0 to aplngMonthCnt - 1
+                xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum(xIdx) & ","
+            Next
+            xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum_Soukei & ","
+            xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum_Kouseihi & ","
+            xstrCsv = xstrCsv & VbNewLine
+            asCreateTenpoGoukeiHeader()
+            xstrCsv = xstrCsv & "ìXï‹ã‡äz,"
+            For xIdx = 0 to aplngMonthCnt - 1
+                xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum(xIdx) & ","
+            Next
+            xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum_Soukei & ","
+            xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum_Kouseihi & ","
+        ElseIf apblnHyojiTanka_Honbu Then
+            xstrCsv = xstrCsv & "ñ{ïîã‡äz,"
+            For xIdx = 0 to aplngMonthCnt - 1
+                xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum(xIdx) & ","
+            Next
+            xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum_Soukei & ","
+            xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum_Kouseihi & ","
+        ElseIf apblnHyojiTanka_Tenpo Then
+            xstrCsv = xstrCsv & "ìXï‹ã‡äz,"
+            For xIdx = 0 to aplngMonthCnt - 1
+                xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum(xIdx) & ","
+            Next
+            xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum_Soukei & ","
+            xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum_Kouseihi & ","
+        Else
+            xstrCsv = xstrCsv & "ã‡äz,"
+            For xIdx = 0 to aplngMonthCnt - 1
+                xstrCsv = xstrCsv & aplngMeisaiKingakuSum(xIdx) & ","
+            Next
+            xstrCsv = xstrCsv & aplngMeisaiKingakuSum_Soukei & ","
+            xstrCsv = xstrCsv & aplngMeisaiKingakuSum_Kouseihi & ","
+        End If
+        asClear()
+        xstrCsv = xstrCsv & VbNewLine
     End If
 End Sub
 
