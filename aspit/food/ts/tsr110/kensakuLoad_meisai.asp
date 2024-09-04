@@ -32,6 +32,7 @@ Response.Clear()
 
     aplngFcMode                 = apRequestDataMap.GetLng("idSelect_Common_Mode", 0)
     apstrSourceId               = apRequestDataMap.GetStr("strSourceId")
+    aplngDefault_ShoriMode      = apRequestDataMap.GetStr("intShoriMode")
     
     If apstrSourceId = "" Then
         apdateShiireDateFrom    = apRequestDataMap.GetStr("dateShiireDateFrom_Y") & "/" & apRequestDataMap.GetStr("dateShiireDateFrom_M")
@@ -101,27 +102,27 @@ Response.Clear()
     End If
     
     '--------------------------------------------------------
-    ' 返却データ作成 todo ダウンロードの時の分岐←何で判断するの...?
+    ' 返却データ作成
     '--------------------------------------------------------
     Response.Clear()
     Response.ContentType = "text/html"
     Response.Charset = "Shift_JIS"
 
-'    todo ダウンロードの時↓したい    
-'    Select Case aplngResultCode
-'    Case G_CON_RESULT_CODE_NG
-'        Response.Write("err")
-'    Case G_CON_RESULT_CODE_NO_DATA
-'        Response.Write("data_none")
-'    Case G_CON_RESULT_CODE_SUCCESSFUL
-'        Call asCreateJavascript_Download()
-'    End Select
-'    Response.End
-
+    '処理モードがダウンロードの時
+    If CInt(aplngDefault_ShoriMode) = P_CON_SHORI_MODE_DOWNLOAD Then
+    Select Case aplngResultCode
+    Case G_CON_RESULT_CODE_NG
+        Response.Write("err")
+    Case G_CON_RESULT_CODE_NO_DATA
+        Response.Write("data_none")
+    Case G_CON_RESULT_CODE_SUCCESSFUL
+        Call asCreateJavascript_Download()
+    End Select
+    Response.End
+    End If
 
     If aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL Then
         Call asCreateHtml_MeisaiSearch()
-        Call asCreateJavascript_Download()'todo 一旦ここに置く ←消す
     Else
         Call asCreateHtml_MeisaiSearch_Error()
     End If
@@ -1155,7 +1156,7 @@ Sub asCreateJavascript_Download()
 '*  機能概要    : ダウンロード用の抽出条件をhidden項目にセットする
 '*  引数        : 無し
 '*  備考        : 
-'*  更新履歴    : Rev 16.2.22 新規作成 by 藤本
+'*  更新履歴    : Rev 24.9.2 V2A9-991 食材別推移表のCSV出力対応 by 高柳
 '************************************************************************
     Dim xDate
     xDate = Year(apdateShiireDateFrom) & "年" & Month(apdateShiireDateFrom) & "月 ～ " & Year(apdateShiireDateTo) & "年" & Month(apdateShiireDateTo) & "月"

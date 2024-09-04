@@ -28,6 +28,7 @@ Sub asCreateHtml_Kensaku()
     <input type="hidden" id="hidJissekiKingaku" name="hidJissekiKingaku" value>
     <input type="hidden" id="hidJissekiSuryo" name="hidJissekiSuryo" value>
     <input type="hidden" id="hidJissekiHeikinTanka" name="hidJissekiHeikinTanka" value>
+    <input type="hidden" id="hidSyuturyokuTanni" name="hidSyuturyokuTanni" value>
     <input type="hidden" id="hidDay" name="hidDay" value>
 </form>
 <form id="frmKensaku" name="frmKensaku">

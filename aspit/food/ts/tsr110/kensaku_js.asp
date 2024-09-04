@@ -109,7 +109,6 @@ $(function(){
             <%'プレビュー実行'%>
             asPreview(this);
             break;
-            <%'todo　ダウンロード　thr060meisai_js.asp参考'%>
         case "imgCmdDownload":    <%'『ダウンロード』（コマンド） '%>
             <%'一番上にスクロールさせる '%>
             $(window).scrollTop(0);
@@ -779,6 +778,7 @@ function asDownload(vObj) {
     <%' ajaxWait画像を表示 '%>
     afAjaxWaitShow()
     var xDataMap = apKensakuParameter.getDataMap();
+    xDataMap["intShoriMode"] = "<% = P_CON_SHORI_MODE_DOWNLOAD %>";
     $("#divMeisai").load
         (  "../tsr110/kensakuLoad_meisai.asp"
 	           , xDataMap
@@ -807,10 +807,11 @@ function asMeisaiSearch_Download_CallBack(text, status) {
                 var jHyojiTanka_Honbu = $("#hidblnHyojiTanka_Honbu").val();
                 var jHyojiTanka_Tenpo = $("#hidblnHyojiTanka_Tenpo").val();
                 var jDay = $("#hidDay").val();
+                var jSyuturyokuTanni = $("#hidSyuturyokuTanni").val();
                 location.href = "../tsr110/download.asp?hidMonthCnt=" + jMonthCnt + "&hidWorkCreateDate=" + jWorkCreateDate
                                 + "&hidJissekiKingaku=" + jKingaku + "&hidJissekiSuryo=" + jSuryo + "&hidJissekiHeikinTanka=" + jHeikinTanka
                                 + "&hidblnHyojiTanka_Honbu=" + jHyojiTanka_Honbu + "&hidblnHyojiTanka_Tenpo=" + jHyojiTanka_Tenpo
-                                + "&hidDay=" + jDay ;
+                                + "&hidDay=" + jDay + "&hidSyuturyokuTanni=" + jSyuturyokuTanni ;
                 // 明細Divを表示化
                 $("#divMeisai").show();
                 afAjaxWaitHide();

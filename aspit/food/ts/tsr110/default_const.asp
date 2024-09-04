@@ -71,6 +71,8 @@ aplngTenpoKbn = G_CON_TENPO_KBN_ALL
 '【処理モード】
 Const P_CON_SHORI_MODE_KENSAKU    = 1    '検索画面
 
+Const P_CON_SHORI_MODE_DOWNLOAD	 = 3	'ダウンロード
+
 
 '【結果コード】
 Const P_CON_RESULT_CODE_KIGYO_MASTER_NONE           = 101       '企業マスタが登録されていません。
