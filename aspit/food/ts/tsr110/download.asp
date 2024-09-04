@@ -232,12 +232,13 @@ Response.Charset = "Shift_JIS"
 
 
 
-    If cfMkArraySearchData_Param(xSql, xParameterList, xintTempCnt, xDataTbl, "asDownload(download.asp)","tsr110", agblnDebugMode) <> SQL_SUCCESS Then
+    If cfSelectArrayData_CPT(xSql, xParameterList, xintTempCnt, xDataTbl, "asDownload(download.asp)",agstrLogName, agblnDebugMode) <> SQL_SUCCESS Then
 		Set xParameterList = Nothing
 		Response.End				
 	End If
 
     Set xParameterList = Nothing
+    Call cfCloseDatabase
 
 	'--------------------------------------------------
 	' ダウンロード処理

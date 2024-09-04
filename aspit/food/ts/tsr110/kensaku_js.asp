@@ -201,6 +201,7 @@ function asInitialize(vResetFlg) {
 '*  戻り値      : true:チェックOK、false:チェックNG
 '*  備考        : 無し
 '*  更新履歴    : Rev 16.2.22 新規作成 by 藤本
+'*              : Rev 24.9.3 V2A9-991 食材別推移表のCSV出力対応 by 高柳
 '************************************************************************
 %>
 function afValidateInput(){
