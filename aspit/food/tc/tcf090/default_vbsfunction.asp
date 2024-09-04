@@ -1451,12 +1451,32 @@ Function afGetMenuInformation()
             xSql = xSql & "  , ISNULL(CONVERT(VARCHAR, MAIN_VIEW.[原価率]), '') AS 原価率 "
         Case P_CON_KOUTEI_KUBUN_GYOTAI, P_CON_KOUTEI_KUBUN_TENPO
             xSql = xSql & "  , MAIN_VIEW.[売価] "
-            xSql = xSql & "  , CASE WHEN (? = " & G_CON_TAX_HYOJI_KUBUN_INCLUDE & "  AND メニューマスタ.[消費税区分] = 0) OR (? = " & G_CON_TAX_HYOJI_KUBUN_EXCLUDE & " AND メニューマスタ.[消費税区分] = 1) "
+            xSql = xSql & "  , CASE WHEN MAIN_VIEW.[新旧区分] = 0 "
+            xSql = xSql & "         THEN CASE WHEN (? = " & G_CON_TAX_HYOJI_KUBUN_INCLUDE & "  AND メニューマスタ.[消費税区分] = 0) OR (? = " & G_CON_TAX_HYOJI_KUBUN_EXCLUDE & " AND メニューマスタ.[消費税区分] = 1) "
             Call xParameterList.AddNumeric(aplngBaseZeihyojiKubun, 1, 0)           '税表示区分
             Call xParameterList.AddNumeric(aplngBaseZeihyojiKubun, 1, 0)           '税表示区分
-            xSql = xSql & "         THEN ROUND(MAIN_VIEW.[原価] " & afGetZeiCalculationSQL("メニューマスタ.[消費税率区分]",aplngBaseZeihyojiKubun) & ", 2) "
-            xSql = xSql & "         ELSE MAIN_VIEW.[原価] "
-            xSql = xSql & "    END AS 原価"
+            xSql = xSql & "              THEN MAIN_VIEW.[原価]"
+            If aplngBaseZeihyojiKubun = G_CON_TAX_HYOJI_KUBUN_EXCLUDE Then
+                xSql = xSql & "               - "
+            Else
+                xSql = xSql & "               + "
+            End If
+            xSql = xSql & "                   dbo.fn_金額計算_単価消費税取得(MAIN_VIEW.[原価],メニューマスタ.[消費税率区分],メニューマスタ.[消費税区分],1)"
+            xSql = xSql & "              ELSE MAIN_VIEW.[原価] "
+            xSql = xSql & "         END "
+            xSql = xSql & "     ELSE CASE WHEN (? = " & G_CON_TAX_HYOJI_KUBUN_INCLUDE & "  AND メニューマスタ.[新消費税区分] = 0) OR (? = " & G_CON_TAX_HYOJI_KUBUN_EXCLUDE & " AND メニューマスタ.[新消費税区分] = 1) "
+            Call xParameterList.AddNumeric(aplngBaseZeihyojiKubun, 1, 0)           '税表示区分
+            Call xParameterList.AddNumeric(aplngBaseZeihyojiKubun, 1, 0)           '税表示区分
+            xSql = xSql & "              THEN MAIN_VIEW.[原価]"
+            If aplngBaseZeihyojiKubun = G_CON_TAX_HYOJI_KUBUN_EXCLUDE Then
+                xSql = xSql & "               - "
+            Else
+                xSql = xSql & "               + "
+            End If
+            xSql = xSql & "                   dbo.fn_金額計算_単価消費税取得(MAIN_VIEW.[原価],メニューマスタ.[新消費税率区分],メニューマスタ.[新消費税区分],1)"
+            xSql = xSql & "              ELSE MAIN_VIEW.[原価] "
+            xSql = xSql & "          END "
+            xSql = xSql & "     END AS 原価"
             xSql = xSql & "  , MAIN_VIEW.[原価率] "
     End Select
     xSql = xSql & "  , MAIN_VIEW.[新旧区分] "
@@ -1755,10 +1775,16 @@ Function afGetRecipeListForRecipeInfo(ByVal vstrBaseDate)
     Call xParameterList.AddNumeric(apcurMasterAmount, 9, 3)               'レシピ登録量:numeric(9, 3)
 
     xSql = xSql & ",食材調理単位 "
-    xSql = xSql & ",CASE WHEN (? = " & G_CON_TAX_HYOJI_KUBUN_INCLUDE & " AND M_業者企業食材.[消費税区分]  = 0) OR (? = " & G_CON_TAX_HYOJI_KUBUN_EXCLUDE & " AND M_業者企業食材.[消費税区分] = 1) "
-    xSql = xSql & "      THEN ROUND(食材単価 " & afGetZeiCalculationSQL("M_業者企業食材.[消費税率区分]",aplngBaseZeihyojiKubun) & ", 2) "
+    xSql = xSql & ",CASE WHEN (? = " & G_CON_TAX_HYOJI_KUBUN_INCLUDE & " AND 金額計算前.[消費税区分]  = 0) OR (? = " & G_CON_TAX_HYOJI_KUBUN_EXCLUDE & " AND 金額計算前.[消費税区分] = 1) "
     Call xParameterList.AddNumeric(aplngBaseZeihyojiKubun, 1, 0)           '税表示区分
     Call xParameterList.AddNumeric(aplngBaseZeihyojiKubun, 1, 0)           '税表示区分
+    xSql = xSql & "      THEN 食材単価 "
+    If aplngBaseZeihyojiKubun = G_CON_TAX_HYOJI_KUBUN_EXCLUDE Then
+        xSql = xSql & "         - "
+    Else
+        xSql = xSql & "         + "
+    End If
+    xSql = xSql & "         dbo.fn_金額計算_単価消費税取得(食材単価,金額計算前.[消費税率区分],金額計算前.[消費税区分],1)"
     xSql = xSql & "      ELSE 食材単価"
     xSql = xSql & " END AS 食材単価"
     xSql = xSql & ",ISNULL(食材単価 * ? * 食材使用量 * 100000000 / NULLIF(食材歩留率 * ISNULL(上位半製品1歩留率,100) * ISNULL(上位半製品2歩留率,100) * ISNULL(上位半製品3歩留率,100), 0), 0) AS 食材金額"
@@ -1812,6 +1838,34 @@ Function afGetRecipeListForRecipeInfo(ByVal vstrBaseDate)
     xSql = xSql & ",100 - 上位半製品1.[廃棄率] AS 上位半製品1歩留率"
     xSql = xSql & ",100 - 上位半製品2.[廃棄率] AS 上位半製品2歩留率"
     xSql = xSql & ",100 - 上位半製品3.[廃棄率] AS 上位半製品3歩留率"
+    xSql = xSql & ",CASE WHEN [M_業者企業食材].[新消費税区分開始日] <> '9999/99/99' "
+    xSql = xSql & "      THEN CASE WHEN [M_業者企業食材].[新消費税区分開始日] <= ? "
+    Call xParameterList.AddVarchar(vstrBaseDate, 10)	'対象日
+    xSql = xSql & "                THEN [M_業者企業食材].[新消費税区分] "
+    xSql = xSql & "                ELSE [M_業者企業食材].[消費税区分] "
+    xSql = xSql & "           END "
+    xSql = xSql & "      ELSE [M_業者企業食材].[消費税区分] "
+    xSql = xSql & " END AS 消費税区分 "
+    xSql = xSql & ",(CASE WHEN [M_業者企業食材].[消費税率区分] = 1"
+    xSql = xSql & "       THEN "
+    xSql = xSql & "       (CASE WHEN [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] <= ? "
+    Call xParameterList.AddVarchar(vstrBaseDate, 10)	'対象日
+    xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[新消費税率] "
+    xSql = xSql & "             WHEN [M_ｺﾝﾄﾛｰﾙ].[旧消費税開始日] <= ? "
+    Call xParameterList.AddVarchar(vstrBaseDate, 10)	'対象日
+    xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[旧消費税率] "
+    xSql = xSql & "             ELSE 0 "
+    xSql = xSql & "        END "
+    xSql = xSql & "       ) "
+    xSql = xSql & "       ELSE "
+    xSql = xSql & "       (CASE WHEN [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] <= ? "
+    Call xParameterList.AddVarchar(vstrBaseDate, 10)	'対象日
+    xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[新軽減税率] "
+    xSql = xSql & "             ELSE [M_ｺﾝﾄﾛｰﾙ].[旧軽減税率] "
+    xSql = xSql & "        END "
+    xSql = xSql & "       ) "
+    xSql = xSql & " END "
+    xSql = xSql & ") AS 消費税率区分"
 
     'メインのVIEW（VIEW_BASE）の選定
     If aplngBaseKouteiKubun = P_CON_KOUTEI_KUBUN_HANSEIHIN Then
@@ -1834,6 +1888,13 @@ Function afGetRecipeListForRecipeInfo(ByVal vstrBaseDate)
     xSql = xSql & " LEFT JOIN [M_企業食材] AS 上位半製品3 WITH(NOLOCK)"
     xSql = xSql & " ON 上位半製品3.[企業CD] = VIEW_BASE.[企業CD]"
     xSql = xSql & " AND 上位半製品3.[企業食材CD] = VIEW_BASE.[上位半製品CD3]"
+    xSql = xSql & " LEFT JOIN [M_企業食材] WITH(NOLOCK)"
+    xSql = xSql & " ON [M_企業食材].[企業CD] = VIEW_BASE.[企業CD] "
+    xSql = xSql & " AND [M_企業食材].[企業食材CD] = VIEW_BASE.[企業食材CD] "
+    xSql = xSql & " LEFT JOIN [M_業者企業食材] WITH(NOLOCK)"
+    xSql = xSql & " ON [M_業者企業食材].[食材ID] = (CASE WHEN CONVERT(VARCHAR, GETDATE(), 111) >= [M_企業食材].[新仕入先開始日] THEN [M_企業食材].[新食材ID]  ELSE [M_企業食材].[旧食材ID] END)"
+    xSql = xSql & " INNER JOIN [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) "
+    xSql = xSql & " ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
 
     'メインのVIEW（VIEW_BASE）に対する抽出条件
     If aplngBaseKouteiKubun = P_CON_KOUTEI_KUBUN_HANSEIHIN Then
@@ -1918,15 +1979,6 @@ Function afGetRecipeListForRecipeInfo(ByVal vstrBaseDate)
     xSql = xSql & "          )) "
     xSql = xSql & "      ) "
     xSql = xSql & " ) AS 金額計算前"
-    xSql = xSql & " LEFT JOIN [M_企業食材] WITH(NOLOCK)"
-    xSql = xSql & " ON [M_企業食材].[企業CD] = 金額計算前.[企業CD] "
-    xSql = xSql & " AND [M_企業食材].[企業食材CD] = 金額計算前.[企業食材CD] "
-    xSql = xSql & " LEFT JOIN [M_業者企業食材] WITH(NOLOCK)"
-    xSql = xSql & " ON [M_業者企業食材].[企業CD] = 金額計算前.[企業CD] "
-    xSql = xSql & " AND [M_業者企業食材].[企業食材CD] = 金額計算前.[企業食材CD]"
-    xSql = xSql & " AND [M_業者企業食材].[食材ID] = (CASE WHEN CONVERT(VARCHAR, GETDATE(), 111) >= [M_企業食材].[新仕入先開始日] THEN [M_企業食材].[新食材ID]  ELSE [M_企業食材].[旧食材ID] END)"
-    xSql = xSql & " INNER JOIN [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) "
-    xSql = xSql & " ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
     xSql = xSql & ") AS 集計前"
     xSql = xSql & " GROUP BY"
     xSql = xSql & " 企業食材CD"
@@ -2462,67 +2514,4 @@ Sub asSetKoukaiStatus()
 
 End Sub
 
-function afGetZeiCalculationSQL(ByVal vZeiritsuKbn, ByVal vZeiHyojiKbn)
-'************************************************************************
-'*	ファイル名	: Sub afGetZeiCalculationSQL
-'*	版数		: 001
-'*	機能概要	: 税抜・税込計算するSQLを作成
-'*  引数        : vZeiritsuKbn ：消費税率区分
-'*              : vZeiHyojiKbn ：税表示区分
-'*  戻り値      : SQL
-'*	備考		: 
-'*  更新履歴    : Rev 24.8.9 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
-'************************************************************************
-
-Dim xSql
-
-    'SQL文	
-     xSql = "  "
-
-    If vZeiHyojiKbn = 2 Then
-        xSql = xSql & " * 100 / (100 + " & afGetZeiritsuSQL(vZeiritsuKbn) & ") "
-    Else
-        xSql = xSql & "  *  (100 + " & afGetZeiritsuSQL(vZeiritsuKbn) & ") / 100 "
-    End If
-
-    afGetZeiCalculationSQL = xSql
-
-end function
-
-function afGetZeiritsuSQL(ByVal vZeiritsuKbn)
-'************************************************************************
-'*	ファイル名	: Sub afGetZeiritsuSQL
-'*	版数		: 001
-'*	機能概要	: 税率（消費税率・軽減税率）を取得するSQLを作成
-'*  引数        : vZeiritsuKbn ：消費税率区分
-'*  戻り値      : SQL
-'*	備考		: 
-'*  更新履歴    : Rev 24.8.9 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
-'************************************************************************
-
-Dim xSql
-
-    'SQL文
-    xSql = "  "
-    xSql = xSql & " (CASE WHEN " & vZeiritsuKbn & " = 1"
-    xSql = xSql & "       THEN "
-    xSql = xSql & "       (CASE WHEN [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] <= CONVERT(VARCHAR, GETDATE(), 111) "
-    xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[新消費税率] "
-    xSql = xSql & "             WHEN [M_ｺﾝﾄﾛｰﾙ].[旧消費税開始日] <= CONVERT(VARCHAR, GETDATE(), 111) "
-    xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[旧消費税率] "
-    xSql = xSql & "             ELSE 0 "
-    xSql = xSql & "        END "
-    xSql = xSql & "       ) "
-    xSql = xSql & "       ELSE "
-    xSql = xSql & "       (CASE WHEN [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] <= CONVERT(VARCHAR, GETDATE(), 111)"
-    xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[新軽減税率] "
-    xSql = xSql & "             ELSE [M_ｺﾝﾄﾛｰﾙ].[旧軽減税率] "
-    xSql = xSql & "        END "
-    xSql = xSql & "       ) "
-    xSql = xSql & " END "
-    xSql = xSql & ") "
-
-    afGetZeiritsuSQL = xSql
-
-end function
 %>
