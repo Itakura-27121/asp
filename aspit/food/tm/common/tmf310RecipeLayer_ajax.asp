@@ -1059,7 +1059,13 @@ Function afTMF310LayerUpdateRecipeHanseihinBaika(ByVal vNewOldKbn)
     xSql = xSql & "  CASE WHEN (? = " & G_CON_TAX_HYOJI_KUBUN_INCLUDE & "  AND 計算対象.[消費税区分] = 0) OR (? = " & G_CON_TAX_HYOJI_KUBUN_EXCLUDE & " AND 計算対象.[消費税区分] = 1) "
     Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)           '税表示区分
     Call xParameterList.AddNumeric(apintZeiHyojiKbn, 1, 0)           '税表示区分
-    xSql = xSql & "         THEN ROUND(計算対象.[基本売価] " & afGetZeiCalculationSQL("計算対象.[消費税率区分]",apintZeiHyojiKbn) & ", 2) "
+    xSql = xSql & "      THEN 計算対象.[基本売価]"
+    If apintZeiHyojiKbn = G_CON_TAX_HYOJI_KUBUN_EXCLUDE Then
+        xSql = xSql & "         - "
+    Else
+        xSql = xSql & "         + "
+    End If
+    xSql = xSql & "         dbo.fn_金額計算_単価消費税取得(計算対象.[基本売価],計算対象.[消費税率区分],計算対象.[消費税区分],1)"
     xSql = xSql & "         ELSE 計算対象.[基本売価] "
     xSql = xSql & "    END "
     xSql = xSql & " ) * 計算対象.[振替単価乗算係数] + 計算対象.[振替単価加算係数]"
@@ -1080,7 +1086,23 @@ Function afTMF310LayerUpdateRecipeHanseihinBaika(ByVal vNewOldKbn)
     xSql = xSql & "           END "
     xSql = xSql & "      ELSE [M_業者企業食材].[消費税区分] "
     xSql = xSql & " END AS 消費税区分 "
-    xSql = xSql & ",[M_業者企業食材].[消費税率区分] "
+    xSql = xSql & ", (CASE WHEN [M_業者企業食材].[消費税率区分] = 1"
+    xSql = xSql & "       THEN "
+    xSql = xSql & "       (CASE WHEN [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] <= CONVERT(VARCHAR, GETDATE(), 111) "
+    xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[新消費税率] "
+    xSql = xSql & "             WHEN [M_ｺﾝﾄﾛｰﾙ].[旧消費税開始日] <= CONVERT(VARCHAR, GETDATE(), 111) "
+    xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[旧消費税率] "
+    xSql = xSql & "             ELSE 0 "
+    xSql = xSql & "        END "
+    xSql = xSql & "       ) "
+    xSql = xSql & "       ELSE "
+    xSql = xSql & "       (CASE WHEN [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] <= CONVERT(VARCHAR, GETDATE(), 111)"
+    xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[新軽減税率] "
+    xSql = xSql & "             ELSE [M_ｺﾝﾄﾛｰﾙ].[旧軽減税率] "
+    xSql = xSql & "        END "
+    xSql = xSql & "       ) "
+    xSql = xSql & "   END "
+    xSql = xSql & " ) AS 消費税率区分 "
     xSql = xSql & ",[WM_レシピ食材情報].[配送部門設定区分] "
     xSql = xSql & ",[TMP_レシピ展開_半製品].[半製品企業食材CD] "
     xSql = xSql & ",[WM_レシピ食材情報].[半製品原価] "
@@ -1257,9 +1279,7 @@ Function afTMF310LayerUpdateRecipeHanseihinBaika(ByVal vNewOldKbn)
     xSql = xSql & " ON [M_企業食材].[企業CD] = [TMP_レシピ展開_半製品].[企業CD]"
     xSql = xSql & " AND [M_企業食材].[企業食材CD] = [TMP_レシピ展開_半製品].[企業食材CD]"
     xSql = xSql & " LEFT JOIN [M_業者企業食材] WITH(NOLOCK) "
-    xSql = xSql & " ON [M_業者企業食材].[企業CD] = [TMP_レシピ展開_半製品].[企業CD] "
-    xSql = xSql & " AND [M_業者企業食材].[企業食材CD] = [TMP_レシピ展開_半製品].[企業食材CD] "
-    xSql = xSql & " AND CASE WHEN [M_企業食材].[新仕入先開始日] <= ? "
+    xSql = xSql & " ON CASE WHEN [M_企業食材].[新仕入先開始日] <= ? "
     Call xParameterList.AddVarchar(apStrTaisyoBi, 10)   '新仕入先開始日
     xSql = xSql & "          THEN [M_企業食材].[新食材ID]  "
     xSql = xSql & "          ELSE [M_企業食材].[旧食材ID]  "
@@ -1267,14 +1287,13 @@ Function afTMF310LayerUpdateRecipeHanseihinBaika(ByVal vNewOldKbn)
     xSql = xSql & " LEFT JOIN [M_配送店舗設定] WITH(NOLOCK)"
     xSql = xSql & " ON [M_配送店舗設定].[企業CD] = [WM_レシピ食材情報].[企業CD]"
     xSql = xSql & " AND [M_配送店舗設定].[店舗CD] = [WM_レシピ食材情報].[店舗CD]"
-    xSql = xSql & ""
+    xSql = xSql & " INNER JOIN [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) "
+    xSql = xSql & " ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
     xSql = xSql & " WHERE [WM_レシピ食材情報].[SESSIONID] = ?"
     xSql = xSql & " AND [WM_レシピ食材情報].[作成日時] = ?"
     xSql = xSql & " AND [WM_レシピ食材情報].[サーバー名] = ?"
     xSql = xSql & " AND [WM_レシピ食材情報].[新旧区分] = ?"
     xSql = xSql & ") AS 計算対象"
-    xSql = xSql & " INNER JOIN [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) "
-    xSql = xSql & " ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
     xSql = xSql & " GROUP BY"
     xSql = xSql & " 計算対象.[SESSIONID]"
     xSql = xSql & ",計算対象.[作成日時]"
@@ -3433,70 +3452,6 @@ Dim xSqlTanka
     xSqlTanka = xSqlTanka & "         END, 0)"
 
     afGetTankaSQL = xSqlTanka
-
-end function
-
-function afGetZeiCalculationSQL(ByVal vZeiritsuKbn, ByVal vZeiHyojiKbn)
-'************************************************************************
-'*	ファイル名	: Sub afGetZeiCalculationSQL
-'*	版数		: 001
-'*	機能概要	: 税抜・税込計算するSQLを作成
-'*  引数        : vZeiritsuKbn ：消費税率区分
-'*              : vZeiHyojiKbn ：税表示区分
-'*  戻り値      : SQL
-'*	備考		: 
-'*  更新履歴    : Rev 24.8.22  V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
-'************************************************************************
-
-Dim xSql
-
-    'SQL文	
-     xSql = "  "
-
-    If vZeiHyojiKbn = 2 Then
-        xSql = xSql & " * 100 / (100 + " & afGetZeiritsuSQL(vZeiritsuKbn) & ") "
-    Else
-        xSql = xSql & "  *  (100 + " & afGetZeiritsuSQL(vZeiritsuKbn) & ") / 100 "
-    End If
-
-    afGetZeiCalculationSQL = xSql
-
-end function
-
-function afGetZeiritsuSQL(ByVal vZeiritsuKbn)
-'************************************************************************
-'*	ファイル名	: Sub afGetZeiritsuSQL
-'*	版数		: 001
-'*	機能概要	: 税率（消費税率・軽減税率）を取得するSQLを作成
-'*  引数        : vZeiritsuKbn ：消費税率区分
-'*  戻り値      : SQL
-'*	備考		: 
-'*  更新履歴    : Rev 24.8.22  V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
-'************************************************************************
-
-Dim xSql
-
-    'SQL文
-    xSql = "  "
-    xSql = xSql & " (CASE WHEN " & vZeiritsuKbn & " = 1"
-    xSql = xSql & "       THEN "
-    xSql = xSql & "       (CASE WHEN [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] <= CONVERT(VARCHAR, GETDATE(), 111) "
-    xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[新消費税率] "
-    xSql = xSql & "             WHEN [M_ｺﾝﾄﾛｰﾙ].[旧消費税開始日] <= CONVERT(VARCHAR, GETDATE(), 111) "
-    xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[旧消費税率] "
-    xSql = xSql & "             ELSE 0 "
-    xSql = xSql & "        END "
-    xSql = xSql & "       ) "
-    xSql = xSql & "       ELSE "
-    xSql = xSql & "       (CASE WHEN [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] <= CONVERT(VARCHAR, GETDATE(), 111)"
-    xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[新軽減税率] "
-    xSql = xSql & "             ELSE [M_ｺﾝﾄﾛｰﾙ].[旧軽減税率] "
-    xSql = xSql & "        END "
-    xSql = xSql & "       ) "
-    xSql = xSql & " END "
-    xSql = xSql & ") "
-
-    afGetZeiritsuSQL = xSql
 
 end function
 
