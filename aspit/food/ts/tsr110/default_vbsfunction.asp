@@ -314,10 +314,10 @@ Function afInsertWork_MeisaiSearch_FromJisseki(ByVal vSyuyakuTanni)
         xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計金額] "
     Next
     For xIdx = 1 to 13
-        xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "店舗計金額] "
+        xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計店舗金額] "
     Next
     For xIdx = 1 to 13
-        xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "本部計金額] "
+        xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計本部金額] "
     Next
     For xIdx = 1 to 13
         xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計数量] "
@@ -326,10 +326,10 @@ Function afInsertWork_MeisaiSearch_FromJisseki(ByVal vSyuyakuTanni)
         xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計平均単価] "
     Next
     For xIdx = 1 to 13
-        xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "店舗計平均単価] "
+        xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計平均店舗単価] "
     Next
     For xIdx = 1 to 13
-        xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "本部計平均単価] "
+        xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計平均本部単価] "
     Next
     For xIdx = 1 to 13
         xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "] "
@@ -338,8 +338,8 @@ Function afInsertWork_MeisaiSearch_FromJisseki(ByVal vSyuyakuTanni)
     xSql = xSql & "  , [種別名称] "
     xSql = xSql & "  , [明細名称] "
     xSql = xSql & "  , [合計金額] "
-    xSql = xSql & "  , [店舗合計金額] "
-    xSql = xSql & "  , [本部合計金額] "
+    xSql = xSql & "  , [合計店舗金額] "
+    xSql = xSql & "  , [合計本部金額] "
     xSql = xSql & "  , [合計数量] "
     xSql = xSql & "  , [単位] "
     xSql = xSql & "  , [規格] "
@@ -373,10 +373,10 @@ Function afInsertWork_MeisaiSearch_FromJisseki(ByVal vSyuyakuTanni)
         xSql = xSql & "  , TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計金額] "
     Next
     For xIdx = 1 to 13
-        xSql = xSql & "  , TMP_実績.[月" & RIGHT("0" & xIdx,2) & "店舗計金額] "
+        xSql = xSql & "  , TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計店舗金額] "
     Next
     For xIdx = 1 to 13
-        xSql = xSql & "  , TMP_実績.[月" & RIGHT("0" & xIdx,2) & "本部計金額] "
+        xSql = xSql & "  , TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計本部金額] "
     Next
     For xIdx = 1 to 13
         xSql = xSql & "  , ROUND(TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計数量],0) "
@@ -388,16 +388,16 @@ Function afInsertWork_MeisaiSearch_FromJisseki(ByVal vSyuyakuTanni)
         xSql = xSql & "         END    AS [月" & RIGHT("0" & xIdx,2) & "計平均単価] "
     Next
     For xIdx = 1 to 13
-        xSql = xSql & "  , CASE WHEN TMP_実績.[月" & RIGHT("0" & xIdx,2) & "店舗計金額] <> 0 AND TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計数量] <> 0"
+        xSql = xSql & "  , CASE WHEN TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計店舗金額] <> 0 AND TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計数量] <> 0"
         xSql = xSql & "         THEN ROUND(TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計金額] / TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計数量],0) "
         xSql = xSql & "         ELSE 0 "
-        xSql = xSql & "         END    AS [月" & RIGHT("0" & xIdx,2) & "店舗計平均単価] "
+        xSql = xSql & "         END    AS [月" & RIGHT("0" & xIdx,2) & "計平均店舗単価] "
     Next
     For xIdx = 1 to 13
-        xSql = xSql & "  , CASE WHEN TMP_実績.[月" & RIGHT("0" & xIdx,2) & "本部計金額] <> 0 AND TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計数量] <> 0"
+        xSql = xSql & "  , CASE WHEN TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計本部金額] <> 0 AND TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計数量] <> 0"
         xSql = xSql & "         THEN ROUND(TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計金額] / TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計数量],0) "
         xSql = xSql & "         ELSE 0 "
-        xSql = xSql & "         END    AS [月" & RIGHT("0" & xIdx,2) & "本部計平均単価] "
+        xSql = xSql & "         END    AS [月" & RIGHT("0" & xIdx,2) & "計平均本部単価] "
     Next
     For xIdx = 1 to 13
         xSql = xSql & "  , TMP_実績.[月" & RIGHT("0" & xIdx,2) & "] "
@@ -419,15 +419,15 @@ Function afInsertWork_MeisaiSearch_FromJisseki(ByVal vSyuyakuTanni)
     xSql = xSql & "  , "
     For xIdx = 1 to 13
         xSql = xSql & cfIIf( xIdx <> 1 ," + ","")
-        xSql = xSql & "  TMP_実績.[月" & RIGHT("0" & xIdx,2) & "店舗計金額] "
+        xSql = xSql & "  TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計店舗金額] "
     Next
-    xSql = xSql & " AS [店舗合計金額] "
+    xSql = xSql & " AS [合計店舗金額] "
     xSql = xSql & "  , "
     For xIdx = 1 to 13
         xSql = xSql & cfIIf( xIdx <> 1 ," + ","")
-        xSql = xSql & "  TMP_実績.[月" & RIGHT("0" & xIdx,2) & "本部計金額] "
+        xSql = xSql & "  TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計本部金額] "
     Next
-    xSql = xSql & " AS [本部合計金額] "
+    xSql = xSql & " AS [合計本部金額] "
     xSql = xSql & "  , "
     For xIdx = 1 to 13
         xSql = xSql & cfIIf( xIdx <> 1 ," + ","")
@@ -480,10 +480,10 @@ Function afInsertWork_MeisaiSearch_FromJisseki(ByVal vSyuyakuTanni)
         xSql = xSql & ",SUM(仕入月次実績集約.月" & RIGHT("0" & xIdx,2) & "仕入実績金額) AS 月" & RIGHT("0" & xIdx,2) & "計金額 "
     Next
     For xIdx = 1 to 13
-        xSql = xSql & ",SUM(仕入月次実績集約.月" & RIGHT("0" & xIdx,2) & "店舗仕入実績金額) AS 月" & RIGHT("0" & xIdx,2) & "店舗計金額 "
+        xSql = xSql & ",SUM(仕入月次実績集約.月" & RIGHT("0" & xIdx,2) & "店舗仕入実績金額) AS 月" & RIGHT("0" & xIdx,2) & "計店舗金額 "
     Next
     For xIdx = 1 to 13
-        xSql = xSql & ",SUM(仕入月次実績集約.月" & RIGHT("0" & xIdx,2) & "本部仕入実績金額) AS 月" & RIGHT("0" & xIdx,2) & "本部計金額 "
+        xSql = xSql & ",SUM(仕入月次実績集約.月" & RIGHT("0" & xIdx,2) & "本部仕入実績金額) AS 月" & RIGHT("0" & xIdx,2) & "計本部金額 "
     Next
     For xIdx = 1 to 13
         xSql = xSql & ",SUM(仕入月次実績集約.月" & RIGHT("0" & xIdx,2) & "仕入実績数量) AS 月" & RIGHT("0" & xIdx,2) & "計数量 "
@@ -998,10 +998,10 @@ Function afInsertWork_MeisaiSearch_FromWkTbl(ByVal vSyuyakuTanni)
         xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計金額] "
     Next
     For xIdx = 1 to 13
-        xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "店舗計金額] "
+        xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計店舗金額] "
     Next
     For xIdx = 1 to 13
-        xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "本部計金額] "
+        xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計本部金額] "
     Next
     For xIdx = 1 to 13
         xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計数量] "
@@ -1010,10 +1010,10 @@ Function afInsertWork_MeisaiSearch_FromWkTbl(ByVal vSyuyakuTanni)
         xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計平均単価] "
     Next
     For xIdx = 1 to 13
-        xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "店舗計平均単価] "
+        xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計平均店舗単価] "
     Next
     For xIdx = 1 to 13
-        xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "本部計平均単価] "
+        xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計平均本部単価] "
     Next
     For xIdx = 1 to 13
         xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "] "
@@ -1022,8 +1022,8 @@ Function afInsertWork_MeisaiSearch_FromWkTbl(ByVal vSyuyakuTanni)
     xSql = xSql & "  , [種別名称] "
     xSql = xSql & "  , [明細名称] "
     xSql = xSql & "  , [合計金額] "
-    xSql = xSql & "  , [店舗合計金額] "
-    xSql = xSql & "  , [本部合計金額] "
+    xSql = xSql & "  , [合計店舗金額] "
+    xSql = xSql & "  , [合計本部金額] "
     xSql = xSql & "  , [合計数量] "
     xSql = xSql & "  , [単位] "
     xSql = xSql & "  , [規格] "
@@ -1109,10 +1109,10 @@ Function afInsertWork_MeisaiSearch_FromWkTbl(ByVal vSyuyakuTanni)
         xSql = xSql & "  , SUM([SVS_食材別仕入高推移_2016].[月" & RIGHT("0" & xIdx,2) & "計金額]) "
     Next
     For xIdx = 1 to 13
-        xSql = xSql & "  , SUM([SVS_食材別仕入高推移_2016].[月" & RIGHT("0" & xIdx,2) & "店舗計金額]) "
+        xSql = xSql & "  , SUM([SVS_食材別仕入高推移_2016].[月" & RIGHT("0" & xIdx,2) & "計店舗金額]) "
     Next
     For xIdx = 1 to 13
-        xSql = xSql & "  , SUM([SVS_食材別仕入高推移_2016].[月" & RIGHT("0" & xIdx,2) & "本部計金額]) "
+        xSql = xSql & "  , SUM([SVS_食材別仕入高推移_2016].[月" & RIGHT("0" & xIdx,2) & "計本部金額]) "
     Next
     For xIdx = 1 to 13
         xSql = xSql & "  , SUM([SVS_食材別仕入高推移_2016].[月" & RIGHT("0" & xIdx,2) & "計数量]) "
@@ -1124,14 +1124,14 @@ Function afInsertWork_MeisaiSearch_FromWkTbl(ByVal vSyuyakuTanni)
         xSql = xSql & "         END    AS [月" & RIGHT("0" & xIdx,2) & "計平均単価] "
     Next
     For xIdx = 1 to 13
-        xSql = xSql & "  , CASE WHEN SUM(SVS_食材別仕入高推移_2016.[月" & RIGHT("0" & xIdx,2) & "店舗計金額]) <> 0 AND SUM(SVS_食材別仕入高推移_2016.[月" & RIGHT("0" & xIdx,2) & "計数量]) <> 0"
-        xSql = xSql & "         THEN ROUND(SUM(SVS_食材別仕入高推移_2016.[月" & RIGHT("0" & xIdx,2) & "店舗計金額]) / SUM(SVS_食材別仕入高推移_2016.[月" & RIGHT("0" & xIdx,2) & "計数量]),0) "
+        xSql = xSql & "  , CASE WHEN SUM(SVS_食材別仕入高推移_2016.[月" & RIGHT("0" & xIdx,2) & "計店舗金額]) <> 0 AND SUM(SVS_食材別仕入高推移_2016.[月" & RIGHT("0" & xIdx,2) & "計数量]) <> 0"
+        xSql = xSql & "         THEN ROUND(SUM(SVS_食材別仕入高推移_2016.[月" & RIGHT("0" & xIdx,2) & "計店舗金額]) / SUM(SVS_食材別仕入高推移_2016.[月" & RIGHT("0" & xIdx,2) & "計数量]),0) "
         xSql = xSql & "         ELSE 0 "
         xSql = xSql & "         END    AS [月" & RIGHT("0" & xIdx,2) & "計平均単価] "
     Next
     For xIdx = 1 to 13
-        xSql = xSql & "  , CASE WHEN SUM(SVS_食材別仕入高推移_2016.[月" & RIGHT("0" & xIdx,2) & "本部計金額]) <> 0 AND SUM(SVS_食材別仕入高推移_2016.[月" & RIGHT("0" & xIdx,2) & "計数量]) <> 0"
-        xSql = xSql & "         THEN ROUND(SUM(SVS_食材別仕入高推移_2016.[月" & RIGHT("0" & xIdx,2) & "本部計金額]) / SUM(SVS_食材別仕入高推移_2016.[月" & RIGHT("0" & xIdx,2) & "計数量]),0) "
+        xSql = xSql & "  , CASE WHEN SUM(SVS_食材別仕入高推移_2016.[月" & RIGHT("0" & xIdx,2) & "計本部金額]) <> 0 AND SUM(SVS_食材別仕入高推移_2016.[月" & RIGHT("0" & xIdx,2) & "計数量]) <> 0"
+        xSql = xSql & "         THEN ROUND(SUM(SVS_食材別仕入高推移_2016.[月" & RIGHT("0" & xIdx,2) & "計本部金額]) / SUM(SVS_食材別仕入高推移_2016.[月" & RIGHT("0" & xIdx,2) & "計数量]),0) "
         xSql = xSql & "         ELSE 0 "
         xSql = xSql & "         END    AS [月" & RIGHT("0" & xIdx,2) & "計平均単価] "
     Next
@@ -1157,8 +1157,8 @@ Function afInsertWork_MeisaiSearch_FromWkTbl(ByVal vSyuyakuTanni)
         xSql = xSql & "  , '総' AS [明細名称] "
     End Select
     xSql = xSql & "  , SUM([SVS_食材別仕入高推移_2016].[合計金額]) "
-    xSql = xSql & "  , SUM([SVS_食材別仕入高推移_2016].[店舗合計金額]) "
-    xSql = xSql & "  , SUM([SVS_食材別仕入高推移_2016].[本部合計金額]) "
+    xSql = xSql & "  , SUM([SVS_食材別仕入高推移_2016].[合計店舗金額]) "
+    xSql = xSql & "  , SUM([SVS_食材別仕入高推移_2016].[合計本部金額]) "
     xSql = xSql & "  , SUM([SVS_食材別仕入高推移_2016].[合計数量]) "
     xSql = xSql & "  , MAX([SVS_食材別仕入高推移_2016].[単位]) AS 単位 "
     xSql = xSql & "  , MAX([SVS_食材別仕入高推移_2016].[規格]) AS 規格 "
