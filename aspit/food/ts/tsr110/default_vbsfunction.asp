@@ -1400,7 +1400,6 @@ Function afGetHyoujiTanka()
     xSql = xSql & "   AND [利用者区分] = ?"
     Call xParameterList.AddNumeric(5,10,0) '利用者区分, numeric(10,0)
     xSql = xSql & "   AND [ﾕｰｻﾞID] = ?"
-    'todo ログインユーザーIDを入れる
     Call xParameterList.AddVarchar(apstrLogonUserId, 8) 'ﾕｰｻﾞID, varchar(8)
 
 
@@ -1409,7 +1408,6 @@ Function afGetHyoujiTanka()
     Select Case apHyojiTankaDBResult.Code
     Case SQL_SUCCESS
     Case SQL_DATA_NONE
-    'TODO: データ無し時の処理を記載
         apblnIsSvrExist = False
     Case Else
         'SQL_NG

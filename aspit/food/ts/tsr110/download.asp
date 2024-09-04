@@ -7,33 +7,38 @@ Response.Charset = "Shift_JIS"
 %>
 <!--#INCLUDE FILE="../tsr110/include_ajax.asp"-->
 
-
-
-
-<!--▼エラー表示用-->
-
-
-
 <% '--------------------------------------------------------
     ' セッションチェック
     '--------------------------------------------------------
     If Not cfValidateSessionConnection() Then
         Err.Raise 9999, , "Session Timeout"
     End If
-    
+
     '--------------------------------------------------------
-    ' POSTされた値を取得
-    '--------------------------------------------------------
+    ' 変数宣言
+    '-------------------------------------------------------- 
     Dim xSql
     Dim xParameterList
     Dim xDataTbl()
     Dim xintTempCnt
     Dim xIdx_r
-    Dim xIdx_c
     Dim xDay
+    Dim xstrCsv
+    Dim xHeader
+    Dim xIdx
+    Dim xTenpoCd
+    Dim xTenpoName
+    Dim xHeikinTanka_Label
+    Dim xHeikinTanka_Value
+
+    '--------------------------------------------------------
+    ' POSTされた値を取得
+    '--------------------------------------------------------
+
 
     aplngMonthCnt = Cint(Request("hidMonthCnt"))
     apstrWorkCreateDate = Request("hidWorkCreateDate")
+    aplngSyutsuryokuTanni = Request("hidSyuturyokuTanni")
     apblnJisseki_Kingaku = Request("hidJissekiKingaku")
     apblnJisseki_Suryo = Request("hidJissekiSuryo")
     apblnJisseki_Heikintanka = Request("hidJissekiHeikintanka")
@@ -42,23 +47,15 @@ Response.Charset = "Shift_JIS"
     xDay = Request("hidDay")
     
     '--------------------------------------------------
-	' DB接続 todo thr060から持ってきたから書き換える
+	' DB接続
 	'--------------------------------------------------
-	If cfConnectDatabase = False Then
-		Call asInitialize_Default(P_CON_ERR_CODE_ERROR_ELSE)
-		Response.End
-	End If
+	Call cfConnectDatabase
 
     '--------------------------------------------------
 	' ダウンロード用データ抽出
 	'--------------------------------------------------
     Set xParameterList = New ParameterList
 
-'    xSql = " SELECT 企業CD,企業名称L,地区CD,地区名,店舗CD,店舗名,食材CD,単価,単位,食材名称" 
-'    xSql = xSql & " FROM SVS_食材別仕入高推移_2016"
-'    xSql = xSql & " WHERE [SESSIONID] = " & Session.SessionID
-'    xSql = xSql & "   AND [作成日時] = '" & apstrWorkCreateDate & "'"
-'    xSql = xSql & "   AND [ｻｰﾊﾞｰ名] = '" & cfGetServerName() & "'"
     xSql = ""
     xSql = xSql & "SELECT "
     xSql = xSql & "    [企業CD] "         '0
@@ -92,32 +89,32 @@ Response.Charset = "Shift_JIS"
     xSql = xSql & "  , [月11計金額] "
     xSql = xSql & "  , [月12計金額] "
     xSql = xSql & "  , [月13計金額] "     '30
-    xSql = xSql & "  , [月01店舗計金額] "
-    xSql = xSql & "  , [月02店舗計金額] "
-    xSql = xSql & "  , [月03店舗計金額] "
-    xSql = xSql & "  , [月04店舗計金額] "
-    xSql = xSql & "  , [月05店舗計金額] "     
-    xSql = xSql & "  , [月06店舗計金額] "
-    xSql = xSql & "  , [月07店舗計金額] "
-    xSql = xSql & "  , [月08店舗計金額] "
-    xSql = xSql & "  , [月09店舗計金額] "
-    xSql = xSql & "  , [月10店舗計金額] " '40
-    xSql = xSql & "  , [月11店舗計金額] "
-    xSql = xSql & "  , [月12店舗計金額] "
-    xSql = xSql & "  , [月13店舗計金額] "
-    xSql = xSql & "  , [月01本部計金額] "
-    xSql = xSql & "  , [月02本部計金額] "
-    xSql = xSql & "  , [月03本部計金額] "
-    xSql = xSql & "  , [月04本部計金額] "
-    xSql = xSql & "  , [月05本部計金額] "
-    xSql = xSql & "  , [月06本部計金額] "
-    xSql = xSql & "  , [月07本部計金額] " '50
-    xSql = xSql & "  , [月08本部計金額] "
-    xSql = xSql & "  , [月09本部計金額] "
-    xSql = xSql & "  , [月10本部計金額] "
-    xSql = xSql & "  , [月11本部計金額] "
-    xSql = xSql & "  , [月12本部計金額] "
-    xSql = xSql & "  , [月13本部計金額] "
+    xSql = xSql & "  , [月01計店舗金額] "
+    xSql = xSql & "  , [月02計店舗金額] "
+    xSql = xSql & "  , [月03計店舗金額] "
+    xSql = xSql & "  , [月04計店舗金額] "
+    xSql = xSql & "  , [月05計店舗金額] "     
+    xSql = xSql & "  , [月06計店舗金額] "
+    xSql = xSql & "  , [月07計店舗金額] "
+    xSql = xSql & "  , [月08計店舗金額] "
+    xSql = xSql & "  , [月09計店舗金額] "
+    xSql = xSql & "  , [月10計店舗金額] " '40
+    xSql = xSql & "  , [月11計店舗金額] "
+    xSql = xSql & "  , [月12計店舗金額] "
+    xSql = xSql & "  , [月13計店舗金額] "
+    xSql = xSql & "  , [月01計本部金額] "
+    xSql = xSql & "  , [月02計本部金額] "
+    xSql = xSql & "  , [月03計本部金額] "
+    xSql = xSql & "  , [月04計本部金額] "
+    xSql = xSql & "  , [月05計本部金額] "
+    xSql = xSql & "  , [月06計本部金額] "
+    xSql = xSql & "  , [月07計本部金額] " '50
+    xSql = xSql & "  , [月08計本部金額] "
+    xSql = xSql & "  , [月09計本部金額] "
+    xSql = xSql & "  , [月10計本部金額] "
+    xSql = xSql & "  , [月11計本部金額] "
+    xSql = xSql & "  , [月12計本部金額] "
+    xSql = xSql & "  , [月13計本部金額] "
     xSql = xSql & "  , [月01計数量] "
     xSql = xSql & "  , [月02計数量] "     
     xSql = xSql & "  , [月03計数量] "
@@ -144,32 +141,32 @@ Response.Charset = "Shift_JIS"
     xSql = xSql & "  , [月11計平均単価] "  '80
     xSql = xSql & "  , [月12計平均単価] "
     xSql = xSql & "  , [月13計平均単価] "
-    xSql = xSql & "  , [月01店舗計平均単価] "
-    xSql = xSql & "  , [月02店舗計平均単価] "
-    xSql = xSql & "  , [月03店舗計平均単価] "
-    xSql = xSql & "  , [月04店舗計平均単価] "
-    xSql = xSql & "  , [月05店舗計平均単価] "
-    xSql = xSql & "  , [月06店舗計平均単価] "
-    xSql = xSql & "  , [月07店舗計平均単価] "
-    xSql = xSql & "  , [月08店舗計平均単価] " '90
-    xSql = xSql & "  , [月09店舗計平均単価] "
-    xSql = xSql & "  , [月10店舗計平均単価] "
-    xSql = xSql & "  , [月11店舗計平均単価] "
-    xSql = xSql & "  , [月12店舗計平均単価] "
-    xSql = xSql & "  , [月13店舗計平均単価] "
-    xSql = xSql & "  , [月01本部計平均単価] "
-    xSql = xSql & "  , [月02本部計平均単価] "
-    xSql = xSql & "  , [月03本部計平均単価] "
-    xSql = xSql & "  , [月04本部計平均単価] "
-    xSql = xSql & "  , [月05本部計平均単価] " '100
-    xSql = xSql & "  , [月06本部計平均単価] "
-    xSql = xSql & "  , [月07本部計平均単価] " 
-    xSql = xSql & "  , [月08本部計平均単価] "
-    xSql = xSql & "  , [月09本部計平均単価] "
-    xSql = xSql & "  , [月10本部計平均単価] "
-    xSql = xSql & "  , [月11本部計平均単価] "
-    xSql = xSql & "  , [月12本部計平均単価] "
-    xSql = xSql & "  , [月13本部計平均単価] "
+    xSql = xSql & "  , [月01計平均店舗単価] "
+    xSql = xSql & "  , [月02計平均店舗単価] "
+    xSql = xSql & "  , [月03計平均店舗単価] "
+    xSql = xSql & "  , [月04計平均店舗単価] "
+    xSql = xSql & "  , [月05計平均店舗単価] "
+    xSql = xSql & "  , [月06計平均店舗単価] "
+    xSql = xSql & "  , [月07計平均店舗単価] "
+    xSql = xSql & "  , [月08計平均店舗単価] " '90
+    xSql = xSql & "  , [月09計平均店舗単価] "
+    xSql = xSql & "  , [月10計平均店舗単価] "
+    xSql = xSql & "  , [月11計平均店舗単価] "
+    xSql = xSql & "  , [月12計平均店舗単価] "
+    xSql = xSql & "  , [月13計平均店舗単価] "
+    xSql = xSql & "  , [月01計平均本部単価] "
+    xSql = xSql & "  , [月02計平均本部単価] "
+    xSql = xSql & "  , [月03計平均本部単価] "
+    xSql = xSql & "  , [月04計平均本部単価] "
+    xSql = xSql & "  , [月05計平均本部単価] " '100
+    xSql = xSql & "  , [月06計平均本部単価] "
+    xSql = xSql & "  , [月07計平均本部単価] " 
+    xSql = xSql & "  , [月08計平均本部単価] "
+    xSql = xSql & "  , [月09計平均本部単価] "
+    xSql = xSql & "  , [月10計平均本部単価] "
+    xSql = xSql & "  , [月11計平均本部単価] "
+    xSql = xSql & "  , [月12計平均本部単価] "
+    xSql = xSql & "  , [月13計平均本部単価] "
     xSql = xSql & "  , ROUND([構成比],2) AS 構成比 "
     xSql = xSql & "  , ROUND([店舗構成比],2) AS 店舗構成比 " '110
     xSql = xSql & "  , ROUND([本部構成比],2) AS 本部構成比 "
@@ -190,8 +187,8 @@ Response.Charset = "Shift_JIS"
     xSql = xSql & "  , [種別名称] "       
     xSql = xSql & "  , [明細名称] "
     xSql = xSql & "  , [合計金額] "
-    xSql = xSql & "  , [店舗合計金額] "
-    xSql = xSql & "  , [本部合計金額] "       '130
+    xSql = xSql & "  , [合計店舗金額] "
+    xSql = xSql & "  , [合計本部金額] "       '130
     xSql = xSql & "  , [合計数量] "
     xSql = xSql & "  , [単位] "
     xSql = xSql & "  , [規格] "
@@ -235,37 +232,25 @@ Response.Charset = "Shift_JIS"
 
 
 
-    If cfMkArraySearchData_Param(xSql, xParameterList, xintTempCnt, xDataTbl, "asDownload(download.asp)","tsr110", agblnDebugMode) <> SQL_SUCCESS Then
+    If cfSelectArrayData_CPT(xSql, xParameterList, xintTempCnt, xDataTbl, "asDownload(download.asp)",agstrLogName, agblnDebugMode) <> SQL_SUCCESS Then
 		Set xParameterList = Nothing
-		Call asInitialize_Default(P_CON_ERR_CODE_ERROR_ELSE)
 		Response.End				
 	End If
 
     Set xParameterList = Nothing
+    Call cfCloseDatabase
 
 	'--------------------------------------------------
 	' ダウンロード処理
 	'--------------------------------------------------
-	'ダウンロードできるかの確認
-    Dim xStrCsv
-    Dim xHeader
-    Dim xIdx
-    Dim xTenpoCd
-    Dim xTenpoName
-    Dim xKingaku_Label
-    Dim xKingaku_Value
-    Dim xKingaku_Goukei
-    Dim xKingaku_Kouseihi
-    Dim xHeikinTanka_Label
-    Dim xHeikinTanka_Value
 
     xTenpoCd = xDataTbl(IDX_TENPO_CODE,0)
 
     If apblnHyojiTanka_Honbu Then
-        xHeikinTanka_Label = "本部平均単価"
+        xHeikinTanka_Label = "平均本部単価"
         xHeikinTanka_Value = IDX_HONBU_HEIKIN_TANKA_01
     ElseIf apblnHyojiTanka_Tenpo Then
-        xHeikinTanka_Label = "店舗平均単価"
+        xHeikinTanka_Label = "平均店舗単価"
         xHeikinTanka_Value = IDX_TENPO_HEIKIN_TANKA_01
     Else
         xHeikinTanka_Label = "平均単価"
@@ -273,13 +258,16 @@ Response.Charset = "Shift_JIS"
     End If
 
     asClear()
-
-
  
 
     'ﾍｯﾀﾞｰに情報入力'
-    xHeader = "企業CD,企業名,期間,地区CD,地区名,店舗CD,店舗名,食材CD,現在単価,単位,食材名称(規格),実績種別"
-
+    xHeader = "企業CD,企業名,期間"
+    If CInt(aplngSyutsuryokuTanni) = P_CON_SYUTSURYOKU_CHIKUBETSU Then
+        xHeader = xHeader & ",地区CD,地区名"
+    Else
+        xHeader = xHeader & ",業態CD,業態名"
+    End If
+    xHeader = xHeader & ",店舗CD,店舗名,食材CD,現在単価,単位,食材名称(規格),実績種別"
     For xIdx = 0 to aplngMonthCnt - 1
         xHeader = xHeader & "," & xDataTbl(IDX_TSUKI_01 + xIdx,0) & "月"
     Next
@@ -298,19 +286,23 @@ Response.Charset = "Shift_JIS"
     '明細行出力
     xIdx_r = 0
     Do until xIdx_r > ubound(xDataTbl,2)
+        '店舗合計
+        If CStr(xTenpoCd) <> CStr(xDataTbl(IDX_TENPO_CODE,xIdx_r))Then
+            asCreateGoukeiMeisai()
+            
+        End If
+        If CStr(xTenpoName) <> "総合計" and CStr(xTenpoCd) = "99999" and CStr(xDataTbl(IDX_TENPO_NAME,xIdx_r)) = "総合計" Then
+            asCreateGoukeiMeisai()
+        End If
+
+        '店舗合計等の合計,構成比の加算
         aplngMeisaiKingakuSum_Soukei = aplngMeisaiKingakuSum_Soukei + CDbl(xDataTbl(IDX_GOUKEI_KIN, xIdx_r))
         aplngMeisaiHonbuKingakuSum_Soukei = aplngMeisaiHonbuKingakuSum_Soukei + CDbl(xDataTbl(IDX_HONBU_GOUKEI_KIN, xIdx_r))
         aplngMeisaiTenpoKingakuSum_Soukei = aplngMeisaiTenpoKingakuSum_Soukei + CDbl(xDataTbl(IDX_TENPO_GOUKEI_KIN, xIdx_r))
         aplngMeisaiKingakuSum_Kouseihi = aplngMeisaiKingakuSum_Kouseihi + CDbl(xDataTbl(IDX_KOUSEI_HI, xIdx_r))
         aplngMeisaiHonbuKingakuSum_Kouseihi = aplngMeisaiHonbuKingakuSum_Kouseihi + CDbl(xDataTbl(IDX_HONBU_KOUSEI_HI, xIdx_r))
         aplngMeisaiTenpoKingakuSum_Kouseihi = aplngMeisaiTenpoKingakuSum_Kouseihi + CDbl(xDataTbl(IDX_TENPO_KOUSEI_HI, xIdx_r))
-        '店舗合計
-        If CStr(xTenpoCd) <> CStr(xDataTbl(IDX_TENPO_CODE,xIdx_r))Then
-            asCreateGoukeiMeisai()
-        End If
-        If CStr(xTenpoName) <> "総合計" and CStr(xDataTbl(IDX_TENPO_NAME,xIdx_r)) = "総合計" Then
-            asCreateGoukeiMeisai()
-        End If
+
         '実績種別金額
         If apblnJisseki_Kingaku Then
             call asCreateMeisaiHeader()
@@ -361,6 +353,7 @@ Response.Charset = "Shift_JIS"
                 xstrCsv = xstrCsv & VbNewLine
             End If
         End If
+
         '実績種別数量
         If apblnJisseki_Suryo Then
             call asCreateMeisaiHeader()
@@ -370,17 +363,18 @@ Response.Charset = "Shift_JIS"
             Next
             xstrCsv = xstrCsv & VbNewLine
         End If
+
         '実績種別平均単価
         If apblnJisseki_Heikintanka Then
             call asCreateMeisaiHeader()
             If apblnHyojiTanka_Honbu and apblnHyojiTanka_Tenpo Then
-                xstrCsv = xstrCsv & "本部平均単価,"
+                xstrCsv = xstrCsv & "平均本部単価,"
                 For xIdx = 0 to aplngMonthCnt - 1
                     xstrCsv = xstrCsv & xDataTbl(IDX_HONBU_HEIKIN_TANKA_01 + xIdx ,xIdx_r) & ","
                 Next
                 xstrCsv = xstrCsv & VbNewLine
                 call asCreateMeisaiHeader()
-                xstrCsv = xstrCsv & "店舗平均単価,"
+                xstrCsv = xstrCsv & "平均店舗単価,"
                 For xIdx = 0 to aplngMonthCnt - 1
                     xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_HEIKIN_TANKA_01 + xIdx ,xIdx_r) & ","
                 Next
@@ -395,6 +389,8 @@ Response.Charset = "Shift_JIS"
         End If
         xTenpoCd = xDataTbl(IDX_TENPO_CODE,xIdx_r)
         xTenpoName = xDataTbl(IDX_TENPO_NAME,xIdx_r)
+
+        '最後の行の合計
         If xIdx_r = ubound(xDataTbl,2) Then
             asCreateGoukeiMeisai()
         End If
@@ -403,11 +399,11 @@ Response.Charset = "Shift_JIS"
 	    Response.flush
 		xstrCsv=""
     loop
-    asCreateGoukeiMeisai()
 
 
         
     Response.End
+
 Sub asCreateMeisaiHeader()
 '************************************************************************
 '*  関数名      : Sub asCreateMeisai()
@@ -428,10 +424,11 @@ Sub asCreateMeisaiHeader()
         xstrCsv = xstrCsv & xDataTbl(IDX_TANNI,xIdx_r) & ","
         xstrCsv = xstrCsv & xDataTbl(IDX_SHOKUZAI_NAME,xIdx_r) & ","
 End Sub
+
 Sub asCreateTenpoGoukeiHeader()
 '************************************************************************
 '*  関数名      : Sub asTenpoCreateGoukei()
-'*  機能概要    : 店舗合計行の固定部出力
+'*  機能概要    : 合計行の固定部出力
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 24.9.3 V2A9-991 食材別推移表のCSV出力対応 by 高柳
@@ -461,50 +458,59 @@ Sub asCreateTenpoGoukeiHeader()
         xstrCsv = xstrCsv & ","
         xstrCsv = xstrCsv & xGoukeiLabel & ","
 End Sub
+
 Sub asCreateGoukeiMeisai()
 '************************************************************************
 '*  関数名      : Sub asTenpoCreateGoukei()
-'*  機能概要    : 店舗合計行の出力
+'*  機能概要    : 合計行の出力
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 24.9.3 V2A9-991 食材別推移表のCSV出力対応 by 高柳
 '************************************************************************
-    asCreateTenpoGoukeiHeader()
-    If apblnHyojiTanka_Honbu and apblnHyojiTanka_Tenpo Then
-        xstrCsv = xstrCsv & "本部金額,"
-        For xIdx = 0 to aplngMonthCnt - 1
-            xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum(xIdx) & ","
-        Next
-        xstrCsv = xstrCsv & VbNewLine
+    If apblnJisseki_Kingaku Then
         asCreateTenpoGoukeiHeader()
-        xstrCsv = xstrCsv & "店舗金額,"
-        For xIdx = 0 to aplngMonthCnt - 1
-            xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum(xIdx) & ","
-        Next
+        If apblnHyojiTanka_Honbu and apblnHyojiTanka_Tenpo Then
+            xstrCsv = xstrCsv & "本部金額,"
+            For xIdx = 0 to aplngMonthCnt - 1
+                xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum(xIdx) & ","
+            Next
+            xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum_Soukei & ","
+            xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum_Kouseihi & ","
+            xstrCsv = xstrCsv & VbNewLine
+            asCreateTenpoGoukeiHeader()
+            xstrCsv = xstrCsv & "店舗金額,"
+            For xIdx = 0 to aplngMonthCnt - 1
+                xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum(xIdx) & ","
+            Next
+            xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum_Soukei & ","
+            xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum_Kouseihi & ","
+        ElseIf apblnHyojiTanka_Honbu Then
+            xstrCsv = xstrCsv & "本部金額,"
+            For xIdx = 0 to aplngMonthCnt - 1
+                xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum(xIdx) & ","
+            Next
+            xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum_Soukei & ","
+            xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum_Kouseihi & ","
+        ElseIf apblnHyojiTanka_Tenpo Then
+            xstrCsv = xstrCsv & "店舗金額,"
+            For xIdx = 0 to aplngMonthCnt - 1
+                xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum(xIdx) & ","
+            Next
+            xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum_Soukei & ","
+            xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum_Kouseihi & ","
+        Else
+            xstrCsv = xstrCsv & "金額,"
+            For xIdx = 0 to aplngMonthCnt - 1
+                xstrCsv = xstrCsv & aplngMeisaiKingakuSum(xIdx) & ","
+            Next
+            xstrCsv = xstrCsv & aplngMeisaiKingakuSum_Soukei & ","
+            xstrCsv = xstrCsv & aplngMeisaiKingakuSum_Kouseihi & ","
+        End If
         asClear()
-    ElseIf apblnHyojiTanka_Honbu Then
-        xstrCsv = xstrCsv & "本部金額,"
-        For xIdx = 0 to aplngMonthCnt - 1
-            xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum(xIdx) & ","
-        Next
-        asClear()
-    ElseIf apblnHyojiTanka_Tenpo Then
-        xstrCsv = xstrCsv & "店舗金額,"
-        For xIdx = 0 to aplngMonthCnt - 1
-            xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum(xIdx) & ","
-        Next
-        asClear()
-    Else
-        xstrCsv = xstrCsv & "金額,"
-        For xIdx = 0 to aplngMonthCnt - 1
-            xstrCsv = xstrCsv & aplngMeisaiKingakuSum(xIdx) & ","
-        Next
-        xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum_Soukei & ","
-        xstrCsv = xstrCsv & aplngMeisaiKingakuSum_Kouseihi & ","
-        asClear()
+        xstrCsv = xstrCsv & VbNewLine
     End If
-    xstrCsv = xstrCsv & VbNewLine
 End Sub
+
 Sub asClear()
 '************************************************************************
 '*  関数名      : Sub asClear()
