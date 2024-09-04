@@ -20,7 +20,7 @@ Sub asCreateHtml_Kensaku()
 ' 検索条件入力部
 '--------------------------------------------------
 %>
-<%'画面リロード用フォーム%>
+<%'ダウンロード用フォーム%>
 <form name="frmReload" action="./kensaku_html.asp" method="POST" target="_self" onsubmit="return false">
 	<!--ダウンロード条件用hidden項目-->
 	<input type="hidden" id="hidMonthCnt" name="hidMonthCnt" value>
