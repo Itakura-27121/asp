@@ -419,32 +419,32 @@ Function afGetWorkDataList()
     xSql = xSql & "  , [月11計金額] "
     xSql = xSql & "  , [月12計金額] "
     xSql = xSql & "  , [月13計金額] "     '30
-    xSql = xSql & "  , [月01店舗計金額] "
-    xSql = xSql & "  , [月02店舗計金額] "
-    xSql = xSql & "  , [月03店舗計金額] "
-    xSql = xSql & "  , [月04店舗計金額] "
-    xSql = xSql & "  , [月05店舗計金額] "     
-    xSql = xSql & "  , [月06店舗計金額] "
-    xSql = xSql & "  , [月07店舗計金額] "
-    xSql = xSql & "  , [月08店舗計金額] "
-    xSql = xSql & "  , [月09店舗計金額] "
-    xSql = xSql & "  , [月10店舗計金額] " '40
-    xSql = xSql & "  , [月11店舗計金額] "
-    xSql = xSql & "  , [月12店舗計金額] "
-    xSql = xSql & "  , [月13店舗計金額] "
-    xSql = xSql & "  , [月01本部計金額] "
-    xSql = xSql & "  , [月02本部計金額] "
-    xSql = xSql & "  , [月03本部計金額] "
-    xSql = xSql & "  , [月04本部計金額] "
-    xSql = xSql & "  , [月05本部計金額] "
-    xSql = xSql & "  , [月06本部計金額] "
-    xSql = xSql & "  , [月07本部計金額] " '50
-    xSql = xSql & "  , [月08本部計金額] "
-    xSql = xSql & "  , [月09本部計金額] "
-    xSql = xSql & "  , [月10本部計金額] "
-    xSql = xSql & "  , [月11本部計金額] "
-    xSql = xSql & "  , [月12本部計金額] "
-    xSql = xSql & "  , [月13本部計金額] "
+    xSql = xSql & "  , [月01計店舗金額] "
+    xSql = xSql & "  , [月02計店舗金額] "
+    xSql = xSql & "  , [月03計店舗金額] "
+    xSql = xSql & "  , [月04計店舗金額] "
+    xSql = xSql & "  , [月05計店舗金額] "     
+    xSql = xSql & "  , [月06計店舗金額] "
+    xSql = xSql & "  , [月07計店舗金額] "
+    xSql = xSql & "  , [月08計店舗金額] "
+    xSql = xSql & "  , [月09計店舗金額] "
+    xSql = xSql & "  , [月10計店舗金額] " '40
+    xSql = xSql & "  , [月11計店舗金額] "
+    xSql = xSql & "  , [月12計店舗金額] "
+    xSql = xSql & "  , [月13計店舗金額] "
+    xSql = xSql & "  , [月01計本部金額] "
+    xSql = xSql & "  , [月02計本部金額] "
+    xSql = xSql & "  , [月03計本部金額] "
+    xSql = xSql & "  , [月04計本部金額] "
+    xSql = xSql & "  , [月05計本部金額] "
+    xSql = xSql & "  , [月06計本部金額] "
+    xSql = xSql & "  , [月07計本部金額] " '50
+    xSql = xSql & "  , [月08計本部金額] "
+    xSql = xSql & "  , [月09計本部金額] "
+    xSql = xSql & "  , [月10計本部金額] "
+    xSql = xSql & "  , [月11計本部金額] "
+    xSql = xSql & "  , [月12計本部金額] "
+    xSql = xSql & "  , [月13計本部金額] "
     xSql = xSql & "  , [月01計数量] "
     xSql = xSql & "  , [月02計数量] "     
     xSql = xSql & "  , [月03計数量] "
@@ -471,32 +471,32 @@ Function afGetWorkDataList()
     xSql = xSql & "  , [月11計平均単価] "  '80
     xSql = xSql & "  , [月12計平均単価] "
     xSql = xSql & "  , [月13計平均単価] "
-    xSql = xSql & "  , [月01店舗計平均単価] "
-    xSql = xSql & "  , [月02店舗計平均単価] "
-    xSql = xSql & "  , [月03店舗計平均単価] "
-    xSql = xSql & "  , [月04店舗計平均単価] "
-    xSql = xSql & "  , [月05店舗計平均単価] "
-    xSql = xSql & "  , [月06店舗計平均単価] "
-    xSql = xSql & "  , [月07店舗計平均単価] "
-    xSql = xSql & "  , [月08店舗計平均単価] " '90
-    xSql = xSql & "  , [月09店舗計平均単価] "
-    xSql = xSql & "  , [月10店舗計平均単価] "
-    xSql = xSql & "  , [月11店舗計平均単価] "
-    xSql = xSql & "  , [月12店舗計平均単価] "
-    xSql = xSql & "  , [月13店舗計平均単価] "
-    xSql = xSql & "  , [月01本部計平均単価] "
-    xSql = xSql & "  , [月02本部計平均単価] "
-    xSql = xSql & "  , [月03本部計平均単価] "
-    xSql = xSql & "  , [月04本部計平均単価] "
-    xSql = xSql & "  , [月05本部計平均単価] " '100
-    xSql = xSql & "  , [月06本部計平均単価] "
-    xSql = xSql & "  , [月07本部計平均単価] " 
-    xSql = xSql & "  , [月08本部計平均単価] "
-    xSql = xSql & "  , [月09本部計平均単価] "
-    xSql = xSql & "  , [月10本部計平均単価] "
-    xSql = xSql & "  , [月11本部計平均単価] "
-    xSql = xSql & "  , [月12本部計平均単価] "
-    xSql = xSql & "  , [月13本部計平均単価] "
+    xSql = xSql & "  , [月01計平均店舗単価] "
+    xSql = xSql & "  , [月02計平均店舗単価] "
+    xSql = xSql & "  , [月03計平均店舗単価] "
+    xSql = xSql & "  , [月04計平均店舗単価] "
+    xSql = xSql & "  , [月05計平均店舗単価] "
+    xSql = xSql & "  , [月06計平均店舗単価] "
+    xSql = xSql & "  , [月07計平均店舗単価] "
+    xSql = xSql & "  , [月08計平均店舗単価] " '90
+    xSql = xSql & "  , [月09計平均店舗単価] "
+    xSql = xSql & "  , [月10計平均店舗単価] "
+    xSql = xSql & "  , [月11計平均店舗単価] "
+    xSql = xSql & "  , [月12計平均店舗単価] "
+    xSql = xSql & "  , [月13計平均店舗単価] "
+    xSql = xSql & "  , [月01計平均本部単価] "
+    xSql = xSql & "  , [月02計平均本部単価] "
+    xSql = xSql & "  , [月03計平均本部単価] "
+    xSql = xSql & "  , [月04計平均本部単価] "
+    xSql = xSql & "  , [月05計平均本部単価] " '100
+    xSql = xSql & "  , [月06計平均本部単価] "
+    xSql = xSql & "  , [月07計平均本部単価] " 
+    xSql = xSql & "  , [月08計平均本部単価] "
+    xSql = xSql & "  , [月09計平均本部単価] "
+    xSql = xSql & "  , [月10計平均本部単価] "
+    xSql = xSql & "  , [月11計平均本部単価] "
+    xSql = xSql & "  , [月12計平均本部単価] "
+    xSql = xSql & "  , [月13計平均本部単価] "
     xSql = xSql & "  , ROUND([構成比],2) AS 構成比 "
     xSql = xSql & "  , ROUND([店舗構成比],2) AS 店舗構成比 " '110
     xSql = xSql & "  , ROUND([本部構成比],2) AS 本部構成比 "
@@ -517,8 +517,8 @@ Function afGetWorkDataList()
     xSql = xSql & "  , [種別名称] "       
     xSql = xSql & "  , [明細名称] "
     xSql = xSql & "  , [合計金額] "
-    xSql = xSql & "  , [店舗合計金額] "
-    xSql = xSql & "  , [本部合計金額] "       '130
+    xSql = xSql & "  , [合計店舗金額] "
+    xSql = xSql & "  , [合計本部金額] "       '130
     xSql = xSql & "  , [合計数量] "
     xSql = xSql & "  , [単位] "
     xSql = xSql & "  , [規格] "
@@ -994,7 +994,7 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
         <%If apstrComType = CON_HONBU or apstrComType = CON_SV Then %>
         <%If apblnHyojiTanka_Honbu and apblnHyojiTanka_Tenpo Then%>
         <td class="cell_field cell_left" nowrap>
-            本部平均単価
+            平均本部単価
         </td>
         <% For xIdx = 0 to aplngMonthCnt - 1 %>
             <td class="cell_field cell_right" nowrap>
@@ -1006,7 +1006,7 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
         </tr>
         <tr>
         <td class="cell_field cell_left" nowrap>
-            店舗平均単価
+            平均店舗単価
         </td>
         <% For xIdx = 0 to aplngMonthCnt - 1 %>
             <td class="cell_field cell_right" nowrap>
@@ -1171,8 +1171,8 @@ Sub asCreateJavascript_Download()
         $("#hidJissekiHeikinTanka").val("<%=apblnJisseki_HeikinTanka %>");
         $("#hidblnHyojiTanka_Honbu").val("<%=apblnHyojiTanka_Honbu %>");
         $("#hidblnHyojiTanka_Tenpo").val("<%=apblnHyojiTanka_Tenpo %>");
-        $("#hidDay").val("<%=xDate %>");
-
+        $("#hidSyuturyokuTanni").val("<%=aplngSyutsuryokuTanni %>");
+        $("#hidDay").val("<%=xDate %>"); 
     }
     )
     </script>
