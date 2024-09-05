@@ -147,9 +147,9 @@ Sub asAjaxMain()
 
     
     '--------------------------------------------------------
-    ' 明細表示用データを取得
+    ' csvダウンロードデータの存在チェック
     '--------------------------------------------------------
-    If Not afGetWorkDataList() Then
+    If Not afCheckWorkDataList() Then
         Exit Sub
     End If
     If apstrSourceId = "" And aplngDataCount = 0 Then
@@ -159,10 +159,10 @@ Sub asAjaxMain()
 End Sub
 
 
-Function afGetWorkDataList()
+Function afCheckWorkDataList()
 '************************************************************************
-'*  関数名      : Function afGetWorkDataList
-'*  機能概要    : 明細表示用データを取得
+'*  関数名      : Function afCheckWorkDataList
+'*  機能概要    : csvダウンロードデータの存在チェック
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
@@ -216,143 +216,9 @@ Function afGetWorkDataList()
     End Select
     xParameterList.Clear()
 
-    'SQL文(表示用リスト取得)
+    'SQL文(存在チェック)
     xSql = ""
-    xSql = xSql & "SELECT "
-    xSql = xSql & "    [企業CD] "         '0
-    xSql = xSql & "  , [企業名称] "
-    xSql = xSql & "  , [企業CDL] "
-    xSql = xSql & "  , [企業名称L] "
-    xSql = xSql & "  , [地区CD] "
-    xSql = xSql & "  , [地区名] "
-    xSql = xSql & "  , [店舗CD] "
-    xSql = xSql & "  , [店舗名] "
-    xSql = xSql & "  , [企業名称R] "
-    xSql = xSql & "  , [部門CD] "
-    xSql = xSql & "  , [部門名] "       '10
-    xSql = xSql & "  , [大分類CD] "
-    xSql = xSql & "  , [中分類CD] "
-    xSql = xSql & "  , [食材CD] "
-    xSql = xSql & "  , [食材名称] "
-    xSql = xSql & "  , [構成比母数金額] "
-    xSql = xSql & "  , [店舗構成比母数金額] "
-    xSql = xSql & "  , [本部構成比母数金額] "
-    xSql = xSql & "  , [月01計金額] "
-    xSql = xSql & "  , [月02計金額] "
-    xSql = xSql & "  , [月03計金額] "     '20
-    xSql = xSql & "  , [月04計金額] "
-    xSql = xSql & "  , [月05計金額] "
-    xSql = xSql & "  , [月06計金額] "
-    xSql = xSql & "  , [月07計金額] "
-    xSql = xSql & "  , [月08計金額] "
-    xSql = xSql & "  , [月09計金額] "
-    xSql = xSql & "  , [月10計金額] "
-    xSql = xSql & "  , [月11計金額] "
-    xSql = xSql & "  , [月12計金額] "
-    xSql = xSql & "  , [月13計金額] "     '30
-    xSql = xSql & "  , [月01計店舗金額] "
-    xSql = xSql & "  , [月02計店舗金額] "
-    xSql = xSql & "  , [月03計店舗金額] "
-    xSql = xSql & "  , [月04計店舗金額] "
-    xSql = xSql & "  , [月05計店舗金額] "     
-    xSql = xSql & "  , [月06計店舗金額] "
-    xSql = xSql & "  , [月07計店舗金額] "
-    xSql = xSql & "  , [月08計店舗金額] "
-    xSql = xSql & "  , [月09計店舗金額] "
-    xSql = xSql & "  , [月10計店舗金額] " '40
-    xSql = xSql & "  , [月11計店舗金額] "
-    xSql = xSql & "  , [月12計店舗金額] "
-    xSql = xSql & "  , [月13計店舗金額] "
-    xSql = xSql & "  , [月01計本部金額] "
-    xSql = xSql & "  , [月02計本部金額] "
-    xSql = xSql & "  , [月03計本部金額] "
-    xSql = xSql & "  , [月04計本部金額] "
-    xSql = xSql & "  , [月05計本部金額] "
-    xSql = xSql & "  , [月06計本部金額] "
-    xSql = xSql & "  , [月07計本部金額] " '50
-    xSql = xSql & "  , [月08計本部金額] "
-    xSql = xSql & "  , [月09計本部金額] "
-    xSql = xSql & "  , [月10計本部金額] "
-    xSql = xSql & "  , [月11計本部金額] "
-    xSql = xSql & "  , [月12計本部金額] "
-    xSql = xSql & "  , [月13計本部金額] "
-    xSql = xSql & "  , [月01計数量] "
-    xSql = xSql & "  , [月02計数量] "     
-    xSql = xSql & "  , [月03計数量] "
-    xSql = xSql & "  , [月04計数量] "     '60
-    xSql = xSql & "  , [月05計数量] " 
-    xSql = xSql & "  , [月06計数量] "
-    xSql = xSql & "  , [月07計数量] "
-    xSql = xSql & "  , [月08計数量] "
-    xSql = xSql & "  , [月09計数量] "
-    xSql = xSql & "  , [月10計数量] "
-    xSql = xSql & "  , [月11計数量] "
-    xSql = xSql & "  , [月12計数量] "     
-    xSql = xSql & "  , [月13計数量] "
-    xSql = xSql & "  , [月01計平均単価] "  '70
-    xSql = xSql & "  , [月02計平均単価] "
-    xSql = xSql & "  , [月03計平均単価] "
-    xSql = xSql & "  , [月04計平均単価] "
-    xSql = xSql & "  , [月05計平均単価] "
-    xSql = xSql & "  , [月06計平均単価] "
-    xSql = xSql & "  , [月07計平均単価] "
-    xSql = xSql & "  , [月08計平均単価] "
-    xSql = xSql & "  , [月09計平均単価] " 
-    xSql = xSql & "  , [月10計平均単価] "
-    xSql = xSql & "  , [月11計平均単価] "  '80
-    xSql = xSql & "  , [月12計平均単価] "
-    xSql = xSql & "  , [月13計平均単価] "
-    xSql = xSql & "  , [月01計平均店舗単価] "
-    xSql = xSql & "  , [月02計平均店舗単価] "
-    xSql = xSql & "  , [月03計平均店舗単価] "
-    xSql = xSql & "  , [月04計平均店舗単価] "
-    xSql = xSql & "  , [月05計平均店舗単価] "
-    xSql = xSql & "  , [月06計平均店舗単価] "
-    xSql = xSql & "  , [月07計平均店舗単価] "
-    xSql = xSql & "  , [月08計平均店舗単価] " '90
-    xSql = xSql & "  , [月09計平均店舗単価] "
-    xSql = xSql & "  , [月10計平均店舗単価] "
-    xSql = xSql & "  , [月11計平均店舗単価] "
-    xSql = xSql & "  , [月12計平均店舗単価] "
-    xSql = xSql & "  , [月13計平均店舗単価] "
-    xSql = xSql & "  , [月01計平均本部単価] "
-    xSql = xSql & "  , [月02計平均本部単価] "
-    xSql = xSql & "  , [月03計平均本部単価] "
-    xSql = xSql & "  , [月04計平均本部単価] "
-    xSql = xSql & "  , [月05計平均本部単価] " '100
-    xSql = xSql & "  , [月06計平均本部単価] "
-    xSql = xSql & "  , [月07計平均本部単価] " 
-    xSql = xSql & "  , [月08計平均本部単価] "
-    xSql = xSql & "  , [月09計平均本部単価] "
-    xSql = xSql & "  , [月10計平均本部単価] "
-    xSql = xSql & "  , [月11計平均本部単価] "
-    xSql = xSql & "  , [月12計平均本部単価] "
-    xSql = xSql & "  , [月13計平均本部単価] "
-    xSql = xSql & "  , ROUND([構成比],2) AS 構成比 "
-    xSql = xSql & "  , ROUND([店舗構成比],2) AS 店舗構成比 " '110
-    xSql = xSql & "  , ROUND([本部構成比],2) AS 本部構成比 "
-    xSql = xSql & "  , [月01] "
-    xSql = xSql & "  , [月02] "
-    xSql = xSql & "  , [月03] "
-    xSql = xSql & "  , [月04] "
-    xSql = xSql & "  , [月05] "           
-    xSql = xSql & "  , [月06] "
-    xSql = xSql & "  , [月07] "
-    xSql = xSql & "  , [月08] "
-    xSql = xSql & "  , [月09] "               '120
-    xSql = xSql & "  , [月10] "
-    xSql = xSql & "  , [月11] "
-    xSql = xSql & "  , [月12] "
-    xSql = xSql & "  , [月13] "
-    xSql = xSql & "  , [単価] "
-    xSql = xSql & "  , [種別名称] "       
-    xSql = xSql & "  , [明細名称] "
-    xSql = xSql & "  , [合計金額] "
-    xSql = xSql & "  , [合計店舗金額] "
-    xSql = xSql & "  , [合計本部金額] "       '130
-    xSql = xSql & "  , [合計数量] "
-    xSql = xSql & "  , [単位] "
-    xSql = xSql & "  , [規格] "
+    xSql = xSql & "SELECT *"
     xSql = xSql & " FROM [SVS_食材別仕入高推移_2016] "
     xSql = xSql & " WHERE [SESSIONID] = ?"
     xSql = xSql & "   AND [作成日時] = ? "
