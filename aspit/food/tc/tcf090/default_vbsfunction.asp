@@ -1800,7 +1800,7 @@ Function afGetRecipeListForRecipeInfo(ByVal vstrBaseDate)
     xSql = xSql & " FROM ("
 
     '金額計算前のSELECT
-    xSql = xSql & " SELECT DISTINCT "
+    xSql = xSql & " SELECT "
     xSql = xSql & " VIEW_BASE.企業食材CD"
     xSql = xSql & ",VIEW_BASE.企業CD"
     xSql = xSql & ",VIEW_BASE.半製品区分"
@@ -1840,15 +1840,15 @@ Function afGetRecipeListForRecipeInfo(ByVal vstrBaseDate)
     xSql = xSql & ",100 - 上位半製品1.[廃棄率] AS 上位半製品1歩留率"
     xSql = xSql & ",100 - 上位半製品2.[廃棄率] AS 上位半製品2歩留率"
     xSql = xSql & ",100 - 上位半製品3.[廃棄率] AS 上位半製品3歩留率"
-    xSql = xSql & ",CASE WHEN [店舗使用食材].[新消費税区分開始日] <> '9999/99/99' "
-    xSql = xSql & "      THEN CASE WHEN [店舗使用食材].[新消費税区分開始日] <= ? "
+    xSql = xSql & ",CASE WHEN [使用食材].[新消費税区分開始日] <> '9999/99/99' "
+    xSql = xSql & "      THEN CASE WHEN [使用食材].[新消費税区分開始日] <= ? "
     Call xParameterList.AddVarchar(vstrBaseDate, 10)	'対象日
-    xSql = xSql & "                THEN [店舗使用食材].[新消費税区分] "
-    xSql = xSql & "                ELSE [店舗使用食材].[消費税区分] "
+    xSql = xSql & "                THEN [使用食材].[新消費税区分] "
+    xSql = xSql & "                ELSE [使用食材].[消費税区分] "
     xSql = xSql & "           END "
-    xSql = xSql & "      ELSE [店舗使用食材].[消費税区分] "
+    xSql = xSql & "      ELSE [使用食材].[消費税区分] "
     xSql = xSql & " END AS 消費税区分 "
-    xSql = xSql & ",(CASE WHEN [店舗使用食材].[消費税率区分] = 1"
+    xSql = xSql & ",(CASE WHEN [使用食材].[消費税率区分] = 1"
     xSql = xSql & "       THEN "
     xSql = xSql & "       (CASE WHEN [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] <= ? "
     Call xParameterList.AddVarchar(vstrBaseDate, 10)	'対象日
@@ -1890,15 +1890,25 @@ Function afGetRecipeListForRecipeInfo(ByVal vstrBaseDate)
     xSql = xSql & " LEFT JOIN [M_企業食材] AS 上位半製品3 WITH(NOLOCK)"
     xSql = xSql & " ON 上位半製品3.[企業CD] = VIEW_BASE.[企業CD]"
     xSql = xSql & " AND 上位半製品3.[企業食材CD] = VIEW_BASE.[上位半製品CD3]"
-    Set xObjArgument = New Argument_TenpoShiyoShokuzai
-    xObjArgument.Select_KigyoItem = True
-    xObjArgument.Select_ShiiresakiItem = True
-    xSql = xSql & " LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS 店舗使用食材"
-    xSql = xSql & " ON 店舗使用食材.企業CD = VIEW_BASE.[企業CD]"
-    xSql = xSql & " AND 店舗使用食材.企業食材CD = VIEW_BASE.[企業食材CD]"
-    Set xObjArgument = Nothing
-    xSql = xSql & " INNER JOIN [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) "
-    xSql = xSql & " ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
+
+    If aplngBaseTenpoCode = 0  Then
+        xSql = xSql & " LEFT JOIN [M_企業食材] WITH(NOLOCK)"
+        xSql = xSql & " ON [M_企業食材].[企業CD] = VIEW_BASE.[企業CD] "
+        xSql = xSql & " AND [M_企業食材].[企業食材CD] = VIEW_BASE.[企業食材CD] "
+        xSql = xSql & " LEFT JOIN [M_業者企業食材]  AS 使用食材 WITH(NOLOCK)"
+        xSql = xSql & " ON 使用食材.[食材ID] = (CASE WHEN CONVERT(VARCHAR, GETDATE(), 111) >= [M_企業食材].[新仕入先開始日] THEN [M_企業食材].[新食材ID]  ELSE [M_企業食材].[旧食材ID] END)"
+    Else
+        Set xObjArgument = New Argument_TenpoShiyoShokuzai
+        xObjArgument.Select_KigyoItem = True
+        xObjArgument.Select_ShiiresakiItem = True
+        xSql = xSql & " LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS 使用食材"
+        xSql = xSql & " ON 使用食材.企業CD = VIEW_BASE.[企業CD]"
+        xSql = xSql & " AND 使用食材.企業食材CD = VIEW_BASE.[企業食材CD]"
+        Set xObjArgument = Nothing
+    End If
+        xSql = xSql & " INNER JOIN [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) "
+        xSql = xSql & " ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
+
 
     'メインのVIEW（VIEW_BASE）に対する抽出条件
     If aplngBaseKouteiKubun = P_CON_KOUTEI_KUBUN_HANSEIHIN Then
