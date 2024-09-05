@@ -172,7 +172,7 @@ Function afCheckWorkDataList()
     Dim xParameterList
     Dim xDBResult
     
-    afGetWorkDataList = False
+    afCheckWorkDataList = False
     
     Set xParameterList = New ParameterList
 
@@ -200,7 +200,7 @@ Function afCheckWorkDataList()
         Call xParameterList.AddNumeric(apstrMeisaiSelect_BumonCode, 5,0) '•”–åCD, numeric(5,0)
     End If
     
-    Set xDBResult = cfSelectFirstData(xSql, xParameterList, "afGetWorkDataList(kensakuLoad_download.asp)")
+    Set xDBResult = cfSelectFirstData(xSql, xParameterList, "afCheckWorkDataList(kensakuLoad_download.asp)")
     Select Case xDBResult.Code
     Case SQL_SUCCESS
         aplngDataCount = CLng(xDBResult.FirstData)
@@ -256,7 +256,7 @@ Function afCheckWorkDataList()
     xSql = xSql & "  , [’†•ª—ÞCD] "
     xSql = xSql & "  , [HÞCD] "
     
-    Set apMeisaiDBResult = cfSelectArrayData(xSql, xParameterList, "afGetWorkDataList(kensakuLoad_download.asp)")
+    Set apMeisaiDBResult = cfSelectArrayData(xSql, xParameterList, "afCheckWorkDataList(kensakuLoad_download.asp)")
     Select Case apMeisaiDBResult.Code
     Case SQL_SUCCESS
     Case SQL_DATA_NONE
@@ -272,7 +272,7 @@ Function afCheckWorkDataList()
     End Select
     Set xParameterList = Nothing
     
-    afGetWorkDataList = True
+    afCheckWorkDataList = True
     
 End Function
 
@@ -290,8 +290,8 @@ Sub asCreateForm_Download()
     xDate = Year(apdateShiireDateFrom) & "”N" & Month(apdateShiireDateFrom) & "ŒŽ ` " & Year(apdateShiireDateTo) & "”N" & Month(apdateShiireDateTo) & "ŒŽ"
 %>
 <form name="frmDownload" action="../tsr110/download.asp" method="POST" target="_self" onsubmit="return false">
-   <input type="hidden" id="hidblnHyojiTanka_Honbu"  value="<% cwStr(cfIIf(apblnHyojiTanka_Honbu,1,0)) %>" />
-   <input type="hidden" id="hidblnHyojiTanka_Tenpo"  value="<% cwStr(cfIIf(apblnHyojiTanka_Tenpo,1,0)) %>" />
+   <input type="hidden" id="hidblnHyojiTanka_Honbu" name="hidblnHyojiTanka_Honbu" value="<% cwStr(cfIIf(apblnHyojiTanka_Honbu,1,0)) %>" />
+   <input type="hidden" id="hidblnHyojiTanka_Tenpo" name="hidblnHyojiTanka_Tenpo" value="<% cwStr(cfIIf(apblnHyojiTanka_Tenpo,1,0)) %>" />
    <input type="hidden" id="hidMonthCnt" name="hidMonthCnt" value="<%=aplngMonthCnt %>">
    <input type="hidden" id="hidWorkCreateDate" name="hidWorkCreateDate" value="<%=apstrWorkCreateDate %>">
    <input type="hidden" id="hidJissekiKingaku" name="hidJissekiKingaku" value="<%=apblnJisseki_Kingaku %>">
