@@ -68,7 +68,7 @@ Sub asInitialize_Kensaku()
     Call csGetGetudo(cfSetDatetime, aplngKessanDay, aplngGatsudoFlg, apstrGatsudo)
     Call csGetGetudoDate(apstrGatsudo, aplngKessanDay, aplngGatsudoFlg, apstrKitenDay, apstrEndDay)
     
-    '今のif文はDB接続できてるか確認するために仮でおいてるから変えなきゃダメ true falseもつかう？
+    'svrの利用者区分を取得
     Call afGetHyoujiTanka()
 
     '企業リストの存在チェック

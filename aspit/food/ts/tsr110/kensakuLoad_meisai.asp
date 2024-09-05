@@ -32,7 +32,6 @@ Response.Clear()
 
     aplngFcMode                 = apRequestDataMap.GetLng("idSelect_Common_Mode", 0)
     apstrSourceId               = apRequestDataMap.GetStr("strSourceId")
-    aplngDefault_ShoriMode      = apRequestDataMap.GetStr("intShoriMode")
     
     If apstrSourceId = "" Then
         apdateShiireDateFrom    = apRequestDataMap.GetStr("dateShiireDateFrom_Y") & "/" & apRequestDataMap.GetStr("dateShiireDateFrom_M")
@@ -107,19 +106,6 @@ Response.Clear()
     Response.Clear()
     Response.ContentType = "text/html"
     Response.Charset = "Shift_JIS"
-
-    '処理モードがダウンロードの時
-    If CInt(aplngDefault_ShoriMode) = P_CON_SHORI_MODE_DOWNLOAD Then
-    Select Case aplngResultCode
-    Case G_CON_RESULT_CODE_NG
-        Response.Write("err")
-    Case G_CON_RESULT_CODE_NO_DATA
-        Response.Write("data_none")
-    Case G_CON_RESULT_CODE_SUCCESSFUL
-        Call asCreateJavascript_Download()
-    End Select
-    Response.End
-    End If
 
     If aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL Then
         Call asCreateHtml_MeisaiSearch()
@@ -1146,37 +1132,6 @@ Sub asCreateHtml_MeisaiSearch_Error()
 
 %>
 <input type="hidden" id="hidMeisaiSearchResult" value="<% cwStr(aplngResultCode) %>" />
-<%
-End Sub
-
-
-Sub asCreateJavascript_Download()
-'************************************************************************
-'*  関数名      : Sub asCreateJavascript_Download()
-'*  機能概要    : ダウンロード用の抽出条件をhidden項目にセットする
-'*  引数        : 無し
-'*  備考        : 
-'*  更新履歴    : Rev 24.9.2 V2A9-991 食材別推移表のCSV出力対応 by 高柳
-'************************************************************************
-    Dim xDate
-    xDate = Year(apdateShiireDateFrom) & "年" & Month(apdateShiireDateFrom) & "月 ～ " & Year(apdateShiireDateTo) & "年" & Month(apdateShiireDateTo) & "月"
-%>
-   <input type="hidden" id="hidblnHyojiTanka_Honbu"  value="<% cwStr(cfIIf(apblnHyojiTanka_Honbu,1,0)) %>" />
-   <input type="hidden" id="hidblnHyojiTanka_Tenpo"  value="<% cwStr(cfIIf(apblnHyojiTanka_Tenpo,1,0)) %>" />
-   <script type="text/javascript">
-    $(function() {
-        $("#hidMonthCnt").val("<%=aplngMonthCnt %>");
-        $("#hidWorkCreateDate").val("<%=apstrWorkCreateDate %>");
-        $("#hidJissekiKingaku").val("<%=apblnJisseki_Kingaku %>");
-        $("#hidJissekiSuryo").val("<%=apblnJisseki_Suryo %>");
-        $("#hidJissekiHeikinTanka").val("<%=apblnJisseki_HeikinTanka %>");
-        $("#hidblnHyojiTanka_Honbu").val("<%=apblnHyojiTanka_Honbu %>");
-        $("#hidblnHyojiTanka_Tenpo").val("<%=apblnHyojiTanka_Tenpo %>");
-        $("#hidSyuturyokuTanni").val("<%=aplngSyutsuryokuTanni %>");
-        $("#hidDay").val("<%=xDate %>"); 
-    }
-    )
-    </script>
 <%  
 End Sub
 %>

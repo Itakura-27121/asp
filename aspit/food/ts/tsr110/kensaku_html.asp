@@ -21,15 +21,16 @@ Sub asCreateHtml_Kensaku()
 '--------------------------------------------------
 %>
 <%'ダウンロード用フォーム%>
-<form name="frmReload" action="./kensaku_html.asp" method="POST" target="_self" onsubmit="return false">
-	<!--ダウンロード条件用hidden項目-->
-	<input type="hidden" id="hidMonthCnt" name="hidMonthCnt" value>
-	<input type="hidden" id="hidWorkCreateDate" name="hidWorkCreateDate" value>
-    <input type="hidden" id="hidJissekiKingaku" name="hidJissekiKingaku" value>
-    <input type="hidden" id="hidJissekiSuryo" name="hidJissekiSuryo" value>
-    <input type="hidden" id="hidJissekiHeikinTanka" name="hidJissekiHeikinTanka" value>
-    <input type="hidden" id="hidSyuturyokuTanni" name="hidSyuturyokuTanni" value>
-    <input type="hidden" id="hidDay" name="hidDay" value>
+<form name="frmDownload" action="../tsr110/download.asp" method="POST" target="_self" onsubmit="return false">
+    <input type="hidden" name="hidMonthCnt" value="">
+    <input type="hidden" name="hidWorkCreateDate" value="">
+    <input type="hidden" name="hidJissekiKingaku" value="">
+    <input type="hidden" name="hidJissekiSuryo" value="">
+    <input type="hidden" name="hidJissekiHeikinTanka" value="">
+    <input type="hidden" name="hidSyuturyokuTanni" value="">
+    <input type="hidden" name="hidDay" value="">
+    <input type="hidden" name="hidblnHyojiTanka_Honbu" value="">
+    <input type="hidden" name="hidblnHyojiTanka_Tenpo" value="">
 </form>
 <form id="frmKensaku" name="frmKensaku">
 <div id="divKensaku" class="divKensakuFrame" style="height:auto; width:800px">
