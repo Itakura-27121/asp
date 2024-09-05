@@ -112,7 +112,7 @@ Response.Clear()
     Case G_CON_RESULT_CODE_NO_DATA
         Response.Write("data_none")
     Case G_CON_RESULT_CODE_SUCCESSFUL
-        Call asCreateJavascript_Download()
+        Call asCreateData_Download()
     End Select
 
     Set apRequestDataMap = Nothing
