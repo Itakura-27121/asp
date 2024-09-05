@@ -49,7 +49,9 @@ Response.Charset = "Shift_JIS"
     '--------------------------------------------------
 	' DB接続
 	'--------------------------------------------------
-	Call cfConnectDatabase
+	If cfConnectDatabase = False Then
+		Response.End
+	End If
 
     '--------------------------------------------------
 	' ダウンロード用データ抽出
@@ -232,18 +234,21 @@ Response.Charset = "Shift_JIS"
 
 
 
-    If cfSelectArrayData_CPT(xSql, xParameterList, xintTempCnt, xDataTbl, "asDownload(download.asp)",agstrLogName, agblnDebugMode) <> SQL_SUCCESS Then
-		Set xParameterList = Nothing
-		Response.End				
+    If cfSelectArrayData_CPT(xSql, xParameterList, xintTempCnt, xDataTbl, "asDownload(download.asp)",agstrLogName, agblnDebugMode) <> SQL_SUCCESS Then	
+        Set xParameterList = Nothing
+        Response.End
 	End If
 
     Set xParameterList = Nothing
+
+    '--------------------------------------------------
+	' DB接続解除
+	'--------------------------------------------------
     Call cfCloseDatabase
 
 	'--------------------------------------------------
 	' ダウンロード処理
 	'--------------------------------------------------
-
     xTenpoCd = xDataTbl(IDX_TENPO_CODE,0)
 
     If apblnHyojiTanka_Honbu Then
