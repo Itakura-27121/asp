@@ -799,16 +799,7 @@ function asMeisaiSearch_Download_CallBack(text, status) {
                 asShowMessage("<%= MSG_INF007%>");
                 break;
             default:	// 正常終了
-                //ダウンロード・抽出条件の取得
-                frmDownload.hidMonthCnt.value=$("#hidMonthCnt").val();
-                frmDownload.hidWorkCreateDate.value=$("#hidWorkCreateDate").val();
-                frmDownload.hidJissekiKingaku.value=$("#hidJissekiKingaku").val();
-                frmDownload.hidJissekiSuryo.value=$("#hidJissekiSuryo").val();
-                frmDownload.hidJissekiHeikinTanka.value=$("#hidJissekiHeikinTanka").val();
-                frmDownload.hidblnHyojiTanka_Honbu.value=$("#hidblnHyojiTanka_Honbu").val();
-                frmDownload.hidblnHyojiTanka_Tenpo.value=$("#hidblnHyojiTanka_Tenpo").val();
-                frmDownload.hidDay.value=$("#hidDay").val();
-                frmDownload.hidSyuturyokuTanni.value=$("#hidSyuturyokuTanni").val();
+                //ダウンロード
                 frmDownload.submit();
                 // 明細Divを表示化
                 $("#divMeisai").show();

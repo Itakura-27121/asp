@@ -112,7 +112,7 @@ Response.Clear()
     Case G_CON_RESULT_CODE_NO_DATA
         Response.Write("data_none")
     Case G_CON_RESULT_CODE_SUCCESSFUL
-        Call asCreateData_Download()
+        Call asCreateForm_Download()
     End Select
 
     Set apRequestDataMap = Nothing
@@ -412,10 +412,10 @@ End Function
 
 
 
-Sub asCreateData_Download()
+Sub asCreateForm_Download()
 '************************************************************************
-'*  関数名      : Sub asCreateData_Download()
-'*  機能概要    : ダウンロード用の抽出条件をhidden項目にセットする
+'*  関数名      : Sub asCreateForm_Download()
+'*  機能概要    : ダウンロード用の抽出条件をformにセットする
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 24.9.2 V2A9-991 食材別推移表のCSV出力対応 by 高柳
@@ -423,6 +423,7 @@ Sub asCreateData_Download()
     Dim xDate
     xDate = Year(apdateShiireDateFrom) & "年" & Month(apdateShiireDateFrom) & "月 ～ " & Year(apdateShiireDateTo) & "年" & Month(apdateShiireDateTo) & "月"
 %>
+<form name="frmDownload" action="../tsr110/download.asp" method="POST" target="_self" onsubmit="return false">
    <input type="hidden" id="hidblnHyojiTanka_Honbu"  value="<% cwStr(cfIIf(apblnHyojiTanka_Honbu,1,0)) %>" />
    <input type="hidden" id="hidblnHyojiTanka_Tenpo"  value="<% cwStr(cfIIf(apblnHyojiTanka_Tenpo,1,0)) %>" />
    <input type="hidden" id="hidMonthCnt" name="hidMonthCnt" value="<%=aplngMonthCnt %>">
@@ -432,6 +433,7 @@ Sub asCreateData_Download()
    <input type="hidden" id="hidJissekiHeikinTanka" name="hidJissekiHeikinTanka" value="<%=apblnJisseki_HeikinTanka %>">
    <input type="hidden" id="hidSyuturyokuTanni" name="hidSyuturyokuTanni" value="<%=aplngSyutsuryokuTanni %>">
    <input type="hidden" id="hidDay" name="hidDay" value="<%=xDate %>">
+</form>
 <%  
 End Sub
 %>

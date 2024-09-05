@@ -20,18 +20,6 @@ Sub asCreateHtml_Kensaku()
 ' 検索条件入力部
 '--------------------------------------------------
 %>
-<%'ダウンロード用フォーム%>
-<form name="frmDownload" action="../tsr110/download.asp" method="POST" target="_self" onsubmit="return false">
-    <input type="hidden" name="hidMonthCnt" value="">
-    <input type="hidden" name="hidWorkCreateDate" value="">
-    <input type="hidden" name="hidJissekiKingaku" value="">
-    <input type="hidden" name="hidJissekiSuryo" value="">
-    <input type="hidden" name="hidJissekiHeikinTanka" value="">
-    <input type="hidden" name="hidSyuturyokuTanni" value="">
-    <input type="hidden" name="hidDay" value="">
-    <input type="hidden" name="hidblnHyojiTanka_Honbu" value="">
-    <input type="hidden" name="hidblnHyojiTanka_Tenpo" value="">
-</form>
 <form id="frmKensaku" name="frmKensaku">
 <div id="divKensaku" class="divKensakuFrame" style="height:auto; width:800px">
     <table width="100%" class="tbl_radius tbl_shadow tbl_border">
