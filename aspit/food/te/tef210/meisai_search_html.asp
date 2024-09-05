@@ -14,6 +14,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No14 by 吉村
 '*              : Rev 22.7.7   V2A9-301 ios15-ipados15対応 by 中間
 '*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
+'*              : Rev 24.9.5   help-12327 期間シフト入力のカウントがどのように計算されているのか by 吉村
 '************************************************************************
 
 
@@ -754,6 +755,7 @@ Function afCountTimeZone(ByVal vTimeZone_F, ByVal vTimeZone_T, ByVal vCol)
 '*  戻り値      : 時間帯のカウント
 '*  備考        : 
 '*  更新履歴    : Rev 15.1.15  No.14_003 勤怠シフト改修５次 時間入力・画面遷移追加対応 by 吉村
+'*              : Rev 24.9.5   help-12327 期間シフト入力のカウントがどのように計算されているのか by 吉村
 '************************************************************************
     Dim xResult
     Dim xTimeZoneMinute_F '時間帯開始(分)
@@ -775,14 +777,22 @@ Function afCountTimeZone(ByVal vTimeZone_F, ByVal vTimeZone_T, ByVal vCol)
                 If xTimeZoneMinute_F = xTimeZoneMinute_T Then
                     xResult = xResult + 1
                 ElseIf xTimeZoneMinute_F < xTimeZoneMinute_T Then
-                    '(出勤 ＜ 時間帯の終了時刻 And 時間帯の開始時刻 ＜ 退勤) Or (出勤 ＝ 退勤)
-                    If xWorkTimeMinute_T <=  xWorkTimeMinute_F Then
-                        xWorkTimeMinute_T = xWorkTimeMinute_T + 1440
-                    End If
-                    If (xWorkTimeMinute_F <  xTimeZoneMinute_T And xTimeZoneMinute_F <  xWorkTimeMinute_T) Or ((xWorkTimeMinute_T - xWorkTimeMinute_F) Mod 1440 = 0) Then
+                    '「時間帯の開始時刻＜時間帯の終了時刻」なので以下のいずれかでカウント
+                    '・出勤が時間帯の期間に含まれる
+                    '・退勤が時間帯の期間に含まれる
+                    '・出勤～退勤が時間帯を含んでいるケース
+                    If xTimeZoneMinute_F <= xWorkTimeMinute_F And xWorkTimeMinute_F < xTimeZoneMinute_T Then
+                        xResult = xResult + 1
+                    ElseIf xTimeZoneMinute_F <= xWorkTimeMinute_T And xWorkTimeMinute_T < xTimeZoneMinute_T Then
+                        xResult = xResult + 1
+                    ElseIf xWorkTimeMinute_F <= xTimeZoneMinute_F And xTimeZoneMinute_T <= xWorkTimeMinute_T Then
                         xResult = xResult + 1
                     End If
                 Else
+                    '「時間帯の開始時刻＞時間帯の終了時刻」なので以下のいずれかでカウント
+                    '・出勤が0:00～時間帯の終了時刻の期間に含まれる→(出勤 ＜ 時間帯の終了時刻)
+                    '・退勤が時間帯の開始時刻～24:00の期間に含まれる→(時間帯の開始時刻 ＜ 退勤)
+                    '・出勤～退勤が時間帯を含んでいるケース→(出勤 ≧ 退勤)
                     '(出勤 ≧ 退勤) Or (時間帯の開始時刻 ＜ 退勤) Or (出勤 ＜ 時間帯の終了時刻)
                     If (xWorkTimeMinute_F >= xWorkTimeMinute_T) Or (xTimeZoneMinute_F < xWorkTimeMinute_T) Or (xWorkTimeMinute_F < xTimeZoneMinute_T) Then
                         xResult = xResult + 1
