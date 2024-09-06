@@ -1844,14 +1844,14 @@ function asDataCheck_TCR120(vObj_Name, vIdx) {
                         asTCR120_Preview({
                             procid    : PROCID
                            ,arrKouteiHistId   : xArray
-                           ,lngZeiHyojiKbn    : $("#hidMeisaiZeihyojiKubun").val()
+                           ,lngZeiHyojiKbn    : $("#hidMeisaiZeihyojiKubun").val() - 0
                         });
                     <%Else%>
                         asTCR120_Preview({
                             procid    : PROCID
                            ,arrKouteihyoId    : xArray
                            ,blnLatestSnapshot : (json.strPreviewButtonName == "imgPreview_KoukaiData")
-                           ,lngZeiHyojiKbn    : $("#hidMeisaiZeihyojiKubun").val()
+                           ,lngZeiHyojiKbn    : $("#hidMeisaiZeihyojiKubun").val() - 0
                         });
                     <%End If%>
                     break;
