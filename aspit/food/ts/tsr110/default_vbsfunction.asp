@@ -310,15 +310,21 @@ Function afInsertWork_MeisaiSearch_FromJisseki(ByVal vSyuyakuTanni)
     xSql = xSql & "  , [構成比母数金額] "
     xSql = xSql & "  , [店舗構成比母数金額] "
     xSql = xSql & "  , [本部構成比母数金額] "
+    If apblnIsTenpo Then
     For xIdx = 1 to 13
         xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計金額] "
     Next
+    End If
+    If apblnHyojiTanka_Tenpo Then
     For xIdx = 1 to 13
         xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計店舗金額] "
     Next
+    End If
+    If apblnHyojiTanka_Honbu Then
     For xIdx = 1 to 13
         xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計本部金額] "
     Next
+    End If
     For xIdx = 1 to 13
         xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計数量] "
     Next
@@ -369,15 +375,21 @@ Function afInsertWork_MeisaiSearch_FromJisseki(ByVal vSyuyakuTanni)
     xSql = xSql & "  , TMP_集計.[構成比母数金額] "
     xSql = xSql & "  , TMP_集計.[店舗構成比母数金額] "
     xSql = xSql & "  , TMP_集計.[本部構成比母数金額] "
+    If apblnIsTenpo Then
     For xIdx = 1 to 13
         xSql = xSql & "  , TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計金額] "
     Next
+    End If
+    If apblnHyojiTanka_Tenpo Then
     For xIdx = 1 to 13
         xSql = xSql & "  , TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計店舗金額] "
     Next
+    End If
+    If apblnHyojiTanka_Honbu Then
     For xIdx = 1 to 13
         xSql = xSql & "  , TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計本部金額] "
     Next
+    End If
     For xIdx = 1 to 13
         xSql = xSql & "  , ROUND(TMP_実績.[月" & RIGHT("0" & xIdx,2) & "計数量],0) "
     Next
@@ -994,15 +1006,21 @@ Function afInsertWork_MeisaiSearch_FromWkTbl(ByVal vSyuyakuTanni)
     xSql = xSql & "  , [構成比母数金額] "
     xSql = xSql & "  , [店舗構成比母数金額] "
     xSql = xSql & "  , [本部構成比母数金額] "
+    If apblnIsTenpo Then
     For xIdx = 1 to 13
         xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計金額] "
     Next
+    End If
+    If apblnHyojiTanka_Tenpo Then
     For xIdx = 1 to 13
         xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計店舗金額] "
     Next
+    End If
+    If apblnHyojiTanka_Honbu Then
     For xIdx = 1 to 13
         xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計本部金額] "
     Next
+    End If
     For xIdx = 1 to 13
         xSql = xSql & "  , [月" & RIGHT("0" & xIdx,2) & "計数量] "
     Next
@@ -1105,15 +1123,21 @@ Function afInsertWork_MeisaiSearch_FromWkTbl(ByVal vSyuyakuTanni)
     xSql = xSql & "  , MAX(TMP_集計.[構成比母数金額]) AS [構成比母数金額] "
     xSql = xSql & "  , MAX(TMP_集計.[店舗構成比母数金額]) AS [店舗構成比母数金額] "
     xSql = xSql & "  , MAX(TMP_集計.[本部構成比母数金額]) AS [本部構成比母数金額] "
+    If apblnIsTenpo Then
     For xIdx = 1 to 13
         xSql = xSql & "  , SUM([SVS_食材別仕入高推移_2016].[月" & RIGHT("0" & xIdx,2) & "計金額]) "
     Next
+    End If
+    If apblnHyojiTanka_Tenpo Then
     For xIdx = 1 to 13
         xSql = xSql & "  , SUM([SVS_食材別仕入高推移_2016].[月" & RIGHT("0" & xIdx,2) & "計店舗金額]) "
     Next
+    End If
+    If apblnHyojiTanka_Honbu Then
     For xIdx = 1 to 13
         xSql = xSql & "  , SUM([SVS_食材別仕入高推移_2016].[月" & RIGHT("0" & xIdx,2) & "計本部金額]) "
     Next
+    End If
     For xIdx = 1 to 13
         xSql = xSql & "  , SUM([SVS_食材別仕入高推移_2016].[月" & RIGHT("0" & xIdx,2) & "計数量]) "
     Next
