@@ -438,7 +438,11 @@ Sub asCreateMeisaiHeader()
         xstrCsv = xstrCsv & xDataTbl(IDX_SHOKUZAI_CODE,xIdx_r) & ","
         xstrCsv = xstrCsv & xDataTbl(IDX_GENZAI_TANKA,xIdx_r) & ","
         xstrCsv = xstrCsv & xDataTbl(IDX_TANNI,xIdx_r) & ","
-        xstrCsv = xstrCsv & xDataTbl(IDX_SHOKUZAI_NAME,xIdx_r) & ","
+        xstrCsv = xstrCsv & xDataTbl(IDX_SHOKUZAI_NAME,xIdx_r)
+        If xDataTbl(IDX_KIKAKU,xIdx_r) <> "" Then
+            xstrCsv = xstrCsv & "(" & xDataTbl(IDX_KIKAKU,xIdx_r) & ")"
+        End If
+        xstrCsv = xstrCsv & ","
 End Sub
 
 Sub asCreateTenpoGoukeiHeader()
