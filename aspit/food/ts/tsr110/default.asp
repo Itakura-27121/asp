@@ -36,6 +36,9 @@ Call asInitialize_Default()
 '　|●kensakuLoad_meisai.asp
 '　|　明細検索処理時のajax処理
 '　|
+'　|●kensakuLoad_download.asp
+'　|　csvダウンロードのajax処理
+'　|
 '　|●kensakuAjax_update.asp
 '　|　明細更新処理時のajax処理
 '　|
