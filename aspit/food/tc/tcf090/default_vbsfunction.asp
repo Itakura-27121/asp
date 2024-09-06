@@ -1902,8 +1902,13 @@ Function afGetRecipeListForRecipeInfo(ByVal vstrBaseDate)
         xObjArgument.Select_KigyoItem = True
         xObjArgument.Select_ShiiresakiItem = True
         xSql = xSql & " LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS 使用食材"
-        xSql = xSql & " ON 使用食材.企業CD = VIEW_BASE.[企業CD]"
-        xSql = xSql & " AND 使用食材.企業食材CD = VIEW_BASE.[企業食材CD]"
+        xSql = xSql & " ON 使用食材.[企業CD] = VIEW_BASE.[企業CD]"
+        xSql = xSql & " AND 使用食材.[企業食材CD] = VIEW_BASE.[企業食材CD]"
+        xSql = xSql & " AND 使用食材.[店舗CD] = VIEW_BASE.[店舗CD]"
+        xSql = xSql & " AND 使用食材.[開始日] <= ? "
+        xSql = xSql & " AND 使用食材.[終了日] > ? "
+        Call xParameterList.AddVarchar(vstrBaseDate, 10)	'対象日
+        Call xParameterList.AddVarchar(vstrBaseDate, 10)	'対象日
         Set xObjArgument = Nothing
     End If
         xSql = xSql & " INNER JOIN [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) "
