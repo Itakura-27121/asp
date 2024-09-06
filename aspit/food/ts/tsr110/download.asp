@@ -376,6 +376,7 @@ Response.Charset = "Shift_JIS"
             For xIdx = 0 to aplngMonthCnt - 1
                 xstrCsv = xstrCsv & xDataTbl(IDX_KEI_SURYO_01 + xIdx ,xIdx_r) & ","
             Next
+            xstrCsv = xstrCsv & CDbl(xDataTbl(IDX_GOUKEI_SURYO, xIdx_r))
             xstrCsv = xstrCsv & VbNewLine
         End If
 
