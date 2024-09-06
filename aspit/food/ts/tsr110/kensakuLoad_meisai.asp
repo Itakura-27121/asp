@@ -873,10 +873,15 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
             xRowSpan = xRowSpan + 1
         End If
     End If
-
-    aplngMeisaiKingakuSum_Soukei = aplngMeisaiKingakuSum_Soukei + CDbl(apMeisaiDBResult.RecordTbl(IDX_GOUKEI_KIN, vIdx))
-    aplngMeisaiHonbuKingakuSum_Soukei = aplngMeisaiHonbuKingakuSum_Soukei + CDbl(apMeisaiDBResult.RecordTbl(IDX_HONBU_GOUKEI_KIN, vIdx))
-    aplngMeisaiTenpoKingakuSum_Soukei = aplngMeisaiTenpoKingakuSum_Soukei + CDbl(apMeisaiDBResult.RecordTbl(IDX_TENPO_GOUKEI_KIN, vIdx))
+    If apblnIsTenpo Then
+        aplngMeisaiKingakuSum_Soukei = aplngMeisaiKingakuSum_Soukei + CDbl(apMeisaiDBResult.RecordTbl(IDX_GOUKEI_KIN, vIdx))
+    End If
+    If apblnHyojiTanka_Honbu Then
+        aplngMeisaiHonbuKingakuSum_Soukei = aplngMeisaiHonbuKingakuSum_Soukei + CDbl(apMeisaiDBResult.RecordTbl(IDX_HONBU_GOUKEI_KIN, vIdx))
+    End If
+    If apblnHyojiTanka_Tenpo Then
+        aplngMeisaiTenpoKingakuSum_Soukei = aplngMeisaiTenpoKingakuSum_Soukei + CDbl(apMeisaiDBResult.RecordTbl(IDX_TENPO_GOUKEI_KIN, vIdx))
+    End If
     aplngMeisaiKingakuSum_Kouseihi = aplngMeisaiKingakuSum_Kouseihi + CDbl(apMeisaiDBResult.RecordTbl(IDX_KOUSEI_HI, vIdx))
     aplngMeisaiHonbuKingakuSum_Kouseihi = aplngMeisaiHonbuKingakuSum_Kouseihi + CDbl(apMeisaiDBResult.RecordTbl(IDX_HONBU_KOUSEI_HI, vIdx))
     aplngMeisaiTenpoKingakuSum_Kouseihi = aplngMeisaiTenpoKingakuSum_Kouseihi + CDbl(apMeisaiDBResult.RecordTbl(IDX_TENPO_KOUSEI_HI, vIdx))
@@ -978,14 +983,13 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
     <tr>
     <% End If %>
     <% If apblnJisseki_HeikinTanka Then %>
-        <%If apstrComType = CON_HONBU or apstrComType = CON_SV Then %>
         <%If apblnHyojiTanka_Honbu and apblnHyojiTanka_Tenpo Then%>
         <td class="cell_field cell_left" nowrap>
             平均本部単価
         </td>
         <% For xIdx = 0 to aplngMonthCnt - 1 %>
             <td class="cell_field cell_right" nowrap>
-                <% cwStr(apMeisaiDBResult.RecordTbl(IDX_HEIKIN_TANKA_01 + xIdx, vIdx)) %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(IDX_HONBU_HEIKIN_TANKA_01 + xIdx, vIdx)) %>
             </td>
         <% Next %>
         <td class="cell_field cell_right" nowrap></td>
@@ -997,7 +1001,7 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
         </td>
         <% For xIdx = 0 to aplngMonthCnt - 1 %>
             <td class="cell_field cell_right" nowrap>
-                <% cwStr(apMeisaiDBResult.RecordTbl(IDX_HEIKIN_TANKA_01 + xIdx, vIdx)) %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(IDX_TENPO_HEIKIN_TANKA_01 + xIdx, vIdx)) %>
             </td>
         <% Next %>
         <td class="cell_field cell_right" nowrap></td>
@@ -1010,27 +1014,26 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
         </td>
         <% For xIdx = 0 to aplngMonthCnt - 1 %>
             <td class="cell_field cell_right" nowrap>
-                <% cwStr(apMeisaiDBResult.RecordTbl(IDX_HEIKIN_TANKA_01 + xIdx, vIdx)) %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(IDX_HONBU_HEIKIN_TANKA_01 + xIdx, vIdx)) %>
             </td>
         <% Next %>
         <td class="cell_field cell_right" nowrap></td>
         <td class="cell_field cell_right" nowrap></td>
         </tr>
         <tr>
-        <%Else %>
+        <%ElseIf apblnHyojiTanka_Tenpo Then%>
         <td class="cell_field cell_left" nowrap>
             平均単価
         </td>
         <% For xIdx = 0 to aplngMonthCnt - 1 %>
             <td class="cell_field cell_right" nowrap>
-                <% cwStr(apMeisaiDBResult.RecordTbl(IDX_HEIKIN_TANKA_01 + xIdx, vIdx)) %>
+                <% cwStr(apMeisaiDBResult.RecordTbl(IDX_TENPO_HEIKIN_TANKA_01 + xIdx, vIdx)) %>
             </td>
         <% Next %>
         <td class="cell_field cell_right" nowrap></td>
         <td class="cell_field cell_right" nowrap></td>
         </tr>
         <tr>
-        <%End If %>
         <%Else%>
         <td class="cell_field cell_left" nowrap>
             平均単価

@@ -23,6 +23,7 @@ Response.Charset = "Shift_JIS"
     Dim xintTempCnt
     Dim xIdx_r
     Dim xDay
+    Dim xDownNm
     Dim xstrCsv
     Dim xHeader
     Dim xIdx
@@ -281,7 +282,10 @@ Response.Charset = "Shift_JIS"
     Response.Expires = 0
     Response.Buffer = true
     Response.Clear
- 	Response.AddHeader "Content-Disposition","filename=" & "test" & ".csv"
+
+    xDownNm = "syokuzaibetusuii"
+
+ 	Response.AddHeader "Content-Disposition","filename=" & xDownNm & ".csv"
 	Response.AddHeader "Content-Type", "text/csv; charset=iso-8859-1"
 	Response.ContentType = "application/x-download"
 	
@@ -301,9 +305,15 @@ Response.Charset = "Shift_JIS"
         End If
 
         'ìXï‹çáåvìôÇÃçáåv,ç\ê¨î‰ÇÃâ¡éZ
-        aplngMeisaiKingakuSum_Soukei = aplngMeisaiKingakuSum_Soukei + CDbl(xDataTbl(IDX_GOUKEI_KIN, xIdx_r))
-        aplngMeisaiHonbuKingakuSum_Soukei = aplngMeisaiHonbuKingakuSum_Soukei + CDbl(xDataTbl(IDX_HONBU_GOUKEI_KIN, xIdx_r))
-        aplngMeisaiTenpoKingakuSum_Soukei = aplngMeisaiTenpoKingakuSum_Soukei + CDbl(xDataTbl(IDX_TENPO_GOUKEI_KIN, xIdx_r))
+        If apblnIsTenpo Then
+            aplngMeisaiKingakuSum_Soukei = aplngMeisaiKingakuSum_Soukei + CDbl(xDataTbl(IDX_GOUKEI_KIN, xIdx_r))
+        End If
+        If apblnHyojiTanka_Honbu Then
+            aplngMeisaiHonbuKingakuSum_Soukei = aplngMeisaiHonbuKingakuSum_Soukei + CDbl(xDataTbl(IDX_HONBU_GOUKEI_KIN, xIdx_r))
+        End If
+        If apblnHyojiTanka_Tenpo Then
+            aplngMeisaiTenpoKingakuSum_Soukei = aplngMeisaiTenpoKingakuSum_Soukei + CDbl(xDataTbl(IDX_TENPO_GOUKEI_KIN, xIdx_r))
+        End If
         aplngMeisaiKingakuSum_Kouseihi = aplngMeisaiKingakuSum_Kouseihi + CDbl(xDataTbl(IDX_KOUSEI_HI, xIdx_r))
         aplngMeisaiHonbuKingakuSum_Kouseihi = aplngMeisaiHonbuKingakuSum_Kouseihi + CDbl(xDataTbl(IDX_HONBU_KOUSEI_HI, xIdx_r))
         aplngMeisaiTenpoKingakuSum_Kouseihi = aplngMeisaiTenpoKingakuSum_Kouseihi + CDbl(xDataTbl(IDX_TENPO_KOUSEI_HI, xIdx_r))
@@ -366,6 +376,7 @@ Response.Charset = "Shift_JIS"
             For xIdx = 0 to aplngMonthCnt - 1
                 xstrCsv = xstrCsv & xDataTbl(IDX_KEI_SURYO_01 + xIdx ,xIdx_r) & ","
             Next
+            xstrCsv = xstrCsv & CDbl(xDataTbl(IDX_GOUKEI_SURYO, xIdx_r))
             xstrCsv = xstrCsv & VbNewLine
         End If
 
