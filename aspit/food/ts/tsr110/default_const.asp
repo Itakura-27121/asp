@@ -180,6 +180,7 @@ Const IDX_CHIKU_CODE                = 4
 Const IDX_CHIKU_NAME                = 5
 Const IDX_TENPO_CODE                = 6
 Const IDX_TENPO_NAME                = 7
+Const IDX_BUMON_CODE                = 9
 Const IDX_SHOKUZAI_CODE             = 13
 Const IDX_SHOKUZAI_NAME             = 14
 Const IDX_KEI_KINGAKU_01            = 18
