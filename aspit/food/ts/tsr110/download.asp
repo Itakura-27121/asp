@@ -277,7 +277,10 @@ Response.Charset = "Shift_JIS"
     For xIdx = 0 to aplngMonthCnt - 1
         xHeader = xHeader & "," & xDataTbl(IDX_TSUKI_01 + xIdx,0) & "月"
     Next
-    xHeader = xHeader & ",合計,構成比"
+    xHeader = xHeader & ",合計"
+    If apblnJisseki_Kingaku Then
+        xHeader = xHeader & ",構成比"
+    End If
 
     Response.Expires = 0
     Response.Buffer = true
@@ -453,19 +456,6 @@ Sub asCreateTenpoGoukeiHeader()
 '*  備考        : 
 '*  更新履歴    : Rev 24.9.3 V2A9-991 食材別推移表のCSV出力対応 by 高柳
 '************************************************************************
-    Dim xGoukeiLabel
-
-
-    Select Case xDataTbl(IDX_TENPO_NAME,xIdx_r - 1)
-    Case "地区計"
-        xGoukeiLabel = "地区合計"
-    Case "業態計"
-        xGoukeiLabel = "業態合計"
-    Case "総合計"
-        xGoukeiLabel = "総合計"
-    Case else
-        xGoukeiLabel = "店舗合計"
-    End Select
     	xstrCsv = xstrCsv & xDataTbl(IDX_KIGYO_CODE,xIdx_r -1) & ","
         xstrCsv = xstrCsv & xDataTbl(IDX_KIGYO_NAMEL,xIdx_r -1) & ","
         xstrCsv = xstrCsv & xDay & ","
@@ -476,7 +466,7 @@ Sub asCreateTenpoGoukeiHeader()
         xstrCsv = xstrCsv & ","
         xstrCsv = xstrCsv & ","
         xstrCsv = xstrCsv & ","
-        xstrCsv = xstrCsv & xGoukeiLabel & ","
+        xstrCsv = xstrCsv & xDataTbl(IDX_MEISAI_NAME,xIdx_r -1) & "合計,"
 End Sub
 
 Sub asCreateGoukeiMeisai()
