@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  XV—š—ğ    : Rev 17.1.12  No.16_059 ƒŒƒVƒsPJ(’²—H’ö•\) V‹Kì¬ by ‹g‘º
 '*              : Rev 19.1.25 No.18_058 H‚ÌˆÀS‚Ì‰ü‘P—vŒ(s-902) ±ÚÙ¹Şİî•ñ‚É[*:Œã“ú“o˜^]’Ç‰Á by ğ“õ
 '*              : Rev 23.4.12  V2A9-98 H‚ÌˆÀSî•ñƒT[ƒrƒX@ƒŠƒjƒ…[ƒAƒ‹is-1162j by ”’…
+'*              : Rev 24.8.30  V2A9-1064 ”¼»•i¶Y“ü—ÍA’²—H’ö•\‚©‚çƒƒjƒ…[ƒŒƒVƒsİ’è‚Ö‚Ì‘JˆÚ‰æ–Ê‚Ì•\¦•û–@“ˆê‘Î‰ (s-1337) by ”’…
 '************************************************************************
 
 'yƒfƒoƒbƒOƒ‚[ƒhƒtƒ‰ƒOz¦food/common/const.asp‚Å’è‹`
@@ -59,6 +60,7 @@ Dim bHeaderAdded            'SendHTMLHeader“à‚Åg—p‚·‚éƒOƒ[ƒoƒ‹•Ï”i¦•Ï”–¼Œ
 Dim apstrPdfType            '’ •[í•Êi"tcr120_1":•W€ƒŒƒCƒAƒEƒg‚PA"tcr120_2":•W€ƒŒƒCƒAƒEƒg‚Qj
 Dim apstrPdfName            'PDFƒtƒ@ƒCƒ‹–¼
 Dim apstrPdfName2           'PDFƒtƒ@ƒCƒ‹–¼2
+Dim aplngZeiHyojiKbn        'Å•\¦‹æ•ª
 
 'y’²—H’ö‹æ•ªz
 Const P_CON_CHOURI_KBN_HANSEIHIN    = 1 '”¼»•iHŞ

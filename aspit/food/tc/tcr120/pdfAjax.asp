@@ -14,6 +14,7 @@ Response.Charset = "Shift_JIS"
 <!--#INCLUDE FILE="../../../food/common/format.asp"-->      <% 'svfAccessor.asp内で必須 %>
 <!--#INCLUDE FILE="../defaultConnection.asp"-->
 <!--#INCLUDE FILE="default_dim.asp"-->
+<!--#INCLUDE FILE="../../../food/common_t/vbs_sql_shokuzai.asp"-->
 <%
 Response.Clear()
 '************************************************************************
@@ -24,6 +25,7 @@ Response.Clear()
 '*  更新履歴    : Rev 17.1.12  No.16_059 レシピPJ(調理工程表) 新規作成 by 吉村
 '*              : Rev 19.1.25 No.18_058 食の安心の改善要件(s-902) ｱﾚﾙｹﾞﾝ情報に[*:後日登録]追加 by 酒匂
 '*              : Rev 23.4.12  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
+'*              : Rev 24.8.30  V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
     
     '--------------------------------------------------------
@@ -46,6 +48,8 @@ Response.Clear()
     apblnLatestSnapshot     = apRequestDataMap.GetBool("blnLatestSnapshot")
     aplngRetryCount         = apRequestDataMap.GetLng("lngRetryCount", 0)
     apstrPdfType            = apRequestDataMap.GetStr("strPdfType")
+    aplngZeiHyojiKbn        = apRequestDataMap.GetLng("lngZeiHyojiKbn", 0)
+
     If apstrProcId = "tmfk80" Then
         apblnIsTenpo        = apRequestDataMap.GetBool("blnIsTenpo")
     Else
@@ -707,6 +711,75 @@ Function afGetLayoutInfo()
             Exit Function
         End Select
     End If
+
+    xParameterList.Clear()
+        
+    If apstrProcId = "tcf080" Then
+        '原価を税抜・税込計算する
+        xSql = ""
+        xSql = xSql & "SELECT"
+        xSql = xSql & "     (CASE"
+        xSql = xSql & "         WHEN 調理工程.[業態CD] > 0 AND 調理工程.[店舗CD] = 0"
+        xSql = xSql & "         THEN " & afGetGenkaCalculationSQL(xParameterList,"メニューマスタ.[消費税区分]","メニューマスタ.[新消費税区分]","メニューマスタ.[消費税率]")
+        xSql = xSql & "         WHEN 調理工程.[業態CD] = 0 AND 調理工程.[店舗CD] > 0"
+        xSql = xSql & "         THEN " & afGetGenkaCalculationSQL(xParameterList,"店舗メニューマスタ.[消費税区分]","店舗メニューマスタ.[新消費税区分]","店舗メニューマスタ.[消費税率]")
+        xSql = xSql & "         ELSE ? "
+        Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,0)
+        xSql = xSql & "      END)"
+        xSql = xSql & " FROM [C_調理工程表] AS 調理工程 WITH(NOLOCK)"
+        xSql = xSql & " LEFT JOIN ( "
+        xSql = xSql & "     SELECT  "
+        xSql = xSql & "        [企業CD]"
+        xSql = xSql & "      , [業態CD]"
+        xSql = xSql & "      , [ﾒﾆｭｰCD]"
+        xSql = xSql & "      , [消費税区分]"
+        xSql = xSql & "      , (" & afGetZeiritsuSQL("[消費税率区分]") & ") AS 消費税率 "
+        xSql = xSql & "      , [新消費税区分]"
+        xSql = xSql & "      , (" & afGetZeiritsuSQL("[新消費税率区分]") & ") AS 新消費税率 "
+        xSql = xSql & "     FROM [M_ﾒﾆｭｰ] WITH(NOLOCK) "
+        xSql = xSql & "     INNER JOIN [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) "
+        xSql = xSql & "     ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
+        xSql = xSql & " ) AS メニューマスタ"
+        xSql = xSql & " ON  調理工程.[企業CD] = メニューマスタ.[企業CD] "
+        xSql = xSql & " AND 調理工程.[業態CD] = メニューマスタ.[業態CD] "
+        xSql = xSql & " AND 調理工程.[ﾒﾆｭｰCD] = メニューマスタ.[ﾒﾆｭｰCD] "
+        xSql = xSql & " LEFT JOIN ( "
+        xSql = xSql & "     SELECT  "
+        xSql = xSql & "        [企業CD]"
+        xSql = xSql & "      , [店舗CD]"
+        xSql = xSql & "      , [ﾒﾆｭｰCD]"
+        xSql = xSql & "      , [消費税区分]"
+        xSql = xSql & "      , (" & afGetZeiritsuSQL("[消費税率区分]") & ") AS 消費税率 "
+        xSql = xSql & "      , [新消費税区分]"
+        xSql = xSql & "      , (" & afGetZeiritsuSQL("[新消費税率区分]") & ") AS 新消費税率 "
+        xSql = xSql & "     FROM [M_店舗ﾒﾆｭｰ] WITH(NOLOCK) "
+        xSql = xSql & "     INNER JOIN [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) "
+        xSql = xSql & "     ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
+        xSql = xSql & " ) AS 店舗メニューマスタ"
+        xSql = xSql & " ON  調理工程.[企業CD] = 店舗メニューマスタ.[企業CD] "
+        xSql = xSql & " AND 調理工程.[店舗CD] = 店舗メニューマスタ.[店舗CD] "
+        xSql = xSql & " AND 調理工程.[ﾒﾆｭｰCD] = 店舗メニューマスタ.[ﾒﾆｭｰCD] "
+        xSql = xSql & " WHERE [調理工程表ID] = ?"
+        Call xParameterList.AddNumeric(apstrKouteihyoId, 32, 0)     '調理工程表ID:Numeric(32, 0)
+        
+        Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afGetLayoutInfo(pdfAjax.asp)")
+        Select Case xDBResult.Code
+        Case SQL_SUCCESS
+            apLayoutInfoDict("R03_02").InputValue = cfTryCStr(xDBResult.RecordTbl(0, 0))
+        Case Else
+            'SQL_NG, SQL_DATA_NONE
+            If xDBResult.IsSystemRetryPossible() Then
+                aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+            Else
+                aplngResultCode = G_CON_RESULT_CODE_NG
+            End If
+            Set xParameterList = Nothing
+            Exit Function
+        End Select
+        xParameterList.Clear()
+    End If
+
+
     Set xParameterList = Nothing
     
     afGetLayoutInfo = True
@@ -1539,6 +1612,7 @@ Function afCreateWork_TemporaryShokuzai()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : 
 '*  更新履歴    : Rev 17.1.12  No.16_059 レシピPJ(調理工程表) 新規作成 by 吉村
+'*              : Rev 24.8.30  V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
     Dim xSelectDict     '使用食材データの格納ディクショナリ（キー：枝番、値：ディクショナリ(キー:表示内容ID,値:入力値)）
     Dim xSelectKeys     'xSelectDictのキー配列
@@ -1555,6 +1629,7 @@ Function afCreateWork_TemporaryShokuzai()
     Dim xFirst
     Dim xIdx
     Dim xColIdx
+    Dim xObjArgument
     
     afCreateWork_TemporaryShokuzai = False
     
@@ -1738,6 +1813,40 @@ Function afCreateWork_TemporaryShokuzai()
         xSql = xSql & ",自社管理項目"
         xSql = xSql & ",食材備考"
         xSql = xSql & " FROM "
+
+        xSql = xSql & "(SELECT"
+        xSql = xSql & " [企業食材CD]"
+        xSql = xSql & ",[企業食材名称]"
+        xSql = xSql & ",仕入先名称"
+        xSql = xSql & ",[食材使用量]"
+        xSql = xSql & ",[食材調理単位]"
+        xSql = xSql & ",CASE WHEN [半製品区分] = 0"
+       '税表示区分の値により、税込・税抜計算を考慮する
+        xSql = xSql & "      THEN CASE WHEN (? = " & G_CON_TAX_HYOJI_KUBUN_INCLUDE & "  AND [消費税区分] = 0) OR (? = " & G_CON_TAX_HYOJI_KUBUN_EXCLUDE & " AND [消費税区分] = 1) "
+        Call xParameterList.AddNumeric(aplngZeiHyojiKbn, 1, 0)           '税表示区分
+        Call xParameterList.AddNumeric(aplngZeiHyojiKbn, 1, 0)           '税表示区分
+        xSql = xSql & "                THEN 食材単価"
+        If aplngZeiHyojiKbn = G_CON_TAX_HYOJI_KUBUN_EXCLUDE Then
+            xSql = xSql & "         - "
+        Else
+            xSql = xSql & "         + "
+        End If
+        xSql = xSql & "                     dbo.fn_金額計算_単価消費税取得(食材単価,[消費税率],[消費税区分],1)"
+        xSql = xSql & "                ELSE 食材単価 "
+        xSql = xSql & "           END "
+        xSql = xSql & " ELSE 食材単価"
+        xSql = xSql & " END AS 食材単価"
+        xSql = xSql & ",[調理倍率]"
+        xSql = xSql & ",[食材廃棄率]"
+        xSql = xSql & ",[食材歩留率]"
+        xSql = xSql & ",規格"
+        xSql = xSql & ",[自社管理項目]"
+        xSql = xSql & ",食材備考"
+        xSql = xSql & ",上位半製品1歩留率"
+        xSql = xSql & ",上位半製品2歩留率"
+        xSql = xSql & ",上位半製品3歩留率"
+        xSql = xSql & " FROM "
+
         xSql = xSql & "(SELECT"
         xSql = xSql & " レシピ.[企業食材CD]"
         xSql = xSql & ",レシピ.[企業食材名称]"
@@ -1745,6 +1854,7 @@ Function afCreateWork_TemporaryShokuzai()
         Call xParameterList.AddVarchar(xstrBaseDate, 10)  '新仕入先開始日, varchar(10)
         xSql = xSql & ",レシピ.[食材使用量]"
         xSql = xSql & ",レシピ.[食材調理単位]"
+        xSql = xSql & ",レシピ.[半製品区分]"
         xSql = xSql & ",ISNULL((CASE レシピ.[半製品区分]"
         xSql = xSql & " WHEN 0 THEN"
         xSql = xSql & " CASE WHEN レシピ.[新仕入先開始日] <= ?"
@@ -1776,6 +1886,34 @@ Function afCreateWork_TemporaryShokuzai()
         xSql = xSql & ",100 - 上位半製品1.[廃棄率] AS 上位半製品1歩留率"
         xSql = xSql & ",100 - 上位半製品2.[廃棄率] AS 上位半製品2歩留率"
         xSql = xSql & ",100 - 上位半製品3.[廃棄率] AS 上位半製品3歩留率"
+        xSql = xSql & ",CASE WHEN 使用食材.[新消費税区分開始日] <> '9999/99/99' "
+        xSql = xSql & "      THEN CASE WHEN 使用食材.[新消費税区分開始日] <= ? "
+        Call xParameterList.AddVarchar(xstrBaseDate, 10)  '対象日
+        xSql = xSql & "                THEN 使用食材.[新消費税区分] "
+        xSql = xSql & "                ELSE 使用食材.[消費税区分] "
+        xSql = xSql & "           END "
+        xSql = xSql & "      ELSE 使用食材.[消費税区分] "
+        xSql = xSql & " END AS 消費税区分 "
+        xSql = xSql & ", (CASE WHEN 使用食材.[消費税率区分] = 1"
+        xSql = xSql & "       THEN "
+        xSql = xSql & "       (CASE WHEN [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] <= ? "
+        Call xParameterList.AddVarchar(xstrBaseDate, 10)  '対象日
+        xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[新消費税率] "
+        xSql = xSql & "             WHEN [M_ｺﾝﾄﾛｰﾙ].[旧消費税開始日] <= ? "
+        Call xParameterList.AddVarchar(xstrBaseDate, 10)  '対象日
+        xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[旧消費税率] "
+        xSql = xSql & "             ELSE 0 "
+        xSql = xSql & "        END "
+        xSql = xSql & "       ) "
+        xSql = xSql & "       ELSE "
+        xSql = xSql & "       (CASE WHEN [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] <= ? "
+        Call xParameterList.AddVarchar(xstrBaseDate, 10)  '対象日
+        xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[新軽減税率] "
+        xSql = xSql & "             ELSE [M_ｺﾝﾄﾛｰﾙ].[旧軽減税率] "
+        xSql = xSql & "        END "
+        xSql = xSql & "       ) "
+        xSql = xSql & "   END "
+        xSql = xSql & " ) AS 消費税率 "
         If aplngChouriKouteiKubun = P_CON_CHOURI_KBN_HANSEIHIN Then
             xSql = xSql & " FROM [VC_調理工程_レシピ展開_半製品_企業用] AS レシピ"
         Else
@@ -1794,6 +1932,28 @@ Function afCreateWork_TemporaryShokuzai()
         xSql = xSql & " LEFT JOIN [M_企業食材] AS 上位半製品3 WITH(NOLOCK)"
         xSql = xSql & " ON 上位半製品3.[企業CD] = レシピ.[企業CD]"
         xSql = xSql & " AND 上位半製品3.[企業食材CD] = レシピ.[上位半製品CD3]"
+        If aplngTenpoCode > 0 Then
+            Set xObjArgument = New Argument_TenpoShiyoShokuzai
+            xObjArgument.Select_KigyoItem = True
+            xObjArgument.Select_ShiiresakiItem = True
+            xSql = xSql & " LEFT JOIN (" & cfGetSubQuery_TenpoShiyoShokuzai(xObjArgument) & ") AS 使用食材"
+            xSql = xSql & " ON 使用食材.[企業CD] = レシピ.[企業CD]"
+            xSql = xSql & " AND 使用食材.[企業食材CD] = レシピ.[企業食材CD]"
+            xSql = xSql & " AND 使用食材.[店舗CD] = レシピ.[店舗CD]"
+            xSql = xSql & " AND 使用食材.[開始日] <= ? "
+            xSql = xSql & " AND 使用食材.[終了日] > ? "
+            Call xParameterList.AddVarchar(xstrBaseDate, 10)  '対象日
+            Call xParameterList.AddVarchar(xstrBaseDate, 10)	'対象日
+            Set xObjArgument = Nothing
+        Else
+            xSql = xSql & " LEFT JOIN [M_企業食材] WITH(NOLOCK)"
+            xSql = xSql & " ON [M_企業食材].[企業CD] = レシピ.[企業CD] "
+            xSql = xSql & " AND [M_企業食材].[企業食材CD] = レシピ.[企業食材CD] "
+            xSql = xSql & " LEFT JOIN [M_業者企業食材]  AS 使用食材 WITH(NOLOCK)"
+            xSql = xSql & " ON 使用食材.[食材ID] = (CASE WHEN CONVERT(VARCHAR, GETDATE(), 111) >= [M_企業食材].[新仕入先開始日] THEN [M_企業食材].[新食材ID]  ELSE [M_企業食材].[旧食材ID] END)"
+        End If
+        xSql = xSql & " INNER JOIN [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) "
+        xSql = xSql & " ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
         If aplngChouriKouteiKubun = P_CON_CHOURI_KBN_HANSEIHIN Then
             xSql = xSql & " WHERE レシピ.[企業CD] = ?"
             xSql = xSql & " AND レシピ.[業態CD] = 0"
@@ -1826,7 +1986,8 @@ Function afCreateWork_TemporaryShokuzai()
         xSql = xSql & " AND レシピ.[上位ロス管理区分] = 0"
         xSql = xSql & " AND レシピ.[上位配送部門設定区分] = 0"
         xSql = xSql & " AND (レシピ.[半製品区分] = 0 OR レシピ.[階層番号] = 4 OR (レシピ.[配送部門設定区分] = 1 OR レシピ.[ロス管理区分] <> 0))"
-        xSql = xSql & ") AS 金額計算前"
+        xSql = xSql & ") AS 単価計算前 "
+        xSql = xSql & ") AS 金額計算前 "
         xSql = xSql & ") AS 集計前"
         xSql = xSql & " GROUP BY"
         xSql = xSql & " 企業食材CD"
@@ -3919,4 +4080,95 @@ Sub asCreateJSON_Preview()
 }
 <%
 End Sub
+
+Function afGetGenkaCalculationSQL(ByVal xParameterList, ByVal vZeiKbn, ByVal vNewZeiKbn, ByVal vZeiritsu)
+'************************************************************************
+'*	ファイル名	: Sub afGetGenkaCalculationSQL
+'*	版数		: 001
+'*	機能概要	: 原価を税抜・税込計算するSQLを作成
+'*  引数        : xParameterList ：パラメータ
+'*              : vZeiKbn        ：消費税区分
+'*              : vNewZeiKbn     ：新消費税区分
+'*              : vZeiritsu      ：消費税率
+'*  戻り値      : SQL
+'*	備考		: 
+'*  更新履歴    : Rev 24.8.9 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
+'************************************************************************
+    Dim xSql
+    
+    xSql = ""
+    '<R03_02, varchar(16),>
+    xSql = xSql & " CASE WHEN 調理工程.[新旧区分] = 0 "
+    xSql = xSql & "         THEN CASE WHEN (? = " & G_CON_TAX_HYOJI_KUBUN_INCLUDE & "  AND " & vZeiKbn & " = 0 ) OR ( ? = " & G_CON_TAX_HYOJI_KUBUN_EXCLUDE & " AND " & vZeiKbn & " = 1 ) "
+    Call xParameterList.AddNumeric(aplngZeiHyojiKbn, 1, 0)           '税表示区分
+    Call xParameterList.AddNumeric(aplngZeiHyojiKbn, 1, 0)           '税表示区分
+    xSql = xSql & "              THEN ? " 
+    Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,0)
+    If aplngZeiHyojiKbn = G_CON_TAX_HYOJI_KUBUN_EXCLUDE Then
+        xSql = xSql & "               - "
+    Else
+        xSql = xSql & "               + "
+    End If
+    xSql = xSql & "                   dbo.fn_金額計算_単価消費税取得(?,メニューマスタ.[消費税率],メニューマスタ.[消費税区分],1)"
+    Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,0)
+    xSql = xSql & "              ELSE ? "
+    Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,0)
+    xSql = xSql & "         END "
+    xSql = xSql & "     ELSE CASE WHEN (? = " & G_CON_TAX_HYOJI_KUBUN_INCLUDE & "  AND メニューマスタ.[新消費税区分] = 0) OR (? = " & G_CON_TAX_HYOJI_KUBUN_EXCLUDE & " AND メニューマスタ.[新消費税区分] = 1) "
+    Call xParameterList.AddNumeric(aplngZeiHyojiKbn, 1, 0)           '税表示区分
+    Call xParameterList.AddNumeric(aplngZeiHyojiKbn, 1, 0)           '税表示区分
+    xSql = xSql & "              THEN ? " 
+    Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,0)
+    If aplngZeiHyojiKbn = G_CON_TAX_HYOJI_KUBUN_EXCLUDE Then
+        xSql = xSql & "               - "
+    Else
+        xSql = xSql & "               + "
+    End If
+    xSql = xSql & "                   dbo.fn_金額計算_単価消費税取得(?,メニューマスタ.[新消費税率],メニューマスタ.[新消費税区分],1)"
+    Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,0)
+    xSql = xSql & "              ELSE ? "
+    Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,0)
+    xSql = xSql & "          END "
+    xSql = xSql & "     END "
+    
+    afGetGenkaCalculationSQL = xSql
+    
+End Function
+
+function afGetZeiritsuSQL(ByVal vZeiritsuKbn)
+'************************************************************************
+'*	ファイル名	: Sub afGetZeiritsuSQL
+'*	版数		: 001
+'*	機能概要	: 税率（消費税率・軽減税率）を取得するSQLを作成
+'*  引数        : vZeiritsuKbn ：消費税率区分
+'*  戻り値      : SQL
+'*	備考		: 
+'*  更新履歴    : Rev 24.8.9 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
+'************************************************************************
+    Dim xSql
+    
+    'SQL文
+    xSql = "  "
+    xSql = xSql & " (CASE WHEN " & vZeiritsuKbn & " = 1"
+    xSql = xSql & "       THEN "
+    xSql = xSql & "       (CASE WHEN [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] <= CONVERT(VARCHAR, GETDATE(), 111) "
+    xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[新消費税率] "
+    xSql = xSql & "             WHEN [M_ｺﾝﾄﾛｰﾙ].[旧消費税開始日] <= CONVERT(VARCHAR, GETDATE(), 111) "
+    xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[旧消費税率] "
+    xSql = xSql & "             ELSE 0 "
+    xSql = xSql & "        END "
+    xSql = xSql & "       ) "
+    xSql = xSql & "       ELSE "
+    xSql = xSql & "       (CASE WHEN [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] <= CONVERT(VARCHAR, GETDATE(), 111)"
+    xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[新軽減税率] "
+    xSql = xSql & "             ELSE [M_ｺﾝﾄﾛｰﾙ].[旧軽減税率] "
+    xSql = xSql & "        END "
+    xSql = xSql & "       ) "
+    xSql = xSql & " END "
+    xSql = xSql & ") "
+
+    afGetZeiritsuSQL = xSql
+
+End Function
+
 %>

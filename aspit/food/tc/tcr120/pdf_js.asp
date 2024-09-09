@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 他機能でのINCLUDE用
 '*  更新履歴    : Rev 17.1.12  No.16_059 レシピPJ(調理工程表) 新規作成 by 吉村
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 24.8.30  V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
 %>
 
@@ -37,6 +38,7 @@ Response.Charset = "Shift_JIS"
 '*              : 通常はテンプレートのdefault.jsに定義
 '*  更新履歴    : Rev 17.1.12  No.16_059 レシピPJ(調理工程表) 新規作成 by 吉村
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
+'*              : Rev 24.8.30  V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
 %>
 function asTCR120_Preview(vParameter) {
@@ -54,6 +56,7 @@ function asTCR120_Preview(vParameter) {
         ,blnLatestSnapshot    : (vParameter.blnLatestSnapshot ? 1 : 0)
         ,blnIsTenpo           : (vParameter.blnIsTenpo ? 1 : 0)
         ,lngRetryCount        : 0
+        ,lngZeiHyojiKbn       : vParameter.lngZeiHyojiKbn
     };
     switch(vParameter.procid) {
     case "tmfk80":
