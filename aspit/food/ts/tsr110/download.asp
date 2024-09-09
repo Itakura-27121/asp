@@ -29,6 +29,7 @@ Response.Charset = "Shift_JIS"
     Dim xIdx
     Dim xTenpoCd
     Dim xTenpoName
+    Dim xKingaku_Label
     Dim xHeikinTanka_Label
     Dim xHeikinTanka_Value
 
@@ -45,6 +46,7 @@ Response.Charset = "Shift_JIS"
     apblnJisseki_Heikintanka = Request("hidJissekiHeikintanka")
     apblnHyojiTanka_Honbu = Request("hidblnHyojiTanka_Honbu")
     apblnHyojiTanka_Tenpo = Request("hidblnHyojiTanka_Tenpo")
+    apblnHyojiTanka_Flag = Request("hidblnHyojiTanka_Flag")
     xDay = Request("hidDay")
     
     '--------------------------------------------------
@@ -251,15 +253,22 @@ Response.Charset = "Shift_JIS"
 	' É_ÉEÉìÉçÅ[Éhèàóù
 	'--------------------------------------------------
     xTenpoCd = xDataTbl(IDX_TENPO_CODE,0)
+    xKingaku_Label = "ã‡äz"
+    xHeikinTanka_Label = "ïΩãœíPâø"
 
     If apblnHyojiTanka_Honbu Then
-        xHeikinTanka_Label = "ïΩãœñ{ïîíPâø"
+        If apblnHyojiTanka_Flag Then
+            xKingaku_Label = "ñ{ïîã‡äz"
+            xHeikinTanka_Label = "ïΩãœñ{ïîíPâø"
+        End If
         xHeikinTanka_Value = IDX_HONBU_HEIKIN_TANKA_01
     ElseIf apblnHyojiTanka_Tenpo Then
-        xHeikinTanka_Label = "ïΩãœìXï‹íPâø"
+        If apblnHyojiTanka_Flag Then
+            xKingaku_Label = "ìXï‹ã‡äz"
+            xHeikinTanka_Label = "ïΩãœìXï‹íPâø"
+        End If
         xHeikinTanka_Value = IDX_TENPO_HEIKIN_TANKA_01
     Else
-        xHeikinTanka_Label = "ïΩãœíPâø"
         xHeikinTanka_Value = IDX_HEIKIN_TANKA_01
     End If
 
@@ -343,7 +352,7 @@ Response.Charset = "Shift_JIS"
                 xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_KOUSEI_HI,xIdx_r) & ","
                 xstrCsv = xstrCsv & VbNewLine
             ElseIf apblnHyojiTanka_Honbu Then
-                xstrCsv = xstrCsv & "ñ{ïîã‡äz,"
+                xstrCsv = xstrCsv & xKingaku_Label & ","
                 For xIdx = 0 to aplngMonthCnt - 1
                     xstrCsv = xstrCsv & xDataTbl(IDX_HONBU_KEI_KINGAKU_01 + xIdx ,xIdx_r) & ","
                     aplngMeisaiHonbuKingakuSum(xIdx) = aplngMeisaiHonbuKingakuSum(xIdx) + CDbl(xDataTbl(IDX_HONBU_KEI_KINGAKU_01 + xIdx, xIdx_r))
@@ -352,7 +361,7 @@ Response.Charset = "Shift_JIS"
                 xstrCsv = xstrCsv & xDataTbl(IDX_HONBU_KOUSEI_HI,xIdx_r) & ","
                 xstrCsv = xstrCsv & VbNewLine
             ElseIf apblnHyojiTanka_Tenpo Then
-                xstrCsv = xstrCsv & "ìXï‹ã‡äz,"
+                xstrCsv = xstrCsv & xKingaku_Label & ","
                 For xIdx = 0 to aplngMonthCnt - 1
                     xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_KEI_KINGAKU_01 + xIdx ,xIdx_r) & ","
                     aplngMeisaiTenpoKingakuSum(xIdx) = aplngMeisaiTenpoKingakuSum(xIdx) + CDbl(xDataTbl(IDX_TENPO_KEI_KINGAKU_01 + xIdx, xIdx_r))
@@ -495,14 +504,14 @@ Sub asCreateGoukeiMeisai()
             xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum_Soukei & ","
             xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum_Kouseihi & ","
         ElseIf apblnHyojiTanka_Honbu Then
-            xstrCsv = xstrCsv & "ñ{ïîã‡äz,"
+            xstrCsv = xstrCsv & xKingaku_Label & ","
             For xIdx = 0 to aplngMonthCnt - 1
                 xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum(xIdx) & ","
             Next
             xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum_Soukei & ","
             xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum_Kouseihi & ","
         ElseIf apblnHyojiTanka_Tenpo Then
-            xstrCsv = xstrCsv & "ìXï‹ã‡äz,"
+            xstrCsv = xstrCsv & xKingaku_Label & ","
             For xIdx = 0 to aplngMonthCnt - 1
                 xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum(xIdx) & ","
             Next

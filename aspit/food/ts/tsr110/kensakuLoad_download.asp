@@ -290,15 +290,16 @@ Sub asCreateForm_Download()
     xDate = Year(apdateShiireDateFrom) & "”N" & Month(apdateShiireDateFrom) & "ŒŽ ` " & Year(apdateShiireDateTo) & "”N" & Month(apdateShiireDateTo) & "ŒŽ"
 %>
 <form name="frmDownload" action="../tsr110/download.asp" method="POST" target="_self" onsubmit="return false">
-   <input type="hidden" id="hidblnHyojiTanka_Honbu" name="hidblnHyojiTanka_Honbu" value="<% cwStr(cfIIf(apblnHyojiTanka_Honbu,1,0)) %>" />
-   <input type="hidden" id="hidblnHyojiTanka_Tenpo" name="hidblnHyojiTanka_Tenpo" value="<% cwStr(cfIIf(apblnHyojiTanka_Tenpo,1,0)) %>" />
-   <input type="hidden" id="hidMonthCnt" name="hidMonthCnt" value="<%=aplngMonthCnt %>">
-   <input type="hidden" id="hidWorkCreateDate" name="hidWorkCreateDate" value="<%=apstrWorkCreateDate %>">
-   <input type="hidden" id="hidJissekiKingaku" name="hidJissekiKingaku" value="<%=apblnJisseki_Kingaku %>">
-   <input type="hidden" id="hidJissekiSuryo" name="hidJissekiSuryo" value="<%=apblnJisseki_Suryo %>">
-   <input type="hidden" id="hidJissekiHeikinTanka" name="hidJissekiHeikinTanka" value="<%=apblnJisseki_HeikinTanka %>">
-   <input type="hidden" id="hidSyuturyokuTanni" name="hidSyuturyokuTanni" value="<%=aplngSyutsuryokuTanni %>">
-   <input type="hidden" id="hidDay" name="hidDay" value="<%=xDate %>">
+    <input type="hidden" id="hidblnHyojiTanka_Honbu" name="hidblnHyojiTanka_Honbu" value="<% cwStr(cfIIf(apblnHyojiTanka_Honbu,1,0)) %>" />
+    <input type="hidden" id="hidblnHyojiTanka_Tenpo" name="hidblnHyojiTanka_Tenpo" value="<% cwStr(cfIIf(apblnHyojiTanka_Tenpo,1,0)) %>" />
+    <input type="hidden" id="hidblnHyojiTanka_Flag" name="hidblnHyojiTanka_Flag" value="<%=apblnHyojiTanka_Flag %>">
+    <input type="hidden" id="hidMonthCnt" name="hidMonthCnt" value="<%=aplngMonthCnt %>">
+    <input type="hidden" id="hidWorkCreateDate" name="hidWorkCreateDate" value="<%=apstrWorkCreateDate %>">
+    <input type="hidden" id="hidJissekiKingaku" name="hidJissekiKingaku" value="<%=apblnJisseki_Kingaku %>">
+    <input type="hidden" id="hidJissekiSuryo" name="hidJissekiSuryo" value="<%=apblnJisseki_Suryo %>">
+    <input type="hidden" id="hidJissekiHeikinTanka" name="hidJissekiHeikinTanka" value="<%=apblnJisseki_HeikinTanka %>">
+    <input type="hidden" id="hidSyuturyokuTanni" name="hidSyuturyokuTanni" value="<%=aplngSyutsuryokuTanni %>">
+    <input type="hidden" id="hidDay" name="hidDay" value="<%=xDate %>">
 </form>
 <%  
 End Sub
