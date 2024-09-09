@@ -51,6 +51,7 @@
 '*              : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 吉村
 '*              : Rev 24.8.2  V2A9-856 iOS17・Android13対応（s-1248）by 高栁
 '*              : Rev 24.7.25  V2A9-856 iOS17・Android13対応（s-1248） by 堺
+'*              : Rev 24.9.13  V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1053） by 吉村
 '************************************************************************
 
 'jQueryのバージョン指定用定数(vbs_const.aspから移動)
@@ -218,6 +219,21 @@ Sub csIncludeCommonJavaScriptHtml_MainByProcId(ByVal vCommonT, ByVal vVersionFor
 '*              : ByVal vVersionForJQuery : 利用jQuery判断＆「IE=5」「IE=Edge」用
 '*              : ByVal vProcId           : プログラムID
 '************************************************************************
+    Dim useChatbot
+    Dim useFullstar
+    useChatbot = False
+    useFullstar = False
+    If cfConnectDatabase Then
+        On Error Resume Next
+        If Not IsEmpty(CHATBOT_ID) Then
+            If err = 0 Then Call csGetUseService(vProcId, 1, useChatbot)
+        End If
+        If Not IsEmpty(FULLSTAR_ID) Then
+            If err = 0 Then Call csGetUseService(vProcId, 2, useFullstar)
+        End If
+        On Error Goto 0
+        Call cfCloseDatabase
+    End If
 %>
 <% Select Case vVersionForJQuery %>
 <% Case G_CON_VERSION4JQUERY_IE8_PREVIOUS %>
@@ -235,6 +251,7 @@ Sub csIncludeCommonJavaScriptHtml_MainByProcId(ByVal vCommonT, ByVal vVersionFor
 <% End Select %>
 <script type="text/javascript" src="../../../food/common/javascript/decimal-7.1.1.min.js"></script>
 <script type="text/javascript" src="../../../food/common/javascript/check.js"></script>
+<script type="text/javascript" src="https://view.fullstar10.com/js/review.js"></script>
 <%	If vCommonT Then %>
 <script type="text/javascript" src="<% = CALENDER_JS %>"></script>
 <%	End If %>
@@ -336,14 +353,58 @@ $(function(){
             }, false);
         }
     }
+<%  If useChatbot Then %>
+    let CHATBOT_ID = "<% = CHATBOT_ID %>";let CHATBOT_LG_ID = "";
+    (function (c, n, s) {
+        if (c[n] === void 0) {
+            c["ULObject"] = n;
+            c[n] = c[n] || function () {
+                (c[n].q = c[n].q || []).push(arguments);
+            };
+            c[n].l = 1 * new Date();
+            var e = document.createElement("script");
+            e.async = 1;
+            e.src = s + "/chatbot.js";
+            var t = document.getElementsByTagName("script")[0];
+            t.parentNode.insertBefore(e, t);
+        }
+    })(window, "ul_widget", "https://support-widget.userlocal.jp");
+    ul_widget("init", {"id": CHATBOT_ID, "lg_id": CHATBOT_LG_ID});
+<%  End If %>
+<%  If useFullstar Then %>
+    let FULLSTAR_ID = "<% = FULLSTAR_ID %>";let FULLSTAR_USER_UUID = "ユーザーのUUID";let FULLSTAR_COMPANY_NAME = "ユーザーの会社名";let FULLSTAR_USER_NAME = "ユーザーの氏名";let FULLSTAR_USER_EMAIL = "ユーザーのEmail";let FULLSTAR_PLAN_NAME = "ユーザーのプラン名";
+    fs.clear();fs.show(FULLSTAR_ID, FULLSTAR_USER_UUID, { company_name: FULLSTAR_COMPANY_NAME, user_name: FULLSTAR_USER_NAME, user_email: FULLSTAR_USER_EMAIL, plan_name: FULLSTAR_PLAN_NAME, tags: "" });fs.tracking();fs.survey();fs.guide();fs.checklist();fs.tooltip();
+<%  End If %>
 })
 //-->
 </script>
 <%
 End Sub
-%>
 
-<%
+Sub csGetUseService(ByVal vProcId, ByVal vService, ByRef rFlag)
+'************************************************************************
+'*  関数名      : Sub csGetUseService
+'*  機能概要    : 指定サービスが使用可能か否か判定するための存在チェック処理
+'*  引数        : ByVal vProcId  [MNT_画面別サービス利用可否].[ProgramId]
+'*              : ByVal vService [MNT_画面別サービス利用可否].[サービス区分]（※1:チャットボット、2:Fullstar）
+'*              : ByRef rFlag    指定サービスが使用可能か否か
+'*  備考        :
+'*              : Rev 24.9.13  V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1053） by 吉村
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+    xSql = "SELECT * FROM [MNT_画面別サービス利用可否] WITH(NOLOCK) WHERE [ProgramId] = ? AND [サービス区分] = ? AND [利用可否] = 1"
+    Set xParameterList = New ParameterList
+    Call xParameterList.AddVarchar(vProcId, 6)
+    Call xParameterList.AddInteger(vService)
+    Set xDBResult = cfIsExistData(xSql, xParameterList, "csGetUseService(vbs_html.asp)")
+    If xDBResult.Code = SQL_SUCCESS Then
+        rFlag = True
+    End If
+    Set xParameterList = Nothing
+End Sub
+
 Sub csCommonDivHtml()
 '************************************************************************
 '*  関数名      : Sub csCommonDivHtml()
