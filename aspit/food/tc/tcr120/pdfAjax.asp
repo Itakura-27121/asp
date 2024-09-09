@@ -726,7 +726,12 @@ Function afGetLayoutInfo()
         xSql = xSql & "         ELSE ? "
         Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,0)
         xSql = xSql & "      END)"
-        xSql = xSql & " FROM [C_’²—H’ö•\] AS ’²—H’ö WITH(NOLOCK)"
+        If apstrKouteihyoId > "" Then
+            xSql = xSql & " FROM [C_’²—H’ö•\] AS ’²—H’ö WITH(NOLOCK)"
+        End If
+        If apstrKouteiHistId > "" Then
+            xSql = xSql & " FROM [C_—š—ğ_’²—H’ö•\] AS ’²—H’ö WITH(NOLOCK)"
+        End If
         xSql = xSql & " LEFT JOIN ( "
         xSql = xSql & "     SELECT  "
         xSql = xSql & "        [Šé‹ÆCD]"
@@ -759,8 +764,14 @@ Function afGetLayoutInfo()
         xSql = xSql & " ON  ’²—H’ö.[Šé‹ÆCD] = “X•Üƒƒjƒ…[ƒ}ƒXƒ^.[Šé‹ÆCD] "
         xSql = xSql & " AND ’²—H’ö.[“X•ÜCD] = “X•Üƒƒjƒ…[ƒ}ƒXƒ^.[“X•ÜCD] "
         xSql = xSql & " AND ’²—H’ö.[ÒÆ­°CD] = “X•Üƒƒjƒ…[ƒ}ƒXƒ^.[ÒÆ­°CD] "
-        xSql = xSql & " WHERE [’²—H’ö•\ID] = ?"
-        Call xParameterList.AddNumeric(apstrKouteihyoId, 32, 0)     '’²—H’ö•\ID:Numeric(32, 0)
+        If apstrKouteihyoId > "" Then
+            xSql = xSql & " WHERE ’²—H’ö.[’²—H’ö•\ID] = ?"
+            Call xParameterList.AddNumeric(apstrKouteihyoId, 32, 0)     '’²—H’ö•\ID:Numeric(32, 0)
+        End If
+        If apstrKouteiHistId > "" Then
+            xSql = xSql & " WHERE ’²—H’ö.[’²—H’ö•\—š—ğID] = ?"
+            Call xParameterList.AddNumeric(apstrKouteiHistId, 32, 0)    '’²—H’ö•\—š—ğID:Numeric(32, 0)
+        End If
         
         Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afGetLayoutInfo(pdfAjax.asp)")
         Select Case xDBResult.Code
