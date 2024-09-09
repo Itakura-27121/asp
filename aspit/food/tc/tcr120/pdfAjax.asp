@@ -726,11 +726,12 @@ Function afGetLayoutInfo()
         xSql = xSql & "         ELSE ? "
         Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,0)
         xSql = xSql & "      END)"
+        xSql = xSql & " FROM "
         If apstrKouteihyoId > "" Then
-            xSql = xSql & " FROM [C_’²—H’ö•\] AS ’²—H’ö WITH(NOLOCK)"
+            xSql = xSql & " [C_’²—H’ö•\] AS ’²—H’ö WITH(NOLOCK)"
         End If
         If apstrKouteiHistId > "" Then
-            xSql = xSql & " FROM [C_—š—ð_’²—H’ö•\] AS ’²—H’ö WITH(NOLOCK)"
+            xSql = xSql & " [C_—š—ð_’²—H’ö•\] AS ’²—H’ö WITH(NOLOCK)"
         End If
         xSql = xSql & " LEFT JOIN ( "
         xSql = xSql & "     SELECT  "
