@@ -27,6 +27,7 @@ Response.Charset = "Shift_JIS"
     Dim xstrCsv
     Dim xHeader
     Dim xIdx
+    Dim xBumonCd
     Dim xTenpoCd
     Dim xTenpoName
     Dim xKingaku_Label
@@ -253,6 +254,7 @@ Response.Charset = "Shift_JIS"
 	' ダウンロード処理
 	'--------------------------------------------------
     xTenpoCd = xDataTbl(IDX_TENPO_CODE,0)
+    xBumonCd = xDataTbl(IDX_BUMON_CODE,0)
     xKingaku_Label = "金額"
     xHeikinTanka_Label = "平均単価"
 
@@ -308,7 +310,7 @@ Response.Charset = "Shift_JIS"
     xIdx_r = 0
     Do until xIdx_r > ubound(xDataTbl,2)
         '店舗合計
-        If CStr(xTenpoCd) <> CStr(xDataTbl(IDX_TENPO_CODE,xIdx_r))Then
+        If CStr(xTenpoCd) <> CStr(xDataTbl(IDX_TENPO_CODE,xIdx_r)) or CStr(xBumonCd) <> CStr(xDataTbl(IDX_BUMON_CODE,xIdx_r)) Then
             asCreateGoukeiMeisai()
             
         End If
@@ -416,6 +418,7 @@ Response.Charset = "Shift_JIS"
             End If
         End If
         xTenpoCd = xDataTbl(IDX_TENPO_CODE,xIdx_r)
+        xBumonCd = xDataTbl(IDX_BUMON_CODE,xIdx_r)
         xTenpoName = xDataTbl(IDX_TENPO_NAME,xIdx_r)
 
         '最後の行の合計
