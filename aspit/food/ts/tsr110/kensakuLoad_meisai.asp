@@ -966,7 +966,7 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
             <td class="cell_field cell_right" nowrap><% cwStr(CDbl(apMeisaiDBResult.RecordTbl(IDX_KOUSEI_HI, vIdx)) & "%") %></td>
         </tr>
         <tr>
-    <% End If %>
+        <% End If %>
     <% End If %>
     <% If apblnJisseki_Suryo Then %>
         <td class="cell_field cell_left" nowrap>
@@ -978,73 +978,85 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
             </td>
         <% Next %>
         <td class="cell_field cell_right" nowrap><% cwStr(cfFormatCommaNumberTrimZero(CDbl(apMeisaiDBResult.RecordTbl(IDX_GOUKEI_SURYO, vIdx)),2)) %></td>
-        <td class="cell_field cell_right" nowrap></td>
+        <% If apblnJisseki_Kingaku Then %>
+            <td class="cell_field cell_right" nowrap></td>
+        <% End If %>
     </tr>
     <tr>
     <% End If %>
     <% If apblnJisseki_HeikinTanka Then %>
         <%If apblnHyojiTanka_Honbu and apblnHyojiTanka_Tenpo Then%>
-        <td class="cell_field cell_left" nowrap>
-            平均本部単価
-        </td>
-        <% For xIdx = 0 to aplngMonthCnt - 1 %>
-            <td class="cell_field cell_right" nowrap>
-                <% cwStr(apMeisaiDBResult.RecordTbl(IDX_HONBU_HEIKIN_TANKA_01 + xIdx, vIdx)) %>
+            <td class="cell_field cell_left" nowrap>
+                平均本部単価
             </td>
-        <% Next %>
-        <td class="cell_field cell_right" nowrap></td>
-        <td class="cell_field cell_right" nowrap></td>
-        </tr>
-        <tr>
-        <td class="cell_field cell_left" nowrap>
-            平均店舗単価
-        </td>
-        <% For xIdx = 0 to aplngMonthCnt - 1 %>
-            <td class="cell_field cell_right" nowrap>
-                <% cwStr(apMeisaiDBResult.RecordTbl(IDX_TENPO_HEIKIN_TANKA_01 + xIdx, vIdx)) %>
+            <% For xIdx = 0 to aplngMonthCnt - 1 %>
+                <td class="cell_field cell_right" nowrap>
+                    <% cwStr(apMeisaiDBResult.RecordTbl(IDX_HONBU_HEIKIN_TANKA_01 + xIdx, vIdx)) %>
+                </td>
+            <% Next %>
+            <td class="cell_field cell_right" nowrap></td>
+            <% If apblnJisseki_Kingaku Then %>
+                <td class="cell_field cell_right" nowrap></td>
+            <%End If %>
+            </tr>
+            <tr>
+            <td class="cell_field cell_left" nowrap>
+                平均店舗単価
             </td>
-        <% Next %>
-        <td class="cell_field cell_right" nowrap></td>
-        <td class="cell_field cell_right" nowrap></td>
-        </tr>
-        <tr>
+            <% For xIdx = 0 to aplngMonthCnt - 1 %>
+                <td class="cell_field cell_right" nowrap>
+                    <% cwStr(apMeisaiDBResult.RecordTbl(IDX_TENPO_HEIKIN_TANKA_01 + xIdx, vIdx)) %>
+                </td>
+            <% Next %>
+            <td class="cell_field cell_right" nowrap></td>
+            <% If apblnJisseki_Kingaku Then %>
+                <td class="cell_field cell_right" nowrap></td>
+            <%End If %>
+            </tr>
+            <tr>
         <%ElseIf apblnHyojiTanka_Honbu Then%>
-        <td class="cell_field cell_left" nowrap>
-            平均単価
-        </td>
-        <% For xIdx = 0 to aplngMonthCnt - 1 %>
-            <td class="cell_field cell_right" nowrap>
-                <% cwStr(apMeisaiDBResult.RecordTbl(IDX_HONBU_HEIKIN_TANKA_01 + xIdx, vIdx)) %>
+            <td class="cell_field cell_left" nowrap>
+                平均単価
             </td>
-        <% Next %>
-        <td class="cell_field cell_right" nowrap></td>
-        <td class="cell_field cell_right" nowrap></td>
-        </tr>
-        <tr>
+            <% For xIdx = 0 to aplngMonthCnt - 1 %>
+                <td class="cell_field cell_right" nowrap>
+                    <% cwStr(apMeisaiDBResult.RecordTbl(IDX_HONBU_HEIKIN_TANKA_01 + xIdx, vIdx)) %>
+                </td>
+            <% Next %>
+            <td class="cell_field cell_right" nowrap></td>
+            <% If apblnJisseki_Kingaku Then %>
+                <td class="cell_field cell_right" nowrap></td>
+            <%End If %>
+            </tr>
+            <tr>
         <%ElseIf apblnHyojiTanka_Tenpo Then%>
-        <td class="cell_field cell_left" nowrap>
-            平均単価
-        </td>
-        <% For xIdx = 0 to aplngMonthCnt - 1 %>
-            <td class="cell_field cell_right" nowrap>
-                <% cwStr(apMeisaiDBResult.RecordTbl(IDX_TENPO_HEIKIN_TANKA_01 + xIdx, vIdx)) %>
+            <td class="cell_field cell_left" nowrap>
+                平均単価
             </td>
-        <% Next %>
-        <td class="cell_field cell_right" nowrap></td>
-        <td class="cell_field cell_right" nowrap></td>
-        </tr>
-        <tr>
+            <% For xIdx = 0 to aplngMonthCnt - 1 %>
+                <td class="cell_field cell_right" nowrap>
+                    <% cwStr(apMeisaiDBResult.RecordTbl(IDX_TENPO_HEIKIN_TANKA_01 + xIdx, vIdx)) %>
+                </td>
+            <% Next %>
+            <td class="cell_field cell_right" nowrap></td>
+            <% If apblnJisseki_Kingaku Then %>
+                <td class="cell_field cell_right" nowrap></td>
+            <%End If %>
+            </tr>
+            <tr>
         <%Else%>
-        <td class="cell_field cell_left" nowrap>
-            平均単価
-        </td>
-        <% For xIdx = 0 to aplngMonthCnt - 1 %>
-            <td class="cell_field cell_right" nowrap>
-                <% cwStr(apMeisaiDBResult.RecordTbl(IDX_HEIKIN_TANKA_01 + xIdx, vIdx)) %>
+            <td class="cell_field cell_left" nowrap>
+                平均単価
             </td>
-        <% Next %>
-        <td class="cell_field cell_right" nowrap></td>
-        <td class="cell_field cell_right" nowrap></td>
+            <% For xIdx = 0 to aplngMonthCnt - 1 %>
+                <td class="cell_field cell_right" nowrap>
+                    <% cwStr(apMeisaiDBResult.RecordTbl(IDX_HEIKIN_TANKA_01 + xIdx, vIdx)) %>
+                </td>
+            <% Next %>
+            <td class="cell_field cell_right" nowrap></td>
+            <% If apblnJisseki_Kingaku Then %>
+                <td class="cell_field cell_right" nowrap></td>
+            <%End If %>
         <%End If %>
     <% End If %>
 </tr>

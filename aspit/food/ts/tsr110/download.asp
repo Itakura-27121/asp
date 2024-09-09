@@ -29,6 +29,7 @@ Response.Charset = "Shift_JIS"
     Dim xIdx
     Dim xTenpoCd
     Dim xTenpoName
+    Dim xKingaku_Label
     Dim xHeikinTanka_Label
     Dim xHeikinTanka_Value
 
@@ -45,6 +46,7 @@ Response.Charset = "Shift_JIS"
     apblnJisseki_Heikintanka = Request("hidJissekiHeikintanka")
     apblnHyojiTanka_Honbu = Request("hidblnHyojiTanka_Honbu")
     apblnHyojiTanka_Tenpo = Request("hidblnHyojiTanka_Tenpo")
+    apblnHyojiTanka_Flag = Request("hidblnHyojiTanka_Flag")
     xDay = Request("hidDay")
     
     '--------------------------------------------------
@@ -251,15 +253,22 @@ Response.Charset = "Shift_JIS"
 	' ダウンロード処理
 	'--------------------------------------------------
     xTenpoCd = xDataTbl(IDX_TENPO_CODE,0)
+    xKingaku_Label = "金額"
+    xHeikinTanka_Label = "平均単価"
 
     If apblnHyojiTanka_Honbu Then
-        xHeikinTanka_Label = "平均本部単価"
+        If apblnHyojiTanka_Flag Then
+            xKingaku_Label = "本部金額"
+            xHeikinTanka_Label = "平均本部単価"
+        End If
         xHeikinTanka_Value = IDX_HONBU_HEIKIN_TANKA_01
     ElseIf apblnHyojiTanka_Tenpo Then
-        xHeikinTanka_Label = "平均店舗単価"
+        If apblnHyojiTanka_Flag Then
+            xKingaku_Label = "店舗金額"
+            xHeikinTanka_Label = "平均店舗単価"
+        End If
         xHeikinTanka_Value = IDX_TENPO_HEIKIN_TANKA_01
     Else
-        xHeikinTanka_Label = "平均単価"
         xHeikinTanka_Value = IDX_HEIKIN_TANKA_01
     End If
 
@@ -277,7 +286,10 @@ Response.Charset = "Shift_JIS"
     For xIdx = 0 to aplngMonthCnt - 1
         xHeader = xHeader & "," & xDataTbl(IDX_TSUKI_01 + xIdx,0) & "月"
     Next
-    xHeader = xHeader & ",合計,構成比"
+    xHeader = xHeader & ",合計"
+    If apblnJisseki_Kingaku Then
+        xHeader = xHeader & ",構成比"
+    End If
 
     Response.Expires = 0
     Response.Buffer = true
@@ -340,7 +352,7 @@ Response.Charset = "Shift_JIS"
                 xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_KOUSEI_HI,xIdx_r) & ","
                 xstrCsv = xstrCsv & VbNewLine
             ElseIf apblnHyojiTanka_Honbu Then
-                xstrCsv = xstrCsv & "本部金額,"
+                xstrCsv = xstrCsv & xKingaku_Label & ","
                 For xIdx = 0 to aplngMonthCnt - 1
                     xstrCsv = xstrCsv & xDataTbl(IDX_HONBU_KEI_KINGAKU_01 + xIdx ,xIdx_r) & ","
                     aplngMeisaiHonbuKingakuSum(xIdx) = aplngMeisaiHonbuKingakuSum(xIdx) + CDbl(xDataTbl(IDX_HONBU_KEI_KINGAKU_01 + xIdx, xIdx_r))
@@ -349,7 +361,7 @@ Response.Charset = "Shift_JIS"
                 xstrCsv = xstrCsv & xDataTbl(IDX_HONBU_KOUSEI_HI,xIdx_r) & ","
                 xstrCsv = xstrCsv & VbNewLine
             ElseIf apblnHyojiTanka_Tenpo Then
-                xstrCsv = xstrCsv & "店舗金額,"
+                xstrCsv = xstrCsv & xKingaku_Label & ","
                 For xIdx = 0 to aplngMonthCnt - 1
                     xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_KEI_KINGAKU_01 + xIdx ,xIdx_r) & ","
                     aplngMeisaiTenpoKingakuSum(xIdx) = aplngMeisaiTenpoKingakuSum(xIdx) + CDbl(xDataTbl(IDX_TENPO_KEI_KINGAKU_01 + xIdx, xIdx_r))
@@ -453,19 +465,6 @@ Sub asCreateTenpoGoukeiHeader()
 '*  備考        : 
 '*  更新履歴    : Rev 24.9.3 V2A9-991 食材別推移表のCSV出力対応 by 高柳
 '************************************************************************
-    Dim xGoukeiLabel
-
-
-    Select Case xDataTbl(IDX_TENPO_NAME,xIdx_r - 1)
-    Case "地区計"
-        xGoukeiLabel = "地区合計"
-    Case "業態計"
-        xGoukeiLabel = "業態合計"
-    Case "総合計"
-        xGoukeiLabel = "総合計"
-    Case else
-        xGoukeiLabel = "店舗合計"
-    End Select
     	xstrCsv = xstrCsv & xDataTbl(IDX_KIGYO_CODE,xIdx_r -1) & ","
         xstrCsv = xstrCsv & xDataTbl(IDX_KIGYO_NAMEL,xIdx_r -1) & ","
         xstrCsv = xstrCsv & xDay & ","
@@ -476,7 +475,7 @@ Sub asCreateTenpoGoukeiHeader()
         xstrCsv = xstrCsv & ","
         xstrCsv = xstrCsv & ","
         xstrCsv = xstrCsv & ","
-        xstrCsv = xstrCsv & xGoukeiLabel & ","
+        xstrCsv = xstrCsv & xDataTbl(IDX_MEISAI_NAME,xIdx_r -1) & "合計,"
 End Sub
 
 Sub asCreateGoukeiMeisai()
@@ -505,14 +504,14 @@ Sub asCreateGoukeiMeisai()
             xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum_Soukei & ","
             xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum_Kouseihi & ","
         ElseIf apblnHyojiTanka_Honbu Then
-            xstrCsv = xstrCsv & "本部金額,"
+            xstrCsv = xstrCsv & xKingaku_Label & ","
             For xIdx = 0 to aplngMonthCnt - 1
                 xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum(xIdx) & ","
             Next
             xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum_Soukei & ","
             xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum_Kouseihi & ","
         ElseIf apblnHyojiTanka_Tenpo Then
-            xstrCsv = xstrCsv & "店舗金額,"
+            xstrCsv = xstrCsv & xKingaku_Label & ","
             For xIdx = 0 to aplngMonthCnt - 1
                 xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum(xIdx) & ","
             Next
