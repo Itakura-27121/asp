@@ -1462,7 +1462,7 @@ Function afGetMenuInformation()
             Else
                 xSql = xSql & "               + "
             End If
-            xSql = xSql & "                   dbo.fn_金額計算_単価消費税取得(MAIN_VIEW.[原価],メニューマスタ.[消費税率区分],メニューマスタ.[消費税区分],1)"
+            xSql = xSql & "                   dbo.fn_金額計算_単価消費税取得(MAIN_VIEW.[原価],メニューマスタ.[消費税率],メニューマスタ.[消費税区分],1)"
             xSql = xSql & "              ELSE MAIN_VIEW.[原価] "
             xSql = xSql & "         END "
             xSql = xSql & "     ELSE CASE WHEN (? = " & G_CON_TAX_HYOJI_KUBUN_INCLUDE & "  AND メニューマスタ.[新消費税区分] = 0) OR (? = " & G_CON_TAX_HYOJI_KUBUN_EXCLUDE & " AND メニューマスタ.[新消費税区分] = 1) "
@@ -1474,7 +1474,7 @@ Function afGetMenuInformation()
             Else
                 xSql = xSql & "               + "
             End If
-            xSql = xSql & "                   dbo.fn_金額計算_単価消費税取得(MAIN_VIEW.[原価],メニューマスタ.[新消費税率区分],メニューマスタ.[新消費税区分],1)"
+            xSql = xSql & "                   dbo.fn_金額計算_単価消費税取得(MAIN_VIEW.[原価],メニューマスタ.[新消費税率],メニューマスタ.[新消費税区分],1)"
             xSql = xSql & "              ELSE MAIN_VIEW.[原価] "
             xSql = xSql & "          END "
             xSql = xSql & "     END AS 原価"
@@ -1500,12 +1500,22 @@ Function afGetMenuInformation()
             xSql = xSql & "  INNER JOIN [M_業態] WITH(NOLOCK) "
             xSql = xSql & "    ON  MAIN_VIEW.[企業CD] = [M_業態].[企業CD] "
             xSql = xSql & "    AND MAIN_VIEW.[業態CD] = [M_業態].[業態CD] "
-            xSql = xSql & "  INNER JOIN [M_ﾒﾆｭｰ] AS メニューマスタ WITH(NOLOCK) "
-            xSql = xSql & "    ON  MAIN_VIEW.[企業CD] = メニューマスタ.[企業CD] "
-            xSql = xSql & "    AND MAIN_VIEW.[業態CD] = メニューマスタ.[業態CD] "
-            xSql = xSql & "    AND MAIN_VIEW.[ﾒﾆｭｰCD] = メニューマスタ.[ﾒﾆｭｰCD] "
-             xSql = xSql & "  INNER JOIN [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) "
-            xSql = xSql & "    ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
+            xSql = xSql & "  LEFT JOIN ( "
+            xSql = xSql & "     SELECT  "
+            xSql = xSql & "        [企業CD]"
+            xSql = xSql & "      , [業態CD]"
+            xSql = xSql & "      , [ﾒﾆｭｰCD]"
+            xSql = xSql & "      , [消費税区分]"
+            xSql = xSql & "      , (" & afGetZeiritsuSQL("[消費税率区分]") & ") AS 消費税率 "
+            xSql = xSql & "      , [新消費税区分]"
+            xSql = xSql & "      , (" & afGetZeiritsuSQL("[新消費税率区分]") & ") AS 新消費税率 "
+            xSql = xSql & "     FROM [M_ﾒﾆｭｰ] WITH(NOLOCK) "
+            xSql = xSql & "     INNER JOIN [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) "
+            xSql = xSql & "     ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
+            xSql = xSql & "  ) AS メニューマスタ"
+            xSql = xSql & "  ON  MAIN_VIEW.[企業CD] = メニューマスタ.[企業CD] "
+            xSql = xSql & "  AND MAIN_VIEW.[業態CD] = メニューマスタ.[業態CD] "
+            xSql = xSql & "  AND MAIN_VIEW.[ﾒﾆｭｰCD] = メニューマスタ.[ﾒﾆｭｰCD] "
        Case P_CON_KOUTEI_KUBUN_TENPO
             xSql = xSql & "  , 0 AS [業態CD] "
             xSql = xSql & "  , '' AS [業態名称] "
@@ -1515,13 +1525,23 @@ Function afGetMenuInformation()
             xSql = xSql & "  INNER JOIN [M_店舗] WITH(NOLOCK) "
             xSql = xSql & "    ON  MAIN_VIEW.[企業CD] = [M_店舗].[企業CD] "
             xSql = xSql & "    AND MAIN_VIEW.[店舗CD] = [M_店舗].[店舗CD] "
-            xSql = xSql & "  INNER JOIN [M_店舗ﾒﾆｭｰ] AS メニューマスタ WITH(NOLOCK) "
-            xSql = xSql & "    ON  MAIN_VIEW.[企業CD] = メニューマスタ.[企業CD] "
-            xSql = xSql & "    AND MAIN_VIEW.[店舗CD] = メニューマスタ.[店舗CD] "
-            xSql = xSql & "    AND MAIN_VIEW.[ﾒﾆｭｰCD] = メニューマスタ.[ﾒﾆｭｰCD] "
-            xSql = xSql & "  INNER JOIN [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) "
-            xSql = xSql & "    ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
-    End Select
+            xSql = xSql & "  LEFT JOIN ( "
+            xSql = xSql & "     SELECT  "
+            xSql = xSql & "        [企業CD]"
+            xSql = xSql & "      , [店舗CD]"
+            xSql = xSql & "      , [ﾒﾆｭｰCD]"
+            xSql = xSql & "      , [消費税区分]"
+            xSql = xSql & "      , (" & afGetZeiritsuSQL("[消費税率区分]") & ") AS 消費税率 "
+            xSql = xSql & "      , [新消費税区分]"
+            xSql = xSql & "      , (" & afGetZeiritsuSQL("[新消費税率区分]") & ") AS 新消費税率 "
+            xSql = xSql & "     FROM [M_店舗ﾒﾆｭｰ] WITH(NOLOCK) "
+            xSql = xSql & "     INNER JOIN [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) "
+            xSql = xSql & "     ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
+            xSql = xSql & "  ) AS メニューマスタ"
+            xSql = xSql & "  ON  MAIN_VIEW.[企業CD] = メニューマスタ.[企業CD] "
+            xSql = xSql & "  AND MAIN_VIEW.[店舗CD] = メニューマスタ.[店舗CD] "
+            xSql = xSql & "  AND MAIN_VIEW.[ﾒﾆｭｰCD] = メニューマスタ.[ﾒﾆｭｰCD] "
+   End Select
     xSql = xSql & "  INNER JOIN [M_企業] WITH(NOLOCK) "
     xSql = xSql & "    ON  MAIN_VIEW.[企業CD] = [M_企業].[企業CD] "
     xSql = xSql & "  LEFT JOIN [M_企業食材] WITH(NOLOCK) "
@@ -1786,7 +1806,7 @@ Function afGetRecipeListForRecipeInfo(ByVal vstrBaseDate)
     Else
         xSql = xSql & "         + "
     End If
-    xSql = xSql & "         dbo.fn_金額計算_単価消費税取得(食材単価,金額計算前.[消費税率区分],金額計算前.[消費税区分],1)"
+    xSql = xSql & "         dbo.fn_金額計算_単価消費税取得(食材単価,金額計算前.[消費税率],金額計算前.[消費税区分],1)"
     xSql = xSql & "      ELSE 食材単価"
     xSql = xSql & " END AS 食材単価"
     xSql = xSql & ",ISNULL(食材単価 * ? * 食材使用量 * 100000000 / NULLIF(食材歩留率 * ISNULL(上位半製品1歩留率,100) * ISNULL(上位半製品2歩留率,100) * ISNULL(上位半製品3歩留率,100), 0), 0) AS 食材金額"
@@ -1867,7 +1887,7 @@ Function afGetRecipeListForRecipeInfo(ByVal vstrBaseDate)
     xSql = xSql & "        END "
     xSql = xSql & "       ) "
     xSql = xSql & " END "
-    xSql = xSql & ") AS 消費税率区分"
+    xSql = xSql & ") AS 消費税率"
 
     'メインのVIEW（VIEW_BASE）の選定
     If aplngBaseKouteiKubun = P_CON_KOUTEI_KUBUN_HANSEIHIN Then
@@ -2532,5 +2552,41 @@ Sub asSetKoukaiStatus()
     aplngKoukaiStatus = CLng(apDBResult_Standard_ChouriKouteihyo.RecordTbl(P_CON_IDX_STD_KOUTEI_HEADER_KOUKAI_STATUS, 0))
 
 End Sub
+
+function afGetZeiritsuSQL(ByVal vZeiritsuKbn)
+'************************************************************************
+'*	ファイル名	: Sub afGetZeiritsuSQL
+'*	版数		: 001
+'*	機能概要	: 税率（消費税率・軽減税率）を取得するSQLを作成
+'*  引数        : vZeiritsuKbn ：消費税率区分
+'*  戻り値      : SQL
+'*	備考		: 
+'*  更新履歴    : Rev 24.8.9 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
+'************************************************************************
+    Dim xSql
+    
+    'SQL文
+    xSql = "  "
+    xSql = xSql & " (CASE WHEN " & vZeiritsuKbn & " = 1"
+    xSql = xSql & "       THEN "
+    xSql = xSql & "       (CASE WHEN [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] <= CONVERT(VARCHAR, GETDATE(), 111) "
+    xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[新消費税率] "
+    xSql = xSql & "             WHEN [M_ｺﾝﾄﾛｰﾙ].[旧消費税開始日] <= CONVERT(VARCHAR, GETDATE(), 111) "
+    xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[旧消費税率] "
+    xSql = xSql & "             ELSE 0 "
+    xSql = xSql & "        END "
+    xSql = xSql & "       ) "
+    xSql = xSql & "       ELSE "
+    xSql = xSql & "       (CASE WHEN [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] <= CONVERT(VARCHAR, GETDATE(), 111)"
+    xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[新軽減税率] "
+    xSql = xSql & "             ELSE [M_ｺﾝﾄﾛｰﾙ].[旧軽減税率] "
+    xSql = xSql & "        END "
+    xSql = xSql & "       ) "
+    xSql = xSql & " END "
+    xSql = xSql & ") "
+
+    afGetZeiritsuSQL = xSql
+
+End Function
 
 %>
