@@ -765,12 +765,13 @@ Function afGetLayoutInfo()
         xSql = xSql & " ON  調理工程.[企業CD] = 店舗メニューマスタ.[企業CD] "
         xSql = xSql & " AND 調理工程.[店舗CD] = 店舗メニューマスタ.[店舗CD] "
         xSql = xSql & " AND 調理工程.[ﾒﾆｭｰCD] = 店舗メニューマスタ.[ﾒﾆｭｰCD] "
+        xSql = xSql & " WHERE "
         If apstrKouteihyoId > "" Then
-            xSql = xSql & " WHERE 調理工程.[調理工程表ID] = ?"
+            xSql = xSql & " 調理工程.[調理工程表ID] = ?"
             Call xParameterList.AddNumeric(apstrKouteihyoId, 32, 0)     '調理工程表ID:Numeric(32, 0)
         End If
         If apstrKouteiHistId > "" Then
-            xSql = xSql & " WHERE 調理工程.[調理工程表履歴ID] = ?"
+            xSql = xSql & " 調理工程.[調理工程表履歴ID] = ?"
             Call xParameterList.AddNumeric(apstrKouteiHistId, 32, 0)    '調理工程表履歴ID:Numeric(32, 0)
         End If
         
