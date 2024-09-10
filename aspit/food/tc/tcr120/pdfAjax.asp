@@ -726,7 +726,11 @@ Function afGetLayoutInfo()
         xSql = xSql & "         ELSE ? "
         Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,0)
         xSql = xSql & "      END)"
-        xSql = xSql & " FROM [C_調理工程表] AS 調理工程 WITH(NOLOCK)"
+        If apstrKouteihyoId > "" Then
+            xSql = xSql & " FROM [C_調理工程表] AS 調理工程 WITH(NOLOCK)"
+        Else
+            xSql = xSql & " FROM [C_履歴_調理工程表] AS 調理工程 WITH(NOLOCK)"
+        End If
         xSql = xSql & " LEFT JOIN ( "
         xSql = xSql & "     SELECT  "
         xSql = xSql & "        [企業CD]"
@@ -759,8 +763,13 @@ Function afGetLayoutInfo()
         xSql = xSql & " ON  調理工程.[企業CD] = 店舗メニューマスタ.[企業CD] "
         xSql = xSql & " AND 調理工程.[店舗CD] = 店舗メニューマスタ.[店舗CD] "
         xSql = xSql & " AND 調理工程.[ﾒﾆｭｰCD] = 店舗メニューマスタ.[ﾒﾆｭｰCD] "
-        xSql = xSql & " WHERE [調理工程表ID] = ?"
-        Call xParameterList.AddNumeric(apstrKouteihyoId, 32, 0)     '調理工程表ID:Numeric(32, 0)
+        If apstrKouteihyoId > "" Then
+            xSql = xSql & " WHERE 調理工程.[調理工程表ID] = ?"
+            Call xParameterList.AddNumeric(apstrKouteihyoId, 32, 0)     '調理工程表ID:Numeric(32, 0)
+        Else
+            xSql = xSql & " WHERE 調理工程.[調理工程表履歴ID] = ?"
+            Call xParameterList.AddNumeric(apstrKouteiHistId, 32, 0)    '調理工程表履歴ID:Numeric(32, 0)
+        End If
         
         Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afGetLayoutInfo(pdfAjax.asp)")
         Select Case xDBResult.Code
@@ -3023,6 +3032,7 @@ Function afCreateWork_ForSVFWork()
     xSql = xSql & ",[R00_01_label]"
     xSql = xSql & ",[R00_01]"
     xSql = xSql & ",[R00_02]"
+    xSql = xSql & ",[R00_03]"
     xSql = xSql & ",[R01_01_display]"
     xSql = xSql & ",[R01_02_display]"
     xSql = xSql & ",[R01_03_display]"
@@ -3115,6 +3125,13 @@ Function afCreateWork_ForSVFWork()
     xSql = xSql & ",ワークメイン.[R00_01_label]"
     xSql = xSql & ",ワークメイン.[R00_01]"
     xSql = xSql & ",ワークメイン.[R00_02]"
+    Select Case apstrProcId
+    Case "tmfk80"
+        xSql = xSql & ",0 "
+    Case "tcf080","tcf090"
+        xSql = xSql & ",? "
+        Call xParameterList.AddNumeric(aplngZeiHyojiKbn, 1, 0)           '税表示区分
+    End Select
     xSql = xSql & ",ワークメイン.[R01_01_display]"
     xSql = xSql & ",ワークメイン.[R01_02_display]"
     xSql = xSql & ",ワークメイン.[R01_03_display]"
@@ -3242,6 +3259,7 @@ Function afCreateWork_ForSVFWork()
     xSql = xSql & ",[R00_01_label]"
     xSql = xSql & ",[R00_01]"
     xSql = xSql & ",[R00_02]"
+    xSql = xSql & ",[R00_03]"
     Select Case apstrPdfType
     Case "tcr120_1"
         '[SVC_調理工程表_1]
@@ -3301,6 +3319,14 @@ Function afCreateWork_ForSVFWork()
     xSql = xSql & ",ワークメイン.[R00_01_label]"
     xSql = xSql & ",ワークメイン.[R00_01]"
     xSql = xSql & ",ワークメイン.[R00_02]"
+    Select Case apstrProcId
+    Case "tmfk80"
+        xSql = xSql & ",0 "
+    Case "tcf080","tcf090"
+        xSql = xSql & ",? "
+        Call xParameterList.AddNumeric(aplngZeiHyojiKbn, 1, 0)           '税表示区分
+    End Select
+
     Select Case apstrPdfType
     Case "tcr120_1"
         '[SVC_調理工程表_1]
@@ -3410,6 +3436,7 @@ Function afCreateWork_ForSVFWork()
     xSql = xSql & ",[R00_01_label]"
     xSql = xSql & ",[R00_01]"
     xSql = xSql & ",[R00_02]"
+    xSql = xSql & ",[R00_03]"
     Select Case apstrPdfType
     Case "tcr120_1"
         '[SVC_調理工程表_1]
@@ -3519,6 +3546,14 @@ Function afCreateWork_ForSVFWork()
     xSql = xSql & ",ワークメイン.[R00_01_label]"
     xSql = xSql & ",ワークメイン.[R00_01]"
     xSql = xSql & ",ワークメイン.[R00_02]"
+    Select Case apstrProcId
+    Case "tmfk80"
+        xSql = xSql & ",0 "
+    Case "tcf080","tcf090"
+        xSql = xSql & ",? "
+        Call xParameterList.AddNumeric(aplngZeiHyojiKbn, 1, 0)           '税表示区分
+    End Select
+
     Select Case apstrPdfType
     Case "tcr120_1"
         '[SVC_調理工程表_1]
@@ -3663,6 +3698,7 @@ Function afCreateWork_ForSVFWork()
     xSql = xSql & ",[R00_01_label]"
     xSql = xSql & ",[R00_01]"
     xSql = xSql & ",[R00_02]"
+    xSql = xSql & ",[R00_03]"
     xSql = xSql & ",[R09_01]"
     xSql = xSql & ",[R09_02]"
     xSql = xSql & ") "
@@ -3681,6 +3717,13 @@ Function afCreateWork_ForSVFWork()
     xSql = xSql & ",ワークメイン.[R00_01_label]"
     xSql = xSql & ",ワークメイン.[R00_01]"
     xSql = xSql & ",ワークメイン.[R00_02]"
+    Select Case apstrProcId
+    Case "tmfk80"
+        xSql = xSql & ",0 "
+    Case "tcf080","tcf090"
+        xSql = xSql & ",? "
+        Call xParameterList.AddNumeric(aplngZeiHyojiKbn, 1, 0)           '税表示区分
+    End Select
     xSql = xSql & ",調理工程.[R09_01]"
     xSql = xSql & ",調理工程.[R09_02]"
     xSql = xSql & " FROM [WC_調理工程帳票出力] AS ワークメイン WITH(NOLOCK)"
@@ -3734,6 +3777,7 @@ Function afCreateWork_ForSVFWork()
         xSql = xSql & ",[R00_01_label]"
         xSql = xSql & ",[R00_01]"
         xSql = xSql & ",[R00_02]"
+        xSql = xSql & ",[R00_03]"
         xSql = xSql & ",[R10_01_label]"
         xSql = xSql & ",[R10_01]"
         xSql = xSql & ",[R11_A00_label]"
@@ -3831,6 +3875,13 @@ Function afCreateWork_ForSVFWork()
         xSql = xSql & ",[R00_01_label]"
         xSql = xSql & ",[R00_01]"
         xSql = xSql & ",[R00_02]"
+        Select Case apstrProcId
+        Case "tmfk80"
+            xSql = xSql & ",0 "
+        Case "tcf080","tcf090"
+            xSql = xSql & ",? "
+            Call xParameterList.AddNumeric(aplngZeiHyojiKbn, 1, 0)           '税表示区分
+        End Select
         xSql = xSql & ",ワークメイン.[R10_01_label]"
         xSql = xSql & ",ワークメイン.[R10_01]"
         xSql = xSql & ",ワークメイン.[R11_A00_label]"
