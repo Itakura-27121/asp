@@ -720,9 +720,9 @@ Function afGetLayoutInfo()
         xSql = xSql & "SELECT"
         xSql = xSql & "     (CASE"
         xSql = xSql & "         WHEN 調理工程.[業態CD] > 0 AND 調理工程.[店舗CD] = 0"
-        xSql = xSql & "         THEN " & afGetGenkaCalculationSQL(xParameterList,"メニューマスタ.[消費税区分]","メニューマスタ.[新消費税区分]","メニューマスタ.[消費税率]")
+        xSql = xSql & "         THEN " & afGetGenkaCalculationSQL(xParameterList,"メニューマスタ.[消費税区分]","メニューマスタ.[新消費税区分]","メニューマスタ.[消費税率]","メニューマスタ.[新消費税率]")
         xSql = xSql & "         WHEN 調理工程.[業態CD] = 0 AND 調理工程.[店舗CD] > 0"
-        xSql = xSql & "         THEN " & afGetGenkaCalculationSQL(xParameterList,"店舗メニューマスタ.[消費税区分]","店舗メニューマスタ.[新消費税区分]","店舗メニューマスタ.[消費税率]")
+        xSql = xSql & "         THEN " & afGetGenkaCalculationSQL(xParameterList,"店舗メニューマスタ.[消費税区分]","店舗メニューマスタ.[新消費税区分]","店舗メニューマスタ.[消費税率]","店舗メニューマスタ.[新消費税率]")
         xSql = xSql & "         ELSE ? "
         Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,0)
         xSql = xSql & "      END)"
@@ -4132,7 +4132,7 @@ Sub asCreateJSON_Preview()
 <%
 End Sub
 
-Function afGetGenkaCalculationSQL(ByVal xParameterList, ByVal vZeiKbn, ByVal vNewZeiKbn, ByVal vZeiritsu)
+Function afGetGenkaCalculationSQL(ByVal xParameterList, ByVal vZeiKbn, ByVal vNewZeiKbn, ByVal vZeiritsu,ByVal vNewZeiritsu)
 '************************************************************************
 '*	ファイル名	: Sub afGetGenkaCalculationSQL
 '*	版数		: 001
@@ -4141,6 +4141,7 @@ Function afGetGenkaCalculationSQL(ByVal xParameterList, ByVal vZeiKbn, ByVal vNe
 '*              : vZeiKbn        ：消費税区分
 '*              : vNewZeiKbn     ：新消費税区分
 '*              : vZeiritsu      ：消費税率
+'*              : vNewZeiritsu   ：新消費税率
 '*  戻り値      : SQL
 '*	備考		: 
 '*  更新履歴    : Rev 24.8.9 V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
@@ -4160,12 +4161,12 @@ Function afGetGenkaCalculationSQL(ByVal xParameterList, ByVal vZeiKbn, ByVal vNe
     Else
         xSql = xSql & "               + "
     End If
-    xSql = xSql & "                   dbo.fn_金額計算_単価消費税取得(?,メニューマスタ.[消費税率],メニューマスタ.[消費税区分],1)"
+    xSql = xSql & "                   dbo.fn_金額計算_単価消費税取得(?," & vZeiritsu & "," & vZeiKbn & ",1)"
     Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,0)
     xSql = xSql & "              ELSE ? "
     Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,0)
     xSql = xSql & "         END "
-    xSql = xSql & "     ELSE CASE WHEN (? = " & G_CON_TAX_HYOJI_KUBUN_INCLUDE & "  AND メニューマスタ.[新消費税区分] = 0) OR (? = " & G_CON_TAX_HYOJI_KUBUN_EXCLUDE & " AND メニューマスタ.[新消費税区分] = 1) "
+    xSql = xSql & "     ELSE CASE WHEN (? = " & G_CON_TAX_HYOJI_KUBUN_INCLUDE & "  AND " & vNewZeiKbn & " = 0) OR (? = " & G_CON_TAX_HYOJI_KUBUN_EXCLUDE & " AND " & vNewZeiKbn & " = 1) "
     Call xParameterList.AddNumeric(aplngZeiHyojiKbn, 1, 0)           '税表示区分
     Call xParameterList.AddNumeric(aplngZeiHyojiKbn, 1, 0)           '税表示区分
     xSql = xSql & "              THEN ? " 
@@ -4175,7 +4176,7 @@ Function afGetGenkaCalculationSQL(ByVal xParameterList, ByVal vZeiKbn, ByVal vNe
     Else
         xSql = xSql & "               + "
     End If
-    xSql = xSql & "                   dbo.fn_金額計算_単価消費税取得(?,メニューマスタ.[新消費税率],メニューマスタ.[新消費税区分],1)"
+    xSql = xSql & "                   dbo.fn_金額計算_単価消費税取得(?," & vNewZeiritsu & "," & vNewZeiKbn & ",1)"
     Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,0)
     xSql = xSql & "              ELSE ? "
     Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,0)
