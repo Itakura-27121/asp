@@ -26,6 +26,7 @@
 '*              : Rev 19.3.28  No.18_041  食材マスタ関連機能改修(s-715,s-756,s-798,s-797,s-802,s-847,s-859,s-873) by 松尾
 '*              : Rev 23.10.11 V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
+'*              : Rev 24.8.22  V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
     Dim apRequestDataMap
     Dim apstrMenuCd                     '引継ﾒﾆｭｰｺｰﾄﾞ
@@ -1026,6 +1027,7 @@ Function afTMF310LayerUpdateRecipeHanseihinBaika(ByVal vNewOldKbn)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 17.1.11 廃棄率・振替単価を金額に加味するための処理を追加・新規作成 by 吉村
+'*              : Rev 24.8.22  V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1040,6 +1042,27 @@ Function afTMF310LayerUpdateRecipeHanseihinBaika(ByVal vNewOldKbn)
     xSql = xSql & " [売価] = TMP.[売価]"
     xSql = xSql & " FROM "
     '売価を求めるサブクエリ…VB.Netの「Recipe_Rev」の「ControlWKGenkaUpdateTarget.vb」の「UpdateHanseihinGenka」のＳＱＬを参考
+
+    xSql = xSql & "(SELECT"
+    xSql = xSql & " 計算対象.[SESSIONID]"
+    xSql = xSql & ",計算対象.[作成日時]"
+    xSql = xSql & ",計算対象.[サーバー名]"
+    xSql = xSql & ",計算対象.[新旧区分]"
+    xSql = xSql & ",計算対象.[企業CD]"
+    xSql = xSql & ",計算対象.[企業食材CD]"
+     '売価ココカラ（SUM((基本売価 * 振替単価乗算係数 + 振替単価加算係数) * 食材利用量)…みたいな式。食材利用量で既に調理倍率と廃棄率加味）
+    '→さらに『半製品の基本売価 * 半製品の振替単価乗算係数 + 半製品の振替単価加算係数』
+    xSql = xSql & ",CASE WHEN 計算対象.[配送部門設定区分] = 1 OR 計算対象.[半製品企業食材CD] IS NULL "
+    xSql = xSql & " THEN 計算対象.[半製品原価]"
+    xSql = xSql & " ELSE SUM("
+    '食材単価(税抜価格：消費税区分＝内税の時は、「マスタ - 消費税」を計算) 
+    xSql = xSql & "  CASE WHEN 計算対象.[消費税区分] = 1 "
+    xSql = xSql & "       THEN 計算対象.[基本売価] - dbo.fn_金額計算_単価消費税取得(計算対象.[基本売価],計算対象.[消費税率],計算対象.[消費税区分],1)"
+    xSql = xSql & "       ELSE 計算対象.[基本売価] "
+    xSql = xSql & "    END "
+    xSql = xSql & " ) * 計算対象.[振替単価乗算係数] + 計算対象.[振替単価加算係数]"
+    xSql = xSql & " END AS 売価"
+    xSql = xSql & " FROM "
     xSql = xSql & "(SELECT"
     xSql = xSql & " [WM_レシピ食材情報].[SESSIONID]"
     xSql = xSql & ",[WM_レシピ食材情報].[作成日時]"
@@ -1047,12 +1070,38 @@ Function afTMF310LayerUpdateRecipeHanseihinBaika(ByVal vNewOldKbn)
     xSql = xSql & ",[WM_レシピ食材情報].[新旧区分]"
     xSql = xSql & ",[WM_レシピ食材情報].[企業CD]"
     xSql = xSql & ",[WM_レシピ食材情報].[企業食材CD]"
-    '売価ココカラ（SUM((基本売価 * 振替単価乗算係数 + 振替単価加算係数) * 食材利用量)…みたいな式。食材利用量で既に調理倍率と廃棄率加味）
-    '→さらに『半製品の基本売価 * 半製品の振替単価乗算係数 + 半製品の振替単価加算係数』
-    xSql = xSql & ",CASE WHEN [WM_レシピ食材情報].[配送部門設定区分] = 1 OR [TMP_レシピ展開_半製品].[半製品企業食材CD] IS NULL "
-    xSql = xSql & " THEN [WM_レシピ食材情報].[半製品原価]"
-    xSql = xSql & " ELSE"
-    xSql = xSql & " SUM(ISNULL(CASE [TMP_レシピ展開_半製品].[半製品区分]"
+    xSql = xSql & ",CASE WHEN [M_業者企業食材].[新消費税区分開始日] <> '9999/99/99' "
+    xSql = xSql & "      THEN CASE WHEN [M_業者企業食材].[新消費税区分開始日] <= ? "
+    Call xParameterList.AddVarchar(apStrTaisyoBi, 10)	'対象日
+    xSql = xSql & "                THEN [M_業者企業食材].[新消費税区分] "
+    xSql = xSql & "                ELSE [M_業者企業食材].[消費税区分] "
+    xSql = xSql & "           END "
+    xSql = xSql & "      ELSE [M_業者企業食材].[消費税区分] "
+    xSql = xSql & " END AS 消費税区分 "
+    xSql = xSql & ", (CASE WHEN [M_業者企業食材].[消費税率区分] = 1"
+    xSql = xSql & "       THEN "
+    xSql = xSql & "       (CASE WHEN [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] <= CONVERT(VARCHAR, GETDATE(), 111) "
+    xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[新消費税率] "
+    xSql = xSql & "             WHEN [M_ｺﾝﾄﾛｰﾙ].[旧消費税開始日] <= CONVERT(VARCHAR, GETDATE(), 111) "
+    xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[旧消費税率] "
+    xSql = xSql & "             ELSE 0 "
+    xSql = xSql & "        END "
+    xSql = xSql & "       ) "
+    xSql = xSql & "       ELSE "
+    xSql = xSql & "       (CASE WHEN [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] <= CONVERT(VARCHAR, GETDATE(), 111)"
+    xSql = xSql & "             THEN [M_ｺﾝﾄﾛｰﾙ].[新軽減税率] "
+    xSql = xSql & "             ELSE [M_ｺﾝﾄﾛｰﾙ].[旧軽減税率] "
+    xSql = xSql & "        END "
+    xSql = xSql & "       ) "
+    xSql = xSql & "   END "
+    xSql = xSql & " ) AS 消費税率 "
+    xSql = xSql & ",[WM_レシピ食材情報].[配送部門設定区分] "
+    xSql = xSql & ",[TMP_レシピ展開_半製品].[半製品企業食材CD] "
+    xSql = xSql & ",[WM_レシピ食材情報].[半製品原価] "
+    xSql = xSql & ",[WM_レシピ食材情報].[振替単価乗算係数] "
+    xSql = xSql & ",[WM_レシピ食材情報].[振替単価加算係数] "
+    '基本売価ココカラ (基本売価 * 振替単価乗算係数 + 振替単価加算係数)
+    xSql = xSql & ",ISNULL(CASE [TMP_レシピ展開_半製品].[半製品区分]"
     xSql = xSql & " WHEN 0"
     xSql = xSql & " THEN"
     If apTMF310LayerintRecipePhase = P_CON_TMF310_LAYER_SHORI_MODE_MENU Then
@@ -1127,15 +1176,9 @@ Function afTMF310LayerUpdateRecipeHanseihinBaika(ByVal vNewOldKbn)
     xSql = xSql & "     END"
     xSql = xSql & "   END"
     xSql = xSql & " END)"
-    xSql = xSql & ", 0) * [TMP_レシピ展開_半製品].[食材利用量])"
-    xSql = xSql & " END"
-    xSql = xSql & " *"
-    xSql = xSql & " [WM_レシピ食材情報].[振替単価乗算係数]"
-    xSql = xSql & " +"
-    xSql = xSql & " [WM_レシピ食材情報].[振替単価加算係数]"
-    xSql = xSql & " AS 売価"
+    xSql = xSql & ", 0) * [TMP_レシピ展開_半製品].[食材利用量] AS 基本売価 "
     Call xParameterList.AddVarchar(apStrTaisyoBi, 10)   '新振替単価開始日
-    '売価ココマデ
+    '基本売価ココマデ
     xSql = xSql & " FROM [WM_レシピ食材情報] WITH(NOLOCK)"
     xSql = xSql & " LEFT JOIN [TMP_レシピ展開_半製品] WITH(NOLOCK)"
     xSql = xSql & " ON [TMP_レシピ展開_半製品].[企業CD] = [WM_レシピ食材情報].[企業CD]"
@@ -1227,26 +1270,34 @@ Function afTMF310LayerUpdateRecipeHanseihinBaika(ByVal vNewOldKbn)
     xSql = xSql & " LEFT JOIN [M_企業食材] WITH(NOLOCK)"
     xSql = xSql & " ON [M_企業食材].[企業CD] = [TMP_レシピ展開_半製品].[企業CD]"
     xSql = xSql & " AND [M_企業食材].[企業食材CD] = [TMP_レシピ展開_半製品].[企業食材CD]"
+    xSql = xSql & " LEFT JOIN [M_業者企業食材] WITH(NOLOCK) "
+    xSql = xSql & " ON CASE WHEN [M_企業食材].[新仕入先開始日] <= ? "
+    Call xParameterList.AddVarchar(apStrTaisyoBi, 10)   '新仕入先開始日
+    xSql = xSql & "          THEN [M_企業食材].[新食材ID]  "
+    xSql = xSql & "          ELSE [M_企業食材].[旧食材ID]  "
+    xSql = xSql & "     END = [M_業者企業食材].[食材ID]  "
     xSql = xSql & " LEFT JOIN [M_配送店舗設定] WITH(NOLOCK)"
     xSql = xSql & " ON [M_配送店舗設定].[企業CD] = [WM_レシピ食材情報].[企業CD]"
     xSql = xSql & " AND [M_配送店舗設定].[店舗CD] = [WM_レシピ食材情報].[店舗CD]"
-    xSql = xSql & ""
+    xSql = xSql & " INNER JOIN [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK) "
+    xSql = xSql & " ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
     xSql = xSql & " WHERE [WM_レシピ食材情報].[SESSIONID] = ?"
     xSql = xSql & " AND [WM_レシピ食材情報].[作成日時] = ?"
     xSql = xSql & " AND [WM_レシピ食材情報].[サーバー名] = ?"
     xSql = xSql & " AND [WM_レシピ食材情報].[新旧区分] = ?"
+    xSql = xSql & ") AS 計算対象"
     xSql = xSql & " GROUP BY"
-    xSql = xSql & " [WM_レシピ食材情報].[SESSIONID]"
-    xSql = xSql & ",[WM_レシピ食材情報].[作成日時]"
-    xSql = xSql & ",[WM_レシピ食材情報].[サーバー名]"
-    xSql = xSql & ",[WM_レシピ食材情報].[新旧区分]"
-    xSql = xSql & ",[WM_レシピ食材情報].[企業CD]"
-    xSql = xSql & ",[WM_レシピ食材情報].[企業食材CD]"
-    xSql = xSql & ",[WM_レシピ食材情報].[半製品原価]"
-    xSql = xSql & ",[WM_レシピ食材情報].[配送部門設定区分]"
-    xSql = xSql & ",[WM_レシピ食材情報].[振替単価乗算係数]"
-    xSql = xSql & ",[WM_レシピ食材情報].[振替単価加算係数]"
-    xSql = xSql & ",[TMP_レシピ展開_半製品].[半製品企業食材CD]"
+    xSql = xSql & " 計算対象.[SESSIONID]"
+    xSql = xSql & ",計算対象.[作成日時]"
+    xSql = xSql & ",計算対象.[サーバー名]"
+    xSql = xSql & ",計算対象.[新旧区分]"
+    xSql = xSql & ",計算対象.[企業CD]"
+    xSql = xSql & ",計算対象.[企業食材CD]"
+    xSql = xSql & ",計算対象.[半製品原価]"
+    xSql = xSql & ",計算対象.[配送部門設定区分]"
+    xSql = xSql & ",計算対象.[振替単価乗算係数]"
+    xSql = xSql & ",計算対象.[振替単価加算係数]"
+    xSql = xSql & ",計算対象.[半製品企業食材CD]"
     Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
     Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
     Call xParameterList.AddVarchar(cfGetServerName(), 20)       'サーバー名, varchar(20)
