@@ -258,7 +258,7 @@ function afValidateInput(){
           alert("実績種別を選択してください。");
           return false;
       }
-    <% If apstrComType = CON_HONBU or apstrComType = CON_SV Then %>
+        <% If apstrWkComType = CON_HONBU or apstrWkComType = CON_SV Then %>
     <%' 表示単価  全てチェック無し不可チェック '%>
     if( $("#blnIsCheck_HyojiTankaHonbu").prop("checked") == false
        && $("#blnIsCheck_HyojiTankaTenpo").prop("checked") == false){

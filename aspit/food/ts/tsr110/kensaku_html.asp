@@ -431,7 +431,7 @@ Sub asCreateHtml_HyojiTanka()
 '*  更新履歴    : Rev 24.8.27 V2A9-991 食材別推移表のCSV出力対応 by 高柳
 '************************************************************************
 
-select case apstrComType
+select case apstrWkComType
     '本部の場合
     case CON_HONBU
         apblnHyojiTanka_Flag = True
