@@ -724,7 +724,7 @@ Function afGetLayoutInfo()
         xSql = xSql & "         WHEN 調理工程.[業態CD] = 0 AND 調理工程.[店舗CD] > 0"
         xSql = xSql & "         THEN " & afGetGenkaCalculationSQL(xParameterList,"店舗メニューマスタ.[消費税区分]","店舗メニューマスタ.[新消費税区分]","店舗メニューマスタ.[消費税率]","店舗メニューマスタ.[新消費税率]")
         xSql = xSql & "         ELSE ? "
-        Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,0)
+        Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,2)
         xSql = xSql & "      END)"
         If apstrKouteihyoId > "" Then
             xSql = xSql & " FROM [C_調理工程表] AS 調理工程 WITH(NOLOCK)"
@@ -4155,31 +4155,31 @@ Function afGetGenkaCalculationSQL(ByVal xParameterList, ByVal vZeiKbn, ByVal vNe
     Call xParameterList.AddNumeric(aplngZeiHyojiKbn, 1, 0)           '税表示区分
     Call xParameterList.AddNumeric(aplngZeiHyojiKbn, 1, 0)           '税表示区分
     xSql = xSql & "              THEN ? " 
-    Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,0)
+    Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,2)
     If aplngZeiHyojiKbn = G_CON_TAX_HYOJI_KUBUN_EXCLUDE Then
         xSql = xSql & "               - "
     Else
         xSql = xSql & "               + "
     End If
     xSql = xSql & "                   dbo.fn_金額計算_単価消費税取得(?," & vZeiritsu & "," & vZeiKbn & ",1)"
-    Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,0)
+    Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,2)
     xSql = xSql & "              ELSE ? "
-    Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,0)
+    Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,2)
     xSql = xSql & "         END "
     xSql = xSql & "     ELSE CASE WHEN (? = " & G_CON_TAX_HYOJI_KUBUN_INCLUDE & "  AND " & vNewZeiKbn & " = 0) OR (? = " & G_CON_TAX_HYOJI_KUBUN_EXCLUDE & " AND " & vNewZeiKbn & " = 1) "
     Call xParameterList.AddNumeric(aplngZeiHyojiKbn, 1, 0)           '税表示区分
     Call xParameterList.AddNumeric(aplngZeiHyojiKbn, 1, 0)           '税表示区分
     xSql = xSql & "              THEN ? " 
-    Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,0)
+    Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,2)
     If aplngZeiHyojiKbn = G_CON_TAX_HYOJI_KUBUN_EXCLUDE Then
         xSql = xSql & "               - "
     Else
         xSql = xSql & "               + "
     End If
     xSql = xSql & "                   dbo.fn_金額計算_単価消費税取得(?," & vNewZeiritsu & "," & vNewZeiKbn & ",1)"
-    Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,0)
+    Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,2)
     xSql = xSql & "              ELSE ? "
-    Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,0)
+    Call xParameterList.AddNumeric(apLayoutInfoDict("R03_02").InputValue, 16,2)
     xSql = xSql & "          END "
     xSql = xSql & "     END "
     
