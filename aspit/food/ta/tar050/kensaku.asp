@@ -6,6 +6,7 @@
 '*  備考            :
 '*  更新履歴　　　  : 2011/06/02 Rev 11.6.2 新規作成  by 佐藤
 '*                  : 2013/01/22 Rev 13.1.22 直営/FC別の表示機能追加 by 井上
+'*                  : 2024/09/11 Rev 24.9.11 V2A9-1027 売上報告書への人件費率追加（s-1314） by 吉田
 '************************************************************************
 %>
 <%
@@ -57,7 +58,7 @@ Dim apstrSort					'表示区分(業態別/地区別/店舗別/直営FC別)
 Dim apstrSequence				'表示順(店舗順/金額順/客数順/客単価順)
 Dim apstrRuikei					'累計表示(有/無)
 Dim apstrKizon					'既存店合計(不要/店舗単位除外/日付単位除外)
-Dim apstrFormat					'出力ﾌｫｰﾏｯﾄ(No.1/No.2)
+Dim apstrFormat					'出力ﾌｫｰﾏｯﾄ(No.1/No.2/No.3)
 Dim apstrFormatFlg				'売上データ
 
 Dim apstrTenpo					'検索部店舗CD
@@ -354,10 +355,10 @@ Dim xBackURL    '戻りURL
 			
 		<% if (apintKbn = "1") then '店舗ﾛｸﾞｲﾝ時ﾏﾙﾁｾﾚｸﾄ非表示 %>
 			<% if (apintFcKbn = 0) or (apintFcKbn = 3) then %>
-				<td rowspan="11"  class="cell_header_search cell_select_header TenpoSearchAreaOpener" nowrap>
+				<td rowspan="12"  class="cell_header_search cell_select_header TenpoSearchAreaOpener" nowrap>
 				  店舗名<img src="<%= G_CON_IMG_ICON_SEARCH_GLASS%>" width="20px" height="20px">
 				</td>
-				<td rowspan="11" class="cell_field cell_select_field">
+				<td rowspan="12" class="cell_field cell_select_field">
 					<select id="idTenpoSelector" name="selTenpo" class="sel_100per" size="23" style="display:none;" multiple>
 					</select>
 					<input type="hidden" id="idSelect_Tenpo_InitValue" name="Select_Tenpo_InitValue" value="<%=apstrTenpo%>">
@@ -472,9 +473,9 @@ Dim xBackURL    '戻りURL
 <% '店舗ﾛｸﾞｲﾝ時、表示順、表示区分非表示
 	Dim xRowspan
 	If CInt(apintKbn) = 1 Then 
-		xRowSpan = "3"
+		xRowSpan = "4"
 	Else
-		xRowSpan = "1"
+		xRowSpan = "2"
 	End If %>
 		<tr>
 			<td class="common_search_cell_header" rowspan=<%=xRowSpan%>>表示条件</td>
@@ -523,6 +524,12 @@ Dim xBackURL    '戻りURL
 		</tr>
 <%  End If %>
 		<tr>
+			<td class="cell_field cell_select_field">
+				<input type="checkbox" name="chkFormat" id="chkFormat" value="1" <% if cstr(apstrFormatFlg) = "1" then %> checked <% end if %>>
+				<label for="chkFormat">売上データ：原価金額が税込</label>
+			</td>
+		</tr>
+		<tr>
 			<td class="common_search_cell_header">累計表示</td>
 			<td class="cell_field cell_select_field" nowrap>
 				<input type="radio" value="1" name="rdoRuikei" id="rdoRuikei_1" <% if cstr(apstrRuikei) = "1" then %> checked <% end if %>>
@@ -547,12 +554,12 @@ Dim xBackURL    '戻りURL
 		<tr>
 			<td class="common_search_cell_header" nowrap>出力フォーマット</td>
 			<td class="cell_field cell_select_field">
-				<input type="radio" value="0" name="rdoFormat" id="rdoFormat_1" <% if cstr(apstrFormat) = "0" then %> checked <% end if %>>
-				<label for="rdoFormat_1">No.1</label><br>
-				<input type="radio" value="1" name="rdoFormat" id="rdoFormat_2" <% if cstr(apstrFormat) = "1" then %> checked <% end if %>>
-				<label for="rdoFormat_2">No.2</label>&nbsp;(
-				<input type="checkbox" name="chkFormat" id="chkFormat" value="1" <% if cstr(apstrFormatFlg) = "1" then %> checked <% end if %>>
-				<label for="chkFormat">売上データ：原価金額が税込)</label>
+				<input type="radio" value="0" name="rdoFormat" id="rdoFormat_1" <% if cstr(apstrFormat) = "0" then %> checked <% end if %>onclick="asRadSeigyo('rdoOutputFormat')">
+				<label for="rdoFormat_1">No.1</label>
+				<input type="radio" value="1" name="rdoFormat" id="rdoFormat_2" <% if cstr(apstrFormat) = "1" then %> checked <% end if %>onclick="asRadSeigyo('rdoOutputFormat')">
+				<label for="rdoFormat_2">No.2</label>
+				<input type="radio" value="2" name="rdoFormat" id="rdoFormat_3" <% if cstr(apstrFormat) = "1" then %> checked <% end if %>onclick="asRadSeigyo('rdoOutputFormat')">
+				<label for="rdoFormat_3">No.3</label>
 			</td>
 		</tr>								
 	</table>
