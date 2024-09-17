@@ -555,11 +555,11 @@ Dim xBackURL    '戻りURL
 		<tr>
 			<td class="common_search_cell_header" nowrap>出力フォーマット</td>
 			<td class="cell_field cell_select_field">
-				<input type="radio" value="0" name="rdoFormat" id="rdoFormat_1" <% if cstr(apstrFormat) = "0" then %> checked <% end if %>onchange="asOnChangeRdoFormat()">
+				<input type="radio" value="0" name="rdoFormat" id="rdoFormat_1" onchange="asOnChangeRdoFormat()">
 				<label for="rdoFormat_1">No.1</label>
-				<input type="radio" value="1" name="rdoFormat" id="rdoFormat_2" <% if cstr(apstrFormat) = "1" then %> checked <% end if %>onchange="asOnChangeRdoFormat()">
+				<input type="radio" value="1" name="rdoFormat" id="rdoFormat_2" onchange="asOnChangeRdoFormat()">
 				<label for="rdoFormat_2">No.2</label>
-				<input type="radio" value="2" name="rdoFormat" id="rdoFormat_3" <% if cstr(apstrFormat) = "2" then %> checked <% end if %>onchange="asOnChangeRdoFormat()">
+				<input type="radio" value="2" name="rdoFormat" id="rdoFormat_3" onchange="asOnChangeRdoFormat()">
 				<label for="rdoFormat_3">No.3</label>
 			</td>
 		</tr>								
