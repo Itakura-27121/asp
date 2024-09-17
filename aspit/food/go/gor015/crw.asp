@@ -884,7 +884,7 @@ Dim xRecCont	'処理レコード数
 	xSql = xSql & "   ELSE CASE WHEN W_FC管理.請求先FAX IS NULL THEN W_企業.FAX番号 ELSE W_FC管理.請求先FAX END"
     xSql = xSql & "   END AS 請求先FAX番号"
     xSql = xSql & " ,CASE WHEN W_FC管理.請求書出力単位 = 1 AND W_FC管理_店舗単位.請求書情報設定使用区分 = 1"
-    xSql = xSql & "     THEN W_FC管理_店舗単位.請求書名称"
+    xSql = xSql & "     THEN ISNULL(W_FC管理_店舗単位.請求書名称, W_企業.企業名称 + W_FC管理_店舗単位.店舗名称)"
 	xSql = xSql & "   ELSE ISNULL(W_FC管理.請求書名称, W_企業.企業名称) "
     xSql = xSql & "   END AS 請求先名称 "
     xSql = xSql & ",ISNULL(RIGHT(dbo.fn_GetGetsudoHanni2(LEFT(O_FC請求書2023.請求締日, 7), RIGHT(O_FC請求書2023.請求締日, 2), 1), 10), '') AS 請求締日"
@@ -906,8 +906,9 @@ Dim xRecCont	'処理レコード数
 	xSql = xSql & " ON O_FC請求書2023.[FCｵｰﾅｰ企業CD] = W_FC管理.[FCｵｰﾅｰ企業CD]"
     xSql = xSql & " LEFT JOIN ( "
     xSql = xSql & "    SELECT"
-    xSql = xSql & "       [FCｵｰﾅｰ企業CD]"
-    xSql = xSql & "       ,[店舗CD]"
+    xSql = xSql & "       [M_FC管理2023_店舗単位].[FCｵｰﾅｰ企業CD]"
+    xSql = xSql & "       ,[M_店舗].[店舗CD]"
+    xSql = xSql & "       ,[店舗名称]"
     xSql = xSql & "       ,[請求書情報設定使用区分]"
     xSql = xSql & "       ,CASE 請求先郵便番号 WHEN '' THEN NULL ELSE 請求先郵便番号 END AS 請求先郵便番号"
 	xSql = xSql & "       ,CASE 請求先住所１ WHEN '' THEN NULL ELSE 請求先住所１ END AS 請求先住所１"
@@ -915,8 +916,17 @@ Dim xRecCont	'処理レコード数
 	xSql = xSql & "       ,CASE 請求先電話番号 WHEN '' THEN NULL ELSE 請求先電話番号 END AS 請求先電話番号"
 	xSql = xSql & "       ,CASE 請求先FAX番号 WHEN '' THEN NULL ELSE 請求先FAX番号 END AS 請求先FAX"
 	xSql = xSql & "       ,CASE 請求書名称 WHEN '' THEN NULL ELSE 請求書名称 END AS 請求書名称"
-    xSql = xSql & "    FROM M_FC管理2023_店舗単位"
-    xSql = xSql & "    WHERE 企業CD = " & Session("wk_ComCD")
+    xSql = xSql & "    FROM [M_FC管理2023_店舗単位]"
+    xSql = xSql & "    LEFT JOIN [M_店舗] WITH(NOLOCK)"
+    xSql = xSql & "      ON ("
+    xSql = xSql & "          [M_店舗].[FCｻﾞｰ企業CD] = [M_FC管理2023_店舗単位].[企業CD]  "
+    xSql = xSql & "     AND  [M_店舗].[企業CD] = [M_FC管理2023_店舗単位].[FCｵｰﾅｰ企業CD] "
+    xSql = xSql & "         ) OR ("
+    xSql = xSql & "          [M_店舗].[企業CD] = [M_FC管理2023_店舗単位].[企業CD]"
+    xSql = xSql & "          AND [M_店舗].[FCｵｰﾅｰ企業CD] = [M_FC管理2023_店舗単位].[FCｵｰﾅｰ企業CD] "
+    xSql = xSql & "         ) "
+    xSql = xSql & "     AND [M_FC管理2023_店舗単位].[店舗CD] = [M_店舗].[店舗CD] "
+    xSql = xSql & "    WHERE [M_FC管理2023_店舗単位].[企業CD] = " & Session("wk_ComCD")
     xSql = xSql & " ) W_FC管理_店舗単位"
     xSql = xSql & " ON O_FC請求書2023.[FCｵｰﾅｰ企業CD] = W_FC管理_店舗単位.[FCｵｰﾅｰ企業CD] "
     xSql = xSql & " AND O_FC請求書2023.[店舗CD] = W_FC管理_店舗単位.[店舗CD] "
@@ -3783,20 +3793,20 @@ Dim xSeikyuOutputUnit '請求書出力単位
 	
 	if apintRoyalFlg = 1 then
 
-        If CInt(apTenpoUnitTenpoCd) <> 0 Then
-            '請求書出力単位=店舗単位の場合、[A_日別売上F]売上金額の取得を該当店舗のみにする
-            '過去の請求書で、現在店舗単位だが、以前は店舗単位でなかった場合の請求書は、
-            'O_FC請求書2023に店舗CDを持っていないため、apTenpoUnitTenpoCdが0でない場合、の条件でここを通らせない
-            Redim xTempTbl(1,0)
-            xTempTbl(0,0) = apFCZerCd
-            xTempTbl(1,0) = apTenpoUnitTenpoCd
-        Else
+
             xSql = "SELECT 企業CD,店舗CD FROM M_店舗"
 		    xSql = xSql & "  WHERE 企業CD=" & apFCZerCd & " AND FCｵｰﾅｰ企業CD = " & apFCZeeCd
+		    If CInt(apTenpoUnitTenpoCd) <> 0 Then
+		        '請求書出力単位=店舗単位の場合、[A_日別売上F]売上金額の取得を該当店舗のみにする
+		        xSql = xSql & "  AND 店舗CD=" & apTenpoUnitTenpoCd
+		    End If
 		    xSql = xSql & "  UNION"
 		    xSql = xSql & "  SELECT 企業CD,店舗CD FROM M_店舗"
 		    xSql = xSql & "  WHERE FCｻﾞｰ企業CD=" & apFCZerCd & " AND 企業CD = " & apFCZeeCd
-
+		    If CInt(apTenpoUnitTenpoCd) <> 0 Then
+		        '請求書出力単位=店舗単位の場合、[A_日別売上F]売上金額の取得を該当店舗のみにする
+		        xSql = xSql & "  AND 店舗CD=" & apTenpoUnitTenpoCd
+		    End If
 		    Select Case cfMkArraySearchData(xSql,xTempCnt,xTempTbl,False)
 		    Case SQL_NG
 		    'エラー時の処理
@@ -3808,7 +3818,6 @@ Dim xSeikyuOutputUnit '請求書出力単位
 			    Call asDisplayMsg(1020)
 			    Exit Function
 		    end select
-        End If
 	
 		Dim xSqlGokei
 		
