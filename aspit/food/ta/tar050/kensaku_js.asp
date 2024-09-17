@@ -6,6 +6,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　  : Rev 11.6.16 新規作成 by 佐藤
 '*                : Rev 13.1.22 直営/FC別の表示機能追加 by 井上
+'*                : Rev 24.9.11 V2A9-1027 売上報告書への人件費率追加（s-1314） by 吉田
 '************************************************************************
 %>
 
@@ -17,6 +18,7 @@ Sub asCreateJavascriptForSearch()
 '*  備考　　　:
 '*  更新履歴　: Rev 11.6.16 新規作成 by 佐藤
 '*            : Rev 13.1.22 直営/FC別の表示機能追加 by 井上
+'*            : Rev 24.9.11 V2A9-1027 売上報告書への人件費率追加（s-1314） by 吉田
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -47,6 +49,15 @@ $(function () {
 		}
     });
 })
+
+ /**
+  * 機能概要: 出力フォーマット(ラジオボタン)による売上チェックボックスの表示切替
+  */
+function asOnChangeRdoFormat(){
+    //帳票No.1の場合
+    //チェックボックス「売上データ:原価金額が税込」を非活性化
+    $("input[name=chkFormat]").prop("disabled",($('input[name="rdoFormat"]:checked').val()=="0"));
+}
 
 // ==========================================
 // 機能概要: ｺﾏﾝﾄﾞ(検索実行)ﾎﾞﾀﾝ表示切替
@@ -348,7 +359,7 @@ function asjSetCookie(){
 	// 既存店合計(不要/店舗単位除外/日付単位除外)
 	csSetCookie("rdoKizon_050",$("input[name=rdoKizon]:checked").val());
 	
-	// 出力フォーマット(No.1/No.2)
+	// 出力フォーマット(No.1/No.2/No.3)
 	csSetCookie("rdoFormat_050",$("input[name=rdoFormat]:checked").val());
 	
 	//売上データ
@@ -448,7 +459,7 @@ function asjSetCookieForPageMove(){
 	kensakudata['rdoSequence']  = frmKensaku.hidRdoSequence.value;	// 表示順(店舗順/金額順/客数順/客単価順)
 	kensakudata['rdoRuikei']	= frmKensaku.hidRdoRuikei.value;	// 累計表示(有/無)
 	kensakudata['rdoKizon']		= frmKensaku.hidRdoKizon.value;		// 既存店合計(不要/店舗単位除外/日付単位除外)
-	kensakudata['rdoFormat']	= frmKensaku.hidRdoFormat.value;	// 出力ﾌｫｰﾏｯﾄ(No.1/No.2外)
+	kensakudata['rdoFormat']	= frmKensaku.hidRdoFormat.value;	// 出力ﾌｫｰﾏｯﾄ(No.1/No.2/No.3)
 	kensakudata['chkFormat']	= frmKensaku.hidChkFormatFlg.value; // 売上データ
 	kensakudata['KigyoCd']      = frmKensaku.hidSelKigyo.value;		// 企業CD
 	kensakudata['TenpoCd']      = frmKensaku.hidSelTenpo.value;		// 店舗ﾘｽﾄ選択値
@@ -546,7 +557,7 @@ function asjLoadCookie(){
 			frmKensaku.rdoKizon[2].checked = true;
 		}	
 	
-		//0:No.1/1:No.2
+		//0:No.1/1:No.2/2:No.3
 		jVal = csGetCookie("rdoFormat_050");
 		if (jVal == ''){jVal=0;}
 		if (jVal == "0") {

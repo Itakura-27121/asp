@@ -8,6 +8,7 @@
 '*                  :Rev 13.1.22 ’¼‰c/FC•Ê‚Ì•\Ž¦‹@”\’Ç‰Á by ˆäã
 '*                  : Rev 14.10.21 includeƒtƒ@ƒCƒ‹‚Ì•ÏX  by ––‰i
 '*                  : Rev 17.8.10 y•ÛŽç‘Î‰žz•Ô•i“`•[‚ðƒ}ƒCƒiƒX‚ÅŒvŽZ‚·‚é‚æ‚¤C³  by ––‰i
+'*                @: Rev 24.9.11 V2A9-1027 ”„ã•ñ‘‚Ö‚ÌlŒ”ï—¦’Ç‰Áis-1314j by ‹g“c
 '************************************************************************
 %>
 Response.Charset = "Shift_JIS"
@@ -128,6 +129,7 @@ Const COLNM_KAITENRITU			= "‰ñ“]—¦"
 Const COLNM_ZEN_KYAKUSU			= "‘O”N‹q”"
 Const COLNM_KYAKUSU_ZEN_H		= "‹q”‘O”N”ä"
 Const COLNM_JINKENHI			= "lŒ”ï"
+Const COLNM_JINKENHIRITU        = "lŒ”ï—¦"
 Const COLNM_ZEN_J_RODOJIKAN		= "‘O”NŽÀ˜J“­ŽžŠÔ"
 Const COLNM_RODOJIKANSAI		= "˜J“­ŽžŠÔ·ˆÙ"
 Const COLNM_SHIIRE				= "Žd“ü"
@@ -161,7 +163,7 @@ Dim apstrReqUriage			'•\Ž¦‹àŠz(1:ƒ”„ã(Åž) 2:ƒ”„ã(Å”²) 3:‘”„ã(Åž)  4:‘
 Dim apintReqSequence		'o—Í‡(1:“X•Ü‡ 2:‹àŠz‡ 3:‹q”‡ 4:‹q’P‰¿‡)
 Dim apintReqRuikei			'—ÝŒv•\Ž¦(1:—L 0:–³)
 Dim apintReqKizon			'Šù‘¶“X‡Œv(0:•s—v 1:“X•Ü’PˆÊœŠO 2:“ú•t’PˆÊœŠO)
-Dim apintFormat				'o—ÍÌ«°Ï¯Ä(0:No.1 1:No.2)
+Dim apintFormat				'o—ÍÌ«°Ï¯Ä(0:No.1 1:No.2 1:No.3)
 Dim apblnGenkaIncludeTax	'Œ´‰¿ÅžÌ×¸Þ(True:Åž‚Ý False:Åž‚Ý‚Å‚Í‚È‚¢)
 Dim apstrReqSelKigyoCd		'‘I‘ðŠé‹ÆCD(0:‘I‘ð–³‚µ ‚»‚Ì‘¼:‘I‘ðŠé‹ÆCD)
 Dim apstrReqSelTenpoCd		'‘I‘ð“X•ÜCD(NOSELECT:‘I‘ð‚È‚µA‚»‚Ì‘¼:‘I‘ð“X•ÜCD‚ÌCSV)
@@ -223,6 +225,7 @@ Sub asMain()
 '*  ”õl@@@:
 '*  XV—š—ð@: Rev 11.6.16 V‹Kì¬ by ²“¡
 '*            : Rev 13.1.22 ’¼‰c/FC•Ê‚Ì•\Ž¦‹@”\’Ç‰Á by ˆäã
+'*            : Rev 24.9.11 V2A9-1027 ”„ã•ñ‘‚Ö‚ÌlŒ”ï—¦’Ç‰Áis-1314j by ‹g“c
 '************************************************************************
 Dim xFlg			'ƒf[ƒ^—L–³Ì×¸Þ
 Dim xIdx
@@ -284,7 +287,7 @@ Dim xarrFCDataTbl()
 	
 	apintReqRuikei       = CInt(Trim(CStr(Request("rdoRuikei"))))			'1:—L/0:–³
 	apintReqKizon        = CInt(Trim(CStr(Request("rdoKizon"))))			'0:•s—v/1:“X•Ü’PˆÊœŠO/2:“ú•t’PˆÊœŠO
-	apintFormat          = CInt(Trim(CStr(Request("rdoFormat"))))			'0:No.1/1:No.2
+	apintFormat          = CInt(Trim(CStr(Request("rdoFormat"))))			'0:No.1/1:No.2/No.3
 	apblnGenkaIncludeTax = Trim(CStr(Request("chkFormat"))) = "1"			'on:Œ´‰¿‚ªÅž
 	apstrReqSelKigyoCd   = CStr(Request("selKigyoList"))					'‘I‘ðŠé‹ÆCD
 	apstrReqSelTenpoCd   = CStr(Request("selTenpoList"))					'‘I‘ð“X•ÜCD
@@ -2910,6 +2913,7 @@ Function afUpdateWorkData()
 '*  ”õl        :
 '*  XV—š—ð	: Rev 11.6.16 V‹Kì¬ by ²“¡
 '*              : Rev 13.1.22 ’¼‰c/FC•Ê‚Ì•\Ž¦‹@”\’Ç‰Á by ˆäã
+'*              : Rev 24.9.11 V2A9-1027 ”„ã•ñ‘‚Ö‚ÌlŒ”ï—¦’Ç‰Áis-1314j by ‹g“c
 '************************************************************************
 	Dim xIdx
 	Dim xSql
@@ -3040,6 +3044,7 @@ On Error Resume Next
 	xSql = xSql & "     , ŽÀÑlŽž”„ã   = CASE WHEN ŽÀ˜J“­ŽžŠÔ=0   THEN 0 ELSE ”„ãŽÀÑ/ŽÀ˜J“­ŽžŠÔ         END"
 	xSql = xSql & "     , ‰ñ“]—¦         = CASE WHEN Œ”*È”=0    THEN 0 ELSE ‹q”/(Œ”*È”)            END"
 	xSql = xSql & "     , ˜J“­ŽžŠÔ·ˆÙ   = ŽÀ˜J“­ŽžŠÔ - ‘O”NŽÀ˜J“­ŽžŠÔ"
+	xSql = xSql & "     , lŒ”ï—¦       = CASE WHEN ”„ãŽÀÑ=0     THEN 0 ELSE lŒ”ï/”„ãŽÀÑ*100         END"
 	
 	If apblnFlgDispRuikei Then
 		xSql = xSql & "     , —ÝŒv”„ã—\ŽZ”ä     = CASE WHEN —ÝŒv”„ã—\ŽZ=0     THEN 0 ELSE —ÝŒv”„ãŽÀÑ/—ÝŒv”„ã—\ŽZ*100       END"
@@ -3054,6 +3059,7 @@ On Error Resume Next
 		xSql = xSql & "     , —ÝŒvŽÀÑlŽž”„ã   = CASE WHEN —ÝŒvŽÀ˜J“­ŽžŠÔ=0   THEN 0 ELSE —ÝŒv”„ãŽÀÑ/—ÝŒvŽÀ˜J“­ŽžŠÔ         END"
 		xSql = xSql & "     , —ÝŒv‰ñ“]—¦         = CASE WHEN —ÝŒvŒ”*È”=0    THEN 0 ELSE —ÝŒv‹q”/(—ÝŒvŒ”*È”)            END"
 		xSql = xSql & "     , —ÝŒv˜J“­ŽžŠÔ·ˆÙ   = —ÝŒvŽÀ˜J“­ŽžŠÔ - —ÝŒv‘O”NŽÀ˜J“­ŽžŠÔ"
+	    xSql = xSql & "     , —ÝŒvlŒ”ï—¦       = CASE WHEN —ÝŒv”„ãŽÀÑ=0     THEN 0 ELSE —ÝŒvlŒ”ï/—ÝŒv”„ãŽÀÑ*100         END"
 	End If
 	
 	xSql = xSql & " WHERE SESSIONID = '" & apstrSessionID & "'"
@@ -3354,6 +3360,7 @@ On Error Resume Next
 		xSql = xSql & "     , ŽÀÑlŽž”„ã‡Œv       = CASE WHEN ŽÀ˜J“­ŽžŠÔ‡Œv=0       THEN 0 ELSE ”„ãŽÀÑ‡Œv/ŽÀ˜J“­ŽžŠÔ‡Œv                   END"
 		xSql = xSql & "     , ‰ñ“]—¦‡Œv             = CASE WHEN Œ”‚˜È”‡Œv=0       THEN 0 ELSE ‹q”‡Œv/Œ”‚˜È”‡Œv                       END"
 		xSql = xSql & "     , ˜J“­ŽžŠÔ·ˆÙ‡Œv       = ŽÀ˜J“­ŽžŠÔ‡Œv - ‘O”NŽÀ˜J“­ŽžŠÔ‡Œv"
+	    xSql = xSql & "     , lŒ”ï—¦‡Œv           = CASE WHEN ”„ãŽÀÑ‡Œv    =0     THEN 0 ELSE lŒ”ï‡Œv/”„ãŽÀÑ‡Œv*100                   END"
 		
 		'0:•s—vˆÈŠO‚Ìê‡
 		If apintReqKizon <> 0 Then
@@ -3369,6 +3376,7 @@ On Error Resume Next
 			xSql = xSql & "     , Šù‘¶ŽÀÑlŽž”„ã‡Œv   = CASE WHEN Šù‘¶ŽÀ˜J“­ŽžŠÔ‡Œv=0   THEN 0 ELSE Šù‘¶”„ãŽÀÑ‡Œv/Šù‘¶ŽÀ˜J“­ŽžŠÔ‡Œv           END"
 			xSql = xSql & "     , Šù‘¶‰ñ“]—¦‡Œv         = CASE WHEN Šù‘¶Œ”‚˜È”‡Œv=0   THEN 0 ELSE Šù‘¶‹q”‡Œv/Šù‘¶Œ”‚˜È”‡Œv               END"
 			xSql = xSql & "     , Šù‘¶˜J“­ŽžŠÔ·ˆÙ‡Œv   = Šù‘¶ŽÀ˜J“­ŽžŠÔ‡Œv - Šù‘¶‘O”NŽÀ˜J“­ŽžŠÔ‡Œv"
+	        xSql = xSql & "     , Šù‘¶lŒ”ï—¦‡Œv       = CASE WHEN Šù‘¶”„ãŽÀÑ‡Œv    =0 THEN 0 ELSE Šù‘¶lŒ”ï‡Œv/Šù‘¶”„ãŽÀÑ‡Œv*100           END"
 		End If
 		
 		If apblnFlgDispRuikei Then
@@ -3384,6 +3392,7 @@ On Error Resume Next
 			xSql = xSql & "     , —ÝŒvŽÀÑlŽž”„ã‡Œv       = CASE WHEN —ÝŒvŽÀ˜J“­ŽžŠÔ‡Œv=0       THEN 0 ELSE —ÝŒv”„ãŽÀÑ‡Œv/—ÝŒvŽÀ˜J“­ŽžŠÔ‡Œv                   END"
 			xSql = xSql & "     , —ÝŒv‰ñ“]—¦‡Œv             = CASE WHEN —ÝŒvŒ”‚˜È”‡Œv=0       THEN 0 ELSE —ÝŒv‹q”‡Œv/—ÝŒvŒ”‚˜È”‡Œv                       END"
 			xSql = xSql & "     , —ÝŒv˜J“­ŽžŠÔ·ˆÙ‡Œv       = —ÝŒvŽÀ˜J“­ŽžŠÔ‡Œv - —ÝŒv‘O”NŽÀ˜J“­ŽžŠÔ‡Œv"
+	        xSql = xSql & "     , —ÝŒvlŒ”ï—¦‡Œv           = CASE WHEN —ÝŒv”„ãŽÀÑ‡Œv    =0     THEN 0 ELSE —ÝŒvlŒ”ï‡Œv/—ÝŒv”„ãŽÀÑ‡Œv*100                   END"
 			
 			'0:•s—vˆÈŠO‚Ìê‡
 			If apintReqKizon <> 0 Then
@@ -3399,6 +3408,7 @@ On Error Resume Next
 				xSql = xSql & "     , Šù‘¶—ÝŒvŽÀÑlŽž”„ã‡Œv   = CASE WHEN Šù‘¶—ÝŒvŽÀ˜J“­ŽžŠÔ‡Œv=0   THEN 0 ELSE Šù‘¶—ÝŒv”„ãŽÀÑ‡Œv/Šù‘¶—ÝŒvŽÀ˜J“­ŽžŠÔ‡Œv           END"
 				xSql = xSql & "     , Šù‘¶—ÝŒv‰ñ“]—¦‡Œv         = CASE WHEN Šù‘¶—ÝŒvŒ”‚˜È”‡Œv=0   THEN 0 ELSE Šù‘¶—ÝŒv‹q”‡Œv/Šù‘¶—ÝŒvŒ”‚˜È”‡Œv               END"
 				xSql = xSql & "     , Šù‘¶—ÝŒv˜J“­ŽžŠÔ·ˆÙ‡Œv   = Šù‘¶—ÝŒvŽÀ˜J“­ŽžŠÔ‡Œv - Šù‘¶—ÝŒv‘O”NŽÀ˜J“­ŽžŠÔ‡Œv"
+	            xSql = xSql & "     , Šù‘¶—ÝŒvlŒ”ï—¦‡Œv       = CASE WHEN Šù‘¶—ÝŒv”„ãŽÀÑ‡Œv    =0 THEN 0 ELSE Šù‘¶—ÝŒvlŒ”ï‡Œv/Šù‘¶—ÝŒv”„ãŽÀÑ‡Œv*100           END"
 			End If
 		End If
 		
@@ -3720,6 +3730,7 @@ On Error Resume Next
 		xSql = xSql & "     , ŽÀÑlŽž”„ãŠé‹Æ‡Œv       = CASE WHEN ŽÀ˜J“­ŽžŠÔŠé‹Æ‡Œv=0       THEN 0 ELSE ”„ãŽÀÑŠé‹Æ‡Œv/ŽÀ˜J“­ŽžŠÔŠé‹Æ‡Œv                   END"
 		xSql = xSql & "     , ‰ñ“]—¦Šé‹Æ‡Œv             = CASE WHEN Œ”‚˜È”Šé‹Æ‡Œv=0       THEN 0 ELSE ‹q”Šé‹Æ‡Œv/Œ”‚˜È”Šé‹Æ‡Œv                       END"
 		xSql = xSql & "     , ˜J“­ŽžŠÔ·ˆÙŠé‹Æ‡Œv       = ŽÀ˜J“­ŽžŠÔŠé‹Æ‡Œv - ‘O”NŽÀ˜J“­ŽžŠÔŠé‹Æ‡Œv"
+	    xSql = xSql & "     , lŒ”ï—¦Šé‹Æ‡Œv           = CASE WHEN ”„ãŽÀÑŠé‹Æ‡Œv    =0     THEN 0 ELSE lŒ”ïŠé‹Æ‡Œv/”„ãŽÀÑŠé‹Æ‡Œv*100                   END"
 		
 		'0:•s—vˆÈŠO‚Ìê‡
 		If apintReqKizon <> 0 Then
@@ -3735,6 +3746,7 @@ On Error Resume Next
 			xSql = xSql & "     , Šù‘¶ŽÀÑlŽž”„ãŠé‹Æ‡Œv   = CASE WHEN Šù‘¶ŽÀ˜J“­ŽžŠÔŠé‹Æ‡Œv=0   THEN 0 ELSE Šù‘¶”„ãŽÀÑŠé‹Æ‡Œv/Šù‘¶ŽÀ˜J“­ŽžŠÔŠé‹Æ‡Œv           END"
 			xSql = xSql & "     , Šù‘¶‰ñ“]—¦Šé‹Æ‡Œv         = CASE WHEN Šù‘¶Œ”‚˜È”Šé‹Æ‡Œv=0   THEN 0 ELSE Šù‘¶‹q”Šé‹Æ‡Œv/Šù‘¶Œ”‚˜È”Šé‹Æ‡Œv               END"
 			xSql = xSql & "     , Šù‘¶˜J“­ŽžŠÔ·ˆÙŠé‹Æ‡Œv   = Šù‘¶ŽÀ˜J“­ŽžŠÔŠé‹Æ‡Œv - Šù‘¶‘O”NŽÀ˜J“­ŽžŠÔŠé‹Æ‡Œv"
+	        xSql = xSql & "     , Šù‘¶lŒ”ï—¦Šé‹Æ‡Œv       = CASE WHEN Šù‘¶”„ãŽÀÑŠé‹Æ‡Œv    =0 THEN 0 ELSE Šù‘¶lŒ”ïŠé‹Æ‡Œv/Šù‘¶”„ãŽÀÑŠé‹Æ‡Œv*100           END"
 		End If
 		
 		If apblnFlgDispRuikei Then
@@ -3750,6 +3762,7 @@ On Error Resume Next
 			xSql = xSql & "     , —ÝŒvŽÀÑlŽž”„ãŠé‹Æ‡Œv       = CASE WHEN —ÝŒvŽÀ˜J“­ŽžŠÔŠé‹Æ‡Œv=0       THEN 0 ELSE —ÝŒv”„ãŽÀÑŠé‹Æ‡Œv/—ÝŒvŽÀ˜J“­ŽžŠÔŠé‹Æ‡Œv                 END"
 			xSql = xSql & "     , —ÝŒv‰ñ“]—¦Šé‹Æ‡Œv             = CASE WHEN —ÝŒvŒ”‚˜È”Šé‹Æ‡Œv=0       THEN 0 ELSE —ÝŒv‹q”Šé‹Æ‡Œv/—ÝŒvŒ”‚˜È”Šé‹Æ‡Œv                     END"
 			xSql = xSql & "     , —ÝŒv˜J“­ŽžŠÔ·ˆÙŠé‹Æ‡Œv       = —ÝŒvŽÀ˜J“­ŽžŠÔŠé‹Æ‡Œv - —ÝŒv‘O”NŽÀ˜J“­ŽžŠÔŠé‹Æ‡Œv"
+	        xSql = xSql & "     , —ÝŒvlŒ”ï—¦Šé‹Æ‡Œv           = CASE WHEN —ÝŒv”„ãŽÀÑŠé‹Æ‡Œv    =0     THEN 0 ELSE —ÝŒvlŒ”ïŠé‹Æ‡Œv/—ÝŒv”„ãŽÀÑŠé‹Æ‡Œv*100                 END"
 			
 			'0:•s—vˆÈŠO‚Ìê‡
 			If apintReqKizon <> 0 Then
@@ -3765,6 +3778,7 @@ On Error Resume Next
 				xSql = xSql & "     , Šù‘¶—ÝŒvŽÀÑlŽž”„ãŠé‹Æ‡Œv   = CASE WHEN Šù‘¶—ÝŒvŽÀ˜J“­ŽžŠÔŠé‹Æ‡Œv=0   THEN 0 ELSE Šù‘¶—ÝŒv”„ãŽÀÑŠé‹Æ‡Œv/Šù‘¶—ÝŒvŽÀ˜J“­ŽžŠÔŠé‹Æ‡Œv         END"
 				xSql = xSql & "     , Šù‘¶—ÝŒv‰ñ“]—¦Šé‹Æ‡Œv         = CASE WHEN Šù‘¶—ÝŒvŒ”‚˜È”Šé‹Æ‡Œv=0   THEN 0 ELSE Šù‘¶—ÝŒv‹q”Šé‹Æ‡Œv/Šù‘¶—ÝŒvŒ”‚˜È”Šé‹Æ‡Œv             END"
 				xSql = xSql & "     , Šù‘¶—ÝŒv˜J“­ŽžŠÔ·ˆÙŠé‹Æ‡Œv   = Šù‘¶—ÝŒvŽÀ˜J“­ŽžŠÔŠé‹Æ‡Œv - Šù‘¶—ÝŒv‘O”NŽÀ˜J“­ŽžŠÔŠé‹Æ‡Œv"
+	            xSql = xSql & "     , Šù‘¶—ÝŒvlŒ”ï—¦Šé‹Æ‡Œv       = CASE WHEN Šù‘¶—ÝŒv”„ãŽÀÑŠé‹Æ‡Œv    =0 THEN 0 ELSE Šù‘¶—ÝŒvlŒ”ïŠé‹Æ‡Œv/Šù‘¶—ÝŒv”„ãŽÀÑŠé‹Æ‡Œv*100         END"
 			End If
 		End If
 		
@@ -4070,6 +4084,7 @@ On Error Resume Next
 		xSql = xSql & "     , ŽÀÑlŽž”„ã‘S‡Œv       = CASE WHEN ŽÀ˜J“­ŽžŠÔ‘S‡Œv=0       THEN 0 ELSE ”„ãŽÀÑ‘S‡Œv/ŽÀ˜J“­ŽžŠÔ‘S‡Œv                   END"
 		xSql = xSql & "     , ‰ñ“]—¦‘S‡Œv             = CASE WHEN Œ”‚˜È”‘S‡Œv=0       THEN 0 ELSE ‹q”‘S‡Œv/Œ”‚˜È”‘S‡Œv                       END"
 		xSql = xSql & "     , ˜J“­ŽžŠÔ·ˆÙ‘S‡Œv       = ŽÀ˜J“­ŽžŠÔ‘S‡Œv - ‘O”NŽÀ˜J“­ŽžŠÔ‘S‡Œv"
+	    xSql = xSql & "     , lŒ”ï—¦‘S‡Œv           = CASE WHEN ”„ãŽÀÑ‘S‡Œv    =0     THEN 0 ELSE lŒ”ï‘S‡Œv/”„ãŽÀÑ‘S‡Œv*100                   END"
 		
 		'0:•s—vˆÈŠO‚Ìê‡
 		If apintReqKizon <> 0 Then
@@ -4085,6 +4100,7 @@ On Error Resume Next
 			xSql = xSql & "     , Šù‘¶ŽÀÑlŽž”„ã‘S‡Œv   = CASE WHEN Šù‘¶ŽÀ˜J“­ŽžŠÔ‘S‡Œv=0   THEN 0 ELSE Šù‘¶”„ãŽÀÑ‘S‡Œv/Šù‘¶ŽÀ˜J“­ŽžŠÔ‘S‡Œv           END"
 			xSql = xSql & "     , Šù‘¶‰ñ“]—¦‘S‡Œv         = CASE WHEN Šù‘¶Œ”‚˜È”‘S‡Œv=0   THEN 0 ELSE Šù‘¶‹q”‘S‡Œv/Šù‘¶Œ”‚˜È”‘S‡Œv               END"
 			xSql = xSql & "     , Šù‘¶˜J“­ŽžŠÔ·ˆÙ‘S‡Œv   = Šù‘¶ŽÀ˜J“­ŽžŠÔ‘S‡Œv - Šù‘¶‘O”NŽÀ˜J“­ŽžŠÔ‘S‡Œv"
+	        xSql = xSql & "     , Šù‘¶lŒ”ï—¦‘S‡Œv       = CASE WHEN Šù‘¶”„ãŽÀÑ‘S‡Œv    =0     THEN 0 ELSE Šù‘¶lŒ”ï‘S‡Œv/Šù‘¶”„ãŽÀÑ‘S‡Œv*100       END"
 		End If
 		
 		If apblnFlgDispRuikei Then
@@ -4100,6 +4116,7 @@ On Error Resume Next
 			xSql = xSql & "     , —ÝŒvŽÀÑlŽž”„ã‘S‡Œv       = CASE WHEN —ÝŒvŽÀ˜J“­ŽžŠÔ‘S‡Œv=0       THEN 0 ELSE —ÝŒv”„ãŽÀÑ‘S‡Œv/—ÝŒvŽÀ˜J“­ŽžŠÔ‘S‡Œv                   END"
 			xSql = xSql & "     , —ÝŒv‰ñ“]—¦‘S‡Œv             = CASE WHEN —ÝŒvŒ”‚˜È”‘S‡Œv=0       THEN 0 ELSE —ÝŒv‹q”‘S‡Œv/—ÝŒvŒ”‚˜È”‘S‡Œv                       END"
 			xSql = xSql & "     , —ÝŒv˜J“­ŽžŠÔ·ˆÙ‘S‡Œv       = —ÝŒvŽÀ˜J“­ŽžŠÔ‘S‡Œv - —ÝŒv‘O”NŽÀ˜J“­ŽžŠÔ‘S‡Œv"
+	        xSql = xSql & "     , —ÝŒvlŒ”ï—¦‘S‡Œv           = CASE WHEN —ÝŒv”„ãŽÀÑ‘S‡Œv    =0     THEN 0 ELSE —ÝŒvlŒ”ï‘S‡Œv/—ÝŒv”„ãŽÀÑ‘S‡Œv*100                   END"
 			
 			'0:•s—vˆÈŠO‚Ìê‡
 			If apintReqKizon <> 0 Then
@@ -4115,6 +4132,7 @@ On Error Resume Next
 				xSql = xSql & "     , Šù‘¶—ÝŒvŽÀÑlŽž”„ã‘S‡Œv   = CASE WHEN Šù‘¶—ÝŒvŽÀ˜J“­ŽžŠÔ‘S‡Œv=0   THEN 0 ELSE Šù‘¶—ÝŒv”„ãŽÀÑ‘S‡Œv/Šù‘¶—ÝŒvŽÀ˜J“­ŽžŠÔ‘S‡Œv           END"
 				xSql = xSql & "     , Šù‘¶—ÝŒv‰ñ“]—¦‘S‡Œv         = CASE WHEN Šù‘¶—ÝŒvŒ”‚˜È”‘S‡Œv=0   THEN 0 ELSE Šù‘¶—ÝŒv‹q”‘S‡Œv/Šù‘¶—ÝŒvŒ”‚˜È”‘S‡Œv               END"
 				xSql = xSql & "     , Šù‘¶—ÝŒv˜J“­ŽžŠÔ·ˆÙ‘S‡Œv   = Šù‘¶—ÝŒvŽÀ˜J“­ŽžŠÔ‘S‡Œv - Šù‘¶—ÝŒv‘O”NŽÀ˜J“­ŽžŠÔ‘S‡Œv"
+	            xSql = xSql & "     , Šù‘¶—ÝŒvlŒ”ï—¦‘S‡Œv       = CASE WHEN Šù‘¶—ÝŒv”„ãŽÀÑ‘S‡Œv    =0 THEN 0 ELSE Šù‘¶—ÝŒvlŒ”ï‘S‡Œv/Šù‘¶—ÝŒv”„ãŽÀÑ‘S‡Œv*100           END"
 			End If
 		End If
 		
@@ -4466,6 +4484,7 @@ Sub asMakeMeisaiHTML()
 '*  ”õl@@@:
 '*  XV—š—ð@: Rev 11.6.16 V‹Kì¬ by ²“¡
 '*            : Rev 13.1.22 ’¼‰c/FC•Ê‚Ì•\Ž¦‹@”\’Ç‰Á by ˆäã
+'*          @: Rev 24.9.11 V2A9-1027 ”„ã•ñ‘‚Ö‚ÌlŒ”ï—¦’Ç‰Áis-1314j by ‹g“c
 '************************************************************************
 
 Dim xBGColor     '–¾×”wŒiF
@@ -4478,28 +4497,28 @@ Dim xRowIdx
 
 Dim xShintenFlg
 
-Dim xMeisai(15)			'–¾×s
-Dim xMeisaiR(15)		'–¾×—ÝŒvs
+Dim xMeisai(16)			'–¾×s
+Dim xMeisaiR(16)		'–¾×—ÝŒvs
 
 
-Dim xGyotaiSum(15)		'‹Æ‘Ôi’n‹æjŒv
-Dim xGyotaiSum_K(15)	'‹Æ‘Ôi’n‹æjŒviŠù‘¶j
-Dim xGyotaiSumR(15)		'‹Æ‘Ôi’n‹æj—ÝŒv
-Dim xGyotaiSumR_K(15)	'‹Æ‘Ôi’n‹æj—ÝŒviŠù‘¶j
+Dim xGyotaiSum(16)		'‹Æ‘Ôi’n‹æjŒv
+Dim xGyotaiSum_K(16)	'‹Æ‘Ôi’n‹æjŒviŠù‘¶j
+Dim xGyotaiSumR(16)		'‹Æ‘Ôi’n‹æj—ÝŒv
+Dim xGyotaiSumR_K(16)	'‹Æ‘Ôi’n‹æj—ÝŒviŠù‘¶j
 
 Dim xShintenCnt			'V“X”
 Dim xShintenCnt_K		'V“X”iŠé‹Æj
 Dim xShintenCnt_S		'V“X”i‘‡Œvj
 
-Dim xKigyoSum(15)		'Šé‹ÆŒv
-Dim xKigyoSum_K(15)		'Šé‹ÆŒviŠù‘¶j
-Dim xKigyoSumR(15)		'Šé‹Æ—ÝŒv
-Dim xKigyoSumR_K(15)	'Šé‹Æ—ÝŒviŠù‘¶j
+Dim xKigyoSum(16)		'Šé‹ÆŒv
+Dim xKigyoSum_K(16)		'Šé‹ÆŒviŠù‘¶j
+Dim xKigyoSumR(16)		'Šé‹Æ—ÝŒv
+Dim xKigyoSumR_K(16)	'Šé‹Æ—ÝŒviŠù‘¶j
 
-Dim xSogokei(15)		'‘‡Œv
-Dim xSogokei_K(15)		'‘‡ŒviŠù‘¶j
-Dim xSogokeiR(15)		'‘‡—ÝŒv
-Dim xSogokeiR_K(15)		'‘‡—ÝŒviŠù‘¶j
+Dim xSogokei(16)		'‘‡Œv
+Dim xSogokei_K(16)		'‘‡ŒviŠù‘¶j
+Dim xSogokeiR(16)		'‘‡—ÝŒv
+Dim xSogokeiR_K(16)		'‘‡—ÝŒviŠù‘¶j
 
 
 Dim xGyotaiChangeFlg
@@ -4576,7 +4595,7 @@ Dim xGokeiSetFlg
 			xTdwidth1 = "250px"
 			xTdwidth2 = "1070px"
 		else
-		'‡‚2
+		'‡‚2,‡‚3
 			xTablewidth = "1450px"
 			xTdwidth1 = "247px"
 			xTdwidth2 = "1143px"
@@ -4633,7 +4652,7 @@ Dim xGokeiSetFlg
 			<col width="70px" />
 			<col width="70px" />
 			<col width="70px" />
-			<% 	if (apintFormat = 1) then %>
+			<% 	if (apintFormat = 1) Or (apintFormat = 2) then 'y‡‚2zy‡‚3z%>
 			<col width="70px" />
 			<% 	end if %>
 
@@ -4646,8 +4665,9 @@ Dim xGokeiSetFlg
 				<td class="cell_header cell_center" nowrap>”„ãŽÀÑ</td>
 				<td class="cell_header cell_center" nowrap>—\ŽZ”ä</td>
 
-			<% 	if (apintFormat = 0) then 
-			'y‡‚1z
+			<% 	Select Case apintFormat
+                Case 0
+			    'y‡‚1z
 				xMaxCol = 14
 			%>
 			<!-- ‡‚1 -->
@@ -4664,8 +4684,8 @@ Dim xGokeiSetFlg
 				<td class="cell_header cell_center" nowrap>—\ŽZ”ä</td>
 				<td class="cell_header cell_center" nowrap>‰ñ“]—¦</td>
 				
-			<% 	else 
-			'y‡‚2z
+			<% 	Case 1
+			    'y‡‚2z
 				xMaxCol = 15
 			%>
 			<!-- ‡‚2 -->
@@ -4683,7 +4703,27 @@ Dim xGokeiSetFlg
 				<td class="cell_header cell_center" nowrap>‘e—˜</td>
 				<td class="cell_header cell_center" nowrap>‘e—˜—¦</td>
 		
-			<% 	end if %>
+			<% 	Case 2
+			    'y‡‚3z
+				xMaxCol = 16
+			%>
+			<!-- ‡‚3 -->
+				<td class="cell_header cell_center" nowrap>‘O”NŽÀÑ</td>
+				<td class="cell_header cell_center" nowrap>‘O”N”ä</td>
+				<td class="cell_header cell_center" nowrap>‹q”</td>
+				<td class="cell_header cell_center" nowrap>‘O”N‹q”</td>
+				<td class="cell_header cell_center" nowrap>‹q”<br>‘O”N”ä</td>
+				<td class="cell_header cell_center" nowrap>lŒ”ï</td>
+				<td class="cell_header cell_center" nowrap>lŒ”ï—¦</td>
+				<td class="cell_header cell_center" nowrap>ŽÀ“­<br>˜J“­H</td>
+				<td class="cell_header cell_center" nowrap>‘O”N<br>ŽÀ“­H</td>
+				<td class="cell_header cell_center" nowrap>˜J“­ŽžŠÔ<br>·ˆÙ</td>
+				<td class="cell_header cell_center" nowrap>Žd“ü‹àŠz</td>
+				<td class="cell_header cell_center" nowrap>Žd“ü—¦</td>
+				<td class="cell_header cell_center" nowrap>‘e—˜</td>
+				<td class="cell_header cell_center" nowrap>‘e—˜—¦</td>
+		
+			<% 	End Select %>
 				
 			</tr>
 		
@@ -5117,7 +5157,7 @@ Dim xGokeiSetFlg
 				<%				
 				end if 
 				
-				If CInt(apintFormat) = 1 Then 'No.2Ì«°Ï¯ÄŽž‚Ì‚Ý %>
+				If CInt(apintFormat) = 1 Or CInt(apintFormat) = 2 Then 'No.2/No.3Ì«°Ï¯ÄŽž %>
 					<tr>
 						<td colspan ="<%=xMaxCol%>">’jŽd“ü‹àŠz‚É‚ÍŒo”ï‰È–Ú‚ðŠÜ‚Ý‚Ü‚·</td>
 					</tr>
@@ -5160,6 +5200,7 @@ Sub asSetSumItem(pItem(), pKizonNm, pRuikeiNm, pGokeiNm)
 '*  ˆø”@@@: pItem:ƒZƒbƒg€–Ú(”z—ñ)ApKizonNm:Šù‘¶—ñ–¼ApRuikeiNm:—ÝŒv—ñ–¼ApGokeiNm:‡Œv—ñ–¼
 '*  ”õl@@@:
 '*  XV—š—ð@: Rev 11.6.16 V‹Kì¬ by ²“¡
+'*          @: Rev 24.9.11 V2A9-1027 ”„ã•ñ‘‚Ö‚ÌlŒ”ï—¦’Ç‰Áis-1314j by ‹g“c
 '************************************************************************
 %>
 <%
@@ -5170,7 +5211,8 @@ Sub asSetSumItem(pItem(), pKizonNm, pRuikeiNm, pGokeiNm)
 		'”„ã—\ŽZ”ä
 		pItem(2) = cfRoundFormatNumber(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_URI_YOSANHI & pGokeiNm).Value,1)
 
-		if (apintFormat = 0) then
+		Select Case apintFormat
+        Case 0
 		'y‡‚1z
 
 			pItem(3)  = cfChgKingaku(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_HEIKIN & pGokeiNm).Value)					'•½‹Ï”„ã
@@ -5188,7 +5230,7 @@ Sub asSetSumItem(pItem(), pKizonNm, pRuikeiNm, pGokeiNm)
 			pItem(13) = cfRoundFormatNumber(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_JINJIURI_YOSANHI & pGokeiNm).Value,1)	'lŽž”„ã—\ŽZ”ä
 			pItem(14) = cfRoundFormatNumber(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_KAITENRITU & pGokeiNm).Value,3)		'‰ñ“]—¦	
 				
-		else
+		Case 1
 		'y‡‚2z
 					
 			pItem(3)  = cfChgKingaku(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_ZEN_J & pGokeiNm).Value)						'‘O”NŽÀÑ
@@ -5206,8 +5248,30 @@ Sub asSetSumItem(pItem(), pKizonNm, pRuikeiNm, pGokeiNm)
 			pItem(12) = cfChgKingaku(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_SHIIRE & pGokeiNm).Value)					'Žd“ü
 			pItem(13) = cfRoundFormatNumber(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_SHIIRERITU & pGokeiNm).Value,1)		'Žd“ü—¦
 			pItem(14) = cfChgKingaku(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_HYOJUNARARI & pGokeiNm).Value)				'•W€‘e—˜
-			pItem(15) = cfRoundFormatNumber(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_HYOJUNARARIRITU & pGokeiNm).Value,1)	'•W€‘e—˜—¦					
-		end if
+			pItem(15) = cfRoundFormatNumber(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_HYOJUNARARIRITU & pGokeiNm).Value,1)	'•W€‘e—˜—¦	
+    		
+		Case 2
+		'y‡‚3z
+					
+			pItem(3)  = cfChgKingaku(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_ZEN_J & pGokeiNm).Value)						'‘O”NŽÀÑ
+			pItem(4)  = cfRoundFormatNumber(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_URI_ZEN_H & pGokeiNm).Value,1)		'”„ã‘O”N”ä
+			pItem(5)  = cfChgKingaku(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_KYAKUSU & pGokeiNm).Value)					'‹q”
+			pItem(6)  = cfChgKingaku(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_ZEN_KYAKUSU & pGokeiNm).Value)				'‘O”N‹q”
+			pItem(7)  = cfRoundFormatNumber(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_KYAKUSU_ZEN_H & pGokeiNm).Value,1)	'‹q”‘O”N”ä
+			pItem(8)  = cfChgKingaku(Fix(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_JINKENHI & pGokeiNm).Value))				'lŒ”ï
+			pItem(9)  = cfRoundFormatNumber(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_JINKENHIRITU & pGokeiNm).Value,1)		'lŒ”ï—¦
+			pItem(10)  = cfRoundFormatNumber(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_J_RODOJIKAN & pGokeiNm).Value,2)		'ŽÀ˜J“­ŽžŠÔ
+			pItem(10)  = FormatNumber(pItem(9),2,-1,0,-1)																	'ŽÀ˜J“­ŽžŠÔƒtƒH[ƒ}ƒbƒg
+			pItem(11) = cfRoundFormatNumber(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_ZEN_J_RODOJIKAN & pGokeiNm).Value,2)	'‘O”NŽÀ˜J“­ŽžŠÔ
+			pItem(11) = FormatNumber(pItem(10),2,-1,0,-1)																	'‘O”NŽÀ˜J“­ŽžŠÔƒtƒH[ƒ}ƒbƒg
+			pItem(12) = cfRoundFormatNumber(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_RODOJIKANSAI & pGokeiNm).Value,2)		'˜J“­ŽžŠÔ·ˆÙ
+			pItem(12) = FormatNumber(pItem(11),2,-1,0,-1)																	'˜J“­ŽžŠÔ·ˆÙƒtƒH[ƒ}ƒbƒg
+			pItem(13) = cfChgKingaku(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_SHIIRE & pGokeiNm).Value)					'Žd“ü
+			pItem(14) = cfRoundFormatNumber(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_SHIIRERITU & pGokeiNm).Value,1)		'Žd“ü—¦
+			pItem(15) = cfChgKingaku(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_HYOJUNARARI & pGokeiNm).Value)				'•W€‘e—˜
+			pItem(16) = cfRoundFormatNumber(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_HYOJUNARARIRITU & pGokeiNm).Value,1)	'•W€‘e—˜—¦			
+
+		End Select
 			
 end sub
 %>
