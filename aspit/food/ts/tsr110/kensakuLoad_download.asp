@@ -248,7 +248,13 @@ Function afCheckWorkDataList()
     xSql = xSql & "  , [ïîñÂCD] "
     Select Case aplngHyojijun
     Case P_CON_HYOJIJUN_KINGAKU
-        xSql = xSql & "  , [çáåvã‡äz] DESC "
+        If apblnIsTenpo Then
+            xSql = xSql & "  , [çáåvã‡äz] DESC "
+        ElseIf apblnHyojiTanka_Honbu Then
+            xSql = xSql & "  , [çáåvñ{ïîã‡äz] DESC "
+        ElseIf apblnHyojiTanka_Tenpo Then
+            xSql = xSql & "  , [çáåvìXï‹ã‡äz] DESC "
+        End If
     Case P_CON_HYOJIJUN_SURYO
         xSql = xSql & "  , [çáåvêîó ] DESC "
     End Select
