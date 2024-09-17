@@ -6,7 +6,7 @@
 '*  備考            :
 '*  更新履歴　　　  : 2011/06/02 Rev 11.6.2 新規作成  by 佐藤
 '*                  : 2013/01/22 Rev 13.1.22 直営/FC別の表示機能追加 by 井上
-'*                  : 2024/09/11 Rev 24.9.11 V2A9-1027 売上報告書への人件費率追加（s-1314） by 吉田
+'*                  : Rev 24.9.11 V2A9-1027 売上報告書への人件費率追加（s-1314） by 吉田
 '************************************************************************
 %>
 <%
@@ -211,6 +211,7 @@ Sub asKensakuMakeHTML()
 '*  備考        :
 '*  更新履歴    : Rev 11.6.16 新規作成 by 佐藤
 '*              : Rev 13.1.22 直営/FC別の表示機能追加 by 井上
+'*              : Rev 24.9.11 V2A9-1027 売上報告書への人件費率追加（s-1314） by 吉田
 '************************************************************************
 Dim xKigyoNm
 
@@ -525,7 +526,7 @@ Dim xBackURL    '戻りURL
 <%  End If %>
 		<tr>
 			<td class="cell_field cell_select_field">
-				<input type="checkbox" name="chkFormat" id="chkFormat" value="1" <% if cstr(apstrFormatFlg) = "1" then %> checked <% end if %>>
+				<input type="checkbox" name="chkFormat" id="chkFormat" value="1" <%= cfCompareToChecked(Cstr(apstrFormatFlg), "1")%>>
 				<label for="chkFormat">売上データ：原価金額が税込</label>
 			</td>
 		</tr>
@@ -554,11 +555,11 @@ Dim xBackURL    '戻りURL
 		<tr>
 			<td class="common_search_cell_header" nowrap>出力フォーマット</td>
 			<td class="cell_field cell_select_field">
-				<input type="radio" value="0" name="rdoFormat" id="rdoFormat_1" <% if cstr(apstrFormat) = "0" then %> checked <% end if %>onclick="asRadSeigyo('rdoOutputFormat')">
+				<input type="radio" value="0" name="rdoFormat" id="rdoFormat_1" <% if cstr(apstrFormat) = "0" then %> checked <% end if %>onchange="asOnChangeRdoFormat()">
 				<label for="rdoFormat_1">No.1</label>
-				<input type="radio" value="1" name="rdoFormat" id="rdoFormat_2" <% if cstr(apstrFormat) = "1" then %> checked <% end if %>onclick="asRadSeigyo('rdoOutputFormat')">
+				<input type="radio" value="1" name="rdoFormat" id="rdoFormat_2" <% if cstr(apstrFormat) = "1" then %> checked <% end if %>onchange="asOnChangeRdoFormat()">
 				<label for="rdoFormat_2">No.2</label>
-				<input type="radio" value="2" name="rdoFormat" id="rdoFormat_3" <% if cstr(apstrFormat) = "1" then %> checked <% end if %>onclick="asRadSeigyo('rdoOutputFormat')">
+				<input type="radio" value="2" name="rdoFormat" id="rdoFormat_3" <% if cstr(apstrFormat) = "2" then %> checked <% end if %>onchange="asOnChangeRdoFormat()">
 				<label for="rdoFormat_3">No.3</label>
 			</td>
 		</tr>								
