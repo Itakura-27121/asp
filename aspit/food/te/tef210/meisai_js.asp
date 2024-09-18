@@ -3941,6 +3941,9 @@ function afCountTimeZone(vTimeZone_F, vTimeZone_T, vCol) {
                     '・出勤が時間帯の期間に含まれる
                     '・退勤が時間帯の期間に含まれる
                     '・出勤～退勤が時間帯を含んでいるケース
+                    '→出勤≦時間帯の開始時刻＜時間帯の終了時刻≦退勤)
+                    '→00:00≦時間帯の開始時刻＜時間帯の終了時刻≦退勤＜出勤)
+                    '→退勤＜出勤≦時間帯の開始時刻＜時間帯の終了時刻≦24:00)
                     %>
                     if (xTimeZoneMinute_F <= xWorkTimeMinute_F && xWorkTimeMinute_F < xTimeZoneMinute_T) {
                         xResult++;
@@ -3948,6 +3951,12 @@ function afCountTimeZone(vTimeZone_F, vTimeZone_T, vCol) {
                         xResult++;
                     } else if (xWorkTimeMinute_F <= xTimeZoneMinute_F && xTimeZoneMinute_T <= xWorkTimeMinute_T) {
                         xResult++;
+                    } else if (xWorkTimeMinute_T < xWorkTimeMinute_F) {
+                        if (xTimeZoneMinute_T <= xWorkTimeMinute_T) {
+                            xResult++;
+                        } else if (xWorkTimeMinute_F <= xTimeZoneMinute_F) {
+                            xResult++;
+                        }
                     }
                 } else {
                     <%
