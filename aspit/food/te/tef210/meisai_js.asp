@@ -17,6 +17,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*              : Rev 21.11.30 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No14 by 吉村
 '*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '*              : Rev 24.8.20  V2A9-856 iOS17・Android13対応（s-1248） by 堺
+'*              : Rev 24.9.5   help-12327 期間シフト入力のカウントがどのように計算されているのか by 吉村
 '************************************************************************
     
     '--------------------------------------------------
@@ -3919,6 +3920,7 @@ function afCountShiftNoPattern(vCol) {
 '*  戻り値      : 時間帯のカウント
 '*  備考        : 
 '*  更新履歴    : Rev 15.1.15  No.14_003 勤怠シフト改修５次 時間入力・画面遷移追加対応 by 吉村
+'*              : Rev 24.9.5   help-12327 期間シフト入力のカウントがどのように計算されているのか by 吉村
 '************************************************************************
 %>
 function afCountTimeZone(vTimeZone_F, vTimeZone_T, vCol) {
@@ -3934,15 +3936,27 @@ function afCountTimeZone(vTimeZone_F, vTimeZone_T, vCol) {
                 if (xTimeZoneMinute_F == xTimeZoneMinute_T) {
                     xResult++;
                 } else if (xTimeZoneMinute_F < xTimeZoneMinute_T) {
-                    //(出勤 ＜ 時間帯の終了時刻 And 時間帯の開始時刻 ＜ 退勤)
-                    if (xWorkTimeMinute_T <=  xWorkTimeMinute_F) {
-                        xWorkTimeMinute_T += 1440;
-                    }
-                    if ((xWorkTimeMinute_F <  xTimeZoneMinute_T && xTimeZoneMinute_F <  xWorkTimeMinute_T) || ((xWorkTimeMinute_T - xWorkTimeMinute_F) % 1440 == 0)) {
+                    <%
+                    '「時間帯の開始時刻＜時間帯の終了時刻」なので以下のいずれかでカウント
+                    '・出勤が時間帯の期間に含まれる
+                    '・退勤が時間帯の期間に含まれる
+                    '・出勤～退勤が時間帯を含んでいるケース
+                    %>
+                    if (xTimeZoneMinute_F <= xWorkTimeMinute_F && xWorkTimeMinute_F < xTimeZoneMinute_T) {
+                        xResult++;
+                    } else if (xTimeZoneMinute_F <= xWorkTimeMinute_T && xWorkTimeMinute_T < xTimeZoneMinute_T) {
+                        xResult++;
+                    } else if (xWorkTimeMinute_F <= xTimeZoneMinute_F && xTimeZoneMinute_T <= xWorkTimeMinute_T) {
                         xResult++;
                     }
                 } else {
-                    //(出勤 ≧ 退勤) Or (時間帯の開始時刻 ＜ 退勤) Or (出勤 ＜ 時間帯の終了時刻)
+                    <%
+                    '「時間帯の開始時刻＞時間帯の終了時刻」なので以下のいずれかでカウント
+                    '・出勤が0:00～時間帯の終了時刻の期間に含まれる→(出勤 ＜ 時間帯の終了時刻)
+                    '・退勤が時間帯の開始時刻～24:00の期間に含まれる→(時間帯の開始時刻 ＜ 退勤)
+                    '・出勤～退勤が時間帯を含んでいるケース→(出勤 ≧ 退勤)
+                    '(出勤 ≧ 退勤) Or (時間帯の開始時刻 ＜ 退勤) Or (出勤 ＜ 時間帯の終了時刻)
+                    %>
                     if ((xWorkTimeMinute_F >= xWorkTimeMinute_T) || (xTimeZoneMinute_F < xWorkTimeMinute_T) || (xWorkTimeMinute_F < xTimeZoneMinute_T)) {
                         xResult++;
                     }
