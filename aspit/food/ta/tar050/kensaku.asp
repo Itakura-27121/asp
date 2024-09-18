@@ -406,10 +406,10 @@ Dim xBackURL    '–ß‚èURL
 			</td>
 			<% if (apintFcKbn = 1) or (apintFcKbn = 2) then '¼Þ°»Þ°Û¸Þ²ÝŽžA“X•Ü‚ÌÏÙÁ¾Ú¸Ä•\Ž¦ %>
 				<!-- “X•Ü–¼ -->
-				<td rowspan="10" class="cell_header_search cell_select_header TenpoSearchAreaOpener" nowrap>
+				<td rowspan="11" class="cell_header_search cell_select_header TenpoSearchAreaOpener" nowrap>
 					“X•Ü–¼<img src="<%= G_CON_IMG_ICON_SEARCH_GLASS%>" width="20px" height="20px">
 				</td>
-				<td rowspan="10" class="cell_field cell_select_field">
+				<td rowspan="11" class="cell_field cell_select_field">
 					<select id="idTenpoSelector" name="selTenpo" class="sel_100per" size="21" style="display:none;" multiple>
 					</select>
 					<input type="hidden" id="idSelect_Tenpo_FlagNoSelect" name="Select_Tenpo_FlagNoSelect" value="1">

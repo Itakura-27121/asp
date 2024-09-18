@@ -163,7 +163,7 @@ Dim apstrReqUriage			'•\¦‹àŠz(1:ƒ”„ã(Å) 2:ƒ”„ã(Å”²) 3:‘”„ã(Å)  4:‘
 Dim apintReqSequence		'o—Í‡(1:“X•Ü‡ 2:‹àŠz‡ 3:‹q”‡ 4:‹q’P‰¿‡)
 Dim apintReqRuikei			'—İŒv•\¦(1:—L 0:–³)
 Dim apintReqKizon			'Šù‘¶“X‡Œv(0:•s—v 1:“X•Ü’PˆÊœŠO 2:“ú•t’PˆÊœŠO)
-Dim apintFormat				'o—ÍÌ«°Ï¯Ä(0:No.1 1:No.2 1:No.3)
+Dim apintFormat				'o—ÍÌ«°Ï¯Ä(0:No.1A1:No.2A2:No.3)
 Dim apblnGenkaIncludeTax	'Œ´‰¿ÅÌ×¸Ş(True:Å‚İ False:Å‚İ‚Å‚Í‚È‚¢)
 Dim apstrReqSelKigyoCd		'‘I‘ğŠé‹ÆCD(0:‘I‘ğ–³‚µ ‚»‚Ì‘¼:‘I‘ğŠé‹ÆCD)
 Dim apstrReqSelTenpoCd		'‘I‘ğ“X•ÜCD(NOSELECT:‘I‘ğ‚È‚µA‚»‚Ì‘¼:‘I‘ğ“X•ÜCD‚ÌCSV)
@@ -4264,6 +4264,7 @@ Function afOpenReportHTML()
 '*  ˆø”@@@: –³‚µ
 '*  ”õl@@@:
 '*  XV—š—ğ@: Rev 11.6.16 V‹Kì¬ by ²“¡
+'*            : Rev 24.9.11 V2A9-1027 ”„ã•ñ‘‚Ö‚ÌlŒ”ï—¦’Ç‰Áis-1314j by ‹g“c
 '************************************************************************
 	Dim xobjSvf		'’ •[ƒGƒ“ƒWƒ“
 	Dim xSql
@@ -4277,7 +4278,8 @@ On Error Resume Next
 	Set xobjSvf = New SvfAccessor
 	
 	'ƒŒƒCƒAƒEƒgƒtƒ@ƒCƒ‹–¼
-	If apintFormat = 0 Then
+    Select Case apintFormat
+    Case 0
 	'‡‚1
 		If apblnFlgDispRuikei = False Then
 		'—İŒv‚È‚µ
@@ -4286,7 +4288,7 @@ On Error Resume Next
 		'—İŒv‚ ‚è
 			xobjSvf.pLayoutFileName = "tar050_2.xml"
 		End If
-	Else
+	Case 1
 	'‡‚2
 		If apblnFlgDispRuikei = False Then
 		'—İŒv‚È‚µ
@@ -4295,7 +4297,16 @@ On Error Resume Next
 		'—İŒv‚ ‚è
 			xobjSvf.pLayoutFileName = "tar050_4.xml"
 		End If
-	End If	
+    Case 2
+	'‡‚3
+		If apblnFlgDispRuikei = False Then
+		'—İŒv‚È‚µ
+			xobjSvf.pLayoutFileName = "tar050_5.xml"
+		Else
+		'—İŒv‚ ‚è
+			xobjSvf.pLayoutFileName = "tar050_6.xml"
+		End If
+	End Select
 	
 	'ƒf[ƒ^’ŠoSQL
 	xobjSvf.pSql = apstrSql
