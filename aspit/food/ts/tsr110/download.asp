@@ -46,6 +46,7 @@ Response.Charset = "Shift_JIS"
     apblnHyojiTanka_Tenpo = Request("hidblnHyojiTanka_Tenpo")
     apblnHyojiTanka_Flag = Request("hidblnHyojiTanka_Flag")
     xDay = Request("hidDay")
+    aplngMeisaiTanni = Request("hidMeisaiTanni")
     
     '--------------------------------------------------
 	' DB接続
@@ -285,7 +286,11 @@ Response.Charset = "Shift_JIS"
     Else
         xHeader = xHeader & ",業態CD,業態名"
     End If
-    xHeader = xHeader & ",店舗CD,店舗名,食材CD,現在単価,単位,食材名称(規格),実績種別"
+    xHeader = xHeader & ",店舗CD,店舗名"
+    If aplngMeisaiTanni = CStr(P_CON_MEISAI_BUMON) or aplngMeisaiTanni = CStr(P_CON_MEISAI_TENPOBUMON) Then
+        xHeader = xHeader & ",部門CD,部門名"
+    End If
+    xHeader = xHeader & ",食材CD,現在単価,単位,食材名称(規格),実績種別"
     For xIdx = 0 to aplngMonthCnt - 1
         xHeader = xHeader & "," & xDataTbl(IDX_TSUKI_01 + xIdx,0) & "月"
     Next
@@ -432,7 +437,7 @@ Response.Charset = "Shift_JIS"
 
 Sub asCreateMeisaiHeader()
 '************************************************************************
-'*  関数名      : Sub asCreateMeisai()
+'*  関数名      : Sub asCreateMeisaiHeader()
 '*  機能概要    : 明細の固定部出力
 '*  引数        : 無し
 '*  備考        : 
@@ -445,6 +450,10 @@ Sub asCreateMeisaiHeader()
         xstrCsv = xstrCsv & xDataTbl(IDX_CHIKU_NAME,xIdx_r) & ","
         xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_CODE,xIdx_r) & ","
         xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_NAME,xIdx_r) & ","
+        If aplngMeisaiTanni = CStr(P_CON_MEISAI_BUMON) or aplngMeisaiTanni = CStr(P_CON_MEISAI_TENPOBUMON) Then
+            xstrCsv = xstrCsv & xDataTbl(IDX_BUMON_CODE,xIdx_r) & ","
+            xstrCsv = xstrCsv & xDataTbl(IDX_BUMON_NAME,xIdx_r) & ","
+        End If
         xstrCsv = xstrCsv & xDataTbl(IDX_SHOKUZAI_CODE,xIdx_r) & ","
         xstrCsv = xstrCsv & xDataTbl(IDX_GENZAI_TANKA,xIdx_r) & ","
         xstrCsv = xstrCsv & xDataTbl(IDX_TANNI,xIdx_r) & ","
@@ -457,7 +466,7 @@ End Sub
 
 Sub asCreateTenpoGoukeiHeader()
 '************************************************************************
-'*  関数名      : Sub asTenpoCreateGoukei()
+'*  関数名      : Sub asCreateTenpoGoukeiHeader()
 '*  機能概要    : 合計行の固定部出力
 '*  引数        : 無し
 '*  備考        : 
@@ -470,6 +479,10 @@ Sub asCreateTenpoGoukeiHeader()
         xstrCsv = xstrCsv & xDataTbl(IDX_CHIKU_NAME,xIdx_r) & ","
         xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_CODE,xIdx_r) & ","
         xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_NAME,xIdx_r) & ","
+        If aplngMeisaiTanni = CStr(P_CON_MEISAI_BUMON) or aplngMeisaiTanni = CStr(P_CON_MEISAI_TENPOBUMON) Then
+            xstrCsv = xstrCsv & xDataTbl(IDX_BUMON_CODE,xIdx_r) & ","
+            xstrCsv = xstrCsv & xDataTbl(IDX_BUMON_NAME,xIdx_r) & ","
+        End If
         xstrCsv = xstrCsv & ","
         xstrCsv = xstrCsv & ","
         xstrCsv = xstrCsv & ","
@@ -478,7 +491,7 @@ End Sub
 
 Sub asCreateGoukeiMeisai()
 '************************************************************************
-'*  関数名      : Sub asTenpoCreateGoukei()
+'*  関数名      : Sub asCreateGoukeiMeisai()
 '*  機能概要    : 合計行の出力
 '*  引数        : 無し
 '*  備考        : 

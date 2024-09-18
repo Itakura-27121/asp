@@ -306,6 +306,7 @@ Sub asCreateForm_Download()
     <input type="hidden" id="hidJissekiHeikinTanka" name="hidJissekiHeikinTanka" value="<%=apblnJisseki_HeikinTanka %>">
     <input type="hidden" id="hidSyuturyokuTanni" name="hidSyuturyokuTanni" value="<%=aplngSyutsuryokuTanni %>">
     <input type="hidden" id="hidDay" name="hidDay" value="<%=xDate %>">
+    <input type="hidden" id="hidMeisaiTanni" name="hidMeisaiTanni" value="<%=aplngMeisaiTanni %>">
 </form>
 <%  
 End Sub
