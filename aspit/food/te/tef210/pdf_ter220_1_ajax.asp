@@ -29,6 +29,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 16.4.11  No.15_069 個人情報アクセスログ取得 アクセスログの出力を追加 by 力久
 '*              : Rev 18.6.4  タイムアウトエラー改善(help-2604) by 末永
 '*              : Rev 21.10.6  No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 松尾
+'*              : Rev 24.9.5   help-12327 期間シフト入力のカウントがどのように計算されているのか by 吉村
 '************************************************************************
     '■変数宣言
     Dim bHeaderAdded        'SendHTMLHeader内で使用するグローバル変数・
@@ -725,6 +726,7 @@ Function afInsertSVFWork_NetNumber(ByVal vstrWorkCreateDate, ByVal vTimeZone, By
 '*  備考        : 
 '*  更新履歴    : Rev 14.9.17  No.14_003 勤怠シフト改修 新規作成 by 吉村
 '*              : Rev 15.1.15  No.14_003 勤怠シフト改修５次 24hシフトの時間帯判定バグ対応 by 吉村
+'*              : Rev 24.9.5   help-12327 期間シフト入力のカウントがどのように計算されているのか by 吉村
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -784,15 +786,26 @@ Function afInsertSVFWork_NetNumber(ByVal vstrWorkCreateDate, ByVal vTimeZone, By
         If vTime_F = vTime_T Then
             xSql = xSql & "1"
         ElseIf vTime_F < vTime_T Then
+            '「時間帯の開始時刻＜時間帯の終了時刻」なので以下のいずれかでカウント
+            '・出勤が時間帯の期間に含まれる
+            '・退勤が時間帯の期間に含まれる
+            '・出勤～退勤が時間帯を含んでいるケース
+            '→出勤≦時間帯の開始時刻＜時間帯の終了時刻≦退勤)
+            '→退勤＜出勤≦時間帯の開始時刻＜時間帯の終了時刻≦24:00)
+            '→00:00≦時間帯の開始時刻＜時間帯の終了時刻≦退勤＜出勤)
             xSql = xSql & "CASE WHEN "
-            '(出勤 ＜ 時間帯の終了時刻 And 時間帯の開始時刻 ＜ 退勤) Or (出勤 ＝ 退勤)
-            xSql = xSql & " (時間帯出勤" & xIdx & " < ?"
-            xSql = xSql & " AND ? < CASE"
-            xSql = xSql & " WHEN 時間帯出勤" & xIdx & " >= 時間帯退勤" & xIdx & ""
-            xSql = xSql & " THEN CONVERT(varchar,LEFT(時間帯退勤" & xIdx & ",2)+24) + RIGHT(時間帯退勤" & xIdx & ",3) ELSE 時間帯退勤" & xIdx & ""
-            xSql = xSql & " END) OR (時間帯出勤" & xIdx & " = 時間帯退勤" & xIdx & ")"
-            Call xParameterList.AddVarchar(vTime_T, 5)  '終了時刻:Varchar(5)
+            xSql = xSql & " (? <= 時間帯出勤" & xIdx & " AND 時間帯出勤" & xIdx & " < ?)"
             Call xParameterList.AddVarchar(vTime_F, 5)  '開始時刻:Varchar(5)
+            Call xParameterList.AddVarchar(vTime_T, 5)  '終了時刻:Varchar(5)
+            xSql = xSql & " OR (? <= 時間帯退勤" & xIdx & " AND 時間帯退勤" & xIdx & " < ?)"
+            Call xParameterList.AddVarchar(vTime_F, 5)  '開始時刻:Varchar(5)
+            Call xParameterList.AddVarchar(vTime_T, 5)  '終了時刻:Varchar(5)
+            xSql = xSql & " OR (時間帯出勤" & xIdx & " <= ? AND ? <= 時間帯退勤" & xIdx & ")"
+            Call xParameterList.AddVarchar(vTime_F, 5)  '開始時刻:Varchar(5)
+            Call xParameterList.AddVarchar(vTime_T, 5)  '終了時刻:Varchar(5)
+            xSql = xSql & " OR (時間帯退勤" & xIdx & " < 時間帯出勤" & xIdx & " AND (時間帯出勤" & xIdx & " <= ? OR ? <= 時間帯退勤" & xIdx & "))"
+            Call xParameterList.AddVarchar(vTime_F, 5)  '開始時刻:Varchar(5)
+            Call xParameterList.AddVarchar(vTime_T, 5)  '終了時刻:Varchar(5)
             xSql = xSql & " THEN 1"
             xSql = xSql & " ELSE 0"
             xSql = xSql & " END"
