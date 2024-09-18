@@ -559,12 +559,15 @@ function asjLoadCookie(){
 	
 		//0:No.1/1:No.2/2:No.3
 		jVal = csGetCookie("rdoFormat_050");
-		if (jVal == ''){jVal=0;}
-		if (jVal == "0") {
-			frmKensaku.rdoFormat[0].checked = true;
-		}else{
-			frmKensaku.rdoFormat[1].checked = true;
-		}		
+		switch (jVal){
+		    case "1":
+		    case "2":
+		        break;
+		    default:
+		        jVal = "0";
+		        break;
+		}        
+		$(frmKensaku.rdoFormat).val([jVal]);
 
 		//îÑè„ÉfÅ[É^
 		jVal = csGetCookie("chkFormat_050");
