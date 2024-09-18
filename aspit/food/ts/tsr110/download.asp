@@ -27,9 +27,6 @@ Response.Charset = "Shift_JIS"
     Dim xstrCsv
     Dim xHeader
     Dim xIdx
-    Dim xBumonCd
-    Dim xTenpoCd
-    Dim xTenpoName
     Dim xKingaku_Label
     Dim xHeikinTanka_Label
     Dim xHeikinTanka_Value
@@ -259,8 +256,6 @@ Response.Charset = "Shift_JIS"
 	'--------------------------------------------------
 	' ダウンロード処理
 	'--------------------------------------------------
-    xTenpoCd = xDataTbl(IDX_TENPO_CODE,0)
-    xBumonCd = xDataTbl(IDX_BUMON_CODE,0)
     xKingaku_Label = "金額"
     xHeikinTanka_Label = "平均単価"
 
@@ -315,14 +310,7 @@ Response.Charset = "Shift_JIS"
     '明細行出力
     xIdx_r = 0
     Do until xIdx_r > ubound(xDataTbl,2)
-        '店舗合計
-        If CStr(xTenpoCd) <> CStr(xDataTbl(IDX_TENPO_CODE,xIdx_r)) or CStr(xBumonCd) <> CStr(xDataTbl(IDX_BUMON_CODE,xIdx_r)) Then
-            asCreateGoukeiMeisai()
-            
-        End If
-        If CStr(xTenpoName) <> "総合計" and CStr(xTenpoCd) = "99999" and CStr(xDataTbl(IDX_TENPO_NAME,xIdx_r)) = "総合計" Then
-            asCreateGoukeiMeisai()
-        End If
+
 
         '店舗合計等の合計,構成比の加算
         If apblnIsTenpo Then
@@ -423,12 +411,13 @@ Response.Charset = "Shift_JIS"
                 xstrCsv = xstrCsv & VbNewLine
             End If
         End If
-        xTenpoCd = xDataTbl(IDX_TENPO_CODE,xIdx_r)
-        xBumonCd = xDataTbl(IDX_BUMON_CODE,xIdx_r)
-        xTenpoName = xDataTbl(IDX_TENPO_NAME,xIdx_r)
 
-        '最後の行の合計
+        '合計行
         If xIdx_r = ubound(xDataTbl,2) Then
+            asCreateGoukeiMeisai()
+        ElseIf CStr(xDataTbl(IDX_TENPO_CODE,xIdx_r + 1)) <> CStr(xDataTbl(IDX_TENPO_CODE,xIdx_r)) or CStr(xDataTbl(IDX_BUMON_CODE,xIdx_r + 1)) <> CStr(xDataTbl(IDX_BUMON_CODE,xIdx_r)) Then
+            asCreateGoukeiMeisai()
+        ElseIf CStr(xDataTbl(IDX_TENPO_NAME,xIdx_r)) <> "総合計" and CStr(xDataTbl(IDX_TENPO_CODE,xIdx_r)) = "99999" and CStr(xDataTbl(IDX_TENPO_NAME,xIdx_r + 1)) = "総合計" Then
             asCreateGoukeiMeisai()
         End If
         xIdx_r = xIdx_r + 1
@@ -474,17 +463,17 @@ Sub asCreateTenpoGoukeiHeader()
 '*  備考        : 
 '*  更新履歴    : Rev 24.9.3 V2A9-991 食材別推移表のCSV出力対応 by 高柳
 '************************************************************************
-    	xstrCsv = xstrCsv & xDataTbl(IDX_KIGYO_CODE,xIdx_r -1) & ","
-        xstrCsv = xstrCsv & xDataTbl(IDX_KIGYO_NAMEL,xIdx_r -1) & ","
+    	xstrCsv = xstrCsv & xDataTbl(IDX_KIGYO_CODE,xIdx_r) & ","
+        xstrCsv = xstrCsv & xDataTbl(IDX_KIGYO_NAMEL,xIdx_r) & ","
         xstrCsv = xstrCsv & xDay & ","
-        xstrCsv = xstrCsv & xDataTbl(IDX_CHIKU_CODE,xIdx_r -1) & ","
-        xstrCsv = xstrCsv & xDataTbl(IDX_CHIKU_NAME,xIdx_r -1) & ","
-        xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_CODE,xIdx_r -1) & ","
-        xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_NAME,xIdx_r -1) & ","
+        xstrCsv = xstrCsv & xDataTbl(IDX_CHIKU_CODE,xIdx_r) & ","
+        xstrCsv = xstrCsv & xDataTbl(IDX_CHIKU_NAME,xIdx_r) & ","
+        xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_CODE,xIdx_r) & ","
+        xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_NAME,xIdx_r) & ","
         xstrCsv = xstrCsv & ","
         xstrCsv = xstrCsv & ","
         xstrCsv = xstrCsv & ","
-        xstrCsv = xstrCsv & xDataTbl(IDX_MEISAI_NAME,xIdx_r -1) & "合計,"
+        xstrCsv = xstrCsv & xDataTbl(IDX_MEISAI_NAME,xIdx_r) & "合計,"
 End Sub
 
 Sub asCreateGoukeiMeisai()
