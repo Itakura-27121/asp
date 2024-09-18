@@ -781,12 +781,21 @@ Function afCountTimeZone(ByVal vTimeZone_F, ByVal vTimeZone_T, ByVal vCol)
                     '・出勤が時間帯の期間に含まれる
                     '・退勤が時間帯の期間に含まれる
                     '・出勤～退勤が時間帯を含んでいるケース
+                    '→出勤≦時間帯の開始時刻＜時間帯の終了時刻≦退勤)
+                    '→00:00≦時間帯の開始時刻＜時間帯の終了時刻≦退勤＜出勤)
+                    '→退勤＜出勤≦時間帯の開始時刻＜時間帯の終了時刻≦24:00)
                     If xTimeZoneMinute_F <= xWorkTimeMinute_F And xWorkTimeMinute_F < xTimeZoneMinute_T Then
                         xResult = xResult + 1
                     ElseIf xTimeZoneMinute_F <= xWorkTimeMinute_T And xWorkTimeMinute_T < xTimeZoneMinute_T Then
                         xResult = xResult + 1
                     ElseIf xWorkTimeMinute_F <= xTimeZoneMinute_F And xTimeZoneMinute_T <= xWorkTimeMinute_T Then
                         xResult = xResult + 1
+                    ElseIf xWorkTimeMinute_T < xWorkTimeMinute_F Then
+                        If xTimeZoneMinute_T <= xWorkTimeMinute_T Then
+                            xResult = xResult + 1
+                        ElseIf xWorkTimeMinute_F <= xTimeZoneMinute_F Then
+                            xResult = xResult + 1
+                        End If
                     End If
                 Else
                     '「時間帯の開始時刻＞時間帯の終了時刻」なので以下のいずれかでカウント
