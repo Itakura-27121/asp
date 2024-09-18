@@ -296,7 +296,7 @@ Response.Charset = "Shift_JIS"
     Next
     xHeader = xHeader & ",合計"
     If apblnJisseki_Kingaku Then
-        xHeader = xHeader & ",構成比"
+        xHeader = xHeader & ",構成比,"
     End If
 
     Response.Expires = 0
@@ -389,7 +389,8 @@ Response.Charset = "Shift_JIS"
             For xIdx = 0 to aplngMonthCnt - 1
                 xstrCsv = xstrCsv & xDataTbl(IDX_KEI_SURYO_01 + xIdx ,xIdx_r) & ","
             Next
-            xstrCsv = xstrCsv & CDbl(xDataTbl(IDX_GOUKEI_SURYO, xIdx_r))
+            xstrCsv = xstrCsv & CDbl(xDataTbl(IDX_GOUKEI_SURYO, xIdx_r)) & ","
+            xstrCsv = xstrCsv & ",,"
             xstrCsv = xstrCsv & VbNewLine
         End If
 
@@ -401,18 +402,21 @@ Response.Charset = "Shift_JIS"
                 For xIdx = 0 to aplngMonthCnt - 1
                     xstrCsv = xstrCsv & xDataTbl(IDX_HONBU_HEIKIN_TANKA_01 + xIdx ,xIdx_r) & ","
                 Next
+                xstrCsv = xstrCsv & ",,"
                 xstrCsv = xstrCsv & VbNewLine
                 call asCreateMeisaiHeader()
                 xstrCsv = xstrCsv & "平均店舗単価,"
                 For xIdx = 0 to aplngMonthCnt - 1
                     xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_HEIKIN_TANKA_01 + xIdx ,xIdx_r) & ","
                 Next
+                xstrCsv = xstrCsv & ",,"
                 xstrCsv = xstrCsv & VbNewLine
             Else
                 xstrCsv = xstrCsv & xHeikintanka_Label & ","
                 For xIdx = 0 to aplngMonthCnt - 1
                     xstrCsv = xstrCsv & xDataTbl(xHeikintanka_Value + xIdx ,xIdx_r) & ","
                 Next
+                xstrCsv = xstrCsv & ",,"
                 xstrCsv = xstrCsv & VbNewLine
             End If
         End If
