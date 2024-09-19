@@ -14,6 +14,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '*              : Rev 24.4.5 V2A9-1037 Fullstar 、チャットBOT埋め込み対応の件(help-11339) by 阿部
+'*              : Rev 24.9.19 V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1332） by 白水
 '************************************************************************
 
 
@@ -30,6 +31,7 @@ Sub asCreateJavascriptHtml_Kensaku()
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '*              : Rev 24.4.5 V2A9-1037 Fullstar 、チャットBOT埋め込み対応の件(help-11339) by 阿部
+'*              : Rev 24.9.19 V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1332） by 白水
 '************************************************************************
     
     '-----------------------------------------------------------------------------------
@@ -74,15 +76,6 @@ const isChoai = <%= cfIIf(apblnIsChoai, 1, 0)%>;
 '******
 %>
 $(function(){
-    //チャットBOT
-    (function (c, n, s) {
-        if (c[n] === void 0) {c['ULObject'] = n;
-            c[n] = c[n] || function () {(c[n].q = c[n].q || []).push(arguments)};
-            c[n].l = 1 * new Date();var e = document.createElement('script');
-            e.async = 1;e.src = s + "/chatbot.js";
-            var t = document.getElementsByTagName('script')[0];t.parentNode.insertBefore(e, t);}
-    })(window, 'ul_widget', 'https://support-widget.userlocal.jp');
-    ul_widget('init', { 'id': '8b8f9609164a451eb206', 'lg_id': '' });
 
     <%
     '---------------------------------------------------'
