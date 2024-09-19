@@ -15,6 +15,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*              : Rev 15.6.19 No.15_010 配送設定チェック改修 by 安田
 '*              : Rev 23.5.11 V2A9-339 配送締時間設定（臨時）へのアラート機能追加(s-1150) by 村山
 '*              : Rev 24.4.5 V2A9-1037 Fullstar 、チャットBOT埋め込み対応の件(help-11339) by 阿部
+'*              : Rev 24.9.19 V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1332） by 白水
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -46,15 +47,6 @@ var xRetFlg
 <%'▼▼▼▼▼ 画面表示時に自動で実行する処理はここに記載して下さい ▼▼▼▼▼%>
 
 $(function(){
-	//チャットBOT
-    (function (c, n, s) {
-        if (c[n] === void 0) {c['ULObject'] = n;
-            c[n] = c[n] || function () {(c[n].q = c[n].q || []).push(arguments)};
-            c[n].l = 1 * new Date();var e = document.createElement('script');
-            e.async = 1;e.src = s + "/chatbot.js";
-            var t = document.getElementsByTagName('script')[0];t.parentNode.insertBefore(e, t);}
-    })(window, 'ul_widget', 'https://support-widget.userlocal.jp');
-    ul_widget('init', { 'id': '8b8f9609164a451eb206', 'lg_id': '' });
 
 	//---------------------------------------------------
 	// 画像ボタン押下イベントに処理をバインド
