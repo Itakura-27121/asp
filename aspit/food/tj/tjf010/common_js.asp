@@ -8,9 +8,9 @@
 '*  　　　　　: Rev.12.6.15  出力パターンの追加、受注内容の画面表示 by 神田
 '*            : Rev 18.10.31 全営業所の受注予定照会DL機能(s-895) by 石川
 '*            : Rev 24.4.5 V2A9-1037 Fullstar 、チャットBOT埋め込み対応の件(help-11339) by 阿部
+'*            : Rev 24.9.19  V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1053） by 白水
 '************************************************************************
 %>
-<script type="application/javascript" src="https://view.fullstar10.com/js/review.js"></script>
 <script type="text/javascript">
 	$(function () {
 		//明細部クリア
@@ -22,19 +22,7 @@
 		}
 		//Ajax用Divの表示・非表示処理
 		asjDisplayAjaxDiv();
-		
-		//fullstar
-    	fs.clear();fs.show("48452144-e98c-4903-af9c-43ec1ca8c41a", "ユーザーのUUID", { company_name: "ユーザーの会社名", user_name: "ユーザーの氏名", user_email: "ユーザーのEmail", plan_name: "ユーザーのプラン名", tags: "" });fs.tracking();fs.survey();fs.guide();fs.checklist();fs.tooltip();
 
-        //チャットBOT
-		(function (c, n, s) {
-		    if (c[n] === void 0) {c['ULObject'] = n;
-		        c[n] = c[n] || function () {(c[n].q = c[n].q || []).push(arguments)};
-		        c[n].l = 1 * new Date();var e = document.createElement('script');
-		        e.async = 1;e.src = s + "/chatbot.js";
-		        var t = document.getElementsByTagName('script')[0];t.parentNode.insertBefore(e, t);}
-		})(window, 'ul_widget', 'https://support-widget.userlocal.jp');
-		ul_widget('init', { 'id': '8b8f9609164a451eb206', 'lg_id': '' });
 	})
 
 	// ==========================================
