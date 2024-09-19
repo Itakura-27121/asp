@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 24.4.5 default.asp -->
+<!-- Rev 24.9.19 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -19,6 +19,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 20.10.14 【保守対応】No.195 食材名称が正常に表示されない（食材使用可否・取扱終了設定） by 松尾
 '*              : Rev 21.11.19 【保守対応】help-7186 食材使用可否取扱終了設定のヘルプ案内の表示 by 井上
 '*              : Rev 24.4.5 V2A9-1037 Fullstar 、チャットBOT埋め込み対応の件(help-11339) by 阿部
+'*              : Rev 24.9.19 V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1332） by 白水
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tmfk00/include_default.asp"-->
