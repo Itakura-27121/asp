@@ -296,7 +296,7 @@ Response.Charset = "Shift_JIS"
     Next
     xHeader = xHeader & ",çáåv"
     If apblnJisseki_Kingaku Then
-        xHeader = xHeader & ",ç\ê¨î‰,"
+        xHeader = xHeader & ",ç\ê¨î‰"
     End If
 
     Response.Expires = 0
@@ -341,7 +341,7 @@ Response.Charset = "Shift_JIS"
                     aplngMeisaiHonbuKingakuSum(xIdx) = aplngMeisaiHonbuKingakuSum(xIdx) + CDbl(xDataTbl(IDX_HONBU_KEI_KINGAKU_01 + xIdx, xIdx_r))
                 Next
                 xstrCsv = xstrCsv & xDataTbl(IDX_HONBU_GOUKEI_KIN,xIdx_r) & ","
-                xstrCsv = xstrCsv & xDataTbl(IDX_HONBU_KOUSEI_HI,xIdx_r) & ","
+                xstrCsv = xstrCsv & xDataTbl(IDX_HONBU_KOUSEI_HI,xIdx_r)
                 xstrCsv = xstrCsv & VbNewLine
                 call asCreateMeisaiHeader()
                 xstrCsv = xstrCsv & "ìXï‹ã‡äz,"
@@ -350,7 +350,7 @@ Response.Charset = "Shift_JIS"
                     aplngMeisaiTenpoKingakuSum(xIdx) = aplngMeisaiTenpoKingakuSum(xIdx) + CDbl(xDataTbl(IDX_TENPO_KEI_KINGAKU_01 + xIdx, xIdx_r))
                 Next
                 xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_GOUKEI_KIN,xIdx_r) & ","
-                xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_KOUSEI_HI,xIdx_r) & ","
+                xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_KOUSEI_HI,xIdx_r)
                 xstrCsv = xstrCsv & VbNewLine
             ElseIf apblnHyojiTanka_Honbu Then
                 xstrCsv = xstrCsv & xKingaku_Label & ","
@@ -359,7 +359,7 @@ Response.Charset = "Shift_JIS"
                     aplngMeisaiHonbuKingakuSum(xIdx) = aplngMeisaiHonbuKingakuSum(xIdx) + CDbl(xDataTbl(IDX_HONBU_KEI_KINGAKU_01 + xIdx, xIdx_r))
                 Next
                 xstrCsv = xstrCsv & xDataTbl(IDX_HONBU_GOUKEI_KIN,xIdx_r) & ","
-                xstrCsv = xstrCsv & xDataTbl(IDX_HONBU_KOUSEI_HI,xIdx_r) & ","
+                xstrCsv = xstrCsv & xDataTbl(IDX_HONBU_KOUSEI_HI,xIdx_r)
                 xstrCsv = xstrCsv & VbNewLine
             ElseIf apblnHyojiTanka_Tenpo Then
                 xstrCsv = xstrCsv & xKingaku_Label & ","
@@ -368,7 +368,7 @@ Response.Charset = "Shift_JIS"
                     aplngMeisaiTenpoKingakuSum(xIdx) = aplngMeisaiTenpoKingakuSum(xIdx) + CDbl(xDataTbl(IDX_TENPO_KEI_KINGAKU_01 + xIdx, xIdx_r))
                 Next
                 xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_GOUKEI_KIN,xIdx_r) & ","
-                xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_KOUSEI_HI,xIdx_r) & ","
+                xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_KOUSEI_HI,xIdx_r)
                 xstrCsv = xstrCsv & VbNewLine
             Else
                 xstrCsv = xstrCsv & "ã‡äz,"
@@ -377,7 +377,7 @@ Response.Charset = "Shift_JIS"
                     aplngMeisaiKingakuSum(xIdx) = aplngMeisaiKingakuSum(xIdx) + CDbl(xDataTbl(IDX_KEI_KINGAKU_01 + xIdx, xIdx_r))
                 Next
                 xstrCsv = xstrCsv & xDataTbl(IDX_GOUKEI_KIN,xIdx_r) & ","
-                xstrCsv = xstrCsv & xDataTbl(IDX_KOUSEI_HI,xIdx_r) & ","
+                xstrCsv = xstrCsv & xDataTbl(IDX_KOUSEI_HI,xIdx_r)
                 xstrCsv = xstrCsv & VbNewLine
             End If
         End If
@@ -390,7 +390,6 @@ Response.Charset = "Shift_JIS"
                 xstrCsv = xstrCsv & xDataTbl(IDX_KEI_SURYO_01 + xIdx ,xIdx_r) & ","
             Next
             xstrCsv = xstrCsv & CDbl(xDataTbl(IDX_GOUKEI_SURYO, xIdx_r)) & ","
-            xstrCsv = xstrCsv & ",,"
             xstrCsv = xstrCsv & VbNewLine
         End If
 
@@ -402,21 +401,21 @@ Response.Charset = "Shift_JIS"
                 For xIdx = 0 to aplngMonthCnt - 1
                     xstrCsv = xstrCsv & xDataTbl(IDX_HONBU_HEIKIN_TANKA_01 + xIdx ,xIdx_r) & ","
                 Next
-                xstrCsv = xstrCsv & ",,"
+                xstrCsv = xstrCsv & ","
                 xstrCsv = xstrCsv & VbNewLine
                 call asCreateMeisaiHeader()
                 xstrCsv = xstrCsv & "ïΩãœìXï‹íPâø,"
                 For xIdx = 0 to aplngMonthCnt - 1
                     xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_HEIKIN_TANKA_01 + xIdx ,xIdx_r) & ","
                 Next
-                xstrCsv = xstrCsv & ",,"
+                xstrCsv = xstrCsv & ","
                 xstrCsv = xstrCsv & VbNewLine
             Else
                 xstrCsv = xstrCsv & xHeikintanka_Label & ","
                 For xIdx = 0 to aplngMonthCnt - 1
                     xstrCsv = xstrCsv & xDataTbl(xHeikintanka_Value + xIdx ,xIdx_r) & ","
                 Next
-                xstrCsv = xstrCsv & ",,"
+                xstrCsv = xstrCsv & ","
                 xstrCsv = xstrCsv & VbNewLine
             End If
         End If
@@ -509,7 +508,7 @@ Sub asCreateGoukeiMeisai()
                 xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum(xIdx) & ","
             Next
             xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum_Soukei & ","
-            xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum_Kouseihi & ","
+            xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum_Kouseihi
             xstrCsv = xstrCsv & VbNewLine
             asCreateTenpoGoukeiHeader()
             xstrCsv = xstrCsv & "ìXï‹ã‡äz,"
@@ -517,28 +516,28 @@ Sub asCreateGoukeiMeisai()
                 xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum(xIdx) & ","
             Next
             xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum_Soukei & ","
-            xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum_Kouseihi & ","
+            xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum_Kouseihi
         ElseIf apblnHyojiTanka_Honbu Then
             xstrCsv = xstrCsv & xKingaku_Label & ","
             For xIdx = 0 to aplngMonthCnt - 1
                 xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum(xIdx) & ","
             Next
             xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum_Soukei & ","
-            xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum_Kouseihi & ","
+            xstrCsv = xstrCsv & aplngMeisaiHonbuKingakuSum_Kouseihi
         ElseIf apblnHyojiTanka_Tenpo Then
             xstrCsv = xstrCsv & xKingaku_Label & ","
             For xIdx = 0 to aplngMonthCnt - 1
                 xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum(xIdx) & ","
             Next
             xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum_Soukei & ","
-            xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum_Kouseihi & ","
+            xstrCsv = xstrCsv & aplngMeisaiTenpoKingakuSum_Kouseihi
         Else
             xstrCsv = xstrCsv & "ã‡äz,"
             For xIdx = 0 to aplngMonthCnt - 1
                 xstrCsv = xstrCsv & aplngMeisaiKingakuSum(xIdx) & ","
             Next
             xstrCsv = xstrCsv & aplngMeisaiKingakuSum_Soukei & ","
-            xstrCsv = xstrCsv & aplngMeisaiKingakuSum_Kouseihi & ","
+            xstrCsv = xstrCsv & aplngMeisaiKingakuSum_Kouseihi
         End If
         asClear()
         xstrCsv = xstrCsv & VbNewLine

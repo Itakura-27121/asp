@@ -265,14 +265,14 @@ function afValidateInput(){
           alert("表示単価を選択してください。");
          return false;
     }
-    <% End If %>
+       <% End If %>
     <%'  店舗　全てチェック無し不可チェック '%>
-    if ($("#arrMultiTenpo option:selected").length === 0){
+    if ($("#arrMultiTenpo").length > 0 && $("#arrMultiTenpo option:selected").length === 0){
         alert("店舗を選択してください。");
         return false;
        }
     <%'  食材大分類　全てチェック無し不可チェック '%>
-    if ($("#arrMultiDaiBunrui option:selected").length === 0){
+    if ($("#arrMultiDaiBunrui").length > 0 && $("#arrMultiDaiBunrui option:selected").length === 0){
         alert("食材大分類を選択してください。");
         return false;
     }
