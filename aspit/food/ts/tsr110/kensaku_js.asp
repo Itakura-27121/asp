@@ -265,7 +265,7 @@ function afValidateInput(){
           alert("表示単価を選択してください。");
          return false;
     }
-       <% End If %>
+    <% End If %>
     <%'  店舗　全てチェック無し不可チェック '%>
     if ($("#arrMultiTenpo option:selected").length === 0){
         alert("店舗を選択してください。");
@@ -276,8 +276,6 @@ function afValidateInput(){
         alert("食材大分類を選択してください。");
         return false;
     }
-
-
 
     <%'コード：コードチェック・半角文字数チェック(8)・大小比較チェック '%>
     var $xObj;
