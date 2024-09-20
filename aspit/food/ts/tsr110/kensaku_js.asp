@@ -271,7 +271,7 @@ function afValidateInput(){
     if ($("#arrMultiTenpo option:selected").length === 0){
         alert("店舗を選択してください。");
         return false;
-    }
+      }
     <% End If %>
     <%'  食材大分類　全てチェック無し不可チェック '%>
     if ($("#arrMultiDaiBunrui option:selected").length === 0){
