@@ -6388,6 +6388,7 @@ Function afDownLoad()
 	xSql = xSql & "     , S_ﾄｰﾎｰ発注伝票付加情報HF.直送先住所 AS 直送先住所  "
 	xSql = xSql & "     , S_ﾄｰﾎｰ発注伝票付加情報HF.直送先電話番号 AS 直送先電話番号  "
 	xSql = xSql & "     , S_ﾄｰﾎｰ発注伝票付加情報HF.直送備考 AS 直送備考  "
+    xSql = xSql & "     , S_ﾄｰﾎｰ発注伝票付加情報HF.発注NO AS 発注NO  "
 	xSql = xSql & " FROM "
 	xSql = xSql & "     M_企業 WITH(NOLOCK) "
 	xSql = xSql & "     LEFT JOIN S_入出荷予定伝票HF WITH(NOLOCK)  "
