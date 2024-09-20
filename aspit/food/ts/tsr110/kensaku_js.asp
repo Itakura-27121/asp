@@ -266,6 +266,17 @@ function afValidateInput(){
          return false;
     }
     <% End If %>
+    <%'  店舗　全てチェック無し不可チェック '%>
+    if ($("#arrMultiTenpo option:selected").length === 0){
+        alert("店舗を選択してください。");
+        return false;
+       }
+    <%'  食材大分類　全てチェック無し不可チェック '%>
+    if ($("#arrMultiDaiBunrui option:selected").length === 0){
+        alert("食材大分類を選択してください。");
+        return false;
+    }
+
     <%'コード：コードチェック・半角文字数チェック(8)・大小比較チェック '%>
     var $xObj;
     var $xObj2;
