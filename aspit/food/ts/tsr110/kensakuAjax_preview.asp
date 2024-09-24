@@ -75,6 +75,9 @@ Response.Clear()
     aplngCurrentPage            = apRequestDataMap.GetLng("hidCurrentPage", 1)
     apstrMeisaiSelect_TenpoKeyCode = cfNulltodefault(apRequestDataMap.GetStr("strTenpoCd_Meisai"),"")
     apstrMeisaiSelect_BumonCode    = cfNulltodefault(apRequestDataMap.GetStr("strBumonCd_Meisai"),"")
+    aplngFormatPage       = apRequestDataMap.GetLng("hidFormatPage",P_CON_FORMAT_PAGE_PAGENUM_AND_ALLPAGENUM)
+    aplngFormatDate       = apRequestDataMap.GetLng("hidFormatDate",P_CON_FORMAT_DATE_NENGAPPI)
+    aplngFormatTime       = apRequestDataMap.GetLng("hidFormatTime",P_CON_FORMAT_TIME_HH24MM)
 
     aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
     
@@ -199,7 +202,7 @@ Sub asAjaxMain()
     Set xobjSvfAccessor = New SvfAccessor
     xobjSvfAccessor.pLayoutFileName = "tsr110_" & xRowSpan & ".xml"
     xobjSvfAccessor.pSql = xSql
-    xobjSvfAccessor.SetFormat Request("hidPage"), Request("hidDate"), Request("hidTime")
+    xobjSvfAccessor.SetFormat aplngFormatPage, aplngFormatDate, aplngFormatTime
     
     xobjSvfAccessor.AddItemAssign "é¿ê—éÌï _ã‡äz" , cfIIf(apblnJisseki_Kingaku,1,0)
     xobjSvfAccessor.AddItemAssign "é¿ê—éÌï _êîó " , cfIIf(apblnJisseki_Suryo,1,0)
