@@ -203,9 +203,4 @@ Const IDX_HONBU_GOUKEI_KIN          = 130
 Const IDX_GOUKEI_SURYO              = 131
 Const IDX_TANNI                     = 132
 Const IDX_KIKAKU                    = 133
-
- '¡’ •[Ý’è‰æ–Ê
-Const P_CON_FORMAT_PAGE_PAGENUM_AND_ALLPAGENUM = 2
-Const P_CON_FORMAT_DATE_NENGAPPI = 3
-Const P_CON_FORMAT_TIME_HH24MM = 1
 %>
