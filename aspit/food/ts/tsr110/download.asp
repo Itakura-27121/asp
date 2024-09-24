@@ -389,7 +389,10 @@ Response.Charset = "Shift_JIS"
             For xIdx = 0 to aplngMonthCnt - 1
                 xstrCsv = xstrCsv & xDataTbl(IDX_KEI_SURYO_01 + xIdx ,xIdx_r) & ","
             Next
-            xstrCsv = xstrCsv & CDbl(xDataTbl(IDX_GOUKEI_SURYO, xIdx_r)) & ","
+            xstrCsv = xstrCsv & CDbl(xDataTbl(IDX_GOUKEI_SURYO, xIdx_r))
+            If apblnJisseki_Kingaku Then
+                xstrCsv = xstrCsv & ","
+            End If 
             xstrCsv = xstrCsv & VbNewLine
         End If
 
@@ -401,21 +404,27 @@ Response.Charset = "Shift_JIS"
                 For xIdx = 0 to aplngMonthCnt - 1
                     xstrCsv = xstrCsv & xDataTbl(IDX_HONBU_HEIKIN_TANKA_01 + xIdx ,xIdx_r) & ","
                 Next
-                xstrCsv = xstrCsv & ","
+                If apblnJisseki_Kingaku Then
+                    xstrCsv = xstrCsv & ","
+                End If 
                 xstrCsv = xstrCsv & VbNewLine
                 call asCreateMeisaiHeader()
                 xstrCsv = xstrCsv & "•½‹Ï“X•Ü’P‰¿,"
                 For xIdx = 0 to aplngMonthCnt - 1
                     xstrCsv = xstrCsv & xDataTbl(IDX_TENPO_HEIKIN_TANKA_01 + xIdx ,xIdx_r) & ","
                 Next
-                xstrCsv = xstrCsv & ","
+                If apblnJisseki_Kingaku Then
+                    xstrCsv = xstrCsv & ","
+                End If 
                 xstrCsv = xstrCsv & VbNewLine
             Else
                 xstrCsv = xstrCsv & xHeikintanka_Label & ","
                 For xIdx = 0 to aplngMonthCnt - 1
                     xstrCsv = xstrCsv & xDataTbl(xHeikintanka_Value + xIdx ,xIdx_r) & ","
                 Next
-                xstrCsv = xstrCsv & ","
+                If apblnJisseki_Kingaku Then
+                    xstrCsv = xstrCsv & ","
+                End If 
                 xstrCsv = xstrCsv & VbNewLine
             End If
         End If
