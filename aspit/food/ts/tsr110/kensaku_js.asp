@@ -731,9 +731,9 @@ function asPreview(vObj) {
             xDataMap = apMeisaiParameter.getDataMap();
             break;
     }
-    xDataMap.hidFormatPage = csLoadCookie("hidPage", "<% cwStr(P_CON_FORMAT_PAGE_PAGENUM_AND_ALLPAGENUM) %>");
-    xDataMap.hidFormatDate = csLoadCookie("hidDate", "<% cwStr(P_CON_FORMAT_DATE_NENGAPPI) %>");
-    xDataMap.hidFormatTime = csLoadCookie("hidTime", "<% cwStr(P_CON_FORMAT_TIME_HH24MM) %>");
+    xDataMap.hidPage = csLoadCookie("hidPage", "2");
+    xDataMap.hidDate = csLoadCookie("hidDate", "3");
+    xDataMap.hidTime = csLoadCookie("hidTime", "1");
     asDebugShowMap(xDataMap, "asPreview")
     <%' AjaxŽÀs '%>
     csAspitAjaxJSON({
