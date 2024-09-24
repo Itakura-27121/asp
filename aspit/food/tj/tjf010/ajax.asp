@@ -38,6 +38,7 @@ Response.Charset = "Shift_JIS"
 '*            : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '*            : Rev 24.3.21  V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 鶴丸
 '*            : Rev 24.8.27 【保守対応】受注照会のアクセス集中エラー（help-12254）  by 村山
+'*            : Rev 24.9.20  V2A9-1081 トーホー様買掛案件の追加対応2次 (s-1343)  by メーダーヴィ
 '************************************************************************
 '■定数宣言
 Const P_CON_SHITEIBI      = 0	'指定日
@@ -6388,6 +6389,7 @@ Function afDownLoad()
 	xSql = xSql & "     , S_ﾄｰﾎｰ発注伝票付加情報HF.直送先住所 AS 直送先住所  "
 	xSql = xSql & "     , S_ﾄｰﾎｰ発注伝票付加情報HF.直送先電話番号 AS 直送先電話番号  "
 	xSql = xSql & "     , S_ﾄｰﾎｰ発注伝票付加情報HF.直送備考 AS 直送備考  "
+	xSql = xSql & "     , S_ﾄｰﾎｰ発注伝票付加情報HF.発注NO AS 発注NO  "
 	xSql = xSql & " FROM "
 	xSql = xSql & "     M_企業 WITH(NOLOCK) "
 	xSql = xSql & "     LEFT JOIN S_入出荷予定伝票HF WITH(NOLOCK)  "
