@@ -376,6 +376,7 @@ Function afInsertSVFWork_Jyugyoin(ByVal vstrWorkCreateDate, ByVal vJoinSql, ByVa
 '*  備考        : 
 '*  更新履歴    : Rev 14.9.17  No.14_003 勤怠シフト改修 新規作成 by 吉村
 '*              : Rev 18.6.4  タイムアウトエラー改善(help-2604) by 末永
+'*              : Rev 24.9.26  V2A9-1121 期間シフト入力 シフト時間帯修正対応(help-12327) by 吉村
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -593,8 +594,8 @@ Function afInsertSVFWork_Jyugyoin(ByVal vstrWorkCreateDate, ByVal vJoinSql, ByVa
         xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[店舗CD] = シフト退勤時間_" & xIdx & ".[店舗CD]"
         xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[部署CD] = シフト退勤時間_" & xIdx & ".[部署CD]"
         xSql = xSql & " AND [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[年月日] = シフト退勤時間_" & xIdx & ".[年月日]"
-        xSql = xSql & " AND (CASE WHEN [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[退勤時間] < ? THEN '1' ELSE '0' END) + [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[退勤時間]"
-        xSql = xSql & " > (CASE WHEN シフト退勤時間_" & xIdx & ".[退勤時間] < ? THEN '1' ELSE '0' END) + シフト退勤時間_" & xIdx & ".[退勤時間]"
+        xSql = xSql & " AND (CASE WHEN [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[退勤時間] <= ? THEN '1' ELSE '0' END) + [WE_ｼﾌﾄﾃﾞｰﾀ更新F].[退勤時間]"
+        xSql = xSql & " > (CASE WHEN シフト退勤時間_" & xIdx & ".[退勤時間] <= ? THEN '1' ELSE '0' END) + シフト退勤時間_" & xIdx & ".[退勤時間]"
         xSql = xSql & ")"
         Call xParameterList.AddVarchar(cfFormatDateYMD(xDate), 10)  '年月日:Varchar(10)
         Call xParameterList.AddVarchar(apstrShiftBeginTime, 5)      'シフト開始時間:Varchar(5)
