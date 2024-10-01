@@ -223,17 +223,7 @@ Sub csIncludeCommonJavaScriptHtml_MainByProcId(ByVal vCommonT, ByVal vVersionFor
     Dim useFullstar
     useChatbot = False
     useFullstar = False
-    If cfConnectDatabase Then
-        On Error Resume Next
-        If Not IsEmpty(CHATBOT_ID) Then
-            If err = 0 Then Call csGetUseService(vProcId, 1, useChatbot)
-        End If
-        If Not IsEmpty(FULLSTAR_ID) Then
-            If err = 0 Then Call csGetUseService(vProcId, 2, useFullstar)
-        End If
-        On Error Goto 0
-        Call cfCloseDatabase
-    End If
+    Call csGetUseServices(vProcId, useChatbot, useFullstar)
 %>
 <% Select Case vVersionForJQuery %>
 <% Case G_CON_VERSION4JQUERY_IE8_PREVIOUS %>
@@ -381,28 +371,80 @@ $(function(){
 <%
 End Sub
 
-Sub csGetUseService(ByVal vProcId, ByVal vService, ByRef rFlag)
+Sub csGetUseServices(ByVal vProcId, ByRef rUseChatbot, ByRef rUseFullstar)
+'************************************************************************
+'*  関数名      : Sub csGetUseServices
+'*  機能概要    : サービスが使用可能か否かの取得処理
+'*  引数        : ByVal vProcId  [MNT_画面別サービス利用可否].[ProgramId]
+'*              : ByRef rUseChatbot  チャットボットが使用可能か否か
+'*              : ByRef rUseFullstar Fullstarが使用可能か否か
+'*  備考        :
+'*              : Rev 24.9.13  V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1053） by 吉村
+'************************************************************************
+    Dim xobjConn
+On Error Resume Next
+    '・DB接続
+    Set xobjConn = CreateObject("ADODB.Connection")
+    xobjConn.Provider = "SQLOLEDB"
+    xobjConn.ConnectionString = DB_CONNECTSTRING_MSSQL
+    xobjConn.Open
+    If err <> 0 Then
+        'DB接続失敗
+        Exit Sub
+    End If
+    If Not IsEmpty(CHATBOT_ID) Then
+        If err = 0 Then Call csGetUseService(xobjConn, vProcId, 1, useChatbot)
+    End If
+    If Not IsEmpty(FULLSTAR_ID) Then
+        If err = 0 Then Call csGetUseService(xobjConn, vProcId, 2, useFullstar)
+    End If
+    On Error Goto 0
+    '・DB接続解放
+    xobjConn.Close
+    Set xobjConn = Nothing
+End Sub
+
+Sub csGetUseService(ByVal vobjConn, ByVal vProcId, ByVal vService, ByRef rFlag)
 '************************************************************************
 '*  関数名      : Sub csGetUseService
 '*  機能概要    : 指定サービスが使用可能か否か判定するための存在チェック処理
-'*  引数        : ByVal vProcId  [MNT_画面別サービス利用可否].[ProgramId]
+'*  引数        : ByVal vobjConn DB接続オブジェクト
+'*              : ByVal vProcId  [MNT_画面別サービス利用可否].[ProgramId]
 '*              : ByVal vService [MNT_画面別サービス利用可否].[サービス区分]（※1:チャットボット、2:Fullstar）
 '*              : ByRef rFlag    指定サービスが使用可能か否か
 '*  備考        :
 '*              : Rev 24.9.13  V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1053） by 吉村
 '************************************************************************
     Dim xSql
-    Dim xParameterList
-    Dim xDBResult
+    Dim xobjCommand
+    Dim xobjParameter
+    Dim xobjRS
     xSql = "SELECT * FROM [MNT_画面別サービス利用可否] WITH(NOLOCK) WHERE [ProgramId] = ? AND [サービス区分] = ? AND [利用可否] = 1"
-    Set xParameterList = New ParameterList
-    Call xParameterList.AddVarchar(vProcId, 6)
-    Call xParameterList.AddInteger(vService)
-    Set xDBResult = cfIsExistData(xSql, xParameterList, "csGetUseService(vbs_html.asp)")
-    If xDBResult.Code = SQL_SUCCESS Then
+    Set xobjCommand = CreateObject("ADODB.Command")
+    Set xobjCommand.activeconnection = vobjConn
+    xobjCommand.CommandText = xSql
+    xobjCommand.CommandType = 1 'adCmdText
+    xobjCommand.Prepared = True
+    Set xobjParameter = xobjCommand.CreateParameter("Param1", 200, 1, 6, vProcId)
+    xobjCommand.Parameters.Append xobjParameter
+    Set xobjParameter = xobjCommand.CreateParameter("Param2", 3, 1, 4, vService)
+    xobjCommand.Parameters.Append xobjParameter
+    Set xobjRS = xobjCommand.Execute
+    If err <> 0 Then
+        'DBエラー
+        Call csSessionSetLog("DBエラー", "Error")
+        Exit Sub
+    End If
+    If xobjRS.EOF Then
+        'データ無し
+        rFlag = False
+    Else
+        'データあり
         rFlag = True
     End If
-    Set xParameterList = Nothing
+    Set xobjRS = Nothing
+    Set xobjParameter = Nothing
+    Set xobjCommand = Nothing
 End Sub
 
 Sub csCommonDivHtml()
