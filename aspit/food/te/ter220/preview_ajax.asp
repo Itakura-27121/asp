@@ -1957,7 +1957,7 @@ Function afInsertSyomiNinzu_Jikantai (ByVal vlngKigyoCD, ByVal vintTenpoCD, ByVa
             xSql = xSql & " (? <= 時間帯出勤" & xIdx & " AND 時間帯出勤" & xIdx & " < ?)"
             Call xParameterList.AddVarchar(vstrStartTime, 5)  '開始時刻:Varchar(5)
             Call xParameterList.AddVarchar(vstrFinishTime, 5) '終了時刻:Varchar(5)
-            xSql = xSql & " OR (? <= 時間帯退勤" & xIdx & " AND 時間帯退勤" & xIdx & " < ?)"
+            xSql = xSql & " OR (? < 時間帯退勤" & xIdx & " AND 時間帯退勤" & xIdx & " <= ?)"
             Call xParameterList.AddVarchar(vstrStartTime, 5)  '開始時刻:Varchar(5)
             Call xParameterList.AddVarchar(vstrFinishTime, 5) '終了時刻:Varchar(5)
             xSql = xSql & " OR (時間帯出勤" & xIdx & " <= ? AND ? <= 時間帯退勤" & xIdx & ")"

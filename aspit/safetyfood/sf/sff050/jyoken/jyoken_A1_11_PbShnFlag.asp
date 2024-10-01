@@ -1,4 +1,4 @@
-<!-- Rev 21.12.1 jyoken_A1_11_PbShnFlag.asp -->
+<!-- Rev 24.9.27 jyoken_A1_11_PbShnFlag.asp -->
 <%
 Response.Charset = "Shift_JIS"
 
@@ -16,7 +16,7 @@ Function afInitialize_Jyoken_PbShnFlag(xIndex)
 		xstrInitJyoken_PbShnFlag = "," & CStr(aparrJyoken_WorkJyokenTbl(P_CON_JYOKEN_PBSHN_FLAG, 0)) & ","
 	Else
 		If xIndex = 1 Then
-			xstrInitJyoken_PbShnFlag = ",1,2,3,4,7,"
+			xstrInitJyoken_PbShnFlag = ",1,2,3,4,"
 		End If
 	End If
 	'正常終了
@@ -34,6 +34,7 @@ Sub asCreateHtml_JyokenInput_PbShnFlag()
 	<option value="2" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",2,") > 0, "selected", "")%>>国分オリジナル商品</option>
 	<option value="3" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",3,") > 0, "selected", "")%>>留型</option>
 	<option value="4" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",4,") > 0, "selected", "")%>>手印</option>
+	<option value="7" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",7,") > 0, "selected", "")%>>ＦＳ</option>
 	<option value="8" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",8,") > 0, "selected", "")%>>物流受託用</option>
 	<option value="9" <%= cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",9,") > 0, "selected", "")%>>PB（企業PB）</option>
 </select>
@@ -56,6 +57,7 @@ function asInitDispJyoken_PbShnFlag() {
 	$("#selIncPbShn option[value='8']").attr("selected", <% = cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",8,") > 0, "true", "false") %>);
 	$("#selIncPbShn option[value='9']").attr("selected", <% = cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",9,") > 0, "true", "false") %>);
 	$("#selIncPbShn option[value='1']").attr("selected", <% = cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",1,") > 0, "true", "false") %>);
+	$("#selIncPbShn option[value='7']").attr("selected", <% = cfIIf(InStr(xstrInitJyoken_PbShnFlag, ",7,") > 0, "true", "false") %>);
 	<% End If %>
 }
 // 入力チェック、値セット処理
@@ -121,6 +123,12 @@ Sub asCreateHtml_JyokenDisplay_PbShnFlag()
 				End If
 				xStr = xStr & "手印"
 			End If
+    		If InStr(xTmp, ",7,") > 0 Then
+				If xStr <> "" Then
+					xStr = xStr & ", "
+				End If
+				xStr = xStr & "ＦＳ"
+			End If
 			If InStr(xTmp, ",8,") > 0 Then
 				If xStr <> "" Then
 					xStr = xStr & ", "
@@ -156,12 +164,8 @@ Sub asCreateSQL_Where_PbShnFlag(ByVal vstrSessionId, ByVal vstrWorkDateTime, ByV
             If xIdx <> 0 Then
 				xSql = xSql & ", "
 		    End If
-			If Trim(CStr(xarrTemp(xIdx))) = "1" Then
-				xSql = xSql & "'1', '7'"
-			Else
-				xSql = xSql & "?"
-				Call rSqlControlInfo.AddCommonVarchar(xarrTemp(xIdx), 1)	'ＰＢ商品:Varchar(1)
-			End If
+			xSql = xSql & "?"
+			Call rSqlControlInfo.AddCommonVarchar(xarrTemp(xIdx), 1)	'ＰＢ商品:Varchar(1)
 		Next
 		xSql = xSql & ")"
 		Call rSqlControlInfo.AddCommonSql(xSql)

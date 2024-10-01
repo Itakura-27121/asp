@@ -3938,16 +3938,16 @@ function afCountTimeZone(vTimeZone_F, vTimeZone_T, vCol) {
                 } else if (xTimeZoneMinute_F < xTimeZoneMinute_T) {
                     <%
                     '「時間帯の開始時刻＜時間帯の終了時刻」なので以下のいずれかでカウント
-                    '・出勤が時間帯の期間に含まれる
-                    '・退勤が時間帯の期間に含まれる
+                    '・出勤が時間帯の期間に含まれる(時間帯の開始時刻≦出勤＜時間帯の終了時刻)
+                    '・退勤が時間帯の期間に含まれる(時間帯の開始時刻＜退勤≦時間帯の終了時刻)
                     '・出勤～退勤が時間帯を含んでいるケース
-                    '→出勤≦時間帯の開始時刻＜時間帯の終了時刻≦退勤)
-                    '→00:00≦時間帯の開始時刻＜時間帯の終了時刻≦退勤＜出勤)
-                    '→退勤＜出勤≦時間帯の開始時刻＜時間帯の終了時刻≦24:00)
+                    '→(出勤≦時間帯の開始時刻＜時間帯の終了時刻≦退勤)
+                    '→(00:00≦時間帯の開始時刻＜時間帯の終了時刻≦退勤＜出勤)
+                    '→(退勤＜出勤≦時間帯の開始時刻＜時間帯の終了時刻≦24:00)
                     %>
                     if (xTimeZoneMinute_F <= xWorkTimeMinute_F && xWorkTimeMinute_F < xTimeZoneMinute_T) {
                         xResult++;
-                    } else if (xTimeZoneMinute_F <= xWorkTimeMinute_T && xWorkTimeMinute_T < xTimeZoneMinute_T) {
+                    } else if (xTimeZoneMinute_F < xWorkTimeMinute_T && xWorkTimeMinute_T <= xTimeZoneMinute_T) {
                         xResult++;
                     } else if (xWorkTimeMinute_F <= xTimeZoneMinute_F && xTimeZoneMinute_T <= xWorkTimeMinute_T) {
                         xResult++;
