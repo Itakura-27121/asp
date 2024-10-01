@@ -52,6 +52,7 @@
 '*                  : Rev 23.2.7 V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
 '*                  : Rev 23.2.17 V2A9-104 食材マスタ自動削除プログラム構築(s-859) by 川上
 '*                  : Rev 23.4.12 V2A9-488トーホー様買掛システム（1次フェーズ） by 徳永
+'*                  : Rev 24.9.30 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 高柳
 '************************************************************************
 %>
 <html>
@@ -224,11 +225,14 @@ Const INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO = "T"
     Dim agstrGyotaiToriatsukai  '業態取扱終了設定 
     Dim agblnGyotaiToriatsukaiflg '業態別食材取扱終了日設定存在フラグ
 
-    Dim agintDensiChoboRiyouSettei   '電子帳簿利用設定
-    Dim agintDensiChoboRiyou         '電子帳簿利用設定(帳票)                 
-	Dim agstrDensiChoboRiyouNenGetsu '電子帳簿利用開始年月
+    Dim agintDensiChoboRiyouSettei   '電子帳簿利用設定(仕入帳)
+    Dim agintDensiChoboRiyou         '電子帳簿利用設定(仕入帳)(帳票)                 
+	Dim agstrDensiChoboRiyouNenGetsu '電子帳簿利用開始年月(仕入帳)
  	Dim agintKaikakeZandakaKanri     '買掛残高管理
     Dim agstrKaikakejimeYMD          '買掛締年月日
+
+    Dim agintDensiChoboRiyouSetteiNouhin   '電子帳簿利用設定(納品明細書)
+	Dim agstrDensiChoboRiyouNenGetsuNouhin '電子帳簿利用開始年月(納品明細書)
 
     Dim agstrShokuzaiShoninRouteData()   '食材承認ルート
     Dim aglngShokuzaiShoninRouteCnt
@@ -273,6 +277,7 @@ sub asMain()
 '*				: 2011/05/18 Rev 11.5.18 申請項目追加 by T.Yamamura
 '*              : Rev 17.12.12 No.17_002 電子帳簿保存(s-559) by 矢俣
 '*              : Rev 19.3.13 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号追加 by田原
+'*              : Rev 24.9.30 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 高柳
 '************************************************************************
 	
 	'セッションチェック
@@ -391,12 +396,16 @@ sub asMain()
 	agstrFDBJoin = request("selFDBJoin")									'FDB加入区分
 	agstrEndTenpoPeriod = request("txtEndTenpoPeriod")						'終了店舗表示期間
     agstrGyotaiToriatsukai          = request("radGyotaiToriatsukai")          '業態取扱終了設定
-	agintDensiChoboRiyouSettei      = request("radDensiChoboRiyouSettei")		           '電子帳簿利用設定
-	if agintDensiChoboRiyouSettei   = "" then agintDensiChoboRiyouSettei = 0               '電子帳簿利用設定:利用しない場合、値「0」固定
-	agintDensiChoboRiyou            = request("radDensiChoboRiyou")		                   '電子帳簿利用設定(帳票)
-	if agintDensiChoboRiyouSettei   = 0  then agintDensiChoboRiyou = 0                     '電子帳簿利用設定(帳票):利用しない場合、値「0」固定
-	agstrDensiChoboRiyouNenGetsu    = request("hidDensiChoboStartYM")			           '電子帳簿利用開始年月
-    if agstrDensiChoboRiyouNenGetsu = "/"  then agstrDensiChoboRiyouNenGetsu = ""          '電子帳簿利用開始年月:利用しない場合、値「""」固定
+	agintDensiChoboRiyouSettei      = request("radDensiChoboRiyouSettei")		           '電子帳簿利用設定(仕入帳)
+	if agintDensiChoboRiyouSettei   = "" then agintDensiChoboRiyouSettei = 0               '電子帳簿利用設定(仕入帳):利用しない場合、値「0」固定
+	agintDensiChoboRiyou            = request("radDensiChoboRiyou")		                   '電子帳簿利用設定(仕入帳)(帳票)
+	if agintDensiChoboRiyouSettei   = 0  then agintDensiChoboRiyou = 0                     '電子帳簿利用設定(仕入帳)(帳票):利用しない場合、値「0」固定
+	agstrDensiChoboRiyouNenGetsu    = request("hidDensiChoboStartYM")			           '電子帳簿利用開始年月(仕入帳)
+    if agstrDensiChoboRiyouNenGetsu = "/"  then agstrDensiChoboRiyouNenGetsu = ""          '電子帳簿利用開始年月(仕入帳):利用しない場合、値「""」固定
+	agintDensiChoboRiyouSetteiNouhin      = request("radDensiChoboRiyouSetteiNouhin")                '電子帳簿利用設定(納品明細書)
+	if agintDensiChoboRiyouSetteiNouhin   = "" then agintDensiChoboRiyouSetteiNouhin = 0             '電子帳簿利用設定(納品明細書):利用しない場合、値「0」固定
+	agstrDensiChoboRiyouNenGetsuNouhin    = request("hidDensiChoboStartYMNouhin")	                 '電子帳簿利用開始年月(納品明細書)
+    if agstrDensiChoboRiyouNenGetsuNouhin = "/"  then agstrDensiChoboRiyouNenGetsuNouhin = ""        '電子帳簿利用開始年月(納品明細書):利用しない場合、値「""」固定
 	agintKaikakeZandakaKanri        = request("radKaikakeZandakaKanri")		               '買掛残高管理
     if agintKaikakeZandakaKanri = "" then
 	    Select Case Request("hidPhase")
@@ -469,6 +478,7 @@ sub asGetMeisai()
 '*              : Rev 17.1.18  レスポンス対応（銀行・銀行支店セレクトをajaxにて処理） by 酒匂
 '*              : Rev 17.12.12 No.17_002 電子帳簿保存(s-559) by 矢俣
 '*              : Rev 19.3.13 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号追加 by田原
+'*              : Rev 24.9.30 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 高柳
 '************************************************************************
 
 on error resume next
@@ -494,7 +504,7 @@ on error resume next
            ",M_企業修正.電子帳簿利用区分,M_企業修正.電子帳簿利用帳票,M_企業修正.電子帳簿利用開始年月,M_企業修正.買掛残高管理 " & _    	  
            ",Isnull(買掛締.買掛締年月日,'0000/00/00') AS 買掛締年月日 " & _
            ",M_企業修正.食材承認ルート設定使用段階,M_企業修正.食材承認確認機能_使用有無,M_企業修正.引上げ承認使用有無,M_企業修正.適格請求書発行事業者登録番号 " & _ 
-           ",M_企業修正.不要食材削除フラグ " & _ 
+           ",M_企業修正.不要食材削除フラグ,M_企業修正.電子帳簿利用区分_納品明細書,M_企業修正.電子帳簿利用開始年月_納品明細書 " & _ 
            " " & _
            "from M_企業 WITH(NOLOCK)  " & _	
            "LEFT JOIN M_企業_申請 ON M_企業.企業CD = M_企業_申請.企業CD " & _
@@ -604,7 +614,7 @@ on error resume next
         agstrGyotaiToriatsukai = objRS("業態取扱終了設定使用区分")
         agintDensiChoboRiyouSettei   = objRS("電子帳簿利用区分")
         agintDensiChoboRiyou         = objRS("電子帳簿利用帳票")
-        agstrDensiChoboRiyouNenGetsu = objRS("電子帳簿利用開始年月") 
+        agstrDensiChoboRiyouNenGetsu = objRS("電子帳簿利用開始年月")
         agintKaikakeZandakaKanri     = objRS("買掛残高管理")
         agstrKaikakejimeYMD          = Cstr(objRS("買掛締年月日"))
         agintShokuzaiShoninRouteSetting = objRS("食材承認ルート設定使用段階")
@@ -614,6 +624,8 @@ on error resume next
         agstrSeikyusyoHakkouZigyosyaNo  = Replace(objRS("適格請求書発行事業者登録番号"), INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO, "", 1, 1)
         
         agintUnnecessaryShokuzaiDeleteFlag  = objRS("不要食材削除フラグ")
+        agintDensiChoboRiyouSetteiNouhin   = objRS("電子帳簿利用区分_納品明細書")
+        agstrDensiChoboRiyouNenGetsuNouhin = objRS("電子帳簿利用開始年月_納品明細書")
          
 	end if
 	
@@ -1230,6 +1242,7 @@ Sub asHTML_HEADDER()
 '*              : Rev 17.1.18  レスポンス対応（銀行・銀行支店セレクトをajaxにて処理） by 酒匂
 '*              : Rev 17.12.12 No.17_002 電子帳簿利用設定の有効無効設定追加 by 矢俣
 '*              : Rev 19.3.13 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号のチェック追加 by田原
+'*              : Rev 24.9.30 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 高柳
 '************************************************************************
 
 %>
@@ -1441,10 +1454,10 @@ function afChkKakunin()
 	    alert("業態別食材終了設定が存在する状態で、業態での食材取扱終了設定を「使用しない」に設定できません。");
 	    return false;
 	}
-    //電子帳簿利用開始年月入力チェック
+    //電子帳簿利用開始年月(仕入帳)入力チェック
     if (frmKakunin.radDensiChoboRiyouSettei1.checked == true && frmKakunin.txtDensiChoboStartY.disabled == false && frmKakunin.selDensiChoboStartM.disabled == false){
         if (frmKakunin.txtDensiChoboStartY.value == "" || frmKakunin.selDensiChoboStartM.value == ""){
-            alert("電子帳簿利用開始年月を入力して下さい。");
+            alert("電子帳簿利用開始年月(仕入帳)を入力して下さい。");
             if (frmKakunin.txtDensiChoboStartY.value == ""){
                 frmKakunin.txtDensiChoboStartY.focus();
             }else{
@@ -1453,13 +1466,35 @@ function afChkKakunin()
             return false;
         }
     }
-    //電子帳簿利用開始年月範囲チェック
+    //電子帳簿利用開始年月(納品明細書)入力チェック
+    if (frmKakunin.radDensiChoboRiyouSetteiNouhin1.checked == true && frmKakunin.txtDensiChoboStartYNouhin.disabled == false && frmKakunin.selDensiChoboStartMNouhin.disabled == false){
+        if (frmKakunin.txtDensiChoboStartYNouhin.value == "" || frmKakunin.selDensiChoboStartMNouhin.value == ""){
+            alert("電子帳簿利用開始年月(納品明細書)を入力して下さい。");
+            if (frmKakunin.txtDensiChoboStartYNouhin.value == ""){
+                frmKakunin.txtDensiChoboStartYNouhin.focus();
+            }else{
+                frmKakunin.selDensiChoboStartMNouhin.focus();
+            }
+            return false;
+        }
+    }
+    //電子帳簿利用開始年月(仕入帳)範囲チェック
     if (frmKakunin.txtDensiChoboStartY.disabled == false){
         if (csFuncIsNumeric(frmKakunin.txtDensiChoboStartY)==false){return false};		//数値チェック
 	    if (csFuncChkLength(frmKakunin.txtDensiChoboStartY,4)==false){return false};	//桁数チェック
         if (Number(frmKakunin.txtDensiChoboStartY.value) < 1999 || Number(frmKakunin.txtDensiChoboStartY.value) > 2999){
             alert("年は1999年～2999年の範囲で入力して下さい。");                        //1999～2999の範囲チェック 
             frmKakunin.txtDensiChoboStartY.focus();
+            return false;
+        }  
+    }
+    //電子帳簿利用開始年月(納品明細書)範囲チェック
+    if (frmKakunin.txtDensiChoboStartYNouhin.disabled == false){
+        if (csFuncIsNumeric(frmKakunin.txtDensiChoboStartYNouhin)==false){return false};		//数値チェック
+        if (csFuncChkLength(frmKakunin.txtDensiChoboStartYNouhin,4)==false){return false};	//桁数チェック
+        if (Number(frmKakunin.txtDensiChoboStartYNouhin.value) < 1999 || Number(frmKakunin.txtDensiChoboStartYNouhin.value) > 2999){
+            alert("年は1999年～2999年の範囲で入力して下さい。");                        //1999～2999の範囲チェック 
+            frmKakunin.txtDensiChoboStartYNouhin.focus();
             return false;
         }  
     }
@@ -1614,10 +1649,15 @@ function afSendMeisyou()
 
     //利用中・・・登録用に2000/01の形に整形
 	var xstartM = document.frmKakunin.selDensiChoboStartM.value
+	var xstartMNouhin = document.frmKakunin.selDensiChoboStartMNouhin.value
 	if (document.frmKakunin.selDensiChoboStartM.value.length == 1){
 	    xstartM = String("0" + document.frmKakunin.selDensiChoboStartM.value);
 	}
+	if (document.frmKakunin.selDensiChoboStartMNouhin.value.length == 1){
+	    xstartMNouhin = String("0" + document.frmKakunin.selDensiChoboStartMNouhin.value);
+	}
 	document.frmKakunin.hidDensiChoboStartYM.value = String(document.frmKakunin.txtDensiChoboStartY.value + '/' + xstartM);
+	document.frmKakunin.hidDensiChoboStartYMNouhin.value = String(document.frmKakunin.txtDensiChoboStartYNouhin.value + '/' + xstartMNouhin);
 }
 
 //全角⇒半角変換(資本金・年商フォーカス喪失時)
@@ -1685,6 +1725,7 @@ function asResetFunction(apGinkoshitenCd) {
         document.frmKakunin.hidHanei.value = "0"; 
     }
     asChgDensiChoboRiyouSettei("<%=agstrKaikakejimeYMD%>");
+    asChgDensiChoboRiyouSetteiNouhin();
     asChgKaikakeZandakaKanri();	
     asjOnchangeShokuzaiShoninRouteSetting();
 }
@@ -1804,10 +1845,10 @@ function asHaneiFunction(apGinkoshitenCd) {
         return false
     }
 }
-// 電子帳簿利用設定の有効無効設定
+// 電子帳簿利用設定(仕入帳)の有効無効設定
 function asChgDensiChoboRiyouSettei(vKaikakeVal)
 {
-    if (frmKakunin.radDensiChoboRiyouSettei1.checked == true){  //電子帳簿利用設定：利用する
+    if (frmKakunin.radDensiChoboRiyouSettei1.checked == true){  //電子帳簿利用設定(仕入帳)：利用する
         frmKakunin.radDensiChoboRiyou1.disabled = false
         frmKakunin.radDensiChoboRiyou2.disabled = false
         if (vKaikakeVal != '0000/00/00'){                                  //買掛締年月日：データ有
@@ -1822,6 +1863,18 @@ function asChgDensiChoboRiyouSettei(vKaikakeVal)
         frmKakunin.radDensiChoboRiyou2.disabled = true
         frmKakunin.txtDensiChoboStartY.disabled = true
         frmKakunin.selDensiChoboStartM.disabled = true
+
+    }
+}
+
+function asChgDensiChoboRiyouSetteiNouhin()
+{
+    if (frmKakunin.radDensiChoboRiyouSetteiNouhin1.checked == true){  //電子帳簿利用設定(納品明細書)：利用する
+            frmKakunin.txtDensiChoboStartYNouhin.disabled = false
+            frmKakunin.selDensiChoboStartMNouhin.disabled = false
+    } else {
+        frmKakunin.txtDensiChoboStartYNouhin.disabled = true
+        frmKakunin.selDensiChoboStartMNouhin.disabled = true
     }
 }
 
@@ -1916,6 +1969,7 @@ sub asFiledHTML()
 '*              : Rev 17.12.12 No.17_002 [電子帳簿利用設定]・[電子帳簿利用開始年月]・[買掛残高管理]追加 by 矢俣
 '*              : Rev 18.10.29 No.18_041  食材マスタ関連機能改修 by松尾み
 '*              : Rev 19.3.13 No.18_015 軽減税率対応 項目[適格請求書発行事業者登録番号]追加 by田原
+'*              : Rev 24.9.30 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 高柳
 '************************************************************************
 	'HTML作成
 Dim apstrSelected(31)	'選択用配列
@@ -2577,9 +2631,11 @@ apstrSelected(aglngZeiHasuusyori)="selected"
 				<input type="hidden" name="hidchkPathTT" value="<% =Request("hidchkPathTT")%>">
 				<input type="hidden" name="hidHyojiKbn" value="<%=agintHyojiKbn%>">
 				<input type="hidden" name="hidDensiChoboRiyouSettei" value="<% = agintDensiChoboRiyouSettei %>">
+                <input type="hidden" name="hidDensiChoboRiyouSetteiNouhin" value="<% = agintDensiChoboRiyouSetteiNouhin %>">
 				<input type="hidden" name="hidDensiChoboRiyou" value="<% = agintDensiChoboRiyou %>">
 				<input type="hidden" name="hidKaikakeZandakaKanri" value="<% = agintKaikakeZandakaKanri %>">
 				<input type="hidden" name="hidDensiChoboRiyouNenGetsu" value="<% = agstrDensiChoboRiyouNenGetsu %>">
+                <input type="hidden" name="hidDensiChoboRiyouNenGetsuNouhin" value="<% = agstrDensiChoboRiyouNenGetsuNouhin %>">
 				<input type="hidden" name="hidHanei" value="<% = agintHanei %>">
 				<input type="hidden" name="hidKigyoCdSin" value="<% = agstrKigyoCdSin %>">
 				<input type="hidden" name="hidBackflg" value="<% = agintBackflg %>">
@@ -2659,9 +2715,9 @@ apstrSelected(aglngZeiHasuusyori)="selected"
                 <input type="hidden" name="hidGyotaiToriatsukaiflg" value="<% = agblnGyotaiToriatsukaiflg %>" />
 			</td>
 		</tr>
-<!--電子帳簿利用設定・電子帳簿利用開始年月・買掛残高管理　追加-->
+<!--電子帳簿利用設定(仕入帳)・電子帳簿利用開始年月(仕入帳)・買掛残高管理　追加-->
 		<tr height="27px">
-			<td nowrap><font color="white">電子帳簿利用設定</font></td>
+			<td nowrap><font color="white">電子帳簿利用設定(仕入帳)</font></td>
 			<td nowrap>
 <%          If Cint(agintDensiChoboRiyouSettei) = 0 then %>
 				<label for="radDensiChoboRiyouSettei0" >
@@ -2705,7 +2761,7 @@ apstrSelected(aglngZeiHasuusyori)="selected"
 			</td>
 		</tr>
 		<tr height="27px">
-			<td nowrap><font color="white">電子帳簿利用開始年月</font></td>
+			<td nowrap><font color="white">電子帳簿利用開始年月(仕入帳)</font></td>
 			<td nowrap>
                 <input type ="text" name="txtDensiChoboStartY" style="width: 37px; height: 22px; text-align: right;" maxlength="4" value="<%= Left(agstrDensiChoboRiyouNenGetsu,4)%>">
                 年
@@ -2726,6 +2782,53 @@ apstrSelected(aglngZeiHasuusyori)="selected"
                         next
                     end if
 %>              <input type="hidden" name="hidDensiChoboStartYM" value="<%= agstrDensiChoboRiyouNenGetsu%>">
+				</select>
+                月
+			</td>
+		</tr>
+<!--電子帳簿利用設定(納品明細書)・電子帳簿利用開始年月(納品明細書)　追加-->
+		<tr height="27px">
+			<td nowrap><font color="white">電子帳簿利用設定(納品明細書)</font></td>
+			<td nowrap>
+<%          If Cint(agintDensiChoboRiyouSetteiNouhin) = 0 then %>
+				<label for="radDensiChoboRiyouSetteiNouhin0" >
+					<input type="radio" name="radDensiChoboRiyouSetteiNouhin" id="radDensiChoboRiyouSetteiNouhin0" value="0" onclick="asChgDensiChoboRiyouSetteiNouhin();" checked>利用しない
+				</label>
+				<label for="radDensiChoboRiyouSetteiNouhin1" >
+					<input type="radio" name="radDensiChoboRiyouSetteiNouhin" id="radDensiChoboRiyouSetteiNouhin1" value="1" onclick="asChgDensiChoboRiyouSetteiNouhin();">利用する
+				</label>
+<%          Else%>
+				<label for="radDensiChoboRiyouSetteiNouhin0" >
+					<input type="radio" name="radDensiChoboRiyouSetteiNouhin" id="radDensiChoboRiyouSetteiNouhin0" value="0" onclick="asChgDensiChoboRiyouSetteiNouhin();">利用しない
+				</label>
+				<label for="radDensiChoboRiyouSetteiNouhin1" >
+					<input type="radio" name="radDensiChoboRiyouSetteiNouhin" id="radDensiChoboRiyouSetteiNouhin1" value="1" onclick="asChgDensiChoboRiyouSetteiNouhin();" checked>利用する
+				</label>
+<%          End If %>
+			</td>
+		</tr>
+		<tr height="27px">
+			<td nowrap><font color="white">電子帳簿利用開始年月(納品明細書)</font></td>
+			<td nowrap>
+                <input type ="text" name="txtDensiChoboStartYNouhin" style="width: 37px; height: 22px; text-align: right;" maxlength="4" value="<%= Left(agstrDensiChoboRiyouNenGetsuNouhin,4)%>">
+                年
+				<select size="1" name="selDensiChoboStartMNouhin" style="width: 40px; height: 22px;  text-align: right;" >
+<%              aglngCnt = ""%>
+                    <option value="" ><%=aglngCnt%></option>
+<%                  if agstrDensiChoboRiyouNenGetsuNouhin <> "" then
+                        for aglngCnt=1 to 12
+                        	if aglngCnt = cint(right(agstrDensiChoboRiyouNenGetsuNouhin,2)) then
+		                        %><option value="<%=aglngCnt%>" selected><%=aglngCnt%></option><%
+		                    else
+		                        %><option value="<%=aglngCnt%>"><%=aglngCnt%></option><%
+		                    end if
+                        next
+                    else%>
+<%                      for aglngCnt=1 to 12
+		                        %><option value="<%=aglngCnt%>"><%=aglngCnt%></option><%
+                        next
+                    end if
+%>              <input type="hidden" name="hidDensiChoboStartYMNouhin" value="<%= agstrDensiChoboRiyouNenGetsuNouhin%>">
 				</select>
                 月
 			</td>
@@ -2881,6 +2984,7 @@ apstrSelected(aglngZeiHasuusyori)="selected"
 	</form>
 <script language="JavaScript">
     asChgDensiChoboRiyouSettei('<%=agstrKaikakejimeYMD%>')
+    asChgDensiChoboRiyouSetteiNouhin()
     asChgKaikakeZandakaKanri()
     asjOnchangeShokuzaiShoninRouteSetting()
     if(frmKakunin.hidPhase.value == "2" || frmKakunin.hidPhase.value == "3"){
@@ -3138,6 +3242,7 @@ Sub asTourokuHTML()
 '*              : Rev 12.7.12 FTP食材マスタのCSVフォーマット対応 by tamura
 '*              : Rev 17.12.12 No.17_002 電子帳簿保存(s-559) by 矢俣
 '*              : Rev 19.3.13 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号追加 by田原
+'*              : Rev 24.9.30 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 高柳
 '************************************************************************
 Dim agstrTemp	'検索結果格納変数
 Dim apintRecCont	'更新レコード件数
@@ -3547,6 +3652,7 @@ Sub asKoushinHTML()
 '*				: 2007/07/31 Rev 7.7.31 M_FTP抽出条件個別管理追加 by 田村
 '*              : Rev 12.7.12 FTP食材マスタのCSVフォーマット対応 by tamura
 '*              : Rev 17.3.30 No.17_008 会員様個人情報の名称(企業・店舗・仕入先・営業所・メーカー)自動変更機能（s-54） by チュン
+'*              : Rev 24.9.30 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 高柳
 '************************************************************************
 Dim agstrTemp	'検索結果格納変数
 Dim apintRecCont	'更新レコード件数
@@ -4418,6 +4524,7 @@ function afUpdateKigyoS()
 '*              : Rev 16.3.2 業態取扱終了設定項目追加 by 末永
 '*              : Rev 17.12.12 No.17_002 [電子帳簿利用設定]・[電子帳簿利用開始年月]・[買掛残高管理]追加 by 矢俣
 '*              : Rev 19.3.13 No.18_015 軽減税率対応 項目[適格請求書発行事業者登録番号]追加 by田原
+'*              : Rev 24.9.30 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 高柳
 '************************************************************************
 Dim apintRecCont	'更新レコード件数
 	
@@ -4439,6 +4546,9 @@ on error resume next
     elseif agintDensiChoboRiyouSettei = 1 and agintDensiChoboRiyou = 1 then 
         agintKaikakeZandakaKanri = 1
     end if
+    if agintDensiChoboRiyouSetteiNouhin = 0 then
+        agstrDensiChoboRiyouNenGetsuNouhin = ""
+    end if
     if objRS.EOF then
         objRS.close
         'データなし
@@ -4446,7 +4556,7 @@ on error resume next
         xStr =  xStr &  ",食の安心情報サービス使用区分,FDB加入区分,終了店舗表示期間,業態取扱終了設定使用区分"
         xStr =  xStr &  ",電子帳簿利用区分,電子帳簿利用帳票,電子帳簿利用開始年月,買掛残高管理"
         xStr =  xStr &  ",食材承認ルート設定使用段階,食材承認確認機能_使用有無,引上げ承認使用有無,適格請求書発行事業者登録番号"
-        xStr =  xStr &  ",不要食材削除フラグ"
+        xStr =  xStr &  ",不要食材削除フラグ,電子帳簿利用区分_納品明細書,電子帳簿利用開始年月_納品明細書"
         xStr =  xStr &  ")"
         xStr =  xStr &  "VALUES (" & aglngKigyoCd & ",0,0," & aglngShiireKbn  & "," & aglngSyokuzaiKbn
         xStr =  xStr &  "," & agstrFoodInfo & "," & agstrFDBJoin & "," & agstrEndTenpoPeriod & "," & agstrGyotaiToriatsukai 
@@ -4458,6 +4568,7 @@ on error resume next
             xStr =  xStr &  ",''"
         End If
         xStr =  xStr &  "," & agintUnnecessaryShokuzaiDeleteFlag
+        xStr =  xStr &  "," & agintDensiChoboRiyouSetteiNouhin & ",'" & agstrDensiChoboRiyouNenGetsuNouhin & "'"
         xStr =  xStr &  ")"
     else
         objRS.close
@@ -4484,6 +4595,10 @@ on error resume next
             xStr =  xStr &  ",適格請求書発行事業者登録番号 = ''"
         End If
         xStr =  xStr &  ",不要食材削除フラグ = " & agintUnnecessaryShokuzaiDeleteFlag
+        xStr =  xStr &  ",電子帳簿利用区分_納品明細書 = " & agintDensiChoboRiyouSetteiNouhin
+        If agintDensiChoboRiyouSettei = 1 Then
+            xStr =  xStr &  ",電子帳簿利用開始年月_納品明細書 = '" & agstrDensiChoboRiyouNenGetsuNouhin & "'"
+        End If
         xStr =  xStr &  " WHERE 企業CD = " & aglngKigyoCd
         
     end if
@@ -4778,6 +4893,7 @@ Sub asDisplayMsg2(apintMsgCd,apMsgInfo)
 '*				: 2009/10/22 Rev 9.10.22 項目[食の安心情報サービス使用区分][FDB加入区分]追加 by Seike
 '*				: 2011/05/17 Rev 11.5.17 項目[終了店舗表示期間]追加 by T.Yamamura
 '*              : Rev 17.12.12 No.17_002 項目[電子帳簿利用設定][電子帳簿利用開始年月][買掛残高管理]追加 by 矢俣
+'*              : Rev 24.9.30 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 高柳
 '************************************************************************
 Dim apstrMsg
 
@@ -4933,15 +5049,19 @@ Dim apstrMsg
 					<input type="hidden" name="hidchkPathTT" value="<% =request("hidchkPathTT")%>">				
 					<input type="hidden" name="hidHyojiKbn" value="<%=agintHyojiKbn%>">		
     				<input type="hidden" name="hidDensiChoboStartYM" value="<% = agstrDensiChoboRiyouNenGetsu %>">
+                    <input type="hidden" name="hidDensiChoboStartYMNouhin" value="<% = agstrDensiChoboRiyouNenGetsuNouhin %>">
     				<input type="hidden" name="hidKaikakejimeYMD" value="<% = agstrKaikakejimeYMD %>">          		
 					<input type="hidden" name="selFoodInfo" value="<% = agstrFoodInfo %>">
 					<input type="hidden" name="selFDBJoin" value="<% = agstrFDBJoin %>">
 					<input type="hidden" name="txtEndTenpoPeriod" value="<% = agstrEndTenpoPeriod %>">
     				<input type="hidden" name="radGyotaiToriatsukai" value="<% = agstrGyotaiToriatsukai %>">
     				<input type="hidden" name="radDensiChoboRiyouSettei" value="<% = agintDensiChoboRiyouSettei %>">
+                    <input type="hidden" name="radDensiChoboRiyouSetteiNouhin" value="<% = agintDensiChoboRiyouSetteiNouhin %>">
     				<input type="hidden" name="radDensiChoboRiyou" value="<% = agintDensiChoboRiyou %>">
     				<input type="hidden" name="txtDensiChoboStartY" value="<% = agstrDensiChoboRiyouNenGetsu %>">
     				<input type="hidden" name="selDensiChoboStartM" value="<% = agstrDensiChoboRiyouNenGetsu %>">
+    				<input type="hidden" name="txtDensiChoboStartYNouhin" value="<% = agstrDensiChoboRiyouNenGetsuNouhin %>">
+    				<input type="hidden" name="selDensiChoboStartMNouhin" value="<% = agstrDensiChoboRiyouNenGetsuNouhin %>">
     				<input type="hidden" name="radKaikakeZandakaKanri" value="<% = agintKaikakeZandakaKanri %>">
 					<input type="hidden" name="hidHanei" value="<% = agintHanei %>">
 				    <input type="hidden" name="hidKigyoCdSin" value="<% = agstrKigyoCdSin %>">
