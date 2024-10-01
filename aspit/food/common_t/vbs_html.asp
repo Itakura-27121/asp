@@ -432,7 +432,6 @@ Sub csGetUseService(ByVal vobjConn, ByVal vProcId, ByVal vService, ByRef rFlag)
     Set xobjRS = xobjCommand.Execute
     If err <> 0 Then
         'DBエラー
-        Call csSessionSetLog("DBエラー", "Error")
         Exit Sub
     End If
     If xobjRS.EOF Then
