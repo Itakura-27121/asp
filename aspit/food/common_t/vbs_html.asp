@@ -383,25 +383,30 @@ Sub csGetUseServices(ByVal vProcId, ByRef rUseChatbot, ByRef rUseFullstar)
 '************************************************************************
     Dim xobjConn
 On Error Resume Next
-    '・DB接続
-    Set xobjConn = CreateObject("ADODB.Connection")
-    xobjConn.Provider = "SQLOLEDB"
-    xobjConn.ConnectionString = DB_CONNECTSTRING_MSSQL
-    xobjConn.Open
-    If err <> 0 Then
-        'DB接続失敗
-        Exit Sub
+    If vProcId > "" Then
+        If LCase(Left(vProcId, 1)) = "g" Then
+            'g*系は対象外
+            Exit Sub
+        End If
+        '・DB接続
+        Set xobjConn = CreateObject("ADODB.Connection")
+        xobjConn.Provider = "SQLOLEDB"
+        xobjConn.ConnectionString = DB_CONNECTSTRING_MSSQL
+        xobjConn.Open
+        If err <> 0 Then
+            'DB接続失敗
+            Exit Sub
+        End If
+        If Not IsEmpty(CHATBOT_ID) Then
+            If err = 0 Then Call csGetUseService(xobjConn, vProcId, 1, useChatbot)
+        End If
+        If Not IsEmpty(FULLSTAR_ID) Then
+            If err = 0 Then Call csGetUseService(xobjConn, vProcId, 2, useFullstar)
+        End If
+        '・DB接続解放
+        xobjConn.Close
+        Set xobjConn = Nothing
     End If
-    If Not IsEmpty(CHATBOT_ID) Then
-        If err = 0 Then Call csGetUseService(xobjConn, vProcId, 1, useChatbot)
-    End If
-    If Not IsEmpty(FULLSTAR_ID) Then
-        If err = 0 Then Call csGetUseService(xobjConn, vProcId, 2, useFullstar)
-    End If
-    On Error Goto 0
-    '・DB接続解放
-    xobjConn.Close
-    Set xobjConn = Nothing
 End Sub
 
 Sub csGetUseService(ByVal vobjConn, ByVal vProcId, ByVal vService, ByRef rFlag)
