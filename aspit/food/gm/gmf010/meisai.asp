@@ -4596,7 +4596,7 @@ on error resume next
         End If
         xStr =  xStr &  ",不要食材削除フラグ = " & agintUnnecessaryShokuzaiDeleteFlag
         xStr =  xStr &  ",電子帳簿利用区分_納品明細書 = " & agintDensiChoboRiyouSetteiNouhin
-        If agintDensiChoboRiyouSettei = 1 Then
+        If agintDensiChoboRiyouSetteiNouhin = 1 Then
             xStr =  xStr &  ",電子帳簿利用開始年月_納品明細書 = '" & agstrDensiChoboRiyouNenGetsuNouhin & "'"
         End If
         xStr =  xStr &  " WHERE 企業CD = " & aglngKigyoCd
