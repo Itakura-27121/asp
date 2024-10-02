@@ -398,10 +398,10 @@ On Error Resume Next
             Exit Sub
         End If
         If Not IsEmpty(CHATBOT_ID) Then
-            If err = 0 Then Call csGetUseService(xobjConn, vProcId, 1, useChatbot)
+            If err = 0 Then Call csGetUseService(xobjConn, vProcId, 1, rUseChatbot)
         End If
         If Not IsEmpty(FULLSTAR_ID) Then
-            If err = 0 Then Call csGetUseService(xobjConn, vProcId, 2, useFullstar)
+            If err = 0 Then Call csGetUseService(xobjConn, vProcId, 2, rUseFullstar)
         End If
         '・DB接続解放
         xobjConn.Close
@@ -424,7 +424,7 @@ Sub csGetUseService(ByVal vobjConn, ByVal vProcId, ByVal vService, ByRef rFlag)
     Dim xobjCommand
     Dim xobjParameter
     Dim xobjRS
-    xSql = "SELECT * FROM [MNT_画面別サービス利用可否] WITH(NOLOCK) WHERE [ProgramId] = ? AND [サービス区分] = ? AND [利用可否] = 1"
+    xSql = "SELECT * FROM [MNT_画面別サービス利用可否] WITH(NOLOCK) WHERE [ProgramId] = ? AND [利用者区分] = ? AND [サービス区分] = ? AND [利用可否] = 1"
     Set xobjCommand = CreateObject("ADODB.Command")
     Set xobjCommand.activeconnection = vobjConn
     xobjCommand.CommandText = xSql
@@ -432,7 +432,9 @@ Sub csGetUseService(ByVal vobjConn, ByVal vProcId, ByVal vService, ByRef rFlag)
     xobjCommand.Prepared = True
     Set xobjParameter = xobjCommand.CreateParameter("Param1", 200, 1, 6, vProcId)
     xobjCommand.Parameters.Append xobjParameter
-    Set xobjParameter = xobjCommand.CreateParameter("Param2", 3, 1, 4, vService)
+    Set xobjParameter = xobjCommand.CreateParameter("Param2", 3, 1, 4, SESSION("WK_ComType"))
+    xobjCommand.Parameters.Append xobjParameter
+    Set xobjParameter = xobjCommand.CreateParameter("Param3", 3, 1, 4, vService)
     xobjCommand.Parameters.Append xobjParameter
     Set xobjRS = xobjCommand.Execute
     If err <> 0 Then
