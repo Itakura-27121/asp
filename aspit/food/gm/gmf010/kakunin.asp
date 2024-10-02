@@ -1080,7 +1080,6 @@ function afTourokuChk()
 </html>
 <%
 	else
-    'todo'
     
     if CLng(Request("radDensiChoboRiyouSettei")) = 1 or CLng(Request("radDensiChoboRiyouSetteiNouhin")) = 1 then
 
