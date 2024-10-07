@@ -523,10 +523,10 @@ function asjLoadCookie(){
 		if (frmKensaku.hidTenpoKbn.value == "1"){
 			//業態別/地区別/店舗別/直営FC別
 			jVal = csGetCookie("rdoSort_050");
-			if (jVal == ''){jVal=1;}
+			if (jVal == ''){jVal=2;}
 			if (jVal==4){
 				if ($("#rdoSort_4").size() == 0){
-					jVal = 1;
+					jVal = 2;
 				}
 			}
 			$("#rdoSort_" + jVal).attr('checked', 'checked');
@@ -562,21 +562,17 @@ function asjLoadCookie(){
 		switch (jVal){
 		    case "1":
 		    case "2":
+		        //売上データ
+		        frmKensaku.chkFormat.disabled = false;
 		        break;
 		    default:
+		        //売上データ
+		        frmKensaku.chkFormat.disabled = true;
 		        jVal = "0";
 		        break;
 		}        
 		$(frmKensaku.rdoFormat).val([jVal]);
 
-		//売上データ
-		jVal = csGetCookie("chkFormat_050");
-		if (jVal == "1" | jVal == ''){
-			frmKensaku.chkFormat.checked = true;
-		}else{
-			frmKensaku.chkFormat.checked = false;
-		}
-	
 		//企業ｾﾚｸﾄを表示する
 		if ($("#idKigyoSelector").length > 0){
 			$("#idKigyoSelector").css("display","");
