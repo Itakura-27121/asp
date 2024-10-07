@@ -523,10 +523,10 @@ function asjLoadCookie(){
 		if (frmKensaku.hidTenpoKbn.value == "1"){
 			//業態別/地区別/店舗別/直営FC別
 			jVal = csGetCookie("rdoSort_050");
-			if (jVal == ''){jVal=1;}
+			if (jVal == ''){jVal=2;}
 			if (jVal==4){
 				if ($("#rdoSort_4").size() == 0){
-					jVal = 1;
+					jVal = 2;
 				}
 			}
 			$("#rdoSort_" + jVal).attr('checked', 'checked');
@@ -562,19 +562,28 @@ function asjLoadCookie(){
 		switch (jVal){
 		    case "1":
 		    case "2":
+		        //売上データ活性化
+		        frmKensaku.chkFormat.disabled = false;
 		        break;
 		    default:
+		        //売上データ非活性化
+		        frmKensaku.chkFormat.disabled = true;
 		        jVal = "0";
 		        break;
 		}        
 		$(frmKensaku.rdoFormat).val([jVal]);
 
-		//売上データ
+		//売上データチェック制御
 		jVal = csGetCookie("chkFormat_050");
-		if (jVal == "1" | jVal == ''){
-			frmKensaku.chkFormat.checked = true;
+		if (jVal == "1"){
+		    frmKensaku.chkFormat.checked  = true;
 		}else{
-			frmKensaku.chkFormat.checked = false;
+		    if (csGetCookie("rdoFormat_050") == ""){
+                //cookie保存なし初期値の場合はチェックを設定)
+		        frmKensaku.chkFormat.checked  = true;
+		    }else{
+		        frmKensaku.chkFormat.checked  = false;
+		    }
 		}
 	
 		//企業ｾﾚｸﾄを表示する
