@@ -297,7 +297,7 @@ Dim xBackURL    '戻りURL
 	If apstrShitei = ""    Then apstrShitei = 2 End If
 	If apstrWeekDayJyoken = "" Then apstrWeekDayJyoken = 1 End If
 	If apstrUriage = ""    Then apstrUriage = 1 End If
-	If apstrSort = ""      Then apstrSort = 1   End If
+	If apstrSort = ""      Then apstrSort = 2   End If
 	If apstrSequence = ""  Then apstrSequence = 1 End If
 	If apstrRuikei = ""    Then apstrRuikei = 1 End If
 	If apstrKizon = ""     Then apstrKizon = 0 End If
@@ -526,7 +526,7 @@ Dim xBackURL    '戻りURL
 <%  End If %>
 		<tr>
 			<td class="cell_field cell_select_field">
-				<input type="checkbox" name="chkFormat" id="chkFormat" value="1" <%= cfCompareToChecked(Cstr(apstrFormatFlg), "1")%>>
+				<input type="checkbox" name="chkFormat" id="chkFormat" value="1">
 				<label for="chkFormat">売上データ：原価金額が税込</label>
 			</td>
 		</tr>
