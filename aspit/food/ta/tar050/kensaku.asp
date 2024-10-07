@@ -297,7 +297,7 @@ Dim xBackURL    'ñﬂÇËURL
 	If apstrShitei = ""    Then apstrShitei = 2 End If
 	If apstrWeekDayJyoken = "" Then apstrWeekDayJyoken = 1 End If
 	If apstrUriage = ""    Then apstrUriage = 1 End If
-	If apstrSort = ""      Then apstrSort = 1   End If
+	If apstrSort = ""      Then apstrSort = 2   End If
 	If apstrSequence = ""  Then apstrSequence = 1 End If
 	If apstrRuikei = ""    Then apstrRuikei = 1 End If
 	If apstrKizon = ""     Then apstrKizon = 0 End If

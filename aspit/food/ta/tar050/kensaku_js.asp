@@ -523,7 +523,6 @@ function asjLoadCookie(){
 		if (frmKensaku.hidTenpoKbn.value == "1"){
 			//‹Æ‘Ô•Ê/’n‹æ•Ê/“X•Ü•Ê/’¼‰cFC•Ê
 			jVal = csGetCookie("rdoSort_050");
-			if (jVal == ''){jVal=2;}
 			if (jVal==4){
 				if ($("#rdoSort_4").size() == 0){
 					jVal = 2;
