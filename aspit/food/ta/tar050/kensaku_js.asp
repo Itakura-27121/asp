@@ -573,6 +573,19 @@ function asjLoadCookie(){
 		}        
 		$(frmKensaku.rdoFormat).val([jVal]);
 
+		//売上データ
+		jVal = csGetCookie("chkFormat_050");
+		if (jVal == "1"){
+		    frmKensaku.chkFormat.checked  = true;
+		}else{
+		    if (csGetCookie("rdoFormat_050") == ""){
+                //出力フォーマット:No.1(cookie保存なし初期値)
+		        frmKensaku.chkFormat.checked  = true;
+		    }else{
+		        frmKensaku.chkFormat.checked  = false;
+		    }
+		}
+	
 		//企業ｾﾚｸﾄを表示する
 		if ($("#idKigyoSelector").length > 0){
 			$("#idKigyoSelector").css("display","");

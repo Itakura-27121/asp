@@ -526,7 +526,7 @@ Dim xBackURL    '戻りURL
 <%  End If %>
 		<tr>
 			<td class="cell_field cell_select_field">
-				<input type="checkbox" name="chkFormat" id="chkFormat" value="1" checked>
+				<input type="checkbox" name="chkFormat" id="chkFormat" value="1" <%= cfCompareToChecked(Cstr(apstrFormatFlg), "1")%>>
 				<label for="chkFormat">売上データ：原価金額が税込</label>
 			</td>
 		</tr>
