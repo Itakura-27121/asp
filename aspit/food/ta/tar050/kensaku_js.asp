@@ -562,24 +562,24 @@ function asjLoadCookie(){
 		switch (jVal){
 		    case "1":
 		    case "2":
-		        //売上データ
+		        //売上データ活性化
 		        frmKensaku.chkFormat.disabled = false;
 		        break;
 		    default:
-		        //売上データ
+		        //売上データ非活性化
 		        frmKensaku.chkFormat.disabled = true;
 		        jVal = "0";
 		        break;
 		}        
 		$(frmKensaku.rdoFormat).val([jVal]);
 
-		//売上データ
+		//売上データチェック制御
 		jVal = csGetCookie("chkFormat_050");
 		if (jVal == "1"){
 		    frmKensaku.chkFormat.checked  = true;
 		}else{
 		    if (csGetCookie("rdoFormat_050") == ""){
-                //出力フォーマット:No.1(cookie保存なし初期値)
+                //cookie保存なし初期値の場合はチェックを設定)
 		        frmKensaku.chkFormat.checked  = true;
 		    }else{
 		        frmKensaku.chkFormat.checked  = false;
