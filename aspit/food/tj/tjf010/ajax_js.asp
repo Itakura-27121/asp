@@ -10,6 +10,7 @@
 '*	 　　　　 : Rev 14.8.12  DLフォーマット(配送パターン項目)選択機能追加 by 福岡
 '*            : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '*            : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
+'*            : Rev 24.10.7  V2A9-516 配送締め時間設定の簡素化について（s-1231）  by 伊藤
 '************************************************************************
 %>
 
@@ -26,6 +27,7 @@ Sub asMakeJavaScript_Ajax()
 '*	 　　　　 : Rev 14.8.12  DLフォーマット(配送パターン項目)選択機能追加 by 福岡
 '*            : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '*            : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
+'*            : Rev 24.10.7  V2A9-516 配送締め時間設定の簡素化について（s-1231）  by 伊藤
 '************************************************************************
 %>
 <script type="text/javascript">
@@ -339,7 +341,7 @@ Sub asMakeJavaScript_Ajax()
 		$(".imgKyuujitu").click(function () {
 			var jOption
 			jOption = ''
-			jOption = jOption + 'width = 900'
+			jOption = jOption + 'width = 1280'
 			jOption = jOption + ',height = 600'
 			jOption = jOption + ',left = 50'
 			jOption = jOption + ',top = 50'
@@ -349,7 +351,7 @@ Sub asMakeJavaScript_Ajax()
 			jOption = jOption + ',status = no'
 			jOption = jOption + ',resizable = yes'
 			jOption = jOption + ',scrollbars = no'
-			SubWin = window.open('../../tm_order/tmf880/default.asp?hidStartMode=2', null, jOption)
+			SubWin = window.open('<%= LOAD_MAPPATH_2 %>/food/master/tmf880?popup=1', null, jOption)
 		});
 
 		//------------------------------------------------
