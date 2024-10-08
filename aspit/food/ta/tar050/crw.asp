@@ -5272,11 +5272,11 @@ Sub asSetSumItem(pItem(), pKizonNm, pRuikeiNm, pGokeiNm)
 			pItem(8)  = cfChgKingaku(Fix(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_JINKENHI & pGokeiNm).Value))				'人件費
 			pItem(9)  = cfRoundFormatNumber(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_JINKENHIRITU & pGokeiNm).Value,1)		'人件費率
 			pItem(10)  = cfRoundFormatNumber(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_J_RODOJIKAN & pGokeiNm).Value,2)		'実労働時間
-			pItem(10)  = FormatNumber(pItem(9),2,-1,0,-1)																	'実労働時間フォーマット
+			pItem(10)  = FormatNumber(pItem(10),2,-1,0,-1)																	'実労働時間フォーマット
 			pItem(11) = cfRoundFormatNumber(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_ZEN_J_RODOJIKAN & pGokeiNm).Value,2)	'前年実労働時間
-			pItem(11) = FormatNumber(pItem(10),2,-1,0,-1)																	'前年実労働時間フォーマット
+			pItem(11) = FormatNumber(pItem(11),2,-1,0,-1)																	'前年実労働時間フォーマット
 			pItem(12) = cfRoundFormatNumber(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_RODOJIKANSAI & pGokeiNm).Value,2)		'労働時間差異
-			pItem(12) = FormatNumber(pItem(11),2,-1,0,-1)																	'労働時間差異フォーマット
+			pItem(12) = FormatNumber(pItem(12),2,-1,0,-1)																	'労働時間差異フォーマット
 			pItem(13) = cfChgKingaku(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_SHIIRE & pGokeiNm).Value)					'仕入
 			pItem(14) = cfRoundFormatNumber(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_SHIIRERITU & pGokeiNm).Value,1)		'仕入率
 			pItem(15) = cfChgKingaku(objRS.Fields(pKizonNm & pRuikeiNm & COLNM_HYOJUNARARI & pGokeiNm).Value)				'標準粗利
