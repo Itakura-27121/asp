@@ -332,7 +332,7 @@ Dim xBackURL    '戻りURL
 <!--検索条件ヘッダ-->
 <table width="100%">
 <tr><td>
-  <table width="100%">
+  <table align="left" class="tbl_radius tbl_border" width="100%">
 		<!-- 対象期間 -->	    
 		<tr>
 			<td class="common_search_cell_header" rowspan="5" width="105px">対象期間</td>
@@ -416,7 +416,7 @@ Dim xBackURL    '戻りURL
 		</tr>
 		<tr>
 
-			<td class="cell_field cell_select_field>
+			<td class="cell_field cell_select_field">
 				<%
 				'期間選択ラジオボタン
 				'	引数1 : 初期選択値(1:単日指定 2:範囲指定)
@@ -628,6 +628,7 @@ Dim xBackURL    '戻りURL
 	'セッションチェック用hidden項目
     Call csSessionCheck_hiddenHtml() %>
  </form>
+</div>
 <%
 End Sub
 %>
