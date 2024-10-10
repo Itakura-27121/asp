@@ -326,21 +326,16 @@ Dim xBackURL    '戻りURL
 %>
 
 <!--HTML本文開始-->
+<div style="width:885px;">
 <form name="frmKensaku" id="idFrmKensaku" action="../<%=apstrPGID%>/default.asp" target="_self"
       method="POST" onsubmit="return false">
 <!--検索条件ヘッダ-->
 <table width="100%">
 <tr><td>
-  <table align="left" class="tbl_radius tbl_border" style="width:100%;">
-	<colgroup>
-		<col width="105px" />
-		<col width="355px" />
-		<col width="75px" />
-		<col width="350px" />
-	</colgroup>
+  <table align="left" class="tbl_radius tbl_border" width="100%">
 		<!-- 対象期間 -->	    
 		<tr>
-			<td class="common_search_cell_header" rowspan="5">対象期間</td>
+			<td class="common_search_cell_header" rowspan="5" width="105px">対象期間</td>
 			<td class="cell_field cell_select_field">
 				<%
 				'条件選択ラジオボタン
@@ -359,7 +354,7 @@ Dim xBackURL    '戻りURL
 				<td rowspan="12"  class="cell_header_search cell_select_header TenpoSearchAreaOpener" nowrap>
 				  店舗名<img src="<%= G_CON_IMG_ICON_SEARCH_GLASS%>" width="20px" height="20px">
 				</td>
-				<td rowspan="12" class="cell_field cell_select_field">
+				<td rowspan="12" class="cell_field cell_select_field" width="350px">
 					<select id="idTenpoSelector" name="selTenpo" class="sel_100per" size="23" style="display:none;" multiple>
 					</select>
 					<input type="hidden" id="idSelect_Tenpo_InitValue" name="Select_Tenpo_InitValue" value="<%=apstrTenpo%>">
@@ -633,6 +628,7 @@ Dim xBackURL    '戻りURL
 	'セッションチェック用hidden項目
     Call csSessionCheck_hiddenHtml() %>
  </form>
+</div>
 <%
 End Sub
 %>
