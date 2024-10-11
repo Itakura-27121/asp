@@ -517,90 +517,92 @@ function asjLoadCookie(){
 	
 	// ﾒﾆｭｰからの遷移時のみ、検索条件をCookie値より読み込む
 	if (jDispCnt == "" ){
-		//単日指定/範囲指定
-		jVal = csGetCookie("rdoDateKikan_050");
-		if (jVal == ''){jVal=2;}
-		document.frmKensaku.rdoDateKikan[jVal-1].checked = true;
+	    //単日指定/範囲指定
+	    jVal = csGetCookie("rdoDateKikan_050");
+	    if (jVal == ''){jVal=2;}
+	    document.frmKensaku.rdoDateKikan[jVal-1].checked = true;
 	
-		//年度/月度/日
-		jVal = csGetCookie("rdoDateJyoken_050");
+	    //年度/月度/日
+	    jVal = csGetCookie("rdoDateJyoken_050");
 	
-		if (jVal == ''){jVal=3;}
-		document.frmKensaku.rdoDateJyoken[jVal-1].checked = true;
-
-	
-		//同日/同曜日
-		jVal = csGetCookie("rdoWeekDayJyoken_050");
-		if (jVal == ''){jVal=1;}
-		document.frmKensaku.rdoWeekDayJyoken[jVal-1].checked = true;
-
-		// 対象期間の初期化
-		cfInitDateSelect();
+	    if (jVal == ''){jVal=3;}
+	    document.frmKensaku.rdoDateJyoken[jVal-1].checked = true;
 
 	
-		//純売上/純売上(税込)/総売上/総売上(税込)
-		jVal = csGetCookie("rdoUriage_050");
-		if (jVal == ''){jVal=1;}
-		document.frmKensaku.rdoUriage[jVal-1].checked = true;
+	    //同日/同曜日
+	    jVal = csGetCookie("rdoWeekDayJyoken_050");
+	    if (jVal == ''){jVal=1;}
+	    document.frmKensaku.rdoWeekDayJyoken[jVal-1].checked = true;
 
-		// 表示区分・表示順は本部ﾛｸﾞｲﾝ時のみ設定する
-		if (frmKensaku.hidTenpoKbn.value == "1"){
-			//業態別/地区別/店舗別/直営FC別
-			jVal = csGetCookie("rdoSort_050");
-			if (jVal==4){
-				if ($("#rdoSort_4").size() == 0){
-					jVal = 2;
-				}
-			}
-			$("#rdoSort_" + jVal).attr('checked', 'checked');
+	    // 対象期間の初期化
+	    cfInitDateSelect();
 
-			//店舗順/金額順/客数順/客単価順
-			jVal = csGetCookie("rdoSequence_050");
-			if (jVal == ''){jVal=1;}
-			document.frmKensaku.rdoSequence[jVal-1].checked = true;
-		}
-
-		//1:有/0:無
-		jVal = csGetCookie("rdoRuikei_050");
-		if (jVal == ''){jVal=1;}
-		if (jVal == "1") {
-			frmKensaku.rdoRuikei[0].checked = true;
-		} else {
-			frmKensaku.rdoRuikei[1].checked = true;
-		}	
-
-		//0:不要/1:店舗単位除外/2:日付単位除外
-		jVal = csGetCookie("rdoKizon_050");
-		if (jVal == ''){jVal=0;}
-		if (jVal == "0") {
-			frmKensaku.rdoKizon[0].checked = true;
-		} else if (jVal == "1") {
-			frmKensaku.rdoKizon[1].checked = true;
-		}else{
-			frmKensaku.rdoKizon[2].checked = true;
-		}	
 	
-		//0:No.1/1:No.2/2:No.3
-		jVal = csGetCookie("rdoFormat_050");
-		asFormatFlagAbled(jVal)
-		$(frmKensaku.rdoFormat).val([jVal]);
+	    //純売上/純売上(税込)/総売上/総売上(税込)
+	    jVal = csGetCookie("rdoUriage_050");
+	    if (jVal == ''){jVal=1;}
+	    document.frmKensaku.rdoUriage[jVal-1].checked = true;
 
-		//売上データチェック制御
-		jVal = csGetCookie("chkFormat_050");
-		if (jVal == "1" | jVal == ""){
-		    frmKensaku.chkFormat.checked  = true;
-		}else{
-		    frmKensaku.chkFormat.checked  = false;
-		}
+	    // 表示区分・表示順は本部ﾛｸﾞｲﾝ時のみ設定する
+	    if (frmKensaku.hidTenpoKbn.value == "1"){
+	        //業態別/地区別/店舗別/直営FC別
+	        jVal = csGetCookie("rdoSort_050");
+	        if (jVal==4){
+	            if ($("#rdoSort_4").size() == 0){
+	                jVal = 2;
+	            }
+	        }
+	        $("#rdoSort_" + jVal).attr('checked', 'checked');
+
+	        //店舗順/金額順/客数順/客単価順
+	        jVal = csGetCookie("rdoSequence_050");
+	        if (jVal == ''){jVal=1;}
+	        document.frmKensaku.rdoSequence[jVal-1].checked = true;
+	    }
+
+	    //1:有/0:無
+	    jVal = csGetCookie("rdoRuikei_050");
+	    if (jVal == ''){jVal=1;}
+	    if (jVal == "1") {
+	        frmKensaku.rdoRuikei[0].checked = true;
+	    } else {
+	        frmKensaku.rdoRuikei[1].checked = true;
+	    }	
+
+	    //0:不要/1:店舗単位除外/2:日付単位除外
+	    jVal = csGetCookie("rdoKizon_050");
+	    if (jVal == ''){jVal=0;}
+	    if (jVal == "0") {
+	        frmKensaku.rdoKizon[0].checked = true;
+	    } else if (jVal == "1") {
+	        frmKensaku.rdoKizon[1].checked = true;
+	    }else{
+	        frmKensaku.rdoKizon[2].checked = true;
+	    }	
 	
-		//企業ｾﾚｸﾄを表示する
-		if ($("#idKigyoSelector").length > 0){
-			$("#idKigyoSelector").css("display","");
-		}
-		//店舗ｾﾚｸﾄを表示する
-		if ($("#idTenpoSelector").length > 0){
-			$("#idTenpoSelector").css("display","");
-		}
+	    //0:No.1/1:No.2/2:No.3
+	    jVal = csGetCookie("rdoFormat_050");
+	    asFormatFlagAbled(jVal)
+	    $(frmKensaku.rdoFormat).val([jVal]);
+
+	    //売上データチェック制御
+	    jVal = csGetCookie("chkFormat_050");
+	    if (jVal == "1" | jVal == ""){
+	        frmKensaku.chkFormat.checked  = true;
+	    }else{
+	        frmKensaku.chkFormat.checked  = false;
+	    }
+	
+	    //企業ｾﾚｸﾄを表示する
+	    if ($("#idKigyoSelector").length > 0){
+	        $("#idKigyoSelector").css("display","");
+	    }
+	    //店舗ｾﾚｸﾄを表示する
+	    if ($("#idTenpoSelector").length > 0){
+	        $("#idTenpoSelector").css("display","");
+	    }
+	}else{
+	    asOnChangeRdoFormat();
 	}
 
 }
