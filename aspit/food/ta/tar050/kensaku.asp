@@ -521,7 +521,7 @@ Dim xBackURL    '戻りURL
 <%  End If %>
 		<tr>
 			<td class="cell_field cell_select_field">
-				<input type="checkbox" name="chkFormat" id="chkFormat" value="1">
+				<input type="checkbox" name="chkFormat" id="chkFormat" value="1" <%= cfCompareToChecked(apstrFormatFlg, "1") %>>
 				<label for="chkFormat">売上データ：原価金額が税込</label>
 			</td>
 		</tr>
@@ -550,11 +550,11 @@ Dim xBackURL    '戻りURL
 		<tr>
 			<td class="common_search_cell_header" nowrap>出力フォーマット</td>
 			<td class="cell_field cell_select_field">
-				<input type="radio" value="0" name="rdoFormat" id="rdoFormat_1" onchange="asOnChangeRdoFormat()">
+				<input type="radio" value="0" name="rdoFormat" id="rdoFormat_1" onchange="asOnChangeRdoFormat()" <%= cfCompareToChecked(apstrFormat, "0") %>>
 				<label for="rdoFormat_1">No.1</label>
-				<input type="radio" value="1" name="rdoFormat" id="rdoFormat_2" onchange="asOnChangeRdoFormat()">
+				<input type="radio" value="1" name="rdoFormat" id="rdoFormat_2" onchange="asOnChangeRdoFormat()" <%= cfCompareToChecked(apstrFormat, "1") %>>
 				<label for="rdoFormat_2">No.2</label>
-				<input type="radio" value="2" name="rdoFormat" id="rdoFormat_3" onchange="asOnChangeRdoFormat()">
+				<input type="radio" value="2" name="rdoFormat" id="rdoFormat_3" onchange="asOnChangeRdoFormat()" <%= cfCompareToChecked(apstrFormat, "2") %>>
 				<label for="rdoFormat_3">No.3</label>
 			</td>
 		</tr>								
