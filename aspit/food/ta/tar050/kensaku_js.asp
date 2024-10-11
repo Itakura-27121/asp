@@ -582,12 +582,13 @@ function asjLoadCookie(){
 	
 	    //0:No.1/1:No.2/2:No.3
 	    jVal = csGetCookie("rdoFormat_050");
+	    if (jVal == ''){jVal=0;}
 	    asFormatFlagAbled(jVal)
 	    $(frmKensaku.rdoFormat).val([jVal]);
 
 	    //売上データチェック制御
 	    jVal = csGetCookie("chkFormat_050");
-	    if (jVal == "1" | jVal == ""){
+	    if (jVal == "1" | jVal == ''){
 	        frmKensaku.chkFormat.checked  = true;
 	    }else{
 	        frmKensaku.chkFormat.checked  = false;
