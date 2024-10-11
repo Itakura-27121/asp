@@ -49,14 +49,23 @@ $(function () {
 		}
     });
 })
+
+/**
+ * 機能概要: 出力フォーマット(ラジオボタン)による売上チェックボックスの表示切替
+ */
+function asOnChangeRdoFormat(){
+    //帳票No.1の場合
+    //チェックボックス「売上データ:原価金額が税込」を非活性化
+    $("input[name=chkFormat]").prop("disabled",($('input[name="rdoFormat"]:checked').val()=="0"));
+}
  
 //************************************************************************
-//*  関数名      : asOnChangeRdoFormat
+//*  関数名      : asFormatFlagAbled
 //*  機能概要    : 売上データの非活性・活性制御
 //*  引数        : jVal : 出力フォーマットの値
 //*  更新履歴    : Rev 24.9.11 V2A9-1027 売上報告書への人件費率追加（s-1314） by 吉田
 //************************************************************************
-function asOnChangeRdoFormat(jVal){
+function asFormatFlagAbled(jVal){
     switch (jVal){
         case "1":
         case "2":
@@ -166,7 +175,7 @@ function asjSetImgBunsekiDisplay(jFlg){
 	asjSetImgPdfSetDisplay(0);		// 帳票設定ボタン
 
     //売上データ活性・非活性制御
-	asOnChangeRdoFormat(csGetCookie("rdoFormat_050")); 
+	asFormatFlagAbled(csGetCookie("rdoFormat_050")); 
 	
 	// 検索条件をCookieにｾｯﾄ
 	asjSetCookieForPageMove();
@@ -573,7 +582,7 @@ function asjLoadCookie(){
 	
 		//0:No.1/1:No.2/2:No.3
 		jVal = csGetCookie("rdoFormat_050");
-		asOnChangeRdoFormat(jVal)
+		asFormatFlagAbled(jVal)
 		$(frmKensaku.rdoFormat).val([jVal]);
 
 		//売上データチェック制御
