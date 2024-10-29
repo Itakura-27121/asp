@@ -1,4 +1,4 @@
-<!-- Rev 24.7.25 vbs_html.asp -->
+<!-- Rev 24.9.13 vbs_html.asp -->
 <%
 '************************************************************************
 '*  ファイル名  : vbs_html.asp
@@ -221,9 +221,13 @@ Sub csIncludeCommonJavaScriptHtml_MainByProcId(ByVal vCommonT, ByVal vVersionFor
 '************************************************************************
     Dim useChatbot
     Dim useFullstar
+    Dim chatbotId
+    Dim fullstarId
     useChatbot = False
     useFullstar = False
-    Call csGetUseServices(vProcId, useChatbot, useFullstar)
+    chatbotId = ""
+    fullstarId = ""
+    Call csGetUseServices(vProcId, useChatbot, useFullstar, chatbotId, fullstarId)
 %>
 <% Select Case vVersionForJQuery %>
 <% Case G_CON_VERSION4JQUERY_IE8_PREVIOUS %>
@@ -344,7 +348,7 @@ $(function(){
         }
     }
 <%  If useChatbot Then %>
-    let CHATBOT_ID = "<% = CHATBOT_ID %>";let CHATBOT_LG_ID = "";
+    let CHATBOT_ID = "<% = chatbotId %>";let CHATBOT_LG_ID = "";
     (function (c, n, s) {
         if (c[n] === void 0) {
             c["ULObject"] = n;
@@ -362,7 +366,7 @@ $(function(){
     ul_widget("init", {"id": CHATBOT_ID, "lg_id": CHATBOT_LG_ID});
 <%  End If %>
 <%  If useFullstar Then %>
-    let FULLSTAR_ID = "<% = FULLSTAR_ID %>";let FULLSTAR_USER_UUID = "ユーザーのUUID";let FULLSTAR_COMPANY_NAME = "ユーザーの会社名";let FULLSTAR_USER_NAME = "ユーザーの氏名";let FULLSTAR_USER_EMAIL = "ユーザーのEmail";let FULLSTAR_PLAN_NAME = "ユーザーのプラン名";
+    let FULLSTAR_ID = "<% = fullstarId %>";let FULLSTAR_USER_UUID = "ユーザーのUUID";let FULLSTAR_COMPANY_NAME = "ユーザーの会社名";let FULLSTAR_USER_NAME = "ユーザーの氏名";let FULLSTAR_USER_EMAIL = "ユーザーのEmail";let FULLSTAR_PLAN_NAME = "ユーザーのプラン名";
     fs.clear();fs.show(FULLSTAR_ID, FULLSTAR_USER_UUID, { company_name: FULLSTAR_COMPANY_NAME, user_name: FULLSTAR_USER_NAME, user_email: FULLSTAR_USER_EMAIL, plan_name: FULLSTAR_PLAN_NAME, tags: "" });fs.tracking();fs.survey();fs.guide();fs.checklist();fs.tooltip();
 <%  End If %>
 })
@@ -371,13 +375,15 @@ $(function(){
 <%
 End Sub
 
-Sub csGetUseServices(ByVal vProcId, ByRef rUseChatbot, ByRef rUseFullstar)
+Sub csGetUseServices(ByVal vProcId, ByRef rUseChatbot, ByRef rUseFullstar, ByRef rChatbotId, ByRef rFullstarId)
 '************************************************************************
 '*  関数名      : Sub csGetUseServices
 '*  機能概要    : サービスが使用可能か否かの取得処理
 '*  引数        : ByVal vProcId  [MNT_画面別サービス利用可否].[ProgramId]
 '*              : ByRef rUseChatbot  チャットボットが使用可能か否か
 '*              : ByRef rUseFullstar Fullstarが使用可能か否か
+'*              : ByRef rChatbotId   チャットボットのID
+'*              : ByRef rFullstarId  FullstarのID
 '*  備考        :
 '*              : Rev 24.9.13  V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1053） by 吉村
 '************************************************************************
@@ -397,19 +403,15 @@ On Error Resume Next
             'DB接続失敗
             Exit Sub
         End If
-        If Not IsEmpty(CHATBOT_ID) Then
-            If err = 0 Then Call csGetUseService(xobjConn, vProcId, 1, rUseChatbot)
-        End If
-        If Not IsEmpty(FULLSTAR_ID) Then
-            If err = 0 Then Call csGetUseService(xobjConn, vProcId, 2, rUseFullstar)
-        End If
+        Call csGetUseService(xobjConn, vProcId, 1, rUseChatbot, rChatbotId)
+        Call csGetUseService(xobjConn, vProcId, 2, rUseFullstar, rFullstarId)
         '・DB接続解放
         xobjConn.Close
         Set xobjConn = Nothing
     End If
 End Sub
 
-Sub csGetUseService(ByVal vobjConn, ByVal vProcId, ByVal vService, ByRef rFlag)
+Sub csGetUseService(ByVal vobjConn, ByVal vProcId, ByVal vService, ByRef rFlag, ByRef rId)
 '************************************************************************
 '*  関数名      : Sub csGetUseService
 '*  機能概要    : 指定サービスが使用可能か否か判定するための存在チェック処理
@@ -417,6 +419,7 @@ Sub csGetUseService(ByVal vobjConn, ByVal vProcId, ByVal vService, ByRef rFlag)
 '*              : ByVal vProcId  [MNT_画面別サービス利用可否].[ProgramId]
 '*              : ByVal vService [MNT_画面別サービス利用可否].[サービス区分]（※1:チャットボット、2:Fullstar）
 '*              : ByRef rFlag    指定サービスが使用可能か否か
+'*              : ByRef rId      指定サービスのID
 '*  備考        :
 '*              : Rev 24.9.13  V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1053） by 吉村
 '************************************************************************
@@ -424,7 +427,7 @@ Sub csGetUseService(ByVal vobjConn, ByVal vProcId, ByVal vService, ByRef rFlag)
     Dim xobjCommand
     Dim xobjParameter
     Dim xobjRS
-    xSql = "SELECT * FROM [MNT_画面別サービス利用可否] WITH(NOLOCK) WHERE [ProgramId] = ? AND [利用者区分] = ? AND [サービス区分] = ? AND [利用可否] = 1"
+    xSql = "SELECT [利用可否],[サービスID] FROM [MNT_画面別サービス利用可否] WITH(NOLOCK) WHERE [ProgramId] = ? AND [利用者区分] = ? AND [サービス区分] = ?"
     Set xobjCommand = CreateObject("ADODB.Command")
     Set xobjCommand.activeconnection = vobjConn
     xobjCommand.CommandText = xSql
@@ -444,9 +447,11 @@ Sub csGetUseService(ByVal vobjConn, ByVal vProcId, ByVal vService, ByRef rFlag)
     If xobjRS.EOF Then
         'データ無し
         rFlag = False
+        rId = ""
     Else
         'データあり
-        rFlag = True
+        rFlag = CBool(xobjRS(0))
+        rId = Trim(CStr(xobjRS(1)))
     End If
     Set xobjRS = Nothing
     Set xobjParameter = Nothing
