@@ -24,6 +24,7 @@ Function afGetMessage(ByVal vErrorCode)
 '*  備考        :
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
+'*              : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
 '************************************************************************
     Dim xMessage
     
@@ -42,6 +43,9 @@ Function afGetMessage(ByVal vErrorCode)
     Case G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
         '"現在アクセスが集中しているか、処理に時間がかかっている可能性があります。<br>大変申し訳ありませんが、 しばらく時間をあけてから再度実行してください。<br>※検索条件がある場合は項目を絞り込んでから再度実行してください。"
         xMessage = MSG_ERR001
+    Case P_CON_RESULT_CODE_KIGYO_REVISION
+        '"企業修正マスタが登録されていません。"
+        xMessage = Replace(MSG_INF005, "{0}", "企業修正")
 	Case P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
         xMessage = "参照期間外です。<br>" & apstrLimitDate & "以降のデータが参照可能です。"    
     Case Else
@@ -3681,32 +3685,72 @@ Function afGetLimitDate()
     Dim xResultCode
     Dim xReferLimitDate
     afGetLimitDate = False
-    xResultCode = cfGetReferLimitDateByKey_ForKigyoUser(apstrProgramKey, xReferLimitDate)
-    Select Case xResultCode
-    Case SQL_SUCCESS, SQL_DATA_NONE
-        'SQL_OK
-        If xReferLimitDate.LimitDate <> "" Then
-            '参照期間の開始日付が空でない場合
-            '参照期間の開始日付を設定(yyyy/MM/dd)
-            apstrLimitDate = xReferLimitDate.LimitDate
-            '参照期間の開始年を抽出（yyyy）
-            aplngLimitMinYear = left(apstrLimitDate, 4) 
-            '参照期間メッセージを設定
-            apstrLimitDateMessage = xReferLimitDate.LimitDateText
-        Else
-            '参照期間が未設定の場合
-            aplngLimitMinYear= (Year(Now)-1)
-        End If
+    If apstrIsDensiChoboNouhin Then
+        '納品明細書の電子帳簿保存を利用する企業の場合
+        aplngLimitMinYear = (Year(Now)-10)
+    Else
+        xResultCode = cfGetReferLimitDateByKey_ForKigyoUser(apstrProgramKey, xReferLimitDate)
+        Select Case xResultCode
+        Case SQL_SUCCESS, SQL_DATA_NONE
+            'SQL_OK
+            If xReferLimitDate.LimitDate <> "" Then
+                '参照期間の開始日付が空でない場合
+                '参照期間の開始日付を設定(yyyy/MM/dd)
+                apstrLimitDate = xReferLimitDate.LimitDate
+                '参照期間の開始年を抽出（yyyy）
+                aplngLimitMinYear = left(apstrLimitDate, 4) 
+                '参照期間メッセージを設定
+                apstrLimitDateMessage = xReferLimitDate.LimitDateText
+            Else
+                '参照期間が未設定の場合
+                aplngLimitMinYear= (Year(Now)-1)
+            End If
+        Case Else
+            'SQL_NG
+            If cfSystemRetryPossible(xResultCode) Then
+                aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+            Else
+                aplngResultCode = G_CON_RESULT_CODE_NG
+            End If
+            Exit Function
+        End Select
+    End If
+    afGetLimitDate = True
+End Function
+
+Function afSelectKigyoRevision(ByVal vlngKigyoCd)
+'************************************************************************
+'*  関数名      : Function afSelectKigyoRevision()
+'*  機能概要    : [M_企業修正]取得処理
+'*  引数        : ByVal vlngKigyoCd    : 企業CD(OUT)
+'*  備考        :
+'*  更新履歴    : Rev 24.10.31  V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
+'************************************************************************
+	Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+	
+	afSelectKigyoRevision = False
+
+    Set xParameterList = New ParameterList
+	
+	xSql = ""
+    xSql = xSql & " SELECT 電子帳簿利用区分_納品明細書 "
+    xSql = xSql & " FROM M_企業修正 WITH(NOLOCK) "
+    xSql = xSql & " WHERE 企業CD = ? "
+    Call xParameterList.AddNumeric(vlngKigyoCd, 8, 0)   '企業CD:Numeric(8, 0)
+
+    Set xDBResult = cfSelectFirstData(xSql, xParameterList, "afSelectKigyoRevision(meisai_vbs.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        apstrIsDensiChoboNouhin = xDBResult.FirstData
     Case Else
-        'SQL_NG
-        If cfSystemRetryPossible(xResultCode) Then
-            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-        Else
-            aplngResultCode = G_CON_RESULT_CODE_NG
-        End If
+        'SQL_NG & SQL_DATA_NONE
         Exit Function
     End Select
-    afGetLimitDate = True
+
+    afSelectKigyoRevision = True
+
 End Function
 
 %>

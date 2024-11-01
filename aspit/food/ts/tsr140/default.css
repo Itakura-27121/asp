@@ -108,3 +108,11 @@ textarea.txtCode {
 input.txtName {
     width: 450px;
 }
+div#idShiireKingakuFrom,div#idShiireKingakuTo {
+    display: flex;
+    margin-right: 10;
+}
+label.unit {
+    margin-top: auto;
+    margin-bottom: auto;
+}

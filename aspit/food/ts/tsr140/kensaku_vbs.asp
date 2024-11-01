@@ -18,6 +18,7 @@ Sub asInitialize_Kensaku()
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
+'*              : Rev 24.10.31  V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
 '************************************************************************
     
     Call csCollectOperationLog("初期表示")
@@ -61,7 +62,14 @@ Sub asInitialize_Kensaku()
     Call csGetGetudo(cfSetDatetime, aplngKessanDay, aplngGatsudoFlg, apstrGatsudo)
     Call csGetGetudoDate(apstrGatsudo, aplngKessanDay, aplngGatsudoFlg, apstrKitenDay, apstrEndDay)
 
-    
+    '--------------------------------------------------
+    'マスタから画面制御用項目取得
+    '--------------------------------------------------
+    '[M_企業修正].[電子帳簿利用区分_納品明細書]を取得
+    If Not afSelectKigyoRevision(aplngLogonKigyoCd) Then
+        aplngErrorCode = P_CON_RESULT_CODE_KIGYO_REVISION
+        Exit Sub
+    End If
     
     '--------------------------------------------------
     'セレクトボックス・検索レイヤー用

@@ -13,6 +13,7 @@ Sub asCreateHtml_Kensaku()
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '*              : Rev 23.6.8   V2A9-72 FC請求の適格請求書対応（s-1017） by 鷺山
+'*              : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
 '************************************************************************
     Dim xIdx
 
@@ -69,7 +70,7 @@ Sub asCreateHtml_Kensaku()
             <% '--- 年 %>
 			<% if Trim(CStr(Session("ComType"))) = CON_ASPIT then %>
                 <input type="text" id="dateSeisanShiireFrom_Y" name="selYear" class="txtNum4" value="<%=cfYear(apdateSeisanShiireFrom)%>" maxlength="4" onchange="afGetYoubi();" style="vertical-align: middle;">年
-			<%Else %>
+            <%Else %>
                 <select id="dateSeisanShiireFrom_Y" aspitdate="true">
                     <% Call csMakeNumberList(aplngLimitMinYear, P_CON_MAX_YEAR, 4, cfYear(apdateSeisanShiireFrom), NULL) %>
                 </select>年
@@ -337,6 +338,27 @@ Sub asCreateHtml_Kensaku()
             </div>
         </td>
     </tr>
+    <% If apstrIsDensiChoboNouhin Then %>
+        <tr>
+            <td class="cell_header" width="120px">
+                    仕入金額
+            </td>
+            <td class="cell_field" colspan="3">
+                    
+                <div id="idShiireKingakuFrom" class="left wrapTxtCodeFrom idShiireKingaku">
+                    <input type="text" id="strShiireKingakuFrom" class="txtAlphabet txtNum8" maxlength="8" 
+                     value="" />
+                    <label class="unit">円</label>
+                </div>
+                <div id="idShiireKingakuTo" class="left wrapTxtCodeTo idShiireKingaku">
+                    <label class="unit"> ～ </label>
+                    <input type="text" id="strShiireKingakuTo" class="txtAlphabet txtNum8" maxlength="8" 
+                    value="" />
+                    <label class="unit">円</label>
+                </div>
+            </td>
+        </tr>
+	<%End If %>
     </table>
 	<table width="100%">
 	<tr>
@@ -366,7 +388,8 @@ Sub asCreateHtml_Kensaku()
         <input type="hidden" id="hid1DenpyoHyoji" value=""   />
         <input type="hidden" id="strProgramKey"          value="<% cwStr(apstrProgramKey) %>" />
 	    <%'画面表示時取得値用hidden項目 %>
-	    <input type="hidden" id="hidReducedTaxStartDate"		        name="hidReducedTaxStartDate"			value="<%cwStr(apstrReducedTaxStartDate) %>"> <%'[M_ｺﾝﾄﾛｰﾙ].[軽減税率開始日] %>            
+	    <input type="hidden" id="hidReducedTaxStartDate"		        name="hidReducedTaxStartDate"			value="<%cwStr(apstrReducedTaxStartDate) %>"> <%'[M_ｺﾝﾄﾛｰﾙ].[軽減税率開始日] %>          
+	    <input type="hidden" id="hidIsDensiChoboNouhin"		            name="hidIsDensiChoboNouhin"			value="<%cwStr(apstrIsDensiChoboNouhin) %>"> <%'[M_企業修正].[電子帳簿利用区分_納品明細書] %>      
 </form>
 </div>
 

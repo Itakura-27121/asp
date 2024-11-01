@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
+'*              : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
 '************************************************************************
 
 '【デバッグモードフラグ】※food/common/const.aspで定義
@@ -89,6 +90,7 @@ Dim aplngCurrentCount           '現在のページの選択ﾌﾗｸﾞのカウント
 Dim apSelectDataCount           '選択データ出力押下時の選択ﾌﾗｸﾞのカウント
 Dim aphid1DenpyoHyoji           '1伝票表示するボタンのﾌﾗｸﾞ
 Dim apstrReducedTaxStartDate    '軽減税率開始日
+Dim apstrIsDensiChoboNouhin     '電子帳簿利用区分_納品明細書(0:利用しない 1:利用する)
 Dim apPdfOutputLoopFrom         '帳票発行時ループ回数From
 Dim apPdfOutputLoopTo           '帳票発行時ループ回数To
 Dim aplngOutputMethod               '出力形式
