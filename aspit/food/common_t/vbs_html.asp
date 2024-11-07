@@ -51,7 +51,7 @@
 '*              : Rev 23.4.26  V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 吉村
 '*              : Rev 24.8.2  V2A9-856 iOS17・Android13対応（s-1248）by 高栁
 '*              : Rev 24.7.25  V2A9-856 iOS17・Android13対応（s-1248） by 堺
-'*              : Rev 24.9.13  V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1053） by 吉村
+'*              : Rev 24.9.13  V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1332） by 吉村
 '************************************************************************
 
 'jQueryのバージョン指定用定数(vbs_const.aspから移動)
@@ -385,7 +385,7 @@ Sub csGetUseServices(ByVal vProcId, ByRef rUseChatbot, ByRef rUseFullstar, ByRef
 '*              : ByRef rChatbotId   チャットボットのID
 '*              : ByRef rFullstarId  FullstarのID
 '*  備考        :
-'*              : Rev 24.9.13  V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1053） by 吉村
+'*              : Rev 24.9.13  V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1332） by 吉村
 '************************************************************************
     Dim xobjConn
 On Error Resume Next
@@ -421,7 +421,7 @@ Sub csGetUseService(ByVal vobjConn, ByVal vProcId, ByVal vService, ByRef rFlag, 
 '*              : ByRef rFlag    指定サービスが使用可能か否か
 '*              : ByRef rId      指定サービスのID
 '*  備考        :
-'*              : Rev 24.9.13  V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1053） by 吉村
+'*              : Rev 24.9.13  V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1332） by 吉村
 '************************************************************************
     Dim xSql
     Dim xobjCommand
