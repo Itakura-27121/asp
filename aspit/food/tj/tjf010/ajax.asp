@@ -871,17 +871,23 @@ On Error Resume Next
 		xSql = xSql & "   AND H_発注コメントF.店舗CD = M_店舗仕入先選択.店舗CD "
 		xSql = xSql & "   AND H_発注コメントF.仕入先CD = M_取引設定.仕入先CD"
 		xSql = xSql & "   AND H_発注コメントF." & afGetPdfHidukeTitle() & " = 日付範囲.日付"
-		If apintSelectEigyoshoCD = 0 Then  '営業所未選択でログイン時
+		If apintSelectEigyoshoCD = 0 Then  
+			'【営業所ログイン指定無しユーザでログイン時】 かつ 【営業所セレクトボックスが無い場合】
+			'もしくは【営業所ログイン指定無しユーザでログイン時】 かつ 【営業所セレクトボックスにて「営業所設定無し」を選択した場合】
+			'もしくは【営業所ログイン指定有りユーザでログイン時】 かつ 【営業所セレクトボックスにて「営業所設定無し」を選択した場合】
 			xSql = xSql & "   AND H_発注コメントF.営業所CD = " & apintSelectEigyoshoCD
-		ElseIf apintSelectEigyoshoCD <> 9999 Then '【営業所選択してログイン時】 もしくは 【営業所未選択ログインにおいて、営業所セレクトボックスにて「全ての営業所」以外を選択した場合】
+		ElseIf apintSelectEigyoshoCD <> 9999 Then
 			If Request("EigyoshoSelector") = "" Then
-				'営業所セレクトボックス無し
+				'【営業所ログイン指定有りユーザでログイン時】 かつ 【営業所セレクトボックスが無い場合】
 				xSql = xSql & " AND H_発注コメントF.営業所CD = TMP_営業所.営業所CD "
 			Else
-				'営業所セレクトボックス有り
+				'【営業所ログイン指定無しユーザでログイン時】 かつ 【営業所セレクトボックスにて特定の営業所を選択した場合】
+				'もしくは【営業所ログイン指定有りユーザでログイン時】 かつ 【営業所セレクトボックスにて特定の営業所を選択した場合】
 				xSql = xSql & " AND H_発注コメントF.営業所CD = " & apintSelectEigyoshoCD
 			End If
 		End If
+		'【営業所ログイン指定無しユーザでログイン時】 かつ 【営業所セレクトボックスにて「全ての営業所」を選択した場合】
+		'もしくは【営業所ログイン指定有りユーザでログイン時】 かつ 【営業所セレクトボックスにて「全ての営業所」を選択した場合】は営業所の紐づけを行わない。
 
 	end if
 	
