@@ -769,7 +769,7 @@ Dim systemDate
     '過去3か月で勤怠実績データ取得
 	xSql= ""
     xSql= "SELECT TOP 1 * FROM B_勤怠実績F with(nolock) WHERE 企業CD = " & aglngKigyoCd & " and 年月日 >= '" & systemDate & "'"
-	select case cfGetSearchData(xSql,xTemp,false)
+	select case cfGetSearchData(xSql,xTemp,true)
     Case SQL_SUCCESS
             afChkKintaishimeData = true
 	Case SQL_DATA_NONE
