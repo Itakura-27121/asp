@@ -873,7 +873,7 @@ On Error Resume Next
 		xSql = xSql & "   AND H_発注コメントF." & afGetPdfHidukeTitle() & " = 日付範囲.日付"
 		If apintSelectEigyoshoCD = 0 Then  '営業所未選択でログイン時
 			xSql = xSql & "   AND H_発注コメントF.営業所CD = " & apintSelectEigyoshoCD
-		If apintSelectEigyoshoCD <> 9999 Then '【営業所選択してログイン時】 もしくは 【営業所未選択ログインにおいて、営業所セレクトボックスにて「全ての営業所」以外を選択した場合】
+		ElseIf apintSelectEigyoshoCD <> 9999 Then '【営業所選択してログイン時】 もしくは 【営業所未選択ログインにおいて、営業所セレクトボックスにて「全ての営業所」以外を選択した場合】
 			If Request("EigyoshoSelector") = "" Then
 				'営業所セレクトボックス無し
 				xSql = xSql & " AND H_発注コメントF.営業所CD = TMP_営業所.営業所CD "
