@@ -170,6 +170,12 @@ Function afUpdateKensakuData()
     Dim yIdx
 
     afUpdateKensakuData = False    '初期値でFalse
+
+    '更新対象無し
+    If UBound(xReqEigyoshoCD) - LBound(xReqEigyoshoCD) < 0 Then
+        afUpdateKensakuData = True
+        Exit Function
+    End If
     
     objConn.BeginTrans	            'トランザクション開始
     
@@ -519,18 +525,49 @@ Function afExecuteProcedure_ShimeTime_Setting()
 '*              : Rev 24.8.28 V2A9-1113 配送・締時間設定(臨時）更新時のエラー対応 (help-12231) by 川村
 '************************************************************************
     Dim xCommand
-	Dim xIdx
-    Dim xKigyoList
-    Dim xEigyoshoList
-    Dim xTenpoList
+    Dim xIdx
 
-	afExecuteProcedure_ShimeTime_Setting = False
+    Dim xIsAllKigyo
+    Dim xIsAllEigyosho
+    Dim xIsAllTenpo
+
+    Dim xKigyoCodes
+    Dim xEigyoshoCodes
+    Dim xTenpoCodes
+
+    afExecuteProcedure_ShimeTime_Setting = False
+    
+    '0（全企業、全営業所、全店舗）を含むかどうか
+    xIsAllKigyo = False
+    xIsAllEigyosho = False
+    xIsAllTenpo = False
+    
+    For xIdx = LBound(xReqKigyoCD) To Ubound(xReqKigyoCD)
+        If xReqKigyoCD(xIdx) = "0" Then
+            xIsAllKigyo = True
+            Exit For
+        End If
+    Next
+    
+    For xIdx = LBound(xReqEigyoshoCD) To Ubound(xReqEigyoshoCD)
+        If xReqEigyoshoCD(xIdx) = "0" Then
+            xIsAllEigyosho = True
+            Exit For
+        End If
+    Next
+
+    For xIdx = LBound(xReqTenpoCD) To Ubound(xReqTenpoCD)
+        If xReqTenpoCD(xIdx) = "0" Then
+            xIsAllTenpo = True
+            Exit For
+        End If
+    Next
 
     'カンマ区切りに編集
-    xKigyoList = Join(xReqKigyoCD, ",")
-    xEigyoshoList = Join(xReqEigyoshoCD, ",")
-    xTenpoList =Join(xReqTenpoCD, ",")
-	
+    xKigyoCodes = Join(xReqKigyoCD, ",")
+    xEigyoshoCodes = Join(xReqEigyoshoCD, ",")
+    xTenpoCodes = Join(xReqTenpoCD, ",")
+
 On Error Resume Next
 
 	Set xCommand = Server.CreateObject ("ADODB.Command")
@@ -550,25 +587,25 @@ On Error Resume Next
         .Parameters.Append .CreateParameter("varAspitID", 200, 1, 60, SESSION("AspitID"))	    'AspitID
         .Parameters.Append .CreateParameter("numShiiresakiCode",3,1,,aplngLogonShiiresakiCd)    '仕入先CD
         '企業CD
-        If UBound(xReqKigyoCD) + 1 > 0 Then
-            .Parameters.Append .CreateParameter("varKigyoCodes", 200, 1, Len(xKigyoList), xKigyoList)
-        Else
-            '更新対象の企業が無い場合、空文字
+        If xIsAllKigyo Then
+            '全企業を含む場合、空文字
             .Parameters.Append .CreateParameter("varKigyoCodes", 200, 1, 1, "")
+        Else
+            .Parameters.Append .CreateParameter("varKigyoCodes", 200, 1, Len(xKigyoCodes), xKigyoCodes)
         End If
         '営業所CD
-        If UBound(xReqEigyoshoCD) + 1 > 0 Then
-		    .Parameters.Append .CreateParameter("varEigyoshoCodes", 200, 1, Len(xEigyoshoList), xEigyoshoList)
-        Else
-            '更新対象の営業所が無い場合、空文字
+        If xIsAllEigyosho Then
+            '全営業所を含む場合、空文字
             .Parameters.Append .CreateParameter("varEigyoshoCodes", 200, 1, 1, "")
+        Else
+            .Parameters.Append .CreateParameter("varEigyoshoCodes", 200, 1, Len(xEigyoshoCodes), xEigyoshoCodes)
         End If
         '店舗CD 
-        If UBound(xReqTenpoCD) + 1 > 0 Then
-            .Parameters.Append .CreateParameter("varTenpoCodes", 200, 1, Len(xTenpoList), xTenpoList)
-        Else
-            '更新対象の店舗が無い場合、空文字
+        If xIsAllTenpo Then
+            '全店舗を含む場合、空文字
             .Parameters.Append .CreateParameter("varTenpoCodes", 200, 1, 1, "")
+        Else
+            .Parameters.Append .CreateParameter("varTenpoCodes", 200, 1, Len(xTenpoCodes), xTenpoCodes)
         End If
         .Parameters.Append .CreateParameter("numHaisouPatternCode",3,1,,xReqHaisoCD)        '配送パターンCD
 		'実行
