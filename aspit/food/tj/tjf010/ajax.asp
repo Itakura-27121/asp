@@ -39,6 +39,7 @@ Response.Charset = "Shift_JIS"
 '*            : Rev 24.3.21  V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 鶴丸
 '*            : Rev 24.8.27 【保守対応】受注照会のアクセス集中エラー（help-12254）  by 村山
 '*            : Rev 24.9.20  V2A9-1081 トーホー様買掛案件の追加対応2次 (s-1343)  by メーダーヴィ
+'*            : Rev 24.11.8 【保守対応】受注照会画面の発注コメントが表示されない不具合を修正（help-12756）  by 末永
 '************************************************************************
 '■定数宣言
 Const P_CON_SHITEIBI      = 0	'指定日
@@ -269,6 +270,7 @@ Function afInsertWork()
 '*              : Rev 18.2.15  No.18_004 ASPITサーバー移行に伴うプログラム改修(s-826) SQLNCLI使用停止 by tamura
 '*              : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '*              : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
+'*              : Rev 24.11.8 【保守対応】受注照会画面の発注コメントが表示されない不具合を修正（help-12756）  by 末永
 '************************************************************************
 	Dim xSql
 	Dim xDateFrom
@@ -869,13 +871,27 @@ On Error Resume Next
 		xSql = xSql & "   AND H_発注コメントF.店舗CD = M_店舗仕入先選択.店舗CD "
 		xSql = xSql & "   AND H_発注コメントF.仕入先CD = M_取引設定.仕入先CD"
 		xSql = xSql & "   AND H_発注コメントF." & afGetPdfHidukeTitle() & " = 日付範囲.日付"
-		If apintSelectEigyoshoCD <> 9999 Then
-			If Request("EigyoshoSelector") = "" Then
-				'営業所セレクトボックス無し
-				xSql = xSql & " AND H_発注コメントF.営業所CD = TMP_営業所.営業所CD "
+		
+		If Request("EigyoshoSelector") <> "" Then
+			'営業所セレクトボックス表示あり
+			If apintSelectEigyoshoCD = 0 Then
+				'営業所セレクトボックスにて「営業所設定無し」を選択
+				xSql = xSql & " AND H_発注コメントF.営業所CD = 0"
+			ElseIf apintSelectEigyoshoCD = 9999 Then
+				'営業所セレクトボックスにて「全ての営業所」を選択
+				'→営業所の紐付けは行わない
 			Else
-				'営業所セレクトボックス有り
+				'営業所セレクトボックスにて特定の営業所を選択
 				xSql = xSql & " AND H_発注コメントF.営業所CD = " & apintSelectEigyoshoCD
+			End If
+		Else
+			'営業所セレクトボックス表示無し
+			If apintSelectEigyoshoCD = 0 Then
+				'営業所ログイン指定無しユーザ
+				xSql = xSql & " AND H_発注コメントF.営業所CD = 0"
+			Else '※apintSelectEigyoshoCD = 9999 のパターンは無い
+				'営業所ログイン指定有りユーザ
+				xSql = xSql & " AND H_発注コメントF.営業所CD = TMP_営業所.営業所CD "
 			End If
 		End If
 
