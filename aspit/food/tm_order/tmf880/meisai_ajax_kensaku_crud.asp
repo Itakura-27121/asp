@@ -171,8 +171,8 @@ Function afUpdateKensakuData()
 
     afUpdateKensakuData = False    '初期値でFalse
 
-    '更新対象無し
     If UBound(xReqEigyoshoCD) - LBound(xReqEigyoshoCD) < 0 Then
+        '更新対象が無いので更新処理はしない。
         afUpdateKensakuData = True
         Exit Function
     End If
