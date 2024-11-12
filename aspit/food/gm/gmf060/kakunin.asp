@@ -21,6 +21,7 @@
 '*                : 2011/05/18 Ver 003 ASPIT請求2対応   by 木下
 '*                : Rev 13.07.17 自社管理店舗CDの追加(アイビー)   by 安田
 '*          　　　: Rev 17.9.5   No.17_020 発注締不正データ防止完全対応(s-14) by 吉村み
+'*                : Rev 24.11.08 V2A9-847 V2A9-870 勤怠締プログラム強化 by メーダーヴィ
 '************************************************************************
 %>
 <html>
@@ -42,14 +43,22 @@ history.forward();
     Dim agintReflectUpdatedFlg	  '反映更新ﾌﾗｸﾞ（0:未押下、1:押下済み、2:押下済み後、確認画面遷移済み）
     Dim aplngGyotaiCd             '画面変更前の業態CD
     Dim aplngChikuCd              '画面変更前の地区CD
+    Dim aplngFcOwnerCd            '画面変更前のFCｵｰﾅｰ企業CD
+    Dim aglngOwnerCd              '画面変更後のFCｵｰﾅｰ企業CD
     Dim apstrMessage              'メッセージ
     Dim apblnExeButtonExistFlg    '[登録・削除・更新]ボタン存在フラグ(True:存在する,False:存在しない)
     apblnExeButtonExistFlg = True
 
+    Dim aplngNengatsudoBeforeUpdate '画面変更前の締年月度
+    Dim aplngNengatsudoAfterUpdate  '画面変更後の締年月度
+
     Const P_CON_MSG_UPDATE = "以下の内容で更新しますか？"
     Const P_CON_MSG_MISHIME_HACCHU_DATA_EXIST = "該当の店舗にて未締の発注データが存在します。<br>発注を取り消すか、締め時間が過ぎてから改めて設定の変更を行ってください。"
     
-	'メイン
+    '変更前後の勤怠締年月度が異なる場合表示するメッセージ
+    Dim P_CON_MSG_KINTAI_SHIME_DATA_EXIST
+	
+    'メイン
 	call asMain
 	
 Sub asMain()
@@ -94,6 +103,12 @@ Sub asMain()
 		    'データチェック
 		    if not afKoushinChk then exit sub
             
+            '勤怠締年月度データチェック
+            if (afChkKintaishimeData) then
+                If aplngFcOwnerCd <> aglngOwnerCd then
+                    apstrMessage = P_CON_MSG_KINTAI_SHIME_DATA_EXIST
+                end if
+            else
             '「業態名称」,「地区名称」が変更されているかチェック
             If aplngGyotaiCd = CLng(Request("selGyouList")) And aplngChikuCd = CLng(Request("selTikuList")) Then
                 apstrMessage = P_CON_MSG_UPDATE
@@ -129,6 +144,7 @@ Sub asMain()
                     End If
                 End If
             End If
+            End If
             'DB接続解除
             Call cfCloseDatabase
         Else
@@ -140,7 +156,11 @@ Sub asMain()
 		<p><center><font color="red"><strong><%=apstrMessage%></strong></font></center>
 		<input type="hidden" name="hidPhase" value="1">
 		<%
-		agstrButtonname = "更新"
+        if apstrMessage = P_CON_MSG_KINTAI_SHIME_DATA_EXIST then
+            agstrButtonname = ""
+        else
+		    agstrButtonname = "更新"
+        end if
 		call asEdithtml
 	End select
 End sub
@@ -406,9 +426,11 @@ Sub asEdithtml()
         <p>
 		<table align="center" border="0" cellPadding="0" cellSpacing="2" width="340px">
 		<tr>
+            <% If agstrButtonname <> "" Then %>
 			<td align="center">
 				<input type="<%cwStr(xstrInputType)%>" value="<% = agstrButtonname %>" style="HEIGHT: 25px; WIDTH: 110px" onclick="frmKoushin.hidPhase.value=<% = Request("hidPhase") %>;frmKoushin.submit();" id="button1" name="button1"></td>
-			<td align="center">
+			<% End If %>
+            <td align="center">
 				<input type="submit" value="戻る" style="HEIGHT: 25px; WIDTH: 110px" id="button2" name="button2"></td></tr>
 		</table>
 	</form></td></tr>
@@ -517,7 +539,7 @@ function afKoushinChk()
 	afKoushinChk = true
 		
 	'データ削除チェック
-	xStr ="select 店舗CD,業態CD,地区CD from M_店舗" 
+	xStr ="select 店舗CD,業態CD,地区CD,FCｵｰﾅｰ企業CD from M_店舗 WITH(NOLOCK) " 
 	xStr = xStr & " where 企業CD = " & Session("WK_ComCD") & " and 店舗CD = " & Request("hidTenCd")
 	objRS.Open xStr,objConn
 	if objRS.EOF then
@@ -536,8 +558,95 @@ function afKoushinChk()
 	else
         aplngGyotaiCd = CLng(objRS("業態CD"))
         aplngChikuCd  = CLng(objRS("地区CD"))
+        aplngFcOwnerCd  = CLng(objRS("FCｵｰﾅｰ企業CD"))
     end if
     objRS.Close
+    afShimeNenGetsuDoChk()
+end function
+%>
+
+<%
+function afShimeNenGetsuDoChk()
+'************************************************************************
+'*  関数名　　: Sub afShimeNenGetsuDoChk() 
+'*  版数　　　: 001
+'*  機能概要　: データ更新時の締年月度チェック
+'*  引数　　　: 無し
+'*  戻り値　　: True 成功, False 失敗
+'*  備考　　　:
+'*  更新履歴　: 2024/11/07 新規作成 V2A9-870 勤怠締プログラム強化  by メーダーヴィ
+'************************************************************************
+
+	afShimeNenGetsuDoChk = true
+		
+	'更新前データチェック
+	xStr ="select 締年月度 from B_勤怠実績締F2024 WITH(NOLOCK) " 
+	xStr = xStr & " where 企業CD = " & Session("WK_ComCD") & " and FCｵｰﾅｰ企業CD = " & aplngFcOwnerCd
+    objRS.Open xStr,objConn
+	if objRS.EOF then
+		afShimeNenGetsuDoChk = false
+	else
+        aplngNengatsudoBeforeUpdate = objRS("締年月度")
+    end if
+    objRS.Close
+
+    aglngOwnerCd = Request("selOwner")			'FCｵｰﾅｰ
+	if aglngOwnerCd = "NOSELECT" or aglngOwnerCd = "" then
+		aglngOwnerCd = 0
+	end if
+
+    '更新後データチェック
+	xStr ="select 締年月度 from B_勤怠実績締F2024 WITH(NOLOCK) " 
+	xStr = xStr & " where 企業CD = " & Session("WK_ComCD") & " and FCｵｰﾅｰ企業CD = " & aglngOwnerCd
+    objRS.Open xStr,objConn
+	if objRS.EOF then
+		afShimeNenGetsuDoChk = false
+	else
+        aplngNengatsudoAfterUpdate = objRS("締年月度")
+    end if
+
+    objRS.Close
+
+    P_CON_MSG_KINTAI_SHIME_DATA_EXIST = "FC情報を変更する場合は、変更前後の勤怠締年月度を一致させる必要があります。<br>勤怠締画面から勤怠締あるいは勤怠締解除を行って、勤怠締年月度を一致させてください。<br>変更前の勤怠締年月度："+ aplngNengatsudoBeforeUpdate + "<br>変更後の勤怠締年月度："+ aplngNengatsudoAfterUpdate
+
+end function
+%>
+
+<%
+function afChkKintaishimeData()
+'************************************************************************
+'*  関数名　　: afChkKintaishimeData() 
+'*  版数　　　: 001
+'*  機能概要　: 過去3か月で勤怠実績データが存在している企業かチェック
+'*  引数　　　: 無し
+'*  戻り値　　: true:有り False:無し
+'*  備考　　　:
+'*  更新履歴　: 2024/11/07 新規作成 V2A9-870 勤怠締プログラム強化  by メーダーヴィ
+'************************************************************************
+Dim xSql
+Dim xTemp
+Dim systemDate
+
+    afChkKintaishimeData = false	'戻り値セット
+
+    'システム日付の3か月前の日付（YYYY/MM/DD）フォーマット
+    systemDate = Format(DateAdd("m",-3,now()),"yyyy/mm/dd") 
+
+    '過去3か月で勤怠実績データ取得
+	xSql= ""
+    xSql= "SELECT TOP 1 * FROM B_勤怠実績F with(nolock) WHERE 企業CD = " & Session("WK_ComCD") & " and 年月日 >= '" & systemDate & "'"
+	select case cfGetSearchData(xSql,xTemp,true)
+    Case SQL_SUCCESS
+            afChkKintaishimeData = true
+	Case SQL_DATA_NONE
+            afChkKintaishimeData =false
+            exit function
+	Case Else
+	'Dbエラー時処理
+		Call csOutputLogTxt(err.number, "afChkKintaishimeData(kakunin.asp):" & err.Description & "【SQL】" & xSql, "Error","gmf060")
+		Exit function
+	End Select
+
 end function
 %>
 
