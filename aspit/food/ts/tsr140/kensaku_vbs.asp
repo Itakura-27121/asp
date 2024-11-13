@@ -33,6 +33,8 @@ Sub asInitialize_Kensaku()
     aplngCodeMethod            = G_CON_SHITEI_METHOD_VALUE
     apdateSeisanShiireFrom     = cfFormatDateYMD(Now)
     apdateSeisanShiireTo       = cfFormatDateYMD(Now)
+    apstrShiireKingakuFrom     = ""
+    apstrShiireKingakuTo       = ""
     aplngDisplayCount          = P_CON_MAX_COUNT_DEFAULT
     apblnIsError               = False
     

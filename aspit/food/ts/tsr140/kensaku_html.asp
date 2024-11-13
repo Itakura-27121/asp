@@ -347,13 +347,13 @@ Sub asCreateHtml_Kensaku()
                     
                 <div id="idShiireKingakuFrom" class="left wrapTxtCodeFrom idShiireKingaku">
                     <input type="text" id="strShiireKingakuFrom" class="txtAlphabet txtNum8" maxlength="8" 
-                     value="" />
+                     value="<% cwStr(apstrShiireKingakuFrom) %>" />
                     <label class="unit">â~</label>
                 </div>
                 <div id="idShiireKingakuTo" class="left wrapTxtCodeTo idShiireKingaku">
                     <label class="unit"> Å` </label>
                     <input type="text" id="strShiireKingakuTo" class="txtAlphabet txtNum8" maxlength="8" 
-                    value="" />
+                    value="<% cwStr(apstrShiireKingakuTo) %>" />
                     <label class="unit">â~</label>
                 </div>
             </td>

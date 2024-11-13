@@ -67,6 +67,8 @@ Dim apstrShiiresakiName             '仕入先名
 Dim apMeishoShubetu                 '仕入先名称種別
 Dim aplngDenpyoBangou               '伝票番号
 Dim apDenpyoHakkou                  '伝票発行
+Dim apstrShiireKingakuFrom          '仕入先額(From)
+Dim apstrShiireKingakuTo            '仕入先額(To)
 Dim apblnIsError                    'エラー区分
 Dim aplngResultCode                 '結果コード
 Dim apstrWorkCreateDate             'ワーク作成日時

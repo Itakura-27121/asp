@@ -761,6 +761,19 @@ Function afInsertWork_MeisaiSearch(ByVal isDenshiNouhin)
                 xSql = xSql & " AND [d“ü“`•[].[“`•[”­s‹æ•ª] = 1"
             End If
 
+            'd“ü‹àŠzi
+            If isDenshiNouhin = 1 Then
+                ' “dq’ •ëƒf[ƒ^—˜—pŠé‹Æ‚Ìê‡
+                If apstrShiireKingakuFrom <> "" Then
+                    xSql = xSql & " AND [d“ü“`•[].[“X•Ü“`•[‹àŠz_“àÅ] >= ?"
+                    Call xParameterList.AddNumeric(apstrShiireKingakuFrom, 8, 0)    'd“ü‹àŠzFrom, numeric(8, 0)
+                End If
+                If apstrShiireKingakuTo <> "" Then
+                    xSql = xSql & " AND [d“ü“`•[].[“X•Ü“`•[‹àŠz_“àÅ] <= ?"
+                    Call xParameterList.AddNumeric(apstrShiireKingakuTo, 8, 0)      'd“ü‹àŠzTo, numeric(8, 0)
+                End If
+            End If
+
         End If
 
         If xTargetTable = P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE Then
@@ -1212,6 +1225,16 @@ Function afInsertWork_MeisaiSearch_DeshiChobo()
             Call xParameterList.AddVarchar(apdateSeisanShiireFrom, 19)  '¸Zd“ü“ú, varchar(19)
             Call xParameterList.AddVarchar(apdateSeisanShiireTo, 19)    '¸Zd“ü“ú, varchar(19)
 
+            'd“ü‹àŠzi
+            If apstrShiireKingakuFrom <> "" Then
+                xSql = xSql & " AND [d“ü“`•[].[“X•Ü“`•[‹àŠz_“àÅ] >= ?"
+                Call xParameterList.AddNumeric(apstrShiireKingakuFrom, 8, 0)    'd“ü‹àŠzFrom, numeric(8, 0)
+            End If
+            If apstrShiireKingakuTo <> "" Then
+                xSql = xSql & " AND [d“ü“`•[].[“X•Ü“`•[‹àŠz_“àÅ] <= ?"
+                Call xParameterList.AddNumeric(apstrShiireKingakuTo, 8, 0)      'd“ü‹àŠzTo, numeric(8, 0)
+            End If
+
         End If
         
         'ŒyŒ¸Å—¦Œã‚Ìƒf[ƒ^‚Ì‚İæ“¾
@@ -1650,6 +1673,19 @@ Function afInsertWork4Denpyo_MeisaiSearch(ByVal isDenshiNouhin)
             xSql = xSql & " AND [d“ü“`•[].[“`•[”­s‹æ•ª] = 1"
         End If
 
+        'd“ü‹àŠzi
+        If isDenshiNouhin = 1 Then
+            ' “dq’ •ëƒf[ƒ^—˜—pŠé‹Æ‚Ìê‡
+            If apstrShiireKingakuFrom <> "" Then
+                xSql = xSql & " AND [d“ü“`•[].[“X•Ü“`•[‹àŠz_“àÅ] >= ?"
+                Call xParameterList.AddNumeric(apstrShiireKingakuFrom, 8, 0)    'd“ü‹àŠzFrom, numeric(8, 0)
+            End If
+            If apstrShiireKingakuTo <> "" Then
+                xSql = xSql & " AND [d“ü“`•[].[“X•Ü“`•[‹àŠz_“àÅ] <= ?"
+                Call xParameterList.AddNumeric(apstrShiireKingakuTo, 8, 0)      'd“ü‹àŠzTo, numeric(8, 0)
+            End If
+        End If
+
     End If
 
     xSql = xSql & "   AND [d“ü“`•[].[¸Zd“ü“ú] >= LEFT(dbo.fn_GetGetsudoHanni2(LEFT(M_ºİÄÛ°Ù.ŒyŒ¸Å—¦ŠJn“ú, 7),[M_Šé‹Æd“üæ].[’÷“ú],1), 10) "
@@ -2086,6 +2122,16 @@ Function afInsertWork4Denpyo_MeisaiSearch_DeshiChobo()
         xSql = xSql & "   AND [d“ü“`•[].¸Zd“ü“ú BETWEEN ? AND ? "
         Call xParameterList.AddVarchar(apdateSeisanShiireFrom, 19)  '¸Zd“ü“ú, varchar(19)
         Call xParameterList.AddVarchar(apdateSeisanShiireTo, 19)    '¸Zd“ü“ú, varchar(19)
+
+        'd“ü‹àŠzi
+        If apstrShiireKingakuFrom <> "" Then
+            xSql = xSql & " AND [d“ü“`•[].[“X•Ü“`•[‹àŠz_“àÅ] >= ?"
+            Call xParameterList.AddNumeric(apstrShiireKingakuFrom, 8, 0)    'd“ü‹àŠzFrom, numeric(8, 0)
+        End If
+        If apstrShiireKingakuTo <> "" Then
+            xSql = xSql & " AND [d“ü“`•[].[“X•Ü“`•[‹àŠz_“àÅ] <= ?"
+            Call xParameterList.AddNumeric(apstrShiireKingakuTo, 8, 0)      'd“ü‹àŠzTo, numeric(8, 0)
+        End If
 
     End If
 

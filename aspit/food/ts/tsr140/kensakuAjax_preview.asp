@@ -50,6 +50,8 @@ Response.Clear()
     apstrShiiresakiName              = apRequestDataMap.GetStr("selShiiresakiName")
     apMeishoShubetu                  = apRequestDataMap.GetStr("MeishoShubetu")
     apDenpyoHakkou                   = apRequestDataMap.GetStr("DenpyoHakkou")
+    apstrShiireKingakuFrom           = apRequestDataMap.GetStr("strShiireKingakuFrom")
+    apstrShiireKingakuTo             = apRequestDataMap.GetStr("strShiireKingakuTo")
     apstrPdfName(0)                  = ""
     apstrPdfName(1)                  = ""
     apstrPdfName(2)                  = ""
@@ -296,7 +298,7 @@ Sub asAjaxMain()
     Next
     
     
-    If apstrIsDensiChoboNouhin = P_CON_DENSI_CHOBO_NOUHIN Then
+    If apstrIsDensiChoboNouhin Then
         ' 納品明細書の電子帳簿保存を利用する企業の場合
         For xTargetTable = apPdfOutputLoopFrom To apPdfOutputLoopTo
             Dim xSubQuery
@@ -309,7 +311,9 @@ Sub asAjaxMain()
                 ' サブクエリを作成
                 xSubQuery = afGetSubQuery_ForPrc(xTable)
                 ' ストアドプロシージャ実行
-                'afExecProcedure(xSubQuery)
+                If Not afExecProcedure(xSubQuery) Then
+                    Exit Sub
+                End If
             End If
         Next
     End If
@@ -462,18 +466,16 @@ Function afGetSubQuery_ForPrc(ByVal vTableName)
     Dim xSql
 
     xSql = ""
-    xSql = xSql & " SELECT"
+    xSql = xSql & " SELECT DISTINCT"
     xSql = xSql & "  企業CD"
     xSql = xSql & " ,伝票番号 AS 企業伝票番号"
-    xSql = xSql & " FROM [vTableName] AS SVS_納品明細書 WITH(NOLOCK)"
+    xSql = xSql & " FROM [" & vTableName & "] AS SVS_納品明細書 WITH(NOLOCK)"
     xSql = xSql & " WHERE [SVS_納品明細書].[SESSIONID] = '" & Session.SessionID & "'"
     xSql = xSql & " AND [SVS_納品明細書].[作成日時] = '" & apstrWorkCreateDate & "'"
     xSql = xSql & " AND [SVS_納品明細書].[サーバー名] = '" & apstrServerName & "'"
     If apstrSourceId <> "" Then
         xSql = xSql & " AND [SVS_納品明細書].[選択ﾌﾗｸﾞ] = 1"
     End If
-    xSql = xSql & " ORDER BY"
-    xSql = xSql & " [伝票番号]"
 
     afGetSubQuery_ForPrc = xSql
     
@@ -488,8 +490,15 @@ Function afExecProcedure(ByVal vSubQuery)
 '*  備考        : 
 '*  更新履歴    : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
 '************************************************************************
-   
+Dim apobjCommand
+Dim xErrorCd
+Dim apstrMessage
+Dim xSysDate
+
     afExecProcedure = False
+
+    xSysDate = cfSetdatetime()
+
     'ｵﾌﾞｼﾞｪｸﾄ生成
     Set apobjCommand = Server.CreateObject ("ADODB.Command")
     
@@ -505,7 +514,7 @@ Function afExecProcedure(ByVal vSubQuery)
         .CommandText = "PS_電子帳簿データ_納品明細書_企業"
         'ﾊﾟﾗﾒｰﾀ設定
         .Parameters.Append .CreateParameter("R_value",3,4)                                '戻り値
-        .Parameters.Append .CreateParameter("createDateTime",200,1,19,cfSetDatetime())    '作成日時
+        .Parameters.Append .CreateParameter("createDateTime",200,1,19,xSysDate)           '作成日時
         .Parameters.Append .CreateParameter("userID",200,1,8,apstrLogonUserId)            'ﾕｰｻﾞID
         .Parameters.Append .CreateParameter("subQuery",200,1,255,vSubQuery)               'サブクエリ
 
@@ -518,16 +527,23 @@ Function afExecProcedure(ByVal vSubQuery)
         Else
             xErrorCd = .Parameters("R_Value").Value
         End If
+        If xErrorCd = 2 Then
+            Call csWriteDebugLog("afExecProcedure(kensakuAjax_preview.asp)", "S_電子帳簿データ_納品明細書_企業 登録済み")
+            Set apobjCommand = Nothing
+            afExecProcedure = True
+            Exit Function
+        End If
         If xErrorCd <> 0 Then
             apstrMessage = MSG_ERR001
-            Call csOutputLogTxt(Err.Number, "afExecProcedure(kensakuAjax_preview.asp)" & Err.Description, "Error", apstrLogName)
-            Set xCommand = Nothing
+            Call csInsErrLog(1,err.Description)
+            Set apobjCommand = Nothing
+            afExecProcedure = False
             Exit Function
         End If
         
     End With
     
-    Set xCommand = Nothing
+    Set apobjCommand = Nothing
     
     afExecProcedure = True
     
