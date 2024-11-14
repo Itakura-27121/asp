@@ -931,7 +931,7 @@ Function afInsertWork_MeisaiSearch_DeshiChobo()
         Else
             xSql = xSql & ",[M_企業仕入先].[仕入先略称]"
         End If
-        xSql = xSql & ",[仕入伝票].[仕入先営業所CD]"
+        xSql = xSql & ",[仕入伝票].[営業所CD]"
         xSql = xSql & ",ISNULL([営業所名称],'') AS 営業所名称"
         xSql = xSql & ",[精算仕入日]"
         xSql = xSql & ",ISNULL([発注日],'') AS 発注日"
@@ -1126,7 +1126,7 @@ Function afInsertWork_MeisaiSearch_DeshiChobo()
         xSql = xSql & " ON [M_仕入先].[仕入先CD] = [仕入伝票].[仕入先CD]"
         xSql = xSql & " LEFT JOIN [M_仕入先営業所] WITH(NOLOCK)"
         xSql = xSql & " ON [M_仕入先営業所].[仕入先CD] = [仕入伝票].[仕入先CD]"
-        xSql = xSql & " AND [M_仕入先営業所].[営業所CD] = [仕入伝票].[仕入先営業所CD]"
+        xSql = xSql & " AND [M_仕入先営業所].[営業所CD] = [仕入伝票].[営業所CD]"
         xSql = xSql & " LEFT LOOP JOIN [M_業者企業食材] WITH(NOLOCK)" 
         xSql = xSql & " ON [M_業者企業食材].[企業CD] = [仕入伝票].[企業CD]"
         xSql = xSql & " AND [M_業者企業食材].[業者CD] = [仕入伝票].[仕入先CD]"
@@ -1847,7 +1847,7 @@ Function afInsertWork4Denpyo_MeisaiSearch_DeshiChobo()
     Else
         xSql = xSql & ",[M_企業仕入先].[仕入先略称]"
     End If
-    xSql = xSql & ",[仕入伝票].[仕入先営業所CD]"
+    xSql = xSql & ",[仕入伝票].[営業所CD]"
     xSql = xSql & ",ISNULL([営業所名称],'') AS 営業所名称"
     xSql = xSql & ",[仕入伝票].[科目CD]"
     xSql = xSql & ",ISNULL([M_科目].[科目名称],'') AS 科目名称"
@@ -2027,7 +2027,7 @@ Function afInsertWork4Denpyo_MeisaiSearch_DeshiChobo()
     xSql = xSql & " ON [M_仕入先].[仕入先CD] = [仕入伝票].[仕入先CD]"
     xSql = xSql & "LEFT JOIN [M_仕入先営業所] WITH(NOLOCK)"
     xSql = xSql & " ON [M_仕入先営業所].[仕入先CD] = [仕入伝票].[仕入先CD]"
-    xSql = xSql & " AND [M_仕入先営業所].[営業所CD] = [仕入伝票].[仕入先営業所CD]"
+    xSql = xSql & " AND [M_仕入先営業所].[営業所CD] = [仕入伝票].[営業所CD]"
     xSql = xSql & "LEFT JOIN [M_科目] WITH(NOLOCK)"
     xSql = xSql & " ON [M_科目].[科目CD] = [仕入伝票].[科目CD]"
     xSql = xSql & " AND [M_科目].[企業CD] = [仕入伝票].[企業CD]"
