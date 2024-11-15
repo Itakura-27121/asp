@@ -15,6 +15,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '*              : Rev 24.4.5 V2A9-1037 Fullstar 、チャットBOT埋め込み対応の件(help-11339) by 阿部
 '*              : Rev 24.9.19 V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1332） by 白水
+'*              : Rev 24.11.15 V2A9-1056 売掛照合と買掛照合のPHP化対応（s-1333） by 高柳
 '************************************************************************
 
 
@@ -32,6 +33,7 @@ Sub asCreateJavascriptHtml_Kensaku()
 '*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '*              : Rev 24.4.5 V2A9-1037 Fullstar 、チャットBOT埋め込み対応の件(help-11339) by 阿部
 '*              : Rev 24.9.19 V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1332） by 白水
+'*              : Rev 24.11.15 V2A9-1056 売掛照合と買掛照合のPHP化対応（s-1333） by 高柳
 '************************************************************************
     
     '-----------------------------------------------------------------------------------
@@ -161,7 +163,12 @@ $(function(){
             break;
 
         case "imgCmdUrikake":    <%' 『売掛照合』（ボタン） '%>
-            location.href="../../../food/gu/guf010/default.asp";
+            let xUrl
+            xUrl="<%=LOAD_MAPPATH_2%>/food/urikake/tuf010";
+            if(isChoai){
+                xUrl=xUrl+"?isChoai=1";
+            }
+            location.href=xUrl
             break;
 
         case "imgCmdTorihikiSettingMaster":    <%' 『取引設定マスタ』（ボタン） '%>
