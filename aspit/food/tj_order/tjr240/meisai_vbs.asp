@@ -489,6 +489,7 @@ Function afInsertWork_MeisaiSearch()
 '*              : Rev 23.4.24  【保守対応】V2A9-673 タイムアウトエラー（受注予定照会）対応(help-9386) by 末永
 '*              : Rev 23.4.28 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '*              : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
+'*              : Rev 24.11.18 【保守対応】V2A9-1164 受注予定照会のタイムアウトエラー対応(help-12824) by 末永
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -624,7 +625,12 @@ Function afInsertWork_MeisaiSearch()
 	xSql = xSql & " ,IsNull([M_仕入先営業所設定].[営業所CD],0) AS 営業所CD"
 	xSql = xSql & " FROM [M_店舗仕入先選択] WITH(NOLOCK)"
 	
-	xSql = xSql & " LEFT JOIN [M_仕入先営業所設定] WITH(NOLOCK)"
+	If InStr(P_CON_USE_LOOPJOIN_SHIIRESAKICD, "," & aplngLogonShiiresakiCd & ",") > 0 Then
+		xSql = xSql & " LEFT LOOP JOIN [M_仕入先営業所設定] WITH(NOLOCK)"
+	Else
+		xSql = xSql & " LEFT JOIN [M_仕入先営業所設定] WITH(NOLOCK)"
+	End If
+	
 	xSql = xSql & " ON [M_仕入先営業所設定].[企業CD] = [M_店舗仕入先選択].[企業CD]"
 	xSql = xSql & " AND [M_仕入先営業所設定].[店舗CD] = [M_店舗仕入先選択].[店舗CD]"
 	xSql = xSql & " AND [M_仕入先営業所設定].[仕入先CD] = [M_店舗仕入先選択].[仕入先CD]"
