@@ -625,7 +625,12 @@ Function afInsertWork_MeisaiSearch()
 	xSql = xSql & " ,IsNull([M_仕入先営業所設定].[営業所CD],0) AS 営業所CD"
 	xSql = xSql & " FROM [M_店舗仕入先選択] WITH(NOLOCK)"
 	
-	xSql = xSql & " LEFT LOOP JOIN [M_仕入先営業所設定] WITH(NOLOCK)"
+	If aplngLogonShiiresakiCd = P_CON_USE_LOOPJOIN_SHIIRESAKICD Then
+		xSql = xSql & " LEFT LOOP JOIN [M_仕入先営業所設定] WITH(NOLOCK)"
+	Else
+		xSql = xSql & " LEFT JOIN [M_仕入先営業所設定] WITH(NOLOCK)"
+	End If
+	
 	xSql = xSql & " ON [M_仕入先営業所設定].[企業CD] = [M_店舗仕入先選択].[企業CD]"
 	xSql = xSql & " AND [M_仕入先営業所設定].[店舗CD] = [M_店舗仕入先選択].[店舗CD]"
 	xSql = xSql & " AND [M_仕入先営業所設定].[仕入先CD] = [M_店舗仕入先選択].[仕入先CD]"
