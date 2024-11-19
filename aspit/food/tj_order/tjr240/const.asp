@@ -163,6 +163,6 @@ Dim apExistTohoOrderingGroupUseFlg
 
 'y•ÛŽç‘Î‰ž—pz	
 '‘ÎÛ‚ÌŽd“üæ‚É‚Â‚¢‚ÄALOOPJOIN‚ð—˜—p‚µ‚½ƒNƒGƒŠ‚ðŽÀs‚·‚é ¦•ÛŽçŽb’è‘Î‰ž‚Ì‚½‚ßAP‹v‘Î‰žŒã‚Í‚±‚Ì‘Î‰ž‚ðŽæ‚è‚â‚ß‚é‚±‚Æ
-Const P_CON_USE_LOOPJOIN_SHIIRESAKICD = 8103544
+Const P_CON_USE_LOOPJOIN_SHIIRESAKICD = ",8103544,99900000,"
 
 %>
