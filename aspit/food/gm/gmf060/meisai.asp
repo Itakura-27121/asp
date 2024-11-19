@@ -113,6 +113,7 @@
 	dim agintShinseiChk			'--- 申請あり/なし（0:なし、1:あり）
     dim agstrJidoToroku         ' お知らせテーブルへ自動登録する/しない
     dim agintReflectUpdatedFlg	'--- 反映更新ﾌﾗｸﾞ（0:未押下、1:押下済み、2:押下済み後、確認画面遷移済み）
+    dim apblnKintaiJissekiFlg   '勤怠実績データあるか確認フラグ
 	'メイン
 	call asMain
 	
@@ -252,9 +253,11 @@ sub asMain()
 	select Case agintPhase
 	Case 0
 	'明細表示
+        if not afChkKintaiJissekiData then exit sub
 		call asGetMeisai
 	Case 1
 	'更新キャンセル時表示
+        if not afChkKintaiJissekiData then exit sub
 		call asMeisaiHTML
 	Case 2,3,4
 	'新規登録,登録キャンセル時時表示,複写登録
@@ -747,9 +750,9 @@ end function
 %>
 
 <%
-function afChkKintaishimeData()
+function afChkKintaiJissekiData()
 '************************************************************************
-'*  関数名　　: afChkKintaishimeData() 
+'*  関数名　　: afChkKintaiJissekiData() 
 '*  版数　　　: 001
 '*  機能概要　: 過去3か月で勤怠実績データが存在している企業かチェック
 '*  引数　　　: 無し
@@ -761,7 +764,7 @@ Dim xSql
 Dim xTemp
 Dim systemDate
 
-    afChkKintaishimeData = false	'戻り値セット
+    afChkKintaiJissekiData = false	'戻り値セット
 
     'システム日付の3か月前の日付（YYYY/MM/DD）フォーマット
     systemDate = Format(DateAdd("m",-3,now()),"yyyy/mm/dd") 
@@ -771,13 +774,14 @@ Dim systemDate
     xSql= "SELECT TOP 1 * FROM B_勤怠実績F with(nolock) WHERE 企業CD = " & aglngKigyoCd & " and 年月日 >= '" & systemDate & "'"
 	select case cfGetSearchData(xSql,xTemp,true)
     Case SQL_SUCCESS
-            afChkKintaishimeData = true
+            apblnKintaiJissekiFlg = true
+            afChkKintaiJissekiData = true
 	Case SQL_DATA_NONE
-            afChkKintaishimeData =false
-            exit function
+            apblnKintaiJissekiFlg = false
+            afChkKintaiJissekiData =true
 	Case Else
 	'Dbエラー時処理
-		Call csOutputLogTxt(err.number, "afChkKintaishimeData(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error","gmf060")
+		Call csOutputLogTxt(err.number, "afChkKintaiJissekiData(meisai.asp):" & err.Description & "【SQL】" & xSql, "Error","gmf060")
 		Exit function
 	End Select
 
@@ -1384,7 +1388,7 @@ Dim TenpoKanaSinClor
 			</select>
 			<input type="hidden" name="hidFcKbnNm">
                     
-            <% if (afChkKintaishimeData) then %>
+            <% if (apblnKintaiJissekiFlg) then %>
             <div>    
                 <span style="color:red"><br>※FC情報を変更する場合は、変更前後の勤怠締年月度が
                 <br> 一致している場合のみ更新可能です。</span>
