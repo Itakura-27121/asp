@@ -50,6 +50,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.10.2  No.19_024  納品明細書の検索項目追加2(s-1003) (2次フェーズ) by 藤本
 '*              : Rev 20.1.29  No.34 店舗価格、本部価格の表示の改修（s-1014）
 '*              : Rev 23.4.28  V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*              : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
 '************************************************************************
 	'■定数宣言
 	'伝票名
@@ -286,6 +287,7 @@ Sub asMeisai_Search_ajaxMain()
 '*              : Rev 17.4.3  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) by 力久
 '*              : Rev 19.7.10  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 19.10.2  No.19_024  納品明細書の検索項目追加2(s-1003) (2次フェーズ) by 藤本
+'*              : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
 '************************************************************************
 Dim xIdx
 Dim xTempShiiresakiCd   '仕入先CD
@@ -322,8 +324,19 @@ Dim xTempArray()
         End If
     
         '---ワークの作成
-        If Not afInsertWorkData(xShiiresakiHacchuKubun, xintOutputForm) Then
-           Exit Sub
+        If afExistsDenshiChobo(xShiiresakiHacchuKubun, xintOutputForm) And apintAjaxShoriMode <> P_CON_AJAX_PUBLISH_MODE Then
+            'J_電子帳簿データHF_納品明細書_企業にデータが存在する場合
+            '旧フォーマット→S_入出荷予定伝票・S_売上伝票からデータ取得
+            '新フォーマット→J_電子帳簿データ_納品明細書_企業からデータ取得
+            If Not afInsertWorkData(xShiiresakiHacchuKubun, xintOutputForm, 1) Then
+               Exit Sub
+            End If
+        Else
+            'J_電子帳簿データHF_納品明細書_企業にデータが存在しない場合
+            '旧・新フォーマット→S_入出荷予定伝票・S_売上伝票からデータ取得
+            If Not afInsertWorkData(xShiiresakiHacchuKubun, xintOutputForm, 0) Then
+               Exit Sub
+            End If
         End If
 
         If aplngUriagebiSearchMode <> P_CON_URIAGEBI_SEARCH_MODE_BEFORE_REDUCE Then
@@ -547,6 +560,23 @@ Dim xTempArray()
 	    if PG_KANSHI="ON" then
 		    call cfSrchWriteLog(false,apstrWkCreateTime)
 	    end if
+        
+        '--J_電子帳簿データHF_納品明細書_仕入先・J_電子帳簿データMF_納品明細書_仕入先を登録する
+        If apDenshiChoboFlg Then
+            'サブクエリの取得
+            For xTargetTable = apPdfOutputLoopFrom To apPdfOutputLoopTo
+                If xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Then
+                    xSubQuery = afGetSubQuery_ForPrc(xTable)
+                    Exit For
+                End If
+            Next
+      
+            'PJ_電子帳簿データ_納品明細書_仕入先を呼び出し
+            If Not afExecProcedure(xSubQuery) Then
+                Exit Sub
+            End If
+
+        End If
         
         '--伝票発行情報を更新する
         '▼▼トランザクション開始▼▼
@@ -995,7 +1025,101 @@ Function afCreateSQL_Meisai_FourDenpyo()
 
 End Function
 
+    
+'******
+'*----- 帳票出力
+'******
 
+Function afGetSubQuery_ForPrc(ByVal vTableName)
+'************************************************************************
+'*  関数名      : Function afGetSubQuery_ForPrc()
+'*  機能概要    : サブクエリ構築
+'*  引数        : vTableName : 取得対象テーブル名
+'*  戻り値      : サブクエリ
+'*  備考        : 
+'*  更新履歴    : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
+'************************************************************************
+    Dim xSql
+
+    xSql = ""
+    xSql = xSql & " SELECT DISTINCT"
+    xSql = xSql & "  企業CD"
+    xSql = xSql & " ,伝票番号 AS 企業伝票番号"
+    xSql = xSql & " FROM [" & vTableName & "] AS TMP_納品明細書 WITH(NOLOCK)"
+    xSql = xSql & " WHERE [TMP_納品明細書].[SESSIONID] = '" & Session.SessionID & "'"
+    xSql = xSql & " AND [TMP_納品明細書].[作成日時] = '" & apstrWorkCreateDate & "'"
+    xSql = xSql & " AND [TMP_納品明細書].[サーバー名] = '" & apstrServerName & "'"
+    If apintAjaxShoriMode <> P_CON_AJAX_PUBLISH_MODE And apintAjaxShoriMode <> P_CON_AJAX_PUBLISH_FROM_URIAGEDENPYO Then
+        xSql = xSql & " AND [TMP_納品明細書].[選択ﾌﾗｸﾞ] = 1"
+    End If
+
+    afGetSubQuery_ForPrc = xSql
+    
+End Function
+
+Function afExecProcedure(Byval vSubQuery)
+'************************************************************************
+'*  関数名　　  : Function afExecProcedure(xSubQuery, vGetTable)
+'*  機能概要　  : PJ_電子帳簿データ_納品明細書_仕入先を呼び出す
+'*  引数　　　  : Byval vSubQuery    : サブクエリ
+'*  戻り値      : True:成功 False:失敗
+'*  備考　　　  :
+'*  更新履歴    : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
+'************************************************************************
+Dim apobjCommand
+Dim xErrorCd
+Dim apstrMessage
+Dim xSysDate
+
+    afExecProcedure = False
+
+    xSysDate = cfSetdatetime()
+
+    'ｵﾌﾞｼﾞｪｸﾄ生成
+    Set apobjCommand = Server.CreateObject ("ADODB.Command")
+
+    'J_電子帳簿データHF_納品明細書_仕入先・J_電子帳簿データMF_納品明細書_仕入先 登録処理
+    With apobjCommand
+        'ｺﾈｸﾄ
+        Set .ActiveConnection = objConn
+        'TimeOut時間の設定
+        .CommandTimeout = SQL_TIMEOUT
+        'ｺﾏﾝﾄﾞﾀｲﾌﾟをｽﾄｱﾄﾞに設定
+        .CommandType = 4
+        'ｽﾄｱﾄﾞ名を設定
+        .CommandText = ""
+        'ﾊﾟﾗﾒｰﾀ設定
+        .Parameters.Append .CreateParameter("R_value",3,4)                         '戻り値
+        .Parameters.Append .CreateParameter("createDateTime",200,1,19,xSysDate)    '作成日時
+        .Parameters.Append .CreateParameter("userID",200,1,8,apstrLogonUserId)     'ﾕｰｻﾞID
+        .Parameters.Append .CreateParameter("subQuery",200,1,255,vSubQuery)        'サブクエリ
+        .Parameters.Append .CreateParameter("getTable",3,1,,)                      '取得テーブル（0:S_売上伝票、1:S_入出荷予定伝票）
+
+        '実行
+        .Execute
+
+        'ｴﾗｰｺｰﾄﾞｾｯﾄ
+        If .Parameters("R_Value").Value = "" Then
+            xErrorCd = 99
+        Else
+            xErrorCd = .Parameters("R_Value").Value
+        End If
+
+        If xErrorCd <> 0 Then
+            apstrMessage = MSG_ERR001
+            Call csInsErrLog(1,err.Description)
+            Set apobjCommand = Nothing
+            afExecProcedure = False
+            Exit Function
+        End If
+        
+    End With
+    
+    Set apobjCommand = Nothing
+    
+    afExecProcedure = True
+        
+End Function
 
 
 '******

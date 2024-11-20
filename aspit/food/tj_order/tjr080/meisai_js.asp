@@ -18,6 +18,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*              : Rev 23.4.28  V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '*              : Rev 24.04.05 V2A9-1037 Fullstar 、チャットBOT埋め込み対応の件(help-11339) by 阿部
 '*              : Rev 24.9.19  V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1332） by 白水
+'*              : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -280,6 +281,7 @@ function afGetYoubi_To(){
 '*	引数        : 無し
 '*	備考        : true:チェックOK、false:チェックNG
 '*  更新履歴    : Rev 14.2.17 新規作成 by森川
+'*              : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
 '************************************************************************
 %>
 function asCheckInput(){
@@ -342,6 +344,33 @@ function asCheckInput(){
 		return false;
 	}
 	
+	//◆出荷金額
+	if ($("#binaDenshiChoboFlg").val()){
+		let $xKingakuFrom = $("#strSyukkaKingakuFrom");
+		let $xKingakuTo = $("#strSyukkaKingakuTo");
+		if ($xKingakuFrom.val() != ""){
+			//全角文字から半角文字へ変換
+			cfConvertToHankaku_jQueryObj($xKingakuFrom);
+			//数値チェック
+			if (!cfValidateIsNumeric_jQueryObj($xKingakuFrom, '出荷金額(From)')){
+				return false;
+			}
+		}
+		if ($xKingakuTo.val() != ""){
+			//全角文字から半角文字へ変換
+			cfConvertToHankaku_jQueryObj($xKingakuTo);
+			//数値チェック
+			if (!cfValidateIsNumeric_jQueryObj($xKingakuTo, '出荷金額(To)')){
+				return false;
+			}
+		}
+		if ($xKingakuFrom.val() != "" && $xKingakuTo.val() != ""){
+			//数値大小比較チェック
+			if (!cfValidateNumCompare_jQueryObj($xKingakuFrom, $xKingakuTo, '出荷金額')){
+				return false;
+			}
+		}
+	}
 	
 }
 

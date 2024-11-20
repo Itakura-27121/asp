@@ -21,6 +21,7 @@ Sub asInitialize_Meisai()
 '*              : Rev 19.9.11  No.19_024  納品明細書の検索項目追加2(s-1003) by 藤本
 '*              : Rev 23.4.28 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '*              : Rev 24.1.11 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 森口
+'*              : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -116,6 +117,15 @@ Sub asInitialize_Meisai()
 	
 	If Not afGetSpecialLbl(P_CON_LABEL_TYPE_URIAGEBI, apstrUriagebi) Then
 	    apintDefault_ErrCd = P_CON_ERROR_CODE_ERROR_ELSE
+	    Exit Sub
+	End If
+	
+	'--------------------------------------------------
+	'【TJR080】電子帳簿保存利用仕入先判定ﾌﾗｸﾞの取得
+	'--------------------------------------------------
+	
+	If Not selectExistDenshiChoboFlg() Then
+	    apintDefault_ErrCd = P_CON_ERROR_CODE_SHIIRESAKI_NONE
 	    Exit Sub
 	End If
 

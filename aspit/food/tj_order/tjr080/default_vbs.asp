@@ -251,4 +251,37 @@ Function selectExistHacchuGroupFlg()
 	Set xParameterList = Nothing
 
 End Function
+
+Function selectExistDenshiChoboFlg()
+    '************************************************************************
+    '*  関数名      : Function selectExistDenshiChoboFlg()
+    '*  機能概要    : 電子帳簿保存利用仕入先であるかどうか判定
+    '*  引数        : なし
+	'*  戻り値      : True/False
+    '*  備考        : なし
+	'*  更新履歴    : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
+    '************************************************************************
+	Dim xSql
+	Dim xParameterList
+    Dim rListTbl()
+    Dim rListCnt
+    selectExistDenshiChoboFlg = False
+	Set xParameterList = New ParameterList
+	
+	xSql = "SELECT"
+	xSql = xSql & " [M_仕入先].[電子帳簿利用区分_納品明細書]"
+	xSql = xSql & " FROM [M_仕入先] WITH(NOLOCK)" 
+	xSql = xSql & " WHERE [M_仕入先].[仕入先CD] = ?"
+	Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)			'仕入先CD:Numeric(8, 0)
+	
+	Select Case cfMkArraySearchData_Param(xSql, xParameterList, rListCnt, rListTbl, "selectExistDenshiChoboFlg(meisai_vbs.asp)", apstrLogName, apblnConst_DebugMode)
+	Case SQL_SUCCESS
+		'SQL_SUCCESS
+	    apDenshiChoboFlg = rListTbl(0, 0)
+		selectExistDenshiChoboFlg = True
+	Case Else
+	End Select
+	Set xParameterList = Nothing
+
+End Function
 %>
