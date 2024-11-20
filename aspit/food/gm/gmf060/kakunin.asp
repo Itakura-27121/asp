@@ -586,15 +586,15 @@ function afChkKintaishimeData()
 '*  備考　　　:
 '*  更新履歴　: 2024/11/07 新規作成 V2A9-870 勤怠締プログラム強化  by メーダーヴィ
 '************************************************************************
-Dim aglngCntBeforeUpdate
-Dim agstrShimeDataBeforeUpdate()
-Dim aglngCntAfterUpdate
-Dim agstrShimeDataAfterUpdate()
-Dim agblnResultFlg
-Dim aplngNengatsudoBeforeUpdateShain '社員画面変更前の締年月度
-Dim aplngNengatsudoAfterUpdateShain  '社員画面変更後の締年月度
-Dim aplngNengatsudoBeforeUpdateBaito 'PA画面変更前の締年月度
-Dim aplngNengatsudoAfterUpdateBaito  'PA画面変更後の締年月度
+Dim xCntBeforeUpdate
+Dim xShimeDataBeforeUpdate()
+Dim xCntAfterUpdate
+Dim xShimeDataAfterUpdate()
+Dim xResultFlg
+Dim xNengatsudoBeforeUpdateShain '社員画面変更前の締年月度
+Dim xNengatsudoAfterUpdateShain  '社員画面変更後の締年月度
+Dim xNengatsudoBeforeUpdatePA    'PA画面変更前の締年月度
+Dim xNengatsudoAfterUpdatePA     'PA画面変更後の締年月度
 
 	afChkKintaishimeData = false
 		
@@ -602,26 +602,26 @@ Dim aplngNengatsudoAfterUpdateBaito  'PA画面変更後の締年月度
 	xStr ="select 従業員区分,締年月度 from B_勤怠実績締F2024 WITH(NOLOCK) " 
 	xStr = xStr & " where 企業CD = " & Session("WK_ComCD") & " and FCｵｰﾅｰ企業CD = " & aplngBeforeFcOwnerCd
     xStr = xStr & " ORDER BY 従業員区分"
-    agblnResultFlg = cfMkArraySearchData(xStr,aglngCntBeforeUpdate,agstrShimeDataBeforeUpdate,true)
-    select case agblnResultFlg
+    xResultFlg = cfMkArraySearchData(xStr,xCntBeforeUpdate,xShimeDataBeforeUpdate,true)
+    select case xResultFlg
     case SQL_SUCCESS
-        if aglngCntBeforeUpdate = 1 then
-            if CLng(agstrShimeDataBeforeUpdate(0,0)) = 0 then
-                aplngNengatsudoBeforeUpdateShain = agstrShimeDataBeforeUpdate(1,0)
-                aplngNengatsudoBeforeUpdateBaito = ""
+        if xCntBeforeUpdate = 1 then
+            if CLng(xShimeDataBeforeUpdate(0,0)) = 0 then
+                xNengatsudoBeforeUpdateShain = xShimeDataBeforeUpdate(1,0)
+                xNengatsudoBeforeUpdatePA = ""
             else
-                aplngNengatsudoBeforeUpdateShain = ""
-                aplngNengatsudoBeforeUpdateBaito = agstrShimeDataBeforeUpdate(1,0)
+                xNengatsudoBeforeUpdateShain = ""
+                xNengatsudoBeforeUpdatePA = xShimeDataBeforeUpdate(1,0)
             end if
-        else if aglngCntBeforeUpdate = 2 then
-                aplngNengatsudoBeforeUpdateShain = agstrShimeDataBeforeUpdate(1,0)
-                aplngNengatsudoBeforeUpdateBaito = agstrShimeDataBeforeUpdate(1,1)
+        else if xCntBeforeUpdate = 2 then
+                xNengatsudoBeforeUpdateShain = xShimeDataBeforeUpdate(1,0)
+                xNengatsudoBeforeUpdatePA = xShimeDataBeforeUpdate(1,1)
         end if
         end if
 
     case SQL_DATA_NONE
-        aplngNengatsudoBeforeUpdateShain = "データ無"
-        aplngNengatsudoBeforeUpdateBaito = "データ無"
+        xNengatsudoBeforeUpdateShain = "データ無"
+        xNengatsudoBeforeUpdatePA = "データ無"
 	case SQL_NG
 		'ﾒｯｾｰｼﾞ表示
 		call asDisplayMsg(99)
@@ -637,32 +637,32 @@ Dim aplngNengatsudoAfterUpdateBaito  'PA画面変更後の締年月度
 	xStr ="select 従業員区分,締年月度 from B_勤怠実績締F2024 WITH(NOLOCK) " 
 	xStr = xStr & " where 企業CD = " & Session("WK_ComCD") & " and FCｵｰﾅｰ企業CD = " & aplngAfterFcOwnerCd
     xStr = xStr & " ORDER BY 従業員区分"
-    agblnResultFlg = cfMkArraySearchData(xStr,aglngCntAfterUpdate,agstrShimeDataAfterUpdate,true)
-    select case agblnResultFlg
+    xResultFlg = cfMkArraySearchData(xStr,xCntAfterUpdate,xShimeDataAfterUpdate,true)
+    select case xResultFlg
     case SQL_SUCCESS
-        if aglngCntAfterUpdate = 1 then
-            if CLng(agstrShimeDataAfterUpdate(0,0)) = 0 then
-                aplngNengatsudoAfterUpdateShain = agstrShimeDataAfterUpdate(1,0)
-                aplngNengatsudoAfterUpdateBaito = ""
+        if xCntAfterUpdate = 1 then
+            if CLng(xShimeDataAfterUpdate(0,0)) = 0 then
+                xNengatsudoAfterUpdateShain = xShimeDataAfterUpdate(1,0)
+                xNengatsudoAfterUpdatePA = ""
             else
-                aplngNengatsudoAfterUpdateShain = ""
-                aplngNengatsudoAfterUpdateBaito = agstrShimeDataAfterUpdate(1,0)
+                xNengatsudoAfterUpdateShain = ""
+                xNengatsudoAfterUpdatePA = xShimeDataAfterUpdate(1,0)
             end if
-        else if aglngCntAfterUpdate = 2 then
-                aplngNengatsudoAfterUpdateShain = agstrShimeDataAfterUpdate(1,0)
-                aplngNengatsudoAfterUpdateBaito = agstrShimeDataAfterUpdate(1,1)
+        else if xCntAfterUpdate = 2 then
+                xNengatsudoAfterUpdateShain = xShimeDataAfterUpdate(1,0)
+                xNengatsudoAfterUpdatePA = xShimeDataAfterUpdate(1,1)
         end if
         end if
     case SQL_DATA_NONE
-        aplngNengatsudoAfterUpdateShain = "データ無"
-        aplngNengatsudoAfterUpdateBaito = "データ無"
+        xNengatsudoAfterUpdateShain = "データ無"
+        xNengatsudoAfterUpdatePA = "データ無"
 	case SQL_NG
 		'ﾒｯｾｰｼﾞ表示
 		call asDisplayMsg(99)
 		exit function
 	end select	
-    if (aplngNengatsudoBeforeUpdateShain <> aplngNengatsudoAfterUpdateShain) or (aplngNengatsudoBeforeUpdateBaito <> aplngNengatsudoAfterUpdateBaito) then
-        apstrMessage = "FC情報を変更する場合は、変更前後の勤怠締年月度を一致させる必要があります。<br>勤怠締画面から勤怠締あるいは勤怠締解除を行って、勤怠締年月度を一致させてください。<br>社員<br>変更前の勤怠締年月度："& aplngNengatsudoBeforeUpdateShain & "<br>変更後の勤怠締年月度："& aplngNengatsudoAfterUpdateShain & "<br>パート・アルバイト<br>変更前の勤怠締年月度："& aplngNengatsudoBeforeUpdateBaito & "<br>変更後の勤怠締年月度："& aplngNengatsudoAfterUpdateBaito
+    if (xNengatsudoBeforeUpdateShain <> xNengatsudoAfterUpdateShain) or (xNengatsudoBeforeUpdatePA <> xNengatsudoAfterUpdatePA) then
+        apstrMessage = "FC情報を変更する場合は、変更前後の勤怠締年月度を一致させる必要があります。<br>勤怠締画面から勤怠締あるいは勤怠締解除を行って、勤怠締年月度を一致させてください。<br>社員<br>変更前の勤怠締年月度："& xNengatsudoBeforeUpdateShain & "<br>変更後の勤怠締年月度："& xNengatsudoAfterUpdateShain & "<br>パート・アルバイト<br>変更前の勤怠締年月度："& xNengatsudoBeforeUpdatePA & "<br>変更後の勤怠締年月度："& xNengatsudoAfterUpdatePA
         apblnKintaiShimeMessageFlg = true
     else
         apblnKintaiShimeMessageFlg = false
