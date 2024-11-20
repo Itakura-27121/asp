@@ -19,6 +19,7 @@
 '*              : Rev 15.8.24  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*              : Rev 21.8.4   No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '*              : Rev 21.10.14 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
+'*              : Rev 24.11.14 V2A9-1157 勤怠シフトアプリの申請機能強化_フェーズ１（s-1176） by 吉村
 '************************************************************************
 %>
 
@@ -219,7 +220,8 @@ Dim apblnBackFlag_tar94	'FL管理表(tar94*)画面遷移ﾌﾗｸﾞ[True:FL管理表から画面遷移 
 Dim apblnConst_DebugMode
 apblnConst_DebugMode = false
 'apblnConst_DebugMode = True
-agblnDebugMode = True
+agblnDebugMode = False
+'agblnDebugMode = True
 agstrLogName = SESSION("PROCID")
 
 '  デバッグ情報コレクション
