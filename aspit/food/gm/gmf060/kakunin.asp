@@ -685,16 +685,16 @@ function afChkKintaiJissekiData()
 '************************************************************************
 Dim xSql
 Dim xTemp
-Dim systemDate
+Dim xJissekiKakuninDate
 
     afChkKintaiJissekiData = false	'戻り値セット
 
     'システム日付の3か月前の日付（YYYY/MM/DD）フォーマット
-    systemDate = Format(DateAdd("m",-3,now()),"yyyy/mm/dd") 
+    xJissekiKakuninDate = Format(DateAdd("m",-3,now()),"yyyy/mm/dd") 
 
     '過去3か月で勤怠実績データ取得
 	xSql= ""
-    xSql= "SELECT TOP 1 * FROM B_勤怠実績F with(nolock) WHERE 企業CD = " & Session("WK_ComCD") & " and 年月日 >= '" & systemDate & "'"
+    xSql= "SELECT TOP 1 * FROM B_勤怠実績F with(nolock) WHERE 企業CD = " & Session("WK_ComCD") & " and 年月日 >= '" & xJissekiKakuninDate & "'"
 	select case cfGetSearchData(xSql,xTemp,true)
     Case SQL_SUCCESS
         apblnKintaiJissekiFlg = true
