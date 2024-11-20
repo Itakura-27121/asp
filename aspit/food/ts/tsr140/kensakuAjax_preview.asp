@@ -527,12 +527,6 @@ Dim xSysDate
         Else
             xErrorCd = .Parameters("R_Value").Value
         End If
-        If xErrorCd = 2 Then
-            Call csWriteDebugLog("afExecProcedure(kensakuAjax_preview.asp)", "S_電子帳簿データ_納品明細書_企業 登録済み")
-            Set apobjCommand = Nothing
-            afExecProcedure = True
-            Exit Function
-        End If
         If xErrorCd <> 0 Then
             apstrMessage = MSG_ERR001
             Call csInsErrLog(1,err.Description)

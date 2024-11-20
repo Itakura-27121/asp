@@ -783,6 +783,10 @@ Function afInsertWork_MeisaiSearch(ByVal isDenshiNouhin)
             If isDenshiNouhin = 1 Then
                 ' 電子帳簿データ利用企業の場合、未発行の伝票はS_仕入伝票から取得
                 xSql = xSql & " AND [仕入伝票].[伝票発行区分] = 0"
+                xSql = xSql & " AND NOT EXISTS (SELECT S_電子帳簿データ.*"
+                xSql = xSql & "                 FROM S__電子帳簿データHF_納品明細書_企業 AS S_電子帳簿データ"
+                xSql = xSql & "                 WHERE S_電子帳簿データ.企業CD = [仕入伝票].企業CD"
+                xSql = xSql & "                 AND S_電子帳簿データ.企業伝票番号 = [仕入伝票].企業伝票番号 ) "
             End If
         End If
 
