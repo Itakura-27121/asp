@@ -781,10 +781,9 @@ Function afInsertWork_MeisaiSearch(ByVal isDenshiNouhin)
         Else
             xSql = xSql & "   AND [仕入伝票].精算仕入日 >= LEFT(dbo.fn_GetGetsudoHanni2(LEFT(M_ｺﾝﾄﾛｰﾙ.軽減税率開始日, 7),[M_企業仕入先].[締日],1), 10) "
             If isDenshiNouhin = 1 Then
-                ' 電子帳簿データ利用企業の場合、未発行の伝票はS_仕入伝票から取得
-                xSql = xSql & " AND [仕入伝票].[伝票発行区分] = 0"
+                ' 電子帳簿データにデータがある場合
                 xSql = xSql & " AND NOT EXISTS (SELECT S_電子帳簿データ.*"
-                xSql = xSql & "                 FROM S__電子帳簿データHF_納品明細書_企業 AS S_電子帳簿データ"
+                xSql = xSql & "                 FROM S_電子帳簿データHF_納品明細書_企業 AS S_電子帳簿データ"
                 xSql = xSql & "                 WHERE S_電子帳簿データ.企業CD = [仕入伝票].企業CD"
                 xSql = xSql & "                 AND S_電子帳簿データ.企業伝票番号 = [仕入伝票].企業伝票番号 ) "
             End If
@@ -1228,6 +1227,13 @@ Function afInsertWork_MeisaiSearch_DeshiChobo()
             xSql = xSql & "   AND [仕入伝票].精算仕入日 BETWEEN ? AND ? "
             Call xParameterList.AddVarchar(apdateSeisanShiireFrom, 19)  '精算仕入日, varchar(19)
             Call xParameterList.AddVarchar(apdateSeisanShiireTo, 19)    '精算仕入日, varchar(19)
+
+            '伝票発行絞込
+            If apDenpyoHakkou = 2 Or apstrPdfType <> "" Then
+                xSql = xSql & " AND [仕入伝票].[伝票発行区分] = 0"
+            ElseIf apDenpyoHakkou = 3 Then
+                xSql = xSql & " AND [仕入伝票].[伝票発行区分] = 1"
+            End If
 
             '仕入金額絞込
             If apstrShiireKingakuFrom <> "" Then
@@ -1695,7 +1701,11 @@ Function afInsertWork4Denpyo_MeisaiSearch(ByVal isDenshiNouhin)
     xSql = xSql & "   AND [仕入伝票].[精算仕入日] >= LEFT(dbo.fn_GetGetsudoHanni2(LEFT(M_ｺﾝﾄﾛｰﾙ.軽減税率開始日, 7),[M_企業仕入先].[締日],1), 10) "
     
     If isDenshiNouhin = 1 Then
-            xSql = xSql & " AND [仕入伝票].[伝票発行区分] = 0"
+        '電子帳簿データが存在する場合
+        xSql = xSql & " AND NOT EXISTS (SELECT S_電子帳簿データ.*"
+        xSql = xSql & "                 FROM S_電子帳簿データHF_納品明細書_企業 AS S_電子帳簿データ"
+        xSql = xSql & "                 WHERE S_電子帳簿データ.企業CD = [仕入伝票].企業CD"
+        xSql = xSql & "                 AND S_電子帳簿データ.企業伝票番号 = [仕入伝票].企業伝票番号 ) "
     End If
 
 
@@ -2126,6 +2136,13 @@ Function afInsertWork4Denpyo_MeisaiSearch_DeshiChobo()
         xSql = xSql & "   AND [仕入伝票].精算仕入日 BETWEEN ? AND ? "
         Call xParameterList.AddVarchar(apdateSeisanShiireFrom, 19)  '精算仕入日, varchar(19)
         Call xParameterList.AddVarchar(apdateSeisanShiireTo, 19)    '精算仕入日, varchar(19)
+
+        '伝票発行絞込
+        If apDenpyoHakkou = 2 Or apstrPdfType <> "" Then
+            xSql = xSql & " AND [仕入伝票].[伝票発行区分] = 0"
+        ElseIf apDenpyoHakkou = 3 Then
+            xSql = xSql & " AND [仕入伝票].[伝票発行区分] = 1"
+        End If
 
         '仕入金額絞込
         If apstrShiireKingakuFrom <> "" Then
