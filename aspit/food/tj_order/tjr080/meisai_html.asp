@@ -386,7 +386,7 @@ End If
 	<%'営業所セレクトボックス表示用hidden項目%>
     <input type="hidden" id="blnEigyoshoResultFlg"      value="<%= cfIIf(apEigyoshoResultFlg, 1, 0) %>" />
 	<%'出荷金額表示用hidden項目%>
-    <input type="hidden" id="binaDenshiChoboFlg"      value="<%= cfIIf(apDenshiChoboFlg, 1, 0) %>" />
+    <input type="hidden" id="binDenshiChoboFlg"      value="<%= cfIIf(apDenshiChoboFlg, 1, 0) %>" />
 	
 	<%'共通セレクトボックス・レイヤー用hidden項目 %>
 	<input type="hidden" id="idSelect_Common_MstReferType"		    name="Common_MstReferType"				value="<%= apintMstReferType %>">

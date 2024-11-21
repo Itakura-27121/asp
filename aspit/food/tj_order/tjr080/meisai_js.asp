@@ -631,6 +631,7 @@ function asMeisaiSearch(jMode) {
 		, lngDispOrder               : $("input[name=rdoDispOrder]:checked").val()
 		, strDispOrderLabel          : afAjaxSearch_EscapeSJIS($("label[for=" + $("input[name=rdoDispOrder]:checked").attr("id") + "]").text())
 		, blnEigyoshoResultFlg		 : $("#blnEigyoshoResultFlg").val()
+		, binDenshiChoboFlg	    	 : $("#binDenshiChoboFlg").val()
 	}
 	asDebugShowMap(xDataMap, "asMeisaiSearch")
 	$("#divMeisai").load
@@ -771,6 +772,7 @@ function asMeisaiPageRedisplay_Preview(jMode, jDirection, jRcdNumber, jMaxCount)
 		, arrTargetTableKubun         : xstrTargetTableKubunTbl.toString()
 		, intNohinsakiFlg             : $("#hidNohinsakiDispFlg").val()
 		, intOutputForm               : xOutputForm
+		, intOutputKubun              : $("input[name=rdoOutputKubun]:checked").val()
 		, chkOutputNohinMain          : $("#hidOutputNohinMain").val()
         , chkOutputNohinSub           : $("#hidOutputNohinSub").val()
 		, chkOutputInfoGyosha         : $("#hidOutputInfoGyosha").val()
@@ -779,6 +781,7 @@ function asMeisaiPageRedisplay_Preview(jMode, jDirection, jRcdNumber, jMaxCount)
 		, strReducedTaxStartDate      : $("#hidReducedTaxStartDate").val()	
 		, lngUriagebiSearchMode       : $("#hidUriagebiSearchMode").val()	
 		, lngDispOrder                : $("#hidDispOrder").val()	
+		, binDenshiChoboFlg	    	  : $("#binDenshiChoboFlg").val()
 		
 	}
 	asDebugShowMap(xDataMap, "asPageMove_Preview")

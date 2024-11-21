@@ -157,6 +157,7 @@ On Error Resume Next
     xstrHaisouRoute             = cfRequestToCStr("strHaisouRoute")
     xstrHaisouRouteName         = cfRequestToCStrWithBASP("strHaisouRouteName", objBASP)
 	apEigyoshoResultFlg         = cfIIf(cfRequestToCLng("blnEigyoshoResultFlg",0) = 1, True, False) 
+	apDenshiChoboFlg            = cfIIf(cfRequestToCLng("binDenshiChoboFlg",0) = 1, True, False) 
 	xlngSelectEigyosho          = cfRequestToCLng("lngEigyosho", 0)
 	xlngKigyo                   = cfRequestToCLng("lngKigyo", 0)
 	xstrKigyoName               = cfRequestToCStrWithBASP("strKigyoName", objBASP)
@@ -327,7 +328,8 @@ Dim xTempArray()
         If afExistsDenshiChobo(xShiiresakiHacchuKubun, xintOutputForm) And apintAjaxShoriMode <> P_CON_AJAX_PUBLISH_MODE Then
             'J_電子帳簿データHF_納品明細書_企業にデータが存在する場合
             '旧フォーマット→S_入出荷予定伝票・S_売上伝票からデータ取得
-            '新フォーマット→J_電子帳簿データ_納品明細書_企業からデータ取得
+            '新フォーマット→電子帳簿データが存在する場合→J_電子帳簿データ_納品明細書_企業からデータ取得
+            '                電子帳簿データが存在しない場合→S_入出荷予定伝票・S_売上伝票からデータ取得
             If Not afInsertWorkData(xShiiresakiHacchuKubun, xintOutputForm, 1) Then
                Exit Sub
             End If
@@ -563,10 +565,12 @@ Dim xTempArray()
         
         '--J_電子帳簿データHF_納品明細書_仕入先・J_電子帳簿データMF_納品明細書_仕入先を登録する
         If apDenshiChoboFlg Then
+            Dim xTargetTable
+            Dim xSubQuery
             'サブクエリの取得
             For xTargetTable = apPdfOutputLoopFrom To apPdfOutputLoopTo
                 If xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Then
-                    xSubQuery = afGetSubQuery_ForPrc(xTable)
+                    xSubQuery = afGetSubQuery_ForPrc(xintOutputForm)
                     Exit For
                 End If
             Next
@@ -1030,27 +1034,31 @@ End Function
 '*----- 帳票出力
 '******
 
-Function afGetSubQuery_ForPrc(ByVal vTableName)
+Function afGetSubQuery_ForPrc(ByVal vintOutputForm)
 '************************************************************************
 '*  関数名      : Function afGetSubQuery_ForPrc()
 '*  機能概要    : サブクエリ構築
-'*  引数        : vTableName : 取得対象テーブル名
+'*  引数        : vintOutputForm : 出力形式(0:単票 1:一覧)(IN)
 '*  戻り値      : サブクエリ
 '*  備考        : 
 '*  更新履歴    : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
 '************************************************************************
     Dim xSql
+    Dim xTable
+
+    
+    xTable = afGetShoriTargetTableName(P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE, vintOutputForm)
 
     xSql = ""
     xSql = xSql & " SELECT DISTINCT"
     xSql = xSql & "  企業CD"
     xSql = xSql & " ,伝票番号 AS 企業伝票番号"
-    xSql = xSql & " FROM [" & vTableName & "] AS TMP_納品明細書 WITH(NOLOCK)"
-    xSql = xSql & " WHERE [TMP_納品明細書].[SESSIONID] = '" & Session.SessionID & "'"
-    xSql = xSql & " AND [TMP_納品明細書].[作成日時] = '" & apstrWorkCreateDate & "'"
-    xSql = xSql & " AND [TMP_納品明細書].[サーバー名] = '" & apstrServerName & "'"
+    xSql = xSql & " FROM [" & xTable & "] "
+    xSql = xSql & " WHERE [SESSIONID] = '" & Session.SessionID & "'"
+    xSql = xSql & " AND [作成日時] = '" & apstrWkCreateTime & "'"
+    xSql = xSql & " AND [サーバー名] = '" & apstrServerName & "'"
     If apintAjaxShoriMode <> P_CON_AJAX_PUBLISH_MODE And apintAjaxShoriMode <> P_CON_AJAX_PUBLISH_FROM_URIAGEDENPYO Then
-        xSql = xSql & " AND [TMP_納品明細書].[選択ﾌﾗｸﾞ] = 1"
+        xSql = xSql & " AND [選択ﾌﾗｸﾞ] = 1"
     End If
 
     afGetSubQuery_ForPrc = xSql
@@ -1070,10 +1078,27 @@ Dim apobjCommand
 Dim xErrorCd
 Dim apstrMessage
 Dim xSysDate
+Dim xTableFlg
 
     afExecProcedure = False
 
+    '作成日時取得
     xSysDate = cfSetdatetime()
+
+    '取得テーブル（0:S_売上伝票、1:S_入出荷予定伝票）フラグ取得
+    If xintOutputKubun = P_CON_OUTPUT_KUBUN_ALL Then
+        '--*出力区分が「全て」の場合
+        xTableFlg = 1
+    Else
+        If xShiiresakiHacchuKubun > 2 Then
+            '--*発注区分 > 2 (FAX,未参加)  の場合
+            xTableFlg = 1
+        Else
+            '--*発注区分 < 3 (WEB(DAT),FTP,WEB)の場合
+            xTableFlg = 0
+        End If
+    End If
+
 
     'ｵﾌﾞｼﾞｪｸﾄ生成
     Set apobjCommand = Server.CreateObject ("ADODB.Command")
@@ -1087,13 +1112,13 @@ Dim xSysDate
         'ｺﾏﾝﾄﾞﾀｲﾌﾟをｽﾄｱﾄﾞに設定
         .CommandType = 4
         'ｽﾄｱﾄﾞ名を設定
-        .CommandText = ""
+        .CommandText = "PJ_電子帳簿データ_納品明細書_仕入先"
         'ﾊﾟﾗﾒｰﾀ設定
         .Parameters.Append .CreateParameter("R_value",3,4)                         '戻り値
         .Parameters.Append .CreateParameter("createDateTime",200,1,19,xSysDate)    '作成日時
         .Parameters.Append .CreateParameter("userID",200,1,8,apstrLogonUserId)     'ﾕｰｻﾞID
         .Parameters.Append .CreateParameter("subQuery",200,1,255,vSubQuery)        'サブクエリ
-        .Parameters.Append .CreateParameter("getTable",3,1,,)                      '取得テーブル（0:S_売上伝票、1:S_入出荷予定伝票）
+        .Parameters.Append .CreateParameter("getTable",3,1,,xTableFlg)             '取得テーブル（0:S_売上伝票、1:S_入出荷予定伝票）
 
         '実行
         .Execute
