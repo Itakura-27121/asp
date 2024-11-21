@@ -655,12 +655,12 @@ Dim xShimeData()
 	    case SQL_DATA_NONE
             if xIdx = 0 then
                '0：変更前
-                xNengatsudoBeforeUpdateShain = "データ無"
-                xNengatsudoBeforeUpdatePA = "データ無"
+                xNengatsudoBeforeUpdateShain = "勤怠締実績なし"
+                xNengatsudoBeforeUpdatePA = "勤怠締実績なし"
             else
 				'1：変更後
-                xNengatsudoAfterUpdateShain = "データ無"
-                xNengatsudoAfterUpdatePA = "データ無"
+                xNengatsudoAfterUpdateShain = "勤怠締実績なし"
+                xNengatsudoAfterUpdatePA = "勤怠締実績なし"
             end if
 	    case SQL_NG
 		    'ﾒｯｾｰｼﾞ表示
