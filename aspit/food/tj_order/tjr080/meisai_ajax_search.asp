@@ -88,6 +88,8 @@ Response.Charset = "Shift_JIS"
 	Dim xstrShiiresakiName              '仕入先名称
 	Dim xstrTenpo                       '店舗CD/Index
 	Dim xintKamoku                      '科目CD
+	Dim xstrSyukkaKingakuFrom           '出荷金額From
+	Dim xstrSyukkaKingakuTo             '出荷金額To
 	Dim xstrKamokuName                  '科目名称
 	Dim xintOutputKubun                 '出力区分
 	Dim xintOutputOrder                 '出力順
@@ -165,6 +167,8 @@ On Error Resume Next
 	xstrShiiresakiName          = cfRequestToCStrWithBASP("strShiiresakiName", objBASP)
 	xstrTenpo                   = cfRequestToCStr("strTenpo")
 	xintKamoku                  = cfRequestToCInt("intKamoku", 0)
+	xstrSyukkaKingakuFrom       = cfRequestToCInt("strSyukkaKingakuFrom", 0)
+	xstrSyukkaKingakuTo         = cfRequestToCInt("strSyukkaKingakuTo", 0)
 	xstrKamokuName              = cfRequestToCStrWithBASP("strKamokuName", objBASP)
 	xintOutputKubun             = cfRequestToCInt("intOutputKubun", P_CON_OUTPUT_KUBUN_FIXED)
 	xintOutputOrder             = cfRequestToCInt("intOutputOrder", P_CON_OUTPUT_ORDER_DENPYO)

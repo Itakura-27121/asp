@@ -987,6 +987,19 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
 		    xSql = xSql & "   AND [TBL_HF].[â»ñ⁄CD] = ? "
 		        Call rParameterList.AddNumeric(xintKamoku, 4, 0)	            'â»ñ⁄CD:Numeric(8, 0)
 	    End If
+    
+        'èoâ◊ã‡äz
+        If apDenshiChoboFlg Then
+            If xstrSyukkaKingakuFrom <> "" Then
+		        xSql = xSql & "   AND [TBL_HF].[ìXï‹ì`ï[ã‡äz_ì‡ê≈çû] >= ? "
+		        Call rParameterList.AddNumeric(xstrSyukkaKingakuFrom, 8, 0)	            'èoâ◊ã‡äz:Numeric(8, 0)
+            End If
+            If xstrSyukkaKingakuTo <> "" Then
+		        xSql = xSql & "   AND [TBL_HF].[ìXï‹ì`ï[ã‡äz_ì‡ê≈çû] <= ? "
+		        Call rParameterList.AddNumeric(xstrSyukkaKingakuFrom, 8, 0)	            'èoâ◊ã‡äz:Numeric(8, 0)
+            End If
+        End If
+
 	    If apintAjaxShoriMode = P_CON_AJAX_PUBLISH_MODE Or xintDenpyoPublishKubun <> P_CON_DENPYO_PUBLISH_ALL Then
 	        xSql = xSql & "   AND [TBL_HF].[ì`ï[î≠çsãÊï™] = ?"
                 If apintAjaxShoriMode = P_CON_AJAX_MEISAI_MODE Then
@@ -1595,6 +1608,19 @@ Function afCreateSearchSubQuery_DenshiChobo(ByVal vDenpyoType, ByVal vintHacchuK
 		    xSql = xSql & "   AND [TBL_HF].[â»ñ⁄CD] = ? "
 		        Call rParameterList.AddNumeric(xintKamoku, 4, 0)	            'â»ñ⁄CD:Numeric(8, 0)
 	    End If
+    
+        'èoâ◊ã‡äz
+        If apDenshiChoboFlg Then
+            If xstrSyukkaKingakuFrom <> "" Then
+		        xSql = xSql & "   AND [TBL_HF].[ìXï‹ì`ï[ã‡äz_ì‡ê≈çû] >= ? "
+		        Call rParameterList.AddNumeric(xstrSyukkaKingakuFrom, 8, 0)	            'èoâ◊ã‡äz:Numeric(8, 0)
+            End If
+            If xstrSyukkaKingakuTo <> "" Then
+		        xSql = xSql & "   AND [TBL_HF].[ìXï‹ì`ï[ã‡äz_ì‡ê≈çû] <= ? "
+		        Call rParameterList.AddNumeric(xstrSyukkaKingakuFrom, 8, 0)	            'èoâ◊ã‡äz:Numeric(8, 0)
+            End If
+        End If
+
 	    If apintAjaxShoriMode = P_CON_AJAX_PUBLISH_MODE Or xintDenpyoPublishKubun <> P_CON_DENPYO_PUBLISH_ALL Then
 	        xSql = xSql & "   AND [TBL_HF].[ì`ï[î≠çsãÊï™] = ?"
                 If apintAjaxShoriMode = P_CON_AJAX_MEISAI_MODE Then

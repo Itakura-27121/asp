@@ -345,7 +345,7 @@ function asCheckInput(){
 	}
 	
 	//◆出荷金額
-	if ($("#binaDenshiChoboFlg").val()){
+	if ($("#binDenshiChoboFlg").val()){
 		let $xKingakuFrom = $("#strSyukkaKingakuFrom");
 		let $xKingakuTo = $("#strSyukkaKingakuTo");
 		if ($xKingakuFrom.val() != ""){
@@ -547,6 +547,7 @@ function asDispControl_DispOrder() {
 '*              : Rev 19.7.10  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 19.9.11  No.19_024  納品明細書の検索項目追加2(s-1003) by 藤本
 '*              : Rev 23.4.28  V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*              : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
 '************************************************************************
 %>
 function asMeisaiSearch(jMode) {	
@@ -615,6 +616,8 @@ function asMeisaiSearch(jMode) {
 		, strTenpo                   : xstrTenpo
 		, strTenpoName               : afAjaxSearch_EscapeSJIS($("#idTenpoSelector option:selected").text())
 		, intKamoku                  : $("#idKamokuSelector" ).val()
+        , strSyukkaKingakuFrom       : $("#strSyukkaKingakuFrom").val()
+        , strSyukkaKingakuTo         : $("#strSyukkaKingakuTo").val()
 		, strKamokuName              : afAjaxSearch_EscapeSJIS($("#idKamokuSelector option:selected").text())
 		, intOutputKubun             : $("input[name=rdoOutputKubun]:checked").val()
 		, intOutputOrder             : $("input[name=rdoOutputOrder]:checked").val()
