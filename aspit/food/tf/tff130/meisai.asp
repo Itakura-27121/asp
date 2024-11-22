@@ -15,6 +15,7 @@
 '*  備考　　　　　: 
 '*  更新履歴　　　: Rev 12.12.6 新規作成 by 神田
 '*                : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
+'*                : Rev 24.11.22 V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 %>
 
@@ -38,6 +39,7 @@ Dim apstrKounyuNm		'購入先名
 Dim apstrDenpyoNumFrom	'伝票番号(From)
 Dim apstrDenpyoNumTo	'伝票番号(To)
 Dim apstrKakunin		'確認
+Dim apstrJigyosha		'事業者情報
 
 '【明細部の変数】
 Dim apstrSessionId	'SESSIONID
@@ -123,6 +125,7 @@ Dim objBASP
 	apstrDenpyoNumFrom = CStr(Trim(Request("txtDenpyoFr")))	'伝票番号(From)
 	apstrDenpyoNumTo   = CStr(Trim(Request("txtDenpyoTo")))	'伝票番号(To)
 	apstrKakunin       = CStr(Trim(Request("rdoKakunin")))	'確認
+	apstrJigyosha      = CStr(Trim(Request("rdoJigyosha")))	'事業者情報
 	apstrKitenbi       = CStr(Trim(Request("KitenDay")))
 	If apstrSelTenpoIdx = "0" Or CStr(Session("wk_ComType")) = CON_TENPO Then
 		'選択無し時または店舗ログイン時は、閉店店舗も見るように、基点日をクリア
@@ -741,10 +744,12 @@ Sub asCreateHtml_Jouken()
 '*  引数　　　　: 無し
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.7.20 新規作成 by 神田
+'*  　　　　　　: Rev 24.11.22 V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 Dim xKounyuDate
 Dim xKakunin
 Dim xKigyoTitle
+Dim xJigyosha
 
 	'操作監視履歴(検索終了)
 	If PG_KANSHI="ON" Then
@@ -770,6 +775,17 @@ Dim xKigyoTitle
 			xKakunin = "未確認"
 		Case "1"
 			xKakunin = "確認済"
+	End Select
+
+	'確認
+	xJigyosha = "全て"
+	Select Case apstrJigyosha
+		Case "1"
+			xJigyosha = "選択無し"
+		Case "2"
+			xJigyosha = "登録番号あり"
+		Case "3"
+			xJigyosha = "登録番号なし"
 	End Select
 
 	'ﾀｲﾄﾙ設定(企業)
@@ -837,6 +853,9 @@ Dim xKigyoTitle
 		<td nowrap><%= xKigyoTitle %></td>
 		<td>：&nbsp;&nbsp;</td>
 		<td id="kigyoumei" colspan="3"></td>
+		<td nowrap>事業者情報</td>
+		<td>：&nbsp;&nbsp;</td>
+		<td><%= xJigyosha %></td>
 	</tr>
 <%	End If%>
 
@@ -848,12 +867,17 @@ Dim xKigyoTitle
 		<td><%=apstrMeisaiTenpoList(1, 0)%></td>
 		<input type="hidden" id="selTenpo_meisai" value="<%= apstrMeisaiTenpoList(0, 0) %>">
 <%		Else%>
-		<td colspan="3">
+		<td>
 			<select id="selTenpo_meisai" class="sel_MeisaiTenpo">
 				<%Call csMakeList(apstrMeisaiTenpoList, 0, 1, apstrMeisaiTenpoCd, False, aplngMeisaiTenpoCnt)%>
 			</select>
 		</td>
 <%		End If%>
+<%	    If CStr(xKigyoTitle) = "" Then%>
+        <td nowrap>事業者情報</td>
+		<td>：&nbsp;&nbsp;</td>
+		<td><%= xJigyosha %></td>
+<%	    End If%>
 	</tr>
 <%	Else%>
 		<input type="hidden" id="selTenpo_meisai" value="<%= cfZeroFmt(Clng(aplngLogonKigyoCd),8) & cfZeroFmt(Clng(aplngTenpoCd),5) %>">
@@ -861,7 +885,12 @@ Dim xKigyoTitle
 	<tr>
 		<td nowrap>現在残高</td>
 		<td>：&nbsp;&nbsp;</td>
-		<td id="meisaiZandaka" colspan="3"></td>
+		<td id="meisaiZandaka"></td>
+		<% If CStr(Session("wk_ComType")) = CON_TENPO Then%>
+		<td nowrap>事業者情報</td>
+		<td>：&nbsp;&nbsp;</td>
+		<td><%= xJigyosha %></td>
+		<% End If%>
 	</tr>
 </table>
 </div>

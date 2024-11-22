@@ -19,6 +19,7 @@
 '*  備考        : 
 '*  更新履歴    : Rev 12.12.6 新規作成 by 神田
 '*              : Rev 14.9.9  デバイス判別修正 by 吉村
+'*              : Rev 24.11.22 V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 %>
 
@@ -107,6 +108,7 @@ Sub asCreateDefaultHtml()
 '*  備考        : 
 '*  更新履歴    : Rev 12.12.6 新規作成 by 神田
 '*              : Rev 14.9.9  デバイス判別修正 by 吉村
+'*              : Rev 24.11.22 V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 Dim xWidthStyle
 Dim xWidthStyle2
@@ -262,6 +264,7 @@ End If
 	<input type="hidden" name="hidKenNumFrom"  value="<%=CStr(Trim(Request("hidKenNumFrom")))%>">
 	<input type="hidden" name="hidKenNumTo"    value="<%=CStr(Trim(Request("hidKenNumTo")))%>">
 	<input type="hidden" name="hidKenKakunin"  value="<%=CStr(Trim(Request("hidKenKakunin")))%>">
+	<input type="hidden" name="hidKenJigyosha"  value="<%=CStr(Trim(Request("hidKenJigyosha")))%>">
 	<%'引継明細条件情報%>
 	<input type="hidden" name="hidMeiSelectBox" value="<%=CStr(Trim(Request("hidMeiSelectBox")))%>">
 	<%'戻るボタン表示フラグ%>
