@@ -1090,17 +1090,12 @@ Dim xTableFlg
     xSysDate = cfSetdatetime()
 
     '取得テーブル（0:S_売上伝票、1:S_入出荷予定伝票）フラグ取得
-    If xintOutputKubun = P_CON_OUTPUT_KUBUN_ALL Then
-        '--*出力区分が「全て」の場合
+    If xShiiresakiHacchuKubun > 2 Then
+        '--*発注区分 > 2 (FAX,未参加)  の場合
         xTableFlg = 1
     Else
-        If xShiiresakiHacchuKubun > 2 Then
-            '--*発注区分 > 2 (FAX,未参加)  の場合
-            xTableFlg = 1
-        Else
-            '--*発注区分 < 3 (WEB(DAT),FTP,WEB)の場合
-            xTableFlg = 0
-        End If
+        '--*発注区分 < 3 (WEB(DAT),FTP,WEB)の場合
+        xTableFlg = 0
     End If
 
 
