@@ -5,6 +5,7 @@
 '*  機能概要　　　: 検索画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 12.12.6 新規作成 by 神田
+'*  　　　　　　　: Rev 24.11.22 V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 %>
 
@@ -21,14 +22,16 @@ Const P_CON_DEN_HEADER_DATE    = 4	'購入日
 Const P_CON_DEN_HEADER_MONEY   = 5	'購入金額
 Const P_CON_DEN_HEADER_TEN_NM  = 6	'店舗名称
 Const P_CON_DEN_HEADER_KAKUTEI = 7	'確定フラグ
-Const P_CON_DEN_HEADER_MAX     = 7
+Const P_CON_DEN_HEADER_JIGYOSHA = 8	'事業者情報
+Const P_CON_DEN_HEADER_MAX     = 8
 Dim apstrDenpyoInfoCnt		'対象伝票データ数
 Dim apstrDenpyoInfoData()	'対象伝票データ
 Const P_CON_DEN_INFO_KAMOKU = 0	'科目CD
 Const P_CON_DEN_INFO_ITEM   = 1	'品目
 Const P_CON_DEN_INFO_AMOUNT = 2	'数量
 Const P_CON_DEN_INFO_MONEY  = 3	'金額
-Const P_CON_DEN_INFO_MAX    = 3
+Const P_CON_DEN_INFO_TAX_RATE = 4	'消費税率
+Const P_CON_DEN_INFO_MAX    = 4
 
 '引継キー項目
 Dim apstrhidKigyoCode	'引継企業CD
@@ -136,6 +139,7 @@ Function afGetDenpyoHeader()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.12.6 新規作成 by 神田
+'*  　　　　　　: Rev 24.11.22 V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 Dim xSql
 
@@ -152,6 +156,7 @@ Dim xSql
 		xSql = xSql & "     , SUM(F_小口現金出金F.金額) AS 購入金額 "
 		xSql = xSql & "     , M_店舗.店舗名称 "
 		xSql = xSql & "     , F_小口現金出金F.確定ﾌﾗｸﾞ "
+		xSql = xSql & "     , F_小口現金出金F.事業者情報区分 "
 		xSql = xSql & "  FROM F_小口現金出金F "
 		xSql = xSql & "  LEFT JOIN M_店舗 "
 		xSql = xSql & "    ON F_小口現金出金F.企業CD = M_店舗.企業CD "
@@ -167,6 +172,7 @@ Dim xSql
 		xSql = xSql & "        , F_小口現金出金F.年月日 "
 		xSql = xSql & "        , M_店舗.店舗名称 "
 		xSql = xSql & "        , F_小口現金出金F.確定ﾌﾗｸﾞ "
+		xSql = xSql & "        , F_小口現金出金F.事業者情報区分 "
 		Select Case cfMkArraySearchData(xSql, apstrDenpyoHeaderCnt, apstrDenpyoHeaderData, False)
 			Case SQL_NG
 			'ｴﾗｰ
@@ -195,6 +201,7 @@ Dim xSql
 		apstrDenpyoHeaderData(P_CON_DEN_HEADER_MONEY, 0)   = "0"
 		apstrDenpyoHeaderData(P_CON_DEN_HEADER_TEN_NM, 0)  = CStr(Session("wk_BrcName"))
 		apstrDenpyoHeaderData(P_CON_DEN_HEADER_KAKUTEI, 0) = "0"
+		apstrDenpyoHeaderData(P_CON_DEN_HEADER_JIGYOSHA, 0) = "1"
 	End If
 
 
@@ -212,6 +219,7 @@ Function afGetDenpyoInfo()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.12.6 新規作成 by 神田
+'*  　　　　　　: Rev 24.11.22 V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 Dim xSql
 
@@ -220,7 +228,7 @@ Dim xSql
 	If apstrhidKigyoCode <> "" Then
 		'引継項目が存在する場合
 		xSql = ""
-		xSql = xSql & "SELECT 科目CD, 品目, 数量, 金額 "
+		xSql = xSql & "SELECT 科目CD, 品目, 数量, 金額, 消費税率区分"
 		xSql = xSql & "  FROM F_小口現金出金F "
 		xSql = xSql & " WHERE 企業CD   = " & apstrhidKigyoCode
 		xSql = xSql & "   AND 店舗CD   = " & apstrhidTenpoCode
@@ -247,10 +255,38 @@ Dim xSql
 		apstrDenpyoInfoData(P_CON_DEN_INFO_ITEM, 0)   = ""
 		apstrDenpyoInfoData(P_CON_DEN_INFO_AMOUNT, 0) = ""
 		apstrDenpyoInfoData(P_CON_DEN_INFO_MONEY, 0)  = ""
+		apstrDenpyoInfoData(P_CON_DEN_INFO_TAX_RATE, 0)  = 1
 	End If
 
 	afGetDenpyoInfo = True
 
+End Function
+%>
+
+<%
+Function afSetSentakuNashi(ByVal aplngNum, ByVal apStrJigyoshaOrTaxRate)
+'************************************************************************
+'*  関数名      : function afSetSentakuNashi()
+'*  機能概要    : NULLの場合に選択無しに変換。
+'*  引数        : ByVal aplngNum 比較文字列
+'*  　　        : ByVal apStrJigyoshaOrTaxRate 事業者情報または消費税率
+'*  戻り値      : 選択無しまたは登録値
+'*  備考        :
+'*  更新履歴    : Rev 24.11.22 V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
+'************************************************************************
+    If apStrJigyoshaOrTaxRate = "Jigyosha" Then
+	    If isnull(aplngNum) or aplngNum="" then
+		    afSetSentakuNashi = 1
+	    Else
+		    afSetSentakuNashi = aplngNum
+	    End if
+	Else 
+	    If isnull(aplngNum) or aplngNum="" then
+		    afSetSentakuNashi = 4
+	    Else
+		    afSetSentakuNashi = aplngNum
+	    End if
+	End if
 End Function
 %>
 
@@ -262,6 +298,7 @@ Sub asMakeHtml_Update()
 '*  引数　　　　: 無し
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.12.6 新規作成 by 神田
+'*  　　　　　　: Rev 24.11.22 V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 Dim xIdx
 Dim xYearFrom
@@ -400,6 +437,22 @@ Dim xShimeZumiFlag
 		</td>
 	</tr>
 
+	<%'事業者情報%>
+    <tr>
+		<td class="cell_header" nowrap>事業者情報</td>
+		<td class="cell_field" colspan="4">
+			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_1" value="1"
+			<% = cfCompareToChecked(afSetSentakuNashi(apstrDenpyoHeaderData(P_CON_DEN_HEADER_JIGYOSHA, 0), "Jigyosha"), 1) %>>
+			<label for="idrdoJigyosha_1">選択無し</label>
+			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_2" value="2"
+			<% = cfCompareToChecked(afSetSentakuNashi(apstrDenpyoHeaderData(P_CON_DEN_HEADER_JIGYOSHA, 0), "Jigyosha"), 2) %>>
+			<label for="idrdoJigyosha_2">登録あり</label>
+			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_3" value="3"
+			<% = cfCompareToChecked(afSetSentakuNashi(apstrDenpyoHeaderData(P_CON_DEN_HEADER_JIGYOSHA, 0), "Jigyosha"), 3) %>>
+			<label for="idrdoJigyosha_3">登録なし</label>
+		</td>
+	</tr>
+
 </table>
 
 </td></tr>
@@ -411,14 +464,16 @@ Dim xShimeZumiFlag
 	<col width="170px">
 	<col width="*">
 	<col width="80px">
-	<col width="80px">
+	<col width="105px">
+	<col width="265px">
 	<col width="40px">
 </colgroup>
 	<tr>
 		<td class="cell_header cell_center">科目名</td>
 		<td class="cell_header cell_center">品目</td>
 		<td class="cell_header cell_center">数量</td>
-		<td class="cell_header cell_center">購入金額</td>
+		<td class="cell_header cell_center">購入金額（税込）</td>
+		<td class="cell_header cell_center">消費税率</td>
 		<td class="cell_header cell_center">削除</td>
 	</tr>
 <%	For xIdx = 0 To apstrDenpyoInfoCnt - 1%>
@@ -439,6 +494,20 @@ Dim xShimeZumiFlag
 		<td class="cell_field cell_left">
 			<input type="text" name="txtUpdMoney"    id="idtxtUpdMoney_<%=xIdx%>"    class="txt_100per imeDisabled txt_right" maxlength="10" <%=xDesabled%>
 			 value="<%=apstrDenpyoInfoData(P_CON_DEN_INFO_MONEY, xIdx)%>" onblur="if (afCheckInputKingakuSingle(this)==true){asCalculationKingakuSum();};">
+		</td>
+		<td class="cell_field cell_left">
+		    <input type="radio" name="rdoUpdTaxRate_<%=xIdx%>" id="idrdoUpdTaxRate_<%=xIdx%>_1" value="1" 
+			<% = cfCompareToChecked(afSetSentakuNashi(apstrDenpyoInfoData(P_CON_DEN_INFO_TAX_RATE,xIdx), "TaxRate"), 1) %>>
+			<label for="idrdoUpdTaxRate_<%=xIdx%>_1">標準</label>
+			<input type="radio" name="rdoUpdTaxRate_<%=xIdx%>" id="idrdoUpdTaxRate_<%=xIdx%>_2" value="2"
+			<% = cfCompareToChecked(afSetSentakuNashi(apstrDenpyoInfoData(P_CON_DEN_INFO_TAX_RATE,xIdx), "TaxRate"), 2) %>>
+			<label for="idrdoUpdTaxRate_<%=xIdx%>_2">軽減</label>
+			<input type="radio" name="rdoUpdTaxRate_<%=xIdx%>" id="idrdoUpdTaxRate_<%=xIdx%>_3" value="3"
+			<% = cfCompareToChecked(afSetSentakuNashi(apstrDenpyoInfoData(P_CON_DEN_INFO_TAX_RATE,xIdx), "TaxRate"), 3) %>>
+			<label for="idrdoUpdTaxRate_<%=xIdx%>_3">その他</label>
+			<input type="radio" name="rdoUpdTaxRate_<%=xIdx%>" id="idrdoUpdTaxRate_<%=xIdx%>_4" value="4"
+			<% = cfCompareToChecked(afSetSentakuNashi(apstrDenpyoInfoData(P_CON_DEN_INFO_TAX_RATE,xIdx), "TaxRate"), 4) %>>
+			<label for="idrdoUpdTaxRate_<%=xIdx%>_4">選択無し</label>
 		</td>
 		<td class="cell_field cell_center">
 			<input type="checkbox" name="chkDelete" id="idchkDelete_<%=xIdx%>" value="1" <%=xDesabled%> onclick="asClickDeleteCheckBox('<%=xIdx%>');">

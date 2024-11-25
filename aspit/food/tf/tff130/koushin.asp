@@ -13,6 +13,7 @@
 '*  機能概要　　　: 更新処理
 '*  備考　　　　　: 
 '*  更新履歴　　　: Rev 12.12.6 新規作成 by 神田
+'*  　　　　　　　: Rev 24.11.22 V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 %>
 
@@ -27,12 +28,14 @@ Dim apstrhidKounyuDate	'引継購入日
 '引継ヘッダ項目
 Dim apstrhidKounyuName	'引継購入先名
 Dim apstrhidKakuteiFlg	'引継確定フラグ
+Dim apstrhidJigyosha	'引継事業者情報
 '引継明細項目
 Dim apstrhidKamokuCsv	'引継科目名(CSV形式)
 Dim apstrhidItemCsv		'引継品目(CSV形式)
 Dim apstrhidAmountCsv	'引継数量(CSV形式)
 Dim apstrhidKingakuCsv	'引継金額(CSV形式)
 Dim apstrhidDeleteCsv	'引継削除フラグ(CSV形式)
+Dim apstrhidTaxRateCsv	'引継消費税率(CSV形式)
 
 Dim apstrLastShimeDate	'最終締日
 Dim apblnhidBackFlag	'戻るボタンの表示フラグ
@@ -87,12 +90,14 @@ Dim objBASP
 	'引継ヘッダ項目
 	apstrhidKounyuName = objBASP.Base64(Trim(CStr(Request("hidKounyuName"))), 5)	'引継購入先名
 	apstrhidKakuteiFlg = CStr(Trim(Request("hidKakuteiFlg")))	'引継確定フラグ
+	apstrhidJigyosha   = CStr(Trim(Request("hidJigyosha")))	'引継事業者情報
 	'引継明細項目
 	apstrhidKamokuCsv  = CStr(Trim(Request("hidKamoku")))	'引継科目名(CSV形式)
 	apstrhidItemCsv    = objBASP.Base64(Trim(CStr(Request("hidItem"))), 5)			'引継品目(CSV形式)
 	apstrhidAmountCsv  = CStr(Trim(Request("hidAmount")))	'引継数量(CSV形式)
 	apstrhidKingakuCsv = CStr(Trim(Request("hidMoney")))	'引継金額(CSV形式)
 	apstrhidDeleteCsv  = CStr(Trim(Request("hidDelFlg")))	'引継削除フラグ(CSV形式)
+	apstrhidTaxRateCsv  = CStr(Trim(Request("hidTaxRate")))	'引継消費税率(CSV形式)
 	'戻るボタン
 	apblnhidBackFlag   = CBool(CStr(Trim(Request("hidBackFlag"))))
 	Set objBASP = Nothing
@@ -196,6 +201,7 @@ Function afTableKoushin()
 '*  戻り値　　: True 成功 / False 失敗
 '*  備考　　　: 
 '*  更新履歴　: Rev 12.12.6 新規作成 by 神田
+'*  　　　　　: Rev 24.11.22 V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 Dim xSql
 Dim xIdx
@@ -264,6 +270,7 @@ On Error Resume Next
 		apstrhidAmountCsv  = Split(apstrhidAmountCsv, ",")
 		apstrhidKingakuCsv = Split(apstrhidKingakuCsv, ",")
 		apstrhidDeleteCsv  = Split(apstrhidDeleteCsv, ",")
+		apstrhidTaxRateCsv  = Split(apstrhidTaxRateCsv, ",")
 		xRowMax = Ubound(apstrhidKamokuCsv) + 1
 	Else
 		xRowMax = 0
@@ -289,6 +296,8 @@ On Error Resume Next
 			xSql = xSql & "     , 確定ﾌﾗｸﾞ "
 			xSql = xSql & "     , 確定企業CD "
 			xSql = xSql & "     , 確定ﾕｰｻﾞID "
+			xSql = xSql & "     , 事業者情報区分 "
+			xSql = xSql & "     , 消費税率区分 "
 			xSql = xSql & "     , ﾕｰｻﾞID "
 			xSql = xSql & "      ,更新日付"
 			xSql = xSql & " ) VALUES ( "
@@ -305,6 +314,8 @@ On Error Resume Next
 			xSql = xSql & ","  & apstrhidKakuteiFlg
 			xSql = xSql & ", '' "
 			xSql = xSql & ", '' "
+			xSql = xSql & "," & apstrhidJigyosha
+			xSql = xSql & "," & Trim(apstrhidTaxRateCsv(xIdx))
 			xSql = xSql & ",'" & apstrLogonUserId & "'"
 			xSql = xSql & ",'" & cfSetDatetime() & "'"
 			xSql = xSql & " ) "
