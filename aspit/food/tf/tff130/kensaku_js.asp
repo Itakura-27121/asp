@@ -5,6 +5,7 @@
 '*  機能概要　　　: 検索部JavaScript関数
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 12.12.6 新規作成 by 神田
+'*  　　　　　　　: Rev 24.11.22 V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 %>
 
@@ -16,6 +17,7 @@ Sub asJavaScript_Kensaku()
 '*  引数　　　　: 無し
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.12.6 新規作成 by 神田
+'*  　　　　　　: Rev 24.11.22 V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -307,6 +309,8 @@ function asSaveCookieData(){
 
 	//検索条件[単日指定/範囲指定]
 	csSetCookie("rdoKounyuDateKubun",$('input[name=rdoKounyuDateKubun]:checked').val());
+	//検索条件[事業者情報]
+	csSetCookie("rdoJigyosha",$('input[name=rdoJigyosha]:checked').val());
 }
 
 //Cookie取得
@@ -317,6 +321,10 @@ var jValue
 	jValue = csGetCookie("rdoKounyuDateKubun");
 	if (jValue==""){jValue = 1}
 	$('input[name=rdoKounyuDateKubun]').val([jValue]);
+	//検索条件[事業者情報]
+	jValue = csGetCookie("rdoJigyosha");
+	if (jValue==""){jValue = 9}
+	$('input[name=rdoJigyosha]').val([jValue]);
 }
 
 
@@ -340,6 +348,7 @@ function asKensakuExecute_FromBack(){
 		$('#idtxtDenpyoFrom').val('<%=Request("hidKenNumFrom")%>');
 		$('#idtxtDenpyoTo').val('<%=Request("hidKenNumTo")%>');
 		$('input[name=rdoKakunin]').val(['<%=Request("hidKenKakunin")%>']);
+		$('input[name=rdoJigyosha]').val(['<%=Request("hidKenJigyosha")%>']);
 		//検索実行
 		asLoadExecute("#divMeisai_jouken",<%= P_CON_PHASE_SEARCH %>);
 		return;

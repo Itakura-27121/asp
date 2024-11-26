@@ -6,6 +6,7 @@
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 12.12.6 新規作成 by 神田
 '*                : Rev 22.5.10 【保守対応】V2A9-373_小口現金伝票入力の挙動について(help-7636)  by 川上
+'*                : Rev 24.11.22 V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 %>
 
@@ -16,7 +17,8 @@ Sub asJavaScript_Update()
 '*  機能概要　　: 更新画面のJavaScript作成
 '*  引数　　　　: 無し
 '*  備考　　　　: 
-'*  更新履歴　　　: Rev 12.12.6 新規作成 by 神田
+'*  更新履歴　　: Rev 12.12.6 新規作成 by 神田
+'*  　　　　　　: Rev 24.11.22 V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -130,6 +132,16 @@ var jMaxRow = $("[name=trMeisaiRow]").length;
 		+ '	<td class="cell_field cell_left">'
 		+ '		<input type="text" name="txtUpdMoney"    id="idtxtUpdMoney_' + jMaxRow + '"    value="" class="txt_100per imeDisabled txt_right" maxlength="10" onblur="if (afCheckInputKingakuSingle(this)==true){asCalculationKingakuSum();};">'
 		+ '	</td>'
+		+ ' <td class="cell_field cell_left">'
+		+ ' <input type="radio" name="rdoUpdTaxRate_' + jMaxRow + '" id="idrdoUpdTaxRate_' + jMaxRow + '_1" value="1" checked>'
+		+ '	<label for="idrdoUpdTaxRate_' + jMaxRow + '_1">標準</label>'
+		+ '	<input type="radio" name="rdoUpdTaxRate_' + jMaxRow + '" id="idrdoUpdTaxRate_' + jMaxRow + '_2" value="2">'
+		+ '	<label for="idrdoUpdTaxRate_' + jMaxRow + '_2">軽減</label>'
+		+ '	<input type="radio" name="rdoUpdTaxRate_' + jMaxRow + '" id="idrdoUpdTaxRate_' + jMaxRow + '_3" value="3">'
+		+ '	<label for="idrdoUpdTaxRate_' + jMaxRow + '_3">その他</label>'
+		+ '	<input type="radio" name="rdoUpdTaxRate_' + jMaxRow + '" id="idrdoUpdTaxRate_' + jMaxRow + '_4" value="4">'
+		+ '	<label for="idrdoUpdTaxRate_' + jMaxRow + '_4">選択無し</label>'
+		+ ' </td>'
 		+ '	<td class="cell_field cell_center">'
 		+ '		<input type="checkbox" name="chkDelete"  id="idchkDelete_' + jMaxRow + '"      value="1" onclick="asClickDeleteCheckBox(' + jMaxRow + ');">'
 		+ '	</td>'
@@ -157,12 +169,14 @@ function asClickDeleteCheckBox(vIdx){
 		$('#idtxtUpdItemName_' + vIdx).attr('disabled','disabled');
 		$('#idtxtUpdAmount_' + vIdx).attr('disabled','disabled');
 		$('#idtxtUpdMoney_' + vIdx).attr('disabled','disabled');
+		$('[id^=idrdoUpdTaxRate_' + vIdx + ']' ).attr('disabled','disabled');
 	}else{
 		//チェックされていない⇒disabled解除
 		$('#idselKamoku_' + vIdx).attr('disabled','');
 		$('#idtxtUpdItemName_' + vIdx).attr('disabled','');
 		$('#idtxtUpdAmount_' + vIdx).attr('disabled','');
 		$('#idtxtUpdMoney_' + vIdx).attr('disabled','');
+		$('[id^=idrdoUpdTaxRate_' + vIdx + ']' ).attr('disabled','');
 	}
 	//購入金額計を再計算
 	asCalculationKingakuSum();
@@ -397,12 +411,14 @@ function asExecuteKoushin(){
 		//ヘッダ項目
 		,hidKounyuName : EscapeSJIS($('#idtxtUpdKounyuSaki').val())	//購入先名
 		,hidKakuteiFlg : '<%=CStr(apstrDenpyoHeaderData(P_CON_DEN_HEADER_KAKUTEI, 0))%>'
+		,hidJigyosha   : $('#idFrmUpdate input[name=rdoJigyosha]:checked').val()
 		//明細項目(CSV編集)
 		,hidKamoku : $('select[name=selKamoku]'    ).map(function(){return $(this).val();}).get().join(',')
 		,hidItem   : EscapeSJIS($('input[name=txtUpdItemName]').map(function(){return $(this).val();}).get().join(','))
 		,hidAmount : $('input[name=txtUpdAmount]'  ).map(function(){return $(this).val().split(',').join('');}).get().join(',')
 		,hidMoney  : $('input[name=txtUpdMoney]'   ).map(function(){return $(this).val().split(',').join('');}).get().join(',')
 		,hidDelFlg : $('input[name=chkDelete]'     ).map(function(){if ($(this).attr("checked")==true){return 1}else{return 0}}).get().join(',')
+		,hidTaxRate : $('input[name^=rdoUpdTaxRate_]:checked').map(function(){return $(this).val();}).get().join(',')
 		//戻るボタン
 		,hidBackFlag : document.frmCommon.hidBackFlag.value
 		}

@@ -5,6 +5,7 @@
 '*  機能概要　　　: コマンドボタンJavaScript関数を作成
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 12.12.6 新規作成 by 神田
+'*  　　　　　　　: Rev 24.11.22 V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 %>
 
@@ -15,6 +16,7 @@ Sub asJavaScript_Command()
 '*  機能概要　　: コマンド画面のJavaScript作成
 '*  引数　　　　: 無し
 '*  更新履歴　　: Rev 12.12.6 新規作成 by 神田
+'*  　　　　　　: Rev 24.11.22 V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -100,6 +102,7 @@ $(function () {
 		document.frmCommon.hidKenKakunin.value    = '';
 		document.frmCommon.hidMeiSelectBox.value  = '';
 		document.frmCommon.hidBackFlag.value      = '';
+		document.frmCommon.hidKenJigyosha.value   = '';
 		document.frmCommon.submit();
 	});
 
@@ -174,6 +177,7 @@ var jShuturyoku;
 	,hidPage            : csGetCookie('hidPage')
 	,hidDate            : csGetCookie('hidDate')
 	,hidTime            : csGetCookie('hidTime')
+	,rdoJigyosha        : $('input[name=rdoJigyosha]:checked').val() //事業者情報[1:選択無し/2:登録番号あり/3:登録番号なし/9:全て]
 	}
 	, function(text, status) {
 	    if (asExecute_CallBack(text, status)==true){
