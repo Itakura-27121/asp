@@ -264,33 +264,6 @@ End Function
 %>
 
 <%
-Function afSetSentakuNashi(ByVal aplngNum, ByVal apStrJigyoshaOrTaxRate)
-'************************************************************************
-'*  関数名      : function afSetSentakuNashi()
-'*  機能概要    : NULLの場合に選択無しに変換。
-'*  引数        : ByVal aplngNum 比較文字列
-'*  　　        : ByVal apStrJigyoshaOrTaxRate 事業者情報または消費税率
-'*  戻り値      : 選択無しまたは登録値
-'*  備考        :
-'*  更新履歴    : Rev 24.11.22 V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
-'************************************************************************
-    If apStrJigyoshaOrTaxRate = "Jigyosha" Then
-	    If isnull(aplngNum) or aplngNum="" then
-		    afSetSentakuNashi = 1
-	    Else
-		    afSetSentakuNashi = aplngNum
-	    End if
-	Else 
-	    If isnull(aplngNum) or aplngNum="" then
-		    afSetSentakuNashi = 4
-	    Else
-		    afSetSentakuNashi = aplngNum
-	    End if
-	End if
-End Function
-%>
-
-<%
 Sub asMakeHtml_Update()
 '************************************************************************
 '*  関数名　　　: Sub asMakeHtml_Update()
