@@ -115,4 +115,5 @@ div#idShiireKingakuFrom,div#idShiireKingakuTo {
 label.unit {
     margin-top: auto;
     margin-bottom: auto;
+    font-weight: bold;
 }
