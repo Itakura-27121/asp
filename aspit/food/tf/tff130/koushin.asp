@@ -354,6 +354,8 @@ On Error Resume Next
 		xSql = xSql & "     , 確定ﾌﾗｸﾞ "
 		xSql = xSql & "     , 確定企業CD "
 		xSql = xSql & "     , 確定ﾕｰｻﾞID "
+		xSql = xSql & "     , 事業者情報区分 "
+		xSql = xSql & "     , 消費税率区分 "
 		xSql = xSql & "     , ﾕｰｻﾞID "
 		xSql = xSql & "     , 更新日付 "
 		xSql = xSql & " ) VALUES ("
@@ -370,6 +372,8 @@ On Error Resume Next
 		xSql = xSql & ","  & apstrhidKakuteiFlg
 		xSql = xSql & ", '' "
 		xSql = xSql & ", '' "
+		xSql = xSql & ", 0 "
+		xSql = xSql & ", 0 "
 		xSql = xSql & ",'" & Session("LogonID") & "'"
 		xSql = xSql & ",'" & cfSetDatetime() & "'"
 		xSql = xSql & " )"

@@ -66,6 +66,7 @@ Const P_CON_DATA_KINGAKU      = 13	'購入金額
 Const P_CON_DATA_AMOUNT       = 14	'数量
 Const P_CON_DATA_SHIME_FLG    = 15	'締ﾌﾗｸﾞ
 Const P_CON_DATA_MOTO_KAKUNIN = 16	'元確認状態
+Const P_CON_DATA_JIGYOSHA     = 17	'事業者情報
 Dim apstrMeisaiHenkouFlag	'変更フラグ
 Dim apstrSystemDate			'システム日付
 Dim aplngZandaka			'残高金額
@@ -237,6 +238,7 @@ Function afInsertWorkTable()
 '*  戻り値　　: True 成功 / False 失敗
 '*  備考　　　: 
 '*  更新履歴　: Rev 12.12.6 新規作成 by 神田
+'*  　　　　　: Rev 24.11.22 V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 Dim xSql
 Dim xCnt
@@ -287,6 +289,7 @@ On Error Resume Next
 	xSql = xSql & "     , 数量 "
 	xSql = xSql & "     , 締ﾌﾗｸﾞ "
 	xSql = xSql & "     , 変更ﾌﾗｸﾞ "
+	xSql = xSql & "     , 事業者情報区分 "
 	xSql = xSql & "     ) "
 	xSql = xSql & "SELECT '" & apstrSessionId & "' AS SESSIONID "
 	xSql = xSql & "     , '" & apstrCreateDate & "' AS 作成日時 "
@@ -310,6 +313,7 @@ On Error Resume Next
 	xSql = xSql & "     , CASE WHEN F_小口現金出金F.年月日 <= ISNULL(F_小口現金締F.締年月日,'0000/00/00') "
 	xSql = xSql & "            THEN 1 ELSE 0 END AS 締済ﾌﾗｸﾞ "
 	xSql = xSql & "     , 0 AS 変更ﾌﾗｸﾞ "
+	xSql = xSql & "     , F_小口現金出金F.事業者情報区分"
 	xSql = xSql & "  FROM (SELECT 企業CD "
 	xSql = xSql & "             , 店舗CD "
 	xSql = xSql & "             , 年月日 "
@@ -322,6 +326,7 @@ On Error Resume Next
 	xSql = xSql & "             , SUM(金額) AS 金額 "
 	xSql = xSql & "             , ISNULL(確定ﾌﾗｸﾞ,0) AS 確定ﾌﾗｸﾞ "
 	xSql = xSql & "             , 1 AS 表示ﾌﾗｸﾞ "
+	xSql = xSql & "             , 事業者情報区分 "
 	xSql = xSql & "         FROM F_小口現金出金F "
 	If CStr(apstrSelKigyoCd) <> "0" Then
 		xSql = xSql & "    WHERE 企業CD = " & apstrSelKigyoCd
@@ -332,6 +337,7 @@ On Error Resume Next
 	xSql = xSql & "               , 伝票番号 "
 	xSql = xSql & "               , ISNULL(購入先名, '') "
 	xSql = xSql & "               , ISNULL(確定ﾌﾗｸﾞ,0) "
+	xSql = xSql & "               , 事業者情報区分 "
 	xSql = xSql & "         UNION  "
 	xSql = xSql & "        SELECT 企業CD "
 	xSql = xSql & "             , 店舗CD "
@@ -345,6 +351,7 @@ On Error Resume Next
 	xSql = xSql & "             , 金額 "
 	xSql = xSql & "             , ISNULL(確定ﾌﾗｸﾞ,0) AS 確定ﾌﾗｸﾞ "
 	xSql = xSql & "             , 2 AS 表示ﾌﾗｸﾞ "
+	xSql = xSql & "             , 事業者情報区分 "
 	xSql = xSql & "         FROM F_小口現金出金F "
 	xSql = xSql & "        WHERE 科目CD <> 0 "
 	If CStr(apstrSelKigyoCd) <> "0" Then
@@ -401,6 +408,15 @@ On Error Resume Next
 			xSql = xSql & " AND F_小口現金出金F.確定ﾌﾗｸﾞ = 0 "
 		Case "1"
 			xSql = xSql & " AND F_小口現金出金F.確定ﾌﾗｸﾞ = 1 "
+	End Select
+	'事業者情報
+	Select Case apstrJigyosha
+		Case "0"
+			xSql = xSql & " AND F_小口現金出金F.事業者情報区分 = 0 "
+		Case "1"
+			xSql = xSql & " AND F_小口現金出金F.事業者情報区分 = 1 "
+		Case "2"
+			xSql = xSql & " AND F_小口現金出金F.事業者情報区分 = 2 "
 	End Select
 	xSql = xSql & " ORDER BY F_小口現金出金F.店舗CD "
 	xSql = xSql & "        , F_小口現金出金F.年月日 "
@@ -639,6 +655,7 @@ Function afGetMeisaiData()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.12.6 新規作成 by 神田
+'*  　　　　　　: Rev 24.11.22 V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 Dim xSql
 
@@ -674,6 +691,14 @@ Dim xSql
 	xSql = xSql & "             THEN CASE WHEN 確認状態 = 0 THEN 1 ELSE 0 END "
 	xSql = xSql & "             ELSE 確認状態 "
 	xSql = xSql & "        END AS 元確認状態 "
+	xSql = xSql & "      , CASE WHEN 事業者情報区分 = 0"
+	xSql = xSql & "             THEN '選択無し'"
+	xSql = xSql & "             WHEN 事業者情報区分 = 1"
+	xSql = xSql & "             THEN '登録番号あり'"
+	xSql = xSql & "             WHEN 事業者情報区分 = 2"
+	xSql = xSql & "             THEN '登録番号なし'"
+	xSql = xSql & "             ELSE ''"
+	xSql = xSql & "        END AS 事業者情報 "
 	xSql = xSql & "   FROM SVF_小口現金伝票一覧 "
 	xSql = xSql & "  WHERE SESSIONID = '" & apstrSessionId & "'"
 	xSql = xSql & "    AND 作成日時  = '" & apstrCreateDate & "'"
@@ -777,14 +802,14 @@ Dim xJigyosha
 			xKakunin = "確認済"
 	End Select
 
-	'確認
+	'事業者情報
 	xJigyosha = "全て"
 	Select Case apstrJigyosha
-		Case "1"
+		Case "0"
 			xJigyosha = "選択無し"
-		Case "2"
+		Case "1"
 			xJigyosha = "登録番号あり"
-		Case "3"
+		Case "2"
 			xJigyosha = "登録番号なし"
 	End Select
 
@@ -923,6 +948,7 @@ Sub asMakeHtml_MeisaiData_PCTablet()
 '*  引数　　　　: 無し
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.12.6 新規作成 by 神田
+'*  　　　　　　: Rev 24.11.22 V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 Dim xIdx
 Dim xClass
@@ -941,14 +967,16 @@ Dim xCsvDenpyo
 		<col width="80px" nowrap><%'伝票番号%>
 		<col width="60px" nowrap><%'購入日%>
 		<col width="auto" nowrap><%'購入先名%>
-		<col width="80px" nowrap><%'購入金額計%>
+		<col width="100px" nowrap><%'事業者情報%>
+		<col width="80px" nowrap><%'購入金額計（税率）%>
 		<col width="40px" nowrap><%'確認%>
 	</colgroup>
 	<tr>
 		<td class="cell_header cell_center" nowrap>伝票番号</td>
 		<td class="cell_header cell_center" nowrap>購入日</td>
 		<td class="cell_header cell_center" nowrap>購入先名</td>
-		<td class="cell_header cell_center" nowrap>購入金額計</td>
+		<td class="cell_header cell_center" nowrap>事業者情報</td>
+		<td class="cell_header cell_center" nowrap>購入金額計（税率）</td>
 		<td class="cell_header cell_center" nowrap>確認</td>
 	</tr>
 <%	For xIdx = 0 To Ubound(apstrMeisaiData, 2)
@@ -978,6 +1006,7 @@ Dim xCsvDenpyo
 		</td>
 		<td class="<%=xClass%> cell_center" nowrap><%= apstrMeisaiData(P_CON_DATA_KOUNYU_DATE, xIdx) %></td>
 		<td class="<%=xClass%> cell_left"  ><%= apstrMeisaiData(P_CON_DATA_KOUNYU_NM, xIdx) %></td>
+		<td class="<%=xClass%> cell_left"  ><%= apstrMeisaiData(P_CON_DATA_JIGYOSHA, xIdx) %></td>
 		<td class="<%=xClass%> cell_right"  nowrap><%= FormatNumber(apstrMeisaiData(P_CON_DATA_SUM_KINGAKU, xIdx), 0, -1, 0, -1) %></td>
 		<td class="<%=xClass%> cell_center">
 			<input type="checkbox" name="chkKakunin" id="chkKakunin_<%=xIdx%>" <%= xChkDisabled %> value="1" <%= xChecked %>>
@@ -996,7 +1025,7 @@ Dim xCsvDenpyo
 		xCsvDenpyo = xCsvDenpyo & apstrMeisaiData(P_CON_DATA_DENPYO_NM, xIdx)
 	Next%>
 	<tr>
-		<td class="cell_field cell_field_sum2 cell_right" colspan="3">合計</td>
+		<td class="cell_field cell_field_sum2 cell_right" colspan="4">合計</td>
 		<td class="cell_field cell_field_sum2 cell_right"><%= FormatNumber(xSumKingaku, 0, -1, 0, -1) %></td>
 		<td class="cell_field cell_field_sum2">&nbsp;</td>
 	</tr>
@@ -1021,6 +1050,7 @@ Sub asMakeHtml_MeisaiData_SmartPhone()
 '*  引数　　　　: 無し
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.12.6 新規作成 by 神田
+'*  　　　　　　: Rev 24.11.22 V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 Dim xIdx
 Dim xClass
@@ -1037,11 +1067,12 @@ Dim xMeisaiStartFlag
 	<tr>
 		<td class="cell_header cell_center" width="65px" nowrap rowspan="2">伝票番号</td>
 		<td class="cell_header cell_center" width="85px" nowrap>購入日</td>
-		<td class="cell_header cell_center" width="auto" nowrap>購入金額計</td>
+		<td class="cell_header cell_center" width="85px" nowrap>事業者情報</td>
+		<td class="cell_header cell_center" width="auto" nowrap>購入金額計（税率）</td>
 		<td class="cell_header cell_center" width="40px" nowrap>確認</td>
 	</tr>
 	<tr>
-		<td class="cell_header cell_center" nowrap colspan="3">購入先名</td>
+		<td class="cell_header cell_center" nowrap colspan="4">購入先名</td>
 	</tr>
 <%	For xIdx = 0 To Ubound(apstrMeisaiData, 2)
 
@@ -1064,6 +1095,7 @@ Dim xMeisaiStartFlag
 	<tr>
 		<td class="cell_field <%=xClass%> cell_right"  nowrap><%= apstrMeisaiData(P_CON_DATA_DENPYO_NM, xIdx) %></td>
 		<td class="cell_field <%=xClass%> cell_center" nowrap><%= apstrMeisaiData(P_CON_DATA_KOUNYU_DATE, xIdx) %></td>
+		<td class="cell_field <%=xClass%> cell_center" nowrap><%= apstrMeisaiData(P_CON_DATA_JIGYOSHA, xIdx) %></td>
 		<td class="cell_field <%=xClass%> cell_right"  nowrap><%= FormatNumber(apstrMeisaiData(P_CON_DATA_SUM_KINGAKU, xIdx), 0, 0, 0, -1) %></td>
 		<td class="cell_field <%=xClass%> cell_center" nowrap><%= xKakunin %></td>
 	</tr>
@@ -1073,7 +1105,7 @@ Dim xMeisaiStartFlag
 				<font id="fontYajirushi_<%=xButtonIdx%>" class="disabledSwitchFont">▼</font>
 			</button>
 		</td>
-		<td class="cell_field <%=xClass%> cell_left" colspan="3" style="word-break:break-all;"><%= apstrMeisaiData(P_CON_DATA_KOUNYU_NM, xIdx) %></td>
+		<td class="cell_field <%=xClass%> cell_left" colspan="4" style="word-break:break-all;"><%= apstrMeisaiData(P_CON_DATA_KOUNYU_NM, xIdx) %></td>
 	</tr>
 <%			xSumKingaku = xSumKingaku + CCur(apstrMeisaiData(P_CON_DATA_SUM_KINGAKU, xIdx))
 		Else
@@ -1108,7 +1140,7 @@ Dim xMeisaiStartFlag
 		End If
 	Next%>
 	<tr>
-		<td class="cell_field cell_field_sum2 cell_right" colspan="2">合計</td>
+		<td class="cell_field cell_field_sum2 cell_right" colspan="3">合計</td>
 		<td class="cell_field cell_field_sum2 cell_right"><%= FormatNumber(xSumKingaku, 0, 0, 0, -1) %></td>
 		<td class="cell_field cell_field_sum2">&nbsp;</td>
 	</tr>

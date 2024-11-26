@@ -201,7 +201,7 @@ Dim xSql
 		apstrDenpyoHeaderData(P_CON_DEN_HEADER_MONEY, 0)   = "0"
 		apstrDenpyoHeaderData(P_CON_DEN_HEADER_TEN_NM, 0)  = CStr(Session("wk_BrcName"))
 		apstrDenpyoHeaderData(P_CON_DEN_HEADER_KAKUTEI, 0) = "0"
-		apstrDenpyoHeaderData(P_CON_DEN_HEADER_JIGYOSHA, 0) = "1"
+		apstrDenpyoHeaderData(P_CON_DEN_HEADER_JIGYOSHA, 0) = "0"
 	End If
 
 
@@ -441,14 +441,14 @@ Dim xShimeZumiFlag
     <tr>
 		<td class="cell_header" nowrap>éñã∆é“èÓïÒ</td>
 		<td class="cell_field" colspan="4">
-			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_1" value="1"
-			<% = cfCompareToChecked(afSetSentakuNashi(apstrDenpyoHeaderData(P_CON_DEN_HEADER_JIGYOSHA, 0), "Jigyosha"), 1) %>>
+			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_1" <%=xDesabled%> value="0"
+			<% = cfCompareToChecked(apstrDenpyoHeaderData(P_CON_DEN_HEADER_JIGYOSHA, 0), 0) %>>
 			<label for="idrdoJigyosha_1">ëIëñ≥Çµ</label>
-			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_2" value="2"
-			<% = cfCompareToChecked(afSetSentakuNashi(apstrDenpyoHeaderData(P_CON_DEN_HEADER_JIGYOSHA, 0), "Jigyosha"), 2) %>>
+			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_2" <%=xDesabled%> value="1"
+			<% = cfCompareToChecked(apstrDenpyoHeaderData(P_CON_DEN_HEADER_JIGYOSHA, 0), 1) %>>
 			<label for="idrdoJigyosha_2">ìoò^Ç†ÇË</label>
-			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_3" value="3"
-			<% = cfCompareToChecked(afSetSentakuNashi(apstrDenpyoHeaderData(P_CON_DEN_HEADER_JIGYOSHA, 0), "Jigyosha"), 3) %>>
+			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_3" <%=xDesabled%> value="2"
+			<% = cfCompareToChecked(apstrDenpyoHeaderData(P_CON_DEN_HEADER_JIGYOSHA, 0), 2) %>>
 			<label for="idrdoJigyosha_3">ìoò^Ç»Çµ</label>
 		</td>
 	</tr>
@@ -463,9 +463,9 @@ Dim xShimeZumiFlag
 <colgroup>
 	<col width="170px">
 	<col width="*">
-	<col width="80px">
-	<col width="105px">
-	<col width="265px">
+	<col width="70px">
+	<col width="110px">
+	<col width="270px">
 	<col width="40px">
 </colgroup>
 	<tr>
@@ -496,18 +496,18 @@ Dim xShimeZumiFlag
 			 value="<%=apstrDenpyoInfoData(P_CON_DEN_INFO_MONEY, xIdx)%>" onblur="if (afCheckInputKingakuSingle(this)==true){asCalculationKingakuSum();};">
 		</td>
 		<td class="cell_field cell_left">
-		    <input type="radio" name="rdoUpdTaxRate_<%=xIdx%>" id="idrdoUpdTaxRate_<%=xIdx%>_1" value="1" 
-			<% = cfCompareToChecked(afSetSentakuNashi(apstrDenpyoInfoData(P_CON_DEN_INFO_TAX_RATE,xIdx), "TaxRate"), 1) %>>
+		    <input type="radio" name="rdoUpdTaxRate_<%=xIdx%>" id="idrdoUpdTaxRate_<%=xIdx%>_1" <%=xDesabled%> value="1" 
+			<%=cfCompareToChecked(apstrDenpyoInfoData(P_CON_DEN_INFO_TAX_RATE,xIdx), 1)%>>
 			<label for="idrdoUpdTaxRate_<%=xIdx%>_1">ïWèÄ</label>
-			<input type="radio" name="rdoUpdTaxRate_<%=xIdx%>" id="idrdoUpdTaxRate_<%=xIdx%>_2" value="2"
-			<% = cfCompareToChecked(afSetSentakuNashi(apstrDenpyoInfoData(P_CON_DEN_INFO_TAX_RATE,xIdx), "TaxRate"), 2) %>>
+			<input type="radio" name="rdoUpdTaxRate_<%=xIdx%>" id="idrdoUpdTaxRate_<%=xIdx%>_2" <%=xDesabled%> value="2" 
+			<%=cfCompareToChecked(apstrDenpyoInfoData(P_CON_DEN_INFO_TAX_RATE,xIdx), 2)%>>
 			<label for="idrdoUpdTaxRate_<%=xIdx%>_2">åyå∏</label>
-			<input type="radio" name="rdoUpdTaxRate_<%=xIdx%>" id="idrdoUpdTaxRate_<%=xIdx%>_3" value="3"
-			<% = cfCompareToChecked(afSetSentakuNashi(apstrDenpyoInfoData(P_CON_DEN_INFO_TAX_RATE,xIdx), "TaxRate"), 3) %>>
+			<input type="radio" name="rdoUpdTaxRate_<%=xIdx%>" id="idrdoUpdTaxRate_<%=xIdx%>_3" <%=xDesabled%> value="3" 
+			<%=cfCompareToChecked(apstrDenpyoInfoData(P_CON_DEN_INFO_TAX_RATE,xIdx), 3)%>>
 			<label for="idrdoUpdTaxRate_<%=xIdx%>_3">ÇªÇÃëº</label>
-			<input type="radio" name="rdoUpdTaxRate_<%=xIdx%>" id="idrdoUpdTaxRate_<%=xIdx%>_4" value="4"
-			<% = cfCompareToChecked(afSetSentakuNashi(apstrDenpyoInfoData(P_CON_DEN_INFO_TAX_RATE,xIdx), "TaxRate"), 4) %>>
-			<label for="idrdoUpdTaxRate_<%=xIdx%>_4">ëIëñ≥Çµ</label>
+			<input type="radio" name="rdoUpdTaxRate_<%=xIdx%>" id="idrdoUpdTaxRate_<%=xIdx%>_0" <%=xDesabled%> value="0" 
+			<%=cfCompareToChecked(apstrDenpyoInfoData(P_CON_DEN_INFO_TAX_RATE,xIdx), 0)%>>
+			<label for="idrdoUpdTaxRate_<%=xIdx%>_0">ëIëñ≥Çµ</label>
 		</td>
 		<td class="cell_field cell_center">
 			<input type="checkbox" name="chkDelete" id="idchkDelete_<%=xIdx%>" value="1" <%=xDesabled%> onclick="asClickDeleteCheckBox('<%=xIdx%>');">

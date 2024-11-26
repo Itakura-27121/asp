@@ -262,11 +262,11 @@ Dim xTextNameStyle
 		<td class="cell_field" colspan="4">
 			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_9" value="9" checked >
 			<label for="idrdoJigyosha_9">‘S‚Ä</label>
-			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_1" value="1">
+			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_1" value="0">
 			<label for="idrdoJigyosha_1">‘I‘ð–³‚µ</label>
-			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_2" value="2">
+			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_2" value="1">
 			<label for="idrdoJigyosha_2">“o˜^‚ ‚è</label>
-			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_3" value="3">
+			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_3" value="2">
 			<label for="idrdoJigyosha_3">“o˜^‚È‚µ</label>
 		</td>
 	</tr>

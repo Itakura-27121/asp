@@ -169,12 +169,14 @@ function asClickDeleteCheckBox(vIdx){
 		$('#idtxtUpdItemName_' + vIdx).attr('disabled','disabled');
 		$('#idtxtUpdAmount_' + vIdx).attr('disabled','disabled');
 		$('#idtxtUpdMoney_' + vIdx).attr('disabled','disabled');
+		$('[id^=idrdoUpdTaxRate_' + vIdx + ']' ).attr('disabled','disabled');
 	}else{
 		//チェックされていない⇒disabled解除
 		$('#idselKamoku_' + vIdx).attr('disabled','');
 		$('#idtxtUpdItemName_' + vIdx).attr('disabled','');
 		$('#idtxtUpdAmount_' + vIdx).attr('disabled','');
 		$('#idtxtUpdMoney_' + vIdx).attr('disabled','');
+		$('[id^=idrdoUpdTaxRate_' + vIdx + ']' ).attr('disabled','');
 	}
 	//購入金額計を再計算
 	asCalculationKingakuSum();

@@ -309,6 +309,8 @@ function asSaveCookieData(){
 
 	//ŒŸõğŒ[’P“úw’è/”ÍˆÍw’è]
 	csSetCookie("rdoKounyuDateKubun",$('input[name=rdoKounyuDateKubun]:checked').val());
+	//ŒŸõğŒ[–‹ÆÒî•ñ]
+	csSetCookie("rdoJigyosha",$('input[name=rdoJigyosha]:checked').val());
 }
 
 //Cookieæ“¾
@@ -319,6 +321,10 @@ var jValue
 	jValue = csGetCookie("rdoKounyuDateKubun");
 	if (jValue==""){jValue = 1}
 	$('input[name=rdoKounyuDateKubun]').val([jValue]);
+	//ŒŸõğŒ[–‹ÆÒî•ñ]
+	jValue = csGetCookie("rdoJigyosha");
+	if (jValue==""){jValue = 9}
+	$('input[name=rdoJigyosha]').val([jValue]);
 }
 
 
