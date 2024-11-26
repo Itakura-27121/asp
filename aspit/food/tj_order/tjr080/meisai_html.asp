@@ -240,9 +240,10 @@ End If
 			</td>
 			<td class="cell_field">
 				<input type="text" id="strSyukkaKingakuFrom" class="txtAlphabet txtNum8">
-				<label>â~ Å`</label>
+				<label class="unit">â~</label>
+				<label> Å` </label>
 				<input type="text" id="strSyukkaKingakuTo" class="txtAlphabet txtNum8">
-				<label>â~</label>
+				<label class="unit">â~</label>
 			</td>
 		</tr>
 	<% End If %>

@@ -124,4 +124,7 @@ select {
 img.imgCalender {
 	vertical-align: middle;
 }
+label.unit {
+    font-weight: bold;
+}
 
