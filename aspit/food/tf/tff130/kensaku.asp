@@ -265,9 +265,9 @@ Dim xTextNameStyle
 			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_1" value="0">
 			<label for="idrdoJigyosha_1">‘I‘ð–³‚µ</label>
 			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_2" value="1">
-			<label for="idrdoJigyosha_2">“o˜^‚ ‚è</label>
+			<label for="idrdoJigyosha_2">“o˜^”Ô†‚ ‚è</label>
 			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_3" value="2">
-			<label for="idrdoJigyosha_3">“o˜^‚È‚µ</label>
+			<label for="idrdoJigyosha_3">“o˜^”Ô†‚È‚µ</label>
 		</td>
 	</tr>
 

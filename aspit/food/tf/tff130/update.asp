@@ -419,10 +419,10 @@ Dim xShimeZumiFlag
 			<label for="idrdoJigyosha_1">ëIëñ≥Çµ</label>
 			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_2" <%=xDesabled%> value="1"
 			<% = cfCompareToChecked(apstrDenpyoHeaderData(P_CON_DEN_HEADER_JIGYOSHA, 0), 1) %>>
-			<label for="idrdoJigyosha_2">ìoò^Ç†ÇË</label>
+			<label for="idrdoJigyosha_2">ìoò^î‘çÜÇ†ÇË</label>
 			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_3" <%=xDesabled%> value="2"
 			<% = cfCompareToChecked(apstrDenpyoHeaderData(P_CON_DEN_HEADER_JIGYOSHA, 0), 2) %>>
-			<label for="idrdoJigyosha_3">ìoò^Ç»Çµ</label>
+			<label for="idrdoJigyosha_3">ìoò^î‘çÜÇ»Çµ</label>
 		</td>
 	</tr>
 

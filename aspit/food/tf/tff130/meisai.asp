@@ -968,7 +968,7 @@ Dim xCsvDenpyo
 		<col width="60px" nowrap><%'購入日%>
 		<col width="auto" nowrap><%'購入先名%>
 		<col width="100px" nowrap><%'事業者情報%>
-		<col width="80px" nowrap><%'購入金額計（税率）%>
+		<col width="80px" nowrap><%'購入金額計（税込）%>
 		<col width="40px" nowrap><%'確認%>
 	</colgroup>
 	<tr>
@@ -976,7 +976,7 @@ Dim xCsvDenpyo
 		<td class="cell_header cell_center" nowrap>購入日</td>
 		<td class="cell_header cell_center" nowrap>購入先名</td>
 		<td class="cell_header cell_center" nowrap>事業者情報</td>
-		<td class="cell_header cell_center" nowrap>購入金額計（税率）</td>
+		<td class="cell_header cell_center" nowrap>購入金額計（税込）</td>
 		<td class="cell_header cell_center" nowrap>確認</td>
 	</tr>
 <%	For xIdx = 0 To Ubound(apstrMeisaiData, 2)
@@ -1068,7 +1068,7 @@ Dim xMeisaiStartFlag
 		<td class="cell_header cell_center" width="65px" nowrap rowspan="2">伝票番号</td>
 		<td class="cell_header cell_center" width="85px" nowrap>購入日</td>
 		<td class="cell_header cell_center" width="85px" nowrap>事業者情報</td>
-		<td class="cell_header cell_center" width="auto" nowrap>購入金額計（税率）</td>
+		<td class="cell_header cell_center" width="auto" nowrap>購入金額計（税込）</td>
 		<td class="cell_header cell_center" width="40px" nowrap>確認</td>
 	</tr>
 	<tr>
