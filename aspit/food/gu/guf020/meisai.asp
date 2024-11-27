@@ -689,13 +689,14 @@ On error resume next
 		    End If
         End If
 
+        'ストアドプロシージャ「PJ_売上伝票更新」の実行
+        If Not(afExecute_PJUriageDenpyoUpdate(apintKigyoCd,apintDenpyoNo)) Then
+            Call asDisplayMsg(99)
+            objConn.RollbackTrans
+        End If
+
 		objConn.CommitTrans
 	End Select
-
-    'ストアドプロシージャ「PJ_売上伝票更新」の実行
-    If Not(afExecute_PJUriageDenpyoUpdate(apintKigyoCd,apintDenpyoNo)) Then
-        Call asDisplayMsg(99)
-    End If
 	
 	'@@@@@@@@@@@@@@@@@@@@@@@@@@ DB接続解除
 	Call cfCloseDatabase
