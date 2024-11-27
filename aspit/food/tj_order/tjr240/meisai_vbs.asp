@@ -640,10 +640,16 @@ Function afInsertWork_MeisaiSearch()
 	xSql = xSql & " ON [M_店舗].[企業CD] = [M_店舗仕入先選択].[企業CD]"
 	xSql = xSql & " AND [M_店舗].[店舗CD] = [M_店舗仕入先選択].[店舗CD]"
 	
-    xSql = xSql & " LEFT JOIN [M_仕入先] WITH(NOLOCK)"
-	xSql = xSql & " ON [M_仕入先].[仕入先CD] = [M_店舗仕入先選択].[仕入先CD]"
-	xSql = xSql & " WHERE [M_店舗仕入先選択].[仕入先CD] = ?"
-	Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)			'ﾛｸﾞｵﾝ仕入先CD, numeric(8, 0)
+    If apEigyoshoResultFlg or apExistTohoOrderingGroupUseFlg Then
+        '営業所セレクトボックスが表示の場合
+        If CInt(apintSelectEigyoshoCd) <> 0 and CInt(apintLogonEigyoshoCd) = 0 Then
+            '営業所セレクトで"営業所無し"以外を選択かつ営業所なしユーザの場合
+            xSql = xSql & " LEFT JOIN [M_仕入先] WITH(NOLOCK)"
+	        xSql = xSql & " ON [M_仕入先].[仕入先CD] = [M_店舗仕入先選択].[仕入先CD]"
+	        xSql = xSql & " WHERE [M_店舗仕入先選択].[仕入先CD] = ?"
+	        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)			'ﾛｸﾞｵﾝ仕入先CD, numeric(8, 0)
+        End If
+    End If
 
 	'営業所セレクトボックスが表示の場合
 	If apEigyoshoResultFlg or apExistTohoOrderingGroupUseFlg Then
