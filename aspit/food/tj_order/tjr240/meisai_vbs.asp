@@ -777,8 +777,8 @@ Function afInsertWork_MeisaiSearch()
 	xSql = xSql & " ,[H_”­’F].[”[•i“ú]"
 	xSql = xSql & " ,[H_”­’F].[Šé‹ÆHÞCD]"
 	xSql = xSql & " ,[H_”­’F].[”z‘—ÊßÀ°ÝCD]"
-	xSql = xSql & " ,SUM([H_”­’F].[”­’”—Ê]) AS Žó’—\’è”—Ê"
-	xSql = xSql & " ,SUM([H_”­’F].[”­’‹àŠz]) AS Žó’—\’è‹àŠz"
+	xSql = xSql & " ,[H_”­’F].[”­’”—Ê] AS Žó’—\’è”—Ê"
+	xSql = xSql & " ,[H_”­’F].[”­’‹àŠz] AS Žó’—\’è‹àŠz"
     If apblnDownloadFlg Then
 	    xSql = xSql & " ,[H_”­’F].[”­’‘Œ“”[•i‘”Ô†] "
 	    xSql = xSql & " ,[H_”­’F].[ŽÀŽ{“ú] "
@@ -929,26 +929,6 @@ Function afInsertWork_MeisaiSearch()
 		Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch20")
 	End If
 	
-	'--GROUP BY--
-	xSql = xSql & " GROUP BY"
-	xSql = xSql & "  [H_”­’F].[Šé‹ÆCD]"
-	xSql = xSql & " ,[H_”­’F].[“X•ÜCD]"
-	xSql = xSql & " ,[H_”­’F].[•”–åCD]"
-	xSql = xSql & " ,[H_”­’F].[Žd“üæCD]"
-	xSql = xSql & " ,[H_”­’F].[‰c‹ÆŠCD]"
-	xSql = xSql & " ,[H_”­’F].[”[•i“ú]"
-	xSql = xSql & " ,[H_”­’F].[Šé‹ÆHÞCD]"
-	xSql = xSql & " ,[H_”­’F].[”z‘—ÊßÀ°ÝCD]"
-    If apblnDownloadFlg Then
-	    xSql = xSql & " ,[H_”­’F].[”­’‘Œ“”[•i‘”Ô†] "
-	    xSql = xSql & " ,[H_”­’F].[ŽÀŽ{“ú] "
-	    xSql = xSql & " ,[H_”­’F].[HŽí–¼] "
-	    xSql = xSql & " ,[H_”­’F].[’ñ‹ŸŽžŠÔCD] "
-	    xSql = xSql & " ,[H_”­’F].[—¿—–¼] "
-	    xSql = xSql & " ,[H_”­’F].[”­’ŽÒ] "
-	    xSql = xSql & " ,[H_”­’F].[Ó”CŽÒ] "
-	End If
-	
 	If apintJuchuKakuteiKubun = P_CON_JUCHU_KAKUTEI_KUBUN_BOTH_KAKUTEI_AND_MIKAKUTEI Then
 	    xSql = xSql & " UNION ALL"
 	    
@@ -962,11 +942,11 @@ Function afInsertWork_MeisaiSearch()
 	    xSql = xSql & " ,[S_“üo‰×—\’è“`•[HF].[Žd“ü“ú] AS ”[•i“ú"
 	    xSql = xSql & " ,[S_“üo‰×—\’è“`•[MF].[Šé‹ÆHÞCD]"
 	    xSql = xSql & " ,[S_“üo‰×—\’è“`•[»ÌÞHF].[”z‘—ÊßÀ°ÝCD]"
-	    xSql = xSql & " ,SUM(CASE [S_“üo‰×—\’è“`•[HF].[“`•[‹æ•ª] WHEN 1 THEN -1 ELSE 1 END "
+	    xSql = xSql & " ,CASE [S_“üo‰×—\’è“`•[HF].[“`•[‹æ•ª] WHEN 1 THEN -1 ELSE 1 END "
 	    xSql = xSql & "      * CASE WHEN [S_“üo‰×—\’è“`•[MF].[”­’”—Ê] <> 0 "
 	    xSql = xSql & "             THEN [S_“üo‰×—\’è“`•[MF].[”­’”—Ê] "
-	    xSql = xSql & "             ELSE [S_“üo‰×—\’è“`•[MF].[o‰×”—Ê] END ) AS Žó’—\’è”—Ê"
-	    xSql = xSql & " ,SUM(CASE [S_“üo‰×—\’è“`•[HF].[“`•[‹æ•ª] WHEN 1 THEN -1 ELSE 1 END * [S_“üo‰×—\’è“`•[MF].[“X•ÜŽd“ü‹àŠz]) AS Žó’—\’è‹àŠz"
+	    xSql = xSql & "             ELSE [S_“üo‰×—\’è“`•[MF].[o‰×”—Ê] END AS Žó’—\’è”—Ê"
+	    xSql = xSql & " ,CASE [S_“üo‰×—\’è“`•[HF].[“`•[‹æ•ª] WHEN 1 THEN -1 ELSE 1 END * [S_“üo‰×—\’è“`•[MF].[“X•ÜŽd“ü‹àŠz] AS Žó’—\’è‹àŠz"
         If apblnDownloadFlg Then
 		    xSql = xSql & " ,[S_“üo‰×—\’è“`•[»ÌÞMF].[”­’‘Œ“”[•i‘”Ô†] "
 		    xSql = xSql & " ,[S_“üo‰×—\’è“`•[»ÌÞMF].[ŽÀŽ{“ú] "
@@ -1138,29 +1118,6 @@ Function afInsertWork_MeisaiSearch()
 		    Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch49")
 	    End If
 
-    	
-	    '--GROUP BY--
-	    xSql = xSql & " GROUP BY"
-	    xSql = xSql & "  [S_“üo‰×—\’è“`•[HF].[Šé‹ÆCD]"
-	    xSql = xSql & " ,[S_“üo‰×—\’è“`•[HF].[“X•ÜCD]"
-	    xSql = xSql & " ,[S_“üo‰×—\’è“`•[HF].[•”–åCD]"
-	    xSql = xSql & " ,[S_“üo‰×—\’è“`•[HF].[Žd“üæCD]"
-	    xSql = xSql & " ,[S_“üo‰×—\’è“`•[HF].[Žd“üæ‰c‹ÆŠCD]"
-	    xSql = xSql & " ,[S_“üo‰×—\’è“`•[HF].[Žd“ü“ú]"
-	    xSql = xSql & " ,[S_“üo‰×—\’è“`•[MF].[Šé‹ÆHÞCD]"
-	    xSql = xSql & " ,[S_“üo‰×—\’è“`•[»ÌÞHF].[”z‘—ÊßÀ°ÝCD]"
-        If apblnDownloadFlg Then
-		    xSql = xSql & " ,[S_“üo‰×—\’è“`•[»ÌÞMF].[”­’‘Œ“”[•i‘”Ô†] "
-		    xSql = xSql & " ,[S_“üo‰×—\’è“`•[»ÌÞMF].[ŽÀŽ{“ú] "
-		    xSql = xSql & " ,[S_“üo‰×—\’è“`•[»ÌÞMF].[HŽí–¼] "
-		    xSql = xSql & " ,[S_“üo‰×—\’è“`•[»ÌÞMF].[’ñ‹ŸŽžŠÔCD] "
-		    xSql = xSql & " ,[S_“üo‰×—\’è“`•[»ÌÞMF].[—¿—–¼] "
-		    xSql = xSql & " ,[S_“üo‰×—\’è“`•[»ÌÞMF].[”­’ŽÒ] "
-		    xSql = xSql & " ,[S_“üo‰×—\’è“`•[»ÌÞMF].[Ó”CŽÒ] "
-        End If
-	    xSql = xSql & " ,CASE WHEN [S_“üo‰×—\’è“`•[MF].[”­’”—Ê] <> 0 THEN 1 ELSE 0 END"
-	    xSql = xSql & " ,[S_Ä°Î°”­’“`•[•t‰Áî•ñMF].[”­’’PˆÊ]"
-	    xSql = xSql & " ,[S_Ä°Î°”­’“`•[•t‰Áî•ñMF].[”­’’PˆÊ”]"
 	    Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch50")
 	End If
 	xSql = xSql & " )AS TMP_Žó’—\’èî•ñ"
