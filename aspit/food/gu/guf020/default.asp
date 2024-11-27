@@ -17,6 +17,7 @@
 '*  　　　　　　　  : 2019/05/27 Rev 19.5.27 No.18_015 軽減税率対応(s-57) by 石川
 '*  　　　　　　　  : 2020/01/23 Rev 20.1.23 No.34 店舗価格、本部価格の表示の改修（s-1014) by 田中
 '*				    : 2024/01/11 Rev 24.1.11 V2A9-861トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
+'*				    : 2024/11/20 Rev 24.11.20 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）by 横尾
 '************************************************************************
 %>
 <%
@@ -27,7 +28,7 @@
 <!--#INCLUDE FILE="../../common/include.asp"-->
 
 <html>
-<!-- Revision 20.1.23 -->
+<!-- Revision 24.11.20 -->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
