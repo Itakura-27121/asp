@@ -1112,18 +1112,18 @@ Dim xMeisaiStartFlag
 		'šš–¾×šššššššššššš%>
 
 	<tr class="trDisabledSwitch trDisabledSwitch_<%=xButtonIdx%>">
-		<td class="cell_field cell_left" style="padding:0px; margin:0px;" colspan="4">
+		<td class="cell_field cell_left" style="padding:0px; margin:0px;" colspan="5">
 			<table width="100%">
 <%''		End If%>
 			<tr>
 				<td class="cell_left" valign="top" nowrap>‰È–Ú–¼</td>
 				<td class="cell_left" valign="top" nowrap width="5px">F</td>
-				<td class="cell_left" style="word-break:break-all;" colspan="4"><%= apstrMeisaiData(P_CON_DATA_KAMOKU_NM, xIdx) %></td>
+				<td class="cell_left" style="word-break:break-all;" colspan="5"><%= apstrMeisaiData(P_CON_DATA_KAMOKU_NM, xIdx) %></td>
 			</tr>
 			<tr>
 				<td class="cell_left" valign="top" nowrap>•i–Ú</td>
 				<td class="cell_left" valign="top" nowrap width="5px">F</td>
-				<td class="cell_left" style="word-break:break-all;" colspan="4"><%= apstrMeisaiData(P_CON_DATA_ITEM_NM, xIdx) %></td>
+				<td class="cell_left" style="word-break:break-all;" colspan="5"><%= apstrMeisaiData(P_CON_DATA_ITEM_NM, xIdx) %></td>
 			</tr>
 			<tr>
 				<td class="cell_left" nowrap width="60px">w“ü‹àŠz</td>
