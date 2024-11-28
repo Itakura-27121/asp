@@ -434,11 +434,11 @@ Dim xShimeZumiFlag
 <br>
 <table align="left" class="tbl_radius tbl_border" id="idTblMeisai" style="width:100%;">
 <colgroup>
-	<col width="170px">
+	<col width="150px">
 	<col width="*">
 	<col width="70px">
-	<col width="110px">
-	<col width="270px">
+	<col width="120px">
+	<col width="280px">
 	<col width="40px">
 </colgroup>
 	<tr>
