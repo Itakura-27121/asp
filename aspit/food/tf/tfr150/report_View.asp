@@ -720,15 +720,15 @@ Dim xKamoku		'科目名
 Dim xKamokuBk	'科目名
 Dim xHinmoku	'品目
 Dim xKingaku	'購入金額
-Dim xKingakuSumKamoku	            '購入金額・科目計
+Dim xKingakuSumKamoku               '購入金額・科目計
 Dim xKingakuSumKamokuHyojun	        '購入金額・科目計 標準
 Dim xKingakuSumKamokuKeigen	        '購入金額・科目計 軽減
 Dim xKingakuSumKamokuSonota	        '購入金額・科目計 その他
-Dim xKingakuSumKamokuSentakuNasi	'購入金額・科目計 選択無し
-Dim xKingakuSumTempo	            '購入金額・店舗計
-Dim xKingakuSumTempoHyojun		    '購入金額・店舗計 標準
-Dim xKingakuSumTempoKeigen	        '購入金額・店舗計 軽減
-Dim xKingakuSumTempoSonota	        '購入金額・店舗計 その他
+Dim xKingakuSumKamokuSentakuNasi    '購入金額・科目計 選択無し
+Dim xKingakuSumTempo                '購入金額・店舗計
+Dim xKingakuSumTempoHyojun  	    '購入金額・店舗計 標準
+Dim xKingakuSumTempoKeigen          '購入金額・店舗計 軽減
+Dim xKingakuSumTempoSonota          '購入金額・店舗計 その他
 Dim xKingakuSumTempoSentakuNasi	    '購入金額・店舗計 選択無し
 Dim xBreakKamokuFlg
 Dim xTotalColCount
@@ -740,17 +740,17 @@ Dim xTaxRate '消費税率
 		xTotalColCount = 2
 	End If
 
-	xKingakuSumKamoku = 0
-	xKingakuSumKamokuHyojun = 0
-	xKingakuSumKamokuKeigen = 0
-	xKingakuSumKamokuSonota = 0
-	xKingakuSumKamokuSentakuNasi = 0
-	
-	xKingakuSumTempo = 0
-	xKingakuSumTempoHyojun = 0
-	xKingakuSumTempoKeigen = 0
-	xKingakuSumTempoSonota = 0
-	xKingakuSumTempoSentakuNasi = 0
+    xKingakuSumKamoku = 0
+    xKingakuSumKamokuHyojun = 0
+    xKingakuSumKamokuKeigen = 0
+    xKingakuSumKamokuSonota = 0
+    xKingakuSumKamokuSentakuNasi = 0
+    
+    xKingakuSumTempo = 0
+    xKingakuSumTempoHyojun = 0
+    xKingakuSumTempoKeigen = 0
+    xKingakuSumTempoSonota = 0
+    xKingakuSumTempoSentakuNasi = 0
 %>
 	<div id="divReportMeisai" class="clearfix" style="margin-top: 5px; margin-bottom: 5px;">
 		<%
@@ -792,28 +792,28 @@ Dim xTaxRate '消費税率
 				xKingaku = apMeisaiDataListTbl(14, xIdx)
 
 				If apintMeisaiShutsuryoku = 1 Then
-		            Select Case apMeisaiDataListTbl(17, xIdx) '消費税率区分
-		            Case "0" '選択無し
-				        xTaxRate = "選択無し"
-			            xKingakuSumKamokuSentakuNasi = xKingakuSumKamokuSentakuNasi + CCur(xKingaku)
-					    xKingakuSumTempoSentakuNasi = xKingakuSumTempoSentakuNasi + CCur(xKingaku)
-		            Case "1" '標準
-				        xTaxRate = "標準"
-			            xKingakuSumKamokuHyojun = xKingakuSumKamokuHyojun + CCur(xKingaku)
-					    xKingakuSumTempoHyojun = xKingakuSumTempoHyojun + CCur(xKingaku)
-		            Case "2" '軽減
-				        xTaxRate = "軽減"
-			            xKingakuSumKamokuKeigen = xKingakuSumKamokuKeigen + CCur(xKingaku)
-					    xKingakuSumTempoKeigen = xKingakuSumTempoKeigen + CCur(xKingaku)
-		            Case "3" 'その他
-				        xTaxRate = "その他"
-			            xKingakuSumKamokuSonota = xKingakuSumKamokuSonota + CCur(xKingaku)
-					    xKingakuSumTempoSonota = xKingakuSumTempoSonota + CCur(xKingaku)
-	                End Select
-				Else
-				    xKingakuSumKamoku = xKingakuSumKamoku + CCur(xKingaku)
-				    xKingakuSumTempo = xKingakuSumTempo + CCur(xKingaku)
-				End If
+                    Select Case apMeisaiDataListTbl(17, xIdx) '消費税率区分
+                    Case "0" '選択無し
+                        xTaxRate = "選択無し"
+                        xKingakuSumKamokuSentakuNasi = xKingakuSumKamokuSentakuNasi + CCur(xKingaku)
+                        xKingakuSumTempoSentakuNasi = xKingakuSumTempoSentakuNasi + CCur(xKingaku)
+                    Case "1" '標準
+                        xTaxRate = "標準"
+                        xKingakuSumKamokuHyojun = xKingakuSumKamokuHyojun + CCur(xKingaku)
+                        xKingakuSumTempoHyojun = xKingakuSumTempoHyojun + CCur(xKingaku)
+                    Case "2" '軽減
+                        xTaxRate = "軽減"
+		                xKingakuSumKamokuKeigen = xKingakuSumKamokuKeigen + CCur(xKingaku)
+                        xKingakuSumTempoKeigen = xKingakuSumTempoKeigen + CCur(xKingaku)
+                    Case "3" 'その他
+                        xTaxRate = "その他"
+                        xKingakuSumKamokuSonota = xKingakuSumKamokuSonota + CCur(xKingaku)
+                        xKingakuSumTempoSonota = xKingakuSumTempoSonota + CCur(xKingaku)
+                    End Select
+                Else
+                    xKingakuSumKamoku = xKingakuSumKamoku + CCur(xKingaku)
+                    xKingakuSumTempo = xKingakuSumTempo + CCur(xKingaku)
+                End If
 		%>
 			<tr>
 				<td class="cell_field cell_center" nowrap>
@@ -845,80 +845,80 @@ Dim xTaxRate '消費税率
 				If xBreakKamokuFlg Then
 		%>
 		<% If apintMeisaiShutsuryoku = 1 Then %>
-			<tr>
-				<td class="cell_field cell_field_sum1 cell_right" style="font-weight: bold;" colspan="<% = xTotalColCount %>">科目計 標準税率</td>
-				<td class="cell_field cell_field_sum1 cell_right" nowrap>
-					<% = FormatNumber(xKingakuSumKamokuHyojun, 0, -1, 0, -1) %>
-				</td>
-			</tr>
-			<tr>
-				<td class="cell_field cell_field_sum1 cell_right" style="font-weight: bold;" colspan="<% = xTotalColCount %>">科目計 軽減税率</td>
-				<td class="cell_field cell_field_sum1 cell_right" nowrap>
-					<% = FormatNumber(xKingakuSumKamokuKeigen, 0, -1, 0, -1) %>
-				</td>
-			</tr>
-			<tr>
-				<td class="cell_field cell_field_sum1 cell_right" style="font-weight: bold;" colspan="<% = xTotalColCount %>">科目計 その他</td>
-				<td class="cell_field cell_field_sum1 cell_right" nowrap>
-					<% = FormatNumber(xKingakuSumKamokuSonota, 0, -1, 0, -1) %>
-				</td>
-			</tr>
-			<tr>
-				<td class="cell_field cell_field_sum1 cell_right" style="font-weight: bold;" colspan="<% = xTotalColCount %>">科目計 選択無し</td>
-				<td class="cell_field cell_field_sum1 cell_right" nowrap>
-					<% = FormatNumber(xKingakuSumKamokuSentakuNasi, 0, -1, 0, -1) %>
-				</td>
-			</tr>
-		<% Else %>
-		    <tr>
-				    <td class="cell_field cell_field_sum1 cell_right" style="font-weight: bold;" colspan="<% = xTotalColCount %>">科目計</td>
-				    <td class="cell_field cell_field_sum1 cell_right" nowrap>
-					    <% = FormatNumber(xKingakuSumKamoku, 0, -1, 0, -1) %>
-				    </td>
-			</tr>
-		<% End If %>
-		<%
-		            xKingakuSumKamoku = 0
-					xKingakuSumKamokuHyojun = 0
-					xKingakuSumKamokuKeigen = 0
-					xKingakuSumKamokuSonota = 0
-					xKingakuSumKamokuSentakuNasi = 0
-				End If
-			Next
-		%>
-		<% If apintMeisaiShutsuryoku = 1 Then %>
-			<tr>
-				<td class="cell_field cell_field_sum2 cell_right" style="font-weight: bold;" colspan="<% = xTotalColCount %>">店舗計 標準税率</td>
-				<td class="cell_field cell_field_sum2 cell_right" nowrap>
-					<% = FormatNumber(xKingakuSumTempoHyojun, 0, -1, 0, -1) %>
-				</td>
-			</tr>
-			<tr>
-				<td class="cell_field cell_field_sum2 cell_right" style="font-weight: bold;" colspan="<% = xTotalColCount %>">店舗計 軽減税率</td>
-				<td class="cell_field cell_field_sum2 cell_right" nowrap>
-					<% = FormatNumber(xKingakuSumTempoKeigen, 0, -1, 0, -1) %>
-				</td>
-			</tr>
-			<tr>
-				<td class="cell_field cell_field_sum2 cell_right" style="font-weight: bold;" colspan="<% = xTotalColCount %>">店舗計 その他</td>
-				<td class="cell_field cell_field_sum2 cell_right" nowrap>
-					<% = FormatNumber(xKingakuSumTempoSonota, 0, -1, 0, -1) %>
-				</td>
-			</tr>
-			<tr>
-				<td class="cell_field cell_field_sum2 cell_right" style="font-weight: bold;" colspan="<% = xTotalColCount %>">店舗計 選択無し</td>
-				<td class="cell_field cell_field_sum2 cell_right" nowrap>
-					<% = FormatNumber(xKingakuSumTempoSentakuNasi, 0, -1, 0, -1) %>
-				</td>
-			</tr>
-		<% Else %>
-		    <tr>
-				<td class="cell_field cell_field_sum2 cell_right" style="font-weight: bold;" colspan="<% = xTotalColCount %>">店舗計</td>
-				<td class="cell_field cell_field_sum2 cell_right" nowrap>
-					<% = FormatNumber(xKingakuSumTempo, 0, -1, 0, -1) %>
-				</td>
-			</tr>
-		<% End If %>
+            <tr>
+                <td class="cell_field cell_field_sum1 cell_right" style="font-weight: bold;" colspan="<% = xTotalColCount %>">科目計 標準税率</td>
+                <td class="cell_field cell_field_sum1 cell_right" nowrap>
+                    <% = FormatNumber(xKingakuSumKamokuHyojun, 0, -1, 0, -1) %>
+                </td>
+            </tr>
+            <tr>
+                <td class="cell_field cell_field_sum1 cell_right" style="font-weight: bold;" colspan="<% = xTotalColCount %>">科目計 軽減税率</td>
+                <td class="cell_field cell_field_sum1 cell_right" nowrap>
+                    <% = FormatNumber(xKingakuSumKamokuKeigen, 0, -1, 0, -1) %>
+                </td>
+            </tr>
+            <tr>
+                <td class="cell_field cell_field_sum1 cell_right" style="font-weight: bold;" colspan="<% = xTotalColCount %>">科目計 その他</td>
+                <td class="cell_field cell_field_sum1 cell_right" nowrap>
+                    <% = FormatNumber(xKingakuSumKamokuSonota, 0, -1, 0, -1) %>
+                </td>
+            </tr>
+            <tr>
+                <td class="cell_field cell_field_sum1 cell_right" style="font-weight: bold;" colspan="<% = xTotalColCount %>">科目計 選択無し</td>
+                <td class="cell_field cell_field_sum1 cell_right" nowrap>
+                    <% = FormatNumber(xKingakuSumKamokuSentakuNasi, 0, -1, 0, -1) %>
+                </td>
+            </tr>
+        <% Else %>
+            <tr>
+                    <td class="cell_field cell_field_sum1 cell_right" style="font-weight: bold;" colspan="<% = xTotalColCount %>">科目計</td>
+                    <td class="cell_field cell_field_sum1 cell_right" nowrap>
+                        <% = FormatNumber(xKingakuSumKamoku, 0, -1, 0, -1) %>
+                    </td>
+            </tr>
+        <% End If %>
+        <%
+                    xKingakuSumKamoku = 0
+                    xKingakuSumKamokuHyojun = 0
+                    xKingakuSumKamokuKeigen = 0
+                    xKingakuSumKamokuSonota = 0
+                    xKingakuSumKamokuSentakuNasi = 0
+                End If
+            Next
+        %>
+        <% If apintMeisaiShutsuryoku = 1 Then %>
+            <tr>
+                <td class="cell_field cell_field_sum2 cell_right" style="font-weight: bold;" colspan="<% = xTotalColCount %>">店舗計 標準税率</td>
+                <td class="cell_field cell_field_sum2 cell_right" nowrap>
+                    <% = FormatNumber(xKingakuSumTempoHyojun, 0, -1, 0, -1) %>
+                </td>
+            </tr>
+            <tr>
+                <td class="cell_field cell_field_sum2 cell_right" style="font-weight: bold;" colspan="<% = xTotalColCount %>">店舗計 軽減税率</td>
+                <td class="cell_field cell_field_sum2 cell_right" nowrap>
+                    <% = FormatNumber(xKingakuSumTempoKeigen, 0, -1, 0, -1) %>
+                </td>
+            </tr>
+            <tr>
+                <td class="cell_field cell_field_sum2 cell_right" style="font-weight: bold;" colspan="<% = xTotalColCount %>">店舗計 その他</td>
+                <td class="cell_field cell_field_sum2 cell_right" nowrap>
+                    <% = FormatNumber(xKingakuSumTempoSonota, 0, -1, 0, -1) %>
+                </td>
+            </tr>
+            <tr>
+                <td class="cell_field cell_field_sum2 cell_right" style="font-weight: bold;" colspan="<% = xTotalColCount %>">店舗計 選択無し</td>
+                <td class="cell_field cell_field_sum2 cell_right" nowrap>
+                    <% = FormatNumber(xKingakuSumTempoSentakuNasi, 0, -1, 0, -1) %>
+                </td>
+            </tr>
+        <% Else %>
+            <tr>
+                <td class="cell_field cell_field_sum2 cell_right" style="font-weight: bold;" colspan="<% = xTotalColCount %>">店舗計</td>
+                <td class="cell_field cell_field_sum2 cell_right" nowrap>
+                    <% = FormatNumber(xKingakuSumTempo, 0, -1, 0, -1) %>
+                </td>
+            </tr>
+        <% End If %>
 		</tbody>
 		</table>
 		<%
