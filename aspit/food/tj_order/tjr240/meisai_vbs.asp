@@ -646,10 +646,16 @@ Function afInsertWork_MeisaiSearch()
 	xSql = xSql & " ON [M_店舗].[企業CD] = [M_店舗仕入先選択].[企業CD]"
 	xSql = xSql & " AND [M_店舗].[店舗CD] = [M_店舗仕入先選択].[店舗CD]"
 	
-    xSql = xSql & " LEFT JOIN [M_仕入先] WITH(NOLOCK)"
-	xSql = xSql & " ON [M_仕入先].[仕入先CD] = [M_店舗仕入先選択].[仕入先CD]"
-	xSql = xSql & " WHERE [M_店舗仕入先選択].[仕入先CD] = ?"
-	Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)			'ﾛｸﾞｵﾝ仕入先CD, numeric(8, 0)
+    If apEigyoshoResultFlg or apExistTohoOrderingGroupUseFlg Then
+        '営業所セレクトボックスが表示の場合
+        If CInt(apintSelectEigyoshoCd) <> 0 and CInt(apintLogonEigyoshoCd) = 0 Then
+            '営業所セレクトで"営業所無し"以外を選択かつ営業所なしユーザの場合
+            xSql = xSql & " LEFT JOIN [M_仕入先] WITH(NOLOCK)"
+	        xSql = xSql & " ON [M_仕入先].[仕入先CD] = [M_店舗仕入先選択].[仕入先CD]"
+	        xSql = xSql & " WHERE [M_店舗仕入先選択].[仕入先CD] = ?"
+	        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)			'ﾛｸﾞｵﾝ仕入先CD, numeric(8, 0)
+        End If
+    End If
 
 	'営業所セレクトボックスが表示の場合
 	If apEigyoshoResultFlg or apExistTohoOrderingGroupUseFlg Then
@@ -783,8 +789,8 @@ Function afInsertWork_MeisaiSearch()
 	xSql = xSql & " ,[H_発注F].[納品日]"
 	xSql = xSql & " ,[H_発注F].[企業食材CD]"
 	xSql = xSql & " ,[H_発注F].[配送ﾊﾟﾀｰﾝCD]"
-	xSql = xSql & " ,SUM([H_発注F].[発注数量]) AS 受注予定数量"
-	xSql = xSql & " ,SUM([H_発注F].[発注金額]) AS 受注予定金額"
+	xSql = xSql & " ,[H_発注F].[発注数量] AS 受注予定数量"
+	xSql = xSql & " ,[H_発注F].[発注金額] AS 受注予定金額"
     If apblnDownloadFlg Then
 	    xSql = xSql & " ,[H_発注F].[発注書兼納品書番号] "
 	    xSql = xSql & " ,[H_発注F].[実施日] "
@@ -935,26 +941,6 @@ Function afInsertWork_MeisaiSearch()
 		Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch20")
 	End If
 	
-	'--GROUP BY--
-	xSql = xSql & " GROUP BY"
-	xSql = xSql & "  [H_発注F].[企業CD]"
-	xSql = xSql & " ,[H_発注F].[店舗CD]"
-	xSql = xSql & " ,[H_発注F].[部門CD]"
-	xSql = xSql & " ,[H_発注F].[仕入先CD]"
-	xSql = xSql & " ,[H_発注F].[営業所CD]"
-	xSql = xSql & " ,[H_発注F].[納品日]"
-	xSql = xSql & " ,[H_発注F].[企業食材CD]"
-	xSql = xSql & " ,[H_発注F].[配送ﾊﾟﾀｰﾝCD]"
-    If apblnDownloadFlg Then
-	    xSql = xSql & " ,[H_発注F].[発注書兼納品書番号] "
-	    xSql = xSql & " ,[H_発注F].[実施日] "
-	    xSql = xSql & " ,[H_発注F].[食種名] "
-	    xSql = xSql & " ,[H_発注F].[提供時間CD] "
-	    xSql = xSql & " ,[H_発注F].[料理名] "
-	    xSql = xSql & " ,[H_発注F].[発注者] "
-	    xSql = xSql & " ,[H_発注F].[責任者] "
-	End If
-	
 	If apintJuchuKakuteiKubun = P_CON_JUCHU_KAKUTEI_KUBUN_BOTH_KAKUTEI_AND_MIKAKUTEI Then
 	    xSql = xSql & " UNION ALL"
 	    
@@ -968,11 +954,11 @@ Function afInsertWork_MeisaiSearch()
 	    xSql = xSql & " ,[S_入出荷予定伝票HF].[仕入日] AS 納品日"
 	    xSql = xSql & " ,[S_入出荷予定伝票MF].[企業食材CD]"
 	    xSql = xSql & " ,[S_入出荷予定伝票ｻﾌﾞHF].[配送ﾊﾟﾀｰﾝCD]"
-	    xSql = xSql & " ,SUM(CASE [S_入出荷予定伝票HF].[伝票区分] WHEN 1 THEN -1 ELSE 1 END "
+	    xSql = xSql & " ,CASE [S_入出荷予定伝票HF].[伝票区分] WHEN 1 THEN -1 ELSE 1 END "
 	    xSql = xSql & "      * CASE WHEN [S_入出荷予定伝票MF].[発注数量] <> 0 "
 	    xSql = xSql & "             THEN [S_入出荷予定伝票MF].[発注数量] "
-	    xSql = xSql & "             ELSE [S_入出荷予定伝票MF].[出荷数量] END ) AS 受注予定数量"
-	    xSql = xSql & " ,SUM(CASE [S_入出荷予定伝票HF].[伝票区分] WHEN 1 THEN -1 ELSE 1 END * [S_入出荷予定伝票MF].[店舗仕入金額]) AS 受注予定金額"
+	    xSql = xSql & "             ELSE [S_入出荷予定伝票MF].[出荷数量] END AS 受注予定数量"
+	    xSql = xSql & " ,CASE [S_入出荷予定伝票HF].[伝票区分] WHEN 1 THEN -1 ELSE 1 END * [S_入出荷予定伝票MF].[店舗仕入金額] AS 受注予定金額"
         If apblnDownloadFlg Then
 		    xSql = xSql & " ,[S_入出荷予定伝票ｻﾌﾞMF].[発注書兼納品書番号] "
 		    xSql = xSql & " ,[S_入出荷予定伝票ｻﾌﾞMF].[実施日] "
@@ -1144,29 +1130,6 @@ Function afInsertWork_MeisaiSearch()
 		    Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch49")
 	    End If
 
-    	
-	    '--GROUP BY--
-	    xSql = xSql & " GROUP BY"
-	    xSql = xSql & "  [S_入出荷予定伝票HF].[企業CD]"
-	    xSql = xSql & " ,[S_入出荷予定伝票HF].[店舗CD]"
-	    xSql = xSql & " ,[S_入出荷予定伝票HF].[部門CD]"
-	    xSql = xSql & " ,[S_入出荷予定伝票HF].[仕入先CD]"
-	    xSql = xSql & " ,[S_入出荷予定伝票HF].[仕入先営業所CD]"
-	    xSql = xSql & " ,[S_入出荷予定伝票HF].[仕入日]"
-	    xSql = xSql & " ,[S_入出荷予定伝票MF].[企業食材CD]"
-	    xSql = xSql & " ,[S_入出荷予定伝票ｻﾌﾞHF].[配送ﾊﾟﾀｰﾝCD]"
-        If apblnDownloadFlg Then
-		    xSql = xSql & " ,[S_入出荷予定伝票ｻﾌﾞMF].[発注書兼納品書番号] "
-		    xSql = xSql & " ,[S_入出荷予定伝票ｻﾌﾞMF].[実施日] "
-		    xSql = xSql & " ,[S_入出荷予定伝票ｻﾌﾞMF].[食種名] "
-		    xSql = xSql & " ,[S_入出荷予定伝票ｻﾌﾞMF].[提供時間CD] "
-		    xSql = xSql & " ,[S_入出荷予定伝票ｻﾌﾞMF].[料理名] "
-		    xSql = xSql & " ,[S_入出荷予定伝票ｻﾌﾞMF].[発注者] "
-		    xSql = xSql & " ,[S_入出荷予定伝票ｻﾌﾞMF].[責任者] "
-        End If
-	    xSql = xSql & " ,CASE WHEN [S_入出荷予定伝票MF].[発注数量] <> 0 THEN 1 ELSE 0 END"
-	    xSql = xSql & " ,[S_ﾄｰﾎｰ発注伝票付加情報MF].[発注単位]"
-	    xSql = xSql & " ,[S_ﾄｰﾎｰ発注伝票付加情報MF].[発注単位数]"
 	    Call csMonitorLog("meisai_vbs.asp", "afInsertWork_MeisaiSearch50")
 	End If
 	xSql = xSql & " )AS TMP_受注予定情報"
