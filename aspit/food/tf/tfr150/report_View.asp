@@ -871,10 +871,10 @@ Dim xTaxRate 'è¡îÔê≈ó¶
             </tr>
         <% Else %>
             <tr>
-                    <td class="cell_field cell_field_sum1 cell_right" style="font-weight: bold;" colspan="<% = xTotalColCount %>">â»ñ⁄åv</td>
-                    <td class="cell_field cell_field_sum1 cell_right" nowrap>
-                        <% = FormatNumber(xKingakuSumKamoku, 0, -1, 0, -1) %>
-                    </td>
+                <td class="cell_field cell_field_sum1 cell_right" style="font-weight: bold;" colspan="<% = xTotalColCount %>">â»ñ⁄åv</td>
+                <td class="cell_field cell_field_sum1 cell_right" nowrap>
+                    <% = FormatNumber(xKingakuSumKamoku, 0, -1, 0, -1) %>
+                </td>
             </tr>
         <% End If %>
         <%
