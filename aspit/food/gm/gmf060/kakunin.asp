@@ -21,6 +21,7 @@
 '*                : 2011/05/18 Ver 003 ASPIT請求2対応   by 木下
 '*                : Rev 13.07.17 自社管理店舗CDの追加(アイビー)   by 安田
 '*          　　　: Rev 17.9.5   No.17_020 発注締不正データ防止完全対応(s-14) by 吉村み
+'*                : Rev 24.11.08 V2A9-870 勤怠締プログラム強化 by メーダーヴィ
 '************************************************************************
 %>
 <html>
@@ -42,14 +43,19 @@ history.forward();
     Dim agintReflectUpdatedFlg	  '反映更新ﾌﾗｸﾞ（0:未押下、1:押下済み、2:押下済み後、確認画面遷移済み）
     Dim aplngGyotaiCd             '画面変更前の業態CD
     Dim aplngChikuCd              '画面変更前の地区CD
+    Dim aplngBeforeFcOwnerCd      '画面変更前のFCｵｰﾅｰ企業CD
+    Dim aplngAfterFcOwnerCd       '画面変更後のFCｵｰﾅｰ企業CD
     Dim apstrMessage              'メッセージ
     Dim apblnExeButtonExistFlg    '[登録・削除・更新]ボタン存在フラグ(True:存在する,False:存在しない)
     apblnExeButtonExistFlg = True
 
     Const P_CON_MSG_UPDATE = "以下の内容で更新しますか？"
     Const P_CON_MSG_MISHIME_HACCHU_DATA_EXIST = "該当の店舗にて未締の発注データが存在します。<br>発注を取り消すか、締め時間が過ぎてから改めて設定の変更を行ってください。"
-    
-	'メイン
+
+    Dim apblnKintaiShimeMessageFlg  '勤怠実績締データあるか確認フラグ
+    Dim apblnKintaiJissekiFlg       '勤怠実績データあるか確認フラグ
+	
+    'メイン
 	call asMain
 	
 Sub asMain()
@@ -93,7 +99,7 @@ Sub asMain()
         If cfConnectDatabase Then
 		    'データチェック
 		    if not afKoushinChk then exit sub
-            
+
             '「業態名称」,「地区名称」が変更されているかチェック
             If aplngGyotaiCd = CLng(Request("selGyouList")) And aplngChikuCd = CLng(Request("selTikuList")) Then
                 apstrMessage = P_CON_MSG_UPDATE
@@ -129,6 +135,27 @@ Sub asMain()
                     End If
                 End If
             End If
+           
+            '変更前後勤怠締年月度確認
+            If aplngBeforeFcOwnerCd <> aplngAfterFcOwnerCd then
+	        '勤怠実績確認
+	            If Not afChkKintaiJissekiData Then
+	            'DB接続解除
+	                Call cfCloseDatabase
+	                Call asDisplayMsg(99)
+	                Exit Sub
+	            End If
+	            If apblnKintaiJissekiFlg Then
+		        '勤怠実績締差異確認
+		            If Not afChkKintaishimeData() Then
+		            'DB接続解除
+		                Call cfCloseDatabase
+		                Call asDisplayMsg(99)
+		                Exit Sub
+		            End If
+	            End If
+            End If
+
             'DB接続解除
             Call cfCloseDatabase
         Else
@@ -140,7 +167,11 @@ Sub asMain()
 		<p><center><font color="red"><strong><%=apstrMessage%></strong></font></center>
 		<input type="hidden" name="hidPhase" value="1">
 		<%
-		agstrButtonname = "更新"
+        if apblnKintaiShimeMessageFlg then
+            agstrButtonname = ""
+        else
+		    agstrButtonname = "更新"
+        end if
 		call asEdithtml
 	End select
 End sub
@@ -406,9 +437,11 @@ Sub asEdithtml()
         <p>
 		<table align="center" border="0" cellPadding="0" cellSpacing="2" width="340px">
 		<tr>
+            <% If agstrButtonname <> "" Then %>
 			<td align="center">
 				<input type="<%cwStr(xstrInputType)%>" value="<% = agstrButtonname %>" style="HEIGHT: 25px; WIDTH: 110px" onclick="frmKoushin.hidPhase.value=<% = Request("hidPhase") %>;frmKoushin.submit();" id="button1" name="button1"></td>
-			<td align="center">
+			<% End If %>
+            <td align="center">
 				<input type="submit" value="戻る" style="HEIGHT: 25px; WIDTH: 110px" id="button2" name="button2"></td></tr>
 		</table>
 	</form></td></tr>
@@ -517,7 +550,7 @@ function afKoushinChk()
 	afKoushinChk = true
 		
 	'データ削除チェック
-	xStr ="select 店舗CD,業態CD,地区CD from M_店舗" 
+	xStr ="select 店舗CD,業態CD,地区CD,FCｵｰﾅｰ企業CD from M_店舗 WITH(NOLOCK) " 
 	xStr = xStr & " where 企業CD = " & Session("WK_ComCD") & " and 店舗CD = " & Request("hidTenCd")
 	objRS.Open xStr,objConn
 	if objRS.EOF then
@@ -536,8 +569,153 @@ function afKoushinChk()
 	else
         aplngGyotaiCd = CLng(objRS("業態CD"))
         aplngChikuCd  = CLng(objRS("地区CD"))
+        aplngBeforeFcOwnerCd  = CLng(objRS("FCｵｰﾅｰ企業CD"))
     end if
     objRS.Close
+end function
+%>
+
+<%
+function afChkKintaishimeData()
+'************************************************************************
+'*  関数名　　: Sub afChkKintaishimeData() 
+'*  版数　　　: 001
+'*  機能概要　: データ更新時の締年月度チェック
+'*  引数　　　: 無し
+'*  戻り値　　: True 成功, False 失敗
+'*  備考　　　:
+'*  更新履歴　: 2024/11/07 新規作成 V2A9-870 勤怠締プログラム強化  by メーダーヴィ
+'************************************************************************
+Dim xResultFlg
+Dim xNengatsudoBeforeUpdateShain '社員画面変更前の締年月度
+Dim xNengatsudoAfterUpdateShain  '社員画面変更後の締年月度
+Dim xNengatsudoBeforeUpdatePA    'PA画面変更前の締年月度
+Dim xNengatsudoAfterUpdatePA     'PA画面変更後の締年月度
+Dim xIdx
+Dim xCntShimeData
+Dim xShimeData()
+
+	afChkKintaishimeData = false
+
+    aplngAfterFcOwnerCd = Request("selOwner")			'FCｵｰﾅｰ
+	if aplngAfterFcOwnerCd = "NOSELECT" or aplngAfterFcOwnerCd = "" then
+		aplngAfterFcOwnerCd = 0
+	end if
+		
+	for xIdx = 0 to 1 '0：変更前、1変更後
+		'更新前データチェック
+		xStr ="select 従業員区分,締年月度 from B_勤怠実績締F2024 WITH(NOLOCK) " 
+		xStr = xStr & " where 企業CD = " & Session("WK_ComCD") 
+		if xIdx = 0 then
+			'0：変更前
+			xStr = xStr & " and FCｵｰﾅｰ企業CD = " & aplngBeforeFcOwnerCd
+		else
+			'1：変更後
+			xStr = xStr & " and FCｵｰﾅｰ企業CD = " & aplngAfterFcOwnerCd
+		end if
+	    xStr = xStr & " ORDER BY 従業員区分"
+	    xResultFlg = cfMkArraySearchData(xStr,xCntShimeData,xShimeData,true)
+	    select case xResultFlg
+	    case SQL_SUCCESS
+		        if xCntShimeData = 1 then
+		            if CLng(xShimeData(0,0)) = 0 then
+						if xIdx = 0 then
+							'0：変更前
+			                xNengatsudoBeforeUpdateShain = xShimeData(1,0)
+			                xNengatsudoBeforeUpdatePA = ""
+			            else
+							'1：変更後
+			                xNengatsudoAfterUpdateShain = xShimeData(1,0)
+			                xNengatsudoAfterUpdatePA = ""
+			            end if
+		            else
+						if xIdx = 0 then
+							'0：変更前
+			                xNengatsudoBeforeUpdateShain = ""
+			                xNengatsudoBeforeUpdatePA = xShimeData(1,0)
+			            else
+							'1：変更後
+			                xNengatsudoAfterUpdateShain = ""
+			                xNengatsudoAfterUpdatePA = xShimeData(1,0)
+			            end if
+		            end if
+		        else if xCntShimeData = 2 then
+						if xIdx = 0 then
+							'0：変更前
+			                xNengatsudoBeforeUpdateShain = xShimeData(1,0)
+			                xNengatsudoBeforeUpdatePA = xShimeData(1,1)
+			            else
+							'1：変更後
+			                xNengatsudoAfterUpdateShain = xShimeData(1,0)
+			                xNengatsudoAfterUpdatePA = xShimeData(1,1)
+			            end if
+		        end if
+	        end if
+
+	    case SQL_DATA_NONE
+            if xIdx = 0 then
+               '0：変更前
+                xNengatsudoBeforeUpdateShain = "データ無"
+                xNengatsudoBeforeUpdatePA = "データ無"
+            else
+				'1：変更後
+                xNengatsudoAfterUpdateShain = "データ無"
+                xNengatsudoAfterUpdatePA = "データ無"
+            end if
+	    case SQL_NG
+		    'ﾒｯｾｰｼﾞ表示
+		    call asDisplayMsg(99)
+		    exit function
+	    end select
+	next
+
+    if (xNengatsudoBeforeUpdateShain <> xNengatsudoAfterUpdateShain) or (xNengatsudoBeforeUpdatePA <> xNengatsudoAfterUpdatePA) then
+        apstrMessage = "FC情報を変更する場合は、変更前後の勤怠締年月度を一致させる必要があります。<br>勤怠締画面から勤怠締あるいは勤怠締解除を行って、勤怠締年月度を一致させてください。<br>社員<br>変更前の勤怠締年月度："& xNengatsudoBeforeUpdateShain & "<br>変更後の勤怠締年月度："& xNengatsudoAfterUpdateShain & "<br>パート・アルバイト<br>変更前の勤怠締年月度："& xNengatsudoBeforeUpdatePA & "<br>変更後の勤怠締年月度："& xNengatsudoAfterUpdatePA
+        apblnKintaiShimeMessageFlg = true
+    else
+        apblnKintaiShimeMessageFlg = false
+    end if
+    afChkKintaishimeData = true
+
+end function
+%>
+
+<%
+function afChkKintaiJissekiData()
+'************************************************************************
+'*  関数名　　: afChkKintaiJissekiData() 
+'*  版数　　　: 001
+'*  機能概要　: 過去3か月で勤怠実績データが存在している企業かチェック
+'*  引数　　　: 無し
+'*  戻り値　　: true:有り False:無し
+'*  備考　　　:
+'*  更新履歴　: 2024/11/07 新規作成 V2A9-870 勤怠締プログラム強化  by メーダーヴィ
+'************************************************************************
+Dim xSql
+Dim xTemp
+Dim xJissekiKakuninDate
+
+    afChkKintaiJissekiData = false	'戻り値セット
+
+    'システム日付の3か月前の日付（YYYY/MM/DD）フォーマット
+    xJissekiKakuninDate = Format(DateAdd("m",-3,now()),"yyyy/mm/dd") 
+
+    '過去3か月で勤怠実績データ取得
+	xSql= ""
+    xSql= "SELECT TOP 1 * FROM B_勤怠実績F with(nolock) WHERE 企業CD = " & Session("WK_ComCD") & " and 年月日 >= '" & xJissekiKakuninDate & "'"
+	select case cfGetSearchData(xSql,xTemp,true)
+    Case SQL_SUCCESS
+        apblnKintaiJissekiFlg = true
+        afChkKintaiJissekiData = true
+	Case SQL_DATA_NONE
+        apblnKintaiJissekiFlg = false
+        afChkKintaiJissekiData =true
+	Case Else
+	'Dbエラー時処理
+		Call csOutputLogTxt(err.number, "afChkKintaiJissekiData(kakunin.asp):" & err.Description & "【SQL】" & xSql, "Error","gmf060")
+		Exit function
+	End Select
+
 end function
 %>
 

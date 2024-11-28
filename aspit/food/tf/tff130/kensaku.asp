@@ -5,6 +5,7 @@
 '*  機能概要　　　: 検索画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 12.12.6 新規作成 by 神田
+'*  　　　　　　　: Rev 24.11.22 V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 %>
 
@@ -122,6 +123,7 @@ Sub asMakeHtml_Kensaku()
 '*  引数　　　　: 無し
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.12.6 新規作成 by 神田
+'*  　　　　　　: Rev 24.11.22 V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 Dim xKigyoTitle
 Dim xKigyoCode
@@ -252,6 +254,46 @@ Dim xTextNameStyle
 			<input type="radio" name="rdoKakunin" id="idrdoKakunin_1" value="1">
 				<label for="idrdoKakunin_1">確認済</label>
 		</td>
+	</tr>
+
+	<%'事業者情報%>
+    <tr>
+		<td class="cell_header" nowrap>事業者情報</td>
+		<% If Not cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then %>
+		<td class="cell_field" colspan="4">
+			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_9" value="9" checked >
+			<label for="idrdoJigyosha_9">全て</label>
+			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_1" value="0">
+			<label for="idrdoJigyosha_1">選択無し</label>
+			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_2" value="1">
+			<label for="idrdoJigyosha_2">登録番号あり</label>
+			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_3" value="2">
+			<label for="idrdoJigyosha_3">登録番号なし</label>
+		</td>
+		<% Else %>
+		<td class="cell_field" colspan="4">
+		    <table>
+		        <tbody>
+			        <tr>
+				        <td>
+			                <input type="radio" name="rdoJigyosha" id="idrdoJigyosha_9" value="9" checked >
+			                <label for="idrdoJigyosha_9">全て</label>
+		    	            <input type="radio" name="rdoJigyosha" id="idrdoJigyosha_1" value="0">
+			                <label for="idrdoJigyosha_1">選択無し</label>
+		                </td>
+			        </tr>
+				    <tr>
+				        <td>
+			                <input type="radio" name="rdoJigyosha" id="idrdoJigyosha_2" value="1">
+		    	            <label for="idrdoJigyosha_2">登録番号あり</label>
+		    	            <input type="radio" name="rdoJigyosha" id="idrdoJigyosha_3" value="2">
+		    	            <label for="idrdoJigyosha_3">登録番号なし</label>
+		                </td> 
+			        </tr>
+	    	    </tbody>
+	    	</table>
+		</td>
+		<% End If %>
 	</tr>
 
 </table>

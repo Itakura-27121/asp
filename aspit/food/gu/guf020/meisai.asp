@@ -23,6 +23,7 @@
 '*  　　　　　　    : 2011/09/20 Rev 11.9.20 金額非表示対応 by y.ikematsu
 '*  　　　　　　　  : 2019/05/27 Rev 19.5.27 No.18_015 軽減税率対応(s-57) by 石川
 '*				    : 2024/01/11 Rev 24.1.11 V2A9-861トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
+'*				    : 2024/11/20 Rev 24.11.20 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）by 横尾
 '************************************************************************
 %>
 <html>
@@ -688,6 +689,12 @@ On error resume next
 		    End If
         End If
 
+        'ストアドプロシージャ「PJ_売上伝票更新」の実行
+        If Not(afExecute_PJUriageDenpyoUpdate(apintKigyoCd,apintDenpyoNo)) Then
+            Call asDisplayMsg(99)
+            objConn.RollbackTrans
+        End If
+
 		objConn.CommitTrans
 	End Select
 	
@@ -918,6 +925,50 @@ Dim xSql
 	
 End Function
 
+Function afExecute_PJUriageDenpyoUpdate(apintKigyoCd,apintDenpyoNo)
+'************************************************************************
+'*  関数名      : Function afExecute_PJUriageDenpyoUpdate
+'*  機能概要    : ストアドプロシージャ「PJ_売上伝票更新」の実行
+'*  引数        : apintKigyoCd  : 企業CD
+'*              : apintDenpyoNo : 伝票CD
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 24.11.20 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）by 横尾
+'************************************************************************
+Dim xCommand
+	
+	afExecute_PJUriageDenpyoUpdate = False
+	
+	Set xCommand = Server.CreateObject ("ADODB.Command")
+	
+	With xCommand
+		'ｺﾈｸﾄ
+		Set .ActiveConnection = objConn
+		'TimeOut時間の設定
+		.CommandTimeout = SQL_TIMEOUT
+		'ｺﾏﾝﾄﾞﾀｲﾌﾟをｽﾄｱﾄﾞに設定
+		.CommandType = 4
+		'ｽﾄｱﾄﾞ名設定
+		.CommandText = "PJ_売上伝票更新"
+		
+		'ﾊﾟﾗﾒｰﾀ設定
+		.Parameters.Append .CreateParameter("kigyoCD", 3, 1, , apintKigyoCd)	    '企業CD
+		.Parameters.Append .CreateParameter("kigyoDenpyoNo", 3, 1, ,apintDenpyoNo)	'企業伝票番号
+		
+		'実行
+		.Execute   		
+	End With
+	
+    If Err.number <> 0 Then
+        Call csOutputLogTxt(Err.number, "afExecute_PJUriageDenpyoUpdate(meisai.asp):" & err.Description, "Error", apstrLogName)
+        Exit Function
+    End If
+
+	Set xCommand = Nothing
+	
+	afExecute_PJUriageDenpyoUpdate = True
+	
+End Function
 
 '************************************************************************
 '*  関数名      : asTimerHtmlCommentStart()

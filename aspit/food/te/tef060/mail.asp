@@ -20,6 +20,7 @@
 '*              : Rev 14.9.22  勤怠シフト改修三次(INCLUDE) by 内田
 '*              : Rev 21.8.4   No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '*              : Rev 21.10.14 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
+'*              : Rev 24.11.14 V2A9-1157 勤怠シフトアプリの申請機能強化_フェーズ１（s-1176） by 吉村
 '************************************************************************
 Dim apstrMailListData()
 Dim aplngMailListCnt
@@ -170,6 +171,7 @@ Function afSendMail()
 '*  更新履歴    : Rev 12.9.14  新規作成 by 神田
 '*              : Rev 21.8.4   No.230 シフト管理表示用社員CD使用可能対応（s-1101） by 川上
 '*              : Rev 21.10.14 No.243 勤怠シフトアプリの開発 アプリ通知対応 by 吉村
+'*              : Rev 24.11.14 V2A9-1157 勤怠シフトアプリの申請機能強化_フェーズ１（s-1176） by 吉村
 '************************************************************************
 'Request値
 Dim xKigyoCd
@@ -457,6 +459,29 @@ On Error Resume Next
                 Case SQL_NG
                     'DBエラー
                     Call csOutputLogTxt(Err.Number, "afSendMail(mail.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
+                    aplngErrorCd = 99
+                Case Else
+                    'SQL_SUCCESS:成功
+                End Select
+                xParameterList.Clear()
+                
+                '[E_人員配置F].[アプリ通知日時]にシステム日時を登録
+                xSql = ""
+                xSql = xSql & "UPDATE [E_人員配置F] SET"
+                xSql = xSql & " [アプリ通知日時] = GETDATE()"
+                xSql = xSql & " WHERE [企業CD] = ?"             '企業CD:numeric(8,0)
+                xSql = xSql & " AND [社員CD] = ?"               '社員CD:numeric(9,0)
+                xSql = xSql & " AND [年月日] BETWEEN ? AND ?"   '年月日:varchar(10)
+                Call xParameterList.AddNumeric(Session("wk_ComCD"), 8, 0)
+                Call xParameterList.AddNumeric(xNoticeTbl(1, xIdx), 9, 0)
+                Call xParameterList.AddVarchar(xDateFrom, 10)
+                Call xParameterList.AddVarchar(xDateTo, 10)
+                
+                Set xDBResult = cfExecuteSql(xSql, xParameterList, "afSendMail:6(mail.asp)")
+                Select Case xDBResult.Code
+                Case SQL_NG
+                    'DBエラー
+                    Call csOutputLogTxt(Err.Number, "afSendMail:6(mail.asp):" & err.Description & "【SQL】" & xSql, "Error",SESSION("PROCID"))
                     aplngErrorCd = 99
                 Case Else
                     'SQL_SUCCESS:成功

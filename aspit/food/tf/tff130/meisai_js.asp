@@ -5,6 +5,7 @@
 '*  機能概要　　　: 明細部JavaScript関数
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 12.12.6 新規作成 by 神田
+'*  　　　　　　　: Rev 24.11.22 V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 %>
 
@@ -16,6 +17,7 @@ Sub asJavaScript_MeisaiJoken()
 '*  引数　　　　: 無し
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.12.6 新規作成 by 神田
+'*  　　　　　　: Rev 24.11.22 V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -36,6 +38,7 @@ $(function () {
 	document.frmCommon.hidKenNumFrom.value  = '<%=apstrDenpyoNumFrom%>';
 	document.frmCommon.hidKenNumTo.value    = '<%=apstrDenpyoNumTo%>';
 	document.frmCommon.hidKenKakunin.value  = '<%=apstrKakunin%>';
+	document.frmCommon.hidKenJigyosha.value  = '<%=apstrJigyosha%>';
 
 	//選択した店舗データで明細を取得
 	asExecuteMeisaiData('<%= P_CON_PHASE_MEISAI %>', false);
