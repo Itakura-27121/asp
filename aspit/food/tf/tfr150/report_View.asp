@@ -721,9 +721,9 @@ Dim xKamokuBk	'科目名
 Dim xHinmoku	'品目
 Dim xKingaku	'購入金額
 Dim xKingakuSumKamoku               '購入金額・科目計
-Dim xKingakuSumKamokuHyojun	        '購入金額・科目計 標準
-Dim xKingakuSumKamokuKeigen	        '購入金額・科目計 軽減
-Dim xKingakuSumKamokuSonota	        '購入金額・科目計 その他
+Dim xKingakuSumKamokuHyojun         '購入金額・科目計 標準
+Dim xKingakuSumKamokuKeigen         '購入金額・科目計 軽減
+Dim xKingakuSumKamokuSonota         '購入金額・科目計 その他
 Dim xKingakuSumKamokuSentakuNasi    '購入金額・科目計 選択無し
 Dim xKingakuSumTempo                '購入金額・店舗計
 Dim xKingakuSumTempoHyojun  	    '購入金額・店舗計 標準
@@ -791,7 +791,7 @@ Dim xTaxRate '消費税率
 				xHinmoku = apMeisaiDataListTbl(13, xIdx)
 				xKingaku = apMeisaiDataListTbl(14, xIdx)
 
-				If apintMeisaiShutsuryoku = 1 Then
+                If apintMeisaiShutsuryoku = 1 Then
                     Select Case apMeisaiDataListTbl(17, xIdx) '消費税率区分
                     Case "0" '選択無し
                         xTaxRate = "選択無し"
@@ -844,7 +844,7 @@ Dim xTaxRate '消費税率
 				End If
 				If xBreakKamokuFlg Then
 		%>
-		<% If apintMeisaiShutsuryoku = 1 Then %>
+        <% If apintMeisaiShutsuryoku = 1 Then %>
             <tr>
                 <td class="cell_field cell_field_sum1 cell_right" style="font-weight: bold;" colspan="<% = xTotalColCount %>">科目計 標準税率</td>
                 <td class="cell_field cell_field_sum1 cell_right" nowrap>
