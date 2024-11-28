@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*	備考			: 
 '*  更新履歴		: Rev 12.12.7  No.12_029 [標準対応] 小口現金管理 by 吉村
 '*					: Rev 18.11.7  【保守対応】誤記訂正 by tamura
+'*					: Rev 24.11.27  V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 
 Function afGetKihonMaster(ByVal vstrKigyoCd, ByRef rListTbl(), ByRef rListCnt)
@@ -198,6 +199,7 @@ Function afInsertWorkDataMain(ByVal vstrSessionId, ByVal vstrCreateDate, ByVal v
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 12.12.7  No.12_029 [標準対応] 小口現金管理 by 吉村
+'*	　　　　		: Rev 24.11.27  V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 Dim xRecCnt
 	
@@ -223,6 +225,7 @@ On Error Resume Next
 	xStr = xStr & ",[行番号]"
 	xStr = xStr & ",[品目]"
 	xStr = xStr & ",[購入金額]"
+	xStr = xStr & ",[消費税率区分]"
 	xStr = xStr & ",[明細出力]"
 	xStr = xStr & ",[対象期間]"
 	xStr = xStr & ")"
@@ -248,11 +251,13 @@ On Error Resume Next
 		xStr = xStr & ",0 AS [行番号]"
 		xStr = xStr & ",'' AS [品目]"
 		xStr = xStr & ",SUM([F_小口現金出金F].[金額]) AS [購入金額]"
+		xStr = xStr & ",0 AS [消費税率区分]"
 	Else
 		xStr = xStr & ",[F_小口現金出金F].[伝票番号]"
 		xStr = xStr & ",[F_小口現金出金F].[行番号]"
 		xStr = xStr & ",[F_小口現金出金F].[品目]"
 		xStr = xStr & ",[F_小口現金出金F].[金額] AS [購入金額]"
+		xStr = xStr & ",[F_小口現金出金F].[消費税率区分]"
 	End If
 	xStr = xStr & "," & vintMeisaiShutsuryoku & " AS [明細出力]"
 	xStr = xStr & ",'" & vstrKikan & "' AS [対象期間]"
@@ -362,6 +367,7 @@ Function afInsertWorkDataTotal(ByVal vstrSessionId, ByVal vstrCreateDate, ByVal 
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 12.12.7  No.12_029 [標準対応] 小口現金管理 by 吉村
+'*	　　　　		: Rev 24.11.27  V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 Dim xRecCnt
 	
@@ -389,6 +395,7 @@ On Error Resume Next
 	xStr = xStr & ",[購入金額]"
 	xStr = xStr & ",[明細出力]"
 	xStr = xStr & ",[対象期間]"
+	xStr = xStr & ",[消費税率区分]"
 	xStr = xStr & ")"
 	xStr = xStr & " "
 	xStr = xStr & "SELECT"
@@ -409,6 +416,7 @@ On Error Resume Next
 	xStr = xStr & ",[購入金額]"
 	xStr = xStr & ",[明細出力]"
 	xStr = xStr & ",[対象期間]"
+	xStr = xStr & ",[消費税率区分]"
 	xStr = xStr & " FROM "
 	xStr = xStr & "("
 	xStr = xStr & "SELECT"
@@ -424,6 +432,7 @@ On Error Resume Next
 	xStr = xStr & ",[明細出力]"
 	xStr = xStr & ",[対象期間]"
 	xStr = xStr & ",RANK() OVER (ORDER BY [年月日],[科目CD],[科目名称],[品目]) AS SEQ_NO"
+	xStr = xStr & ",[消費税率区分]"
 	xStr = xStr & " FROM [SVF_小口現金支出一覧表]"
 	'WHERE句
 	xStr = xStr & " WHERE [SESSIONID] = '" & vstrSessionId & "'"
@@ -439,6 +448,7 @@ On Error Resume Next
 	xStr = xStr & ",[品目]"
 	xStr = xStr & ",[明細出力]"
 	xStr = xStr & ",[対象期間]"
+	xStr = xStr & ",[消費税率区分]"
 	xStr = xStr & ") AS TMP"
 	Call asOutputDebugModeSqlLogTxt("afInsertWorkDataTotal(report_Control.asp)", xStr)
 	
