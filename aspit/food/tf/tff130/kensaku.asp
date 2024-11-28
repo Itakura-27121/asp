@@ -259,6 +259,7 @@ Dim xTextNameStyle
 	<%'éñã∆é“èÓïÒ%>
     <tr>
 		<td class="cell_header" nowrap>éñã∆é“èÓïÒ</td>
+		<% If Not cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then %>
 		<td class="cell_field" colspan="4">
 			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_9" value="9" checked >
 			<label for="idrdoJigyosha_9">ëSÇƒ</label>
@@ -269,6 +270,30 @@ Dim xTextNameStyle
 			<input type="radio" name="rdoJigyosha" id="idrdoJigyosha_3" value="2">
 			<label for="idrdoJigyosha_3">ìoò^î‘çÜÇ»Çµ</label>
 		</td>
+		<% Else %>
+		<td class="cell_field" colspan="4">
+		    <table>
+		        <tbody>
+			        <tr>
+				        <td>
+			                <input type="radio" name="rdoJigyosha" id="idrdoJigyosha_9" value="9" checked >
+			                <label for="idrdoJigyosha_9">ëSÇƒ</label>
+		    	            <input type="radio" name="rdoJigyosha" id="idrdoJigyosha_1" value="0">
+			                <label for="idrdoJigyosha_1">ëIëñ≥Çµ</label>
+		                </td>
+			        </tr>
+				    <tr>
+				        <td>
+			                <input type="radio" name="rdoJigyosha" id="idrdoJigyosha_2" value="1">
+		    	            <label for="idrdoJigyosha_2">ìoò^î‘çÜÇ†ÇË</label>
+		    	            <input type="radio" name="rdoJigyosha" id="idrdoJigyosha_3" value="2">
+		    	            <label for="idrdoJigyosha_3">ìoò^î‘çÜÇ»Çµ</label>
+		                </td> 
+			        </tr>
+	    	    </tbody>
+	    	</table>
+		</td>
+		<% End If %>
 	</tr>
 
 </table>
