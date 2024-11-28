@@ -490,6 +490,7 @@ Function afInsertWork_MeisaiSearch()
 '*              : Rev 23.4.28 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '*              : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '*              : Rev 24.11.18 【保守対応】V2A9-1164 受注予定照会のタイムアウトエラー対応(help-12824) by 末永
+'*              : Rev 24.11.28 【保守対応】V2A9-1168 受注予定照会のタイムアウトエラー対応(help-12835) by 高柳
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -625,12 +626,7 @@ Function afInsertWork_MeisaiSearch()
 	xSql = xSql & " ,IsNull([M_仕入先営業所設定].[営業所CD],0) AS 営業所CD"
 	xSql = xSql & " FROM [M_店舗仕入先選択] WITH(NOLOCK)"
 	
-	If InStr(P_CON_USE_LOOPJOIN_SHIIRESAKICD, "," & aplngLogonShiiresakiCd & ",") > 0 Then
-		xSql = xSql & " LEFT LOOP JOIN [M_仕入先営業所設定] WITH(NOLOCK)"
-	Else
-		xSql = xSql & " LEFT JOIN [M_仕入先営業所設定] WITH(NOLOCK)"
-	End If
-	
+    xSql = xSql & " LEFT JOIN [M_仕入先営業所設定] WITH(NOLOCK)"
 	xSql = xSql & " ON [M_仕入先営業所設定].[企業CD] = [M_店舗仕入先選択].[企業CD]"
 	xSql = xSql & " AND [M_仕入先営業所設定].[店舗CD] = [M_店舗仕入先選択].[店舗CD]"
 	xSql = xSql & " AND [M_仕入先営業所設定].[仕入先CD] = [M_店舗仕入先選択].[仕入先CD]"
@@ -646,16 +642,10 @@ Function afInsertWork_MeisaiSearch()
 	xSql = xSql & " ON [M_店舗].[企業CD] = [M_店舗仕入先選択].[企業CD]"
 	xSql = xSql & " AND [M_店舗].[店舗CD] = [M_店舗仕入先選択].[店舗CD]"
 	
-    If apEigyoshoResultFlg or apExistTohoOrderingGroupUseFlg Then
-        '営業所セレクトボックスが表示の場合
-        If CInt(apintSelectEigyoshoCd) <> 0 and CInt(apintLogonEigyoshoCd) = 0 Then
-            '営業所セレクトで"営業所無し"以外を選択かつ営業所なしユーザの場合
-            xSql = xSql & " LEFT JOIN [M_仕入先] WITH(NOLOCK)"
-	        xSql = xSql & " ON [M_仕入先].[仕入先CD] = [M_店舗仕入先選択].[仕入先CD]"
-	        xSql = xSql & " WHERE [M_店舗仕入先選択].[仕入先CD] = ?"
-	        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)			'ﾛｸﾞｵﾝ仕入先CD, numeric(8, 0)
-        End If
-    End If
+    xSql = xSql & " LEFT JOIN [M_仕入先] WITH(NOLOCK)"
+	xSql = xSql & " ON [M_仕入先].[仕入先CD] = [M_店舗仕入先選択].[仕入先CD]"
+	xSql = xSql & " WHERE [M_店舗仕入先選択].[仕入先CD] = ?"
+	Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)			'ﾛｸﾞｵﾝ仕入先CD, numeric(8, 0)
 
 	'営業所セレクトボックスが表示の場合
 	If apEigyoshoResultFlg or apExistTohoOrderingGroupUseFlg Then
