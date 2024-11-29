@@ -877,7 +877,7 @@ Dim xJigyosha
 	<tr>
 		<td nowrap><%= xKigyoTitle %></td>
 		<td>F&nbsp;&nbsp;</td>
-		<td id="kigyoumei" colspan="3"></td>
+		<td id="kigyoumei"></td>
 		<td nowrap>–‹ÆÒî•ñ</td>
 		<td>F&nbsp;&nbsp;</td>
 		<td><%= xJigyosha %></td>
