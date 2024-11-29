@@ -21,6 +21,7 @@
 '*                  : Rev 19.3.13 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号追加 by田原
 '*                  : Rev 23.2.17 V2A9-104 食材マスタ自動削除プログラム構築(s-859) by 川上
 '*                  : Rev 23.4.12 V2A9-488トーホー様買掛システム（1次フェーズ） by 徳永
+'*                  : Rev 24.9.30 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 高柳
 '************************************************************************
 %>
 <%
@@ -47,6 +48,7 @@
 <%
 	Dim agstrButtonNM			'フォームボタン名(value)
     Dim agstrMessage            '登録・更新時明細上表示メッセージ
+    Dim agstrMessageSub
 	
 	'メイン
 	call asMain
@@ -119,6 +121,7 @@ Sub asEditHTML()
 '*				: Rev 17.12.12 項目[電子帳簿利用設定][電子帳簿利用開始年月][買掛残高管理]追加 by 矢俣
 '*              : Rev 19.3.13 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号追加 by田原
 '*              : Rev 23.4.21 V2A9-488トーホー様買掛システム（1次フェーズ） by 徳永
+'*              : Rev 24.9.30 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 高柳
 '************************************************************************
 Dim apstrShihon				'資本金
 Dim apstrNensyo				'年商
@@ -607,7 +610,7 @@ Const INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO = "T"
 		</td>
 	</tr>
 	<tr height="27px">	
-		<td nowrap><font color="white">電子帳簿利用設定</font></td>
+		<td nowrap><font color="white">電子帳簿利用設定(仕入帳)</font></td>
 		<td nowrap>
 			&nbsp;<label>
 <%              If CLng(Request("radDensiChoboRiyouSettei")) = 0 Then%>
@@ -623,7 +626,7 @@ Const INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO = "T"
 		</td>
 	</tr>
 	<tr height="27px">	
-		<td nowrap><font color="white">電子帳簿利用開始年月</font></td>
+		<td nowrap><font color="white">電子帳簿利用開始年月(仕入帳)</font></td>
 		<td nowrap>
 			&nbsp;<label>
 <%              If CLng(Request("radDensiChoboRiyouSettei")) = 0 Then%>
@@ -633,6 +636,31 @@ Const INITIALS_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO = "T"
 <%              End If %>
 			</label>
             <input type="hidden" name="hidDensiChoboStartYM" value="<% = CStr(request("hidDensiChoboStartYM"))%>" />
+		</td>
+	</tr>
+	<tr height="27px">	
+		<td nowrap><font color="white">電子帳簿利用設定(納品明細書)</font></td>
+		<td nowrap>
+			&nbsp;<label>
+<%              If CLng(Request("radDensiChoboRiyouSetteiNouhin")) = 0 Then%>
+                    利用しない
+<%              Else %>
+                    利用する
+<%              End If %>
+			</label>
+			<input type="hidden" name="radDensiChoboRiyouSetteiNouhin" value="<% = Request("radDensiChoboRiyouSetteiNouhin") %>">
+		</td>
+	</tr>
+	<tr height="27px">	
+		<td nowrap><font color="white">電子帳簿利用開始年月(納品明細書)</font></td>
+		<td nowrap>
+			&nbsp;<label>
+<%              If CLng(Request("radDensiChoboRiyouSetteiNouhin")) = 0 Then%>       
+<%              ElseIf CStr(request("hidDensiChoboStartYMNouhin")) <> "" Then %>
+                    <% = Left(CStr(request("hidDensiChoboStartYMNouhin")),4)%>年 &nbsp; <% = Right(CStr(Request("hidDensiChoboStartYMNouhin")),2) %>月
+<%              End If %>
+			</label>
+            <input type="hidden" name="hidDensiChoboStartYMNouhin" value="<% = CStr(request("hidDensiChoboStartYMNouhin"))%>" />
 		</td>
 	</tr>
 	<tr height="27px">	
@@ -942,6 +970,7 @@ function afTourokuChk()
 '*  更新履歴    : 2001/01/23 Ver 001 版数を001とする  by 田中
 '*				: 2007/07/31 Rev 7.7.31 仕入データ抽出機能改善 by 田村
 '*				: 2009/10/22 Rev 9.10.22 項目[食の安心情報サービス使用区分][FDB加入区分]追加 by Seike
+'*              : Rev 24.9.30 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 高柳
 '************************************************************************
 	afTourokuChk = false
 	
@@ -1033,8 +1062,10 @@ function afTourokuChk()
 			<input type="hidden" name="txtEndTenpoPeriod" value="<% = Request("txtEndTenpoPeriod") %>">
             <input type="hidden" name="radGyotaiToriatsukai" value="<% = Request("radGyotaiToriatsukai") %>">
             <input type="hidden" name="radDensiChoboRiyouSettei" value="<% = Request("radDensiChoboRiyouSettei") %>">
+            <input type="hidden" name="radDensiChoboRiyouSetteiNouhin" value="<% = Request("radDensiChoboRiyouSetteiNouhin") %>">
             <input type="hidden" name="radDensiChoboRiyou" value="<% = Request("radDensiChoboRiyou") %>">
             <input type="hidden" name="hidDensiChoboStartYM" value="<% = Request("hidDensiChoboStartYM") %>">
+            <input type="hidden" name="hidDensiChoboStartYMNouhin" value="<% = Request("hidDensiChoboStartYMNouhin") %>">
             <input type="hidden" name="radKaikakeZandakaKanri" value="<% = Request("radKaikakeZandakaKanri") %>">
             <input type="hidden" name="hidKaikakejimeYMD" value="<% = Request("hidKaikakejimeYMD") %>">
 			<input type="hidden" name="hidHanei" value="<% = Request("hidHanei") %>">
@@ -1049,20 +1080,43 @@ function afTourokuChk()
 </html>
 <%
 	else
+    
+    if CLng(Request("radDensiChoboRiyouSettei")) = 1 or CLng(Request("radDensiChoboRiyouSetteiNouhin")) = 1 then
+
         if CLng(Request("radDensiChoboRiyouSettei")) = 1 Then
             if CStr(right(Request("selDensiChoboStartM"),2)) <> CStr(Request("selKessanMList") + 1) then
                 if CStr(right(Request("selDensiChoboStartM"),2)) <> "1" or CStr(Request("selKessanMList")) <> "12" then
-                    agstrMessage = "電子帳簿利用開始月が年度開始月と異なります。このまま登録してよろしいですか？"
+                    agstrMessageSub = "電子帳簿利用開始月(仕入帳)が年度開始月と異なります。"
                 end if
             end if
 
             if CStr(request("hidDensiChoboStartYM")) < Cstr(Year(Now) & "/" & Format("00",Month(now))) then
-                agstrMessage = "電子帳簿利用開始年月に過去年月が指定されています。このまま登録してよろしいですか？"      
+                agstrMessageSub = "電子帳簿利用開始年月(仕入帳)に過去年月が指定されています。"      
             end if
         end if
+        agstrMessage = agstrMessageSub
+        if CLng(Request("radDensiChoboRiyouSetteiNouhin")) = 1 Then
+            if CStr(right(Request("selDensiChoboStartMNouhin"),2)) <> CStr(Request("selKessanMList") + 1) then
+                if CStr(right(Request("selDensiChoboStartMNouhin"),2)) <> "1" or CStr(Request("selKessanMList")) <> "12" then
+                    agstrMessageSub = "電子帳簿利用開始月(納品明細書)が年度開始月と異なります。"
+                end if
+            end if
+
+            if CStr(request("hidDensiChoboStartYMNouhin")) < Cstr(Year(Now) & "/" & Format("00",Month(now))) then
+                agstrMessageSub = "電子帳簿利用開始年月(納品明細書)に過去年月が指定されています。"      
+            end if
+        end if
+        if agstrMessage = "" then
+            agstrMessage = agstrMessageSub
+        else
+            agstrMessage = agstrMessage & "<br>" & agstrMessageSub
+        end if
+    end if
         
         if agstrMessage = "" then
             agstrMessage = "以下の内容を登録しますか？"
+        else
+            agstrMessage = agstrMessage &  "このまま登録してよろしいですか？"
         end if
         afTourokuChk = true
 	end if 
@@ -1081,8 +1135,9 @@ function afKoushinChk()
 '*  備考        :
 '*  更新履歴    : 2001/01/23 Ver 001 版数を001とする  by 田中
 '*              : Rev 19.3.13 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号追加 by田原
+'*              : Rev 24.9.30 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 高柳
 '************************************************************************
-    Dim xstrDateM      '電子帳簿利用開始月
+    Dim xstrDateM      '電子帳簿利用開始月(仕入帳)
     Dim xerrorMessage  'エラーメッセージ
 	afKoushinChk = false
 	
@@ -1210,6 +1265,7 @@ function afKoushinChk()
             <input type="hidden" name="radDensiChoboRiyouSettei" value="<% = Request("radDensiChoboRiyouSettei") %>">
             <input type="hidden" name="radDensiChoboRiyou" value="<% = Request("radDensiChoboRiyou") %>">
             <input type="hidden" name="hidDensiChoboStartYM" value="<% = Request("hidDensiChoboStartYM") %>">
+            <input type="hidden" name="hidDensiChoboStartYMNouhin" value="<% = Request("hidDensiChoboStartYMNouhin") %>">
             <input type="hidden" name="radKaikakeZandakaKanri" value="<% = Request("radKaikakeZandakaKanri") %>"> 
 			<input type="hidden" name="hidHanei" value="<% = Request("hidHanei") %>">
 			<input type="hidden" name="hidKigyoCdSin" value="<% = Request("hidKigyoCdSin") %>">
@@ -1231,7 +1287,7 @@ function afKoushinChk()
             call cfCloseDatabase
             exit function
         end if
-
+  if CLng(Request("radDensiChoboRiyouSettei")) = 1 or CLng(Request("radDensiChoboRiyouSetteiNouhin")) = 1 then
         if CLng(Request("radDensiChoboRiyouSettei")) = 1 then
             xstrDateM = CStr(right(Request("hidDensiChoboStartYM"),2))
             '01から09までの先頭"0"を除く
@@ -1241,16 +1297,41 @@ function afKoushinChk()
 
             if xstrDateM <> CStr(Request("selKessanMList") + 1) then
                 if xstrDateM <> "1" or CStr(Request("selKessanMList")) <> "12" then
-                    agstrMessage = "電子帳簿利用開始月が年度開始月と異なります。このまま登録してよろしいですか？"
+                    agstrMessageSub = "電子帳簿利用開始月(仕入帳)が年度開始月と異なります。"
                 end if
             end if
 
             if CStr(request("hidDensiChoboStartYM")) < Cstr(Year(Now) & "/" & Format("00",Month(now))) then
-                agstrMessage = "電子帳簿利用開始年月に過去年月が指定されています。このまま登録してよろしいですか？"      
+                agstrMessageSub = "電子帳簿利用開始年月(仕入帳)に過去年月が指定されています。"      
             end if
-        end if
+            agstrMessage = agstrMessageSub
+      end if
+          if CLng(Request("radDensiChoboRiyouSetteiNouhin")) = 1 then
+              xstrDateM = CStr(right(Request("hidDensiChoboStartYMNouhin"),2))
+              '01から09までの先頭"0"を除く
+              if left(right(xstrDateM,2),1) = "0" then 
+                  xstrDateM = right(xstrDateM,1)
+              end if
+              if xstrDateM <> CStr(Request("selKessanMList") + 1) then
+                  if xstrDateM <> "1" or CStr(Request("selKessanMList")) <> "12" then
+                      agstrMessageSub = "電子帳簿利用開始月(納品明細書)が年度開始月と異なります。"
+                  end if
+              end if
+
+              if CStr(request("hidDensiChoboStartYMNouhin")) < Cstr(Year(Now) & "/" & Format("00",Month(now))) then
+                  agstrMessageSub = "電子帳簿利用開始年月(納品明細書)に過去年月が指定されています。"      
+              end if
+          end if
+      if agstrMessage = "" then
+          agstrMessage = agstrMessageSub
+      else
+          agstrMessage = agstrMessage & "<br>" & agstrMessageSub
+      end if
+  end if
         if agstrMessage = "" then
             agstrMessage = "以下の内容を更新しますか？"
+        else
+            agstrMessage = agstrMessage & "このまま更新してよろしいですか？"
         end if
         afKoushinChk = true
     end if

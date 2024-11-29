@@ -46,6 +46,7 @@
 '*                : Rev 23.2.7　V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
 '*                : Rev 23.5.31　V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 森口
 '*                : Rev 24.1.16　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
+'*                : Rev 24.9.30 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 高柳
 '************************************************************************
 Const CON_DEBUG="Debug"
 
@@ -161,6 +162,9 @@ Dim agstrSinseiShiiresakiRyaku		'仕入先略称(申)
 
 Dim agstrSeikyusyoHakkouZigyosyaNo  '適格請求書発行事業者登録番号
 Dim agintDaihyoTaxRateKubun         '代表消費税率区分
+
+Dim agintDensiChoboRiyouSetteiNouhin   '電子帳簿利用設定(納品明細書)
+Dim agstrDensiChoboRiyouNenGetsuNouhin '電子帳簿利用開始年月(納品明細書)
 
 Dim agintHaneiFlg					'反映更新押下ﾌﾗｸﾞ
 
@@ -366,6 +370,13 @@ sub asMain()
         Exit Sub
     End If
 
+    '電子帳簿利用設定(納品明細書):利用しない場合、値「0」固定
+    agintDensiChoboRiyouSetteiNouhin      = request("radDensiChoboRiyouSetteiNouhin")
+	if agintDensiChoboRiyouSetteiNouhin   = "" then agintDensiChoboRiyouSetteiNouhin = 0
+    '電子帳簿利用開始年月(納品明細書):利用しない場合、値「""」固定
+    agstrDensiChoboRiyouNenGetsuNouhin    = request("hidDensiChoboStartYMNouhin")
+    if agstrDensiChoboRiyouNenGetsuNouhin = "/"  then agstrDensiChoboRiyouNenGetsuNouhin = ""
+
 	select Case apintPhase
 	Case 0
 	'明細表示
@@ -441,6 +452,7 @@ Sub asHTML_HEADDER()
 '*            : Rev 17.3.2  レスポンス対応（銀行・銀行支店セレクトをajaxにて処理）WITH(NOLOCK)追加 by 酒匂
 '*            : Rev 19.3.14 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号追加 by田原
 '*            : Rev 24.1.16　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
+'*            : Rev 24.9.30 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 高柳
 '************************************************************************
 
 %>
@@ -477,6 +489,7 @@ $(function(){
             frmKakunin.txtShiiresakiNm.focus();
         }
         afSetimg();
+        asChgDensiChoboRiyouSetteiNouhin();
     <% End If %>
 });
 
@@ -669,6 +682,29 @@ function afChkKakunin()
 	csFuncChkSQL(frmKakunin.txtFDBMail,"FDB担当窓口ﾒｰﾙｱﾄﾞﾚｽ");
 	if (csFuncChkLength(frmKakunin.txtFDBMail,50)==false){return false}
 
+    //電子帳簿利用開始年月(納品明細書)入力チェック
+	if (frmKakunin.radDensiChoboRiyouSetteiNouhin1.checked == true && frmKakunin.txtDensiChoboStartYNouhin.disabled == false && frmKakunin.selDensiChoboStartMNouhin.disabled == false){
+	    if (frmKakunin.txtDensiChoboStartYNouhin.value == "" || frmKakunin.selDensiChoboStartMNouhin.value == ""){
+	        alert("電子帳簿利用開始年月(納品明細書)を入力して下さい。");
+	        if (frmKakunin.txtDensiChoboStartYNouhin.value == ""){
+	            frmKakunin.txtDensiChoboStartYNouhin.focus();
+	        }else{
+	            frmKakunin.selDensiChoboStartMNouhin.focus();
+	        }
+	        return false;
+	    }
+	}
+    //電子帳簿利用開始年月(納品明細書)範囲チェック
+	if (frmKakunin.txtDensiChoboStartYNouhin.disabled == false){
+	    if (csFuncIsNumeric(frmKakunin.txtDensiChoboStartYNouhin)==false){return false};		//数値チェック
+	    if (csFuncChkLength(frmKakunin.txtDensiChoboStartYNouhin,4)==false){return false};	//桁数チェック
+	    if (Number(frmKakunin.txtDensiChoboStartYNouhin.value) < 1999 || Number(frmKakunin.txtDensiChoboStartYNouhin.value) > 2999){
+	        alert("年は1999年～2999年の範囲で入力して下さい。");                        //1999～2999の範囲チェック 
+	        frmKakunin.txtDensiChoboStartYNouhin.focus();
+	        return false;
+	    }  
+	}
+
 	//緊急連絡先の入力チェック
 	if (afChkStrBlk(frmKakunin.txtKinkyuFax,'【緊急】FAX',13,false,true)==false){return false};								//【緊急】FAXチェック
 	if (afChkStrBlk(frmKakunin.txtKinkyuTanto,'【緊急】担当窓口',100,false)==false){return false};									//【緊急】担当窓口チェック
@@ -775,6 +811,12 @@ function afSendMeisyou()
 	document.frmKakunin.hidFDBKbnNm.value = document.frmKakunin.hidFDBKbn[document.frmKakunin.hidFDBKbn.selectedIndex].text;	
 	//Finet使用区分の取得　→　FDB加入 項目名のみ変更 by清家
 	document.frmKakunin.hidFinetKbnNm.value = document.frmKakunin.hidFinetKbn[document.frmKakunin.hidFinetKbn.selectedIndex].text;
+    //利用中・・・登録用に2000/01の形に整形
+	var xstartMNouhin = document.frmKakunin.selDensiChoboStartMNouhin.value
+	if (document.frmKakunin.selDensiChoboStartMNouhin.value.length == 1){
+	    xstartMNouhin = String("0" + document.frmKakunin.selDensiChoboStartMNouhin.value);
+	}
+	document.frmKakunin.hidDensiChoboStartYMNouhin.value = String(document.frmKakunin.txtDensiChoboStartYNouhin.value + '/' + xstartMNouhin);
 }
 
 function ajGinkoChk(){
@@ -800,6 +842,18 @@ function afSinseiChenge()
     } else {
         return false
 	}
+}
+
+// 電子帳簿利用設定(納品明細書)の有効無効設定
+function asChgDensiChoboRiyouSetteiNouhin()
+{
+    if (frmKakunin.radDensiChoboRiyouSetteiNouhin1.checked == true){  //電子帳簿利用設定(納品明細書)：利用する
+        frmKakunin.txtDensiChoboStartYNouhin.disabled = false
+        frmKakunin.selDensiChoboStartMNouhin.disabled = false
+    } else {
+        frmKakunin.txtDensiChoboStartYNouhin.disabled = true
+        frmKakunin.selDensiChoboStartMNouhin.disabled = true
+    }
 }
 
 //入力リセット押下時
@@ -981,6 +1035,7 @@ function afGetData()
 '*            : Rev 17.3.2  レスポンス対応（銀行・銀行支店セレクトをajaxにて処理）WITH(NOLOCK)追加 by 酒匂
 '*            : Rev 19.3.14 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分追加 by田原
 '*            : Rev 24.1.16　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
+'*            : Rev 24.9.30 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 高柳
 '************************************************************************
 
 	afGetData=false
@@ -1052,6 +1107,8 @@ function afGetData()
     agintDaihyoTaxRateKubun = objRS("消費税率区分")
     agintNoEigyoUserAllOperationFlg = objRS("営業所無しユーザ全営業所操作フラグ") 
 	agintRiyoKiyakuKubun = objRS("利用規約表示区分") 
+    agintDensiChoboRiyouSetteiNouhin = objRS("電子帳簿利用区分_納品明細書")
+    agstrDensiChoboRiyouNenGetsuNouhin = objRS("電子帳簿利用開始年月_納品明細書")
 	
 	objRS.close
 '	call cfCloseDatabase
@@ -1146,6 +1203,7 @@ Sub asMeisaiHTML()
 '*            : Rev 16.10.13 No.16_044 SFTPでのデータ連携 by 力久
 '*            : Rev 19.3.14 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分追加 by田原
 '*            : Rev 24.1.16　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
+'*            : Rev 24.9.30 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 高柳
 '************************************************************************
 Dim xEnable
 	
@@ -1219,7 +1277,7 @@ Dim xEnable
 		   
 			<input type="button" value="入力リセット" style="HEIGHT:25px;WIDTH:110px" id="reset1" name="reset1" 
 				   onclick="afResetOnclick(frmKakunin.hidPhase.value,frmKakunin.hidHaneiFlg.value);
-				   afSetimg();">				   
+    afSetimg();asChgDensiChoboRiyouSetteiNouhin();">				   
 		</td>
 		<td align="center">
 			<input type="button" value="削除" style="HEIGHT:25px;WIDTH:110px" id="button2" name="btnDelete" <%=xEnable%>
@@ -1282,6 +1340,7 @@ Sub asShinkiHTML()
 '*            : Rev 16.10.13 No.16_044 SFTPでのデータ連携 by 力久
 '*            : Rev 19.3.14 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分追加 by田原
 '*            : Rev 24.1.16　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
+'*            : Rev 24.9.30 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 高柳
 '************************************************************************
 
 	'HTML文作成
@@ -1337,7 +1396,7 @@ Sub asShinkiHTML()
 				   onclick="afSendMeisyou();frmKakunin.hidPhase.value=8;if(afChkShinki()){frmKakunin.submit();}"></td>
 		<td nowrap align="center">
 			<input type="button" value="入力リセット" style="HEIGHT:25px;WIDTH:110px" id="reset1" name="reset1"
-				   onclick="reset();asChangeOutDataRenkeiKubun(<%cwStr(aglngOutDataRenkeiKubun) %>);afSetimg();"></td></tr>
+				   onclick="reset();asChangeOutDataRenkeiKubun(<%cwStr(aglngOutDataRenkeiKubun) %>);afSetimg();asChgDensiChoboRiyouSetteiNouhin();"></td></tr>
 	</table>
 		<input type="hidden" name="hidPhase">
 		<input type="hidden" name="hidJusinPath" value="<%=agstrJusinSVPath%>">
@@ -1396,6 +1455,7 @@ Sub asCommonHTML(ByVal vMode)
 '*            : Rev 19.3.14 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分追加 by田原
 '*            : Rev 23.5.31　V2A9-488 トーホー様買掛システム（1次フェーズ）（s-1190） by 森口
 '*            : Rev 24.1.16　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
+'*            : Rev 24.9.30 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 高柳
 '************************************************************************
 
 	Dim apColor_SiireskiNm					'仕入先名称(申)フォントカラー
@@ -1923,6 +1983,52 @@ Sub asCommonHTML(ByVal vMode)
 		<%	end select	%>
 		</td>
 	</tr>
+	</tr><!--電子帳簿利用設定(納品明細書)・電子帳簿利用開始年月(納品明細書)　追加-->
+	<tr height="26px">
+		<td nowrap bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">電子帳簿利用設定(納品明細書)</font></td>
+		<td nowrap bgcolor="<% = MASTER_TABLE_FIELD %>">
+<%         If Cint(agintDensiChoboRiyouSetteiNouhin) = 0 then %>
+			<label for="radDensiChoboRiyouSetteiNouhin0" >
+				<input type="radio" name="radDensiChoboRiyouSetteiNouhin" id="radDensiChoboRiyouSetteiNouhin0" value="0" onclick="asChgDensiChoboRiyouSetteiNouhin();" checked>利用しない
+			</label>
+			<label for="radDensiChoboRiyouSetteiNouhin1" >
+				<input type="radio" name="radDensiChoboRiyouSetteiNouhin" id="radDensiChoboRiyouSetteiNouhin1" value="1" onclick="asChgDensiChoboRiyouSetteiNouhin();">利用する
+			</label>
+<%         Else%>
+			<label for="radDensiChoboRiyouSetteiNouhin0" >
+				<input type="radio" name="radDensiChoboRiyouSetteiNouhin" id="radDensiChoboRiyouSetteiNouhin0" value="0" onclick="asChgDensiChoboRiyouSetteiNouhin();">利用しない
+			</label>
+			<label for="radDensiChoboRiyouSetteiNouhin1" >
+				<input type="radio" name="radDensiChoboRiyouSetteiNouhin" id="radDensiChoboRiyouSetteiNouhin1" value="1" onclick="asChgDensiChoboRiyouSetteiNouhin();" checked>利用する
+			</label>
+<%         End If %>
+		</td>
+	</tr>
+	<tr height="26px">
+		<td nowrap bgcolor="<% = MASTER_TABLE_TITLE %>"><font color="white">電子帳簿利用開始年月(納品明細書)</font></td>
+		<td nowrap bgcolor="<% = MASTER_TABLE_FIELD %>">
+               <input type ="text" name="txtDensiChoboStartYNouhin" style="width: 37px; height: 22px; text-align: right;" maxlength="4" value="<%= Left(agstrDensiChoboRiyouNenGetsuNouhin,4)%>">
+               年
+			<select size="1" name="selDensiChoboStartMNouhin" style="width: 40px; height: 22px;  text-align: right;" >
+<%             i = ""%>
+                   <option value="" ><%=i%></option>
+<%                 if agstrDensiChoboRiyouNenGetsuNouhin <> "" then
+                       for i=1 to 12
+                       	if i = cint(right(agstrDensiChoboRiyouNenGetsuNouhin,2)) then
+	                        %><option value="<%=i%>" selected><%=i%></option><%
+	                    else
+	                        %><option value="<%=i%>"><%=i%></option><%
+	                    end if
+                       next
+                   else%>
+<%                     for i=1 to 12
+	                        %><option value="<%=i%>"><%=i%></option><%
+                       next
+                   end if
+%>             <input type="hidden" name="hidDensiChoboStartYMNouhin" value="<%= agstrDensiChoboRiyouNenGetsuNouhin%>">
+			</select>
+               月
+		</td>
 	<tr height="26px">
 		<td nowrap bgcolor="<% = MASTER_TABLE_TITLE %>"colspan="2" align="center"><font color="white">緊急連絡先</font></td>
 	</tr>
@@ -1963,6 +2069,7 @@ Sub asKoushinHTML()
 '*            : Rev 17.3.30 No.17_008 会員様個人情報の名称(企業・店舗・仕入先・営業所・メーカー)自動変更機能（s-54） by チュン
 '*            : Rev 19.3.14 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分追加 by田原
 '*            : Rev 24.1.16　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
+'*            : Rev 24.9.30 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 高柳
 '************************************************************************
 	Dim agstrTemp	'検索結果格納変数
 	Dim apintRecCont	'更新レコード件数
@@ -2180,6 +2287,10 @@ on error resume next
     	xStr = xStr & "利用規約表示区分 = " & agintRiyoKiyakuKubun & ","
 		xStr = xStr & "ユーザID = '" & aglngUserCd & "',"
 		xStr = xStr & "更新日付 = '" & cfSetDatetime() & "'"
+        xStr =  xStr &  ",電子帳簿利用区分_納品明細書 = " & agintDensiChoboRiyouSetteiNouhin
+        If agintDensiChoboRiyouSetteiNouhin = 1 Then
+            xStr =  xStr &  ",電子帳簿利用開始年月_納品明細書 = '" & agstrDensiChoboRiyouNenGetsuNouhin & "'"
+        End If
 		xStr = xStr & " where 仕入先CD = " & aglngShiiresakiCd
 		objConn.EXECUTE xStr,apintRecCont
 	
@@ -2579,6 +2690,7 @@ Sub asTourokuHTML()
 '*            : Rev 17.3.2  レスポンス対応（銀行・銀行支店セレクトをajaxにて処理）WITH(NOLOCK)追加 by 酒匂
 '*            : Rev 19.3.14 No.18_015 軽減税率対応(s-57) 適格請求書発行事業者登録番号、代表消費税率区分追加 by田原
 '*            : Rev 24.1.16　V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 伊藤
+'*            : Rev 24.9.30 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 高柳
 '************************************************************************
 Dim agstrTemp			'検索結果格納変数
 Dim apintRecCont		'更新レコード件数
@@ -2691,6 +2803,8 @@ on error resume next
 			<input type="hidden" name="hidFDBKbn" value="<% = agintFDBKbn %>">
 			<input type="hidden" name="txtFDBMail" value="<% = agstrFDBMail %>">
 			<input type="hidden" name="hidFinetKbn" value="<% = agintFinetKbn %>">
+            <input type="hidden" name="radDensiChoboRiyouSetteiNouhin" value="<% = agintDensiChoboRiyouSetteiNouhin %>">
+            <input type="hidden" name="hidDensiChoboRiyouNenGetsuNouhin" value="<% = agstrDensiChoboRiyouNenGetsuNouhin %>">
 			<input type="submit" value="戻る" style="HEIGHT: 25px; WIDTH: 110px" id="reset1" name="subBack">
 		</form>
 		</center>
@@ -2723,7 +2837,7 @@ on error resume next
 	xStr = xStr & "出庫データローカルパス,支払データサーバーパス,支払データローカルパス,"
     xStr = xStr & "食材データサーバーパス,食材データローカルパス,FDB使用区分,FDB担当窓口ﾒｰﾙｱﾄﾞﾚｽ,FINET使用区分,ﾌｧｲﾙ出力先区分," 
 	xStr = xStr & "適格請求書発行事業者登録番号,消費税率区分,営業所無しユーザ全営業所操作フラグ,利用規約表示区分,"
-    xStr = xStr & "ユーザID,更新日付" 
+    xStr = xStr & "ユーザID,更新日付,電子帳簿利用区分_納品明細書,電子帳簿利用開始年月_納品明細書" 
 	xStr = xStr & ") VALUES ("
 	xStr = xStr & aglngShiiresakiCd & ","
 	xStr = xStr & "'" & agstrShiiresakiNm & "',"
@@ -2782,7 +2896,10 @@ on error resume next
     xStr = xStr & agintNoEigyoUserAllOperationFlg & ","
 	xStr = xStr & agintRiyoKiyakuKubun & ","
     xStr = xStr & "'" & aglngUserCd & "',"
-	xStr = xStr & "'" & cfSetDatetime() & "')"
+	xStr = xStr & "'" & cfSetDatetime() & "',"
+    xStr = xStr & agintDensiChoboRiyouSetteiNouhin & ","
+    xStr = xStr & "'" & agstrDensiChoboRiyouNenGetsuNouhin & "'"
+    xStr = xStr & ")"
 
 	objConn.EXECUTE xStr,apintRecCont
 	'HTML作成
