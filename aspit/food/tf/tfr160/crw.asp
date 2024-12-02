@@ -21,6 +21,7 @@ Dim bHeaderAdded
 '*  備考        : 
 '*  更新履歴    : Rev 12.12.10 新規作成 by 井上
 '*              : Rev 14.9.9  デバイス判別修正 by 吉村
+'*              : Rev 24.12.02　V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 %>
 
@@ -42,6 +43,7 @@ Dim apstrSelTenpoIdx	'選択店舗Index
 Dim apintMeisai         '明細出力
 Dim apintSyuturyoku     '出力内容
 Dim apstrSelTenpoCd		'選択店舗CD(ｶﾝﾏ編集)
+Dim apstrJigyosha		'事業者情報(0:選択無し、1:登録番号あり、2:登録番号なし、9:全て)
 
 '判断ﾌﾗｸﾞ
 Dim apblnFlgOutputSumKigyo		'企業総合計出力ﾌﾗｸﾞ
@@ -108,6 +110,7 @@ Sub asMain()
 '*  戻り値　　　: 無し
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.12.10 新規作成 by 井上
+'*             : Rev 24.12.02　V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 Dim xIdx				'ﾙｰﾌﾟｶｳﾝﾀ
 Dim xTempFromDate		'一時保存用変数(対象日From)
@@ -143,6 +146,7 @@ Dim xSumCount
 	apstrSelTenpoIdx = Trim(CStr(cfNullToDefault(Request("selTenpo"),"")))
 	apintMeisai      = cint(cfNullToZero(Request("rdoMeisai")))
 	apintSyuturyoku  = cint(cfNullToZero(Request("rdoShuturyoku")))
+	apstrJigyosha    = CStr(cfNullToZero(Request("rdoJigyosha")))
 
 	'明細店舗ﾘｽﾄで選択した店舗CD(8桁企業CD + 5桁店舗CD)
 	apstrMeisaiTenpoCd = Trim(CStr(cfNullToDefault(Request("selMeisaiTenpo"),"")))
@@ -987,9 +991,11 @@ Sub asCreateHtml_Jouken()
 '*  備考        : 
 '*  更新履歴    : Rev 12.12.10 新規作成 by 井上
 '*              : Rev 14.9.9   デバイス判別修正 by 吉村
+'*              : Rev 24.12.02　V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 Dim xHyojiMeisai
 Dim xKigyoTitle
+Dim xJigyosha
 
 	'操作監視履歴(検索終了)
 	If PG_KANSHI="ON" Then
@@ -1016,6 +1022,17 @@ Dim xKigyoTitle
 				xKigyoTitle = "企業名(E)"
 			End If
 	End Select
+
+    '事業者情報
+	xJigyosha = "全て"
+    Select Case apstrJigyosha
+        Case "0"
+		    xJigyosha = "選択無し"
+        Case "1"
+		    xJigyosha = "登録番号あり"
+        Case "2"
+		    xJigyosha = "登録番号なし"
+    End Select
 
 %>
 <!-- 前へ / 次へ ボタン -->
@@ -1045,22 +1062,28 @@ Dim xKigyoTitle
 		<td id="shimejyotai"></td>
 	</tr>
 <%	If Cstr(xKigyoTitle) <> "" Then%>
-	<tr>
-		<td><%= xKigyoTitle %></td>
-		<td>：&nbsp;&nbsp;</td>
-		<td id="kigyoumei" colspan="6"></td>
-	</tr>
+    <tr>
+        <td><%= xKigyoTitle %></td>
+        <td>：&nbsp;&nbsp;</td>
+        <td id="kigyoumei"></td>
+        <td style="padding-left:30px;" width="60px" nowrap>事業者情報</td>
+        <td>：&nbsp;&nbsp;<%= xJigyosha %></td>
+    </tr>
 <%	End If%>
 
 <%	If Cstr(Session("wk_ComType")) <> CON_TENPO Then%>
 	<tr>
 		<td>店舗名</td>
 		<td>：&nbsp;&nbsp;</td>
-		<td colspan="6">
+		<td>
 			<select id="selTenpo_meisai" class="sel_MeisaiTenpo">
 				<%Call csMakeList(apstrMeisaiTenpoList, 0, 1, Null, False, aplngMeisaiTenpoCnt)%>
 			</select>
 		</td>
+<%	    If CStr(xKigyoTitle) = "" Then%>
+        <td style="padding-left:30px;" width="60px" nowrap>事業者情報</td>
+        <td>：&nbsp;&nbsp;<%= xJigyosha %></td>
+<%	    End If%>
 	</tr>
 <%	Else%>
 		<input type="hidden" id="selTenpo_meisai" value="<%= cfZeroFmt(Clng(aplngLogonKigyoCd),8) & cfZeroFmt(Clng(apstrTenpoCd),5) %>">

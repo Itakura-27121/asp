@@ -6,6 +6,7 @@
 '*  機能概要　　　: 検索画面を表示
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 12.12.10 新規作成 by 井上
+'*               : Rev 24.12.02　V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 %>
 
@@ -262,6 +263,7 @@ Sub asMakeKensakuHtml()
 '*  引数　　　　: 無し
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.12.10 新規作成 by 井上
+'*             : Rev 24.12.02　V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 Dim xIdx
 Dim xKigyoTitle
@@ -368,6 +370,16 @@ Dim xKigyoTitle
 		</td>
 	</tr>
 	<%End If%>
+	<tr>
+	<%'事業者情報%>
+		<td class="cell_header">事業者情報</td>
+		<td class="cell_field">
+			<input type="radio" value="9" name="rdoJigyosha" id="rdoJigyosha_9" checked><label for="rdoJigyosha_9">全て</label>
+			<input type="radio" value="0" name="rdoJigyosha" id="rdoJigyosha_0"><label for="rdoJigyosha_0">選択無し</label>
+			<input type="radio" value="1" name="rdoJigyosha" id="rdoJigyosha_1"><label for="rdoJigyosha_1">登録番号あり</label>
+			<input type="radio" value="2" name="rdoJigyosha" id="rdoJigyosha_2"><label for="rdoJigyosha_2">登録番号なし</label>
+		</td>
+	</tr>
 </table>
 
 </td></tr>
