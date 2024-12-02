@@ -99,13 +99,23 @@ function csjCheckTextYear(vYearId){
 }
 
 //Cookie取得
-function asjLoadCookieData() {
+function asjLoadCookieData(isReset = false) {
 var jValue;
 
 	//明細出力
 	jValue = csGetCookie('rdoMeisai');
 	if (jValue==''){jValue = 1}
 	$("#rdoMeisai_" + jValue).attr('checked', 'checked');
+
+	//事業者情報
+	if (isReset) {
+		//全てを選択
+		$('input[name=rdoJigyosha]').val(9);
+	} else {
+		jValue = csGetCookie("rdoJigyosha");
+		if (jValue==""){jValue = 9}
+		$('input[name=rdoJigyosha]').val([jValue]);
+	}
 
 	//出力内容
 	if ($("input[name=rdoShuturyoku]").is(':visible')){
@@ -122,6 +132,9 @@ function asjSaveCookieData() {
 
 	//明細出力
 	csSetCookie('rdoMeisai', $("input[name=rdoMeisai]:checked").val());
+
+	//事業者情報
+	csSetCookie("rdoJigyosha",$('input[name=rdoJigyosha]:checked').val());
 
 	//出力内容
 	if ($("input[name=rdoShuturyoku]").is(':visible')){

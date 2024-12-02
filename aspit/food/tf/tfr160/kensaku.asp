@@ -389,7 +389,7 @@ Dim xKigyoTitle
 	<!-- ﾘｾｯﾄﾎﾞﾀﾝ -->
 	<tr>
 		<td>
-			<img src="<%= G_CON_IMG_BTN_SUB_RESET%>" id="imgReset" class="img_button img_right" onclick="document.frmKensaku.reset();asjLoadCookieData();" alt="入力リセット">
+			<img src="<%= G_CON_IMG_BTN_SUB_RESET%>" id="imgReset" class="img_button img_right" onclick="document.frmKensaku.reset();asjLoadCookieData(true);" alt="入力リセット">
 		</td>
 	</tr>
 </table>
