@@ -6,6 +6,7 @@
 '*  機能概要　　　: ｺﾏﾝﾄﾞﾎﾞﾀﾝJavaScript関数を作成
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 12.12.10 新規作成 by 井上
+'*               : Rev 24.12.02　V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 %>
 
@@ -17,6 +18,7 @@ Sub asCommandJavaScript()
 '*  引数　　　　: 無し
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.12.10 新規作成 by 井上
+'*             : Rev 24.12.02　V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -137,6 +139,7 @@ var jShuturyoku;
 	,selTenpo        : jTenpoCd                                    //店舗CD
 	,rdoMeisai       : $("input[name=rdoMeisai]:checked").val()    //明細出力(0:無 , 1:有)
 	,rdoShuturyoku   : jShuturyoku					               //出力内容(0:店舗明細 , 1:総合計 , 2:店舗明細+総合計)
+	,rdoJigyosha     : $("input[name=rdoJigyosha]:checked").val()  //事業者情報(0:選択無し、1:登録番号あり、2:登録番号なし、9:全て)
 	,selMeisaiTenpo  : $("input[name=hidselMeisaiTenpo]").val()
 	,hidPage         : csGetCookie('hidPage')
 	,hidDate         : csGetCookie('hidDate')

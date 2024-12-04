@@ -6,6 +6,7 @@
 '*  機能概要　　　: 検索部JavaScript関数
 '*  備考　　　　　:
 '*  更新履歴　　　: Rev 12.12.10 新規作成 by 井上
+'*          　　　: Rev 24.12.02　V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 %>
 
@@ -17,6 +18,7 @@ Sub asKensakuJavaScript()
 '*  引数　　　　: 無し
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.12.10 新規作成 by 井上
+'*          　　: Rev 24.12.02　V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 %>
 <script Language="JavaScript">
@@ -43,9 +45,11 @@ $(function () {
 function asjChangeMeisai(vMeisai) {
 	if (vMeisai == 0) {
 		$("input[name=rdoShuturyoku]").removeAttr("disabled");
+		$("input[name=rdoJigyosha]").attr("disabled","disabled");
 	} else {
 		$("#rdoShuturyoku_0").attr('checked', 'checked');
 		$("input[name=rdoShuturyoku]").attr("disabled","disabled");
+		$("input[name=rdoJigyosha]").removeAttr("disabled");
 	}
 }
 
@@ -95,13 +99,23 @@ function csjCheckTextYear(vYearId){
 }
 
 //Cookie取得
-function asjLoadCookieData() {
+function asjLoadCookieData(isReset = false) {
 var jValue;
 
 	//明細出力
 	jValue = csGetCookie('rdoMeisai');
 	if (jValue==''){jValue = 1}
 	$("#rdoMeisai_" + jValue).attr('checked', 'checked');
+
+	//事業者情報
+	if (isReset) {
+		//全てを選択
+		$('input[name=rdoJigyosha]').val(9);
+	} else {
+		jValue = csGetCookie("rdoJigyosha");
+		if (jValue==""){jValue = 9}
+		$('input[name=rdoJigyosha]').val([jValue]);
+	}
 
 	//出力内容
 	if ($("input[name=rdoShuturyoku]").is(':visible')){
@@ -118,6 +132,9 @@ function asjSaveCookieData() {
 
 	//明細出力
 	csSetCookie('rdoMeisai', $("input[name=rdoMeisai]:checked").val());
+
+	//事業者情報
+	csSetCookie("rdoJigyosha",$('input[name=rdoJigyosha]:checked').val());
 
 	//出力内容
 	if ($("input[name=rdoShuturyoku]").is(':visible')){

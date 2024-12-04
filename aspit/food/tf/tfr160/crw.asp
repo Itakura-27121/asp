@@ -21,6 +21,7 @@ Dim bHeaderAdded
 '*  備考        : 
 '*  更新履歴    : Rev 12.12.10 新規作成 by 井上
 '*              : Rev 14.9.9  デバイス判別修正 by 吉村
+'*              : Rev 24.12.02　V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 %>
 
@@ -42,6 +43,7 @@ Dim apstrSelTenpoIdx	'選択店舗Index
 Dim apintMeisai         '明細出力
 Dim apintSyuturyoku     '出力内容
 Dim apstrSelTenpoCd		'選択店舗CD(ｶﾝﾏ編集)
+Dim apstrJigyosha		'事業者情報(0:選択無し、1:登録番号あり、2:登録番号なし、9:全て)
 
 '判断ﾌﾗｸﾞ
 Dim apblnFlgOutputSumKigyo		'企業総合計出力ﾌﾗｸﾞ
@@ -91,6 +93,8 @@ Const P_CON_WA_KONYUSAKI   = 9    '購入先
 Const P_CON_WA_SHIMEJYOTAI = 10   '締状態
 Const P_CON_WA_TAISYOKIKAN = 11   '対象期間
 Const P_CON_WA_KIGYOCD     = 12   '企業CD(ｻﾞｰ用)
+Const P_CON_WA_JIGYOSHA    = 13   '事業者情報区分
+Const P_CON_WA_TAXRATE     = 14   '消費税率区分
 
 	'ﾒｲﾝ処理
 	Call asMain()
@@ -108,6 +112,7 @@ Sub asMain()
 '*  戻り値　　　: 無し
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.12.10 新規作成 by 井上
+'*             : Rev 24.12.02　V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 Dim xIdx				'ﾙｰﾌﾟｶｳﾝﾀ
 Dim xTempFromDate		'一時保存用変数(対象日From)
@@ -143,6 +148,7 @@ Dim xSumCount
 	apstrSelTenpoIdx = Trim(CStr(cfNullToDefault(Request("selTenpo"),"")))
 	apintMeisai      = cint(cfNullToZero(Request("rdoMeisai")))
 	apintSyuturyoku  = cint(cfNullToZero(Request("rdoShuturyoku")))
+	apstrJigyosha    = CStr(cfNullToZero(Request("rdoJigyosha")))
 
 	'明細店舗ﾘｽﾄで選択した店舗CD(8桁企業CD + 5桁店舗CD)
 	apstrMeisaiTenpoCd = Trim(CStr(cfNullToDefault(Request("selMeisaiTenpo"),"")))
@@ -355,6 +361,7 @@ Function afInsertWkData()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.12.10 新規作成 by 井上
+'*             : Rev 24.12.02　V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 Dim xSql
 Dim xIdx
@@ -539,6 +546,8 @@ On Error Resume Next
 		xSql = xSql & "     , 購入先"
 		xSql = xSql & "     , 締状態"
 		xSql = xSql & "     , 対象期間"
+		xSql = xSql & "     , 事業者情報区分"
+		xSql = xSql & "     , 消費税率区分"
 		xSql = xSql & "     ) "
 		'******* 表示ﾌﾗｸﾞ:0 前月残高 *******
 		xSql = xSql & "VALUES ("
@@ -563,6 +572,8 @@ On Error Resume Next
 		xSql = xSql & "     , ''"
 		xSql = xSql & "     , '" & xShimeJyotai & "'"
 		xSql = xSql & "     , '" & xTaisyokikan & "'"
+		xSql = xSql & "     , 0"
+		xSql = xSql & "     , 0"
 		xSql = xSql & ") "
 	
 		'SQL実行
@@ -599,6 +610,8 @@ On Error Resume Next
 		xSql = xSql & "     , 購入先"
 		xSql = xSql & "     , 締状態"
 		xSql = xSql & "     , 対象期間"
+		xSql = xSql & "     , 事業者情報区分"
+		xSql = xSql & "     , 消費税率区分"
 		xSql = xSql & "     ) "
 		'******* 表示ﾌﾗｸﾞ:1 明細（入金） *******
 		xSql = xSql & "SELECT "
@@ -635,6 +648,8 @@ On Error Resume Next
 		xSql = xSql & "     , ''"
 		xSql = xSql & "     , '" & xShimeJyotai & "'"
 		xSql = xSql & "     , '" & xTaisyokikan & "'"
+		xSql = xSql & "     , 0"
+		xSql = xSql & "     , 0"
 		xSql = xSql & "  FROM F_小口現金入金F TBL_入金 WITH(NOLOCK)"
 		xSql = xSql & " WHERE TBL_入金.企業CD = " & apstrLoopKigyoCd
 		xSql = xSql & "   AND TBL_入金.店舗CD = " & cint(cfNullToZero(aparrJskTenpoTbl(1,xIdx)))
@@ -672,6 +687,8 @@ On Error Resume Next
 			xSql = xSql & "     , TBL_出金.購入先名"
 			xSql = xSql & "     , '" & xShimeJyotai & "'"
 			xSql = xSql & "     , '" & xTaisyokikan & "' "
+			xSql = xSql & "     , TBL_出金.事業者情報区分 "
+			xSql = xSql & "     , TBL_出金.消費税率区分 "
 			xSql = xSql & "  FROM F_小口現金出金F TBL_出金 WITH(NOLOCK)"
 			xSql = xSql & " INNER JOIN M_小口現金科目 TBL_科目 WITH(NOLOCK)"
 			xSql = xSql & "    ON TBL_出金.企業CD = TBL_科目.企業CD"
@@ -680,6 +697,15 @@ On Error Resume Next
 			xSql = xSql & "   AND TBL_出金.店舗CD = " & cint(cfNullToZero(aparrJskTenpoTbl(1,xIdx)))
 			xSql = xSql & "   AND TBL_出金.年月日 >= '" & apstrStartDay & "'"
 			xSql = xSql & "   AND TBL_出金.年月日 <= '" & apstrEndDay & "' "
+			'事業者情報
+			Select Case apstrJigyosha
+				Case "0"
+					xSql = xSql & "   AND TBL_出金.事業者情報区分 = 0 "
+				Case "1"
+					xSql = xSql & "   AND TBL_出金.事業者情報区分 = 1 "
+				Case "2"
+					xSql = xSql & "   AND TBL_出金.事業者情報区分 = 2 "
+			End Select
 		Else
 			xSql = xSql & "UNION ALL "
 			xSql = xSql & "SELECT "
@@ -707,6 +733,8 @@ On Error Resume Next
 			xSql = xSql & "     , ''"
 			xSql = xSql & "     , '" & xShimeJyotai & "'"
 			xSql = xSql & "     , '" & xTaisyokikan & "'"
+			xSql = xSql & "     , 0"
+			xSql = xSql & "     , 0"
 			xSql = xSql & "  FROM F_小口現金出金F TBL_出金 WITH(NOLOCK)"
 			xSql = xSql & " INNER JOIN M_小口現金科目 TBL_科目 WITH(NOLOCK)"
 			xSql = xSql & "    ON TBL_出金.企業CD = TBL_科目.企業CD"
@@ -751,6 +779,8 @@ On Error Resume Next
 			xSql = xSql & "     , ''"
 			xSql = xSql & "     , '" & xShimeJyotai & "'"
 			xSql = xSql & "     , '" & xTaisyokikan & "'"
+			xSql = xSql & "     , 0"
+			xSql = xSql & "     , 0"
 			xSql = xSql & "  FROM F_小口現金出金F TBL_出金_SUM WITH(NOLOCK)"
 			xSql = xSql & " INNER JOIN M_小口現金科目 TBL_科目_SUM WITH(NOLOCK)"
 			xSql = xSql & "    ON TBL_出金_SUM.企業CD = TBL_科目_SUM.企業CD"
@@ -908,6 +938,7 @@ Function afGetMeisaiData()
 '*  戻り値　　　: True:成功 / False:失敗
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.12.10 新規作成 by 井上
+'*             : Rev 24.12.02　V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 Dim xSql
 Dim xCnt
@@ -929,6 +960,8 @@ Dim xCnt
 	xSql = xSql & " ,締状態"
 	xSql = xSql & " ,対象期間"
 	xSql = xSql & " ,M_企業.企業CD"
+	xSql = xSql & " ,事業者情報区分 "
+	xSql = xSql & " ,消費税率区分 "
 	xSql = xSql & "  FROM SVF_小口現金出納帳_新 WITH(NOLOCK)"
 	xSql = xSql & "  LEFT JOIN M_企業 WITH(NOLOCK)"
 	If aplngSelKigyoCd <> 0 Then
@@ -987,9 +1020,11 @@ Sub asCreateHtml_Jouken()
 '*  備考        : 
 '*  更新履歴    : Rev 12.12.10 新規作成 by 井上
 '*              : Rev 14.9.9   デバイス判別修正 by 吉村
+'*              : Rev 24.12.02　V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 Dim xHyojiMeisai
 Dim xKigyoTitle
+Dim xJigyosha
 
 	'操作監視履歴(検索終了)
 	If PG_KANSHI="ON" Then
@@ -1016,6 +1051,17 @@ Dim xKigyoTitle
 				xKigyoTitle = "企業名(E)"
 			End If
 	End Select
+
+    '事業者情報
+	xJigyosha = "全て"
+    Select Case apstrJigyosha
+        Case "0"
+		    xJigyosha = "選択無し"
+        Case "1"
+		    xJigyosha = "登録番号あり"
+        Case "2"
+		    xJigyosha = "登録番号なし"
+    End Select
 
 %>
 <!-- 前へ / 次へ ボタン -->
@@ -1045,22 +1091,28 @@ Dim xKigyoTitle
 		<td id="shimejyotai"></td>
 	</tr>
 <%	If Cstr(xKigyoTitle) <> "" Then%>
-	<tr>
-		<td><%= xKigyoTitle %></td>
-		<td>：&nbsp;&nbsp;</td>
-		<td id="kigyoumei" colspan="6"></td>
-	</tr>
+    <tr>
+        <td><%= xKigyoTitle %></td>
+        <td>：&nbsp;&nbsp;</td>
+        <td id="kigyoumei"></td>
+        <td style="padding-left:30px;" width="60px" nowrap>事業者情報</td>
+        <td>：&nbsp;&nbsp;<%= xJigyosha %></td>
+    </tr>
 <%	End If%>
 
 <%	If Cstr(Session("wk_ComType")) <> CON_TENPO Then%>
 	<tr>
 		<td>店舗名</td>
 		<td>：&nbsp;&nbsp;</td>
-		<td colspan="6">
+		<td>
 			<select id="selTenpo_meisai" class="sel_MeisaiTenpo">
 				<%Call csMakeList(apstrMeisaiTenpoList, 0, 1, Null, False, aplngMeisaiTenpoCnt)%>
 			</select>
 		</td>
+<%	    If CStr(xKigyoTitle) = "" Then%>
+        <td style="padding-left:30px;" width="60px" nowrap>事業者情報</td>
+        <td>：&nbsp;&nbsp;<%= xJigyosha %></td>
+<%	    End If%>
 	</tr>
 <%	Else%>
 		<input type="hidden" id="selTenpo_meisai" value="<%= cfZeroFmt(Clng(aplngLogonKigyoCd),8) & cfZeroFmt(Clng(apstrTenpoCd),5) %>">
@@ -1393,6 +1445,7 @@ Sub asCreateHtml_Meisai()
 '*  引数　　　　: 無し
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.12.10 新規作成 by 井上
+'*             : Rev 24.12.02　V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 Dim xIdx
 Dim xTaishoutsuki
@@ -1400,8 +1453,20 @@ Dim xKigyoumei
 Dim xNyukin
 Dim xSyukkin
 Dim xZandaka
+Dim xGoukeiTitleHyojun
+Dim xGoukeiTitleKeigen
+Dim xGoukeiTitleSonota
+Dim xGoukeiTitleSentakuNashi
 Dim xGoukeiTitle
 Dim xShimejyotai
+Dim xSyukkinSumSentakuNashi '合計 選択無し
+Dim xSyukkinSumHyojun       '合計 標準
+Dim xSyukkinSumKeigen       '合計 軽減
+Dim xSyukkinSumSonota       '合計 その他
+Dim xJigyosha '事業者情報
+Dim xTaxRate  '消費税率
+Dim xFieldZandakaColCount  '前月残高 colspan
+Dim xFieldTotalColCount    '合計 colspan
 
 	'企業名のｾｯﾄ	
 	xKigyoumei = Replace(apstrMeisaiData(P_CON_WA_KIGYO_NAME,0),"企業(R)","")
@@ -1414,7 +1479,20 @@ Dim xShimejyotai
 		xKigyoumei = "(自企業)"
 	End If
 	
+	xGoukeiTitleHyojun = "<<標準税率>>"
+	xGoukeiTitleKeigen = "<<軽減税率>>"
+	xGoukeiTitleSonota = "<<その他>>"
+	xGoukeiTitleSentakuNashi = "<<選択無し>>"
 	xGoukeiTitle = "<<合計>>"
+
+	If apintMeisai = 0 Then
+	    xFieldZandakaColCount = 6
+	    xFieldTotalColCount = 4
+	Else
+	    xFieldZandakaColCount = 8
+	    xFieldTotalColCount = 6
+	End If
+	
 
 %>
 <!-- 明細 -->
@@ -1424,6 +1502,7 @@ Dim xShimejyotai
 <table class="tbl_radius tbl_shadow tbl_center tableMeisai" style="table-layout: fixed;" width="845px">
 <% End If %>
 <colgroup>
+<% If apintMeisai = 0 Then %>
 	<col width="85px"><%'購入日%>
 	<col width="150px"><%'科目名%>
 	<col width="170px"><%'品目%>
@@ -1431,6 +1510,17 @@ Dim xShimejyotai
 	<col width="90px"><%'入金額%>
 	<col width="90px"><%'出金額%>
 	<col width="90px"><%'残高%>
+<% Else %>
+	<col width="85px"><%'購入日%>
+	<col width="150px"><%'科目名%>
+	<col width="170px"><%'品目%>
+	<col width="170px"><%'購入先%>
+	<col width="115px"><%'事業者情報%>
+	<col width="90px"><%'消費税率%>
+	<col width="90px"><%'入金額%>
+	<col width="90px"><%'出金額%>
+	<col width="90px"><%'残高%>
+<% End If %>
 </colgroup>
 	<thead>
 <% If apintMeisai = 0 Then %>
@@ -1446,6 +1536,8 @@ Dim xShimejyotai
 			<td class="cell_header cell_center">科目名</td>
 			<td class="cell_header cell_center">品目</td>
 			<td class="cell_header cell_center">購入先</td>
+			<td class="cell_header cell_center">事業者情報</td>
+			<td class="cell_header cell_center">消費税率</td>
 			<td class="cell_header cell_center">入金額</td>
 			<td class="cell_header cell_center">出金額</td>
 			<td class="cell_header cell_center">残高</td>
@@ -1455,7 +1547,7 @@ Dim xShimejyotai
 	<tbody>
 <%'前月残高の出力%>
 		<tr>
-			<td class="cell_field cell_right font_bold" colspan="6" width="755px"><%= Trim(Cstr(cfNullToDefault(apstrMeisaiData(P_CON_WA_KAMOKUMEI,0),""))) %></td>
+			<td class="cell_field cell_right font_bold" colspan="<%= xFieldZandakaColCount %>" width="755px"><%= Trim(Cstr(cfNullToDefault(apstrMeisaiData(P_CON_WA_KAMOKUMEI,0),""))) %></td>
 			<td class="cell_field cell_right" width="90px"><%= FormatNumber(CCur(cfNullToZero(apstrMeisaiData(P_CON_WA_ZANDAKA,0))),0,-1,0,-1) %></td>
 		</tr>
 <%
@@ -1463,6 +1555,10 @@ Dim xShimejyotai
 	xNyukin  = 0
 	xSyukkin = 0
 	xZandaka = CCur(cfNullToZero(apstrMeisaiData(P_CON_WA_ZANDAKA,0)))
+	xSyukkinSumSentakuNashi = 0
+    xSyukkinSumHyojun = 0
+    xSyukkinSumKeigen = 0
+    xSyukkinSumSonota = 0
 	
 	'対象月のｾｯﾄ
 	xTaishoutsuki = ""
@@ -1512,6 +1608,29 @@ Dim xShimejyotai
 	xNyukin  = xNyukin + CCur(cfNullToZero(apstrMeisaiData(P_CON_WA_NYUKINGAKU,xIdx)))
 	xSyukkin = xSyukkin + CCur(cfNullToZero(apstrMeisaiData(P_CON_WA_SYUKKINGAKU,xIdx)))
 	xZandaka = xZandaka + CCur(cfNullToZero(apstrMeisaiData(P_CON_WA_ZANDAKA,xIdx)))
+	Select Case apstrMeisaiData(P_CON_WA_JIGYOSHA,xIdx) '事業者情報区分
+    	Case "0" '選択無し
+	    	xJigyosha = "選択無し"
+    	Case "1" '登録番号あり
+	    	xJigyosha = "登録番号あり"
+    	Case "2" '登録番号なし
+	    	xJigyosha = "登録番号なし"
+    End Select
+
+	Select Case apstrMeisaiData(P_CON_WA_TAXRATE,xIdx) '消費税率区分
+    	Case "0" '選択無し
+	    	xTaxRate = "選択無し"
+        	xSyukkinSumSentakuNashi = xSyukkinSumSentakuNashi + CCur(cfNullToZero(apstrMeisaiData(P_CON_WA_SYUKKINGAKU,xIdx)))
+    	Case "1" '標準
+	    	xTaxRate = "標準"
+        	xSyukkinSumHyojun = xSyukkinSumHyojun + CCur(cfNullToZero(apstrMeisaiData(P_CON_WA_SYUKKINGAKU,xIdx)))
+    	Case "2" '軽減
+	    	xTaxRate = "軽減"
+			xSyukkinSumKeigen = xSyukkinSumKeigen + CCur(cfNullToZero(apstrMeisaiData(P_CON_WA_SYUKKINGAKU,xIdx)))
+    	Case "3" 'その他
+	    	xTaxRate = "その他"
+        	xSyukkinSumSonota = xSyukkinSumSonota + CCur(cfNullToZero(apstrMeisaiData(P_CON_WA_SYUKKINGAKU,xIdx)))
+    End Select
 %>
 		<tr>
 		<% Select Case CInt(cfNullToZero(apstrMeisaiData(P_CON_WA_HYOJIFLAG,xIdx))) %>
@@ -1546,6 +1665,8 @@ Dim xShimejyotai
 			<% End If %>
 			<td class="cell_field cell_left" style="word-break: break-all;"><%= Trim(Cstr(cfNullToDefault(apstrMeisaiData(P_CON_WA_HINMOKU,xIdx),""))) %></td>
 			<td class="cell_field cell_left" style="word-break: break-all;"><%= Trim(Cstr(cfNullToDefault(apstrMeisaiData(P_CON_WA_KONYUSAKI,xIdx),""))) %></td>
+			<td class="cell_field cell_center"><%= xJigyosha %></td>
+			<td class="cell_field cell_center"><%= xTaxRate %></td>
 			<td class="cell_field cell_right">&nbsp;</td>
 			<td class="cell_field cell_right"><%= FormatNumber(CCur(cfNullToZero(apstrMeisaiData(P_CON_WA_SYUKKINGAKU,xIdx))),0,-1,0,-1) %></td>
 			<td class="cell_field cell_right"><%= FormatNumber(xZandaka,0,-1,0,-1) %></td>
@@ -1554,8 +1675,30 @@ Dim xShimejyotai
 	<% Next %>
 <% End If %>
 <%'合計行の出力%>
+<% If apintMeisai = 1 Then %>
 		<tr>
-			<td class="cell_field cell_field_sum2 cell_right font_bold" colspan="4" width="575px"><%= xGoukeiTitle %></td>
+			<td class="cell_field cell_field_sum2 cell_right font_bold" colspan="7" width="575px"><%= xGoukeiTitleHyojun %></td>
+			<td class="cell_field cell_field_sum2 cell_right" width="90px"><%= FormatNumber(xSyukkinSumHyojun,0,-1,0,-1) %></td>
+			<td class="cell_field cell_field_sum2 cell_right" width="90px"></td>
+		</tr>
+		<tr>
+			<td class="cell_field cell_field_sum2 cell_right font_bold" colspan="7" width="575px"><%= xGoukeiTitleKeigen %></td>
+			<td class="cell_field cell_field_sum2 cell_right" width="90px"><%= FormatNumber(xSyukkinSumKeigen,0,-1,0,-1) %></td>
+			<td class="cell_field cell_field_sum2 cell_right" width="90px"></td>
+		</tr>
+		<tr>
+			<td class="cell_field cell_field_sum2 cell_right font_bold" colspan="7" width="575px"><%= xGoukeiTitleSonota %></td>
+			<td class="cell_field cell_field_sum2 cell_right" width="90px"><%= FormatNumber(xSyukkinSumSonota,0,-1,0,-1) %></td>
+			<td class="cell_field cell_field_sum2 cell_right" width="90px"></td>
+		</tr>
+		<tr>
+			<td class="cell_field cell_field_sum2 cell_right font_bold" colspan="7" width="575px"><%= xGoukeiTitleSentakuNashi %></td>
+			<td class="cell_field cell_field_sum2 cell_right" width="90px"><%= FormatNumber(xSyukkinSumSentakuNashi,0,-1,0,-1) %></td>
+			<td class="cell_field cell_field_sum2 cell_right" width="90px"></td>
+		</tr>
+<% End If %>
+		<tr>
+			<td class="cell_field cell_field_sum2 cell_right font_bold" colspan="<%= xFieldTotalColCount%>" width="575px"><%= xGoukeiTitle %></td>
 			<td class="cell_field cell_field_sum2 cell_right" width="90px"><%= FormatNumber(xNyukin,0,-1,0,-1) %></td>
 			<td class="cell_field cell_field_sum2 cell_right" width="90px"><%= FormatNumber(xSyukkin,0,-1,0,-1) %></td>
 			<td class="cell_field cell_field_sum2 cell_right" width="90px"><%= FormatNumber(xZandaka,0,-1,0,-1) %></td>
@@ -1794,6 +1937,7 @@ Sub asAppendDownloadSql()
 '*  戻り値　　　: 無し
 '*  備考　　　　: 
 '*  更新履歴　　: Rev 12.12.10 新規作成 by 井上
+'*             : Rev 24.12.02　V2A9-1014 小口現金管理機能のインボイス対応（s-1301） by 伊藤
 '************************************************************************
 	Dim xSql
 	Dim xIdx
@@ -1813,6 +1957,8 @@ Sub asAppendDownloadSql()
 		xSql = xSql & "     , 0 科目CD"
 		xSql = xSql & "     , '小口入金'"
 		xSql = xSql & "     , ''"
+		xSql = xSql & "     , '' AS 事業者情報"
+		xSql = xSql & "     , '' AS 消費税率"
 		xSql = xSql & "     , '' 品目"
 		xSql = xSql & "     , 金額 入金額"
 		xSql = xSql & "     , null 出金額"
@@ -1834,6 +1980,24 @@ Sub asAppendDownloadSql()
 		xSql = xSql & "     , 科目M.科目CD"
 		xSql = xSql & "     , 科目M.科目名称"
 		xSql = xSql & "     , 出金F.購入先名"
+		xSql = xSql & "     , CASE WHEN 事業者情報区分 = 0"
+		xSql = xSql & "            THEN '選択無し'"
+		xSql = xSql & "            WHEN 事業者情報区分 = 1"
+		xSql = xSql & "            THEN '登録番号あり'"
+		xSql = xSql & "            WHEN 事業者情報区分 = 2"
+		xSql = xSql & "            THEN '登録番号なし'"
+		xSql = xSql & "            ELSE ''"
+		xSql = xSql & "       END AS 事業者情報"
+		xSql = xSql & "     , CASE WHEN 消費税率区分 = 0"
+		xSql = xSql & "            THEN '選択無し'"
+		xSql = xSql & "            WHEN 消費税率区分 = 1"
+		xSql = xSql & "            THEN '標準'"
+		xSql = xSql & "            WHEN 消費税率区分 = 2"
+		xSql = xSql & "            THEN '軽減'"
+		xSql = xSql & "            WHEN 消費税率区分 = 3"
+		xSql = xSql & "            THEN 'その他'"
+		xSql = xSql & "            ELSE ''"
+		xSql = xSql & "       END AS 消費税率"
 		xSql = xSql & "     , 出金F.品目"
 		xSql = xSql & "     , null 入金額"
 		xSql = xSql & "     , 出金F.金額 出金額"
@@ -1852,6 +2016,15 @@ Sub asAppendDownloadSql()
 		xSql = xSql & "   AND 出金F.年月日 >= '" & apstrStartDay & "'"
 		xSql = xSql & "   AND 出金F.年月日 <= '" & apstrEndDay & "'"
 		xSql = xSql & "   AND 出金F.科目CD <> 0"				
+		'事業者情報
+		Select Case apstrJigyosha
+			Case "0"
+				xSql = xSql & "   AND 出金F.事業者情報区分 = 0 "
+			Case "1"
+				xSql = xSql & "   AND 出金F.事業者情報区分 = 1 "
+			Case "2"
+				xSql = xSql & "   AND 出金F.事業者情報区分 = 2 "
+		End Select
 
 		apstrDownloadSql = apstrDownloadSql & xSql
 	
