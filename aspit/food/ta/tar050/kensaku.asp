@@ -326,7 +326,6 @@ Dim xBackURL    '戻りURL
 %>
 
 <!--HTML本文開始-->
-<div style="width:885px;">
 <form name="frmKensaku" id="idFrmKensaku" action="../<%=apstrPGID%>/default.asp" target="_self"
       method="POST" onsubmit="return false">
 <!--検索条件ヘッダ-->
