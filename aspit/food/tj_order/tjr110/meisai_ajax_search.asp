@@ -43,6 +43,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 14.9.17  タイムアウトの不具合対応4 by 福岡
 '*              : Rev 14.10.3  ロケーション設定のJOIN条件変更(レスポンス改善) by 土井
 '*              : Rev 24.1.10  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
+'*              : Rev 24.12.4  V2A9-1081 トーホー様買掛案件の追加対応2次（s-1343） by 高柳
 '************************************************************************
 	'■変数宣言
 	Dim xintJyoken              '表示条件
@@ -396,6 +397,7 @@ Function afInsertWorkData()
 '*              : Rev 14.8.5   タイムアウトの不具合対応3 by 福岡
 '*              : Rev 14.8.12  OPTION(RECOMPILE)の追加 by 福岡
 '*              : Rev 14.9.17  タイムアウトの不具合対応4 by 福岡
+'*              : Rev 24.12.4  V2A9-1081 トーホー様買掛案件の追加対応2次（s-1343） by 高柳
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -465,8 +467,14 @@ Function afInsertWorkData()
 '	xSql = xSql & "     , ISNULL(M_単位.単位名称, '****') AS 発注単位名称 "
 	xSql = xSql & "     , IsNull(CASE WHEN S_入出荷予定伝票HF.仕入日 < VM_企業店舗食材.新仕入先開始日 THEN 業者食材名称        ELSE 新業者食材名称        END, 'マスタ設定が存在しません') AS 業者食材名称"
 	xSql = xSql & "     , IsNull(CASE WHEN S_入出荷予定伝票HF.仕入日 < VM_企業店舗食材.新仕入先開始日 THEN 規格                ELSE 新規格                END, '****') AS 規格"
-	xSql = xSql & "     , IsNull(CASE WHEN S_入出荷予定伝票HF.仕入日 < VM_企業店舗食材.新仕入先開始日 THEN 発注入数            ELSE 新発注入数            END, 1) AS 発注入数"
-	xSql = xSql & "     , IsNull(CASE WHEN S_入出荷予定伝票HF.仕入日 < VM_企業店舗食材.新仕入先開始日 THEN W_発注単位.単位名称 ELSE W_新発注単位.単位名称 END, '****') AS 発注単位名称"
+	xSql = xSql & "     , IsNull(CASE WHEN IsNull(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位,'') <> '' THEN S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位数 "
+	xSql = xSql & "                   ELSE CASE WHEN S_入出荷予定伝票HF.仕入日 < VM_企業店舗食材.新仕入先開始日 THEN 発注入数 ELSE 新発注入数 END END ,1) AS 発注入数"
+	If xintTani = P_CON_TANI_TANKA Then
+		xSql = xSql & "     , IsNull(CASE WHEN S_入出荷予定伝票HF.仕入日 < VM_企業店舗食材.新仕入先開始日 THEN W_発注単位.単位名称 ELSE W_新発注単位.単位名称 END, '****') AS 発注単位名称"
+	Else
+		xSql = xSql & "     , IsNull(CASE WHEN IsNull(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位,'') <> '' THEN S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位 "
+		xSql = xSql & "                   ELSE CASE WHEN S_入出荷予定伝票HF.仕入日 < VM_企業店舗食材.新仕入先開始日 THEN W_発注単位.単位名称 ELSE W_新発注単位.単位名称 END END, '****') AS 発注単位名称"
+	End If
 ' Upd -E- Rev 14.9.17
 
     '企業CD・企業略称
@@ -524,7 +532,8 @@ Function afInsertWorkData()
 	If xintTani = P_CON_TANI_HACCHU Then    '発注単位の場合は発注入数で割る
 ' Upd -S- Rev 14.9.17
 '		xSql = xSql & "    / ISNULL(VM_企業店舗食材.発注入数, 1) "
-		xSql = xSql & "    /IsNull(CASE WHEN S_入出荷予定伝票HF.仕入日 < VM_企業店舗食材.新仕入先開始日 THEN 発注入数 ELSE 新発注入数 END, 1) "
+		xSql = xSql & "    /IsNull(CASE WHEN IsNull(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位,'') <> '' THEN S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位数"
+		xSql = xSql & "                 ELSE CASE WHEN S_入出荷予定伝票HF.仕入日 < VM_企業店舗食材.新仕入先開始日 THEN 発注入数 ELSE 新発注入数 END END, 1) "
 ' Upd -E- Rev 14.9.17
 	end if
 	xSql = xSql & "       , 3)"
@@ -591,8 +600,14 @@ Function afInsertWorkData()
 '	xSql = xSql & "     , M_単位.単位名称 "
 	xSql = xSql & "     , CASE WHEN S_入出荷予定伝票HF.仕入日 < VM_企業店舗食材.新仕入先開始日 THEN 業者食材名称 ELSE 新業者食材名称 END"
 	xSql = xSql & "     , CASE WHEN S_入出荷予定伝票HF.仕入日 < VM_企業店舗食材.新仕入先開始日 THEN 規格 ELSE 新規格 END"
-	xSql = xSql & "     , CASE WHEN S_入出荷予定伝票HF.仕入日 < VM_企業店舗食材.新仕入先開始日 THEN 発注入数 ELSE 新発注入数 END"
-	xSql = xSql & "     , CASE WHEN S_入出荷予定伝票HF.仕入日 < VM_企業店舗食材.新仕入先開始日 THEN W_発注単位.単位名称 ELSE W_新発注単位.単位名称 END"
+	xSql = xSql & "     , CASE WHEN IsNull(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位,'') <> '' THEN S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位数 "
+	xSql = xSql & "            ELSE CASE WHEN S_入出荷予定伝票HF.仕入日 < VM_企業店舗食材.新仕入先開始日 THEN 発注入数 ELSE 新発注入数 END END"
+	If xintTani = P_CON_TANI_TANKA Then
+		xSql = xSql & "     , CASE WHEN S_入出荷予定伝票HF.仕入日 < VM_企業店舗食材.新仕入先開始日 THEN W_発注単位.単位名称 ELSE W_新発注単位.単位名称 END"
+	Else
+		xSql = xSql & "     , CASE WHEN IsNull(S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位,'') <> '' THEN S_ﾄｰﾎｰ発注伝票付加情報MF.発注単位 "
+		xSql = xSql & "            ELSE CASE WHEN S_入出荷予定伝票HF.仕入日 < VM_企業店舗食材.新仕入先開始日 THEN W_発注単位.単位名称 ELSE W_新発注単位.単位名称 END END"
+	End If
 ' Upd -E- Rev 14.9.17
 
     '納品日
@@ -709,6 +724,7 @@ Function afCreateSqlFromWhere(ByVal vMode, ByRef rParameterList)
 '*              : Rev 14.9.17  タイムアウトの不具合対応4 by 福岡
 '*              : Rev 14.10.3  ロケーション設定のJOIN条件変更(レスポンス改善) by 土井
 '*              : Rev 24.1.10  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
+'*              : Rev 24.12.4  V2A9-1081 トーホー様買掛案件の追加対応2次（s-1343） by 高柳
 '************************************************************************
 	Dim xSql
 	Dim xArrKigyoCD
@@ -853,6 +869,10 @@ Function afCreateSqlFromWhere(ByVal vMode, ByRef rParameterList)
 	xSql = xSql & " LEFT JOIN S_入出荷予定伝票発行HF "
 	xSql = xSql & "      ON S_入出荷予定伝票HF.企業CD = S_入出荷予定伝票発行HF.企業CD "
 	xSql = xSql & "     AND S_入出荷予定伝票HF.企業伝票番号 = S_入出荷予定伝票発行HF.企業伝票番号 "
+	xSql = xSql & " LEFT JOIN S_ﾄｰﾎｰ発注伝票付加情報MF "
+	xSql = xSql & "      ON S_入出荷予定伝票HF.企業CD = S_ﾄｰﾎｰ発注伝票付加情報MF.企業CD "
+	xSql = xSql & "     AND S_入出荷予定伝票HF.企業伝票番号 = S_ﾄｰﾎｰ発注伝票付加情報MF.企業伝票番号 "
+	xSql = xSql & "     AND S_入出荷予定伝票MF.行番号 = S_ﾄｰﾎｰ発注伝票付加情報MF.行番号 "
 
 	'============= ↓ WHERE句 ↓ =============
 	xSql = xSql & " WHERE " & xstrShiteibiColJyoken & " BETWEEN ? AND ? "
