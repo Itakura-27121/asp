@@ -548,6 +548,7 @@ On Error Resume Next
 		xSql = xSql & "     , 対象期間"
 		xSql = xSql & "     , 事業者情報区分"
 		xSql = xSql & "     , 消費税率区分"
+		xSql = xSql & "     , 明細出力"
 		xSql = xSql & "     ) "
 		'******* 表示ﾌﾗｸﾞ:0 前月残高 *******
 		xSql = xSql & "VALUES ("
@@ -574,6 +575,7 @@ On Error Resume Next
 		xSql = xSql & "     , '" & xTaisyokikan & "'"
 		xSql = xSql & "     , 0"
 		xSql = xSql & "     , 0"
+		xSql = xSql & "     , '" & Trim(CStr(apintMeisai)) & "'"
 		xSql = xSql & ") "
 	
 		'SQL実行
@@ -612,6 +614,7 @@ On Error Resume Next
 		xSql = xSql & "     , 対象期間"
 		xSql = xSql & "     , 事業者情報区分"
 		xSql = xSql & "     , 消費税率区分"
+		xSql = xSql & "     , 明細出力"
 		xSql = xSql & "     ) "
 		'******* 表示ﾌﾗｸﾞ:1 明細（入金） *******
 		xSql = xSql & "SELECT "
@@ -650,6 +653,7 @@ On Error Resume Next
 		xSql = xSql & "     , '" & xTaisyokikan & "'"
 		xSql = xSql & "     , 0"
 		xSql = xSql & "     , 0"
+		xSql = xSql & "     , '" & Trim(CStr(apintMeisai)) & "'"
 		xSql = xSql & "  FROM F_小口現金入金F TBL_入金 WITH(NOLOCK)"
 		xSql = xSql & " WHERE TBL_入金.企業CD = " & apstrLoopKigyoCd
 		xSql = xSql & "   AND TBL_入金.店舗CD = " & cint(cfNullToZero(aparrJskTenpoTbl(1,xIdx)))
@@ -689,6 +693,7 @@ On Error Resume Next
 			xSql = xSql & "     , '" & xTaisyokikan & "' "
 			xSql = xSql & "     , TBL_出金.事業者情報区分 "
 			xSql = xSql & "     , TBL_出金.消費税率区分 "
+			xSql = xSql & "     , '" & Trim(CStr(apintMeisai)) & "'"
 			xSql = xSql & "  FROM F_小口現金出金F TBL_出金 WITH(NOLOCK)"
 			xSql = xSql & " INNER JOIN M_小口現金科目 TBL_科目 WITH(NOLOCK)"
 			xSql = xSql & "    ON TBL_出金.企業CD = TBL_科目.企業CD"
@@ -735,6 +740,7 @@ On Error Resume Next
 			xSql = xSql & "     , '" & xTaisyokikan & "'"
 			xSql = xSql & "     , 0"
 			xSql = xSql & "     , 0"
+			xSql = xSql & "     , '" & Trim(CStr(apintMeisai)) & "'"
 			xSql = xSql & "  FROM F_小口現金出金F TBL_出金 WITH(NOLOCK)"
 			xSql = xSql & " INNER JOIN M_小口現金科目 TBL_科目 WITH(NOLOCK)"
 			xSql = xSql & "    ON TBL_出金.企業CD = TBL_科目.企業CD"
@@ -781,6 +787,7 @@ On Error Resume Next
 			xSql = xSql & "     , '" & xTaisyokikan & "'"
 			xSql = xSql & "     , 0"
 			xSql = xSql & "     , 0"
+			xSql = xSql & "     , '" & Trim(CStr(apintMeisai)) & "'"
 			xSql = xSql & "  FROM F_小口現金出金F TBL_出金_SUM WITH(NOLOCK)"
 			xSql = xSql & " INNER JOIN M_小口現金科目 TBL_科目_SUM WITH(NOLOCK)"
 			xSql = xSql & "    ON TBL_出金_SUM.企業CD = TBL_科目_SUM.企業CD"
