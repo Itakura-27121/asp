@@ -14,7 +14,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 17.1.11 廃棄率を金額に加味するための処理を追加・Enter連打対策機能の改善 by 吉村
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
 '*              : Rev 22.1.20  No.266 ASPIT食の安心・FC・その他機能のマルチブラウザ対応（優先度：低）（s-1138） by 吉村
-'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
+'*              : Rev 24.4.19a  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 %>
 <%
@@ -567,7 +567,7 @@ function asTMF310LayerMeisaiRecipeSearch(vMenuCd,vRecipeSetteiTani,vMenuSiyoFlg)
 '*              : Rev 17.1.11 その他使用食材は数量0で登録可 by 吉村
 '*              : Rev 17.5.25 No.17_007 レシピマスタのダウンロード（s-687）by チュン
 '*              : Rev 18.8.31 No.18_039 レシピ原価更新時のレスポンス改善(s-871) by 松尾
-'*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
+'*              : Rev 24.4.19a  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '************************************************************************
 %>
 function asTMF310LayerRecipeSyokuzaiKoshin() {
@@ -822,9 +822,9 @@ function asTMF310LayerRecipeSyokuzaiKoshin() {
     if (xZeiHyojiKbn == 1 || xZeiHyojiKbn == 2){
         if($("input[name=chkMenuGenkaKoshinFlg]:checked").val()) {
             if ($("#hidMenuPhase").val() == <%cwStr(P_CON_TMF310_LAYER_SHORI_MODE_MENU)%>) {
-                alert("『共通レシピ情報』の「合計金額」が「メニュー情報」の「原価」に反映されます");
+                alert("『共通レシピ情報』と『新レシピ情報』の「合計金額」が\n「メニュー情報」の「原価」と「新原価」にそれぞれ反映されます");
             }else{
-                alert("『共通レシピ情報』の「合計金額」が「半製品情報」の「原価」に反映されます");
+                alert("『共通レシピ情報』と『新レシピ情報』の「合計金額」が\n「半製品情報」の「原価」と「新原価」にそれぞれ反映されます");
             }
         }    
     }
