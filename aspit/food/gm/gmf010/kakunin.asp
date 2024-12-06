@@ -1095,6 +1095,7 @@ function afTourokuChk()
             end if
         end if
         agstrMessage = agstrMessageSub
+        agstrMessageSub = ""
         if CLng(Request("radDensiChoboRiyouSetteiNouhin")) = 1 Then
             if CStr(right(Request("selDensiChoboStartMNouhin"),2)) <> CStr(Request("selKessanMList") + 1) then
                 if CStr(right(Request("selDensiChoboStartMNouhin"),2)) <> "1" or CStr(Request("selKessanMList")) <> "12" then
@@ -1108,7 +1109,7 @@ function afTourokuChk()
         end if
         if agstrMessage = "" then
             agstrMessage = agstrMessageSub
-        else
+        elseif  agstrMessageSub <> "" then
             agstrMessage = agstrMessage & "<br>" & agstrMessageSub
         end if
     end if
@@ -1305,6 +1306,7 @@ function afKoushinChk()
                 agstrMessageSub = "電子帳簿利用開始年月(仕入帳)に過去年月が指定されています。"      
             end if
             agstrMessage = agstrMessageSub
+            agstrMessageSub = ""
       end if
           if CLng(Request("radDensiChoboRiyouSetteiNouhin")) = 1 then
               xstrDateM = CStr(right(Request("hidDensiChoboStartYMNouhin"),2))
@@ -1324,7 +1326,7 @@ function afKoushinChk()
           end if
       if agstrMessage = "" then
           agstrMessage = agstrMessageSub
-      else
+      elseif  agstrMessageSub <> "" then
           agstrMessage = agstrMessage & "<br>" & agstrMessageSub
       end if
   end if
