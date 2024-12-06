@@ -734,6 +734,7 @@ Dim xBreakKamokuFlg
 Dim xTotalColCount
 Dim xIdx
 Dim xTaxRate 'Á”ïÅ—¦
+Dim xHeaderKonyuKingaku 'w“ü‹àŠzƒwƒbƒ_[
 	If apintMeisaiShutsuryoku = 1 Then
 		xTotalColCount = 4
 	Else
@@ -751,6 +752,12 @@ Dim xTaxRate 'Á”ïÅ—¦
     xKingakuSumTempoKeigen = 0
     xKingakuSumTempoSonota = 0
     xKingakuSumTempoSentakuNasi = 0
+
+	If cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then
+		xHeaderKonyuKingaku = "w“ü‹àŠz<br>(Å)"
+	Else
+		xHeaderKonyuKingaku = "w“ü‹àŠz(Å)"
+	End If
 %>
 	<div id="divReportMeisai" class="clearfix" style="margin-top: 5px; margin-bottom: 5px;">
 		<%
@@ -772,8 +779,10 @@ Dim xTaxRate 'Á”ïÅ—¦
 				<% If apintMeisaiShutsuryoku = 1 Then %>
 				<td class="cell_header cell_center" nowrap>•i–Ú</td>
 				<td class="cell_header cell_center" nowrap>Á”ïÅ—¦</td>
-				<% End If %>
+				<td class="cell_header cell_center" nowrap><%= xHeaderKonyuKingaku %></td>
+				<% Else %>
 				<td class="cell_header cell_center" nowrap>w“ü‹àŠz</td>
+				<% End If %>
 			</tr>
 		<%
 			For xIdx = 0 To UBound(apMeisaiDataListTbl, 2)
@@ -826,7 +835,7 @@ Dim xTaxRate 'Á”ïÅ—¦
 				<td class="cell_field cell_left" <% = cfIIf(cfEqDeviceType(G_CON_DEVICE_PC), "nowrap", "style=""word-break:break-all;""") %>>
 					<% = xHinmoku %>
 				</td>
-				<td class="cell_field cell_left" <% = cfIIf(cfEqDeviceType(G_CON_DEVICE_PC), "nowrap", "style=""word-break:break-all;""") %>>
+				<td class="cell_field cell_left" nowrap>
 					<% = xTaxRate %>
 				</td>
 				<% End If %>
