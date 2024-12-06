@@ -835,7 +835,7 @@ Dim xHeaderKonyuKingaku 'w“ü‹àŠzƒwƒbƒ_[
 				<td class="cell_field cell_left" <% = cfIIf(cfEqDeviceType(G_CON_DEVICE_PC), "nowrap", "style=""word-break:break-all;""") %>>
 					<% = xHinmoku %>
 				</td>
-				<td class="cell_field cell_left" <% = cfIIf(cfEqDeviceType(G_CON_DEVICE_PC), "nowrap", "style=""word-break:break-all;""") %>>
+				<td class="cell_field cell_left" nowrap>
 					<% = xTaxRate %>
 				</td>
 				<% End If %>
