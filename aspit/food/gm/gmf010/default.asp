@@ -46,7 +46,7 @@
 %>
 
 <html>
-<!--Revision 23.4.12-->
+<!--Revision 24.9.30-->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
