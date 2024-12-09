@@ -94,8 +94,8 @@ Sub asEditTable()
 
 	apstrSQL = apstrSQL & " AND ((M_企業仕入先.店舗毎単価使用区分 = 0) "
 	apstrSQL = apstrSQL & " AND NOT EXISTS(SELECT * FROM M_業者企業食材_店舗毎 WHERE M_業者企業食材_店舗毎.食材ID = M_業者企業食材.食材ID AND (" & Request.QueryString("cgstrDate") & " BETWEEN REPLACE(M_業者企業食材_店舗毎.適用開始日,'/','') AND REPLACE(M_業者企業食材_店舗毎.適用終了日,'/',''))) "
-	apstrSQL = apstrSQL & " AND (NOT EXISTS(SELECT * FROM M_ﾄｰﾎｰ食材店舗帳合先関連 WHERE M_ﾄｰﾎｰ食材店舗帳合先関連.食材ID = M_業者企業食材.食材ID)"
 	apstrSQL = apstrSQL & " AND NOT EXISTS(SELECT * FROM M_ﾄｰﾎｰﾘﾍﾞｰﾄ食材 WHERE M_ﾄｰﾎｰﾘﾍﾞｰﾄ食材.食材ID = M_業者企業食材.食材ID)"
+	apstrSQL = apstrSQL & " AND (NOT EXISTS(SELECT * FROM M_ﾄｰﾎｰ食材店舗帳合先関連 WHERE M_ﾄｰﾎｰ食材店舗帳合先関連.食材ID = M_業者企業食材.食材ID)"
 	apstrSQL = apstrSQL & " OR EXISTS(SELECT * FROM MNT_ﾄｰﾎｰ食材帳合先判定不要 WHERE MNT_ﾄｰﾎｰ食材帳合先判定不要.企業食材CD下7桁 = RIGHT(M_業者企業食材.企業食材CD,7)))"
 	apstrSQL = apstrSQL & " )"
 	apstrSQL = apstrSQL & " ORDER BY M_業者企業食材.業者食材CD"
