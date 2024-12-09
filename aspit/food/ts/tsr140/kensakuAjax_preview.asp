@@ -494,6 +494,7 @@ Dim apobjCommand
 Dim xErrorCd
 Dim apstrMessage
 Dim xSysDate
+Dim xStrMessage
 
     afExecProcedure = False
 
@@ -516,8 +517,10 @@ Dim xSysDate
         .Parameters.Append .CreateParameter("R_value",3,4)                                '戻り値
         .Parameters.Append .CreateParameter("createDateTime",200,1,19,xSysDate)           '作成日時
         .Parameters.Append .CreateParameter("userID",200,1,8,apstrLogonUserId)            'ﾕｰｻﾞID
-        .Parameters.Append .CreateParameter("subQuery",200,1,255,vSubQuery)               'サブクエリ
-
+        .Parameters.Append .CreateParameter("subQuery",200,1,400,vSubQuery)               'サブクエリ
+    
+    xStrMessage = " '" &xSysDate & "'  '" & apstrLogonUserId & "'  '" & vSubQuery & "'"
+    call csOutputLogTxt("PS_電子帳簿データ_納品明細書_企業",xStrMessage, "Debug","TSR140")
         '実行
         .Execute
         
