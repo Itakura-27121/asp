@@ -1083,6 +1083,7 @@ Dim xErrorCd
 Dim apstrMessage
 Dim xSysDate
 Dim xTableFlg
+Dim xStrMessage
 
     afExecProcedure = False
 
@@ -1118,6 +1119,9 @@ Dim xTableFlg
         .Parameters.Append .CreateParameter("userID",200,1,8,apstrLogonUserId)     'ﾕｰｻﾞID
         .Parameters.Append .CreateParameter("subQuery",200,1,255,vSubQuery)        'サブクエリ
         .Parameters.Append .CreateParameter("getTable",3,1,,xTableFlg)             '取得テーブル（0:S_売上伝票、1:S_入出荷予定伝票）
+    
+    xStrMessage = " '" &xSysDate & "'  '" & apstrLogonUserId & "'  '" & vSubQuery & "'  '" & xTableFlg & "'"
+    call csOutputLogTxt("PJ_電子帳簿データ_納品明細書_仕入先",xStrMessage, "Debug","TJR080")
 
         '実行
         .Execute
