@@ -469,12 +469,12 @@ Function afGetSubQuery_ForPrc(ByVal vTableName)
     xSql = xSql & " SELECT DISTINCT"
     xSql = xSql & "  企業CD"
     xSql = xSql & " ,伝票番号 AS 企業伝票番号"
-    xSql = xSql & " FROM [" & vTableName & "] AS SVS_納品明細書 WITH(NOLOCK)"
-    xSql = xSql & " WHERE [SVS_納品明細書].[SESSIONID] = '" & Session.SessionID & "'"
-    xSql = xSql & " AND [SVS_納品明細書].[作成日時] = '" & apstrWorkCreateDate & "'"
-    xSql = xSql & " AND [SVS_納品明細書].[サーバー名] = '" & apstrServerName & "'"
+    xSql = xSql & " FROM " & vTableName & " WITH(NOLOCK)"
+    xSql = xSql & " WHERE SESSIONID = '" & Session.SessionID & "'"
+    xSql = xSql & " AND 作成日時 = '" & apstrWorkCreateDate & "'"
+    xSql = xSql & " AND サーバー名 = '" & apstrServerName & "'"
     If apstrSourceId <> "" Then
-        xSql = xSql & " AND [SVS_納品明細書].[選択ﾌﾗｸﾞ] = 1"
+        xSql = xSql & " AND 選択ﾌﾗｸﾞ = 1"
     End If
 
     afGetSubQuery_ForPrc = xSql
