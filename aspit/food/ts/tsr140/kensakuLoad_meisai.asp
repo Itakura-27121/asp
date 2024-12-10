@@ -17,6 +17,7 @@ Response.Clear()
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
+'*              : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
 '************************************************************************
     Const IDX_HAKKOU_KUBUN           = 0
     Const IDX_DENPYO_BANGOU          = 1
@@ -55,6 +56,8 @@ Response.Clear()
     apstrShiiresakiName              = apRequestDataMap.GetStr("selShiiresakiName")
     apMeishoShubetu                  = apRequestDataMap.GetLng("MeishoShubetu",P_CON_SEISIKI_MEISHO)
     apDenpyoHakkou                   = apRequestDataMap.GetStr("DenpyoHakkou")
+    apstrShiireKingakuFrom           = apRequestDataMap.GetStr("strShiireKingakuFrom")
+    apstrShiireKingakuTo             = apRequestDataMap.GetStr("strShiireKingakuTo")
     apblnIsError                     = apRequestDataMap.GetBool("blnIsError")
     apstrWorkCreateDate              = apRequestDataMap.GetStrNullToDefault("strWorkCreateDate", cfSetDatetime())
     aplngCurrentPage                 = apRequestDataMap.GetLng("lngCurrentPage", 1)
@@ -67,6 +70,7 @@ Response.Clear()
     apstrSelectTableKubunList        = apRequestDataMap.GetStr("strSelectTableKubunList")
     apstrNotSelectTableKubunList     = apRequestDataMap.GetStr("strNotSelectTableKubunList")
     apstrReducedTaxStartDate         = apRequestDataMap.GetStr("strReducedTaxStartDate")
+    apstrIsDensiChoboNouhin          = apRequestDataMap.GetStr("strIsDensiChoboNouhin")
     apstrPdfType                     = ""
     aplngResultCode                  = G_CON_RESULT_CODE_SUCCESSFUL
     aplngOutputMethod                = apRequestDataMap.GetLng("OutputMethod", P_CON_OUTPUT_METHOD_TANPYO)
@@ -138,6 +142,7 @@ Sub asAjaxMain()
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
+'*              : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
 '************************************************************************
     
     If apblnIsError Then
@@ -181,12 +186,36 @@ Sub asAjaxMain()
         ' 検索結果を全てワークテーブルに登録
         '--------------------------------------------------------
         If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
-            If Not afInsertWork_MeisaiSearch() Then
-                Exit Sub
+            If afExistsDensiChobo() Then
+                ' 電子帳簿データ_納品明細書にデータが存在する場合
+                ' S_仕入伝票から軽減税率前の伝票、軽減税率対応後の未発行伝票データ取得
+                If Not afInsertWork_MeisaiSearch(1) Then
+                    Exit Sub
+                End If
+                ' S_電子帳簿データ_納品明細書_企業から軽減税率対応後の発行済み伝票データ取得
+                If Not afInsertWork_MeisaiSearch_DeshiChobo() Then
+                    Exit Sub
+                End If
+            Else
+                If Not afInsertWork_MeisaiSearch(0) Then
+                    Exit Sub
+                End If
             End If
         Else
-            If Not afInsertWork4Denpyo_MeisaiSearch() Then
-                Exit Sub
+            If afExistsDensiChobo() Then
+                ' 電子帳簿データ_納品明細書にデータが存在する場合
+                ' S_仕入伝票から軽減税率前の伝票、軽減税率対応後の未発行伝票データ取得
+                If Not afInsertWork4Denpyo_MeisaiSearch(1) Then
+                    Exit Sub
+                End If
+                ' S_電子帳簿データ_納品明細書_企業から軽減税率対応後の発行済み伝票データ取得
+                If Not afInsertWork4Denpyo_MeisaiSearch_DeshiChobo() Then
+                    Exit Sub
+                End If
+            Else
+                If Not afInsertWork4Denpyo_MeisaiSearch(0) Then
+                    Exit Sub
+                End If
             End If
         End If
 
