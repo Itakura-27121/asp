@@ -50,6 +50,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.10.2  No.19_024  納品明細書の検索項目追加2(s-1003) (2次フェーズ) by 藤本
 '*              : Rev 20.1.29  No.34 店舗価格、本部価格の表示の改修（s-1014）
 '*              : Rev 23.4.28  V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*              : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
 '************************************************************************
 	'■定数宣言
 	'伝票名
@@ -87,6 +88,8 @@ Response.Charset = "Shift_JIS"
 	Dim xstrShiiresakiName              '仕入先名称
 	Dim xstrTenpo                       '店舗CD/Index
 	Dim xintKamoku                      '科目CD
+	Dim xstrSyukkaKingakuFrom           '出荷金額From
+	Dim xstrSyukkaKingakuTo             '出荷金額To
 	Dim xstrKamokuName                  '科目名称
 	Dim xintOutputKubun                 '出力区分
 	Dim xintOutputOrder                 '出力順
@@ -156,6 +159,7 @@ On Error Resume Next
     xstrHaisouRoute             = cfRequestToCStr("strHaisouRoute")
     xstrHaisouRouteName         = cfRequestToCStrWithBASP("strHaisouRouteName", objBASP)
 	apEigyoshoResultFlg         = cfIIf(cfRequestToCLng("blnEigyoshoResultFlg",0) = 1, True, False) 
+	apDenshiChoboFlg            = cfIIf(cfRequestToCLng("binDenshiChoboFlg",0) = 1, True, False) 
 	xlngSelectEigyosho          = cfRequestToCLng("lngEigyosho", 0)
 	xlngKigyo                   = cfRequestToCLng("lngKigyo", 0)
 	xstrKigyoName               = cfRequestToCStrWithBASP("strKigyoName", objBASP)
@@ -163,6 +167,8 @@ On Error Resume Next
 	xstrShiiresakiName          = cfRequestToCStrWithBASP("strShiiresakiName", objBASP)
 	xstrTenpo                   = cfRequestToCStr("strTenpo")
 	xintKamoku                  = cfRequestToCInt("intKamoku", 0)
+	xstrSyukkaKingakuFrom       = cfRequestToCInt("strSyukkaKingakuFrom", 0)
+	xstrSyukkaKingakuTo         = cfRequestToCInt("strSyukkaKingakuTo", 0)
 	xstrKamokuName              = cfRequestToCStrWithBASP("strKamokuName", objBASP)
 	xintOutputKubun             = cfRequestToCInt("intOutputKubun", P_CON_OUTPUT_KUBUN_FIXED)
 	xintOutputOrder             = cfRequestToCInt("intOutputOrder", P_CON_OUTPUT_ORDER_DENPYO)
@@ -286,6 +292,7 @@ Sub asMeisai_Search_ajaxMain()
 '*              : Rev 17.4.3  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) by 力久
 '*              : Rev 19.7.10  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 19.10.2  No.19_024  納品明細書の検索項目追加2(s-1003) (2次フェーズ) by 藤本
+'*              : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
 '************************************************************************
 Dim xIdx
 Dim xTempShiiresakiCd   '仕入先CD
@@ -322,8 +329,20 @@ Dim xTempArray()
         End If
     
         '---ワークの作成
-        If Not afInsertWorkData(xShiiresakiHacchuKubun, xintOutputForm) Then
-           Exit Sub
+        If afExistsDenshiChobo(xShiiresakiHacchuKubun, xintOutputForm) And apintAjaxShoriMode <> P_CON_AJAX_PUBLISH_MODE Then
+            'J_電子帳簿データHF_納品明細書_企業にデータが存在する場合
+            '旧フォーマット→S_入出荷予定伝票・S_売上伝票からデータ取得
+            '新フォーマット→電子帳簿データが存在する場合→J_電子帳簿データ_納品明細書_企業からデータ取得
+            '                電子帳簿データが存在しない場合→S_入出荷予定伝票・S_売上伝票からデータ取得
+            If Not afInsertWorkData(xShiiresakiHacchuKubun, xintOutputForm, 1) Then
+               Exit Sub
+            End If
+        Else
+            'J_電子帳簿データHF_納品明細書_企業にデータが存在しない場合
+            '旧・新フォーマット→S_入出荷予定伝票・S_売上伝票からデータ取得
+            If Not afInsertWorkData(xShiiresakiHacchuKubun, xintOutputForm, 0) Then
+               Exit Sub
+            End If
         End If
 
         If aplngUriagebiSearchMode <> P_CON_URIAGEBI_SEARCH_MODE_BEFORE_REDUCE Then
@@ -547,6 +566,25 @@ Dim xTempArray()
 	    if PG_KANSHI="ON" then
 		    call cfSrchWriteLog(false,apstrWkCreateTime)
 	    end if
+        
+        '--J_電子帳簿データHF_納品明細書_仕入先・J_電子帳簿データMF_納品明細書_仕入先を登録する
+        If apDenshiChoboFlg Then
+            Dim xTargetTable
+            Dim xSubQuery
+            'サブクエリの取得
+            For xTargetTable = apPdfOutputLoopFrom To apPdfOutputLoopTo
+                If xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Then
+                    xSubQuery = afGetSubQuery_ForPrc(xintOutputForm)
+                    Exit For
+                End If
+            Next
+      
+            'PJ_電子帳簿データ_納品明細書_仕入先を呼び出し
+            If Not afExecProcedure(xSubQuery) Then
+                Exit Sub
+            End If
+
+        End If
         
         '--伝票発行情報を更新する
         '▼▼トランザクション開始▼▼
@@ -995,7 +1033,121 @@ Function afCreateSQL_Meisai_FourDenpyo()
 
 End Function
 
+    
+'******
+'*----- 帳票出力
+'******
 
+Function afGetSubQuery_ForPrc(ByVal vintOutputForm)
+'************************************************************************
+'*  関数名      : Function afGetSubQuery_ForPrc()
+'*  機能概要    : サブクエリ構築
+'*  引数        : vintOutputForm : 出力形式(0:単票 1:一覧)(IN)
+'*  戻り値      : サブクエリ
+'*  備考        : 
+'*  更新履歴    : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
+'************************************************************************
+    Dim xSql
+    Dim xTable
+
+    
+    xTable = afGetShoriTargetTableName(P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE, vintOutputForm)
+
+    xSql = ""
+    xSql = xSql & " SELECT DISTINCT"
+    xSql = xSql & "  企業CD"
+    xSql = xSql & " ,伝票番号 AS 企業伝票番号"
+    xSql = xSql & " FROM [" & xTable & "] "
+    xSql = xSql & " WHERE [SESSIONID] = '" & Session.SessionID & "'"
+    xSql = xSql & " AND [作成日時] = '" & apstrWkCreateTime & "'"
+    xSql = xSql & " AND [サーバー名] = '" & apstrServerName & "'"
+    If apintAjaxShoriMode <> P_CON_AJAX_PUBLISH_MODE And apintAjaxShoriMode <> P_CON_AJAX_PUBLISH_FROM_URIAGEDENPYO Then
+        xSql = xSql & " AND [選択ﾌﾗｸﾞ] = 1"
+    End If
+
+    afGetSubQuery_ForPrc = xSql
+    
+End Function
+
+Function afExecProcedure(Byval vSubQuery)
+'************************************************************************
+'*  関数名　　  : Function afExecProcedure(xSubQuery, vGetTable)
+'*  機能概要　  : PJ_電子帳簿データ_納品明細書_仕入先を呼び出す
+'*  引数　　　  : Byval vSubQuery    : サブクエリ
+'*  戻り値      : True:成功 False:失敗
+'*  備考　　　  :
+'*  更新履歴    : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
+'************************************************************************
+Dim apobjCommand
+Dim xErrorCd
+Dim apstrMessage
+Dim xSysDate
+Dim xTableFlg
+Dim xStrMessage
+
+    afExecProcedure = False
+
+    '作成日時取得
+    xSysDate = cfSetdatetime()
+
+    '取得テーブル（0:S_売上伝票、1:S_入出荷予定伝票）フラグ取得
+    If xShiiresakiHacchuKubun > 2 Then
+        '--*発注区分 > 2 (FAX,未参加)  の場合
+        xTableFlg = 1
+    Else
+        '--*発注区分 < 3 (WEB(DAT),FTP,WEB)の場合
+        xTableFlg = 0
+    End If
+
+
+    'ｵﾌﾞｼﾞｪｸﾄ生成
+    Set apobjCommand = Server.CreateObject ("ADODB.Command")
+
+    'J_電子帳簿データHF_納品明細書_仕入先・J_電子帳簿データMF_納品明細書_仕入先 登録処理
+    With apobjCommand
+        'ｺﾈｸﾄ
+        Set .ActiveConnection = objConn
+        'TimeOut時間の設定
+        .CommandTimeout = SQL_TIMEOUT
+        'ｺﾏﾝﾄﾞﾀｲﾌﾟをｽﾄｱﾄﾞに設定
+        .CommandType = 4
+        'ｽﾄｱﾄﾞ名を設定
+        .CommandText = "PJ_電子帳簿データ_納品明細書_仕入先"
+        'ﾊﾟﾗﾒｰﾀ設定
+        .Parameters.Append .CreateParameter("R_value",3,4)                         '戻り値
+        .Parameters.Append .CreateParameter("createDateTime",200,1,19,xSysDate)    '作成日時
+        .Parameters.Append .CreateParameter("userID",200,1,8,apstrLogonUserId)     'ﾕｰｻﾞID
+        .Parameters.Append .CreateParameter("subQuery",200,1,400,vSubQuery)        'サブクエリ
+        .Parameters.Append .CreateParameter("getTable",3,1,,xTableFlg)             '取得テーブル（0:S_売上伝票、1:S_入出荷予定伝票）
+    
+    xStrMessage = " '" &xSysDate & "'  '" & apstrLogonUserId & "'  '" & vSubQuery & "'  '" & xTableFlg & "'"
+    call csOutputLogTxt("PJ_電子帳簿データ_納品明細書_仕入先",xStrMessage, "Debug","TJR080")
+
+        '実行
+        .Execute
+
+        'ｴﾗｰｺｰﾄﾞｾｯﾄ
+        If .Parameters("R_Value").Value = "" Then
+            xErrorCd = 99
+        Else
+            xErrorCd = .Parameters("R_Value").Value
+        End If
+
+        If xErrorCd <> 0 Then
+            apstrMessage = MSG_ERR001
+            Call csInsErrLog(1,err.Description)
+            Set apobjCommand = Nothing
+            afExecProcedure = False
+            Exit Function
+        End If
+        
+    End With
+    
+    Set apobjCommand = Nothing
+    
+    afExecProcedure = True
+        
+End Function
 
 
 '******
