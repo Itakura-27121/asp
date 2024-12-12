@@ -1522,7 +1522,7 @@ Dim xFieldTotalColCount    'çáåv colspan
 	<col width="150px"><%'â»ñ⁄ñº%>
 	<col width="170px"><%'ïiñ⁄%>
 	<col width="170px"><%'çwì¸êÊ%>
-	<col width="115px"><%'éñã∆é“èÓïÒ%>
+	<col width="125px"><%'éñã∆é“èÓïÒ%>
 	<col width="90px"><%'è¡îÔê≈ó¶%>
 	<col width="90px"><%'ì¸ã‡äz%>
 	<col width="90px"><%'èoã‡äz%>
