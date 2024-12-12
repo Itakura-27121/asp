@@ -3706,7 +3706,7 @@ function asWebSeikyuMailDisable() {
 			<tr>
 				<td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">新料金体系</font></td>
 				<td colspan="" width="" nowrap bgcolor="<%= GD_TABLE_FIELD %>">
-					<input type="checkbox" name="chkGShoNewRyokin" value="true" <%If agblnGShoNewRyokin Then Response.Write("checked")%>>
+					<input type="checkbox" name="chkGShoNewRyokin" value="1" <%If agblnGShoNewRyokin Then Response.Write("checked")%>>
 				</td>
 			</tr>
 			<tr>
@@ -3782,7 +3782,7 @@ function asWebSeikyuMailDisable() {
 			<tr>
 				<td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">新料金体系</font></td>
 				<td colspan="" width="" nowrap bgcolor="<%= GD_TABLE_FIELD %>">
-					<input type="checkbox" name="chkNShoNewRyokin" value="true" <%If agblnNShoNewRyokin Then Response.Write("checked")%>>
+					<input type="checkbox" name="chkNShoNewRyokin" value="1" <%If agblnNShoNewRyokin Then Response.Write("checked")%>>
 				</td>
 			</tr>
 			<tr>
@@ -4110,6 +4110,7 @@ Sub asKoushinHTML()
 '*　更新履歴　: 2010/11/02 Rev 10.11.2 項目【WEB発行,請求処理優先順】を追加　by 神田
 '*　更新履歴　: 2011/05/20 Rev 11.5.20 WEB請求通知、ASPITお知らせ自動登録の追加　by T.Yamamura
 '*　更新履歴　: 2011/09/13 Rev 11.9.13 企業時、営業担当者項目の追加　by 酒匂
+'*　        　: Rev 24.12.11 V2A9-983 (食の安心リニューアル関連)ASPITからの請求における利用料計算機能追加 (s-1296) by 伊藤
 '************************************************************************
 Dim agstrTemp		'検索結果格納変数
 Dim apintRecCont	'更新レコード件数
@@ -4487,7 +4488,20 @@ Dim apintAspitInfoFlg
 				'▲by Seike		end▲
 '2009/04/21:UPD-end by katahira					
 			end select	
+
+			If Request("chkGShoNewRyokin") = "" Then
+				xStr = xStr & "現新料金体系ﾌﾗｸﾞ = 0,"	
+			Else
+				xStr = xStr & "現新料金体系ﾌﾗｸﾞ = " & Request("chkGShoNewRyokin") & ","
+			End If
 			
+			'TODO:新料金体系のON/OFFの活性・非活性について回答出次第、下記更新項目に条件分岐追加予定。
+			xStr = xStr & "現自社管理食材数利用料 = " & Request("txtGShoJishaRiyoryo") & ","
+			xStr = xStr & "現自社管理食材数課金単価 = " & Request("txtGShoJishaKakinTanka") & ","
+			xStr = xStr & "現自社管理食材数上限金額 = " & Request("txtGShoJishaJogenKingaku") & ","
+			xStr = xStr & "現関連付け商品数利用料 = " & Request("txtGShoKanrenRiyoryo") & ","
+			xStr = xStr & "現関連付け商品数課金単価 = " & Request("txtGShoKanrenKakinTanka") & ","
+			xStr = xStr & "現関連付け商品数上限金額 = " & Request("txtGShoKanrenJogenKingaku") & ","
 			
 '2009/04/21:UPD-start by katahira
 '			xStr = xStr & "新課金区分 = '" & Request("selNewKaKbn") & "',"
@@ -4603,6 +4617,20 @@ Dim apintAspitInfoFlg
 '2009/04/21:UPD-end by katahira					
 
 			end select
+
+			If Request("chkNShoNewRyokin") = "" Then
+				xStr = xStr & "新新料金体系ﾌﾗｸﾞ = 0,"	
+			Else
+				xStr = xStr & "新新料金体系ﾌﾗｸﾞ = " & Request("chkNShoNewRyokin") & ","
+			End If
+			
+			'TODO:新料金体系のON/OFFの活性・非活性について回答出次第、下記更新項目に条件分岐追加予定。
+			xStr = xStr & "新自社管理食材数利用料 = " & Request("txtNShoJishaRiyoryo") & ","
+			xStr = xStr & "新自社管理食材数課金単価 = " & Request("txtNShoJishaKakinTanka") & ","
+			xStr = xStr & "新自社管理食材数上限金額 = " & Request("txtNShoJishaJogenKingaku") & ","
+			xStr = xStr & "新関連付け商品数利用料 = " & Request("txtNShoKanrenRiyoryo") & ","
+			xStr = xStr & "新関連付け商品数課金単価 = " & Request("txtNShoKanrenKakinTanka") & ","
+			xStr = xStr & "新関連付け商品数上限金額 = " & Request("txtNShoKanrenJogenKingaku") & ","
 		end if
 		if Request("txtNewKakinF") = "" or isnull(Request("txtNewKakinF")) or Request("txtNewKakinF") = "/0/0"then
 			xStr = xStr & "新課金開始日 = '9999/99/99',"
