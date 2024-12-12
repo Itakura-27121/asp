@@ -1122,6 +1122,11 @@ Dim xJigyosha
 <%	    End If%>
 	</tr>
 <%	Else%>
+		<tr>
+        	<td width="65px" nowrap>事業者情報</td>    
+			<td>：&nbsp;&nbsp;</td>
+        	<td><%= xJigyosha %></td>
+		</tr>
 		<input type="hidden" id="selTenpo_meisai" value="<%= cfZeroFmt(Clng(aplngLogonKigyoCd),8) & cfZeroFmt(Clng(apstrTenpoCd),5) %>">
 <%	End If%>
 </table>
@@ -1522,7 +1527,7 @@ Dim xFieldTotalColCount    '合計 colspan
 	<col width="150px"><%'科目名%>
 	<col width="170px"><%'品目%>
 	<col width="170px"><%'購入先%>
-	<col width="115px"><%'事業者情報%>
+	<col width="125px"><%'事業者情報%>
 	<col width="90px"><%'消費税率%>
 	<col width="90px"><%'入金額%>
 	<col width="90px"><%'出金額%>
