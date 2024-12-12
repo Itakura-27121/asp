@@ -275,6 +275,7 @@ Sub asHTML_HEADDER()
 '*  更新履歴　: 2004/12/16 Ver 001 版数を001とする  by Motono
 '*  更新履歴　: 2005/10/24 Ver 002 改善要望対応  by toho大森
 '*  更新履歴　: 2009/04/21 Rev 9.4.21 メーカー請求、複合請求対応 by 片平
+'*           : Rev 24.12.11 V2A9-983 (食の安心リニューアル関連)ASPITからの請求における利用料計算機能追加 (s-1296) by 伊藤
 '************************************************************************
 
 %>
@@ -1057,7 +1058,31 @@ function afInputCheck()
 			if (afChkNum(frmKakunin.txtGShoKoteiKin,'現商品固定金額',99999)==false){return false};	//現商品固定金額チェック
 			frmKakunin.hidGShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtGShoKoteiKin.value)
 			if (afChkNum(frmKakunin.txtNShoKoteiKin,'新商品固定金額',99999)==false){return false};	//新商品固定金額チェック
-			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtNShoKoteiKin.value)
+			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtNShoKoteiKin.value)       //自社管理食材数整合性チェック
+			if (!afChkJishaKanren(frmKakunin.txtGShoJishaRiyoryo.value, frmKakunin.txtGShoJishaKakinTanka.value, frmKakunin.txtGShoJishaJogenKingaku.value, frmKakunin.txtGShoJishaRiyoryo)) {
+				return false;
+			}
+			frmKakunin.txtGShoJishaRiyoryo.value=cfChgStrToNum(frmKakunin.txtGShoJishaRiyoryo.value);
+			frmKakunin.txtGShoJishaKakinTanka.value=cfChgStrToNum(frmKakunin.txtGShoJishaKakinTanka.value);
+			frmKakunin.txtGShoJishaJogenKingaku.value=cfChgStrToNum(frmKakunin.txtGShoJishaJogenKingaku.value);
+			if (!afChkJishaKanren(frmKakunin.txtGShoKanrenRiyoryo.value, frmKakunin.txtGShoKanrenKakinTanka.value, frmKakunin.txtGShoKanrenJogenKingaku.value, frmKakunin.txtGShoKanrenRiyoryo)) {
+				return false;
+			}
+			frmKakunin.txtGShoKanrenRiyoryo.value=cfChgStrToNum(frmKakunin.txtGShoKanrenRiyoryo.value);
+			frmKakunin.txtGShoKanrenKakinTanka.value=cfChgStrToNum(frmKakunin.txtGShoKanrenKakinTanka.value);
+			frmKakunin.txtGShoKanrenJogenKingaku.value=cfChgStrToNum(frmKakunin.txtGShoKanrenJogenKingaku.value);
+			if (!afChkJishaKanren(frmKakunin.txtNShoJishaRiyoryo.value, frmKakunin.txtNShoJishaKakinTanka.value, frmKakunin.txtNShoJishaJogenKingaku.value, frmKakunin.txtNShoJishaRiyoryo)) {
+				return false;
+			}
+			frmKakunin.txtNShoJishaRiyoryo.value=cfChgStrToNum(frmKakunin.txtNShoJishaRiyoryo.value);
+			frmKakunin.txtNShoJishaKakinTanka.value=cfChgStrToNum(frmKakunin.txtNShoJishaKakinTanka.value);
+			frmKakunin.txtNShoJishaJogenKingaku.value=cfChgStrToNum(frmKakunin.txtNShoJishaJogenKingaku.value);
+			if (!afChkJishaKanren(frmKakunin.txtNShoKanrenRiyoryo.value, frmKakunin.txtNShoKanrenKakinTanka.value, frmKakunin.txtNShoKanrenJogenKingaku.value, frmKakunin.txtNShoKanrenRiyoryo)) {
+				return false;
+			}
+			frmKakunin.txtNShoKanrenRiyoryo.value=cfChgStrToNum(frmKakunin.txtNShoKanrenRiyoryo.value);
+			frmKakunin.txtNShoKanrenKakinTanka.value=cfChgStrToNum(frmKakunin.txtNShoKanrenKakinTanka.value);
+			frmKakunin.txtNShoKanrenJogenKingaku.value=cfChgStrToNum(frmKakunin.txtNShoKanrenJogenKingaku.value);
 			//'▲by Seike	end▲
 		<%End if%>
 //2009/04/21:ADD-end by katahira		
@@ -1231,6 +1256,18 @@ function afChkDate(apCtlNmY,apCtlNmM,apCtlNmD,agstrMsg,apFlg)
 		if (csFuncChkDate(apCtlNmY,apCtlNmM,apCtlNmD)==false){apCtlNmM.focus();return false;}
 	}
 }
+
+//自社管理食材数・関連付け商品数項目の整合性チェック
+function afChkJishaKanren(xRiyoryo, xKakinTanka, JogenKingaku, elem){
+	if (xRiyoryo > 0 && (xKakinTanka > 0 || JogenKingaku > 0)){
+		alert('利用料と課金単価・上限金額は併用できません。');
+		elem.focus();
+		return false;
+	}
+
+	return true;
+}
+
 
 function afCanmaFormat(xTexNm,xFieNm,xKeta)
 {	
