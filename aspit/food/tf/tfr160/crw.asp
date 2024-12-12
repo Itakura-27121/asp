@@ -1122,6 +1122,11 @@ Dim xJigyosha
 <%	    End If%>
 	</tr>
 <%	Else%>
+		<tr>
+        	<td width="65px" nowrap>éñã∆é“èÓïÒ</td>    
+			<td>ÅF&nbsp;&nbsp;</td>
+        	<td><%= xJigyosha %></td>
+		</tr>
 		<input type="hidden" id="selTenpo_meisai" value="<%= cfZeroFmt(Clng(aplngLogonKigyoCd),8) & cfZeroFmt(Clng(apstrTenpoCd),5) %>">
 <%	End If%>
 </table>
