@@ -327,7 +327,7 @@ Const P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO  = 0          '企業請求単位
 Const P_CON_SHOHIZEI_KEISAN_KUBUN_DENPYO = 1          '伝票請求単位
 Const P_CON_SHOHIZEI_KEISAN_KUBUN_TENPO  = 2          '店舗請求単位
 Const P_CON_SHOHIZEI_KEISAN_KUBUN_BUMON  = 3          '部門請求単位
-Const P_CON_SHOHIZEI_KEISAN_KUBUN_EIGYOUSYO  = 4          '営業所請求単位
+Const P_CON_SHOHIZEI_KEISAN_KUBUN_EIGYOUSYO  = 4      '営業所請求単位
 
 '請求システム出力区分
 Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_A = "A"   'A：発行先企業
