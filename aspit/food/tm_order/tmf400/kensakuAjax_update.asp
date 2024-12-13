@@ -1504,6 +1504,8 @@ On Error Resume Next
         xSql = xSql & ",[消費税計算単位] = 1 "
     Case 1
         xSql = xSql & ",[消費税計算単位] = 3 "
+    Case 4
+        xSql = xSql & ",[消費税計算単位] = 4 "
     Case Else
         xSql = xSql & ",[消費税計算単位] = 2 "
     End Select
