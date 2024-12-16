@@ -13,6 +13,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '*              : Rev 24.5.31 V2A9-869 請求書システムのFC対応（s-1268） by 山下
+'*              : Rev 24.12.13 V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by メーダーヴィ
 '************************************************************************
 
 '【画面別固有情報のSpecificInfoオブジェクト】
@@ -356,6 +357,7 @@ Const P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO  = 0          '企業請求単位
 Const P_CON_SHOHIZEI_KEISAN_KUBUN_DENPYO = 1          '伝票請求単位
 Const P_CON_SHOHIZEI_KEISAN_KUBUN_TENPO  = 2          '店舗請求単位
 Const P_CON_SHOHIZEI_KEISAN_KUBUN_BUMON  = 3          '部門請求単位
+Const P_CON_SHOHIZEI_KEISAN_KUBUN_EIGYOUSYO  = 4      '営業所請求単位
 
 '請求システム出力区分
 Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_A = "A"   'A：発行先企業
