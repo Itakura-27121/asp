@@ -3710,6 +3710,12 @@ function asWebSeikyuMailDisable() {
 		<table border="1" cellspacing="0" cellpadding="0" height="27px" width="100%">
 		<%'¥Rev9.12.3	add¥%>
 		<%if xJotaiKbn=2 then%>
+		<tr>
+			<td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">V—¿‹à‘ÌŒn</font></td>
+			<td colspan="" width="" nowrap bgcolor="<%= GD_TABLE_FIELD %>">
+				<input type="checkbox" name="chkGShoNewRyokin" value="1" <%If agblnGShoNewRyokin Then Response.Write("checked")%>>
+			</td>
+		</tr>
 		<tr><td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">ŒÅ’è‹àŠz</font></td>
 		<td colspan="" width="" nowrap bgcolor="<%= GD_TABLE_FIELD %>">
 			<input name="txtGShoKoteiKin" <%=apstrSelected(1,5) %> value="<%= FormatNumber(aglngGShoKoteiKin,0) %>" onfocus="this.select();" onchange="afCanmaFormat('txtGShoKoteiKin','ŒÅ’è‹àŠz','11');" style="text-align:right;HEIGHT:22px;WIDTH:120px" maxlength="11"></td></tr>
@@ -3740,12 +3746,6 @@ function asWebSeikyuMailDisable() {
 			<input type="hidden" name="hidKin13" value="0">
 			
 			</td>
-			<tr>
-				<td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">V—¿‹à‘ÌŒn</font></td>
-				<td colspan="" width="" nowrap bgcolor="<%= GD_TABLE_FIELD %>">
-					<input type="checkbox" name="chkGShoNewRyokin" value="1" <%If agblnGShoNewRyokin Then Response.Write("checked")%>>
-				</td>
-			</tr>
 			<tr>
 				<td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">©ĞŠÇ—HŞ”—˜—p—¿</font></td>
 				<td colspan="" width="" nowrap bgcolor="<%= GD_TABLE_FIELD %>">
@@ -3789,6 +3789,12 @@ function asWebSeikyuMailDisable() {
 		<table border="1" cellspacing="0" cellpadding="0" height="27px" width="100%">
 		<%'¥Rev9.12.3	add¥%>
 		<%if xJotaiKbn=2 then%>
+		<tr>
+			<td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">V—¿‹à‘ÌŒn</font></td>
+			<td colspan="" width="" nowrap bgcolor="<%= GD_TABLE_FIELD %>">
+				<input type="checkbox" name="chkNShoNewRyokin" value="1" <%If agblnNShoNewRyokin Then Response.Write("checked")%>>
+			</td>
+		</tr>
 		<tr><td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">ŒÅ’è‹àŠz</font></td>
 		<td colspan="" width="" nowrap bgcolor="<%= GD_TABLE_FIELD %>">
 			<input name="txtNShoKoteiKin" <%=apstrSelected(1,5) %> value="<%= FormatNumber(aglngNShoKoteiKin,0) %>" onfocus="this.select();" onchange="afCanmaFormat('txtNShoKoteiKin','ŒÅ’è‹àŠz','11');" style="text-align:right;HEIGHT:22px;WIDTH:120px" maxlength="11"></td></tr>
@@ -3816,12 +3822,6 @@ function asWebSeikyuMailDisable() {
 			<input type="hidden" name="hidchkNm15" value="V¤•iãŒÀ‹àŠz"></font>
 			<input type="hidden" name="hidKin15" value="0">
 			</td>
-			<tr>
-				<td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">V—¿‹à‘ÌŒn</font></td>
-				<td colspan="" width="" nowrap bgcolor="<%= GD_TABLE_FIELD %>">
-					<input type="checkbox" name="chkNShoNewRyokin" value="1" <%If agblnNShoNewRyokin Then Response.Write("checked")%>>
-				</td>
-			</tr>
 			<tr>
 				<td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">©ĞŠÇ—HŞ”—˜—p—¿</font></td>
 				<td colspan="" width="" nowrap bgcolor="<%= GD_TABLE_FIELD %>">
