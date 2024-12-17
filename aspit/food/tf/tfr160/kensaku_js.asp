@@ -110,11 +110,11 @@ var jValue;
 	//事業者情報
 	if (isReset) {
 		//全てを選択
-		$('input[name=rdoJigyosha]').val(9);
+		$("#rdoJigyosha_9").attr('checked', 'checked');
 	} else {
 		jValue = csGetCookie("rdoJigyosha");
 		if (jValue==""){jValue = 9}
-		$('input[name=rdoJigyosha]').val([jValue]);
+		$("#rdoJigyosha_" + jValue).attr('checked', 'checked');
 	}
 
 	//出力内容

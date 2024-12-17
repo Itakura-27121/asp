@@ -1660,6 +1660,8 @@ Dim xFieldTotalColCount    'çáåv colspan
 			<% End If %>
 			<td class="cell_field cell_left" style="word-break: break-all;"><%= Trim(Cstr(cfNullToDefault(apstrMeisaiData(P_CON_WA_HINMOKU,xIdx),""))) %></td>
 			<td class="cell_field cell_left" style="word-break: break-all;"><%= Trim(Cstr(cfNullToDefault(apstrMeisaiData(P_CON_WA_KONYUSAKI,xIdx),""))) %></td>
+			<td class="cell_field cell_center">&nbsp;</td>
+			<td class="cell_field cell_center">&nbsp;</td>
 			<td class="cell_field cell_right"><%= FormatNumber(CCur(cfNullToZero(apstrMeisaiData(P_CON_WA_NYUKINGAKU,xIdx))),0,-1,0,-1) %></td>
 			<td class="cell_field cell_right">&nbsp;</td>
 			<td class="cell_field cell_right"><%= FormatNumber(xZandaka,0,-1,0,-1) %></td>
