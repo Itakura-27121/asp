@@ -70,20 +70,20 @@ Const NAME_MAXLENGTH = "50"
 	Dim aglngGShosuTanka		'現商品数課金単価
 	Dim aglngGShoKagenKin		'現商品下限金額
 	Dim aglngGShoJogenKin		'現商品上限金額	
-	Dim agblnGShoNewRyokin			    '現新料金体系
-	Dim aglngGShoJishaRiyoryo			'現自社管理食材数利用料
-	Dim aglngGShoJishaKakinTanka		'現自社管理食材数課金単価
-	Dim aglngGShoJishaJogenKingaku		'現自社管理食材数上限金額
-	Dim aglngGShoKanrenRiyoryo			'現関連付け商品数利用料
-	Dim aglngGShoKanrenKakinTanka		'現関連付け商品数課金単価
-	Dim aglngGShoKanrenJogenKingaku		'現関連付け商品数上限金額
-	Dim agblnNShoNewRyokin			    '新新料金体系
-	Dim aglngNShoJishaRiyoryo			'新自社管理食材数利用料
-	Dim aglngNShoJishaKakinTanka		'新自社管理食材数課金単価
-	Dim aglngNShoJishaJogenKingaku		'新自社管理食材数上限金額
-	Dim aglngNShoKanrenRiyoryo			'新関連付け商品数利用料
-	Dim aglngNShoKanrenKakinTanka		'新関連付け商品数課金単価
-	Dim aglngNShoKanrenJogenKingaku		'新関連付け商品数上限金額
+    Dim agblnGShoNewRyokin              '現新料金体系
+    Dim aglngGShoJishaRiyoryo           '現自社管理食材数利用料
+    Dim aglngGShoJishaKakinTanka        '現自社管理食材数課金単価
+    Dim aglngGShoJishaJogenKingaku      '現自社管理食材数上限金額
+    Dim aglngGShoKanrenRiyoryo          '現関連付け商品数利用料
+    Dim aglngGShoKanrenKakinTanka       '現関連付け商品数課金単価
+    Dim aglngGShoKanrenJogenKingaku     '現関連付け商品数上限金額
+    Dim agblnNShoNewRyokin              '新新料金体系
+    Dim aglngNShoJishaRiyoryo           '新自社管理食材数利用料
+    Dim aglngNShoJishaKakinTanka        '新自社管理食材数課金単価
+    Dim aglngNShoJishaJogenKingaku      '新自社管理食材数上限金額
+    Dim aglngNShoKanrenRiyoryo          '新関連付け商品数利用料
+    Dim aglngNShoKanrenKakinTanka       '新関連付け商品数課金単価
+    Dim aglngNShoKanrenJogenKingaku     '新関連付け商品数上限金額
 
 '2009/04/21:ADD-end by katahira
 	Dim aglngGKagenKin			'現下限金額
@@ -1259,13 +1259,12 @@ function afChkDate(apCtlNmY,apCtlNmM,apCtlNmD,agstrMsg,apFlg)
 
 //自社管理食材数・関連付け商品数項目の整合性チェック
 function afChkJishaKanren(xRiyoryo, xKakinTanka, JogenKingaku, elem){
-	if (xRiyoryo > 0 && (xKakinTanka > 0 || JogenKingaku > 0)){
-		alert('利用料と課金単価・上限金額は併用できません。');
-		elem.focus();
-		return false;
-	}
-
-	return true;
+    if (xRiyoryo > 0 && (xKakinTanka > 0 || JogenKingaku > 0)){
+        alert('利用料と課金単価・上限金額は併用できません。');
+        elem.focus();
+        return false;
+    }
+    return true;
 }
 
 
@@ -1466,7 +1465,7 @@ on error resume next
 	xStr = xStr & " ,D_請求.現商品数課金単価"
 	xStr = xStr & " ,D_請求.現商品下限金額"	
 	xStr = xStr & " ,D_請求.現商品上限金額"	
-	xStr = xStr & " ,D_請求.現新料金体系ﾌﾗｸﾞ"	
+	xStr = xStr & " ,D_請求.現新料金体系ﾌﾗｸﾞ"
 	xStr = xStr & " ,D_請求.現自社管理食材数利用料"
 	xStr = xStr & " ,D_請求.現自社管理食材数課金単価"
 	xStr = xStr & " ,D_請求.現自社管理食材数上限金額"
@@ -1479,7 +1478,7 @@ on error resume next
 	xStr = xStr & " ,D_請求.新商品数課金単価"
 	xStr = xStr & " ,D_請求.新商品下限金額"	
 	xStr = xStr & " ,D_請求.新商品上限金額"
-	xStr = xStr & " ,D_請求.新新料金体系ﾌﾗｸﾞ"	
+	xStr = xStr & " ,D_請求.新新料金体系ﾌﾗｸﾞ"
 	xStr = xStr & " ,D_請求.新自社管理食材数利用料"
 	xStr = xStr & " ,D_請求.新自社管理食材数課金単価"
 	xStr = xStr & " ,D_請求.新自社管理食材数上限金額"
@@ -4527,9 +4526,9 @@ Dim apintAspitInfoFlg
 			end select	
 
 			If Request("chkGShoNewRyokin") = "" Then
-				xStr = xStr & "現新料金体系ﾌﾗｸﾞ = 0,"	
+			    xStr = xStr & "現新料金体系ﾌﾗｸﾞ = 0,"
 			Else
-				xStr = xStr & "現新料金体系ﾌﾗｸﾞ = " & Request("chkGShoNewRyokin") & ","
+			    xStr = xStr & "現新料金体系ﾌﾗｸﾞ = " & Request("chkGShoNewRyokin") & ","
 			End If
 			
 			'TODO:新料金体系のON/OFFの活性・非活性について回答出次第、下記更新項目に条件分岐追加予定。
@@ -4656,9 +4655,9 @@ Dim apintAspitInfoFlg
 			end select
 
 			If Request("chkNShoNewRyokin") = "" Then
-				xStr = xStr & "新新料金体系ﾌﾗｸﾞ = 0,"
+			    xStr = xStr & "新新料金体系ﾌﾗｸﾞ = 0,"
 			Else
-				xStr = xStr & "新新料金体系ﾌﾗｸﾞ = " & Request("chkNShoNewRyokin") & ","
+			    xStr = xStr & "新新料金体系ﾌﾗｸﾞ = " & Request("chkNShoNewRyokin") & ","
 			End If
 			
 			'TODO:新料金体系のON/OFFの活性・非活性について回答出次第、下記更新項目に条件分岐追加予定。
