@@ -80,7 +80,7 @@ Sub asEditTable()
 	
 	'SQL文
 	apstrSQL = "SELECT DISTINCT 業者食材CD,業者食材名称"
-	apstrSQL = apstrSQL & " FROM M_業者企業食材 LEFT JOIN M_企業仕入先 ON M_業者企業食材.企業CD = M_企業仕入先.企業CD AND M_業者企業食材.業者CD = M_企業仕入先.仕入先CD " 
+	apstrSQL = apstrSQL & " FROM M_業者企業食材 WITH(NOLOCK) LEFT JOIN M_企業仕入先 WITH(NOLOCK) ON M_業者企業食材.企業CD = M_企業仕入先.企業CD AND M_業者企業食材.業者CD = M_企業仕入先.仕入先CD " 
 	apstrSQL = apstrSQL & " WHERE (M_業者企業食材.業者CD = " & Session("wk_ComCD") & ")"						'実際は仕入先CD
 	apstrSQL = apstrSQL & " AND (M_業者企業食材.業者食材CD BETWEEN '" & apintSyokuzai_From & "' AND '" & apintSyokuzai_To & "')"
 	'企業が指定されていれば条件に指定
@@ -93,10 +93,10 @@ Sub asEditTable()
 	end if
 
 	apstrSQL = apstrSQL & " AND ((M_企業仕入先.店舗毎単価使用区分 = 0) "
-	apstrSQL = apstrSQL & " AND NOT EXISTS(SELECT * FROM M_業者企業食材_店舗毎 WHERE M_業者企業食材_店舗毎.食材ID = M_業者企業食材.食材ID AND (" & Request.QueryString("cgstrDate") & " BETWEEN REPLACE(M_業者企業食材_店舗毎.適用開始日,'/','') AND REPLACE(M_業者企業食材_店舗毎.適用終了日,'/',''))) "
-	apstrSQL = apstrSQL & " AND NOT EXISTS(SELECT * FROM M_ﾄｰﾎｰﾘﾍﾞｰﾄ食材 WHERE M_ﾄｰﾎｰﾘﾍﾞｰﾄ食材.食材ID = M_業者企業食材.食材ID)"
-	apstrSQL = apstrSQL & " AND (NOT EXISTS(SELECT * FROM M_ﾄｰﾎｰ食材店舗帳合先関連 WHERE M_ﾄｰﾎｰ食材店舗帳合先関連.食材ID = M_業者企業食材.食材ID)"
-	apstrSQL = apstrSQL & " OR EXISTS(SELECT * FROM MNT_ﾄｰﾎｰ食材帳合先判定不要 WHERE MNT_ﾄｰﾎｰ食材帳合先判定不要.企業食材CD下7桁 = RIGHT(M_業者企業食材.企業食材CD,7)))"
+	apstrSQL = apstrSQL & " AND NOT EXISTS(SELECT * FROM M_業者企業食材_店舗毎 WITH(NOLOCK) WHERE M_業者企業食材_店舗毎.食材ID = M_業者企業食材.食材ID AND (" & Request.QueryString("cgstrDate") & " BETWEEN REPLACE(M_業者企業食材_店舗毎.適用開始日,'/','') AND REPLACE(M_業者企業食材_店舗毎.適用終了日,'/',''))) "
+	apstrSQL = apstrSQL & " AND NOT EXISTS(SELECT * FROM M_ﾄｰﾎｰﾘﾍﾞｰﾄ食材 WITH(NOLOCK) WHERE M_ﾄｰﾎｰﾘﾍﾞｰﾄ食材.食材ID = M_業者企業食材.食材ID)"
+	apstrSQL = apstrSQL & " AND (NOT EXISTS(SELECT * FROM M_ﾄｰﾎｰ食材店舗帳合先関連 WITH(NOLOCK) WHERE M_ﾄｰﾎｰ食材店舗帳合先関連.食材ID = M_業者企業食材.食材ID)"
+	apstrSQL = apstrSQL & " OR EXISTS(SELECT * FROM MNT_ﾄｰﾎｰ食材帳合先判定不要 WITH(NOLOCK) WHERE MNT_ﾄｰﾎｰ食材帳合先判定不要.企業食材CD下7桁 = RIGHT(M_業者企業食材.企業食材CD,7)))"
 	apstrSQL = apstrSQL & " )"
 	apstrSQL = apstrSQL & " ORDER BY M_業者企業食材.業者食材CD"
 '	Response.Write apstrSQL
