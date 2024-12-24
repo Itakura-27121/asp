@@ -4623,9 +4623,9 @@ Dim apintAspitInfoFlg
 				    xStr = xStr & "現関連付け商品数上限金額 = " & Request("hidGShoKanrenJogenKingaku") & ","
 				Else
 				    If Request("hidGShosuTanka") = "" Then
-					    xStr = xStr & "現商品数課金単価 = 0,"
+				        xStr = xStr & "現商品数課金単価 = 0,"
 				    Else
-					    xStr = xStr & "現商品数課金単価 = " & Request("hidGShosuTanka") & ","
+				        xStr = xStr & "現商品数課金単価 = " & Request("hidGShosuTanka") & ","
 				    End If
 				End If
 			end select	
@@ -4698,7 +4698,7 @@ Dim apintAspitInfoFlg
 				    xStr = xStr & "新関連付け商品数課金単価 = " & Request("hidNShoKanrenKakinTanka") & ","
 				    xStr = xStr & "新関連付け商品数上限金額 = " & Request("hidNShoKanrenJogenKingaku") & ","
 				Else
-					xStr = xStr & "新商品数課金単価 = " & Request("hidNShosuTanka") & ","
+				    xStr = xStr & "新商品数課金単価 = " & Request("hidNShosuTanka") & ","
 				End If
 			case else'複合
 				
@@ -4738,9 +4738,9 @@ Dim apintAspitInfoFlg
 				    xStr = xStr & "新関連付け商品数上限金額 = " & Request("hidNShoKanrenJogenKingaku") & ","
 				Else
 				    If Request("hidNShosuTanka") = "" Then
-					    xStr = xStr & "新商品数課金単価 = 0,"
+				        xStr = xStr & "新商品数課金単価 = 0,"
 				    Else
-					    xStr = xStr & "新商品数課金単価 = " & Request("hidNShosuTanka") & ","
+				        xStr = xStr & "新商品数課金単価 = " & Request("hidNShosuTanka") & ","
 				    End If
 				End If
 			end select
