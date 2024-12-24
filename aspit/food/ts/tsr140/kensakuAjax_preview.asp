@@ -181,15 +181,8 @@ Sub asAjaxMain()
         ' 検索結果を全てワークテーブルに登録
         '--------------------------------------------------------
         If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
-            If afExistsDensiChobo() Then
-                ' 電子帳簿データ_納品明細書にデータが存在する場合
-                If apRequestDataMap.GetStr("hid1DenpyoHyoji") = "" Then
-                    '「１伝票を表示する」押下以外の場合
-                    ' S_仕入伝票から軽減税率前の伝票、軽減税率対応後の未発行伝票データ取得
-                    If Not afInsertWork_MeisaiSearch(1) Then
-                        Exit Sub
-                    End If
-                End If
+            If afExistsDensiChobo() And apRequestDataMap.GetStr("hid1DenpyoHyoji") = "1" Then
+                ' 電子帳簿データ_納品明細書にデータが存在する場合、かつ、「１伝票を表示する」押下の場合
                 ' S_電子帳簿データ_納品明細書_企業から軽減税率対応後の発行済み伝票データ取得
                 If Not afInsertWork_MeisaiSearch_DeshiChobo() Then
                     Exit Sub
@@ -200,15 +193,8 @@ Sub asAjaxMain()
                 End If
             End If
         Else
-            If afExistsDensiChobo() Then
-                ' 電子帳簿データ_納品明細書にデータが存在する場合
-                If apRequestDataMap.GetStr("hid1DenpyoHyoji") = "" Then
-                    '「１伝票を表示する」押下以外の場合
-                    ' S_仕入伝票から軽減税率前の伝票、軽減税率対応後の未発行伝票データ取得
-                    If Not afInsertWork4Denpyo_MeisaiSearch(1) Then
-                        Exit Sub
-                    End If
-                End If
+            If afExistsDensiChobo() And apRequestDataMap.GetStr("hid1DenpyoHyoji") = "1" Then
+                ' 電子帳簿データ_納品明細書にデータが存在する場合、かつ、「１伝票を表示する」押下の場合
                 ' S_電子帳簿データ_納品明細書_企業から軽減税率対応後の発行済み伝票データ取得
                 If Not afInsertWork4Denpyo_MeisaiSearch_DeshiChobo() Then
                     Exit Sub
