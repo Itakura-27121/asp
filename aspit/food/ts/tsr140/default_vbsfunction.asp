@@ -793,7 +793,7 @@ Function afInsertWork_MeisaiSearch(ByVal isDenshiNouhin)
         Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_MeisaiSearch(kensakuLoad_meisai.asp)")
         Select Case xDBResult.Code
         Case SQL_SUCCESS
-            If xDBResult.RecordCnt = 0  Or Not afExistsDensiChobo Then
+            If xDBResult.RecordCnt = 0  And Not afExistsDensiChobo Then
                 Call asSetShiirebiSearchMode(xTargetTable)
             End If
             afInsertWork_MeisaiSearch = True
@@ -1710,7 +1710,7 @@ Function afInsertWork4Denpyo_MeisaiSearch(ByVal isDenshiNouhin)
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork4Denpyo_MeisaiSearch(kensakuLoad_meisai.asp)")
     Select Case xDBResult.Code
     Case SQL_SUCCESS
-        If xDBResult.RecordCnt = 0  Or Not afExistsDensiChobo Then
+        If xDBResult.RecordCnt = 0  And Not afExistsDensiChobo Then
             Call asSetShiirebiSearchMode(P_CON_SHORI_TARGET_TABLE_4DENPYO)
         End If
         afInsertWork4Denpyo_MeisaiSearch = True
