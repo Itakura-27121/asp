@@ -1229,13 +1229,13 @@ function afChkDate(apCtlNmY,apCtlNmM,apCtlNmD,agstrMsg,apFlg)
 
 //自社管理食材数・関連付け商品数項目 非活性制御
 function afDisabledJishaKanren(xIsCheckNewRyokin, xIsOldNew){
-    let xSelGenKaKbn;
+    let xSelKakinKbn;
     if (xIsOldNew === 1) {
-        xSelGenKaKbn = frmKakunin.selNewKaKbn.value;
+        xSelKakinKbn = frmKakunin.selNewKaKbn.value;
     } else {
-        xSelGenKaKbn = frmKakunin.selGenKaKbn.value;
+        xSelKakinKbn = frmKakunin.selGenKaKbn.value;
     }
-    switch (xSelGenKaKbn) {
+    switch (xSelKakinKbn) {
         case "5": //変動（商品数）
         case "6": //複合
             if (xIsOldNew === 1) {
