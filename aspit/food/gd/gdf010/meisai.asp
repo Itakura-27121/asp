@@ -4472,39 +4472,39 @@ Dim apintAspitInfoFlg
 					select case apIdx
 					case 4
 					case 3,6,13,15
-						If (Not Request("chkGShoNewRyokin") = 1 And apIdx = 13) Or (Not Request("chkNShoNewRyokin") = 1 And apIdx = 15) Then
-							'上限金額が非活性時、更新対象から外す
-							if Request("hidKin" & apIdx)="" or isnull(Request("hidKin" & apIdx)) or Request("hidKin" & apIdx)=0 then	
-								xStr = xStr & Request("hidchkNm" & apIdx) & "=999999999,"
-							else
-								xStr = xStr & Request("hidchkNm" & apIdx) & "=" & Request("hidKin" & apIdx) & ","
-							end if
-						End If
+					    If (Not Request("chkGShoNewRyokin") = 1 And apIdx = 13) Or (Not Request("chkNShoNewRyokin") = 1 And apIdx = 15) Then
+						    '上限金額が非活性時、更新対象から外す
+						    if Request("hidKin" & apIdx)="" or isnull(Request("hidKin" & apIdx)) or Request("hidKin" & apIdx)=0 then	
+							    xStr = xStr & Request("hidchkNm" & apIdx) & "=999999999,"
+						    else
+							    xStr = xStr & Request("hidchkNm" & apIdx) & "=" & Request("hidKin" & apIdx) & ","
+						    end if
+					    End If
 					case else	
 						if xJotaiKbn=6 and apIdx=10 then	'メーカー
 							apIdx=apIdx+1	
 						else
-							If Not Request("chkGShoNewRyokin") = 1 And apIdx = 12 Then
-								'下限金額が非活性時、更新対象から外す
-								xStr = xStr & Request("hidchkNm" & apIdx) & "=" & Request("hidKin" & apIdx) & ","
-							End If
-							If Not Request("chkNShoNewRyokin") = 1 And apIdx = 14 Then
-								'下限金額が非活性時、更新対象から外す
-								xStr = xStr & Request("hidchkNm" & apIdx) & "=" & Request("hidKin" & apIdx) & ","
-							End If
+						    If Not Request("chkGShoNewRyokin") = 1 And apIdx = 12 Then
+							    '下限金額が非活性時、更新対象から外す
+							    xStr = xStr & Request("hidchkNm" & apIdx) & "=" & Request("hidKin" & apIdx) & ","
+						    End If
+						    If Not Request("chkNShoNewRyokin") = 1 And apIdx = 14 Then
+							    '下限金額が非活性時、更新対象から外す
+							    xStr = xStr & Request("hidchkNm" & apIdx) & "=" & Request("hidKin" & apIdx) & ","
+						    End If
 						end if
 
 					end select
 				Next
 				If Request("chkGShoNewRyokin") = "" Then
-					xStr = xStr & "現新料金体系ﾌﾗｸﾞ = 0,"
+				    xStr = xStr & "現新料金体系ﾌﾗｸﾞ = 0,"
 				Else
-					xStr = xStr & "現新料金体系ﾌﾗｸﾞ = " & Request("chkGShoNewRyokin") & ","
+				    xStr = xStr & "現新料金体系ﾌﾗｸﾞ = " & Request("chkGShoNewRyokin") & ","
 				End If
 				If Request("chkNShoNewRyokin") = "" Then
-					xStr = xStr & "新新料金体系ﾌﾗｸﾞ = 0,"
+				    xStr = xStr & "新新料金体系ﾌﾗｸﾞ = 0,"
 				Else
-					xStr = xStr & "新新料金体系ﾌﾗｸﾞ = " & Request("chkNShoNewRyokin") & ","
+				    xStr = xStr & "新新料金体系ﾌﾗｸﾞ = " & Request("chkNShoNewRyokin") & ","
 				End If
 			end if			
 
@@ -4574,14 +4574,14 @@ Dim apintAspitInfoFlg
 				xStr = xStr & "現商品固定金額 = " & Request("hidGShoKoteiKin") & ","
 				'▲by Seike		end▲
 				If Request("chkGShoNewRyokin") Then
-					xStr = xStr & "現自社管理食材数利用料 = " & Request("hidGShoJishaRiyoryo") & ","
-					xStr = xStr & "現自社管理食材数課金単価 = " & Request("hidGShoJishaKakinTanka") & ","
-					xStr = xStr & "現自社管理食材数上限金額 = " & Request("hidGShoJishaJogenKingaku") & ","
-					xStr = xStr & "現関連付け商品数利用料 = " & Request("hidGShoKanrenRiyoryo") & ","
-					xStr = xStr & "現関連付け商品数課金単価 = " & Request("hidGShoKanrenKakinTanka") & ","
-					xStr = xStr & "現関連付け商品数上限金額 = " & Request("hidGShoKanrenJogenKingaku") & ","
+				    xStr = xStr & "現自社管理食材数利用料 = " & Request("hidGShoJishaRiyoryo") & ","
+				    xStr = xStr & "現自社管理食材数課金単価 = " & Request("hidGShoJishaKakinTanka") & ","
+				    xStr = xStr & "現自社管理食材数上限金額 = " & Request("hidGShoJishaJogenKingaku") & ","
+				    xStr = xStr & "現関連付け商品数利用料 = " & Request("hidGShoKanrenRiyoryo") & ","
+				    xStr = xStr & "現関連付け商品数課金単価 = " & Request("hidGShoKanrenKakinTanka") & ","
+				    xStr = xStr & "現関連付け商品数上限金額 = " & Request("hidGShoKanrenJogenKingaku") & ","
 				Else
-					xStr = xStr & "現商品数課金単価 = " & Request("hidGShosuTanka") & ","
+				    xStr = xStr & "現商品数課金単価 = " & Request("hidGShosuTanka") & ","
 				End If
 				
 			case else'複合
@@ -4615,18 +4615,18 @@ Dim apintAspitInfoFlg
 				'▲by Seike		end▲
 '2009/04/21:UPD-end by katahira					
 				If Request("chkGShoNewRyokin") Then
-					xStr = xStr & "現自社管理食材数利用料 = " & Request("hidGShoJishaRiyoryo") & ","
-					xStr = xStr & "現自社管理食材数課金単価 = " & Request("hidGShoJishaKakinTanka") & ","
-					xStr = xStr & "現自社管理食材数上限金額 = " & Request("hidGShoJishaJogenKingaku") & ","
-					xStr = xStr & "現関連付け商品数利用料 = " & Request("hidGShoKanrenRiyoryo") & ","
-					xStr = xStr & "現関連付け商品数課金単価 = " & Request("hidGShoKanrenKakinTanka") & ","
-					xStr = xStr & "現関連付け商品数上限金額 = " & Request("hidGShoKanrenJogenKingaku") & ","
+				    xStr = xStr & "現自社管理食材数利用料 = " & Request("hidGShoJishaRiyoryo") & ","
+				    xStr = xStr & "現自社管理食材数課金単価 = " & Request("hidGShoJishaKakinTanka") & ","
+				    xStr = xStr & "現自社管理食材数上限金額 = " & Request("hidGShoJishaJogenKingaku") & ","
+				    xStr = xStr & "現関連付け商品数利用料 = " & Request("hidGShoKanrenRiyoryo") & ","
+				    xStr = xStr & "現関連付け商品数課金単価 = " & Request("hidGShoKanrenKakinTanka") & ","
+				    xStr = xStr & "現関連付け商品数上限金額 = " & Request("hidGShoKanrenJogenKingaku") & ","
 				Else
-					If Request("hidGShosuTanka") = "" Then
-						xStr = xStr & "現商品数課金単価 = 0,"
-					Else
-						xStr = xStr & "現商品数課金単価 = " & Request("hidGShosuTanka") & ","
-					End If
+				    If Request("hidGShosuTanka") = "" Then
+					    xStr = xStr & "現商品数課金単価 = 0,"
+				    Else
+					    xStr = xStr & "現商品数課金単価 = " & Request("hidGShosuTanka") & ","
+				    End If
 				End If
 			end select	
 			
@@ -4691,12 +4691,12 @@ Dim apintAspitInfoFlg
 				xStr = xStr & "新商品固定金額 = " & Request("hidNShoKoteiKin") & ","
 				'▲by Seike		end▲
 				If Request("chkNShoNewRyokin") Then
-					xStr = xStr & "新自社管理食材数利用料 = " & Request("hidNShoJishaRiyoryo") & ","
-					xStr = xStr & "新自社管理食材数課金単価 = " & Request("hidNShoJishaKakinTanka") & ","
-					xStr = xStr & "新自社管理食材数上限金額 = " & Request("hidNShoJishaJogenKingaku") & ","
-					xStr = xStr & "新関連付け商品数利用料 = " & Request("hidNShoKanrenRiyoryo") & ","
-					xStr = xStr & "新関連付け商品数課金単価 = " & Request("hidNShoKanrenKakinTanka") & ","
-					xStr = xStr & "新関連付け商品数上限金額 = " & Request("hidNShoKanrenJogenKingaku") & ","
+				    xStr = xStr & "新自社管理食材数利用料 = " & Request("hidNShoJishaRiyoryo") & ","
+				    xStr = xStr & "新自社管理食材数課金単価 = " & Request("hidNShoJishaKakinTanka") & ","
+				    xStr = xStr & "新自社管理食材数上限金額 = " & Request("hidNShoJishaJogenKingaku") & ","
+				    xStr = xStr & "新関連付け商品数利用料 = " & Request("hidNShoKanrenRiyoryo") & ","
+				    xStr = xStr & "新関連付け商品数課金単価 = " & Request("hidNShoKanrenKakinTanka") & ","
+				    xStr = xStr & "新関連付け商品数上限金額 = " & Request("hidNShoKanrenJogenKingaku") & ","
 				Else
 					xStr = xStr & "新商品数課金単価 = " & Request("hidNShosuTanka") & ","
 				End If
@@ -4730,18 +4730,18 @@ Dim apintAspitInfoFlg
 				'▲by Seike		end▲
 '2009/04/21:UPD-end by katahira					
 				If Request("chkNShoNewRyokin") Then
-					xStr = xStr & "新自社管理食材数利用料 = " & Request("hidNShoJishaRiyoryo") & ","
-					xStr = xStr & "新自社管理食材数課金単価 = " & Request("hidNShoJishaKakinTanka") & ","
-					xStr = xStr & "新自社管理食材数上限金額 = " & Request("hidNShoJishaJogenKingaku") & ","
-					xStr = xStr & "新関連付け商品数利用料 = " & Request("hidNShoKanrenRiyoryo") & ","
-					xStr = xStr & "新関連付け商品数課金単価 = " & Request("hidNShoKanrenKakinTanka") & ","
-					xStr = xStr & "新関連付け商品数上限金額 = " & Request("hidNShoKanrenJogenKingaku") & ","
+				    xStr = xStr & "新自社管理食材数利用料 = " & Request("hidNShoJishaRiyoryo") & ","
+				    xStr = xStr & "新自社管理食材数課金単価 = " & Request("hidNShoJishaKakinTanka") & ","
+				    xStr = xStr & "新自社管理食材数上限金額 = " & Request("hidNShoJishaJogenKingaku") & ","
+				    xStr = xStr & "新関連付け商品数利用料 = " & Request("hidNShoKanrenRiyoryo") & ","
+				    xStr = xStr & "新関連付け商品数課金単価 = " & Request("hidNShoKanrenKakinTanka") & ","
+				    xStr = xStr & "新関連付け商品数上限金額 = " & Request("hidNShoKanrenJogenKingaku") & ","
 				Else
-					If Request("hidNShosuTanka") = "" Then
-						xStr = xStr & "新商品数課金単価 = 0,"
-					Else
-						xStr = xStr & "新商品数課金単価 = " & Request("hidNShosuTanka") & ","
-					End If
+				    If Request("hidNShosuTanka") = "" Then
+					    xStr = xStr & "新商品数課金単価 = 0,"
+				    Else
+					    xStr = xStr & "新商品数課金単価 = " & Request("hidNShosuTanka") & ","
+				    End If
 				End If
 			end select
 		end if
