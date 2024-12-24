@@ -501,12 +501,6 @@ function ajDisable(xStrNm)
 			frmKakunin.txtGRyoritu.value="0.00";
 			frmKakunin.txtGHatyuTanka.value=0;
 			frmKakunin.txtGFaxTanka.value=0;
-//2009/04/21:ADD-start by katahira
-			frmKakunin.txtGShosuTanka.value=0;
-//2009/04/21:ADD-end by katahira			
-			//'▼Rev 9.12.3	add▼
-			frmKakunin.txtGShoKoteiKin.value=0;
-			//'▲by Seike	end▲
 			if(frmKakunin.txtGKoteiKin.value==0){
 				frmKakunin.txtGKoteiKin.value="<%=FormatNumber(xDefKotei,0)%>";
 			}
@@ -526,12 +520,6 @@ function ajDisable(xStrNm)
 			frmKakunin.txtGKoteiKin.value=0;
 			frmKakunin.txtGHatyuTanka.value=0;
 			frmKakunin.txtGFaxTanka.value=0;
-//2009/04/21:ADD-start by katahira
-			frmKakunin.txtGShosuTanka.value=0;
-//2009/04/21:ADD-end by katahira			
-			//'▼Rev 9.12.3	add▼
-			frmKakunin.txtGShoKoteiKin.value=0;
-			//'▲by Seike	end▲
 			if(frmKakunin.txtGRyoritu.value==0){
 				frmKakunin.txtGRyoritu.value="<%=FormatNumber(xDefRitsu,2)%>";
 			}
@@ -551,12 +539,6 @@ function ajDisable(xStrNm)
 			frmKakunin.txtGKoteiKin.value=0;
 			frmKakunin.txtGRyoritu.value="0.00";
 			frmKakunin.txtGFaxTanka.value=0;
-//2009/04/21:ADD-start by katahira
-			frmKakunin.txtGShosuTanka.value=0;
-//2009/04/21:ADD-end by katahira			
-			//'▼Rev 9.12.3	add▼
-			frmKakunin.txtGShoKoteiKin.value=0;
-			//'▲by Seike	end▲
 			if(frmKakunin.txtGHatyuTanka.value==0){
 				frmKakunin.txtGHatyuTanka.value="<%=FormatNumber(xDefMeisai,0)%>";
 			}
@@ -578,10 +560,6 @@ function ajDisable(xStrNm)
 			if(frmKakunin.txtGFaxTanka.value==0){
 				frmKakunin.txtGFaxTanka.value="<%=FormatNumber(xDefFax,0)%>";
 			}
-			frmKakunin.txtGShosuTanka.value=0;		
-			//'▼Rev 9.12.3	add▼
-			frmKakunin.txtGShoKoteiKin.value=0;
-			//'▲by Seike	end▲
 			frmKakunin.txtGFaxTanka.focus();
 			break;			
 		case "5":
@@ -653,12 +631,6 @@ function ajDisable(xStrNm)
 			if(frmKakunin.txtGFaxTanka.value==0){
 				frmKakunin.txtGFaxTanka.value="<%=FormatNumber(xDefFax,0)%>";
 			}
-//2009/04/21:ADD-start by katahira
-			frmKakunin.txtGShosuTanka.value=0;
-//2009/04/21:ADD-end by katahira			
-			//'▼Rev 9.12.3	add▼
-			frmKakunin.txtGShoKoteiKin.value=0;
-			//'▲by Seike	end▲
 			frmKakunin.txtGFaxTanka.focus();
 			break;
 		}
@@ -679,12 +651,6 @@ function ajDisable(xStrNm)
 			frmKakunin.txtNRyoritu.value="0.00";
 			frmKakunin.txtNHatyuTanka.value=0;
 			frmKakunin.txtNFaxTanka.value=0;
-//2009/04/21:ADD-start by katahira
-			frmKakunin.txtNShosuTanka.value=0;
-//2009/04/21:ADD-end by katahira			
-			//'▼Rev 9.12.3	add▼
-			frmKakunin.txtNShoKoteiKin.value=0;
-			//'▲by Seike	end▲
 			if(frmKakunin.txtNKoteiKin.value==0){
 				frmKakunin.txtNKoteiKin.value="<%=FormatNumber(xDefKotei,0)%>";
 			}
@@ -704,12 +670,6 @@ function ajDisable(xStrNm)
 			frmKakunin.txtNKoteiKin.value=0;
 			frmKakunin.txtNHatyuTanka.value=0;
 			frmKakunin.txtNFaxTanka.value=0;
-//2009/04/21:ADD-start by katahira
-			frmKakunin.txtNShosuTanka.value=0;
-//2009/04/21:ADD-end by katahira
-			//'▼Rev 9.12.3	add▼
-			frmKakunin.txtNShoKoteiKin.value=0;
-			//'▲by Seike	end▲
 			if(frmKakunin.txtNRyoritu.value==0){
 				frmKakunin.txtNRyoritu.value="<%=FormatNumber(xDefRitsu,2)%>";
 			}
@@ -729,12 +689,6 @@ function ajDisable(xStrNm)
 			frmKakunin.txtNKoteiKin.value=0;
 			frmKakunin.txtNRyoritu.value="0.00";
 			frmKakunin.txtNFaxTanka.value=0;
-//2009/04/21:ADD-start by katahira
-			frmKakunin.txtNShosuTanka.value=0;
-//2009/04/21:ADD-end by katahira			
-			//'▼Rev 9.12.3	add▼
-			frmKakunin.txtNShoKoteiKin.value=0;
-			//'▲by Seike	end▲
 			if(frmKakunin.txtNHatyuTanka.value==0){
 				frmKakunin.txtNHatyuTanka.value="<%=FormatNumber(xDefMeisai,0)%>";
 			}
@@ -756,10 +710,6 @@ function ajDisable(xStrNm)
 			if(frmKakunin.txtNFaxTanka.value==0){
 				frmKakunin.txtNFaxTanka.value="<%=FormatNumber(xDefFax,0)%>";
 			}
-			frmKakunin.txtNShosuTanka.value=0;			
-			//'▼Rev 9.12.3	add▼
-			frmKakunin.txtNShoKoteiKin.value=0;
-			//'▲by Seike	end▲
 			frmKakunin.txtNFaxTanka.focus();
 			break;	
 		case "5":
@@ -832,12 +782,6 @@ function ajDisable(xStrNm)
 			if(frmKakunin.txtNFaxTanka.value==0){
 				frmKakunin.txtNFaxTanka.value="<%=FormatNumber(xDefFax,0)%>";
 			}
-//2009/04/21:ADD-start by katahira
-			frmKakunin.txtNShosuTanka.value=0;
-//2009/04/21:ADD-end by katahira			
-			//'▼Rev 9.12.3	add▼
-			frmKakunin.txtNShoKoteiKin.value=0;
-			//'▲by Seike	end▲
 			frmKakunin.txtNFaxTanka.focus();
 			break;
 		}		
@@ -849,6 +793,7 @@ function ajDisable(xStrNm)
 //2009/04/21:ADD-start by katahira
 }
 
+// TODO：自社管理食材数・関連付け商品数対応
 function ajIkou()
 {
 <% '新→現 %>
@@ -4510,20 +4455,40 @@ Dim apintAspitInfoFlg
 					select case apIdx
 					case 4
 					case 3,6,13,15
-						if Request("hidKin" & apIdx)="" or isnull(Request("hidKin" & apIdx)) or Request("hidKin" & apIdx)=0 then	
-							xStr = xStr & Request("hidchkNm" & apIdx) & "=999999999,"
-						else
-							xStr = xStr & Request("hidchkNm" & apIdx) & "=" & Request("hidKin" & apIdx) & ","
-						end if
+						If (Not Request("chkGShoNewRyokin") = 1 And apIdx = 13) Or (Not Request("chkNShoNewRyokin") = 1 And apIdx = 15) Then
+							'上限金額が非活性時、更新対象から外す
+							if Request("hidKin" & apIdx)="" or isnull(Request("hidKin" & apIdx)) or Request("hidKin" & apIdx)=0 then	
+								xStr = xStr & Request("hidchkNm" & apIdx) & "=999999999,"
+							else
+								xStr = xStr & Request("hidchkNm" & apIdx) & "=" & Request("hidKin" & apIdx) & ","
+							end if
+						End If
 					case else	
 						if xJotaiKbn=6 and apIdx=10 then	'メーカー
 							apIdx=apIdx+1	
 						else
-							xStr = xStr & Request("hidchkNm" & apIdx) & "=" & Request("hidKin" & apIdx) & ","						
+							If Not Request("chkGShoNewRyokin") = 1 And apIdx = 12 Then
+								'下限金額が非活性時、更新対象から外す
+								xStr = xStr & Request("hidchkNm" & apIdx) & "=" & Request("hidKin" & apIdx) & ","
+							End If
+							If Not Request("chkNShoNewRyokin") = 1 And apIdx = 14 Then
+								'下限金額が非活性時、更新対象から外す
+								xStr = xStr & Request("hidchkNm" & apIdx) & "=" & Request("hidKin" & apIdx) & ","
+							End If
 						end if
 
 					end select
-				Next			
+				Next
+				If Request("chkGShoNewRyokin") = "" Then
+					xStr = xStr & "現新料金体系ﾌﾗｸﾞ = 0,"
+				Else
+					xStr = xStr & "現新料金体系ﾌﾗｸﾞ = " & Request("chkGShoNewRyokin") & ","
+				End If
+				If Request("chkNShoNewRyokin") = "" Then
+					xStr = xStr & "新新料金体系ﾌﾗｸﾞ = 0,"
+				Else
+					xStr = xStr & "新新料金体系ﾌﾗｸﾞ = " & Request("chkNShoNewRyokin") & ","
+				End If
 			end if			
 
 
@@ -4568,46 +4533,40 @@ Dim apintAspitInfoFlg
 				xStr = xStr & "現料率 = 0,"				
 				xStr = xStr & "現発注行課金単価 = 0,"			
 				xStr = xStr & "現FAX枚数課金単価 = 0,"
-				xStr = xStr & "現商品数課金単価 = 0,"						
-				'▼Rev 9.12.3	add▼
-				xStr = xStr & "現商品固定金額 = 0,"
-				'▲by Seike		end▲
 			case 2'率
 				xStr = xStr & Request("hidchkNm1") & "= 0,"
 				xStr = xStr & "現料率 = " & Request("hidGRyoritu") & ","				
 				xStr = xStr & "現発注行課金単価 = 0,"			
 				xStr = xStr & "現FAX枚数課金単価 = 0,"
-				xStr = xStr & "現商品数課金単価 = 0,"
-				'▼Rev 9.12.3	add▼
-				xStr = xStr & "現商品固定金額 = 0,"
-				'▲by Seike		end▲
 			case 3'発注行
 				xStr = xStr & Request("hidchkNm1") & "= 0,"
 				xStr = xStr & "現料率 = 0,"				
 				xStr = xStr & "現発注行課金単価 = " & Request("hidGHatyuTanka") & ","			
-				xStr = xStr & "現FAX枚数課金単価 = 0,"	
-				xStr = xStr & "現商品数課金単価 = 0,"
-				'▼Rev 9.12.3	add▼
-				xStr = xStr & "現商品固定金額 = 0,"
-				'▲by Seike		end▲					
+				xStr = xStr & "現FAX枚数課金単価 = 0,"
 			case 4'FAX
 				xStr = xStr & Request("hidchkNm1") & "= 0,"
 				xStr = xStr & "現料率 = 0,"				
 				xStr = xStr & "現発注行課金単価 = 0,"			
-				xStr = xStr & "現FAX枚数課金単価 = " & Request("hidGFaxTanka") & ","	
-				xStr = xStr & "現商品数課金単価 = 0,"					
-				'▼Rev 9.12.3	add▼
-				xStr = xStr & "現商品固定金額 = 0,"
-				'▲by Seike		end▲
+				xStr = xStr & "現FAX枚数課金単価 = " & Request("hidGFaxTanka") & ","
 			case 5'商品数
 				xStr = xStr & Request("hidchkNm1") & "= 0,"
 				xStr = xStr & "現料率 = 0,"				
 				xStr = xStr & "現発注行課金単価 = 0,"	
 				xStr = xStr & "現FAX枚数課金単価 = 0,"							
-				xStr = xStr & "現商品数課金単価 = " & Request("hidGShosuTanka") & ","	
 				'▼Rev 9.12.3	add▼
 				xStr = xStr & "現商品固定金額 = " & Request("hidGShoKoteiKin") & ","
 				'▲by Seike		end▲
+				If Request("chkGShoNewRyokin") Then
+					xStr = xStr & "現自社管理食材数利用料 = " & Request("hidGShoJishaRiyoryo") & ","
+					xStr = xStr & "現自社管理食材数課金単価 = " & Request("hidGShoJishaKakinTanka") & ","
+					xStr = xStr & "現自社管理食材数上限金額 = " & Request("hidGShoJishaJogenKingaku") & ","
+					xStr = xStr & "現関連付け商品数利用料 = " & Request("hidGShoKanrenRiyoryo") & ","
+					xStr = xStr & "現関連付け商品数課金単価 = " & Request("hidGShoKanrenKakinTanka") & ","
+					xStr = xStr & "現関連付け商品数上限金額 = " & Request("hidGShoKanrenJogenKingaku") & ","
+				Else
+					xStr = xStr & "現商品数課金単価 = " & Request("hidGShosuTanka") & ","
+				End If
+				
 			case else'複合
 				
 				xStr = xStr & Request("hidchkNm1") & "= '" & Request("hidKin1") & "',"
@@ -4630,11 +4589,6 @@ Dim apintAspitInfoFlg
 					xStr = xStr & "現FAX枚数課金単価 = " & Request("hidGFaxTanka") & ","	
 				end if 
 							
-				if Request("hidGShosuTanka") = "" then
-					xStr = xStr & "現商品数課金単価 = 0,"	
-				else
-					xStr = xStr & "現商品数課金単価 = " & Request("hidGShosuTanka") & ","
-				end if 				
 				'▼Rev 9.12.3	add▼
 				if Request("hidGShoKoteiKin") = "" then
 					xStr = xStr & "現商品固定金額 = 0,"	
@@ -4643,21 +4597,21 @@ Dim apintAspitInfoFlg
 				end if 				
 				'▲by Seike		end▲
 '2009/04/21:UPD-end by katahira					
+				If Request("chkGShoNewRyokin") Then
+					xStr = xStr & "現自社管理食材数利用料 = " & Request("hidGShoJishaRiyoryo") & ","
+					xStr = xStr & "現自社管理食材数課金単価 = " & Request("hidGShoJishaKakinTanka") & ","
+					xStr = xStr & "現自社管理食材数上限金額 = " & Request("hidGShoJishaJogenKingaku") & ","
+					xStr = xStr & "現関連付け商品数利用料 = " & Request("hidGShoKanrenRiyoryo") & ","
+					xStr = xStr & "現関連付け商品数課金単価 = " & Request("hidGShoKanrenKakinTanka") & ","
+					xStr = xStr & "現関連付け商品数上限金額 = " & Request("hidGShoKanrenJogenKingaku") & ","
+				Else
+					If Request("hidGShosuTanka") = "" Then
+						xStr = xStr & "現商品数課金単価 = 0,"
+					Else
+						xStr = xStr & "現商品数課金単価 = " & Request("hidGShosuTanka") & ","
+					End If
+				End If
 			end select	
-
-			If Request("chkGShoNewRyokin") = "" Then
-			    xStr = xStr & "現新料金体系ﾌﾗｸﾞ = 0,"
-			Else
-			    xStr = xStr & "現新料金体系ﾌﾗｸﾞ = " & Request("chkGShoNewRyokin") & ","
-			End If
-			
-			'TODO:新料金体系のON/OFFの活性・非活性について回答出次第、下記更新項目に条件分岐追加予定。
-			xStr = xStr & "現自社管理食材数利用料 = " & Request("hidGShoJishaRiyoryo") & ","
-			xStr = xStr & "現自社管理食材数課金単価 = " & Request("hidGShoJishaKakinTanka") & ","
-			xStr = xStr & "現自社管理食材数上限金額 = " & Request("hidGShoJishaJogenKingaku") & ","
-			xStr = xStr & "現関連付け商品数利用料 = " & Request("hidGShoKanrenRiyoryo") & ","
-			xStr = xStr & "現関連付け商品数課金単価 = " & Request("hidGShoKanrenKakinTanka") & ","
-			xStr = xStr & "現関連付け商品数上限金額 = " & Request("hidGShoKanrenJogenKingaku") & ","
 			
 '2009/04/21:UPD-start by katahira
 '			xStr = xStr & "新課金区分 = '" & Request("selNewKaKbn") & "',"
@@ -4695,47 +4649,40 @@ Dim apintAspitInfoFlg
 				xStr = xStr & Request("hidchkNm4") & "= '" & Request("hidKin4") & "',"
 				xStr = xStr & "新料率 = 0,"				
 				xStr = xStr & "新発注行課金単価 = 0,"			
-				xStr = xStr & "新FAX枚数課金単価 = 0,"	
-				xStr = xStr & "新商品数課金単価 = 0,"
-				'▼Rev 9.12.3	add▼
-				xStr = xStr & "新商品固定金額 = 0,"
-				'▲by Seike		end▲
+				xStr = xStr & "新FAX枚数課金単価 = 0,"
 			case 2'率
 				xStr = xStr & Request("hidchkNm4") & "= 0,"
 				xStr = xStr & "新料率 = " & Request("hidNRyoritu") & ","
 				xStr = xStr & "新発注行課金単価 = 0,"			
-				xStr = xStr & "新FAX枚数課金単価 = 0,"	
-				xStr = xStr & "新商品数課金単価 = 0,"
-				'▼Rev 9.12.3	add▼
-				xStr = xStr & "新商品固定金額 = 0,"
-				'▲by Seike		end▲
+				xStr = xStr & "新FAX枚数課金単価 = 0,"
 			case 3'発注行
 				xStr = xStr & Request("hidchkNm4") & "= 0,"
 				xStr = xStr & "新料率 = 0,"				
 				xStr = xStr & "新発注行課金単価 = " & Request("hidNHatyuTanka") & ","
 				xStr = xStr & "新FAX枚数課金単価 = 0,"
-				xStr = xStr & "新商品数課金単価 = 0,"
-				'▼Rev 9.12.3	add▼
-				xStr = xStr & "新商品固定金額 = 0,"
-				'▲by Seike		end▲
 			case 4'FAX
 				xStr = xStr & Request("hidchkNm4") & "= 0,"
 				xStr = xStr & "新料率 = 0,"				
 				xStr = xStr & "新発注行課金単価 = 0,"			
 				xStr = xStr & "新FAX枚数課金単価 = " & Request("hidNFaxTanka") & ","
-				xStr = xStr & "新商品数課金単価 = 0,"		
-				'▼Rev 9.12.3	add▼
-				xStr = xStr & "新商品固定金額 = 0,"
-				'▲by Seike		end▲
 			case 5'商品数
 				xStr = xStr & Request("hidchkNm4") & "= 0,"
 				xStr = xStr & "新料率 = 0,"				
 				xStr = xStr & "新発注行課金単価 = 0,"	
-				xStr = xStr & "新FAX枚数課金単価 = 0,"							
-				xStr = xStr & "新商品数課金単価 = " & Request("hidNShosuTanka") & ","
+				xStr = xStr & "新FAX枚数課金単価 = 0,"
 				'▼Rev 9.12.3	add▼
 				xStr = xStr & "新商品固定金額 = " & Request("hidNShoKoteiKin") & ","
 				'▲by Seike		end▲
+				If Request("chkNShoNewRyokin") Then
+					xStr = xStr & "新自社管理食材数利用料 = " & Request("hidNShoJishaRiyoryo") & ","
+					xStr = xStr & "新自社管理食材数課金単価 = " & Request("hidNShoJishaKakinTanka") & ","
+					xStr = xStr & "新自社管理食材数上限金額 = " & Request("hidNShoJishaJogenKingaku") & ","
+					xStr = xStr & "新関連付け商品数利用料 = " & Request("hidNShoKanrenRiyoryo") & ","
+					xStr = xStr & "新関連付け商品数課金単価 = " & Request("hidNShoKanrenKakinTanka") & ","
+					xStr = xStr & "新関連付け商品数上限金額 = " & Request("hidNShoKanrenJogenKingaku") & ","
+				Else
+					xStr = xStr & "新商品数課金単価 = " & Request("hidNShosuTanka") & ","
+				End If
 			case else'複合
 				
 				xStr = xStr & Request("hidchkNm4") & "= '" & Request("hidKin4") & "',"
@@ -4757,12 +4704,6 @@ Dim apintAspitInfoFlg
 				else
 					xStr = xStr & "新FAX枚数課金単価 = " & Request("hidNFaxTanka") & ","	
 				end if 
-							
-				if Request("hidNShosuTanka") = "" then
-					xStr = xStr & "新商品数課金単価 = 0,"	
-				else
-					xStr = xStr & "新商品数課金単価 = " & Request("hidNShosuTanka") & ","
-				end if 				
 				'▼Rev 9.12.3	add▼
 				if Request("hidNShoKoteiKin") = "" then
 					xStr = xStr & "新商品固定金額 = 0,"	
@@ -4771,22 +4712,21 @@ Dim apintAspitInfoFlg
 				end if 				
 				'▲by Seike		end▲
 '2009/04/21:UPD-end by katahira					
-
+				If Request("chkNShoNewRyokin") Then
+					xStr = xStr & "新自社管理食材数利用料 = " & Request("hidNShoJishaRiyoryo") & ","
+					xStr = xStr & "新自社管理食材数課金単価 = " & Request("hidNShoJishaKakinTanka") & ","
+					xStr = xStr & "新自社管理食材数上限金額 = " & Request("hidNShoJishaJogenKingaku") & ","
+					xStr = xStr & "新関連付け商品数利用料 = " & Request("hidNShoKanrenRiyoryo") & ","
+					xStr = xStr & "新関連付け商品数課金単価 = " & Request("hidNShoKanrenKakinTanka") & ","
+					xStr = xStr & "新関連付け商品数上限金額 = " & Request("hidNShoKanrenJogenKingaku") & ","
+				Else
+					If Request("hidNShosuTanka") = "" Then
+						xStr = xStr & "新商品数課金単価 = 0,"
+					Else
+						xStr = xStr & "新商品数課金単価 = " & Request("hidNShosuTanka") & ","
+					End If
+				End If
 			end select
-
-			If Request("chkNShoNewRyokin") = "" Then
-			    xStr = xStr & "新新料金体系ﾌﾗｸﾞ = 0,"
-			Else
-			    xStr = xStr & "新新料金体系ﾌﾗｸﾞ = " & Request("chkNShoNewRyokin") & ","
-			End If
-			
-			'TODO:新料金体系のON/OFFの活性・非活性について回答出次第、下記更新項目に条件分岐追加予定。
-			xStr = xStr & "新自社管理食材数利用料 = " & Request("hidNShoJishaRiyoryo") & ","
-			xStr = xStr & "新自社管理食材数課金単価 = " & Request("hidNShoJishaKakinTanka") & ","
-			xStr = xStr & "新自社管理食材数上限金額 = " & Request("hidNShoJishaJogenKingaku") & ","
-			xStr = xStr & "新関連付け商品数利用料 = " & Request("hidNShoKanrenRiyoryo") & ","
-			xStr = xStr & "新関連付け商品数課金単価 = " & Request("hidNShoKanrenKakinTanka") & ","
-			xStr = xStr & "新関連付け商品数上限金額 = " & Request("hidNShoKanrenJogenKingaku") & ","
 		end if
 		if Request("txtNewKakinF") = "" or isnull(Request("txtNewKakinF")) or Request("txtNewKakinF") = "/0/0"then
 			xStr = xStr & "新課金開始日 = '9999/99/99',"
