@@ -793,7 +793,6 @@ function ajDisable(xStrNm)
 //2009/04/21:ADD-start by katahira
 }
 
-// TODO：自社管理食材数・関連付け商品数対応
 function ajIkou()
 {
 <% '新→現 %>
@@ -859,6 +858,24 @@ function ajIkou()
 		frmKakunin.txtGShoKoteiKin.value	= frmKakunin.txtNShoKoteiKin.value
 		frmKakunin.txtNShoKoteiKin.value	= 0
 		//'▲by Seike	end▲
+
+		//新料金体系
+		frmKakunin.chkGShoNewRyokin.checked = frmKakunin.chkNShoNewRyokin.checked
+		frmKakunin.chkNShoNewRyokin.checked = false
+		//自社管理食材数
+		frmKakunin.txtGShoJishaRiyoryo.value = frmKakunin.txtNShoJishaRiyoryo.value
+		frmKakunin.txtNShoJishaRiyoryo.value = 0
+		frmKakunin.txtGShoJishaKakinTanka.value = frmKakunin.txtNShoJishaKakinTanka.value
+		frmKakunin.txtNShoJishaKakinTanka.value = 0
+		frmKakunin.txtGShoJishaJogenKingaku.value = frmKakunin.txtNShoJishaJogenKingaku.value
+		frmKakunin.txtNShoJishaJogenKingaku.value = 0
+		//関連付け商品数
+		frmKakunin.txtGShoKanrenRiyoryo.value = frmKakunin.txtNShoKanrenRiyoryo.value
+		frmKakunin.txtNShoKanrenRiyoryo.value = 0
+		frmKakunin.txtGShoKanrenKakinTanka.value = frmKakunin.txtNShoKanrenKakinTanka.value
+		frmKakunin.txtNShoKanrenKakinTanka.value = 0
+		frmKakunin.txtGShoKanrenJogenKingaku.value = frmKakunin.txtNShoKanrenJogenKingaku.value
+		frmKakunin.txtNShoKanrenJogenKingaku.value = 0
 		
 	//2009/04/21:UPD-start by katahira
 	<%	End if%>	
