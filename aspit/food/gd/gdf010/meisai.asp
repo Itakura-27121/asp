@@ -661,7 +661,8 @@ function ajDisable(xStrNm)
 			//'▲by Seike	end▲
 			frmKakunin.txtGFaxTanka.focus();
 			break;
-		}		
+		}
+		afDisabledJishaKanren(frmKakunin.chkGShoNewRyokin.checked, xStrNm);
 	}else{
 		switch (frmKakunin.selNewKaKbn.value){
 		case "1":
@@ -840,6 +841,7 @@ function ajDisable(xStrNm)
 			frmKakunin.txtNFaxTanka.focus();
 			break;
 		}		
+		afDisabledJishaKanren(frmKakunin.chkNShoNewRyokin.checked, xStrNm);
 	}
 
 //2009/04/21:ADD-start by katahira
@@ -1261,6 +1263,106 @@ function afChkDate(apCtlNmY,apCtlNmM,apCtlNmD,agstrMsg,apFlg)
 		if (apCtlNmY.value.length!=4){alert("4桁で入力してください");apCtlNmY.focus();return false;}	
 		if (csFuncChkDate(apCtlNmY,apCtlNmM,apCtlNmD)==false){apCtlNmM.focus();return false;}
 	}
+}
+
+//自社管理食材数・関連付け商品数項目 非活性制御
+function afDisabledJishaKanren(xIsCheckNewRyokin, xIsOldNew){
+    let xSelGenKaKbn;
+    if (xIsOldNew === 1) {
+        xSelGenKaKbn = frmKakunin.selNewKaKbn.value;
+    } else {
+        xSelGenKaKbn = frmKakunin.selGenKaKbn.value;
+    }
+    switch (xSelGenKaKbn) {
+        case "5": //変動（商品数）
+        case "6": //複合
+            if (xIsOldNew === 1) {
+                //新旧判定
+                if (xIsCheckNewRyokin) {
+                    //新料金体系ONの場合
+                    frmKakunin.txtNShosuTanka.disabled=true;
+                    frmKakunin.txtNShoKagenKin.disabled=true;
+                    frmKakunin.txtNShoJogenKin.disabled=true;
+                    frmKakunin.txtNShoJishaRiyoryo.disabled=false;
+                    frmKakunin.txtNShoJishaKakinTanka.disabled=false;
+                    frmKakunin.txtNShoJishaJogenKingaku.disabled=false;
+                    frmKakunin.txtNShoKanrenRiyoryo.disabled=false;
+                    frmKakunin.txtNShoKanrenKakinTanka.disabled=false;
+                    frmKakunin.txtNShoKanrenJogenKingaku.disabled=false;
+                } else {
+                    frmKakunin.txtNShosuTanka.disabled=false;
+                    frmKakunin.txtNShoKagenKin.disabled=false;
+                    frmKakunin.txtNShoJogenKin.disabled=false;
+                    frmKakunin.txtNShoJishaRiyoryo.disabled=true;
+                    frmKakunin.txtNShoJishaKakinTanka.disabled=true;
+                    frmKakunin.txtNShoJishaJogenKingaku.disabled=true;
+                    frmKakunin.txtNShoKanrenRiyoryo.disabled=true;
+                    frmKakunin.txtNShoKanrenKakinTanka.disabled=true;
+                    frmKakunin.txtNShoKanrenJogenKingaku.disabled=true;
+                }
+            } else {
+                if (frmKakunin.chkGShoNewRyokin.checked) {
+                    frmKakunin.txtGShosuTanka.disabled=true;
+                    frmKakunin.txtGShoKagenKin.disabled=true;
+                    frmKakunin.txtGShoJogenKin.disabled=true;
+                    frmKakunin.txtGShoJishaRiyoryo.disabled=false;
+                    frmKakunin.txtGShoJishaKakinTanka.disabled=false;
+                    frmKakunin.txtGShoJishaJogenKingaku.disabled=false;
+                    frmKakunin.txtGShoKanrenRiyoryo.disabled=false;
+                    frmKakunin.txtGShoKanrenKakinTanka.disabled=false;
+                    frmKakunin.txtGShoKanrenJogenKingaku.disabled=false;
+                } else {
+                    frmKakunin.txtGShosuTanka.disabled=false;
+                    frmKakunin.txtGShoKagenKin.disabled=false;
+                    frmKakunin.txtGShoJogenKin.disabled=false;
+                    frmKakunin.txtGShoJishaRiyoryo.disabled=true;
+                    frmKakunin.txtGShoJishaKakinTanka.disabled=true;
+                    frmKakunin.txtGShoJishaJogenKingaku.disabled=true;
+                    frmKakunin.txtGShoKanrenRiyoryo.disabled=true;
+                    frmKakunin.txtGShoKanrenKakinTanka.disabled=true;
+                    frmKakunin.txtGShoKanrenJogenKingaku.disabled=true;
+                }
+            }    
+            break;
+        default:
+            if (xIsOldNew === 1) {
+                //新旧判定
+                if (xIsCheckNewRyokin) {
+                    //新料金体系ONの場合
+                    frmKakunin.txtNShosuTanka.disabled=true;
+                    frmKakunin.txtNShoKagenKin.disabled=true;
+                    frmKakunin.txtNShoJogenKin.disabled=true;
+                } else {
+                    frmKakunin.txtNShosuTanka.disabled=true;
+                    frmKakunin.txtNShoKagenKin.disabled=false;
+                    frmKakunin.txtNShoJogenKin.disabled=false;
+                }
+                frmKakunin.txtNShoJishaRiyoryo.disabled=true;
+                frmKakunin.txtNShoJishaKakinTanka.disabled=true;
+                frmKakunin.txtNShoJishaJogenKingaku.disabled=true;
+                frmKakunin.txtNShoKanrenRiyoryo.disabled=true;
+                frmKakunin.txtNShoKanrenKakinTanka.disabled=true;
+                frmKakunin.txtNShoKanrenJogenKingaku.disabled=true;
+            } else {
+                if (xIsCheckNewRyokin) {
+                    //新料金体系ONの場合
+                    frmKakunin.txtGShosuTanka.disabled=true;
+                    frmKakunin.txtGShoKagenKin.disabled=true;
+                    frmKakunin.txtGShoJogenKin.disabled=true;
+                } else {
+                    frmKakunin.txtGShosuTanka.disabled=true;
+                    frmKakunin.txtGShoKagenKin.disabled=false;
+                    frmKakunin.txtGShoJogenKin.disabled=false;
+                }
+                frmKakunin.txtGShoJishaRiyoryo.disabled=true;
+                frmKakunin.txtGShoJishaKakinTanka.disabled=true;
+                frmKakunin.txtGShoJishaJogenKingaku.disabled=true;
+                frmKakunin.txtGShoKanrenRiyoryo.disabled=true;
+                frmKakunin.txtGShoKanrenKakinTanka.disabled=true;
+                frmKakunin.txtGShoKanrenJogenKingaku.disabled=true;
+            }
+            break;
+    }
 }
 
 //自社管理食材数・関連付け商品数項目の整合性チェック
@@ -3718,7 +3820,7 @@ function asWebSeikyuMailDisable() {
 		<tr>
 		    <td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">新料金体系</font></td>
 		    <td colspan="" width="" nowrap bgcolor="<%= GD_TABLE_FIELD %>">
-		        <input type="checkbox" name="chkGShoNewRyokin" value="1" <%If agblnGShoNewRyokin Then Response.Write("checked")%>>
+		        <input type="checkbox" name="chkGShoNewRyokin" value="1" <%If agblnGShoNewRyokin Then Response.Write("checked")%> onchange='afDisabledJishaKanren(this.checked, 0);'>
 		    </td>
 		</tr>
 		<tr><td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">システム利用料</font></td>
@@ -3803,7 +3905,7 @@ function asWebSeikyuMailDisable() {
 		<tr>
 		    <td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">新料金体系</font></td>
 		    <td colspan="" width="" nowrap bgcolor="<%= GD_TABLE_FIELD %>">
-		        <input type="checkbox" name="chkNShoNewRyokin" value="1" <%If agblnNShoNewRyokin Then Response.Write("checked")%>>
+		        <input type="checkbox" name="chkNShoNewRyokin" value="1" <%If agblnNShoNewRyokin Then Response.Write("checked")%> onchange='afDisabledJishaKanren(this.checked, 1);'>
 		    </td>
 		</tr>
 		<tr><td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">システム利用料</font></td>
