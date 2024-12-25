@@ -1114,13 +1114,15 @@ Dim xStrMessage
         'ｽﾄｱﾄﾞ名を設定
         .CommandText = "PJ_電子帳簿データ_納品明細書_仕入先"
         'ﾊﾟﾗﾒｰﾀ設定
-        .Parameters.Append .CreateParameter("R_value",3,4)                         '戻り値
-        .Parameters.Append .CreateParameter("createDateTime",200,1,19,xSysDate)    '作成日時
-        .Parameters.Append .CreateParameter("userID",200,1,8,apstrLogonUserId)     'ﾕｰｻﾞID
-        .Parameters.Append .CreateParameter("subQuery",200,1,400,vSubQuery)        'サブクエリ
-        .Parameters.Append .CreateParameter("getTable",3,1,,xTableFlg)             '取得テーブル（0:S_売上伝票、1:S_入出荷予定伝票）
+        .Parameters.Append .CreateParameter("R_value",3,4)                              '戻り値
+        .Parameters.Append .CreateParameter("createDateTime",200,1,19,xSysDate)         '作成日時
+        .Parameters.Append .CreateParameter("userID",200,1,8,apstrLogonUserId)          'ﾕｰｻﾞID 
+        .Parameters.Append .CreateParameter("subQuery",200,1,400,vSubQuery)             'サブクエリ
+        .Parameters.Append .CreateParameter("getTable",3,1,,xTableFlg)                  '取得テーブル（0:S_売上伝票、1:S_入出荷予定伝票）
+        .Parameters.Append .CreateParameter("uriageDateTo",200,1,19,xstrUriagebi_To)    '売上日（To）　検索条件
+
     
-    xStrMessage = " '" &xSysDate & "'  '" & apstrLogonUserId & "'  '" & vSubQuery & "'  '" & xTableFlg & "'"
+    xStrMessage = " '" &xSysDate & "'  '" & apstrLogonUserId & "'  '" & vSubQuery & "'  '" & xTableFlg & "'  '" & xstrUriagebi_To & "'"
     call csOutputLogTxt("PJ_電子帳簿データ_納品明細書_仕入先",xStrMessage, "Debug","TJR080")
 
         '実行
