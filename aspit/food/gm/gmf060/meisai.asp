@@ -775,16 +775,14 @@ Dim xJissekiKakuninDate
 	select case cfGetSearchData(xSql,xTemp,true)
     Case SQL_SUCCESS
             apblnKintaiJissekiFlg = true
-            afChkKintaiJissekiData = true
 	Case SQL_DATA_NONE
             apblnKintaiJissekiFlg = false
-            afChkKintaiJissekiData =true
 	Case Else
 	'DbƒGƒ‰[Žžˆ—
 		Call csOutputLogTxt(err.number, "afChkKintaiJissekiData(meisai.asp):" & err.Description & "ySQLz" & xSql, "Error","gmf060")
 		Exit function
 	End Select
-
+    afChkKintaiJissekiData = true
 end function
 %>
 
