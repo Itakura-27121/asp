@@ -781,6 +781,7 @@ function ajIkou()
 
 		//V—¿‹à‘ÌŒn
 		frmPopKakunin.chkGShoNewRyokin.checked = frmPopKakunin.chkNShoNewRyokin.checked
+		frmPopKakunin.chkNShoNewRyokin.checked = false
 		//©ĞŠÇ—HŞ”
 		frmPopKakunin.txtGShoJishaRiyoryo.value = frmPopKakunin.txtNShoJishaRiyoryo.value
 		frmPopKakunin.txtNShoJishaRiyoryo.value = 0
