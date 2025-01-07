@@ -135,6 +135,11 @@ Sub asMain()
                     End If
                 End If
             End If
+
+            aplngAfterFcOwnerCd = Request("selOwner")			'FCｵｰﾅｰ
+	        if aplngAfterFcOwnerCd = "NOSELECT" or aplngAfterFcOwnerCd = "" then
+		      aplngAfterFcOwnerCd = 0
+	        end if
            
             '変更前後勤怠締年月度確認
             If aplngBeforeFcOwnerCd <> aplngAfterFcOwnerCd then
@@ -595,11 +600,6 @@ Dim xCntShimeData
 Dim xShimeData()
 
 	afChkKintaishimeData = false
-
-    aplngAfterFcOwnerCd = Request("selOwner")			'FCｵｰﾅｰ
-	if aplngAfterFcOwnerCd = "NOSELECT" or aplngAfterFcOwnerCd = "" then
-		aplngAfterFcOwnerCd = 0
-	end if
 		
 	for xIdx = 0 to 1 '0：変更前、1変更後
 		'更新前データチェック
