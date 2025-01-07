@@ -621,21 +621,21 @@ Dim xShimeData()
 						if xIdx = 0 then
 							'0：変更前
 			                xNengatsudoBeforeUpdateShain = xShimeData(1,0)
-			                xNengatsudoBeforeUpdatePA = ""
+			                xNengatsudoBeforeUpdatePA = "勤怠締実績なし"
 			            else
 							'1：変更後
 			                xNengatsudoAfterUpdateShain = xShimeData(1,0)
-			                xNengatsudoAfterUpdatePA = ""
+			                xNengatsudoAfterUpdatePA = "勤怠締実績なし"
 			            end if
                     else
                         '従業員区分<>0(PA/Aの場合)
 						if xIdx = 0 then
 							'0：変更前
-			                xNengatsudoBeforeUpdateShain = ""
+			                xNengatsudoBeforeUpdateShain = "勤怠締実績なし"
 			                xNengatsudoBeforeUpdatePA = xShimeData(1,0)
 			            else
 							'1：変更後
-			                xNengatsudoAfterUpdateShain = ""
+			                xNengatsudoAfterUpdateShain = "勤怠締実績なし"
 			                xNengatsudoAfterUpdatePA = xShimeData(1,0)
 			            end if
 		            end if
