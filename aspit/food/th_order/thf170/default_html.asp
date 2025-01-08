@@ -10,6 +10,7 @@ Sub asCreateHtml_Default()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 14. 5.14 新規作成 by安田
+'*              : Rev 25.1.8   help-13056 「マルチ発注入力」の画面崩れ確認依頼 by吉村
 '************************************************************************
 Dim xDivHeaderWidth
 Dim xDivCommandClass
@@ -38,7 +39,7 @@ Dim xDivCommandClass
 Call csIncludeCommonCssHtmlHeader()
 %>
 <link rel="StyleSheet" type="text/css" href="<%= TH_CSS %>">
-<link rel="StyleSheet" type="text/css" href="../thf170/program.css?20140401a">
+<link rel="StyleSheet" type="text/css" href="../thf170/program.css?Rev=25.1.8">
 <title><%= P_CON_TITLE_BROWSER%></title>
 </head>
 <body>
