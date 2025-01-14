@@ -17,6 +17,7 @@ Response.Clear()
 '*  更新履歴    : Rev 17.1.11 廃棄率・振替単価を金額に加味するための処理を追加・新規作成 by 吉村
 '*              : Rev 24.4.19  V2A9-513 レシピマスタ原価の税込み表示対応 (s-1202) by 伊藤
 '*              : Rev 24.8.9   V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
+'*              : Rev 25.1.14  help-13117 レシピ単価について by 廣瀬
 '************************************************************************
     Dim aplngKigyoCd        '企業CD
     Dim aplngGyotaiCd       '業態CD
@@ -276,6 +277,7 @@ Function afGetHanseihinTanka()
 '*  備考        :
 '*  更新履歴    : Rev 17.1.11 廃棄率・振替単価を金額に加味するための処理を追加・新規作成 by 吉村
 '*              : Rev 24.8.9   V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
+'*              : Rev 25.1.14  help-13117 レシピ単価について by 廣瀬
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -289,7 +291,7 @@ Function afGetHanseihinTanka()
     '売価を求めるサブクエリ…VB.Netの「Recipe_Rev」の「ControlWKGenkaUpdateTarget.vb」の「UpdateHanseihinGenka」のＳＱＬを参考
     '（SUM((基本売価 * 振替単価乗算係数 + 振替単価加算係数) * 食材利用量)/調理倍率…みたいな式。食材利用量で既にレシピ中の調理倍率と廃棄率加味）
     xSql = xSql & "SELECT"
-    xSql = xSql & " ISNULL((CASE WHEN 計算対象.[半製品企業食材CD] IS NULL "
+    xSql = xSql & " ISNULL(((CASE WHEN 計算対象.[半製品企業食材CD] IS NULL "
     xSql = xSql & "              THEN CASE WHEN 計算対象.[新半製品開始日] <= ? THEN 計算対象.[新半製品原価] ELSE 計算対象.[半製品原価] END"
     Call xParameterList.AddVarchar(apstrTargetDate, 10)   '新半製品開始日
     xSql = xSql & "              ELSE SUM("
@@ -298,7 +300,7 @@ Function afGetHanseihinTanka()
     xSql = xSql & "                            THEN 計算対象.[基本売価] - dbo.fn_金額計算_単価消費税取得(計算対象.[基本売価],計算対象.[消費税率区分],計算対象.[消費税区分],1)"
     xSql = xSql & "                            ELSE 計算対象.[基本売価] "
     xSql = xSql & "                       END) "
-    xSql = xSql & "              END) * 計算対象.計算用単価1 + 計算対象.計算用単価2 / NULLIF(計算対象.[調理倍率], 0)"
+    xSql = xSql & "              END) * 計算対象.計算用単価1 + 計算対象.計算用単価2) / NULLIF(計算対象.[調理倍率], 0)"
     xSql = xSql & " ,0) AS 売価 "
     xSql = xSql & " FROM "
     xSql = xSql & " (SELECT "
