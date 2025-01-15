@@ -181,28 +181,22 @@ Sub asAjaxMain()
         ' 検索結果を全てワークテーブルに登録
         '--------------------------------------------------------
         If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
-            If afExistsDensiChobo() And apRequestDataMap.GetStr("hid1DenpyoHyoji") = "1" Then
-                ' 電子帳簿データ_納品明細書にデータが存在する場合、かつ、「１伝票を表示する」押下の場合
-                ' S_電子帳簿データ_納品明細書_企業から軽減税率対応後の発行済み伝票データ取得
-                If Not afInsertWork_MeisaiSearch_DeshiChobo() Then
-                    Exit Sub
-                End If
-            Else
-                If Not afInsertWork_MeisaiSearch(0) Then
-                    Exit Sub
-                End If
+            ' S_電子帳簿データ_納品明細書_企業から伝票データ取得
+            If Not afInsertWork_MeisaiSearch_DeshiChobo() Then
+                Exit Sub
+            End If
+            ' S_仕入伝票から伝票データ取得
+            If Not afInsertWork_MeisaiSearch() Then
+                Exit Sub
             End If
         Else
-            If afExistsDensiChobo() And apRequestDataMap.GetStr("hid1DenpyoHyoji") = "1" Then
-                ' 電子帳簿データ_納品明細書にデータが存在する場合、かつ、「１伝票を表示する」押下の場合
-                ' S_電子帳簿データ_納品明細書_企業から軽減税率対応後の発行済み伝票データ取得
-                If Not afInsertWork4Denpyo_MeisaiSearch_DeshiChobo() Then
-                    Exit Sub
-                End If
-            Else
-                If Not afInsertWork4Denpyo_MeisaiSearch(0) Then
-                    Exit Sub
-                End If
+            ' S_電子帳簿データ_納品明細書_企業から伝票データ取得
+            If Not afInsertWork4Denpyo_MeisaiSearch_DeshiChobo() Then
+                Exit Sub
+            End If
+            ' S_仕入伝票から伝票データ取得
+            If Not afInsertWork4Denpyo_MeisaiSearch() Then
+                Exit Sub
             End If
         End If
         
@@ -282,27 +276,6 @@ Sub asAjaxMain()
             Exit Sub
         End Select
     Next
-    
-    
-    If apstrIsDensiChoboNouhin Then
-        ' 納品明細書の電子帳簿保存を利用する企業の場合
-        For xTargetTable = apPdfOutputLoopFrom To apPdfOutputLoopTo
-            Dim xSubQuery
-            xTable = afGetShoriTargetTableName(xTargetTable)
-            '--------------------------------------------------------
-            ' PS_電子帳簿データ_納品明細書_企業 呼び出し
-            ' ・伝票実績データを電子帳簿データに保存
-            '--------------------------------------------------------
-            If xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Or xTargetTable = P_CON_SHORI_TARGET_TABLE_4DENPYO Then
-                ' サブクエリを作成
-                xSubQuery = afGetSubQuery_ForPrc(xTable)
-                ' ストアドプロシージャ実行
-                If Not afExecProcedure(xSubQuery) Then
-                    Exit Sub
-                End If
-            End If
-        Next
-    End If
 
     For xTargetTable = apPdfOutputLoopFrom To apPdfOutputLoopTo
         Dim xSvfAddName
@@ -334,11 +307,32 @@ Sub asAjaxMain()
         aplngResultCode = G_CON_RESULT_CODE_REPORT_SERVER_ERROR
         Call csInsErrRepLog(err.Description,err.number)
         Call csInsErrLog(1,err.Description)
+        Exit Sub
     Else
         '正常終了
         If Not afUpdateDenpyoHakkoKubun_Preview() Then
             Exit Sub
         End If
+    End If
+    
+    If apstrIsDensiChoboNouhin Then
+        ' 納品明細書の電子帳簿保存を利用する企業の場合
+        For xTargetTable = apPdfOutputLoopFrom To apPdfOutputLoopTo
+            Dim xSubQuery
+            xTable = afGetShoriTargetTableName(xTargetTable)
+            '--------------------------------------------------------
+            ' PS_電子帳簿データ_納品明細書_企業 呼び出し
+            ' ・伝票実績データを電子帳簿データに保存
+            '--------------------------------------------------------
+            If xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Or xTargetTable = P_CON_SHORI_TARGET_TABLE_4DENPYO Then
+                ' サブクエリを作成
+                xSubQuery = afGetSubQuery_ForPrc(xTable)
+                ' ストアドプロシージャ実行
+                If Not afExecProcedure(xSubQuery) Then
+                    Exit Sub
+                End If
+            End If
+        Next
     End If
     
 End Sub
@@ -517,7 +511,7 @@ Dim xStrMessage
             xErrorCd = .Parameters("R_Value").Value
         End If
         If xErrorCd <> 0 Then
-            apstrMessage = MSG_ERR001
+            aplngResultCode = G_CON_RESULT_CODE_PROCEDURE_ERROR
             Call csInsErrLog(1,err.Description)
             Set apobjCommand = Nothing
             afExecProcedure = False
@@ -611,6 +605,7 @@ Sub asCreateJSON_Preview()
         '"検索データはありませんでした。"
         xMessage = MSG_INF007
     Case G_CON_RESULT_CODE_REPORT_SERVER_ERROR
+    Case G_CON_RESULT_CODE_PROCEDURE_ERROR
         '"エラー: ReportServer() の実行に失敗しました。 レポートを作成できません。<br>詳細は、サーバーのアプリケーションイベントログを確認してください。"
         xMessage = MSG_ERR055
     Case G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
