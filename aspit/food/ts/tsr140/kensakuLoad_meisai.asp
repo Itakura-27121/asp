@@ -186,36 +186,22 @@ Sub asAjaxMain()
         ' 検索結果を全てワークテーブルに登録
         '--------------------------------------------------------
         If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
-            If afExistsDensiChobo() Then
-                ' 電子帳簿データ_納品明細書にデータが存在する場合
-                ' S_仕入伝票から軽減税率前の伝票、軽減税率対応後の未発行伝票データ取得
-                If Not afInsertWork_MeisaiSearch(1) Then
-                    Exit Sub
-                End If
-                ' S_電子帳簿データ_納品明細書_企業から軽減税率対応後の発行済み伝票データ取得
-                If Not afInsertWork_MeisaiSearch_DeshiChobo() Then
-                    Exit Sub
-                End If
-            Else
-                If Not afInsertWork_MeisaiSearch(0) Then
-                    Exit Sub
-                End If
+            ' S_電子帳簿データ_納品明細書_企業から伝票データ取得
+            If Not afInsertWork_MeisaiSearch_DeshiChobo() Then
+                Exit Sub
+            End If
+            ' S_仕入伝票から伝票データ取得
+            If Not afInsertWork_MeisaiSearch() Then
+                Exit Sub
             End If
         Else
-            If afExistsDensiChobo() Then
-                ' 電子帳簿データ_納品明細書にデータが存在する場合
-                ' S_仕入伝票から軽減税率前の伝票、軽減税率対応後の未発行伝票データ取得
-                If Not afInsertWork4Denpyo_MeisaiSearch(1) Then
-                    Exit Sub
-                End If
-                ' S_電子帳簿データ_納品明細書_企業から軽減税率対応後の発行済み伝票データ取得
-                If Not afInsertWork4Denpyo_MeisaiSearch_DeshiChobo() Then
-                    Exit Sub
-                End If
-            Else
-                If Not afInsertWork4Denpyo_MeisaiSearch(0) Then
-                    Exit Sub
-                End If
+           ' S_電子帳簿データ_納品明細書_企業から伝票データ取得
+            If Not afInsertWork4Denpyo_MeisaiSearch_DeshiChobo() Then
+                Exit Sub
+            End If
+            ' S_仕入伝票から伝票データ取得
+            If Not afInsertWork4Denpyo_MeisaiSearch() Then
+                Exit Sub
             End If
         End If
 
