@@ -582,7 +582,11 @@ On Error Resume Next
     Case 1
         xSql = xSql & ",[消費税計算単位] = 3 "
     Case 4
-        xSql = xSql & ",[消費税計算単位] = 4 "
+        if(apstrSeikyuSystemSyutsuryokuKubun = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_D ) then
+          xSql = xSql & ",[消費税計算単位] = 1 "
+        else
+          xSql = xSql & ",[消費税計算単位] = 2 "
+        end if
     Case Else
         xSql = xSql & ",[消費税計算単位] = 2 "
     End Select
