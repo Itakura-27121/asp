@@ -511,7 +511,7 @@ Dim xStrMessage
             xErrorCd = .Parameters("R_Value").Value
         End If
         If xErrorCd <> 0 Then
-            aplngResultCode = G_CON_RESULT_CODE_PROCEDURE_ERROR
+            aplngResultCode = P_CON_RESULT_CODE_PROCEDURE_ERROR
             Call csInsErrLog(1,err.Description)
             Set apobjCommand = Nothing
             afExecProcedure = False
@@ -605,7 +605,9 @@ Sub asCreateJSON_Preview()
         '"検索データはありませんでした。"
         xMessage = MSG_INF007
     Case G_CON_RESULT_CODE_REPORT_SERVER_ERROR
-    Case G_CON_RESULT_CODE_PROCEDURE_ERROR
+        '"エラー: ReportServer() の実行に失敗しました。 レポートを作成できません。<br>詳細は、サーバーのアプリケーションイベントログを確認してください。"
+        xMessage = MSG_ERR055
+    Case P_CON_RESULT_CODE_PROCEDURE_ERROR
         '"エラー: ReportServer() の実行に失敗しました。 レポートを作成できません。<br>詳細は、サーバーのアプリケーションイベントログを確認してください。"
         xMessage = MSG_ERR055
     Case G_CON_RESULT_CODE_NG_RETRY_POSSIBLE

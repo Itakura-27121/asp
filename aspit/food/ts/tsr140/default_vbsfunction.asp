@@ -655,6 +655,7 @@ Function afInsertWork_MeisaiSearch_DeshiChobo()
             Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_MeisaiSearch_DeshiChobo(kensakuLoad_meisai.asp)")
             Select Case xDBResult.Code
             Case SQL_SUCCESS
+                aplngInsertCount = xDBResult.RecordCnt
                 afInsertWork_MeisaiSearch_DeshiChobo = True
             Case Else
                 'SQL_NG
@@ -1143,8 +1144,15 @@ Function afInsertWork_MeisaiSearch()
         Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_MeisaiSearch(kensakuLoad_meisai.asp)")
         Select Case xDBResult.Code
         Case SQL_SUCCESS
-            If xDBResult.RecordCnt = 0 And xTargetTable = P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE Then 
-                '[SVS_”[•i–¾×‘]‚Ö‚Ì“o˜^”‚ª0‚Ìê‡A“o˜^‘ÎÛƒe[ƒuƒ‹‚ğ[SVS_”[•i–¾×‘k]‚Ì‚İ‚ÉƒŠƒZƒbƒg
+            If xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Then
+                '[SVS_”[•i–¾×‘k]‚Ì“o˜^‚Ìê‡A“dq’ •ëƒf[ƒ^‚Ì“o˜^”‚Æ‡Z
+                aplngInsertCount = aplngInsertCount + xDBResult.RecordCnt
+            Else
+                '[SVS_”[•i–¾×‘]‚Ì“o˜^‚Ìê‡Ad“ü“`•[‚©‚ç‚Ì“o˜^”
+                aplngInsertCount = xDBResult.RecordCnt
+            End If
+            If aplngInsertCount = 0 Then 
+                '“o˜^”‚ª0‚Ìê‡A“o˜^‘ÎÛƒe[ƒuƒ‹‚ğƒŠƒZƒbƒg
                 Call asSetShiirebiSearchMode(xTargetTable)
             End If
             afInsertWork_MeisaiSearch = True
@@ -1589,6 +1597,7 @@ Function afInsertWork4Denpyo_MeisaiSearch_DeshiChobo()
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork4Denpyo_MeisaiSearch_DeshiChobo(kensakuLoad_meisai.asp)")
     Select Case xDBResult.Code
     Case SQL_SUCCESS
+        aplngInsertCount = xDBResult.RecordCnt
         afInsertWork4Denpyo_MeisaiSearch_DeshiChobo = True
     Case Else
         'SQL_NG
@@ -2041,7 +2050,10 @@ Function afInsertWork4Denpyo_MeisaiSearch()
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork4Denpyo_MeisaiSearch(kensakuLoad_meisai.asp)")
     Select Case xDBResult.Code
     Case SQL_SUCCESS
-        'ˆê——(6s–¾×~4“`•[)‚Ìê‡A“o˜^‘ÎÛƒe[ƒuƒ‹‚Í[SVS_”[•i–¾×‘4“`•[k]‚Ì‚İ‚Ì‚½‚ßƒe[ƒuƒ‹ƒŠƒZƒbƒg•s—v
+        aplngInsertCount = aplngInsertCount + xDBResult.RecordCnt
+        If aplngInsertCount = 0 Then
+            Call asSetShiirebiSearchMode(P_CON_SHORI_TARGET_TABLE_4DENPYO)
+        End If
         afInsertWork4Denpyo_MeisaiSearch = True
     Case Else
         'SQL_NG
