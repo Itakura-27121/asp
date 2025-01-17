@@ -80,6 +80,9 @@ Const P_CON_RESULT_CODE_TENPO_MASTER_NONE           = 102       '“X•Üƒ}ƒXƒ^‚ª“o˜
 Const P_CON_RESULT_CODE_SHIIRESAKI_MASTER_NONE      = 103       'Žd“üæƒ}ƒXƒ^‚ª“o˜^‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB
 Const P_CON_RESULT_CODE_SANSHOUKIKAN_GAI            = 104       'ŽQÆŠúŠÔŠO‚Å‚·B<br>yyyy/mm/ddˆÈ~‚Ìƒf[ƒ^‚ªŽQÆ‰Â”\‚Å‚·B
 Const P_CON_RESULT_CODE_KIGYO_REVISION              = 105       'Šé‹ÆC³ƒ}ƒXƒ^‚ª“o˜^‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB
+    
+'yƒGƒ‰[ƒR[ƒhz
+Const P_CON_RESULT_CODE_PROCEDURE_ERROR             = 5         'ƒvƒƒV[ƒWƒƒŽÀsƒGƒ‰[
 
 'y‹æ•ª’lz
 Const P_CON_SEISIKI_MEISHO     = 1  '³Ž®–¼Ì 

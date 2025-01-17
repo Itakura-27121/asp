@@ -113,4 +113,7 @@ Dim bHeaderAdded                   'SendHTMLHeader“à‚ÅŽg—p‚·‚éƒOƒ[ƒoƒ‹•Ï”i¦
 Dim apstrPdfType                   '"sample_1":c‚Ì’ •[A"sample_2":‰¡‚Ì’ •[
 Dim apstrPdfName(2)                'PDFƒtƒ@ƒCƒ‹–¼
 
+'y“o˜^“`•[”Šm”F—pz
+Dim aplngInsertCount               'SVS_”[•i–¾×‘ESVS_”[•i–¾×‘k‚Ö‚Ì“o˜^“`•[”
+
 %>
