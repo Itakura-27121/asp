@@ -577,11 +577,11 @@ On Error Resume Next
     End Select
     xSql = xSql & ",[消費税端数処理区分] =" & (apintShohizeiHasuShoriKubun + 1)
     Select Case apintShohizeiKeisanKubun
-    Case 0
+    Case P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO
         xSql = xSql & ",[消費税計算単位] = 1 "
-    Case 1
+    Case P_CON_SHOHIZEI_KEISAN_KUBUN_DENPYO
         xSql = xSql & ",[消費税計算単位] = 3 "
-    Case 4
+    Case P_CON_SHOHIZEI_KEISAN_KUBUN_EIGYOUSYO
         if(apstrSeikyuSystemSyutsuryokuKubun = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_D ) then
           xSql = xSql & ",[消費税計算単位] = 1 "
         else
