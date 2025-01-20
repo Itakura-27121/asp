@@ -61,6 +61,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 23.3.31  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '*              : Rev 23.8.8  【保守対応】V2A9-872 発注入力　タイムアウトエラー（help-9959） by 松尾
 '*              : Rev 23.11.7  V2A9-450 レスポンス向上対応 第2フェーズ（s-1208） by 阿部
+'*              : Rev 25.1.20   V2A9-1183 発注入力（発注支援）検索エラーレスポンス対応 (help-13160) by tamura
 '************************************************************************
 	'■変数宣言
 	Dim apProcessingResult	                                    '処理結果(P_CON_AJAX_RESULT_～～が格納される)
@@ -2551,6 +2552,7 @@ Function afUpdateHatchuSupportColumn()
 '*              : Rev 19.6.18  No.19_007 イートアンド新受発注対応 by 松尾
 '*              : Rev 21.8.5   No.253 SESSIONID削除 AspitID追加 by 横尾  
 '*              : Rev 23.3.3   V2A9-447 発注支援システムにおける発注入力自動更新機能（s-1204） by 吉村
+'*              : Rev 25.1.20   V2A9-1183 発注入力（発注支援）検索エラーレスポンス対応 (help-13160) by tamura
 '************************************************************************
     Dim xSql
     Dim xTempCnt
@@ -2859,7 +2861,7 @@ Function afUpdateHatchuSupportColumn()
     Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)         '店舗CD
     Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0)         '部門CD
     Call xParameterList.AddVarchar(xHatchuSoteibi, 10)                  '発注想定日
-    xSql = xSql & "          LEFT JOIN (SELECT HF.[企業CD] "
+    xSql = xSql & "          LEFT HASH JOIN (SELECT HF.[企業CD] "
     xSql = xSql & "                           ,HF.[店舗CD] "
     xSql = xSql & "                           ,HF.[部門CD] "
     xSql = xSql & "                           ,MF.[企業食材CD] "
@@ -2892,7 +2894,7 @@ Function afUpdateHatchuSupportColumn()
     If apintHacchuSupportUriageShukkoMishoriKamiKubun = 1 Then
         '発注支援売上出庫未処理加味する
         '・メニュー別売上数×レシピ展開数
-        xSql = xSql & " LEFT JOIN ("
+        xSql = xSql & " LEFT HASH JOIN ("
         xSql = xSql & "     SELECT "
         xSql = xSql & "      [A_日別ﾒﾆｭｰF].[企業CD]"
         xSql = xSql & "     ,[A_日別ﾒﾆｭｰF].[店舗CD]"
@@ -2928,7 +2930,7 @@ Function afUpdateHatchuSupportColumn()
         xSql = xSql & " AND wk_売上出庫未処理.[店舗CD]     = [G_在庫F].[店舗CD] "
         xSql = xSql & " AND wk_売上出庫未処理.[企業食材CD] = [G_在庫F].[企業食材CD] "
         '・速報メニュー別売上数×レシピ展開数 (※該当日の通常売上がない場合のみ)
-        xSql = xSql & " LEFT JOIN ("
+        xSql = xSql & " LEFT HASH JOIN ("
         xSql = xSql & "     SELECT "
         xSql = xSql & "      [A_速報_日別ﾒﾆｭｰF].[企業CD]"
         xSql = xSql & "     ,[A_速報_日別ﾒﾆｭｰF].[店舗CD]"
