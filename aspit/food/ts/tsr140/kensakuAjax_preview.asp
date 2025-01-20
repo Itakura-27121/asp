@@ -608,8 +608,8 @@ Sub asCreateJSON_Preview()
         '"エラー: ReportServer() の実行に失敗しました。 レポートを作成できません。<br>詳細は、サーバーのアプリケーションイベントログを確認してください。"
         xMessage = MSG_ERR055
     Case P_CON_RESULT_CODE_PROCEDURE_ERROR
-        '"エラー: ReportServer() の実行に失敗しました。 レポートを作成できません。<br>詳細は、サーバーのアプリケーションイベントログを確認してください。"
-        xMessage = MSG_ERR055
+        '"エラー: 現在アクセスが集中しているか、処理に時間がかかっている可能性があります。<br>大変申し訳ありませんが、 しばらく時間をあけてから再度実行してください。<br>※検索条件がある場合は項目を絞り込んでから再度実行してください。"
+        xMessage = MSG_ERR001
     Case G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
         '"処理がタイムアウトになりました。<br>時間をおいて再度実行してください。"
         xMessage = MSG_ERR001
