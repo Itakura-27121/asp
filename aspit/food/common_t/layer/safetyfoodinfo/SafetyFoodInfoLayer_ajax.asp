@@ -26,6 +26,7 @@ Const P_CON_FDB_TOUROKU_MAKER       = 2     'メーカー登録
 '*  更新履歴    : Rev 14.8.29 新規作成 by 末永
 '*              : Rev 19.1.25 No.18_058 食の安心の改善要件(s-902) ｱﾚﾙｹﾞﾝ情報に[*:後日登録]追加 by 酒匂
 '*              : Rev 23.5.19  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
+'*              : Rev 25.1.20  V2A9-1156 食の安心情報サービス機能拡張の件（s-1371） アレルギー物質から「まつたけ」削除「マカダミアナッツ」追加 by 吉村
 '************************************************************************
 	'■変数宣言
     Dim apGetShokuNoAnshinErrorFlag     '食の安心情報取得処理エラーフラグ(True：異常終了、False：正常終了)
@@ -87,6 +88,7 @@ End Sub
 '*  更新履歴    : Rev 14.8.29 新規作成 by 末永
 '*              : Rev 19.1.25 No.18_058 食の安心の改善要件(s-902) ｱﾚﾙｹﾞﾝ情報に[*:後日登録]追加 by 酒匂
 '*              : Rev 23.5.19  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
+'*              : Rev 25.1.20  V2A9-1156 食の安心情報サービス機能拡張の件（s-1371） アレルギー物質から「まつたけ」削除「マカダミアナッツ」追加 by 吉村
 '************************************************************************
 Sub asGetShokuNoAnshinData()
     Dim xCnt
@@ -285,7 +287,7 @@ Sub asGetShokuNoAnshinData()
         xDispFoodInfoData(23)  = ("アレルギー物質：鶏肉" )
         xDispFoodInfoData(24)  = ("アレルギー物質：バナナ" )
         xDispFoodInfoData(25)  = ("アレルギー物質：豚肉" )
-        xDispFoodInfoData(26)  = ("アレルギー物質：まつたけ" )
+        xDispFoodInfoData(26)  = ("アレルギー物質：マカダミアナッツ" )
         xDispFoodInfoData(27)  = ("アレルギー物質：もも" )
         xDispFoodInfoData(28)  = ("アレルギー物質：やまいも" )
         xDispFoodInfoData(29)  = ("アレルギー物質：りんご" )
@@ -486,6 +488,7 @@ End Sub
 '*  更新履歴    : Rev 14.8.29 新規作成 by 末永
 '*              : Rev 19.1.25 No.18_058 食の安心の改善要件(s-902) ｱﾚﾙｹﾞﾝ情報に[*:後日登録]追加 by 酒匂
 '*              : Rev 23.5.19  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
+'*              : Rev 25.1.20  V2A9-1156 食の安心情報サービス機能拡張の件（s-1371） アレルギー物質から「まつたけ」削除「マカダミアナッツ」追加 by 吉村
 '************************************************************************
 Sub csCreateHtml_SafetyFoodInfoLayer()
     Dim xIdx
@@ -711,7 +714,7 @@ Sub csCreateHtml_SafetyFoodInfoLayer()
                             <%=apShokuNoAnshinData(25,0)%>
                         </td>
                         <td class="sub_cell_header cell_center">
-                            まつたけ
+                            マカダミアナッツ
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(26,0)%>
