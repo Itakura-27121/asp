@@ -714,7 +714,7 @@ Sub csCreateHtml_SafetyFoodInfoLayer()
                             <%=apShokuNoAnshinData(25,0)%>
                         </td>
                         <td class="sub_cell_header cell_center">
-                            マカダミアナッツ
+                            ﾏｶﾀﾞﾐｱﾅｯﾂ
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(26,0)%>
