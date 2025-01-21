@@ -503,18 +503,18 @@ Sub csCreateHtml_SafetyFoodInfoLayer()
                 <!--PC・タブレット-->
                 <table class="tbl_radius tbl_shadow" style="width:100%">
                     <colgroup>
-	                    <col width="11%">
+	                    <col width="11.66%">
 	                    <col width="5%">
-	                    <col width="11%">
+	                    <col width="11.66%">
 	                    <col width="5%">
-	                    <col width="11%">
-	                    <col width="6%">
-	                    <col width="11%">
-	                    <col width="6%">
-	                    <col width="11%">
-	                    <col width="6%">
-	                    <col width="11%">
-	                    <col width="6%">
+	                    <col width="11.66%">
+	                    <col width="5%">
+	                    <col width="11.66%">
+	                    <col width="5%">
+	                    <col width="11.66%">
+	                    <col width="5%">
+	                    <col width="11.66%">
+	                    <col width="5%">
                     </colgroup>
                     <tr>
                         <td class="sub_cell_header cell_center" height="28" colspan=4>
@@ -582,6 +582,12 @@ Sub csCreateHtml_SafetyFoodInfoLayer()
                             <%=apShokuNoAnshinData(5,0)%>
                         </td>
                         <td class="sub_cell_header cell_center">
+                            くるみ
+                        </td>
+                        <td class="sub_cell_field cell_center">
+                            <%=apShokuNoAnshinData(18,0)%>
+                        </td>
+                        <td class="sub_cell_header cell_center">
                             小麦
                         </td>
                         <td class="sub_cell_field cell_center">
@@ -599,14 +605,14 @@ Sub csCreateHtml_SafetyFoodInfoLayer()
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(8,0)%>
                         </td>
+                    </tr>
+                    <tr>
                         <td class="sub_cell_header cell_center">
                             乳成分
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(9,0)%>
                         </td>
-                    </tr>
-                    <tr>
                         <td class="sub_cell_header cell_center">
                             落花生
                         </td>
@@ -637,14 +643,14 @@ Sub csCreateHtml_SafetyFoodInfoLayer()
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(13,0)%>
                         </td>
+                    </tr>
+                    <tr>
                         <td class="sub_cell_header cell_center">
                             オレンジ
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(14,0)%>
                         </td>
-                    </tr>
-                    <tr>
                         <td class="sub_cell_header cell_center">
                             ｶｼｭｰﾅｯﾂ
                         </td>
@@ -662,12 +668,6 @@ Sub csCreateHtml_SafetyFoodInfoLayer()
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(17,0)%>
-                        </td>
-                        <td class="sub_cell_header cell_center">
-                            くるみ
-                        </td>
-                        <td class="sub_cell_field cell_center">
-                            <%=apShokuNoAnshinData(18,0)%>
                         </td>
                         <td class="sub_cell_header cell_center">
                             ごま
