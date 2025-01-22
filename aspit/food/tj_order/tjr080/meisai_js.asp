@@ -345,7 +345,7 @@ function asCheckInput(){
 	}
 	
 	//Ÿo‰×‹àŠz
-	if ($("#binDenshiChoboFlg").val()){
+	if ($("#binDenshiChoboFlg").val() == "1"){
 		let $xKingakuFrom = $("#strSyukkaKingakuFrom");
 		let $xKingakuTo = $("#strSyukkaKingakuTo");
 		if ($xKingakuFrom.val() != ""){

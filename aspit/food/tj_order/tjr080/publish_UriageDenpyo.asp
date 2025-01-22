@@ -174,7 +174,6 @@ Sub asPublishUriageDenpyo_Main()
 '*  備考        : 
 '*  更新履歴    : Rev 14.2.17 新規作成 by森川
 '*              : Rev 19.7.10  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
-'*              : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
 '************************************************************************
     
     '情報のセット(ループ数など)
@@ -191,10 +190,6 @@ Sub asPublishUriageDenpyo_Main()
     End If
     
     '--ワークの作成
-    '電子帳簿保存伝票からデータ取得
-    If Not afInsertWorkDataFromDenshiChobo(xShiiresakiHacchuKubun, xintOutputForm) Then
-        Exit Sub
-    End If
     'S_入出荷予定伝票・S_売上伝票からデータ取得
     If Not afInsertWorkData(xShiiresakiHacchuKubun, xintOutputForm) Then
        Exit Sub
@@ -236,24 +231,6 @@ Sub asPublishUriageDenpyo_Main()
         
     '--帳票発行
     Call asOpenReport()
-    
-    '--J_電子帳簿データHF_納品明細書_仕入先・J_電子帳簿データMF_納品明細書_仕入先を登録する
-    If apDenshiChoboFlg And xShiiresakiHacchuKubun < 3 Then
-        '電子帳簿保存利用ユーザかつ、発注区分 < 3 (WEB(DAT),FTP,WEB)の場合
-        Dim xTargetTable
-        Dim xSubQuery
-        'サブクエリの取得
-        For xTargetTable = apPdfOutputLoopFrom To apPdfOutputLoopTo
-            If xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Then
-                xSubQuery = afGetSubQuery_ForPrc(xintOutputForm)
-                Exit For
-            End If
-        Next
-        'PJ_電子帳簿データ_納品明細書_仕入先を呼び出し
-        If Not afExecProcedure(xSubQuery) Then
-            Exit Sub
-        End If
-    End If
 	
 End Sub
 

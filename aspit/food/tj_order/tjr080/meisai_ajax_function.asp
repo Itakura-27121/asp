@@ -181,34 +181,33 @@ Function afInsertWorkDataFromDenshiChobo(ByVal vintHacchuKubun, ByVal vintOutput
     Dim xParameterlist
     Dim xIdx
     Dim xVal
-    Dim xintCnt
-    Dim xintCntSum
     Dim xTargetTable
     
     Dim xTable
     
     afInsertWorkDataFromDenshiChobo = False
     
-    xintCntSum = 0
+
     For xTargetTable = apPdfOutputLoopFrom To apPdfOutputLoopTo
-    
-        Dim xintCntDenshiChobo
+
+        '軽減税率月度開始日以降の場合、電子帳簿保存伝票は存在しないためスキップ
+        If xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Then '[SVJ_納品明細書_通常伝票][SVJ_納品明細書]の場合
         
-        Set xParameterList = New ParameterList
-        xSql = ""
-        xSql = xSql & afCreateInsertSubQuery(xTargetTable, vintOutputForm)
+            Set xParameterList = New ParameterList
+            xSql = ""
+            xSql = xSql & afCreateInsertSubQuery(xTargetTable, vintOutputForm)
     
     
-        If xintOutputKubun = P_CON_OUTPUT_KUBUN_ALL Then
-        '--*出力区分が「全て」の場合
-        '---入出荷予定伝票（未確定分）のデータの取得
-            xSql = xSql & afCreateSearchSubQuery_DenshiChobo(P_CON_DENPYO_TABLE_NYUSHUKKAYOTEI, vintHacchuKubun, vintOutputForm, xTargetTable, xParameterList)
-            xSql = xSql & "   AND [TBL_HF].[出荷確定ﾌﾗｸﾞ]= 0 "
-            xSql = xSql & " UNION "
-        End If
-        If vintHacchuKubun > 2 Then
-        '--*発注区分 > 2 (FAX,未参加)  の場合
-        '---入出荷予定伝票（確定分）のデータの取得
+            If xintOutputKubun = P_CON_OUTPUT_KUBUN_ALL Then
+            '--*出力区分が「全て」の場合
+            '---入出荷予定伝票（未確定分）のデータの取得
+                xSql = xSql & afCreateSearchSubQuery_DenshiChobo(P_CON_DENPYO_TABLE_NYUSHUKKAYOTEI, vintHacchuKubun, vintOutputForm, xTargetTable, xParameterList)
+                xSql = xSql & "   AND [TBL_HF].[出荷確定ﾌﾗｸﾞ]= 0 "
+                xSql = xSql & " UNION "
+            End If
+            If vintHacchuKubun > 2 Then
+            '--*発注区分 > 2 (FAX,未参加)  の場合
+            '---入出荷予定伝票（確定分）のデータの取得
                 xSql = xSql & afCreateSearchSubQuery_DenshiChobo(P_CON_DENPYO_TABLE_NYUSHUKKAYOTEI, vintHacchuKubun, vintOutputForm, xTargetTable, xParameterList)
                 xSql = xSql & "   AND [TBL_HF].[出荷確定ﾌﾗｸﾞ]= 1 "
             Else
@@ -217,28 +216,17 @@ Function afInsertWorkDataFromDenshiChobo(ByVal vintHacchuKubun, ByVal vintOutput
                 xSql = xSql & afCreateSearchSubQuery_DenshiChobo(P_CON_DENPYO_TABLE_URIAGE, vintHacchuKubun, vintOutputForm, xTargetTable, xParameterList)
             End If
 
-            If Not cfExecSql_Param(xSql, xParameterList, xintCntDenshiChobo, "afInsertWorkDataFromDenshiChobo(meisai_ajax_function.asp)", apstrLogName, apblnConst_DebugMode) Then
+            If Not cfExecSql_Param(xSql, xParameterList, apintCntDenshiChobo, "afInsertWorkDataFromDenshiChobo(meisai_ajax_function.asp)", apstrLogName, apblnConst_DebugMode) Then
                 Set xParameterList = Nothing
                 apintKensaku = P_CON_MEISAI_KENSAKU_ERROR
                 Exit Function
             End If
-            xintCnt = xintCnt + xintCntDenshiChobo
 
-        'TODO:ここ修正する必要あり
-        '登録結果による、売上日検索モードの再セットとカウント数の計上
-        xintCntSum = afSetUriagebiSearchMode(xintCnt, xintCntSum, xTargetTable)
+            Set xParameterList = Nothing
 
-        Set xParameterList = Nothing
+        End If
 
     Next
-        
-    '検索データ無しの場合
-    If xintCntSum = 0 And apintAjaxShoriMode = P_CON_AJAX_PUBLISH_FROM_URIAGEDENPYO Then
-	    Call csOutputSqlLog_Param(0, "SQL_DATA_NONE","afInsertWorkDataFromDenshiChobo(meisai_ajax_function.asp)", xSql, xParameterList, "Error", apstrLogName, True)
-	    apintKensaku = P_CON_MEISAI_KENSAKU_ERROR
-	    Set xParameterList = Nothing
-	    Exit Function
-	End If
     
     afInsertWorkDataFromDenshiChobo = True
     
@@ -313,6 +301,16 @@ Function afInsertWorkData(ByVal vintHacchuKubun, ByVal vintOutputForm)
             apintKensaku = P_CON_MEISAI_KENSAKU_ERROR
             Exit Function
         End If
+
+        '軽減税率月度開始日以降の場合、電子帳簿保存伝票の登録件数と合算
+        If xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Then '[SVJ_納品明細書k_通常伝票][SVJ_納品明細書k]の場合
+            xintCnt = xintCnt + apintCntDenshiChobo 
+        End If
+         
+        '登録結果による、売上日検索モードの再セットとカウント数の計上
+        xintCntSum = afSetUriagebiSearchMode(xintCnt, xintCntSum, xTargetTable)
+
+        Set xParameterList = Nothing
 
     Next
         
