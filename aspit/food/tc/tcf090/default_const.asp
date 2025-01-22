@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 16.12.16 新規作成 by 八太
 '*              : Rev 23.4.11  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
+'*              : Rev 25.1.22  V2A9-1156 食の安心情報サービス機能拡張の件（s-1371） by 吉村
 '************************************************************************
 
 '【画面別固有情報のSpecificInfoオブジェクト】
@@ -156,8 +157,12 @@ Const P_CON_LAYOUT_FORMAT_YMDHM_NENGETSU    = 4 'YYYY年MM月DD日 HH:mm
 'G_CON_HASU_SHORI_METHOD_XXXXX　を使用
 
 '**アレルゲン情報タブの項目数**
-Const P_CON_ALLERGEN_COUNT_MAX  = 29    'アレルゲン情報
+Const P_CON_ALLERGEN_COUNT_MAX  = 30    'アレルゲン情報（※表示品目は29品目・"R11_A23(まつたけ)"は'display:none'）
 Const P_CON_CALORY_COUNT_MAX    = 6     '栄養成分表示	
+
+'--※特定原材料について
+Const P_CON_ALLERGEN_REQUIRED_COUNT = 8 '食物アレルギー義務表示対象品目（特定原材料）の品目数
+Const P_CON_NAIYO_ALLERGEN_REQUIRED = "R11_A001"    'アレルゲン（特定8品目）の表示内容ID
 
 '**カロリー桁数（4桁、4桁＋小数1桁）**
 Const P_CON_CALORY_4KETA     = 1     '整数4桁
