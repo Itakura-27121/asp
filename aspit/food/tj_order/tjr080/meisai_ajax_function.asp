@@ -124,47 +124,6 @@ Function afDeleteWorkData(ByVal vintOutputForm)
     afDeleteWorkData = True
 
 End Function
-    
-Function afExistsDenshiChobo(ByVal vintHacchuKubun, ByVal vintOutputForm)
-'************************************************************************
-'*	関数名		: Function afExistsDenshiChobo 
-'*	機能概要	: J_電子帳簿データHF_納品明細書_企業の存在チェック
-'*	引数		: ByVal vintHacchuKubun     : 発注区分(IN)
-'*              : ByVal vintOutputForm      : 出力形式(IN)
-'*	戻り値		: True:成功、False:失敗
-'*	備考		:
-'*  更新履歴　  : Rev 24.11.14  V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
-'************************************************************************
-    Dim xSql
-    Dim xParameterlist
-    Dim xDBResult
-
-    Set xParameterList = New ParameterList
-    
-    If xintOutputKubun = P_CON_OUTPUT_KUBUN_ALL Then
-    '--*出力区分が「全て」の場合
-    '---入出荷予定伝票（未確定分）のデータの取得
-        xSql = xSql & afCreateSearchSubQuery_DenshiChobo(P_CON_DENPYO_TABLE_NYUSHUKKAYOTEI, vintHacchuKubun, vintOutputForm, P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE, xParameterList)
-        xSql = xSql & "   AND [TBL_HF].[出荷確定ﾌﾗｸﾞ]= 0 "
-        xSql = xSql & " UNION "
-    End If
-    If vintHacchuKubun > 2 Then
-    '--*発注区分 > 2 (FAX,未参加)  の場合
-    '---入出荷予定伝票（確定分）のデータの取得
-        xSql = xSql & afCreateSearchSubQuery_DenshiChobo(P_CON_DENPYO_TABLE_NYUSHUKKAYOTEI, vintHacchuKubun, vintOutputForm, P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE, xParameterList)
-        xSql = xSql & "   AND [TBL_HF].[出荷確定ﾌﾗｸﾞ]= 1 "
-    Else
-    '--*発注区分 < 3 (WEB(DAT),FTP,WEB)の場合
-    '---売上伝票のデータの取得
-        xSql = xSql & afCreateSearchSubQuery_DenshiChobo(P_CON_DENPYO_TABLE_URIAGE, vintHacchuKubun, vintOutputForm, P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE, xParameterList)
-    End If
-    
-    Set xDBResult = cfIsExistData(xSql, xParameterList, "afExistsDenshiChobo(meisai_ajax_function.asp)")
-    If xDBResult.Code = SQL_SUCCESS Then
-        afExistsDenshiChobo = True
-    End If
-
-End Function
 
 Function afInsertWorkDataFromDenshiChobo(ByVal vintHacchuKubun, ByVal vintOutputForm)
 '************************************************************************
