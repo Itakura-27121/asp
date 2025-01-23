@@ -280,6 +280,9 @@ aparrMaxCount(3) = 20
 aparrMaxCount(4) = 25
 aparrMaxCount(5) = 50
 aparrMaxCount(6) = 100
+    
+'yƒe[ƒuƒ‹“o˜^Œ”z
+Dim apintCntDenshiChobo          '“dŽq’ •ë•Û‘¶“`•[“o˜^Œ”
 
 
 %>

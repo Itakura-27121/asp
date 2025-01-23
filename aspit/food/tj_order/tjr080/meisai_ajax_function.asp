@@ -124,55 +124,79 @@ Function afDeleteWorkData(ByVal vintOutputForm)
     afDeleteWorkData = True
 
 End Function
-    
-Function afExistsDenshiChobo(ByVal vintHacchuKubun, ByVal vintOutputForm)
+
+Function afInsertWorkDataFromDenshiChobo(ByVal vintHacchuKubun, ByVal vintOutputForm)
 '************************************************************************
-'*	関数名		: Function afExistsDenshiChobo 
-'*	機能概要	: J_電子帳簿データHF_納品明細書_企業の存在チェック
+'*	関数名		: Function afInsertWorkData 
+'*	機能概要	: ﾜｰｸﾃﾞｰﾀ作成処理(SVJ_納品明細書_通常伝票/SVJ_納品明細書)
+'*              :   電子帳簿保存伝票取得
 '*	引数		: ByVal vintHacchuKubun     : 発注区分(IN)
 '*              : ByVal vintOutputForm      : 出力形式(IN)
 '*	戻り値		: True:成功、False:失敗
 '*	備考		:
-'*  更新履歴　  : Rev 24.11.14  V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
+'*  更新履歴　  : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
 '************************************************************************
     Dim xSql
     Dim xParameterlist
-    Dim xDBResult
-
-    Set xParameterList = New ParameterList
+    Dim xIdx
+    Dim xVal
+    Dim xTargetTable
     
-    If xintOutputKubun = P_CON_OUTPUT_KUBUN_ALL Then
-    '--*出力区分が「全て」の場合
-    '---入出荷予定伝票（未確定分）のデータの取得
-        xSql = xSql & afCreateSearchSubQuery_DenshiChobo(P_CON_DENPYO_TABLE_NYUSHUKKAYOTEI, vintHacchuKubun, vintOutputForm, P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE, xParameterList)
-        xSql = xSql & "   AND [TBL_HF].[出荷確定ﾌﾗｸﾞ]= 0 "
-        xSql = xSql & " UNION "
-    End If
-    If vintHacchuKubun > 2 Then
-    '--*発注区分 > 2 (FAX,未参加)  の場合
-    '---入出荷予定伝票（確定分）のデータの取得
-        xSql = xSql & afCreateSearchSubQuery_DenshiChobo(P_CON_DENPYO_TABLE_NYUSHUKKAYOTEI, vintHacchuKubun, vintOutputForm, P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE, xParameterList)
-        xSql = xSql & "   AND [TBL_HF].[出荷確定ﾌﾗｸﾞ]= 1 "
-    Else
-    '--*発注区分 < 3 (WEB(DAT),FTP,WEB)の場合
-    '---売上伝票のデータの取得
-        xSql = xSql & afCreateSearchSubQuery_DenshiChobo(P_CON_DENPYO_TABLE_URIAGE, vintHacchuKubun, vintOutputForm, P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE, xParameterList)
-    End If
+    Dim xTable
     
-    Set xDBResult = cfIsExistData(xSql, xParameterList, "afExistsDenshiChobo(meisai_ajax_function.asp)")
-    If xDBResult.Code = SQL_SUCCESS Then
-        afExistsDenshiChobo = True
-    End If
+    afInsertWorkDataFromDenshiChobo = False
+    
 
+    For xTargetTable = apPdfOutputLoopFrom To apPdfOutputLoopTo
+
+        '軽減税率月度開始日以降の場合、電子帳簿保存伝票は存在しないためスキップ
+        If xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Then '[SVJ_納品明細書_通常伝票][SVJ_納品明細書]の場合
+        
+            Set xParameterList = New ParameterList
+            xSql = ""
+            xSql = xSql & afCreateInsertSubQuery(xTargetTable, vintOutputForm)
+    
+    
+            If xintOutputKubun = P_CON_OUTPUT_KUBUN_ALL Then
+            '--*出力区分が「全て」の場合
+            '---入出荷予定伝票（未確定分）のデータの取得
+                xSql = xSql & afCreateSearchSubQuery_DenshiChobo(P_CON_DENPYO_TABLE_NYUSHUKKAYOTEI, vintHacchuKubun, vintOutputForm, xTargetTable, xParameterList)
+                xSql = xSql & "   AND [TBL_HF].[出荷確定ﾌﾗｸﾞ]= 0 "
+                xSql = xSql & " UNION "
+            End If
+            If vintHacchuKubun > 2 Then
+            '--*発注区分 > 2 (FAX,未参加)  の場合
+            '---入出荷予定伝票（確定分）のデータの取得
+                xSql = xSql & afCreateSearchSubQuery_DenshiChobo(P_CON_DENPYO_TABLE_NYUSHUKKAYOTEI, vintHacchuKubun, vintOutputForm, xTargetTable, xParameterList)
+                xSql = xSql & "   AND [TBL_HF].[出荷確定ﾌﾗｸﾞ]= 1 "
+            Else
+            '--*発注区分 < 3 (WEB(DAT),FTP,WEB)の場合
+            '---売上伝票のデータの取得
+                xSql = xSql & afCreateSearchSubQuery_DenshiChobo(P_CON_DENPYO_TABLE_URIAGE, vintHacchuKubun, vintOutputForm, xTargetTable, xParameterList)
+            End If
+
+            If Not cfExecSql_Param(xSql, xParameterList, apintCntDenshiChobo, "afInsertWorkDataFromDenshiChobo(meisai_ajax_function.asp)", apstrLogName, apblnConst_DebugMode) Then
+                Set xParameterList = Nothing
+                apintKensaku = P_CON_MEISAI_KENSAKU_ERROR
+                Exit Function
+            End If
+
+            Set xParameterList = Nothing
+
+        End If
+
+    Next
+    
+    afInsertWorkDataFromDenshiChobo = True
+    
 End Function
 
-Function afInsertWorkData(ByVal vintHacchuKubun, ByVal vintOutputForm, Byval vintIsDenshiChobo)
+Function afInsertWorkData(ByVal vintHacchuKubun, ByVal vintOutputForm)
 '************************************************************************
 '*	関数名		: Function afInsertWorkData 
 '*	機能概要	: ﾜｰｸﾃﾞｰﾀ作成処理(SVJ_納品明細書_通常伝票/SVJ_納品明細書)
 '*	引数		: ByVal vintHacchuKubun     : 発注区分(IN)
 '*              : ByVal vintOutputForm      : 出力形式(IN)
-'*              : Byval vintIsDenshiChobo   :電子帳簿データ存在フラグ
 '*	戻り値		: True:成功、False:失敗
 '*	備考		:
 '*  更新履歴　  : Rev 14.2.17 新規作成 by 森川
@@ -206,6 +230,11 @@ Function afInsertWorkData(ByVal vintHacchuKubun, ByVal vintOutputForm, Byval vin
         '---入出荷予定伝票（未確定分）のデータの取得
             xSql = xSql & afCreateSearchSubQuery(P_CON_DENPYO_TABLE_NYUSHUKKAYOTEI, vintHacchuKubun, vintOutputForm, xTargetTable, xParameterList)
             xSql = xSql & "   AND [TBL_HF].[出荷確定ﾌﾗｸﾞ]= 0 "
+            'J_電子帳簿データHF_納品明細書_仕入先に存在しないデータのみ取得
+            xSql = xSql & "   AND NOT EXISTS (SELECT J_電子帳簿データ.* "
+            xSql = xSql & "                   FROM  J_電子帳簿データHF_納品明細書_仕入先 AS J_電子帳簿データ "
+            xSql = xSql & "                   WHERE J_電子帳簿データ.企業CD = [TBL_HF].企業CD "
+            xSql = xSql & "                     AND J_電子帳簿データ.企業伝票番号 = [TBL_HF].企業伝票番号 ) "
             xSql = xSql & " UNION "
         End If
         If vintHacchuKubun > 2 Then
@@ -218,15 +247,13 @@ Function afInsertWorkData(ByVal vintHacchuKubun, ByVal vintOutputForm, Byval vin
         '---売上伝票のデータの取得
             xSql = xSql & afCreateSearchSubQuery(P_CON_DENPYO_TABLE_URIAGE, vintHacchuKubun, vintOutputForm, xTargetTable, xParameterList)
         End If
-
-        If vintIsDenshiChobo And xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Then
-            'J_電子帳簿データHF_納品明細書_仕入先に存在しないデータのみ取得
-            xSql = xSql & "   AND NOT EXISTS (SELECT J_電子帳簿データ.* "
-            xSql = xSql & "                   FROM J_電子帳簿データHF_納品明細書_仕入先 AS J_電子帳簿データ "
-            xSql = xSql & "                   WHERE J_電子帳簿データ.企業CD = [TBL_HF].企業CD "
-            xSql = xSql & "                     AND J_電子帳簿データ.企業伝票番号 = [TBL_HF].企業伝票番号 ) "
-
-        End If
+    
+        'J_電子帳簿データHF_納品明細書_仕入先に存在しないデータのみ取得
+        xSql = xSql & "   AND NOT EXISTS (SELECT J_電子帳簿データ.* "
+        xSql = xSql & "                   FROM  J_電子帳簿データHF_納品明細書_仕入先 AS J_電子帳簿データ "
+        xSql = xSql & "                   WHERE J_電子帳簿データ.企業CD = [TBL_HF].企業CD "
+        xSql = xSql & "                     AND J_電子帳簿データ.企業伝票番号 = [TBL_HF].企業伝票番号 ) "
+    
     
         If Not cfExecSql_Param(xSql, xParameterList, xintCnt, "afInsertWorkData(meisai_ajax_function.asp)", apstrLogName, apblnConst_DebugMode) Then
             Set xParameterList = Nothing
@@ -234,41 +261,11 @@ Function afInsertWorkData(ByVal vintHacchuKubun, ByVal vintOutputForm, Byval vin
             Exit Function
         End If
 
-        If vintIsDenshiChobo And xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Then
-            '電子帳簿データが存在する、かつ、軽減税率対応以降
-            Dim xintCntDenshiChobo
-        
-            Set xParameterList = New ParameterList
-            xSql = ""
-            xSql = xSql & afCreateInsertSubQuery(xTargetTable, vintOutputForm)
-    
-    
-            If xintOutputKubun = P_CON_OUTPUT_KUBUN_ALL Then
-            '--*出力区分が「全て」の場合
-            '---入出荷予定伝票（未確定分）のデータの取得
-                xSql = xSql & afCreateSearchSubQuery_DenshiChobo(P_CON_DENPYO_TABLE_NYUSHUKKAYOTEI, vintHacchuKubun, vintOutputForm, xTargetTable, xParameterList)
-                xSql = xSql & "   AND [TBL_HF].[出荷確定ﾌﾗｸﾞ]= 0 "
-                xSql = xSql & " UNION "
-            End If
-            If vintHacchuKubun > 2 Then
-            '--*発注区分 > 2 (FAX,未参加)  の場合
-            '---入出荷予定伝票（確定分）のデータの取得
-                xSql = xSql & afCreateSearchSubQuery_DenshiChobo(P_CON_DENPYO_TABLE_NYUSHUKKAYOTEI, vintHacchuKubun, vintOutputForm, xTargetTable, xParameterList)
-                xSql = xSql & "   AND [TBL_HF].[出荷確定ﾌﾗｸﾞ]= 1 "
-            Else
-            '--*発注区分 < 3 (WEB(DAT),FTP,WEB)の場合
-            '---売上伝票のデータの取得
-                xSql = xSql & afCreateSearchSubQuery_DenshiChobo(P_CON_DENPYO_TABLE_URIAGE, vintHacchuKubun, vintOutputForm, xTargetTable, xParameterList)
-            End If
-
-            If Not cfExecSql_Param(xSql, xParameterList, xintCntDenshiChobo, "afInsertWorkData(meisai_ajax_function.asp)", apstrLogName, apblnConst_DebugMode) Then
-                Set xParameterList = Nothing
-                apintKensaku = P_CON_MEISAI_KENSAKU_ERROR
-                Exit Function
-            End If
-            xintCnt = xintCnt + xintCntDenshiChobo
+        '軽減税率月度開始日以降の場合、電子帳簿保存伝票の登録件数と合算
+        If xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Then '[SVJ_納品明細書k_通常伝票][SVJ_納品明細書k]の場合
+            xintCnt = xintCnt + apintCntDenshiChobo 
         End If
-
+         
         '登録結果による、売上日検索モードの再セットとカウント数の計上
         xintCntSum = afSetUriagebiSearchMode(xintCnt, xintCntSum, xTargetTable)
 
@@ -990,11 +987,11 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
     
         '出荷金額
         If apDenshiChoboFlg Then
-            If xstrSyukkaKingakuFrom <> "" Then
+            If xstrSyukkaKingakuFrom <> "0" Then
 		        xSql = xSql & "   AND [TBL_HF].[店舗伝票金額_内税込] >= ? "
 		        Call rParameterList.AddNumeric(xstrSyukkaKingakuFrom, 8, 0)	            '出荷金額:Numeric(8, 0)
             End If
-            If xstrSyukkaKingakuTo <> "" Then
+            If xstrSyukkaKingakuTo <> "0" Then
 		        xSql = xSql & "   AND [TBL_HF].[店舗伝票金額_内税込] <= ? "
 		        Call rParameterList.AddNumeric(xstrSyukkaKingakuFrom, 8, 0)	            '出荷金額:Numeric(8, 0)
             End If
@@ -1611,11 +1608,11 @@ Function afCreateSearchSubQuery_DenshiChobo(ByVal vDenpyoType, ByVal vintHacchuK
     
         '出荷金額
         If apDenshiChoboFlg Then
-            If xstrSyukkaKingakuFrom <> "" Then
+            If xstrSyukkaKingakuFrom <> "0" Then
 		        xSql = xSql & "   AND [TBL_HF].[店舗伝票金額_内税込] >= ? "
 		        Call rParameterList.AddNumeric(xstrSyukkaKingakuFrom, 8, 0)	            '出荷金額:Numeric(8, 0)
             End If
-            If xstrSyukkaKingakuTo <> "" Then
+            If xstrSyukkaKingakuTo <> "0" Then
 		        xSql = xSql & "   AND [TBL_HF].[店舗伝票金額_内税込] <= ? "
 		        Call rParameterList.AddNumeric(xstrSyukkaKingakuFrom, 8, 0)	            '出荷金額:Numeric(8, 0)
             End If

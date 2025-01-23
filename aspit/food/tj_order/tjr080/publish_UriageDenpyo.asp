@@ -190,6 +190,7 @@ Sub asPublishUriageDenpyo_Main()
     End If
     
     '--ワークの作成
+    'S_入出荷予定伝票・S_売上伝票からデータ取得
     If Not afInsertWorkData(xShiiresakiHacchuKubun, xintOutputForm) Then
        Exit Sub
     End If
