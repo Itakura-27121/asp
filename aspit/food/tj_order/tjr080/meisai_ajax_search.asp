@@ -615,6 +615,10 @@ Dim xTempArray()
         '--帳票発行
         Call asOpenReport()
     
+        Dim xStrMessage
+        xStrMessage = " '" & apDenshiChoboFlg & "'"
+        call csOutputLogTxt("テストログ",xStrMessage, "Debug","TJR080")
+    
         '--J_電子帳簿データHF_納品明細書_仕入先・J_電子帳簿データMF_納品明細書_仕入先を登録する
         If apDenshiChoboFlg And xShiiresakiHacchuKubun < 3 Then
             '電子帳簿保存利用ユーザかつ、発注区分 < 3 (WEB(DAT),FTP,WEB)の場合
