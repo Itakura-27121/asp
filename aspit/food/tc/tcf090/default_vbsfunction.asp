@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 16.12.16 新規作成 by 八太
 '*              : Rev 23.4.11  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '*              : Rev 24.8.9   V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
+'*              : Rev 25.1.22  V2A9-1156 食の安心情報サービス機能拡張の件（s-1371） by 吉村
 '************************************************************************
 
 Function afGetMessage(ByVal vErrorCode)
@@ -2277,6 +2278,7 @@ Sub asGetGamenInputValues()
 '*                apDicChohyoKoumokuId：画面入力値と同一のキーを持った帳票項目IDを保持
 '*  更新履歴    : Rev 16.12.16 新規作成 by 八太
 '*              : Rev 23.4.11  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
+'*              : Rev 25.1.22  V2A9-1156 食の安心情報サービス機能拡張の件（s-1371） by 吉村
 '************************************************************************
 
     Const X_CON_RECIPE_PREFIX   = "R06_0"               'レシピの接頭文字列
@@ -2289,7 +2291,6 @@ Sub asGetGamenInputValues()
     Const X_CON_NAIYO_KOUTEI_MEMO    = "R09_020"        '調理工程の説明文の表示内容ID
     Const X_CON_NAIYO_KOUTEI_TEXT    = "R09_TXT"        '調理工程の工程順テキストボックスID名
     Const X_CON_NAIYO_KOUTEI_HIDDEN  = "R09_HID"        '調理工程の表示有無（非表示時は）保持ID名
-    Const X_CON_NAIYO_ALLERGEN_7     = "R11_A001"       'アレルゲン（特定7品目）の表示内容ID
 
     '全般使用変数
     Dim xIdx
@@ -2380,8 +2381,8 @@ Sub asGetGamenInputValues()
 
             Case X_CON_ALLERGEN_PREFIX
                 'アレルゲンの場合
-                If xstrNaiyoId = X_CON_NAIYO_ALLERGEN_7 Then
-                    xlngAllergenMax = 7
+                If xstrNaiyoId = P_CON_NAIYO_ALLERGEN_REQUIRED Then
+                    xlngAllergenMax = P_CON_ALLERGEN_REQUIRED_COUNT
                 Else
                     xlngAllergenMax = P_CON_ALLERGEN_COUNT_MAX  'アレルゲン 項目数
                 End If

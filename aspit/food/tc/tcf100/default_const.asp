@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 16.1.16 No.16_059 レシピPJ(調理工程表) 新規作成 by森川
 '*              : Rev 19.1.25 No.18_058 食の安心の改善要件(s-902) ｱﾚﾙｹﾞﾝ情報に[*:後日登録]追加 by 酒匂
 '*              : Rev 23.4.27  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
+'*              : Rev 25.1.22  V2A9-1156 食の安心情報サービス機能拡張の件（s-1371） by 吉村
 '************************************************************************
 
 '【画面別固有情報のSpecificInfoオブジェクト】
@@ -119,7 +120,7 @@ P_CON_COLUMN_ID_KOUTEI_CATEGORY = "'R08_01','R09_01','R09_02','R10_01'"
 '--アレルゲン情報
 P_CON_COLUMN_ID_ALLERGEN_CATEGORY = "'R11_A00','R11_A01','R11_A02','R11_A03','R11_A04','R11_A05','R11_A06','R11_A07','R11_A08','R11_A09'" _
                                  & ",'R11_A10','R11_A11','R11_A12','R11_A13','R11_A14','R11_A15','R11_A16','R11_A17','R11_A18','R11_A19'" _
-                                 & ",'R11_A20','R11_A21','R11_A22','R11_A23','R11_A24','R11_A25','R11_A26','R11_A27','R11_A28','R11_A29','R11_A99'" _
+                                 & ",'R11_A20','R11_A21','R11_A22','R11_A23','R11_A24','R11_A25','R11_A26','R11_A27','R11_A28','R11_A29','R11_A30','R11_A99'" _
                                  & ",'R11_N00','R11_N01','R11_N02','R11_N03','R11_N04','R11_N05','R11_N06'" _
                                  & ",'R11_N11','R11_N12','R11_N13','R11_N14','R11_N15','R11_N16'"
 
@@ -127,7 +128,12 @@ P_CON_COLUMN_ID_ALLERGEN_CATEGORY = "'R11_A00','R11_A01','R11_A02','R11_A03','R1
 Dim P_CON_CONTENTS_ID_ALLERGEN_CATEGORY   'アレルゲン情報カテゴリの表示内容ID
 
 'アレルゲン情報 項目数
-Const P_CON_TOTAL_ALLERGEN_CATEGORY = 29
+Const P_CON_ALLERGEN_COUNT_MAX  = 30        'アレルゲン情報（※表示品目は29品目・"R11_A23(まつたけ)"は'display:none'）
+Const P_CON_TOTAL_ALLERGEN_CATEGORY = 29    '表示品目数
+
+'--※特定原材料について
+Const P_CON_ALLERGEN_REQUIRED_COUNT = 8 '食物アレルギー義務表示対象品目（特定原材料）の品目数
+Const P_CON_NAIYO_ALLERGEN_REQUIRED = "R11_A001"    'アレルゲン（特定8品目）の表示内容ID
 
 'データ区分
 Const P_CON_DATA_KUBUN_LATEST    = 0    '最新データ

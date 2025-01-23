@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.1.25 No.18_058 食の安心の改善要件(s-902) ｱﾚﾙｹﾞﾝ情報に[*:後日登録]追加 by 酒匂
 '*              : Rev 23.4.12  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
 '*              : Rev 24.8.30  V2A9-1064 半製品生産入力、調理工程表からメニューレシピ設定への遷移画面の表示方法統一対応 (s-1337) by 白水
+'*              : Rev 25.1.22  V2A9-1156 食の安心情報サービス機能拡張の件（s-1371） by 吉村
 '************************************************************************
 
 '【デバッグモードフラグ】※food/common/const.aspで定義
@@ -53,7 +54,7 @@ Const P_CON_MAX_RETRY_COUNT = 3     'リトライ最大数
 Const P_CON_RESULT_CODE_RETRY = 100 'リトライ要求
 
 '**アレルゲン情報タブの項目数**
-Const P_CON_ALLERGEN_COUNT_MAX  = 29    'アレルゲン情報
+Const P_CON_ALLERGEN_COUNT_MAX  = 30    'アレルゲン情報
 
 '【帳票出力用】
 Dim bHeaderAdded            'SendHTMLHeader内で使用するグローバル変数（※変数名固定）
