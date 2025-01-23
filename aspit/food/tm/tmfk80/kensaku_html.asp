@@ -265,6 +265,7 @@ Sub asCreateHtml_BaseLayout1()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 16.12.15 No.16_059 レシピPJ(調理工程表) 新規作成 by 吉村
+'*              : Rev 25.1.22  V2A9-1156 食の安心情報サービス機能拡張の件（s-1371） by 吉村
 '************************************************************************
 %>
 <div id="divBaseLayout1" class="divKensakuFrame" style="height:auto; width:650px">
@@ -556,6 +557,9 @@ Sub asCreateHtml_BaseLayout1()
             かに
         </td>
         <td class="borderN1 borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
+            くるみ
+        </td>
+        <td class="borderN1 borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
             小麦
         </td>
         <td class="borderN1 borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
@@ -572,9 +576,6 @@ Sub asCreateHtml_BaseLayout1()
         </td>
         <td class="borderN1 borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
             ｱｰﾓﾝﾄﾞ
-        </td>
-        <td class="borderN1 borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-            あわび
         </td>
         <td class="borderN1 borderE1 borderS0 borderW1 Head LayoutLink">
             36
@@ -635,6 +636,9 @@ Sub asCreateHtml_BaseLayout1()
     </tr>
     <tr>
         <td class="borderN1dot borderE1dot borderS1dot borderW1 td_allergen" style="width: 11mm;">
+            あわび
+        </td>
+        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
             いか
         </td>
         <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
@@ -651,9 +655,6 @@ Sub asCreateHtml_BaseLayout1()
         </td>
         <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
             牛肉
-        </td>
-        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-            くるみ
         </td>
         <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
             ごま
@@ -700,8 +701,8 @@ Sub asCreateHtml_BaseLayout1()
         <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
             豚肉
         </td>
-        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-            まつたけ
+        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm; font-size: 8px !important;">
+            ﾏｶﾀﾞﾐｱﾅｯﾂ
         </td>
         <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
             もも
@@ -793,6 +794,7 @@ Sub asCreateHtml_BaseLayout2()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 16.12.15 No.16_059 レシピPJ(調理工程表) 新規作成 by 吉村
+'*              : Rev 25.1.22  V2A9-1156 食の安心情報サービス機能拡張の件（s-1371） by 吉村
 '************************************************************************
 %>
 <div id="divBaseLayout2" class="divKensakuFrame" style="height:auto; width:650px">
@@ -1050,6 +1052,9 @@ Sub asCreateHtml_BaseLayout2()
             かに
         </td>
         <td class="borderN1 borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
+            くるみ
+        </td>
+        <td class="borderN1 borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
             小麦
         </td>
         <td class="borderN1 borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
@@ -1066,9 +1071,6 @@ Sub asCreateHtml_BaseLayout2()
         </td>
         <td class="borderN1 borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
             ｱｰﾓﾝﾄﾞ
-        </td>
-        <td class="borderN1 borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-            あわび
         </td>
         <td class="borderN1 borderE1 borderS0 borderW1 Head LayoutLink">
             35
@@ -1129,6 +1131,9 @@ Sub asCreateHtml_BaseLayout2()
     </tr>
     <tr>
         <td class="borderN1dot borderE1dot borderS1dot borderW1 td_allergen" style="width: 11mm;">
+            あわび
+        </td>
+        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
             いか
         </td>
         <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
@@ -1145,9 +1150,6 @@ Sub asCreateHtml_BaseLayout2()
         </td>
         <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
             牛肉
-        </td>
-        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-            くるみ
         </td>
         <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
             ごま
@@ -1194,8 +1196,8 @@ Sub asCreateHtml_BaseLayout2()
         <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
             豚肉
         </td>
-        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
-            まつたけ
+        <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm; font-size: 8px !important;">
+            ﾏｶﾀﾞﾐｱﾅｯﾂ
         </td>
         <td class="borderN1dot borderE1dot borderS1dot borderW1dot td_allergen" style="width: 11mm;">
             もも
