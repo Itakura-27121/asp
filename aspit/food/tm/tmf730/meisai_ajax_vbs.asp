@@ -88,6 +88,7 @@ Function afInsertWork_MeisaiSearch()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 14.3.5   No.12_012 国分(受発注) 新規作成 by 吉村
+'*              : Rev 25.1.24  help-13182 オーダーブックのアクセス集中エラー by 吉村
 '************************************************************************
 	Dim objBASP
 	Dim xSql
@@ -178,7 +179,7 @@ On Error GoTo 0
 	xSql = xSql & ",ROW_NUMBER() OVER (ORDER BY TMP.発注先仕入先CD, TMP.[仕入先食材CD]) AS 表示順"
 	xSql = xSql & ",TMP.発注先仕入先CD"
 	xSql = xSql & ",ISNULL([取引仕入先自社管理CD], TMP.発注先仕入先CD) AS 表示仕入先CD"
-	xSql = xSql & ",[M_仕入先].[仕入先名称] AS 表示仕入先名称"
+	xSql = xSql & ",ISNULL([M_仕入先].[仕入先名称], '') AS 表示仕入先名称"
 	xSql = xSql & ",TMP.[仕入先食材CD]"
 	xSql = xSql & ",TMP.[食材名] AS 仕入先食材名称"
 	xSql = xSql & ",TMP.[規格]"
