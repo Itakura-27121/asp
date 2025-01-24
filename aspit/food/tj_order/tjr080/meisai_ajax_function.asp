@@ -1162,7 +1162,7 @@ Function afCreateSearchSubQuery_DenshiChobo(ByVal vDenpyoType, ByVal vintHacchuK
     xSql = xSql & ",[電子HF].[MST_企業名] AS 企業名称 "
     xSql = xSql & ",[電子HF].[MST_FCｵｰﾅｰ企業優先ﾌﾗｸﾞ] AS FCオーナー企業名優先ﾌﾗｸﾞ"
     xSql = xSql & ",[電子HF].[MST_FCｵｰﾅｰ企業CD] AS FCｵｰﾅｰ企業CD"
-    xSql = xSql & ",CASE WHEN ISNULL([電子HF].[MST_FCｵｰﾅｰ企業優先ﾌﾗｸﾞ],0) = 1 THEN [電子HF].[MST_FCｵｰﾅｰ企業名] ELSE '' END AS FCｵｰﾅｰ企業名 "
+    xSql = xSql & ",[電子HF].[MST_FCｵｰﾅｰ企業名] AS FCｵｰﾅｰ企業名 "
     xSql = xSql & ",[TBL_HF].[店舗CD]"
     xSql = xSql & ",[電子HF].[MST_店舗名] AS 店舗名称"
 	xSql = xSql & ",[TBL_HF].[部門CD]"
@@ -1398,6 +1398,9 @@ Function afCreateSearchSubQuery_DenshiChobo(ByVal vDenpyoType, ByVal vintHacchuK
     xSql = xSql & " INNER JOIN [M_企業仕入先] WITH (NOLOCK)"
     xSql = xSql & "    ON [TBL_HF].[企業CD] = [M_企業仕入先].[企業CD]"
     xSql = xSql & "   AND [TBL_HF].[仕入先CD] = [M_企業仕入先].[仕入先CD]"
+    '---M_仕入先
+    xSql = xSql & " INNER JOIN [M_仕入先] WITH (NOLOCK)"
+    xSql = xSql & "    ON [TBL_HF].[仕入先CD] = [M_仕入先].[仕入先CD]"
     If vintOutputForm = P_CON_OUTPUT_FORM_MEISAI_SINGLE Then
         '--納品先情報取得
 	    xSql = xSql & "   LEFT JOIN [M_発注基本] WITH (NOLOCK) "
@@ -4871,6 +4874,7 @@ function afOpenReport()
     Dim xobjSvf		'帳票エンジン
     Dim xTargetTable
     Dim bExePrcSuccess
+    Dim xErrorMsg
 
     afOpenReport = False
     
@@ -4925,9 +4929,8 @@ function afOpenReport()
                 'サブクエリの取得
                 xSubQuery = afGetSubQuery_ForPrc(xintOutputForm)
                 'PJ_電子帳簿データ_納品明細書_仕入先を呼び出し
-                If Not afExecProcedure(xSubQuery) Then
-                    afOpenReport = False
-                    Exit function
+                If Not afExecProcedure(xSubQuery,xErrorMsg) Then
+                    bExePrcSuccess = False
                 End If
             End If
         End If
@@ -4943,7 +4946,7 @@ function afOpenReport()
 	'帳票表示HTMLの生成
     
 
-	If bRunSuccess(0) And bRunSuccess(1) Then
+	If bRunSuccess(0) And bRunSuccess(1) And bExePrcSuccess Then
 	    
 	    '== 操作監視履歴（検索終了）==
 	    if PG_KANSHI="ON" then
@@ -4980,8 +4983,13 @@ function afOpenReport()
 		//-->
 		</script>
 <%	Else
-	    '帳票出力ｴﾗｰ
-		Call SendRunReportError()
+        If Not bExePrcSuccess Then
+            'プロシージャ実行エラー
+            Response.Write(xErrorMsg)
+        Else
+	        '帳票出力ｴﾗｰ
+		    Call SendRunReportError()
+        End If
 	End If
 	
 	'*発行ボタン押下時に再度ワークを作成しようとするため処理ステップを更新
@@ -5028,18 +5036,18 @@ Function afGetSubQuery_ForPrc(ByVal vintOutputForm)
     
 End Function
 
-Function afExecProcedure(Byval vSubQuery)
+Function afExecProcedure(Byval vSubQuery, ByRef rErrorMsg)
 '************************************************************************
-'*  関数名　　  : Function afExecProcedure(xSubQuery)
+'*  関数名　　  : Function afExecProcedure(xSubQuery, rErrorMsg)
 '*  機能概要　  : PJ_電子帳簿データ_納品明細書_仕入先を呼び出す
 '*  引数　　　  : Byval vSubQuery    : サブクエリ
+'*              : ByRef rErrorMsg    : エラーメッセージ
 '*  戻り値      : True:成功 False:失敗
 '*  備考　　　  :
 '*  更新履歴    : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
 '************************************************************************
 Dim apobjCommand
 Dim xErrorCd
-Dim apstrMessage
 Dim xSysDate
 Dim xTableFlg
 Dim xStrMessage
@@ -5084,8 +5092,14 @@ Dim xStrMessage
         End If
 
         If xErrorCd <> 0 Then
-            apstrMessage = MSG_ERR001
-            Call csInsErrLog(1,err.Description)
+            If xErrorCd = 2 Then
+                '更新チェックエラー
+                rErrorMsg = MSG_ERR052
+                Call csOutputLogTxt("更新チェックエラー" , xStrMessage, "Error","TJR080" )
+            Else
+                rErrorMsg = MSG_ERR001
+                Call csOutputLogTxt("システムエラーエラー" , xStrMessage, "Error","TJR080" )
+            End If
             Set apobjCommand = Nothing
             afExecProcedure = False
             Exit Function
