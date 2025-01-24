@@ -159,7 +159,7 @@ On Error Resume Next
     xstrHaisouRoute             = cfRequestToCStr("strHaisouRoute")
     xstrHaisouRouteName         = cfRequestToCStrWithBASP("strHaisouRouteName", objBASP)
 	apEigyoshoResultFlg         = cfIIf(cfRequestToCLng("blnEigyoshoResultFlg",0) = 1, True, False) 
-	apDenshiChoboFlg            = cfIIf(cfRequestToCLng("binDenshiChoboFlg",0) = 1, True, False) 
+	apDenshiChoboFlg            = cfRequestToCLng("binDenshiChoboFlg",0)
 	xlngSelectEigyosho          = cfRequestToCLng("lngEigyosho", 0)
 	xlngKigyo                   = cfRequestToCLng("lngKigyo", 0)
 	xstrKigyoName               = cfRequestToCStrWithBASP("strKigyoName", objBASP)
@@ -612,32 +612,10 @@ Dim xTempArray()
 	    objConn.committrans
         '▲▲コミット▲▲
         
-        '--帳票発行
-        Call asOpenReport()
-    
-        Dim xStrMessage
-        xStrMessage = " '" & apDenshiChoboFlg & "'"
-        call csOutputLogTxt("テストログ",xStrMessage, "Debug","TJR080")
-    
-        '--J_電子帳簿データHF_納品明細書_仕入先・J_電子帳簿データMF_納品明細書_仕入先を登録する
-        If apDenshiChoboFlg And xShiiresakiHacchuKubun < 3 Then
-            '電子帳簿保存利用ユーザかつ、発注区分 < 3 (WEB(DAT),FTP,WEB)の場合
-            Dim xTargetTable
-            Dim xSubQuery
-            'サブクエリの取得
-            For xTargetTable = apPdfOutputLoopFrom To apPdfOutputLoopTo
-                If xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Then
-                    xSubQuery = afGetSubQuery_ForPrc(xintOutputForm)
-                    Exit For
-                End If
-            Next
-            'PJ_電子帳簿データ_納品明細書_仕入先を呼び出し
-            If Not afExecProcedure(xSubQuery) Then
-                Exit Sub
-            End If
-
+        '--帳票発行・PJ_電子帳簿データ_納品明細書_仕入先実行
+        If Not afOpenReport() Then
+            Exit Sub
         End If
-        
         
 	    
     End Select
@@ -1030,115 +1008,6 @@ Function afCreateSQL_Meisai_FourDenpyo()
 
 End Function
 
-    
-'******
-'*----- 帳票出力
-'******
-
-Function afGetSubQuery_ForPrc(ByVal vintOutputForm)
-'************************************************************************
-'*  関数名      : Function afGetSubQuery_ForPrc()
-'*  機能概要    : サブクエリ構築
-'*  引数        : vintOutputForm : 出力形式(0:単票 1:一覧)(IN)
-'*  戻り値      : サブクエリ
-'*  備考        : 
-'*  更新履歴    : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
-'************************************************************************
-    Dim xSql
-    Dim xTable
-
-    
-    xTable = afGetShoriTargetTableName(P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE, vintOutputForm)
-
-    xSql = ""
-    xSql = xSql & " SELECT DISTINCT"
-    xSql = xSql & "  企業CD"
-    xSql = xSql & " ,伝票番号 AS 企業伝票番号"
-    xSql = xSql & " ,仕入先CD"
-    xSql = xSql & " ,作成日時"
-    xSql = xSql & " FROM [" & xTable & "] "
-    xSql = xSql & " WHERE [SESSIONID] = '" & Session.SessionID & "'"
-    xSql = xSql & " AND [作成日時] = '" & apstrWkCreateTime & "'"
-    xSql = xSql & " AND [サーバー名] = '" & apstrServerName & "'"
-    If apintAjaxShoriMode <> P_CON_AJAX_PUBLISH_MODE And apintAjaxShoriMode <> P_CON_AJAX_PUBLISH_FROM_URIAGEDENPYO Then
-        xSql = xSql & " AND [選択ﾌﾗｸﾞ] = 1"
-    End If
-
-    afGetSubQuery_ForPrc = xSql
-    
-End Function
-
-Function afExecProcedure(Byval vSubQuery)
-'************************************************************************
-'*  関数名　　  : Function afExecProcedure(xSubQuery)
-'*  機能概要　  : PJ_電子帳簿データ_納品明細書_仕入先を呼び出す
-'*  引数　　　  : Byval vSubQuery    : サブクエリ
-'*  戻り値      : True:成功 False:失敗
-'*  備考　　　  :
-'*  更新履歴    : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
-'************************************************************************
-Dim apobjCommand
-Dim xErrorCd
-Dim apstrMessage
-Dim xSysDate
-Dim xTableFlg
-Dim xStrMessage
-
-    afExecProcedure = False
-
-    '作成日時取得
-    xSysDate = cfSetdatetime()
-
-    'ｵﾌﾞｼﾞｪｸﾄ生成
-    Set apobjCommand = Server.CreateObject ("ADODB.Command")
-
-    'J_電子帳簿データHF_納品明細書_仕入先・J_電子帳簿データMF_納品明細書_仕入先 登録処理
-    With apobjCommand
-        'ｺﾈｸﾄ
-        Set .ActiveConnection = objConn
-        'TimeOut時間の設定
-        .CommandTimeout = SQL_TIMEOUT
-        'ｺﾏﾝﾄﾞﾀｲﾌﾟをｽﾄｱﾄﾞに設定
-        .CommandType = 4
-        'ｽﾄｱﾄﾞ名を設定
-        .CommandText = "PJ_電子帳簿データ_納品明細書_仕入先"
-        'ﾊﾟﾗﾒｰﾀ設定
-        .Parameters.Append .CreateParameter("R_value",3,4)                              '戻り値
-        .Parameters.Append .CreateParameter("createDateTime",200,1,19,xSysDate)         '作成日時
-        .Parameters.Append .CreateParameter("userID",200,1,8,apstrLogonUserId)          'ﾕｰｻﾞID 
-        .Parameters.Append .CreateParameter("subQuery",200,1,400,vSubQuery)             'サブクエリ
-        .Parameters.Append .CreateParameter("uriageDateTo",200,1,19,xstrUriagebi_To)    '売上日（To）　検索条件
-
-    
-    xStrMessage = " '" &xSysDate & "'  '" & apstrLogonUserId & "'  '" & vSubQuery & "'  '" & xstrUriagebi_To & "'"
-    call csOutputLogTxt("PJ_電子帳簿データ_納品明細書_仕入先",xStrMessage, "Debug","TJR080")
-
-        '実行
-        .Execute
-
-        'ｴﾗｰｺｰﾄﾞｾｯﾄ
-        If .Parameters("R_Value").Value = "" Then
-            xErrorCd = 99
-        Else
-            xErrorCd = .Parameters("R_Value").Value
-        End If
-
-        If xErrorCd <> 0 Then
-            apstrMessage = MSG_ERR001
-            Call csInsErrLog(1,err.Description)
-            Set apobjCommand = Nothing
-            afExecProcedure = False
-            Exit Function
-        End If
-        
-    End With
-    
-    Set apobjCommand = Nothing
-    
-    afExecProcedure = True
-        
-End Function
-
 
 '******
 '*----- 画面表示用の関数群
@@ -1287,6 +1156,8 @@ Response.Charset = "Shift_JIS"
 <input type="hidden" id="hidNohinsakiDispFlg" name="hidNohinsakiDispFlg" value = "<%=cfIIf(xblnNohinsakiDispFlg,1,0) %>" >
 	<%'Ajaxループ時値保持用hidden項目 %>
 <input type="hidden" id="hidUriagebiSearchMode"		            name="hidUriagebiSearchMode"			value="<%cwStr(aplngUriagebiSearchMode)%>">         <%'売上日検索モード「aplngUriagebiSearchMode」 %>
+<input type ="hidden"  id ="hinDenshiChoboFlg" value= "<%cwStr(apDenshiChoboFlg) %>" />         <%'電子帳簿利用ﾌﾗｸﾞ %>
+<input type ="hidden"  id ="hidStrUriagebi_To" value= "<%cwStr(xstrUriagebi_To) %>" />         <%'売上日(To) 検索条件 %>
 <!--検索条件保存用div-->
 <input type="hidden" id="hidOutputForm" name="hidOutputForm" value = "<%=xintOutputForm %>" />
 <input type="hidden" id="hidOutputOrder" value="<%=xintOutputOrder %>" />
@@ -1330,7 +1201,9 @@ Response.Charset = "Shift_JIS"
 <input type="hidden" id="hidShoriMode" value="<%=apintAjaxShoriMode %>" />
 <input type="hidden" id="hidSessionID" value="<%=apstrSessionID %>" />
 	<%'Ajaxループ時値保持用hidden項目 %>
-<input type="hidden" id="hidUriagebiSearchMode_Loop"		            name="hidUriagebiSearchMode_Loop"			value="<%cwStr(aplngUriagebiSearchMode)%>">         <%'売上日検索モード「aplngUriagebiSearchMode」 %>
+<input type="hidden" id="hidUriagebiSearchMode_Loop"		            name="hidUriagebiSearchMode_Loop"			value="<%cwStr(aplngUriagebiSearchMode)%>">          <%'売上日検索モード「aplngUriagebiSearchMode」 %>
+<input type ="hidden"  id ="hinDenshiChoboFlg_Loop" value= "<%cwStr(apDenshiChoboFlg) %>" />         <%'電子帳簿利用ﾌﾗｸﾞ %>
+<input type ="hidden"  id ="hidUriagebi_to_Loop" value= "<%cwStr(xstrUriagebi_To) %>" />         <%'売上日(To) 検索条件 %>
 <%If apintAjaxShoriMode = P_CON_AJAX_PUBLISH_MODE Then %>
     <input type="hidden" id="hidWkCreateTime" value="<%=apstrWkCreateTime %>" />
     <input type="hidden" id="hidOutputOrder" value="<%=xintOutputOrder %>" />

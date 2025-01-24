@@ -4973,21 +4973,25 @@ Sub asSetUriageSearchInfo()
         End If
 End Sub
 
-Sub asOpenReport()
+function afOpenReport()
 '************************************************************************
-'*  関数名　　  : Sub asOpenReport()
+'*  関数名　　  : function afOpenReport()
 '*  機能概要　  : 帳票発行処理
 '*  引数　　　  : 無し
-'*  戻り値      : 無し
+'*  戻り値      : True:成功 False:失敗
 '*  備考　　　  :
 '*  更新履歴    : Rev 14.2.17 新規作成 by 森川
 '*              : Rev 19.7.10  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '************************************************************************
     Dim xobjSvf		'帳票エンジン
     Dim xTargetTable
+    Dim bExePrcSuccess
+
+    afOpenReport = False
     
     bRunSuccess(0) = True
     bRunSuccess(1) = True
+    bExePrcSuccess = True    '電子帳簿保存成功チェック
     For xTargetTable = apPdfOutputLoopFrom To apPdfOutputLoopTo
 
         '帳票エンジンのオブジェクト生成
@@ -5026,8 +5030,25 @@ Sub asOpenReport()
 	
 	    'オブジェクトの破棄
 	    Set xobjSvf = Nothing
+
+
+        '--J_電子帳簿データHF_納品明細書_仕入先・J_電子帳簿データMF_納品明細書_仕入先を登録する
+        If apDenshiChoboFlg And xShiiresakiHacchuKubun < 3 Then
+            '電子帳簿保存利用ユーザかつ、発注区分 < 3 (WEB(DAT),FTP,WEB)の場合
+            Dim xSubQuery
+            If xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Then
+                'サブクエリの取得
+                xSubQuery = afGetSubQuery_ForPrc(xintOutputForm)
+                'PJ_電子帳簿データ_納品明細書_仕入先を呼び出し
+                If Not afExecProcedure(xSubQuery) Then
+                    afOpenReport = False
+                    Exit function
+                End If
+            End If
+        End If
+
     Next 
-    
+
     '----------------------------------------------
 	'画面出力準備(エラーメッセージ用)
 	'----------------------------------------------
@@ -5074,7 +5095,7 @@ Sub asOpenReport()
 		//-->
 		</script>
 <%	Else
-		'出力ｴﾗｰ
+	    '帳票出力ｴﾗｰ
 		Call SendRunReportError()
 	End If
 	
@@ -5085,7 +5106,113 @@ Sub asOpenReport()
 	
 	Call CloseAndCleanup()
 
-End Sub
+    afOpenReport = True
+
+End function    
+
+Function afGetSubQuery_ForPrc(ByVal vintOutputForm)
+'************************************************************************
+'*  関数名      : Function afGetSubQuery_ForPrc()
+'*  機能概要    : サブクエリ構築
+'*  引数        : vintOutputForm : 出力形式(0:単票 1:一覧)(IN)
+'*  戻り値      : サブクエリ
+'*  備考        : 
+'*  更新履歴    : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
+'************************************************************************
+    Dim xSql
+    Dim xTable
+
+    
+    xTable = afGetShoriTargetTableName(P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE, vintOutputForm)
+
+    xSql = ""
+    xSql = xSql & " SELECT DISTINCT"
+    xSql = xSql & "  企業CD"
+    xSql = xSql & " ,伝票番号 AS 企業伝票番号"
+    xSql = xSql & " ,仕入先CD"
+    xSql = xSql & " ,作成日時"
+    xSql = xSql & " FROM [" & xTable & "] "
+    xSql = xSql & " WHERE [SESSIONID] = '" & Session.SessionID & "'"
+    xSql = xSql & " AND [作成日時] = '" & apstrWkCreateTime & "'"
+    xSql = xSql & " AND [サーバー名] = '" & apstrServerName & "'"
+    If apintAjaxShoriMode <> P_CON_AJAX_PUBLISH_MODE And apintAjaxShoriMode <> P_CON_AJAX_PUBLISH_FROM_URIAGEDENPYO Then
+        xSql = xSql & " AND [選択ﾌﾗｸﾞ] = 1"
+    End If
+
+    afGetSubQuery_ForPrc = xSql
+    
+End Function
+
+Function afExecProcedure(Byval vSubQuery)
+'************************************************************************
+'*  関数名　　  : Function afExecProcedure(xSubQuery)
+'*  機能概要　  : PJ_電子帳簿データ_納品明細書_仕入先を呼び出す
+'*  引数　　　  : Byval vSubQuery    : サブクエリ
+'*  戻り値      : True:成功 False:失敗
+'*  備考　　　  :
+'*  更新履歴    : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
+'************************************************************************
+Dim apobjCommand
+Dim xErrorCd
+Dim apstrMessage
+Dim xSysDate
+Dim xTableFlg
+Dim xStrMessage
+
+    afExecProcedure = False
+
+    '作成日時取得
+    xSysDate = cfSetdatetime()
+
+    'ｵﾌﾞｼﾞｪｸﾄ生成
+    Set apobjCommand = Server.CreateObject ("ADODB.Command")
+
+    'J_電子帳簿データHF_納品明細書_仕入先・J_電子帳簿データMF_納品明細書_仕入先 登録処理
+    With apobjCommand
+        'ｺﾈｸﾄ
+        Set .ActiveConnection = objConn
+        'TimeOut時間の設定
+        .CommandTimeout = SQL_TIMEOUT
+        'ｺﾏﾝﾄﾞﾀｲﾌﾟをｽﾄｱﾄﾞに設定
+        .CommandType = 4
+        'ｽﾄｱﾄﾞ名を設定
+        .CommandText = "PJ_電子帳簿データ_納品明細書_仕入先"
+        'ﾊﾟﾗﾒｰﾀ設定
+        .Parameters.Append .CreateParameter("R_value",3,4)                              '戻り値
+        .Parameters.Append .CreateParameter("createDateTime",200,1,19,xSysDate)         '作成日時
+        .Parameters.Append .CreateParameter("userID",200,1,8,apstrLogonUserId)          'ﾕｰｻﾞID 
+        .Parameters.Append .CreateParameter("subQuery",200,1,400,vSubQuery)             'サブクエリ
+        .Parameters.Append .CreateParameter("uriageDateTo",200,1,19,xstrUriagebi_To)    '売上日（To）　検索条件
+
+    
+    xStrMessage = " '" &xSysDate & "'  '" & apstrLogonUserId & "'  '" & vSubQuery & "'  '" & xstrUriagebi_To & "'"
+    call csOutputLogTxt("PJ_電子帳簿データ_納品明細書_仕入先",xStrMessage, "Debug","TJR080")
+
+        '実行
+        .Execute
+
+        'ｴﾗｰｺｰﾄﾞｾｯﾄ
+        If .Parameters("R_Value").Value = "" Then
+            xErrorCd = 99
+        Else
+            xErrorCd = .Parameters("R_Value").Value
+        End If
+
+        If xErrorCd <> 0 Then
+            apstrMessage = MSG_ERR001
+            Call csInsErrLog(1,err.Description)
+            Set apobjCommand = Nothing
+            afExecProcedure = False
+            Exit Function
+        End If
+        
+    End With
+    
+    Set apobjCommand = Nothing
+    
+    afExecProcedure = True
+        
+End Function
 
 %>
 
