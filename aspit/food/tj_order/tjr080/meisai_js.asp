@@ -784,7 +784,8 @@ function asMeisaiPageRedisplay_Preview(jMode, jDirection, jRcdNumber, jMaxCount)
 		, strReducedTaxStartDate      : $("#hidReducedTaxStartDate").val()	
 		, lngUriagebiSearchMode       : $("#hidUriagebiSearchMode").val()	
 		, lngDispOrder                : $("#hidDispOrder").val()	
-		, binDenshiChoboFlg	    	  : $("#binDenshiChoboFlg").val()
+		, binDenshiChoboFlg           : $("#binDenshiChoboFlg").val()
+		, strUriagebi_To              : $("#hidStrUriagebi_To").val()
 		
 	}
 	asDebugShowMap(xDataMap, "asPageMove_Preview")
@@ -894,6 +895,8 @@ function asProceedWkCreateStep() {
 		, strReducedTaxStartDate     : $("#hidReducedTaxStartDate").val()	
 		, lngUriagebiSearchMode      : $("#hidUriagebiSearchMode_Loop").val()	
 		, lngDispOrder               : $("#hidDispOrder").val()	
+		, binDenshiChoboFlg          : $("#hinDenshiChoboFlg_Loop").val()
+		, strUriagebi_To             : $("#hidUriagebi_to_Loop").val()
 	}
 	asDebugShowMap(xDataMap, "asProceedWkCreateStep")
 	$(jLoad).load
