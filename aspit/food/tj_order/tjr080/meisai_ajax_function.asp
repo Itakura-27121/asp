@@ -5024,7 +5024,7 @@ Function afGetSubQuery_ForPrc(ByVal vintOutputForm)
     xSql = xSql & " ,伝票番号 AS 企業伝票番号"
     xSql = xSql & " ,仕入先CD"
     xSql = xSql & " ,作成日時"
-    xSql = xSql & " FROM [" & xTable & "] "
+    xSql = xSql & " FROM [" & xTable & "] WITH (NOLOCK) "
     xSql = xSql & " WHERE [SESSIONID] = '" & Session.SessionID & "'"
     xSql = xSql & " AND [作成日時] = '" & apstrWkCreateTime & "'"
     xSql = xSql & " AND [サーバー名] = '" & apstrServerName & "'"
