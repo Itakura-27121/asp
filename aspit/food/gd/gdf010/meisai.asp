@@ -4472,25 +4472,21 @@ Dim apintAspitInfoFlg
 					select case apIdx
 					case 4
 					case 3,6,13,15
-					    If (Not Request("chkGShoNewRyokin") = 1 And apIdx = 13) Or (Not Request("chkNShoNewRyokin") = 1 And apIdx = 15) Then
+					    If Not ((Request("chkGShoNewRyokin") = 1 And apIdx = 13) Or (Request("chkNShoNewRyokin") = 1 And apIdx = 15)) Then
 						    '上限金額が非活性時、更新対象から外す
 						    if Request("hidKin" & apIdx)="" or isnull(Request("hidKin" & apIdx)) or Request("hidKin" & apIdx)=0 then	
-							    xStr = xStr & Request("hidchkNm" & apIdx) & "=999999999,"
-						    else
-							    xStr = xStr & Request("hidchkNm" & apIdx) & "=" & Request("hidKin" & apIdx) & ","
-						    end if
+				    		    xStr = xStr & Request("hidchkNm" & apIdx) & "=999999999,"
+				    	    else
+				    		    xStr = xStr & Request("hidchkNm" & apIdx) & "=" & Request("hidKin" & apIdx) & ","
+				    	    end if
 					    End If
 					case else	
 						if xJotaiKbn=6 and apIdx=10 then	'メーカー
 							apIdx=apIdx+1	
 						else
-						    If Not Request("chkGShoNewRyokin") = 1 And apIdx = 12 Then
+						    If Not ((Request("chkGShoNewRyokin") = 1 And apIdx = 12) Or (Request("chkNShoNewRyokin") = 1 And apIdx = 14)) Then
 							    '下限金額が非活性時、更新対象から外す
-							    xStr = xStr & Request("hidchkNm" & apIdx) & "=" & Request("hidKin" & apIdx) & ","
-						    End If
-						    If Not Request("chkNShoNewRyokin") = 1 And apIdx = 14 Then
-							    '下限金額が非活性時、更新対象から外す
-							    xStr = xStr & Request("hidchkNm" & apIdx) & "=" & Request("hidKin" & apIdx) & ","
+								xStr = xStr & Request("hidchkNm" & apIdx) & "=" & Request("hidKin" & apIdx) & ","
 						    End If
 						end if
 
