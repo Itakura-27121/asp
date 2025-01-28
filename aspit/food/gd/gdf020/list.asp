@@ -37,6 +37,7 @@
 '*                  : Rev 23.7.12　V2A9-467 アスピットからの請求書におけるレイアウト変更（s-1211） by 横尾
 '*                  : Rev 23.12.7  V2A9-98  食の安心情報サービス　リニューアル（s-1162） by 松尾
 '*                  : Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
+'*                  : Rev 25.1.28 V2A9-1181 WEB発行確定時に送信されるメールの文言変更の件（s-1401） by 鈴木隆士
 '************************************************************************
 %>
 
@@ -817,7 +818,7 @@ Dim xMail
     xBody = xBody & " 　↓" & vbCrlf
     xBody = xBody & "請求書が表示されます。" & vbCrlf & vbCrlf
     xBody = xBody & "何かご不明な点がございましたらお問い合わせください。" & vbCrlf & vbCrlf
-    xBody = xBody & "問合せ窓口：管理グループ　078-845-2460" & vbCrlf & vbCrlf
+    xBody = xBody & "問合せ窓口：管理グループ　050-2030-6789" & vbCrlf & vbCrlf
 
 	xBody = xBody & P_CON_SIGNATURE1 & vbCrlf
 	xBody = xBody & P_CON_SIGNATURE2 & vbCrlf
