@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 24.06.17 default.asp -->
+<!-- Rev 25.01.29 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -48,6 +48,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '*              : Rev 24.5.9   V2A9-1060 【週間発注入力】入力ができない日がある(help-11487) by 森口
 '*  			: Rev 24.06.17 V2A9-856 iOS17・Android13対応 by メーダーヴィ
+'*  			: Rev 25.01.29 V2A9-1185 help-13204 発注実績の詳細を確認したい by 廣瀬
 '************************************************************************
 ' ⇒PCでしか使用しない機能の場合、vbs_multidevice.aspを削除してください
 ' ⇒共通セレクトボックス・検索レイヤーを使用しない場合、selectbox_paramを削除してください

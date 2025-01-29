@@ -4,6 +4,7 @@
 '*  機能概要    : アクションログ関連関数
 '*  備考        :
 '*  更新履歴    : Rev 14. 1.22 新規作成 by 田坂
+'*             : Rev 25.01.29 V2A9-1185 help-13204 発注実績の詳細を確認したい by 廣瀬
 '************************************************************************
 
 '************************************************************************
@@ -33,6 +34,7 @@ End Sub
 '*  引数        : vSearchKubun     ：検索区分
 '*              : vHyojiKensu      ：表示件数
 '*              : vHyojiJoken      ：表示条件
+'*              : vBumonCd         ：部門CD
 '*              : vHatchuBunruiCD  ：発注分類CD
 '*              : vShiiresakiCD    ：仕入先CD
 '*              : vHaisoPatternCD  ：配送パターンCD
@@ -46,10 +48,12 @@ End Sub
 '*              : vKitembi         ：基点日
 '*  備考        : 
 '*  更新履歴    : Rev 14. 1.22 新規作成 by 田坂
+'*             : Rev 25.01.29 V2A9-1185 help-13204 発注実績の詳細を確認したい by 廣瀬
 '************************************************************************
 Sub asPutUserActionLog_Search_Start(ByVal vSearchKubun _
                                    ,ByVal vHyojiKensu _
                                    ,ByVal vHyojiJoken _
+                                   ,ByVal vBumonCd _
                                    ,ByVal vHatchuBunruiCD _
                                    ,ByVal vShiiresakiCD _
                                    ,ByVal vHaisoPatternCD _
@@ -77,6 +81,7 @@ Sub asPutUserActionLog_Search_Start(ByVal vSearchKubun _
         Call asPutUserActionLog("  [表示条件]      ：確定入力")
     End Select
     
+    Call asPutUserActionLog("  [部門CD]        ：" & vBumonCd)
     Call asPutUserActionLog("  [発注分類]      ：" & vHatchuBunruiCD)
     Call asPutUserActionLog("  [仕入先CD]      ：" & vShiiresakiCD)
     Call asPutUserActionLog("  [配送パターンCD]：" & vHaisoPatternCD)
