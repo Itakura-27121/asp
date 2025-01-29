@@ -53,6 +53,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 21.8.12  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾
 '*              : Rev 21.12.1  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21&23 by 吉村
 '*              : Rev 24.5.9   V2A9-1060 【週間発注入力】入力ができない日がある(help-11487) by 森口
+'*              : Rev 25.01.29 V2A9-1185 help-13204 発注実績の詳細を確認したい by 廣瀬
 '************************************************************************
     '■変数宣言
     Dim apProcessingResult                                      '処理結果(P_CON_AJAX_RESULT_～～が格納される)
@@ -166,6 +167,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 14.1.22  新規作成 by 田坂
 '*              : Rev 17.4.24  No.17_010 【タイムアウト・内部エラー改善①、③】パラメータチェックを追加 by 吉村
 '*              : Rev 18.9.19 【保守対応】部門DB側チェック追加(help-2478) by tamura
+'*              : Rev 25.01.29 V2A9-1185 help-13204 発注実績の詳細を確認したい by 廣瀬
 '************************************************************************
 Sub asMain()
     Dim xintShoriMode
@@ -205,6 +207,7 @@ Sub asMain()
         Call asPutUserActionLog_Search_Start(Request("intShoriMode") _
                                             ,Request("intMeisai_MaxCount") _
                                             ,Request("intHyojiJoken") _
+                                            ,Request("intBumonCD") _
                                             ,Request("intHatchuBunruiCD") _
                                             ,Request("lngShiiresakiCD") _
                                             ,Request("intHaisoPatternCD") _
