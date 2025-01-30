@@ -450,7 +450,7 @@ function asExecuteKoushin(){
 function asSetCookieData(){
 
 	//ŒŸõğŒ[–‹ÆÒî•ñ]
-	csSetCookie("rdoJigyoshaUpdate",$('#idFrmUpdate input[name=rdoJigyosha]:checked').val());
+	csSetCookie("rdoUpdateJigyosha",$('#idFrmUpdate input[name=rdoJigyosha]:checked').val());
 }
 
 //Cookieæ“¾
@@ -458,7 +458,7 @@ function asGetCookieData(){
 var jValue
 
 	//ŒŸõğŒ[–‹ÆÒî•ñ]
-	jValue = csGetCookie("rdoJigyoshaUpdate");
+	jValue = csGetCookie("rdoUpdateJigyosha");
 	if (jValue==""){jValue = 9}
 	$('#idFrmUpdate input[name=rdoJigyosha]').val([jValue]);
 }
