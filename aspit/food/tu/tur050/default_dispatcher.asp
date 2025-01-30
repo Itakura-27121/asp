@@ -14,6 +14,7 @@ Response.Charset = "Shift_JIS"
 '*              : default_framework.aspから呼び出されます
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 17.3.28  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) by 力久
+'*              : Rev 24.11.15 V2A9-1056 売掛照合と買掛照合のPHP化対応（s-1333） by 鈴木
 '************************************************************************
 
 Sub asCreateHtml_Command()
@@ -24,6 +25,7 @@ Sub asCreateHtml_Command()
 '*  備考        : 必要があればaplngDefault_ShoriModeで判定すること
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 17.3.28  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) by 力久
+'*              : Rev 24.11.15 V2A9-1056 売掛照合と買掛照合のPHP化対応（s-1333） by 鈴木
 '************************************************************************
 %>
 <div class="divImageBox">
@@ -43,7 +45,7 @@ Sub asCreateHtml_Command()
 
     <%End If%>
 
-    <%If cfEqDeviceType(G_CON_DEVICE_PC) Then%>
+    <%If cfEqDeviceType(G_CON_DEVICE_PC) Or cfEqDeviceType(G_CON_DEVICE_TABLET) Then%>
         <img class="img_right img_button CommandButton" name="imgCmdUrikake" alt="売掛照合" title="売掛照合"
          src="<% cwStr(G_CON_IMG_CMD_GOTO_URIKAKESHOGO) %>">
         <%If (aplngMenuPhase = P_CON_MENU_SEIKYUSHO) Then%>
