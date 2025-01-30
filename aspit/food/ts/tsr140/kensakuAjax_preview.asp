@@ -300,24 +300,10 @@ Sub asAjaxMain()
         xWhichRpt = CLng(Request.QueryString("cboReport"))
         Call csWriteDebugLog("asAjaxMain(kensakuAjax_preview.asp)", "apstrPdfName=" & apstrPdfName(xTargetTable - 1) & ",xWhichRpt=" & xWhichRpt)
         Set xobjSvfAccessor = Nothing
-    Next
     
-    If apstrPdfName(0) = "" And apstrPdfName(1) = "" And apstrPdfName(2) = "" Then
-        '出力エラー
-        aplngResultCode = G_CON_RESULT_CODE_REPORT_SERVER_ERROR
-        Call csInsErrRepLog(err.Description,err.number)
-        Call csInsErrLog(1,err.Description)
-        Exit Sub
-    Else
-        '正常終了
-        If Not afUpdateDenpyoHakkoKubun_Preview() Then
-            Exit Sub
-        End If
-    End If
-    
-    If apstrIsDensiChoboNouhin Then
-        ' 納品明細書の電子帳簿保存を利用する企業の場合
-        For xTargetTable = apPdfOutputLoopFrom To apPdfOutputLoopTo
+        '電子帳簿保存
+        If apstrIsDensiChoboNouhin Then
+            ' 納品明細書の電子帳簿保存を利用する企業の場合
             Dim xSubQuery
             xTable = afGetShoriTargetTableName(xTargetTable)
             '--------------------------------------------------------
@@ -332,7 +318,21 @@ Sub asAjaxMain()
                     Exit Sub
                 End If
             End If
-        Next
+        End If
+
+    Next
+    
+    If apstrPdfName(0) = "" And apstrPdfName(1) = "" And apstrPdfName(2) = "" Then
+        '出力エラー
+        aplngResultCode = G_CON_RESULT_CODE_REPORT_SERVER_ERROR
+        Call csInsErrRepLog(err.Description,err.number)
+        Call csInsErrLog(1,err.Description)
+        Exit Sub
+    Else
+        '正常終了
+        If Not afUpdateDenpyoHakkoKubun_Preview() Then
+            Exit Sub
+        End If
     End If
     
 End Sub
