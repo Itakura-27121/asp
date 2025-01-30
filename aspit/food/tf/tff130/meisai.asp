@@ -904,6 +904,10 @@ Dim xJigyosha
 		<td nowrap><%= xKigyoTitle %></td>
 		<td>：&nbsp;&nbsp;</td>
 		<td id="kigyoumei"></td>
+<%	If cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then%>
+	</tr>
+	<tr>
+<%	End If%>
 		<td nowrap>事業者情報</td>
 		<td>：&nbsp;&nbsp;</td>
 		<td><%= xJigyosha %></td>
@@ -924,6 +928,10 @@ Dim xJigyosha
 			</select>
 		</td>
 <%		End If%>
+<%	If cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then%>
+	</tr>
+	<tr>
+<%	End If%>
 <%	    If CStr(xKigyoTitle) = "" Then%>
         <td nowrap>事業者情報</td>
 		<td>：&nbsp;&nbsp;</td>
@@ -937,6 +945,10 @@ Dim xJigyosha
 		<td nowrap>現在残高</td>
 		<td>：&nbsp;&nbsp;</td>
 		<td id="meisaiZandaka"></td>
+<%	If cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then%>
+	</tr>
+	<tr>
+<%	End If%>
 		<% If CStr(Session("wk_ComType")) = CON_TENPO Then%>
 		<td nowrap>事業者情報</td>
 		<td>：&nbsp;&nbsp;</td>

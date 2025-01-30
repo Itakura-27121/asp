@@ -29,6 +29,11 @@ $(function () {
 
 //読込処理↓↓↓↓↓↓↓↓↓↓↓↓
 
+    if ('<%=apstrPhase%>'=='<%=P_CON_PHASE_NEW%>') {
+		//新規作成時、Cookie取得
+		asGetCookieData();
+	}
+
 	//曜日設定
 	afGetUpdYoubi();
 
@@ -378,6 +383,11 @@ function asExecuteKoushin(){
 	if (confirm(MSG_COMF003)==false){
 		return false;
 	}
+	
+	if ('<%=apstrPhase%>'=='<%=P_CON_PHASE_NEW%>') {
+		//新規作成時、Cookie保存
+	    asSetCookieData();
+	}
 
 	//コマンドボタン非表示
 	$('.img_tff130').hide();
@@ -432,6 +442,25 @@ function asExecuteKoushin(){
 			}
 		}
 	})
+}
+
+//Cookie関連関数
+
+//Cookie保存
+function asSetCookieData(){
+
+	//検索条件[事業者情報]
+	csSetCookie("rdoUpdateJigyosha",$('#idFrmUpdate input[name=rdoJigyosha]:checked').val());
+}
+
+//Cookie取得
+function asGetCookieData(){
+var jValue
+
+	//検索条件[事業者情報]
+	jValue = csGetCookie("rdoUpdateJigyosha");
+	if (jValue==""){jValue = 9}
+	$('#idFrmUpdate input[name=rdoJigyosha]').val([jValue]);
 }
 
 //-->
