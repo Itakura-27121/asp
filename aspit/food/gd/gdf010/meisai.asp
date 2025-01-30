@@ -1023,6 +1023,44 @@ function afInputCheck()
 			frmKakunin.hidGShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtGShoKoteiKin.value)
 			if (afChkNum(frmKakunin.txtNShoKoteiKin,'新商品固定金額',99999)==false){return false};	//新商品固定金額チェック
 			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtNShoKoteiKin.value)
+			if (afChkNum(frmKakunin.txtGShoJishaRiyoryo,'現自社管理食材数利用料',99999)==false){return false};	//現自社管理食材数利用料チェック
+			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtGShoJishaRiyoryo.value)
+			if (afChkNum(frmKakunin.txtNShoJishaRiyoryo,'新自社管理食材数利用料',99999)==false){return false};	//新自社管理食材数利用料チェック
+			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtNShoJishaRiyoryo.value)
+			if (afChkNum(frmKakunin.txtGShoJishaKakinTanka,'現自社管理食材数課金単価',99999)==false){return false};	//現自社管理食材数課金単価チェック
+			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtGShoJishaKakinTanka.value)
+			if (afChkNum(frmKakunin.txtNShoJishaKakinTanka,'新自社管理食材数課金単価',99999)==false){return false};	//新自社管理食材数課金単価チェック
+			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtNShoJishaKakinTanka.value)
+			if (afChkNum(frmKakunin.txtGShoJishaJogenKingaku,'現自社管理食材数上限金額',99999)==false){return false};	//現自社管理食材数上限金額チェック
+			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtGShoJishaJogenKingaku.value)
+			if (afChkNum(frmKakunin.txtNShoJishaJogenKingaku,'新自社管理食材数上限金額',99999)==false){return false};	//新自社管理食材数上限金額チェック
+			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtNShoJishaJogenKingaku.value)
+			if (afChkNum(frmKakunin.txtGShoKanrenRiyoryo,'現関連付け商品数利用料',99999)==false){return false};	//現関連付け商品数利用料チェック
+			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtGShoKanrenRiyoryo.value)
+			if (afChkNum(frmKakunin.txtNShoKanrenRiyoryo,'新関連付け商品数利用料',99999)==false){return false};	//新関連付け商品数利用料チェック
+			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtNShoKanrenRiyoryo.value)
+			if (afChkNum(frmKakunin.txtGShoKanrenKakinTanka,'現関連付け商品数課金単価',99999)==false){return false};	//現関連付け商品数課金単価チェック
+			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtGShoKanrenKakinTanka.value)
+			if (afChkNum(frmKakunin.txtNShoKanrenKakinTanka,'新関連付け商品数課金単価',99999)==false){return false};	//新関連付け商品数課金単価チェック
+			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtNShoKanrenKakinTanka.value)
+			if (afChkNum(frmKakunin.txtGShoKanrenJogenKingaku,'現関連付け商品数上限金額',99999)==false){return false};	//現関連付け商品数上限金額チェック
+			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtGShoKanrenJogenKingaku.value)
+			if (afChkNum(frmKakunin.txtNShoKanrenJogenKingaku,'新関連付け商品数上限金額',99999)==false){return false};	//新関連付け商品数上限金額チェック
+			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtNShoKanrenJogenKingaku.value)
+
+            //自社管理食材数上限金額・関連付け商品数上限金額桁数チェック
+			if (!afChkJishaKanrenJogen(frmKakunin.txtGShoJishaJogenKingaku.value, frmKakunin.txtGShoJishaJogenKingaku)){
+				return false;
+			}
+			if (!afChkJishaKanrenJogen(frmKakunin.txtNShoJishaJogenKingaku.value, frmKakunin.txtNShoJishaJogenKingaku)){
+				return false;
+			}
+			if (!afChkJishaKanrenJogen(frmKakunin.txtGShoKanrenJogenKingaku.value, frmKakunin.txtGShoKanrenJogenKingaku)){
+				return false;
+			}
+			if (!afChkJishaKanrenJogen(frmKakunin.txtNShoKanrenJogenKingaku.value, frmKakunin.txtNShoKanrenJogenKingaku)){
+				return false;
+			}
 
 			//自社管理食材数・関連付け商品数整合性チェック
 			if (!afChkJishaKanren(frmKakunin.txtGShoJishaRiyoryo.value, frmKakunin.txtGShoJishaKakinTanka.value, frmKakunin.txtGShoJishaJogenKingaku.value, frmKakunin.txtGShoJishaRiyoryo)) {
@@ -1327,9 +1365,19 @@ function afDisabledJishaKanren(xIsCheckNewRyokin, xIsOldNew){
     }
 }
 
+//自社管理食材数上限金額・関連付け商品数上限金額の桁数チェック
+function afChkJishaKanrenJogen(xJogenKingaku, elem){
+	if (cfChgStrToNum(xJogenKingaku) > 999999999) {
+		alert("9桁以上の入力はできません");
+		elem.focus();
+		return false;
+	}
+	return true;
+}
+
 //自社管理食材数・関連付け商品数項目の整合性チェック
-function afChkJishaKanren(xRiyoryo, xKakinTanka, JogenKingaku, elem){
-    if (cfChgStrToNum(xRiyoryo) > 0 && (cfChgStrToNum(xKakinTanka) > 0 || cfChgStrToNum(JogenKingaku) > 0)){
+function afChkJishaKanren(xRiyoryo, xKakinTanka, xJogenKingaku, elem){
+    if (cfChgStrToNum(xRiyoryo) > 0 && (cfChgStrToNum(xKakinTanka) > 0 || cfChgStrToNum(xJogenKingaku) > 0)){
         alert('利用料と課金単価・上限金額は併用できません。');
         elem.focus();
         return false;
@@ -3825,7 +3873,7 @@ function asWebSeikyuMailDisable() {
 			<tr>
 			    <td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">自社管理食材数課金単価</font></td>
 			    <td colspan="" width="" nowrap bgcolor="<%= GD_TABLE_FIELD %>">
-			        <input name="txtGShoJishaKakinTanka" value="<%= FormatNumber(aglngGShoJishaKakinTanka,0) %>" onfocus="this.select();" onchange="afCanmaFormat('txtGShoJishaKakinTanka','自社管理食材数課金単価','11');" style="text-align:right;HEIGHT:22px;WIDTH:120px" maxlength="11">
+			        <input name="txtGShoJishaKakinTanka" value="<%= FormatNumber(aglngGShoJishaKakinTanka,0) %>" onfocus="this.select();" onchange="afCanmaFormat('txtGShoJishaKakinTanka','自社管理食材数課金単価','5');" style="text-align:right;HEIGHT:22px;WIDTH:120px" maxlength="5">
 			        <input type="hidden" name="hidGShoJishaKakinTanka" value="0">
 			    </td>
 			</tr>
@@ -3846,7 +3894,7 @@ function asWebSeikyuMailDisable() {
 			<tr>
 			    <td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">関連付け商品数課金単価</font></td>
 			    <td colspan="" width="" nowrap bgcolor="<%= GD_TABLE_FIELD %>">
-			        <input name="txtGShoKanrenKakinTanka" value="<%= FormatNumber(aglngGShoKanrenKakinTanka,0) %>" onfocus="this.select();" onchange="afCanmaFormat('txtGShoKanrenKakinTanka','関連付け商品数課金単価','11');" style="text-align:right;HEIGHT:22px;WIDTH:120px" maxlength="11">
+			        <input name="txtGShoKanrenKakinTanka" value="<%= FormatNumber(aglngGShoKanrenKakinTanka,0) %>" onfocus="this.select();" onchange="afCanmaFormat('txtGShoKanrenKakinTanka','関連付け商品数課金単価','5');" style="text-align:right;HEIGHT:22px;WIDTH:120px" maxlength="5">
 			        <input type="hidden" name="hidGShoKanrenKakinTanka" value="0">
 			    </td>
 			</tr>
@@ -3907,7 +3955,7 @@ function asWebSeikyuMailDisable() {
 			<tr>
 			    <td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">自社管理食材数課金単価</font></td>
 			    <td colspan="" width="" nowrap bgcolor="<%= GD_TABLE_FIELD %>">
-			        <input name="txtNShoJishaKakinTanka" value="<%= FormatNumber(aglngNShoJishaKakinTanka,0) %>" onfocus="this.select();" onchange="afCanmaFormat('txtNShoJishaKakinTanka','自社管理食材数課金単価','11');" style="text-align:right;HEIGHT:22px;WIDTH:120px" maxlength="11">
+			        <input name="txtNShoJishaKakinTanka" value="<%= FormatNumber(aglngNShoJishaKakinTanka,0) %>" onfocus="this.select();" onchange="afCanmaFormat('txtNShoJishaKakinTanka','自社管理食材数課金単価','5');" style="text-align:right;HEIGHT:22px;WIDTH:120px" maxlength="5">
 			        <input type="hidden" name="hidNShoJishaKakinTanka" value="0">
 			    </td>
 			</tr>
@@ -3928,7 +3976,7 @@ function asWebSeikyuMailDisable() {
 			<tr>
 			    <td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">関連付け商品数課金単価</font></td>
 			    <td colspan="" width="" nowrap bgcolor="<%= GD_TABLE_FIELD %>">
-			        <input name="txtNShoKanrenKakinTanka" value="<%= FormatNumber(aglngNShoKanrenKakinTanka,0) %>" onfocus="this.select();" onchange="afCanmaFormat('txtNShoKanrenKakinTanka','関連付け商品数課金単価','11');" style="text-align:right;HEIGHT:22px;WIDTH:120px" maxlength="11">
+			        <input name="txtNShoKanrenKakinTanka" value="<%= FormatNumber(aglngNShoKanrenKakinTanka,0) %>" onfocus="this.select();" onchange="afCanmaFormat('txtNShoKanrenKakinTanka','関連付け商品数課金単価','5');" style="text-align:right;HEIGHT:22px;WIDTH:120px" maxlength="5">
 			        <input type="hidden" name="hidNShoKanrenKakinTanka" value="0">
 			    </td>
 			</tr>
