@@ -957,7 +957,7 @@ function afInputCheck()
 		frmPopKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmPopKakunin.txtGShoKanrenJogenKingaku.value)
 		if (afChkNum(frmPopKakunin.txtNShoKanrenJogenKingaku,'新関連付け商品数上限金額',99999)==false){return false};	//新関連付け商品数上限金額チェック
 		frmPopKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmPopKakunin.txtNShoKanrenJogenKingaku.value)
-        //自社管理食材数上限金額・関連付け商品数上限金額桁数チェック
+		//自社管理食材数上限金額・関連付け商品数上限金額桁数チェック
 		if (!afChkJishaKanrenJogen(frmPopKakunin.txtGShoJishaJogenKingaku.value, frmPopKakunin.txtGShoJishaJogenKingaku)){
 			return false;
 		}
