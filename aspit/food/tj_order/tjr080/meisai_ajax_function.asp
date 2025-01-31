@@ -4985,7 +4985,7 @@ function afOpenReport()
 <%	Else
         If Not bExePrcSuccess Then
             'プロシージャ実行エラー
-            Response.Write(xErrorMsg)
+		    Call asCreateHtml_CreateMessageHtml(xErrorMsg)
         Else
 	        '帳票出力ｴﾗｰ
 		    Call SendRunReportError()
