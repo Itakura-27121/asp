@@ -83,6 +83,7 @@ Const P_CON_RESULT_CODE_KIGYO_REVISION              = 105       'Šé‹ÆC³ƒ}ƒXƒ^‚
     
 'yƒGƒ‰[ƒR[ƒhz
 Const P_CON_RESULT_CODE_PROCEDURE_ERROR             = 5         'ƒvƒƒV[ƒWƒƒŽÀsƒGƒ‰[
+Const P_CON_RESULT_CODE_PROCEDURE_UPDATE_ERROR      = 6         'ƒvƒƒV[ƒWƒƒŽÀsƒGƒ‰[(XVƒ`ƒFƒbƒN)
 
 'y‹æ•ª’lz
 Const P_CON_SEISIKI_MEISHO     = 1  '³Ž®–¼Ì 
