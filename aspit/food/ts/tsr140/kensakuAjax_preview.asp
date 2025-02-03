@@ -449,6 +449,7 @@ Function afGetSubQuery_ForPrc(ByVal vTableName)
     xSql = xSql & " SELECT DISTINCT"
     xSql = xSql & "  Šé‹ÆCD"
     xSql = xSql & " ,“`•[”Ô† AS Šé‹Æ“`•[”Ô†"
+    xSql = xSql & " ,ì¬“ú"
     xSql = xSql & " FROM " & vTableName & " WITH(NOLOCK)"
     xSql = xSql & " WHERE SESSIONID = '" & Session.SessionID & "'"
     xSql = xSql & " AND ì¬“ú = '" & apstrWorkCreateDate & "'"
