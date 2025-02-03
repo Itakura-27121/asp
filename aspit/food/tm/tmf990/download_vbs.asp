@@ -881,7 +881,7 @@ Dim xTsuikaKomoku
     Call xParameterList.AddVarchar(Session.SessionID, 50)   'SESSIONID
     Call xParameterList.AddVarchar(apstrCreateDate, 19)     '作成日時
 	Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0) '企業CD
-    Call xParameterList.AddVarchar(xSqlItem, 10000)          'SQL文 2^31-1文字まで指定できるが、運用上10000文字で十分なため10000とする
+    Call xParameterList.AddVarchar(xSqlItem, 15000)          'SQL文 2^31-1文字まで指定できるが、運用上15000文字で十分なため15000とする
     Call xParameterList.AddVarchar(apstrFileNm, 50)         'ﾃｰﾌﾞﾙ名称
     Call xParameterList.AddVarchar(xDLKoumoku, 2500)        '選択項目
 	Call xParameterList.AddNumeric(xOutputType, 1, 0)       'ﾌｧｲﾙ出力形式
