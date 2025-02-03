@@ -515,10 +515,10 @@ Dim xStrMessage
             If xErrorCd = 2 Then
                 '更新チェックエラー
                 aplngResultCode = P_CON_RESULT_CODE_PROCEDURE_UPDATE_ERROR
-                Call csInsErrLog(1,err.Description)
+                call csOutputLogTxt("更新チェックエラー",xStrMessage, "ERROR","TSR140")
             Else 
                 aplngResultCode = P_CON_RESULT_CODE_PROCEDURE_ERROR
-                Call csInsErrLog(1,err.Description)
+                call csOutputLogTxt("プロシージャ実行エラー",xStrMessage, "ERROR","TSR140")
             End If
             Set apobjCommand = Nothing
             afExecProcedure = False
