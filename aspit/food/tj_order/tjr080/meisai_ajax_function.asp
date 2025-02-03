@@ -5094,7 +5094,7 @@ Dim xStrMessage
         If xErrorCd <> 0 Then
             If xErrorCd = 2 Then
                 '更新チェックエラー
-                rErrorMsg = MSG_ERR052
+                rErrorMsg = "他ユーザからの更新があったため出力できませんでした。<br />再度検索実行をお試しください。"
                 Call csOutputLogTxt("更新チェックエラー" , xStrMessage, "Error","TJR080" )
             Else
                 rErrorMsg = MSG_ERR001
