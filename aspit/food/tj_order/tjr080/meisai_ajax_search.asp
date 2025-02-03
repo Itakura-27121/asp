@@ -611,6 +611,12 @@ Dim xTempArray()
         
 	    objConn.committrans
         '▲▲コミット▲▲
+    
+
+        '---仕入先発注区分取得(変数の再セット)
+        If Not afGetShiiresakiHacchuKubun(xShiiresakiHacchuKubun) Then
+            Exit Sub
+        End If
         
         '--帳票発行・PJ_電子帳簿データ_納品明細書_仕入先実行
         If Not afOpenReport() Then
