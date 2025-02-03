@@ -511,8 +511,14 @@ Dim xStrMessage
             xErrorCd = .Parameters("R_Value").Value
         End If
         If xErrorCd <> 0 Then
-            aplngResultCode = P_CON_RESULT_CODE_PROCEDURE_ERROR
-            Call csInsErrLog(1,err.Description)
+            If xErrorCd = 2 Then
+                '更新チェックエラー
+                aplngResultCode = P_CON_RESULT_CODE_PROCEDURE_UPDATE_ERROR
+                Call csInsErrLog(1,err.Description)
+            Else 
+                aplngResultCode = P_CON_RESULT_CODE_PROCEDURE_ERROR
+                Call csInsErrLog(1,err.Description)
+            End If
             Set apobjCommand = Nothing
             afExecProcedure = False
             Exit Function
@@ -610,6 +616,9 @@ Sub asCreateJSON_Preview()
     Case P_CON_RESULT_CODE_PROCEDURE_ERROR
         '"エラー: 現在アクセスが集中しているか、処理に時間がかかっている可能性があります。<br>大変申し訳ありませんが、 しばらく時間をあけてから再度実行してください。<br>※検索条件がある場合は項目を絞り込んでから再度実行してください。"
         xMessage = MSG_ERR001
+    Case P_CON_RESULT_CODE_PROCEDURE_UPDATE_ERROR
+        '"エラー: 他ユーザからの更新があったため出力できませんでした。<br>再度検索実行をお試しください。"
+        xMessage = "他ユーザからの更新があったため出力できませんでした。<br>再度検索実行をお試しください。"
     Case G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
         '"処理がタイムアウトになりました。<br>時間をおいて再度実行してください。"
         xMessage = MSG_ERR001
