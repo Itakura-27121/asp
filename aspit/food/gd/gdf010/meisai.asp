@@ -34,6 +34,7 @@
 '*                : Rev 15.2.28 ﾒｰｶｰの場合、請求集計仕入先 に同じｺｰﾄﾞを選択出来る様修正 by tamura
 '*              　: Rev 15.7.22 請求業務改善対応 by 藤本
 '*              　: Rev 24.12.11 V2A9-983 (食の安心リニューアル関連)ASPITからの請求における利用料計算機能追加 (s-1296) by 伊藤
+'*              　: Rev 25.02.02 V2A9-983 (食の安心リニューアル関連)ASPITからの請求における利用料計算機能追加 (s-1296) by 廣瀬
 '************************************************************************
 Const NAME_MAXLENGTH = "50"
 
@@ -1024,29 +1025,29 @@ function afInputCheck()
 			if (afChkNum(frmKakunin.txtNShoKoteiKin,'新商品固定金額',99999)==false){return false};	//新商品固定金額チェック
 			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtNShoKoteiKin.value)
 			if (afChkNum(frmKakunin.txtGShoJishaRiyoryo,'現自社管理食材数利用料',99999)==false){return false};	//現自社管理食材数利用料チェック
-			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtGShoJishaRiyoryo.value)
+			frmKakunin.hidGShoJishaRiyoryo.value=cfChgStrToNum(frmKakunin.txtGShoJishaRiyoryo.value)
 			if (afChkNum(frmKakunin.txtNShoJishaRiyoryo,'新自社管理食材数利用料',99999)==false){return false};	//新自社管理食材数利用料チェック
-			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtNShoJishaRiyoryo.value)
+			frmKakunin.hidNShoJishaRiyoryo.value=cfChgStrToNum(frmKakunin.txtNShoJishaRiyoryo.value)
 			if (afChkNum(frmKakunin.txtGShoJishaKakinTanka,'現自社管理食材数課金単価',99999)==false){return false};	//現自社管理食材数課金単価チェック
-			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtGShoJishaKakinTanka.value)
+			frmKakunin.hidGShoJishaKakinTanka.value=cfChgStrToNum(frmKakunin.txtGShoJishaKakinTanka.value)
 			if (afChkNum(frmKakunin.txtNShoJishaKakinTanka,'新自社管理食材数課金単価',99999)==false){return false};	//新自社管理食材数課金単価チェック
-			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtNShoJishaKakinTanka.value)
+			frmKakunin.hidNShoJishaKakinTanka.value=cfChgStrToNum(frmKakunin.txtNShoJishaKakinTanka.value)
 			if (afChkNum(frmKakunin.txtGShoJishaJogenKingaku,'現自社管理食材数上限金額',99999)==false){return false};	//現自社管理食材数上限金額チェック
-			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtGShoJishaJogenKingaku.value)
+			frmKakunin.hidGShoJishaJogenKingaku.value=cfChgStrToNum(frmKakunin.txtGShoJishaJogenKingaku.value)
 			if (afChkNum(frmKakunin.txtNShoJishaJogenKingaku,'新自社管理食材数上限金額',99999)==false){return false};	//新自社管理食材数上限金額チェック
-			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtNShoJishaJogenKingaku.value)
+			frmKakunin.hidNShoJishaJogenKingaku.value=cfChgStrToNum(frmKakunin.txtNShoJishaJogenKingaku.value)
 			if (afChkNum(frmKakunin.txtGShoKanrenRiyoryo,'現関連付け商品数利用料',99999)==false){return false};	//現関連付け商品数利用料チェック
-			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtGShoKanrenRiyoryo.value)
+			frmKakunin.hidGShoKanrenRiyoryo.value=cfChgStrToNum(frmKakunin.txtGShoKanrenRiyoryo.value)
 			if (afChkNum(frmKakunin.txtNShoKanrenRiyoryo,'新関連付け商品数利用料',99999)==false){return false};	//新関連付け商品数利用料チェック
-			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtNShoKanrenRiyoryo.value)
+			frmKakunin.hidNShoKanrenRiyoryo.value=cfChgStrToNum(frmKakunin.txtNShoKanrenRiyoryo.value)
 			if (afChkNum(frmKakunin.txtGShoKanrenKakinTanka,'現関連付け商品数課金単価',99999)==false){return false};	//現関連付け商品数課金単価チェック
-			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtGShoKanrenKakinTanka.value)
+			frmKakunin.hidGShoKanrenKakinTanka.value=cfChgStrToNum(frmKakunin.txtGShoKanrenKakinTanka.value)
 			if (afChkNum(frmKakunin.txtNShoKanrenKakinTanka,'新関連付け商品数課金単価',99999)==false){return false};	//新関連付け商品数課金単価チェック
-			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtNShoKanrenKakinTanka.value)
+			frmKakunin.hidNShoKanrenKakinTanka.value=cfChgStrToNum(frmKakunin.txtNShoKanrenKakinTanka.value)
 			if (afChkNum(frmKakunin.txtGShoKanrenJogenKingaku,'現関連付け商品数上限金額',99999)==false){return false};	//現関連付け商品数上限金額チェック
-			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtGShoKanrenJogenKingaku.value)
+			frmKakunin.hidGShoKanrenJogenKingaku.value=cfChgStrToNum(frmKakunin.txtGShoKanrenJogenKingaku.value)
 			if (afChkNum(frmKakunin.txtNShoKanrenJogenKingaku,'新関連付け商品数上限金額',99999)==false){return false};	//新関連付け商品数上限金額チェック
-			frmKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmKakunin.txtNShoKanrenJogenKingaku.value)
+			frmKakunin.hidNShoKanrenJogenKingaku.value=cfChgStrToNum(frmKakunin.txtNShoKanrenJogenKingaku.value)
 
             //自社管理食材数上限金額・関連付け商品数上限金額桁数チェック
 			if (!afChkJishaKanrenJogen(frmKakunin.txtGShoJishaJogenKingaku.value, frmKakunin.txtGShoJishaJogenKingaku)){
