@@ -841,36 +841,44 @@ Sub csCreateHtml_SafetyFoodInfoLayer()
                     </tr>
                     <tr>
                         <td class="sub_cell_header cell_center">
+                            Ç≠ÇÈÇ›
+                        </td>
+                        <td class="sub_cell_field cell_center">
+                            <%=apShokuNoAnshinData(18,0) %>
+                        </td>
+                        <td class="sub_cell_header cell_center">
                             è¨îû
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(6,0) %>
                         </td>
+                    </tr>
+                    <tr>
                         <td class="sub_cell_header cell_center">
                             ÇªÇŒ
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(7,0) %>
                         </td>
-                    </tr>
-                    <tr>
                         <td class="sub_cell_header cell_center">
                             óë
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(8,0) %>
                         </td>
+                    </tr>
+                    <tr>
                         <td class="sub_cell_header cell_center">
                             ì˚ê¨ï™
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(9,0) %>
                         </td>
-                    </tr>
-                    <tr>
                         <td class="sub_cell_header cell_center">
                             óéâ‘ê∂
                         </td>
+                    </tr>
+                    <tr>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(10,0) %>
                         </td>
@@ -880,61 +888,53 @@ Sub csCreateHtml_SafetyFoodInfoLayer()
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(33,0) %>
                         </td>
-                    </tr>
-                    <tr>
                         <td class="sub_cell_header cell_center">
                             Ç†ÇÌÇ—
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(11,0) %>
                         </td>
+                    </tr>
+                    <tr>
                         <td class="sub_cell_header cell_center">
                             Ç¢Ç©
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(12,0) %>
                         </td>
-                    </tr>
-                    <tr>
                         <td class="sub_cell_header cell_center">
                             Ç¢Ç≠ÇÁ
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(13,0) %>
                         </td>
+                    </tr>
+                    <tr>
                         <td class="sub_cell_header cell_center">
                             ÉIÉåÉìÉW
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(14,0) %>
                         </td>
-                    </tr>
-                    <tr>
                         <td class="sub_cell_header cell_center">
                             ∂º≠∞≈Ø¬
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(15,0) %>
                         </td>
+                    </tr>
+                    <tr>
                         <td class="sub_cell_header cell_center">
                             ∑≥≤ÃŸ∞¬
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(16,0) %>
                         </td>
-                    </tr>
-                    <tr>
                         <td class="sub_cell_header cell_center">
                             ãçì˜
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(17,0) %>
-                        </td>
-                        <td class="sub_cell_header cell_center">
-                            Ç≠ÇÈÇ›
-                        </td>
-                        <td class="sub_cell_field cell_center">
-                            <%=apShokuNoAnshinData(18,0) %>
                         </td>
                     </tr>
                     <tr>
@@ -987,7 +987,7 @@ Sub csCreateHtml_SafetyFoodInfoLayer()
                             <%=apShokuNoAnshinData(25,0) %>
                         </td>
                         <td class="sub_cell_header cell_center">
-                            Ç‹Ç¬ÇΩÇØ
+                            œ∂¿ﬁ–±≈Ø¬
                         </td>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(26,0) %>
