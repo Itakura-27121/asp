@@ -2320,6 +2320,7 @@ Sub asGetGamenInputValues()
     Dim xlngAllergenMax             'アレルゲンのループ上限値
     Dim xIdxCalory                  '栄養成分のループIdx
     Dim xlngCaloryMax               '栄養成分のループ上限値
+    Dim xblnInclude
 
     Set apDicInputValues     = CreateObject("Scripting.Dictionary")     '画面入力値の保持用Dictionary
     Set apDicChohyoKoumokuId = CreateObject("Scripting.Dictionary")     '画面入力値に対する帳票項目ID保持用のDictionary
@@ -2381,18 +2382,29 @@ Sub asGetGamenInputValues()
 
             Case X_CON_ALLERGEN_PREFIX
                 'アレルゲンの場合
-                If xstrNaiyoId = P_CON_NAIYO_ALLERGEN_REQUIRED Then
-                    xlngAllergenMax = P_CON_ALLERGEN_REQUIRED_COUNT
-                Else
-                    xlngAllergenMax = P_CON_ALLERGEN_COUNT_MAX  'アレルゲン 項目数
-                End If
+                xlngAllergenMax = P_CON_ALLERGEN_COUNT_MAX  'アレルゲン 項目数
                 xstrIdName  = afNamingByNaiyoId(xstrNaiyoId, 0)
                 apDicInputValues.add     xstrNaiyoId, apRequestDataMap.GetStrNullToDefault(xstrIdName, "")
                 apDicChohyoKoumokuId.add xstrNaiyoId, X_CON_ALLERGEN_PREFIX & "00"
                 For xIdxAllergen = 1 To xlngAllergenMax
-                    xstrIdName  = afNamingByNaiyoId(xstrNaiyoId, xIdxAllergen)
-                    apDicInputValues.add     X_CON_ALLERGEN_PREFIX & Right("00" & CStr(xIdxAllergen), 2), apRequestDataMap.GetStrNullToDefault(xstrIdName, "")
-                    apDicChohyoKoumokuId.add X_CON_ALLERGEN_PREFIX & Right("00" & CStr(xIdxAllergen), 2), X_CON_ALLERGEN_PREFIX & Right("00" & CStr(xIdxAllergen), 2)
+                    If xstrNaiyoId = P_CON_NAIYO_ALLERGEN_REQUIRED Then
+                        '特定原材料（表示義務品目）のみ
+                        Select Case xIdxAllergen
+                        Case 1, 2, 15, 3, 4, 5, 6, 7
+                            'えび、かに、くるみ、小麦、そば、卵、乳、落花生
+                            xblnInclude = True
+                        Case Else
+                            xblnInclude = False
+                        End Select
+                    Else
+                        '特定原材料に準ずるもの（推奨品目）も含める
+                        xblnInclude = True
+                    End If
+                    If xblnInclude Then
+                        xstrIdName  = afNamingByNaiyoId(xstrNaiyoId, xIdxAllergen)
+                        apDicInputValues.add     X_CON_ALLERGEN_PREFIX & Right("00" & CStr(xIdxAllergen), 2), apRequestDataMap.GetStrNullToDefault(xstrIdName, "")
+                        apDicChohyoKoumokuId.add X_CON_ALLERGEN_PREFIX & Right("00" & CStr(xIdxAllergen), 2), X_CON_ALLERGEN_PREFIX & Right("00" & CStr(xIdxAllergen), 2)
+                    End If
                 Next
 
             Case X_CON_CALORY_PREFIX
