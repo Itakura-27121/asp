@@ -16,6 +16,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 24.4.5 V2A9-1037 Fullstar 、チャットBOT埋め込み対応の件(help-11339) by 阿部
 '*              : Rev 24.9.19 V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1332） by 白水
 '*              : Rev 24.11.15 V2A9-1056 売掛照合と買掛照合のPHP化対応（s-1333） by 高柳
+'*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
 '************************************************************************
 
 
@@ -34,6 +35,7 @@ Sub asCreateJavascriptHtml_Kensaku()
 '*              : Rev 24.4.5 V2A9-1037 Fullstar 、チャットBOT埋め込み対応の件(help-11339) by 阿部
 '*              : Rev 24.9.19 V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1332） by 白水
 '*              : Rev 24.11.15 V2A9-1056 売掛照合と買掛照合のPHP化対応（s-1333） by 高柳
+'*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
 '************************************************************************
     
     '-----------------------------------------------------------------------------------
@@ -96,6 +98,7 @@ $(function(){
  
     apKensakuParameter.addCookieDef("blnIsTenpoShokei");
     apKensakuParameter.addCookieDef("blnIsBumonShokei");
+    apKensakuParameter.addCookieDef("blnIsEigyousyoShokei");
     apKensakuParameter.addCookieDef("blnIsKamokuShokei");
     apKensakuParameter.addCookieDef("blnIsDenpyoShokei");
 
@@ -498,6 +501,7 @@ function asChangeDisable() {
 '*  引数        : 無し
 '*  備考        : 無し
 '*  更新履歴    : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
 '************************************************************************
 %>
 function asChangeTaxRateCalculateKubun() {
@@ -531,6 +535,15 @@ function asChangeTaxRateCalculateKubun() {
             ////＜部門単位⇒チェック＞
             $("#lngGokeiSum_<% cwStr(P_CON_GOKEI_SUM_BUMON) %>").prop("checked", true);
             break;
+            
+        case "<% cwStr(P_CON_TAX_RATE_CALCULATE_KUBUN_EIGYOUSYO) %>":
+            //----------営業所請求単位----------
+            
+            //【合計金額欄】
+            ////＜営業所単位⇒チェック＞
+            $("#lngGokeiSum_<% cwStr(P_CON_GOKEI_SUM_EIGYOUSYO) %>").prop("checked", true);
+            break;
+
         case "<% cwStr(P_CON_TAX_RATE_CALCULATE_KUBUN_DENPYO) %>":
             //----------伝票単位----------
 
@@ -550,6 +563,7 @@ function asChangeTaxRateCalculateKubun() {
 '*  引数        : 無し
 '*  備考        : 無し
 '*  更新履歴    : Rev 17.7.31  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) 請求書・売掛元帳の機能改修 by 力久
+'*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
 '************************************************************************
 %>
 function asChangeGokeiSum() {
@@ -561,27 +575,42 @@ function asChangeGokeiSum() {
             //----------企業単位----------
             
             //【改ページ単位】
-            //＜企業単位/店舗単位⇒活性＞
+            //＜企業単位/店舗単位⇒活性　営業所単位⇒非活性＞
             $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_KIGYO) %>").prop("disabled", false);
             $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_TENPO) %>").prop("disabled", false);
+            $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_EIGYOUSYO) %>").prop("disabled", true);
             $("#lblKaiPage_<% cwStr(P_CON_GOKEI_SUM_KIGYO) %>").css("color","black");
             $("#lblKaiPage_<% cwStr(P_CON_GOKEI_SUM_TENPO) %>").css("color","black");
+            $("#lblKaiPage_<% cwStr(P_CON_GOKEI_SUM_EIGYOUSYO) %>").css("color","gray");
 
+            //＜営業所単位⇒非活性＞（営業所がチェックされてるときは、企業にチェックする）
+            var xKaipage = $("#idKaipage input[name=lngKaiPage]:checked").val();
+            if (xKaipage == "<% cwStr(P_CON_PAGE_TANI_EIGYOUSYO) %>") {
+                $("#lngKaiPage_<% cwStr(P_CON_PAGE_TANI_KIGYO) %>").prop("checked", true);
+            }
             break;
 
         case "<% cwStr(P_CON_GOKEI_SUM_TENPO) %>":
             //----------店舗単位----------
             
             //【改ページ単位】
-            ////＜企業単位⇒非活性　店舗単位⇒活性＞
+            ////＜企業単位/営業所単位⇒非活性　店舗単位⇒活性＞
             $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_KIGYO) %>").prop("disabled", true);
             $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_TENPO) %>").prop("disabled", false);
+            $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_EIGYOUSYO) %>").prop("disabled", true);
             $("#lblKaiPage_<% cwStr(P_CON_GOKEI_SUM_KIGYO) %>").css("color","gray");
             $("#lblKaiPage_<% cwStr(P_CON_GOKEI_SUM_TENPO) %>").css("color","black");
+            $("#lblKaiPage_<% cwStr(P_CON_GOKEI_SUM_EIGYOUSYO) %>").css("color","gray");
             
-            //＜企業単位⇒非活性＞（企業がチェックされてるときは、部門にチェックする）
+            
+            //＜企業単位⇒非活性＞（企業がチェックされてるときは、店舗にチェックする）
             var xKaipage = $("#idKaipage input[name=lngKaiPage]:checked").val();
             if (xKaipage == "<% cwStr(P_CON_PAGE_TANI_KIGYO) %>") {
+                $("#lngKaiPage_<% cwStr(P_CON_PAGE_TANI_TENPO) %>").prop("checked", true);
+            }
+            //＜営業所単位⇒非活性＞（営業所がチェックされてるときは、店舗にチェックする）
+            var xKaipage = $("#idKaipage input[name=lngKaiPage]:checked").val();
+            if (xKaipage == "<% cwStr(P_CON_PAGE_TANI_EIGYOUSYO) %>") {
                 $("#lngKaiPage_<% cwStr(P_CON_PAGE_TANI_TENPO) %>").prop("checked", true);
             }
 
@@ -591,14 +620,36 @@ function asChangeGokeiSum() {
             //----------部門単位----------
             
             //【改ページ単位】
-            ////＜企業単位/店舗単位⇒非活性＞
+            ////＜企業単位/店舗単位/営業所単位⇒非活性＞
             $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_KIGYO) %>").prop("disabled", true);
             $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_TENPO) %>").prop("disabled", true);
+            $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_EIGYOUSYO) %>").prop("disabled", true);
             $("#lblKaiPage_<% cwStr(P_CON_GOKEI_SUM_KIGYO) %>").css("color","gray");
             $("#lblKaiPage_<% cwStr(P_CON_GOKEI_SUM_TENPO) %>").css("color","gray");
+            $("#lblKaiPage_<% cwStr(P_CON_GOKEI_SUM_EIGYOUSYO) %>").css("color","gray");
             
             //部門にチェックする
             $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_BUMON) %>").prop("checked", true);
+
+            break;
+
+        case "<% cwStr(P_CON_GOKEI_SUM_EIGYOUSYO) %>":
+            //----------営業所単位----------
+            
+            //【改ページ単位】
+            ////＜営業所単位⇒活性＞
+            $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_EIGYOUSYO) %>").prop("disabled", false);
+            ////＜企業単位/店舗単位/部門単位⇒非活性＞
+            $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_KIGYO) %>").prop("disabled", true);
+            $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_TENPO) %>").prop("disabled", true);
+            $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_BUMON) %>").prop("disabled", true);
+            $("#lblKaiPage_<% cwStr(P_CON_GOKEI_SUM_KIGYO) %>").css("color","gray");
+            $("#lblKaiPage_<% cwStr(P_CON_GOKEI_SUM_TENPO) %>").css("color","gray");
+            $("#lblKaiPage_<% cwStr(P_CON_GOKEI_SUM_BUMON) %>").css("color","gray");
+            $("#lblKaiPage_<% cwStr(P_CON_GOKEI_SUM_EIGYOUSYO) %>").css("color","black");
+            
+            //営業所にチェックする
+            $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_EIGYOUSYO) %>").prop("checked", true);
 
             break;
     }
@@ -612,6 +663,7 @@ function asChangeGokeiSum() {
 '*  備考        : 無し
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 17.7.31  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) 請求書・売掛元帳の機能改修 by 力久
+'*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
 '************************************************************************
 %>
 function asChangeKaipage() {
@@ -659,6 +711,17 @@ function asChangeKaipage() {
             $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_DENPYO) %>").prop("disabled", false);
 
             break;
+
+        case "<% cwStr(P_CON_PAGE_TANI_EIGYOUSYO) %>":
+            //----------営業所単位----------
+
+            //【明細出力内容】
+            //＜営業所合計⇒活性＞
+            $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>").prop("disabled", false);
+            $("#lblMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>").css("color","black");
+
+            break;
+                        
     }
 }
 <%'
@@ -668,6 +731,7 @@ function asChangeKaipage() {
 '*  引数        : 無し
 '*  備考        : 無し
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
+'*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
 '************************************************************************
 %>
 function asChangeMeisaiDetail() {
@@ -676,7 +740,9 @@ function asChangeMeisaiDetail() {
         case "<% cwStr(P_CON_MEISAI_DETAIL_TENPOSUM) %>":
             //----------店舗合計----------
             //【小計表示】
-            //＜全部⇒非活性＞
+            //＜営業所⇒活性＞
+            $("#blnIsEigyousyoShokei").prop("disabled", false);
+            //＜営業所以外⇒非活性＞
             $("#blnIsTenpoShokei").prop("disabled", true);
             $("#blnIsBumonShokei").prop("disabled", true);
             $("#blnIsKamokuShokei").prop("disabled", true);
@@ -684,6 +750,7 @@ function asChangeMeisaiDetail() {
 
             $("#lblIsTenpoShokei").css("color","gray");
             $("#lblIsBumonShokei").css("color","gray");
+            $("#lblIsEigyousyoShokei").css("color","black");
             $("#lblIsKamokuShokei").css("color","gray");
             $("#lblIsDenpyoShokei").css("color","gray");
             
@@ -692,49 +759,94 @@ function asChangeMeisaiDetail() {
         case "<% cwStr(P_CON_MEISAI_DETAIL_BUMONSUM) %>":
             //----------部門合計----------
             //【小計表示】
-            //＜部門⇒活性＞
+            //＜店舗/営業所⇒活性＞
             $("#blnIsTenpoShokei").prop("disabled", false);
-            //＜部門以外⇒非活性＞
+            $("#blnIsEigyousyoShokei").prop("disabled", false);
+            //＜店舗/営業所以外⇒非活性＞
             $("#blnIsBumonShokei").prop("disabled", true);
             $("#blnIsKamokuShokei").prop("disabled", true);
             $("#blnIsDenpyoShokei").prop("disabled", true);
 
             $("#lblIsTenpoShokei").css("color","black");
             $("#lblIsBumonShokei").css("color","gray");
+            $("#lblIsEigyousyoShokei").css("color","black");
             $("#lblIsKamokuShokei").css("color","gray");
             $("#lblIsDenpyoShokei").css("color","gray");
 
             break;
 
         case "<% cwStr(P_CON_MEISAI_DETAIL_DENPYOSUM) %>":
-            //----------伝票合計----------
+            //----------伝票合計(店舗部門順)----------
             //【小計表示】
             //＜店舗・部門・科目⇒活性＞
             $("#blnIsTenpoShokei").prop("disabled", false);
             $("#blnIsBumonShokei").prop("disabled", false);
             $("#blnIsKamokuShokei").prop("disabled", false);
-            //＜伝票小計⇒非活性＞
+            //＜営業所・伝票小計⇒非活性＞
             $("#blnIsDenpyoShokei").prop("disabled", true);
+            $("#blnIsEigyousyoShokei").prop("disabled", true);
 
             $("#lblIsTenpoShokei").css("color","black");
             $("#lblIsBumonShokei").css("color","black");
+            $("#lblIsEigyousyoShokei").css("color","black");
             $("#lblIsKamokuShokei").css("color","black");
             $("#lblIsDenpyoShokei").css("color","gray");
 
             break;
 
-        case "<% cwStr(P_CON_MEISAI_DETAIL_DENPYO) %>":
-            //----------伝票明細----------
+        case "<% cwStr(P_CON_MEISAI_DETAIL_DENPYOSHIIRESUM) %>":
+            //----------伝票合計(仕入先営業所順)----------
             //【小計表示】
-            //＜全部⇒活性＞
+            //＜営業所⇒活性＞
+            $("#blnIsEigyousyoShokei").prop("disabled", false);
+            //＜営業所以外⇒非活性＞
+            $("#blnIsTenpoShokei").prop("disabled", true);
+            $("#blnIsBumonShokei").prop("disabled", true);
+            $("#blnIsKamokuShokei").prop("disabled", true);
+            $("#blnIsDenpyoShokei").prop("disabled", true);
+
+            $("#lblIsTenpoShokei").css("color","gray");
+            $("#lblIsBumonShokei").css("color","gray");
+            $("#lblIsEigyousyoShokei").css("color","black");
+            $("#lblIsKamokuShokei").css("color","gray");
+            $("#lblIsDenpyoShokei").css("color","gray");
+
+            break;
+
+        case "<% cwStr(P_CON_MEISAI_DETAIL_DENPYO) %>":
+            //----------伝票明細(店舗部門順)----------
+            //【小計表示】
+            //＜営業所以外⇒活性＞
             $("#blnIsTenpoShokei").prop("disabled", false);
             $("#blnIsBumonShokei").prop("disabled", false);
             $("#blnIsKamokuShokei").prop("disabled", false);
             $("#blnIsDenpyoShokei").prop("disabled", false);
+            //＜営業所⇒非活性＞
+            $("#blnIsEigyousyoShokei").prop("disabled", true);
 
             $("#lblIsTenpoShokei").css("color","black");
             $("#lblIsBumonShokei").css("color","black");
+            $("#lblIsEigyousyoShokei").css("color","gray");
             $("#lblIsKamokuShokei").css("color","black");
+            $("#lblIsDenpyoShokei").css("color","black");
+
+            break;
+
+        case "<% cwStr(P_CON_MEISAI_DETAIL_DENPYOSHIIRE) %>":
+            //----------伝票明細(仕入先営業所順)----------
+            //【小計表示】
+            //＜営業所/伝票⇒活性＞
+            $("#blnIsEigyousyoShokei").prop("disabled", false);
+            $("#blnIsDenpyoShokei").prop("disabled", false);
+            //＜営業所/伝票以外⇒非活性＞
+            $("#blnIsTenpoShokei").prop("disabled", true);
+            $("#blnIsBumonShokei").prop("disabled", true);
+            $("#blnIsKamokuShokei").prop("disabled", true);
+
+            $("#lblIsTenpoShokei").css("color","gray");
+            $("#lblIsBumonShokei").css("color","gray");
+            $("#lblIsEigyousyoShokei").css("color","black");
+            $("#lblIsKamokuShokei").css("color","gray");
             $("#lblIsDenpyoShokei").css("color","black");
 
             break;
@@ -775,6 +887,7 @@ function asChangeShoukei() {
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
+'*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
 '************************************************************************
 %>
 function asMeisaiSearch() {
@@ -827,6 +940,12 @@ function asMeisaiSearch() {
         $("#hidSelBumonShokei").val(0);
     }else{
         $("#hidSelBumonShokei").val(xDataMap["blnIsBumonShokei"]);
+    }
+    
+    if($("#blnIsEigyousyoShokei").prop('disabled')) {
+        $("#hidSelEIgyousyoShokei").val(0);
+    }else{
+        $("#hidSelEIgyousyoShokei").val(xDataMap["blnIsEigyousyoShokei"]);
     }
 
     <%If aplngMenuPhase = P_CON_MENU_URIKAKE Then%>

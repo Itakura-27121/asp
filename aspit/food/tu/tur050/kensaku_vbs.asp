@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 24.2.19  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263）帳合先の企業店舗存在チェックを追加 by 廣瀬
+'*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
 '************************************************************************
 
 Sub asInitialize_Kensaku()
@@ -19,6 +20,7 @@ Sub asInitialize_Kensaku()
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 24.2.19  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263）帳合先の企業店舗存在チェックを追加 by 廣瀬
+'*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
 '************************************************************************
     
     Call csCollectOperationLog("初期表示")
@@ -42,6 +44,7 @@ Sub asInitialize_Kensaku()
     aplngKingakuDisp            = P_CON_KINGAKU_DISP_HONBU
     apblnIsTenpoShokei          = P_CON_CHECK_ON
     apblnIsBumonShokei          = P_CON_CHECK_ON
+    apblnIsEigyousyoShokei       = P_CON_CHECK_ON
     apblnIsKamokuShokei         = P_CON_CHECK_OFF
     apblnIsDenpyoShokei         = P_CON_CHECK_ON
     aplngTaxRateCalculateKubun  = P_CON_TAX_RATE_CALCULATE_KUBUN_ALL

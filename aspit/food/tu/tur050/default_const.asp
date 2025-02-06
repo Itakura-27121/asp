@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.10.8  取引していない企業を買掛締状況一覧から除外する対応(help-4424)  by 白水
 '*              : Rev 20.2.28  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031）help-4424修正分を元に戻す by 川村
 '*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
+'*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
 '************************************************************************
 
 '【ポータルシステムID】
@@ -129,24 +130,30 @@ Const P_CON_TAISHO_HANI         = 2     '範囲指定
 Const P_CON_PAGE_TANI_KIGYO     = 1     '企業単位
 Const P_CON_PAGE_TANI_TENPO     = 2     '店舗単位
 Const P_CON_PAGE_TANI_BUMON     = 3     '部門単位
+Const P_CON_PAGE_TANI_EIGYOUSYO = 4     '営業所単位    
 
 '【消費税計算区分】
 Const P_CON_TAX_RATE_CALCULATE_KUBUN_ALL       = -1    '全て
 Const P_CON_TAX_RATE_CALCULATE_KUBUN_KIGYO     = 0     '企業請求単位
 Const P_CON_TAX_RATE_CALCULATE_KUBUN_TENPO     = 2     '店舗請求単位
 Const P_CON_TAX_RATE_CALCULATE_KUBUN_BUMON     = 3     '部門請求単位
+Const P_CON_TAX_RATE_CALCULATE_KUBUN_EIGYOUSYO = 4     '営業所請求単位
 Const P_CON_TAX_RATE_CALCULATE_KUBUN_DENPYO    = 1     '伝票単位
 
 '【合計金額欄】
 Const P_CON_GOKEI_SUM_KIGYO     = 1     '企業単位
 Const P_CON_GOKEI_SUM_TENPO     = 2     '店舗単位
 Const P_CON_GOKEI_SUM_BUMON     = 3     '部門単位
+Const P_CON_GOKEI_SUM_EIGYOUSYO = 4     '営業所単位
 
 '【明細出力内容】
 Const P_CON_MEISAI_DETAIL_TENPOSUM     = 1     '店舗合計
-Const P_CON_MEISAI_DETAIL_BUMONSUM     = 2     '部門合計
-Const P_CON_MEISAI_DETAIL_DENPYOSUM    = 3     '伝票合計
-Const P_CON_MEISAI_DETAIL_DENPYO       = 4     '伝票明細
+Const P_CON_MEISAI_DETAIL_BUMONSUM     = 2     '部門合計     
+Const P_CON_MEISAI_DETAIL_DENPYOSUM    = 3     '伝票合計(店舗部門順)
+Const P_CON_MEISAI_DETAIL_DENPYO       = 4     '伝票明細(店舗部門順)
+Const P_CON_MEISAI_DETAIL_EIGYOUSYOSUM = 5     '営業所合計   
+Const P_CON_MEISAI_DETAIL_DENPYOSHIIRESUM = 6  '伝票合計(仕入先営業所順)
+Const P_CON_MEISAI_DETAIL_DENPYOSHIIRE = 7     '伝票明細(仕入先営業所順)
 
 '【金額表示区分】
 Const P_CON_KINGAKU_DISP_HONBU  = 1     '本部金額

@@ -17,6 +17,7 @@ Sub asCreateHtml_Kensaku()
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
+'*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
 '************************************************************************
     Dim xIdx
     Dim xEigyoshoCd
@@ -209,6 +210,12 @@ Sub asCreateHtml_Kensaku()
                         <% cwStr(cfCompareToChecked(aplngTaxRateCalculateKubun, P_CON_TAX_RATE_CALCULATE_KUBUN_BUMON)) %>
                         />部門請求単位
                 </label>
+                <label for="lngTaxRateCalculateKubun_<% cwStr(P_CON_TAX_RATE_CALCULATE_KUBUN_EIGYOUSYO) %>" id="lblGokeiSum_<% cwStr(P_CON_TAX_RATE_CALCULATE_KUBUN_EIGYOUSYO) %>">
+                    <input type="radio" name="lngTaxRateCalculateKubun" id="lngTaxRateCalculateKubun_<% cwStr(P_CON_TAX_RATE_CALCULATE_KUBUN_EIGYOUSYO) %>" 
+                        value="<% cwStr(P_CON_TAX_RATE_CALCULATE_KUBUN_EIGYOUSYO) %>" 
+                        <% cwStr(cfCompareToChecked(aplngTaxRateCalculateKubun, P_CON_TAX_RATE_CALCULATE_KUBUN_EIGYOUSYO)) %>
+                        />営業所請求単位
+                </label>
                 <label for="lngTaxRateCalculateKubun_<% cwStr(P_CON_TAX_RATE_CALCULATE_KUBUN_DENPYO) %>" id="lblGokeiSum_<% cwStr(P_CON_TAX_RATE_CALCULATE_KUBUN_DENPYO) %>">
                     <input type="radio" name="lngTaxRateCalculateKubun" id="lngTaxRateCalculateKubun_<% cwStr(P_CON_TAX_RATE_CALCULATE_KUBUN_DENPYO) %>" 
                         value="<% cwStr(P_CON_TAX_RATE_CALCULATE_KUBUN_DENPYO) %>" 
@@ -257,6 +264,12 @@ Sub asCreateHtml_Kensaku()
                         <% cwStr(cfCompareToChecked(aplngGokeiSum, P_CON_GOKEI_SUM_BUMON)) %>
                         />部門単位
                 </label>
+                <label for="lngGokeiSum_<% cwStr(P_CON_GOKEI_SUM_EIGYOUSYO) %>" id="lblGokeiSum_<% cwStr(P_CON_GOKEI_SUM_EIGYOUSYO) %>">
+                    <input type="radio" name="lngGokeiSum" id="lngGokeiSum_<% cwStr(P_CON_GOKEI_SUM_EIGYOUSYO) %>" 
+                        value="<% cwStr(P_CON_GOKEI_SUM_EIGYOUSYO) %>" 
+                        <% cwStr(cfCompareToChecked(aplngGokeiSum, P_CON_GOKEI_SUM_EIGYOUSYO)) %>
+                        />営業所単位
+                </label>
             </div>
         </td>
     </tr>
@@ -286,6 +299,12 @@ Sub asCreateHtml_Kensaku()
                         <% cwStr(cfCompareToChecked(aplngKaiPageTani, P_CON_PAGE_TANI_BUMON)) %>
                         />部門単位
                 </label>
+                <label for="lngKaiPage_<% cwStr(P_CON_PAGE_TANI_EIGYOUSYO) %>"  id="lblKaiPage_<% cwStr(P_CON_PAGE_TANI_EIGYOUSYO) %>">
+                    <input type="radio" name="lngKaiPage" id="lngKaiPage_<% cwStr(P_CON_PAGE_TANI_EIGYOUSYO) %>" 
+                        value="<% cwStr(P_CON_PAGE_TANI_EIGYOUSYO) %>" 
+                        <% cwStr(cfCompareToChecked(aplngKaiPageTani, P_CON_PAGE_TANI_EIGYOUSYO)) %>
+                        />営業所単位
+                </label>
             </div>
         </td>
     </tr>
@@ -313,17 +332,35 @@ Sub asCreateHtml_Kensaku()
                         <% cwStr(cfCompareToChecked(aplngMeisaiDetail, P_CON_MEISAI_DETAIL_BUMONSUM)) %>
                         />部門合計
                 </label>
+                <label for="lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>">
+                    <input type="radio" name="lngMeisaiDetail" id="lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>" 
+                        value="<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>" 
+                        <% cwStr(cfCompareToChecked(aplngMeisaiDetail, P_CON_MEISAI_DETAIL_EIGYOUSYOSUM)) %>
+                        />営業所合計
+                </label>
                 <label for="lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_DENPYOSUM) %>">
                     <input type="radio" name="lngMeisaiDetail" id="lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_DENPYOSUM) %>" 
                         value="<% cwStr(P_CON_MEISAI_DETAIL_DENPYOSUM) %>" 
                         <% cwStr(cfCompareToChecked(aplngMeisaiDetail, P_CON_MEISAI_DETAIL_DENPYOSUM)) %>
-                        />伝票合計
+                        />伝票合計(店舗部門順)
+                </label>
+                <label for="lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_DENPYOSHIIRESUM) %>">
+                    <input type="radio" name="lngMeisaiDetail" id="lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_DENPYOSHIIRESUM) %>" 
+                        value="<% cwStr(P_CON_MEISAI_DETAIL_DENPYOSHIIRESUM) %>" 
+                        <% cwStr(cfCompareToChecked(aplngMeisaiDetail, P_CON_MEISAI_DETAIL_DENPYOSHIIRESUM)) %>
+                        />伝票合計(仕入先営業所順)
                 </label>
                 <label for="lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_DENPYO) %>">
                     <input type="radio" name="lngMeisaiDetail" id="lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_DENPYO) %>" 
                         value="<% cwStr(P_CON_MEISAI_DETAIL_DENPYO) %>" 
                         <% cwStr(cfCompareToChecked(aplngMeisaiDetail, P_CON_MEISAI_DETAIL_DENPYO)) %>
-                        />伝票明細
+                        />伝票明細(店舗部門順)
+                </label>
+                <label for="lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_DENPYOSHIIRE) %>">
+                    <input type="radio" name="lngMeisaiDetail" id="lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_DENPYOSHIIRE) %>" 
+                        value="<% cwStr(P_CON_MEISAI_DETAIL_DENPYOSHIIRE) %>" 
+                        <% cwStr(cfCompareToChecked(aplngMeisaiDetail, P_CON_MEISAI_DETAIL_DENPYOSHIIRE)) %>
+                        />伝票明細(仕入先営業所順)
                 </label>
             </div>
         </td>
@@ -347,6 +384,10 @@ Sub asCreateHtml_Kensaku()
                 <label for="blnIsBumonShokei" id="lblIsBumonShokei">
                     <input type="checkbox" id="blnIsBumonShokei" name="blnIsShokei" value="1" <% cwStr(cfIIf(apblnIsBumonShokei, "checked", "")) %> />
                     部門小計表示
+                </label>
+                <label for="blnIsBumonShokei" id="lblIsEigyousyoShokei">
+                    <input type="checkbox" id="blnIsEigyousyoShokei" name="blnIsShokei" value="1" <% cwStr(cfIIf(apblnIsEigyousyoShokei, "checked", "")) %> />
+                    営業所小計表示
                 </label>
                 <label for="blnIsKamokuShokei" id="lblIsKamokuShokei" >
                     <input type="checkbox" id="blnIsKamokuShokei" name="blnIsShokei" value="1" <% cwStr(cfIIf(apblnIsKamokuShokei, "checked", "")) %> />
@@ -448,6 +489,7 @@ Sub asCreateHtml_Kensaku()
 
     <input type="hidden" id="hidSelTenpoShokei"             value="" />
     <input type="hidden" id="hidSelBumonShokei"             value="" />
+    <input type="hidden" id="hidSelEigyousyoShokei"         value="" />
     <input type="hidden" id="hidSelKamokuShokei"            value="" />
     <input type="hidden" id="hidSelDenpyoShokei"            value="" />
 

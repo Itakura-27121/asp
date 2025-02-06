@@ -19,6 +19,7 @@ Response.Clear()
 '*              : Rev 20.2.12 No.86 「請求書」「買掛承認」の画面仕様変更の件（s-1044） by 田中(瑞)
 '*              : Rev 21.10.26 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
+'*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
 '************************************************************************
 Dim xWorkCreateDate
 Dim apStraddleTbl() '[軽減税率開始日]または、[消費税計算方法切替月度]を跨いでいる企業・仕入先
@@ -67,6 +68,7 @@ Dim apstrKaikakeTaishoDateMin
 
     apblnIsTenpoShokei          = apRequestDataMap.GetLng("blnIsTenpoShokei",P_CON_CHECK_ON)
     apblnIsBumonShokei          = apRequestDataMap.GetLng("blnIsBumonShokei",P_CON_CHECK_ON)
+    apblnIsEigyousyoShokei      = apRequestDataMap.GetLng("blnIsEigyousyoShokei",P_CON_CHECK_ON)
     apblnIsKamokuShokei         = apRequestDataMap.GetLng("blnIsKamokuShokei",P_CON_CHECK_OFF)
     apblnIsDenpyoShokei         = apRequestDataMap.GetLng("blnIsDenpyoShokei",P_CON_CHECK_ON)
 
@@ -453,6 +455,7 @@ Function afInsertWork_MeisaiSearch_Insert(ByVal vDBResult_KigyoData)
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 20.2.12 No.86 「請求書」「買掛承認」の画面仕様変更の件（s-1044） by 田中(瑞)
 '*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
+'*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -682,6 +685,12 @@ Function afInsertWork_MeisaiSearch_Insert(ByVal vDBResult_KigyoData)
         End If
         xSql = xSql & "     WHEN 2 THEN "
         If (aplngGokeiSum = P_CON_GOKEI_SUM_BUMON) Then
+            xSql = xSql & "     9 "
+        Else
+            xSql = xSql & "     1 "
+        End If
+        xSql = xSql & "     WHEN 4 THEN "
+        If (aplngGokeiSum = P_CON_GOKEI_SUM_EIGYOUSYO) Then
             xSql = xSql & "     9 "
         Else
             xSql = xSql & "     1 "
@@ -1071,6 +1080,8 @@ Function afInsertWork_MeisaiSearch_Insert(ByVal vDBResult_KigyoData)
                 xSql = xSql & "AND M_企業仕入先.消費税計算区分 = 2 "
             Case P_CON_TAX_RATE_CALCULATE_KUBUN_BUMON
                 xSql = xSql & "AND M_企業仕入先.消費税計算区分 = 3 "
+            Case P_CON_TAX_RATE_CALCULATE_KUBUN_EIGYOUSYO
+                xSql = xSql & "AND M_企業仕入先.消費税計算区分 = 4 "
             Case P_CON_TAX_RATE_CALCULATE_KUBUN_DENPYO
                 xSql = xSql & "AND M_企業仕入先.消費税計算区分 = 1 "
         End Select
