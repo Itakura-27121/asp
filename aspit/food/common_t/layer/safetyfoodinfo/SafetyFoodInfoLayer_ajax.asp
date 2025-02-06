@@ -877,11 +877,11 @@ Sub csCreateHtml_SafetyFoodInfoLayer()
                         <td class="sub_cell_header cell_center">
                             óéâ‘ê∂
                         </td>
-                    </tr>
-                    <tr>
                         <td class="sub_cell_field cell_center">
                             <%=apShokuNoAnshinData(10,0) %>
                         </td>
+                    </tr>
+                    <tr>
                         <td class="sub_cell_header cell_center">
                             ±∞”›ƒﬁ
                         </td>
