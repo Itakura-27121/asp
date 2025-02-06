@@ -459,7 +459,7 @@ var jValue
 
 	//ŒŸõğŒ[–‹ÆÒî•ñ]
 	jValue = csGetCookie("rdoUpdateJigyosha");
-	if (jValue==""){jValue = 9}
+	if (jValue==""){jValue = 0}
 	$('#idFrmUpdate input[name=rdoJigyosha]').val([jValue]);
 }
 
