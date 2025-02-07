@@ -10,11 +10,11 @@
 <!--#INCLUDE FILE="../food/common/putlog.asp"-->
 <%
 '************************************************************************
-'*  ファイル名　  : filedownload.asp
-'*  版数　　　　　: 001
-'*  機能概要　　　: ファイル操作
-'*  備考　　　　　: 
-'*  更新履歴      : 2009/09/14 Rev 9.9.14 新規作成  by M.Iiduka
+'*  ファイル名  : filedownload.asp
+'*  機能概要    : ファイル操作
+'*  備考        : 
+'*  更新履歴    : Rev 9.9.14   新規作成  by M.Iiduka
+'*              : Rev 25.2.7   help-13000 TOPページのダウンロードに動画を上げてほしい  by 吉村
 '************************************************************************
 %>
 <html>
@@ -33,19 +33,22 @@
 
 sub asDownload()
 '************************************************************************
-'*  関数名　　: asDownload() 
-'*  機能概要　: ダウンロード
-'*  引数　　　: なし
-'*  戻り値　　: なし
-'*  備考　　　:
-'*  更新履歴  : 2009/09/14 Rev 9.9.14 新規作成  by M.Iiduka
+'*  関数名      : asDownload()
+'*  機能概要    : ダウンロード
+'*  引数        : なし
+'*  備考        :
+'*  更新履歴    : Rev 9.9.14   新規作成  by M.Iiduka
+'*              : Rev 25.2.7   help-13000 TOPページのダウンロードに動画を上げてほしい  by 吉村
 '************************************************************************
 Dim FileNm			'ダウンロード対象ファイル名
 Dim Buffer
 Dim FSO				'FileSystemObject
 Dim xSql
-Dim baspobj
+Dim objBASP
 Dim xFileName
+Dim xBinaryData
+Dim xBufferSize
+Dim xOffset
 
 	'セッションチェック
 	if not cfPortalSessionChk then exit sub
@@ -76,24 +79,31 @@ Dim xFileName
 	Response.Clear
 
 	xFileName = request("hidFileNm")
-
-	set baspobj = Server.CreateObject("BASP21")
-	Response.ContentType = "application/octet-stream;name=" & xFileName
-	Response.AddHeader "Content-Disposition","attachment;filename=" & xFileName
-	Response.AddHeader "Content-Length", ubound(objRs("ファイル"))+1
-	Response.BinaryWrite objRs("ファイル")	
-	Response.Flush
-	Response.End
-	set baspobj=nothing
+    'ファイルデータをバイナリで読み込み
+    xBinaryData = objRs("ファイル")
+    
+    Set objBASP = Server.CreateObject("BASP21")
+    Response.ContentType = "application/octet-stream;name=" & xFileName
+    Response.AddHeader "Content-Disposition","attachment;filename=" & xFileName
+    Response.AddHeader "Content-Length", (UBound(xBinaryData)+1)
+    '4MBを超える場合は小分け(4MBを超えない容量)に分けて都度都度Flushで出力する
+    If (UBound(xBinaryData)+1) < 4000000 Then
+        Response.BinaryWrite xBinaryData
+    Else
+        '-- 3900000 バイトづつ出力
+        xBufferSize = 3900000
+        For xOffset = 0 To UBound(xBinaryData) Step xBufferSize
+            '-- バッファに出力
+            Response.BinaryWrite objBASP.MidB(xBinaryData, xOffset, xBufferSize)
+            Response.Flush()
+        Next
+    End If
+    Set objBASP=nothing
 	Set objRs=nothing
 	
 	'データベース接続解除
 	call cfCloseDatabase
 	
-%>
-<BODY>
-</BODY>
-</HTML>
-<%
+    Response.End
 end sub
 %>
