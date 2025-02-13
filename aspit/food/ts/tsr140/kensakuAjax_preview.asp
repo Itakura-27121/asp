@@ -135,6 +135,7 @@ Sub asAjaxMain()
 '*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '*              : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
 '************************************************************************
+
     Dim xSql(2)
     Dim xDBResult
     Dim xWhichRpt
@@ -330,6 +331,7 @@ Sub asAjaxMain()
         Exit Sub
     Else
         '正常終了
+        '仕入伝票更新
         If Not afUpdateDenpyoHakkoKubun_Preview() Then
             Exit Sub
         End If
@@ -543,6 +545,7 @@ Function afUpdateDenpyoHakkoKubun_Preview()
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
 '************************************************************************
     Dim xSql
     Dim xDBResult
@@ -573,7 +576,6 @@ Function afUpdateDenpyoHakkoKubun_Preview()
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
         Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
 
-
         'UPDATE実行
         Set xDBResult = cfExecuteSql(xSql, xParameterList, "afUpdateDenpyoHakkoKubun_Preview(kensakuAjax_preview.asp)")
         Select Case xDBResult.Code
@@ -591,6 +593,46 @@ Function afUpdateDenpyoHakkoKubun_Preview()
             Exit Function
         End Select
         Set xParameterList = Nothing
+
+
+        If apstrIsDensiChoboNouhin Then
+            '電子帳簿データ更新
+            Set xParameterList = New ParameterList
+    
+            xSql = ""
+            xSql = xSql & " UPDATE [S_電子帳簿データHF_納品明細書_企業] "
+            xSql = xSql & " SET [伝票発行区分] = 1 "
+            xSql = xSql & " FROM [" & xTable & "] AS SVS_納品明細書 WITH(NOLOCK) "
+            xSql = xSql & " WHERE [SVS_納品明細書].[SESSIONID] = ? "
+            xSql = xSql & " AND [SVS_納品明細書].[作成日時] = ? "
+            xSql = xSql & " AND [SVS_納品明細書].[サーバー名] = ? "
+            xSql = xSql & " AND [S_電子帳簿データHF_納品明細書_企業].[企業CD] = [SVS_納品明細書].[企業CD] "
+            xSql = xSql & " AND [S_電子帳簿データHF_納品明細書_企業].[企業伝票番号] = [SVS_納品明細書].[伝票番号] "
+            If apstrSourceId <> "" Then
+                xSql = xSql & " AND [選択ﾌﾗｸﾞ] = 1 "
+            End If
+            Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
+            Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
+            Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)If
+
+            'UPDATE実行
+            Set xDBResult = cfExecuteSql(xSql, xParameterList, "afUpdateDenpyoHakkoKubun_Preview(kensakuAjax_preview.asp)")
+            Select Case xDBResult.Code
+            Case SQL_SUCCESS
+                afUpdateDenpyoHakkoKubun_Preview = True
+            Case Else
+                'SQL_NG
+                afUpdateDenpyoHakkoKubun_Preview = False
+                If xDBResult.IsSystemRetryPossible() Then
+                    aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+                Else
+                    aplngResultCode = G_CON_RESULT_CODE_NG
+                End If
+                Set xParameterList = Nothing
+                Exit Function
+            End Select
+            Set xParameterList = Nothing
+        End If
     Next
 End Function
 
