@@ -135,6 +135,11 @@ Sub asAjaxMain()
 '*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
 '*              : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
 '************************************************************************
+	'■定数宣言
+	'伝票名
+	Const P_CON_DENPYO_TABLE_SHIIRE         = 1     '仕入伝票
+	Const P_CON_DENPYO_TABLE_DENSHICHOBO    = 2     '電子帳簿伝票
+
     Dim xSql(2)
     Dim xDBResult
     Dim xWhichRpt
@@ -330,8 +335,16 @@ Sub asAjaxMain()
         Exit Sub
     Else
         '正常終了
-        If Not afUpdateDenpyoHakkoKubun_Preview() Then
+        '仕入伝票更新
+        If Not afUpdateDenpyoHakkoKubun_Preview(P_CON_DENPYO_TABLE_SHIIRE) Then
             Exit Sub
+        End If
+        '電子帳簿伝票更新
+    
+        If apstrIsDensiChoboNouhin Then
+            If Not afUpdateDenpyoHakkoKubun_Preview(P_CON_DENPYO_TABLE_DENSHICHOBO) Then
+                Exit Sub
+            End If
         End If
     End If
     
@@ -534,22 +547,35 @@ Dim xStrMessage
 End Function
 
 
-Function afUpdateDenpyoHakkoKubun_Preview()
+Function afUpdateDenpyoHakkoKubun_Preview(ByVal vDenpyoType)
 '************************************************************************
 '*  関数名      : Function afUpdateDenpyoHakkoKubun_Preview()
 '*  機能概要    : 実績ファイルの伝票発行区分を発行済みとして更新
-'*  引数        : 無し
+'*  引数        : ByVal vDenpyoType         : 伝票(1:仕入伝票 2:電子帳簿データ)(IN)
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
 '************************************************************************
+	'■定数宣言
+	'伝票名
+	Const P_CON_DENPYO_TABLE_SHIIRE         = 1     '仕入伝票
+	Const P_CON_DENPYO_TABLE_DENSHICHOBO    = 2     '電子帳簿伝票
+
     Dim xSql
     Dim xDBResult
     Dim xWhichRpt
     Dim xobjSvfAccessor
     Dim xParameterList
     Dim xTargetTable
+    Dim xUpdateTable
+
+    If vDenpyoType = P_CON_DENPYO_TABLE_SHIIRE Then
+        xUpdateTable = "S_仕入伝票HF"
+    Else
+        xUpdateTable = "S_電子帳簿データHF_納品明細書_企業"
+    End If
     For xTargetTable = apPdfOutputLoopFrom To apPdfOutputLoopTo
     
         Dim xTable
@@ -558,14 +584,14 @@ Function afUpdateDenpyoHakkoKubun_Preview()
         Set xParameterList = New ParameterList
 
         xSql = ""
-        xSql = xSql & " UPDATE [S_仕入伝票HF] "
+        xSql = xSql & " UPDATE [" & xUpdateTable & "] "
         xSql = xSql & " SET [伝票発行区分] = 1 "
         xSql = xSql & " FROM [" & xTable & "] AS SVS_納品明細書 WITH(NOLOCK) "
         xSql = xSql & " WHERE [SVS_納品明細書].[SESSIONID] = ? "
         xSql = xSql & " AND [SVS_納品明細書].[作成日時] = ? "
         xSql = xSql & " AND [SVS_納品明細書].[サーバー名] = ? "
-        xSql = xSql & " AND [S_仕入伝票HF].[企業CD] = [SVS_納品明細書].[企業CD] "
-        xSql = xSql & " AND [S_仕入伝票HF].[企業伝票番号] = [SVS_納品明細書].[伝票番号] "
+        xSql = xSql & " AND [" & xUpdateTable & "].[企業CD] = [SVS_納品明細書].[企業CD] "
+        xSql = xSql & " AND [" & xUpdateTable & "].[企業伝票番号] = [SVS_納品明細書].[伝票番号] "
         If apstrSourceId <> "" Then
             xSql = xSql & " AND [選択ﾌﾗｸﾞ] = 1 "
         End If
