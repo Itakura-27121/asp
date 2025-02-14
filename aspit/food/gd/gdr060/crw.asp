@@ -1751,7 +1751,7 @@ Dim xWHERE
 						Call csOutputLogTxt(err.number, "afCreateWk-9(crw.asp):" & err.Description & "【SQL】" & xSQL, "Error","gdr060")
 						Exit Function
 					End If
-
+					
 					'食の安心情報値引き(9971)を商品数の次に表示
 					xSQL = "UPDATE [SVD_請求書t] "
 					xSQL = xSQL & " SET 行番号 = ("
