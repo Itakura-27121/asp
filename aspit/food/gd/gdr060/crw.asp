@@ -1759,7 +1759,6 @@ Dim xWHERE
 					xSQL = xSQL & " FROM SVD_¿‹‘t"
 					xSQL = xSQL & " WHERE –¾×‰Û‹à‹æ•ª = 5 AND –¾×–¼Ì = '¤•i”' AND SESSIONID = '" & apstrSessionID & "' AND ì¬“ú = '" & apstrSysDate & "')"
 					xSQL = xSQL & " WHERE s”Ô† = 9971.0 AND SESSIONID = '" & apstrSessionID & "' AND ì¬“ú = '" & apstrSysDate & "'"
-					
 					 Call csWriteDebugLog("afCreateWk-9(crw.asp)", "ySQLz" & xSQL)
 					 'SQLÀs
 					objConn.execute xSQL
