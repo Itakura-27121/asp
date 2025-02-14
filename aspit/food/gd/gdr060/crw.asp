@@ -1762,17 +1762,17 @@ Dim xWHERE
                         Case SQL_DATA_NONE
                             apintRowNum = 0
                         Case SQL_NG
-							apintErrCd = 99
-							Call asDisplayMsg
-							Call csOutputLogTxt(err.number, "afCreateWk-9(crw.asp):" & err.Description & "【SQL】" & xSQL, "Error","gdr060")
-							Exit Function
+                            apintErrCd = 99
+                            Call asDisplayMsg
+                            Call csOutputLogTxt(err.number, "afCreateWk-9(crw.asp):" & err.Description & "【SQL】" & xSQL, "Error","gdr060")
+                            Exit Function
                     End Select
-					
-					'食の安心情報値引き(9971)を商品数の次に表示
+                    
+                    '食の安心情報値引き(9971)を商品数の次に表示
                     If apintRowNum Then 
                         xSQL = "UPDATE [SVD_請求書t] "
-					    xSQL = xSQL & " SET 行番号 = " & apintRowNum & " + 0.5"
-					    xSQL = xSQL & " WHERE 行番号 = 9971.0 AND SESSIONID = '" & apstrSessionID & "' AND 作成日時 = '" & apstrSysDate & "'"
+                        xSQL = xSQL & " SET 行番号 = " & apintRowNum & " + 0.5"
+                        xSQL = xSQL & " WHERE 行番号 = 9971.0 AND SESSIONID = '" & apstrSessionID & "' AND 作成日時 = '" & apstrSysDate & "'"
                     End If
 					
 					 Call csWriteDebugLog("afCreateWk-9(crw.asp)", "【SQL】" & xSQL)
