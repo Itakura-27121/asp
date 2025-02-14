@@ -1752,28 +1752,13 @@ Dim xWHERE
 						Exit Function
 					End If
 
-                    '「商品数」の行番号を取得
-                    Dim apintRowNum
-                    xSQL = " SELECT MAX(SVD_請求書t.行番号)"
-                    xSQL = xSQL & " FROM SVD_請求書t"
-                    xSQL = xSQL & " WHERE 明細課金区分 = 5 AND 明細名称 = '商品数' AND SESSIONID = '" & apstrSessionID & "' AND 作成日時 = '" & apstrSysDate & "'"
-                    'SQL実行
-                    Select Case (cfGetSearchData(xSQL, apintRowNum, False))
-                        Case SQL_DATA_NONE
-                            apintRowNum = 0
-                        Case SQL_NG
-                            apintErrCd = 99
-                            Call asDisplayMsg
-                            Call csOutputLogTxt(err.number, "afCreateWk-9(crw.asp):" & err.Description & "【SQL】" & xSQL, "Error","gdr060")
-                            Exit Function
-                    End Select
-                    
-                    '食の安心情報値引き(9971)を商品数の次に表示
-                    If apintRowNum Then 
-                        xSQL = "UPDATE [SVD_請求書t] "
-                        xSQL = xSQL & " SET 行番号 = " & apintRowNum & " + 0.5"
-                        xSQL = xSQL & " WHERE 行番号 = 9971.0 AND SESSIONID = '" & apstrSessionID & "' AND 作成日時 = '" & apstrSysDate & "'"
-                    End If
+					'食の安心情報値引き(9971)を商品数の次に表示
+					xSQL = "UPDATE [SVD_請求書t] "
+					xSQL = xSQL & " SET 行番号 = ("
+					xSQL = xSQL & " SELECT ISNULL(MAX(SVD_請求書t.行番号) + 0.5, 9971.0)"
+					xSQL = xSQL & " FROM SVD_請求書t"
+					xSQL = xSQL & " WHERE 明細課金区分 = 5 AND 明細名称 = '商品数' AND SESSIONID = '" & apstrSessionID & "' AND 作成日時 = '" & apstrSysDate & "')"
+					xSQL = xSQL & " WHERE 行番号 = 9971.0 AND SESSIONID = '" & apstrSessionID & "' AND 作成日時 = '" & apstrSysDate & "'"
 					
 					 Call csWriteDebugLog("afCreateWk-9(crw.asp)", "【SQL】" & xSQL)
 					 'SQL実行
