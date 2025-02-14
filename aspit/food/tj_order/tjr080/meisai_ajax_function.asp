@@ -4712,7 +4712,7 @@ Function afUpdateDenpyoPublishKubun(ByVal vDenpyoType, ByVal vOutputForm)
 '************************************************************************
 '*	関数名		: Function afUpdateDenpyoPublishKubun 
 '*	機能概要	: 伝票発行区分更新処理
-'*	引数		: ByVal vDenpyoType         : 伝票(1:入出荷予定伝票 2:売上伝票)(IN)
+'*	引数		: ByVal vDenpyoType         : 伝票(1:入出荷予定伝票 2:売上伝票、3:電子帳簿伝票)(IN)
 '*	    		: ByVal vOutputForm         : 出力形式(0:単票 1:一覧)(IN)
 '*	戻り値		: True:成功、False:失敗
 '*	備考		:
@@ -4733,8 +4733,10 @@ Function afUpdateDenpyoPublishKubun(ByVal vDenpyoType, ByVal vOutputForm)
     
     If vDenpyoType = P_CON_DENPYO_TABLE_NYUSHUKKAYOTEI Then
         xTable = "S_入出荷予定伝票HF"
-    Else
+    ElseIf vDenpyoType = P_CON_DENPYO_TABLE_URIAGE Then
         xTable = "S_売上伝票HF"
+    Else
+        xTable = "J_電子帳簿データHF_納品明細書_仕入先"
     End If
 
     For xTargetTable = apPdfOutputLoopFrom To apPdfOutputLoopTo

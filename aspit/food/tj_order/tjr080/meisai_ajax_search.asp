@@ -576,6 +576,19 @@ Dim xTempArray()
             Exit Sub
         End If
         
+        '---仕入先発注区分取得(変数の再セット)
+        If Not afGetShiiresakiHacchuKubun(xShiiresakiHacchuKubun) Then
+            Exit Sub
+        End If
+
+        If apDenshiChoboFlg And xShiiresakiHacchuKubun < 3 Then
+            '---J_電子帳簿データHF_納品明細書_仕入先の更新
+            If Not afUpdateDenpyoPublishKubun(P_CON_DENPYO_TABLE_DENSHICHOBO, xintOutputForm) Then
+                objConn.rollbacktrans	'ロールバック
+                Exit Sub
+            End If
+        End IF
+        
         '--ワークテーブルのデータを取得
         If xintOutputForm = P_CON_OUTPUT_FORM_MEISAI_SINGLE Then
             If Not afCreateSQL_Publish_Normal() Then
@@ -611,12 +624,6 @@ Dim xTempArray()
         
 	    objConn.committrans
         '▲▲コミット▲▲
-    
-
-        '---仕入先発注区分取得(変数の再セット)
-        If Not afGetShiiresakiHacchuKubun(xShiiresakiHacchuKubun) Then
-            Exit Sub
-        End If
         
         '--帳票発行・PJ_電子帳簿データ_納品明細書_仕入先実行
         If Not afOpenReport() Then
