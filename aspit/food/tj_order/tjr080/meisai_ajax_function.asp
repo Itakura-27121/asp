@@ -989,6 +989,10 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
 		        xSql = xSql & "   AND [TBL_HF].[店舗伝票金額_内税込] <= ? "
 		        Call rParameterList.AddNumeric(xstrSyukkaKingakuFrom, 8, 0)	            '出荷金額:Numeric(8, 0)
             End If
+            If xstrSyukkaKingakuFrom <> "0" Or xstrSyukkaKingakuTo <> "0" Then
+                '出荷金額に値が入っている場合、金額非表示企業を取得しない
+		        xSql = xSql & "   AND [M_企業仕入先].[店舗仕入単価設定区分] <> 1 "
+            End If
         End If
 
 	    If apintAjaxShoriMode = P_CON_AJAX_PUBLISH_MODE Or xintDenpyoPublishKubun <> P_CON_DENPYO_PUBLISH_ALL Then
@@ -1465,6 +1469,11 @@ Function afCreateSearchSubQuery_DenshiChobo(ByVal vDenpyoType, ByVal vintOutputF
 		        xSql = xSql & "   AND [TBL_HF].[店舗伝票金額_内税込] <= ? "
 		        Call rParameterList.AddNumeric(xstrSyukkaKingakuTo, 8, 0)	            '出荷金額:Numeric(8, 0)
             End If
+            If xstrSyukkaKingakuFrom <> "0" Or xstrSyukkaKingakuTo <> "0" Then
+                '出荷金額に値が入っている場合、金額非表示企業を取得しない
+		        xSql = xSql & "   AND [M_企業仕入先].[店舗仕入単価設定区分] <> 1 "
+            End If
+            
         End If
 
 	    If apintAjaxShoriMode = P_CON_AJAX_PUBLISH_MODE Or xintDenpyoPublishKubun <> P_CON_DENPYO_PUBLISH_ALL Then
