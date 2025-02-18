@@ -56,6 +56,7 @@ Response.Charset = "Shift_JIS"
 	'“`•[–¼
 	Const P_CON_DENPYO_TABLE_URIAGE         = 1     '”„ã“`•[
 	Const P_CON_DENPYO_TABLE_NYUSHUKKAYOTEI = 2     '“üo‰×—\’è“`•[
+    Const P_CON_DENPYO_TABLE_DENSHICHOBO    = 3     '“dŽq’ •ë“`•[
 
     'Šé‹ÆŽd“üæî•ñ
     Const P_CON_COL_KIGYO_SHIIRESAKI_SETTING_KIGYO_CODE                = 0
