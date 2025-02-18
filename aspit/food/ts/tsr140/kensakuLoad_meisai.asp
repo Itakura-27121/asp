@@ -342,9 +342,13 @@ Function afGetWorkDataList()
         xSql = xSql & ",[伝票番号]"
         xSql = xSql & ",[伝票区分]"
         xSql = xSql & ",[精算仕入日]"
-        xSql = xSql & ",[店舗名]"
-        xSql = xSql & ",[部門名]"
-        xSql = xSql & ",[仕入先名]"
+        xSql = xSql & ",[M_店舗].[店舗名称] AS [店舗名]"
+        xSql = xSql & ",[M_部門].[部門名称] AS [部門名]"
+        If apMeishoShubetu = P_CON_SEISIKI_MEISHO Then
+            xSql = xSql & ",[M_仕入先].[仕入先名称] AS [仕入先名]"
+        Else
+            xSql = xSql & ",[M_企業仕入先].[仕入先略称] AS [仕入先名]"
+        End If
         If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
             xSql = xSql & ",[店舗伝票合計金額]"
         Else
@@ -353,7 +357,19 @@ Function afGetWorkDataList()
         xSql = xSql & ",[選択ﾌﾗｸﾞ]"
 	    xSql = xSql & ",? AS テーブル区分"
 	    Call xParameterList.AddNumeric(xTargetTable, 1, 0)		'テーブル区分… numeric(1,0)
-        xSql = xSql & " FROM [" & xTable & "] WITH(NOLOCK)"
+        xSql = xSql & " FROM [" & xTable & "] AS [納品明細書] WITH(NOLOCK)"
+        xSql = xSql & " INNER JOIN [M_店舗] WITH(NOLOCK)"
+        xSql = xSql & " ON [M_店舗].[企業CD] = [納品明細書].[企業CD]"
+        xSql = xSql & " AND [M_店舗].[店舗CD] = [納品明細書].[店舗CD]"
+        xSql = xSql & " LEFT JOIN [M_部門] WITH(NOLOCK)"
+        xSql = xSql & " ON [M_部門].[企業CD] = [納品明細書].[企業CD]"
+        xSql = xSql & " AND [M_部門].[店舗CD] = [納品明細書].[店舗CD]"
+        xSql = xSql & " AND [M_部門].[部門CD] = [納品明細書].[部門CD]"
+        xSql = xSql & " INNER JOIN [M_企業仕入先] WITH(NOLOCK)"
+        xSql = xSql & " ON [M_企業仕入先].[企業CD] = [納品明細書].[企業CD]"
+        xSql = xSql & " AND [M_企業仕入先].[仕入先CD] = [納品明細書].[仕入先CD]"
+        xSql = xSql & " INNER JOIN [M_仕入先] WITH(NOLOCK)"
+        xSql = xSql & " ON [M_仕入先].[仕入先CD] = [納品明細書].[仕入先CD]"
         xSql = xSql & " WHERE [SESSIONID] = ?"
         xSql = xSql & " AND [作成日時] = ?"
         xSql = xSql & " AND [サーバー名] = ?"
