@@ -1055,14 +1055,15 @@ Function afInsertWork_MeisaiSearch()
         Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_MeisaiSearch(kensakuLoad_meisai.asp)")
         Select Case xDBResult.Code
         Case SQL_SUCCESS
+            Dim aplngInsertSumCount
             If xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Then
                 '[SVS_”[•i–¾×‘k]‚Ì“o˜^‚Ìê‡A“dq’ •ëƒf[ƒ^‚Ì“o˜^”‚Æ‡Z
-                aplngInsertCount = aplngInsertCount + xDBResult.RecordCnt
+                aplngInsertSumCount = aplngInsertCount + xDBResult.RecordCnt
             Else
                 '[SVS_”[•i–¾×‘]‚Ì“o˜^‚Ìê‡Ad“ü“`•[‚©‚ç‚Ì“o˜^”
-                aplngInsertCount = xDBResult.RecordCnt
+                aplngInsertSumCount = xDBResult.RecordCnt
             End If
-            If aplngInsertCount = 0 Then 
+            If aplngInsertSumCount = 0 Then 
                 '“o˜^”‚ª0‚Ìê‡A“o˜^‘ÎÛƒe[ƒuƒ‹‚ğƒŠƒZƒbƒg
                 Call asSetShiirebiSearchMode(xTargetTable)
             End If
@@ -1869,8 +1870,9 @@ Function afInsertWork4Denpyo_MeisaiSearch()
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork4Denpyo_MeisaiSearch(kensakuLoad_meisai.asp)")
     Select Case xDBResult.Code
     Case SQL_SUCCESS
-        aplngInsertCount = aplngInsertCount + xDBResult.RecordCnt
-        If aplngInsertCount = 0 Then
+        Dim aplngInsertSumCount
+        aplngInsertSumCount = aplngInsertCount + xDBResult.RecordCnt
+        If aplngInsertSumCount = 0 Then
             Call asSetShiirebiSearchMode(P_CON_SHORI_TARGET_TABLE_4DENPYO)
         End If
         afInsertWork4Denpyo_MeisaiSearch = True
