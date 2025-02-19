@@ -989,6 +989,10 @@ Function afCreateSearchSubQuery(ByVal vDenpyoType, ByVal vintHacchuKubun, ByVal 
 		        xSql = xSql & "   AND [TBL_HF].[店舗伝票金額_内税込] <= ? "
 		        Call rParameterList.AddNumeric(xstrSyukkaKingakuFrom, 8, 0)	            '出荷金額:Numeric(8, 0)
             End If
+            If xstrSyukkaKingakuFrom <> "0" Or xstrSyukkaKingakuTo <> "0" Then
+                '出荷金額に値が入っている場合、金額非表示企業を取得しない
+		        xSql = xSql & "   AND [M_企業仕入先].[店舗仕入単価設定区分] <> 1 "
+            End If
         End If
 
 	    If apintAjaxShoriMode = P_CON_AJAX_PUBLISH_MODE Or xintDenpyoPublishKubun <> P_CON_DENPYO_PUBLISH_ALL Then
@@ -1465,6 +1469,11 @@ Function afCreateSearchSubQuery_DenshiChobo(ByVal vDenpyoType, ByVal vintOutputF
 		        xSql = xSql & "   AND [TBL_HF].[店舗伝票金額_内税込] <= ? "
 		        Call rParameterList.AddNumeric(xstrSyukkaKingakuTo, 8, 0)	            '出荷金額:Numeric(8, 0)
             End If
+            If xstrSyukkaKingakuFrom <> "0" Or xstrSyukkaKingakuTo <> "0" Then
+                '出荷金額に値が入っている場合、金額非表示企業を取得しない
+		        xSql = xSql & "   AND [M_企業仕入先].[店舗仕入単価設定区分] <> 1 "
+            End If
+            
         End If
 
 	    If apintAjaxShoriMode = P_CON_AJAX_PUBLISH_MODE Or xintDenpyoPublishKubun <> P_CON_DENPYO_PUBLISH_ALL Then
@@ -2985,11 +2994,11 @@ Function afInsertKamokuSumData(ByVal vlngKigyoCd, ByVal vintTenpoCd, ByVal vintB
     xSql = xSql & ",[作成日時]"
     xSql = xSql & ",[サーバー名]"
     xSql = xSql & ",[企業CD]"
-    xSql = xSql & ",[企業名]"
+    xSql = xSql & ",MAX([企業名])"
     xSql = xSql & ",[店舗CD]"
-    xSql = xSql & ",[店舗名]"
+    xSql = xSql & ",MAX([店舗名])"
     xSql = xSql & ",[部門CD]"
-    xSql = xSql & ",[部門名称]"
+    xSql = xSql & ",MAX([部門名称])"
     xSql = xSql & "," & P_CON_WK_NOHINMEISAI_DISPFLG_KAMOKUSUM & " AS 表示ﾌﾗｸﾞ"
     xSql = xSql & ",0 AS 控ﾌﾗｸﾞ"
     xSql = xSql & ",0 AS ﾍﾟｰｼﾞ数"
@@ -2999,11 +3008,11 @@ Function afInsertKamokuSumData(ByVal vlngKigyoCd, ByVal vintTenpoCd, ByVal vintB
     xSql = xSql & ",[消費税計算区分]"
     xSql = xSql & ",99999999 AS 伝票番号"
     xSql = xSql & ",[仕入先CD]"
-    xSql = xSql & ",[仕入先名]"
+    xSql = xSql & ",MAX([仕入先名])"
     xSql = xSql & ",[営業所CD]"
-    xSql = xSql & ",[営業所名]"
+    xSql = xSql & ",MAX([営業所名])"
     xSql = xSql & ",[科目CD]"
-    xSql = xSql & ",[科目名称]"
+    xSql = xSql & ",MAX([科目名称])"
     xSql = xSql & ",[売上日]"
     xSql = xSql & ",[納品日]"
     xSql = xSql & ",? AS 行番号"
@@ -3057,19 +3066,13 @@ Function afInsertKamokuSumData(ByVal vlngKigyoCd, ByVal vintTenpoCd, ByVal vintB
     xSql = xSql & ",[作成日時]"
     xSql = xSql & ",[サーバー名]"
     xSql = xSql & ",[企業CD]"
-    xSql = xSql & ",[企業名]"
     xSql = xSql & ",[店舗CD]"
-    xSql = xSql & ",[店舗名]"
     xSql = xSql & ",[部門CD]"
-    xSql = xSql & ",[部門名称]"
     xSql = xSql & ",[会社名表示ﾌﾗｸﾞ]"
     xSql = xSql & ",[消費税計算区分]"
     xSql = xSql & ",[仕入先CD]"
-    xSql = xSql & ",[仕入先名]"
     xSql = xSql & ",[営業所CD]"
-    xSql = xSql & ",[営業所名]"
     xSql = xSql & ",[科目CD]"
-    xSql = xSql & ",[科目名称]"
     xSql = xSql & ",[売上日]"
     xSql = xSql & ",[納品日]"
     xSql = xSql & ",[店舗仕入単価設定区分]"
@@ -3176,11 +3179,11 @@ Function afInsertEmptyLine(ByVal vintDispFlg)
         xSql = xSql & ",[作成日時]"
         xSql = xSql & ",[サーバー名]"
         xSql = xSql & ",[企業CD]"
-        xSql = xSql & ",[企業名]"
+        xSql = xSql & ",MAX([企業名])"
         xSql = xSql & ",[店舗CD]"
-        xSql = xSql & ",[店舗名]"
+        xSql = xSql & ",MAX([店舗名])"
         xSql = xSql & ",[部門CD]"
-        xSql = xSql & ",[部門名称]"
+        xSql = xSql & ",MAX([部門名称])"
         xSql = xSql & ",? AS 表示ﾌﾗｸﾞ"
             Call xParameterList.AddNumeric(vintDispFlg,1,0)	    '表示ﾌﾗｸﾞ…Numeric(1,0)
         xSql = xSql & ",0 AS 控ﾌﾗｸﾞ"
@@ -3190,9 +3193,9 @@ Function afInsertEmptyLine(ByVal vintDispFlg)
         xSql = xSql & ",[消費税計算区分]"
         xSql = xSql & ",99999999 AS 伝票番号"
         xSql = xSql & ",[仕入先CD]"
-        xSql = xSql & ",[仕入先名]"
+        xSql = xSql & ",MAX([仕入先名])"
         xSql = xSql & ",[営業所CD]"
-        xSql = xSql & ",[営業所名]"
+        xSql = xSql & ",MAX([営業所名])"
         xSql = xSql & ",[売上日]"
         xSql = xSql & ",[納品日]"
         xSql = xSql & ",0 AS 行番号"
@@ -3227,17 +3230,12 @@ Function afInsertEmptyLine(ByVal vintDispFlg)
         xSql = xSql & ",[作成日時]"
         xSql = xSql & ",[サーバー名]"
         xSql = xSql & ",[企業CD]"
-        xSql = xSql & ",[企業名]"
         xSql = xSql & ",[店舗CD]"
-        xSql = xSql & ",[店舗名]"
         xSql = xSql & ",[部門CD]"
-        xSql = xSql & ",[部門名称]"
         xSql = xSql & ",[会社名表示ﾌﾗｸﾞ]"
         xSql = xSql & ",[消費税計算区分]"
         xSql = xSql & ",[仕入先CD]"
-        xSql = xSql & ",[仕入先名]"
         xSql = xSql & ",[営業所CD]"
-        xSql = xSql & ",[営業所名]"
         xSql = xSql & ",[売上日]"
         xSql = xSql & ",[納品日]"
         xSql = xSql & ",[店舗仕入単価設定区分]"
@@ -3607,11 +3605,11 @@ Function afInsertAllSumData()
         xSql = xSql & ",[作成日時]"
         xSql = xSql & ",[サーバー名]"
         xSql = xSql & ",[企業CD]"
-        xSql = xSql & ",[企業名]"
+        xSql = xSql & ",MAX([企業名])"
         xSql = xSql & ",[店舗CD]"
-        xSql = xSql & ",[店舗名]"
+        xSql = xSql & ",MAX([店舗名])"
         xSql = xSql & ",[部門CD]"
-        xSql = xSql & ",[部門名称]"
+        xSql = xSql & ",MAX([部門名称])"
         If xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Then
             xSql = xSql & "," & P_CON_WK_NOHINMEISAI_DISPFLG_ALLSUM & " AS 表示ﾌﾗｸﾞ"
         Else
@@ -3624,9 +3622,9 @@ Function afInsertAllSumData()
         xSql = xSql & ",[消費税計算区分]"
         xSql = xSql & ",99999999 AS 伝票番号"
         xSql = xSql & ",[仕入先CD]"
-        xSql = xSql & ",[仕入先名]"
+        xSql = xSql & ",MAX([仕入先名])"
         xSql = xSql & ",[営業所CD]"
-        xSql = xSql & ",[営業所名]"
+        xSql = xSql & ",MAX([営業所名])"
         xSql = xSql & ",[売上日]"
         xSql = xSql & ",[納品日]"
         xSql = xSql & ",0 AS 行番号"
@@ -3679,17 +3677,12 @@ Function afInsertAllSumData()
         xSql = xSql & ",[作成日時]"
         xSql = xSql & ",[サーバー名]"
         xSql = xSql & ",[企業CD]"
-        xSql = xSql & ",[企業名]"
         xSql = xSql & ",[店舗CD]"
-        xSql = xSql & ",[店舗名]"
         xSql = xSql & ",[部門CD]"
-        xSql = xSql & ",[部門名称]"
         xSql = xSql & ",[会社名表示ﾌﾗｸﾞ]"
         xSql = xSql & ",[消費税計算区分]"
         xSql = xSql & ",[仕入先CD]"
-        xSql = xSql & ",[仕入先名]"
         xSql = xSql & ",[営業所CD]"
-        xSql = xSql & ",[営業所名]"
         xSql = xSql & ",[売上日]"
         xSql = xSql & ",[納品日]"
         xSql = xSql & ",[店舗仕入単価設定区分]"
@@ -4398,6 +4391,7 @@ Function afCreateSQL_Publish_Normal()
 '*              : Rev 19.4.23 No.19_007  イートアンド新受発注対応 by 松尾み
 '*              : Rev 19.7.10  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 19.9.11  No.19_024  納品明細書の検索項目追加2(s-1003) by 藤本
+'*              : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
 '************************************************************************
     Dim xSql
     Dim xTargetTable
@@ -4410,32 +4404,32 @@ Function afCreateSQL_Publish_Normal()
     
         xSql = "SELECT [SVJ_納品明細書_通常伝票].* "
 
-	    xSql = xSql & ",CASE WHEN [FCｵｰﾅｰ企業優先ﾌﾗｸﾞ] = '1' AND [FCｵｰﾅｰ企業CD] <> '0' THEN "
-	    xSql = xSql & "     [FCｵｰﾅｰ企業CD]"
+	    xSql = xSql & ",CASE WHEN ISNULL([MST_FCｵｰﾅｰ企業優先ﾌﾗｸﾞ],[FCｵｰﾅｰ企業優先ﾌﾗｸﾞ]) = '1' AND ISNULL([MST_FCｵｰﾅｰ企業CD],[FCｵｰﾅｰ企業CD]) <> '0' THEN "
+	    xSql = xSql & "     ISNULL([MST_FCｵｰﾅｰ企業CD],[FCｵｰﾅｰ企業CD])"
 	    xSql = xSql & " ELSE "
-	    xSql = xSql & "     CASE WHEN DATALENGTH(ISNULL([M_取引設定].[企業表示名称], '')) <> 0 THEN "
+	    xSql = xSql & "     CASE WHEN DATALENGTH(ISNULL(ISNULL([MST_企業名],[M_取引設定].[企業表示名称]), '')) <> 0 THEN "
 	    xSql = xSql & "         0 " '[M_取引設定].[企業表示名称]の場合は企業CDは非表示
 	    xSql = xSql & "     ELSE "
 	    xSql = xSql & "         [SVJ_納品明細書_通常伝票].[企業CD] "
 	    xSql = xSql & "     END "
 	    xSql = xSql & " END AS 表示企業CD"
 
-	    xSql = xSql & ",CASE WHEN [FCｵｰﾅｰ企業優先ﾌﾗｸﾞ] = '1' AND [FCｵｰﾅｰ企業CD] <> '0' THEN "
-	    xSql = xSql & "     CASE WHEN ISNULL([FCｵｰﾅｰ企業名],'') <> '' THEN "
-	    xSql = xSql & "         [FCｵｰﾅｰ企業名] "
+	    xSql = xSql & ",CASE WHEN ISNULL([MST_FCｵｰﾅｰ企業優先ﾌﾗｸﾞ],[FCｵｰﾅｰ企業優先ﾌﾗｸﾞ]) = '1' AND ISNULL([MST_FCｵｰﾅｰ企業CD],[FCｵｰﾅｰ企業CD]) <> '0' THEN "
+	    xSql = xSql & "     CASE WHEN ISNULL([MST_FCｵｰﾅｰ企業名],ISNULL([FCｵｰﾅｰ企業名],'')) <> '' THEN "
+	    xSql = xSql & "         ISNULL([MST_FCｵｰﾅｰ企業名],[FCｵｰﾅｰ企業名]) "
 	    xSql = xSql & "     ELSE "
-	    xSql = xSql & "         CASE WHEN DATALENGTH(ISNULL([M_取引設定].[企業表示名称], '')) <> 0 THEN "
+	    xSql = xSql & "         ISNULL([MST_企業名],CASE WHEN DATALENGTH(ISNULL([M_取引設定].[企業表示名称], '')) <> 0 THEN "
 	    xSql = xSql & "             [M_取引設定].[企業表示名称] "
 	    xSql = xSql & "         ELSE "
 	    xSql = xSql & "             [企業名] "
-	    xSql = xSql & "         END "
+	    xSql = xSql & "         END) "
 	    xSql = xSql & "     END "
 	    xSql = xSql & " ELSE "
-	    xSql = xSql & "     CASE WHEN DATALENGTH(ISNULL([M_取引設定].[企業表示名称], '')) <> 0 THEN "
+	    xSql = xSql & "     ISNULL([MST_企業名],CASE WHEN DATALENGTH(ISNULL([M_取引設定].[企業表示名称], '')) <> 0 THEN "
 	    xSql = xSql & "         [M_取引設定].[企業表示名称] "
 	    xSql = xSql & "     ELSE  "
 	    xSql = xSql & "         [企業名] "
-	    xSql = xSql & "     END "
+	    xSql = xSql & "     END) "
 	    xSql = xSql & " END AS 表示企業名"
 
 
@@ -4445,11 +4439,11 @@ Function afCreateSQL_Publish_Normal()
 	    xSql = xSql & "     [SVJ_納品明細書_通常伝票].[仕入先CD] "
 	    xSql = xSql & " END AS 表示仕入先CD"
 
-	    xSql = xSql & ",CASE WHEN DATALENGTH(ISNULL([M_取引設定].[自社表示名称], '')) <> 0 THEN "
+	    xSql = xSql & ",ISNULL([MST_仕入先名],CASE WHEN DATALENGTH(ISNULL([M_取引設定].[自社表示名称], '')) <> 0 THEN "
 	    xSql = xSql & "     [M_取引設定].[自社表示名称] "
 	    xSql = xSql & " ELSE "
 	    xSql = xSql & "     [仕入先名] "
-	    xSql = xSql & " END AS 表示仕入先名"
+	    xSql = xSql & " END) AS 表示仕入先名"
 
 
 	    xSql = xSql & " ,ISNULL([M_取引設定].[自社表示区分],1) AS 自社表示区分" 
@@ -4462,6 +4456,9 @@ Function afCreateSQL_Publish_Normal()
 	    xSql = xSql & " LEFT JOIN [M_取引設定] WITH (NOLOCK) " 
 	    xSql = xSql & " ON [SVJ_納品明細書_通常伝票].[企業CD] = [M_取引設定].[企業CD] " 
 	    xSql = xSql & " AND [SVJ_納品明細書_通常伝票].[仕入先CD] = [M_取引設定].[仕入先CD] " 
+	    xSql = xSql & " LEFT JOIN [J_電子帳簿データHF_納品明細書_仕入先] WITH (NOLOCK) " 
+	    xSql = xSql & " ON [SVJ_納品明細書_通常伝票].[企業CD] = [J_電子帳簿データHF_納品明細書_仕入先].[企業CD] " 
+	    xSql = xSql & " AND [SVJ_納品明細書_通常伝票].[伝票番号] = [J_電子帳簿データHF_納品明細書_仕入先].[企業伝票番号] " 
 
 	    xSql = xSql & " WHERE [SESSIONID]='" & apstrSessionID & "'"
 	    xSql = xSql & "   AND [作成日時]='" & apstrWkCreateTime & "'"
@@ -4712,7 +4709,7 @@ Function afUpdateDenpyoPublishKubun(ByVal vDenpyoType, ByVal vOutputForm)
 '************************************************************************
 '*	関数名		: Function afUpdateDenpyoPublishKubun 
 '*	機能概要	: 伝票発行区分更新処理
-'*	引数		: ByVal vDenpyoType         : 伝票(1:入出荷予定伝票 2:売上伝票)(IN)
+'*	引数		: ByVal vDenpyoType         : 伝票(1:入出荷予定伝票 2:売上伝票、3:電子帳簿伝票)(IN)
 '*	    		: ByVal vOutputForm         : 出力形式(0:単票 1:一覧)(IN)
 '*	戻り値		: True:成功、False:失敗
 '*	備考		:
@@ -4733,8 +4730,10 @@ Function afUpdateDenpyoPublishKubun(ByVal vDenpyoType, ByVal vOutputForm)
     
     If vDenpyoType = P_CON_DENPYO_TABLE_NYUSHUKKAYOTEI Then
         xTable = "S_入出荷予定伝票HF"
-    Else
+    ElseIf vDenpyoType = P_CON_DENPYO_TABLE_URIAGE Then
         xTable = "S_売上伝票HF"
+    Else
+        xTable = "J_電子帳簿データHF_納品明細書_仕入先"
     End If
 
     For xTargetTable = apPdfOutputLoopFrom To apPdfOutputLoopTo

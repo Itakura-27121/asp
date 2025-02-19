@@ -56,6 +56,7 @@ Response.Charset = "Shift_JIS"
 	'伝票名
 	Const P_CON_DENPYO_TABLE_URIAGE         = 1     '売上伝票
 	Const P_CON_DENPYO_TABLE_NYUSHUKKAYOTEI = 2     '入出荷予定伝票
+    Const P_CON_DENPYO_TABLE_DENSHICHOBO    = 3     '電子帳簿伝票
 
     '企業仕入先情報
     Const P_CON_COL_KIGYO_SHIIRESAKI_SETTING_KIGYO_CODE                = 0
@@ -576,6 +577,19 @@ Dim xTempArray()
             Exit Sub
         End If
         
+        '---仕入先発注区分取得(変数の再セット)
+        If Not afGetShiiresakiHacchuKubun(xShiiresakiHacchuKubun) Then
+            Exit Sub
+        End If
+
+        If apDenshiChoboFlg And xShiiresakiHacchuKubun < 3 Then
+            '---J_電子帳簿データHF_納品明細書_仕入先の更新
+            If Not afUpdateDenpyoPublishKubun(P_CON_DENPYO_TABLE_DENSHICHOBO, xintOutputForm) Then
+                objConn.rollbacktrans	'ロールバック
+                Exit Sub
+            End If
+        End IF
+        
         '--ワークテーブルのデータを取得
         If xintOutputForm = P_CON_OUTPUT_FORM_MEISAI_SINGLE Then
             If Not afCreateSQL_Publish_Normal() Then
@@ -611,12 +625,6 @@ Dim xTempArray()
         
 	    objConn.committrans
         '▲▲コミット▲▲
-    
-
-        '---仕入先発注区分取得(変数の再セット)
-        If Not afGetShiiresakiHacchuKubun(xShiiresakiHacchuKubun) Then
-            Exit Sub
-        End If
         
         '--帳票発行・PJ_電子帳簿データ_納品明細書_仕入先実行
         If Not afOpenReport() Then
@@ -690,6 +698,7 @@ Function afCreateSQL_Meisai_Normal()
 '*              : Rev 19.4.23 No.19_007  イートアンド新受発注対応 by 松尾み
 '*              : Rev 19.7.10  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 19.9.11  No.19_024  納品明細書の検索項目追加2(s-1003) by 藤本
+'*              : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -706,24 +715,24 @@ Function afCreateSQL_Meisai_Normal()
         xTable = afGetShoriTargetTableName(xTargetTable, P_CON_OUTPUT_FORM_MEISAI_SINGLE)
 
         xSql = xSql & " SELECT "
-        xSql = xSql & " [企業CD]"
-	    xSql = xSql & ",[企業名]"
+        xSql = xSql & " [TMP_納品明細書].[企業CD]"
+	    xSql = xSql & ",[M_企業].[企業名称] AS [企業名]"
 	    xSql = xSql & ",[伝票番号]"
-	    xSql = xSql & ",[店舗CD]"
-	    xSql = xSql & ",[店舗名]"
-	    xSql = xSql & ",[部門CD]"
-	    xSql = xSql & ",[部門名称]"
+	    xSql = xSql & ",[TMP_納品明細書].[店舗CD]"
+	    xSql = xSql & ",[M_店舗].[店舗名称] AS [店舗名]"
+	    xSql = xSql & ",[TMP_納品明細書].[部門CD]"
+	    xSql = xSql & ",[M_部門].[部門名称]"
 	    xSql = xSql & ",[合計金額]"
 	    xSql = xSql & ",[売上日]"
 	    xSql = xSql & ",[発注日]"
 	    xSql = xSql & ",[伝票区分]"
-	    xSql = xSql & ",[FCｵｰﾅｰ企業優先ﾌﾗｸﾞ]"
-	    xSql = xSql & ",[FCｵｰﾅｰ企業CD]"
-	    xSql = xSql & ",[FCｵｰﾅｰ企業名]"
+	    xSql = xSql & ",[TMP_納品明細書].[FCｵｰﾅｰ企業優先ﾌﾗｸﾞ]"
+	    xSql = xSql & ",[TMP_納品明細書].[FCｵｰﾅｰ企業CD]"
+	    xSql = xSql & ",[M_FC企業].[企業名称] AS [FCｵｰﾅｰ企業名]"
 	    xSql = xSql & ",[選択ﾌﾗｸﾞ]"
-	    xSql = xSql & ",[仕入先名]"
+	    xSql = xSql & ",[M_仕入先].[仕入先名称] AS [仕入先名]"
 	    xSql = xSql & ",ISNULL([店舗仕入単価設定区分], 0) AS 店舗仕入単価設定区分 "
-	    xSql = xSql & ",[納品先名称]"
+	    xSql = xSql & ",[M_納品先].[納品先名称]"
 	    xSql = xSql & ",[伝票発行区分]"
 	    xSql = xSql & ",[更新ﾌﾗｸﾞ]"
 	    xSql = xSql & ",[配送ﾊﾟﾀｰﾝCD]"
@@ -734,10 +743,30 @@ Function afCreateSQL_Meisai_Normal()
 	        xSql = xSql & ",[表示順用配送ﾙｰﾄCD]"
 	        xSql = xSql & ",[表示順用優先順位]"
         End If
-	    xSql = xSql & ",[仕入先CD]"
+	    xSql = xSql & ",[TMP_納品明細書].[仕入先CD]"
 	    xSql = xSql & ",[納品日]"
 
-	    xSql = xSql & " FROM [" & xTable & "] WITH (NOLOCK)"
+	    xSql = xSql & " FROM [" & xTable & "] AS TMP_納品明細書 WITH (NOLOCK)"
+	    xSql = xSql & " INNER JOIN [M_企業] WITH (NOLOCK)"
+	    xSql = xSql & "    ON [TMP_納品明細書].[企業CD] = [M_企業].[企業CD]"
+	    xSql = xSql & " INNER JOIN [M_店舗] WITH (NOLOCK)"
+	    xSql = xSql & "    ON [TMP_納品明細書].[企業CD] = [M_店舗].[企業CD]"
+	    xSql = xSql & "   AND [TMP_納品明細書].[店舗CD] = [M_店舗].[店舗CD]"
+	    xSql = xSql & "  LEFT JOIN [M_部門] WITH (NOLOCK)"
+	    xSql = xSql & "    ON [TMP_納品明細書].[企業CD] = [M_部門].[企業CD]"
+	    xSql = xSql & "   AND [TMP_納品明細書].[店舗CD] = [M_部門].[店舗CD]"
+	    xSql = xSql & "   AND [TMP_納品明細書].[部門CD] = [M_部門].[部門CD]"
+	    xSql = xSql & "  LEFT JOIN [M_企業] AS M_FC企業 WITH (NOLOCK)"
+	    xSql = xSql & "    ON [M_店舗].[FCｵｰﾅｰ企業CD] = M_FC企業.[企業CD]"
+	    xSql = xSql & " INNER JOIN [M_仕入先] WITH (NOLOCK)"
+	    xSql = xSql & "    ON [TMP_納品明細書].[仕入先CD] = [M_仕入先].[仕入先CD]"
+	    xSql = xSql & "   LEFT JOIN [M_納品先部門関連付け] WITH (NOLOCK) "
+	    xSql = xSql & "     ON [TMP_納品明細書].[企業CD] = [M_納品先部門関連付け].[企業CD]"
+	    xSql = xSql & "    AND [TMP_納品明細書].[店舗CD] = [M_納品先部門関連付け].[店舗CD]"
+	    xSql = xSql & "    AND [TMP_納品明細書].[部門CD] = [M_納品先部門関連付け].[部門CD]"
+	    xSql = xSql & "   LEFT JOIN [M_納品先] WITH (NOLOCK) "
+	    xSql = xSql & "     ON [M_納品先部門関連付け].[企業CD] = [M_納品先].[企業CD]"
+	    xSql = xSql & "    AND [M_納品先部門関連付け].[納品先CD] = [M_納品先].[納品先CD]"
 	    xSql = xSql & " WHERE [SESSIONID] = ? "
 	        Call xParameterList.AddVarchar(apstrSessionID,20)	    'SESSIONID…Varchar(20)
 	    xSql = xSql & "   AND [作成日時]= ? "
@@ -745,24 +774,24 @@ Function afCreateSQL_Meisai_Normal()
         xSql = xSql & "   AND [サーバー名]= ? "
             Call xParameterList.AddVarchar(apstrServerName,20)	    'サーバー名…Varchar(20)
 	    xSql = xSql & " GROUP BY"
-	    xSql = xSql & " [企業CD]"
-	    xSql = xSql & ",[企業名]"
+        xSql = xSql & " [TMP_納品明細書].[企業CD]"
+	    xSql = xSql & ",[M_企業].[企業名称]"
 	    xSql = xSql & ",[伝票番号]"
-	    xSql = xSql & ",[店舗CD]"
-	    xSql = xSql & ",[店舗名]"
-	    xSql = xSql & ",[部門CD]"
-	    xSql = xSql & ",[部門名称]"
+	    xSql = xSql & ",[TMP_納品明細書].[店舗CD]"
+	    xSql = xSql & ",[M_店舗].[店舗名称]"
+	    xSql = xSql & ",[TMP_納品明細書].[部門CD]"
+	    xSql = xSql & ",[M_部門].[部門名称]"
 	    xSql = xSql & ",[合計金額]"
 	    xSql = xSql & ",[売上日]"
 	    xSql = xSql & ",[発注日]"
 	    xSql = xSql & ",[伝票区分]"
-	    xSql = xSql & ",[FCｵｰﾅｰ企業優先ﾌﾗｸﾞ]"
-	    xSql = xSql & ",[FCｵｰﾅｰ企業CD]"
-	    xSql = xSql & ",[FCｵｰﾅｰ企業名]"
+	    xSql = xSql & ",[TMP_納品明細書].[FCｵｰﾅｰ企業優先ﾌﾗｸﾞ]"
+	    xSql = xSql & ",[TMP_納品明細書].[FCｵｰﾅｰ企業CD]"
+	    xSql = xSql & ",[M_FC企業].[企業名称]"
 	    xSql = xSql & ",[選択ﾌﾗｸﾞ]"
-	    xSql = xSql & ",[仕入先名]"
+	    xSql = xSql & ",[M_仕入先].[仕入先名称]"
 	    xSql = xSql & ",[店舗仕入単価設定区分]"
-	    xSql = xSql & ",[納品先名称]"
+	    xSql = xSql & ",[M_納品先].[納品先名称]"
 	    xSql = xSql & ",[伝票発行区分]"
 	    xSql = xSql & ",[更新ﾌﾗｸﾞ]"
 	    xSql = xSql & ",[配送ﾊﾟﾀｰﾝCD]"
@@ -771,7 +800,7 @@ Function afCreateSQL_Meisai_Normal()
 	        xSql = xSql & ",[表示順用配送ﾙｰﾄCD]"
 	        xSql = xSql & ",[表示順用優先順位]"
         End If
-	    xSql = xSql & ",[仕入先CD]"
+	    xSql = xSql & ",[TMP_納品明細書].[仕入先CD]"
 	    xSql = xSql & ",[納品日]"
         If apPdfOutputLoopTo - xTargetTable = 1 Then
             '新旧フォーマット両方が対象かつ、一回目の場合
@@ -859,6 +888,7 @@ Function afCreateSQL_Meisai_FourDenpyo()
 '*              : Rev 19.4.23 No.19_007  イートアンド新受発注対応 by 松尾み
 '*              : Rev 19.7.10  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 19.9.11  No.19_024  納品明細書の検索項目追加2(s-1003) by 藤本
+'*              : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -875,21 +905,21 @@ Function afCreateSQL_Meisai_FourDenpyo()
         xTable = afGetShoriTargetTableName(xTargetTable, P_CON_OUTPUT_FORM_MEISAI_FOURDENPYO)
 
         xSql = xSql & " SELECT  "
-        xSql = xSql & " [企業CD]"
-	    xSql = xSql & ",[企業名]"
+        xSql = xSql & " [TMP_納品明細書].[企業CD]"
+	    xSql = xSql & ",[M_企業].[企業名称] AS [企業名]"
 	    xSql = xSql & ",[伝票番号]"
-	    xSql = xSql & ",[店舗CD]"
-	    xSql = xSql & ",[店舗名]"
-	    xSql = xSql & ",[部門CD]"
-	    xSql = xSql & ",[部門名称]"
+	    xSql = xSql & ",[TMP_納品明細書].[店舗CD]"
+	    xSql = xSql & ",[M_店舗].[店舗名称] AS [店舗名]"
+	    xSql = xSql & ",[TMP_納品明細書].[部門CD]"
+	    xSql = xSql & ",[M_部門].[部門名称]"
 	    xSql = xSql & ",[合計金額]"
 	    xSql = xSql & ",[売上日]"
 	    xSql = xSql & ",[発注日]"
 	    xSql = xSql & ",[納品日]"
 	    xSql = xSql & ",[伝票区分]"
-	    xSql = xSql & ",[FCｵｰﾅｰ企業優先ﾌﾗｸﾞ]"
-	    xSql = xSql & ",[FCｵｰﾅｰ企業CD]"
-	    xSql = xSql & ",[FCｵｰﾅｰ企業名]"
+	    xSql = xSql & ",[TMP_納品明細書].[FCｵｰﾅｰ企業優先ﾌﾗｸﾞ]"
+	    xSql = xSql & ",[TMP_納品明細書].[FCｵｰﾅｰ企業CD]"
+	    xSql = xSql & ",[M_FC企業].[企業名称] AS [FCｵｰﾅｰ企業名]"
 	    xSql = xSql & ",[選択ﾌﾗｸﾞ]"
 	    xSql = xSql & ",ISNULL(店舗仕入単価設定区分, 0) AS 店舗仕入単価設定区分 "
 	    xSql = xSql & ",[伝票発行区分]"
@@ -905,7 +935,18 @@ Function afCreateSQL_Meisai_FourDenpyo()
         End If
 	    xSql = xSql & ",[仕入先CD]"
 
-	    xSql = xSql & " FROM [" & xTable & "] WITH (NOLOCK)"
+	    xSql = xSql & " FROM [" & xTable & "] AS [TMP_納品明細書] WITH (NOLOCK)"
+	    xSql = xSql & " INNER JOIN [M_企業] WITH (NOLOCK)"
+	    xSql = xSql & "    ON [TMP_納品明細書].[企業CD] = [M_企業].[企業CD]"
+	    xSql = xSql & " INNER JOIN [M_店舗] WITH (NOLOCK)"
+	    xSql = xSql & "    ON [TMP_納品明細書].[企業CD] = [M_店舗].[企業CD]"
+	    xSql = xSql & "   AND [TMP_納品明細書].[店舗CD] = [M_店舗].[店舗CD]"
+	    xSql = xSql & "  LEFT JOIN [M_部門] WITH (NOLOCK)"
+	    xSql = xSql & "    ON [TMP_納品明細書].[企業CD] = [M_部門].[企業CD]"
+	    xSql = xSql & "   AND [TMP_納品明細書].[店舗CD] = [M_部門].[店舗CD]"
+	    xSql = xSql & "   AND [TMP_納品明細書].[部門CD] = [M_部門].[部門CD]"
+	    xSql = xSql & "  LEFT JOIN [M_企業] AS M_FC企業 WITH (NOLOCK)"
+	    xSql = xSql & "    ON [M_店舗].[FCｵｰﾅｰ企業CD] = M_FC企業.[企業CD]"
 	    xSql = xSql & " WHERE [SESSIONID] = ? "
 	        Call xParameterList.AddVarchar(apstrSessionID,20)	    'SESSIONID…Varchar(20)
 	    xSql = xSql & "   AND [作成日時]= ? "
@@ -915,21 +956,21 @@ Function afCreateSQL_Meisai_FourDenpyo()
 	    xSql = xSql & "   AND [初回登録ﾌﾗｸﾞ]= 1 "
 
 	    xSql = xSql & " GROUP BY"
-	    xSql = xSql & " [企業CD]"
-	    xSql = xSql & ",[企業名]"
+        xSql = xSql & " [TMP_納品明細書].[企業CD]"
+	    xSql = xSql & ",[M_企業].[企業名称]"
 	    xSql = xSql & ",[伝票番号]"
-	    xSql = xSql & ",[店舗CD]"
-	    xSql = xSql & ",[店舗名]"
-	    xSql = xSql & ",[部門CD]"
-	    xSql = xSql & ",[部門名称]"
+	    xSql = xSql & ",[TMP_納品明細書].[店舗CD]"
+	    xSql = xSql & ",[M_店舗].[店舗名称]"
+	    xSql = xSql & ",[TMP_納品明細書].[部門CD]"
+	    xSql = xSql & ",[M_部門].[部門名称]"
 	    xSql = xSql & ",[合計金額]"
 	    xSql = xSql & ",[売上日]"
 	    xSql = xSql & ",[発注日]"
 	    xSql = xSql & ",[納品日]"
 	    xSql = xSql & ",[伝票区分]"
-	    xSql = xSql & ",[FCｵｰﾅｰ企業優先ﾌﾗｸﾞ]"
-	    xSql = xSql & ",[FCｵｰﾅｰ企業CD]"
-	    xSql = xSql & ",[FCｵｰﾅｰ企業名]"
+	    xSql = xSql & ",[TMP_納品明細書].[FCｵｰﾅｰ企業優先ﾌﾗｸﾞ]"
+	    xSql = xSql & ",[TMP_納品明細書].[FCｵｰﾅｰ企業CD]"
+	    xSql = xSql & ",[M_FC企業].[企業名称]"
 	    xSql = xSql & ",[選択ﾌﾗｸﾞ]"
 	    xSql = xSql & ",ISNULL(店舗仕入単価設定区分, 0)"
 	    xSql = xSql & ",[伝票発行区分]"
