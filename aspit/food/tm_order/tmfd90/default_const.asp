@@ -14,6 +14,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 24.5.15 V2A9-470 Žd“üæŽ©ŽÐŠÇ—ƒR[ƒh‚Ì€–Ú’Ç‰Áis-1198j by ‘ºŽR
 '*              : Rev 24.5.31 V2A9-869 ¿‹‘ƒVƒXƒeƒ€‚ÌFC‘Î‰žis-1268j by ŽR‰º
 '*              : Rev 24.12.13 V2A9-1010 Žd“üæ‰c‹ÆŠ–ˆ‚ÌÁ”ïÅŒvŽZ‘Î‰žis-1303j by ƒ[ƒ_[ƒ”ƒB
+'*              : Rev 25.2.19 V2A9-1126 ¿‹‘ƒVƒXƒeƒ€‚ÌFC‘Î‰ž(‰c‹ÆŠo—Íƒpƒ^[ƒ“’Ç‰Á)is-1376j by ŒË“c
 '************************************************************************
 
 'y‰æ–Ê•ÊŒÅ—Lî•ñ‚ÌSpecificInfoƒIƒuƒWƒFƒNƒgz
@@ -369,6 +370,9 @@ Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_F = "F"   'FF”­sŒ³‰c‹ÆŠ>”­sæŠé‹
 Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_G = "G"   'GF”­sæFCƒI[ƒi[Šé‹Æ
 Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_H = "H"   'HF”­sæFCƒI[ƒi[Šé‹Æ>”­sæ“X•Ü
 Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_I = "I"   'IF”­sæFCƒI[ƒi[Šé‹Æ>”­sæ“X•Ü>”­sæ•”–å
+Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_J = "J"   'JF”­sŒ³‰c‹ÆŠ>”­sæFCƒI[ƒi[Šé‹Æ
+Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_K = "K"   'KF”­sŒ³‰c‹ÆŠ>”­sæFCƒI[ƒi[Šé‹Æ>”­sæ“X•Ü
+Const P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_L = "L"   'LF”­sŒ³‰c‹ÆŠ>”­sæFCƒI[ƒi[Šé‹Æ>”­sæ“X•Ü>”­sæ•”–å
 
 'Á”ïÅ’[”ˆ—‹æ•ª
 Const P_CON_HASU_SHORIKUBUN_KIRISUTE     = 0       'Ø‚èŽÌ‚Ä
