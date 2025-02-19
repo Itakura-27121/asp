@@ -1055,14 +1055,15 @@ Function afInsertWork_MeisaiSearch()
         Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_MeisaiSearch(kensakuLoad_meisai.asp)")
         Select Case xDBResult.Code
         Case SQL_SUCCESS
+            Dim aplngInsertSumCount
             If xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Then
                 '[SVS_納品明細書k]の登録の場合、電子帳簿データの登録数と合算
-                aplngInsertCount = aplngInsertCount + xDBResult.RecordCnt
+                aplngInsertSumCount = aplngInsertCount + xDBResult.RecordCnt
             Else
                 '[SVS_納品明細書]の登録の場合、仕入伝票からの登録数
-                aplngInsertCount = xDBResult.RecordCnt
+                aplngInsertSumCount = xDBResult.RecordCnt
             End If
-            If aplngInsertCount = 0 Then 
+            If aplngInsertSumCount = 0 Then 
                 '登録数が0の場合、登録対象テーブルをリセット
                 Call asSetShiirebiSearchMode(xTargetTable)
             End If
@@ -1869,8 +1870,9 @@ Function afInsertWork4Denpyo_MeisaiSearch()
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork4Denpyo_MeisaiSearch(kensakuLoad_meisai.asp)")
     Select Case xDBResult.Code
     Case SQL_SUCCESS
-        aplngInsertCount = aplngInsertCount + xDBResult.RecordCnt
-        If aplngInsertCount = 0 Then
+        Dim aplngInsertSumCount
+        aplngInsertSumCount = aplngInsertCount + xDBResult.RecordCnt
+        If aplngInsertSumCount = 0 Then
             Call asSetShiirebiSearchMode(P_CON_SHORI_TARGET_TABLE_4DENPYO)
         End If
         afInsertWork4Denpyo_MeisaiSearch = True
@@ -2539,19 +2541,19 @@ Function afInsertWork_EmptyData(ByVal vDisplayFlg)
     xSql = xSql & ",[作成日時]"
     xSql = xSql & ",[サーバー名]"
     xSql = xSql & ",[企業CD]"
-    xSql = xSql & ",[企業名]"
+    xSql = xSql & ",MAX([企業名])"
     xSql = xSql & ",[店舗CD]"
-    xSql = xSql & ",[店舗名]"
+    xSql = xSql & ",MAX([店舗名])"
     xSql = xSql & ",[部門CD]"
-    xSql = xSql & ",[部門名]"
+    xSql = xSql & ",MAX([部門名])"
     xSql = xSql & ",?"  '表示ﾌﾗｸﾞ
     xSql = xSql & ",0"  '控ﾌﾗｸﾞ(提出用)
     xSql = xSql & ",0"  'ﾍﾟｰｼﾞ数
     xSql = xSql & ",99999999"   '伝票番号
     xSql = xSql & ",[仕入先CD]"
-    xSql = xSql & ",[仕入先名]"
+    xSql = xSql & ",MAX([仕入先名])"
     xSql = xSql & ",[営業所CD]"
-    xSql = xSql & ",[営業所名]"
+    xSql = xSql & ",MAX([営業所名])"
     xSql = xSql & ",0"  '科目CD
     xSql = xSql & ",[精算仕入日]"
     xSql = xSql & ",[発注日]"
@@ -2579,15 +2581,10 @@ Function afInsertWork_EmptyData(ByVal vDisplayFlg)
     xSql = xSql & ",[作成日時]"
     xSql = xSql & ",[サーバー名]"
     xSql = xSql & ",[企業CD]"
-    xSql = xSql & ",[企業名]"
     xSql = xSql & ",[店舗CD]"
-    xSql = xSql & ",[店舗名]"
     xSql = xSql & ",[部門CD]"
-    xSql = xSql & ",[部門名]"
     xSql = xSql & ",[仕入先CD]"
-    xSql = xSql & ",[仕入先名]"
     xSql = xSql & ",[営業所CD]"
-    xSql = xSql & ",[営業所名]"
     xSql = xSql & ",[精算仕入日]"
     xSql = xSql & ",[発注日]"
     xSql = xSql & ",[仕入日]"
@@ -2672,21 +2669,21 @@ Function afInsertWork_KamokuData()
     xSql = xSql & ",[作成日時]"
     xSql = xSql & ",[サーバー名]"
     xSql = xSql & ",[企業CD]"
-    xSql = xSql & ",[企業名]"
+    xSql = xSql & ",MAX([企業名])"
     xSql = xSql & ",[店舗CD]"
-    xSql = xSql & ",[店舗名]"
+    xSql = xSql & ",MAX([店舗名])"
     xSql = xSql & ",[部門CD]"
-    xSql = xSql & ",[部門名]"
+    xSql = xSql & ",MAX([部門名])"
     xSql = xSql & ",3"  '表示ﾌﾗｸﾞ(科目計)
     xSql = xSql & ",0"  '控ﾌﾗｸﾞ(提出用)
     xSql = xSql & ",0"  'ﾍﾟｰｼﾞ数
     xSql = xSql & ",99999999"
     xSql = xSql & ",[仕入先CD]"
-    xSql = xSql & ",[仕入先名]"
+    xSql = xSql & ",MAX([仕入先名])"
     xSql = xSql & ",[営業所CD]"
-    xSql = xSql & ",[営業所名]"
+    xSql = xSql & ",MAX([営業所名])"
     xSql = xSql & ",[科目CD]"
-    xSql = xSql & ",[科目名称]"
+    xSql = xSql & ",MAX([科目名称])"
     xSql = xSql & ",[精算仕入日]"
     xSql = xSql & ",[発注日]"
     xSql = xSql & ",[仕入日]"
@@ -2715,17 +2712,11 @@ Function afInsertWork_KamokuData()
     xSql = xSql & ",[作成日時]"
     xSql = xSql & ",[サーバー名]"
     xSql = xSql & ",[企業CD]"
-    xSql = xSql & ",[企業名]"
     xSql = xSql & ",[店舗CD]"
-    xSql = xSql & ",[店舗名]"
     xSql = xSql & ",[部門CD]"
-    xSql = xSql & ",[部門名]"
     xSql = xSql & ",[仕入先CD]"
-    xSql = xSql & ",[仕入先名]"
     xSql = xSql & ",[営業所CD]"
-    xSql = xSql & ",[営業所名]"
     xSql = xSql & ",[科目CD]"
-    xSql = xSql & ",[科目名称]"
     xSql = xSql & ",[精算仕入日]"
     xSql = xSql & ",[発注日]"
     xSql = xSql & ",[仕入日]"
@@ -2900,19 +2891,19 @@ Function afInsertWork_ZeiritsubetsuData()
                 xSql = xSql & ",[作成日時]"
                 xSql = xSql & ",[サーバー名]"
                 xSql = xSql & ",[企業CD]"
-                xSql = xSql & ",[企業名]"
+                xSql = xSql & ",MAX([企業名])"
                 xSql = xSql & ",[店舗CD]"
-                xSql = xSql & ",[店舗名]"
+                xSql = xSql & ",MAX([店舗名])"
                 xSql = xSql & ",[部門CD]"
-                xSql = xSql & ",[部門名]"
+                xSql = xSql & ",MAX([部門名])"
                 xSql = xSql & ",?"  '表示ﾌﾗｸﾞ(5:税率別計1, 6:税率別計2)
                 xSql = xSql & ",0"  '控ﾌﾗｸﾞ(提出用)
                 xSql = xSql & ",0"  'ﾍﾟｰｼﾞ数
                 xSql = xSql & ",99999999"
                 xSql = xSql & ",[仕入先CD]"
-                xSql = xSql & ",[仕入先名]"
+                xSql = xSql & ",MAX([仕入先名])"
                 xSql = xSql & ",[営業所CD]"
-                xSql = xSql & ",[営業所名]"
+                xSql = xSql & ",MAX([営業所名])"
                 xSql = xSql & ",0"  '科目CD
                 xSql = xSql & ",[精算仕入日]"
                 xSql = xSql & ",[発注日]"
@@ -2982,15 +2973,10 @@ Function afInsertWork_ZeiritsubetsuData()
                 xSql = xSql & ",[作成日時]"
                 xSql = xSql & ",[サーバー名]"
                 xSql = xSql & ",[企業CD]"
-                xSql = xSql & ",[企業名]"
                 xSql = xSql & ",[店舗CD]"
-                xSql = xSql & ",[店舗名]"
                 xSql = xSql & ",[部門CD]"
-                xSql = xSql & ",[部門名]"
                 xSql = xSql & ",[仕入先CD]"
-                xSql = xSql & ",[仕入先名]"
                 xSql = xSql & ",[営業所CD]"
-                xSql = xSql & ",[営業所名]"
                 xSql = xSql & ",[精算仕入日]"
                 xSql = xSql & ",[発注日]"
                 xSql = xSql & ",[仕入日]"
@@ -3180,19 +3166,19 @@ Function afInsertWork_TotalData()
     xSql = xSql & ",[作成日時]"
     xSql = xSql & ",[サーバー名]"
     xSql = xSql & ",[企業CD]"
-    xSql = xSql & ",[企業名]"
+    xSql = xSql & ",MAX([企業名])"
     xSql = xSql & ",[店舗CD]"
-    xSql = xSql & ",[店舗名]"
+    xSql = xSql & ",MAX([店舗名])"
     xSql = xSql & ",[部門CD]"
-    xSql = xSql & ",[部門名]"
+    xSql = xSql & ",MAX([部門名])"
     xSql = xSql & ",7"  '表示ﾌﾗｸﾞ(総計)
     xSql = xSql & ",0"  '控ﾌﾗｸﾞ(提出用)
     xSql = xSql & ",0"  'ﾍﾟｰｼﾞ数
     xSql = xSql & ",99999999"
     xSql = xSql & ",[仕入先CD]"
-    xSql = xSql & ",[仕入先名]"
+    xSql = xSql & ",MAX([仕入先名])"
     xSql = xSql & ",[営業所CD]"
-    xSql = xSql & ",[営業所名]"
+    xSql = xSql & ",MAX([営業所名])"
     xSql = xSql & ",0"
     xSql = xSql & ",[精算仕入日]"
     xSql = xSql & ",[発注日]"
@@ -3241,15 +3227,10 @@ Function afInsertWork_TotalData()
     xSql = xSql & ",[作成日時]"
     xSql = xSql & ",[サーバー名]"
     xSql = xSql & ",[企業CD]"
-    xSql = xSql & ",[企業名]"
     xSql = xSql & ",[店舗CD]"
-    xSql = xSql & ",[店舗名]"
     xSql = xSql & ",[部門CD]"
-    xSql = xSql & ",[部門名]"
     xSql = xSql & ",[仕入先CD]"
-    xSql = xSql & ",[仕入先名]"
     xSql = xSql & ",[営業所CD]"
-    xSql = xSql & ",[営業所名]"
     xSql = xSql & ",[精算仕入日]"
     xSql = xSql & ",[発注日]"
     xSql = xSql & ",[仕入日]"
