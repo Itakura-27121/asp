@@ -55,11 +55,11 @@ Dim apstrWorkCreateDate_PDF
     aplngKingakuDisp            = apRequestDataMap.GetLng("hidSelKingakuDisp", P_CON_KINGAKU_DISP_HONBU)
     aplngTaxRateCalculateKubun  = apRequestDataMap.GetLng("hidSelTaxRateCalculateKubun", P_CON_TAX_RATE_CALCULATE_KUBUN_ALL)
     
-    apblnIsTenpoShokei          = apRequestDataMap.GetLng("hidSelTenpoShokei", P_CON_CHECK_ON)
-    apblnIsBumonShokei          = apRequestDataMap.GetLng("hidSelBumonShokei", P_CON_CHECK_ON)
+    apblnIsTenpoShokei          = apRequestDataMap.GetLng("hidSelTenpoShokei"    , P_CON_CHECK_ON)
+    apblnIsBumonShokei          = apRequestDataMap.GetLng("hidSelBumonShokei"    , P_CON_CHECK_ON)
     apblnIsEigyousyoShokei      = apRequestDataMap.GetLng("hidSelEigyousyoShokei", P_CON_CHECK_ON)
-    apblnIsKamokuShokei         = apRequestDataMap.GetLng("hidSelKamokuShokei", P_CON_CHECK_OFF)
-    apblnIsDenpyoShokei         = apRequestDataMap.GetLng("hidSelDenpyoShokei", P_CON_CHECK_ON)
+    apblnIsKamokuShokei         = apRequestDataMap.GetLng("hidSelKamokuShokei"   , P_CON_CHECK_OFF)
+    apblnIsDenpyoShokei         = apRequestDataMap.GetLng("hidSelDenpyoShokei"   , P_CON_CHECK_ON)
 
 
     aplngFormatPage             = apRequestDataMap.GetLng("hidFormatPage",P_CON_FORMAT_PAGE_PAGENUM_AND_ALLPAGENUM)
@@ -324,7 +324,7 @@ Function afInsertWork_KensakuJoken()
     xSql = xSql & " , ? "
     Call xParameterList.AddNumeric(apblnIsBumonShokei, 1, 0)            '部門小計表示 , numeric(1,0)
     xSql = xSql & " , ? "
-    Call xParameterList.AddNumeric(apblnIsEigyousyoShokei, 1, 0)            '営業所小計表示 , numeric(1,0)
+    Call xParameterList.AddNumeric(apblnIsEigyousyoShokei, 1, 0)        '営業所小計表示 , numeric(1,0)
     xSql = xSql & " , ? "
     Call xParameterList.AddNumeric(apblnIsKamokuShokei, 1, 0)           '科目小計表示 , numeric(1,0)
     xSql = xSql & " , ? "
@@ -1002,6 +1002,11 @@ Dim xMaxColumn
                 Else
                     xKensakuJokenchi = xKensakuJokenchi & ",部門小計表示"
                 End If
+            End If
+    
+            '＜営業所小計表示＞
+            If (apblnIsEigyousyoShokei = P_CON_CHECK_ON) Then
+                xKensakuJokenchi = "営業所小計表示"
             End If
 
             '＜科目小計表示＞

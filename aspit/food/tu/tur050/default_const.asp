@@ -147,13 +147,13 @@ Const P_CON_GOKEI_SUM_BUMON     = 3     '部門単位
 Const P_CON_GOKEI_SUM_EIGYOUSYO = 4     '営業所単位
 
 '【明細出力内容】
-Const P_CON_MEISAI_DETAIL_TENPOSUM     = 1     '店舗合計
-Const P_CON_MEISAI_DETAIL_BUMONSUM     = 2     '部門合計     
-Const P_CON_MEISAI_DETAIL_DENPYOSUM    = 3     '伝票合計(店舗部門順)
-Const P_CON_MEISAI_DETAIL_DENPYO       = 4     '伝票明細(店舗部門順)
-Const P_CON_MEISAI_DETAIL_EIGYOUSYOSUM = 5     '営業所合計   
-Const P_CON_MEISAI_DETAIL_DENPYOSHIIRESUM = 6  '伝票合計(仕入先営業所順)
-Const P_CON_MEISAI_DETAIL_DENPYOSHIIRE = 7     '伝票明細(仕入先営業所順)
+Const P_CON_MEISAI_DETAIL_TENPOSUM        = 1     '店舗合計
+Const P_CON_MEISAI_DETAIL_BUMONSUM        = 2     '部門合計     
+Const P_CON_MEISAI_DETAIL_DENPYOSUM       = 3     '伝票合計(店舗部門順)
+Const P_CON_MEISAI_DETAIL_DENPYO          = 4     '伝票明細(店舗部門順)
+Const P_CON_MEISAI_DETAIL_EIGYOUSYOSUM    = 5     '営業所合計   
+Const P_CON_MEISAI_DETAIL_DENPYOSHIIRESUM = 6     '伝票合計(仕入先営業所順)
+Const P_CON_MEISAI_DETAIL_DENPYOSHIIRE    = 7     '伝票明細(仕入先営業所順)
 
 '【金額表示区分】
 Const P_CON_KINGAKU_DISP_HONBU  = 1     '本部金額
@@ -169,6 +169,7 @@ Const P_CON_ZEI_KBN_KIGYO       = 0     '企業単位
 Const P_CON_ZEI_KBN_DENPYO      = 1     '伝票単位
 Const P_CON_ZEI_KBN_TENPO       = 2     '店舗単位
 Const P_CON_ZEI_KBN_BUMON       = 3     '部門単位
+Const P_CON_ZEI_KBN_EIGYOUSYO   = 4     '営業所単位
 
 '【チェックボックスの選択値】
 Const P_CON_CHECK_OFF   = 0     '選択なし

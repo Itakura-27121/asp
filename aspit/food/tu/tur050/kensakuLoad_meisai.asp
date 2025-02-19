@@ -66,11 +66,11 @@ Dim apstrKaikakeTaishoDateMin
     aplngGokeiSum               = apRequestDataMap.GetLng("lngGokeiSum", P_CON_GOKEI_SUM_KIGYO)
     aplngMeisaiDetail           = apRequestDataMap.GetLng("lngMeisaiDetail", P_CON_MEISAI_DETAIL_DENPYOSUM)
 
-    apblnIsTenpoShokei          = apRequestDataMap.GetLng("blnIsTenpoShokei",P_CON_CHECK_ON)
-    apblnIsBumonShokei          = apRequestDataMap.GetLng("blnIsBumonShokei",P_CON_CHECK_ON)
+    apblnIsTenpoShokei          = apRequestDataMap.GetLng("blnIsTenpoShokei"    ,P_CON_CHECK_ON)
+    apblnIsBumonShokei          = apRequestDataMap.GetLng("blnIsBumonShokei"    ,P_CON_CHECK_ON)
     apblnIsEigyousyoShokei      = apRequestDataMap.GetLng("blnIsEigyousyoShokei",P_CON_CHECK_ON)
-    apblnIsKamokuShokei         = apRequestDataMap.GetLng("blnIsKamokuShokei",P_CON_CHECK_OFF)
-    apblnIsDenpyoShokei         = apRequestDataMap.GetLng("blnIsDenpyoShokei",P_CON_CHECK_ON)
+    apblnIsKamokuShokei         = apRequestDataMap.GetLng("blnIsKamokuShokei"   ,P_CON_CHECK_OFF)
+    apblnIsDenpyoShokei         = apRequestDataMap.GetLng("blnIsDenpyoShokei"   ,P_CON_CHECK_ON)
 
     aplngMenuPhase              = apRequestDataMap.GetLng("hidMenuPhase", P_CON_MENU_URIKAKE)
     apstrSelEigyoshoNm          = apRequestDataMap.GetStr("hidSelEigyoshoNm")
@@ -491,6 +491,10 @@ Function afInsertWork_MeisaiSearch_Insert(ByVal vDBResult_KigyoData)
     Const IDX_REDUCED_TAX_RATE_START_DATE               = 5 '軽減税率開始日
     Const IDX_TAX_RATE_CALCULATE_METHOD_CHANGE_GETSUDO  = 6 '消費税計算方法切替月度
     Const IDX_SHIIRESAKI_CODE                           = 7 '仕入先CD
+
+    '出力区分
+    Const IDX_SYUTSURYOKU_KUBUN                         = 1 '出力対象
+    Const IDX_SYUTSURYOKU_KUBUN_NOT                     = 9 '出力不可
     
     afInsertWork_MeisaiSearch_Insert = False
 
@@ -674,30 +678,41 @@ Function afInsertWork_MeisaiSearch_Insert(ByVal vDBResult_KigyoData)
         End If
     
         xSql = xSql & ",CASE WHEN ? <= 買掛締年月日 THEN "
-        Call xParameterList.AddVarchar(xLoop_KaikakeTaishoDate, 19)         '買掛締判定日
+        Call xParameterList.AddVarchar(xLoop_KaikakeTaishoDate, 19)                     '買掛締判定日
 
         xSql = xSql & "     CASE M_企業仕入先.消費税計算区分 "
-        xSql = xSql & "     WHEN 0 THEN "
-        If (aplngGokeiSum <> P_CON_GOKEI_SUM_KIGYO) Then
-            xSql = xSql & "     9 "
+        xSql = xSql & "     WHEN ? THEN "
+        Call xParameterList.AddNumeric(P_CON_TAX_RATE_CALCULATE_KUBUN_KIGYO, 1, 0)      '消費税計算区分_企業請求単位
+        If (aplngGokeiSum <> P_CON_GOKEI_SUM_KIGYO) Then                                '合計金額欄_企業単位
+            xSql = xSql & "     ? "
+        Call xParameterList.AddNumeric(IDX_SYUTSURYOKU_KUBUN_NOT, 1, 0)                 '出力区分_出力不可    
         Else
-            xSql = xSql & "     1 "
+            xSql = xSql & "     ? "
+        Call xParameterList.AddNumeric(IDX_SYUTSURYOKU_KUBUN, 1, 0)                     '出力区分_対象    
         End If
-        xSql = xSql & "     WHEN 2 THEN "
+        xSql = xSql & "     WHEN ? THEN "      
+        Call xParameterList.AddNumeric(P_CON_TAX_RATE_CALCULATE_KUBUN_TENPO, 1, 0)      '消費税計算区分_店舗請求単位
         If (aplngGokeiSum = P_CON_GOKEI_SUM_BUMON) Then
-            xSql = xSql & "     9 "
+            xSql = xSql & "     ? "
+        Call xParameterList.AddNumeric(IDX_SYUTSURYOKU_KUBUN_NOT, 1, 0)                 '出力区分_出力不可    
         Else
-            xSql = xSql & "     1 "
+            xSql = xSql & "     ? "
+        Call xParameterList.AddNumeric(IDX_SYUTSURYOKU_KUBUN, 1, 0)                     '出力区分_対象  
         End If
-        xSql = xSql & "     WHEN 4 THEN "
+        xSql = xSql & "     WHEN ? THEN "
+        Call xParameterList.AddNumeric(P_CON_TAX_RATE_CALCULATE_KUBUN_EIGYOUSYO, 1, 0)  '消費税計算区分_営業所請求単位
         If (aplngGokeiSum = P_CON_GOKEI_SUM_EIGYOUSYO) Then
-            xSql = xSql & "     9 "
+            xSql = xSql & "     ? "
+        Call xParameterList.AddNumeric(IDX_SYUTSURYOKU_KUBUN_NOT, 1, 0)                 '出力区分_出力不可    
         Else
-            xSql = xSql & "     1 "
+            xSql = xSql & "     ? "
+        Call xParameterList.AddNumeric(IDX_SYUTSURYOKU_KUBUN, 1, 0)                     '出力区分_対象  
         End If
-        xSql = xSql & "     ELSE 1 END "
+        xSql = xSql & "     ELSE ? END "
+        Call xParameterList.AddNumeric(IDX_SYUTSURYOKU_KUBUN, 1, 0)                     '出力区分_対象  
             
-        xSql = xSql & " ELSE 1 "
+        xSql = xSql & " ELSE ? "
+        Call xParameterList.AddNumeric(IDX_SYUTSURYOKU_KUBUN, 1, 0)                     '出力区分_対象  
 
         xSql = xSql & " END "
         xSql = xSql & ",[M_企業仕入先].[仕入先CD] AS [受注仕入先CD]"
@@ -1773,6 +1788,8 @@ Sub asCreateHtml_MeisaiSearch()
                         cwStr("店舗請求単位")
                     Case P_CON_TAX_RATE_CALCULATE_KUBUN_BUMON
                         cwStr("部門請求単位")
+                    Case P_CON_TAX_RATE_CALCULATE_KUBUN_EIGYOUSYO
+                        cwStr("営業所請求単位")
                     Case Else
                         cwStr("伝票単位")
                     End Select               
@@ -2134,6 +2151,8 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
         xKubunNm = "店舗単位"
     Case P_CON_ZEI_KBN_BUMON
         xKubunNm = "部門単位"
+    Case P_CON_ZEI_KBN_EIGYOUSYO
+        xKubunNm = "営業所単位"
     End Select
 
     If (right(apMeisaiDBResult.RecordTbl(IDX_KAIKAKEJIME, vIdx),2) = "99") Then

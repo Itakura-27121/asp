@@ -323,6 +323,7 @@ function asInitialize(vResetFlg) {
 
     $("#blnIsTenpoShokei").prop("checked", (csLoadCookie("blnIsTenpoShokei", <% cwStr(cfIIf(apblnIsTenpoShokei, "1", "0")) %>) == "1"));
     $("#blnIsBumonShokei").prop("checked", (csLoadCookie("blnIsBumonShokei", <% cwStr(cfIIf(apblnIsBumonShokei, "1", "0")) %>) == "1"));
+    $("#blnIsEigyousyoShokei").prop("checked", (csLoadCookie("blnIsEigyousyoShokei", <% cwStr(cfIIf(apblnIsEigyousyoShokei, "1", "0")) %>) == "1"));
     $("#blnIsKamokuShokei").prop("checked", (csLoadCookie("blnIsKamokuShokei", <% cwStr(cfIIf(apblnIsKamokuShokei, "1", "0")) %>) == "1"));
     $("#blnIsDenpyoShokei").prop("checked", (csLoadCookie("blnIsDenpyoShokei", <% cwStr(cfIIf(apblnIsDenpyoShokei, "1", "0")) %>) == "1"));
 
@@ -678,6 +679,9 @@ function asChangeKaipage() {
             //ƒ“X•Ü‡ŒvËŠˆ«„
             $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_TENPOSUM) %>").prop("disabled", false);
             $("#lblMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_TENPOSUM) %>").css("color","black");
+            //ƒ‰c‹ÆŠ‡ŒvË”ñŠˆ«„
+            $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>").prop("disabled", true);
+            $("#lblMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>").css("color","gray");
 
 
             break;
@@ -689,6 +693,9 @@ function asChangeKaipage() {
             //ƒ“X•Ü‡ŒvËŠˆ«„
             $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_TENPOSUM) %>").prop("disabled", false);
             $("#lblMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_TENPOSUM) %>").css("color","black");
+            //ƒ‰c‹ÆŠ‡ŒvË”ñŠˆ«„
+            $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>").prop("disabled", true);
+            $("#lblMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>").css("color","gray");
 
             break;
 
@@ -704,6 +711,9 @@ function asChangeKaipage() {
             }
             $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_TENPOSUM) %>").prop("disabled", true);
             $("#lblMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_TENPOSUM) %>").css("color","gray");
+            //ƒ‰c‹ÆŠ‡ŒvË”ñŠˆ«„
+            $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>").prop("disabled", true);
+            $("#lblMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>").css("color","gray");
 
             //ƒ‚»‚êˆÈŠOËŠˆ«„
             $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_BUMONSUM) %>").prop("disabled", false);
@@ -719,6 +729,11 @@ function asChangeKaipage() {
             //ƒ‰c‹ÆŠ‡ŒvËŠˆ«„
             $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>").prop("disabled", false);
             $("#lblMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>").css("color","black");
+            //ƒ“X•Ü/•”–å‡ŒvË”ñŠˆ«„
+            $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_TENPOSUM) %>").prop("disabled", true);
+            $("#lblMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_TENPOSUM) %>").css("color","gray");
+            $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_BUMONSUM) %>").prop("checked", true);
+            $("#lblMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_BUMONSUM) %>").css("color","gray");
 
             break;
                         
@@ -740,17 +755,16 @@ function asChangeMeisaiDetail() {
         case "<% cwStr(P_CON_MEISAI_DETAIL_TENPOSUM) %>":
             //----------“X•Ü‡Œv----------
             //y¬Œv•\¦z
-            //ƒ‰c‹ÆŠËŠˆ«„
-            $("#blnIsEigyousyoShokei").prop("disabled", false);
             //ƒ‰c‹ÆŠˆÈŠOË”ñŠˆ«„
             $("#blnIsTenpoShokei").prop("disabled", true);
             $("#blnIsBumonShokei").prop("disabled", true);
+            $("#blnIsEigyousyoShokei").prop("disabled", false);    //ƒ‰c‹ÆŠËŠˆ«„
             $("#blnIsKamokuShokei").prop("disabled", true);
             $("#blnIsDenpyoShokei").prop("disabled", true);
 
             $("#lblIsTenpoShokei").css("color","gray");
             $("#lblIsBumonShokei").css("color","gray");
-            $("#lblIsEigyousyoShokei").css("color","black");
+            $("#lblIsEigyousyoShokei").css("color","black");      //ƒ‰c‹ÆŠËŠˆ«„
             $("#lblIsKamokuShokei").css("color","gray");
             $("#lblIsDenpyoShokei").css("color","gray");
             
@@ -759,17 +773,33 @@ function asChangeMeisaiDetail() {
         case "<% cwStr(P_CON_MEISAI_DETAIL_BUMONSUM) %>":
             //----------•”–å‡Œv----------
             //y¬Œv•\¦z
-            //ƒ“X•Ü/‰c‹ÆŠËŠˆ«„
-            $("#blnIsTenpoShokei").prop("disabled", false);
-            $("#blnIsEigyousyoShokei").prop("disabled", false);
-            //ƒ“X•Ü/‰c‹ÆŠˆÈŠOË”ñŠˆ«„
+            $("#blnIsTenpoShokei").prop("disabled", false);       //ƒ“X•ÜËŠˆ«„
             $("#blnIsBumonShokei").prop("disabled", true);
+            $("#blnIsEigyousyoShokei").prop("disabled", false);   //ƒ‰c‹ÆŠËŠˆ«„
             $("#blnIsKamokuShokei").prop("disabled", true);
             $("#blnIsDenpyoShokei").prop("disabled", true);
 
-            $("#lblIsTenpoShokei").css("color","black");
+            $("#lblIsTenpoShokei").css("color","black");          //ƒ“X•ÜËŠˆ«„
             $("#lblIsBumonShokei").css("color","gray");
-            $("#lblIsEigyousyoShokei").css("color","black");
+            $("#lblIsEigyousyoShokei").css("color","black");      //ƒ‰c‹ÆŠËŠˆ«„
+            $("#lblIsKamokuShokei").css("color","gray");
+            $("#lblIsDenpyoShokei").css("color","gray");
+
+            break;
+            
+        case "<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>":
+            //----------‰c‹ÆŠ‡Œv----------
+            //y¬Œv•\¦z
+            //ƒ‚·‚×‚ÄË”ñŠˆ«„
+            $("#blnIsTenpoShokei").prop("disabled", true);
+            $("#blnIsBumonShokei").prop("disabled", true);
+            $("#blnIsEigyousyoShokei").prop("disabled", true);
+            $("#blnIsKamokuShokei").prop("disabled", true);
+            $("#blnIsDenpyoShokei").prop("disabled", true);
+
+            $("#lblIsTenpoShokei").css("color","gray");
+            $("#lblIsBumonShokei").css("color","gray");
+            $("#lblIsEigyousyoShokei").css("color","gray");
             $("#lblIsKamokuShokei").css("color","gray");
             $("#lblIsDenpyoShokei").css("color","gray");
 
@@ -778,18 +808,16 @@ function asChangeMeisaiDetail() {
         case "<% cwStr(P_CON_MEISAI_DETAIL_DENPYOSUM) %>":
             //----------“`•[‡Œv(“X•Ü•”–å‡)----------
             //y¬Œv•\¦z
-            //ƒ“X•ÜE•”–åE‰È–ÚËŠˆ«„
-            $("#blnIsTenpoShokei").prop("disabled", false);
-            $("#blnIsBumonShokei").prop("disabled", false);
-            $("#blnIsKamokuShokei").prop("disabled", false);
-            //ƒ‰c‹ÆŠE“`•[¬ŒvË”ñŠˆ«„
+            $("#blnIsTenpoShokei").prop("disabled", false);       //ƒ“X•Ü¬ŒvËŠˆ«„
+            $("#blnIsBumonShokei").prop("disabled", false);       //ƒ•”–å¬ŒvËŠˆ«„ 
+            $("#blnIsEigyousyoShokei").prop("disabled", true);    //ƒ‰c‹ÆŠ  ËŠˆ«„
+            $("#blnIsKamokuShokei").prop("disabled", false);      //ƒ‰È–Ú¬ŒvËŠˆ«„
             $("#blnIsDenpyoShokei").prop("disabled", true);
-            $("#blnIsEigyousyoShokei").prop("disabled", true);
 
-            $("#lblIsTenpoShokei").css("color","black");
-            $("#lblIsBumonShokei").css("color","black");
-            $("#lblIsEigyousyoShokei").css("color","black");
-            $("#lblIsKamokuShokei").css("color","black");
+            $("#lblIsTenpoShokei").css("color","black");          //ƒ“X•Ü¬ŒvËŠˆ«„
+            $("#lblIsBumonShokei").css("color","black");          //ƒ•”–å¬ŒvËŠˆ«„ 
+            $("#lblIsEigyousyoShokei").css("color","black");      //ƒ‰c‹ÆŠ  ËŠˆ«„
+            $("#lblIsKamokuShokei").css("color","black");         //ƒ‰È–Ú¬ŒvËŠˆ«„
             $("#lblIsDenpyoShokei").css("color","gray");
 
             break;
@@ -797,17 +825,15 @@ function asChangeMeisaiDetail() {
         case "<% cwStr(P_CON_MEISAI_DETAIL_DENPYOSHIIRESUM) %>":
             //----------“`•[‡Œv(d“üæ‰c‹ÆŠ‡)----------
             //y¬Œv•\¦z
-            //ƒ‰c‹ÆŠËŠˆ«„
-            $("#blnIsEigyousyoShokei").prop("disabled", false);
-            //ƒ‰c‹ÆŠˆÈŠOË”ñŠˆ«„
             $("#blnIsTenpoShokei").prop("disabled", true);
             $("#blnIsBumonShokei").prop("disabled", true);
+            $("#blnIsEigyousyoShokei").prop("disabled", false);   //ƒ‰c‹ÆŠ  ËŠˆ«„
             $("#blnIsKamokuShokei").prop("disabled", true);
             $("#blnIsDenpyoShokei").prop("disabled", true);
 
             $("#lblIsTenpoShokei").css("color","gray");
             $("#lblIsBumonShokei").css("color","gray");
-            $("#lblIsEigyousyoShokei").css("color","black");
+            $("#lblIsEigyousyoShokei").css("color","black");      //ƒ‰c‹ÆŠ  ËŠˆ«„
             $("#lblIsKamokuShokei").css("color","gray");
             $("#lblIsDenpyoShokei").css("color","gray");
 
@@ -816,38 +842,34 @@ function asChangeMeisaiDetail() {
         case "<% cwStr(P_CON_MEISAI_DETAIL_DENPYO) %>":
             //----------“`•[–¾×(“X•Ü•”–å‡)----------
             //y¬Œv•\¦z
-            //ƒ‰c‹ÆŠˆÈŠOËŠˆ«„
-            $("#blnIsTenpoShokei").prop("disabled", false);
-            $("#blnIsBumonShokei").prop("disabled", false);
-            $("#blnIsKamokuShokei").prop("disabled", false);
-            $("#blnIsDenpyoShokei").prop("disabled", false);
-            //ƒ‰c‹ÆŠË”ñŠˆ«„
+            $("#blnIsTenpoShokei").prop("disabled", false);      //ƒ“X•Ü¬ŒvËŠˆ«„
+            $("#blnIsBumonShokei").prop("disabled", false);      //ƒ•”–å¬ŒvËŠˆ«„ 
             $("#blnIsEigyousyoShokei").prop("disabled", true);
+            $("#blnIsKamokuShokei").prop("disabled", false);     //ƒ‰È–Ú¬ŒvËŠˆ«„
+            $("#blnIsDenpyoShokei").prop("disabled", false);     //ƒ“`•[¬ŒvËŠˆ«„
 
-            $("#lblIsTenpoShokei").css("color","black");
-            $("#lblIsBumonShokei").css("color","black");
+            $("#lblIsTenpoShokei").css("color","black");         //ƒ“X•Ü¬ŒvËŠˆ«„
+            $("#lblIsBumonShokei").css("color","black");         //ƒ•”–å¬ŒvËŠˆ«„ 
             $("#lblIsEigyousyoShokei").css("color","gray");
-            $("#lblIsKamokuShokei").css("color","black");
-            $("#lblIsDenpyoShokei").css("color","black");
+            $("#lblIsKamokuShokei").css("color","black");        //ƒ‰È–Ú¬ŒvËŠˆ«„
+            $("#lblIsDenpyoShokei").css("color","black");        //ƒ“`•[¬ŒvËŠˆ«„
 
             break;
 
         case "<% cwStr(P_CON_MEISAI_DETAIL_DENPYOSHIIRE) %>":
             //----------“`•[–¾×(d“üæ‰c‹ÆŠ‡)----------
             //y¬Œv•\¦z
-            //ƒ‰c‹ÆŠ/“`•[ËŠˆ«„
-            $("#blnIsEigyousyoShokei").prop("disabled", false);
-            $("#blnIsDenpyoShokei").prop("disabled", false);
-            //ƒ‰c‹ÆŠ/“`•[ˆÈŠOË”ñŠˆ«„
             $("#blnIsTenpoShokei").prop("disabled", true);
             $("#blnIsBumonShokei").prop("disabled", true);
+            $("#blnIsEigyousyoShokei").prop("disabled", false);  //ƒ‰c‹ÆŠ  ËŠˆ«„
             $("#blnIsKamokuShokei").prop("disabled", true);
+            $("#blnIsDenpyoShokei").prop("disabled", false);     //ƒ“`•[¬ŒvËŠˆ«„
 
             $("#lblIsTenpoShokei").css("color","gray");
             $("#lblIsBumonShokei").css("color","gray");
-            $("#lblIsEigyousyoShokei").css("color","black");
+            $("#lblIsEigyousyoShokei").css("color","black");     //ƒ‰c‹ÆŠ  ËŠˆ«„
             $("#lblIsKamokuShokei").css("color","gray");
-            $("#lblIsDenpyoShokei").css("color","black");
+            $("#lblIsDenpyoShokei").css("color","black");        //ƒ“`•[¬ŒvËŠˆ«„
 
             break;
 
@@ -1165,6 +1187,7 @@ function asInsertPdfData() {
     xDataMap.hidSelTaxRateCalculateKubun = $("#hidSelTaxRateCalculateKubun").val();
     xDataMap.hidSelTenpoShokei = $("#hidSelTenpoShokei").val();
     xDataMap.hidSelBumonShokei = $("#hidSelBumonShokei").val();
+    xDataMap.hidSelEigyousyoShokei = $("#hidSelEigyousyoShokei").val();
     xDataMap.hidSelKamokuShokei = $("#hidSelKamokuShokei").val();
     xDataMap.hidSelDenpyoShokei = $("#hidSelDenpyoShokei").val();
     xDataMap.hidKingakuDispFlg = $("#hidKingakuDispFlg").val();
