@@ -732,7 +732,7 @@ function asChangeKaipage() {
             //ƒ“X•Ü/•”–å‡ŒvË”ñŠˆ«„
             $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_TENPOSUM) %>").prop("disabled", true);
             $("#lblMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_TENPOSUM) %>").css("color","gray");
-            $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_BUMONSUM) %>").prop("checked", true);
+            $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_BUMONSUM) %>").prop("disabled", true);
             $("#lblMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_BUMONSUM) %>").css("color","gray");
 
             break;

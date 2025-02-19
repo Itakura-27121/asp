@@ -326,13 +326,13 @@ Sub asCreateHtml_Kensaku()
                         <% cwStr(cfCompareToChecked(aplngMeisaiDetail, P_CON_MEISAI_DETAIL_TENPOSUM)) %>
                         />“X•Ü‡Œv
                 </label>
-                <label for="lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_BUMONSUM) %>">
+                <label for="lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_BUMONSUM) %>" id="lblMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_BUMONSUM) %>">
                     <input type="radio" name="lngMeisaiDetail" id="lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_BUMONSUM) %>" 
                         value="<% cwStr(P_CON_MEISAI_DETAIL_BUMONSUM) %>" 
                         <% cwStr(cfCompareToChecked(aplngMeisaiDetail, P_CON_MEISAI_DETAIL_BUMONSUM)) %>
                         />•”–å‡Œv
                 </label>
-                <label for="lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>">
+                <label for="lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>" id="lblMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>">
                     <input type="radio" name="lngMeisaiDetail" id="lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>" 
                         value="<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>" 
                         <% cwStr(cfCompareToChecked(aplngMeisaiDetail, P_CON_MEISAI_DETAIL_EIGYOUSYOSUM)) %>
