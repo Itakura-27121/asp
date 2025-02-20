@@ -735,6 +735,8 @@ function asPreview(vObj) {
     xDataMap.hidDate = csLoadCookie("hidDate", "3");
     xDataMap.hidTime = csLoadCookie("hidTime", "1");
     asDebugShowMap(xDataMap, "asPreview")
+    // リクエストがタイムアウトしないように設定
+    $.ajaxSetup({timeout:0, type:"POST"});
     <%' Ajax実行 '%>
     csAspitAjaxJSON({
          name       : "asPreview"
@@ -793,6 +795,8 @@ function asDownload(vObj) {
     <%' ajaxWait画像を表示 '%>
     afAjaxWaitShow()
     var xDataMap = apKensakuParameter.getDataMap();
+    // リクエストがタイムアウトしないように設定
+    $.ajaxSetup({timeout:0, type:"POST"});
     $("#divMeisai").load
         (  "../tsr110/kensakuLoad_download.asp"
 	           , xDataMap
