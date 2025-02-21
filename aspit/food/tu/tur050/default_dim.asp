@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 定数はdefault_const.asp
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
 '************************************************************************
 
 '【デバッグモードフラグ】※food/common/const.aspで定義
@@ -54,6 +55,7 @@ Dim aplngTaxRateCalculateKubun                          '消費税計算区分
 
 Dim apblnIsTenpoShokei                                  '店舗小計表示
 Dim apblnIsBumonShokei                                  '部門小計表示
+Dim apblnIsEigyousyoShokei                              '営業所小計表示
 Dim apblnIsKamokuShokei                                 '科目小計表示
 Dim apblnIsDenpyoShokei                                 '伝票小計表示
 
