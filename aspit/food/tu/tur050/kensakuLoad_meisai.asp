@@ -694,7 +694,7 @@ Function afInsertWork_MeisaiSearch_Insert(ByVal vDBResult_KigyoData)
             xSql = xSql & X_CON_SYUTSURYOKU_KUBUN_OUTPUT_TARGET                         '出力区分_対象   
         End If
         xSql = xSql & "     WHEN " & P_CON_TAX_RATE_CALCULATE_KUBUN_EIGYOUSYO & " THEN "'消費税計算区分_営業所請求単位  
-        If (aplngGokeiSum = P_CON_GOKEI_SUM_EIGYOUSYO) Then
+        If (aplngGokeiSum <> P_CON_GOKEI_SUM_EIGYOUSYO) Then
             xSql = xSql & X_CON_SYUTSURYOKU_KUBUN_OUTPUT_UNAVAILABLE                    '出力区分_出力不可      
         Else
             xSql = xSql & X_CON_SYUTSURYOKU_KUBUN_OUTPUT_TARGET                         '出力区分_対象  
