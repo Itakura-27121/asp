@@ -643,12 +643,13 @@ Sub asCreateHtml_Urikake_DescriptionLayer()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
+'*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
 '************************************************************************
 %>
 
 <div id="divUrikakeDescription" class="PopupWrapper" style="width: 420px;">
     <img src="<% cwStr(G_CON_IMG_BTN_CLOSE_LAYER) %>" alt="閉じる" class="img_button img_right PopupCloser">
-    <img src="../tur050/images/UrikakemotochoDisabledDescription.gif" alt="出力指定説明(売掛)" name="imgSystem" 
+    <img src="../tur050/images/UrikakemotochoDisabledDescription.gif?Rev=25.2.3" alt="出力指定説明(売掛)" name="imgSystem" 
         class="img_right" style="width:auto; height:auto;" > 
 </div>
 <%
@@ -662,12 +663,13 @@ Sub asCreateHtml_Seikyu_DescriptionLayer()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
+'*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
 '************************************************************************
 %>
 
 <div id="divSeikyuDescription" class="PopupWrapper" style="width: 420px;">
     <img src="<% cwStr(G_CON_IMG_BTN_CLOSE_LAYER) %>" alt="閉じる" class="img_button img_right PopupCloser">
-    <img src="../tur050/images/SeikyushoDisabledDescription.gif" alt="出力指定説明(請求書)" name="imgSystem" 
+    <img src="../tur050/images/SeikyushoDisabledDescription.gif?Rev=25.2.3" alt="出力指定説明(請求書)" name="imgSystem" 
         class="img_right" style="width:auto; height:auto;" > 
 </div>
 <%

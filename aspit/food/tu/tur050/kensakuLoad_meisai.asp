@@ -493,8 +493,8 @@ Function afInsertWork_MeisaiSearch_Insert(ByVal vDBResult_KigyoData)
     Const IDX_SHIIRESAKI_CODE                           = 7 '仕入先CD
 
     '出力区分
-    Const IDX_SYUTSURYOKU_KUBUN                         = 1 '出力対象
-    Const IDX_SYUTSURYOKU_KUBUN_NOT                     = 9 '出力不可
+    Const X_CON_SYUTSURYOKU_KUBUN_OUTPUT_TARGET         = 1 '出力対象
+    Const X_CON_SYUTSURYOKU_KUBUN_OUTPUT_UNAVAILABLE    = 9 '出力不可
     
     afInsertWork_MeisaiSearch_Insert = False
 
@@ -681,40 +681,29 @@ Function afInsertWork_MeisaiSearch_Insert(ByVal vDBResult_KigyoData)
         Call xParameterList.AddVarchar(xLoop_KaikakeTaishoDate, 19)                     '買掛締判定日
 
         xSql = xSql & "     CASE M_企業仕入先.消費税計算区分 "
-        xSql = xSql & "     WHEN ? THEN "
-        Call xParameterList.AddNumeric(P_CON_TAX_RATE_CALCULATE_KUBUN_KIGYO, 1, 0)      '消費税計算区分_企業請求単位
+        xSql = xSql & "     WHEN " & P_CON_TAX_RATE_CALCULATE_KUBUN_KIGYO & " THEN "    '消費税計算区分_企業請求単位
         If (aplngGokeiSum <> P_CON_GOKEI_SUM_KIGYO) Then                                '合計金額欄_企業単位
-            xSql = xSql & "     ? "
-        Call xParameterList.AddNumeric(IDX_SYUTSURYOKU_KUBUN_NOT, 1, 0)                 '出力区分_出力不可    
+            xSql = xSql & X_CON_SYUTSURYOKU_KUBUN_OUTPUT_UNAVAILABLE                    '出力区分_出力不可    
         Else
-            xSql = xSql & "     ? "
-        Call xParameterList.AddNumeric(IDX_SYUTSURYOKU_KUBUN, 1, 0)                     '出力区分_対象    
+            xSql = xSql & X_CON_SYUTSURYOKU_KUBUN_OUTPUT_TARGET                         '出力区分_対象    
         End If
-        xSql = xSql & "     WHEN ? THEN "      
-        Call xParameterList.AddNumeric(P_CON_TAX_RATE_CALCULATE_KUBUN_TENPO, 1, 0)      '消費税計算区分_店舗請求単位
+        xSql = xSql & "     WHEN " & P_CON_TAX_RATE_CALCULATE_KUBUN_TENPO & " THEN "    '消費税計算区分_店舗請求単位  
         If (aplngGokeiSum = P_CON_GOKEI_SUM_BUMON) Then
-            xSql = xSql & "     ? "
-        Call xParameterList.AddNumeric(IDX_SYUTSURYOKU_KUBUN_NOT, 1, 0)                 '出力区分_出力不可    
+            xSql = xSql & X_CON_SYUTSURYOKU_KUBUN_OUTPUT_UNAVAILABLE                    '出力区分_出力不可   
         Else
-            xSql = xSql & "     ? "
-        Call xParameterList.AddNumeric(IDX_SYUTSURYOKU_KUBUN, 1, 0)                     '出力区分_対象  
+            xSql = xSql & X_CON_SYUTSURYOKU_KUBUN_OUTPUT_TARGET                         '出力区分_対象   
         End If
-        xSql = xSql & "     WHEN ? THEN "
-        Call xParameterList.AddNumeric(P_CON_TAX_RATE_CALCULATE_KUBUN_EIGYOUSYO, 1, 0)  '消費税計算区分_営業所請求単位
+        xSql = xSql & "     WHEN " & P_CON_TAX_RATE_CALCULATE_KUBUN_EIGYOUSYO & " THEN "'消費税計算区分_営業所請求単位  
         If (aplngGokeiSum = P_CON_GOKEI_SUM_EIGYOUSYO) Then
-            xSql = xSql & "     ? "
-        Call xParameterList.AddNumeric(IDX_SYUTSURYOKU_KUBUN_NOT, 1, 0)                 '出力区分_出力不可    
+            xSql = xSql & X_CON_SYUTSURYOKU_KUBUN_OUTPUT_UNAVAILABLE                    '出力区分_出力不可      
         Else
-            xSql = xSql & "     ? "
-        Call xParameterList.AddNumeric(IDX_SYUTSURYOKU_KUBUN, 1, 0)                     '出力区分_対象  
+            xSql = xSql & X_CON_SYUTSURYOKU_KUBUN_OUTPUT_TARGET                         '出力区分_対象  
         End If
-        xSql = xSql & "     ELSE ? END "
-        Call xParameterList.AddNumeric(IDX_SYUTSURYOKU_KUBUN, 1, 0)                     '出力区分_対象  
+        xSql = xSql & "     ELSE " & X_CON_SYUTSURYOKU_KUBUN_OUTPUT_TARGET & " END "    '出力区分_対象
             
-        xSql = xSql & " ELSE ? "
-        Call xParameterList.AddNumeric(IDX_SYUTSURYOKU_KUBUN, 1, 0)                     '出力区分_対象  
+        xSql = xSql & " ELSE " & X_CON_SYUTSURYOKU_KUBUN_OUTPUT_TARGET                  '出力区分_対象   
 
-        xSql = xSql & " END "
+        xSql = xSql & " END AS [出力区分]"
         xSql = xSql & ",[M_企業仕入先].[仕入先CD] AS [受注仕入先CD]"
         xSql = xSql & ",[M_企業仕入先].[仕入先略称] AS [受注仕入先名]"
 
@@ -1696,6 +1685,7 @@ Sub asCreateHtml_MeisaiSearch()
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 21.10.26 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
+'*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
 '************************************************************************
     Dim xDateF
     Dim xDateT
@@ -2117,6 +2107,7 @@ Sub asCreateHtml_MeisaiSearch_TableField(ByVal vIdx)
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 20.2.12 No.86 「請求書」「買掛承認」の画面仕様変更の件（s-1044） by 田中(瑞)
+'*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
 '************************************************************************
     Const IDX_KIGYO_CODE            = 0
     Const IDX_KIGYO_NAME            = 1
