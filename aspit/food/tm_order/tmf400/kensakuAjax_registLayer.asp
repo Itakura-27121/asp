@@ -30,6 +30,7 @@ Response.Clear()
 '*              : Rev 24.3.29 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 横尾
 '*              : Rev 24.6.13 V2A9-1000 調整伝票における科目CD、部門CD指定の件（s-1308） by 山下
 '*              : Rev 24.12.13 V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by メーダーヴィ
+'*              : Rev 25.2.19 V2A9-1126 請求書システムのFC対応(営業所出力パターン追加)（s-1376） by 戸田
 '************************************************************************
     
     '--------------------------------------------------------
@@ -769,6 +770,7 @@ Sub asCreateHtml_MeisaiSearch()
 '*              : Rev 24.3.15 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
 '*              : Rev 24.5.31 V2A9-869 請求書システムのFC対応（s-1268） by 山下
 '*              : Rev 24.6.13 V2A9-1000 調整伝票における科目CD、部門CD指定の件（s-1308） by 山下
+'*              : Rev 25.2.19 V2A9-1126 請求書システムのFC対応(営業所出力パターン追加)（s-1376） by 戸田
 '************************************************************************
 Dim xintShokuchiToriatukaiKubun
 
@@ -1233,7 +1235,7 @@ Dim xintShokuchiToriatukaiKubun
                             <% '設定権限区分が 企業の場合、セレクト表示 %>
                             <% Select Case CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>
                             <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
-                            <select id="strSeikyuSystemSyutsuryokuKubun" style="HEIGHT: 22px; WIDTH: 350px">
+                            <select id="strSeikyuSystemSyutsuryokuKubun" style="HEIGHT: 22px; WIDTH: 450px">
                                 <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_A) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_A)) %> data-val='["0","1"]'>A：発行先企業</option>
                                 <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_B) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_B)) %> data-val='["2","1"]'>B：発行先企業>発行先店舗</option>
                                 <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_C) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_C)) %> data-val='["3","1"]'>C：発行先企業>発行先店舗>発行先部門</option>
@@ -1249,6 +1251,12 @@ Dim xintShokuchiToriatukaiKubun
                                 <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_H) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_H)) %> data-val='["2","1"]'>H：発行先FCオーナー企業>発行先店舗</option>
                                 <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_I) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_I)) %> data-val='["3","1"]'>I：発行先FCオーナー企業>発行先店舗>発行先部門</option>
                                 <%end if %>
+                                <% '営業所マスタが存在する仕入先かつ店舗にFCオーナーが存在する場合、J～Lも表示%>
+                                <%if aparrShiiresakiEigyousyo_Setting >= 1 AND apblnExistsFcOwner then%>
+                                <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_J) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_J)) %> data-val='["0","1","4"]'>J：発行元営業所>発行先FCオーナー企業</option>
+                                <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_K) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_K)) %> data-val='["2","1","4"]'>K：発行元営業所>発行先FCオーナー企業>発行先店舗</option>
+                                <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_L) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_L)) %> data-val='["3","1","4"]'>L：発行元営業所>発行先FCオーナー企業>発行先店舗>発行先部門</option>
+                                <%end if %>
                             </select>
                             <% '設定権限区分が 仕入先の場合、ラベル表示 %>
                             <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
@@ -1260,8 +1268,11 @@ Dim xintShokuchiToriatukaiKubun
                              <% ElseIf CStr(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0)) = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_E Then %>E：発行元営業所>発行先企業>発行先店舗
                              <% ElseIf CStr(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0)) = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_F Then %>F：発行元営業所>発行先企業>発行先店舗>発行先部門
                              <% ElseIf CStr(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0)) = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_G Then %>G：発行先FCオーナー企業
-                             <% ElseIf CStr(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0)) = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_H Then %>H：発行先FCオーナー企業>発行先店舗
-                             <% Else %>I：発行先FCオーナー企業>発行先店舗>発行先部門
+                             <% ElseIf CStr(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0)) = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_H Then %>H：発行先FCオーナー企業>発行先店舗 
+                             <% ElseIf CStr(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0)) = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_I Then %>I：発行先FCオーナー企業>発行先店舗>発行先部門
+                             <% ElseIf CStr(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0)) = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_J Then %>J：発行元営業所>発行先FCオーナー企業
+                             <% ElseIf CStr(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN,0)) = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_K Then %>K：発行元営業所>発行先FCオーナー企業>発行先店舗
+                             <% Else %>L：発行元営業所>発行先FCオーナー企業>発行先店舗>発行先部門
                              <% End If %>
                             <% End Select %>
                         </td>
