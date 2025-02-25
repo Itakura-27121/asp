@@ -1527,7 +1527,7 @@ Sub asCreateHtml_KigyoSettingSearch()
                                 <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_I) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYU_SYSTEM_SYUTSURYOKU_KBN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_I)) %> data-val='["3","1"]'>I：発行先FCオーナー企業>発行先店舗>発行先部門</option>
                                 <%end if %>
                                 <% '営業所マスタが存在する仕入先かつ店舗にFCオーナーが存在する場合、J～Lも表示%>
-                                <%If aparrShiiresakiEigyousyo_Setting >= 1 then%>
+                                <%If aparrShiiresakiEigyousyo_Setting >= 1 AND apblnExistsFcOwner then%>
                                 <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_J) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYU_SYSTEM_SYUTSURYOKU_KBN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_J)) %> data-val='["0","1","4"]'>J：発行元営業所>発行先FCオーナー企業</option>
                                 <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_K) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYU_SYSTEM_SYUTSURYOKU_KBN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_K)) %> data-val='["2","1","4"]'>K：発行元営業所>発行先FCオーナー企業>発行先店舗</option>
                                 <option value="<% cwStr(P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_L) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYU_SYSTEM_SYUTSURYOKU_KBN,0), P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_L)) %> data-val='["3","1","4"]'>L：発行元営業所>発行先FCオーナー企業>発行先店舗>発行先部門</option>
