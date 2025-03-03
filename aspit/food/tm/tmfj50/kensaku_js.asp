@@ -1743,7 +1743,6 @@ function asInitialize_UriageMail() {
     } 
     cfConfirmClosePopup.selUriageMail_SendingTime = $("#selUriageMail_SendingTime").val();
     cfConfirmClosePopup.lngUriageMail_ShokeiKubun = $("#idUriageMail_ShokeiKubun input[name=lngUriageMail_ShokeiKubun]:checked").val();
-    cfConfirmClosePopup.lngUriageMail_SogokeiKubun_GC = $("#idUriageMail_SogokeiKubun_GC input[name=lngUriageMail_SogokeiKubun_GC]:checked").val();
     cfConfirmClosePopup.lngUriageMail_OutputKubun = $("#idUriageMail_OutputKubun input[name=lngUriageMail_OutputKubun]:checked").val();
 
 }
