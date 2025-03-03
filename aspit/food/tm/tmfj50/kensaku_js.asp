@@ -307,10 +307,6 @@ $(function(){
     });
 
 	
-    <%'並び順 '%>
-    $("#idUriageMail_SortKubun input[name=lngUriageMail_SortKubun]").live("click", asChangeSortKubun);
-
-	
     <%'表示初期化処理 '%>
     asInitialize(false);
 
@@ -1674,8 +1670,6 @@ function asChangeTohoNewFlg(vTohoNewFlg) {
 %>
 function asInitialize_UriageMail() {
 
-    asChangeSortKubun();
-
     cfConfirmClosePopup = function() {
 
         /* 売上報告メール送信設定レイヤ用 */
@@ -1689,27 +1683,6 @@ function asInitialize_UriageMail() {
 
         if ($("#selUriageMail_SendingTime").val() !== cfConfirmClosePopup.selUriageMail_SendingTime) {
             xFlgModify = true;
-        }
-
-        if ($("#idUriageMail_SortKubun input[name=lngUriageMail_SortKubun]:checked").val() !== cfConfirmClosePopup.lngUriageMail_SortKubun) {
-            xFlgModify = true;
-        }else{
-            if ($("#idUriageMail_SortKubun input[name=lngUriageMail_SortKubun]:checked").val() == "<% cwStr(P_CON_KBN_SORT_TENPO) %>") {
-                // 店舗CD順
-
-                if ($("#idUriageMail_SogokeiKubun input[name=lngUriageMail_SogokeiKubun]:checked").val() !== cfConfirmClosePopup.lngUriageMail_SogokeiKubun) {
-                    xFlgModify = true;
-                }
-            }else{
-                // 店舗CD順以外
-                if ($("#idUriageMail_ShokeiKubun input[name=lngUriageMail_ShokeiKubun]:checked").val() !== cfConfirmClosePopup.lngUriageMail_ShokeiKubun) {
-                    xFlgModify = true;
-                }
-
-                if ($("#idUriageMail_SogokeiKubun_GC input[name=lngUriageMail_SogokeiKubun_GC]:checked").val() !== cfConfirmClosePopup.lngUriageMail_SogokeiKubun_GC) {
-                    xFlgModify = true;
-                }
-            }
         }
 
         if ($("#idUriageMail_OutputKubun input[name=lngUriageMail_OutputKubun]:checked").val() !== cfConfirmClosePopup.lngUriageMail_OutputKubun) {
@@ -1769,55 +1742,10 @@ function asInitialize_UriageMail() {
         eval("cfConfirmClosePopup.chkUriageMail_TimeList_" + xIdx + " = $('#chkUriageMail_TimeList_" + xIdx + ":checked').val();");
     } 
     cfConfirmClosePopup.selUriageMail_SendingTime = $("#selUriageMail_SendingTime").val();
-    cfConfirmClosePopup.lngUriageMail_SortKubun = $("#idUriageMail_SortKubun input[name=lngUriageMail_SortKubun]:checked").val();
-    if ($("#idUriageMail_SortKubun input[name=lngUriageMail_SortKubun]:checked").val() == "<% cwStr(P_CON_KBN_SORT_TENPO) %>") {
-        cfConfirmClosePopup.lngUriageMail_SogokeiKubun = $("#idUriageMail_SogokeiKubun input[name=lngUriageMail_SogokeiKubun]:checked").val();
-    }else{
-        cfConfirmClosePopup.lngUriageMail_ShokeiKubun = $("#idUriageMail_ShokeiKubun input[name=lngUriageMail_ShokeiKubun]:checked").val();
-        cfConfirmClosePopup.lngUriageMail_SogokeiKubun_GC = $("#idUriageMail_SogokeiKubun_GC input[name=lngUriageMail_SogokeiKubun_GC]:checked").val();
-    }
-    cfConfirmClosePopup.lngUriageMail_SortKubun = $("#idUriageMail_SortKubun input[name=lngUriageMail_SortKubun]:checked").val();
+    cfConfirmClosePopup.lngUriageMail_ShokeiKubun = $("#idUriageMail_ShokeiKubun input[name=lngUriageMail_ShokeiKubun]:checked").val();
+    cfConfirmClosePopup.lngUriageMail_SogokeiKubun_GC = $("#idUriageMail_SogokeiKubun_GC input[name=lngUriageMail_SogokeiKubun_GC]:checked").val();
     cfConfirmClosePopup.lngUriageMail_OutputKubun = $("#idUriageMail_OutputKubun input[name=lngUriageMail_OutputKubun]:checked").val();
 
-}
-
-<%'
-'************************************************************************
-'*  JS関数名    : asChangeSortKubun
-'*  機能概要    : 並び順の変更時処理
-'*  引数        : 無し
-'*  備考        : 無し
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'************************************************************************
-%>
-function asChangeSortKubun() {
-
-
-    var xSortKubun = $("#idUriageMail_SortKubun input[name=lngUriageMail_SortKubun]:checked").val();
-    switch (xSortKubun) {
-        case "<% cwStr(P_CON_KBN_SORT_TENPO) %>":
-            //----------店舗CD順----------
-		    $("#trUriageMail_Sort_Tenpo").show();
-		    $("#trUriageMail_Sort_GyotaiChiku").hide();
-
-            break;
-
-        case "<% cwStr(P_CON_KBN_SORT_GYOTAI_TENPO) %>":
-            //----------業態CD、店舗CD順----------
-            $("#lblUriageMail_Sort_GyotaiChiku").text("業態小計出力");
-		    $("#trUriageMail_Sort_Tenpo").hide();
-		    $("#trUriageMail_Sort_GyotaiChiku").show();
-
-            break;
-
-        case "<% cwStr(P_CON_KBN_SORT_CHIKU_TENPO) %>":
-            //----------地区CD、店舗CD順----------
-            $("#lblUriageMail_Sort_GyotaiChiku").text("地区小計出力");
-		    $("#trUriageMail_Sort_Tenpo").hide();
-		    $("#trUriageMail_Sort_GyotaiChiku").show();
-
-            break;
-    }
 }
 
 <%'

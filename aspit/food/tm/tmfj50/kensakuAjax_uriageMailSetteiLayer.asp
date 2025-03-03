@@ -20,7 +20,6 @@ Response.Clear()
 Dim aplngUriageSetteiCnt     'M_売上報告ﾒｰﾙ設定の件数
 
 Dim aplngTenpoKubun     '店舗区分
-Dim aplngSortKubun      '並び順
 Dim aplngShokeiFlg      '小計出力
 Dim aplngSogokeiFlg     '総合計出力
 Dim aplngOutputKubun    '出力方法
@@ -194,8 +193,6 @@ Dim xSql
 Dim xParameterList
 Dim xDBResult
 
-Const X_IDX_TENPO_KUBUN	= 0		'店舗選択区分
-Const X_IDX_SORT_KUBUN	= 1		'明細順区分
 Const X_IDX_SHOKEI_FLG	= 2		'小計出力ﾌﾗｸﾞ
 Const X_IDX_SOGOKEI_FLG	= 3		'総合計出力ﾌﾗｸﾞ
 Const X_IDX_OUTPUT_KUBUN= 4		'出力方法区分
@@ -223,8 +220,6 @@ Const X_IDX_KIJUN_TIME	= 5		'基準時刻
     Select Case xDBResult.Code
     Case SQL_SUCCESS
         'OK
-        aplngTenpoKubun = Clng(xDBResult.RecordTbl(X_IDX_TENPO_KUBUN,0))
-        aplngSortKubun = Clng(xDBResult.RecordTbl(X_IDX_SORT_KUBUN,0))
         aplngShokeiFlg = Clng(xDBResult.RecordTbl(X_IDX_SHOKEI_FLG,0))
         aplngSogokeiFlg = Clng(xDBResult.RecordTbl(X_IDX_SOGOKEI_FLG,0))
         aplngOutputKubun = Clng(xDBResult.RecordTbl(X_IDX_OUTPUT_KUBUN,0))
@@ -233,7 +228,6 @@ Const X_IDX_KIJUN_TIME	= 5		'基準時刻
 
     Case SQL_DATA_NONE
 
-        aplngSortKubun = P_CON_KBN_SORT_TENPO
         aplngShokeiFlg = P_CON_KBN_SHOKEI_OFF
         aplngSogokeiFlg = P_CON_KBN_SOGOKEI_OFF
         aplngOutputKubun = P_CON_KBN_OUTPUT_MAIL
@@ -466,38 +460,6 @@ Dim xIdx_time
         </td>
     </tr>
         <% '''TODO ここから削除 %>
-    <tr>
-        <td class="cell_header cell_center" colspan="4">
-            出力設定
-        </td>
-    </tr>
-    <tr>
-        <td class="cell_header">
-            並び順
-        </td>
-        <td class="cell_field"  colspan="3">
-            <div id="idUriageMail_SortKubun">
-                <label for="lngUriageMail_SortKubun<% cwStr(P_CON_KBN_SORT_TENPO) %>">
-                    <input type="radio" name="lngUriageMail_SortKubun" id="lngUriageMail_SortKubun<% cwStr(P_CON_KBN_SORT_TENPO) %>" 
-                        value="<% cwStr(P_CON_KBN_SORT_TENPO) %>" 
-                        <% cwStr(cfCompareToChecked(aplngSortKubun, P_CON_KBN_SORT_TENPO)) %>
-                        />店舗CD順
-                </label>
-                <label for="lngUriageMail_SortKubun<% cwStr(P_CON_KBN_SORT_GYOTAI_TENPO) %>"> 
-                    <input type="radio" name="lngUriageMail_SortKubun" id="lngUriageMail_SortKubun<% cwStr(P_CON_KBN_SORT_GYOTAI_TENPO) %>" 
-                        value="<% cwStr(P_CON_KBN_SORT_GYOTAI_TENPO) %>" 
-                        <% cwStr(cfCompareToChecked(aplngSortKubun, P_CON_KBN_SORT_GYOTAI_TENPO)) %>
-                        />業態CD、店舗CD順
-                </label>
-                <label for="lngUriageMail_SortKubun<% cwStr(P_CON_KBN_SORT_CHIKU_TENPO) %>"> 
-                    <input type="radio" name="lngUriageMail_SortKubun" id="lngUriageMail_SortKubun<% cwStr(P_CON_KBN_SORT_CHIKU_TENPO) %>" 
-                        value="<% cwStr(P_CON_KBN_SORT_CHIKU_TENPO) %>" 
-                        <% cwStr(cfCompareToChecked(aplngSortKubun, P_CON_KBN_SORT_CHIKU_TENPO)) %>
-                        />地区CD、店舗CD順
-                </label>
-            </div>
-        </td>
-    </tr>
     <tr id="trUriageMail_Sort_Tenpo">
         <td class="cell_header" style="width:200px">
             総合計出力
