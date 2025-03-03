@@ -26,10 +26,6 @@ Dim aplngSogokeiFlg     '‘‡Œvo—Í
 Dim aplngOutputKubun    'o—Í•û–@
 Dim apstrKijunTime      'Šî€
 
-Dim apstrUriageSetteiTenpoCD    'İ’èÏ‚İ“X•ÜCD
-Dim apstrUriageSetteiTenpoNm    'İ’èÏ‚İ“X•Ü–¼
-Dim aplngUriageSetteiTenpoCnt   'İ’èÏ‚İ“X•Ü”
-
 Dim aplngUriageSetteiItemId     'İ’èÏ‚İo—Í€–ÚID
 Dim apstrUriageSetteiItemNm     'İ’èÏ‚İo—Í€–Ú–¼
 Dim aplngUriageSetteiItemCnt    'o—Í€–ÚŒ”
@@ -108,21 +104,6 @@ Sub asAjaxMain()
     ' ”„ã•ñƒ[ƒ‹İ’èî•ñ‚Ìæ“¾
     '--------------------------------------------------
     If Not afGetUriageMailSettei() Then
-        Exit Sub
-    End If
-
-    '--------------------------------------------------
-    ' ‘ÎÛ“X•Üî•ñ‚Ìæ“¾
-    '--------------------------------------------------
-    If Not afGetTenpoData() Then
-        Exit Sub
-    End If
-
-
-    '--------------------------------------------------
-    ' İ’è‘ÎÛ“X•Üî•ñ‚Ìæ“¾
-    '--------------------------------------------------
-    If Not afGetTenpoData_SetteiTenpo() Then
         Exit Sub
     End If
 
@@ -252,7 +233,6 @@ Const X_IDX_KIJUN_TIME	= 5		'Šî€
 
     Case SQL_DATA_NONE
 
-        aplngTenpoKubun = P_CON_KBN_TENPO_ALL
         aplngSortKubun = P_CON_KBN_SORT_TENPO
         aplngShokeiFlg = P_CON_KBN_SHOKEI_OFF
         aplngSogokeiFlg = P_CON_KBN_SOGOKEI_OFF
@@ -272,152 +252,10 @@ Const X_IDX_KIJUN_TIME	= 5		'Šî€
     End Select
 
     Set xParameterList = Nothing
-    
     afGetUriageMailSettei = True
     
 End Function
 
-Function afGetTenpoData()
-'************************************************************************
-'*  ŠÖ”–¼      : Function afGetTenpoData
-'*  ‹@”\ŠT—v    : ‘ÎÛ“X•Üî•ñ‚Ìæ“¾
-'*  ˆø”        : –³‚µ
-'*  –ß‚è’l      : True:³íAFalse:ˆÙí
-'*  ”õl        :
-'*  XV—š—ğ    : Rev 17.2.8  No.15_031 ”„ã‘¬•ñ‹@”\iƒ[ƒ‹‘—Mj by ²“¡
-'************************************************************************
-    Dim xSql
-    Dim xParameterList
-    Dim xDBResult
-    Dim xIdx
-
-    Const X_IDX_TENPO_CD	= 0	'“X•ÜCD
-    Const X_IDX_TENPO_NAME	= 1	'“X•Ü–¼Ì
-
-    afGetTenpoData = False
-    
-    Set xParameterList = New ParameterList
-
-    'SQL•¶
-    xSql = ""
-    xSql = xSql & "SELECT"
-    xSql = xSql & "  [M_”„ã•ñÒ°Ùİ’è_‘ÎÛ“X•Ü].[“X•ÜCD]"
-    xSql = xSql & " ,[M_“X•Ü].[“X•Ü–¼Ì]"
-    xSql = xSql & " FROM [M_”„ã•ñÒ°Ùİ’è_‘ÎÛ“X•Ü] WITH(NOLOCK) "
-    xSql = xSql & " INNER JOIN [M_“X•Ü] WITH(NOLOCK) "
-    xSql = xSql & " ON [M_”„ã•ñÒ°Ùİ’è_‘ÎÛ“X•Ü].[Šé‹ÆCD]=[M_“X•Ü].[Šé‹ÆCD] "
-    xSql = xSql & " AND [M_”„ã•ñÒ°Ùİ’è_‘ÎÛ“X•Ü].[“X•ÜCD]=[M_“X•Ü].[“X•ÜCD] "
-
-    xSql = xSql & " WHERE [M_”„ã•ñÒ°Ùİ’è_‘ÎÛ“X•Ü].[Šé‹ÆCD] = ?"
-    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    'Šé‹ÆCD:Numeric(8, 0)
-    xSql = xSql & " ORDER BY [M_”„ã•ñÒ°Ùİ’è_‘ÎÛ“X•Ü].[“X•ÜCD]"
-   
-    Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afGetTenpoData(kensakuAjax_uriageMailSetteiLayer.asp)")
-    Select Case xDBResult.Code
-    Case SQL_SUCCESS
-        'OK
-        aplngUriageSetteiTenpoCnt = xDBResult.RecordCnt -1
-
-        For xIdx = 0 To xDBResult.RecordCnt -1
-            If (xIdx = 0) Then
-                apstrUriageSetteiTenpoCD = xDBResult.RecordTbl(X_IDX_TENPO_CD,xIdx)
-
-                If (xDBResult.RecordCnt = 1) Then
-                    apstrUriageSetteiTenpoNm = "i" & xDBResult.RecordTbl(X_IDX_TENPO_NAME,0) & "j"
-                Else
-                    apstrUriageSetteiTenpoNm = "i" & xDBResult.RecordTbl(X_IDX_TENPO_NAME,0) & "A‘¼" & aplngUriageSetteiTenpoCnt & "“X•Üj"
-                End If
-            Else
-                apstrUriageSetteiTenpoCD = apstrUriageSetteiTenpoCD & "," & xDBResult.RecordTbl(X_IDX_TENPO_CD,xIdx)
-            End If
-        Next
-
-    Case SQL_DATA_NONE
-        aplngUriageSetteiTenpoCnt = 0
-        apstrUriageSetteiTenpoNm = "iİ’è–³‚µj"
-
-    Case Else
-        'SQL_NG
-        If xDBResult.IsSystemRetryPossible() Then
-            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-        Else
-            apintResultCode = G_CON_RESULT_CODE_NG
-        End If
-        Set xParameterList = Nothing
-        Exit Function
-    End Select
-
-    Set xParameterList = Nothing
-    
-    afGetTenpoData = True
-    
-End Function
-
-Function afGetTenpoData_SetteiTenpo()
-'************************************************************************
-'*  ŠÖ”–¼      : Function afGetTenpoData_SetteiTenpo
-'*  ‹@”\ŠT—v    : ‘ÎÛ“X•Üî•ñ‚Ìæ“¾
-'*  ˆø”        : –³‚µ
-'*  –ß‚è’l      : True:³íAFalse:ˆÙí
-'*  ”õl        :
-'*  XV—š—ğ    : Rev 17.2.8  No.15_031 ”„ã‘¬•ñ‹@”\iƒ[ƒ‹‘—Mj by ²“¡
-'************************************************************************
-    Dim xSql
-    Dim xParameterList
-
-
-    afGetTenpoData_SetteiTenpo = False
-    
-    Set xParameterList = New ParameterList
-
-    'SQL•¶
-    xSql = ""
-    xSql = xSql & "SELECT"
-    xSql = xSql & "  [M_“X•Ü].[“X•ÜCD]"
-    xSql = xSql & " ,[M_“X•Ü].[“X•Ü–¼Ì]"
-    xSql = xSql & " ,CASE WHEN [M_”„ã•ñÒ°Ùİ’è_‘ÎÛ“X•Ü].[“X•ÜCD] IS NULL THEN 0 ELSE 1 END "
-
-    xSql = xSql & " FROM [M_“X•Ü] WITH(NOLOCK) "
-
-    xSql = xSql & " INNER JOIN "
-    xSql = xSql & "("
-    xSql = xSql & cfGetSelectedTenpoSubQuery_Param(apintFcMode, aplngLogonShiiresakiCd, apstrLogonUserId, G_CON_TENPO_KBN_TENPO, Left(cfSetDatetime(),10), 0, "0", xParameterList)
-    xSql = xSql & ") AS WK_“X•Ü"
-    xSql = xSql & " ON [WK_“X•Ü].[Šé‹ÆCD] = [M_“X•Ü].[Šé‹ÆCD]"
-    xSql = xSql & " AND [WK_“X•Ü].[“X•ÜCD] = [M_“X•Ü].[“X•ÜCD]"
-
-    xSql = xSql & " LEFT JOIN [M_”„ã•ñÒ°Ùİ’è_‘ÎÛ“X•Ü] WITH(NOLOCK) "
-    xSql = xSql & " ON [M_“X•Ü].[Šé‹ÆCD]=[M_”„ã•ñÒ°Ùİ’è_‘ÎÛ“X•Ü].[Šé‹ÆCD] "
-    xSql = xSql & " AND [M_“X•Ü].[“X•ÜCD]=[M_”„ã•ñÒ°Ùİ’è_‘ÎÛ“X•Ü].[“X•ÜCD] "
-
-    xSql = xSql & " ORDER BY WK_“X•Ü.•\¦‡"
-
-
-    Set apDBResult_TenpoData = cfSelectArrayData(xSql, xParameterList, "afGetTenpoData_SetteiTenpo(kensakuAjax_uriageMailSetteiLayer_searchTenpo.asp)")
-    Select Case apDBResult_TenpoData.Code
-    Case SQL_SUCCESS
-        'OK
-
-    Case SQL_DATA_NONE
-        apintResultCode = G_CON_RESULT_CODE_NG
-        Set xParameterList = Nothing
-        Exit Function
-    Case Else
-        'SQL_NG
-        If apDBResult_TenpoData.IsSystemRetryPossible() Then
-            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-        Else
-            apintResultCode = G_CON_RESULT_CODE_NG
-        End If
-        Set xParameterList = Nothing
-        Exit Function
-    End Select
-
-    Set xParameterList = Nothing
-    
-    afGetTenpoData_SetteiTenpo = True
-    
-End Function
 
 Function afGetSoushinTime()
 '************************************************************************
@@ -577,37 +415,6 @@ Dim xIdx_time
 <form id="frmUriageMailSettei" name="frmUriageMailSettei">
 
     <table style="padding: 0px;width:700px;">
-        <% '''TODO ‚±‚±‚©‚çíœ %>
-    <tr>
-        <td class="cell_header" width="200px">
-             ‘ÎÛ“X•Ü
-			<img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" style="vertical-align: middle;">
-			<img src="<% cwStr(G_CON_IMG_ICON_TMF_SETTING) %>" name="imgUriageMailSetteiLayer_Setting_Tenpo"  id="imgUriageMailSetteiLayer_Setting_Tenpo" 
-                style="vertical-align: middle;height:20px;" float="right" class="img_button">
-			<img src="<% cwStr(G_CON_IMG_ICON_TMF_SETTING_GRAY) %>" name="imgUriageMailSetteiLayer_Setting_Tenpo_Gray"  id="imgUriageMailSetteiLayer_Setting_Tenpo_Gray" 
-                style="vertical-align: middle;height:20px;" float="right" class="img_button">
-        </td>
-        <td class="cell_field"  colspan="3" width="480px">
-            <div id="idUriageMail_TenpoKubun">
-                <label for="lngUriageMail_TenpoKubun<% cwStr(P_CON_KBN_TENPO_ALL) %>">
-                    <input type="radio" name="lngUriageMail_TenpoKubun" id="lngUriageMail_TenpoKubun<% cwStr(P_CON_KBN_TENPO_ALL) %>" 
-                        value="<% cwStr(P_CON_KBN_TENPO_ALL) %>" 
-                        <% cwStr(cfCompareToChecked(aplngTenpoKubun, P_CON_KBN_TENPO_ALL)) %>
-                        />‘S‚Ä‚Ì“X•Ü
-                </label>
-                <label for="lngUriageMail_TenpoKubun<% cwStr(P_CON_KBN_TENPO_SELECT) %>"> 
-                    <input type="radio" name="lngUriageMail_TenpoKubun" id="lngUriageMail_TenpoKubun<% cwStr(P_CON_KBN_TENPO_SELECT) %>" 
-                        value="<% cwStr(P_CON_KBN_TENPO_SELECT) %>" 
-                        <% cwStr(cfCompareToChecked(aplngTenpoKubun, P_CON_KBN_TENPO_SELECT)) %>
-                        />“X•Üw’è
-                </label>
-                <label id="idSetteiTenpo" style="margin-left: 10px;">
-                    <% cwStr(apstrUriageSetteiTenpoNm) %>
-                </label>
-            </div>
-        </td>
-    </tr>
-        <% '''TODO ‚±‚±‚Ü‚Åíœ %>
     <tr>
         <td class="cell_header">
             ‘—M
@@ -826,14 +633,7 @@ Dim xIdx_time
    <% End If %>
     </div>
 
-	<select id="hidlngUriageMail_SetteiTenpo" name="hidlngUriageMail_SetteiTenpo" size="10" multiple style="display:none;">
-    <% For xIdx = 0 To UBound(apDBResult_TenpoData.RecordTbl, 2) %>
-        <option id="hidlngUriageMail_SetteiTenpo_<% cwStr(apDBResult_TenpoData.RecordTbl(0, xIdx)) %>" value="<% cwStr(apDBResult_TenpoData.RecordTbl(0, xIdx)) %>" <% cwStr(cfCompareToSelected(apDBResult_TenpoData.RecordTbl(2, xIdx), 1)) %>><% cwStr(apDBResult_TenpoData.RecordTbl(1, xIdx)) %></option>
-    <% Next %>
-	</select>
-
     <input type="hidden" id="strUriageSetteiItemId" value="<% cwStr(aplngUriageSetteiItemId) %>" />
-    <input type="hidden" id="strUriageSetteiTenpoCd" value="<% cwStr(apstrUriageSetteiTenpoCD) %>" />
 
     </form>
 </div>
