@@ -26,10 +26,6 @@ Dim aplngSogokeiFlg     '総合計出力
 Dim aplngOutputKubun    '出力方法
 Dim apstrKijunTime      '基準時刻
 
-Dim apstrUriageSetteiTenpoCD    '設定済み店舗CD
-Dim apstrUriageSetteiTenpoNm    '設定済み店舗名
-Dim aplngUriageSetteiTenpoCnt   '設定済み店舗数
-
 Dim aplngUriageSetteiItemId     '設定済み出力項目ID
 Dim apstrUriageSetteiItemNm     '設定済み出力項目名
 Dim aplngUriageSetteiItemCnt    '出力項目件数
@@ -108,21 +104,6 @@ Sub asAjaxMain()
     ' 売上報告メール設定情報の取得
     '--------------------------------------------------
     If Not afGetUriageMailSettei() Then
-        Exit Sub
-    End If
-
-    '--------------------------------------------------
-    ' 対象店舗情報の取得
-    '--------------------------------------------------
-    If Not afGetTenpoData() Then
-        Exit Sub
-    End If
-
-
-    '--------------------------------------------------
-    ' 設定対象店舗情報の取得
-    '--------------------------------------------------
-    If Not afGetTenpoData_SetteiTenpo() Then
         Exit Sub
     End If
 
@@ -252,7 +233,6 @@ Const X_IDX_KIJUN_TIME	= 5		'基準時刻
 
     Case SQL_DATA_NONE
 
-        aplngTenpoKubun = P_CON_KBN_TENPO_ALL
         aplngSortKubun = P_CON_KBN_SORT_TENPO
         aplngShokeiFlg = P_CON_KBN_SHOKEI_OFF
         aplngSogokeiFlg = P_CON_KBN_SOGOKEI_OFF
@@ -272,152 +252,10 @@ Const X_IDX_KIJUN_TIME	= 5		'基準時刻
     End Select
 
     Set xParameterList = Nothing
-    
     afGetUriageMailSettei = True
     
 End Function
 
-Function afGetTenpoData()
-'************************************************************************
-'*  関数名      : Function afGetTenpoData
-'*  機能概要    : 対象店舗情報の取得
-'*  引数        : 無し
-'*  戻り値      : True:正常時、False:異常時
-'*  備考        :
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'************************************************************************
-    Dim xSql
-    Dim xParameterList
-    Dim xDBResult
-    Dim xIdx
-
-    Const X_IDX_TENPO_CD	= 0	'店舗CD
-    Const X_IDX_TENPO_NAME	= 1	'店舗名称
-
-    afGetTenpoData = False
-    
-    Set xParameterList = New ParameterList
-
-    'SQL文
-    xSql = ""
-    xSql = xSql & "SELECT"
-    xSql = xSql & "  [M_売上報告ﾒｰﾙ設定_対象店舗].[店舗CD]"
-    xSql = xSql & " ,[M_店舗].[店舗名称]"
-    xSql = xSql & " FROM [M_売上報告ﾒｰﾙ設定_対象店舗] WITH(NOLOCK) "
-    xSql = xSql & " INNER JOIN [M_店舗] WITH(NOLOCK) "
-    xSql = xSql & " ON [M_売上報告ﾒｰﾙ設定_対象店舗].[企業CD]=[M_店舗].[企業CD] "
-    xSql = xSql & " AND [M_売上報告ﾒｰﾙ設定_対象店舗].[店舗CD]=[M_店舗].[店舗CD] "
-
-    xSql = xSql & " WHERE [M_売上報告ﾒｰﾙ設定_対象店舗].[企業CD] = ?"
-    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    '企業CD:Numeric(8, 0)
-    xSql = xSql & " ORDER BY [M_売上報告ﾒｰﾙ設定_対象店舗].[店舗CD]"
-   
-    Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afGetTenpoData(kensakuAjax_uriageMailSetteiLayer.asp)")
-    Select Case xDBResult.Code
-    Case SQL_SUCCESS
-        'OK
-        aplngUriageSetteiTenpoCnt = xDBResult.RecordCnt -1
-
-        For xIdx = 0 To xDBResult.RecordCnt -1
-            If (xIdx = 0) Then
-                apstrUriageSetteiTenpoCD = xDBResult.RecordTbl(X_IDX_TENPO_CD,xIdx)
-
-                If (xDBResult.RecordCnt = 1) Then
-                    apstrUriageSetteiTenpoNm = "（" & xDBResult.RecordTbl(X_IDX_TENPO_NAME,0) & "）"
-                Else
-                    apstrUriageSetteiTenpoNm = "（" & xDBResult.RecordTbl(X_IDX_TENPO_NAME,0) & "、他" & aplngUriageSetteiTenpoCnt & "店舗）"
-                End If
-            Else
-                apstrUriageSetteiTenpoCD = apstrUriageSetteiTenpoCD & "," & xDBResult.RecordTbl(X_IDX_TENPO_CD,xIdx)
-            End If
-        Next
-
-    Case SQL_DATA_NONE
-        aplngUriageSetteiTenpoCnt = 0
-        apstrUriageSetteiTenpoNm = "（設定無し）"
-
-    Case Else
-        'SQL_NG
-        If xDBResult.IsSystemRetryPossible() Then
-            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-        Else
-            apintResultCode = G_CON_RESULT_CODE_NG
-        End If
-        Set xParameterList = Nothing
-        Exit Function
-    End Select
-
-    Set xParameterList = Nothing
-    
-    afGetTenpoData = True
-    
-End Function
-
-Function afGetTenpoData_SetteiTenpo()
-'************************************************************************
-'*  関数名      : Function afGetTenpoData_SetteiTenpo
-'*  機能概要    : 対象店舗情報の取得
-'*  引数        : 無し
-'*  戻り値      : True:正常時、False:異常時
-'*  備考        :
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'************************************************************************
-    Dim xSql
-    Dim xParameterList
-
-
-    afGetTenpoData_SetteiTenpo = False
-    
-    Set xParameterList = New ParameterList
-
-    'SQL文
-    xSql = ""
-    xSql = xSql & "SELECT"
-    xSql = xSql & "  [M_店舗].[店舗CD]"
-    xSql = xSql & " ,[M_店舗].[店舗名称]"
-    xSql = xSql & " ,CASE WHEN [M_売上報告ﾒｰﾙ設定_対象店舗].[店舗CD] IS NULL THEN 0 ELSE 1 END "
-
-    xSql = xSql & " FROM [M_店舗] WITH(NOLOCK) "
-
-    xSql = xSql & " INNER JOIN "
-    xSql = xSql & "("
-    xSql = xSql & cfGetSelectedTenpoSubQuery_Param(apintFcMode, aplngLogonShiiresakiCd, apstrLogonUserId, G_CON_TENPO_KBN_TENPO, Left(cfSetDatetime(),10), 0, "0", xParameterList)
-    xSql = xSql & ") AS WK_店舗"
-    xSql = xSql & " ON [WK_店舗].[企業CD] = [M_店舗].[企業CD]"
-    xSql = xSql & " AND [WK_店舗].[店舗CD] = [M_店舗].[店舗CD]"
-
-    xSql = xSql & " LEFT JOIN [M_売上報告ﾒｰﾙ設定_対象店舗] WITH(NOLOCK) "
-    xSql = xSql & " ON [M_店舗].[企業CD]=[M_売上報告ﾒｰﾙ設定_対象店舗].[企業CD] "
-    xSql = xSql & " AND [M_店舗].[店舗CD]=[M_売上報告ﾒｰﾙ設定_対象店舗].[店舗CD] "
-
-    xSql = xSql & " ORDER BY WK_店舗.表示順"
-
-
-    Set apDBResult_TenpoData = cfSelectArrayData(xSql, xParameterList, "afGetTenpoData_SetteiTenpo(kensakuAjax_uriageMailSetteiLayer_searchTenpo.asp)")
-    Select Case apDBResult_TenpoData.Code
-    Case SQL_SUCCESS
-        'OK
-
-    Case SQL_DATA_NONE
-        apintResultCode = G_CON_RESULT_CODE_NG
-        Set xParameterList = Nothing
-        Exit Function
-    Case Else
-        'SQL_NG
-        If apDBResult_TenpoData.IsSystemRetryPossible() Then
-            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-        Else
-            apintResultCode = G_CON_RESULT_CODE_NG
-        End If
-        Set xParameterList = Nothing
-        Exit Function
-    End Select
-
-    Set xParameterList = Nothing
-    
-    afGetTenpoData_SetteiTenpo = True
-    
-End Function
 
 Function afGetSoushinTime()
 '************************************************************************
@@ -578,35 +416,6 @@ Dim xIdx_time
 
     <table style="padding: 0px;width:700px;">
     <tr>
-        <td class="cell_header" width="200px">
-             対象店舗
-			<img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" style="vertical-align: middle;">
-			<img src="<% cwStr(G_CON_IMG_ICON_TMF_SETTING) %>" name="imgUriageMailSetteiLayer_Setting_Tenpo"  id="imgUriageMailSetteiLayer_Setting_Tenpo" 
-                style="vertical-align: middle;height:20px;" float="right" class="img_button">
-			<img src="<% cwStr(G_CON_IMG_ICON_TMF_SETTING_GRAY) %>" name="imgUriageMailSetteiLayer_Setting_Tenpo_Gray"  id="imgUriageMailSetteiLayer_Setting_Tenpo_Gray" 
-                style="vertical-align: middle;height:20px;" float="right" class="img_button">
-        </td>
-        <td class="cell_field"  colspan="3" width="480px">
-            <div id="idUriageMail_TenpoKubun">
-                <label for="lngUriageMail_TenpoKubun<% cwStr(P_CON_KBN_TENPO_ALL) %>">
-                    <input type="radio" name="lngUriageMail_TenpoKubun" id="lngUriageMail_TenpoKubun<% cwStr(P_CON_KBN_TENPO_ALL) %>" 
-                        value="<% cwStr(P_CON_KBN_TENPO_ALL) %>" 
-                        <% cwStr(cfCompareToChecked(aplngTenpoKubun, P_CON_KBN_TENPO_ALL)) %>
-                        />全ての店舗
-                </label>
-                <label for="lngUriageMail_TenpoKubun<% cwStr(P_CON_KBN_TENPO_SELECT) %>"> 
-                    <input type="radio" name="lngUriageMail_TenpoKubun" id="lngUriageMail_TenpoKubun<% cwStr(P_CON_KBN_TENPO_SELECT) %>" 
-                        value="<% cwStr(P_CON_KBN_TENPO_SELECT) %>" 
-                        <% cwStr(cfCompareToChecked(aplngTenpoKubun, P_CON_KBN_TENPO_SELECT)) %>
-                        />店舗指定
-                </label>
-                <label id="idSetteiTenpo" style="margin-left: 10px;">
-                    <% cwStr(apstrUriageSetteiTenpoNm) %>
-                </label>
-            </div>
-        </td>
-    </tr>
-    <tr>
         <td class="cell_header">
             送信時刻
 			<img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" style="vertical-align: middle;">
@@ -656,6 +465,7 @@ Dim xIdx_time
 			</div>
         </td>
     </tr>
+        <% '''TODO ここから削除 %>
     <tr>
         <td class="cell_header cell_center" colspan="4">
             出力設定
@@ -784,6 +594,28 @@ Dim xIdx_time
             </div>
         </td>
     </tr>
+        <% '''TODO ここまで削除 %>
+        <% '''TODO ここから追加 id、name、ボタン押下時の処理やセレクトの中身はまだ%>
+    <tr>
+        <td class="cell_header" width="200px">
+            出力パターン
+         	<img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" style="vertical-align: middle;">
+	    	<img src="<% cwStr(G_CON_IMG_ICON_TMF_SETTING) %>" name="imgUriageMailSetteiLayer_Setting_Item" 
+                 style="vertical-align: middle;height:20px;" float="right" class="img_button">
+        </td>
+        <td class="cell_field"  colspan="3">
+            <div id="Div1">
+                <select id="Select1" name="selUriageMail_SendingTime">
+
+                <% For xIdx = 0 To UBound(xTimeTbl) %>
+                    <option value="<% cwStr(xTimeTbl(xIdx,0)) %>" <% cwStr(cfCompareToSelected(apstrKijunTime, xTimeTbl(xIdx,0))) %>><% cwStr(xTimeTbl(xIdx,1)) %></option>
+                <% Next %>
+
+			</select>
+            </div>
+        </td>
+    </tr>
+        <% '''TODO ここまで追加 %>
     </table>
 	<div style="color:red;padding-top: 5px;">
         ※送信時点で送信対象となる売上情報が1件もない場合、メールは送信されません。
@@ -801,14 +633,7 @@ Dim xIdx_time
    <% End If %>
     </div>
 
-	<select id="hidlngUriageMail_SetteiTenpo" name="hidlngUriageMail_SetteiTenpo" size="10" multiple style="display:none;">
-    <% For xIdx = 0 To UBound(apDBResult_TenpoData.RecordTbl, 2) %>
-        <option id="hidlngUriageMail_SetteiTenpo_<% cwStr(apDBResult_TenpoData.RecordTbl(0, xIdx)) %>" value="<% cwStr(apDBResult_TenpoData.RecordTbl(0, xIdx)) %>" <% cwStr(cfCompareToSelected(apDBResult_TenpoData.RecordTbl(2, xIdx), 1)) %>><% cwStr(apDBResult_TenpoData.RecordTbl(1, xIdx)) %></option>
-    <% Next %>
-	</select>
-
     <input type="hidden" id="strUriageSetteiItemId" value="<% cwStr(aplngUriageSetteiItemId) %>" />
-    <input type="hidden" id="strUriageSetteiTenpoCd" value="<% cwStr(apstrUriageSetteiTenpoCD) %>" />
 
     </form>
 </div>

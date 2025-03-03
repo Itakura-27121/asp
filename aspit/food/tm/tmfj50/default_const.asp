@@ -133,10 +133,6 @@ Const P_CON_KBN_JUCHU_MEISAI_DISPLAY_OFF	= 0 'Žó’–¾×•\Ž¦‚È‚µ
 Const P_CON_KBN_JUCHU_MEISAI_DISPLAY_ON		= 1 'Žó’–¾×•\Ž¦‚ ‚è
 
 
-'y“X•Ü‹æ•ªz
-Const P_CON_KBN_TENPO_ALL		    = 1 '‘S‚Ä‚Ì“X•Ü
-Const P_CON_KBN_TENPO_SELECT	    = 2	'“X•ÜŽw’è
-
 'y•À‚Ñ‡z
 Const P_CON_KBN_SORT_TENPO		    = 1 '“X•ÜCD‡
 Const P_CON_KBN_SORT_GYOTAI_TENPO	= 2 '‹Æ‘ÔCDA“X•ÜCD‡

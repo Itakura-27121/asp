@@ -271,21 +271,6 @@ $(function(){
             asUriageMailSettei_Update("<% cwStr(P_CON_KBN_MASTER_DELETE) %>");
 		    break;
 
-		case "imgUriageMailSetteiLayer_Setting_Tenpo": <%'『設定（店舗設定）』'%>
-
-            <%' レイヤDivをクリア '%>
-            $("#divMain_UriageMailSetteiTenpoLayer_Meisai").html("");
-    		$("#idMessage_UriageMailSetteiTenpoLayer").html("");
-            
-    		cfOpenPopupSecond("divUriageMailSetteiTenpoLayer", (document.documentElement.scrollTop || document.body.scrollTop) + 30, 30);
-            
-    		asInitialize_UriageMail_Tenpo();
-		    break;
-
-	    case "imgUriageMailSetteiTenpoLayer_Save": <%'『一時保存（店舗設定）』'%>
-	        asSetSetteiTenpo();
-		    break;
-
 		case "imgUriageMailSetteiLayer_Setting_Item": <%'『設定（出力項目）』'%>
             <%'レイヤ表示 '%>
             asOpenPopupUriageMailSetteiItemLayer();
@@ -321,17 +306,10 @@ $(function(){
         }
     });
 
-	<%'店舗名 '%>
-    $("#idUriageMail_TenpoKubun input[name=lngUriageMail_TenpoKubun]").live("click", asChangeTenpoKubun);
 	
     <%'並び順 '%>
     $("#idUriageMail_SortKubun input[name=lngUriageMail_SortKubun]").live("click", asChangeSortKubun);
 
-    $("#idUriageMail_TenpoSearchArea_btnClear").live("click", asClear_UriageMailTenpoLayer);
-    $("#idUriageMail_TenpoSearchArea_btnSearch").live("click", asSearch_UriageMail_TenpoData);
-    $("#imgUriageMailSetteiTenpoLayer_PagePrev").live("click", asReDisplay_UriageMailSetteiTenpoLayer);
-    $("#imgUriageMailSetteiTenpoLayer_PageNext").live("click", asReDisplay_UriageMailSetteiTenpoLayer);
-    $("#lngUriageMailSetteiTenpoLayer_CurrentPage").live("change", asReDisplay_UriageMailSetteiTenpoLayer);
 	
     <%'表示初期化処理 '%>
     asInitialize(false);
@@ -1696,20 +1674,12 @@ function asChangeTohoNewFlg(vTohoNewFlg) {
 %>
 function asInitialize_UriageMail() {
 
-    asChangeTenpoKubun();
     asChangeSortKubun();
 
     cfConfirmClosePopup = function() {
 
         /* 売上報告メール送信設定レイヤ用 */
         var xFlgModify = false;
-        if ($("#idUriageMail_TenpoKubun input[name=lngUriageMail_TenpoKubun]:checked").val() !== cfConfirmClosePopup.lngUriageMail_TenpoKubun) {
-            xFlgModify = true;
-        }
-
-        if ($("#strUriageSetteiTenpoCd").val() !== cfConfirmClosePopup.strUriageSetteiTenpoCd) {
-            xFlgModify = true;
-        }
 
         for (var xIdx = 0; xIdx < 24; xIdx++) {
             if ($("#chkUriageMail_TimeList_" + xIdx + ":checked").val() !== eval("cfConfirmClosePopup.chkUriageMail_TimeList_" + xIdx )) {
@@ -1756,16 +1726,6 @@ function asInitialize_UriageMail() {
                 return false;
             }
 
-            //設定店舗を初期状態に戻す
-            $('#hidlngUriageMail_SetteiTenpo option').prop("selected","");
-
-            var xstrTenpoCd = String($("#strUriageSetteiTenpoCd").val()).split(",");
-            var xlngTenpoCnt = xstrTenpoCd.length;
-
-            for (var xIdx = 0; xIdx < xlngTenpoCnt ; xIdx++) {
-                $("#hidlngUriageMail_SetteiTenpo_" + xstrTenpoCd[xIdx]).prop("selected", "selected");
-            }
-
             apblnSecondLayerModified = false;
             apblnUriageMailTenpoLayerModified = false;
 
@@ -1804,8 +1764,6 @@ function asInitialize_UriageMail() {
     };
 
     //画面項目の値を保存
-    cfConfirmClosePopup.lngUriageMail_TenpoKubun = $("#idUriageMail_TenpoKubun input[name=lngUriageMail_TenpoKubun]:checked").val();
-    cfConfirmClosePopup.strUriageSetteiTenpoCd = $("#strUriageSetteiTenpoCd").val();
     cfConfirmClosePopup.strUriageSetteiItemId = $("#strUriageSetteiItemId").val();
     for (var xIdx = 0; xIdx < 24; xIdx++) {
         eval("cfConfirmClosePopup.chkUriageMail_TimeList_" + xIdx + " = $('#chkUriageMail_TimeList_" + xIdx + ":checked').val();");
@@ -1822,36 +1780,7 @@ function asInitialize_UriageMail() {
     cfConfirmClosePopup.lngUriageMail_OutputKubun = $("#idUriageMail_OutputKubun input[name=lngUriageMail_OutputKubun]:checked").val();
 
 }
-<%'
-'************************************************************************
-'*  JS関数名    : asChangeTenpoKubun
-'*  機能概要    : 店舗名の変更時処理
-'*  引数        : 無し
-'*  備考        : 無し
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'************************************************************************
-%>
-function asChangeTenpoKubun() {
 
-    var xTenpoKubun = $("#idUriageMail_TenpoKubun input[name=lngUriageMail_TenpoKubun]:checked").val();
-    switch (xTenpoKubun) {
-        case "<% cwStr(P_CON_KBN_TENPO_ALL) %>":
-            //----------全ての店舗----------
-				$("#imgUriageMailSetteiLayer_Setting_Tenpo").hide();
-				$("#imgUriageMailSetteiLayer_Setting_Tenpo_Gray").show();
-				$("#idSetteiTenpo").hide();
-                
-            break;
-
-        case "<% cwStr(P_CON_KBN_TENPO_SELECT) %>":
-            //----------店舗指定----------
-            $("#imgUriageMailSetteiLayer_Setting_Tenpo").show();
-				$("#imgUriageMailSetteiLayer_Setting_Tenpo_Gray").hide();
-				$("#idSetteiTenpo").show();
-           break;
-
-    }
-}
 <%'
 '************************************************************************
 '*  JS関数名    : asChangeSortKubun
@@ -1977,14 +1906,6 @@ function afValidateInput_UriageMail() {
     var $xObj;
     var xCheck = false;
 
-    if ($("#idUriageMail_TenpoKubun input[name=lngUriageMail_TenpoKubun]:checked").val() =="<% cwStr(P_CON_KBN_TENPO_SELECT) %>") {
-        if ($("#strUriageSetteiTenpoCd").val() == "") {
-            alert("店舗を選択してください");
-            return false;
-        }
-    }
-
-
     //送信時刻
     <%'送信時刻：必須チェック '%>
     for (var xIdx = 0; xIdx < 24; xIdx++) {
@@ -2065,162 +1986,7 @@ function asUriageMailSettei_Update(vMode) {
         }
     });
 }
-<%
-'******
-'*----- 店舗設定レイヤのJavascript関数
-'******
-%>
-<%'
-'************************************************************************
-'*  JS関数名    : asInitialize_UriageMail_Tenpo
-'*  機能概要    : 店舗設定設定レイヤの表示初期化処理
-'*  引数        : 
-'*  備考        : 
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'************************************************************************
-%>
-function asInitialize_UriageMail_Tenpo() {
 
-    frmUriageMail_TenpoSearch.reset();
-    apUriageMailTenpoParameter = cfCreateParameterObj("frmUriageMail_TenpoSearch");
-    apblnSecondLayerModified = true;
-
-}
-
-<%'
-'************************************************************************
-'*  JS関数名    : asSetSetteiTenpo
-'*  機能概要    : 一時保存処理（店舗設定レイヤ）
-'*  引数        : 
-'*  備考        : 無し
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'*              : Rev 17.4.17  掲示板メール修正対応 by 力久
-'************************************************************************
-%>
-function asSetSetteiTenpo() {
-
-    if ($("#hidlngUriageMail_SetteiTenpo").val() == null) {
-        alert("店舗を選択してください");
-        return false;
-    }
-
-    apblnUriageMailTenpoLayerModified = false;
-
-    var xstrTenpoCd = String($("#hidlngUriageMail_SetteiTenpo").val()).split(",");
-    var xlngTenpoCnt = xstrTenpoCd.length;
-
-    var xstrTenpoName = $("#hidlngUriageMail_SetteiTenpo option[value=" + xstrTenpoCd[0] + "]").text();
-
-    if (xlngTenpoCnt > 1) {
-        xstrTenpoName = "(" + xstrTenpoName + "、他"  + String(xlngTenpoCnt - 1) + "店舗）"
-
-    }else{
-        xstrTenpoName = "(" + xstrTenpoName + "）"
-
-    }
-
-    $("#idSetteiTenpo").html(xstrTenpoName);
-    $("#strUriageSetteiTenpoCd").val($("#hidlngUriageMail_SetteiTenpo").val());
-
-    cfClosePopupSecond();
-    apblnSecondLayerModified = false;
-
-}
-<%'
-'************************************************************************
-'*  JS関数名    : asClear_UriageMailTenpoLayer
-'*  機能概要    : 店舗設定レイヤのクリアボタン押下時処理
-'*  引数        : 無し
-'*  備考        : 
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'************************************************************************
-%>
-function asClear_UriageMailTenpoLayer() {
-
-    frmUriageMail_TenpoSearch.reset();
-}
-<%'
-'************************************************************************
-'*  JS関数名    : asSearch_UriageMail_TenpoData
-'*  機能概要    : 店舗検索実行処理（店舗設定レイヤ）
-'*  引数        : 無し
-'*  備考        : 無し
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'************************************************************************
-%>
-function asSearch_UriageMail_TenpoData() {
-
-
-    if (!afValidateInput_UriageMailTenpoLayer()) {
-        return;
-    }
-
-    //設定店舗を初期状態に戻す
-    $('#hidlngUriageMail_SetteiTenpo option').prop("selected","");
-
-    var xstrTenpoCd = String($("#strUriageSetteiTenpoCd").val()).split(",");
-    var xlngTenpoCnt = xstrTenpoCd.length;
-
-    for (var xIdx = 0; xIdx < xlngTenpoCnt ; xIdx++) {
-        $("#hidlngUriageMail_SetteiTenpo_" + xstrTenpoCd[xIdx]).prop("selected", "selected");
-    }
-
-    $("#divMain_UriageMailSetteiTenpoLayer_Meisai").html("");
-    $("#idMessage_UriageMailSetteiTenpoLayer").html("");
-
-    <%' ajaxWait画像を表示 '%>
-    afAjaxWaitShow()
-
-    var xDataMap = apUriageMailTenpoParameter.getDataMap();
-    xDataMap["strSetteiTenpoCd"]  = String($("#strUriageSetteiTenpoCd").val());
-    xDataMap["strSetteiTenpoCd_Select"]  = String($("#hidlngUriageMail_SetteiTenpo").val());
-
-    asDebugShowMap(xDataMap, "asSearch_UriageMail_TenpoData")
-
-    csAspitLoad({
-        selector   : "#divMain_UriageMailSetteiTenpoLayer_Meisai"
-        ,name       : "asSearch_UriageMail_TenpoData"
-        ,url        : "../tmfj50/kensakuAjax_uriageMailSetteiLayer_searchTenpo.asp"
-        ,data       : xDataMap
-        ,procid     : "<% cwStr(SESSION("PROCID")) %>"
-        ,success    : function(responseText, textStatus, jqXHR){
-
-            switch ($("#hidUriageMailSetteiTenpoLayer_Result").val() - 0) {
-                case <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>:
-                    apblnUriageMailTenpoLayerModified = true;
-                    break;
-
-                case <% cwStr(G_CON_RESULT_CODE_NO_DATA) %>:
-                    <%' 検索データなし '%>
-                    $("#idMessage_UriageMailSetteiTenpoLayer").html("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NO_DATA) %>");
-                    $("#idMessageBlock_UriageMailSetteiTenpoLayer").show();
-                    break;
-
-                case <% cwStr(G_CON_RESULT_CODE_NG_RETRY_POSSIBLE) %>:
-                    <%' エラー（リトライ可能） '%>
-                    $("#idMessage_UriageMailSetteiTenpoLayer").html("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG_RETRY_POSSIBLE) %>");
-                    $("#idMessageBlock_UriageMailSetteiTenpoLayer").show();
-                    break;
-                default:
-                    <%' エラー '%>
-                    $("#idMessage_UriageMailSetteiTenpoLayer").html("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG) %>");
-                    $("#idMessageBlock_UriageMailSetteiTenpoLayer").show();
-                    break;
-            }
-
-        }
-        ,error      : function(responseText, textStatus, jqXHR){ // Ajaxエラー時処理
-            <%' ajaxエラー '%>
-            asShowMessage("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG) %>");
-        }
-        ,complete   : function(jqXHR, textStatus){
-            <%' ajaxWait画面非表示化 '%>
-            afAjaxWaitHide();
-            csSetPopupSize();
-        }
-});
-
-}
 <%'
 '************************************************************************
 '*  JS関数名    : afValidateInput_UriageMailTenpoLayer
@@ -2257,113 +2023,6 @@ function afValidateInput_UriageMailTenpoLayer() {
     }
     return true;
 
-}
-
-<%'
-'************************************************************************
-'*  JS関数名    : asReDisplay_UriageMailSetteiTenpoLayer
-'*  機能概要    : 店舗設定レイヤのページ遷移処理(ajax)
-'*  引数        : 無し
-'*  備考        : 
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'************************************************************************
-%>
-function asReDisplay_UriageMailSetteiTenpoLayer() {
-
-    var xlngDisplayCount = $("#hidUriageMailSetteiTenpoLayer_lngDisplayCount").val() - 0;
-    var xlngPageHoukou;
-    var xlngRcdNumber = $("#hidUriageMailSetteiTenpoLayer_lngRcdNumber").val() - 0;
-    switch (this.id) {
-        case "imgUriageMailSetteiTenpoLayer_PagePrev":    <%'前ページに戻る'%>
-            xlngPageHoukou = 2;
-            break;
-        case "lngUriageMailSetteiTenpoLayer_CurrentPage":  <%'指定ページへ移動'%>
-            xlngPageHoukou = 2;
-            xlngRcdNumber = (xlngDisplayCount * ($("#lngUriageMailSetteiTenpoLayer_CurrentPage").val() - 0));
-            break;
-        case "imgUriageMailSetteiTenpoLayer_PageNext":    <%'次ページに進む'%>
-            xlngPageHoukou = 1;
-            break;
-    }
-
-
-    var xDataMap = {
-        strLogName                                     : $("#strLogName").val()
-        ,idUriageMailTenpoLayer_lngPageHoukou           : xlngPageHoukou
-        ,idUriageMailTenpoLayer_lngDisplayCount         : xlngDisplayCount
-        ,idUriageMailTenpoLayer_lngRcdNumber            : xlngRcdNumber
-        ,idUriageMail_TenpoSearch_txtCodeFrom           : $("#hidUriageMailSetteiTenpoLayer_strTenpoCodeFrom").val()
-        ,idUriageMail_TenpoSearch_txtCodeTo             : $("#hidUriageMailSetteiTenpoLayer_strTenpoCodeTo").val()
-        ,idUriageMail_TenpoSearch_txtName               : afAjaxSearch_EscapeSJIS($("#hidUriageMailSetteiTenpoLayer_strTenpoName").val())
-        ,lngUriageMail_Select                           : $("#hidUriageMailSetteiTenpoLayer_lngSelect").val()
-        ,strSetteiTenpoCd                               : String($("#strUriageSetteiTenpoCd").val())
-        ,strSetteiTenpoCd_Select                        : String($("#hidlngUriageMail_SetteiTenpo").val())
-    };
-
-    csAspitLoad({
-        selector   : "#divMain_UriageMailSetteiTenpoLayer_Meisai"
-        ,name       : "asReDisplay_UriageMailSetteiTenpoLayer"
-        ,url        : "../tmfj50/kensakuAjax_uriageMailSetteiLayer_searchTenpo.asp"
-        ,data       : xDataMap
-        ,procid     : "<% cwStr(SESSION("PROCID")) %>"
-        ,success    : function(responseText, textStatus, jqXHR){}
-        ,error      : function(responseText, textStatus, jqXHR){ // Ajaxエラー時処理
-            <%' ajaxエラー '%>
-            asShowMessage("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG) %>");
-        }
-        ,complete   : function(jqXHR, textStatus){
-            csSetPopupSize();
-        }
-});
-
-}
-
-<%
-'************************************************************************
-'*  JS関数名    : afTenpoMultiSelectCheckBox_AllCheck
-'*  機能概要    : 店舗選択のチェックボックスボタンを全選択する
-'*  引数        : 
-'*  備考        : 無し
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'************************************************************************
-%>
-function afTenpoMultiSelectCheckBox_AllCheck() {
-    $("#idUriageMailTenpoSearchArea_MeisaiTable input:checkbox").prop("checked", true);
-    $("#idUriageMailTenpoSearchArea_MeisaiTable input:checkbox").each(function(){
-        afOnChangeTenpoMultiSelectCheckBox($(this)[0]);
-    });
-}
-
-<%
-'************************************************************************
-'*  JS関数名    : afTenpoMultiSelectCheckBox_AllCheckOff
-'*  機能概要    : 店舗選択のチェックボックスボタンを全選択解除する
-'*  引数        : 
-'*  備考        : 無し
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'************************************************************************
-%>
-function afTenpoMultiSelectCheckBox_AllCheckOff() {
-    $("#idUriageMailTenpoSearchArea_MeisaiTable input:checkbox").prop("checked", false);
-    $("#idUriageMailTenpoSearchArea_MeisaiTable input:checkbox").each(function(){
-        afOnChangeTenpoMultiSelectCheckBox($(this)[0]);
-    });
-}
-<%
-'************************************************************************
-'*  JS関数名    : afOnChangeTenpoMultiSelectCheckBox
-'*  機能概要    : 店舗選択のチェックボックス押下時処理
-'*  引数        : xObj : オブジェクト
-'*  備考        : 無し
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'************************************************************************
-%>
-function afOnChangeTenpoMultiSelectCheckBox(xObj) {
-    if (xObj.checked == true) {
-        $("#hidlngUriageMail_SetteiTenpo_" + xObj.value).prop("selected", "selected");
-    } else {
-        $("#hidlngUriageMail_SetteiTenpo_" + xObj.value).prop("selected","");
-    }
 }
 
 <%
