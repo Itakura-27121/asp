@@ -577,6 +577,7 @@ Dim xIdx_time
 <form id="frmUriageMailSettei" name="frmUriageMailSettei">
 
     <table style="padding: 0px;width:700px;">
+        <% '''TODO ここから削除 %>
     <tr>
         <td class="cell_header" width="200px">
              対象店舗
@@ -606,6 +607,7 @@ Dim xIdx_time
             </div>
         </td>
     </tr>
+        <% '''TODO ここまで削除 %>
     <tr>
         <td class="cell_header">
             送信時刻
@@ -656,6 +658,7 @@ Dim xIdx_time
 			</div>
         </td>
     </tr>
+        <% '''TODO ここから削除 %>
     <tr>
         <td class="cell_header cell_center" colspan="4">
             出力設定
@@ -784,6 +787,28 @@ Dim xIdx_time
             </div>
         </td>
     </tr>
+        <% '''TODO ここまで削除 %>
+        <% '''TODO ここから追加 id、name、ボタン押下時の処理やセレクトの中身はまだ%>
+    <tr>
+        <td class="cell_header" width="200px">
+            出力パターン
+         	<img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" style="vertical-align: middle;">
+	    	<img src="<% cwStr(G_CON_IMG_ICON_TMF_SETTING) %>" name="imgUriageMailSetteiLayer_Setting_Item" 
+                 style="vertical-align: middle;height:20px;" float="right" class="img_button">
+        </td>
+        <td class="cell_field"  colspan="3">
+            <div id="Div1">
+                <select id="Select1" name="selUriageMail_SendingTime">
+
+                <% For xIdx = 0 To UBound(xTimeTbl) %>
+                    <option value="<% cwStr(xTimeTbl(xIdx,0)) %>" <% cwStr(cfCompareToSelected(apstrKijunTime, xTimeTbl(xIdx,0))) %>><% cwStr(xTimeTbl(xIdx,1)) %></option>
+                <% Next %>
+
+			</select>
+            </div>
+        </td>
+    </tr>
+        <% '''TODO ここまで追加 %>
     </table>
 	<div style="color:red;padding-top: 5px;">
         ※送信時点で送信対象となる売上情報が1件もない場合、メールは送信されません。
