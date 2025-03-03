@@ -132,16 +132,6 @@ Const P_CON_KBN_SHOKUZAI_MEISAI_DISPLAY_ON	= 1 '食材明細表示あり
 Const P_CON_KBN_JUCHU_MEISAI_DISPLAY_OFF	= 0 '受注明細表示なし
 Const P_CON_KBN_JUCHU_MEISAI_DISPLAY_ON		= 1 '受注明細表示あり
 
-
-'【並び順】
-Const P_CON_KBN_SORT_TENPO		    = 1 '店舗CD順
-Const P_CON_KBN_SORT_GYOTAI_TENPO	= 2 '業態CD、店舗CD順
-Const P_CON_KBN_SORT_CHIKU_TENPO	= 3 '地区CD、店舗CD順
-
-'【総合計出力】
-Const P_CON_KBN_SOGOKEI_OFF		    = 0 'しない
-Const P_CON_KBN_SOGOKEI_ON		    = 1 'する
-
 '【小計出力】
 Const P_CON_KBN_SHOKEI_OFF		    = 0 'しない
 Const P_CON_KBN_SHOKEI_ON		    = 1 'する

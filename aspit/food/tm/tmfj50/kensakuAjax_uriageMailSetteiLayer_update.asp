@@ -269,21 +269,9 @@ Function afInsertTable_UriageMailSettei()
     xSql = xSql & "  , [更新日付] "
     xSql = xSql & ") VALUES ( "
     xSql = xSql & "   ?  "  '企業CD, numeric(8, 0)
-    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)
-    xSql = xSql & " , ? "   '明細順区分, numeric(1, 0)
-    Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_SortKubun", P_CON_KBN_SORT_TENPO), 1, 0)      
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)   
     xSql = xSql & " , ? "   '小計出力ﾌﾗｸﾞ, numeric(1, 0)
-    xSql = xSql & " , ? "   '総合計出力ﾌﾗｸﾞ, numeric(1, 0)
-
-    If (apRequestDataMap.GetLng("lngUriageMail_SortKubun", P_CON_KBN_SORT_TENPO) = P_CON_KBN_SORT_TENPO) Then
-        '店舗CD順
-        Call xParameterList.AddNumeric(P_CON_KBN_SHOKEI_OFF, 1, 0)   
-        Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_SogokeiKubun", 0), 1, 0)      
-    Else
-        '店舗CD順以外
-        Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_ShokeiKubun", 0), 1, 0)   
-        Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_SogokeiKubun_GC", 0), 1, 0)      
-    End If   
+    Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_ShokeiKubun", 0), 1, 0)   
     xSql = xSql & " , ? "   '出力方法区分, numeric(1, 0)
     Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_OutputKubun", P_CON_KBN_OUTPUT_MAIL), 1, 0)      
     xSql = xSql & " , ? "   '基準時刻, varchar(5)
@@ -333,20 +321,9 @@ Function afUpdateTable_UriageMailSettei()
 
     'SQL文 
     xSql = ""
-    xSql = xSql & "UPDATE [M_売上報告ﾒｰﾙ設定] SET" 
-    xSql = xSql & "[明細順区分] = ?"
-    Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_SortKubun", P_CON_KBN_SORT_TENPO), 1, 0)      
-    xSql = xSql & ",[小計出力ﾌﾗｸﾞ] = ? "
-    xSql = xSql & ",[総合計出力ﾌﾗｸﾞ] = ?"
-    If (apRequestDataMap.GetLng("lngUriageMail_SortKubun", P_CON_KBN_SORT_TENPO) = P_CON_KBN_SORT_TENPO) Then
-        '店舗CD順
-        Call xParameterList.AddNumeric(P_CON_KBN_SHOKEI_OFF, 1, 0)   
-        Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_SogokeiKubun", 0), 1, 0)      
-    Else
-        '店舗CD順以外
-        Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_ShokeiKubun", 0), 1, 0)      
-        Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_SogokeiKubun_GC", 0), 1, 0)      
-    End If   
+    xSql = xSql & "UPDATE [M_売上報告ﾒｰﾙ設定] SET"     
+    xSql = xSql & "[小計出力ﾌﾗｸﾞ] = ? "
+    Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_ShokeiKubun", 0), 1, 0)       
     xSql = xSql & ",[出力方法区分] = ? "
     Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_OutputKubun", P_CON_KBN_OUTPUT_MAIL), 1, 0)      
     xSql = xSql & ",[基準時刻] = ?"
