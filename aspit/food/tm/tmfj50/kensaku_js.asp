@@ -81,8 +81,6 @@ var apRangeDateFrom;
 
 <%'編集フラグ'%>
 var apblnUriageMailTenpoLayerModified;
-var apblnUriageMailItemLayerModified;
-var apblnSecondLayerModified = false;
 
 
 <%
@@ -271,14 +269,9 @@ $(function(){
             asUriageMailSettei_Update("<% cwStr(P_CON_KBN_MASTER_DELETE) %>");
 		    break;
 
-		case "imgUriageMailSetteiLayer_Setting_Item": <%'『設定（出力項目）』'%>
-            <%'レイヤ表示 '%>
-            asOpenPopupUriageMailSetteiItemLayer();
+		case "imgUriageMailSetteiLayer_Pattern_Setting": <%'『設定（出力パターン）』'%>
+            <%'ポップアップ表示 '%>
 		    break;
-
-	    case "imgUriageMailSetteiItemLayer_Save": <%'『一時保存（出力項目）』'%>
-	        asSetOutputItem();
-	        break;
 
         }
         
@@ -311,7 +304,6 @@ $(function(){
     asInitialize(false);
 
 	apblnUriageMailTenpoLayerModified = false;
-	apblnUriageMailItemLayerModified = false;
 
 })
 
@@ -1689,37 +1681,13 @@ function asInitialize_UriageMail() {
             xFlgModify = true;
         }
 
-        if ($("#strUriageSetteiItemId").val() !== cfConfirmClosePopup.strUriageSetteiItemId) {
-            xFlgModify = true;
-        }
-
         if (apblnUriageMailTenpoLayerModified) {
             // 店舗設定レイヤ変更確認チェック
-            if (!confirm("変更した内容はクリアされます。よろしいですか？")) {
-                return false;
-            }
-
-            apblnSecondLayerModified = false;
-            apblnUriageMailTenpoLayerModified = false;
-
+            //TODO見直し
         } else if (apblnUriageMailItemLayerModified) {
             // 出力項目設定レイヤ変更確認チェック
+            //TODO見直し
 
-            var xItemId_Before = String($("#strUriageSetteiItemId").val()).split(",");
-            var xItemId_After = String($("#strUriageSetteiItemId_After").val()).split(",");
-   
-            xItemId_Before = String(xItemId_Before.sort());
-            xItemId_After = String(xItemId_After.sort());
-
-            if (xItemId_Before != xItemId_After) {
-                // 出力項目設定レイヤ用
-                if (!confirm("変更した内容はクリアされます。よろしいですか？")) {
-                    return false;
-                }
-            }
-
-            apblnSecondLayerModified = false;
-            apblnUriageMailItemLayerModified = false;
 
         }else if (xFlgModify) {
             // 売上報告メール送信設定レイヤ変更確認チェック
@@ -1737,86 +1705,14 @@ function asInitialize_UriageMail() {
     };
 
     //画面項目の値を保存
-    cfConfirmClosePopup.strUriageSetteiItemId = $("#strUriageSetteiItemId").val();
     for (var xIdx = 0; xIdx < 24; xIdx++) {
         eval("cfConfirmClosePopup.chkUriageMail_TimeList_" + xIdx + " = $('#chkUriageMail_TimeList_" + xIdx + ":checked').val();");
     } 
     cfConfirmClosePopup.selUriageMail_SendingTime = $("#selUriageMail_SendingTime").val();
-    cfConfirmClosePopup.lngUriageMail_ShokeiKubun = $("#idUriageMail_ShokeiKubun input[name=lngUriageMail_ShokeiKubun]:checked").val();
     cfConfirmClosePopup.lngUriageMail_OutputKubun = $("#idUriageMail_OutputKubun input[name=lngUriageMail_OutputKubun]:checked").val();
 
 }
 
-<%'
-'************************************************************************
-'*  JS関数名    : asOpenPopupUriageMailSetteiItemLayer
-'*  機能概要    : 出力項目設定レイヤ表示(ajax)
-'*  引数        : 無し
-'*  備考        : 無し
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'************************************************************************
-%>
-function asOpenPopupUriageMailSetteiItemLayer() {
-
-    <%' ajaxWait画像を表示 '%>
-    afAjaxWaitShow();
-
-    <%'パラメータ取得 '%>
-    var xDataMap = {
-        strLogName          : $("#strLogName").val()
-        ,strOutputItemId      : $("#strUriageSetteiItemId").val()
-    };
-
-    asDebugShowMap(xDataMap, "asOpenPopupUriageMailSetteiItemLayer")
-
-    <%' レイヤDivをクリア '%>
-    $("#divMain_UriageMailSetteiItemLayer").html("");
-    $("#idMessage_UriageMailSetteiItemLayer").html("");
-
-    <%' Ajax実行 '%>
-    csAspitLoad({
-        selector   : "#divMain_UriageMailSetteiItemLayer"
-        ,name       : "asOpenPopupUriageMailSetteiItemLayer"
-        ,url        : "../tmfj50/kensakuAjax_uriageMailSetteiLayer_outputItem.asp"
-        ,data       : xDataMap
-        ,procid     : "<% cwStr(SESSION("PROCID")) %>"
-        ,success    : function(responseText, textStatus, jqXHR) { // 正常系処理
-            switch ($("#hidUriageMailSetteiItemLayer_Result").val() - 0) {
-                case <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>:
-                    break;
-                case <% cwStr(G_CON_RESULT_CODE_NG_RETRY_POSSIBLE) %>:
-                    <%' エラー（リトライ可能） '%>
-                    $("#idMessage_UriageMailSetteiItemLayer").html("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG_RETRY_POSSIBLE) %>");
-                    $("#idMessageBlock_UriageMailSetteiItemLayer").show();
-                    break;
-                default:
-                    <%' エラー '%>
-                    $("#idMessage_UriageMailSetteiItemLayer").html("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG) %>");
-                    $("#idMessageBlock_UriageMailSetteiItemLayer").show();
-                    break;
-            }
-
-            cfOpenPopupSecond("divUriageMailSetteiItemLayer", (document.documentElement.scrollTop || document.body.scrollTop) + 30, 30);
-            asInitialize_UriageMail_Item();
-        }
-
-        ,error      : function(responseText, textStatus, jqXHR) { // Ajaxエラー時処理
-        
-            <%' ajaxエラー '%>
-            asShowMessage("<% Response.Write afGetMessage(G_CON_RESULT_CODE_NG) %>");
-            <%If agblnDebugMode Then%>
-            <%'エラー内容を明細部に表示 '%>
-            $("#divMeisai").html(jqXHR.responseText);
-            $("#divMeisai").show();
-            <%End If%>        
-            }
-        ,complete   : function(jqXHR, textStatus) { // 共通後処理
-            <%'ajaxWait画面非表示化'%>
-            afAjaxWaitHide();
-        }
-});
-
-}
 <%
 '************************************************************************
 '*  JS関数名    : afValidateInput_UriageMail
@@ -1847,12 +1743,6 @@ function afValidateInput_UriageMail() {
         return false;
     }
 
-
-    <%'出力項目：必須チェック '%>
-    if ($("#strUriageSetteiItemId").val() == "") {
-        alert("出力項目を選択してください");
-        return false;
-    }
     
 
     return true;
@@ -1952,147 +1842,6 @@ function afValidateInput_UriageMailTenpoLayer() {
 
 }
 
-<%
-'******
-'*----- 出力項目設定レイヤのJavascript関数
-'******
-%>
-<%'
-'************************************************************************
-'*  JS関数名    : asInitialize_UriageMail_Item
-'*  機能概要    : 売上報告メール送信設定レイヤの表示初期化処理
-'*  引数        : 
-'*  備考        : 
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'************************************************************************
-%>
-
-function asInitialize_UriageMail_Item() {
-
-    apblnUriageMailItemLayerModified = true;
-    apblnSecondLayerModified = true;
-
-}
-<%
-'************************************************************************
-'*  JS関数名    : afItemSelectCheckBox_AllCheck
-'*  機能概要    : 出力項目選択のチェックボックスボタンを全選択する
-'*  引数        : 
-'*  備考        : 無し
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'************************************************************************
-%>
-function afItemSelectCheckBox_AllCheck() {
-    $("#divMain_UriageMailSetteiItemLayer input:checkbox").prop("checked", true);
-    $("#divMain_UriageMailSetteiItemLayer input:checkbox").each(function(){
-        afOnChangeItemSelectCheckBox($(this)[0]);
-    });
-}
-<%
-'************************************************************************
-'*  JS関数名    : afItemSelectCheckBox_AllCheckOff
-'*  機能概要    : 出力項目選択のチェックボックスボタンを全選択解除する
-'*  引数        : 
-'*  備考        : 無し
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'************************************************************************
-%>
-function afItemSelectCheckBox_AllCheckOff() {
-    $("#divMain_UriageMailSetteiItemLayer input:checkbox").prop("checked", false);
-    $("#divMain_UriageMailSetteiItemLayer input:checkbox").each(function(){
-        afOnChangeItemSelectCheckBox($(this)[0]);
-    });
-}
-<%
-'************************************************************************
-'*  JS関数名    : afOnChangeItemSelectCheckBox
-'*  機能概要    : 出力項目選択のチェックボックス押下時処理
-'*  引数        : xObj : オブジェクト
-'*  備考        : 無し
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'************************************************************************
-%>
-function afOnChangeItemSelectCheckBox(xObject) {
-
-    var xItemId_After = $("#strUriageSetteiItemId_After").val();
-
-    if (xObject.checked == true) {
-        if (xItemId_After != "") {
-            xItemId_After = xItemId_After + ","
-        }
-        xItemId_After = xItemId_After + xObject.value;
-
-
-    } else {
-        xItemId_After = xItemId_After.replace(xObject.value,"")
-    }
-
-    xItemId_After = xItemId_After.replace(",,",",");
-
-    //先頭に「,」がある場合は削除
-    if (xItemId_After.substring(0,1) == ",") {
-        xItemId_After = xItemId_After.substring(1);
-    }
-
-    //後方に「,」がある場合は削除
-    if (xItemId_After.substring(xItemId_After.length - 1) == ",") {
-        xItemId_After = xItemId_After.substring(0,xItemId_After.length - 1);
-    }
-
-    $("#strUriageSetteiItemId_After").val(xItemId_After);
-}
-<%'
-'************************************************************************
-'*  JS関数名    : asSetOutputItem
-'*  機能概要    : 一時保存処理（出力項目設定レイヤ）
-'*  引数        : 
-'*  備考        : 無し
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'*              : Rev 17.4.17  掲示板メール修正対応 by 力久
-'************************************************************************
-%>
-function asSetOutputItem() {
-var xstrItemId = "";
-var xstrItemName = "";
-var xlngItemCnt = 0;
-var xlngRecordCnt = 0;
-
-    xlngRecordCnt = $("#hidlngUriageSetteiItemRecordCnt").val();
-
-    for (var xIdx = 0; xIdx < xlngRecordCnt ; xIdx++) {
-        if($("#chkItemFlg_" + xIdx).prop('checked')) {
-            if (xstrItemId == "") {
-                xstrItemId = $("#lngItemId_" + xIdx).val();
-                xstrItemName = $("#strItemName_" + xIdx).html();
-                xlngItemCnt = 1;
-            }else{
-                xstrItemId = xstrItemId + "," + $("#lngItemId_" + xIdx).val();
-                xstrItemName = xstrItemName + "、" + $("#strItemName_" + xIdx).html();
-                xlngItemCnt = xlngItemCnt + 1;
-            }
-        }
-    }
-
-    if (xlngItemCnt == 0) {
-        alert("出力項目を選択してください");
-        return;
-    }
-
-    if (xlngItemCnt > <% cwStr(P_CON_OUTPUT_MAX) %>) {
-        alert("出力設定できる項目は" + "<% cwStr(P_CON_OUTPUT_MAX) %>" + "項目までです");
-        return;
-    }
-
-    apblnUriageMailItemLayerModified = false;
-
-    $("#idUriageMail_OutputItemName").html(xstrItemName);
-    $("#strUriageSetteiItemId").val(xstrItemId);
-    $("#strUriageSetteiItemId_After").val(xstrItemId);
-
-    cfClosePopupSecond();
-    apblnSecondLayerModified = false;
-
-}
     
 <%'
 '************************************************************************

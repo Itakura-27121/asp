@@ -20,13 +20,8 @@ Response.Clear()
 Dim aplngUriageSetteiCnt     'M_売上報告ﾒｰﾙ設定の件数
 
 Dim aplngTenpoKubun     '店舗区分
-Dim aplngShokeiFlg      '小計出力
 Dim aplngOutputKubun    '出力方法
 Dim apstrKijunTime      '基準時刻
-
-Dim aplngUriageSetteiItemId     '設定済み出力項目ID
-Dim apstrUriageSetteiItemNm     '設定済み出力項目名
-Dim aplngUriageSetteiItemCnt    '出力項目件数
 
 Dim apDBResult_SousinTime
 Dim apDBResult_TenpoData
@@ -192,7 +187,6 @@ Dim xSql
 Dim xParameterList
 Dim xDBResult
 
-Const X_IDX_SHOKEI_FLG	= 2		'小計出力ﾌﾗｸﾞ
 Const X_IDX_OUTPUT_KUBUN= 4		'出力方法区分
 Const X_IDX_KIJUN_TIME	= 5		'基準時刻
 
@@ -218,14 +212,12 @@ Const X_IDX_KIJUN_TIME	= 5		'基準時刻
     Select Case xDBResult.Code
     Case SQL_SUCCESS
         'OK
-        aplngShokeiFlg = Clng(xDBResult.RecordTbl(X_IDX_SHOKEI_FLG,0))
         aplngOutputKubun = Clng(xDBResult.RecordTbl(X_IDX_OUTPUT_KUBUN,0))
         apstrKijunTime = xDBResult.RecordTbl(X_IDX_KIJUN_TIME,0)
         aplngUriageSetteiCnt = xDBResult.RecordCnt
 
     Case SQL_DATA_NONE
 
-        aplngShokeiFlg = P_CON_KBN_SHOKEI_OFF
         aplngOutputKubun = P_CON_KBN_OUTPUT_MAIL
         apstrKijunTime = "00:30"
         aplngUriageSetteiCnt = 0 
@@ -308,9 +300,6 @@ Function afGetOutputItem()
     Dim xDBResult
     Dim xIdx
 
-    Const X_IDX_ITEM_ID	    = 0		'項目ID
-    Const X_IDX_ITEM_NAME	= 1		'表示項目名
-
 
     afGetOutputItem = False
     
@@ -344,17 +333,12 @@ Function afGetOutputItem()
         'OK
         For xIdx = 0 To xDBResult.RecordCnt -1
             If (xIdx = 0) Then
-                aplngUriageSetteiItemId = xDBResult.RecordTbl(X_IDX_ITEM_ID,xIdx)
-                apstrUriageSetteiItemNm = xDBResult.RecordTbl(X_IDX_ITEM_NAME,xIdx)
             Else
-                aplngUriageSetteiItemId = aplngUriageSetteiItemId & "," & xDBResult.RecordTbl(X_IDX_ITEM_ID,xIdx)
-                apstrUriageSetteiItemNm = apstrUriageSetteiItemNm & "、" & xDBResult.RecordTbl(X_IDX_ITEM_NAME,xIdx)
             End If
         Next
 
     Case SQL_DATA_NONE
 
-        apstrUriageSetteiItemNm = "設定無し"
 
     Case Else
         'SQL_NG
@@ -456,40 +440,6 @@ Dim xIdx_time
         </td>
     </tr>
         <% '''TODO ここから削除 %>
-    <tr id="trUriageMail_Sort_GyotaiChiku" style="display:none;">
-        <td class="cell_header" style="width:200px">
-            <label id="lblUriageMail_Sort_GyotaiChiku">業態小計出力</label>
-        </td>
-        <td class="cell_field"  style="width:150px">
-            <div id="idUriageMail_ShokeiKubun">
-                <label for="lngUriageMail_ShokeiKubun_GC<% cwStr(P_CON_KBN_SHOKEI_OFF) %>">
-                    <input type="radio" name="lngUriageMail_ShokeiKubun" id="lngUriageMail_ShokeiKubun<% cwStr(P_CON_KBN_SHOKEI_OFF) %>" 
-                        value="<% cwStr(P_CON_KBN_SHOKEI_OFF) %>" 
-                        <% cwStr(cfCompareToChecked(aplngShokeiFlg, P_CON_KBN_SHOKEI_OFF)) %>
-                        />しない
-                </label>
-                <label for="lngUriageMail_ShokeiKubun_GC<% cwStr(P_CON_KBN_SHOKEI_ON) %>"> 
-                    <input type="radio" name="lngUriageMail_ShokeiKubun" id="lngUriageMail_ShokeiKubun<% cwStr(P_CON_KBN_SHOKEI_ON) %>" 
-                        value="<% cwStr(P_CON_KBN_SHOKEI_ON) %>" 
-                        <% cwStr(cfCompareToChecked(aplngShokeiFlg, P_CON_KBN_SHOKEI_ON)) %>
-                        />する
-                </label>
-            </div>
-        </td>
-    </tr>
-    <tr>
-        <td class="cell_header" width="200px">
-            出力項目
-			<img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" style="vertical-align: middle;">
-			<img src="<% cwStr(G_CON_IMG_ICON_TMF_SETTING) %>" name="imgUriageMailSetteiLayer_Setting_Item" 
-                style="vertical-align: middle;height:20px;" float="right" class="img_button">
-        </td>
-        <td class="cell_field"  colspan="3">
-            <div id="idUriageMail_OutputItemName">
-                <% cwStr(apstrUriageSetteiItemNm) %>
-            </div>
-        </td>
-    </tr>
     <tr>
         <td class="cell_header" style="width:100px">
             出力方法
@@ -517,7 +467,7 @@ Dim xIdx_time
         <td class="cell_header" width="200px">
             出力パターン
          	<img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" style="vertical-align: middle;">
-	    	<img src="<% cwStr(G_CON_IMG_ICON_TMF_SETTING) %>" name="imgUriageMailSetteiLayer_Setting_Item" 
+	    	<img src="<% cwStr(G_CON_IMG_ICON_TMF_SETTING) %>" name="imgUriageMailSetteiLayer_Pattern_Setting" 
                  style="vertical-align: middle;height:20px;" float="right" class="img_button">
         </td>
         <td class="cell_field"  colspan="3">
@@ -550,7 +500,6 @@ Dim xIdx_time
    <% End If %>
     </div>
 
-    <input type="hidden" id="strUriageSetteiItemId" value="<% cwStr(aplngUriageSetteiItemId) %>" />
 
     </form>
 </div>

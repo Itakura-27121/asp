@@ -67,12 +67,6 @@ Call asInitialize_Default()
 '　|●kensakuAjax_uriageMailSetteiLayer.asp
 '　|　売上報告メール送信設定レイヤのajax処理
 '　|
-'　|●kensakuAjax_uriageMailSetteiLayer_outputItem.asp
-'　|　出力項目設定レイヤのajax処理
-'　|
-'　|●kensakuAjax_uriageMailSetteiLayer_searchTenpo.asp
-'　|　店舗設定(売上報告メール)レイヤのajax処理
-'　|
 '　|●kensakuAjax_uriageMailSetteiLayer_update.asp
 '　|　売上報告メール送信設定レイヤの更新処理のajax処理
 '　|
