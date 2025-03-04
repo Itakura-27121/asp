@@ -118,11 +118,6 @@ Function afMainTransLogic()
             Exit Function
         End If
 
-        '②-1『M_売上報告ﾒｰﾙ設定_対象店舗』の削除
-        If Not afDeleteTable_UriageMailSettei_Tenpo() Then
-             Exit Function
-        End If 
-
         '③-1『M_売上報告ﾒｰﾙ設定_送信時刻』の削除
         If Not afDeleteTable_UriageMaiSetteil_Time() Then
             Exit Function
@@ -132,12 +127,6 @@ Function afMainTransLogic()
         If Not afInsertTable_UriageMailSettei_Time() Then
             Exit Function
         End If
-
-
-        '④-1『M_売上報告ﾒｰﾙ設定_出力項目』の削除
-        If Not afDeleteTable_UriageMailSettei_Item() Then
-            Exit Function
-        End If 
 
 
     '--------------------------------------------------------
@@ -150,20 +139,10 @@ Function afMainTransLogic()
             Exit Function
         End If
 
-        '②『M_売上報告ﾒｰﾙ設定_対象店舗』の削除
-        If Not afDeleteTable_UriageMailSettei_Tenpo() Then
-             Exit Function
-        End If 
-
         '③『M_売上報告ﾒｰﾙ設定_送信時刻』の削除
         If Not afDeleteTable_UriageMaiSetteil_Time() Then
             Exit Function
         End If  
-
-        '④『M_売上報告ﾒｰﾙ設定_出力項目』の削除
-        If Not afDeleteTable_UriageMailSettei_Item() Then
-            Exit Function
-        End If 
 
         '⑤『M_履歴_送信ﾒｰﾙ管理』の登録
         If Not afInsertTable_UriageMailSettei_History() Then
@@ -341,51 +320,6 @@ Function afUpdateTable_UriageMailSettei()
 End Function
 
 
-Function afDeleteTable_UriageMailSettei_Tenpo()
-'************************************************************************
-'*  関数名      : Function afDeleteTable_UriageMailSettei_Tenpo
-'*  機能概要    : M_売上報告ﾒｰﾙ設定_対象店舗テーブルの削除
-'*  引数        : 無し
-'*  戻り値      : True:正常時、False:異常時
-'*  備考        :
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'************************************************************************
-    Dim xSql
-    Dim xParameterList
-    Dim xDBResult
-   
-    afDeleteTable_UriageMailSettei_Tenpo = False
-    
-    Set xParameterList = New ParameterList
-
-    'SQL文 
-    xSql = ""
-    xSql = xSql & "DELETE FROM [M_売上報告ﾒｰﾙ設定_対象店舗] "
-    xSql = xSql & " WHERE [企業CD] = ?"
-    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)        '企業CD, numeric(8, 0)
-
-    'DELETE実行
-    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afDeleteTable_UriageMailSettei_Tenpo(kensakuAjax_uriageMailSetteiLayer_update.asp)")
-    Select Case xDBResult.Code
-    Case SQL_SUCCESS
-
-    Case Else
-        'SQL_NG
-        If xDBResult.IsSystemRetryPossible() Then
-            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-        Else
-            apintResultCode = G_CON_RESULT_CODE_NG
-        End If
-        Set xParameterList = Nothing
-        Exit Function
-    End Select
-    
-    Set xParameterList = Nothing
-
-    afDeleteTable_UriageMailSettei_Tenpo = True
-    
-End Function
-
 Function afDeleteTable_UriageMaiSetteil_Time()
 '************************************************************************
 '*  関数名      : Function afDeleteTable_UriageMaiSetteil_Time
@@ -494,50 +428,6 @@ Function afInsertTable_UriageMailSettei_Time()
     Set xParameterList = Nothing
 
     afInsertTable_UriageMailSettei_Time = True
-    
-End Function
-Function afDeleteTable_UriageMailSettei_Item()
-'************************************************************************
-'*  関数名      : Function afDeleteTable_UriageMailSettei_Item
-'*  機能概要    : M_売上報告ﾒｰﾙ設定_出力項目テーブルの削除
-'*  引数        : 無し
-'*  戻り値      : True:正常時、False:異常時
-'*  備考        :
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'************************************************************************
-    Dim xSql
-    Dim xParameterList
-    Dim xDBResult
-   
-    afDeleteTable_UriageMailSettei_Item = False
-    
-    Set xParameterList = New ParameterList
-
-    'SQL文 
-    xSql = ""
-    xSql = xSql & "DELETE FROM [M_売上報告ﾒｰﾙ設定_出力項目] "
-    xSql = xSql & " WHERE [企業CD] = ?"
-    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)        '企業CD, numeric(8, 0)
-
-    'DELETE実行
-    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afDeleteTable_UriageMailSettei_Item(kensakuAjax_uriageMailSetteiLayer_update.asp)")
-    Select Case xDBResult.Code
-    Case SQL_SUCCESS
-
-    Case Else
-        'SQL_NG
-        If xDBResult.IsSystemRetryPossible() Then
-            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-        Else
-            apintResultCode = G_CON_RESULT_CODE_NG
-        End If
-        Set xParameterList = Nothing
-        Exit Function
-    End Select
-    
-    Set xParameterList = Nothing
-
-    afDeleteTable_UriageMailSettei_Item = True
     
 End Function
 

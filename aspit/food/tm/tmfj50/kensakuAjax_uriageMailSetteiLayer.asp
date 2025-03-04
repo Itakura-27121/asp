@@ -104,13 +104,6 @@ Sub asAjaxMain()
     If Not afGetSoushinTime() Then
         Exit Sub
     End If
-
-    '--------------------------------------------------
-    ' 出力項目情報の取得
-    '--------------------------------------------------
-    If Not afGetOutputItem() Then
-        Exit Sub
-    End If
     
 End Sub
 
@@ -278,77 +271,6 @@ Function afGetSoushinTime()
 
     Set xParameterList = Nothing
     afGetSoushinTime = True
-    
-End Function
-
-Function afGetOutputItem()
-'************************************************************************
-'*  関数名      : Function afGetOutputItem
-'*  機能概要    : 対象店舗情報の取得
-'*  引数        : 無し
-'*  戻り値      : True:正常時、False:異常時
-'*  備考        :
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'************************************************************************
-    Dim xSql
-    Dim xParameterList
-    Dim xDBResult
-    Dim xIdx
-
-
-    afGetOutputItem = False
-    
-    Set xParameterList = New ParameterList
-
-    'SQL文
-    xSql = ""
-    xSql = xSql & "SELECT"
-    xSql = xSql & "  [MNT_環境設定_出力可能項目].[項目ID]"
-    xSql = xSql & " ,[MNT_環境設定_出力可能項目].[表示項目名]"
-
-    xSql = xSql & " FROM [MNT_環境設定_出力可能項目] WITH(NOLOCK) "
-
-    xSql = xSql & " INNER JOIN [M_環境設定_売上_日報設定] "
-    xSql = xSql & " ON  [MNT_環境設定_出力可能項目].[項目ID] = [M_環境設定_売上_日報設定].[項目ID]"
-    xSql = xSql & " AND [M_環境設定_売上_日報設定].[企業CD] = ? "
-    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    '企業CD:Numeric(8, 0)
-
-    xSql = xSql & " LEFT JOIN [M_売上報告ﾒｰﾙ設定_出力項目] "
-    xSql = xSql & " ON  [MNT_環境設定_出力可能項目].[項目ID] = [M_売上報告ﾒｰﾙ設定_出力項目].[項目ID]"
-
-    xSql = xSql & " WHERE [MNT_環境設定_出力可能項目].[ｼｽﾃﾑID] = " & SYS_PORTAL_ID_URIAGE
-    xSql = xSql & " AND [M_売上報告ﾒｰﾙ設定_出力項目].[企業CD] = ? "
-    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    '企業CD:Numeric(8, 0)
-
-    xSql = xSql & " ORDER BY [M_環境設定_売上_日報設定].[表示順]"
-
-    Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afGetOutputItem(kensakuAjax_uriageMailSetteiLayer.asp)")
-    Select Case xDBResult.Code
-    Case SQL_SUCCESS
-        'OK
-        For xIdx = 0 To xDBResult.RecordCnt -1
-            If (xIdx = 0) Then
-            Else
-            End If
-        Next
-
-    Case SQL_DATA_NONE
-
-
-    Case Else
-        'SQL_NG
-        If xDBResult.IsSystemRetryPossible() Then
-            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-        Else
-            apintResultCode = G_CON_RESULT_CODE_NG
-        End If
-        Set xParameterList = Nothing
-        Exit Function
-    End Select
-
-    Set xParameterList = Nothing
-    
-    afGetOutputItem = True
     
 End Function
 
