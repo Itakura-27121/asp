@@ -3728,16 +3728,8 @@ Case G_CON_DEVICE_PC, G_CON_DEVICE_TABLET
                             <tr>
                                 <td>
                                     <table align="left">
-                                    <tr><td class="tdInfoHeader" nowrap>直送先名</td></tr>
-                                    <tr><td class="tdInfoField"  nowrap>&nbsp;</td></tr>
-                                    </table>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <table align="left">
-                                    <tr><td class="tdInfoHeader" nowrap>直送備考</td></tr>
-                                    <tr><td class="tdInfoField"  nowrap>&nbsp;</td></tr>
+                                    <tr><td class="tdInfoHeader" nowrap>備考</td></tr>
+                                    <tr><td class="tdInfoField"  nowrap><%= cfSetSpace(CStr(apArrMeisaiData(P_CON_DENPYO_BIKOU, xIdx))) %></td></tr>
                                     </table>
                                 </td>
                             </tr>
@@ -3762,7 +3754,7 @@ Case G_CON_DEVICE_PC, G_CON_DEVICE_TABLET
                                 <td>
                                     <table align="left">
                                     <tr><td class="tdInfoHeader" nowrap>直送備考</td></tr>
-                                    <tr><td class="tdInfoField"  nowrap><%= CStr(apArrMeisaiData(P_CON_CHOKUSOU_BIKOU, xIdx)) %></td></tr>
+                                    <tr><td class="tdInfoField"  nowrap><%= cfSetSpace(CStr(apArrMeisaiData(P_CON_CHOKUSOU_BIKOU, xIdx))) %></td></tr>
                                     </table>
                                 </td>
                             </tr>
@@ -4896,7 +4888,6 @@ On Error Resume Next
     End If
     '直送備考、伝票備考
     If CStr(Request("hidExistTohoTradeKigyoFlg")) _
-    And Not (Cint(Request("Phase")) = P_CON_PHASE_PREVIEW Or Cint(Request("Phase")) = P_CON_PHASE_SELECTPDF) _
     And CInt(Request("rdoJuchuShuturyokuTanni")) = P_CON_SHUTURYOKUTANNI_DENPYO Then
         xSql = xSql & "     , ISNULL(S_ﾄｰﾎｰ発注伝票付加情報HF.直送備考,'') AS 直送備考 "
         xSql = xSql & "     , ISNULL(S_ﾄｰﾎｰ発注伝票付加情報HF.伝票備考,'') AS 伝票備考 "
@@ -5742,6 +5733,7 @@ Function afOpenRpt()
 '*            : Rev 12.9.19  発注コメント機能追加 by tamura
 '*            : Rev 13.12.5  複数便、ﾋﾟｯｷﾝｸﾞ日検索対応 by 内田
 '*            : Rev 23.5.10 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*            : Rev 25.2.28  V2A9-1092 トーホー様買掛案件の追加対応（3次）（s-1353） by 川村
 '************************************************************************
     Dim xSql
     Dim xobjSvf '帳票エンジン
@@ -5803,6 +5795,7 @@ Function afOpenRpt()
             xSql = xSql & "      , 部門CD"
             xSql = xSql & "      , 科目CD"
             xSql = xSql & "      , 伝票種別 "
+            xSql = xSql & "      , CASE WHEN 伝票備考 <> '' THEN 1 ELSE 0 END"  '伝票備考有り伝票は後半にして伝票番号でソートさせる
             xSql = xSql & "      , 直送先名 "
             xSql = xSql & "      , 伝票番号"
             xSql = xSql & "      , 行番号"
