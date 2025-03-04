@@ -79,9 +79,6 @@ var apUpdateDateFrom;
 var apUpdateDateTo;
 var apRangeDateFrom;
 
-<%'編集フラグ'%>
-var apblnUriageMailTenpoLayerModified;
-
 
 <%
 '******
@@ -302,8 +299,6 @@ $(function(){
 	
     <%'表示初期化処理 '%>
     asInitialize(false);
-
-	apblnUriageMailTenpoLayerModified = false;
 
 })
 
@@ -1677,24 +1672,18 @@ function asInitialize_UriageMail() {
             xFlgModify = true;
         }
 
-        if (apblnUriageMailTenpoLayerModified) {
-            // 店舗設定レイヤ変更確認チェック
-            //TODO見直し
-        } else if (apblnUriageMailItemLayerModified) {
-            // 出力項目設定レイヤ変更確認チェック
-            //TODO見直し
+        if ($("#selUriageMail_OutputPattern").val() !== cfConfirmClosePopup.selUriageMail_OutputPattern) {
+            xFlgModify = true;
+        }
 
-
-        }else if (xFlgModify) {
+        if (xFlgModify) {
             // 売上報告メール送信設定レイヤ変更確認チェック
-            if (!apblnSecondLayerModified) {
-                if (!confirm("変更した内容はクリアされます。よろしいですか？")) {
-                    return false;
-                }
-
-                cfConfirmClosePopup = function() {return true};
+            if (!confirm("変更した内容はクリアされます。よろしいですか？")) {
+                return false;
             }
 
+            cfConfirmClosePopup = function() {return true};
+            
         }
 
         return true;
