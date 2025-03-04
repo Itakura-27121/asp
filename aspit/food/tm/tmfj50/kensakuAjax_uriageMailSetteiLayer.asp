@@ -20,9 +20,10 @@ Response.Clear()
 Dim aplngUriageSetteiCnt     'M_売上報告ﾒｰﾙ設定の件数
 
 Dim apstrKijunTime      '基準時刻
+Dim apstrOutputPattern  '出力パターン
 
 Dim apDBResult_SousinTime
-Dim apDBResult_TenpoData
+Dim apDBResult_OutputPattern
 
 
        
@@ -104,6 +105,13 @@ Sub asAjaxMain()
     If Not afGetSoushinTime() Then
         Exit Sub
     End If
+
+    '--------------------------------------------------
+    ' 出力パターンの取得
+    '--------------------------------------------------
+    If Not afGetOutputPattern() Then
+        Exit Sub
+    End If
     
 End Sub
 
@@ -178,7 +186,8 @@ Dim xSql
 Dim xParameterList
 Dim xDBResult
 
-Const X_IDX_KIJUN_TIME	= 5		'基準時刻
+Const X_IDX_KIJUN_TIME	= 0		'基準時刻
+Const X_IDX_OUTPUT_PATTERN	= 1		'基準時刻
 
    
     afGetUriageMailSettei = False
@@ -199,11 +208,13 @@ Const X_IDX_KIJUN_TIME	= 5		'基準時刻
     Case SQL_SUCCESS
         'OK
         apstrKijunTime = xDBResult.RecordTbl(X_IDX_KIJUN_TIME,0)
+        apstrOutputPattern = xDBResult.RecordTbl(X_IDX_OUTPUT_PATTERN,0)
         aplngUriageSetteiCnt = xDBResult.RecordCnt
 
     Case SQL_DATA_NONE
 
         apstrKijunTime = "00:30"
+        apstrOutputPattern = 1
         aplngUriageSetteiCnt = 0 
 
     Case Else
@@ -267,6 +278,53 @@ Function afGetSoushinTime()
 
     Set xParameterList = Nothing
     afGetSoushinTime = True
+    
+End Function
+
+Function afGetOutputPattern()
+'************************************************************************
+'*  関数名      : Function afGetOutputPattern
+'*  機能概要    : 出力パターンの取得
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 25.2.5  V2A9-1011 売上報告メールの機能追加（s-1302） 新規作成　by 川上
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+
+    afGetOutputPattern = False
+    
+    Set xParameterList = New ParameterList
+
+    'SQL文
+    xSql = ""
+    xSql = xSql & "SELECT"
+    xSql = xSql & " [パターンCD]"
+    xSql = xSql & " ,[パターン名称]"
+    xSql = xSql & " FROM [M_売上報告ﾒｰﾙﾊﾟﾀｰﾝ] WITH(NOLOCK) "
+    xSql = xSql & " WHERE [企業CD] = 0"
+    xSql = xSql & " OR ([企業CD] = ? AND ﾕｰｻﾞID = ?)"
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)  '企業CD:Numeric(8, 0)
+    Call xParameterList.AddVarchar(apstrLogonUserId, 8)           'ﾕｰｻﾞID:Varchar(8)
+    Set apDBResult_OutputPattern = cfSelectArrayData(xSql, xParameterList, "afGetOutputPattern(kensakuAjax_uriageMailSetteiLayer.asp)")
+    Select Case apDBResult_OutputPattern.Code
+    Case SQL_SUCCESS
+        'OK
+    Case SQL_DATA_NONE
+    Case Else
+        'SQL_NG
+        If apDBResult_OutputPattern.IsSystemRetryPossible() Then
+            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            apintResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+
+    Set xParameterList = Nothing
+    afGetOutputPattern = True
     
 End Function
 
@@ -352,7 +410,7 @@ Dim xIdx_time
 			</div>
         </td>
     </tr>
-        <% '''TODO ここから追加 id、name、ボタン押下時の処理やセレクトの中身はまだ%>
+        <% '''TODO ここから追加 設定ボタン押下時の処理はまだ%>
     <tr>
         <td class="cell_header" width="200px">
             出力パターン
@@ -362,10 +420,10 @@ Dim xIdx_time
         </td>
         <td class="cell_field"  colspan="3">
             <div id="Div1">
-                <select id="Select1" name="selUriageMail_SendingTime">
+                <select id="selUriageMail_OutputPattern" name="selUriageMail_OutputPattern">
 
-                <% For xIdx = 0 To UBound(xTimeTbl) %>
-                    <option value="<% cwStr(xTimeTbl(xIdx,0)) %>" <% cwStr(cfCompareToSelected(apstrKijunTime, xTimeTbl(xIdx,0))) %>><% cwStr(xTimeTbl(xIdx,1)) %></option>
+                <% For xIdx = 0 To apDBResult_OutputPattern.RecordCnt -1 %>
+                    <option value="<% cwStr(apDBResult_OutputPattern.RecordTbl(0,xIdx)) %>" <% cwStr(cfCompareToSelected(apstrOutputPattern, apDBResult_OutputPattern.RecordTbl(0,xIdx))) %>><% cwStr(apDBResult_OutputPattern.RecordTbl(1,xIdx)) %></option>
                 <% Next %>
 
 			</select>
