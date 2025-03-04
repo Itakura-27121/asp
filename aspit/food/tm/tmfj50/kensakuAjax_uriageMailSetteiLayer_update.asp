@@ -107,11 +107,6 @@ Function afMainTransLogic()
             Exit Function
         End If
 
-        '④『M_売上報告ﾒｰﾙ設定_出力項目』の登録
-        If Not afInsertTable_UriageMailSettei_Item() Then
-            Exit Function
-        End If 
-
 
     '--------------------------------------------------------
     ' 更新
@@ -141,11 +136,6 @@ Function afMainTransLogic()
 
         '④-1『M_売上報告ﾒｰﾙ設定_出力項目』の削除
         If Not afDeleteTable_UriageMailSettei_Item() Then
-            Exit Function
-        End If 
-
-        '④-2『M_売上報告ﾒｰﾙ設定_出力項目』の登録
-        If Not afInsertTable_UriageMailSettei_Item() Then
             Exit Function
         End If 
 
@@ -552,73 +542,6 @@ Function afDeleteTable_UriageMailSettei_Item()
     Set xParameterList = Nothing
 
     afDeleteTable_UriageMailSettei_Item = True
-    
-End Function
-
-Function afInsertTable_UriageMailSettei_Item()
-'************************************************************************
-'*  関数名      : Function afInsertTable_UriageMailSettei_Item
-'*  機能概要    : M_売上報告ﾒｰﾙ設定_出力項目テーブルの登録
-'*  引数        : 無し
-'*  戻り値      : True:正常時、False:異常時
-'*  備考        :
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'************************************************************************
-    Dim xSql
-    Dim xParameterList
-    Dim xDBResult
-    Dim xIdx
-	Dim xArray
-
-
-    afInsertTable_UriageMailSettei_Item = False
-
-    xArray = Split(apRequestDataMap.GetStr("strUriageSetteiItemId"),",")
-    
-    Set xParameterList = New ParameterList
-
-    For xIdx = 0 To UBound(xArray)
-
-        xParameterList.Clear()
-
-        'SQL文 
-        xSql = ""
-        xSql = xSql & "INSERT INTO [M_売上報告ﾒｰﾙ設定_出力項目] ( "
-        xSql = xSql & "    [企業CD] "
-        xSql = xSql & "  , [項目ID] "
-        xSql = xSql & "  , [ﾕｰｻﾞID] "
-        xSql = xSql & "  , [更新日付] "
-        xSql = xSql & ") VALUES ( "
-        xSql = xSql & "   ?  "  '企業CD, numeric(8, 0)
-        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)        
-        xSql = xSql & " , ? "   '項目ID, varchar(3)
-        Call xParameterList.AddNumeric(Trim(xArray(xIdx)), 3, 0)        
-        xSql = xSql & " , ? "   'ﾕｰｻﾞID, varchar(8)
-        Call xParameterList.AddVarchar(apstrLogonUserId, 8)     
-        xSql = xSql & " , ? "   '更新日付, varchar(19)
-        Call xParameterList.AddVarchar(cfSetDatetime(), 19)            
-        xSql = xSql & " ) "
-
-        'INSERT実行
-        Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertTable_UriageMailSettei_Item(kensakuAjax_uriageMailSetteiLayer_update.asp)")
-        Select Case xDBResult.Code
-        Case SQL_SUCCESS
-
-        Case Else
-            'SQL_NG
-            If xDBResult.IsSystemRetryPossible() Then
-                apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-            Else
-                apintResultCode = G_CON_RESULT_CODE_NG
-            End If
-            Set xParameterList = Nothing
-            Exit Function
-        End Select
-    Next
-    
-    Set xParameterList = Nothing
-
-    afInsertTable_UriageMailSettei_Item = True
     
 End Function
 

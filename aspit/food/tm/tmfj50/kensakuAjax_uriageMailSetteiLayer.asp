@@ -23,10 +23,6 @@ Dim aplngTenpoKubun     '店舗区分
 Dim aplngOutputKubun    '出力方法
 Dim apstrKijunTime      '基準時刻
 
-Dim aplngUriageSetteiItemId     '設定済み出力項目ID
-Dim apstrUriageSetteiItemNm     '設定済み出力項目名
-Dim aplngUriageSetteiItemCnt    '出力項目件数
-
 Dim apDBResult_SousinTime
 Dim apDBResult_TenpoData
 
@@ -304,9 +300,6 @@ Function afGetOutputItem()
     Dim xDBResult
     Dim xIdx
 
-    Const X_IDX_ITEM_ID	    = 0		'項目ID
-    Const X_IDX_ITEM_NAME	= 1		'表示項目名
-
 
     afGetOutputItem = False
     
@@ -340,17 +333,12 @@ Function afGetOutputItem()
         'OK
         For xIdx = 0 To xDBResult.RecordCnt -1
             If (xIdx = 0) Then
-                aplngUriageSetteiItemId = xDBResult.RecordTbl(X_IDX_ITEM_ID,xIdx)
-                apstrUriageSetteiItemNm = xDBResult.RecordTbl(X_IDX_ITEM_NAME,xIdx)
             Else
-                aplngUriageSetteiItemId = aplngUriageSetteiItemId & "," & xDBResult.RecordTbl(X_IDX_ITEM_ID,xIdx)
-                apstrUriageSetteiItemNm = apstrUriageSetteiItemNm & "、" & xDBResult.RecordTbl(X_IDX_ITEM_NAME,xIdx)
             End If
         Next
 
     Case SQL_DATA_NONE
 
-        apstrUriageSetteiItemNm = "設定無し"
 
     Case Else
         'SQL_NG
@@ -453,19 +441,6 @@ Dim xIdx_time
     </tr>
         <% '''TODO ここから削除 %>
     <tr>
-        <td class="cell_header" width="200px">
-            出力項目
-			<img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" style="vertical-align: middle;">
-			<img src="<% cwStr(G_CON_IMG_ICON_TMF_SETTING) %>" name="imgUriageMailSetteiLayer_Setting_Item" 
-                style="vertical-align: middle;height:20px;" float="right" class="img_button">
-        </td>
-        <td class="cell_field"  colspan="3">
-            <div id="idUriageMail_OutputItemName">
-                <% cwStr(apstrUriageSetteiItemNm) %>
-            </div>
-        </td>
-    </tr>
-    <tr>
         <td class="cell_header" style="width:100px">
             出力方法
         </td>
@@ -492,7 +467,7 @@ Dim xIdx_time
         <td class="cell_header" width="200px">
             出力パターン
          	<img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" style="vertical-align: middle;">
-	    	<img src="<% cwStr(G_CON_IMG_ICON_TMF_SETTING) %>" name="imgUriageMailSetteiLayer_Setting_Item" 
+	    	<img src="<% cwStr(G_CON_IMG_ICON_TMF_SETTING) %>" name="imgUriageMailSetteiLayer_Pattern_Setting" 
                  style="vertical-align: middle;height:20px;" float="right" class="img_button">
         </td>
         <td class="cell_field"  colspan="3">
@@ -525,7 +500,6 @@ Dim xIdx_time
    <% End If %>
     </div>
 
-    <input type="hidden" id="strUriageSetteiItemId" value="<% cwStr(aplngUriageSetteiItemId) %>" />
 
     </form>
 </div>

@@ -64,20 +64,6 @@ div.divMeisaiMain {
     text-align:left;
 }
 
-#divUriageMailSetteiTenpoLayer {
-    background-color:white;
-    width:450px;
-    height:auto;
-    padding: 20px 20px 20px 20px;
-    text-align:left;
-}
-#divUriageMailSetteiItemLayer {
-    background-color:white;
-    width:500px;
-    height:auto;
-    padding: 20px 20px 20px 20px;
-    text-align:left;
-}
 
 /***********************************************************************
  Ajax—pCSS
