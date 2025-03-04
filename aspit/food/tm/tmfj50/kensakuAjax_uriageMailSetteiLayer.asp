@@ -188,12 +188,8 @@ Const X_IDX_KIJUN_TIME	= 5		'基準時刻
     'SQL文
     xSql = ""
     xSql = xSql & "SELECT"
-    xSql = xSql & " [店舗選択区分] "
-    xSql = xSql & ",[明細順区分] "
-    xSql = xSql & ",[小計出力ﾌﾗｸﾞ] "
-    xSql = xSql & ",[総合計出力ﾌﾗｸﾞ] "
-    xSql = xSql & ",[出力方法区分] "
-    xSql = xSql & ",[基準時刻] "
+    xSql = xSql & "[基準時刻] "
+    xSql = xSql & ",[パターンCD] "
     xSql = xSql & " FROM [M_売上報告ﾒｰﾙ設定] WITH(NOLOCK)"
     xSql = xSql & " WHERE [企業CD] = ?"
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0) '企業CD:Numeric(8, 0)

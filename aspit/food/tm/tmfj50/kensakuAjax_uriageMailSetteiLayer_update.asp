@@ -229,11 +229,8 @@ Function afInsertTable_UriageMailSettei()
     xSql = ""
     xSql = xSql & "INSERT INTO [M_売上報告ﾒｰﾙ設定] ( "
     xSql = xSql & "    [企業CD] "
-    xSql = xSql & "  , [明細順区分] "
-    xSql = xSql & "  , [小計出力ﾌﾗｸﾞ] "
-    xSql = xSql & "  , [総合計出力ﾌﾗｸﾞ] "
-    xSql = xSql & "  , [出力方法区分] "
     xSql = xSql & "  , [基準時刻] "
+    'TODO xSql = xSql & "  , [パターンCD] "
     xSql = xSql & "  , [ﾕｰｻﾞID] "
     xSql = xSql & "  , [更新日付] "
     xSql = xSql & ") VALUES ( "
@@ -288,7 +285,9 @@ Function afUpdateTable_UriageMailSettei()
     xSql = ""
     xSql = xSql & "UPDATE [M_売上報告ﾒｰﾙ設定] SET"        
     xSql = xSql & "[基準時刻] = ?"
-    Call xParameterList.AddVarchar(apRequestDataMap.GetStr("selUriageMail_SendingTime"), 5)            
+    Call xParameterList.AddVarchar(apRequestDataMap.GetStr("selUriageMail_SendingTime"), 5)     
+    'TODOxSql = xSql & ",[パターンCD] = ?"
+    'Call xParameterList.AddVarchar(apstrLogonUserId, 8)            
     xSql = xSql & ",[ﾕｰｻﾞID] = ?"
     Call xParameterList.AddVarchar(apstrLogonUserId, 8)     
     xSql = xSql & ",[更新日付] = ?"
