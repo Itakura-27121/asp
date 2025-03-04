@@ -287,7 +287,7 @@ Function afGetOutputPattern()
 '*  機能概要    : 出力パターンの取得
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
-'*  備考        :TODO
+'*  備考        :
 '*  更新履歴    : Rev 25.2.5  V2A9-1011 売上報告メールの機能追加（s-1302） 新規作成　by 川上
 '************************************************************************
     Dim xSql
@@ -410,7 +410,7 @@ Dim xIdx_time
 			</div>
         </td>
     </tr>
-        <% '''TODO ここから追加 id、name、ボタン押下時の処理やセレクトの中身はまだ%>
+        <% '''TODO ここから追加 設定ボタン押下時の処理はまだ%>
     <tr>
         <td class="cell_header" width="200px">
             出力パターン
@@ -420,7 +420,7 @@ Dim xIdx_time
         </td>
         <td class="cell_field"  colspan="3">
             <div id="Div1">
-                <select id="Select1" name="selUriageMail_SendingTime">
+                <select id="selUriageMail_OutputPattern" name="selUriageMail_OutputPattern">
 
                 <% For xIdx = 0 To apDBResult_OutputPattern.RecordCnt -1 %>
                     <option value="<% cwStr(apDBResult_OutputPattern.RecordTbl(0,xIdx)) %>" <% cwStr(cfCompareToSelected(apstrOutputPattern, apDBResult_OutputPattern.RecordTbl(0,xIdx))) %>><% cwStr(apDBResult_OutputPattern.RecordTbl(1,xIdx)) %></option>

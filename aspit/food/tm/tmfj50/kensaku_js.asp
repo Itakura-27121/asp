@@ -1705,6 +1705,7 @@ function asInitialize_UriageMail() {
         eval("cfConfirmClosePopup.chkUriageMail_TimeList_" + xIdx + " = $('#chkUriageMail_TimeList_" + xIdx + ":checked').val();");
     } 
     cfConfirmClosePopup.selUriageMail_SendingTime = $("#selUriageMail_SendingTime").val();
+    cfConfirmClosePopup.selUriageMail_OutputPattern = $("#selUriageMail_OutputPattern").val();
 
 }
 
