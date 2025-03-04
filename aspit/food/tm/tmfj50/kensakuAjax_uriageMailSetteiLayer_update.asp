@@ -270,8 +270,6 @@ Function afInsertTable_UriageMailSettei()
     xSql = xSql & ") VALUES ( "
     xSql = xSql & "   ?  "  '企業CD, numeric(8, 0)
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)   
-    xSql = xSql & " , ? "   '小計出力ﾌﾗｸﾞ, numeric(1, 0)
-    Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_ShokeiKubun", 0), 1, 0)   
     xSql = xSql & " , ? "   '出力方法区分, numeric(1, 0)
     Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_OutputKubun", P_CON_KBN_OUTPUT_MAIL), 1, 0)      
     xSql = xSql & " , ? "   '基準時刻, varchar(5)
@@ -321,10 +319,8 @@ Function afUpdateTable_UriageMailSettei()
 
     'SQL文 
     xSql = ""
-    xSql = xSql & "UPDATE [M_売上報告ﾒｰﾙ設定] SET"     
-    xSql = xSql & "[小計出力ﾌﾗｸﾞ] = ? "
-    Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_ShokeiKubun", 0), 1, 0)       
-    xSql = xSql & ",[出力方法区分] = ? "
+    xSql = xSql & "UPDATE [M_売上報告ﾒｰﾙ設定] SET"          
+    xSql = xSql & "[出力方法区分] = ? "
     Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_OutputKubun", P_CON_KBN_OUTPUT_MAIL), 1, 0)      
     xSql = xSql & ",[基準時刻] = ?"
     Call xParameterList.AddVarchar(apRequestDataMap.GetStr("selUriageMail_SendingTime"), 5)            

@@ -20,7 +20,6 @@ Response.Clear()
 Dim aplngUriageSetteiCnt     'M_売上報告ﾒｰﾙ設定の件数
 
 Dim aplngTenpoKubun     '店舗区分
-Dim aplngShokeiFlg      '小計出力
 Dim aplngOutputKubun    '出力方法
 Dim apstrKijunTime      '基準時刻
 
@@ -192,7 +191,6 @@ Dim xSql
 Dim xParameterList
 Dim xDBResult
 
-Const X_IDX_SHOKEI_FLG	= 2		'小計出力ﾌﾗｸﾞ
 Const X_IDX_OUTPUT_KUBUN= 4		'出力方法区分
 Const X_IDX_KIJUN_TIME	= 5		'基準時刻
 
@@ -218,14 +216,12 @@ Const X_IDX_KIJUN_TIME	= 5		'基準時刻
     Select Case xDBResult.Code
     Case SQL_SUCCESS
         'OK
-        aplngShokeiFlg = Clng(xDBResult.RecordTbl(X_IDX_SHOKEI_FLG,0))
         aplngOutputKubun = Clng(xDBResult.RecordTbl(X_IDX_OUTPUT_KUBUN,0))
         apstrKijunTime = xDBResult.RecordTbl(X_IDX_KIJUN_TIME,0)
         aplngUriageSetteiCnt = xDBResult.RecordCnt
 
     Case SQL_DATA_NONE
 
-        aplngShokeiFlg = P_CON_KBN_SHOKEI_OFF
         aplngOutputKubun = P_CON_KBN_OUTPUT_MAIL
         apstrKijunTime = "00:30"
         aplngUriageSetteiCnt = 0 
@@ -456,27 +452,6 @@ Dim xIdx_time
         </td>
     </tr>
         <% '''TODO ここから削除 %>
-    <tr id="trUriageMail_Sort_GyotaiChiku" style="display:none;">
-        <td class="cell_header" style="width:200px">
-            <label id="lblUriageMail_Sort_GyotaiChiku">業態小計出力</label>
-        </td>
-        <td class="cell_field"  style="width:150px">
-            <div id="idUriageMail_ShokeiKubun">
-                <label for="lngUriageMail_ShokeiKubun_GC<% cwStr(P_CON_KBN_SHOKEI_OFF) %>">
-                    <input type="radio" name="lngUriageMail_ShokeiKubun" id="lngUriageMail_ShokeiKubun<% cwStr(P_CON_KBN_SHOKEI_OFF) %>" 
-                        value="<% cwStr(P_CON_KBN_SHOKEI_OFF) %>" 
-                        <% cwStr(cfCompareToChecked(aplngShokeiFlg, P_CON_KBN_SHOKEI_OFF)) %>
-                        />しない
-                </label>
-                <label for="lngUriageMail_ShokeiKubun_GC<% cwStr(P_CON_KBN_SHOKEI_ON) %>"> 
-                    <input type="radio" name="lngUriageMail_ShokeiKubun" id="lngUriageMail_ShokeiKubun<% cwStr(P_CON_KBN_SHOKEI_ON) %>" 
-                        value="<% cwStr(P_CON_KBN_SHOKEI_ON) %>" 
-                        <% cwStr(cfCompareToChecked(aplngShokeiFlg, P_CON_KBN_SHOKEI_ON)) %>
-                        />する
-                </label>
-            </div>
-        </td>
-    </tr>
     <tr>
         <td class="cell_header" width="200px">
             出力項目

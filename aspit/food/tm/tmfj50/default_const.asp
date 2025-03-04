@@ -132,11 +132,6 @@ Const P_CON_KBN_SHOKUZAI_MEISAI_DISPLAY_ON	= 1 '食材明細表示あり
 Const P_CON_KBN_JUCHU_MEISAI_DISPLAY_OFF	= 0 '受注明細表示なし
 Const P_CON_KBN_JUCHU_MEISAI_DISPLAY_ON		= 1 '受注明細表示あり
 
-'【小計出力】
-Const P_CON_KBN_SHOKEI_OFF		    = 0 'しない
-Const P_CON_KBN_SHOKEI_ON		    = 1 'する
-
-
 '【出力方法】
 Const P_CON_KBN_OUTPUT_MAIL		    = 1 'メール本文
 Const P_CON_KBN_OUTPUT_PDF		    = 2 'PDF添付
