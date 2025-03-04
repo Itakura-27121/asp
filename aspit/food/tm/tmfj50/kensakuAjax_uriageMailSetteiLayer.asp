@@ -19,8 +19,6 @@ Response.Clear()
 '************************************************************************
 Dim aplngUriageSetteiCnt     'M_売上報告ﾒｰﾙ設定の件数
 
-Dim aplngTenpoKubun     '店舗区分
-Dim aplngOutputKubun    '出力方法
 Dim apstrKijunTime      '基準時刻
 
 Dim apDBResult_SousinTime
@@ -187,7 +185,6 @@ Dim xSql
 Dim xParameterList
 Dim xDBResult
 
-Const X_IDX_OUTPUT_KUBUN= 4		'出力方法区分
 Const X_IDX_KIJUN_TIME	= 5		'基準時刻
 
    
@@ -212,13 +209,11 @@ Const X_IDX_KIJUN_TIME	= 5		'基準時刻
     Select Case xDBResult.Code
     Case SQL_SUCCESS
         'OK
-        aplngOutputKubun = Clng(xDBResult.RecordTbl(X_IDX_OUTPUT_KUBUN,0))
         apstrKijunTime = xDBResult.RecordTbl(X_IDX_KIJUN_TIME,0)
         aplngUriageSetteiCnt = xDBResult.RecordCnt
 
     Case SQL_DATA_NONE
 
-        aplngOutputKubun = P_CON_KBN_OUTPUT_MAIL
         apstrKijunTime = "00:30"
         aplngUriageSetteiCnt = 0 
 
@@ -439,29 +434,6 @@ Dim xIdx_time
 			</div>
         </td>
     </tr>
-        <% '''TODO ここから削除 %>
-    <tr>
-        <td class="cell_header" style="width:100px">
-            出力方法
-        </td>
-        <td class="cell_field"  colspan="3">
-            <div id="idUriageMail_OutputKubun">
-                <label for="lngUriageMail_OutputKubun<% cwStr(P_CON_KBN_OUTPUT_MAIL) %>">
-                    <input type="radio" name="lngUriageMail_OutputKubun" id="lngUriageMail_OutputKubun<% cwStr(P_CON_KBN_OUTPUT_MAIL) %>" 
-                        value="<% cwStr(P_CON_KBN_OUTPUT_MAIL) %>" 
-                        <% cwStr(cfCompareToChecked(aplngOutputKubun, P_CON_KBN_OUTPUT_MAIL)) %>
-                        />メール本文
-                </label>
-                <label for="lngUriageMail_OutputKubun<% cwStr(P_CON_KBN_OUTPUT_PDF) %>"> 
-                    <input type="radio" name="lngUriageMail_OutputKubun" id="lngUriageMail_OutputKubun<% cwStr(P_CON_KBN_OUTPUT_PDF) %>" 
-                        value="<% cwStr(P_CON_KBN_OUTPUT_PDF) %>" 
-                        <% cwStr(cfCompareToChecked(aplngOutputKubun, P_CON_KBN_OUTPUT_PDF)) %>
-                        />PDF添付
-                </label>
-            </div>
-        </td>
-    </tr>
-        <% '''TODO ここまで削除 %>
         <% '''TODO ここから追加 id、name、ボタン押下時の処理やセレクトの中身はまだ%>
     <tr>
         <td class="cell_header" width="200px">
