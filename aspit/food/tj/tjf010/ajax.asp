@@ -3728,16 +3728,8 @@ Case G_CON_DEVICE_PC, G_CON_DEVICE_TABLET
                             <tr>
                                 <td>
                                     <table align="left">
-                                    <tr><td class="tdInfoHeader" nowrap>íºëóêÊñº</td></tr>
-                                    <tr><td class="tdInfoField"  nowrap>&nbsp;</td></tr>
-                                    </table>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <table align="left">
-                                    <tr><td class="tdInfoHeader" nowrap>íºëóîıçl</td></tr>
-                                    <tr><td class="tdInfoField"  nowrap>&nbsp;</td></tr>
+                                    <tr><td class="tdInfoHeader" nowrap>îıçl</td></tr>
+                                    <tr><td class="tdInfoField"  nowrap><%= cfSetSpace(CStr(apArrMeisaiData(P_CON_DENPYO_BIKOU, xIdx))) %></td></tr>
                                     </table>
                                 </td>
                             </tr>
@@ -3762,7 +3754,7 @@ Case G_CON_DEVICE_PC, G_CON_DEVICE_TABLET
                                 <td>
                                     <table align="left">
                                     <tr><td class="tdInfoHeader" nowrap>íºëóîıçl</td></tr>
-                                    <tr><td class="tdInfoField"  nowrap><%= CStr(apArrMeisaiData(P_CON_CHOKUSOU_BIKOU, xIdx)) %></td></tr>
+                                    <tr><td class="tdInfoField"  nowrap><%= cfSetSpace(CStr(apArrMeisaiData(P_CON_CHOKUSOU_BIKOU, xIdx))) %></td></tr>
                                     </table>
                                 </td>
                             </tr>
