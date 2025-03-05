@@ -1466,7 +1466,7 @@ Sub asCreateHtml_KigyoSettingSearch()
                             <% '設定権限区分が 仕入先の場合、セレクト表示 %>
                             <% Select Case CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN, 0)) %>
                             <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
-                            <select id="selShohizeiKeisanKubun" style="HEIGHT: 22px; WIDTH: 120px" onchange="asShohizeiKeisanKubunChange();">
+                            <select id="selShohizeiKeisanKubun" style="HEIGHT: 22px; WIDTH: 150px" onchange="asShohizeiKeisanKubunChange();">
                                 <option value="<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_CALC_KBN,0), P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO)) %>>企業請求単位</option>
                                 <option value="<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_TENPO) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_CALC_KBN,0), P_CON_SHOHIZEI_KEISAN_KUBUN_TENPO)) %>>店舗請求単位</option>
                                 <option value="<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_BUMON) %>" <% cwStr(cfCompareToSelected(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_CALC_KBN,0), P_CON_SHOHIZEI_KEISAN_KUBUN_BUMON)) %>>部門請求単位</option>
