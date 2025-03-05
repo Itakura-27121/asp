@@ -17,6 +17,7 @@ Response.Clear()
 '*              : Rev 17.4.17  掲示板メール修正対応 by 力久
 '************************************************************************
 Dim aplngUriageMailUpdateKbn  '0:登録, 1:更新, 2:削除
+Dim apblnExist_OutputPattern  '出力パターン存在チェック
 
     '--------------------------------------------------------
     ' セッションチェック
@@ -90,12 +91,18 @@ Function afMainTransLogic()
 '************************************************************************
     
     afMainTransLogic = False
+    apblnExist_OutputPattern = True
     
     Select Case aplngUriageMailUpdateKbn
     '--------------------------------------------------------
     ' 登録
     '--------------------------------------------------------
     Case P_CON_KBN_MASTER_INSERT
+
+        '『M_売上報告ﾒｰﾙﾊﾟﾀｰﾝ』の存在チェック
+        If Not afIsExist_OutputPattern() Then
+            Exit Function
+        End If
 
         '①『M_売上報告ﾒｰﾙ設定』の登録
         If Not afInsertTable_UriageMailSettei() Then
@@ -205,6 +212,55 @@ Function afDeleteTable_UriageMailSettei()
     Set xParameterList = Nothing
 
     afDeleteTable_UriageMailSettei = True
+    
+End Function
+
+Function afIsExist_OutputPattern()
+'************************************************************************
+'*  関数名      : Function afIsExist_OutputPattern
+'*  機能概要    : 『M_売上報告ﾒｰﾙﾊﾟﾀｰﾝ』の存在チェック
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 25.2.5  V2A9-1011 売上報告メールの機能追加（s-1302） 新規作成　by 川上
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+   
+    afIsExist_OutputPattern = False
+    
+    Set xParameterList = New ParameterList
+
+    'SQL文 
+    xSql = ""
+    xSql = xSql & "SELECT * FROM [M_売上報告ﾒｰﾙﾊﾟﾀｰﾝ] "
+    xSql = xSql & " WHERE [パターンCD] = ?"
+    Call xParameterList.AddInteger(apRequestDataMap.GetInt("selUriageMail_OutputPattern",0)) 
+
+    'SELECT実行
+    Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afIsExist_OutputPattern(kensakuAjax_uriageMailSetteiLayer_update.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        'OK
+    Case SQL_DATA_NONE
+        apblnExist_OutputPattern = False
+        Set xParameterList = Nothing
+        Exit Function
+    Case Else
+        'SQL_NG
+        If xDBResult.IsSystemRetryPossible() Then
+            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            apintResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    
+    Set xParameterList = Nothing
+
+    afIsExist_OutputPattern = True
     
 End Function
 
@@ -580,33 +636,39 @@ Sub asCreateJSON_Update()
 '*              : Rev 18.10.18 文言の改善・売上ポータルから利用できるよう修正等 by 末永
 '************************************************************************
     Dim xMessage
-    Select Case apintResultCode
-    Case G_CON_RESULT_CODE_SUCCESSFUL
-        Select Case aplngUriageMailUpdateKbn
-        Case P_CON_KBN_MASTER_INSERT
-            '"登録が終了しました。"
-            xMessage = "売上報告メール送信設定の登録が完了しました。"
-            xMessage = xMessage & "<BR>売上報告メールを受信するには、引き続き下記の設定を行ってください。"
-            xMessage = xMessage & "<BR>①「検索実行」ボタンを押す"
-            xMessage = xMessage & "<BR>②送信対象のメールアドレス欄で「売上報告メール」を選択し、「追加する」を押す"
-        Case P_CON_KBN_MASTER_UPDATE
-            '"更新が終了しました。"
-            xMessage = MSG_INF003
-        Case P_CON_KBN_MASTER_DELETE
-            '"削除が終了しました。"
-            xMessage = MSG_INF002
-        End Select
 
-    Case G_CON_RESULT_CODE_DUPLICATE
-        '"コード「{1}」は登録済みです。"
-        xMessage = Replace(Replace(MSG_ERR042, "{0}", ""), "{1}", apRequestDataMap.GetLng("lngPrototypeCode_Insert", 0))
-    Case G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-        '"処理がタイムアウトになりました。<br>時間をおいて再度実行してください。"
-        xMessage = MSG_ERR001
-    Case Else
-        '"サーバーエラーです。"
-        xMessage = MSG_ERR057
-    End Select
+    If apblnExist_OutputPattern Then
+        Select Case apintResultCode
+        Case G_CON_RESULT_CODE_SUCCESSFUL
+            Select Case aplngUriageMailUpdateKbn
+            Case P_CON_KBN_MASTER_INSERT
+                    '"登録が終了しました。"
+                    xMessage = "売上報告メール送信設定の登録が完了しました。"
+                    xMessage = xMessage & "<BR>売上報告メールを受信するには、引き続き下記の設定を行ってください。"
+                    xMessage = xMessage & "<BR>①「検索実行」ボタンを押す"
+                    xMessage = xMessage & "<BR>②送信対象のメールアドレス欄で「売上報告メール」を選択し、「追加する」を押す"
+            Case P_CON_KBN_MASTER_UPDATE
+                '"更新が終了しました。"
+                xMessage = MSG_INF003
+            Case P_CON_KBN_MASTER_DELETE
+                '"削除が終了しました。"
+                xMessage = MSG_INF002
+            End Select
+
+        Case G_CON_RESULT_CODE_DUPLICATE
+            '"コード「{1}」は登録済みです。"
+            xMessage = Replace(Replace(MSG_ERR042, "{0}", ""), "{1}", apRequestDataMap.GetLng("lngPrototypeCode_Insert", 0))
+        Case G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+            '"処理がタイムアウトになりました。<br>時間をおいて再度実行してください。"
+            xMessage = MSG_ERR001
+        Case Else
+            '"サーバーエラーです。"
+            xMessage = MSG_ERR057
+        End Select
+    Else
+        '"パターンコード「{1}」は、他のユーザによりデータが削除されています"
+        xMessage = Replace(Replace(MSG_ERR043, "{0}", "パターン"), "{1}", apRequestDataMap.GetInt("selUriageMail_OutputPattern",0))
+    End If
     
     Response.Clear()
     Response.ContentType = "text/html"

@@ -410,7 +410,6 @@ Dim xIdx_time
 			</div>
         </td>
     </tr>
-        <% '''TODO ここから追加 設定ボタン押下時の処理はまだ%>
     <tr>
         <td class="cell_header" width="200px">
             出力パターン
@@ -430,7 +429,6 @@ Dim xIdx_time
             </div>
         </td>
     </tr>
-        <% '''TODO ここまで追加 %>
     </table>
 	<div style="color:red;padding-top: 5px;">
         ※送信時点で送信対象となる売上情報が1件もない場合、メールは送信されません。
