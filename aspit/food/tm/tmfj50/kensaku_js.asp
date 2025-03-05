@@ -269,19 +269,19 @@ $(function(){
 		case "imgUriageMailSetteiLayer_Pattern_Setting": <%'『設定（出力パターン）』'%>
             <%'【TMFJ60_売上報告メールパターン設定】ポップアップ表示 '%>
             var jOption
-	    	jOption = ''
-	    	jOption = jOption + 'width = 1300'
-	    	jOption = jOption + ',height = 600'
-	    	jOption = jOption + ',left = 50'
-	    	jOption = jOption + ',top = 50'
-	    	jOption = jOption + ',menubar = no'
-		    jOption = jOption + ',toolbar = no'
-		    jOption = jOption + ',location = no'
-		    jOption = jOption + ',status = no'
-		    jOption = jOption + ',resizable = yes'
-		    jOption = jOption + ',scrollbars = no'
-		    SubWin = window.open('<%= LOAD_MAPPATH_2 %>/food/master/tmfj60?popup=1', null, jOption)
-		    break;
+            jOption = ''
+            jOption = jOption + 'width = 1300'
+            jOption = jOption + ',height = 600'
+            jOption = jOption + ',left = 50'
+            jOption = jOption + ',top = 50'
+            jOption = jOption + ',menubar = no'
+            jOption = jOption + ',toolbar = no'
+            jOption = jOption + ',location = no'
+            jOption = jOption + ',status = no'
+            jOption = jOption + ',resizable = yes'
+            jOption = jOption + ',scrollbars = no'
+            SubWin = window.open('<%= LOAD_MAPPATH_2 %>/food/master/tmfj60?popup=1', null, jOption)
+            break;
 
         }
         
