@@ -1180,3 +1180,51 @@ Function afGetShoninRoute()
     
 End Function    
 %>
+
+<%
+Function afCheckDownloadableShiiresaki()
+'************************************************************************
+'*  関数名      : Function afCheckDownloadableShiiresaki
+'*  機能概要    : 画面選択仕入先ダウンロード可否チェック
+'*  引数        : 無し
+'*  戻り値      : True:ダウンロード不可、False:ダウンロード可
+'*  備考        :
+'*  更新履歴    : Rev 25.3.5  V2A9-1126 請求書システムのFC対応(営業所出力パターン追加)（s-1376）by 戸田
+'************************************************************************
+
+    Dim xSql
+    Dim xParameterList
+    Dim xResultCode
+    Dim xShiiresakiCD
+    DIm rSelShiireList
+
+    afCheckDownloadableShiiresaki = True
+    
+    xShiiresakiCD = afGetSelShiireCode(rSelShiireList)
+
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & " SELECT * FROM " & LINK_SERVER_SEIKYU & "[M_請求書発行個別設定] WITH(NOLOCK)" 
+    xSql = xSql & " LEFT JOIN [M_企業仕入先]" 
+    xSql = xSql & " ON [M_企業仕入先].企業CD = [M_請求書発行個別設定].受取階層1CD AND [M_企業仕入先].仕入先CD = [M_請求書発行個別設定].階層1CD"            
+    xSql = xSql & " WHERE [M_企業仕入先].仕入先CD = ? "
+    xSql = xSql & "   AND  [M_企業仕入先].企業CD = ? "
+    xSql = xSql & "   AND NOT ( "
+    xSql = xSql & "   ([M_企業仕入先].消費税計算区分= 0 AND [M_請求書発行個別設定].請求書出力ﾊﾟﾀｰﾝ IN ('D', 'G', 'J'))"
+    xSql = xSql & "   OR  ([M_企業仕入先].消費税計算区分= 4 AND AND ([M_請求書発行個別設定].請求書出力ﾊﾟﾀｰﾝ IN ('J', 'K', 'L'))))"
+    Call xParameterList.AddNumeric(Session(xShiiresakiCD),8,0)   '仕入先CD  
+    Call xParameterList.AddNumeric(Session("wk_ComCd"),8,0)   '企業CD
+    
+    xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, apSyoninRoute_Setting, "afCheckDownloadableShiiresaki(download_Control.asp)", P_CON_LOG_NAME, apblnDegugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+    afCheckDownloadableShiiresaki = False
+    Case Else
+        'SQL_NG
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+End Function    
+%>

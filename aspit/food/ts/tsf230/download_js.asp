@@ -8,6 +8,7 @@
 '*                : Rev 19.11.28 No.26 会計連携ダウンロードタイムアウトエラーの改善（s-1011） by 松尾
 '*                : Rev 22.5.26 V2A9-300 ファームバンキング対応（s-1133） by 川上
 '*                : Rev 24.4.19  V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 鶴丸
+'*                : Rev 25.3.5  V2A9-1126 請求書システムのFC対応(営業所出力パターン追加)（s-1376）by 戸田  
 '************************************************************************
 %>
 
@@ -21,6 +22,7 @@ Sub asCreateDLJyokenJavascript()
 '*            : Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
 '*            : Rev 19.11.28 No.26 会計連携ダウンロードタイムアウトエラーの改善（s-1011） by 松尾
 '*            : Rev 24.4.19  V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 鶴丸
+'*            : Rev 25.3.5  V2A9-1126 請求書システムのFC対応(営業所出力パターン追加)（s-1376）by 戸田  
 '************************************************************************
     
     'エラー発生時はJavascriptを読み込まない
@@ -561,6 +563,15 @@ Sub asCreateDLJyokenJavascript()
             alert("仕入先を選択してください。");
             return false;
         }
+
+        // 『仕入先チェック(ダウンロード可否)』
+        if (apResultDLPatternInfo.intShiiresakiFlg == "1" && $("#idShiiresakiSelector").size() == 1 ) {
+            <% if ( afCheckDownloadableShiiresaki() ) Then %>
+                alert("この仕入先のデータはダウンロードできません。");
+                return false;
+            <% End If %>       
+        }
+
         <% If apSelFCFlg = 0 Then %>
             <% If Right(Session("PROCID"), 1) = "1" Then %>
         // 『FC企業チェック』
