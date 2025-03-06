@@ -62,6 +62,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 23.8.8  【保守対応】V2A9-872 発注入力　タイムアウトエラー（help-9959） by 松尾
 '*              : Rev 23.11.7  V2A9-450 レスポンス向上対応 第2フェーズ（s-1208） by 阿部
 '*              : Rev 25.1.20   V2A9-1183 発注入力（発注支援）検索エラーレスポンス対応 (help-13160) by tamura
+'*              : Rev 24.03.06 V2A9-1207 部門違い発注データの再発生 (help-13428) by 廣瀬
 '************************************************************************
 	'■変数宣言
 	Dim apProcessingResult	                                    '処理結果(P_CON_AJAX_RESULT_～～が格納される)
@@ -221,6 +222,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 17.4.24  No.17_010 【タイムアウト・内部エラー改善①、③】パラメータチェックを追加 by 吉村
 '*              : Rev 18.5.9  【保守対応】発注分類リスト取得失敗時の不具合修正（help-2335） by 末永
+'*              : Rev 24.03.06 V2A9-1207 部門違い発注データの再発生 (help-13428) by 廣瀬
 '************************************************************************
 Sub asMain()
     Dim xintShoriMode
@@ -265,6 +267,7 @@ Sub asMain()
 	    'アクションログ出力(検索開始)
         Call asPutUserActionLog_Search_Start(Request("intShoriMode") _
                                             ,Request("intMeisai_MaxCount") _
+                                            ,Request("intBumonCD") _
                                             ,Request("intHatchuBunruiCD") _
                                             ,Request("lngShiiresakiCD") _
                                             ,Request("intHaisoPatternCD") _
