@@ -15,6 +15,7 @@ Response.Clear()
 '*  備考        : 
 '*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
 '*              : Rev 17.4.17  掲示板メール修正対応 by 力久
+'*              : Rev 25.2.5  V2A9-1011 売上報告メールの機能追加（s-1302） by 川上
 '************************************************************************
 Dim aplngUriageMailUpdateKbn  '0:登録, 1:更新, 2:削除
 Dim apblnExist_OutputPattern  '出力パターン存在チェック
@@ -68,7 +69,14 @@ Sub asAjaxMain()
 '*  備考        : 
 '*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
 '************************************************************************
+
+    apblnExist_OutputPattern = True
     
+    '『M_売上報告ﾒｰﾙﾊﾟﾀｰﾝ』の存在チェック
+    If Not afIsExist_OutputPattern() Then
+        Exit Sub
+    End If
+
     'トランザクション主処理
     objConn.BeginTrans
     If afMainTransLogic() Then
@@ -91,18 +99,12 @@ Function afMainTransLogic()
 '************************************************************************
     
     afMainTransLogic = False
-    apblnExist_OutputPattern = True
     
     Select Case aplngUriageMailUpdateKbn
     '--------------------------------------------------------
     ' 登録
     '--------------------------------------------------------
     Case P_CON_KBN_MASTER_INSERT
-
-        '『M_売上報告ﾒｰﾙﾊﾟﾀｰﾝ』の存在チェック
-        If Not afIsExist_OutputPattern() Then
-            Exit Function
-        End If
 
         '①『M_売上報告ﾒｰﾙ設定』の登録
         If Not afInsertTable_UriageMailSettei() Then
