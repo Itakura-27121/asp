@@ -104,19 +104,6 @@ function afKaijyoImg1(){
 function afKaijyoImg2(){
 	imgKaijyo.src="../images/kaijyo.gif";
 }
-function asDisableButton(){
-	//コマンドボタンを非活性にする
-	imgKensaku.parentNode.style.pointerEvents="none";
-	imgKensaku.src="../images/kensakukaishi_disable.gif"
-	imgExec.parentNode.style.pointerEvents="none";
-	imgExec.src="../images/jikko_disable.gif";
-	imgDelete.parentNode.style.pointerEvents="none";
-	imgDelete.src="../images/delete_disable.gif";
-	imgKakutei.parentNode.style.pointerEvents="none";
-	imgKakutei.src = "../images/kakutei_disable.gif";
-	imgWebkakutei.parentNode.style.pointerEvents="none";
-	imgWebkakutei.src="../images/webkakutei_disable.gif";
-}
 
 //表示件数セット
 function asSetCookie(jKensu)
@@ -145,6 +132,20 @@ function afCommandOK(){
 	imgWebkakutei.src="../images/webkakutei_disable.gif";
 }
 
+//コマンドボタンの非活性処理
+function asDisableCommand(){
+	imgKensaku.parentNode.style.pointerEvents="none";
+	imgKensaku.src="../images/kensakukaishi_disable.gif"
+	imgExec.parentNode.style.pointerEvents="none";
+	imgExec.src="../images/jikko_disable.gif";
+	imgDelete.parentNode.style.pointerEvents="none";
+	imgDelete.src="../images/delete_disable.gif";
+	imgKakutei.parentNode.style.pointerEvents="none";
+	imgKakutei.src = "../images/kakutei_disable.gif";
+	imgWebkakutei.parentNode.style.pointerEvents="none";
+	imgWebkakutei.src="../images/webkakutei_disable.gif";
+}
+
 // 【検索】押下処理
 function ajSearch(){
 	if(Number(parent.fraSearch.frmSearch.txtCdF.value) != parent.fraSearch.frmSearch.txtCdF.value){
@@ -161,7 +162,7 @@ function ajSearch(){
 	<% csNumcompare "parent.fraSearch.frmSearch.txtCdF","parent.fraSearch.frmSearch.txtCdT" %>
 
 	//コマンドボタンを非活性にする
-	asDisableButton();
+	asDisableCommand();
 
 	asSetCookie(parent.fraSearch.frmSearch.selHyoujiKensuList.value);
 	parent.fraSearch.frmSearch.submit();
@@ -170,7 +171,7 @@ function ajSearch(){
 // 【実行】押下処理
 function ajSubmit(){
 	//コマンドボタンを非活性にする
-	asDisableButton();
+	asDisableCommand();
 
 	parent.fraList.frmIchiran.hidPhase.value=2;
 	parent.fraList.frmIchiran.submit();
@@ -182,7 +183,7 @@ function ajKakutei(){
 		return;
 	}
 	//コマンドボタンを非活性にする
-	asDisableButton();
+	asDisableCommand();
 
 	document.frmCommand.hidKakuteiPhase.value = 9;
 	if (parent.fraSearch.frmSearch.rdoSeikyu[0].checked == true) {
@@ -202,7 +203,7 @@ function ajWEBKakutei(){
 		return;
 	}
 	//コマンドボタンを非活性にする
-	asDisableButton();
+	asDisableCommand();
 
 	parent.fraList.frmIchiran.hidPhase.value=7;
 	parent.fraList.frmIchiran.submit();
@@ -213,7 +214,7 @@ function ajDelete(){
 		return;
 	}
 	//コマンドボタンを非活性にする
-	asDisableButton();
+	asDisableCommand();
 
 	parent.fraList.frmIchiran.hidPhase.value=5;
 	parent.fraList.frmIchiran.submit();
