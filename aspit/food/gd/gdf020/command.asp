@@ -104,6 +104,19 @@ function afKaijyoImg1(){
 function afKaijyoImg2(){
 	imgKaijyo.src="../images/kaijyo.gif";
 }
+function asDisableButton(){
+	//コマンドボタンを非活性にする
+	imgKensaku.parentNode.style.pointerEvents="none";
+	imgKensaku.src="../images/kensakukaishi_disable.gif"
+	imgExec.parentNode.style.pointerEvents="none";
+	imgExec.src="../images/jikko_disable.gif";
+	imgDelete.parentNode.style.pointerEvents="none";
+	imgDelete.src="../images/delete_disable.gif";
+	imgKakutei.parentNode.style.pointerEvents="none";
+	imgKakutei.src = "../images/kakutei_disable.gif";
+	imgWebkakutei.parentNode.style.pointerEvents="none";
+	imgWebkakutei.src="../images/webkakutei_disable.gif";
+}
 
 //表示件数セット
 function asSetCookie(jKensu)
@@ -119,6 +132,7 @@ function askEnd(){
 
 // 処理終了・中止時処理(kakutei.aspから呼び出し)
 function afCommandOK(){
+	//コマンドボタンを初期表示時と同じ活性状態にする
 	imgKensaku.parentNode.style.pointerEvents="auto";
 	imgKensaku.src="../images/kensakukaishi.gif";
 	imgExec.parentNode.style.pointerEvents="none";
@@ -145,18 +159,10 @@ function ajSearch(){
 	}
 	// コード -- 大小チェック
 	<% csNumcompare "parent.fraSearch.frmSearch.txtCdF","parent.fraSearch.frmSearch.txtCdT" %>
+
 	//コマンドボタンを非活性にする
-	imgKensaku.parentNode.style.pointerEvents="none";
-	imgKensaku.src="../images/kensakukaishi_disable.gif"
-	imgExec.parentNode.style.pointerEvents="none";
-	imgExec.src="../images/jikko_disable.gif";
-	imgDelete.parentNode.style.pointerEvents="none";
-	imgDelete.src="../images/delete_disable.gif";
-	imgKakutei.parentNode.style.pointerEvents="none";
-	imgKakutei.src = "../images/kakutei_disable.gif";
-	imgWebkakutei.parentNode.style.pointerEvents="none";
-	imgWebkakutei.src="../images/webkakutei_disable.gif";
-	
+	asDisableButton();
+
 	asSetCookie(parent.fraSearch.frmSearch.selHyoujiKensuList.value);
 	parent.fraSearch.frmSearch.submit();
 }
@@ -164,16 +170,7 @@ function ajSearch(){
 // 【実行】押下処理
 function ajSubmit(){
 	//コマンドボタンを非活性にする
-	imgKensaku.parentNode.style.pointerEvents="none";
-	imgKensaku.src="../images/kensakukaishi_disable.gif";
-	imgExec.parentNode.style.pointerEvents="none";
-	imgExec.src="../images/jikko_disable.gif";
-	imgDelete.parentNode.style.pointerEvents="none";
-	imgDelete.src="../images/delete_disable.gif";
-	imgKakutei.parentNode.style.pointerEvents="none";
-	imgKakutei.src = "../images/kakutei_disable.gif";
-	imgWebkakutei.parentNode.style.pointerEvents="none";
-	imgWebkakutei.src="../images/webkakutei_disable.gif";
+	asDisableButton();
 
 	parent.fraList.frmIchiran.hidPhase.value=2;
 	parent.fraList.frmIchiran.submit();
@@ -185,16 +182,7 @@ function ajKakutei(){
 		return;
 	}
 	//コマンドボタンを非活性にする
-	imgKensaku.parentNode.style.pointerEvents="none";
-	imgKensaku.src="../images/kensakukaishi_disable.gif"
-	imgExec.parentNode.style.pointerEvents="none";
-	imgExec.src="../images/jikko_disable.gif";
-	imgDelete.parentNode.style.pointerEvents="none";
-	imgDelete.src="../images/delete_disable.gif";
-	imgKakutei.parentNode.style.pointerEvents="none";
-	imgKakutei.src="../images/kakutei_disable.gif";
-	imgWebkakutei.parentNode.style.pointerEvents="none";
-	imgWebkakutei.src="../images/webkakutei_disable.gif";
+	asDisableButton();
 
 	document.frmCommand.hidKakuteiPhase.value = 9;
 	if (parent.fraSearch.frmSearch.rdoSeikyu[0].checked == true) {
@@ -214,16 +202,7 @@ function ajWEBKakutei(){
 		return;
 	}
 	//コマンドボタンを非活性にする
-	imgKensaku.parentNode.style.pointerEvents="none";
-	imgKensaku.src="../images/kensakukaishi_disable.gif"
-	imgExec.parentNode.style.pointerEvents="none";
-	imgExec.src="../images/jikko_disable.gif";
-	imgDelete.parentNode.style.pointerEvents="none";
-	imgDelete.src="../images/delete_disable.gif";
-	imgKakutei.parentNode.style.pointerEvents="none";
-	imgKakutei.src = "../images/kakutei_disable.gif";
-	imgWebkakutei.parentNode.style.pointerEvents="none";
-	imgWebkakutei.src="../images/webkakutei_disable.gif";
+	asDisableButton();
 
 	parent.fraList.frmIchiran.hidPhase.value=7;
 	parent.fraList.frmIchiran.submit();
@@ -234,16 +213,7 @@ function ajDelete(){
 		return;
 	}
 	//コマンドボタンを非活性にする
-	imgKensaku.parentNode.style.pointerEvents="none";
-	imgKensaku.src="../images/kensakukaishi_disable.gif";
-	imgExec.parentNode.style.pointerEvents="none";
-	imgExec.src="../images/jikko_disable.gif";
-	imgDelete.parentNode.style.pointerEvents="none";
-	imgDelete.src="../images/delete_disable.gif";
-	imgKakutei.parentNode.style.pointerEvents="none";
-	imgKakutei.src = "../images/kakutei_disable.gif";
-	imgWebkakutei.parentNode.style.pointerEvents="none";
-	imgWebkakutei.src="../images/webkakutei_disable.gif";
+	asDisableButton();
 
 	parent.fraList.frmIchiran.hidPhase.value=5;
 	parent.fraList.frmIchiran.submit();
