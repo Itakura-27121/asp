@@ -38,6 +38,7 @@
 '*                  : Rev 23.12.7  V2A9-98  食の安心情報サービス　リニューアル（s-1162） by 松尾
 '*                  : Rev 24.2.6  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
 '*                  : Rev 25.1.28 V2A9-1181 WEB発行確定時に送信されるメールの文言変更の件（s-1401） by 鈴木隆士
+'*                  : Rev 25.3.6   V2A9-1206 請求書WEB確定通知メールについての対応(help-13259) by 川村
 '************************************************************************
 %>
 
@@ -68,19 +69,11 @@ function asWindowClose()
 function ajCommandOk()
 {
 	parent.fraCommand.location.href="command.asp?hidCommandPhase=1";
-	parent.fraCommand.imgKensaku.disabled=false;
-	parent.fraCommand.imgKensaku.src="../images/kensakukaishi.gif"
-	parent.fraCommand.imgExec.disabled=false;
-	parent.fraCommand.imgExec.src="../images/jikko.gif"
 }
 
 function ajCommandNo()
 {
 	parent.fraCommand.location.href="command.asp";
-	parent.fraCommand.imgKensaku.disabled=true;
-	parent.fraCommand.imgKensaku.src="../images/kensakukaishi_disble.gif"
-	parent.fraCommand.imgExec.disabled=true;
-	parent.fraCommand.imgExec.src="../images/jikko_disble.gif"
 }
 
 //-->
