@@ -13,7 +13,7 @@
         &nbsp;&nbsp;&nbsp;・・・各部門ごとの小計を表示します。<br>
 		&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;店舗小計表示が選択されている場合のみ選択可能です。<br><br>
         &nbsp;・営業所小計表示<br>
-        &nbsp;&nbsp;&nbsp;・・・各営業所ごとの小計を表示します。<br>
+        &nbsp;&nbsp;&nbsp;・・・各営業所ごとの小計を表示します。<br><br>
         &nbsp;・伝票小計表示<br>
         &nbsp;&nbsp;&nbsp;・・・各伝票ごとの小計を表示します。<br>
     </div>
