@@ -580,9 +580,11 @@ function asChangeGokeiSum() {
             //＜企業単位/店舗単位⇒活性　営業所単位⇒非活性＞
             $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_KIGYO) %>").prop("disabled", false);
             $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_TENPO) %>").prop("disabled", false);
+            $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_BUMON) %>").prop("disabled", false);
             $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_EIGYOUSYO) %>").prop("disabled", true);
             $("#lblKaiPage_<% cwStr(P_CON_GOKEI_SUM_KIGYO) %>").css("color","black");
             $("#lblKaiPage_<% cwStr(P_CON_GOKEI_SUM_TENPO) %>").css("color","black");
+            $("#lblKaiPage_<% cwStr(P_CON_GOKEI_SUM_BUMON) %>").css("color","black");
             $("#lblKaiPage_<% cwStr(P_CON_GOKEI_SUM_EIGYOUSYO) %>").css("color","gray");
 
             //＜営業所単位⇒非活性＞（営業所がチェックされてるときは、企業にチェックする）
@@ -599,9 +601,11 @@ function asChangeGokeiSum() {
             ////＜企業単位/営業所単位⇒非活性　店舗単位⇒活性＞
             $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_KIGYO) %>").prop("disabled", true);
             $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_TENPO) %>").prop("disabled", false);
+            $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_BUMON) %>").prop("disabled", false);
             $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_EIGYOUSYO) %>").prop("disabled", true);
             $("#lblKaiPage_<% cwStr(P_CON_GOKEI_SUM_KIGYO) %>").css("color","gray");
             $("#lblKaiPage_<% cwStr(P_CON_GOKEI_SUM_TENPO) %>").css("color","black");
+            $("#lblKaiPage_<% cwStr(P_CON_GOKEI_SUM_BUMON) %>").css("color","black");
             $("#lblKaiPage_<% cwStr(P_CON_GOKEI_SUM_EIGYOUSYO) %>").css("color","gray");
             
             
@@ -625,9 +629,11 @@ function asChangeGokeiSum() {
             ////＜企業単位/店舗単位/営業所単位⇒非活性＞
             $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_KIGYO) %>").prop("disabled", true);
             $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_TENPO) %>").prop("disabled", true);
+            $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_BUMON) %>").prop("disabled", false);
             $("#lngKaiPage_<% cwStr(P_CON_GOKEI_SUM_EIGYOUSYO) %>").prop("disabled", true);
             $("#lblKaiPage_<% cwStr(P_CON_GOKEI_SUM_KIGYO) %>").css("color","gray");
             $("#lblKaiPage_<% cwStr(P_CON_GOKEI_SUM_TENPO) %>").css("color","gray");
+            $("#lblKaiPage_<% cwStr(P_CON_GOKEI_SUM_BUMON) %>").css("color","black");
             $("#lblKaiPage_<% cwStr(P_CON_GOKEI_SUM_EIGYOUSYO) %>").css("color","gray");
             
             //部門にチェックする
@@ -677,9 +683,11 @@ function asChangeKaipage() {
             //----------企業単位----------
 
             //【明細出力内容】
-            //＜店舗合計⇒活性＞
+            //＜店舗/部門合計⇒活性＞
             $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_TENPOSUM) %>").prop("disabled", false);
             $("#lblMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_TENPOSUM) %>").css("color","black");
+            $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_BUMONSUM) %>").prop("disabled", false);
+            $("#lblMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_BUMONSUM) %>").css("color","black");
             //＜営業所合計⇒非活性＞
             $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>").prop("disabled", true);
             $("#lblMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>").css("color","gray");
@@ -691,9 +699,11 @@ function asChangeKaipage() {
             //----------店舗単位----------
 
             //【明細出力内容】
-            //＜店舗合計⇒活性＞
+            //＜店舗/部門合計⇒活性＞
             $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_TENPOSUM) %>").prop("disabled", false);
             $("#lblMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_TENPOSUM) %>").css("color","black");
+            $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_BUMONSUM) %>").prop("disabled", false);
+            $("#lblMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_BUMONSUM) %>").css("color","black");
             //＜営業所合計⇒非活性＞
             $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>").prop("disabled", true);
             $("#lblMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>").css("color","gray");
@@ -718,6 +728,7 @@ function asChangeKaipage() {
 
             //＜それ以外⇒活性＞
             $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_BUMONSUM) %>").prop("disabled", false);
+            $("#lblMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_BUMONSUM) %>").css("color","black");
             $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_DENPYOSUM) %>").prop("disabled", false);
             $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_DENPYO) %>").prop("disabled", false);
 
