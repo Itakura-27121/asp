@@ -21,6 +21,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 22.2.1   No.247 ASPIT”­’”ƒŠ|E‹Î‘ÓEƒVƒtƒg‹@”\‚Ìƒ}ƒ‹ƒ`ƒuƒ‰ƒEƒU‘Î‰ži—Dæ“xF‚jis-1114jENo21&23 by ‹g‘º
 '*              : Rev 22.4.7   No.321 ”­’Žx‰‡‹@”\‚Ì‹­‰»is-1149j by ìã
 '*              : Rev 23.3.3   V2A9-447 ”­’Žx‰‡ƒVƒXƒeƒ€‚É‚¨‚¯‚é”­’“ü—ÍŽ©“®XV‹@”\is-1204j by ‹g‘º
+'*              : Rev 25.3.10  V2A9-1201 •s³”­’ƒf[ƒ^‚Ì§Œä‚ÌŒ (s-1409) by ‹g‘º
 '************************************************************************
 
 'y‰æ–Ê•ÊŒÅ—Lî•ñ‚ÌSpecificInfoƒIƒuƒWƒFƒNƒgz
@@ -126,6 +127,7 @@ Const P_CON_AJAX_RESULT_ORDERBOOK_INSERT_FAILED             =  8    'ƒI[ƒ_[ƒuƒ
 Const P_CON_AJAX_RESULT_ORDERBOOK_DELETE_FAILED             =  9    'ƒI[ƒ_[ƒuƒbƒNíœŽ¸”s
 Const P_CON_AJAX_RESULT_SEARCH_PARAMETER_SHORTNESS          =  10   'ƒpƒ‰ƒ[ƒ^•s‘«
 Const P_CON_AJAX_RESULT_BUMON_HACCHUBUNRUI_NONE             =  11   '•”–å-”­’•ª—Þ Ý’è–³‚µ
+Const P_CON_AJAX_RESULT_BUMON_IS_REQUIRED                   =  12   '•”–å‚ÌŽw’è‚ª•K{
 'y”’lÝ’èz
 'Ajaxƒ^ƒCƒ€ƒAƒEƒg(msec)
 Const P_CON_AJAX_TIMEOUT = 150000
