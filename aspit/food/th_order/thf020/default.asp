@@ -1,7 +1,7 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
 
-<!-- Rev 25.3.6 default.asp -->
+<!-- Rev 25.3.10 default.asp -->
 
 <%
 Response.Charset = "Shift_JIS"
@@ -59,6 +59,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 24.06.17 V2A9-856 iOS17・Android13対応 by メーダーヴィ
 '*              : Rev 25.1.20  V2A9-1183 発注入力（発注支援）検索エラーレスポンス対応 (help-13160) by tamura
 '*              : Rev 24.03.06 V2A9-1207 部門違い発注データの再発生 (help-13428) by 廣瀬
+'*              : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
 '************************************************************************
 
 %>
