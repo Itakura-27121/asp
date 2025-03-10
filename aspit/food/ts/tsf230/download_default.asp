@@ -68,7 +68,7 @@ Dim apintSeikyuTyusyutsuDispFlg'--- 請求書ｼｽﾃﾑ承認済ﾃﾞｰﾀ抽出表示ﾌﾗｸﾞ= 1 のダウン
 Dim apintModuleUserKigyoDispFlg'--- 請求書発行システムのモジュールを利用するユーザが存在する企業のユーザ
 
 Dim apintPatternFlg			'--- 検索条件上書きフラグ
-
+Dim aparr_ShiiresakiList()    '--- ダウンロードNGの仕入先リストが格納される
 	'共通初期処理を実行
 	Call asDownLoadInitialProcess()
 	
@@ -278,8 +278,14 @@ Sub asDownLoadInitialProcess()
             If Not afGetShoninRoute() Then
                 Call cfCloseDatabase
                 Exit Sub
-            End If
-			
+            End If         
+
+            'ダウンロードできない抽出条件の仕入先リストを抽出
+	        If Not afNotDownloadableShiiresakiList() Then
+    		    Call cfCloseDatabase
+				Exit Sub
+			End If
+
 		Case 1	'ダウンロード画面表示時
 			
 			
@@ -300,7 +306,7 @@ Sub asDownLoadInitialProcess()
 				Call cfCloseDatabase
 				Exit Sub
 			End If
-			
+
 	End Select
 
 	Call csMonitorLog("download_Control.asp		", "END")
