@@ -1287,7 +1287,6 @@ Sub asCreateHacchuNouhinSqlByWorkTable(ByRef rSql, ByRef rParameterList)
     rSql = rSql & "             LEFT JOIN S_ﾄｰﾎｰ発注伝票付加情報HF WITH(NOLOCK) "
     rSql = rSql & "               ON S_入出荷予定伝票HF.企業CD = S_ﾄｰﾎｰ発注伝票付加情報HF.企業CD "
     rSql = rSql & "               AND S_入出荷予定伝票HF.企業伝票番号 = S_ﾄｰﾎｰ発注伝票付加情報HF.企業伝票番号 "
-
     rSql = rSql & "           WHERE "
     rSql = rSql & "             S_入出荷予定伝票HF.出荷確定フラグ = 0 "
     rSql = rSql & "         ) 出荷未確定明細 "
