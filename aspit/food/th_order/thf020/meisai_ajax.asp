@@ -467,7 +467,7 @@ Dim xResultCode
     Select Case xResultCode
     Case SQL_SUCCESS
         '不正
-        apProcessingResult = P_CON_AJAX_RESULT_BUMON_IS_REQUIRED
+        apProcessingResult = G_CON_RESULT_CODE_NG
         Call asErrorLogForParameterShortness("afValidateExistsBumon(meisai_ajax.asp)", "部門の指定は必須です。", apstrLogName)
     Case SQL_DATA_NONE
         'ＯＫ
@@ -508,9 +508,7 @@ Dim xResultCode
     xSql = xSql & " AND EXISTS "
     xSql = xSql & "(SELECT * FROM [M_発注ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
     xSql = xSql & " WHERE [M_発注ｺﾝﾄﾛｰﾙ].[企業CD] = [M_部門発注分類選択].[企業CD]"
-    xSql = xSql & " AND [M_発注ｺﾝﾄﾛｰﾙ].[発注分類表示内容_選択なし] = 0"
     xSql = xSql & " AND [M_発注ｺﾝﾄﾛｰﾙ].[発注分類表示制御使用ﾌﾗｸﾞ_部門] = 1"
-    xSql = xSql & " AND [M_発注ｺﾝﾄﾛｰﾙ].[表示検索項目_発注分類] = 1"
     xSql = xSql & ")"
     Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
     Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0) '店舗CD

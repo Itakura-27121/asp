@@ -26,7 +26,6 @@ Sub asCreateJavascriptHtml_Meisai()
 '*              : Rev 21.12.17  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '*              : Rev 22.4.7   No.321 発注支援機能の強化（s-1149） by 川上
 '*              : Rev 23.3.3   V2A9-447 発注支援システムにおける発注入力自動更新機能（s-1204） by 吉村
-'*              : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
 '************************************************************************
 Dim xIdx
 
@@ -792,7 +791,6 @@ function asChangeHatchuSupportDisplay() {
 '*              : Rev 21.9.3   連携項目追加 by 鈴木
 '*              : Rev 21.12.17  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '*              : Rev 23.3.3   V2A9-447 発注支援システムにおける発注入力自動更新機能（s-1204） by 吉村
-'*              : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
 '************************************************************************
 %>
 function asMeisaiSearch(vShoriMode) {
@@ -952,10 +950,6 @@ function asMeisaiSearch(vShoriMode) {
                 case '<%=P_CON_AJAX_RESULT_BUMON_HACCHUBUNRUI_NONE %>':          // 部門-発注分類選択妥当性エラー
                     $("#hidKensakuMode").val(1);
                     afShowMessage('<%= MSG_ERR062 %>');
-                    break;
-                case '<%=P_CON_AJAX_RESULT_BUMON_IS_REQUIRED %>':                   // 部門の指定が必須
-                    $("#hidKensakuMode").val(1);
-                    afShowMessage('部門が選択されていません。<br />発注条件設定からやり直してください。');
                     break;
                 default:	                                                        // 正常終了
 
