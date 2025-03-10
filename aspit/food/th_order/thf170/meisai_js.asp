@@ -11,6 +11,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*  備考        : 
 '*  更新履歴    : Rev 14. 5.14 新規作成 by安田
 '*              : Rev 14. 9. 9 商品情報表示レイヤの共通処理化 by 末永
+'*              : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -627,6 +628,12 @@ function asMeisaiSearch_CallBack(text, status) {
 		case <%=P_CON_AJAX_RESULT_SEARCH_MAX_COUNT_OVER %>:	            // 最大表示件数オーバー
 			afShowMessage('<%= Replace(MSG_INF024,"{0}",apMaxDisplayCount) %>');
 			break;
+        case <%=G_CON_RESULT_CODE_NG %>:                                // エラー
+            afShowMessage("<%= MSG_ERR057%>");
+            break;
+        case <%=P_CON_AJAX_RESULT_BUMON_HACCHUBUNRUI_NONE %>:           // 部門-発注分類選択妥当性エラー
+            afShowMessage("<%= MSG_ERR062%>");
+            break;
 		case <% = G_CON_RESULT_CODE_SUCCESSFUL %>:
 			<%'明細Div・コマンドボタンを表示 '%>
 			$("#divMeisai").show();
