@@ -16,6 +16,7 @@ Response.Clear()
 '*  更新履歴    : Rev 16.5.20 新規作成 by 力久
 '*              : Rev 17.5.25 備考登録内容によりキー違反になる不具合対応 by 力久
 '*			    : Rev 23.5.11 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*			    : Rev 25.3.7  V2A9-1092 トーホー様買掛案件の追加対応（3次）（s-1353）by メーダーヴィ
 '************************************************************************
     Dim agOutputCheckFlg
 
@@ -312,7 +313,7 @@ Function afInsertWork_MeisaiSearch()
     xSql = xSql & "   , M_仕入先.仕入先略称 "
     xSql = xSql & "   , IsNull(M_店舗.店舗名称, '') "
     xSql = xSql & "   , 検索一覧.明細行数 "
-    xSql = xSql & "   , 検索一覧.合計金額 "
+    xSql = xSql & "   , IsNull(検索一覧.合計金額, 0) "
     xSql = xSql & "   , 検索一覧.備考 "
     xSql = xSql & "   , 検索一覧.発注未締ﾌﾗｸﾞ "
     xSql = xSql & "   , 検索一覧.出力指定ﾌﾗｸﾞ "

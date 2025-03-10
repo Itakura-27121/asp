@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 18.2.8 y•ÛŽç‘Î‰žz•¡”‚Ì”­’ŽÒ‚ª‘¶Ý‚·‚éê‡‚Ì“`•[•s‹ï‡C³ihelp-1711j by ––‰i
 '*			    : Rev 19.7.9    ŒyŒ¸Å—¦‘Î‰ž(s-57)‚Ì‚½‚ßˆ—‚ð’Ç‰Á by ¬ì
 '*			    : Rev 23.5.11 V2A9-488ƒg[ƒz[—l”ƒŠ|ƒVƒXƒeƒ€i1ŽŸƒtƒF[ƒYjis-1190j by ’†ŠÔ
+'*			    : Rev 25.3.7  V2A9-1092 ƒg[ƒz[—l”ƒŠ|ˆÄŒ‚Ì’Ç‰Á‘Î‰ži3ŽŸjis-1353jby ƒ[ƒ_[ƒ”ƒB
 '************************************************************************
 
 Function afGetMessage(ByVal vErrorCode)
@@ -613,7 +614,7 @@ Sub asCreateHacchuNouhinSql(ByVal vMode, ByRef rSql, ByRef rParameterList)
     rSql = rSql & "         , IsNull(S_“üo‰×—\’è“`•[»ÌÞMF.”­’‘Œ“”[•i‘”Ô†,  0) AS ”­’‘Œ“”[•i‘”Ô† "
     rSql = rSql & "         , S_“üo‰×—\’è“`•[MF.s”Ô† "
     rSql = rSql & "         , S_“üo‰×—\’è“`•[MF.“X•ÜŽd“ü‹àŠz "
-    rSql = rSql & "         , IsNull(S_Žd“ü“`•[HF.”õl, '') AS ”õl "
+    rSql = rSql & "         , IsNull(S_Žd“ü“`•[HF.”õl, ISNULL( S_Ä°Î°”­’“`•[•t‰Áî•ñHF.“`•[”õl, '')) AS ”õl "
     rSql = rSql & "         , CASE WHEN S_“üo‰×—\’è“`•[HF.“`•[‹æ•ª = 1 THEN S_“üo‰×—\’è“`•[MF.“X•ÜŽd“ü‹àŠz * -1 ELSE S_“üo‰×—\’è“`•[MF.“X•ÜŽd“ü‹àŠz END AS ‡Œv‹àŠzŒ³ "
 
     '’ •[—pSelect‹å
@@ -643,6 +644,9 @@ Sub asCreateHacchuNouhinSql(ByVal vMode, ByRef rSql, ByRef rParameterList)
     rSql = rSql & "         LEFT JOIN S_Žd“ü“`•[HF WITH(NOLOCK) "
     rSql = rSql & "           ON S_“üo‰×—\’è“`•[HF.Šé‹ÆCD = S_Žd“ü“`•[HF.Šé‹ÆCD "
     rSql = rSql & "           AND S_“üo‰×—\’è“`•[HF.Šé‹Æ“`•[”Ô† = S_Žd“ü“`•[HF.Šé‹Æ“`•[”Ô† "
+    rSql = rSql & "         LEFT JOIN S_Ä°Î°”­’“`•[•t‰Áî•ñHF WITH(NOLOCK) "
+    rSql = rSql & "           ON S_“üo‰×—\’è“`•[HF.Šé‹ÆCD = S_Ä°Î°”­’“`•[•t‰Áî•ñHF.Šé‹ÆCD "
+    rSql = rSql & "           AND S_“üo‰×—\’è“`•[HF.Šé‹Æ“`•[”Ô† = S_Ä°Î°”­’“`•[•t‰Áî•ñHF.Šé‹Æ“`•[”Ô† "
     rSql = rSql & "         LEFT JOIN M_”­’ºÝÄÛ°Ù WITH(NOLOCK) "
     rSql = rSql & "           ON S_“üo‰×—\’è“`•[HF.Šé‹ÆCD = M_”­’ºÝÄÛ°Ù.Šé‹ÆCD "
     rSql = rSql & "       WHERE "
@@ -730,7 +734,7 @@ Sub asCreateHacchuNouhinSql(ByVal vMode, ByRef rSql, ByRef rParameterList)
     rSql = rSql & " 			THEN IsNull(S_”„ã“`•[HF.”õl, '') "
     rSql = rSql & " 			ELSE CASE "
     rSql = rSql & " 			     WHEN ISNULL(S_”„ã“`•[HF.”õl, '') = '' "
-    rSql = rSql & " 			     THEN IsNull(S_Žd“ü“`•[HF.”õl, '') "
+    rSql = rSql & " 			     THEN IsNull(S_Žd“ü“`•[HF.”õl, ISNULL( S_Ä°Î°”­’“`•[•t‰Áî•ñHF.“`•[”õl, '')) "
     rSql = rSql & " 			     ELSE ISNULL(S_”„ã“`•[HF.”õl, '') "
     rSql = rSql & " 			     END "
     rSql = rSql & " 			END AS ”õl "
@@ -771,6 +775,9 @@ Sub asCreateHacchuNouhinSql(ByVal vMode, ByRef rSql, ByRef rParameterList)
     rSql = rSql & "         LEFT JOIN S_Žd“ü“`•[HF "
     rSql = rSql & "             ON S_”„ã“`•[HF.Šé‹ÆCD = S_Žd“ü“`•[HF.Šé‹ÆCD "
     rSql = rSql & "             AND S_”„ã“`•[HF.Šé‹Æ“`•[”Ô† = S_Žd“ü“`•[HF.Šé‹Æ“`•[”Ô† "
+    rSql = rSql & "         LEFT JOIN S_Ä°Î°”­’“`•[•t‰Áî•ñHF WITH(NOLOCK) "
+    rSql = rSql & "           ON S_”„ã“`•[HF.Šé‹ÆCD = S_Ä°Î°”­’“`•[•t‰Áî•ñHF.Šé‹ÆCD "
+    rSql = rSql & "           AND S_”„ã“`•[HF.Šé‹Æ“`•[”Ô† = S_Ä°Î°”­’“`•[•t‰Áî•ñHF.Šé‹Æ“`•[”Ô† "
     rSql = rSql & "         LEFT JOIN S_“üo‰×—\’è“`•[HF WITH(NOLOCK) "
     rSql = rSql & "            ON S_”„ã“`•[HF.Šé‹ÆCD = S_“üo‰×—\’è“`•[HF.Šé‹ÆCD "
     rSql = rSql & "           AND S_”„ã“`•[HF.Šé‹Æ“`•[”Ô† = S_“üo‰×—\’è“`•[HF.Šé‹Æ“`•[”Ô† "
@@ -1250,7 +1257,7 @@ Sub asCreateHacchuNouhinSqlByWorkTable(ByRef rSql, ByRef rParameterList)
     rSql = rSql & "             END AS ˜A”ÔNo "
 
     rSql = rSql & "             , ISNULL(S_“üo‰×—\’è“`•[»ÌÞMF.”­’‘Œ“”[•i‘”Ô†, 0) AS ”­’‘Œ“”[•i‘”Ô† "
-    rSql = rSql & "             , IsNull(CASE WHEN  ISNUMERIC(S_Žd“ü“`•[HF.”õl) = 1 AND LEN(S_Žd“ü“`•[HF.”õl) <= 12 AND S_Žd“ü“`•[HF.”õl >= '0' THEN S_Žd“ü“`•[HF.”õl ELSE '' END, '') AS ”õl "
+    rSql = rSql & "             , IsNull(CASE WHEN  ISNUMERIC(ISNULL(S_Žd“ü“`•[HF.”õl,S_Ä°Î°”­’“`•[•t‰Áî•ñHF.“`•[”õl)) = 1 AND LEN(ISNULL(S_Žd“ü“`•[HF.”õl,S_Ä°Î°”­’“`•[•t‰Áî•ñHF.“`•[”õl)) <= 12 AND ISNULL(S_Žd“ü“`•[HF.”õl,S_Ä°Î°”­’“`•[•t‰Áî•ñHF.“`•[”õl) >= '0' THEN ISNULL(S_Žd“ü“`•[HF.”õl,S_Ä°Î°”­’“`•[•t‰Áî•ñHF.“`•[”õl) ELSE '' END, '') AS ”õl "
     rSql = rSql & "             , ISNULL(S_“üo‰×—\’è“`•[»ÌÞMF.”­’ŽÒ, '') AS ”­’ŽÒ "
     rSql = rSql & "             , S_“üo‰×—\’è“`•[MF.Šé‹ÆHÞCD "
     rSql = rSql & "             , ISNULL(S_“üo‰×—\’è“`•[»ÌÞMF.ŽÀŽ{“ú, '') AS ŽÀŽ{“ú "
@@ -1277,6 +1284,10 @@ Sub asCreateHacchuNouhinSqlByWorkTable(ByRef rSql, ByRef rParameterList)
     rSql = rSql & "             LEFT JOIN S_Žd“ü“`•[HF WITH(NOLOCK) "
     rSql = rSql & "               ON S_“üo‰×—\’è“`•[HF.Šé‹ÆCD = S_Žd“ü“`•[HF.Šé‹ÆCD "
     rSql = rSql & "               AND S_“üo‰×—\’è“`•[HF.Šé‹Æ“`•[”Ô† = S_Žd“ü“`•[HF.Šé‹Æ“`•[”Ô† "
+    rSql = rSql & "             LEFT JOIN S_Ä°Î°”­’“`•[•t‰Áî•ñHF WITH(NOLOCK) "
+    rSql = rSql & "               ON S_“üo‰×—\’è“`•[HF.Šé‹ÆCD = S_Ä°Î°”­’“`•[•t‰Áî•ñHF.Šé‹ÆCD "
+    rSql = rSql & "               AND S_“üo‰×—\’è“`•[HF.Šé‹Æ“`•[”Ô† = S_Ä°Î°”­’“`•[•t‰Áî•ñHF.Šé‹Æ“`•[”Ô† "
+
     rSql = rSql & "           WHERE "
     rSql = rSql & "             S_“üo‰×—\’è“`•[HF.o‰×Šm’èƒtƒ‰ƒO = 0 "
     rSql = rSql & "         ) o‰×–¢Šm’è–¾× "
@@ -1375,7 +1386,7 @@ Sub asCreateHacchuNouhinSqlByWorkTable(ByRef rSql, ByRef rParameterList)
     rSql = rSql & " 			    THEN IsNull(S_”„ã“`•[HF.”õl, '') "
     rSql = rSql & " 			    ELSE CASE "
     rSql = rSql & " 			        WHEN ISNULL(S_”„ã“`•[HF.”õl, '') = '' "
-    rSql = rSql & " 			        THEN IsNull(S_Žd“ü“`•[HF.”õl, '') "
+    rSql = rSql & " 			        THEN IsNull(S_Žd“ü“`•[HF.”õl, ISNULL( S_Ä°Î°”­’“`•[•t‰Áî•ñHF.“`•[”õl, '')) "
     rSql = rSql & " 			        ELSE ISNULL(S_”„ã“`•[HF.”õl, '') "
     rSql = rSql & " 			        END "
     rSql = rSql & " 			    END AS ”õl "
@@ -1406,6 +1417,9 @@ Sub asCreateHacchuNouhinSqlByWorkTable(ByRef rSql, ByRef rParameterList)
     rSql = rSql & "             LEFT JOIN S_Žd“ü“`•[HF "
     rSql = rSql & "               ON S_”„ã“`•[HF.Šé‹ÆCD = S_Žd“ü“`•[HF.Šé‹ÆCD "
     rSql = rSql & "               AND S_”„ã“`•[HF.Šé‹Æ“`•[”Ô† = S_Žd“ü“`•[HF.Šé‹Æ“`•[”Ô† "
+    rSql = rSql & "             LEFT JOIN S_Ä°Î°”­’“`•[•t‰Áî•ñHF WITH(NOLOCK) "
+    rSql = rSql & "               ON S_”„ã“`•[HF.Šé‹ÆCD = S_Ä°Î°”­’“`•[•t‰Áî•ñHF.Šé‹ÆCD "
+    rSql = rSql & "               AND S_”„ã“`•[HF.Šé‹Æ“`•[”Ô† = S_Ä°Î°”­’“`•[•t‰Áî•ñHF.Šé‹Æ“`•[”Ô† "
     rSql = rSql & "             LEFT JOIN S_“üo‰×—\’è“`•[HF WITH(NOLOCK) "
     rSql = rSql & "                ON S_”„ã“`•[HF.Šé‹ÆCD = S_“üo‰×—\’è“`•[HF.Šé‹ÆCD "
     rSql = rSql & "               AND S_”„ã“`•[HF.Šé‹Æ“`•[”Ô† = S_“üo‰×—\’è“`•[HF.Šé‹Æ“`•[”Ô† "
