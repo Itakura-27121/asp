@@ -4912,6 +4912,12 @@ Function afValidateBumonHacchuBunrui()
 '*  備考        : 部門CDと発注分類CDの両方が指定された時に呼び出す想定
 '*              : 部門CDによって発注分類CDが制限されるケースで、定義外の組み合わせならば不正
 '*              : 異常時はログ出力＆apProcessingResultへの結果コード設定を実施
+'*              : ★★★注意★★★
+'*              : この関数を修正する場合、th_order配下の他機能の同名関数も修正が必要
+'*              : ・thf020\meisai_ajax.asp
+'*              : ・thf110\meisai_ajax.asp ※このファイル
+'*              : ・thf170\meisai_ajax_search.asp
+'*              : ・thf410\meisai_ctrl.asp
 '*  更新履歴    : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
 '************************************************************************
 Dim xSql
