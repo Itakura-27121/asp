@@ -26,6 +26,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 16.1.7   発注日指定検索時に変数未定義エラーとなる不具合対応 by 森川
 '*              : Rev 21.8.16  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾
 '*              : Rev 21.12.1  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No23 by 吉村
+'*              : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
 '************************************************************************
 	
 	Dim aparrHatchuHyojiKomoku()                                '明細表示項目ﾃﾞｰﾀ
@@ -179,6 +180,22 @@ Sub asMain_MeisaiSearch()
                                             ,apstrKigyoShokuzaiCD_Multi _
                                             ,apstrKigyoSyokuzaiName _
                                             )
+        If Request("intBumonCD") = "0" Then
+            '店舗の部門存在判定検証処理
+            If Not afValidateExistsBumon() Then
+                Exit Sub
+            End If
+        Else
+            Dim xlngHacchuBunruiCD
+            xlngHacchuBunruiCD = CLng(Request("intHatchuBunruiCD"))
+            If xlngHacchuBunruiCD <> 0 And xlngHacchuBunruiCD <> 99998 And xlngHacchuBunruiCD <> 99999 Then
+                '部門CDと発注分類CDとの妥当性検証処理
+                If Not afValidateBumonHacchuBunrui() Then
+                    Exit Sub
+                End If
+            End If
+        End If
+
 		
 		'発注想定日チェック
 		'【納品日】ﾗﾍﾞﾙ判断
@@ -248,6 +265,110 @@ Sub asMain_MeisaiSearch()
 	End Select
 	
 End Sub
+
+Function afValidateExistsBumon()
+'************************************************************************
+'*  関数名      : afValidateExistsBumon
+'*  機能概要    : 店舗の部門存在判定検証処理
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        : 部門CDが0の時に呼び出す想定
+'*              : 部門マスタが存在するならば、部門の指定は必須なので不正
+'*              : 異常時はログ出力＆apProcessingResultへの結果コード設定を実施
+'*  更新履歴    : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
+'************************************************************************
+Dim xSql
+Dim xParameterList
+Dim xResultCode
+    
+    afValidateExistsBumon = False
+    
+    Set xParameterList = New ParameterList
+    
+    xSql = "SELECT * FROM [M_部門] WITH(NOLOCK)"
+    xSql = xSql & " WHERE [企業CD] = ?"
+    xSql = xSql & " AND [店舗CD] = ?"
+    xSql = xSql & " AND [終了日付] > CONVERT(Varchar, GETDATE(), 111)"
+    Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
+    Call xParameterList.AddNumeric(apintTenpoCD, 4, 0)          '店舗CD
+    Call csSQLMonitorLog("meisai_ajax_search.asp", "afValidateExistsBumon", xSql, xParameterList)
+    
+    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afValidateExistsBumon(meisai_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        '不正
+        apProcessingResult = G_CON_RESULT_CODE_NG
+        Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ajax_search.asp):部門の指定は必須です。", "Error", apstrLogName)
+        Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ajax_search.asp):REQUEST_METHOD        ＝ " & Request.ServerVariables("REQUEST_METHOD"), "Error", apstrLogName)
+        Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ajax_search.asp):Request.Form          ＝ " & Request.Form, "Error", apstrLogName)
+    Case SQL_DATA_NONE
+        'ＯＫ
+        afValidateExistsBumon = True
+    Case Else
+        'SQL_NG
+        apProcessingResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+    End Select
+    Set xParameterList = Nothing
+    
+End Function
+
+Function afValidateBumonHacchuBunrui()
+'************************************************************************
+'*  関数名      : afValidateBumonHacchuBunrui
+'*  機能概要    : 部門CDと発注分類CDとの妥当性検証処理
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        : 部門CDと発注分類CDの両方が指定された時に呼び出す想定
+'*              : 部門CDによって発注分類CDが制限されるケースで、定義外の組み合わせならば不正
+'*              : 異常時はログ出力＆apProcessingResultへの結果コード設定を実施
+'*  更新履歴    : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
+'************************************************************************
+Dim xSql
+Dim xParameterList
+Dim xResultCode
+    
+    afValidateBumonHacchuBunrui = False
+    
+    Set xParameterList = New ParameterList
+    
+    xSql = "SELECT * FROM [M_部門発注分類選択] WITH(NOLOCK)"
+    xSql = xSql & " WHERE [企業CD] = ?"
+    xSql = xSql & " AND [店舗CD] = ?"
+    xSql = xSql & " AND [部門CD] = ?"
+    xSql = xSql & " AND [発注分類CD] = ?"
+    xSql = xSql & " AND [業店判断ﾌﾗｸﾞ] = ?"
+    xSql = xSql & " AND EXISTS "
+    xSql = xSql & "(SELECT * FROM [M_発注ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
+    xSql = xSql & " WHERE [M_発注ｺﾝﾄﾛｰﾙ].[企業CD] = [M_部門発注分類選択].[企業CD]"
+    xSql = xSql & " AND [M_発注ｺﾝﾄﾛｰﾙ].[発注分類表示制御使用ﾌﾗｸﾞ_部門] = 1"
+    xSql = xSql & ")"
+    Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
+    Call xParameterList.AddNumeric(apintTenpoCD, 4, 0)          '店舗CD
+    Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0) '部門CD
+    Call xParameterList.AddNumeric(Right(Request("intHatchuBunruiCD"),4), 4, 0) '発注分類CD
+    Call xParameterList.AddNumeric(CfIIf(Request("intHatchuBunruiTempoGyotaiKubun")="1",0,1), 1, 0) '業店判断ﾌﾗｸﾞ テーブル定義上：業態発注分類→0、店舗発注分類→1 のため、値を反転
+    Call csSQLMonitorLog("meisai_ajax_search.asp", "afValidateBumonHacchuBunrui", xSql, xParameterList)
+    
+    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afValidateBumonHacchuBunrui(meisai_ajax_search.asp)", apstrLogName, apblnConst_DebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        'ＯＫ
+        afValidateBumonHacchuBunrui = True
+    Case SQL_DATA_NONE
+        '不正
+        apProcessingResult = P_CON_AJAX_RESULT_BUMON_HACCHUBUNRUI_NONE
+        Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ajax_search.asp):選択した部門-発注分類の設定が存在しません。", "Error", apstrLogName)
+        Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ajax_search.asp):部門CD                ＝ " & Request("intBumonCD"), "Error", apstrLogName)
+        Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ajax_search.asp):発注分類CD            ＝ " & Request("intHatchuBunruiCD"), "Error", apstrLogName)
+        Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ajax_search.asp):REQUEST_METHOD        ＝ " & Request.ServerVariables("REQUEST_METHOD"), "Error", apstrLogName)
+        Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ajax_search.asp):Request.Form          ＝ " & Request.Form, "Error", apstrLogName)
+    Case Else
+        'SQL_NG
+        apProcessingResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+    End Select
+    Set xParameterList = Nothing
+    
+End Function
 
 '************************************************************************
 '*  関数名      : afPrepareDisplayMeisai
