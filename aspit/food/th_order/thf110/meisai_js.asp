@@ -19,6 +19,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*              : Rev 17.1.26  No.16_055 iOS10対応(発注分類セレクト-部門セレクト間の連携バグを修正) by 藤本
 '*              : Rev 18.9.19 【保守対応】部門DB側チェック追加(help-2478) by tamura
 '*              : Rev 19.9.30  【保守対応】 タイムアウト時間延長対応（30s→150s）(help-4615) by 末永
+'*              : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -755,6 +756,7 @@ function asSetKensakuDisplay(vFlg) {
 '*              : Rev 17.8.10  No.17_043 エラー、検索結果無しの場合における更新ボタン非表示対応 by 松尾
 '*              : Rev 18.9.19 【保守対応】部門DB側チェック追加(help-2478) by tamura
 '*              : Rev 19.9.30  【保守対応】 タイムアウト時間延長対応（30s→150s）(help-4615) by 末永
+'*              : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
 '************************************************************************
 %>
 function asMeisaiSearch(vShoriMode) {
@@ -900,6 +902,10 @@ function asMeisaiSearch(vShoriMode) {
                     break;
                 case '<%=P_CON_AJAX_RESULT_SEARCH_PARAMETER_SHORTNESS %>':          // パラメータ不足
                     asOnErrorParameterShortness(MSG_ERR022, MSG_ERR023);
+                    break;
+                case '<%=P_CON_AJAX_RESULT_BUMON_HACCHUBUNRUI_NONE %>':             // 部門-発注分類選択妥当性エラー
+                    $("#hidKensakuMode").val(1);
+                    afShowMessage("<%= MSG_ERR062%>");
                     break;
                 default:	                                                        // 正常終了
 
