@@ -39,6 +39,7 @@ Dim iWhichRpt
 '*              : Rev 14.2.14   棚卸未実施、未検品/使用数ﾏｲﾅｽチェック機能追加(M_棚卸カレンダー加味) by tamura
 '*              : Rev 14.7.2    確認処理の追加対応 by 吉村
 '*              : Rev 15.1.5    No.14_040 新受発注対応 by 安田
+'*              : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
 '************************************************************************
 %>
 <html>
@@ -83,7 +84,10 @@ Sub asMain()
 '*              : Rev 14.2.14  棚卸未実施、未検品/使用数ﾏｲﾅｽチェック機能追加(M_棚卸カレンダー加味) by tamura
 '*              : Rev 14.7.2   確認処理の追加対応 by 吉村
 '*              : Rev 15.1.5   No.14_040 新受発注対応 by 安田
+'*              : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
 '************************************************************************
+Dim xlngHacchuBunruiCD
+    xlngHacchuBunruiCD = CLng(apintSelBunrui)
 
 	Select Case apintPhase
 		Case 0		'予測結果表示ボタン押下遷移
@@ -96,6 +100,21 @@ Sub asMain()
 				call asKoushinHTML(apintError,"")
 				Exit Sub
 			end if
+			
+            If CLng(aplngBumonCd) = 0 then
+                If Not afValidateExistsBumon() then
+                    call asKoushinHTML(apintError,"")
+                    Exit Sub
+                End If
+            Else
+                If xlngHacchuBunruiCD <> 0 And xlngHacchuBunruiCD <> 99998 And xlngHacchuBunruiCD <> 99999 Then
+                    '部門CDと発注分類CDとの妥当性検証処理
+                    If Not afValidateBumonHacchuBunrui() Then
+                        call asKoushinHTML(apintError,"")
+                        Exit Sub
+                    End If
+                End If
+            End If
 			
 			'指定条件検索 (ID取得)
 			If Not afGetHacchuKeisanShiteiJyokenF() Then
@@ -154,6 +173,21 @@ Sub asMain()
 				call asKoushinHTML(apintError,"")
 				Exit Sub
 			end if
+			
+            If CLng(aplngBumonCd) = 0 then
+                If Not afValidateExistsBumon() then
+                    call asKoushinHTML(apintError,"")
+                    Exit Sub
+                End If
+            Else
+                If xlngHacchuBunruiCD <> 0 And xlngHacchuBunruiCD <> 99998 And xlngHacchuBunruiCD <> 99999 Then
+                    '部門CDと発注分類CDとの妥当性検証処理
+                    If Not afValidateBumonHacchuBunrui() Then
+                        call asKoushinHTML(apintError,"")
+                        Exit Sub
+                    End If
+                End If
+            End If
 			
 			'H_発注量計算指定条件F登録 - ID取得
 			If Not afInsHacchuKeisanShiteiJyokenF() Then
@@ -263,4 +297,114 @@ Sub asMain()
 	End Select
 	
 End Sub
+
+
+Function afValidateExistsBumon()
+'************************************************************************
+'*  関数名      : afValidateExistsBumon
+'*  機能概要    : 店舗の部門存在判定検証処理
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        : 部門CDが0の時に呼び出す想定
+'*              : 部門マスタが存在するならば、部門の指定は必須なので不正
+'*              : 異常時はログ出力＆apProcessingResultへの結果コード設定を実施
+'*  更新履歴    : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
+'************************************************************************
+Dim xSql
+Dim xParameterList
+Dim xResultCode
+    
+    afValidateExistsBumon = False
+    
+    Set xParameterList = New ParameterList
+    
+    xSql = "SELECT * FROM [M_部門] WITH(NOLOCK)"
+    xSql = xSql & " WHERE [企業CD] = ?"
+    xSql = xSql & " AND [店舗CD] = ?"
+    xSql = xSql & " AND [終了日付] > CONVERT(Varchar, GETDATE(), 111)"
+    Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
+    Call xParameterList.AddNumeric(aplngTenpoCd, 4, 0)          '店舗CD
+    
+    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afValidateExistsBumon(meisai_ctrl.asp)", Session("PROCID"), agblnDebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        '不正
+        apintError = 99
+        Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ctrl.asp):部門の指定は必須です。", "Error", Session("PROCID"))
+        Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ctrl.asp):REQUEST_METHOD        ＝ " & Request.ServerVariables("REQUEST_METHOD"), "Error", Session("PROCID"))
+        Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ctrl.asp):Request.Form          ＝ " & Request.Form, "Error", Session("PROCID"))
+    Case SQL_DATA_NONE
+        'ＯＫ
+        afValidateExistsBumon = True
+    Case Else
+        'SQL_NG
+        apintError = 99
+    End Select
+    Set xParameterList = Nothing
+    
+End Function
+
+Function afValidateBumonHacchuBunrui()
+'************************************************************************
+'*  関数名      : afValidateBumonHacchuBunrui
+'*  機能概要    : 部門CDと発注分類CDとの妥当性検証処理
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        : 部門CDと発注分類CDの両方が指定された時に呼び出す想定
+'*              : 部門CDによって発注分類CDが制限されるケースで、定義外の組み合わせならば不正
+'*              : 異常時はログ出力＆apProcessingResultへの結果コード設定を実施
+'*  更新履歴    : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
+'************************************************************************
+Dim xSql
+Dim xParameterList
+Dim xResultCode
+Dim intHacchuBunruiTempoGyotaiKubun
+    
+    afValidateBumonHacchuBunrui = False
+    
+    If CLng(left(apintSyokiSelBunrui,1)) = P_CON_HACCHUBUNRUI_GYOTAI Then 'テーブル定義上：業態発注分類→0、店舗発注分類→1
+        intHacchuBunruiTempoGyotaiKubun = 0
+    Else
+        intHacchuBunruiTempoGyotaiKubun = 1
+    End If
+    
+    Set xParameterList = New ParameterList
+    
+    xSql = "SELECT * FROM [M_部門発注分類選択] WITH(NOLOCK)"
+    xSql = xSql & " WHERE [企業CD] = ?"
+    xSql = xSql & " AND [店舗CD] = ?"
+    xSql = xSql & " AND [部門CD] = ?"
+    xSql = xSql & " AND [発注分類CD] = ?"
+    xSql = xSql & " AND [業店判断ﾌﾗｸﾞ] = ?"
+    xSql = xSql & " AND EXISTS "
+    xSql = xSql & "(SELECT * FROM [M_発注ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
+    xSql = xSql & " WHERE [M_発注ｺﾝﾄﾛｰﾙ].[企業CD] = [M_部門発注分類選択].[企業CD]"
+    xSql = xSql & " AND [M_発注ｺﾝﾄﾛｰﾙ].[発注分類表示制御使用ﾌﾗｸﾞ_部門] = 1"
+    xSql = xSql & ")"
+    Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)       '企業CD
+    Call xParameterList.AddNumeric(aplngTenpoCd, 4, 0)              '店舗CD
+    Call xParameterList.AddNumeric(aplngBumonCd, 4, 0)              '部門CD
+    Call xParameterList.AddNumeric(Right(apintSelBunrui,4), 4, 0)   '発注分類CD
+    Call xParameterList.AddNumeric(intHacchuBunruiTempoGyotaiKubun, 1, 0) '業店判断ﾌﾗｸﾞ
+    
+    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afValidateBumonHacchuBunrui(meisai_ctrl.asp)", Session("PROCID"), agblnDebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        'ＯＫ
+        afValidateBumonHacchuBunrui = True
+    Case SQL_DATA_NONE
+        '不正
+        apintError = 99
+        Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ctrl.asp):選択した部門-発注分類の設定が存在しません。", "Error", Session("PROCID"))
+        Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ctrl.asp):部門CD                ＝ " & aplngBumonCd, "Error", Session("PROCID"))
+        Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ctrl.asp):発注分類CD            ＝ " & Right(apintSelBunrui,4), "Error", Session("PROCID"))
+        Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ctrl.asp):REQUEST_METHOD        ＝ " & Request.ServerVariables("REQUEST_METHOD"), "Error", Session("PROCID"))
+        Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ctrl.asp):Request.Form          ＝ " & Request.Form, "Error", Session("PROCID"))
+    Case Else
+        'SQL_NG
+        apintError = 99
+    End Select
+    Set xParameterList = Nothing
+    
+End Function
 %>
