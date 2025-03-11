@@ -326,7 +326,7 @@ Dim xResultCode
     xSql = "SELECT * FROM [M_•”–å] WITH(NOLOCK)"
     xSql = xSql & " WHERE [Šé‹ÆCD] = ?"
     xSql = xSql & " AND [“X•ÜCD] = ?"
-    xSql = xSql & " AND [I—¹“ú•t] > CONVERT(Varchar, GETDATE(), 111)"
+    xSql = xSql & " AND [I—¹“ú•t] >= CONVERT(Varchar, GETDATE(), 111)"
     Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   'Šé‹ÆCD
     Call xParameterList.AddNumeric(aplngTenpoCd, 4, 0)          '“X•ÜCD
     
