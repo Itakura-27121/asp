@@ -564,7 +564,7 @@ Sub asCreateDLJyokenJavascript()
             return false;
         }
 
-        // 『仕入先チェック(ダウンロード可否)』
+        // 『ダウンロード不可リスト取得』
         <% 
             Dim xStrShiiresaki
             Dim xStrShiiresakiList()
@@ -576,26 +576,30 @@ Sub asCreateDLJyokenJavascript()
                     xStrShiiresakiList(i) = aparrNotDL_ShiiresakiList(0,i)
                 Next
                 xStrShiiresaki = Join(xStrShiiresakiList,""",""")
-                End if
-            %>
+            End if
+         %>
+         // 『全仕入先リストの件数取得』
+         <% 
+            Dim xCntAllShiiresaki
+            xCntAllShiiresaki = apintAllShiiresakiListCnt
+          %>
             let aparrNotDL_ShiiresakiList = [ "<%= xStrShiiresaki %>" ]
                 let countList = 0
                 if (apResultDLPatternInfo.intShiiresakiFlg == "1" && $("#idShiiresakiSelector").val() != null ) { 
                     //全ての仕入先選択の場合
                     if ($("#idShiiresakiSelector").val() == "0") {
-                        //全ての仕入先リストの数と、ブラックリストの数が一致すればポップアップ
-                        if ($("#idSelect_Shiiresaki_InitValue").val().length == aparrNotDL_ShiiresakiList.length) {
+                        //全仕入先リストの件数と、ダウンロード不可リストの件数が一致すればポップアップ
+                        if ( <%= apintAllShiiresakiListCnt %> == aparrNotDL_ShiiresakiList.length) {
                             alert("この仕入先のデータはダウンロードできません。");
                         }   //一つまたは複数選択の場合
                     } else {
                         for (i=0; i <  $("#idShiiresakiSelector").val().length ; i++) { 
                             for (j=0; j < aparrNotDL_ShiiresakiList.length ; j++) { 
-                                 if ($("#idShiiresakiSelector").eq(i).val() ==  aparrNotDL_ShiiresakiList[j] ) { 
+                                 if ($("#idShiiresakiSelector").val()[i] ==  aparrNotDL_ShiiresakiList[j] ) { 
                                      countList = countList + 1 
                                  } 
                              }                   
                          }
-                         console.log(countList);
                          //画面で選択した要素の数とcountListの値が一致した場合ポップアップ
                          if (countList == $("#idShiiresakiSelector").val().length) {
                              alert("この仕入先のデータはダウンロードできません。");
