@@ -569,14 +569,22 @@ Sub asCreateDLJyokenJavascript()
             Dim xStrShiiresaki
             Dim xStrShiiresakiList()
             Dim i
-            ReDim xStrShiiresakiList(UBound(aparrNotDL_ShiiresakiList,2))
-            
-            If IsArray(aparrNotDL_ShiiresakiList) And UBound(aparrNotDL_ShiiresakiList,2) >= 0 Then
+            Dim xintNotDL_ShiiresakiListCnt
+
+            xintNotDL_ShiiresakiListCnt = apintNotDL_ShiiresakiListCnt
+
+            ReDim xStrShiiresakiList(apintNotDL_ShiiresakiListCnt - 1)
+            If IsArray(aparrNotDL_ShiiresakiList) And apintNotDL_ShiiresakiListCnt - 1 >= 0 Then
                 For i = 0 To UBound(aparrNotDL_ShiiresakiList,2)
-                    xStrShiiresakiList(i) = aparrNotDL_ShiiresakiList(0,i)
+                   xStrShiiresakiList(i) = aparrNotDL_ShiiresakiList(0,i)
                 Next
-                xStrShiiresaki = Join(xStrShiiresakiList,""",""")
-            End if
+                End if
+                If apintNotDL_ShiiresakiListCnt = 1 Then
+                xStrShiiresaki = xStrShiiresakiList(0)
+                End If
+                If apintNotDL_ShiiresakiListCnt >= 2 Then
+                    xStrShiiresaki = Join(xStrShiiresakiList,""",""")
+                End if
          %>
          // 『全仕入先リストの件数取得』
          <% 
@@ -589,12 +597,13 @@ Sub asCreateDLJyokenJavascript()
                     //全ての仕入先選択の場合
                     if ($("#idShiiresakiSelector").val() == "0") {
                         //全仕入先リストの件数と、ダウンロード不可リストの件数が一致すればポップアップ
-                        if ( <%= apintAllShiiresakiListCnt %> == aparrNotDL_ShiiresakiList.length) {
+                        if ( <%= apintAllShiiresakiListCnt %> == <%= xintNotDL_ShiiresakiListCnt %> ) {
                             alert("この仕入先のデータはダウンロードできません。");
+                            return false;  
                         }   //一つまたは複数選択の場合
                     } else {
                         for (i=0; i <  $("#idShiiresakiSelector").val().length ; i++) { 
-                            for (j=0; j < aparrNotDL_ShiiresakiList.length ; j++) { 
+                            for (j=0; j < <%= xintNotDL_ShiiresakiListCnt %> ; j++) { 
                                  if ($("#idShiiresakiSelector").val()[i] ==  aparrNotDL_ShiiresakiList[j] ) { 
                                      countList = countList + 1 
                                  } 

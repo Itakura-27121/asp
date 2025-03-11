@@ -1222,6 +1222,8 @@ Function afNotDownloadableShiiresakiList()
 
     Case SQL_SUCCESS  
         afNotDownloadableShiiresakiList= True
+    Case SQL_DATA_NONE
+        afNotDownloadableShiiresakiList = True
     Case Else
         'SQL_NG
         Set xParameterList = Nothing
@@ -1266,6 +1268,8 @@ Function afAllShiiresakiList()
     Select Case cfMkArraySearchData_Param(xSql, xParameterList,apintAllShiiresakiListCnt, apintAllShiiresakiList, "afAllShiiresakiList(download_Control.asp)", P_CON_LOG_NAME, apblnDegugMode)
 
     Case SQL_SUCCESS  
+        afAllShiiresakiList = True
+    Case SQL_DATA_NONE
         afAllShiiresakiList = True
     Case Else
         'SQL_NG
