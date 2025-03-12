@@ -586,36 +586,40 @@ Sub asCreateDLJyokenJavascript()
                     xStrShiiresaki = Join(xStrShiiresakiList,""",""")
                 End if
          %>
-         // 『全仕入先リストの件数取得』
-         <% 
-            Dim xCntAllShiiresaki
-            xCntAllShiiresaki = apintAllShiiresakiListCnt
-          %>
+
             let aparrNotDL_ShiiresakiList = [ "<%= xStrShiiresaki %>" ]
-                let countList = 0
-                if (apResultDLPatternInfo.intShiiresakiFlg == "1" && $("#idShiiresakiSelector").val() != null ) { 
-                    //全ての仕入先選択の場合
-                    if ($("#idShiiresakiSelector").val() == "0") {
-                        //全仕入先リストの件数と、ダウンロード不可リストの件数が一致すればポップアップ
-                        if ( <%= apintAllShiiresakiListCnt %> == <%= xintNotDL_ShiiresakiListCnt %> ) {
-                            alert("この仕入先のデータはダウンロードできません。");
-                            return false;  
-                        }   //一つまたは複数選択の場合
-                    } else {
-                        for (i=0; i <  $("#idShiiresakiSelector").val().length ; i++) { 
-                            for (j=0; j < <%= xintNotDL_ShiiresakiListCnt %> ; j++) { 
-                                 if ($("#idShiiresakiSelector").val()[i] ==  aparrNotDL_ShiiresakiList[j] ) { 
-                                     countList = countList + 1 
-                                 } 
-                             }                   
+            //ダウンロードバッチ実行フラグ(値が１のとき、バッチ実行)
+            let dlBatchExecFlg = 0
+            let displayShiiresakiValue
+            
+        //画面で選択された仕入先と、DBから取得したダウンロード不可の仕入先リストを比較し、ダウンロード可否を判断する処理
+        //画面で選択された仕入先が「全て」ダウンロード不可の仕入先リストに含まれている場合はダウンロードバッチを実行せず画面にポップアップを表示する
+            if (apResultDLPatternInfo.intShiiresakiFlg == "1" && $("#idShiiresakiSelector").val() != null ) { 
+                //画面上で「全ての仕入先」が選択されている または 「選択仕入先以外を抽出」が選択されている場合
+                if ($("#idShiiresakiSelector").val() == "0" || document.getElementById("chkSelectShiiresaki_Reverse").checked) {
+                    displayShiiresakiValue = $("#idShiiresakiSelector option:not(:selected)").map(function() {
+                        return $(this).val();
+                    }).get();
+                //画面上で仕入先が一つまたは複数選択されている場合
+                } else {
+                    displayShiiresakiValue = $("#idShiiresakiSelector").map(function() {
+                        return $(this).val();
+                    }).get();
+                }
+                for (i=0; i <  displayShiiresakiValue.length ; i++) {
+                    if ( aparrNotDL_ShiiresakiList.includes(displayShiiresakiValue[i]) || displayShiiresakiValue[i]  == "0" ) {
+                         } else {
+                             //DL可のデータがあるということなのでフラグを1に変更し、繰り返し終了
+                            dlBatchExecFlg = 1
+                            break;
                          }
-                         //画面で選択した要素の数とcountListの値が一致した場合ポップアップ
-                         if (countList == $("#idShiiresakiSelector").val().length) {
-                             alert("この仕入先のデータはダウンロードできません。");
-                             return false;  
-                         }
-                     }
-                 }
+                     }                    
+                      //フラグが０の場合は全てDL不可リストに含まれるということなので、ポップアップを表示
+                if (dlBatchExecFlg == 0) {
+                    alert("この仕入先のデータはダウンロードできません。");
+                    return false;  
+                }
+            }
 
         <% If apSelFCFlg = 0 Then %>
             <% If Right(Session("PROCID"), 1) = "1" Then %>

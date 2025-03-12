@@ -280,13 +280,7 @@ Sub asDownLoadInitialProcess()
             If Not afGetShoninRoute() Then
                 Call cfCloseDatabase
                 Exit Sub
-            End If         
-
-            'ダウンロードできない抽出条件の仕入先リストを抽出
-            If Not afAllShiiresakiList() Then
-   		        Call cfCloseDatabase
-				Exit Sub
-			End If
+            End If
 
             'ダウンロードできない抽出条件の仕入先リストを抽出
 	        If Not afNotDownloadableShiiresakiList() Then
