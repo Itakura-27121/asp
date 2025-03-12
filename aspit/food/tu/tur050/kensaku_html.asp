@@ -385,7 +385,7 @@ Sub asCreateHtml_Kensaku()
                     <input type="checkbox" id="blnIsBumonShokei" name="blnIsShokei" value="1" <% cwStr(cfIIf(apblnIsBumonShokei, "checked", "")) %> />
                     部門小計表示
                 </label>
-                <label for="blnIsBumonShokei" id="lblIsEigyousyoShokei">
+                <label for="blnIsEigyousyoShokei" id="lblIsEigyousyoShokei">
                     <input type="checkbox" id="blnIsEigyousyoShokei" name="blnIsShokei" value="1" <% cwStr(cfIIf(apblnIsEigyousyoShokei, "checked", "")) %> />
                     営業所小計表示
                 </label>

@@ -828,7 +828,7 @@ function asChangeMeisaiDetail() {
 
             $("#lblIsTenpoShokei").css("color","black");          //ƒ“X•Ü¬ŒvËŠˆ«„
             $("#lblIsBumonShokei").css("color","black");          //ƒ•”–å¬ŒvËŠˆ«„ 
-            $("#lblIsEigyousyoShokei").css("color","black");      //ƒ‰c‹ÆŠ  ËŠˆ«„
+            $("#lblIsEigyousyoShokei").css("color","gray");
             $("#lblIsKamokuShokei").css("color","black");         //ƒ‰È–Ú¬ŒvËŠˆ«„
             $("#lblIsDenpyoShokei").css("color","gray");
 
@@ -977,9 +977,9 @@ function asMeisaiSearch() {
     }
     
     if($("#blnIsEigyousyoShokei").prop('disabled')) {
-        $("#hidSelEIgyousyoShokei").val(0);
+        $("#hidSelEigyousyoShokei").val(0);
     }else{
-        $("#hidSelEIgyousyoShokei").val(xDataMap["blnIsEigyousyoShokei"]);
+        $("#hidSelEigyousyoShokei").val(xDataMap["blnIsEigyousyoShokei"]);
     }
 
     <%If aplngMenuPhase = P_CON_MENU_URIKAKE Then%>
