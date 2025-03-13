@@ -12,6 +12,7 @@
 '*              : Rev 17.1.26  No.16_055 iOS10対応(ダブルタップやピンチ操作での拡大操作を禁止) by 藤本
 '*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by 村山
 '*              : Rev 24.7.24  V2A9-856 iOS17・Android13対応（s-1248）by 高栁
+'*              : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
 '************************************************************************
 
 Sub asJavaScript_PC()
@@ -209,6 +210,7 @@ Sub asJavaScript_common()
 '*              : Rev 14.2.14  棚卸未実施、未検品/使用数ﾏｲﾅｽチェック機能追加 by tamura
 '*              : Rev 14.7.2   確認処理の追加対応 by 吉村
 '*              : Rev 15.1.5   No.14_040 新受発注対応 by 安田
+'*              : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
 '************************************************************************
 	'店舗セレクトボックス・レイヤを利用
 	Call csIncludeTenpoSelectHeader_Param("idTenpoSelector", False)
@@ -895,6 +897,7 @@ function afMeisaiShow() {
 			,hidPhase					: aphidPhase
 			,hidMeisaiSearchKbn			: aphidMeisaiSearchKbn
 			,hidCheckTankaTani			: aphidCheckTankaTani
+            ,Select_Common_KitenDay     : '<% = apstrKitenDay %>'
            }
          , function(text, status) {asjExecute_CallBack(text, status);}
         );

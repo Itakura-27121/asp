@@ -26,6 +26,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*              : Rev 21.12.17  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '*              : Rev 22.4.7   No.321 発注支援機能の強化（s-1149） by 川上
 '*              : Rev 23.3.3   V2A9-447 発注支援システムにおける発注入力自動更新機能（s-1204） by 吉村
+'*              : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
 '************************************************************************
 Dim xIdx
 
@@ -791,6 +792,7 @@ function asChangeHatchuSupportDisplay() {
 '*              : Rev 21.9.3   連携項目追加 by 鈴木
 '*              : Rev 21.12.17  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114） by 吉村
 '*              : Rev 23.3.3   V2A9-447 発注支援システムにおける発注入力自動更新機能（s-1204） by 吉村
+'*              : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
 '************************************************************************
 %>
 function asMeisaiSearch(vShoriMode) {
@@ -900,6 +902,7 @@ function asMeisaiSearch(vShoriMode) {
         , intHacchuSupportUriageShukkoMishoriKamiKubun : $("#hidHacchuSupportUriageShukkoMishoriKamiKubun").val()               //発注支援売上出庫未処理加味有無
 		, blnOverwriteFlag                    : $("#idchkOverwrite").prop('checked')                                            //上書きﾌﾗｸﾞ
         , lngHacchuBunruiCtrl_Bumon           : <% = aplngHacchuBunruiCtrl_Bumon %>                                             //発注分類表示制御使用ﾌﾗｸﾞ_部門
+        , Select_Common_KitenDay              : '<% = apstrKitenDay %>'                                                         //起点日
 	}
 	asDebugShowMap(xDataMap)
 
