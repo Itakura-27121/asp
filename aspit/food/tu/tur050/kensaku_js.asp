@@ -683,6 +683,10 @@ function asChangeKaipage() {
             //----------企業単位----------
 
             //【明細出力内容】
+            //（営業所合計がチェックされてるときは、店舗合計にチェックする）
+            if ($("#idMeisaiDetail input[name=lngMeisaiDetail]:checked").val() == "<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>") {
+                $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_TENPOSUM) %>").prop("checked", true);
+            }
             //＜店舗/部門合計⇒活性＞
             $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_TENPOSUM) %>").prop("disabled", false);
             $("#lblMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_TENPOSUM) %>").css("color","black");
@@ -699,6 +703,10 @@ function asChangeKaipage() {
             //----------店舗単位----------
 
             //【明細出力内容】
+            //（営業所合計がチェックされてるときは、店舗合計にチェックする）
+            if ($("#idMeisaiDetail input[name=lngMeisaiDetail]:checked").val() == "<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>") {
+                $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_TENPOSUM) %>").prop("checked", true);
+            }
             //＜店舗/部門合計⇒活性＞
             $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_TENPOSUM) %>").prop("disabled", false);
             $("#lblMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_TENPOSUM) %>").css("color","black");
@@ -716,8 +724,8 @@ function asChangeKaipage() {
 
 
             //【明細出力内容】
-            //＜店舗合計⇒非活性＞（店舗合計がチェックされてるときは、部門計にチェックする）
-            if ($("#idMeisaiDetail input[name=lngMeisaiDetail]:checked").val() == "<% cwStr(P_CON_MEISAI_DETAIL_TENPOSUM) %>") {
+            //＜店舗合計⇒非活性＞（店舗/営業所合計がチェックされてるときは、部門計にチェックする）
+            if ($("#idMeisaiDetail input[name=lngMeisaiDetail]:checked").val() == "<% cwStr(P_CON_MEISAI_DETAIL_TENPOSUM) %>" || $("#idMeisaiDetail input[name=lngMeisaiDetail]:checked").val() == "<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>") {
                 $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_BUMONSUM) %>").prop("checked", true);
             }
             $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_TENPOSUM) %>").prop("disabled", true);
@@ -738,6 +746,10 @@ function asChangeKaipage() {
             //----------営業所単位----------
 
             //【明細出力内容】
+            //（店舗/部門合計がチェックされてるときは、営業所合計にチェックする）
+            if ($("#idMeisaiDetail input[name=lngMeisaiDetail]:checked").val() == "<% cwStr(P_CON_MEISAI_DETAIL_TENPOSUM) %>" || $("#idMeisaiDetail input[name=lngMeisaiDetail]:checked").val() == "<% cwStr(P_CON_MEISAI_DETAIL_BUMONSUM) %>") {
+                $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>").prop("checked", true);
+            }
             //＜営業所合計⇒活性＞
             $("#lngMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>").prop("disabled", false);
             $("#lblMeisaiDetail_<% cwStr(P_CON_MEISAI_DETAIL_EIGYOUSYOSUM) %>").css("color","black");
