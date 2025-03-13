@@ -300,18 +300,20 @@ Sub asMain()
 '                Exit Sub
 '            End If
 '        End If
-        If apBumonCD = "0" Then
-            '店舗の部門存在判定検証処理
-            If Not afValidateExistsBumon() Then
-                Exit Sub
-            End If
-        Else
-            Dim xlngHacchuBunruiCD
-            xlngHacchuBunruiCD = CLng(Request("intHatchuBunruiCD"))
-            If xlngHacchuBunruiCD <> 0 And xlngHacchuBunruiCD <> 99998 And xlngHacchuBunruiCD <> 99999 Then
-                '部門CDと発注分類CDとの妥当性検証処理
-                If Not afValidateBumonHacchuBunrui() Then
+        If cfRequestToCLng("intZenBumonFlag",0) = 0 Then
+            If apBumonCD = "0" Then
+                '店舗の部門存在判定検証処理
+                If Not afValidateExistsBumon() Then
                     Exit Sub
+                End If
+            Else
+                Dim xlngHacchuBunruiCD
+                xlngHacchuBunruiCD = CLng(Request("intHatchuBunruiCD"))
+                If xlngHacchuBunruiCD <> 0 And xlngHacchuBunruiCD <> 99998 And xlngHacchuBunruiCD <> 99999 Then
+                    '部門CDと発注分類CDとの妥当性検証処理
+                    If Not afValidateBumonHacchuBunrui() Then
+                        Exit Sub
+                    End If
                 End If
             End If
         End If
@@ -463,9 +465,10 @@ Dim xResultCode
     xSql = "SELECT * FROM [M_部門] WITH(NOLOCK)"
     xSql = xSql & " WHERE [企業CD] = ?"
     xSql = xSql & " AND [店舗CD] = ?"
-    xSql = xSql & " AND [終了日付] >= CONVERT(Varchar, GETDATE(), 111)"
+    xSql = xSql & " AND [終了日付] >= ?"
     Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
     Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0) '店舗CD
+    Call xParameterList.AddVarchar(Request("Select_Common_KitenDay"), 10)   '終了日付
     Call csSQLMonitorLog("meisai_ajax.asp", "afValidateExistsBumon", xSql, xParameterList)
     
     xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afValidateExistsBumon(meisai_ajax.asp)", apstrLogName, apblnConst_DebugMode)
@@ -510,33 +513,47 @@ Dim xResultCode
     
     Set xParameterList = New ParameterList
     
-    xSql = "SELECT * FROM [M_部門発注分類選択] WITH(NOLOCK)"
+    xSql = "SELECT * FROM [M_発注ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
     xSql = xSql & " WHERE [企業CD] = ?"
-    xSql = xSql & " AND [店舗CD] = ?"
-    xSql = xSql & " AND [部門CD] = ?"
-    xSql = xSql & " AND [発注分類CD] = ?"
-    xSql = xSql & " AND [業店判断ﾌﾗｸﾞ] = ?"
-    xSql = xSql & " AND EXISTS "
-    xSql = xSql & "(SELECT * FROM [M_発注ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [M_発注ｺﾝﾄﾛｰﾙ].[企業CD] = [M_部門発注分類選択].[企業CD]"
-    xSql = xSql & " AND [M_発注ｺﾝﾄﾛｰﾙ].[発注分類表示制御使用ﾌﾗｸﾞ_部門] = 1"
-    xSql = xSql & ")"
+    xSql = xSql & " AND [発注分類表示制御使用ﾌﾗｸﾞ_部門] = 1"
     Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
-    Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0) '店舗CD
-    Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0) '部門CD
-    Call xParameterList.AddNumeric(Right(Request("intHatchuBunruiCD"),4), 4, 0) '発注分類CD
-    Call xParameterList.AddNumeric(CfIIf(Request("intHatchuBunruiTempoGyotaiKubun")="1",0,1), 1, 0) '業店判断ﾌﾗｸﾞ テーブル定義上：業態発注分類→0、店舗発注分類→1 のため、値を反転
     Call csSQLMonitorLog("meisai_ajax.asp", "afValidateBumonHacchuBunrui", xSql, xParameterList)
     
     xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afValidateBumonHacchuBunrui(meisai_ajax.asp)", apstrLogName, apblnConst_DebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
+        '検査続行
+        xParameterList.Clear()
+        
+        xSql = "SELECT * FROM [M_部門発注分類選択] WITH(NOLOCK)"
+        xSql = xSql & " WHERE [企業CD] = ?"
+        xSql = xSql & " AND [店舗CD] = ?"
+        xSql = xSql & " AND [部門CD] = ?"
+        xSql = xSql & " AND [発注分類CD] = ?"
+        xSql = xSql & " AND [業店判断ﾌﾗｸﾞ] = ?"
+        Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
+        Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0) '店舗CD
+        Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0) '部門CD
+        Call xParameterList.AddNumeric(Right(Request("intHatchuBunruiCD"),4), 4, 0) '発注分類CD
+        Call xParameterList.AddNumeric(CfIIf(Request("intHatchuBunruiTempoGyotaiKubun")="1",0,1), 1, 0) '業店判断ﾌﾗｸﾞ テーブル定義上：業態発注分類→0、店舗発注分類→1 のため、値を反転
+        Call csSQLMonitorLog("meisai_ajax.asp", "afValidateBumonHacchuBunrui", xSql, xParameterList)
+        
+        xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afValidateBumonHacchuBunrui(meisai_ajax.asp)", apstrLogName, apblnConst_DebugMode)
+        Select Case xResultCode
+        Case SQL_SUCCESS
+            'ＯＫ
+            afValidateBumonHacchuBunrui = True
+        Case SQL_DATA_NONE
+            '不正
+            apProcessingResult = P_CON_AJAX_RESULT_BUMON_HACCHUBUNRUI_NONE
+            Call asErrorLogForParameterShortness("afValidateBumonHacchuBunrui(meisai_ajax.asp)", "選択した部門-発注分類の設定が存在しません。部門CD:" & Request("intBumonCD") & "、発注分類CD:" & Request("intHatchuBunruiCD"), apstrLogName)
+        Case Else
+            'SQL_NG
+            apProcessingResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        End Select
+    Case SQL_DATA_NONE
         'ＯＫ
         afValidateBumonHacchuBunrui = True
-    Case SQL_DATA_NONE
-        '不正
-        apProcessingResult = P_CON_AJAX_RESULT_BUMON_HACCHUBUNRUI_NONE
-        Call asErrorLogForParameterShortness("afValidateBumonHacchuBunrui(meisai_ajax.asp)", "選択した部門-発注分類の設定が存在しません。部門CD:" & Request("intBumonCD") & "、発注分類CD:" & Request("intHatchuBunruiCD"), apstrLogName)
     Case Else
         'SQL_NG
         apProcessingResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)

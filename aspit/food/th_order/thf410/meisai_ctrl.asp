@@ -326,9 +326,10 @@ Dim xResultCode
     xSql = "SELECT * FROM [M_部門] WITH(NOLOCK)"
     xSql = xSql & " WHERE [企業CD] = ?"
     xSql = xSql & " AND [店舗CD] = ?"
-    xSql = xSql & " AND [終了日付] >= CONVERT(Varchar, GETDATE(), 111)"
+    xSql = xSql & " AND [終了日付] >= ?"
     Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
     Call xParameterList.AddNumeric(aplngTenpoCd, 4, 0)          '店舗CD
+    Call xParameterList.AddVarchar(Request("Select_Common_KitenDay"), 10)   '終了日付
     
     xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afValidateExistsBumon(meisai_ctrl.asp)", Session("PROCID"), agblnDebugMode)
     Select Case xResultCode
@@ -381,36 +382,54 @@ Dim intHacchuBunruiTempoGyotaiKubun
     
     Set xParameterList = New ParameterList
     
-    xSql = "SELECT * FROM [M_部門発注分類選択] WITH(NOLOCK)"
+    xSql = "SELECT * FROM [M_発注ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
     xSql = xSql & " WHERE [企業CD] = ?"
-    xSql = xSql & " AND [店舗CD] = ?"
-    xSql = xSql & " AND [部門CD] = ?"
-    xSql = xSql & " AND [発注分類CD] = ?"
-    xSql = xSql & " AND [業店判断ﾌﾗｸﾞ] = ?"
-    xSql = xSql & " AND EXISTS "
-    xSql = xSql & "(SELECT * FROM [M_発注ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
-    xSql = xSql & " WHERE [M_発注ｺﾝﾄﾛｰﾙ].[企業CD] = [M_部門発注分類選択].[企業CD]"
-    xSql = xSql & " AND [M_発注ｺﾝﾄﾛｰﾙ].[発注分類表示制御使用ﾌﾗｸﾞ_部門] = 1"
-    xSql = xSql & ")"
-    Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)       '企業CD
-    Call xParameterList.AddNumeric(aplngTenpoCd, 4, 0)              '店舗CD
-    Call xParameterList.AddNumeric(aplngBumonCd, 4, 0)              '部門CD
-    Call xParameterList.AddNumeric(Right(apintSelBunrui,4), 4, 0)   '発注分類CD
-    Call xParameterList.AddNumeric(intHacchuBunruiTempoGyotaiKubun, 1, 0) '業店判断ﾌﾗｸﾞ
+    xSql = xSql & " AND [発注分類表示制御使用ﾌﾗｸﾞ_部門] = 1"
+    Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
     
     xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afValidateBumonHacchuBunrui(meisai_ctrl.asp)", Session("PROCID"), agblnDebugMode)
     Select Case xResultCode
     Case SQL_SUCCESS
+        '検査続行
+        xParameterList.Clear()
+        
+        xSql = "SELECT * FROM [M_部門発注分類選択] WITH(NOLOCK)"
+        xSql = xSql & " WHERE [企業CD] = ?"
+        xSql = xSql & " AND [店舗CD] = ?"
+        xSql = xSql & " AND [部門CD] = ?"
+        xSql = xSql & " AND [発注分類CD] = ?"
+        xSql = xSql & " AND [業店判断ﾌﾗｸﾞ] = ?"
+        xSql = xSql & " AND EXISTS "
+        xSql = xSql & "(SELECT * FROM [M_発注ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
+        xSql = xSql & " WHERE [M_発注ｺﾝﾄﾛｰﾙ].[企業CD] = [M_部門発注分類選択].[企業CD]"
+        xSql = xSql & " AND [M_発注ｺﾝﾄﾛｰﾙ].[発注分類表示制御使用ﾌﾗｸﾞ_部門] = 1"
+        xSql = xSql & ")"
+        Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)       '企業CD
+        Call xParameterList.AddNumeric(aplngTenpoCd, 4, 0)              '店舗CD
+        Call xParameterList.AddNumeric(aplngBumonCd, 4, 0)              '部門CD
+        Call xParameterList.AddNumeric(Right(apintSelBunrui,4), 4, 0)   '発注分類CD
+        Call xParameterList.AddNumeric(intHacchuBunruiTempoGyotaiKubun, 1, 0) '業店判断ﾌﾗｸﾞ
+        
+        xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afValidateBumonHacchuBunrui(meisai_ctrl.asp)", Session("PROCID"), agblnDebugMode)
+        Select Case xResultCode
+        Case SQL_SUCCESS
+            'ＯＫ
+            afValidateBumonHacchuBunrui = True
+        Case SQL_DATA_NONE
+            '不正
+            apintError = 99
+            Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ctrl.asp):選択した部門-発注分類の設定が存在しません。", "Error", Session("PROCID"))
+            Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ctrl.asp):部門CD                ＝ " & aplngBumonCd, "Error", Session("PROCID"))
+            Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ctrl.asp):発注分類CD            ＝ " & Right(apintSelBunrui,4), "Error", Session("PROCID"))
+            Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ctrl.asp):REQUEST_METHOD        ＝ " & Request.ServerVariables("REQUEST_METHOD"), "Error", Session("PROCID"))
+            Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ctrl.asp):Request.Form          ＝ " & Request.Form, "Error", Session("PROCID"))
+        Case Else
+            'SQL_NG
+            apintError = 99
+        End Select
+    Case SQL_DATA_NONE
         'ＯＫ
         afValidateBumonHacchuBunrui = True
-    Case SQL_DATA_NONE
-        '不正
-        apintError = 99
-        Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ctrl.asp):選択した部門-発注分類の設定が存在しません。", "Error", Session("PROCID"))
-        Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ctrl.asp):部門CD                ＝ " & aplngBumonCd, "Error", Session("PROCID"))
-        Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ctrl.asp):発注分類CD            ＝ " & Right(apintSelBunrui,4), "Error", Session("PROCID"))
-        Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ctrl.asp):REQUEST_METHOD        ＝ " & Request.ServerVariables("REQUEST_METHOD"), "Error", Session("PROCID"))
-        Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ctrl.asp):Request.Form          ＝ " & Request.Form, "Error", Session("PROCID"))
     Case Else
         'SQL_NG
         apintError = 99

@@ -23,6 +23,7 @@ Sub asInitialize_Meisai()
 '*              : Rev 16.9.7   No.16_028 スマホ一発発注　他（Tab部門、発注ﾚｽﾎﾟﾝｽ)by 力久
 '*              : Rev 16.11.25 発注分類セレクトの初期値指定処理を修正 by 吉村
 '*              : Rev 17.4.24  No.17_010 【タイムアウト・内部エラー改善①、③】エラー改善を実施 by 吉村
+'*              : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -38,6 +39,19 @@ Sub asInitialize_Meisai()
         Exit Sub
     End If
 
+	'--------------------------------------------------
+	'部門基点日を取得
+	'--------------------------------------------------
+	'決算日＆月度ﾌﾗｸﾞを取得
+	If Not(afGetKessanDayGatsudoFlg(apintKessanDay, apintGatsudoFlg)) Then
+		apintDefault_ErrCd = 1
+		Exit Sub
+	End If
+	
+	'月度開始日を取得
+	Call csGetGetudo(cfSetDatetime, apintKessanDay, apintGatsudoFlg, apstrGatsudo)
+	Call csGetGetudoDate(apstrGatsudo, apintKessanDay, apintGatsudoFlg, apstrKitenDay, apstrEndDay)
+	
 	'--------------------------------------------------
 	'起動方法により、初期値をセット
 	'--------------------------------------------------
@@ -74,16 +88,6 @@ Sub asInitialize_Meisai()
 	'--------------------------------------------------
 	'【prototype】セレクトボックス・検索レイヤー用
 	'--------------------------------------------------
-	'決算日＆月度ﾌﾗｸﾞを取得
-	If Not(afGetKessanDayGatsudoFlg(apintKessanDay, apintGatsudoFlg)) Then
-		apintDefault_ErrCd = 1
-		Exit Sub
-	End If
-	
-	'月度開始日を取得
-	Call csGetGetudo(cfSetDatetime, apintKessanDay, apintGatsudoFlg, apstrGatsudo)
-	Call csGetGetudoDate(apstrGatsudo, apintKessanDay, apintGatsudoFlg, apstrKitenDay, apstrEndDay)
-	
 	'表示店舗一覧のマスタテーブルをチェック
 	If Not cfCheckSelectBoxMaster_Param(apintFcMode, aplngLogonKigyoCd, apstrLogonUserId, apblnConst_DebugMode) Then
 		apintDefault_ErrCd = 2
@@ -476,6 +480,7 @@ End Function
 '*              : Rev 15.10.2  No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*  　　　　    : Rev 16.9.7   No.16_028 スマホ一発発注　他（Tab部門、発注ﾚｽﾎﾟﾝｽ)by 力久
 '*              : Rev 17.4.24  No.17_010 【タイムアウト・内部エラー改善①、③】SQL_NGは戻り値をFalseに修正 by 吉村
+'*              : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
 '************************************************************************
 Function afCheckBumon(ByRef apstrReqBumonMeisho,ByVal vBumonCD,ByVal vZenBumonFlag)
     Dim xSql
@@ -509,10 +514,11 @@ Function afCheckBumon(ByRef apstrReqBumonMeisho,ByVal vBumonCD,ByVal vZenBumonFl
     xSql = xSql & "WHERE "
     xSql = xSql & "    M.企業CD = ? "
     xSql = xSql & "    AND M.店舗CD = ? "
-    xSql = xSql & "    AND ISNULL(M.終了日付, '9999/99/99') >= CONVERT(VARCHAR, GETDATE(), 111) "
+    xSql = xSql & "    AND ISNULL(M.終了日付, '9999/99/99') >= ?"
 
 	Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
 	Call xParameterList.AddNumeric(apintReqTenpoCd, 4, 0)	    '店舗CD
+	Call xParameterList.AddVarchar(apstrKitenDay, 10)           '部門基点日(月度開始日)
 
     xResultCode = cfSelectArrayData_CPT(xSql, xParameterList, apBumonCount, xTempTable, "afCheckBumon(meisai_vbs.asp)", apstrLogName, apblnConst_DebugMode)
     Select Case xResultCode
@@ -542,11 +548,12 @@ Function afCheckBumon(ByRef apstrReqBumonMeisho,ByVal vBumonCD,ByVal vZenBumonFl
         xSql = xSql & "    M.企業CD = ? "
         xSql = xSql & "    AND M.店舗CD = ? "
         xSql = xSql & "    AND M.部門CD = ? "
-        xSql = xSql & "    AND ISNULL(M.終了日付, '9999/99/99') >= CONVERT(VARCHAR, GETDATE(), 111) "
+        xSql = xSql & "    AND ISNULL(M.終了日付, '9999/99/99') >= ?"
 
 	    Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
 	    Call xParameterList.AddNumeric(apintReqTenpoCd, 4, 0)   	'店舗CD
 	    Call xParameterList.AddNumeric(vBumonCD, 4, 0)	            '部門CD
+	    Call xParameterList.AddVarchar(apstrKitenDay, 10)           '部門基点日(月度開始日)
 
         xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, apstrReqBumonMeisho, "afCheckBumon(meisai_vbs.asp)", apstrLogName, apblnConst_DebugMode)
         Select Case xResultCode
