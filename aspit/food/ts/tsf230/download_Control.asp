@@ -17,7 +17,6 @@
     Dim apintJyoken_DLPatternCnt
     Dim aparrNotDL_ShiiresakiList()
     Dim apintNotDL_ShiiresakiListCnt
-    Dim apintAllShiiresakiListCnt
 
 '===============================================
 '====                                        ====
@@ -1197,7 +1196,6 @@ Function afNotDownloadableShiiresakiList()
 
     Dim xSql
     Dim xParameterList
-    Dim i
 
     afNotDownloadableShiiresakiList = False
 
