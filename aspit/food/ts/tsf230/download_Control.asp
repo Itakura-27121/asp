@@ -15,6 +15,8 @@
     '   列2 : DLﾌｧｲﾙ名
     Dim aparrJyoken_DLPatternTbl()
     Dim apintJyoken_DLPatternCnt
+    Dim aparrNotDL_ShiiresakiList()
+    Dim apintNotDL_ShiiresakiListCnt
 
 '===============================================
 '====                                        ====
@@ -1178,5 +1180,55 @@ Function afGetShoninRoute()
 
     afGetShoninRoute = True
     
+End Function    
+%>
+
+<%
+Function afNotDownloadableShiiresakiList()
+'************************************************************************
+'*  関数名      : Function afNotDownloadableShiiresakiList
+'*  機能概要    : ダウンロード不可仕入先リスト取得
+'*  引数        : 無し
+'*  戻り値      : True:成功 False:失敗
+'*  備考        :
+'*  更新履歴    : Rev 25.3.5  V2A9-1126 請求書システムのFC対応(営業所出力パターン追加)（s-1376）by 戸田
+'************************************************************************
+
+    Dim xSql
+    Dim xParameterList
+
+    afNotDownloadableShiiresakiList = False
+
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & " SELECT FORMAT([M_企業仕入先].仕入先CD,'00000000') FROM "
+    xSql = xSql & " [M_企業仕入先] WITH(NOLOCK)" 
+    xSql = xSql & " WHERE EXISTS " 
+    xSql = xSql & " ( "
+    xSql = xSql & " SELECT 1 "
+    xSql = xSql & " FROM [M_店舗仕入先選択] WITH (NOLOCK) "         
+    xSql = xSql & " WHERE [M_企業仕入先].企業CD = [M_店舗仕入先選択].企業CD AND [M_企業仕入先].仕入先CD = [M_店舗仕入先選択].仕入先CD"
+    xSql = xSql & " ) "         
+    xSql = xSql & " AND  [M_企業仕入先].企業CD = ? "
+    xSql = xSql & "   AND ( "
+    xSql = xSql & "   ([M_企業仕入先].消費税計算区分= 0 AND [M_企業仕入先].請求システム出力区分 IN ('D', 'G', 'J'))"
+    xSql = xSql & "   OR  ([M_企業仕入先].消費税計算区分= 4 AND ([M_企業仕入先].請求システム出力区分 IN ('J', 'K', 'L'))))"
+    xSql = xSql & " GROUP BY [M_企業仕入先].仕入先CD"
+     
+    Call xParameterList.AddNumeric(Session("wk_ComCd"),8,0)   '企業CD    
+    'SQL実行
+    Select Case cfMkArraySearchData_Param(xSql, xParameterList,apintNotDL_ShiiresakiListCnt, aparrNotDL_ShiiresakiList, "afCheckDownloadableShiiresaki(download_Control.asp)", P_CON_LOG_NAME, apblnDegugMode)
+
+    Case SQL_SUCCESS  
+        afNotDownloadableShiiresakiList= True
+    Case SQL_DATA_NONE
+        afNotDownloadableShiiresakiList = True
+    Case Else
+        'SQL_NG
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
 End Function    
 %>
