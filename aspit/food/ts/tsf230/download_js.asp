@@ -566,7 +566,7 @@ Sub asCreateDLJyokenJavascript()
 
         // 『ダウンロード不可リスト取得』
         <% 
-            Dim xStrShiiresaki
+        Dim xStrShiiresaki
         Dim xStrShiiresakiList()
         Dim xintLoopCnt
 
@@ -583,30 +583,31 @@ Sub asCreateDLJyokenJavascript()
         let aparrNotDL_ShiiresakiList = [ "<%= xStrShiiresaki %>" ]
         //ダウンロードバッチ実行フラグ(値が１のとき、バッチ実行)
         let dlBatchExecFlg = 0
-        let displayShiiresakiValue
+        let targetShiiresakiCodeList
             
         //画面で選択された仕入先と、DBから取得したダウンロード不可の仕入先リストを比較し、ダウンロード可否を判断する処理
         //画面で選択された仕入先が「全て」ダウンロード不可の仕入先リストに含まれている場合はダウンロードバッチを実行せず画面にポップアップを表示する
         if (apResultDLPatternInfo.intShiiresakiFlg == "1" && $("#idShiiresakiSelector").val() != null ) { 
             //画面上で「全ての仕入先」が選択されている場合
             if ($("#idShiiresakiSelector").val().includes("0")) {
-                displayShiiresakiValue = $("#idShiiresakiSelector option").not('[value="0"]').map(function() {
+                targetShiiresakiCodeList = $("#idShiiresakiSelector option").not('[value="0"]').map(function() {
                     return $(this).val();
                 }).get();
                 //画面上で仕入先が一つまたは複数選択されている場合
             } else {
-                displayShiiresakiValue = $("#idShiiresakiSelector").map(function() {
+                targetShiiresakiCodeList = $("#idShiiresakiSelector").map(function() {
                     return $(this).val();
                 }).get();
             }
         //画面上で「選択仕入先以外を抽出」が選択されている場合
         if (document.getElementById("chkSelectShiiresaki_Reverse").checked) { 
-            displayShiiresakiValue = $("#idShiiresakiSelector option:not(:selected)").map(function() {
+            targetShiiresakiCodeList = $("#idShiiresakiSelector option:not(:selected)").map(function() {
                 return $(this).val();
             }).get();
         }
-        for (i=0; i <  displayShiiresakiValue.length ; i++) {
-            if (!(aparrNotDL_ShiiresakiList.includes(displayShiiresakiValue[i]) || displayShiiresakiValue[i]  == "0" )) {
+        for (i=0; i <  targetShiiresakiCodeList.length ; i++) {
+            if (!aparrNotDL_ShiiresakiList.includes(targetShiiresakiCodeList[i]) && targetShiiresakiCodeList[i] != "0") {
+                //(!(aparrNotDL_ShiiresakiList.includes(targetShiiresakiCodeList[i]) || targetShiiresakiCodeList[i]  == "0" )) {
                 //DL可のデータがあるということなのでフラグを1に変更し、繰り返し終了
                 dlBatchExecFlg = 1
                 break;
