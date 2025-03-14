@@ -606,8 +606,7 @@ Sub asCreateDLJyokenJavascript()
             }).get();
         }
         for (i=0; i <  displayShiiresakiValue.length ; i++) {
-            if ( aparrNotDL_ShiiresakiList.includes(displayShiiresakiValue[i]) || displayShiiresakiValue[i]  == "0" ) {
-            } else {
+            if (!(aparrNotDL_ShiiresakiList.includes(displayShiiresakiValue[i]) || displayShiiresakiValue[i]  == "0" )) {
                 //DL可のデータがあるということなのでフラグを1に変更し、繰り返し終了
                 dlBatchExecFlg = 1
                 break;
