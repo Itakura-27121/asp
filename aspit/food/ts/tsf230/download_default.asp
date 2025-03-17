@@ -23,7 +23,6 @@ Response.Charset = "Shift_JIS"
 '*	更新履歴	: Rev 11.11.4  新規作成 by 高木
 '*  更新履歴    : Rev 12.3.30 FC企業セレクトボックス表示対象を[店舗]→[店舗+本部]に修正 by 田坂
 '*              : Rev 24.4.19  V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 鶴丸
-'*                : Rev 25.3.5  V2A9-1126 請求書システムのFC対応(営業所出力パターン追加)（s-1376）by 戸田
 '************************************************************************
 
 '■変数宣言
@@ -69,7 +68,7 @@ Dim apintSeikyuTyusyutsuDispFlg'--- 請求書ｼｽﾃﾑ承認済ﾃﾞｰﾀ抽出表示ﾌﾗｸﾞ= 1 のダウン
 Dim apintModuleUserKigyoDispFlg'--- 請求書発行システムのモジュールを利用するユーザが存在する企業のユーザ
 
 Dim apintPatternFlg			'--- 検索条件上書きフラグ
-Dim aparr_ShiiresakiList()    '--- ダウンロードNGの仕入先リストが格納される
+
 	'共通初期処理を実行
 	Call asDownLoadInitialProcess()
 	
@@ -87,7 +86,6 @@ Sub asDownLoadInitialProcess()
 '*  更新履歴    : Rev 12.3.30 FC企業セレクトボックス表示対象を[店舗]→[店舗+本部]に修正 by 田坂
 '*				: Rev 15.6.18 定期出力実行履歴、ﾊﾟﾀｰﾝ設定ｽﾃｯﾌﾟ4,5を追加 by 末永
 '*              : Rev 24.4.19  V2A9-981 会計連携ダウンロード 承認済み請求データの抽出（s-1287） by 鶴丸
-'*                : Rev 25.3.5  V2A9-1126 請求書システムのFC対応(営業所出力パターン追加)（s-1376）by 戸田
 '************************************************************************
 	
 	'共通変数の初期化
@@ -281,13 +279,7 @@ Sub asDownLoadInitialProcess()
                 Call cfCloseDatabase
                 Exit Sub
             End If
-
-            'ダウンロードできない抽出条件の仕入先リストを抽出
-	        If Not afNotDownloadableShiiresakiList() Then
-    		    Call cfCloseDatabase
-				Exit Sub
-			End If
-
+			
 		Case 1	'ダウンロード画面表示時
 			
 			
@@ -308,7 +300,7 @@ Sub asDownLoadInitialProcess()
 				Call cfCloseDatabase
 				Exit Sub
 			End If
-
+			
 	End Select
 
 	Call csMonitorLog("download_Control.asp		", "END")
