@@ -119,7 +119,7 @@ var jHtml = '';
 	jHtml = jHtml + '<table border="0" cellspacing="0" cellpadding="0" align="center" height="100%" width="100%">'
 	jHtml = jHtml + '	<tr valign="center">'
 	jHtml = jHtml + '		<td nowrap align="center">'
-	jHtml = jHtml + '			<span class="forMessage"><%=MSG_ERR001%></span>'
+	jHtml = jHtml + '			<span class="forMessage"><%=MSG_ERR057%></span>'
 	jHtml = jHtml + '		</td>'
 	jHtml = jHtml + '	</tr>'
 	jHtml = jHtml + '</table>'
