@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*                  : Rev 14.7.2   前回実行時刻の表示を追加 by 吉村
 '*                  : Rev 14.9.24  No.14_030 アメイズ発注量制限対応 by 吉村
 '*                  : Rev 15.1.5   No.14_040 新受発注対応 by 安田
+'*                  : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
 '************************************************************************
 
 Sub asHTMLMeisai_PC
@@ -656,6 +657,12 @@ Sub asKoushinHTML(apintErr,apstrShime)
 		Case 91
 			xMsg = "発注予測対象データはありませんでした"
 			xOnLoad = "CommandRedrawKoushinOK();DelWkTime();"
+		Case 97
+			xMsg = MSG_ERR057
+			xOnLoad = "CommandRedrawNone();DelWkTime();"
+		Case 98
+			xMsg = MSG_ERR062
+			xOnLoad = "CommandRedrawNone();DelWkTime();"
 		Case else	'(99)
 			xMsg = "処理がタイムアウトになりました<br>時間を置いて再度実行してください"
 			xOnLoad = "CommandRedrawNone();DelWkTime();"

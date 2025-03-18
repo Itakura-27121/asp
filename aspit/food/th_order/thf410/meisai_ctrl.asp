@@ -335,7 +335,7 @@ Dim xResultCode
     Select Case xResultCode
     Case SQL_SUCCESS
         '不正
-        apintError = 99
+        apintError = 97
         Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ctrl.asp):部門の指定は必須です。", "Error", Session("PROCID"))
         Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ctrl.asp):REQUEST_METHOD        ＝ " & Request.ServerVariables("REQUEST_METHOD"), "Error", Session("PROCID"))
         Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ctrl.asp):Request.Form          ＝ " & Request.Form, "Error", Session("PROCID"))
@@ -417,7 +417,7 @@ Dim intHacchuBunruiTempoGyotaiKubun
             afValidateBumonHacchuBunrui = True
         Case SQL_DATA_NONE
             '不正
-            apintError = 99
+            apintError = 98
             Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ctrl.asp):選択した部門-発注分類の設定が存在しません。", "Error", Session("PROCID"))
             Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ctrl.asp):部門CD                ＝ " & aplngBumonCd, "Error", Session("PROCID"))
             Call csOutputLogTxt(err.number, "afValidateExistsBumon(meisai_ctrl.asp):発注分類CD            ＝ " & Right(apintSelBunrui,4), "Error", Session("PROCID"))
