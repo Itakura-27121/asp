@@ -7,7 +7,6 @@
 '*  備考		:
 '*  更新履歴　　: Rev 12.10.22 新規作成 by tamura
 '*              : Rev 15.1.5   No.14_040 新受発注対応 by 安田
-'*              : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
 '************************************************************************
 
 Sub asCreateCommonJavascript()
@@ -120,7 +119,7 @@ var jHtml = '';
 	jHtml = jHtml + '<table border="0" cellspacing="0" cellpadding="0" align="center" height="100%" width="100%">'
 	jHtml = jHtml + '	<tr valign="center">'
 	jHtml = jHtml + '		<td nowrap align="center">'
-	jHtml = jHtml + '			<span class="forMessage"><%=MSG_ERR057%></span>'
+	jHtml = jHtml + '			<span class="forMessage"><%=MSG_ERR001%></span>'
 	jHtml = jHtml + '		</td>'
 	jHtml = jHtml + '	</tr>'
 	jHtml = jHtml + '</table>'
