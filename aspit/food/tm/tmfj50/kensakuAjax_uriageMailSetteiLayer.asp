@@ -304,10 +304,8 @@ Function afGetOutputPattern()
     xSql = xSql & " [パターンCD]"
     xSql = xSql & " ,[パターン名称]"
     xSql = xSql & " FROM [M_売上報告ﾒｰﾙﾊﾟﾀｰﾝ] WITH(NOLOCK) "
-    xSql = xSql & " WHERE [企業CD] = 0"
-    xSql = xSql & " OR ([企業CD] = ? AND ﾕｰｻﾞID = ?)"
+    xSql = xSql & " WHERE [企業CD] IN (0,?)"
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)  '企業CD:Numeric(8, 0)
-    Call xParameterList.AddVarchar(apstrLogonUserId, 8)           'ﾕｰｻﾞID:Varchar(8)
     Set apDBResult_OutputPattern = cfSelectArrayData(xSql, xParameterList, "afGetOutputPattern(kensakuAjax_uriageMailSetteiLayer.asp)")
     Select Case apDBResult_OutputPattern.Code
     Case SQL_SUCCESS
