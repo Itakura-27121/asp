@@ -82,6 +82,7 @@ Sub asAjaxMain()
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '*              : Rev 24.6.13  V2A9-1000 調整伝票における科目CD、部門CD指定の件（s-1308） by 山下
+'*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -115,6 +116,7 @@ Sub asAjaxMain()
     xSql = xSql & "WHEN 1 THEN '伝票単位' "
     xSql = xSql & "WHEN 2 THEN '店舗請求単位' "
     xSql = xSql & "WHEN 3 THEN '部門請求単位' "
+    xSql = xSql & "WHEN 4 THEN '営業所請求単位' "
     xSql = xSql & "END , "
     xSql = xSql & "CASE [M_企業仕入先].[消費税端数桁数] "
     xSql = xSql & "WHEN 1 THEN '1円' "
