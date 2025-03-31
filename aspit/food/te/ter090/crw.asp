@@ -11,6 +11,7 @@
 '*  　　　　　　    : Rev 15.8.21 №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*                  : Rev 18.2.9  No.18_004 ASPITサーバー移行に伴うプログラム改修(s-826) SQLNCLI使用停止 by tamura
 '*                  : Rev 23.3.20 V2A9-419 iOS16-Android12対応(s-1161) by  by 鷺山
+'*                  : Rev 25.3.31 V2A9-1213 【IO遅延】SQLのチューニングについて(help-13203 ) by 吉田
 '************************************************************************
 %>
 Response.Charset = "Shift_JIS"
@@ -281,9 +282,57 @@ On Error Resume Next
 		Call asErrorHTML(SQL_NG)
 		Exit Function
 	End If
-
-	'** INSERT **
-	xSql = "INSERT INTO SVE_月間ｼﾌﾄ人件費率表 "
+    
+	'** WITH **
+	xSql = "WITH CTE_MT_店舗選択表示 AS ( "
+	xSql = xSql & cfGetSelectedTenpoSubQuery(apintFcKbn, Trim(CStr(Session("wk_ComCD"))), apstrSvrUserId, 9, apstrBaseDate, apstrReqSelKigyoCd, apstrReqSelTenpoCd)
+	xSql = xSql & " ) "
+	xSql = xSql & " , CTE_M_店舗 AS ( "
+	xSql = xSql & "     SELECT"
+	xSql = xSql & "         M_店舗.企業CD"
+	xSql = xSql & "         , M_店舗.店舗CD"
+	xSql = xSql & "         , 店舗名称 "
+	xSql = xSql & "     FROM"
+	xSql = xSql & "         M_店舗 "
+	xSql = xSql & "         INNER JOIN CTE_MT_店舗選択表示 AS MT_店舗選択表示 "
+	xSql = xSql & "             ON MT_店舗選択表示.企業CD = M_店舗.企業CD "
+	xSql = xSql & "             AND MT_店舗選択表示.店舗CD = M_店舗.店舗CD"
+	xSql = xSql & " ) "
+	xSql = xSql & " , CTE_E_人員配置F AS ( "
+	xSql = xSql & "     SELECT"
+	xSql = xSql & "         E_人員配置F.企業CD"
+	xSql = xSql & "         , E_人員配置F.店舗CD"
+	xSql = xSql & "         , 社員CD"
+	xSql = xSql & "         , 年月日"
+	xSql = xSql & "         , 人件費"
+	xSql = xSql & "         , 労働時間"
+	xSql = xSql & "         , 勤務区分 "
+	xSql = xSql & "     FROM"
+	xSql = xSql & "         E_人員配置F "
+	xSql = xSql & "         INNER JOIN CTE_MT_店舗選択表示 AS MT_店舗選択表示 "
+	xSql = xSql & "             ON MT_店舗選択表示.企業CD = E_人員配置F.企業CD "
+	xSql = xSql & "             AND MT_店舗選択表示.店舗CD = E_人員配置F.店舗CD "
+	xSql = xSql & "     WHERE"
+	xSql = xSql & "         年月日 >= '" & xDateFrom & "'"
+	xSql = xSql & "         AND 年月日 <= '" & xDateTo & "'"
+	xSql = xSql & " ) "
+	xSql = xSql & " , CTE_A_日別売上予算F AS ( "
+	xSql = xSql & "     SELECT"
+	xSql = xSql & "         A_日別売上予算F.企業CD"
+	xSql = xSql & "         , A_日別売上予算F.店舗CD"
+	xSql = xSql & "         , 売上日"
+	xSql = xSql & "         , 金額 "
+	xSql = xSql & "     FROM"
+	xSql = xSql & "         A_日別売上予算F "
+	xSql = xSql & "         INNER JOIN CTE_MT_店舗選択表示 AS MT_店舗選択表示 "
+	xSql = xSql & "             ON MT_店舗選択表示.企業CD = A_日別売上予算F.企業CD "
+	xSql = xSql & "             AND MT_店舗選択表示.店舗CD = A_日別売上予算F.店舗CD "
+	xSql = xSql & "     WHERE"
+	xSql = xSql & "         売上日 >= '" & xDateFrom & "'"
+	xSql = xSql & "         AND 売上日 <= '" & xDateTo & "'"
+	xSql = xSql & " ) "
+    '** INSERT **
+	xSql = xSql & " INSERT INTO SVE_月間ｼﾌﾄ人件費率表 "
 	xSql = xSql & " ( SESSIONID "
 	xSql = xSql & " , 作成日時 "
 	xSql = xSql & " , サーバー名 "
@@ -329,28 +378,14 @@ On Error Resume Next
 	'** JOIN **
 	xSql = xSql & " CROSS JOIN "
 	xSql = xSql & "      (SELECT 企業CD,店舗CD,店舗名称 "
-	xSql = xSql & "         FROM M_店舗 "
+	xSql = xSql & "         FROM CTE_M_店舗 AS M_店舗 "
 	xSql = xSql & "        WHERE EXISTS ( SELECT A_日別売上予算F.店舗CD "
-	xSql = xSql & "                         FROM A_日別売上予算F "
-		'店舗絞込み用のｻﾌﾞｸｴﾘ
-	xSql = xSql & "                        INNER JOIN ("
-	xSql = xSql &                             cfGetSelectedTenpoSubQuery(apintFcKbn, Trim(CStr(Session("wk_ComCD"))), apstrSvrUserId, 9, apstrBaseDate, apstrReqSelKigyoCd, apstrReqSelTenpoCd)
-	xSql = xSql & "                              ) WK_選択店舗 "
-	xSql = xSql & "                           ON A_日別売上予算F.企業CD = WK_選択店舗.企業CD "
-	xSql = xSql & "                          AND A_日別売上予算F.店舗CD = WK_選択店舗.店舗CD "
-	xSql = xSql & "                        WHERE A_日別売上予算F.売上日 >= '" & xDateFrom & "'"
-	xSql = xSql & "                          AND A_日別売上予算F.売上日 <= '" & xDateTo & "'"
-	xSql = xSql & "                          AND A_日別売上予算F.企業CD = M_店舗.企業CD "
+	xSql = xSql & "                        FROM CTE_A_日別売上予算F AS A_日別売上予算F "
+	xSql = xSql & "                        WHERE A_日別売上予算F.企業CD = M_店舗.企業CD "
 	xSql = xSql & "                          AND A_日別売上予算F.店舗CD = M_店舗.店舗CD "
 	xSql = xSql & "                     ) "
 	xSql = xSql & "           OR EXISTS ( SELECT E_人員配置F.店舗CD "
-	xSql = xSql & "                         FROM E_人員配置F "
-		'店舗絞込み用のｻﾌﾞｸｴﾘ
-	xSql = xSql & "                        INNER JOIN ("
-	xSql = xSql &                             cfGetSelectedTenpoSubQuery(apintFcKbn, Trim(CStr(Session("wk_ComCD"))), apstrSvrUserId, 9, apstrBaseDate, apstrReqSelKigyoCd, apstrReqSelTenpoCd)
-	xSql = xSql & "                              ) WK_選択店舗2 "
-	xSql = xSql & "                           ON E_人員配置F.企業CD = WK_選択店舗2.企業CD "
-	xSql = xSql & "                          AND E_人員配置F.店舗CD = WK_選択店舗2.店舗CD "
+	xSql = xSql & "                         FROM CTE_E_人員配置F AS E_人員配置F "
 	xSql = xSql & "                         LEFT JOIN M_社員 "
 	xSql = xSql & "                           ON E_人員配置F.企業CD = M_社員.企業CD "
 	xSql = xSql & "                          AND E_人員配置F.社員CD = M_社員.社員CD "
@@ -358,9 +393,7 @@ On Error Resume Next
 	xSql = xSql & "                           ON E_人員配置F.企業CD = VM_勤怠基本勤務区分設定.企業CD "
 	xSql = xSql & "                          AND CASE WHEN M_社員.新店舗開始日 <= E_人員配置F.年月日 THEN M_社員.新店舗CD ELSE M_社員.店舗CD END = VM_勤怠基本勤務区分設定.店舗CD "
 	xSql = xSql & "                          AND E_人員配置F.勤務区分 = VM_勤怠基本勤務区分設定.区分 "
-	xSql = xSql & "                        WHERE E_人員配置F.年月日 >= '" & xDateFrom & "' "
-	xSql = xSql & "                          AND E_人員配置F.年月日 <= '" & xDateTo & "' "
-	xSql = xSql & "                          AND VM_勤怠基本勤務区分設定.種別 = 0 "
+	xSql = xSql & "                        WHERE  VM_勤怠基本勤務区分設定.種別 = 0 "
 	xSql = xSql & "                          AND E_人員配置F.企業CD = M_店舗.企業CD "
 	xSql = xSql & "                          AND E_人員配置F.店舗CD = M_店舗.店舗CD "
 	xSql = xSql & "                     ) "
@@ -370,7 +403,7 @@ On Error Resume Next
 	xSql = xSql & "    ON TEMP_店舗.企業CD = VM_店舗別勤怠設定.企業CD "
 	xSql = xSql & "   AND TEMP_店舗.店舗CD = VM_店舗別勤怠設定.店舗CD "
 	'** JOIN A_日別売上予算F **
-	xSql = xSql & "  LEFT JOIN A_日別売上予算F "
+	xSql = xSql & "  LEFT JOIN CTE_A_日別売上予算F AS A_日別売上予算F "
 	xSql = xSql & "    ON TEMP_店舗.企業CD = A_日別売上予算F.企業CD "
 	xSql = xSql & "   AND TEMP_店舗.店舗CD = A_日別売上予算F.店舗CD "
 	xSql = xSql & "   AND TEMP_期間.日付 = A_日別売上予算F.売上日 "
@@ -408,7 +441,7 @@ On Error Resume Next
 	xSql = xSql & "                           , SUM(E_人員配置F.労働時間) AS ｼﾌﾄ時間 "
 	xSql = xSql & "                           , WK_合計ｼﾌﾄ.合計労働時間 "
 	xSql = xSql & "                           , VM_勤怠基本勤務区分設定.種別 AS 勤務区分種別 "
-	xSql = xSql & "                        FROM E_人員配置F "
+	xSql = xSql & "                        FROM CTE_E_人員配置F AS E_人員配置F "
 	'月末人件費
 	xSql = xSql & "                        LEFT JOIN E_月給人件費F AS wk_月末人件費 "
 	xSql = xSql & "                          ON E_人員配置F.企業CD = wk_月末人件費.企業CD  "
@@ -434,7 +467,7 @@ On Error Resume Next
 	xSql = xSql & "                         AND E_人員配置F.勤務区分 = VM_勤怠基本勤務区分設定.区分 "
 	'社員・年月日ごとの合計労働時間
 	xSql = xSql & "                        LEFT JOIN (SELECT 企業CD,社員CD,年月日,SUM(労働時間) AS 合計労働時間 "
-	xSql = xSql & "                                     FROM E_人員配置F "
+	xSql = xSql & "                                     FROM CTE_E_人員配置F AS E_人員配置F "
 	xSql = xSql & "                                    GROUP BY 企業CD,社員CD,年月日) AS WK_合計ｼﾌﾄ "
 	xSql = xSql & "                          ON E_人員配置F.企業CD = WK_合計ｼﾌﾄ.企業CD "
 	xSql = xSql & "                         AND E_人員配置F.社員CD = WK_合計ｼﾌﾄ.社員CD "
