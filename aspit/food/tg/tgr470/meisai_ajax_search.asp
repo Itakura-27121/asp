@@ -895,25 +895,21 @@ Dim xObjArgument
     xSql = xSql & ",BASE_TABLE.’†•ª—Ş–¼Ì"
     xSql = xSql & ",BASE_TABLE.Šé‹ÆHŞ–¼Ì"
     xSql = xSql & ",MAX(" & afCreateSQL_GetBaseTableTanka("‘O‰ñ’P‰¿",xZenTanaYM,xShimeNextYM,xParameterList) & ") AS ‘O‰ñ’P‰¿"
-    'xSql = xSql & ",SUM(ROUND(" & afCreateSQL_GetBaseTableTanka("‘O‰ñ’P‰¿",xZenTanaYM,xShimeNextYM,xParameterList) & " * BASE_TABLE.‘O‰ñ’I‰µ”, 0)) AS ‘O‰ñ’I‰µ‹àŠz"
-    xSql = xSql & ",ISNULL((SELECT ’I‰µ‹àŠz From G_’I‰µF where  [G_’I‰µF].”NŒ“ú = ? "
+    xSql = xSql & ",ISNULL((SELECT ’I‰µ‹àŠz FROM G_’I‰µF WITH (NOLOCK) WHERE  [G_’I‰µF].”NŒ“ú = ? "
     Call xParameterList.AddVarchar(apstrZenTanaDate, 10)
-    xSql = xSql & " AND [G_’I‰µF].Šé‹ÆCD = BASE_TABLE.Šé‹ÆCD AND [G_’I‰µF].“X•ÜCD = BASE_TABLE.“X•ÜCD AND [G_’I‰µF].Šé‹ÆHŞCD = BASE_TABLE.Šé‹ÆHŞCD),0)" 
+    xSql = xSql & " AND [G_’I‰µF].Šé‹ÆCD = BASE_TABLE.Šé‹ÆCD AND [G_’I‰µF].“X•ÜCD = BASE_TABLE.“X•ÜCD AND [G_’I‰µF].Šé‹ÆHŞCD = BASE_TABLE.Šé‹ÆHŞCD" 
     If apblnOutputBumon Then
-        xSql = xSql & " AND [G_’I‰µF].•”–åCD = BASE_TABLE.•”–åCD AS ‘O‰ñ’I‰µ‹àŠz"
-    Else
-        xSql = xSql & " AS ‘O‰ñ’I‰µ‹àŠz"
+        xSql = xSql & " AND [G_’I‰µF].•”–åCD = BASE_TABLE.•”–åCD"
     End If
+        xSql = xSql & "),0) AS ¡‰ñ’I‰µ‹àŠz"
     xSql = xSql & ",MAX(" & afCreateSQL_GetBaseTableTanka("¡‰ñ’P‰¿",xKonTanaYM,xShimeNextYM,xParameterList) & ") AS ¡‰ñ’P‰¿"
-    'xSql = xSql & ",SUM(ROUND(" & afCreateSQL_GetBaseTableTanka("¡‰ñ’P‰¿",xKonTanaYM,xShimeNextYM,xParameterList) & " * BASE_TABLE.¡‰ñ’I‰µ”, 0)) AS ¡‰ñ’I‰µ‹àŠz"
-    xSql = xSql & ",ISNULL((SELECT ’I‰µ‹àŠz From G_’I‰µF where [G_’I‰µF].”NŒ“ú = ? "
+    xSql = xSql & ",ISNULL((SELECT ’I‰µ‹àŠz FROM G_’I‰µF WITH (NOLOCK) WHERE [G_’I‰µF].”NŒ“ú = ? "
     Call xParameterList.AddVarchar(apstrKonTanaDate, 10)
-    xSql = xSql & " AND [G_’I‰µF].Šé‹ÆCD = BASE_TABLE.Šé‹ÆCD AND [G_’I‰µF].“X•ÜCD = BASE_TABLE.“X•ÜCD AND [G_’I‰µF].Šé‹ÆHŞCD = BASE_TABLE.Šé‹ÆHŞCD),0)"
+    xSql = xSql & " AND [G_’I‰µF].Šé‹ÆCD = BASE_TABLE.Šé‹ÆCD AND [G_’I‰µF].“X•ÜCD = BASE_TABLE.“X•ÜCD AND [G_’I‰µF].Šé‹ÆHŞCD = BASE_TABLE.Šé‹ÆHŞCD"
     If apblnOutputBumon Then
-        xSql = xSql & " AND [G_’I‰µF].•”–åCD = BASE_TABLE.•”–åCD AS ¡‰ñ’I‰µ‹àŠz"
-    Else
-        xSql = xSql & " AS ¡‰ñ’I‰µ‹àŠz"
+        xSql = xSql & " AND [G_’I‰µF].•”–åCD = BASE_TABLE.•”–åCD"
     End If
+        xSql = xSql & "),0) AS ¡‰ñ’I‰µ‹àŠz"
     xSql = xSql & ",BASE_TABLE.’PˆÊ–¼Ì"
     xSql = xSql & ",SUM(BASE_TABLE.‘O‰ñ’I‰µ”) AS ‘O‰ñ’I‰µ”"
     xSql = xSql & ",SUM(BASE_TABLE.‘ÎÛŠúŠÔ“ü‰×) AS ‘ÎÛŠúŠÔ“ü‰×"
