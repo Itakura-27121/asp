@@ -36,6 +36,7 @@
 '*              : Rev 22.2.21  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
 '*              : Rev 23.1.26  V2A9-398 棚卸関連機能の改修（s-1172）※先行着手分 吉村
 '*              : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
+'*              : Rev 25.4.3  V2A9-1042 棚卸金額参照テーブルの標準化（s-1323）） by メーダーヴィ
 '************************************************************************
 
 Dim apRequestDataMap    'POSTデータ格納
@@ -894,9 +895,21 @@ Dim xObjArgument
     xSql = xSql & ",BASE_TABLE.中分類名称"
     xSql = xSql & ",BASE_TABLE.企業食材名称"
     xSql = xSql & ",MAX(" & afCreateSQL_GetBaseTableTanka("前回単価",xZenTanaYM,xShimeNextYM,xParameterList) & ") AS 前回単価"
-    xSql = xSql & ",SUM(ROUND(" & afCreateSQL_GetBaseTableTanka("前回単価",xZenTanaYM,xShimeNextYM,xParameterList) & " * BASE_TABLE.前回棚卸数, 0)) AS 前回棚卸金額"
+    xSql = xSql & ",ISNULL((SELECT 棚卸金額 FROM G_棚卸F WITH (NOLOCK) WHERE  [G_棚卸F].年月日 = ? "
+    Call xParameterList.AddVarchar(apstrZenTanaDate, 10)
+    xSql = xSql & " AND [G_棚卸F].企業CD = BASE_TABLE.企業CD AND [G_棚卸F].店舗CD = BASE_TABLE.店舗CD AND [G_棚卸F].企業食材CD = BASE_TABLE.企業食材CD" 
+    If apblnOutputBumon Then
+        xSql = xSql & " AND [G_棚卸F].部門CD = BASE_TABLE.部門CD"
+    End If
+    xSql = xSql & "),0) AS 前回棚卸金額"
     xSql = xSql & ",MAX(" & afCreateSQL_GetBaseTableTanka("今回単価",xKonTanaYM,xShimeNextYM,xParameterList) & ") AS 今回単価"
-    xSql = xSql & ",SUM(ROUND(" & afCreateSQL_GetBaseTableTanka("今回単価",xKonTanaYM,xShimeNextYM,xParameterList) & " * BASE_TABLE.今回棚卸数, 0)) AS 今回棚卸金額"
+    xSql = xSql & ",ISNULL((SELECT 棚卸金額 FROM G_棚卸F WITH (NOLOCK) WHERE [G_棚卸F].年月日 = ? "
+    Call xParameterList.AddVarchar(apstrKonTanaDate, 10)
+    xSql = xSql & " AND [G_棚卸F].企業CD = BASE_TABLE.企業CD AND [G_棚卸F].店舗CD = BASE_TABLE.店舗CD AND [G_棚卸F].企業食材CD = BASE_TABLE.企業食材CD"
+    If apblnOutputBumon Then
+        xSql = xSql & " AND [G_棚卸F].部門CD = BASE_TABLE.部門CD"
+    End If
+    xSql = xSql & "),0) AS 今回棚卸金額"
     xSql = xSql & ",BASE_TABLE.単位名称"
     xSql = xSql & ",SUM(BASE_TABLE.前回棚卸数) AS 前回棚卸数"
     xSql = xSql & ",SUM(BASE_TABLE.対象期間入荷) AS 対象期間入荷"
