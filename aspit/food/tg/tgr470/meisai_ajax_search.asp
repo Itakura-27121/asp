@@ -901,7 +901,7 @@ Dim xObjArgument
     If apblnOutputBumon Then
         xSql = xSql & " AND [G_’I‰µF].•”–åCD = BASE_TABLE.•”–åCD"
     End If
-        xSql = xSql & "),0) AS ¡‰ñ’I‰µ‹àŠz"
+    xSql = xSql & "),0) AS ‘O‰ñ’I‰µ‹àŠz"
     xSql = xSql & ",MAX(" & afCreateSQL_GetBaseTableTanka("¡‰ñ’P‰¿",xKonTanaYM,xShimeNextYM,xParameterList) & ") AS ¡‰ñ’P‰¿"
     xSql = xSql & ",ISNULL((SELECT ’I‰µ‹àŠz FROM G_’I‰µF WITH (NOLOCK) WHERE [G_’I‰µF].”NŒ“ú = ? "
     Call xParameterList.AddVarchar(apstrKonTanaDate, 10)
@@ -909,7 +909,7 @@ Dim xObjArgument
     If apblnOutputBumon Then
         xSql = xSql & " AND [G_’I‰µF].•”–åCD = BASE_TABLE.•”–åCD"
     End If
-        xSql = xSql & "),0) AS ¡‰ñ’I‰µ‹àŠz"
+    xSql = xSql & "),0) AS ¡‰ñ’I‰µ‹àŠz"
     xSql = xSql & ",BASE_TABLE.’PˆÊ–¼Ì"
     xSql = xSql & ",SUM(BASE_TABLE.‘O‰ñ’I‰µ”) AS ‘O‰ñ’I‰µ”"
     xSql = xSql & ",SUM(BASE_TABLE.‘ÎÛŠúŠÔ“ü‰×) AS ‘ÎÛŠúŠÔ“ü‰×"
