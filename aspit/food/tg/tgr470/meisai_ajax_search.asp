@@ -895,9 +895,9 @@ Dim xObjArgument
     xSql = xSql & ",BASE_TABLE.中分類名称"
     xSql = xSql & ",BASE_TABLE.企業食材名称"
     xSql = xSql & ",MAX(" & afCreateSQL_GetBaseTableTanka("前回単価",xZenTanaYM,xShimeNextYM,xParameterList) & ") AS 前回単価"
-    xSql = xSql & ",ISNULL( BASE_TABLE.前回棚卸金額, 0 ) AS 前回棚卸金額"
+    xSql = xSql & ",SUM(ISNULL(BASE_TABLE.前回棚卸金額,0)) AS 前回棚卸金額"
     xSql = xSql & ",MAX(" & afCreateSQL_GetBaseTableTanka("今回単価",xKonTanaYM,xShimeNextYM,xParameterList) & ") AS 今回単価"
-    xSql = xSql & ",ISNULL( BASE_TABLE.今回棚卸金額, 0 ) AS 今回棚卸金額"
+    xSql = xSql & ",SUM(ISNULL(BASE_TABLE.今回棚卸金額,0)) AS 今回棚卸金額"
     xSql = xSql & ",BASE_TABLE.単位名称"
     xSql = xSql & ",SUM(BASE_TABLE.前回棚卸数) AS 前回棚卸数"
     xSql = xSql & ",SUM(BASE_TABLE.対象期間入荷) AS 対象期間入荷"
@@ -2082,8 +2082,6 @@ Dim xObjArgument
     xSql = xSql & ",BASE_TABLE.新消費税区分開始日"
     xSql = xSql & ",BASE_TABLE.消費税率区分"
     xSql = xSql & ",BASE_TABLE.消費税端数処理区分"
-    xSql = xSql & ",BASE_TABLE.前回棚卸金額"
-    xSql = xSql & ",BASE_TABLE.今回棚卸金額"
 
     '○HAVING句
     xSql = xSql & " HAVING ("
