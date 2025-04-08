@@ -895,9 +895,17 @@ Dim xObjArgument
     xSql = xSql & ",BASE_TABLE.’†•ª—Ş–¼Ì"
     xSql = xSql & ",BASE_TABLE.Šé‹ÆHŞ–¼Ì"
     xSql = xSql & ",MAX(" & afCreateSQL_GetBaseTableTanka("‘O‰ñ’P‰¿",xZenTanaYM,xShimeNextYM,xParameterList) & ") AS ‘O‰ñ’P‰¿"
-    xSql = xSql & ",SUM(ISNULL(BASE_TABLE.‘O‰ñ’I‰µ‹àŠz,0)) AS ‘O‰ñ’I‰µ‹àŠz"
+    If apintNotInputDisplay = P_CON_DISPLAY_THEORETICAL_VALUE Then
+        xSql = xSql & ",SUM(ROUND(" & afCreateSQL_GetBaseTableTanka("‘O‰ñ’P‰¿",xZenTanaYM,xShimeNextYM,xParameterList) & " * BASE_TABLE.‘O‰ñ’I‰µ”, 0)) AS ‘O‰ñ’I‰µ‹àŠz"
+    Else
+        xSql = xSql & ",SUM(ISNULL(BASE_TABLE.‘O‰ñ’I‰µ‹àŠz,0)) AS ‘O‰ñ’I‰µ‹àŠz"
+    End If
     xSql = xSql & ",MAX(" & afCreateSQL_GetBaseTableTanka("¡‰ñ’P‰¿",xKonTanaYM,xShimeNextYM,xParameterList) & ") AS ¡‰ñ’P‰¿"
-    xSql = xSql & ",SUM(ISNULL(BASE_TABLE.¡‰ñ’I‰µ‹àŠz,0)) AS ¡‰ñ’I‰µ‹àŠz"
+    If apintNotInputDisplay = P_CON_DISPLAY_THEORETICAL_VALUE Then
+        xSql = xSql & ",SUM(ROUND(" & afCreateSQL_GetBaseTableTanka("¡‰ñ’P‰¿",xKonTanaYM,xShimeNextYM,xParameterList) & " * BASE_TABLE.¡‰ñ’I‰µ”, 0)) AS ¡‰ñ’I‰µ‹àŠz"
+    Else
+        xSql = xSql & ",SUM(ISNULL(BASE_TABLE.¡‰ñ’I‰µ‹àŠz,0)) AS ¡‰ñ’I‰µ‹àŠz"
+    End If
     xSql = xSql & ",BASE_TABLE.’PˆÊ–¼Ì"
     xSql = xSql & ",SUM(BASE_TABLE.‘O‰ñ’I‰µ”) AS ‘O‰ñ’I‰µ”"
     xSql = xSql & ",SUM(BASE_TABLE.‘ÎÛŠúŠÔ“ü‰×) AS ‘ÎÛŠúŠÔ“ü‰×"
