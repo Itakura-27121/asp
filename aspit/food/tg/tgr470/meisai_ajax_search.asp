@@ -912,10 +912,17 @@ Dim xObjArgument
     xSql = xSql & ",SUM(BASE_TABLE.対象期間入荷金額) AS 対象期間入荷金額"
     xSql = xSql & ",SUM(BASE_TABLE.今回棚卸数) AS 今回棚卸数"
     xSql = xSql & ",SUM(ROUND(BASE_TABLE.前回棚卸数 + BASE_TABLE.対象期間入荷 - BASE_TABLE.今回棚卸数,3)) AS 実際使用量"
-    xSql = xSql & ",SUM(ROUND(" & afCreateSQL_GetBaseTableTanka("前回単価",xZenTanaYM,xShimeNextYM,xParameterList) & " * BASE_TABLE.前回棚卸数, 0)"
-    xSql = xSql & "   + BASE_TABLE.対象期間入荷金額"
-    xSql = xSql & "   - ROUND(" & afCreateSQL_GetBaseTableTanka("今回単価",xKonTanaYM,xShimeNextYM,xParameterList) & " * BASE_TABLE.今回棚卸数, 0)"
-    xSql = xSql & ") AS 実際使用金額"
+    If apintNotInputDisplay = P_CON_DISPLAY_THEORETICAL_VALUE Then
+        xSql = xSql & ",SUM(ROUND(" & afCreateSQL_GetBaseTableTanka("前回単価",xZenTanaYM,xShimeNextYM,xParameterList) & " * BASE_TABLE.前回棚卸数, 0)"
+        xSql = xSql & "   + BASE_TABLE.対象期間入荷金額"
+        xSql = xSql & "   - ROUND(" & afCreateSQL_GetBaseTableTanka("今回単価",xKonTanaYM,xShimeNextYM,xParameterList) & " * BASE_TABLE.今回棚卸数, 0)"
+        xSql = xSql & ") AS 実際使用金額"
+    Else
+        xSql = xSql & ",SUM(ISNULL(BASE_TABLE.前回棚卸金額,0)"
+        xSql = xSql & "   + BASE_TABLE.対象期間入荷金額"
+        xSql = xSql & "   - ISNULL(BASE_TABLE.今回棚卸金額,0)"
+        xSql = xSql & ") AS 実際使用金額"
+    End If
     xSql = xSql & ",SUM(CASE WHEN ISNULL(BASE_TABLE.今回棚卸数, 0) = 0 THEN 0"
     xSql = xSql & "      ELSE ROUND(ROUND((BASE_TABLE.前回棚卸数 + BASE_TABLE.対象期間入荷 - BASE_TABLE.今回棚卸数),2) / BASE_TABLE.今回棚卸数,1)"
     xSql = xSql & "      END) AS 回転数"
