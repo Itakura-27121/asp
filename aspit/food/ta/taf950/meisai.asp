@@ -1053,7 +1053,7 @@ Sub asMakeMeisaiHTML()
 		xWidth = "300px"
 	End If
 %>
-<div class="divKensakuJyoken" style="width:900px;">
+<div class="divKensakuJyoken" style="height:30px;width:1000px;">
 <table>
 	<tr>
 		<td width="<%= xWidth %>" nowrap>
