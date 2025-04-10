@@ -803,9 +803,16 @@ Dim xintShokuchiToriatukaiKubun
             </td>
         </tr>
         <tr>
-            <td>
-                        <img src="<% cwStr(G_CON_IMG_BTN_SUB_RESET) %>" name="imgReset_Insert" class="img_button right" style="margin: 10px 10px 0px 0px;"
-            alt="入力リセット" title="入力リセット" />
+            <td class="container">
+                <div class="sample-container">
+                <%If CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI Then %>
+                    <div class="sample-SettingKengenKubun"></div>
+                    仕入先に設定権限がある項目です
+                <%End If%>
+                </div>
+                <div>
+                    <img src="<% cwStr(G_CON_IMG_BTN_SUB_RESET) %>" name="imgReset_Insert" class="img_button right" style="margin: 10px 10px 0px 0px;" alt="入力リセット" title="入力リセット" />
+                </div>
             </td>
 		</tr>
 		</table>
@@ -943,8 +950,7 @@ Dim xintShokuchiToriatukaiKubun
                 </span>
             </td>
             <td class="cell_field" nowrap style="width: 75%;">
-            <% Call csOutputLogTxt(err.number, aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0), "Error","区分") %>
-                <%if apstrComType = 1 Or (apstrComType = 3 And aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO then%>
+                <%If apstrComType = 1 Or (apstrComType = 3 And CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) then%>
                 <% '管理者ログオンまたは企業ログオンかつ、特定項目設定権限区分が1の場合、ラジオボタン表示%>
                 <label for="intSetteiKengenKubunKigyo<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>">
                     <input type="radio" name="intSetteiKengenKubun"
@@ -1167,7 +1173,11 @@ Dim xintShokuchiToriatukaiKubun
             <td>
                 <table style="width: 100.8%; margin: -1.5px -2px -2px -2px;">
                     <tr>
+                        <%If CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI Then %>
+                        <td class="cell_header2"  width="150px">
+                        <%Else %>
                         <td class="cell_header"  width="150px">
+                        <%End If%>
                             消費税区分
                         </td>
                         <td class="cell_field" nowrap>
@@ -1190,7 +1200,11 @@ Dim xintShokuchiToriatukaiKubun
                         </td>
                     </tr>
                     <tr>
+                        <%If CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI Then %>
+                        <td class="cell_header2">
+                        <%Else %>
                         <td class="cell_header">
+                        <%End If%>
                             消費税計算区分
                         </td>
                         <td class="cell_field" nowrap>
@@ -1222,7 +1236,11 @@ Dim xintShokuchiToriatukaiKubun
                     <tr>
                         <%'請求DB. [M_請求書発行個別設定] に該当する企業・仕入先のレコードが存在する場合 %>
                         <%if aplngSeikyu_Setting = 1 then %>
-                        <td class="cell_header" >
+                        <%If CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI Then %>
+                        <td class="cell_header2">
+                        <%Else %>
+                        <td class="cell_header">
+                        <%End If%>
                             請求書システム出力区分
                         </td>
                         <%end if %>
@@ -1286,7 +1304,11 @@ Dim xintShokuchiToriatukaiKubun
                         <%end if %>
                     </tr>
                     <tr>
+                        <%If CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI Then %>
+                        <td class="cell_header2">
+                        <%Else %>
                         <td class="cell_header">
+                        <%End If%>
                             消費税端数処理区分
                         </td>
                         <td class="cell_field" nowrap>
@@ -1951,7 +1973,11 @@ Dim xintShokuchiToriatukaiKubun
                         <input type="hidden" id="hidSelectBoxExistsFlg_KigyoTekikakuSeikyusho_DateShinZigyosyaKubun"  value="0" />
                     <% End Select %>
                     <tr>
+                        <%If CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI Then %>
+                        <td class="cell_header2" nowrap style="height:50px;">
+                        <%Else %>
                         <td class="cell_header" nowrap style="height:50px;">
+                        <%End If%>
                             <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TekikakuSeikyushoJigyoshaNumberOutputKubun')">
                                 適格請求書発行<br>事業者登録番号<br>出力区分
                             </span>

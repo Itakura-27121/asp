@@ -1114,6 +1114,7 @@ function asInitialize_Setting_ShokuzaiCodeAndName() {
 '*  戻り値      : true:チェックOK、false:チェックNG
 '*  備考        : 無し
 '*  更新履歴    : Rev 15.7.13   新規作成 by 藤本
+'*             : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
 '************************************************************************
 %>
 function asjChangeTab(xKey) {            
@@ -1127,16 +1128,22 @@ function asjChangeTab(xKey) {
             $("#tbl_Shiiresaki").toggle(true);
             $("#cell_Shiiresaki").removeClass("cell_tab_off");
             $("#cell_Shiiresaki").addClass("cell_tab_on");
+            $(".sample-container").addClass("hidden-SettingKengenText");
+            $(".sample-container").removeClass("visible-SettingKengenText");
             break;
         case <% cwStr(P_CON_TAB_TORIHIKI) %>:
             $("#tbl_Torihiki").toggle(true);
             $("#cell_Torihiki").removeClass("cell_tab_off");
             $("#cell_Torihiki").addClass("cell_tab_on");
+            $(".sample-container").removeClass("hidden-SettingKengenText");
+            $(".sample-container").addClass("visible-SettingKengenText");
             break;
         case <% cwStr(P_CON_TAB_CENTER_FEE) %>:
             $("#tbl_CenterFee").toggle(true);
             $("#cell_CenterFee").removeClass("cell_tab_off");
             $("#cell_CenterFee").addClass("cell_tab_on");
+            $(".sample-container").addClass("hidden-SettingKengenText");
+            $(".sample-container").removeClass("visible-SettingKengenText");
             break;
         default:
     }
