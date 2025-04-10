@@ -20,6 +20,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 24.3.15 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
 '*              : Rev 24.5.31 V2A9-869 請求書システムのFC対応（s-1268） by 山下
 '*              : Rev 24.6.13 V2A9-1000 調整伝票における科目CD、部門CD指定の件（s-1308） by 山下
+'*              : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
 '************************************************************************
 
 '【デバッグモードフラグ】
@@ -122,7 +123,7 @@ Dim apintGokeiHasuShoriKubun	            '合計端数処理区分
 Dim apintShohizeiKubun		                '消費税区分
 Dim aplngDaihyoTaxKubun                     '代表消費税区分
 Dim apblnDaihyoTaxKubunUpdateFlg            '代表消費税区分ラジオボタン存在フラグ(ラベル表示であれば更新しない)
-Dim apintSetteiKengenKubun                  '設定権限区分
+Dim apintSetteiKengenKubun                  '特定項目設定権限区分
 Dim apintShohizeiKeisanKubun	            '消費税計算区分
 Dim apstrSeikyuSystemSyutsuryokuKubun       '請求システム出力区分
 Dim apintShohizeiHasuKetasu	                '消費税端数桁数

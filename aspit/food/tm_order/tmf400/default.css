@@ -48,6 +48,31 @@ div.divMeisaiMain {
     text-align:left;
 }
 
+.container {
+    display: flex;
+    justify-content: space-between;
+}
+
+.sample-container {
+    display: flex;
+    align-items: center;
+    padding-top: 5px;
+}
+
+.sample-SettingKengenKubun {
+    background-color: #990000;
+    width: 50px;
+    height: 30px;
+}
+
+.hidden-SettingKengenText {
+    visibility: hidden;
+}
+
+.visible-SettingKengenText {
+    visibility: visible;
+}
+
 /*
  É^ÉuçÏê¨
 */
