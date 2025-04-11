@@ -917,9 +917,16 @@ Sub asCreateHtml_KigyoSettingSearch()
             </td>
         </tr>
         <tr class="displaySwitchMain">
-            <td>
-                <img src="<% cwStr(G_CON_IMG_BTN_SUB_RESET) %>" name="imgReset_KigyoSetting" class="img_button right" style="margin: 10px 10px 0px 0px;"
-            alt="入力リセット" title="入力リセット" />
+            <td class="container">
+                <div class="sample-container">
+                <%If CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO Then %>
+                    <div class="sample-SettingKengenKubun"></div>
+                    企業に設定権限がある項目です
+                <%End If%>
+                </div>
+                <div>
+                    <img src="<% cwStr(G_CON_IMG_BTN_SUB_RESET) %>" name="imgReset_KigyoSetting" class="img_button right" style="margin: 10px 10px 0px 0px;" alt="入力リセット" title="入力リセット" />
+                </div>
             </td>
 		</tr>
 		</table>
@@ -1440,7 +1447,12 @@ Sub asCreateHtml_KigyoSettingSearch()
             <td>
                 <table style="width: 100.8%; margin: -1.5px -2px -2px -2px;">
                     <tr>
-                        <td class="cell_header">消費税区分
+                        <%If CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO Then %>
+                        <td class="cell_header2">
+                        <% Else %>
+                        <td class="cell_header">
+                        <% End If %>
+                            消費税区分
                         </td>
                         <td class="cell_field" nowrap>
                             <% 'cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_KBN,0)) %>
@@ -1463,7 +1475,11 @@ Sub asCreateHtml_KigyoSettingSearch()
                         </td>
                     </tr>
                     <tr>
+                        <%If CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO Then %>
+                        <td class="cell_header2">
+                        <% Else %>
                         <td class="cell_header">
+                        <% End If %>
                             <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_TaxCalcKbn')">
                                 消費税計算区分
                             </span>
@@ -1497,7 +1513,11 @@ Sub asCreateHtml_KigyoSettingSearch()
                     <tr>
                         <%'請求DB. [M_請求書発行個別設定] に該当する企業・仕入先のレコードが存在する場合 %>
                         <%If aplngSeikyu_Setting = 1 then %>
-                        <td class="cell_header" >
+                        <%If CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO Then %>
+                        <td class="cell_header2">
+                        <% Else %>
+                        <td class="cell_header">
+                        <% End If %>
                             請求書システム出力区分
                         </td>
                         <%End if %>
@@ -1561,7 +1581,11 @@ Sub asCreateHtml_KigyoSettingSearch()
                         <%End if %>
                     </tr>
                     <tr>
+                        <%If CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO Then %>
+                        <td class="cell_header2">
+                        <% Else %>
                         <td class="cell_header">
+                        <% End If %>
                             消費税端数処理区分
                         </td>
                         <td class="cell_field" nowrap>
@@ -1607,7 +1631,11 @@ Sub asCreateHtml_KigyoSettingSearch()
             </td>
         </tr>
         <tr>
+            <%If CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO Then %>
+            <td class="cell_header2">
+            <% Else %>
             <td class="cell_header">
+            <% End If %>
                 <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_SeikyusyoHakkouZigyosyaNoOutputKubun')">
                     適格請求書発行事業者登録番号出力区分
                 </span>

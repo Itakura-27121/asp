@@ -12,6 +12,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '*              : Rev 24.12.13 V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by メーダーヴィ
+'*              : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
 '************************************************************************
 
 
@@ -2986,6 +2987,7 @@ function asShowMessage_KigyoSetting(vMessage) {
 '*  戻り値      : true:チェックOK、false:チェックNG
 '*  備考        : 無し
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
+'*             : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
 '************************************************************************
 %>
 function asChangeTab(vKey) {            
@@ -3000,6 +3002,8 @@ function asChangeTab(vKey) {
             $("#cell_Seikyusaki").addClass("cell_tab_off");
             $("#cell_Seikyumoto").addClass("cell_tab_off");
             $(".tab_caution").hide();
+            $(".sample-container").removeClass("hidden-SettingKengenText");
+            $(".sample-container").addClass("visible-SettingKengenText");
             break;
         case <% cwStr(P_CON_TAB_SEIKYUSAKI) %>:
             $("#tbl_Seikyusaki").show();
@@ -3007,6 +3011,8 @@ function asChangeTab(vKey) {
             $("#cell_Seikyusaki").addClass("cell_tab_on");
             $("#cell_Seikyumoto").addClass("cell_tab_off");
             $(".tab_caution").show();
+            $(".sample-container").addClass("hidden-SettingKengenText");
+            $(".sample-container").removeClass("visible-SettingKengenText");
             break;
         case <% cwStr(P_CON_TAB_SEIKYUMOTO) %>:
             $("#tbl_Seikyumoto").show();
@@ -3014,6 +3020,8 @@ function asChangeTab(vKey) {
             $("#cell_Seikyusaki").addClass("cell_tab_off");
             $("#cell_Seikyumoto").addClass("cell_tab_on");
             $(".tab_caution").show();
+            $(".sample-container").addClass("hidden-SettingKengenText");
+            $(".sample-container").removeClass("visible-SettingKengenText");
             break;
         default:
     }
