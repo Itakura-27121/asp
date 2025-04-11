@@ -36,6 +36,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 16.3.25  No.16_006 InputNumber追加対応 by 吉村
 '*              : Rev 19.10.29 No.19_035  ios12,android9対応(s-978)  by 川浪
 '*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
+'*              : Rev 25.4.11  V2A9-1105 スマートフォン・タブレット端末のAndroid14対応（s-1366） by 川﨑
 '************************************************************************
 '定数宣言
 Const P_CON_TITLE = "売上メニュー別入力"
@@ -941,32 +942,32 @@ Sub asMakeMeisaiHTML()
         <td nowrap class="cell_header cell_center" width="100px" rowspan="2">
           売上日報
         </td>
-        <td class="cell_header cell_center" width="235px" nowrap>
+        <td class="cell_header cell_center" width="233px" nowrap>
           総売上
         </td>
-        <td class="cell_header cell_center" width="235px" nowrap>
+        <td class="cell_header cell_center" width="233px" nowrap>
           純売上
         </td>
-        <td class="cell_header cell_center" width="235px" nowrap>
+        <td class="cell_header cell_center" width="233px" nowrap>
           合計
         </td>
       </tr>
       <tr>
-        <td width="235px" class="cell_field cell_right" nowrap>
+        <td width="233px" class="cell_field cell_right" nowrap>
         <% If Clng(apHiSouriage) = 0 Then
              Response.Write "0"
            Else
              Response.Write(FormatNumber(apHiSouriage,0,0,0,-1)) 
            End If %>
         </td>
-        <td width="235px" class="cell_field cell_right" nowrap>
+        <td width="233px" class="cell_field cell_right" nowrap>
         <% If Clng(apHiJnuriage) = 0 Then
              Response.Write "0"
            Else
              Response.Write(FormatNumber(apHiJnuriage,0,0,0,-1))
            End If %>
         </td>
-        <td width="235px" class="cell_field cell_right" nowrap>
+        <td width="233px" class="cell_field cell_right" nowrap>
         <% If Clng(apHiKei) = 0 Then
              Response.Write "0"
            Else
@@ -1003,7 +1004,7 @@ Sub asMakeMeisaiHTML()
           売価金額
         </td>
         <% End If %>
-        <td class="cell_header cell_center" width="85px" nowrap>
+        <td class="cell_header cell_center" width="86px" nowrap>
           粗利
         </td>
       </tr>
@@ -1021,7 +1022,7 @@ Sub asMakeMeisaiHTML()
           <%= formatnumber(apArrMenuData(1,0),0,-1,0,-1) %>
           </label>
         </td>
-        <td width="85px" class="cell_field tbl_border cell_right" nowrap>
+        <td width="86px" class="cell_field tbl_border cell_right" nowrap>
           <label id="midArari">
           <%= formatnumber(Ccur(apArrMenuData(1,0)) - Ccur(apArrMenuData(2,0)),0,-1,0,-1) %>
           </label>
@@ -1273,7 +1274,7 @@ Sub asMakeMeisaiHTMLForSmartPhone()
           <table width="100%">
             <td class="cell_left" width="30%">
               <img src="<%=G_CON_IMG_BTN_SUB_PREV_DATA%>" class="img_button" id="btnPrevData" alt="前のデータ"
-                   onclick="if(afjChkUpdate()){asjMovePrevPage();}" style="visibility:<%= apBlnBackBtn %>;width:90px">
+                   onclick="if(afjChkUpdate()){asjMovePrevPage();}" style="visibility:<%= apBlnBackBtn %>;width:80px">
             </td>
             <td class="cell_center" width="40%" nowrap>
               件数：<% = apIntDataCnt %>件 (
@@ -1282,7 +1283,7 @@ Sub asMakeMeisaiHTMLForSmartPhone()
             </td>
             <td class="cell_right" width="30%">
               <img src="<%=G_CON_IMG_BTN_SUB_NEXT_DATA%>" class="img_button" id="btnNextData" alt="次のデータ"
-                   onclick="if(afjChkUpdate()){asjMoveNextPage();}" style="visibility:<%= apBlnNextBtn %>;width:90px">
+                   onclick="if(afjChkUpdate()){asjMoveNextPage();}" style="visibility:<%= apBlnNextBtn %>;width:80px">
             </td>
           </table>
         </td>
