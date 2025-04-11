@@ -136,7 +136,7 @@ Response.Clear()
     apintZandakaKanri                       = apRequestDataMap.GetInt("intZandakaKanri",P_CON_ZANDAKAKANRI_OFF)
     apintKamokuHininKubun                   = apRequestDataMap.GetInt("intKamokuHininKubun",P_CON_KAMOKU_HININ_KBN_OK)
     aplngKenpinControlKubun                 = apRequestDataMap.GetLng("rdoKenpinControlKubun",P_CON_KENPIN_CONTROL_KBN_NOT_EXIST)
-    apintSetteiKengenKubun_BeforeChange     = apRequestDataMap.GetInt("intSetteiKengenKubun_BeforeChange",1)
+    apintSetteiKengenKubun_BeforeChange     = apRequestDataMap.GetInt("intSetteiKengenKubun_BeforeChange",P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO)
 
     apintResultCode = G_CON_RESULT_CODE_SUCCESSFUL
 
