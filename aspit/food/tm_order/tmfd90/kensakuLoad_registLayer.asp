@@ -769,6 +769,7 @@ Sub asCreateHtml_KigyoSettingSearch()
 '*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '*              : Rev 24.5.31 V2A9-869 請求書システムのFC対応（s-1268） by 山下
 '*              : Rev 25.2.19 V2A9-1126 請求書システムのFC対応(営業所出力パターン追加)（s-1376） by 戸田
+'*              : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
 '************************************************************************
     Dim xMessageHacchuKbn
     Dim xMessageHacchuKbnBody1
@@ -957,6 +958,36 @@ Sub asCreateHtml_KigyoSettingSearch()
 
     <%'--------- 取引設定情報タブ ---------- '%>
     <table width="100%" id="tbl_Torihiki" class="tbl_radius tbl_shadow tbl_border tbl_Tab">
+        <tr>
+            <td class="cell_header">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_SetteiKengenKubun')">
+                    特定項目設定権限区分
+                </span>
+            </td>
+            <td class="cell_field" nowrap>
+                <% '管理者ログオンまたは特定項目設定権限区分が2(仕入先)の場合、ラジオボタン表示%>
+                <% If apblnIsAspit Or CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI Then %>
+                <label for="intSetteiKengenKubunKigyo<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>">
+                    <input type="radio" name="intSetteiKengenKubun"
+                        id="intSetteiKengenKubunKigyo<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>"
+                        value="<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0), P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO)) %> />企業
+                </label>
+                <label for="intSetteiKengenKubunShiiresaki<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI) %>">
+                    <input type="radio" name="intSetteiKengenKubun"
+                        id="intSetteiKengenKubunShiiresaki<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI) %>"
+                        value="<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0), P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI)) %> />仕入先
+                </label>
+                <% '管理者以外のログオンの場合、ラベル表示%>
+                <% Else %>
+                    <input id="intSetteiKengenKubun" type="hidden" name="intSetteiKengenKubun" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN, 0)) %>" />
+                    <% If CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN, 0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO Then %>企業
+                    <% Else %>仕入先
+                    <% End If %>
+                <% End If %>
+            </td>
+        </tr>
 
         <% Call asOutputRowByArrIndex("企業コード",P_CON_KIGYO_SETTING_DATA_INDEX_KIGYO_CODE) %>
         <% Call asOutputRowByArrIndex("企業略称",P_CON_KIGYO_SETTING_DATA_INDEX_KIGYO_RYAKUSHO) %>
@@ -1408,33 +1439,6 @@ Sub asCreateHtml_KigyoSettingSearch()
         <tr>
             <td>
                 <table style="width: 100.8%; margin: -1.5px -2px -2px -2px;">
-                    <tr>
-                        <td class="cell_header">設定権限区分
-                        </td>
-                        <td class="cell_field" nowrap>
-                            <% '管理者ログオンの場合、ラジオボタン表示%>
-                            <% If apblnIsAspit Then %>
-                            <label for="intSetteiKengenKubunKigyo<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>">
-                                <input type="radio" name="intSetteiKengenKubun"
-                                    id="intSetteiKengenKubunKigyo<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>"
-                                    value="<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>"
-                                    <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0), P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO)) %> />企業
-                            </label>
-                            <label for="intSetteiKengenKubunShiiresaki<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI) %>">
-                                <input type="radio" name="intSetteiKengenKubun"
-                                    id="intSetteiKengenKubunShiiresaki<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI) %>"
-                                    value="<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI) %>"
-                                    <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0), P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI)) %> />仕入先
-                            </label>
-                            <% '管理者以外のログオンの場合、ラベル表示%>
-                            <% Else %>
-                             <input id="intSetteiKengenKubun" type="hidden" name="intSetteiKengenKubun" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN, 0)) %>" />
-                             <% If CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN, 0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO Then %>企業
-                             <% Else %>仕入先
-                             <% End If %>
-                            <% End If %>
-                        </td>
-                    </tr>
                     <tr>
                         <td class="cell_header">消費税区分
                         </td>
