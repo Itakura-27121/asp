@@ -18,6 +18,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 24.3.15 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
 '*              : Rev 24.6.13 V2A9-1000 調整伝票における科目CD、部門CD指定の件（s-1308） by 山下
 '*              : Rev 24.12.13 V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by メーダーヴィ
+'*              : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
 '************************************************************************
 
 
@@ -730,6 +731,7 @@ function asOpenPopupSettingLayer(ShiiresakiCode,vSetteiZumiFlg) {
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*              : Rev 24.3.15 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
 '*              : Rev 24.6.13 V2A9-1000 調整伝票における科目CD、部門CD指定の件（s-1308） by 山下
+'*              : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
 '************************************************************************
 %>
 function asInitialize_Setting(vResetFlg) {
@@ -1053,6 +1055,7 @@ function asInitialize_Setting(vResetFlg) {
         cfConfirmClosePopup.intAutoSyukkaKubun = $("input[name=intAutoSyukkaKubun]:checked").val();
         cfConfirmClosePopup.intAutoSyukkaKubun = $("input[name=intAutoSyukkaKubun]:checked").val();
         cfConfirmClosePopup.rdoKenpinControlKubun = $("input[name=rdoKenpinControlKubun]:checked").val();
+        cfConfirmClosePopup.intSetteiKengenKubun_BeforeChange = $("#intSetteiKengenKubun_BeforeChange").val();
     }
     <%'消費税計算区分のセレクトボックスchange処理を実行'%>
     asShohizeiKeisanKubunChange();

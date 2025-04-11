@@ -136,6 +136,7 @@ Response.Clear()
     apintZandakaKanri                       = apRequestDataMap.GetInt("intZandakaKanri",P_CON_ZANDAKAKANRI_OFF)
     apintKamokuHininKubun                   = apRequestDataMap.GetInt("intKamokuHininKubun",P_CON_KAMOKU_HININ_KBN_OK)
     aplngKenpinControlKubun                 = apRequestDataMap.GetLng("rdoKenpinControlKubun",P_CON_KENPIN_CONTROL_KBN_NOT_EXIST)
+    apintSetteiKengenKubun_BeforeChange     = apRequestDataMap.GetInt("intSetteiKengenKubun_BeforeChange",1)
 
     apintResultCode = G_CON_RESULT_CODE_SUCCESSFUL
 
@@ -223,6 +224,7 @@ Function afMain_Update()
 '*        　　　: Rev 19.3.27  No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '*              : Rev 24.6.13 V2A9-1000 調整伝票における科目CD、部門CD指定の件（s-1308） by 山下
+'*              : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
 '************************************************************************
     Dim xResultCode
 
@@ -334,6 +336,15 @@ Function afMain_Update()
                 If Not afDeleteTable_RebateSettings() Then
                     Exit Function
                 End If
+            End If
+        End If
+
+        '-------------------------------------------------------------
+        ' L_ﾒｰﾙF 登録 （更新かつ特定項目設定権限区分が変更された場合のみ）
+        '-------------------------------------------------------------
+        If apblnExistMaster_KigyoShiiresaki AND apintSetteiKengenKubun_BeforeChange <> apintSetteiKengenKubun Then
+            If Not afInsertTable_Mail() Then
+                Exit Function
             End If
         End If
     Else
@@ -1627,6 +1638,107 @@ Function afMergeTable_TorihikiSettings()
     afMergeTable_TorihikiSettings = True
 End Function
 
+Function afInsertTable_Mail()
+'************************************************************************
+'*  関数名      : Function afInsertTable_Mail
+'*  機能概要    : L_ﾒｰﾙFの登録
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴　　: Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+    Dim xIdx
+    Dim xMessageTbl(2)
+    Dim xResultData
+    Dim xResultCode
+
+    Set xParameterList = New ParameterList
+    xParameterList.Clear()
+
+    afInsertTable_Mail = False	
+
+    'SQL文
+    xSql = ""
+    xSql = xSql & " SELECT [ﾒｰﾙｱﾄﾞﾚｽ]"
+    xSql = xSql & " FROM [M_お客様更新情報送信先]"
+    
+    xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, xResultData, "afGetKigyoShiiresakiInfoList(kensakuAjax_registLayer.asp)", apstrLogName, apblnConst_DebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        If xResultData = "" Then 
+            Exit Function
+        End If
+    Case SQL_DATA_NONE
+        Exit Function
+    Case Else
+        'SQL_NG
+        apintResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Exit Function
+    End Select
+	
+    'メッセージ内容
+	xMessageTbl(0) = "【ASPIT】お客様情報更新のお知らせ"
+	xMessageTbl(1) = "以下企業仕入先間で特定項目設定権限区分が変更されました。"
+    If apintSetteiKengenKubun_BeforeChange < apintSetteiKengenKubun Then
+        '企業 → 仕入先へ変更した場合
+        xMessageTbl(2) = "設定権限：企業  " & Session("wk_ComName") & "（" & aplngLogonKigyoCd & "） → 仕入先 " & apstrShiiresakiRyakuName & "（" & aplngShiiresakiCode & "）"
+    Else
+        '仕入先 → 企業へ変更した場合
+        xMessageTbl(2) = "設定権限：仕入先  " & apstrShiiresakiRyakuName & "（" & aplngShiiresakiCode & "） → 企業 " & Session("wk_ComName") & "（" & aplngLogonKigyoCd & "）"
+    End If
+	
+
+    Set xParameterList = New ParameterList
+    xParameterList.Clear()
+
+    '--------------------------------------------------------
+    ' L_ﾒｰﾙFのINSERT
+    '--------------------------------------------------------
+    xSql = ""
+	For xIdx = 0 To 2
+		xSql = xSql & " INSERT INTO [L_ﾒｰﾙF] ("
+		xSql = xSql & " [ﾒｰﾙｱﾄﾞﾚｽ]"
+		xSql = xSql & ",[ProgramID]"
+		xSql = xSql & ",[ﾌｧｲﾙ名]"
+		xSql = xSql & ",[行番号]"
+		xSql = xSql & ",[企業名]"
+		xSql = xSql & ",[ﾒｯｾｰｼﾞ]"
+		xSql = xSql & ") VALUES ("
+		xSql = xSql & " ?"
+		Call xParameterList.AddVarchar(xResultData,50)	'ﾒｰﾙｱﾄﾞﾚｽ…Varchar(50)
+		xSql = xSql & ",'tmf400'"
+		xSql = xSql & ",''"
+		xSql = xSql & ",?"
+		If xIdx = 2 Then
+			Call xParameterList.AddNumeric(99999,5,0)		'行番号
+		Else
+			Call xParameterList.AddNumeric(xIdx,5,0)	'行番号
+		End If
+		xSql = xSql & ",?"
+		Call xParameterList.AddVarchar(Session("wk_ComName"),50)	'ログオン企業名…Varchar(50)
+		xSql = xSql & ",?"
+		Call xParameterList.AddVarchar(xMessageTbl(xIdx),2500)	'ﾒｯｾｰｼﾞ…Varchar(2500)
+		xSql = xSql & ")"
+    Next
+    'INSERT実行
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertTable_Mail(kensakuAjax_update.asp)")
+    If xDBResult.Code <> SQL_SUCCESS Then
+        Call csInsLog_Param(1,xSql,xParameterList,0)
+        apintResultCode = cfIIf(xDBResult.IsSystemRetryPossible(), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = Nothing
+        Exit Function
+    End If
+    
+    Call csInsLog_Param(1,xSql,xParameterList,xDBResult.RecordCnt)
+
+    Set xParameterList = Nothing
+	
+	afInsertTable_Mail = True
+    
+End Function
 
 Function afCheckMishimeHacchuData()
 '************************************************************************
