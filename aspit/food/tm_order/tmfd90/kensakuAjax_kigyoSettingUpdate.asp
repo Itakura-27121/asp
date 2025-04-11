@@ -19,6 +19,7 @@ Response.Clear()
 '*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '*              : Rev 24.12.13 V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by メーダーヴィ
 '*              : Rev 25.2.19 V2A9-1126 請求書システムのFC対応(営業所出力パターン追加)（s-1376） by 戸田
+'*              : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
 '************************************************************************
 
     '--------------------------------------------------------
@@ -485,6 +486,7 @@ Function afUpdateTable_KigyoShiiresaki()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'*             : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -508,8 +510,8 @@ Function afUpdateTable_KigyoShiiresaki()
     Call xParameterList.AddNumeric(apintShohizeiHasuShoriKubun, 1, 0)       '消費税端数端数処理区分 , numeric(1, 0)
     xSql = xSql & ",[請求システム出力区分] = ? "
     Call xParameterList.AddVarchar(apstrSeikyuSystemSyutsuryokuKubun, 1)    '請求システム出力区分 , varchar(1)
-    xSql = xSql & ",[請求出力計算設定権限区分] = ? "
-    Call xParameterList.AddNumeric(apintSetteiKengenKubun, 1, 0)            '請求出力計算設定権限区分 , numeric(1,0)
+    xSql = xSql & ",[特定項目設定権限区分] = ? "
+    Call xParameterList.AddNumeric(apintSetteiKengenKubun, 1, 0)            '特定項目設定権限区分 , numeric(1,0)
     xSql = xSql & ",[ﾕｰｻﾞID] = ?  "
     Call xParameterList.AddVarchar(apstrLogonUserId,8)                      'ﾕｰｻﾞID           , varchar(8)
     xSql = xSql & ",[更新日付] = ? "
