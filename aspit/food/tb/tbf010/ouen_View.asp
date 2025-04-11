@@ -137,7 +137,7 @@ Dim xIdx
 		<tbody>
 			<tr>
 				<td width="90px" class="cell_header">•\Ž¦Œ”</td>
-				<td class="cell_field">
+				<td class="cell_field" style="white-space:nowrap">
 					<select id="selDispMaxCnt" name="selDispMaxCnt" class="selNum2">
 					<% For xIdx = 5 To 25 Step 5 %>
 						<option value="<% = xIdx %>" <% = cfCompareToSelected(apintDispMaxCnt, xIdx) %>><% = xIdx %></option>
@@ -423,7 +423,7 @@ Dim xIdx
 			<td width="300px" class="cell_center">
 				<table class="tbl_radius tbl_shadow tbl_border" width="100%">
 				<tr>
-					<td class="cell_header cell_center">
+					<td class="cell_header cell_center" style="white-space:nowrap">
 						Œ”F<% = apOuenRcdCount %>Œ
 						i
 						<select size="1" id="selPage" onchange="asjMovePage(this.value)" class="selNum2">
