@@ -942,32 +942,32 @@ Sub asMakeMeisaiHTML()
         <td nowrap class="cell_header cell_center" width="100px" rowspan="2">
           îÑè„ì˙ïÒ
         </td>
-        <td class="cell_header cell_center" width="235px" nowrap>
+        <td class="cell_header cell_center" width="233px" nowrap>
           ëçîÑè„
         </td>
-        <td class="cell_header cell_center" width="235px" nowrap>
+        <td class="cell_header cell_center" width="233px" nowrap>
           èÉîÑè„
         </td>
-        <td class="cell_header cell_center" width="235px" nowrap>
+        <td class="cell_header cell_center" width="233px" nowrap>
           çáåv
         </td>
       </tr>
       <tr>
-        <td width="235px" class="cell_field cell_right" nowrap>
+        <td width="233px" class="cell_field cell_right" nowrap>
         <% If Clng(apHiSouriage) = 0 Then
              Response.Write "0"
            Else
              Response.Write(FormatNumber(apHiSouriage,0,0,0,-1)) 
            End If %>
         </td>
-        <td width="235px" class="cell_field cell_right" nowrap>
+        <td width="233px" class="cell_field cell_right" nowrap>
         <% If Clng(apHiJnuriage) = 0 Then
              Response.Write "0"
            Else
              Response.Write(FormatNumber(apHiJnuriage,0,0,0,-1))
            End If %>
         </td>
-        <td width="235px" class="cell_field cell_right" nowrap>
+        <td width="233px" class="cell_field cell_right" nowrap>
         <% If Clng(apHiKei) = 0 Then
              Response.Write "0"
            Else
@@ -1004,7 +1004,7 @@ Sub asMakeMeisaiHTML()
           îÑâøã‡äz
         </td>
         <% End If %>
-        <td class="cell_header cell_center" width="92px" nowrap>
+        <td class="cell_header cell_center" width="86px" nowrap>
           ëeóò
         </td>
       </tr>
@@ -1022,7 +1022,7 @@ Sub asMakeMeisaiHTML()
           <%= formatnumber(apArrMenuData(1,0),0,-1,0,-1) %>
           </label>
         </td>
-        <td width="85px" class="cell_field tbl_border cell_right" nowrap>
+        <td width="86px" class="cell_field tbl_border cell_right" nowrap>
           <label id="midArari">
           <%= formatnumber(Ccur(apArrMenuData(1,0)) - Ccur(apArrMenuData(2,0)),0,-1,0,-1) %>
           </label>
