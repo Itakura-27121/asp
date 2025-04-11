@@ -945,7 +945,7 @@ Dim xintShokuchiToriatukaiKubun
     <table width="100%" id="tbl_Torihiki" class="tbl_radius tbl_shadow tbl_border tbl_Tab nodisp" style="width: 100%; table-layout: fixed;">
         <tr>
             <td class="cell_header" style="width: 25%;">
-                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_SetteiKengenKubun')">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TMFD90_SetteiKengenKubun')">
                     “Á’è€–Úİ’èŒ ŒÀ‹æ•ª
                 </span>
             </td>
