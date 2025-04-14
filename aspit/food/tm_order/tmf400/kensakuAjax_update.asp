@@ -1663,7 +1663,7 @@ Function afInsertTable_Mail()
     'SQL文
     xSql = ""
     xSql = xSql & " SELECT [ﾒｰﾙｱﾄﾞﾚｽ]"
-    xSql = xSql & " FROM [M_お客様更新情報送信先]"
+    xSql = xSql & " FROM [M_お客様更新情報送信先] WITH(NOLOCK)"
     
     xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, xResultData, "afGetKigyoShiiresakiInfoList(kensakuAjax_registLayer.asp)", apstrLogName, apblnConst_DebugMode)
     Select Case xResultCode
