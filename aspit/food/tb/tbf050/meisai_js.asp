@@ -13,6 +13,7 @@
 '*              : Rev 16.5.31 60進表示の不具合対応 by 福岡
 '*              : Rev 17.4.24  No.17_010 【タイムアウト・内部エラー改善①、③】パラメータチェック追加対応 by 吉村
 '*              : Rev 17.10.10【保守対応】勤怠日跨ぎの場合に出勤時間と休憩時間の比較が誤っている不具合修正 by 末永
+'*              : Rev 25.4.11  V2A9-1105 スマートフォン・タブレット端末のAndroid14対応（s-1366） by メーダーヴィ
 '************************************************************************
 %>
 
@@ -136,7 +137,7 @@ function asjInitialize(vFirst) {
 function asjOpenOuenNyuryoku(xIdx) {
 	/*画面に入るように調整 明細TBL幅+明細TBL位置-応援ﾚｲﾔ幅-微調整分*/
 	var jPosition = $("#tblMeisai").position();
-	var jWidth = (jPosition.left + $("#tblMeisai").width() - 805 - 10 ) ;
+	var jWidth = (jPosition.left + $("#tblMeisai").width() - 850 - 100 ) ;
     
 	$("#divOuenNyuryoku").css({'left': + jWidth + 'px'})
 	$("#divOuenNyuryoku").html("");

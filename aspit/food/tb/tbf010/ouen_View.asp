@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 15.8.28  自動チェックツールの判定箇所を修正 by 力久
 '*              : Rev 15.9.8   №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
 '*              : Rev 15.10.5  部署管理単位が１つ以上店舗単位管理の場合、従業員検索の部署セレクトが店舗連動するように修正 by 吉村
+'*              : Rev 25.4.11  V2A9-1105 スマートフォン・タブレット端末のAndroid14対応（s-1366） by メーダーヴィ
 '************************************************************************
 
 Sub asCreateOuenHtml(ByVal vShoriMode)
@@ -137,7 +138,7 @@ Dim xIdx
 		<tbody>
 			<tr>
 				<td width="90px" class="cell_header">表示件数</td>
-				<td class="cell_field">
+				<td class="cell_field" style="white-space:nowrap">
 					<select id="selDispMaxCnt" name="selDispMaxCnt" class="selNum2">
 					<% For xIdx = 5 To 25 Step 5 %>
 						<option value="<% = xIdx %>" <% = cfCompareToSelected(apintDispMaxCnt, xIdx) %>><% = xIdx %></option>
@@ -423,7 +424,7 @@ Dim xIdx
 			<td width="300px" class="cell_center">
 				<table class="tbl_radius tbl_shadow tbl_border" width="100%">
 				<tr>
-					<td class="cell_header cell_center">
+					<td class="cell_header cell_center" style="white-space:nowrap">
 						件数：<% = apOuenRcdCount %>件
 						（
 						<select size="1" id="selPage" onchange="asjMovePage(this.value)" class="selNum2">
