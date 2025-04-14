@@ -919,7 +919,7 @@ Sub asCreateHtml_KigyoSettingSearch()
                 <div class="sample-container">
                 <%If CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO Then %>
                     <div class="sample-SettingKengenKubun"></div>
-                    Šé‹Æ‚Éİ’èŒ ŒÀ‚ª‚ ‚é€–Ú‚Å‚·
+                    <span>Šé‹Æ‚Éİ’èŒ ŒÀ‚ª‚ ‚é€–Ú‚Å‚·</span>
                 <%End If%>
                 </div>
                 <div>
