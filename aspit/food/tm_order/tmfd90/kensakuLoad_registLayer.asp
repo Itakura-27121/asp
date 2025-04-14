@@ -914,6 +914,7 @@ Sub asCreateHtml_KigyoSettingSearch()
 		<tr>
             <td class="cell_header" width="720px">
                 <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_KIGYO_NAME,0)) %>
+                <input id="strKigyoName_Mail" type="hidden" name="strKigyoName_Mail" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_KIGYO_NAME, 0)) %>" />
             </td>
         </tr>
         <tr class="displaySwitchMain">
@@ -993,6 +994,7 @@ Sub asCreateHtml_KigyoSettingSearch()
                     <% Else %>édì¸êÊ
                     <% End If %>
                 <% End If %>
+                <input id="intSetteiKengenKubun_BeforeChange" type="hidden" name="intSetteiKengenKubun_BeforeChange" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN, 0)) %>" />
             </td>
         </tr>
 
