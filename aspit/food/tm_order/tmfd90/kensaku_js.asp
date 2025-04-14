@@ -2704,6 +2704,62 @@ function asToggle_BaseSettingZigyosyaNo(){
 }
 
 <%
+'************************************************************************
+'*  JS関数名    : asControl_TekikakuSeikyushoJigyoshaNumberOutputKubun()
+'*  機能概要    : 適格請求書発行事業者登録番号出力区分の活性・非活性制御
+'*  引数        : 無し
+'*  戻り値      : 無し
+'*  備考        : 以下２項目の値状態より制御が確定する
+'*              : ・消費税計算区分 
+'*              : ・適格請求書仕入先登録番号
+'*  更新履歴    : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
+'************************************************************************
+%>
+function asControl_TekikakuSeikyushoJigyoshaNumberOutputKubun(){
+
+    const xTaishoTourokuNumber = $("#hidTekikakuSeikyushoJigyoshaNumber").val();
+    
+    let $control = $("input[name=lngTekikakuSeikyushoJigyoshaNumberOutputKubun]");
+    if (xTaishoTourokuNumber == "") {
+        <%' 適格請求書仕入先登録番号が空だった場合は適格請求書発行事業者登録番号出力区分を全非活性とする '%>
+        <%' (強制的に「出力しない」に戻す)' %>
+        $control.prop("disabled",true);
+        $control.val(['<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOTHING) %>']);
+    } else {
+        $control.prop("disabled",false);
+
+        <%' 消費税計算区分が1(：伝票単位)以外だった場合は適格請求書発行事業者登録番号出力区分のうち[納品明細書に出力]のみを非活性とする '%>
+        <%' (非活性後、選択されていたら強制的に「出力しない」に戻す)' %>
+        
+        const xTaxKeisanKubun = $("#selShohizeiKeisanKubun").val();
+        $control = $("#lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOHIN_MEISAISHO) %>");
+        if (xTaxKeisanKubun != "<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_DENPYO) %>") {
+            $control.prop("disabled",true);
+            if ($control.prop("checked")) {
+                $("input[name=lngTekikakuSeikyushoJigyoshaNumberOutputKubun]").val(['<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOTHING) %>']);
+            }
+        } else {
+            $control.prop("disabled",false);
+        }
+
+        <%' 消費税計算区分が企業請求単位、伝票単位のいずれでも無い場合は適格請求書発行事業者登録番号出力区分のうち[支払通知書に出力]のみを非活性とする '%>
+        <%' (非活性後、選択されていたら強制的に「出力しない」に戻す)' %>
+
+        $control = $("#lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SHIHARAI_TUCHISHO) %>");
+
+        if (xTaxKeisanKubun != "<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_DENPYO) %>" && xTaxKeisanKubun != "<% cwStr(P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO) %>" ){
+            $control.prop("disabled",true);
+            if ($control.prop("checked")){
+                $("input[name=lngTekikakuSeikyushoJigyoshaNumberOutputKubun]").val(['<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOTHING) %>']);
+            }
+        } else {
+            $control.prop("disabled",false);
+        }
+
+    }
+}
+
+<%
 '******
 '*----- 取引設定レイヤのJavascript関数
 '******
@@ -3082,9 +3138,12 @@ function asToggleKigyoSettingHacchuCommentKbn(vOnLoadFlg) {
 '*  備考        : 無し
 '*  更新履歴　　: Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '*              : Rev 24.12.13 V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by メーダーヴィ
+'*              : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
 '************************************************************************
 %>
 function asShohizeiKeisanKubunChange(){
+    <%' 適格請求書発行事業者登録番号出力区分の制御処理を実施 '%>
+    asControl_TekikakuSeikyushoJigyoshaNumberOutputKubun();
 
     <% '消費税計算区分の選択値を取得' %>
     var selectedValShohizei = $("#selShohizeiKeisanKubun").val();

@@ -332,6 +332,7 @@ Const P_CON_KIGYO_SETTING_DATA_INDEX_TAX_KEISANHOUHOU_KUBUN = 72                
 Const P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO_OUTPUT_KUBUN = 73 '適格請求書発行事業者登録番号出力区分
 '店舗毎単価使用区分
 Const P_CON_KIGYO_SETTING_DATA_INDEX_TENPOGOTO_TANKA_USE_KUBUN = 74 '店舗毎単価使用区分
+Const P_CON_COL_INVOICE_REGISTRATION_NUMBER                    = 78         '適格請求書発行事業者登録番号
 
 ' DBテーブル項目用定数
 ' 取引設定情報タブ

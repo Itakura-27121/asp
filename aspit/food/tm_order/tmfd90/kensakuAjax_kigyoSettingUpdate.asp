@@ -65,6 +65,7 @@ Response.Clear()
     apstrSeikyuSystemSyutsuryokuKubun       = apRequestDataMap.GetStr("strSeikyuSystemSyutsuryokuKubun")
     apintShohizeiHasuShoriKubun             = apRequestDataMap.GetInt("selShohizeiHasuShoriKubun",P_CON_HASU_SHORIKUBUN_KIRISUTE)
     apintJishaKanriCodeUseKubun             = apRequestDataMap.GetInt("idJishaKanriCodeUseKbn",P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)
+    aplngInvoiceRegistrationNumberOutputKubun = apRequestDataMap.GetLng("lngTekikakuSeikyushoJigyoshaNumberOutputKubun",G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOTHING)
     apintSetteiKengenKubun_BeforeChange     = apRequestDataMap.GetInt("intSetteiKengenKubun_BeforeChange",P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO)
 
     ' 請求先情報タブPOST値
@@ -520,6 +521,10 @@ Function afUpdateTable_KigyoShiiresaki()
     Call xParameterList.AddNumeric(apintShohizeiKeisanKubun, 1, 0)          '消費税計算区分   , numeric(1, 0)
     xSql = xSql & ",[消費税端数処理区分] = ?  "
     Call xParameterList.AddNumeric(apintShohizeiHasuShoriKubun, 1, 0)       '消費税端数端数処理区分 , numeric(1, 0)
+    If apintSetteiKengenKubun = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI Then
+        xSql = xSql & ",[適格請求書発行事業者登録番号出力区分] = ?  "
+        Call xParameterList.AddNumeric(aplngInvoiceRegistrationNumberOutputKubun, 1, 0)       '適格請求書発行事業者登録番号出力区分 , numeric(1, 0)
+    End If
     xSql = xSql & ",[請求システム出力区分] = ? "
     Call xParameterList.AddVarchar(apstrSeikyuSystemSyutsuryokuKubun, 1)    '請求システム出力区分 , varchar(1)
     xSql = xSql & ",[特定項目設定権限区分] = ? "

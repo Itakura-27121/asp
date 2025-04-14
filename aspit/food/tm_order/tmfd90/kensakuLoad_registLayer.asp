@@ -450,12 +450,7 @@ Function afGetKigyoSettingData()
     xSql = xSql & "           WHEN M_企業仕入先.消費税計算方法区分 = 2 THEN '税込金額の積上げ' "
     xSql = xSql & "           ELSE '' "
     xSql = xSql & "     END AS 消費税計算方法区分 "                                                                     '72
-    xSql = xSql & "     ,CASE WHEN M_企業仕入先.適格請求書発行事業者登録番号出力区分 = 0 THEN '出力しない' "
-    xSql = xSql & "           WHEN M_企業仕入先.適格請求書発行事業者登録番号出力区分 = 1 THEN '請求書に出力' "
-    xSql = xSql & "           WHEN M_企業仕入先.適格請求書発行事業者登録番号出力区分 = 2 THEN '支払通知書に出力' "
-    xSql = xSql & "           WHEN M_企業仕入先.適格請求書発行事業者登録番号出力区分 = 3 THEN '納品明細書に出力' "
-    xSql = xSql & "           ELSE '' "
-    xSql = xSql & "     END AS 適格請求書発行事業者登録番号出力区分 "                                                                     '73
+    xSql = xSql & "     ,M_企業仕入先.適格請求書発行事業者登録番号出力区分 "                                               '73
     xSql = xSql & "     ,CASE WHEN M_企業仕入先.店舗毎単価使用区分 = 0 THEN '使用しない' "
     xSql = xSql & "           WHEN M_企業仕入先.店舗毎単価使用区分 = 1 THEN '使用する' "
     xSql = xSql & "           ELSE '使用しない' "
@@ -464,6 +459,8 @@ Function afGetKigyoSettingData()
     xSql = xSql & "    ,[M_企業仕入先].[特定項目設定権限区分] "        '75
     xSql = xSql & "    ,[M_企業仕入先].[請求システム出力区分] AS 請求システム出力区分 "    '76
     xSql = xSql & "    ,CASE WHEN ISNULL([M_取引設定].[自社管理コード使用フラグ], 0) = 1 THEN 1 ELSE 0 END AS 自社管理コード使用区分 "    '77
+    '適格請求書発行事業者登録番号出力区分の活性/非活性制御用
+    xSql = xSql & "    ,[M_仕入先].[適格請求書発行事業者登録番号] "                               '79
     xSql = xSql & " FROM "
     xSql = xSql & "     M_企業 "
     xSql = xSql & " LEFT JOIN "
@@ -1643,7 +1640,46 @@ Sub asCreateHtml_KigyoSettingSearch()
                 </span>
             </td>
             <td class="cell_field" nowrap>
-                    <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO_OUTPUT_KUBUN,0)) %>
+                <%If CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI Then%>
+                <%' 特定項目設定権限区分が仕入先の場合、ラジオボタンを表示 '%>
+                <label for="lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOTHING) %>">
+                    <input type="radio" name="lngTekikakuSeikyushoJigyoshaNumberOutputKubun"
+                        id="lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOTHING) %>"
+                        value="<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOTHING) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO_OUTPUT_KUBUN,0), G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOTHING)) %>
+                        />出力しない
+                </label>
+                <label for="lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SEIKYUSHO) %>">
+                    <input type="radio" name="lngTekikakuSeikyushoJigyoshaNumberOutputKubun"
+                        id="lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SEIKYUSHO) %>"
+                        value="<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SEIKYUSHO) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO_OUTPUT_KUBUN,0), G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SEIKYUSHO)) %>
+                        />請求書に出力
+                </label>
+                <label for="lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SHIHARAI_TUCHISHO) %>">
+                    <input type="radio" name="lngTekikakuSeikyushoJigyoshaNumberOutputKubun"
+                        id="lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SHIHARAI_TUCHISHO) %>"
+                        value="<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SHIHARAI_TUCHISHO) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO_OUTPUT_KUBUN,0), G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SHIHARAI_TUCHISHO)) %>
+                        />支払通知書に出力
+                </label>
+                <label for="lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOHIN_MEISAISHO) %>">
+                    <input type="radio" name="lngTekikakuSeikyushoJigyoshaNumberOutputKubun"
+                        id="lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOHIN_MEISAISHO) %>"
+                        value="<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOHIN_MEISAISHO) %>"
+                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO_OUTPUT_KUBUN,0), G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOHIN_MEISAISHO)) %>
+                        />納品明細書に出力
+                </label>
+                <%Else%>
+                <%' 特定項目設定権限区分が企業の場合、ラベル表示 '%>
+                <input id="lngTekikakuSeikyushoJigyoshaNumberOutputKubun" type="hidden" name="lngTekikakuSeikyushoJigyoshaNumberOutputKubun" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO_OUTPUT_KUBUN, 0)) %>" />
+                    <%Select Case CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO_OUTPUT_KUBUN, 0)) %>
+                    <%Case G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOTHING %><span>出力しない</span>
+                    <%Case G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SEIKYUSHO %><span>請求書に出力</span>
+                    <%Case G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SHIHARAI_TUCHISHO %><span>支払通知書に出力</span>
+                    <%Case G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOHIN_MEISAISHO %><span>納品明細書に出力</span>
+                    <%End Select %>
+                <%End If%>
             </td>
         </tr>
         <% if apblnFTPKigyoKanriNewFlg = True Then %>
@@ -2408,6 +2444,7 @@ Sub asCreateHtml_KigyoSettingSearch()
     <input type="hidden" id="hidMeisaiSearchResult_bankCode_Kigyo"          value="<% cwStr(xMotoBankCodeInput) %>" />
     <input type="hidden" id="hidMeisaiSearchResult_bankBranchCode_Kigyo"    value="<% cwStr(xMotoBankBranchCodeInput) %>" />
     <input type="hidden" id="hidAspitAdmin"                                 value="<% cwStr(cfIIf(apblnIsAspit,1,0)) %>" />
+    <input type="hidden" id="hidTekikakuSeikyushoJigyoshaNumber"            value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_COL_INVOICE_REGISTRATION_NUMBER, 0)) %>" />
 
 
 </form>

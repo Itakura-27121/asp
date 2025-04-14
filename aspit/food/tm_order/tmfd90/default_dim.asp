@@ -129,6 +129,7 @@ Dim apintShohizeiKeisanKubun
 Dim apstrSeikyuSystemSyutsuryokuKubun
 Dim apintShohizeiHasuShoriKubun
 Dim apintJishaKanriCodeUseKubun
+Dim aplngInvoiceRegistrationNumberOutputKubun
 Dim apintSetteiKengenKubun_BeforeChange
 Dim apstrKigyoName_mail
 
