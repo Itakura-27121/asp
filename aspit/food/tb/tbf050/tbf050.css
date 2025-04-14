@@ -6,13 +6,14 @@
 '*	                : Rev 15.8.28  自動チェックツールの判定箇所を修正 by 力久
 '*	                : Rev 15.9.1 【№15_035】店舗ごとに部署作成・時間表記対応 by 江崎
 '*	                : Rev 16.2.18  Rev15.9.1は不要の為ロールバック by 鈴木
+'*                  : Rev 25.4.11  V2A9-1105 スマートフォン・タブレット端末のAndroid14対応（s-1366） by メーダーヴィ
 '************************************************************************/
 
 div.divOuenNyuryoku {
 	background-color:white;
 	margin-top: auto;
 	margin-bottom: auto;
-	width:805px;
+	width:850px;
 
 }
 
