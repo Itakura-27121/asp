@@ -807,7 +807,7 @@ Dim xintShokuchiToriatukaiKubun
                 <div class="sample-container">
                 <%If CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI Then %>
                     <div class="sample-SettingKengenKubun"></div>
-                    d“üæ‚Éİ’èŒ ŒÀ‚ª‚ ‚é€–Ú‚Å‚·
+                    <span>d“üæ‚Éİ’èŒ ŒÀ‚ª‚ ‚é€–Ú‚Å‚·</span>
                 <%End If%>
                 </div>
                 <div>
