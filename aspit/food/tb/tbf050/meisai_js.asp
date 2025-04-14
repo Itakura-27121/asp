@@ -137,7 +137,7 @@ function asjInitialize(vFirst) {
 function asjOpenOuenNyuryoku(xIdx) {
 	/*‰æ–Ê‚É“ü‚é‚æ‚¤‚É’²® –¾×TBL•+–¾×TBLˆÊ’u-‰‰‡Ú²Ô•-”÷’²®•ª*/
 	var jPosition = $("#tblMeisai").position();
-	var jWidth = (jPosition.left + $("#tblMeisai").width() - 850 - 100 ) ;
+	var jWidth = (jPosition.left + ($("#tblMeisai").width() - 850) / 2 ) ;
     
 	$("#divOuenNyuryoku").css({'left': + jWidth + 'px'})
 	$("#divOuenNyuryoku").html("");
