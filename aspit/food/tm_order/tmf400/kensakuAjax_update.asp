@@ -1247,9 +1247,11 @@ Function afUpdateTable_KigyoShiiresaki()
 
     xSql = xSql & ",[消費税計算方法区分] = ? "
     Call xParameterList.AddNumeric(aplngTaxKeisanHouhouKubun, 1, 0)         '消費税計算方法区分 , numeric(1,0)
-    xSql = xSql & ",[適格請求書発行事業者登録番号出力区分] = ? "
-    Call xParameterList.AddNumeric(aplngInvoiceRegistrationNumberOutputKubun, 1, 0)    '適格請求書発行事業者登録番号出力区分 , numeric(1,0)
-
+    If apintSetteiKengenKubun = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO Then
+        '特定項目設定権限区分が仕入先の場合は更新しない
+        xSql = xSql & ",[適格請求書発行事業者登録番号出力区分] = ? "
+        Call xParameterList.AddNumeric(aplngInvoiceRegistrationNumberOutputKubun, 1, 0)    '適格請求書発行事業者登録番号出力区分 , numeric(1,0)
+    End If
     '企業発行適格請求書_仕入先登録番号が非表示項目だった場合は更新しない
     If apblnDisplay_Invoice_ShiiresakiRegistrationNumber Then
         xSql = xSql & ",[企業発行適格請求書_仕入先登録番号] = ? "
