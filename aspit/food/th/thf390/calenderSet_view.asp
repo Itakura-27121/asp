@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*	備考			: 
 '*	更新履歴		: Rev 12.10.22  新規作成 by tamura
 '*	           		: Rev 14.2.14   文言修正(予測納品⇒発注量計算) by tamura
+'*                  : Rev 25.4.11  V2A9-1105 スマートフォン・タブレット端末のAndroid14対応（s-1366） by メーダーヴィ
 '************************************************************************
 
 Sub asMakeHtml_CalenderSet()
@@ -143,7 +144,7 @@ Dim xStrNextControlMonthYearMonth
 	background-color:white;
 }
 .noneday {
-
+    height:20px;
 }
 .day {
 	height:20px;
@@ -161,6 +162,7 @@ Dim xStrNextControlMonthYearMonth
 	border: 0;
 }
 .day_field {
+    height:20px;
 	font-size:13px;
 }
 .dayHead {
@@ -360,7 +362,7 @@ Dim xStrNextControlMonthYearMonth
 											<%if (xIdx < xFirstDayWeek) or (xDateIdx > xLastDay) then%>
 											<table class="noneday" width="100%">
 													<tr>
-														<td>
+														<td style="height:20px;">
 															&nbsp;
 														</td>
 													</tr>
@@ -373,7 +375,7 @@ Dim xStrNextControlMonthYearMonth
 													</tr>
 													<%if apintSelCalender = 0 then%>
 													<tr>
-														<td>
+														<td style="height:20px;">
 															&nbsp;
 														</td>
 													</tr>
