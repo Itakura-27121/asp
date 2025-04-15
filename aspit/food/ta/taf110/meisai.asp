@@ -14,6 +14,7 @@
 '*              : Rev 20.1.20  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031） by 川村
 '*              : Rev 22.6.3   V2A9-386 売上日報入力の入力欄移動でEnterキーが使えない件（help-7873） by 松尾
 '*              : Rev 22.7.7  V2A9-301 iOS15・iPadOS15対応(s-1139) by中間
+'*              : Rev 25.4.15  V2A9-1105 スマートフォン・タブレット端末のAndroid14対応（s-1366）by川﨑
 '************************************************************************
 %>
 
@@ -2876,14 +2877,14 @@ If apintTicketMstFlg = 0 Then%>
 
     <%If Not cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then
         'PC・ﾀﾌﾞﾚｯﾄ時%>
-        <td nowrap class="cell_header cell_left" width="110px">チケット名称</td>
+        <td nowrap class="cell_header cell_left" width="130px">チケット名称</td>
 		<td nowrap class="cell_header cell_center" width="130px">回数</td>
 		<td nowrap class="cell_header cell_center" width="130px">金額</td>
     <%
     Else 'SmartPhone%>
-        <td nowrap class="cell_header cell_left">チケット名称</td>
-		<td nowrap class="cell_header cell_center" width="30%">回数</td>
-		<td nowrap class="cell_header cell_center" width="39%">金額</td>
+        <td nowrap class="cell_header cell_left" width="39%">チケット名称</td>
+		<td nowrap class="cell_header cell_center" width="28%">回数</td>
+		<td nowrap class="cell_header cell_center" width="38%">金額</td>
     <%End If%>
 	</tr>
 <%
