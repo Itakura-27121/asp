@@ -51,6 +51,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 20.1.29  No.34 店舗価格、本部価格の表示の改修（s-1014）
 '*              : Rev 23.4.28  V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '*              : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
+'*              : Rev 25.4.11  V2A9-1105 スマートフォン・タブレット端末のAndroid14対応（s-1366） by メーダーヴィ
 '************************************************************************
 	'■定数宣言
 	'伝票名
@@ -1337,7 +1338,7 @@ Response.Charset = "Shift_JIS"
 			<img src="<% = G_CON_IMG_BTN_PAGE_PREV %>" id="imgMeisai_PagePrev" class="img_button" style="visibility:<% = xVisibleBtnPrev %>;" alt="前ページに戻る"
 			 onclick="asPageMove_Meisai(this);" />
 		</td>
-		<td style="width:150px;" class="cell_right">
+		<td style="width:150px;white-space:nowrap;" class="cell_right">
 			<select id="selMeisai_Page" class="selNum4" onchange="asPageMove_Meisai(this);" style="vertical-align:middle;">
 			<%	For xIdx = 1 To xPageMax %>
 				<option value="<% = xIdx %>" <% = cfCompareToSelected(xIdx, xPage) %>><% = xIdx %></option>
@@ -1345,7 +1346,7 @@ Response.Charset = "Shift_JIS"
 			</select>
 			/<% = xPageMax %>ページ
 		</td>
-		<td style="width:75px;" class="cell_left">
+		<td style="width:75px;white-space:nowrap;" class="cell_left">
 			（<% = apMeisaiListCnt %>件）
 		</td>
 		<td style="width:40px;">
@@ -1356,7 +1357,7 @@ Response.Charset = "Shift_JIS"
 			<img src="<% = G_CON_IMG_BTN_PAGE_NEXT2 %>" id="imgMeisai_PageNext2" class="img_button" style="visibility:<% = xVisibleBtnNext %>;" alt="最終ページに進む"
 			 onclick="asPageMove_Meisai(this);" />
 		</td>
-		<td style="width:150px;" class="cell_right">
+		<td style="width:150px;white-space:nowrap;" class="cell_right">
 			表示件数
 			<select id="selMeisai_MaxCount" class="selNum3" onchange="asPageMove_Meisai(this);">
 			<% For xIdx = 0 To UBound(aparrMaxCount) %>
