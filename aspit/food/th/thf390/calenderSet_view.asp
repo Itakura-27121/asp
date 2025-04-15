@@ -162,7 +162,7 @@ Dim xStrNextControlMonthYearMonth
 	border: 0;
 }
 .day_field {
-    height:20px;
+	height:20px;
 	font-size:13px;
 }
 .dayHead {
