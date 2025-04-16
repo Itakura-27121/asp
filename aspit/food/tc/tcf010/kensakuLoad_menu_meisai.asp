@@ -19,6 +19,7 @@ Response.Clear()
 '*              : Rev 16.5.24  追加対応（レイアウトの一部修正） by 吉村
 '*              : Rev 22.1.17  No.268 生産計画発注リスト出力条件の追加 by 鈴木
 '*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
+'*              : Rev 25.4.16  V2A9-1105 スマートフォン・タブレット端末のAndroid14対応（s-1366）by 川﨑
 '************************************************************************
     
     '--------------------------------------------------------
@@ -2231,7 +2232,7 @@ Sub asCreateHtml_MenuMeisaiSearch_TableField(ByVal vIdx)
             End If
             %>
         </td>
-        <td class="<% cwStr(xCellFieldClass) %> cell_left menuMeisai_TeppanAmount">
+        <td class="<% cwStr(xCellFieldClass) %> cell_right menuMeisai_TeppanAmount">
             <%
             If apblnEditable And (xKanriKubun = P_CON_KANRI_KUBUN_TENPO_ONLY Or xKanriKubun = P_CON_KANRI_KUBUN_TENPO_AND_MOCHIKOMI Or xKanriKubun = P_CON_KANRI_KUBUN_TENPO_AND_MOCHIDASHI) Then
             %>
