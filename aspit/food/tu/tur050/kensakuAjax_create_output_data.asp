@@ -17,6 +17,7 @@ Response.Clear()
 '*              : Rev 17.7.31  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) 請求書・売掛元帳の機能改修 by 力久
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
+'*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
 '************************************************************************
 Dim apstrWorkCreateDate_PDF
 
@@ -54,10 +55,11 @@ Dim apstrWorkCreateDate_PDF
     aplngKingakuDisp            = apRequestDataMap.GetLng("hidSelKingakuDisp", P_CON_KINGAKU_DISP_HONBU)
     aplngTaxRateCalculateKubun  = apRequestDataMap.GetLng("hidSelTaxRateCalculateKubun", P_CON_TAX_RATE_CALCULATE_KUBUN_ALL)
     
-    apblnIsTenpoShokei          = apRequestDataMap.GetLng("hidSelTenpoShokei", P_CON_CHECK_ON)
-    apblnIsBumonShokei          = apRequestDataMap.GetLng("hidSelBumonShokei", P_CON_CHECK_ON)
-    apblnIsKamokuShokei         = apRequestDataMap.GetLng("hidSelKamokuShokei", P_CON_CHECK_OFF)
-    apblnIsDenpyoShokei         = apRequestDataMap.GetLng("hidSelDenpyoShokei", P_CON_CHECK_ON)
+    apblnIsTenpoShokei          = apRequestDataMap.GetLng("hidSelTenpoShokei"    , P_CON_CHECK_ON)
+    apblnIsBumonShokei          = apRequestDataMap.GetLng("hidSelBumonShokei"    , P_CON_CHECK_ON)
+    apblnIsEigyousyoShokei      = apRequestDataMap.GetLng("hidSelEigyousyoShokei", P_CON_CHECK_ON)
+    apblnIsKamokuShokei         = apRequestDataMap.GetLng("hidSelKamokuShokei"   , P_CON_CHECK_OFF)
+    apblnIsDenpyoShokei         = apRequestDataMap.GetLng("hidSelDenpyoShokei"   , P_CON_CHECK_ON)
 
 
     aplngFormatPage             = apRequestDataMap.GetLng("hidFormatPage",P_CON_FORMAT_PAGE_PAGENUM_AND_ALLPAGENUM)
@@ -222,6 +224,7 @@ Function afInsertWork_KensakuJoken()
 '*  更新履歴    : Rev 16.8.31 新規作成 by 佐藤
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
+'*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -275,6 +278,7 @@ Function afInsertWork_KensakuJoken()
     xSql = xSql & "  , [明細出力内容] "
     xSql = xSql & "  , [店舗小計表示] "
     xSql = xSql & "  , [部門小計表示] "
+    xSql = xSql & "  , [営業所小計表示] "
     xSql = xSql & "  , [科目小計表示] "
     xSql = xSql & "  , [伝票小計表示] "
     xSql = xSql & "  , [金額表示区分] "
@@ -319,6 +323,8 @@ Function afInsertWork_KensakuJoken()
     Call xParameterList.AddNumeric(apblnIsTenpoShokei, 1, 0)            '店舗小計表示 , numeric(1,0)
     xSql = xSql & " , ? "
     Call xParameterList.AddNumeric(apblnIsBumonShokei, 1, 0)            '部門小計表示 , numeric(1,0)
+    xSql = xSql & " , ? "
+    Call xParameterList.AddNumeric(apblnIsEigyousyoShokei, 1, 0)        '営業所小計表示 , numeric(1,0)
     xSql = xSql & " , ? "
     Call xParameterList.AddNumeric(apblnIsKamokuShokei, 1, 0)           '科目小計表示 , numeric(1,0)
     xSql = xSql & " , ? "
@@ -602,6 +608,7 @@ Function aInsert_LogTable(ByRef rstrShoriId)
 '*              : Rev 17.7.31  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) 請求書・売掛元帳の機能改修 by 力久
 '*              : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
+'*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
 '************************************************************************
 Dim xSql
 Dim xParameterList
@@ -890,6 +897,8 @@ Dim xMaxColumn
                     Call xParameterList.AddVarchar("店舗請求単位", 100)
                 Case P_CON_TAX_RATE_CALCULATE_KUBUN_BUMON
                     Call xParameterList.AddVarchar("部門請求単位", 100)
+                Case P_CON_TAX_RATE_CALCULATE_KUBUN_EIGYOUSYO
+                    Call xParameterList.AddVarchar("営業所請求単位", 100)
                 Case P_CON_TAX_RATE_CALCULATE_KUBUN_DENPYO
                     Call xParameterList.AddVarchar("伝票", 100)
             End Select
@@ -907,7 +916,10 @@ Dim xMaxColumn
             Case P_CON_PAGE_TANI_BUMON
             '部門単位
                 xKensakuJokenchi = "部門単位"
-            End Select
+            Case P_CON_PAGE_TANI_EIGYOUSYO
+            '営業所単位
+                xKensakuJokenchi = "営業所単位"
+            End Select    
 
             xSql = xSql & ",? AS 検索条件名"
             xSql = xSql & ",? AS 検索条件値"
@@ -929,6 +941,9 @@ Dim xMaxColumn
             Case P_CON_GOKEI_SUM_BUMON
             '部門単位
                 xKensakuJokenchi = "部門単位"
+            Case P_CON_GOKEI_SUM_EIGYOUSYO
+            '営業所単位
+                xKensakuJokenchi = "営業所単位"
             End Select
 
             xSql = xSql & ",? AS 検索条件名"
@@ -948,12 +963,21 @@ Dim xMaxColumn
             Case P_CON_MEISAI_DETAIL_BUMONSUM
             '＜部門合計＞
                 xKensakuJokenchi = "部門合計"
+            Case P_CON_MEISAI_DETAIL_EIGYOUSYOSUM
+            '＜営業所合計＞
+                xKensakuJokenchi = "営業所合計"
             Case P_CON_MEISAI_DETAIL_DENPYOSUM
-            '＜伝票合計＞
-                xKensakuJokenchi = "伝票合計"
+            '＜伝票合計(店舗部門順)＞
+                xKensakuJokenchi = "伝票合計(店舗部門順)"
+            Case P_CON_MEISAI_DETAIL_DENPYOSHIIRESUM
+            '＜伝票合計(仕入先営業所順)＞
+                xKensakuJokenchi = "伝票合計(仕入先営業所順)"
             Case P_CON_MEISAI_DETAIL_DENPYO
-            '＜伝票明細＞
-                xKensakuJokenchi = "伝票明細"
+            '＜伝票明細(店舗部門順)＞
+                xKensakuJokenchi = "伝票明細(店舗部門順)"
+            Case P_CON_MEISAI_DETAIL_DENPYOSHIIRE
+            '＜伝票明細(仕入先営業所順)＞
+                xKensakuJokenchi = "伝票明細(仕入先営業所順)"
             End Select
 
             xSql = xSql & ",? AS 検索条件名"
@@ -978,6 +1002,11 @@ Dim xMaxColumn
                 Else
                     xKensakuJokenchi = xKensakuJokenchi & ",部門小計表示"
                 End If
+            End If
+    
+            '＜営業所小計表示＞
+            If (apblnIsEigyousyoShokei = P_CON_CHECK_ON) Then
+                xKensakuJokenchi = "営業所小計表示"
             End If
 
             '＜科目小計表示＞

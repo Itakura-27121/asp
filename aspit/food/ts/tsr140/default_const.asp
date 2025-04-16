@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  XV—š—ð    : Rev 16.8.25 V‹Kì¬ by ‹g‘º‚Ý
 '*              : Rev 20.4.16  No.90 yŠOHŠé‹Æ‘¤z”[•i–¾×‘‚Ì4“`•[o—Íis-1036j by œA£
 '*              : Rev 23.4.12  V2A9-453 ”[•i–¾×‘‚Ì•ÛŽŠúŠÔ‚Ì‰„’·‘Î‰žis-1207j by ‹g“c
+'*              : Rev 24.10.31  V2A9-868 ”[•i–¾×‘‚Ì‰ü³“dŽq’ •ë•Û‘¶–@‘Î‰žis-1257j by ŽR‰º
 '************************************************************************
 
 'yƒ|[ƒ^ƒ‹ƒVƒXƒeƒ€IDz
@@ -78,6 +79,11 @@ Const P_CON_RESULT_CODE_KIGYO_MASTER_NONE           = 101       'Šé‹Æƒ}ƒXƒ^‚ª“o˜
 Const P_CON_RESULT_CODE_TENPO_MASTER_NONE           = 102       '“X•Üƒ}ƒXƒ^‚ª“o˜^‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB
 Const P_CON_RESULT_CODE_SHIIRESAKI_MASTER_NONE      = 103       'Žd“üæƒ}ƒXƒ^‚ª“o˜^‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB
 Const P_CON_RESULT_CODE_SANSHOUKIKAN_GAI            = 104       'ŽQÆŠúŠÔŠO‚Å‚·B<br>yyyy/mm/ddˆÈ~‚Ìƒf[ƒ^‚ªŽQÆ‰Â”\‚Å‚·B
+Const P_CON_RESULT_CODE_KIGYO_REVISION              = 105       'Šé‹ÆC³ƒ}ƒXƒ^‚ª“o˜^‚³‚ê‚Ä‚¢‚Ü‚¹‚ñB
+    
+'yƒGƒ‰[ƒR[ƒhz
+Const P_CON_RESULT_CODE_PROCEDURE_ERROR             = 5         'ƒvƒƒV[ƒWƒƒŽÀsƒGƒ‰[
+Const P_CON_RESULT_CODE_PROCEDURE_UPDATE_ERROR      = 6         'ƒvƒƒV[ƒWƒƒŽÀsƒGƒ‰[(XVƒ`ƒFƒbƒN)
 
 'y‹æ•ª’lz
 Const P_CON_SEISIKI_MEISHO     = 1  '³Ž®–¼Ì 
@@ -150,5 +156,9 @@ Const P_CON_WK_NOHINMEISAI_DISPFLG_EMPTYLINE_ALLSUM             = 4     '‘‡Œv‘
 Const P_CON_WK_NOHINMEISAI_DISPFLG_SUM_1                        = 5     '‡Œvs1
 Const P_CON_WK_NOHINMEISAI_DISPFLG_SUM_2                        = 6     '‡Œvs2
 Const P_CON_WK_NOHINMEISAI_DISPFLG_ALLSUM                       = 7     '‘‡Œv
+    
+'yM_Šé‹ÆC³.“dŽq’ •ë—˜—p‹æ•ª_”[•i–¾×‘z
+Const P_CON_DENSI_CHOBO_NOUHIN_NONE                             = 0     '“dŽq’ •ë—˜—p‹æ•ª_”[•i–¾×‘‚ð—˜—p‚µ‚È‚¢
+Const P_CON_DENSI_CHOBO_NOUHIN                                  = 1     '“dŽq’ •ë—˜—p‹æ•ª_”[•i–¾×‘‚ð—˜—p‚·‚é
 
 %>

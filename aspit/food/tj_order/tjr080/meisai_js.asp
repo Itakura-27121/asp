@@ -18,6 +18,7 @@ Sub asCreateJavascriptHtml_Meisai()
 '*              : Rev 23.4.28  V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '*              : Rev 24.04.05 V2A9-1037 Fullstar 、チャットBOT埋め込み対応の件(help-11339) by 阿部
 '*              : Rev 24.9.19  V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1332） by 白水
+'*              : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -280,6 +281,7 @@ function afGetYoubi_To(){
 '*	引数        : 無し
 '*	備考        : true:チェックOK、false:チェックNG
 '*  更新履歴    : Rev 14.2.17 新規作成 by森川
+'*              : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
 '************************************************************************
 %>
 function asCheckInput(){
@@ -342,6 +344,33 @@ function asCheckInput(){
 		return false;
 	}
 	
+	//◆出荷金額
+	if ($("#binDenshiChoboFlg").val() == "1"){
+		let $xKingakuFrom = $("#strSyukkaKingakuFrom");
+		let $xKingakuTo = $("#strSyukkaKingakuTo");
+		if ($xKingakuFrom.val() != ""){
+			//全角文字から半角文字へ変換
+			cfConvertToHankaku_jQueryObj($xKingakuFrom);
+			//数値チェック
+			if (!cfValidateIsNumeric_jQueryObj($xKingakuFrom, '出荷金額(From)')){
+				return false;
+			}
+		}
+		if ($xKingakuTo.val() != ""){
+			//全角文字から半角文字へ変換
+			cfConvertToHankaku_jQueryObj($xKingakuTo);
+			//数値チェック
+			if (!cfValidateIsNumeric_jQueryObj($xKingakuTo, '出荷金額(To)')){
+				return false;
+			}
+		}
+		if ($xKingakuFrom.val() != "" && $xKingakuTo.val() != ""){
+			//数値大小比較チェック
+			if (!cfValidateNumCompare_jQueryObj($xKingakuFrom, $xKingakuTo, '出荷金額')){
+				return false;
+			}
+		}
+	}
 	
 }
 
@@ -518,6 +547,7 @@ function asDispControl_DispOrder() {
 '*              : Rev 19.7.10  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 19.9.11  No.19_024  納品明細書の検索項目追加2(s-1003) by 藤本
 '*              : Rev 23.4.28  V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*              : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
 '************************************************************************
 %>
 function asMeisaiSearch(jMode) {	
@@ -586,6 +616,8 @@ function asMeisaiSearch(jMode) {
 		, strTenpo                   : xstrTenpo
 		, strTenpoName               : afAjaxSearch_EscapeSJIS($("#idTenpoSelector option:selected").text())
 		, intKamoku                  : $("#idKamokuSelector" ).val()
+        , strSyukkaKingakuFrom       : $("#strSyukkaKingakuFrom").val()
+        , strSyukkaKingakuTo         : $("#strSyukkaKingakuTo").val()
 		, strKamokuName              : afAjaxSearch_EscapeSJIS($("#idKamokuSelector option:selected").text())
 		, intOutputKubun             : $("input[name=rdoOutputKubun]:checked").val()
 		, intOutputOrder             : $("input[name=rdoOutputOrder]:checked").val()
@@ -602,6 +634,7 @@ function asMeisaiSearch(jMode) {
 		, lngDispOrder               : $("input[name=rdoDispOrder]:checked").val()
 		, strDispOrderLabel          : afAjaxSearch_EscapeSJIS($("label[for=" + $("input[name=rdoDispOrder]:checked").attr("id") + "]").text())
 		, blnEigyoshoResultFlg		 : $("#blnEigyoshoResultFlg").val()
+		, binDenshiChoboFlg	    	 : $("#binDenshiChoboFlg").val()
 	}
 	asDebugShowMap(xDataMap, "asMeisaiSearch")
 	$("#divMeisai").load
@@ -742,6 +775,7 @@ function asMeisaiPageRedisplay_Preview(jMode, jDirection, jRcdNumber, jMaxCount)
 		, arrTargetTableKubun         : xstrTargetTableKubunTbl.toString()
 		, intNohinsakiFlg             : $("#hidNohinsakiDispFlg").val()
 		, intOutputForm               : xOutputForm
+		, intOutputKubun              : $("input[name=rdoOutputKubun]:checked").val()
 		, chkOutputNohinMain          : $("#hidOutputNohinMain").val()
         , chkOutputNohinSub           : $("#hidOutputNohinSub").val()
 		, chkOutputInfoGyosha         : $("#hidOutputInfoGyosha").val()
@@ -750,6 +784,8 @@ function asMeisaiPageRedisplay_Preview(jMode, jDirection, jRcdNumber, jMaxCount)
 		, strReducedTaxStartDate      : $("#hidReducedTaxStartDate").val()	
 		, lngUriagebiSearchMode       : $("#hidUriagebiSearchMode").val()	
 		, lngDispOrder                : $("#hidDispOrder").val()	
+		, binDenshiChoboFlg           : $("#binDenshiChoboFlg").val()
+		, strUriagebi_To              : $("#hidStrUriagebi_To").val()
 		
 	}
 	asDebugShowMap(xDataMap, "asPageMove_Preview")
@@ -859,6 +895,8 @@ function asProceedWkCreateStep() {
 		, strReducedTaxStartDate     : $("#hidReducedTaxStartDate").val()	
 		, lngUriagebiSearchMode      : $("#hidUriagebiSearchMode_Loop").val()	
 		, lngDispOrder               : $("#hidDispOrder").val()	
+		, binDenshiChoboFlg          : $("#hinDenshiChoboFlg_Loop").val()
+		, strUriagebi_To             : $("#hidUriagebi_to_Loop").val()
 	}
 	asDebugShowMap(xDataMap, "asProceedWkCreateStep")
 	$(jLoad).load

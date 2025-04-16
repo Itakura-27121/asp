@@ -135,6 +135,11 @@ Sub asMain()
                     End If
                 End If
             End If
+
+            aplngAfterFcOwnerCd = Request("selOwner")			'FCｵｰﾅｰ
+	        if aplngAfterFcOwnerCd = "NOSELECT" or aplngAfterFcOwnerCd = "" then
+		      aplngAfterFcOwnerCd = 0
+	        end if
            
             '変更前後勤怠締年月度確認
             If aplngBeforeFcOwnerCd <> aplngAfterFcOwnerCd then
@@ -150,7 +155,7 @@ Sub asMain()
 		            If Not afChkKintaishimeData() Then
 		            'DB接続解除
 		                Call cfCloseDatabase
-		                Call asDisplayMsg(99)
+                        Call asDisplayMsg(99)
 		                Exit Sub
 		            End If
 	            End If
@@ -586,7 +591,6 @@ function afChkKintaishimeData()
 '*  備考　　　:
 '*  更新履歴　: 2024/11/07 新規作成 V2A9-870 勤怠締プログラム強化  by メーダーヴィ
 '************************************************************************
-Dim xResultFlg
 Dim xNengatsudoBeforeUpdateShain '社員画面変更前の締年月度
 Dim xNengatsudoAfterUpdateShain  '社員画面変更後の締年月度
 Dim xNengatsudoBeforeUpdatePA    'PA画面変更前の締年月度
@@ -596,11 +600,6 @@ Dim xCntShimeData
 Dim xShimeData()
 
 	afChkKintaishimeData = false
-
-    aplngAfterFcOwnerCd = Request("selOwner")			'FCｵｰﾅｰ
-	if aplngAfterFcOwnerCd = "NOSELECT" or aplngAfterFcOwnerCd = "" then
-		aplngAfterFcOwnerCd = 0
-	end if
 		
 	for xIdx = 0 to 1 '0：変更前、1変更後
 		'更新前データチェック
@@ -614,28 +613,29 @@ Dim xShimeData()
 			xStr = xStr & " and FCｵｰﾅｰ企業CD = " & aplngAfterFcOwnerCd
 		end if
 	    xStr = xStr & " ORDER BY 従業員区分"
-	    xResultFlg = cfMkArraySearchData(xStr,xCntShimeData,xShimeData,true)
-	    select case xResultFlg
+	    select case cfMkArraySearchData(xStr,xCntShimeData,xShimeData,true)
 	    case SQL_SUCCESS
 		        if xCntShimeData = 1 then
 		            if CLng(xShimeData(0,0)) = 0 then
+                        '従業員区分=0(社員の場合)
 						if xIdx = 0 then
 							'0：変更前
 			                xNengatsudoBeforeUpdateShain = xShimeData(1,0)
-			                xNengatsudoBeforeUpdatePA = ""
+			                xNengatsudoBeforeUpdatePA = "勤怠締実績なし"
 			            else
 							'1：変更後
 			                xNengatsudoAfterUpdateShain = xShimeData(1,0)
-			                xNengatsudoAfterUpdatePA = ""
+			                xNengatsudoAfterUpdatePA = "勤怠締実績なし"
 			            end if
-		            else
+                    else
+                        '従業員区分<>0(PA/Aの場合)
 						if xIdx = 0 then
 							'0：変更前
-			                xNengatsudoBeforeUpdateShain = ""
+			                xNengatsudoBeforeUpdateShain = "勤怠締実績なし"
 			                xNengatsudoBeforeUpdatePA = xShimeData(1,0)
 			            else
 							'1：変更後
-			                xNengatsudoAfterUpdateShain = ""
+			                xNengatsudoAfterUpdateShain = "勤怠締実績なし"
 			                xNengatsudoAfterUpdatePA = xShimeData(1,0)
 			            end if
 		            end if
@@ -655,16 +655,14 @@ Dim xShimeData()
 	    case SQL_DATA_NONE
             if xIdx = 0 then
                '0：変更前
-                xNengatsudoBeforeUpdateShain = "データ無"
-                xNengatsudoBeforeUpdatePA = "データ無"
+                xNengatsudoBeforeUpdateShain = "勤怠締実績なし"
+                xNengatsudoBeforeUpdatePA = "勤怠締実績なし"
             else
 				'1：変更後
-                xNengatsudoAfterUpdateShain = "データ無"
-                xNengatsudoAfterUpdatePA = "データ無"
+                xNengatsudoAfterUpdateShain = "勤怠締実績なし"
+                xNengatsudoAfterUpdatePA = "勤怠締実績なし"
             end if
 	    case SQL_NG
-		    'ﾒｯｾｰｼﾞ表示
-		    call asDisplayMsg(99)
 		    exit function
 	    end select
 	next
@@ -706,16 +704,14 @@ Dim xJissekiKakuninDate
 	select case cfGetSearchData(xSql,xTemp,true)
     Case SQL_SUCCESS
         apblnKintaiJissekiFlg = true
-        afChkKintaiJissekiData = true
 	Case SQL_DATA_NONE
         apblnKintaiJissekiFlg = false
-        afChkKintaiJissekiData =true
 	Case Else
 	'Dbエラー時処理
 		Call csOutputLogTxt(err.number, "afChkKintaiJissekiData(kakunin.asp):" & err.Description & "【SQL】" & xSql, "Error","gmf060")
 		Exit function
 	End Select
-
+    afChkKintaiJissekiData =true
 end function
 %>
 

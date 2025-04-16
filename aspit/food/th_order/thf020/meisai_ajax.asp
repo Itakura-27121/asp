@@ -61,6 +61,9 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 23.3.31  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '*              : Rev 23.8.8  【保守対応】V2A9-872 発注入力　タイムアウトエラー（help-9959） by 松尾
 '*              : Rev 23.11.7  V2A9-450 レスポンス向上対応 第2フェーズ（s-1208） by 阿部
+'*              : Rev 25.1.20   V2A9-1183 発注入力（発注支援）検索エラーレスポンス対応 (help-13160) by tamura
+'*              : Rev 24.03.06 V2A9-1207 部門違い発注データの再発生 (help-13428) by 廣瀬
+'*              : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
 '************************************************************************
 	'■変数宣言
 	Dim apProcessingResult	                                    '処理結果(P_CON_AJAX_RESULT_～～が格納される)
@@ -220,6 +223,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 15.9.3   No.15_050 エラー検知、操作ログ取得 新規関数導入 by 末永
 '*              : Rev 17.4.24  No.17_010 【タイムアウト・内部エラー改善①、③】パラメータチェックを追加 by 吉村
 '*              : Rev 18.5.9  【保守対応】発注分類リスト取得失敗時の不具合修正（help-2335） by 末永
+'*              : Rev 24.03.06 V2A9-1207 部門違い発注データの再発生 (help-13428) by 廣瀬
 '************************************************************************
 Sub asMain()
     Dim xintShoriMode
@@ -264,6 +268,7 @@ Sub asMain()
 	    'アクションログ出力(検索開始)
         Call asPutUserActionLog_Search_Start(Request("intShoriMode") _
                                             ,Request("intMeisai_MaxCount") _
+                                            ,Request("intBumonCD") _
                                             ,Request("intHatchuBunruiCD") _
                                             ,Request("lngShiiresakiCD") _
                                             ,Request("intHaisoPatternCD") _
@@ -282,16 +287,34 @@ Sub asMain()
             Exit Sub
         End If        
 
-        '・部門毎に発注分類表示する設定時、検索条件で選択した部門-発注分類の設定が存在しない（発注分類セレクト連動失敗時）場合はＮＧ 
-        '※発注分類選択なし OR 発注分類未登録食材選択 OR 発注分類全登録食材選択の場合はチェックスルー
-        If CLng(Request("lngHacchuBunruiCtrl_Bumon")) = 1 And apBumonCD <> "0" And CLng(Request("intHatchuBunruiCD")) <> 0 and CLng(Request("intHatchuBunruiCD")) <> 99998 And CLng(Request("intHatchuBunruiCD")) <> 99999  Then
-            If Not afCheckBumonHacchuBunrui(xBumonHacchuBunruiCheckFlg) Then
-                Exit Sub
-            End If
-            If Not xBumonHacchuBunruiCheckFlg Then
-                Call asErrorLogForParameterShortness("asMain(meisai_ajax.asp)", "選択した部門-発注分類の設定が存在しません。部門CD:" & Request("intBumonCD") & "、発注分類CD:" & Request("intHatchuBunruiCD"), apstrLogName)
-                apProcessingResult = P_CON_AJAX_RESULT_BUMON_HACCHUBUNRUI_NONE
-                Exit Sub
+'◆『Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409)』にて、既存実装を破棄、同様のチェックが実現できるように再実装する
+'        '・部門毎に発注分類表示する設定時、検索条件で選択した部門-発注分類の設定が存在しない（発注分類セレクト連動失敗時）場合はＮＧ 
+'        '※発注分類選択なし OR 発注分類未登録食材選択 OR 発注分類全登録食材選択の場合はチェックスルー
+'        If CLng(Request("lngHacchuBunruiCtrl_Bumon")) = 1 And apBumonCD <> "0" And CLng(Request("intHatchuBunruiCD")) <> 0 and CLng(Request("intHatchuBunruiCD")) <> 99998 And CLng(Request("intHatchuBunruiCD")) <> 99999  Then
+'            If Not afCheckBumonHacchuBunrui(xBumonHacchuBunruiCheckFlg) Then
+'                Exit Sub
+'            End If
+'            If Not xBumonHacchuBunruiCheckFlg Then
+'                Call asErrorLogForParameterShortness("asMain(meisai_ajax.asp)", "選択した部門-発注分類の設定が存在しません。部門CD:" & Request("intBumonCD") & "、発注分類CD:" & Request("intHatchuBunruiCD"), apstrLogName)
+'                apProcessingResult = P_CON_AJAX_RESULT_BUMON_HACCHUBUNRUI_NONE
+'                Exit Sub
+'            End If
+'        End If
+        If cfRequestToCLng("intZenBumonFlag",0) = 0 Then
+            If apBumonCD = "0" Then
+                '店舗の部門存在判定検証処理
+                If Not afValidateExistsBumon() Then
+                    Exit Sub
+                End If
+            Else
+                Dim xlngHacchuBunruiCD
+                xlngHacchuBunruiCD = CLng(Request("intHatchuBunruiCD"))
+                If xlngHacchuBunruiCD <> 0 And xlngHacchuBunruiCD <> 99998 And xlngHacchuBunruiCD <> 99999 Then
+                    '部門CDと発注分類CDとの妥当性検証処理
+                    If Not afValidateBumonHacchuBunrui() Then
+                        Exit Sub
+                    End If
+                End If
             End If
         End If
 
@@ -368,7 +391,7 @@ Function afCheckBumonHacchuBunrui(ByRef rBumonHacchuBunruiCheckFlg)
 '*  機能概要    : 部門-発注分類選択存在チェック
 '*  引数        : rBumonHacchuBunruiCheckFlg:部門-発注分類選択チェックフラグ(True:チェックOK　False:チェックNG)
 '*  戻り値      : True:正常時、False:異常時
-'*  備考        :
+'*  備考        : Rev 25.3.10で破棄して、afValidateBumonHacchuBunrui()にて引継
 '*  更新履歴    : Rev 18.5.9  【保守対応】発注分類リスト取得失敗時の不具合修正（help-2335） by 末永
 '************************************************************************
 	Dim xSql
@@ -411,9 +434,132 @@ Function afCheckBumonHacchuBunrui(ByRef rBumonHacchuBunruiCheckFlg)
         Set xParameterList = Nothing
         Exit Function       
     End Select 
-
     Set xParameterList = Nothing
 
+End Function
+
+Function afValidateExistsBumon()
+'************************************************************************
+'*  関数名      : afValidateExistsBumon
+'*  機能概要    : 店舗の部門存在判定検証処理
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        : 部門CDが0の時に呼び出す想定
+'*              : 部門マスタが存在するならば、部門の指定は必須なので不正
+'*              : 異常時はログ出力＆apProcessingResultへの結果コード設定を実施
+'*              : ★★★注意★★★
+'*              : この関数を修正する場合、th_order配下の他機能の同名関数も修正が必要
+'*              : ・thf020\meisai_ajax.asp ※このファイル
+'*              : ・thf170\meisai_ajax_search.asp
+'*              : ・thf410\meisai_ctrl.asp
+'*  更新履歴    : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
+'************************************************************************
+Dim xSql
+Dim xParameterList
+Dim xResultCode
+    
+    afValidateExistsBumon = False
+    
+    Set xParameterList = New ParameterList
+    
+    xSql = "SELECT * FROM [M_部門] WITH(NOLOCK)"
+    xSql = xSql & " WHERE [企業CD] = ?"
+    xSql = xSql & " AND [店舗CD] = ?"
+    xSql = xSql & " AND [終了日付] >= ?"
+    Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
+    Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0) '店舗CD
+    Call xParameterList.AddVarchar(Request("Select_Common_KitenDay"), 10)   '終了日付
+    Call csSQLMonitorLog("meisai_ajax.asp", "afValidateExistsBumon", xSql, xParameterList)
+    
+    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afValidateExistsBumon(meisai_ajax.asp)", apstrLogName, apblnConst_DebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        '不正
+        apProcessingResult = G_CON_RESULT_CODE_NG
+        Call asErrorLogForParameterShortness("afValidateExistsBumon(meisai_ajax.asp)", "部門の指定は必須です。", apstrLogName)
+    Case SQL_DATA_NONE
+        'ＯＫ
+        afValidateExistsBumon = True
+    Case Else
+        'SQL_NG
+        apProcessingResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+    End Select
+    Set xParameterList = Nothing
+    
+End Function
+
+Function afValidateBumonHacchuBunrui()
+'************************************************************************
+'*  関数名      : afValidateBumonHacchuBunrui
+'*  機能概要    : 部門CDと発注分類CDとの妥当性検証処理
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        : 部門CDと発注分類CDの両方が指定された時に呼び出す想定
+'*              : 部門CDによって発注分類CDが制限されるケースで、定義外の組み合わせならば不正
+'*              : 異常時はログ出力＆apProcessingResultへの結果コード設定を実施
+'*              : ★★★注意★★★
+'*              : この関数を修正する場合、th_order配下の他機能の同名関数も修正が必要
+'*              : ・thf020\meisai_ajax.asp ※このファイル
+'*              : ・thf110\meisai_ajax.asp
+'*              : ・thf170\meisai_ajax_search.asp
+'*              : ・thf410\meisai_ctrl.asp
+'*  更新履歴    : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
+'************************************************************************
+Dim xSql
+Dim xParameterList
+Dim xResultCode
+    
+    afValidateBumonHacchuBunrui = False
+    
+    Set xParameterList = New ParameterList
+    
+    xSql = "SELECT * FROM [M_発注ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
+    xSql = xSql & " WHERE [企業CD] = ?"
+    xSql = xSql & " AND [発注分類表示制御使用ﾌﾗｸﾞ_部門] = 1"
+    Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
+    Call csSQLMonitorLog("meisai_ajax.asp", "afValidateBumonHacchuBunrui", xSql, xParameterList)
+    
+    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afValidateBumonHacchuBunrui(meisai_ajax.asp)", apstrLogName, apblnConst_DebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        '検査続行
+        xParameterList.Clear()
+        
+        xSql = "SELECT * FROM [M_部門発注分類選択] WITH(NOLOCK)"
+        xSql = xSql & " WHERE [企業CD] = ?"
+        xSql = xSql & " AND [店舗CD] = ?"
+        xSql = xSql & " AND [部門CD] = ?"
+        xSql = xSql & " AND [発注分類CD] = ?"
+        xSql = xSql & " AND [業店判断ﾌﾗｸﾞ] = ?"
+        Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
+        Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0) '店舗CD
+        Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0) '部門CD
+        Call xParameterList.AddNumeric(Right(Request("intHatchuBunruiCD"),4), 4, 0) '発注分類CD
+        Call xParameterList.AddNumeric(CfIIf(Request("intHatchuBunruiTempoGyotaiKubun")="1",0,1), 1, 0) '業店判断ﾌﾗｸﾞ テーブル定義上：業態発注分類→0、店舗発注分類→1 のため、値を反転
+        Call csSQLMonitorLog("meisai_ajax.asp", "afValidateBumonHacchuBunrui", xSql, xParameterList)
+        
+        xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afValidateBumonHacchuBunrui(meisai_ajax.asp)", apstrLogName, apblnConst_DebugMode)
+        Select Case xResultCode
+        Case SQL_SUCCESS
+            'ＯＫ
+            afValidateBumonHacchuBunrui = True
+        Case SQL_DATA_NONE
+            '不正
+            apProcessingResult = P_CON_AJAX_RESULT_BUMON_HACCHUBUNRUI_NONE
+            Call asErrorLogForParameterShortness("afValidateBumonHacchuBunrui(meisai_ajax.asp)", "選択した部門-発注分類の設定が存在しません。部門CD:" & Request("intBumonCD") & "、発注分類CD:" & Request("intHatchuBunruiCD"), apstrLogName)
+        Case Else
+            'SQL_NG
+            apProcessingResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        End Select
+    Case SQL_DATA_NONE
+        'ＯＫ
+        afValidateBumonHacchuBunrui = True
+    Case Else
+        'SQL_NG
+        apProcessingResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+    End Select
+    Set xParameterList = Nothing
+    
 End Function
 
 Function afGetMeisaiHyojiKomoku()
@@ -2551,6 +2697,7 @@ Function afUpdateHatchuSupportColumn()
 '*              : Rev 19.6.18  No.19_007 イートアンド新受発注対応 by 松尾
 '*              : Rev 21.8.5   No.253 SESSIONID削除 AspitID追加 by 横尾  
 '*              : Rev 23.3.3   V2A9-447 発注支援システムにおける発注入力自動更新機能（s-1204） by 吉村
+'*              : Rev 25.1.20   V2A9-1183 発注入力（発注支援）検索エラーレスポンス対応 (help-13160) by tamura
 '************************************************************************
     Dim xSql
     Dim xTempCnt
@@ -2859,7 +3006,7 @@ Function afUpdateHatchuSupportColumn()
     Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0)         '店舗CD
     Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0)         '部門CD
     Call xParameterList.AddVarchar(xHatchuSoteibi, 10)                  '発注想定日
-    xSql = xSql & "          LEFT JOIN (SELECT HF.[企業CD] "
+    xSql = xSql & "          LEFT HASH JOIN (SELECT HF.[企業CD] "
     xSql = xSql & "                           ,HF.[店舗CD] "
     xSql = xSql & "                           ,HF.[部門CD] "
     xSql = xSql & "                           ,MF.[企業食材CD] "
@@ -2892,7 +3039,7 @@ Function afUpdateHatchuSupportColumn()
     If apintHacchuSupportUriageShukkoMishoriKamiKubun = 1 Then
         '発注支援売上出庫未処理加味する
         '・メニュー別売上数×レシピ展開数
-        xSql = xSql & " LEFT JOIN ("
+        xSql = xSql & " LEFT HASH JOIN ("
         xSql = xSql & "     SELECT "
         xSql = xSql & "      [A_日別ﾒﾆｭｰF].[企業CD]"
         xSql = xSql & "     ,[A_日別ﾒﾆｭｰF].[店舗CD]"
@@ -2928,7 +3075,7 @@ Function afUpdateHatchuSupportColumn()
         xSql = xSql & " AND wk_売上出庫未処理.[店舗CD]     = [G_在庫F].[店舗CD] "
         xSql = xSql & " AND wk_売上出庫未処理.[企業食材CD] = [G_在庫F].[企業食材CD] "
         '・速報メニュー別売上数×レシピ展開数 (※該当日の通常売上がない場合のみ)
-        xSql = xSql & " LEFT JOIN ("
+        xSql = xSql & " LEFT HASH JOIN ("
         xSql = xSql & "     SELECT "
         xSql = xSql & "      [A_速報_日別ﾒﾆｭｰF].[企業CD]"
         xSql = xSql & "     ,[A_速報_日別ﾒﾆｭｰF].[店舗CD]"

@@ -61,6 +61,7 @@ Sub asInitialize_Meisai()
 '*              : Rev 18.10.31 全営業所の受注予定照会DL機能(s-895) by 石川
 '*              : Rev 23.4.28 V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '*              : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
+'*              : Rev 25.3.13 【保守対応】V2A9-1211 受注予定照会タイムアウトエラー対応(help-13476) by tamura
 '************************************************************************
 	
 	'--------------------------------------------------
@@ -491,6 +492,7 @@ Function afInsertWork_MeisaiSearch()
 '*              : Rev 24.1.15  V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 白水
 '*              : Rev 24.11.18 【保守対応】V2A9-1164 受注予定照会のタイムアウトエラー対応(help-12824) by 末永
 '*              : Rev 24.11.28 【保守対応】V2A9-1168 受注予定照会のタイムアウトエラー対応(help-12835) by 高柳
+'*              : Rev 25.3.13 【保守対応】V2A9-1211 受注予定照会タイムアウトエラー対応(help-13476) by tamura
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -723,6 +725,18 @@ Function afInsertWork_MeisaiSearch()
 		Next
 		xSql = xSql & ")"
 	End If
+	
+	' 参照可能店舗が存在しない企業を省く
+	xSql = xSql & " AND NOT EXISTS ("
+	xSql = xSql & "   SELECT * FROM [M_仕入先ユーザ参照不可店舗] WITH(NOLOCK)"
+	xSql = xSql & "   WHERE [M_仕入先ユーザ参照不可店舗].[参照不可企業CD] = M_店舗仕入先選択.[企業CD]"
+	xSql = xSql & "   AND [M_仕入先ユーザ参照不可店舗].[参照不可店舗CD] IN (0, M_店舗仕入先選択.[店舗CD])"
+	xSql = xSql & "   AND [M_仕入先ユーザ参照不可店舗].[企業CD] = ?"
+    xSql = xSql & "   AND [M_仕入先ユーザ参照不可店舗].[ﾕｰｻﾞID] = ?"
+	xSql = xSql & " )"
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
+	Call xParameterList.AddVarchar(apstrLogonUserId, 8)		        'ユーザID 
+
 	xSql = xSql & " ) AS Wk_企業店舗情報"
 	
 	'===[M_企業修正]のJOIN（閉店判断用）================================================================
@@ -1228,17 +1242,6 @@ Function afInsertWork_MeisaiSearch()
 	xSql = xSql & "  ELSE '9999/99/99' END) >= ?"
 	Call xParameterList.AddVarchar(apstrKitenDay, 10)
 	xSql = xSql & " )"
-
-	' 参照可能店舗が存在しない企業を省く
-	xSql = xSql & " AND NOT EXISTS ("
-	xSql = xSql & "   SELECT * FROM [M_仕入先ユーザ参照不可店舗] WITH(NOLOCK)"
-	xSql = xSql & "   WHERE [M_仕入先ユーザ参照不可店舗].[参照不可企業CD] = Wk_企業店舗情報.[企業CD]"
-	xSql = xSql & "   AND [M_仕入先ユーザ参照不可店舗].[参照不可店舗CD] IN (0, Wk_企業店舗情報.[店舗CD])"
-	xSql = xSql & "   AND [M_仕入先ユーザ参照不可店舗].[企業CD] = ?"
-    xSql = xSql & "   AND [M_仕入先ユーザ参照不可店舗].[ﾕｰｻﾞID] = ?"
-	xSql = xSql & " )"
-    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)	'仕入先CD:Numeric(8, 0)
-	Call xParameterList.AddVarchar(apstrLogonUserId, 8)		        'ユーザID 
 
 	xSql = xSql & " GROUP BY "
 	xSql = xSql & " Wk_企業店舗情報.[企業CD]"

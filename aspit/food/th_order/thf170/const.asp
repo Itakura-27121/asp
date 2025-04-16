@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  XV—š—ð    : Rev 14. 5.14 V‹Kì¬ byˆÀ“c
 '*              : Rev 14. 9. 9 ¤•iî•ñ•\Ž¦ƒŒƒCƒ„‚Ì‹¤’Êˆ—‰» by ––‰i
 '*              : Rev 15.4.10  FC“X•ÜƒƒOƒCƒ“Žž‚É‘å•ª—Þ‚ª³‚µ‚­•\Ž¦‚³‚ê‚È‚¢•s‹ï‡‘Î‰ž by tamura
+'*              : Rev 25.3.10  V2A9-1201 •s³”­’ƒf[ƒ^‚Ì§Œä‚ÌŒ (s-1409) by ‹g‘º
 '************************************************************************
 
 'yƒfƒoƒbƒOƒ‚[ƒhƒtƒ‰ƒOz
@@ -165,6 +166,7 @@ Const P_CON_AJAX_RESULT_SEARCH_MAX_COUNT_OVER               =  5    'Å‘å•\Ž¦Œ
 Const P_CON_AJAX_RESULT_UPDATE_NODATA                       =  6    'XV‘ÎÛƒf[ƒ^–³‚µ
 Const P_CON_AJAX_RESULT_UPDATE_DATE_PAST                    =  7    'XVŽž“ú•tŒ×‚¬
 Const P_CON_AJAX_RESULT_WAKETABLE_UPDATE		            =  8   'ƒ[ƒNƒe[ƒuƒ‹XV¬Œ÷
+Const P_CON_AJAX_RESULT_BUMON_HACCHUBUNRUI_NONE             =  11   '•”–å-”­’•ª—Þ Ý’è–³‚µ
 
 Const P_CON_AJAX_RESULT_ERROR                               = 99    'ˆ—ƒGƒ‰[
 

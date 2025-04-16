@@ -7,6 +7,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : 
 '*  更新履歴    : Rev 16.1.16 No.16_059 レシピPJ(調理工程表) 新規作成 by森川
 '*              : Rev 23.4.27  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
+'*              : Rev 25.1.22  V2A9-1156 食の安心情報サービス機能拡張の件（s-1371） by 吉村
 '************************************************************************
 
 Sub asInitialize_Meisai()
@@ -321,7 +322,7 @@ Function afInsertWork_MeisaiSearch(ByVal vlngGeneration)
     xSql = xSql & "  , [MNT_調理工程表_帳票項目ID].[帳票項目ID] "
     '世代=0(最新)の調理工程表IDに紐づくレイアウトの表示内容IDの取得（アレルゲン情報は登録が無いので履歴データから取得）
     xSql = xSql & "  , CASE "
-    xSql = xSql & "    WHEN [MNT_調理工程表_帳票項目ID].[帳票項目ID] BETWEEN 'R11_A01' AND 'R11_A" & P_CON_TOTAL_ALLERGEN_CATEGORY & "' "
+    xSql = xSql & "    WHEN [MNT_調理工程表_帳票項目ID].[帳票項目ID] BETWEEN 'R11_A01' AND 'R11_A" & P_CON_ALLERGEN_COUNT_MAX & "' "
     xSql = xSql & "    THEN ISNULL(アレルゲン.[表示内容ID],[MNT_調理工程表_帳票項目ID].[帳票項目ID]) "
     xSql = xSql & "    WHEN [MNT_調理工程表_帳票項目ID].[帳票項目ID] BETWEEN 'R11_N01' AND 'R11_N06' "
     xSql = xSql & "    THEN ISNULL(栄養成分.[表示内容ID],[MNT_調理工程表_帳票項目ID].[帳票項目ID]) "
@@ -334,7 +335,7 @@ Function afInsertWork_MeisaiSearch(ByVal vlngGeneration)
     xSql = xSql & "  , [C_履歴_調理工程表].[公開日時]"
     xSql = xSql & "  , [C_調理工程表].[選択レイアウトCD]"
     xSql = xSql & "  , CASE "
-    xSql = xSql & "    WHEN [MNT_調理工程表_帳票項目ID].[帳票項目ID] BETWEEN 'R11_A01' AND 'R11_A" & P_CON_TOTAL_ALLERGEN_CATEGORY & "' "
+    xSql = xSql & "    WHEN [MNT_調理工程表_帳票項目ID].[帳票項目ID] BETWEEN 'R11_A01' AND 'R11_A" & P_CON_ALLERGEN_COUNT_MAX & "' "
     xSql = xSql & "    THEN ISNULL(アレルゲン.[入力値],0) "
     xSql = xSql & "    WHEN [MNT_調理工程表_帳票項目ID].[帳票項目ID] BETWEEN 'R11_N01' AND 'R11_N06' "
     xSql = xSql & "    THEN ISNULL(栄養成分.[入力値],'') "
@@ -367,7 +368,7 @@ Function afInsertWork_MeisaiSearch(ByVal vlngGeneration)
     xSql = xSql & "  LEFT JOIN [C_履歴_調理工程表詳細] AS アレルゲン WITH (NOLOCK) "
     xSql = xSql & "    ON アレルゲン.[調理工程表履歴ID] = [C_履歴_調理工程表].[調理工程表履歴ID] "
     xSql = xSql & "    AND アレルゲン.[表示内容ID] = [MNT_調理工程表_帳票項目ID].[帳票項目ID] "
-    xSql = xSql & "    AND アレルゲン.[表示内容ID] BETWEEN 'R11_A01' AND 'R11_A" & P_CON_TOTAL_ALLERGEN_CATEGORY & "' "
+    xSql = xSql & "    AND アレルゲン.[表示内容ID] BETWEEN 'R11_A01' AND 'R11_A" & P_CON_ALLERGEN_COUNT_MAX & "' "
     xSql = xSql & "  LEFT JOIN [C_履歴_調理工程表詳細] AS 栄養成分 WITH (NOLOCK) "
     xSql = xSql & "    ON 栄養成分.[調理工程表履歴ID] = [C_履歴_調理工程表].[調理工程表履歴ID] "
     xSql = xSql & "    AND 栄養成分.[表示内容ID] = [MNT_調理工程表_帳票項目ID].[帳票項目ID] "
@@ -378,7 +379,7 @@ Function afInsertWork_MeisaiSearch(ByVal vlngGeneration)
     xSql = xSql & "   OR アレルゲン.表示内容ID IS NOT NULL "
     xSql = xSql & "   OR 栄養成分.表示内容ID IS NOT NULL "
     xSql = xSql & "   OR [MNT_調理工程表_帳票項目ID].[帳票項目ID] in ('R11_A00','R11_N00')"
-    xSql = xSql & "   OR [MNT_調理工程表_帳票項目ID].[帳票項目ID] BETWEEN 'R11_A01' AND 'R11_A" & P_CON_TOTAL_ALLERGEN_CATEGORY & "'"
+    xSql = xSql & "   OR [MNT_調理工程表_帳票項目ID].[帳票項目ID] BETWEEN 'R11_A01' AND 'R11_A" & P_CON_ALLERGEN_COUNT_MAX & "'"
     xSql = xSql & "   OR [MNT_調理工程表_帳票項目ID].[帳票項目ID] BETWEEN 'R11_N01' AND 'R11_N06'"
 
     'INSERT実行
@@ -465,6 +466,7 @@ Function afUpdateWorkData_LayoutInfo_ByContentsId()
 '*              : アレルゲン情報カテゴリの表示順の調整も行う
 '*  更新履歴    : Rev 16.1.16 No.16_059 レシピPJ(調理工程表) 新規作成 by森川
 '*              : Rev 23.4.27  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
+'*              : Rev 25.1.22  V2A9-1156 食の安心情報サービス機能拡張の件（s-1371） by 吉村
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -477,10 +479,10 @@ Function afUpdateWorkData_LayoutInfo_ByContentsId()
 
     Dim xblnAllergenInfoDispFlg     'アレルゲン情報を表示するか否か
     Dim xblnNutritionalInfoDispFlg  '栄養成分情報を表示するか否か
-    Dim xlngAllergenCount           'アレルゲン品目数（7:アレルゲン7品目 29:アレルゲン29品目）
+    Dim xlngAllergenCount           'アレルゲン品目数（8:アレルゲン8品目 29:アレルゲン29品目）
     Dim xstrNotDisplayContentsIdList    '非表示となる[表示内容ID]のリスト（カンマ区切り）    
 
-    ReDim Preserve xarrAllergenInfo(2 ,P_CON_TOTAL_ALLERGEN_CATEGORY)      'アレルゲン情報格納配列
+    ReDim Preserve xarrAllergenInfo(2 ,P_CON_ALLERGEN_COUNT_MAX)      'アレルゲン情報格納配列
     Dim xarrNutritionalInfo(1,5)    '栄養成分情報格納配列
 
 
@@ -517,7 +519,7 @@ Function afUpdateWorkData_LayoutInfo_ByContentsId()
     xSql = xSql & "   [MNT_調理工程表_帳票項目ID].[帳票項目ID] AS 帳票項目ID"
     xSql = xSql & "   , ISNULL([WC_調理工程表変更履歴].[項目非表示化], 1) AS 項目非表示化 "
     xSql = xSql & "   , CASE ISNULL([WC_調理工程表変更履歴].[表示内容ID], '') "
-    xSql = xSql & "     WHEN 'R11_A001' THEN 7 "
+    xSql = xSql & "     WHEN 'R11_A001' THEN " & P_CON_ALLERGEN_REQUIRED_COUNT
     xSql = xSql & "     WHEN 'R11_A002' THEN " & P_CON_TOTAL_ALLERGEN_CATEGORY
     xSql = xSql & "     ELSE 0 "
     xSql = xSql & "     END AS アレルゲン品目数"

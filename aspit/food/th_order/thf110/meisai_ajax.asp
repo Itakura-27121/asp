@@ -53,6 +53,8 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 21.8.12  No.253 接続APサーバー切替り対応_ASP発注入力 SESSIONID削除 AspitID追加 by 横尾
 '*              : Rev 21.12.1  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21&23 by 吉村
 '*              : Rev 24.5.9   V2A9-1060 【週間発注入力】入力ができない日がある(help-11487) by 森口
+'*              : Rev 25.01.29 V2A9-1185 help-13204 発注実績の詳細を確認したい by 廣瀬
+'*              : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
 '************************************************************************
     '■変数宣言
     Dim apProcessingResult                                      '処理結果(P_CON_AJAX_RESULT_～～が格納される)
@@ -166,6 +168,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 14.1.22  新規作成 by 田坂
 '*              : Rev 17.4.24  No.17_010 【タイムアウト・内部エラー改善①、③】パラメータチェックを追加 by 吉村
 '*              : Rev 18.9.19 【保守対応】部門DB側チェック追加(help-2478) by tamura
+'*              : Rev 25.01.29 V2A9-1185 help-13204 発注実績の詳細を確認したい by 廣瀬
 '************************************************************************
 Sub asMain()
     Dim xintShoriMode
@@ -205,6 +208,7 @@ Sub asMain()
         Call asPutUserActionLog_Search_Start(Request("intShoriMode") _
                                             ,Request("intMeisai_MaxCount") _
                                             ,Request("intHyojiJoken") _
+                                            ,Request("intBumonCD") _
                                             ,Request("intHatchuBunruiCD") _
                                             ,Request("lngShiiresakiCD") _
                                             ,Request("intHaisoPatternCD") _
@@ -218,13 +222,22 @@ Sub asMain()
                                             ,Request("strKitembi") _
                                             )
         
-    	'部門CD = 0 or 数値以外(空) の場合部門チェック追加 ●PHP移植の際は、この関数は不要。
-    	If cfTryCLng(Request("intBumonCD"), 0) = 0 then
-    		If Not afCheckExistsBumon() then
-    			Exit Sub
-    		End If
-    	End If
-    	
+        '部門CD = 0 or 数値以外(空) の場合部門チェック追加 ●PHP移植の際は、この関数は不要。
+        If cfTryCLng(Request("intBumonCD"), 0) = 0 then
+            If Not afCheckExistsBumon() then
+                Exit Sub
+            End If
+        Else
+            Dim xlngHacchuBunruiCD
+            xlngHacchuBunruiCD = CLng(Request("intHatchuBunruiCD"))
+            If xlngHacchuBunruiCD <> 0 And xlngHacchuBunruiCD <> 99998 And xlngHacchuBunruiCD <> 99999 Then
+                '部門CDと発注分類CDとの妥当性検証処理
+                If Not afValidateBumonHacchuBunrui() Then
+                    Exit Sub
+                End If
+            End If
+        End If
+        
         '発注想定日チェック
         If Request("strHatchuSoteibi") < apObjVbs_Order.cfGetHatchuSoteibi() Then
             apProcessingResult = P_CON_AJAX_RESULT_SEARCH_HATCHUSOTEIBI_PAST
@@ -4889,4 +4902,78 @@ Function afCheckExistsBumon()
 	
 End Function
 
+
+Function afValidateBumonHacchuBunrui()
+'************************************************************************
+'*  関数名      : afValidateBumonHacchuBunrui
+'*  機能概要    : 部門CDと発注分類CDとの妥当性検証処理
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        : 部門CDと発注分類CDの両方が指定された時に呼び出す想定
+'*              : 部門CDによって発注分類CDが制限されるケースで、定義外の組み合わせならば不正
+'*              : 異常時はログ出力＆apProcessingResultへの結果コード設定を実施
+'*              : ★★★注意★★★
+'*              : この関数を修正する場合、th_order配下の他機能の同名関数も修正が必要
+'*              : ・thf020\meisai_ajax.asp
+'*              : ・thf110\meisai_ajax.asp ※このファイル
+'*              : ・thf170\meisai_ajax_search.asp
+'*              : ・thf410\meisai_ctrl.asp
+'*  更新履歴    : Rev 25.3.10  V2A9-1201 不正発注データの制御の件 (s-1409) by 吉村
+'************************************************************************
+Dim xSql
+Dim xParameterList
+Dim xResultCode
+    
+    afValidateBumonHacchuBunrui = False
+    
+    Set xParameterList = New ParameterList
+    
+    xSql = "SELECT * FROM [M_発注ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
+    xSql = xSql & " WHERE [企業CD] = ?"
+    xSql = xSql & " AND [発注分類表示制御使用ﾌﾗｸﾞ_部門] = 1"
+    Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
+    Call csSQLMonitorLog("meisai_ajax.asp", "afValidateBumonHacchuBunrui", xSql, xParameterList)
+    
+    xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afValidateBumonHacchuBunrui(meisai_ajax.asp)", Request("strLogName"), apblnConst_DebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        '検査続行
+        xParameterList.Clear()
+        
+        xSql = "SELECT * FROM [M_部門発注分類選択] WITH(NOLOCK)"
+        xSql = xSql & " WHERE [企業CD] = ?"
+        xSql = xSql & " AND [店舗CD] = ?"
+        xSql = xSql & " AND [部門CD] = ?"
+        xSql = xSql & " AND [発注分類CD] = ?"
+        xSql = xSql & " AND [業店判断ﾌﾗｸﾞ] = ?"
+        Call xParameterList.AddNumeric(Session("Wk_ComCd"), 8, 0)   '企業CD
+        Call xParameterList.AddNumeric(Request("intTenpoCD"), 4, 0) '店舗CD
+        Call xParameterList.AddNumeric(Request("intBumonCD"), 4, 0) '部門CD
+        Call xParameterList.AddNumeric(Right(Request("intHatchuBunruiCD"),4), 4, 0) '発注分類CD
+        Call xParameterList.AddNumeric(CfIIf(Request("intHatchuBunruiTempoGyotaiKubun")="1",0,1), 1, 0) '業店判断ﾌﾗｸﾞ テーブル定義上：業態発注分類→0、店舗発注分類→1 のため、値を反転
+        Call csSQLMonitorLog("meisai_ajax.asp", "afValidateBumonHacchuBunrui", xSql, xParameterList)
+        
+        xResultCode = cfIsExistData_CPT(xSql, xParameterList, "afValidateBumonHacchuBunrui(meisai_ajax.asp)", Request("strLogName"), apblnConst_DebugMode)
+        Select Case xResultCode
+        Case SQL_SUCCESS
+            'ＯＫ
+            afValidateBumonHacchuBunrui = True
+        Case SQL_DATA_NONE
+            '不正
+            apProcessingResult = P_CON_AJAX_RESULT_BUMON_HACCHUBUNRUI_NONE
+            Call asErrorLogForParameterShortness("afValidateBumonHacchuBunrui(meisai_ajax.asp)", "選択した部門-発注分類の設定が存在しません。部門CD:" & Request("intBumonCD") & "、発注分類CD:" & Request("intHatchuBunruiCD"), apstrLogName)
+        Case Else
+            'SQL_NG
+            apProcessingResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        End Select
+    Case SQL_DATA_NONE
+        'ＯＫ
+        afValidateBumonHacchuBunrui = True
+    Case Else
+        'SQL_NG
+        apProcessingResult = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+    End Select
+    Set xParameterList = Nothing
+    
+End Function
 %>

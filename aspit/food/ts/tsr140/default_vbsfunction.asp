@@ -13,6 +13,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 23.6.8   V2A9-72 FC請求の適格請求書対応（s-1017） by 鷺山
 '*              : Rev 23.7.26  【保守対応】納品/返品明細書 タイムアウトエラー対応(help-9895) by 末永
 '*              : Rev 24.3.5  V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
+'*              : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
 '************************************************************************
 
 Function afGetMessage(ByVal vErrorCode)
@@ -24,6 +25,7 @@ Function afGetMessage(ByVal vErrorCode)
 '*  備考        :
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
+'*              : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
 '************************************************************************
     Dim xMessage
     
@@ -42,6 +44,9 @@ Function afGetMessage(ByVal vErrorCode)
     Case G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
         '"現在アクセスが集中しているか、処理に時間がかかっている可能性があります。<br>大変申し訳ありませんが、 しばらく時間をあけてから再度実行してください。<br>※検索条件がある場合は項目を絞り込んでから再度実行してください。"
         xMessage = MSG_ERR001
+    Case P_CON_RESULT_CODE_KIGYO_REVISION
+        '"企業修正マスタが登録されていません。"
+        xMessage = Replace(MSG_INF005, "{0}", "企業修正")
 	Case P_CON_RESULT_CODE_SANSHOUKIKAN_GAI
         xMessage = "参照期間外です。<br>" & apstrLimitDate & "以降のデータが参照可能です。"    
     Case Else
@@ -207,12 +212,384 @@ Function afDeleteWork_MeisaiSearch()
     
 End Function
 
+Function afInsertWork_MeisaiSearch_DeshiChobo()
+'************************************************************************
+'*  関数名      : Function afInsertWork_MeisaiSearch_DeshiChobo
+'*  機能概要    : 検索結果をワークテーブルに登録
+'*              :   電子帳簿に保存されている伝票を取得
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+    Dim xArray
+    Dim xIdx
+    
+    afInsertWork_MeisaiSearch_DeshiChobo = False
+    
+    Dim xTargetTable
+    For xTargetTable = apPdfOutputLoopFrom To apPdfOutputLoopTo
+
+        if(xTargetTable = P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE) Then
+            '[SVS_納品明細書k]以外の場合、処理をスキップ
+            '  軽減税率対応前の伝票は電子帳簿に保存されていないため
+            afInsertWork_MeisaiSearch_DeshiChobo = True
+
+        Else 
+            Dim xTable
+            xTable = afGetShoriTargetTableName(xTargetTable)
+        
+            Set xParameterList = New ParameterList
+    
+            'SQL文
+            xSql = ""
+            xSql = xSql & "INSERT INTO [" & xTable & "] "
+            xSql = xSql & "([SESSIONID]"
+            xSql = xSql & ",[作成日時]"
+            xSql = xSql & ",[サーバー名]"
+            xSql = xSql & ",[企業CD]"
+            xSql = xSql & ",[企業名]"
+            xSql = xSql & ",[店舗CD]"
+            xSql = xSql & ",[店舗名]"
+            xSql = xSql & ",[部門CD]"
+            xSql = xSql & ",[部門名]"
+            xSql = xSql & ",[伝票番号]"
+            xSql = xSql & ",[伝票区分]"
+            xSql = xSql & ",[仕入先CD]"
+            xSql = xSql & ",[仕入先名]"
+            xSql = xSql & ",[営業所CD]"
+            xSql = xSql & ",[営業所名]"
+            xSql = xSql & ",[精算仕入日]"
+            xSql = xSql & ",[発注日]"
+            xSql = xSql & ",[仕入日]"
+            xSql = xSql & ",[行番号]"
+            xSql = xSql & ",[企業食材CD]"
+            xSql = xSql & ",[企業食材名]"
+            xSql = xSql & ",[業者食材CD]"
+            xSql = xSql & ",[業者食材名]"
+            xSql = xSql & ",[規格]"
+            xSql = xSql & ",[入数]"
+            xSql = xSql & ",[発注数量]"
+            xSql = xSql & ",[発注単位]"
+            xSql = xSql & ",[単位]"
+            xSql = xSql & ",[出荷数]"
+            xSql = xSql & ",[店舗単価]"
+            xSql = xSql & ",[店舗金額]"
+            xSql = xSql & ",[税出力区分]"
+            xSql = xSql & ",[外税対象金額]"
+            xSql = xSql & ",[伝票消費税]"
+            xSql = xSql & ",[店舗伝票合計金額]"
+            xSql = xSql & ",[伝票合計金額]"
+            xSql = xSql & ",[選択ﾌﾗｸﾞ]"
+            xSql = xSql & ",[伝票発行区分]"
+            xSql = xSql & ", [税率] "
+            xSql = xSql & ", [出荷明細備考] "
+            xSql = xSql & ", [単価ラベル] "
+            xSql = xSql & ", [適格請求書発行事業者番号] "
+            xSql = xSql & ", [返品元年月] "
+            xSql = xSql & ", [適格請求書_確認メッセージ] "
+            xSql = xSql & ", [旧税率ﾌﾗｸﾞ] "
+            xSql = xSql & ", [合計欄_税抜合計] "
+            xSql = xSql & ", [合計欄_消費税] "
+            xSql = xSql & ", [合計欄_税込合計] "
+            xSql = xSql & ", [合計欄_旧税率_税抜合計] "
+            xSql = xSql & ", [合計欄_旧税率_消費税] "
+            xSql = xSql & ", [合計欄_旧税率_税込合計] "
+            xSql = xSql & ", [合計欄_旧税率_内税込合計] "
+            xSql = xSql & ", [合計欄_軽減税率_税率値] "
+            xSql = xSql & ", [合計欄_軽減税率_税抜合計] "
+            xSql = xSql & ", [合計欄_軽減税率_消費税] "
+            xSql = xSql & ", [合計欄_軽減税率_税込合計] "
+            xSql = xSql & ", [合計欄_軽減税率_内税込合計] "
+            xSql = xSql & ", [合計欄_標準税率_税率値] "
+            xSql = xSql & ", [合計欄_標準税率_税抜合計] "
+            xSql = xSql & ", [合計欄_標準税率_消費税] "
+            xSql = xSql & ", [合計欄_標準税率_税込合計] "
+            xSql = xSql & ", [合計欄_標準税率_内税込合計] "
+            xSql = xSql & ", [合計欄_非課税合計] "
+            xSql = xSql & ", [消費税計算方法区分] "
+            xSql = xSql & ", [消費税計算方法切替日] "
+            xSql = xSql & ") "
+            xSql = xSql & "SELECT"
+            xSql = xSql & " ? AS [SESSIONID]"
+            xSql = xSql & ",? AS [作成日時]"
+            xSql = xSql & ",? AS [サーバー名]"
+            Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
+            Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
+            Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバー名, varchar(20)
+            xSql = xSql & ",[仕入伝票].[企業CD]"
+            xSql = xSql & ",[仕入伝票].[MST_企業名] AS [企業名]"
+            xSql = xSql & ",[仕入伝票].[店舗CD]"
+            xSql = xSql & ",[仕入伝票].[MST_店舗名] AS [店舗名]"
+            xSql = xSql & ",[仕入伝票].[部門CD]"
+            xSql = xSql & ",ISNULL([仕入伝票].[MST_部門名],'') AS 部門名称"
+            xSql = xSql & ",[仕入伝票].[企業伝票番号]"
+            xSql = xSql & ",[仕入伝票].[伝票区分]"
+            xSql = xSql & ",[仕入伝票].[仕入先CD]"
+            If apMeishoShubetu = P_CON_SEISIKI_MEISHO Then
+                xSql = xSql & ",[仕入伝票].[MST_仕入先名]"
+            Else
+                xSql = xSql & ",[仕入伝票].[MST_仕入先略称]"
+            End If
+            xSql = xSql & ",[仕入伝票].[営業所CD]"
+            xSql = xSql & ",ISNULL([仕入伝票].[MST_営業所名],'') AS 営業所名称"
+            xSql = xSql & ",[仕入伝票].[精算仕入日]"
+            xSql = xSql & ",ISNULL([仕入伝票].[発注日],'') AS 発注日"
+            xSql = xSql & ",ISNULL([仕入伝票].[仕入日],'') AS 仕入日"
+            xSql = xSql & ",[MF].[行番号]"
+            xSql = xSql & ",ISNULL([MF].[企業食材CD],'') AS 企業食材CD"
+            xSql = xSql & ",ISNULL([MF].[MST_企業食材名称],'') AS 企業食材名称"
+            xSql = xSql & ",[MF].[業者食材CD]"
+            xSql = xSql & ",[MF].[MST_業者食材名称]"
+            xSql = xSql & ",[MF].[MST_規格]"
+            xSql = xSql & ",[MF].[MST_入数]"
+            xSql = xSql & ",ISNULL([発注数量],0) AS 発注数量"
+            xSql = xSql & ",ISNULL([発注単位].[単位名称],'') AS 発注単位"
+            xSql = xSql & ",ISNULL([単価単位].[単位名称],'') AS 単価単位"
+            xSql = xSql & ",CASE WHEN [仕入伝票].[伝票区分] = 1 THEN [MF].[仕入数量] * -1"
+            xSql = xSql & "      ELSE [MF].[仕入数量] END AS 出荷数"
+            xSql = xSql & ", CASE WHEN dbo.fn_GetGetsudo([仕入伝票].[精算仕入日],[M_企業仕入先].[締日],1) < [M_企業仕入先].[消費税計算方法切替月度] "
+            xSql = xSql & "          THEN [MF].[店舗仕入単価] "
+            xSql = xSql & "          ELSE CASE WHEN [仕入伝票].[MST_消費税計算方法区分] = 1 THEN [MF].[店舗税抜単価] "
+            xSql = xSql & "                    WHEN [仕入伝票].[MST_消費税計算方法区分] = 2 THEN [MF].[店舗税抜単価] + [MF].[店舗単価消費税] "
+            xSql = xSql & "                    ELSE 0 "
+            xSql = xSql & "               END "
+            xSql = xSql & "     END AS [店舗単価] "
+            xSql = xSql & ", CASE WHEN [仕入伝票].[伝票区分] = 1 THEN -1 ELSE 1 END * "
+            xSql = xSql & "     CASE "
+            '                        インボイス非対応計算の場合
+            '                        　⇒明細金額そのまま（内税込）
+            xSql = xSql & "          WHEN dbo.fn_GetGetsudo([仕入伝票].[精算仕入日],[M_企業仕入先].[締日],1) < [M_企業仕入先].[消費税計算方法切替月度] "
+            xSql = xSql & "          THEN [MF].[店舗仕入金額] "
+            '                        インボイス対応計算（税抜積上）で内税食材の場合
+            '                        　⇒税抜金額を計算 
+            xSql = xSql & "          WHEN [仕入伝票].[MST_消費税計算方法区分] = 1 AND [MF].[消費税区分] = 1"
+            xSql = xSql & "          THEN dbo.fn_金額計算_整数端数処理([MF].[店舗税抜単価] * [MF].[仕入数量], [M_企業仕入先].[合計端数桁数], [M_企業仕入先].[合計端数処理区分]) "
+            '                        インボイス対応計算（税込積上）で外税食材の場合
+            '                        　⇒内税金額を計算 
+            xSql = xSql & "          WHEN [仕入伝票].[MST_消費税計算方法区分] = 2 AND [MF].[消費税区分] = 0"
+            xSql = xSql & "          THEN dbo.fn_金額計算_整数端数処理(([MF].[店舗税抜単価] + [MF].[店舗単価消費税]) * [MF].[仕入数量], [M_企業仕入先].[合計端数桁数], [M_企業仕入先].[合計端数処理区分]) "
+            '                        上記以外
+            '                        　⇒明細金額そのまま（計算方法と明細金額が一致）
+            xSql = xSql & "          ELSE [MF].[店舗仕入金額] "
+            xSql = xSql & "      END AS [店舗金額] "
+    
+            xSql = xSql & ",[仕入伝票].[MST_消費税計算区分]"
+            xSql = xSql & ",[仕入伝票].[店舗伝票金額_外税対象]   AS 外税対象金額 "
+    
+            '[M_企業仕入先].[消費税計算方法切替月度]以降は、[仕入伝票].[店舗伝票金額_内税込]の値が「税抜」「税込」に変わるため、
+            '「内税消費税込み」を出すのに、[仕入伝票].[店舗伝票金額_内税込]は使用できない。
+            xSql = xSql & ", CASE WHEN dbo.fn_GetGetsudo([仕入伝票].[精算仕入日],[M_企業仕入先].[締日], 1) < [M_企業仕入先].[消費税計算方法切替月度] "
+            xSql = xSql & "       THEN [仕入伝票].[店舗伝票金額_外税消費税]"
+            xSql = xSql & "       ELSE [仕入伝票].[店舗伝票金額_外税消費税] + [仕入伝票].[店舗伝票金額_内税消費税]"
+            xSql = xSql & "   END AS 伝票消費税"
+            xSql = xSql & ",[仕入伝票].[店舗伝票金額_内税込] AS 店舗伝票合計金額"
+            xSql = xSql & ",[仕入伝票].[伝票金額_内税込] AS 伝票合計金額"
+    
+            xSql = xSql & ",0"
+            xSql = xSql & ",[伝票発行区分]"        
+            xSql = xSql & ", CASE WHEN [MF].[消費税区分] = 2 THEN 0 " '非課税
+            xSql = xSql & "          ELSE CASE WHEN [MF].[消費税率区分] = 1 OR [仕入伝票].[旧税率ﾌﾗｸﾞ] = 1  "
+            xSql = xSql & "                    THEN ISNULL([仕入伝票].[消費税率], 0) "
+            xSql = xSql & "                    ELSE ISNULL([仕入伝票].[消費税率_軽減], 0) "
+            xSql = xSql & "               END "
+            xSql = xSql & "     END AS [税率] "
+            xSql = xSql & ", ISNULL([MF].[出荷明細備考], '') AS [出荷明細備考] "
+            xSql = xSql & ", CASE WHEN dbo.fn_GetGetsudo([仕入伝票].[精算仕入日],[M_企業仕入先].[締日],1) < [M_企業仕入先].[消費税計算方法切替月度] "
+            xSql = xSql & "          THEN '単価' "
+            xSql = xSql & "          ELSE CASE WHEN [仕入伝票].[MST_消費税計算方法区分] = 1 THEN '税抜単価' "
+            xSql = xSql & "                    WHEN [仕入伝票].[MST_消費税計算方法区分] = 2 THEN '税込単価' "
+            xSql = xSql & "                    ELSE '' "
+            xSql = xSql & "               END "
+            xSql = xSql & "     END AS [単価ラベル] "
+            xSql = xSql & ", [仕入伝票].[MST_適格請求書発行事業者番号] AS [適格請求書発行事業者番号] "
+            xSql = xSql & ", ISNULL([仕入伝票].[返品元年月], '') AS [返品元年月] "
+            xSql = xSql & ", [仕入伝票].[MST_適格請求書_確認メッセージ] AS [適格請求書_確認メッセージ] "
+            xSql = xSql & ", [仕入伝票].[旧税率ﾌﾗｸﾞ] AS [旧税率ﾌﾗｸﾞ] "
+            '合計金額
+            xSql = xSql & ", [仕入伝票].[店舗伝票金額_税抜]              AS [合計欄_税抜合計] "
+            xSql = xSql & ", [仕入伝票].[店舗伝票金額_消費税]            AS [合計欄_消費税] "
+            xSql = xSql & ", [仕入伝票].[店舗伝票金額_税込]              AS [合計欄_税込合計] "
+            '旧税率
+            xSql = xSql & ", CASE WHEN [仕入伝票].[精算仕入日] < [M_ｺﾝﾄﾛｰﾙ].[軽減税率開始日] THEN 0 ELSE [仕入伝票].[店舗伝票金額_旧税率_税抜]      END AS [合計欄_旧税率_税抜合計] "
+            xSql = xSql & ", CASE WHEN [仕入伝票].[精算仕入日] < [M_ｺﾝﾄﾛｰﾙ].[軽減税率開始日] THEN 0 ELSE [仕入伝票].[店舗伝票金額_旧税率_消費税]    END AS [合計欄_旧税率_消費税] "
+            xSql = xSql & ", CASE WHEN [仕入伝票].[精算仕入日] < [M_ｺﾝﾄﾛｰﾙ].[軽減税率開始日] THEN 0 ELSE [仕入伝票].[店舗伝票金額_旧税率_税込]      END AS [合計欄_旧税率_税込合計] "
+            xSql = xSql & ", CASE WHEN [仕入伝票].[精算仕入日] < [M_ｺﾝﾄﾛｰﾙ].[軽減税率開始日] THEN 0 ELSE [仕入伝票].[店舗伝票金額_旧税率_内税対象] + [仕入伝票].[店舗伝票金額_旧税率_外税対象] END AS [合計欄_旧税率_内税込合計] "
+            '軽減税率
+            xSql = xSql & ", [仕入伝票].[消費税率_軽減]                  AS [合計欄_軽減税率_税率値] "    
+            xSql = xSql & ", [仕入伝票].[店舗伝票金額_軽減税率_税抜]     AS [合計欄_軽減税率_税抜合計] "
+            xSql = xSql & ", [仕入伝票].[店舗伝票金額_軽減税率_消費税]   AS [合計欄_軽減税率_消費税] "
+            xSql = xSql & ", [仕入伝票].[店舗伝票金額_軽減税率_税込]     AS [合計欄_軽減税率_税込合計] "
+            xSql = xSql & ", [仕入伝票].[店舗伝票金額_軽減税率_内税対象] + [仕入伝票].[店舗伝票金額_軽減税率_外税対象] AS [合計欄_軽減税率_内税込合計] "
+            '標準税率
+            '軽減税率開始日より前の精算仕入日では、旧税率は8%標準税率として登録
+            xSql = xSql & ", CASE WHEN [仕入伝票].[精算仕入日] < [M_ｺﾝﾄﾛｰﾙ].[軽減税率開始日] THEN 8 ELSE [仕入伝票].[消費税率]                      END AS [合計欄_標準税率_税率値] "    
+            xSql = xSql & ", CASE WHEN [仕入伝票].[精算仕入日] < [M_ｺﾝﾄﾛｰﾙ].[軽減税率開始日] THEN [仕入伝票].[店舗伝票金額_旧税率_税抜]   ELSE [仕入伝票].[店舗伝票金額_標準税率_税抜]    END AS [合計欄_標準税率_税抜合計] "
+            xSql = xSql & ", CASE WHEN [仕入伝票].[精算仕入日] < [M_ｺﾝﾄﾛｰﾙ].[軽減税率開始日] THEN [仕入伝票].[店舗伝票金額_旧税率_消費税] ELSE [仕入伝票].[店舗伝票金額_標準税率_消費税]  END AS [合計欄_標準税率_消費税] "
+            xSql = xSql & ", CASE WHEN [仕入伝票].[精算仕入日] < [M_ｺﾝﾄﾛｰﾙ].[軽減税率開始日] THEN [仕入伝票].[店舗伝票金額_旧税率_税込]   ELSE [仕入伝票].[店舗伝票金額_標準税率_税込]    END AS [合計欄_標準税率_税込合計] "
+            xSql = xSql & ", CASE WHEN [仕入伝票].[精算仕入日] < [M_ｺﾝﾄﾛｰﾙ].[軽減税率開始日] THEN [仕入伝票].[店舗伝票金額_旧税率_内税対象] + [仕入伝票].[店舗伝票金額_旧税率_外税対象] ELSE [仕入伝票].[店舗伝票金額_標準税率_内税対象] + [仕入伝票].[店舗伝票金額_標準税率_外税対象] END AS [合計欄_標準税率_内税込合計] "
+            '非課税    
+            xSql = xSql & ", [仕入伝票].[店舗伝票金額_非課税対象]      AS [合計欄_非課税合計] "
+    
+            xSql = xSql & ", [仕入伝票].[MST_消費税計算方法区分] AS [消費税計算方法区分] "
+            xSql = xSql & ", LEFT(dbo.fn_GetGetsudoHanni2([M_企業仕入先].[消費税計算方法切替月度],[M_企業仕入先].[締日],1), 10) AS [消費税計算方法切替日] "
+        
+            xSql = xSql & " FROM [VS_電子帳簿データHF_納品明細書_企業] AS 仕入伝票 WITH(NOLOCK)"
+            xSql = xSql & " LEFT JOIN [S_電子帳簿データMF_納品明細書_企業] AS MF WITH(NOLOCK)"
+            xSql = xSql & " ON [仕入伝票].[企業CD] = [MF].[企業CD]"
+            xSql = xSql & " AND [仕入伝票].[企業伝票番号] = [MF].[企業伝票番号]"
+            xSql = xSql & " LEFT JOIN [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
+            xSql = xSql & " ON  [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
+            If Request("hidDenpyoNum") = "" AND Request("hid1DenpyoHyoji") = "" AND Not apblnIsTenpo Then
+                xSql = xSql & " INNER JOIN (" & cfGetSelectedTenpoSubQuery_Param(Right(SESSION("PROCID"),1), aplngLogonKigyoCd, apstrLogonUserId, aplngTenpoKbn, "", _
+                                                    aplngLogonKigyoCd, aplngTenpo, xParameterList)
+                xSql = xSql & "       ) AS WK_店舗"
+                xSql = xSql & " ON WK_店舗.[企業CD] = [仕入伝票].[企業CD]" 
+                xSql = xSql & " AND WK_店舗.[店舗CD] = [仕入伝票].[店舗CD]"
+            End If
+            xSql = xSql & " INNER JOIN [M_企業仕入先] WITH(NOLOCK)"
+            xSql = xSql & " ON [M_企業仕入先].[企業CD] = [仕入伝票].[企業CD]"
+            xSql = xSql & " AND [M_企業仕入先].[仕入先CD] = [仕入伝票].[仕入先CD]"
+            xSql = xSql & " LEFT JOIN [M_単位] AS 発注単位 WITH(NOLOCK)"
+            xSql = xSql & " ON [発注単位].[単位CD] = [MF].[MST_発注単位]"
+            xSql = xSql & " LEFT JOIN [M_単位] AS 単価単位 WITH(NOLOCK)"
+            xSql = xSql & " ON [単価単位].[単位CD] = [MF].[MST_単価単位]"
+    
+            xSql = xSql & " WHERE [仕入伝票].[企業CD] = ?"
+            Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)              '企業CD, numeric(8, 0)
+    
+            '店舗CD絞込
+            If apblnIsTenpo Then
+                xSql = xSql & " AND [仕入伝票].[店舗CD] = ?"
+                Call xParameterList.AddNumeric(aplngLogonTenpoCd, 4, 0)          'ログオン店舗CD, numeric(4, 0)
+            End If
+    
+            '伝票登録（tsf050）の出力ボタンならば、伝票番号の条件のみ使う
+            If apRequestDataMap.GetStr("hidDenpyoNum") <> "" Then
+                xSql = xSql & " AND [仕入伝票].[企業伝票番号] = ?"
+                Call xParameterList.AddNumeric(Request("hidDenpyoNum"), 8, 0)    '伝票番号From, numeric(8, 0)
+        
+            '1伝票表示するボタンならば、伝票番号と精算仕入日の条件を使う
+            ElseIf apRequestDataMap.GetStr("hid1DenpyoHyoji") <> "" Then
+                xSql = xSql & " AND [仕入伝票].[企業伝票番号] = ?"
+                xSql = xSql & " AND [仕入伝票].[伝票区分] <> 2"
+                Call xParameterList.AddNumeric(apstrDenpyoBangouFrom, 8, 0)      '伝票番号From, numeric(8, 0)  
+                If apstrLimitDate <> "" Then
+                    '参照日付が空でない場合
+                    '精算仕入日が参照期間内の伝票であるかチェック
+                    xSql = xSql & " AND [仕入伝票].精算仕入日 >= ?"
+                    Call xParameterList.AddVarchar(apstrLimitDate, 10)  '参照日付(yyyy/MM/dd), varchar(10)
+                End If
+                  
+            'そうでなければ、以下の条件使う
+            Else 
+                '仕入先CD絞込
+                if aplngShiiresaki <> 0 Then
+                    xSql = xSql & " AND [仕入伝票].[仕入先CD] = ?"
+                    Call xParameterList.AddNumeric(aplngShiiresaki, 8, 0)        '仕入先CD, numeric(8, 0)
+                End If
+    
+                '伝票区分絞込
+                If apDenpyoKubun = 1 Then
+                    xSql = xSql & " AND [仕入伝票].伝票区分 = 0 AND [仕入伝票].[発注日] = ''"
+                ElseIf apDenpyoKubun = 2 Then
+                    xSql = xSql & " AND [仕入伝票].[伝票区分] = 1"
+                ElseIf apDenpyoKubun = 3 Then
+                    xSql = xSql & " AND [仕入伝票].[伝票区分] = 0 AND [仕入伝票].[発注日] <> ''"
+                ElseIf apDenpyoKubun = 4 Then
+                    xSql = xSql & " AND [仕入伝票].[伝票区分] <> 2"
+                End If
+    
+                '伝票番号絞込
+                Select Case aplngDenpyoBangou
+                Case G_CON_SHITEI_METHOD_VALUE '値指定
+                    If apstrDenpyoBangouFrom <> "" Then
+                        xSql = xSql & " AND [仕入伝票].[企業伝票番号] = ?"
+                        Call xParameterList.AddNumeric(apstrDenpyoBangouFrom, 8, 0)    '伝票番号From, numeric(8, 0)
+                    End If
+                Case G_CON_SHITEI_METHOD_RANGE '範囲
+                    If apstrDenpyoBangouFrom <> "" Then
+                        xSql = xSql & " AND [仕入伝票].[企業伝票番号] >= ?"
+                        Call xParameterList.AddNumeric(apstrDenpyoBangouFrom, 8, 0)    '伝票番号From, numeric(8, 0)
+                    End If
+                    If apstrDenpyoBangouTo <> "" Then
+                        xSql = xSql & " AND [仕入伝票].[企業伝票番号] <= ?"
+                        Call xParameterList.AddNumeric(apstrDenpyoBangouTo, 8, 0)      '伝票番号To, numeric(8, 0)
+                    End If
+                Case G_CON_SHITEI_METHOD_MULTIPLE '複数
+                    If apstrDenpyoBangou <> "" Then
+                        xArray = Split(apstrDenpyoBangou, vbLf)
+                        xSql = xSql & " AND [仕入伝票].[企業伝票番号] IN ("
+                        For xIdx = 0 To UBound(xArray)
+                            If xIdx > 0 Then
+                                xSql = xSql & ", ?"
+                            Else
+                                xSql = xSql & "?"
+                            End If
+                            Call xParameterList.AddNumeric(Trim(xArray(xIdx)), 8, 0)   '伝票番号, numeric(8, 0)
+                        Next
+                        xSql = xSql & ")"
+                    End If
+                End Select
+    
+                xSql = xSql & "   AND [仕入伝票].精算仕入日 BETWEEN ? AND ? "
+                Call xParameterList.AddVarchar(apdateSeisanShiireFrom, 19)  '精算仕入日, varchar(19)
+                Call xParameterList.AddVarchar(apdateSeisanShiireTo, 19)    '精算仕入日, varchar(19)
+    
+                '伝票発行絞込
+                If apDenpyoHakkou = 2 Or apstrPdfType <> "" Then
+                    xSql = xSql & " AND [仕入伝票].[伝票発行区分] = 0"
+                ElseIf apDenpyoHakkou = 3 Then
+                    xSql = xSql & " AND [仕入伝票].[伝票発行区分] = 1"
+                End If
+    
+                '仕入金額絞込
+                If apstrShiireKingakuFrom <> "" Then
+                    xSql = xSql & " AND [仕入伝票].[店舗伝票金額_内税込] >= ?"
+                    Call xParameterList.AddNumeric(apstrShiireKingakuFrom, 8, 0)    '仕入金額From, numeric(8, 0)
+                End If
+                If apstrShiireKingakuTo <> "" Then
+                    xSql = xSql & " AND [仕入伝票].[店舗伝票金額_内税込] <= ?"
+                    Call xParameterList.AddNumeric(apstrShiireKingakuTo, 8, 0)      '仕入金額To, numeric(8, 0)
+                End If
+    
+            End If
+            
+            '軽減税率後のデータのみ取得
+            xSql = xSql & "   AND [仕入伝票].精算仕入日 >= LEFT(dbo.fn_GetGetsudoHanni2(LEFT(M_ｺﾝﾄﾛｰﾙ.軽減税率開始日, 7),[M_企業仕入先].[締日],1), 10) "
+            
+    
+            'INSERT実行
+            Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_MeisaiSearch_DeshiChobo(kensakuLoad_meisai.asp)")
+            Select Case xDBResult.Code
+            Case SQL_SUCCESS
+                aplngInsertCount = xDBResult.RecordCnt
+                afInsertWork_MeisaiSearch_DeshiChobo = True
+            Case Else
+                'SQL_NG
+                afInsertWork_MeisaiSearch_DeshiChobo = False
+                If xDBResult.IsSystemRetryPossible() Then
+                    aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+                Else
+                    aplngResultCode = G_CON_RESULT_CODE_NG
+                End If
+                Set xParameterList = Nothing
+                Exit Function
+            End Select
+            Set xParameterList = Nothing
+        end If
+    Next
+    
+End Function
 
 Function afInsertWork_MeisaiSearch()
 '************************************************************************
 '*  関数名      : Function afInsertWork_MeisaiSearch
 '*  機能概要    : 検索結果をワークテーブルに登録
-'*  引数        : 無し
+'*  引数        : なし
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
@@ -222,6 +599,7 @@ Function afInsertWork_MeisaiSearch()
 '*              : Rev 23.6.8   V2A9-72 FC請求の適格請求書対応（s-1017） by 鷺山
 '*              : Rev 23.7.26  【保守対応】納品/返品明細書 タイムアウトエラー対応(help-9895) by 末永
 '*              : Rev 24.3.5  V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
+'*              : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -646,6 +1024,19 @@ Function afInsertWork_MeisaiSearch()
                 xSql = xSql & " AND [仕入伝票].[伝票発行区分] = 1"
             End If
 
+            '仕入金額絞込
+            If apstrIsDensiChoboNouhin Then
+                ' 電子帳簿データ利用企業の場合
+                If apstrShiireKingakuFrom <> "" Then
+                    xSql = xSql & " AND [仕入伝票].[店舗伝票金額_内税込] >= ?"
+                    Call xParameterList.AddNumeric(apstrShiireKingakuFrom, 8, 0)    '仕入金額From, numeric(8, 0)
+                End If
+                If apstrShiireKingakuTo <> "" Then
+                    xSql = xSql & " AND [仕入伝票].[店舗伝票金額_内税込] <= ?"
+                    Call xParameterList.AddNumeric(apstrShiireKingakuTo, 8, 0)      '仕入金額To, numeric(8, 0)
+                End If
+            End If
+
         End If
 
         If xTargetTable = P_CON_SHORI_TARGET_TABLE_BEFORE_REDUCE Then
@@ -653,12 +1044,27 @@ Function afInsertWork_MeisaiSearch()
         Else
             xSql = xSql & "   AND [仕入伝票].精算仕入日 >= LEFT(dbo.fn_GetGetsudoHanni2(LEFT(M_ｺﾝﾄﾛｰﾙ.軽減税率開始日, 7),[M_企業仕入先].[締日],1), 10) "
         End If
+        
+        ' 電子帳簿データにデータがある場合
+        xSql = xSql & " AND NOT EXISTS (SELECT S_電子帳簿データ.*"
+        xSql = xSql & "                 FROM S_電子帳簿データHF_納品明細書_企業 AS S_電子帳簿データ"
+        xSql = xSql & "                 WHERE S_電子帳簿データ.企業CD = [仕入伝票].企業CD"
+        xSql = xSql & "                 AND S_電子帳簿データ.企業伝票番号 = [仕入伝票].企業伝票番号 ) "
 
         'INSERT実行
         Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork_MeisaiSearch(kensakuLoad_meisai.asp)")
         Select Case xDBResult.Code
         Case SQL_SUCCESS
-            If xDBResult.RecordCnt = 0 Then
+            Dim aplngInsertSumCount
+            If xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Then
+                '[SVS_納品明細書k]の登録の場合、電子帳簿データの登録数と合算
+                aplngInsertSumCount = aplngInsertCount + xDBResult.RecordCnt
+            Else
+                '[SVS_納品明細書]の登録の場合、仕入伝票からの登録数
+                aplngInsertSumCount = xDBResult.RecordCnt
+            End If
+            If aplngInsertSumCount = 0 Then 
+                '登録数が0の場合、登録対象テーブルをリセット
                 Call asSetShiirebiSearchMode(xTargetTable)
             End If
             afInsertWork_MeisaiSearch = True
@@ -678,16 +1084,367 @@ Function afInsertWork_MeisaiSearch()
     
 End Function
 
+Function afInsertWork4Denpyo_MeisaiSearch_DeshiChobo()
+'************************************************************************
+'*  関数名      : Function afInsertWork4Denpyo_MeisaiSearch_DeshiChobo
+'*  機能概要    : 検索結果を4伝票ワークテーブルに登録（afInsertWork_MeisaiSearch_DeshiChobo()を参考）
+'*              :   電子帳簿に保存されている伝票を取得
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+    Dim xArray
+    Dim xIdx
+
+    afInsertWork4Denpyo_MeisaiSearch_DeshiChobo = False
+
+    Dim xTable
+    xTable = afGetShoriTargetTableName(P_CON_SHORI_TARGET_TABLE_4DENPYO)
+
+    Set xParameterList = New ParameterList
+    'SQL文
+    xSql = ""
+    xSql = xSql & "INSERT INTO [" & xTable & "] "
+    xSql = xSql & "([SESSIONID]"
+    xSql = xSql & ",[作成日時]"
+    xSql = xSql & ",[サーバー名]"
+    xSql = xSql & ",[企業CD]"
+    xSql = xSql & ",[企業名]"
+    xSql = xSql & ",[店舗CD]"
+    xSql = xSql & ",[店舗名]"
+    xSql = xSql & ",[部門CD]"
+    xSql = xSql & ",[部門名]"
+    xSql = xSql & ",[表示ﾌﾗｸﾞ]"
+    xSql = xSql & ",[控ﾌﾗｸﾞ]"
+    xSql = xSql & ",[ﾍﾟｰｼﾞ数]"
+    xSql = xSql & ",[伝票番号]"
+    xSql = xSql & ",[伝票区分]"
+    xSql = xSql & ",[伝票補足]"
+    xSql = xSql & ",[仕入先CD]"
+    xSql = xSql & ",[仕入先名]"
+    xSql = xSql & ",[営業所CD]"
+    xSql = xSql & ",[営業所名]"
+    xSql = xSql & ",[科目CD]"
+    xSql = xSql & ",[科目名称]"
+    xSql = xSql & ",[精算仕入日]"
+    xSql = xSql & ",[発注日]"
+    xSql = xSql & ",[仕入日]"
+    xSql = xSql & ",[行番号]"
+    xSql = xSql & ",[企業食材CD]"
+    xSql = xSql & ",[企業食材名]"
+    xSql = xSql & ",[業者食材CD]"
+    xSql = xSql & ",[業者食材名]"
+    xSql = xSql & ",[規格]"
+    xSql = xSql & ",[入数]"
+    xSql = xSql & ",[発注数量]"
+    xSql = xSql & ",[発注単位]"
+    xSql = xSql & ",[単位]"
+    xSql = xSql & ",[出荷数]"
+    xSql = xSql & ",[店舗単価]"
+    xSql = xSql & ",[店舗金額]"
+    xSql = xSql & ",[伝票発行区分]"
+    xSql = xSql & ",[税出力区分]"
+    xSql = xSql & ",[合計金額]"
+    xSql = xSql & ",[選択ﾌﾗｸﾞ]"
+    xSql = xSql & ",[初回登録ﾌﾗｸﾞ]"
+    xSql = xSql & ",[税率] "
+    xSql = xSql & ",[出荷明細備考] "
+    xSql = xSql & ",[単価ラベル] "
+    xSql = xSql & ",[適格請求書発行事業者番号] "
+    xSql = xSql & ",[返品元年月] "
+    xSql = xSql & ",[適格請求書_確認メッセージ] "
+    xSql = xSql & ",[旧税率ﾌﾗｸﾞ] "
+    xSql = xSql & ",[合計欄_税抜合計] "
+    xSql = xSql & ",[合計欄_消費税] "
+    xSql = xSql & ",[合計欄_税込合計] "
+    xSql = xSql & ",[合計欄_旧税率_税抜合計] "
+    xSql = xSql & ",[合計欄_旧税率_消費税] "
+    xSql = xSql & ",[合計欄_旧税率_税込合計] "
+    xSql = xSql & ",[合計欄_旧税率_内税込合計] "
+    xSql = xSql & ",[合計欄_軽減税率_税率値] "
+    xSql = xSql & ",[合計欄_軽減税率_税抜合計] "
+    xSql = xSql & ",[合計欄_軽減税率_消費税] "
+    xSql = xSql & ",[合計欄_軽減税率_税込合計] "
+    xSql = xSql & ",[合計欄_軽減税率_内税込合計] "
+    xSql = xSql & ",[合計欄_標準税率_税率値] "
+    xSql = xSql & ",[合計欄_標準税率_税抜合計] "
+    xSql = xSql & ",[合計欄_標準税率_消費税] "
+    xSql = xSql & ",[合計欄_標準税率_税込合計] "
+    xSql = xSql & ",[合計欄_標準税率_内税込合計] "
+    xSql = xSql & ",[合計欄_非課税合計] "
+    xSql = xSql & ",[消費税計算方法区分] "
+    xSql = xSql & ",[消費税計算方法切替日] "
+    xSql = xSql & ") "
+    xSql = xSql & "SELECT"
+    xSql = xSql & " ? AS [SESSIONID]"
+    xSql = xSql & ",? AS [作成日時]"
+    xSql = xSql & ",? AS [サーバー名]"
+    Call xParameterList.AddVarchar(Session.SessionID, 20)           'SESSIONID, varchar(20)
+    Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)         '作成日時, varchar(19)
+    Call xParameterList.AddVarchar(apstrServerName, 20)             'サーバー名, varchar(20)
+    xSql = xSql & ",[仕入伝票].[企業CD]"
+    xSql = xSql & ",[仕入伝票].[MST_企業名] AS [企業名]"
+    xSql = xSql & ",[仕入伝票].[店舗CD]"
+    xSql = xSql & ",[仕入伝票].[MST_店舗名] AS [店舗名]"
+    xSql = xSql & ",[仕入伝票].[部門CD]"
+    xSql = xSql & ",ISNULL([仕入伝票].[MST_部門名],'') AS 部門名称"
+    xSql = xSql & ",1"      '表示ﾌﾗｸﾞ
+    xSql = xSql & ",0"      '控ﾌﾗｸﾞ
+    xSql = xSql & ",0"      'ﾍﾟｰｼﾞ数
+    xSql = xSql & ",[仕入伝票].[企業伝票番号]"
+    xSql = xSql & ",[仕入伝票].[伝票区分]"
+    xSql = xSql & ",CASE WHEN [仕入伝票].[返品元年月] <> '' THEN '（返品元年月　' + LEFT([仕入伝票].[返品元年月], 4) + '年' + RIGHT([仕入伝票].[返品元年月], 2) + '月）'"
+    xSql = xSql & "      ELSE CASE WHEN [仕入伝票].[旧税率ﾌﾗｸﾞ] = 1 AND [仕入伝票].[精算仕入日] >= [M_ｺﾝﾄﾛｰﾙ].[軽減税率開始日] THEN '（旧税率　' + FORMAT(CONVERT(datetime, [仕入伝票].[仕入日]), 'yyyy年MM月dd日') + '納品）'"
+    xSql = xSql & "                ELSE '' END"
+    xSql = xSql & "      END AS 伝票補足"
+    xSql = xSql & ",[仕入伝票].[仕入先CD]"
+    If apMeishoShubetu = P_CON_SEISIKI_MEISHO Then
+        xSql = xSql & ",[仕入伝票].[MST_仕入先名]"
+    Else
+        xSql = xSql & ",[仕入伝票].[MST_仕入先略称]"
+    End If
+    xSql = xSql & ",[仕入伝票].[営業所CD]"
+    xSql = xSql & ",ISNULL([仕入伝票].[MST_営業所名],'') AS 営業所名称"
+    xSql = xSql & ",[仕入伝票].[科目CD]"
+    xSql = xSql & ",ISNULL([仕入伝票].[MST_科目名],'') AS 科目名称"
+    xSql = xSql & ",[仕入伝票].[精算仕入日]"
+    xSql = xSql & ",ISNULL([仕入伝票].[発注日],'') AS 発注日"
+    xSql = xSql & ",ISNULL([仕入伝票].[仕入日],'') AS 仕入日"
+    xSql = xSql & ",[MF].[行番号]"
+    xSql = xSql & ",ISNULL([MF].[企業食材CD],'') AS 企業食材CD"
+    xSql = xSql & ",ISNULL([MF].[MST_企業食材名称],'') AS 企業食材名称"
+    xSql = xSql & ",[MF].[業者食材CD]"
+    xSql = xSql & ",[MF].[MST_業者食材名称]"
+    xSql = xSql & ",[MF].[MST_規格]"
+    xSql = xSql & ",[MF].[MST_入数]"
+    xSql = xSql & ",ISNULL([発注数量],0) AS 発注数量"
+    xSql = xSql & ",ISNULL([発注単位].[単位名称],'') AS 発注単位"
+    xSql = xSql & ",ISNULL([単価単位].[単位名称],'') AS 単価単位"
+    xSql = xSql & ",CASE WHEN [仕入伝票].[伝票区分] = 1 THEN [MF].[仕入数量] * -1"
+    xSql = xSql & "      ELSE [MF].[仕入数量] END AS 出荷数"
+    xSql = xSql & ",CASE WHEN dbo.fn_GetGetsudo([仕入伝票].[精算仕入日],[M_企業仕入先].[締日],1) < [M_企業仕入先].[消費税計算方法切替月度] THEN [MF].[店舗仕入単価] "
+    xSql = xSql & "      ELSE CASE WHEN [仕入伝票].[MST_消費税計算方法区分] = 1 THEN [MF].[店舗税抜単価] "
+    xSql = xSql & "                WHEN [仕入伝票].[MST_消費税計算方法区分] = 2 THEN [MF].[店舗税抜単価] + [MF].[店舗単価消費税] "
+    xSql = xSql & "           ELSE 0 END "
+    xSql = xSql & "      END AS [店舗単価] "
+    xSql = xSql & ",CASE WHEN [仕入伝票].[伝票区分] = 1 THEN -1 ELSE 1 END * "
+    xSql = xSql & "      CASE "
+    '                        インボイス非対応計算の場合
+    '                        　⇒明細金額そのまま（内税込）
+    xSql = xSql & "          WHEN dbo.fn_GetGetsudo([仕入伝票].[精算仕入日],[M_企業仕入先].[締日],1) < [M_企業仕入先].[消費税計算方法切替月度] "
+    xSql = xSql & "          THEN [MF].[店舗仕入金額] "
+    '                        インボイス対応計算（税抜積上）で内税食材の場合
+    '                        　⇒税抜金額を計算 
+    xSql = xSql & "          WHEN [仕入伝票].[MST_消費税計算方法区分] = 1 AND [MF].[消費税区分] = 1"
+    xSql = xSql & "          THEN dbo.fn_金額計算_整数端数処理([MF].[店舗税抜単価] * [MF].[仕入数量], [M_企業仕入先].[合計端数桁数], [M_企業仕入先].[合計端数処理区分]) "
+    '                        インボイス対応計算（税込積上）で外税食材の場合
+    '                        　⇒内税金額を計算 
+    xSql = xSql & "          WHEN [仕入伝票].[MST_消費税計算方法区分] = 2 AND [MF].[消費税区分] = 0"
+    xSql = xSql & "          THEN dbo.fn_金額計算_整数端数処理(([MF].[店舗税抜単価] + [MF].[店舗単価消費税]) * [MF].[仕入数量], [M_企業仕入先].[合計端数桁数], [M_企業仕入先].[合計端数処理区分]) "
+    '                        上記以外
+    '                        　⇒明細金額そのまま（計算方法と明細金額が一致）
+    xSql = xSql & "          ELSE [MF].[店舗仕入金額] "
+    xSql = xSql & "      END AS [店舗金額] "
+    xSql = xSql & ",[仕入伝票].[伝票発行区分]"
+    xSql = xSql & ",[仕入伝票].[MST_消費税計算区分] AS 税出力区分"
+    xSql = xSql & ",[仕入伝票].[店舗伝票金額_内税込] AS 合計金額"
+    xSql = xSql & ",0"      '選択ﾌﾗｸﾞ
+    xSql = xSql & ",1"      '初回登録ﾌﾗｸﾞ
+    xSql = xSql & ",CASE WHEN [MF].[消費税区分] = 2 THEN 0 " '非課税
+    xSql = xSql & "      ELSE CASE WHEN [MF].[消費税率区分] = 1 OR [仕入伝票].[旧税率ﾌﾗｸﾞ] = 1 THEN ISNULL([仕入伝票].[消費税率], 0) "
+    xSql = xSql & "           ELSE ISNULL([仕入伝票].[消費税率_軽減], 0) END "
+    xSql = xSql & "      END AS [税率] "
+    xSql = xSql & ",ISNULL([MF].[出荷明細備考], '') AS [出荷明細備考] " 
+    xSql = xSql & ",CASE WHEN dbo.fn_GetGetsudo([仕入伝票].[精算仕入日],[M_企業仕入先].[締日],1) < [M_企業仕入先].[消費税計算方法切替月度] THEN '単価' "
+    xSql = xSql & "      ELSE CASE WHEN [仕入伝票].[MST_消費税計算方法区分] = 1 THEN '税抜単価' "
+    xSql = xSql & "                WHEN [仕入伝票].[MST_消費税計算方法区分] = 2 THEN '税込単価' "
+    xSql = xSql & "           ELSE '' END "
+    xSql = xSql & "      END AS [単価ラベル] "
+    xSql = xSql & ",[仕入伝票].[MST_適格請求書発行事業者番号] AS [適格請求書発行事業者番号] "
+    xSql = xSql & ",ISNULL([仕入伝票].[返品元年月], '') AS [返品元年月] "
+    xSql = xSql & ",[仕入伝票].[MST_適格請求書_確認メッセージ] AS [適格請求書_確認メッセージ] "
+    xSql = xSql & ",[仕入伝票].[旧税率ﾌﾗｸﾞ] AS [旧税率ﾌﾗｸﾞ] "
+    '合計金額
+    xSql = xSql & "   , [仕入伝票].[店舗伝票金額_税抜]              AS [合計欄_税抜合計] "
+    xSql = xSql & "   , [仕入伝票].[店舗伝票金額_消費税]            AS [合計欄_消費税] "
+    xSql = xSql & "   , [仕入伝票].[店舗伝票金額_税込]              AS [合計欄_税込合計] "
+    '旧税率
+    xSql = xSql & "   , [仕入伝票].[店舗伝票金額_旧税率_税抜]       AS [合計欄_旧税率_税抜合計] "
+    xSql = xSql & "   , [仕入伝票].[店舗伝票金額_旧税率_消費税]     AS [合計欄_旧税率_消費税] "
+    xSql = xSql & "   , [仕入伝票].[店舗伝票金額_旧税率_税込]       AS [合計欄_旧税率_税込合計] "
+    xSql = xSql & "   , [仕入伝票].[店舗伝票金額_旧税率_内税対象] + [仕入伝票].[店舗伝票金額_旧税率_外税対象]  AS [合計欄_旧税率_内税込合計] "
+    '軽減税率
+    xSql = xSql & "   , [仕入伝票].[消費税率_軽減]                  AS [合計欄_軽減税率_税率値] "    
+    xSql = xSql & "   , [仕入伝票].[店舗伝票金額_軽減税率_税抜]     AS [合計欄_軽減税率_税抜合計] "
+    xSql = xSql & "   , [仕入伝票].[店舗伝票金額_軽減税率_消費税]   AS [合計欄_軽減税率_消費税] "
+    xSql = xSql & "   , [仕入伝票].[店舗伝票金額_軽減税率_税込]     AS [合計欄_軽減税率_税込合計] "
+    xSql = xSql & "   , [仕入伝票].[店舗伝票金額_軽減税率_内税対象] + [仕入伝票].[店舗伝票金額_軽減税率_外税対象] AS [合計欄_軽減税率_内税込合計] "
+    '標準税率
+    xSql = xSql & "   , [仕入伝票].[消費税率]                       AS [合計欄_標準税率_税率値] "    
+    xSql = xSql & "   , [仕入伝票].[店舗伝票金額_標準税率_税抜]     AS [合計欄_標準税率_税抜合計] "
+    xSql = xSql & "   , [仕入伝票].[店舗伝票金額_標準税率_消費税]   AS [合計欄_標準税率_消費税] "
+    xSql = xSql & "   , [仕入伝票].[店舗伝票金額_標準税率_税込]     AS [合計欄_標準税率_税込合計] "
+    xSql = xSql & "   , [仕入伝票].[店舗伝票金額_標準税率_内税対象] + [仕入伝票].[店舗伝票金額_標準税率_外税対象]  AS [合計欄_標準税率_内税込合計] "
+    '非課税    
+    xSql = xSql & "   , [仕入伝票].[店舗伝票金額_非課税対象]        AS [合計欄_非課税合計] "
+
+    xSql = xSql & "   , [仕入伝票].[MST_消費税計算方法区分] AS [消費税計算方法区分] "
+    xSql = xSql & "   , LEFT(dbo.fn_GetGetsudoHanni2([M_企業仕入先].[消費税計算方法切替月度],[M_企業仕入先].[締日],1), 10) AS [消費税計算方法切替日] "
+
+    xSql = xSql & "FROM [VS_電子帳簿データHF_納品明細書_企業] AS 仕入伝票 WITH(NOLOCK)"
+    xSql = xSql & "LEFT JOIN [S_電子帳簿データMF_納品明細書_企業] AS MF WITH(NOLOCK)"
+    xSql = xSql & " ON [仕入伝票].[企業CD] = [MF].[企業CD]"
+    xSql = xSql & " AND [仕入伝票].[企業伝票番号] = [MF].[企業伝票番号]"
+    xSql = xSql & "LEFT JOIN [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
+    xSql = xSql & " ON  [M_ｺﾝﾄﾛｰﾙ].[ID] = 1 "
+    If Request("hidDenpyoNum") = "" AND Request("hid1DenpyoHyoji") = "" AND Not apblnIsTenpo Then
+        xSql = xSql & " INNER JOIN (" & cfGetSelectedTenpoSubQuery_Param(Right(SESSION("PROCID"),1), aplngLogonKigyoCd, apstrLogonUserId, aplngTenpoKbn, "", _
+                                            aplngLogonKigyoCd, aplngTenpo, xParameterList)
+        xSql = xSql & "       ) AS WK_店舗"
+        xSql = xSql & " ON WK_店舗.[企業CD] = [仕入伝票].[企業CD]" 
+        xSql = xSql & " AND WK_店舗.[店舗CD] = [仕入伝票].[店舗CD]"
+    End If
+    xSql = xSql & "INNER JOIN [M_企業仕入先] WITH(NOLOCK)"
+    xSql = xSql & " ON [M_企業仕入先].[企業CD] = [仕入伝票].[企業CD]"
+    xSql = xSql & " AND [M_企業仕入先].[仕入先CD] = [仕入伝票].[仕入先CD]"
+    xSql = xSql & "LEFT JOIN [M_単位] AS 発注単位 WITH(NOLOCK)"
+    xSql = xSql & " ON [発注単位].[単位CD] = [MF].[MST_発注単位]"
+    xSql = xSql & "LEFT JOIN [M_単位] AS 単価単位 WITH(NOLOCK)"
+    xSql = xSql & " ON [単価単位].[単位CD] = [MF].[MST_単価単位]"
+
+    xSql = xSql & " WHERE [仕入伝票].[企業CD] = ?"
+    Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0)              '企業CD, numeric(8, 0)
+
+    '店舗CD絞込
+    If apblnIsTenpo Then
+        xSql = xSql & " AND [仕入伝票].[店舗CD] = ?"
+        Call xParameterList.AddNumeric(aplngLogonTenpoCd, 4, 0)          'ログオン店舗CD, numeric(4, 0)
+    End If
+
+    '伝票登録（tsf050）の出力ボタンならば、伝票番号の条件のみ使う
+    If apRequestDataMap.GetStr("hidDenpyoNum") <> "" Then
+        xSql = xSql & " AND [仕入伝票].[企業伝票番号] = ?"
+        Call xParameterList.AddNumeric(Request("hidDenpyoNum"), 8, 0)    '伝票番号From, numeric(8, 0)
+
+    '1伝票表示するボタンならば、伝票番号の条件のみ使う
+    ElseIf apRequestDataMap.GetStr("hid1DenpyoHyoji") <> "" Then
+        xSql = xSql & " AND [仕入伝票].[企業伝票番号] = ?"
+        xSql = xSql & " AND [仕入伝票].[伝票区分] <> 2"
+        Call xParameterList.AddNumeric(apstrDenpyoBangouFrom, 8, 0)      '伝票番号From, numeric(8, 0)
+
+    'そうでなければ、以下の条件使う
+    Else 
+        '仕入先CD絞込
+        if aplngShiiresaki <> 0 Then
+            xSql = xSql & " AND [仕入伝票].[仕入先CD] = ?"
+            Call xParameterList.AddNumeric(aplngShiiresaki, 8, 0)        '仕入先CD, numeric(8, 0)
+        End If
+
+        '伝票区分絞込
+        If apDenpyoKubun = 1 Then
+            xSql = xSql & " AND [仕入伝票].伝票区分 = 0 AND [仕入伝票].[発注日] = ''"
+        ElseIf apDenpyoKubun = 2 Then
+            xSql = xSql & " AND [仕入伝票].[伝票区分] = 1"
+        ElseIf apDenpyoKubun = 3 Then
+            xSql = xSql & " AND [仕入伝票].[伝票区分] = 0 AND [仕入伝票].[発注日] <> ''"
+        ElseIf apDenpyoKubun = 4 Then
+            xSql = xSql & " AND [仕入伝票].[伝票区分] <> 2"
+        End If
+
+        '伝票番号絞込
+        Select Case aplngDenpyoBangou
+        Case G_CON_SHITEI_METHOD_VALUE '値指定
+            If apstrDenpyoBangouFrom <> "" Then
+                xSql = xSql & " AND [仕入伝票].[企業伝票番号] = ?"
+                Call xParameterList.AddNumeric(apstrDenpyoBangouFrom, 8, 0)    '伝票番号From, numeric(8, 0)
+            End If
+        Case G_CON_SHITEI_METHOD_RANGE '範囲
+            If apstrDenpyoBangouFrom <> "" Then
+                xSql = xSql & " AND [仕入伝票].[企業伝票番号] >= ?"
+                Call xParameterList.AddNumeric(apstrDenpyoBangouFrom, 8, 0)    '伝票番号From, numeric(8, 0)
+            End If
+            If apstrDenpyoBangouTo <> "" Then
+                xSql = xSql & " AND [仕入伝票].[企業伝票番号] <= ?"
+                Call xParameterList.AddNumeric(apstrDenpyoBangouTo, 8, 0)      '伝票番号To, numeric(8, 0)
+            End If
+        Case G_CON_SHITEI_METHOD_MULTIPLE '複数
+            If apstrDenpyoBangou <> "" Then
+                xArray = Split(apstrDenpyoBangou, vbLf)
+                xSql = xSql & " AND [仕入伝票].[企業伝票番号] IN ("
+                For xIdx = 0 To UBound(xArray)
+                    If xIdx > 0 Then
+                        xSql = xSql & ", ?"
+                    Else
+                        xSql = xSql & "?"
+                    End If
+                    Call xParameterList.AddNumeric(Trim(xArray(xIdx)), 8, 0)   '伝票番号, numeric(8, 0)
+                Next
+                xSql = xSql & ")"
+            End If
+        End Select
+
+        xSql = xSql & "   AND [仕入伝票].精算仕入日 BETWEEN ? AND ? "
+        Call xParameterList.AddVarchar(apdateSeisanShiireFrom, 19)  '精算仕入日, varchar(19)
+        Call xParameterList.AddVarchar(apdateSeisanShiireTo, 19)    '精算仕入日, varchar(19)
+
+        '伝票発行絞込
+        If apDenpyoHakkou = 2 Or apstrPdfType <> "" Then
+            xSql = xSql & " AND [仕入伝票].[伝票発行区分] = 0"
+        ElseIf apDenpyoHakkou = 3 Then
+            xSql = xSql & " AND [仕入伝票].[伝票発行区分] = 1"
+        End If
+
+        '仕入金額絞込
+        If apstrShiireKingakuFrom <> "" Then
+            xSql = xSql & " AND [仕入伝票].[店舗伝票金額_内税込] >= ?"
+            Call xParameterList.AddNumeric(apstrShiireKingakuFrom, 8, 0)    '仕入金額From, numeric(8, 0)
+        End If
+        If apstrShiireKingakuTo <> "" Then
+            xSql = xSql & " AND [仕入伝票].[店舗伝票金額_内税込] <= ?"
+            Call xParameterList.AddNumeric(apstrShiireKingakuTo, 8, 0)      '仕入金額To, numeric(8, 0)
+        End If
+
+    End If
+
+    xSql = xSql & "   AND [仕入伝票].[精算仕入日] >= LEFT(dbo.fn_GetGetsudoHanni2(LEFT(M_ｺﾝﾄﾛｰﾙ.軽減税率開始日, 7),[M_企業仕入先].[締日],1), 10) "
+
+
+    'INSERT実行
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork4Denpyo_MeisaiSearch_DeshiChobo(kensakuLoad_meisai.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        aplngInsertCount = xDBResult.RecordCnt
+        afInsertWork4Denpyo_MeisaiSearch_DeshiChobo = True
+    Case Else
+        'SQL_NG
+        afInsertWork4Denpyo_MeisaiSearch_DeshiChobo = False
+        If xDBResult.IsSystemRetryPossible() Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+
+End Function
+
 Function afInsertWork4Denpyo_MeisaiSearch()
 '************************************************************************
 '*  関数名      : Function afInsertWork4Denpyo_MeisaiSearch
 '*  機能概要    : 検索結果を4伝票ワークテーブルに登録（afInsertWork_MeisaiSearch()を参考）
-'*  引数        : 無し
+'*  引数        : なし
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '*              : Rev 23.6.8   V2A9-72 FC請求の適格請求書対応（s-1017） by 鷺山
 '*              : Rev 24.3.5  V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
+'*              : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1085,16 +1842,37 @@ Function afInsertWork4Denpyo_MeisaiSearch()
             xSql = xSql & " AND [仕入伝票].[伝票発行区分] = 1"
         End If
 
+        '仕入金額絞込
+        If apstrIsDensiChoboNouhin Then
+            ' 電子帳簿データ利用企業の場合
+            If apstrShiireKingakuFrom <> "" Then
+                xSql = xSql & " AND [仕入伝票].[店舗伝票金額_内税込] >= ?"
+                Call xParameterList.AddNumeric(apstrShiireKingakuFrom, 8, 0)    '仕入金額From, numeric(8, 0)
+            End If
+            If apstrShiireKingakuTo <> "" Then
+                xSql = xSql & " AND [仕入伝票].[店舗伝票金額_内税込] <= ?"
+                Call xParameterList.AddNumeric(apstrShiireKingakuTo, 8, 0)      '仕入金額To, numeric(8, 0)
+            End If
+        End If
+
     End If
 
     xSql = xSql & "   AND [仕入伝票].[精算仕入日] >= LEFT(dbo.fn_GetGetsudoHanni2(LEFT(M_ｺﾝﾄﾛｰﾙ.軽減税率開始日, 7),[M_企業仕入先].[締日],1), 10) "
+    
+    '電子帳簿データを除く
+    xSql = xSql & " AND NOT EXISTS (SELECT S_電子帳簿データ.*"
+    xSql = xSql & "                 FROM S_電子帳簿データHF_納品明細書_企業 AS S_電子帳簿データ"
+    xSql = xSql & "                 WHERE S_電子帳簿データ.企業CD = [仕入伝票].企業CD"
+    xSql = xSql & "                 AND S_電子帳簿データ.企業伝票番号 = [仕入伝票].企業伝票番号 ) "
 
 
     'INSERT実行
     Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertWork4Denpyo_MeisaiSearch(kensakuLoad_meisai.asp)")
     Select Case xDBResult.Code
     Case SQL_SUCCESS
-        If xDBResult.RecordCnt = 0 Then
+        Dim aplngInsertSumCount
+        aplngInsertSumCount = aplngInsertCount + xDBResult.RecordCnt
+        If aplngInsertSumCount = 0 Then
             Call asSetShiirebiSearchMode(P_CON_SHORI_TARGET_TABLE_4DENPYO)
         End If
         afInsertWork4Denpyo_MeisaiSearch = True
@@ -1763,19 +2541,19 @@ Function afInsertWork_EmptyData(ByVal vDisplayFlg)
     xSql = xSql & ",[作成日時]"
     xSql = xSql & ",[サーバー名]"
     xSql = xSql & ",[企業CD]"
-    xSql = xSql & ",[企業名]"
+    xSql = xSql & ",MAX([企業名])"
     xSql = xSql & ",[店舗CD]"
-    xSql = xSql & ",[店舗名]"
+    xSql = xSql & ",MAX([店舗名])"
     xSql = xSql & ",[部門CD]"
-    xSql = xSql & ",[部門名]"
+    xSql = xSql & ",MAX([部門名])"
     xSql = xSql & ",?"  '表示ﾌﾗｸﾞ
     xSql = xSql & ",0"  '控ﾌﾗｸﾞ(提出用)
     xSql = xSql & ",0"  'ﾍﾟｰｼﾞ数
     xSql = xSql & ",99999999"   '伝票番号
     xSql = xSql & ",[仕入先CD]"
-    xSql = xSql & ",[仕入先名]"
+    xSql = xSql & ",MAX([仕入先名])"
     xSql = xSql & ",[営業所CD]"
-    xSql = xSql & ",[営業所名]"
+    xSql = xSql & ",MAX([営業所名])"
     xSql = xSql & ",0"  '科目CD
     xSql = xSql & ",[精算仕入日]"
     xSql = xSql & ",[発注日]"
@@ -1803,15 +2581,10 @@ Function afInsertWork_EmptyData(ByVal vDisplayFlg)
     xSql = xSql & ",[作成日時]"
     xSql = xSql & ",[サーバー名]"
     xSql = xSql & ",[企業CD]"
-    xSql = xSql & ",[企業名]"
     xSql = xSql & ",[店舗CD]"
-    xSql = xSql & ",[店舗名]"
     xSql = xSql & ",[部門CD]"
-    xSql = xSql & ",[部門名]"
     xSql = xSql & ",[仕入先CD]"
-    xSql = xSql & ",[仕入先名]"
     xSql = xSql & ",[営業所CD]"
-    xSql = xSql & ",[営業所名]"
     xSql = xSql & ",[精算仕入日]"
     xSql = xSql & ",[発注日]"
     xSql = xSql & ",[仕入日]"
@@ -1896,21 +2669,21 @@ Function afInsertWork_KamokuData()
     xSql = xSql & ",[作成日時]"
     xSql = xSql & ",[サーバー名]"
     xSql = xSql & ",[企業CD]"
-    xSql = xSql & ",[企業名]"
+    xSql = xSql & ",MAX([企業名])"
     xSql = xSql & ",[店舗CD]"
-    xSql = xSql & ",[店舗名]"
+    xSql = xSql & ",MAX([店舗名])"
     xSql = xSql & ",[部門CD]"
-    xSql = xSql & ",[部門名]"
+    xSql = xSql & ",MAX([部門名])"
     xSql = xSql & ",3"  '表示ﾌﾗｸﾞ(科目計)
     xSql = xSql & ",0"  '控ﾌﾗｸﾞ(提出用)
     xSql = xSql & ",0"  'ﾍﾟｰｼﾞ数
     xSql = xSql & ",99999999"
     xSql = xSql & ",[仕入先CD]"
-    xSql = xSql & ",[仕入先名]"
+    xSql = xSql & ",MAX([仕入先名])"
     xSql = xSql & ",[営業所CD]"
-    xSql = xSql & ",[営業所名]"
+    xSql = xSql & ",MAX([営業所名])"
     xSql = xSql & ",[科目CD]"
-    xSql = xSql & ",[科目名称]"
+    xSql = xSql & ",MAX([科目名称])"
     xSql = xSql & ",[精算仕入日]"
     xSql = xSql & ",[発注日]"
     xSql = xSql & ",[仕入日]"
@@ -1939,17 +2712,11 @@ Function afInsertWork_KamokuData()
     xSql = xSql & ",[作成日時]"
     xSql = xSql & ",[サーバー名]"
     xSql = xSql & ",[企業CD]"
-    xSql = xSql & ",[企業名]"
     xSql = xSql & ",[店舗CD]"
-    xSql = xSql & ",[店舗名]"
     xSql = xSql & ",[部門CD]"
-    xSql = xSql & ",[部門名]"
     xSql = xSql & ",[仕入先CD]"
-    xSql = xSql & ",[仕入先名]"
     xSql = xSql & ",[営業所CD]"
-    xSql = xSql & ",[営業所名]"
     xSql = xSql & ",[科目CD]"
-    xSql = xSql & ",[科目名称]"
     xSql = xSql & ",[精算仕入日]"
     xSql = xSql & ",[発注日]"
     xSql = xSql & ",[仕入日]"
@@ -2124,19 +2891,19 @@ Function afInsertWork_ZeiritsubetsuData()
                 xSql = xSql & ",[作成日時]"
                 xSql = xSql & ",[サーバー名]"
                 xSql = xSql & ",[企業CD]"
-                xSql = xSql & ",[企業名]"
+                xSql = xSql & ",MAX([企業名])"
                 xSql = xSql & ",[店舗CD]"
-                xSql = xSql & ",[店舗名]"
+                xSql = xSql & ",MAX([店舗名])"
                 xSql = xSql & ",[部門CD]"
-                xSql = xSql & ",[部門名]"
+                xSql = xSql & ",MAX([部門名])"
                 xSql = xSql & ",?"  '表示ﾌﾗｸﾞ(5:税率別計1, 6:税率別計2)
                 xSql = xSql & ",0"  '控ﾌﾗｸﾞ(提出用)
                 xSql = xSql & ",0"  'ﾍﾟｰｼﾞ数
                 xSql = xSql & ",99999999"
                 xSql = xSql & ",[仕入先CD]"
-                xSql = xSql & ",[仕入先名]"
+                xSql = xSql & ",MAX([仕入先名])"
                 xSql = xSql & ",[営業所CD]"
-                xSql = xSql & ",[営業所名]"
+                xSql = xSql & ",MAX([営業所名])"
                 xSql = xSql & ",0"  '科目CD
                 xSql = xSql & ",[精算仕入日]"
                 xSql = xSql & ",[発注日]"
@@ -2206,15 +2973,10 @@ Function afInsertWork_ZeiritsubetsuData()
                 xSql = xSql & ",[作成日時]"
                 xSql = xSql & ",[サーバー名]"
                 xSql = xSql & ",[企業CD]"
-                xSql = xSql & ",[企業名]"
                 xSql = xSql & ",[店舗CD]"
-                xSql = xSql & ",[店舗名]"
                 xSql = xSql & ",[部門CD]"
-                xSql = xSql & ",[部門名]"
                 xSql = xSql & ",[仕入先CD]"
-                xSql = xSql & ",[仕入先名]"
                 xSql = xSql & ",[営業所CD]"
-                xSql = xSql & ",[営業所名]"
                 xSql = xSql & ",[精算仕入日]"
                 xSql = xSql & ",[発注日]"
                 xSql = xSql & ",[仕入日]"
@@ -2404,19 +3166,19 @@ Function afInsertWork_TotalData()
     xSql = xSql & ",[作成日時]"
     xSql = xSql & ",[サーバー名]"
     xSql = xSql & ",[企業CD]"
-    xSql = xSql & ",[企業名]"
+    xSql = xSql & ",MAX([企業名])"
     xSql = xSql & ",[店舗CD]"
-    xSql = xSql & ",[店舗名]"
+    xSql = xSql & ",MAX([店舗名])"
     xSql = xSql & ",[部門CD]"
-    xSql = xSql & ",[部門名]"
+    xSql = xSql & ",MAX([部門名])"
     xSql = xSql & ",7"  '表示ﾌﾗｸﾞ(総計)
     xSql = xSql & ",0"  '控ﾌﾗｸﾞ(提出用)
     xSql = xSql & ",0"  'ﾍﾟｰｼﾞ数
     xSql = xSql & ",99999999"
     xSql = xSql & ",[仕入先CD]"
-    xSql = xSql & ",[仕入先名]"
+    xSql = xSql & ",MAX([仕入先名])"
     xSql = xSql & ",[営業所CD]"
-    xSql = xSql & ",[営業所名]"
+    xSql = xSql & ",MAX([営業所名])"
     xSql = xSql & ",0"
     xSql = xSql & ",[精算仕入日]"
     xSql = xSql & ",[発注日]"
@@ -2465,15 +3227,10 @@ Function afInsertWork_TotalData()
     xSql = xSql & ",[作成日時]"
     xSql = xSql & ",[サーバー名]"
     xSql = xSql & ",[企業CD]"
-    xSql = xSql & ",[企業名]"
     xSql = xSql & ",[店舗CD]"
-    xSql = xSql & ",[店舗名]"
     xSql = xSql & ",[部門CD]"
-    xSql = xSql & ",[部門名]"
     xSql = xSql & ",[仕入先CD]"
-    xSql = xSql & ",[仕入先名]"
     xSql = xSql & ",[営業所CD]"
-    xSql = xSql & ",[営業所名]"
     xSql = xSql & ",[精算仕入日]"
     xSql = xSql & ",[発注日]"
     xSql = xSql & ",[仕入日]"
@@ -3681,32 +4438,72 @@ Function afGetLimitDate()
     Dim xResultCode
     Dim xReferLimitDate
     afGetLimitDate = False
-    xResultCode = cfGetReferLimitDateByKey_ForKigyoUser(apstrProgramKey, xReferLimitDate)
-    Select Case xResultCode
-    Case SQL_SUCCESS, SQL_DATA_NONE
-        'SQL_OK
-        If xReferLimitDate.LimitDate <> "" Then
-            '参照期間の開始日付が空でない場合
-            '参照期間の開始日付を設定(yyyy/MM/dd)
-            apstrLimitDate = xReferLimitDate.LimitDate
-            '参照期間の開始年を抽出（yyyy）
-            aplngLimitMinYear = left(apstrLimitDate, 4) 
-            '参照期間メッセージを設定
-            apstrLimitDateMessage = xReferLimitDate.LimitDateText
-        Else
-            '参照期間が未設定の場合
-            aplngLimitMinYear= (Year(Now)-1)
-        End If
+    If apstrIsDensiChoboNouhin Then
+        '納品明細書の電子帳簿保存を利用する企業の場合
+        aplngLimitMinYear = (Year(Now)-10)
+    Else
+        xResultCode = cfGetReferLimitDateByKey_ForKigyoUser(apstrProgramKey, xReferLimitDate)
+        Select Case xResultCode
+        Case SQL_SUCCESS, SQL_DATA_NONE
+            'SQL_OK
+            If xReferLimitDate.LimitDate <> "" Then
+                '参照期間の開始日付が空でない場合
+                '参照期間の開始日付を設定(yyyy/MM/dd)
+                apstrLimitDate = xReferLimitDate.LimitDate
+                '参照期間の開始年を抽出（yyyy）
+                aplngLimitMinYear = left(apstrLimitDate, 4) 
+                '参照期間メッセージを設定
+                apstrLimitDateMessage = xReferLimitDate.LimitDateText
+            Else
+                '参照期間が未設定の場合
+                aplngLimitMinYear= (Year(Now)-1)
+            End If
+        Case Else
+            'SQL_NG
+            If cfSystemRetryPossible(xResultCode) Then
+                aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+            Else
+                aplngResultCode = G_CON_RESULT_CODE_NG
+            End If
+            Exit Function
+        End Select
+    End If
+    afGetLimitDate = True
+End Function
+
+Function afSelectKigyoRevision(ByVal vlngKigyoCd)
+'************************************************************************
+'*  関数名      : Function afSelectKigyoRevision()
+'*  機能概要    : [M_企業修正]取得処理
+'*  引数        : ByVal vlngKigyoCd    : 企業CD(OUT)
+'*  備考        :
+'*  更新履歴    : Rev 24.10.31  V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
+'************************************************************************
+	Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+	
+	afSelectKigyoRevision = False
+
+    Set xParameterList = New ParameterList
+	
+	xSql = ""
+    xSql = xSql & " SELECT 電子帳簿利用区分_納品明細書 "
+    xSql = xSql & " FROM M_企業修正 WITH(NOLOCK) "
+    xSql = xSql & " WHERE 企業CD = ? "
+    Call xParameterList.AddNumeric(vlngKigyoCd, 8, 0)   '企業CD:Numeric(8, 0)
+
+    Set xDBResult = cfSelectFirstData(xSql, xParameterList, "afSelectKigyoRevision(meisai_vbs.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        apstrIsDensiChoboNouhin = xDBResult.FirstData
     Case Else
-        'SQL_NG
-        If cfSystemRetryPossible(xResultCode) Then
-            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-        Else
-            aplngResultCode = G_CON_RESULT_CODE_NG
-        End If
+        'SQL_NG & SQL_DATA_NONE
         Exit Function
     End Select
-    afGetLimitDate = True
+
+    afSelectKigyoRevision = True
+
 End Function
 
 %>

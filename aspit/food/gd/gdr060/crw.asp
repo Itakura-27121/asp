@@ -44,6 +44,7 @@ Dim bHeaderAdded
 '*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
 '*              : Rev 23.7.13 V2A9-467 アスピットからの請求書におけるレイアウト変更(s-1211) 適格請求書開始日取得 by 山下
 '*              : Rev 24.2.9  V2A9-936 ASPIT利用料請求時の請求書発行仕様変更（s-1284） by 伊藤
+'*              : Rev 25.2.14  V2A9-983 (食の安心リニューアル関連)ASPITからの請求における利用料計算機能追加 (s-1296) by 伊藤
 '************************************************************************
 'デバッグログ用
 agblnDebugMode = False
@@ -1754,7 +1755,7 @@ Dim xWHERE
 					'食の安心情報値引き(9971)を商品数の次に表示
 					xSQL = "UPDATE [SVD_請求書t] "
 					xSQL = xSQL & " SET 行番号 = ("
-					xSQL = xSQL & " SELECT MAX(SVD_請求書t.行番号) + 0.5"
+					xSQL = xSQL & " SELECT ISNULL(MAX(SVD_請求書t.行番号) + 0.5, 9971.0)"
 					xSQL = xSQL & " FROM SVD_請求書t"
 					xSQL = xSQL & " WHERE 明細課金区分 = 5 AND 明細名称 = '商品数' AND SESSIONID = '" & apstrSessionID & "' AND 作成日時 = '" & apstrSysDate & "')"
 					xSQL = xSQL & " WHERE 行番号 = 9971.0 AND SESSIONID = '" & apstrSessionID & "' AND 作成日時 = '" & apstrSysDate & "'"

@@ -16,6 +16,9 @@
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[合計金額欄]に企業単位・店舗単位を指定する場合に選択できます。<br><br>
         &nbsp;・部門単位<br>
         &nbsp;&nbsp;&nbsp;・・・部門ごとに改ページします。<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;いずれの[合計金額欄]を指定しても選択できます。<br>       
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[合計金額欄]に企業単位・店舗単位・部門単位を指定する場合に選択できます。<br><br>
+        &nbsp;・営業所単位<br>
+        &nbsp;&nbsp;&nbsp;・・・営業所ごとに改ページします。<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[合計金額欄]に営業所請求単位を指定する場合に選択できます。<br>
     </div>
 </div>

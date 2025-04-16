@@ -16,6 +16,7 @@ Sub asCreateHtml_Meisai()
 '*              : Rev 19.9.11  No.19_024  納品明細書の検索項目追加2(s-1003) by 藤本
 '*              : Rev 23.4.28  V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
 '*              : Rev 24.1.11 V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 森口
+'*              : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
 '************************************************************************
 	Dim xIdx
 	
@@ -232,6 +233,20 @@ End If
 			<input type="hidden" id="idKamokuSelector_DisplayGyomuKubun" value="<% = G_CON_S_KAMOKU_SELECT_DISPLAY_GYOMU_KUBUN_ALL_GYOMU %>,<% = G_CON_S_KAMOKU_SELECT_DISPLAY_GYOMU_KUBUN_HACCHU_SHIIRE_ZAIKO %>">
 		</td>
 	</tr>
+	<% If apDenshiChoboFlg Then %>
+		<tr>
+			<td class="cell_header">
+				出荷金額
+			</td>
+			<td class="cell_field">
+				<input type="text" id="strSyukkaKingakuFrom" class="txtAlphabet txtNum8">
+				<label class="unit">円</label>
+				<label> ～ </label>
+				<input type="text" id="strSyukkaKingakuTo" class="txtAlphabet txtNum8">
+				<label class="unit">円</label>
+			</td>
+		</tr>
+	<% End If %>
 
 	</table>
 	<table width="100%" class="tbl_radius tbl_shadow tbl_border">
@@ -371,6 +386,8 @@ End If
 	
 	<%'営業所セレクトボックス表示用hidden項目%>
     <input type="hidden" id="blnEigyoshoResultFlg"      value="<%= cfIIf(apEigyoshoResultFlg, 1, 0) %>" />
+	<%'出荷金額表示用hidden項目%>
+    <input type="hidden" id="binDenshiChoboFlg"      value="<%= cfIIf(apDenshiChoboFlg, 1, 0) %>" />
 	
 	<%'共通セレクトボックス・レイヤー用hidden項目 %>
 	<input type="hidden" id="idSelect_Common_MstReferType"		    name="Common_MstReferType"				value="<%= apintMstReferType %>">
@@ -433,6 +450,7 @@ Sub asSet_Date()
 '*  備考　　　  : デフォルト値 From：システム日付
 '*                             To  ：システム日付
 '*  更新履歴    : Rev 14.2.17 新規作成 by森川
+'*              : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
 '************************************************************************
     Dim xTaisyoYear_From      'From年
     Dim xTaisyoMonth_From     'From月
@@ -455,8 +473,13 @@ Sub asSet_Date()
     xTaisyoMonth_To  = DatePart("m",Date())		'システム月
     xTaisyoDay_To    = DatePart("d",Date())		'システム日
     
-    xYear_First = DatePart("yyyy",dateadd("yyyy",-1,Date()))	'システム年 - 1年
+    If apDenshiChoboFlg Then
+    	xYear_First = DatePart("yyyy",dateadd("yyyy",-10,Date()))	'システム年 - 10年(電子帳簿保存利用仕入先の場合)
+    Else 
+    	xYear_First = DatePart("yyyy",dateadd("yyyy",-1,Date()))	'システム年 - 1年
+    End If
 	xYear_Last  = DatePart("yyyy",dateadd("yyyy",1,Date()))		'システム年 + 1年
+	
 %>	
 
 	    <!--年セット-->

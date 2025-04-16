@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 23.4.24 default.asp -->
+<!-- Rev 25.2.5 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -16,6 +16,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 18.11.12 使用不可文字が取得できない不具合を修正 by 末永
 '*              : Rev 19.2.20  店舗セレクトがグレーアウトのまま選択できない不具合を修正(help-3612) by 末永
 '*              : Rev 23.4.24  V2A9-488トーホー様買掛システム（1次フェーズ) by 徳永
+'*              : Rev 25.2.5  V2A9-1011 売上報告メールの機能追加（s-1302） by 川上
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tmfj50/include_default.asp"-->
@@ -66,12 +67,6 @@ Call asInitialize_Default()
 '　|
 '　|●kensakuAjax_uriageMailSetteiLayer.asp
 '　|　売上報告メール送信設定レイヤのajax処理
-'　|
-'　|●kensakuAjax_uriageMailSetteiLayer_outputItem.asp
-'　|　出力項目設定レイヤのajax処理
-'　|
-'　|●kensakuAjax_uriageMailSetteiLayer_searchTenpo.asp
-'　|　店舗設定(売上報告メール)レイヤのajax処理
 '　|
 '　|●kensakuAjax_uriageMailSetteiLayer_update.asp
 '　|　売上報告メール送信設定レイヤの更新処理のajax処理

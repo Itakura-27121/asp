@@ -17,6 +17,8 @@ Response.Clear()
 '*              : Rev 19.3.15 No.18_015 軽減税率対応(s-57) 消費税率区分追加 by 田原
 '*              : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
+'*              : Rev 24.12.13 V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by メーダーヴィ
+'*              : Rev 25.2.19 V2A9-1126 請求書システムのFC対応(営業所出力パターン追加)（s-1376） by 戸田
 '************************************************************************
 
     '--------------------------------------------------------
@@ -541,6 +543,8 @@ Function afUpdateToSeikyuDB_SeikyuHakkkoKobetsuSettei()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'*              : Rev 24.12.13 V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by メーダーヴィ
+'*              : Rev 25.2.19 V2A9-1126 請求書システムのFC対応(営業所出力パターン追加)（s-1376） by 戸田
 '************************************************************************
 Dim xSql
 Dim xMessage
@@ -575,10 +579,16 @@ On Error Resume Next
     End Select
     xSql = xSql & ",[消費税端数処理区分] =" & (apintShohizeiHasuShoriKubun + 1)
     Select Case apintShohizeiKeisanKubun
-    Case 0
+    Case P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO
         xSql = xSql & ",[消費税計算単位] = 1 "
-    Case 1
+    Case P_CON_SHOHIZEI_KEISAN_KUBUN_DENPYO
         xSql = xSql & ",[消費税計算単位] = 3 "
+    Case P_CON_SHOHIZEI_KEISAN_KUBUN_EIGYOUSYO
+        if(apstrSeikyuSystemSyutsuryokuKubun = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_D ) or (apstrSeikyuSystemSyutsuryokuKubun = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_J ) then
+          xSql = xSql & ",[消費税計算単位] = 1 "
+        else
+          xSql = xSql & ",[消費税計算単位] = 2 "
+        end if
     Case Else
         xSql = xSql & ",[消費税計算単位] = 2 "
     End Select

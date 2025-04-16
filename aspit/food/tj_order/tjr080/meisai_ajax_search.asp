@@ -50,11 +50,14 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.10.2  No.19_024  納品明細書の検索項目追加2(s-1003) (2次フェーズ) by 藤本
 '*              : Rev 20.1.29  No.34 店舗価格、本部価格の表示の改修（s-1014）
 '*              : Rev 23.4.28  V2A9-488トーホー様買掛システム（1次フェーズ）（s-1190） by 中間
+'*              : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
+'*              : Rev 25.4.11  V2A9-1105 スマートフォン・タブレット端末のAndroid14対応（s-1366） by メーダーヴィ
 '************************************************************************
 	'■定数宣言
 	'伝票名
 	Const P_CON_DENPYO_TABLE_URIAGE         = 1     '売上伝票
 	Const P_CON_DENPYO_TABLE_NYUSHUKKAYOTEI = 2     '入出荷予定伝票
+    Const P_CON_DENPYO_TABLE_DENSHICHOBO    = 3     '電子帳簿伝票
 
     '企業仕入先情報
     Const P_CON_COL_KIGYO_SHIIRESAKI_SETTING_KIGYO_CODE                = 0
@@ -87,6 +90,8 @@ Response.Charset = "Shift_JIS"
 	Dim xstrShiiresakiName              '仕入先名称
 	Dim xstrTenpo                       '店舗CD/Index
 	Dim xintKamoku                      '科目CD
+	Dim xstrSyukkaKingakuFrom           '出荷金額From
+	Dim xstrSyukkaKingakuTo             '出荷金額To
 	Dim xstrKamokuName                  '科目名称
 	Dim xintOutputKubun                 '出力区分
 	Dim xintOutputOrder                 '出力順
@@ -156,6 +161,7 @@ On Error Resume Next
     xstrHaisouRoute             = cfRequestToCStr("strHaisouRoute")
     xstrHaisouRouteName         = cfRequestToCStrWithBASP("strHaisouRouteName", objBASP)
 	apEigyoshoResultFlg         = cfIIf(cfRequestToCLng("blnEigyoshoResultFlg",0) = 1, True, False) 
+	apDenshiChoboFlg            = cfRequestToCLng("binDenshiChoboFlg",0)
 	xlngSelectEigyosho          = cfRequestToCLng("lngEigyosho", 0)
 	xlngKigyo                   = cfRequestToCLng("lngKigyo", 0)
 	xstrKigyoName               = cfRequestToCStrWithBASP("strKigyoName", objBASP)
@@ -163,6 +169,8 @@ On Error Resume Next
 	xstrShiiresakiName          = cfRequestToCStrWithBASP("strShiiresakiName", objBASP)
 	xstrTenpo                   = cfRequestToCStr("strTenpo")
 	xintKamoku                  = cfRequestToCInt("intKamoku", 0)
+	xstrSyukkaKingakuFrom       = cfRequestToCLng("strSyukkaKingakuFrom", 0)
+	xstrSyukkaKingakuTo         = cfRequestToCLng("strSyukkaKingakuTo", 0)
 	xstrKamokuName              = cfRequestToCStrWithBASP("strKamokuName", objBASP)
 	xintOutputKubun             = cfRequestToCInt("intOutputKubun", P_CON_OUTPUT_KUBUN_FIXED)
 	xintOutputOrder             = cfRequestToCInt("intOutputOrder", P_CON_OUTPUT_ORDER_DENPYO)
@@ -286,6 +294,7 @@ Sub asMeisai_Search_ajaxMain()
 '*              : Rev 17.4.3  No.16_074 取引設定マスタの改修および仕入先モジュールへの標準表示(s-554) by 力久
 '*              : Rev 19.7.10  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 19.10.2  No.19_024  納品明細書の検索項目追加2(s-1003) (2次フェーズ) by 藤本
+'*              : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
 '************************************************************************
 Dim xIdx
 Dim xTempShiiresakiCd   '仕入先CD
@@ -322,8 +331,13 @@ Dim xTempArray()
         End If
     
         '---ワークの作成
+        '電子帳簿保存伝票からデータ取得
+        If Not afInsertWorkDataFromDenshiChobo(xShiiresakiHacchuKubun, xintOutputForm) Then
+            Exit Sub
+        End If
+        'S_入出荷予定伝票・S_売上伝票からデータ取得
         If Not afInsertWorkData(xShiiresakiHacchuKubun, xintOutputForm) Then
-           Exit Sub
+            Exit Sub
         End If
 
         If aplngUriagebiSearchMode <> P_CON_URIAGEBI_SEARCH_MODE_BEFORE_REDUCE Then
@@ -564,6 +578,19 @@ Dim xTempArray()
             Exit Sub
         End If
         
+        '---仕入先発注区分取得(変数の再セット)
+        If Not afGetShiiresakiHacchuKubun(xShiiresakiHacchuKubun) Then
+            Exit Sub
+        End If
+
+        If apDenshiChoboFlg And xShiiresakiHacchuKubun < 3 Then
+            '---J_電子帳簿データHF_納品明細書_仕入先の更新
+            If Not afUpdateDenpyoPublishKubun(P_CON_DENPYO_TABLE_DENSHICHOBO, xintOutputForm) Then
+                objConn.rollbacktrans	'ロールバック
+                Exit Sub
+            End If
+        End IF
+        
         '--ワークテーブルのデータを取得
         If xintOutputForm = P_CON_OUTPUT_FORM_MEISAI_SINGLE Then
             If Not afCreateSQL_Publish_Normal() Then
@@ -600,9 +627,10 @@ Dim xTempArray()
 	    objConn.committrans
         '▲▲コミット▲▲
         
-        '--帳票発行
-        Call asOpenReport()
-        
+        '--帳票発行・PJ_電子帳簿データ_納品明細書_仕入先実行
+        If Not afOpenReport() Then
+            Exit Sub
+        End If
         
 	    
     End Select
@@ -671,6 +699,7 @@ Function afCreateSQL_Meisai_Normal()
 '*              : Rev 19.4.23 No.19_007  イートアンド新受発注対応 by 松尾み
 '*              : Rev 19.7.10  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 19.9.11  No.19_024  納品明細書の検索項目追加2(s-1003) by 藤本
+'*              : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -687,24 +716,24 @@ Function afCreateSQL_Meisai_Normal()
         xTable = afGetShoriTargetTableName(xTargetTable, P_CON_OUTPUT_FORM_MEISAI_SINGLE)
 
         xSql = xSql & " SELECT "
-        xSql = xSql & " [企業CD]"
-	    xSql = xSql & ",[企業名]"
+        xSql = xSql & " [TMP_納品明細書].[企業CD]"
+	    xSql = xSql & ",[M_企業].[企業名称] AS [企業名]"
 	    xSql = xSql & ",[伝票番号]"
-	    xSql = xSql & ",[店舗CD]"
-	    xSql = xSql & ",[店舗名]"
-	    xSql = xSql & ",[部門CD]"
-	    xSql = xSql & ",[部門名称]"
+	    xSql = xSql & ",[TMP_納品明細書].[店舗CD]"
+	    xSql = xSql & ",[M_店舗].[店舗名称] AS [店舗名]"
+	    xSql = xSql & ",[TMP_納品明細書].[部門CD]"
+	    xSql = xSql & ",[M_部門].[部門名称]"
 	    xSql = xSql & ",[合計金額]"
 	    xSql = xSql & ",[売上日]"
 	    xSql = xSql & ",[発注日]"
 	    xSql = xSql & ",[伝票区分]"
-	    xSql = xSql & ",[FCｵｰﾅｰ企業優先ﾌﾗｸﾞ]"
-	    xSql = xSql & ",[FCｵｰﾅｰ企業CD]"
-	    xSql = xSql & ",[FCｵｰﾅｰ企業名]"
+	    xSql = xSql & ",[TMP_納品明細書].[FCｵｰﾅｰ企業優先ﾌﾗｸﾞ]"
+	    xSql = xSql & ",[TMP_納品明細書].[FCｵｰﾅｰ企業CD]"
+	    xSql = xSql & ",[M_FC企業].[企業名称] AS [FCｵｰﾅｰ企業名]"
 	    xSql = xSql & ",[選択ﾌﾗｸﾞ]"
-	    xSql = xSql & ",[仕入先名]"
+	    xSql = xSql & ",[M_仕入先].[仕入先名称] AS [仕入先名]"
 	    xSql = xSql & ",ISNULL([店舗仕入単価設定区分], 0) AS 店舗仕入単価設定区分 "
-	    xSql = xSql & ",[納品先名称]"
+	    xSql = xSql & ",[M_納品先].[納品先名称]"
 	    xSql = xSql & ",[伝票発行区分]"
 	    xSql = xSql & ",[更新ﾌﾗｸﾞ]"
 	    xSql = xSql & ",[配送ﾊﾟﾀｰﾝCD]"
@@ -715,10 +744,30 @@ Function afCreateSQL_Meisai_Normal()
 	        xSql = xSql & ",[表示順用配送ﾙｰﾄCD]"
 	        xSql = xSql & ",[表示順用優先順位]"
         End If
-	    xSql = xSql & ",[仕入先CD]"
+	    xSql = xSql & ",[TMP_納品明細書].[仕入先CD]"
 	    xSql = xSql & ",[納品日]"
 
-	    xSql = xSql & " FROM [" & xTable & "] WITH (NOLOCK)"
+	    xSql = xSql & " FROM [" & xTable & "] AS TMP_納品明細書 WITH (NOLOCK)"
+	    xSql = xSql & " INNER JOIN [M_企業] WITH (NOLOCK)"
+	    xSql = xSql & "    ON [TMP_納品明細書].[企業CD] = [M_企業].[企業CD]"
+	    xSql = xSql & " INNER JOIN [M_店舗] WITH (NOLOCK)"
+	    xSql = xSql & "    ON [TMP_納品明細書].[企業CD] = [M_店舗].[企業CD]"
+	    xSql = xSql & "   AND [TMP_納品明細書].[店舗CD] = [M_店舗].[店舗CD]"
+	    xSql = xSql & "  LEFT JOIN [M_部門] WITH (NOLOCK)"
+	    xSql = xSql & "    ON [TMP_納品明細書].[企業CD] = [M_部門].[企業CD]"
+	    xSql = xSql & "   AND [TMP_納品明細書].[店舗CD] = [M_部門].[店舗CD]"
+	    xSql = xSql & "   AND [TMP_納品明細書].[部門CD] = [M_部門].[部門CD]"
+	    xSql = xSql & "  LEFT JOIN [M_企業] AS M_FC企業 WITH (NOLOCK)"
+	    xSql = xSql & "    ON [M_店舗].[FCｵｰﾅｰ企業CD] = M_FC企業.[企業CD]"
+	    xSql = xSql & " INNER JOIN [M_仕入先] WITH (NOLOCK)"
+	    xSql = xSql & "    ON [TMP_納品明細書].[仕入先CD] = [M_仕入先].[仕入先CD]"
+	    xSql = xSql & "   LEFT JOIN [M_納品先部門関連付け] WITH (NOLOCK) "
+	    xSql = xSql & "     ON [TMP_納品明細書].[企業CD] = [M_納品先部門関連付け].[企業CD]"
+	    xSql = xSql & "    AND [TMP_納品明細書].[店舗CD] = [M_納品先部門関連付け].[店舗CD]"
+	    xSql = xSql & "    AND [TMP_納品明細書].[部門CD] = [M_納品先部門関連付け].[部門CD]"
+	    xSql = xSql & "   LEFT JOIN [M_納品先] WITH (NOLOCK) "
+	    xSql = xSql & "     ON [M_納品先部門関連付け].[企業CD] = [M_納品先].[企業CD]"
+	    xSql = xSql & "    AND [M_納品先部門関連付け].[納品先CD] = [M_納品先].[納品先CD]"
 	    xSql = xSql & " WHERE [SESSIONID] = ? "
 	        Call xParameterList.AddVarchar(apstrSessionID,20)	    'SESSIONID…Varchar(20)
 	    xSql = xSql & "   AND [作成日時]= ? "
@@ -726,24 +775,24 @@ Function afCreateSQL_Meisai_Normal()
         xSql = xSql & "   AND [サーバー名]= ? "
             Call xParameterList.AddVarchar(apstrServerName,20)	    'サーバー名…Varchar(20)
 	    xSql = xSql & " GROUP BY"
-	    xSql = xSql & " [企業CD]"
-	    xSql = xSql & ",[企業名]"
+        xSql = xSql & " [TMP_納品明細書].[企業CD]"
+	    xSql = xSql & ",[M_企業].[企業名称]"
 	    xSql = xSql & ",[伝票番号]"
-	    xSql = xSql & ",[店舗CD]"
-	    xSql = xSql & ",[店舗名]"
-	    xSql = xSql & ",[部門CD]"
-	    xSql = xSql & ",[部門名称]"
+	    xSql = xSql & ",[TMP_納品明細書].[店舗CD]"
+	    xSql = xSql & ",[M_店舗].[店舗名称]"
+	    xSql = xSql & ",[TMP_納品明細書].[部門CD]"
+	    xSql = xSql & ",[M_部門].[部門名称]"
 	    xSql = xSql & ",[合計金額]"
 	    xSql = xSql & ",[売上日]"
 	    xSql = xSql & ",[発注日]"
 	    xSql = xSql & ",[伝票区分]"
-	    xSql = xSql & ",[FCｵｰﾅｰ企業優先ﾌﾗｸﾞ]"
-	    xSql = xSql & ",[FCｵｰﾅｰ企業CD]"
-	    xSql = xSql & ",[FCｵｰﾅｰ企業名]"
+	    xSql = xSql & ",[TMP_納品明細書].[FCｵｰﾅｰ企業優先ﾌﾗｸﾞ]"
+	    xSql = xSql & ",[TMP_納品明細書].[FCｵｰﾅｰ企業CD]"
+	    xSql = xSql & ",[M_FC企業].[企業名称]"
 	    xSql = xSql & ",[選択ﾌﾗｸﾞ]"
-	    xSql = xSql & ",[仕入先名]"
+	    xSql = xSql & ",[M_仕入先].[仕入先名称]"
 	    xSql = xSql & ",[店舗仕入単価設定区分]"
-	    xSql = xSql & ",[納品先名称]"
+	    xSql = xSql & ",[M_納品先].[納品先名称]"
 	    xSql = xSql & ",[伝票発行区分]"
 	    xSql = xSql & ",[更新ﾌﾗｸﾞ]"
 	    xSql = xSql & ",[配送ﾊﾟﾀｰﾝCD]"
@@ -752,7 +801,7 @@ Function afCreateSQL_Meisai_Normal()
 	        xSql = xSql & ",[表示順用配送ﾙｰﾄCD]"
 	        xSql = xSql & ",[表示順用優先順位]"
         End If
-	    xSql = xSql & ",[仕入先CD]"
+	    xSql = xSql & ",[TMP_納品明細書].[仕入先CD]"
 	    xSql = xSql & ",[納品日]"
         If apPdfOutputLoopTo - xTargetTable = 1 Then
             '新旧フォーマット両方が対象かつ、一回目の場合
@@ -840,6 +889,7 @@ Function afCreateSQL_Meisai_FourDenpyo()
 '*              : Rev 19.4.23 No.19_007  イートアンド新受発注対応 by 松尾み
 '*              : Rev 19.7.10  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 19.9.11  No.19_024  納品明細書の検索項目追加2(s-1003) by 藤本
+'*              : Rev 24.11.14 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257）   by 山下
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -856,21 +906,21 @@ Function afCreateSQL_Meisai_FourDenpyo()
         xTable = afGetShoriTargetTableName(xTargetTable, P_CON_OUTPUT_FORM_MEISAI_FOURDENPYO)
 
         xSql = xSql & " SELECT  "
-        xSql = xSql & " [企業CD]"
-	    xSql = xSql & ",[企業名]"
+        xSql = xSql & " [TMP_納品明細書].[企業CD]"
+	    xSql = xSql & ",[M_企業].[企業名称] AS [企業名]"
 	    xSql = xSql & ",[伝票番号]"
-	    xSql = xSql & ",[店舗CD]"
-	    xSql = xSql & ",[店舗名]"
-	    xSql = xSql & ",[部門CD]"
-	    xSql = xSql & ",[部門名称]"
+	    xSql = xSql & ",[TMP_納品明細書].[店舗CD]"
+	    xSql = xSql & ",[M_店舗].[店舗名称] AS [店舗名]"
+	    xSql = xSql & ",[TMP_納品明細書].[部門CD]"
+	    xSql = xSql & ",[M_部門].[部門名称]"
 	    xSql = xSql & ",[合計金額]"
 	    xSql = xSql & ",[売上日]"
 	    xSql = xSql & ",[発注日]"
 	    xSql = xSql & ",[納品日]"
 	    xSql = xSql & ",[伝票区分]"
-	    xSql = xSql & ",[FCｵｰﾅｰ企業優先ﾌﾗｸﾞ]"
-	    xSql = xSql & ",[FCｵｰﾅｰ企業CD]"
-	    xSql = xSql & ",[FCｵｰﾅｰ企業名]"
+	    xSql = xSql & ",[TMP_納品明細書].[FCｵｰﾅｰ企業優先ﾌﾗｸﾞ]"
+	    xSql = xSql & ",[TMP_納品明細書].[FCｵｰﾅｰ企業CD]"
+	    xSql = xSql & ",[M_FC企業].[企業名称] AS [FCｵｰﾅｰ企業名]"
 	    xSql = xSql & ",[選択ﾌﾗｸﾞ]"
 	    xSql = xSql & ",ISNULL(店舗仕入単価設定区分, 0) AS 店舗仕入単価設定区分 "
 	    xSql = xSql & ",[伝票発行区分]"
@@ -886,7 +936,18 @@ Function afCreateSQL_Meisai_FourDenpyo()
         End If
 	    xSql = xSql & ",[仕入先CD]"
 
-	    xSql = xSql & " FROM [" & xTable & "] WITH (NOLOCK)"
+	    xSql = xSql & " FROM [" & xTable & "] AS [TMP_納品明細書] WITH (NOLOCK)"
+	    xSql = xSql & " INNER JOIN [M_企業] WITH (NOLOCK)"
+	    xSql = xSql & "    ON [TMP_納品明細書].[企業CD] = [M_企業].[企業CD]"
+	    xSql = xSql & " INNER JOIN [M_店舗] WITH (NOLOCK)"
+	    xSql = xSql & "    ON [TMP_納品明細書].[企業CD] = [M_店舗].[企業CD]"
+	    xSql = xSql & "   AND [TMP_納品明細書].[店舗CD] = [M_店舗].[店舗CD]"
+	    xSql = xSql & "  LEFT JOIN [M_部門] WITH (NOLOCK)"
+	    xSql = xSql & "    ON [TMP_納品明細書].[企業CD] = [M_部門].[企業CD]"
+	    xSql = xSql & "   AND [TMP_納品明細書].[店舗CD] = [M_部門].[店舗CD]"
+	    xSql = xSql & "   AND [TMP_納品明細書].[部門CD] = [M_部門].[部門CD]"
+	    xSql = xSql & "  LEFT JOIN [M_企業] AS M_FC企業 WITH (NOLOCK)"
+	    xSql = xSql & "    ON [M_店舗].[FCｵｰﾅｰ企業CD] = M_FC企業.[企業CD]"
 	    xSql = xSql & " WHERE [SESSIONID] = ? "
 	        Call xParameterList.AddVarchar(apstrSessionID,20)	    'SESSIONID…Varchar(20)
 	    xSql = xSql & "   AND [作成日時]= ? "
@@ -896,21 +957,21 @@ Function afCreateSQL_Meisai_FourDenpyo()
 	    xSql = xSql & "   AND [初回登録ﾌﾗｸﾞ]= 1 "
 
 	    xSql = xSql & " GROUP BY"
-	    xSql = xSql & " [企業CD]"
-	    xSql = xSql & ",[企業名]"
+        xSql = xSql & " [TMP_納品明細書].[企業CD]"
+	    xSql = xSql & ",[M_企業].[企業名称]"
 	    xSql = xSql & ",[伝票番号]"
-	    xSql = xSql & ",[店舗CD]"
-	    xSql = xSql & ",[店舗名]"
-	    xSql = xSql & ",[部門CD]"
-	    xSql = xSql & ",[部門名称]"
+	    xSql = xSql & ",[TMP_納品明細書].[店舗CD]"
+	    xSql = xSql & ",[M_店舗].[店舗名称]"
+	    xSql = xSql & ",[TMP_納品明細書].[部門CD]"
+	    xSql = xSql & ",[M_部門].[部門名称]"
 	    xSql = xSql & ",[合計金額]"
 	    xSql = xSql & ",[売上日]"
 	    xSql = xSql & ",[発注日]"
 	    xSql = xSql & ",[納品日]"
 	    xSql = xSql & ",[伝票区分]"
-	    xSql = xSql & ",[FCｵｰﾅｰ企業優先ﾌﾗｸﾞ]"
-	    xSql = xSql & ",[FCｵｰﾅｰ企業CD]"
-	    xSql = xSql & ",[FCｵｰﾅｰ企業名]"
+	    xSql = xSql & ",[TMP_納品明細書].[FCｵｰﾅｰ企業優先ﾌﾗｸﾞ]"
+	    xSql = xSql & ",[TMP_納品明細書].[FCｵｰﾅｰ企業CD]"
+	    xSql = xSql & ",[M_FC企業].[企業名称]"
 	    xSql = xSql & ",[選択ﾌﾗｸﾞ]"
 	    xSql = xSql & ",ISNULL(店舗仕入単価設定区分, 0)"
 	    xSql = xSql & ",[伝票発行区分]"
@@ -994,8 +1055,6 @@ Function afCreateSQL_Meisai_FourDenpyo()
     afCreateSQL_Meisai_FourDenpyo = True
 
 End Function
-
-
 
 
 '******
@@ -1145,6 +1204,8 @@ Response.Charset = "Shift_JIS"
 <input type="hidden" id="hidNohinsakiDispFlg" name="hidNohinsakiDispFlg" value = "<%=cfIIf(xblnNohinsakiDispFlg,1,0) %>" >
 	<%'Ajaxループ時値保持用hidden項目 %>
 <input type="hidden" id="hidUriagebiSearchMode"		            name="hidUriagebiSearchMode"			value="<%cwStr(aplngUriagebiSearchMode)%>">         <%'売上日検索モード「aplngUriagebiSearchMode」 %>
+<input type ="hidden"  id ="hinDenshiChoboFlg" value= "<%cwStr(apDenshiChoboFlg) %>" />         <%'電子帳簿利用ﾌﾗｸﾞ %>
+<input type ="hidden"  id ="hidStrUriagebi_To" value= "<%cwStr(xstrUriagebi_To) %>" />         <%'売上日(To) 検索条件 %>
 <!--検索条件保存用div-->
 <input type="hidden" id="hidOutputForm" name="hidOutputForm" value = "<%=xintOutputForm %>" />
 <input type="hidden" id="hidOutputOrder" value="<%=xintOutputOrder %>" />
@@ -1188,7 +1249,9 @@ Response.Charset = "Shift_JIS"
 <input type="hidden" id="hidShoriMode" value="<%=apintAjaxShoriMode %>" />
 <input type="hidden" id="hidSessionID" value="<%=apstrSessionID %>" />
 	<%'Ajaxループ時値保持用hidden項目 %>
-<input type="hidden" id="hidUriagebiSearchMode_Loop"		            name="hidUriagebiSearchMode_Loop"			value="<%cwStr(aplngUriagebiSearchMode)%>">         <%'売上日検索モード「aplngUriagebiSearchMode」 %>
+<input type="hidden" id="hidUriagebiSearchMode_Loop"		            name="hidUriagebiSearchMode_Loop"			value="<%cwStr(aplngUriagebiSearchMode)%>">          <%'売上日検索モード「aplngUriagebiSearchMode」 %>
+<input type ="hidden"  id ="hinDenshiChoboFlg_Loop" value= "<%cwStr(apDenshiChoboFlg) %>" />         <%'電子帳簿利用ﾌﾗｸﾞ %>
+<input type ="hidden"  id ="hidUriagebi_to_Loop" value= "<%cwStr(xstrUriagebi_To) %>" />         <%'売上日(To) 検索条件 %>
 <%If apintAjaxShoriMode = P_CON_AJAX_PUBLISH_MODE Then %>
     <input type="hidden" id="hidWkCreateTime" value="<%=apstrWkCreateTime %>" />
     <input type="hidden" id="hidOutputOrder" value="<%=xintOutputOrder %>" />
@@ -1275,7 +1338,7 @@ Response.Charset = "Shift_JIS"
 			<img src="<% = G_CON_IMG_BTN_PAGE_PREV %>" id="imgMeisai_PagePrev" class="img_button" style="visibility:<% = xVisibleBtnPrev %>;" alt="前ページに戻る"
 			 onclick="asPageMove_Meisai(this);" />
 		</td>
-		<td style="width:150px;" class="cell_right">
+		<td style="width:150px;white-space:nowrap;" class="cell_right">
 			<select id="selMeisai_Page" class="selNum4" onchange="asPageMove_Meisai(this);" style="vertical-align:middle;">
 			<%	For xIdx = 1 To xPageMax %>
 				<option value="<% = xIdx %>" <% = cfCompareToSelected(xIdx, xPage) %>><% = xIdx %></option>
@@ -1283,7 +1346,7 @@ Response.Charset = "Shift_JIS"
 			</select>
 			/<% = xPageMax %>ページ
 		</td>
-		<td style="width:75px;" class="cell_left">
+		<td style="width:75px;white-space:nowrap;" class="cell_left">
 			（<% = apMeisaiListCnt %>件）
 		</td>
 		<td style="width:40px;">
@@ -1294,7 +1357,7 @@ Response.Charset = "Shift_JIS"
 			<img src="<% = G_CON_IMG_BTN_PAGE_NEXT2 %>" id="imgMeisai_PageNext2" class="img_button" style="visibility:<% = xVisibleBtnNext %>;" alt="最終ページに進む"
 			 onclick="asPageMove_Meisai(this);" />
 		</td>
-		<td style="width:150px;" class="cell_right">
+		<td style="width:150px;white-space:nowrap;" class="cell_right">
 			表示件数
 			<select id="selMeisai_MaxCount" class="selNum3" onchange="asPageMove_Meisai(this);">
 			<% For xIdx = 0 To UBound(aparrMaxCount) %>

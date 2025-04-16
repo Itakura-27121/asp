@@ -1892,8 +1892,8 @@ Sub asCreateHtmlAllergenTable(ByVal vstrNaiyoId)
 '*  更新履歴    : Rev 16.12.16 新規作成 by 八太
 '*              : Rev 19.1.25 No.18_058 食の安心の改善要件(s-902) ｱﾚﾙｹﾞﾝ情報に[*:後日登録]追加 by 酒匂
 '*              : Rev 23.4.11  V2A9-98 食の安心情報サービス　リニューアル（s-1162） by 白水
+'*              : Rev 25.1.22  V2A9-1156 食の安心情報サービス機能拡張の件（s-1371） by 吉村
 '************************************************************************
-    Const X_CON_NAIYO_ALLERGEN_7     = "R11_A001"
 
     Const X_CON_IDX_ALLERGEN_CHOHYO_KOUMOKUID      = 0
     Const X_CON_IDX_ALLERGEN_NUMBEROF_COLUMUN_BYTE = 1
@@ -1909,9 +1909,11 @@ Sub asCreateHtmlAllergenTable(ByVal vstrNaiyoId)
     Dim xstrFDBAllergenValue
     Dim xstrFDBAllergenDisp
     Dim xstrAllergenTitle
+    Dim xAllergenReportId
+    Dim xIsNoDisp
     
-    If vstrNaiyoId = X_CON_NAIYO_ALLERGEN_7 Then
-        xlngLoopMax = 7
+    If vstrNaiyoId = P_CON_NAIYO_ALLERGEN_REQUIRED Then
+        xlngLoopMax = P_CON_ALLERGEN_REQUIRED_COUNT '食物アレルギー義務表示対象品目（特定原材料）
     Else
         xlngLoopMax = P_CON_ALLERGEN_COUNT_MAX
     End If
@@ -1948,9 +1950,12 @@ Sub asCreateHtmlAllergenTable(ByVal vstrNaiyoId)
         <% For xIdx = 1 to xlngLoopMax
             'ループは「1」から
 
-            '表示項目順に変換
+            '[MNT_調理工程表_帳票項目ID_アレルゲン項目].[表示順]から、[MNT_調理工程表_帳票項目ID].[帳票項目ID]順に変換
             xDisplayOrderIdx = aparrDisplayOrder(xIdx)
+            '[MNT_調理工程表_帳票項目ID].[帳票項目ID]
+            xAllergenReportId = "R11_A" & right("0" & CStr(xDisplayOrderIdx), 2)
 
+            '画面用のname/id向け文字列（例："id_R11_A002_1"）
             xstrId = afNamingByNaiyoId(vstrNaiyoId, xDisplayOrderIdx)
 
             'FDB値の取得
@@ -1961,26 +1966,36 @@ Sub asCreateHtmlAllergenTable(ByVal vstrNaiyoId)
             End If
 
             'Valueは内容IDが特殊なので独自に取る
-            xstrRadioKey = "R11_A" & right("0" & CStr(xDisplayOrderIdx), 2) & "_0"
+            xstrRadioKey = xAllergenReportId & "_0"
             If apDicInitialValues.Exists(xstrRadioKey) Then
                 xstrRadioValue = apDicInitialValues.Item(xstrRadioKey)
             End If
 
+            'R11_A23(まつたけ)の場合非表示
+            If xAllergenReportId = "R11_A23" Then
+                xIsNoDisp = True
+            Else
+                xIsNoDisp = False
+            End If
 
         %>
-            <tr>
+            <tr <%= cfIIf(xIsNoDisp, "style='display:none'", "") %>>
                 <td class="cell_header cell_center " style="width:120px">
                     <span id="<% cwStr(xstrId) %>_SPAN"><% cwStr(aparrAllergenName(xDisplayOrderIdx)) %></span>
                 </td>
                 <td class="cell_field cell_center" >
+                    <% If xIsNoDisp Then %>
+                    <input type="hidden" name="<% cwStr(xstrId) %>" id="<% cwStr(xstrId) %>" value="<% cwStr(xstrRadioValue) %>" />
+                    <% Else %>
                     <input type="radio" name="<% cwStr(xstrId) %>" id="<% cwStr(xstrId) %>_0" value="0" <% cwStr(cfCompareToChecked(xstrRadioValue, "0")) %>/><label for="<% cwStr(xstrId) %>_0">未入力</label>
                     <input type="radio" name="<% cwStr(xstrId) %>" id="<% cwStr(xstrId) %>_1" value="1" <% cwStr(cfCompareToChecked(xstrRadioValue, "1")) %>/><label for="<% cwStr(xstrId) %>_1">含む</label>
                     <input type="radio" name="<% cwStr(xstrId) %>" id="<% cwStr(xstrId) %>_2" value="2" <% cwStr(cfCompareToChecked(xstrRadioValue, "2")) %>/><label for="<% cwStr(xstrId) %>_2">含まない</label>
                     <% '魚介類の場合は「後日登録」不要 %>
-                    <% If aparrAllergenName(xDisplayOrderIdx) <> "魚介類" Then %>
+                    <%  If aparrAllergenName(xDisplayOrderIdx) <> "魚介類" Then %>
                     <input type="radio" name="<% cwStr(xstrId) %>" id="<% cwStr(xstrId) %>_*" value="*" <% cwStr(cfCompareToChecked(xstrRadioValue, "*")) %>/><label for="<% cwStr(xstrId) %>_*">後日登録</label>
+                    <%  End If %>
+                    <% End If %>
                     <%
-                    End If
                     Call asCreateHtmlHiddenValues(xstrId, _
                             apDBResult_ChohyoKoumokuAllergen.RecordTbl(X_CON_IDX_ALLERGEN_NUMBEROF_COLUMUN_BYTE, xDisplayOrderIdx - 1), _
                             apDBResult_ChohyoKoumokuAllergen.RecordTbl(X_CON_IDX_ALLERGEN_NUMBEROF_ROW, xDisplayOrderIdx - 1), _

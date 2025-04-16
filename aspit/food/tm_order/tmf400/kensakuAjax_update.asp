@@ -30,6 +30,9 @@ Response.Clear()
 '*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '*              : Rev 24.3.15 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
 '*              : Rev 24.6.13 V2A9-1000 調整伝票における科目CD、部門CD指定の件（s-1308） by 山下
+'*              : Rev 24.12.13 V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by メーダーヴィ
+'*              : Rev 25.2.19 V2A9-1126 請求書システムのFC対応(営業所出力パターン追加)（s-1376） by 戸田
+'*              : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
 '************************************************************************
     
     '--------------------------------------------------------
@@ -664,6 +667,7 @@ Function afInsertTable_KigyoShiiresaki()
 '*              : Rev 23.6.12 V2A9-464 適格請求書事業者管理機能の追加（s-1213） by 吉田
 '*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '*              : Rev 24.3.15 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
+'*              : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -721,7 +725,7 @@ Function afInsertTable_KigyoShiiresaki()
     xSql = xSql & ",[食材承認ルート使用有無区分]"
     xSql = xSql & ",[割戻設定使用区分]"
     xSql = xSql & ",[請求システム出力区分]"
-    xSql = xSql & ",[請求出力計算設定権限区分]"
+    xSql = xSql & ",[特定項目設定権限区分]"
 
     '消費税計算方法切替月度がラベル表示だった場合は変数値では登録しない(DB既定値で登録させる)
     If apstrTaxKeisanHouhouKirikaeGatsudo <> "" Then
@@ -857,7 +861,7 @@ Function afInsertTable_KigyoShiiresaki()
     xSql = xSql & " ,? "
     Call xParameterList.AddVarchar(apstrSeikyuSystemSyutsuryokuKubun, 1)       '請求システム出力区分 , varchar(1)
     xSql = xSql & " ,? "
-    Call xParameterList.AddNumeric(apintSetteiKengenKubun, 1, 0)       '請求出力計算設定権限区分 , numeric(1,0)
+    Call xParameterList.AddNumeric(apintSetteiKengenKubun, 1, 0)       '特定項目設定権限区分 , numeric(1,0)
 
     If apstrTaxKeisanHouhouKirikaeGatsudo <> "" Then
         xSql = xSql & " ,? "
@@ -1125,6 +1129,7 @@ Function afUpdateTable_KigyoShiiresaki()
 '*        　　　: Rev 19.3.27  No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '*              : Rev 24.3.15 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
+'*              : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1220,8 +1225,8 @@ Function afUpdateTable_KigyoShiiresaki()
     Call xParameterList.AddNumeric(aplngRebateSettingsUseKubun, 1, 0)       '割戻設定使用区分 , numeric(1,0)
     xSql = xSql & ",[請求システム出力区分] = ? "
     Call xParameterList.AddVarchar(apstrSeikyuSystemSyutsuryokuKubun, 1)       '請求システム出力区分 , varchar(1)
-    xSql = xSql & ",[請求出力計算設定権限区分] = ? "
-    Call xParameterList.AddNumeric(apintSetteiKengenKubun, 1, 0)       '請求出力計算設定権限区分 , numeric(1,0)
+    xSql = xSql & ",[特定項目設定権限区分] = ? "
+    Call xParameterList.AddNumeric(apintSetteiKengenKubun, 1, 0)       '特定項目設定権限区分 , numeric(1,0)
 
     '消費税計算方法切替月度がラベル表示だった場合は更新しない
     If apstrTaxKeisanHouhouKirikaeGatsudo <> "" Then
@@ -1466,6 +1471,8 @@ Function afUpdateToSeikyuDB_SeikyuHakkkoKobetsuSettei()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'*              : Rev 24.12.13 V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by メーダーヴィ
+'*              : Rev 25.2.19 V2A9-1126 請求書システムのFC対応(営業所出力パターン追加)（s-1376） by 戸田
 '************************************************************************
 Dim xSql
 Dim xMessage
@@ -1500,10 +1507,16 @@ On Error Resume Next
     End Select
     xSql = xSql & ",[消費税端数処理区分] =" & (apintShohizeiHasuShoriKubun + 1)
     Select Case apintShohizeiKeisanKubun
-    Case 0
+    Case P_CON_SHOHIZEI_KEISAN_KUBUN_KIGYO
         xSql = xSql & ",[消費税計算単位] = 1 "
-    Case 1
+    Case P_CON_SHOHIZEI_KEISAN_KUBUN_DENPYO
         xSql = xSql & ",[消費税計算単位] = 3 "
+    Case P_CON_SHOHIZEI_KEISAN_KUBUN_EIGYOUSYO
+        if(apstrSeikyuSystemSyutsuryokuKubun = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_D ) or (apstrSeikyuSystemSyutsuryokuKubun = P_CON_SEIKYU_SYSTEM_SYUTSURYOKU_KUBUN_J ) then
+          xSql = xSql & ",[消費税計算単位] = 1 "
+        else
+          xSql = xSql & ",[消費税計算単位] = 2 "
+        end if
     Case Else
         xSql = xSql & ",[消費税計算単位] = 2 "
     End Select

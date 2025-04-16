@@ -17,6 +17,7 @@ Response.Clear()
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
+'*              : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
 '************************************************************************
     Const IDX_HAKKOU_KUBUN           = 0
     Const IDX_DENPYO_BANGOU          = 1
@@ -55,6 +56,8 @@ Response.Clear()
     apstrShiiresakiName              = apRequestDataMap.GetStr("selShiiresakiName")
     apMeishoShubetu                  = apRequestDataMap.GetLng("MeishoShubetu",P_CON_SEISIKI_MEISHO)
     apDenpyoHakkou                   = apRequestDataMap.GetStr("DenpyoHakkou")
+    apstrShiireKingakuFrom           = apRequestDataMap.GetStr("strShiireKingakuFrom")
+    apstrShiireKingakuTo             = apRequestDataMap.GetStr("strShiireKingakuTo")
     apblnIsError                     = apRequestDataMap.GetBool("blnIsError")
     apstrWorkCreateDate              = apRequestDataMap.GetStrNullToDefault("strWorkCreateDate", cfSetDatetime())
     aplngCurrentPage                 = apRequestDataMap.GetLng("lngCurrentPage", 1)
@@ -67,6 +70,7 @@ Response.Clear()
     apstrSelectTableKubunList        = apRequestDataMap.GetStr("strSelectTableKubunList")
     apstrNotSelectTableKubunList     = apRequestDataMap.GetStr("strNotSelectTableKubunList")
     apstrReducedTaxStartDate         = apRequestDataMap.GetStr("strReducedTaxStartDate")
+    apstrIsDensiChoboNouhin          = apRequestDataMap.GetStr("strIsDensiChoboNouhin")
     apstrPdfType                     = ""
     aplngResultCode                  = G_CON_RESULT_CODE_SUCCESSFUL
     aplngOutputMethod                = apRequestDataMap.GetLng("OutputMethod", P_CON_OUTPUT_METHOD_TANPYO)
@@ -138,6 +142,7 @@ Sub asAjaxMain()
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
+'*              : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
 '************************************************************************
     
     If apblnIsError Then
@@ -181,10 +186,20 @@ Sub asAjaxMain()
         ' 検索結果を全てワークテーブルに登録
         '--------------------------------------------------------
         If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
+            ' S_電子帳簿データ_納品明細書_企業から伝票データ取得
+            If Not afInsertWork_MeisaiSearch_DeshiChobo() Then
+                Exit Sub
+            End If
+            ' S_仕入伝票から伝票データ取得
             If Not afInsertWork_MeisaiSearch() Then
                 Exit Sub
             End If
         Else
+           ' S_電子帳簿データ_納品明細書_企業から伝票データ取得
+            If Not afInsertWork4Denpyo_MeisaiSearch_DeshiChobo() Then
+                Exit Sub
+            End If
+            ' S_仕入伝票から伝票データ取得
             If Not afInsertWork4Denpyo_MeisaiSearch() Then
                 Exit Sub
             End If
@@ -327,9 +342,13 @@ Function afGetWorkDataList()
         xSql = xSql & ",[伝票番号]"
         xSql = xSql & ",[伝票区分]"
         xSql = xSql & ",[精算仕入日]"
-        xSql = xSql & ",[店舗名]"
-        xSql = xSql & ",[部門名]"
-        xSql = xSql & ",[仕入先名]"
+        xSql = xSql & ",[M_店舗].[店舗名称] AS [店舗名]"
+        xSql = xSql & ",[M_部門].[部門名称] AS [部門名]"
+        If apMeishoShubetu = P_CON_SEISIKI_MEISHO Then
+            xSql = xSql & ",[M_仕入先].[仕入先名称] AS [仕入先名]"
+        Else
+            xSql = xSql & ",[M_企業仕入先].[仕入先略称] AS [仕入先名]"
+        End If
         If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
             xSql = xSql & ",[店舗伝票合計金額]"
         Else
@@ -338,7 +357,19 @@ Function afGetWorkDataList()
         xSql = xSql & ",[選択ﾌﾗｸﾞ]"
 	    xSql = xSql & ",? AS テーブル区分"
 	    Call xParameterList.AddNumeric(xTargetTable, 1, 0)		'テーブル区分… numeric(1,0)
-        xSql = xSql & " FROM [" & xTable & "] WITH(NOLOCK)"
+        xSql = xSql & " FROM [" & xTable & "] AS [納品明細書] WITH(NOLOCK)"
+        xSql = xSql & " INNER JOIN [M_店舗] WITH(NOLOCK)"
+        xSql = xSql & " ON [M_店舗].[企業CD] = [納品明細書].[企業CD]"
+        xSql = xSql & " AND [M_店舗].[店舗CD] = [納品明細書].[店舗CD]"
+        xSql = xSql & " LEFT JOIN [M_部門] WITH(NOLOCK)"
+        xSql = xSql & " ON [M_部門].[企業CD] = [納品明細書].[企業CD]"
+        xSql = xSql & " AND [M_部門].[店舗CD] = [納品明細書].[店舗CD]"
+        xSql = xSql & " AND [M_部門].[部門CD] = [納品明細書].[部門CD]"
+        xSql = xSql & " INNER JOIN [M_企業仕入先] WITH(NOLOCK)"
+        xSql = xSql & " ON [M_企業仕入先].[企業CD] = [納品明細書].[企業CD]"
+        xSql = xSql & " AND [M_企業仕入先].[仕入先CD] = [納品明細書].[仕入先CD]"
+        xSql = xSql & " INNER JOIN [M_仕入先] WITH(NOLOCK)"
+        xSql = xSql & " ON [M_仕入先].[仕入先CD] = [納品明細書].[仕入先CD]"
         xSql = xSql & " WHERE [SESSIONID] = ?"
         xSql = xSql & " AND [作成日時] = ?"
         xSql = xSql & " AND [サーバー名] = ?"

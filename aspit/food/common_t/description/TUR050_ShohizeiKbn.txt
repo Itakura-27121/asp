@@ -12,9 +12,11 @@
         &nbsp;&nbsp;&nbsp;・・・企業の合計金額に消費税がかかります。<br><br>
         &nbsp;・店舗単位<br>
         &nbsp;&nbsp;&nbsp;・・・店舗の合計金額ごとに消費税がかかります。<br><br>
+        &nbsp;・営業所単位<br>
+        &nbsp;&nbsp;&nbsp;・・・営業所の合計金額ごとに消費税がかかります。<br><br>
         &nbsp;・伝票単位<br>
         &nbsp;&nbsp;&nbsp;・・・伝票の合計金額ごとに消費税がかかります。<br><br>
-        &nbsp;&nbsp;&nbsp;※企業単位・店舗単位の設定の場合、買掛締後に消費税調整伝票が作成されます。<br>
+        &nbsp;&nbsp;&nbsp;※企業単位・店舗・営業所単位の設定の場合、買掛締後に消費税調整伝票が作成されます。<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;買掛締前後で合計金額に差異が発生する場合がございますのでご注意ください。<br>
     </div>
 </div>

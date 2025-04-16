@@ -9,6 +9,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
+'*              : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
 '************************************************************************
 
 
@@ -280,6 +281,7 @@ function asInitialize(vResetFlg) {
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
+'*              : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
 '************************************************************************
 %>
 function afValidateInput(){
@@ -398,13 +400,42 @@ function afValidateInput(){
     }
 
     <%' 対象期間の範囲チェック ' %>
-    <% If Trim(Session("ComType")) <> CON_ASPIT Then %>
+    <% If Trim(Session("ComType")) <> CON_ASPIT and CInt(apstrIsDensiChoboNouhin) <> P_CON_DENSI_CHOBO_NOUHIN Then %>
         //管理者ログイン以外
 	    if (moment(frmKensaku.dateSeisanShiireTo_Y.value +  "/" + frmKensaku.dateSeisanShiireTo_M.value + "/" + frmKensaku.dateSeisanShiireTo_D.value).diff(moment(frmKensaku.dateSeisanShiireFrom_Y.value + "/" + frmKensaku.dateSeisanShiireFrom_M.value + "/" + frmKensaku.dateSeisanShiireFrom_D.value), "year", true) >= 2.0) {
             alert('対象期間は2年未満で入力してください');
             return false;
         }
-    <% End If %>
+	<% End If %>
+
+    <%' 仕入金額の範囲チェック ' %>
+    <% If apstrIsDensiChoboNouhin Then %>
+        let $xKingakuFrom = $("#strShiireKingakuFrom");
+        let $xKingakuTo = $("#strShiireKingakuTo");
+        
+        if ($xKingakuFrom.val() != "") {
+            <%'全角から半角へ変更(From) '%>
+            cfConvertToHankaku_jQueryObj($xKingakuFrom);
+            <%'数値チェック(From) %>
+            if (!cfValidateIsNumeric_jQueryObj($xKingakuFrom, '仕入金額(From)')) {
+                return false;
+            }
+        }
+        if ($xKingakuTo.val() != "") {
+            <%'全角から半角へ変更(To) '%>
+            cfConvertToHankaku_jQueryObj($xKingakuTo);
+            <%'数値チェック(To) %>
+            if (!cfValidateIsNumeric_jQueryObj($xKingakuTo, '仕入金額(To)')) {
+                return false;
+            }
+        }
+        if ($xKingakuFrom.val() != "" && $xKingakuTo.val() != "" ) {
+            <%'大小比較チェック) '%>
+            if (!cfValidateNumCompare_jQueryObj($xKingakuFrom, $xKingakuTo,'仕入金額')) {
+                return false;
+            }
+        }
+	<% End If %>
 
     return true;
 }
@@ -511,6 +542,7 @@ function asChangeCodeShiteiMethod() {
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
+'*              : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
 '************************************************************************
 %>
 function asMeisaiSearch() {
@@ -524,6 +556,7 @@ function asMeisaiSearch() {
     xDataMap["selTenpoName"] = afAjaxSearch_EscapeSJIS($("*[name=lngTenpo] [value= '"+ $("#lngTenpo").val() +"']").text());
     xDataMap["selShiiresakiName"] = afAjaxSearch_EscapeSJIS($("*[name=lngShiiresaki] [value= '"+ $("#lngShiiresaki").val() +"']").text());
     xDataMap["strReducedTaxStartDate"] = $("#hidReducedTaxStartDate").val();
+    xDataMap["strIsDensiChoboNouhin"] = $("#hidIsDensiChoboNouhin").val();
     asDebugShowMap(xDataMap, "asMeisaiSearch")
     <%' 明細Divをクリア '%>
     $("#divMeisai").html("");
@@ -821,6 +854,7 @@ function asPreview(vObjId) {
     afAjaxWaitShow()
     
     xDataMap["strReducedTaxStartDate"] = $("#hidReducedTaxStartDate").val();
+    xDataMap["strIsDensiChoboNouhin"] = $("#hidIsDensiChoboNouhin").val();
     xDataMap.strPdfType = "tsr140";
     asDebugShowMap(xDataMap, "asPreview")
     <%' Ajax実行 '%>

@@ -41,11 +41,12 @@
 '*                  : Rev 23.2.7 V2A9-458 請求システムID発行・紐付け機能（s-1203）by メーダーヴィ
 '*                  : Rev 23.2.17 V2A9-104 食材マスタ自動削除プログラム構築(s-859) by 川上
 '*                  : Rev 23.4.12 V2A9-488トーホー様買掛システム（1次フェーズ） by 徳永
+'*                  : Rev 24.9.30 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 高柳
 '************************************************************************
 %>
 
 <html>
-<!--Revision 23.4.12-->
+<!--Revision 24.9.30-->
 <head>
 <meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
 <meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">

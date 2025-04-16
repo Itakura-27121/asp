@@ -380,6 +380,7 @@ Function afInsertWorkCSVData()
 '*              : Rev 22.1.6   No.265 ASPIT売上・在庫棚卸・損益機能のマルチブラウザ対応（優先度：中）（s-1126） by 吉村
 '*              : Rev 24.4.1   V2A9-492 メニューマスタＵＬ対応項目の追加（s-1279） by 山下
 '*              : Rev 24.7.10  V2A9-492 メニューマスタＵＬ対応項目の追加（s-1279） by 伊藤
+'*              : Rev 25.2.3   V2A9-1184 メニューマスタDLができない (help-13180) by 廣瀬
 '************************************************************************
 Dim xSql
 Dim xParameterList
@@ -880,7 +881,7 @@ Dim xTsuikaKomoku
     Call xParameterList.AddVarchar(Session.SessionID, 50)   'SESSIONID
     Call xParameterList.AddVarchar(apstrCreateDate, 19)     '作成日時
 	Call xParameterList.AddNumeric(aplngLogonKigyoCd, 8, 0) '企業CD
-    Call xParameterList.AddVarchar(xSqlItem, 5400)          'SQL文
+    Call xParameterList.AddVarchar(xSqlItem, 15000)          'SQL文 2^31-1文字まで指定できるが、運用上15000文字で十分なため15000とする
     Call xParameterList.AddVarchar(apstrFileNm, 50)         'ﾃｰﾌﾞﾙ名称
     Call xParameterList.AddVarchar(xDLKoumoku, 2500)        '選択項目
 	Call xParameterList.AddNumeric(xOutputType, 1, 0)       'ﾌｧｲﾙ出力形式

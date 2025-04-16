@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 24.02.21  V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285）by メーダーヴィ
 '*              : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
+'*              : Rev 24.12.13 V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by メーダーヴィ
 '************************************************************************
 
 
@@ -3072,6 +3073,7 @@ function asToggleKigyoSettingHacchuCommentKbn(vOnLoadFlg) {
 '*  戻り値      : 無し
 '*  備考        : 無し
 '*  更新履歴　　: Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'*              : Rev 24.12.13 V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by メーダーヴィ
 '************************************************************************
 %>
 function asShohizeiKeisanKubunChange(){
@@ -3108,6 +3110,9 @@ function asShohizeiKeisanKubunChange(){
                 break;
             case <% cwstr(P_CON_SHOHIZEI_KEISAN_KUBUN_BUMON) %>:
                 $("#strSeikyuSystemSyutsuryokuKubun").prop("selectedIndex", 2);
+                break;
+            case <% cwstr(P_CON_SHOHIZEI_KEISAN_KUBUN_EIGYOUSYO) %>:
+                $("#strSeikyuSystemSyutsuryokuKubun").prop("selectedIndex", 3);
                 break;
         }
     }else{

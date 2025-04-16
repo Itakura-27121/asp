@@ -1,4 +1,4 @@
-<!-- Rev 24.9.13 vbs_html.asp -->
+<!-- Rev 25.4.2 vbs_html.asp -->
 <%
 '************************************************************************
 '*  ファイル名  : vbs_html.asp
@@ -52,6 +52,7 @@
 '*              : Rev 24.8.2  V2A9-856 iOS17・Android13対応（s-1248）by 高栁
 '*              : Rev 24.7.25  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '*              : Rev 24.9.13  V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1332） by 吉村
+'*              : Rev 25.4.2   V2A9-1095 チャットボット、Fullstarのユーザー名連携の改修 （s-1358） by 吉村
 '************************************************************************
 
 'jQueryのバージョン指定用定数(vbs_const.aspから移動)
@@ -223,10 +224,27 @@ Sub csIncludeCommonJavaScriptHtml_MainByProcId(ByVal vCommonT, ByVal vVersionFor
     Dim useFullstar
     Dim chatbotId
     Dim fullstarId
+    Dim userTypeName
     useChatbot = False
     useFullstar = False
     chatbotId = ""
     fullstarId = ""
+    Select Case SESSION("ComType")
+    Case CON_ASPIT
+        userTypeName = "システム管理者"
+    Case CON_SIIRE
+        userTypeName = "仕入先"
+    Case CON_HONBU
+        userTypeName = "企業本部"
+    Case CON_TENPO
+        userTypeName = "企業店舗"
+    Case CON_SV
+        userTypeName = "ＳＶＲ"
+    Case CON_MAKERKBN
+        userTypeName = "メーカー"
+    Case CON_SEIKYU_ONLY
+        userTypeName = "請求のみ利用"
+    End Select
     Call csGetUseServices(vProcId, useChatbot, useFullstar, chatbotId, fullstarId)
 %>
 <% Select Case vVersionForJQuery %>
@@ -348,7 +366,7 @@ $(function(){
         }
     }
 <%  If useChatbot Then %>
-    let CHATBOT_ID = "<% = chatbotId %>";let CHATBOT_LG_ID = "";
+    let CHATBOT_ID = "<% = chatbotId %>";let CHATBOT_LG_ID = "<% = SESSION("ComType") %>_<% = userTypeName %>_<% = SESSION("ComCD") %>_<% = SESSION("ComName") %>_<% = SESSION("LogonId") %>_<% = SESSION("UserName") %>";
     (function (c, n, s) {
         if (c[n] === void 0) {
             c["ULObject"] = n;
@@ -366,7 +384,13 @@ $(function(){
     ul_widget("init", {"id": CHATBOT_ID, "lg_id": CHATBOT_LG_ID});
 <%  End If %>
 <%  If useFullstar Then %>
-    let FULLSTAR_ID = "<% = fullstarId %>";let FULLSTAR_USER_UUID = "ユーザーのUUID";let FULLSTAR_COMPANY_NAME = "ユーザーの会社名";let FULLSTAR_USER_NAME = "ユーザーの氏名";let FULLSTAR_USER_EMAIL = "ユーザーのEmail";let FULLSTAR_PLAN_NAME = "ユーザーのプラン名";
+    let FULLSTAR_ID = "<% = fullstarId %>";
+    let FULLSTAR_USER_UUID = "<% = SESSION("ComCD") %>_<% = SESSION("LogonId") %>";
+    let FULLSTAR_COMPANY_NAME = "<% = SESSION("ComCD") %>_<% = SESSION("ComName") %>";
+    let FULLSTAR_USER_NAME = "<% = SESSION("UserName") %>";
+    let FULLSTAR_USER_EMAIL = "dummy@example.com";
+    let FULLSTAR_PLAN_NAME = "plan";
+    let FULLSTAR_TAG = "<% = SESSION("ComType") %>_<% = userTypeName %>";
     fs.clear();fs.show(FULLSTAR_ID, FULLSTAR_USER_UUID, { company_name: FULLSTAR_COMPANY_NAME, user_name: FULLSTAR_USER_NAME, user_email: FULLSTAR_USER_EMAIL, plan_name: FULLSTAR_PLAN_NAME, tags: "" });fs.tracking();fs.survey();fs.guide();fs.checklist();fs.tooltip();
 <%  End If %>
 })

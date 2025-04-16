@@ -16,26 +16,15 @@ Response.Clear()
 '*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
 '*              : Rev 17.4.17  掲示板メール修正対応 by 力久
 '*              : Rev 18.10.18 文言の改善・売上ポータルから利用できるよう修正等 by 末永
+'*              : Rev 25.2.5  V2A9-1011 売上報告メールの機能追加（s-1302） by 川上
 '************************************************************************
 Dim aplngUriageSetteiCnt     'M_売上報告ﾒｰﾙ設定の件数
 
-Dim aplngTenpoKubun     '店舗区分
-Dim aplngSortKubun      '並び順
-Dim aplngShokeiFlg      '小計出力
-Dim aplngSogokeiFlg     '総合計出力
-Dim aplngOutputKubun    '出力方法
 Dim apstrKijunTime      '基準時刻
-
-Dim apstrUriageSetteiTenpoCD    '設定済み店舗CD
-Dim apstrUriageSetteiTenpoNm    '設定済み店舗名
-Dim aplngUriageSetteiTenpoCnt   '設定済み店舗数
-
-Dim aplngUriageSetteiItemId     '設定済み出力項目ID
-Dim apstrUriageSetteiItemNm     '設定済み出力項目名
-Dim aplngUriageSetteiItemCnt    '出力項目件数
+Dim apstrOutputPattern  '出力パターン
 
 Dim apDBResult_SousinTime
-Dim apDBResult_TenpoData
+Dim apDBResult_OutputPattern
 
 
        
@@ -112,21 +101,6 @@ Sub asAjaxMain()
     End If
 
     '--------------------------------------------------
-    ' 対象店舗情報の取得
-    '--------------------------------------------------
-    If Not afGetTenpoData() Then
-        Exit Sub
-    End If
-
-
-    '--------------------------------------------------
-    ' 設定対象店舗情報の取得
-    '--------------------------------------------------
-    If Not afGetTenpoData_SetteiTenpo() Then
-        Exit Sub
-    End If
-
-    '--------------------------------------------------
     ' 送信時刻情報の取得
     '--------------------------------------------------
     If Not afGetSoushinTime() Then
@@ -134,9 +108,9 @@ Sub asAjaxMain()
     End If
 
     '--------------------------------------------------
-    ' 出力項目情報の取得
+    ' 出力パターンの取得
     '--------------------------------------------------
-    If Not afGetOutputItem() Then
+    If Not afGetOutputPattern() Then
         Exit Sub
     End If
     
@@ -213,12 +187,8 @@ Dim xSql
 Dim xParameterList
 Dim xDBResult
 
-Const X_IDX_TENPO_KUBUN	= 0		'店舗選択区分
-Const X_IDX_SORT_KUBUN	= 1		'明細順区分
-Const X_IDX_SHOKEI_FLG	= 2		'小計出力ﾌﾗｸﾞ
-Const X_IDX_SOGOKEI_FLG	= 3		'総合計出力ﾌﾗｸﾞ
-Const X_IDX_OUTPUT_KUBUN= 4		'出力方法区分
-Const X_IDX_KIJUN_TIME	= 5		'基準時刻
+Const X_IDX_KIJUN_TIME	= 0		'基準時刻
+Const X_IDX_OUTPUT_PATTERN	= 1		'基準時刻
 
    
     afGetUriageMailSettei = False
@@ -228,12 +198,8 @@ Const X_IDX_KIJUN_TIME	= 5		'基準時刻
     'SQL文
     xSql = ""
     xSql = xSql & "SELECT"
-    xSql = xSql & " [店舗選択区分] "
-    xSql = xSql & ",[明細順区分] "
-    xSql = xSql & ",[小計出力ﾌﾗｸﾞ] "
-    xSql = xSql & ",[総合計出力ﾌﾗｸﾞ] "
-    xSql = xSql & ",[出力方法区分] "
-    xSql = xSql & ",[基準時刻] "
+    xSql = xSql & "[基準時刻] "
+    xSql = xSql & ",[パターンCD] "
     xSql = xSql & " FROM [M_売上報告ﾒｰﾙ設定] WITH(NOLOCK)"
     xSql = xSql & " WHERE [企業CD] = ?"
     Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0) '企業CD:Numeric(8, 0)
@@ -242,22 +208,14 @@ Const X_IDX_KIJUN_TIME	= 5		'基準時刻
     Select Case xDBResult.Code
     Case SQL_SUCCESS
         'OK
-        aplngTenpoKubun = Clng(xDBResult.RecordTbl(X_IDX_TENPO_KUBUN,0))
-        aplngSortKubun = Clng(xDBResult.RecordTbl(X_IDX_SORT_KUBUN,0))
-        aplngShokeiFlg = Clng(xDBResult.RecordTbl(X_IDX_SHOKEI_FLG,0))
-        aplngSogokeiFlg = Clng(xDBResult.RecordTbl(X_IDX_SOGOKEI_FLG,0))
-        aplngOutputKubun = Clng(xDBResult.RecordTbl(X_IDX_OUTPUT_KUBUN,0))
         apstrKijunTime = xDBResult.RecordTbl(X_IDX_KIJUN_TIME,0)
+        apstrOutputPattern = xDBResult.RecordTbl(X_IDX_OUTPUT_PATTERN,0)
         aplngUriageSetteiCnt = xDBResult.RecordCnt
 
     Case SQL_DATA_NONE
 
-        aplngTenpoKubun = P_CON_KBN_TENPO_ALL
-        aplngSortKubun = P_CON_KBN_SORT_TENPO
-        aplngShokeiFlg = P_CON_KBN_SHOKEI_OFF
-        aplngSogokeiFlg = P_CON_KBN_SOGOKEI_OFF
-        aplngOutputKubun = P_CON_KBN_OUTPUT_MAIL
         apstrKijunTime = "00:30"
+        apstrOutputPattern = 1
         aplngUriageSetteiCnt = 0 
 
     Case Else
@@ -272,152 +230,10 @@ Const X_IDX_KIJUN_TIME	= 5		'基準時刻
     End Select
 
     Set xParameterList = Nothing
-    
     afGetUriageMailSettei = True
     
 End Function
 
-Function afGetTenpoData()
-'************************************************************************
-'*  関数名      : Function afGetTenpoData
-'*  機能概要    : 対象店舗情報の取得
-'*  引数        : 無し
-'*  戻り値      : True:正常時、False:異常時
-'*  備考        :
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'************************************************************************
-    Dim xSql
-    Dim xParameterList
-    Dim xDBResult
-    Dim xIdx
-
-    Const X_IDX_TENPO_CD	= 0	'店舗CD
-    Const X_IDX_TENPO_NAME	= 1	'店舗名称
-
-    afGetTenpoData = False
-    
-    Set xParameterList = New ParameterList
-
-    'SQL文
-    xSql = ""
-    xSql = xSql & "SELECT"
-    xSql = xSql & "  [M_売上報告ﾒｰﾙ設定_対象店舗].[店舗CD]"
-    xSql = xSql & " ,[M_店舗].[店舗名称]"
-    xSql = xSql & " FROM [M_売上報告ﾒｰﾙ設定_対象店舗] WITH(NOLOCK) "
-    xSql = xSql & " INNER JOIN [M_店舗] WITH(NOLOCK) "
-    xSql = xSql & " ON [M_売上報告ﾒｰﾙ設定_対象店舗].[企業CD]=[M_店舗].[企業CD] "
-    xSql = xSql & " AND [M_売上報告ﾒｰﾙ設定_対象店舗].[店舗CD]=[M_店舗].[店舗CD] "
-
-    xSql = xSql & " WHERE [M_売上報告ﾒｰﾙ設定_対象店舗].[企業CD] = ?"
-    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    '企業CD:Numeric(8, 0)
-    xSql = xSql & " ORDER BY [M_売上報告ﾒｰﾙ設定_対象店舗].[店舗CD]"
-   
-    Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afGetTenpoData(kensakuAjax_uriageMailSetteiLayer.asp)")
-    Select Case xDBResult.Code
-    Case SQL_SUCCESS
-        'OK
-        aplngUriageSetteiTenpoCnt = xDBResult.RecordCnt -1
-
-        For xIdx = 0 To xDBResult.RecordCnt -1
-            If (xIdx = 0) Then
-                apstrUriageSetteiTenpoCD = xDBResult.RecordTbl(X_IDX_TENPO_CD,xIdx)
-
-                If (xDBResult.RecordCnt = 1) Then
-                    apstrUriageSetteiTenpoNm = "（" & xDBResult.RecordTbl(X_IDX_TENPO_NAME,0) & "）"
-                Else
-                    apstrUriageSetteiTenpoNm = "（" & xDBResult.RecordTbl(X_IDX_TENPO_NAME,0) & "、他" & aplngUriageSetteiTenpoCnt & "店舗）"
-                End If
-            Else
-                apstrUriageSetteiTenpoCD = apstrUriageSetteiTenpoCD & "," & xDBResult.RecordTbl(X_IDX_TENPO_CD,xIdx)
-            End If
-        Next
-
-    Case SQL_DATA_NONE
-        aplngUriageSetteiTenpoCnt = 0
-        apstrUriageSetteiTenpoNm = "（設定無し）"
-
-    Case Else
-        'SQL_NG
-        If xDBResult.IsSystemRetryPossible() Then
-            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-        Else
-            apintResultCode = G_CON_RESULT_CODE_NG
-        End If
-        Set xParameterList = Nothing
-        Exit Function
-    End Select
-
-    Set xParameterList = Nothing
-    
-    afGetTenpoData = True
-    
-End Function
-
-Function afGetTenpoData_SetteiTenpo()
-'************************************************************************
-'*  関数名      : Function afGetTenpoData_SetteiTenpo
-'*  機能概要    : 対象店舗情報の取得
-'*  引数        : 無し
-'*  戻り値      : True:正常時、False:異常時
-'*  備考        :
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'************************************************************************
-    Dim xSql
-    Dim xParameterList
-
-
-    afGetTenpoData_SetteiTenpo = False
-    
-    Set xParameterList = New ParameterList
-
-    'SQL文
-    xSql = ""
-    xSql = xSql & "SELECT"
-    xSql = xSql & "  [M_店舗].[店舗CD]"
-    xSql = xSql & " ,[M_店舗].[店舗名称]"
-    xSql = xSql & " ,CASE WHEN [M_売上報告ﾒｰﾙ設定_対象店舗].[店舗CD] IS NULL THEN 0 ELSE 1 END "
-
-    xSql = xSql & " FROM [M_店舗] WITH(NOLOCK) "
-
-    xSql = xSql & " INNER JOIN "
-    xSql = xSql & "("
-    xSql = xSql & cfGetSelectedTenpoSubQuery_Param(apintFcMode, aplngLogonShiiresakiCd, apstrLogonUserId, G_CON_TENPO_KBN_TENPO, Left(cfSetDatetime(),10), 0, "0", xParameterList)
-    xSql = xSql & ") AS WK_店舗"
-    xSql = xSql & " ON [WK_店舗].[企業CD] = [M_店舗].[企業CD]"
-    xSql = xSql & " AND [WK_店舗].[店舗CD] = [M_店舗].[店舗CD]"
-
-    xSql = xSql & " LEFT JOIN [M_売上報告ﾒｰﾙ設定_対象店舗] WITH(NOLOCK) "
-    xSql = xSql & " ON [M_店舗].[企業CD]=[M_売上報告ﾒｰﾙ設定_対象店舗].[企業CD] "
-    xSql = xSql & " AND [M_店舗].[店舗CD]=[M_売上報告ﾒｰﾙ設定_対象店舗].[店舗CD] "
-
-    xSql = xSql & " ORDER BY WK_店舗.表示順"
-
-
-    Set apDBResult_TenpoData = cfSelectArrayData(xSql, xParameterList, "afGetTenpoData_SetteiTenpo(kensakuAjax_uriageMailSetteiLayer_searchTenpo.asp)")
-    Select Case apDBResult_TenpoData.Code
-    Case SQL_SUCCESS
-        'OK
-
-    Case SQL_DATA_NONE
-        apintResultCode = G_CON_RESULT_CODE_NG
-        Set xParameterList = Nothing
-        Exit Function
-    Case Else
-        'SQL_NG
-        If apDBResult_TenpoData.IsSystemRetryPossible() Then
-            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-        Else
-            apintResultCode = G_CON_RESULT_CODE_NG
-        End If
-        Set xParameterList = Nothing
-        Exit Function
-    End Select
-
-    Set xParameterList = Nothing
-    
-    afGetTenpoData_SetteiTenpo = True
-    
-End Function
 
 Function afGetSoushinTime()
 '************************************************************************
@@ -466,71 +282,38 @@ Function afGetSoushinTime()
     
 End Function
 
-Function afGetOutputItem()
+Function afGetOutputPattern()
 '************************************************************************
-'*  関数名      : Function afGetOutputItem
-'*  機能概要    : 対象店舗情報の取得
+'*  関数名      : Function afGetOutputPattern
+'*  機能概要    : 出力パターンの取得
 '*  引数        : 無し
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
+'*  更新履歴    : Rev 25.2.5  V2A9-1011 売上報告メールの機能追加（s-1302） 新規作成　by 川上
 '************************************************************************
     Dim xSql
     Dim xParameterList
-    Dim xDBResult
-    Dim xIdx
 
-    Const X_IDX_ITEM_ID	    = 0		'項目ID
-    Const X_IDX_ITEM_NAME	= 1		'表示項目名
-
-
-    afGetOutputItem = False
+    afGetOutputPattern = False
     
     Set xParameterList = New ParameterList
 
     'SQL文
     xSql = ""
     xSql = xSql & "SELECT"
-    xSql = xSql & "  [MNT_環境設定_出力可能項目].[項目ID]"
-    xSql = xSql & " ,[MNT_環境設定_出力可能項目].[表示項目名]"
-
-    xSql = xSql & " FROM [MNT_環境設定_出力可能項目] WITH(NOLOCK) "
-
-    xSql = xSql & " INNER JOIN [M_環境設定_売上_日報設定] "
-    xSql = xSql & " ON  [MNT_環境設定_出力可能項目].[項目ID] = [M_環境設定_売上_日報設定].[項目ID]"
-    xSql = xSql & " AND [M_環境設定_売上_日報設定].[企業CD] = ? "
-    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    '企業CD:Numeric(8, 0)
-
-    xSql = xSql & " LEFT JOIN [M_売上報告ﾒｰﾙ設定_出力項目] "
-    xSql = xSql & " ON  [MNT_環境設定_出力可能項目].[項目ID] = [M_売上報告ﾒｰﾙ設定_出力項目].[項目ID]"
-
-    xSql = xSql & " WHERE [MNT_環境設定_出力可能項目].[ｼｽﾃﾑID] = " & SYS_PORTAL_ID_URIAGE
-    xSql = xSql & " AND [M_売上報告ﾒｰﾙ設定_出力項目].[企業CD] = ? "
-    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)    '企業CD:Numeric(8, 0)
-
-    xSql = xSql & " ORDER BY [M_環境設定_売上_日報設定].[表示順]"
-
-    Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afGetOutputItem(kensakuAjax_uriageMailSetteiLayer.asp)")
-    Select Case xDBResult.Code
+    xSql = xSql & " [パターンCD]"
+    xSql = xSql & " ,[パターン名称]"
+    xSql = xSql & " FROM [M_売上報告ﾒｰﾙﾊﾟﾀｰﾝ] WITH(NOLOCK) "
+    xSql = xSql & " WHERE [企業CD] IN (0,?)"
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)  '企業CD:Numeric(8, 0)
+    Set apDBResult_OutputPattern = cfSelectArrayData(xSql, xParameterList, "afGetOutputPattern(kensakuAjax_uriageMailSetteiLayer.asp)")
+    Select Case apDBResult_OutputPattern.Code
     Case SQL_SUCCESS
         'OK
-        For xIdx = 0 To xDBResult.RecordCnt -1
-            If (xIdx = 0) Then
-                aplngUriageSetteiItemId = xDBResult.RecordTbl(X_IDX_ITEM_ID,xIdx)
-                apstrUriageSetteiItemNm = xDBResult.RecordTbl(X_IDX_ITEM_NAME,xIdx)
-            Else
-                aplngUriageSetteiItemId = aplngUriageSetteiItemId & "," & xDBResult.RecordTbl(X_IDX_ITEM_ID,xIdx)
-                apstrUriageSetteiItemNm = apstrUriageSetteiItemNm & "、" & xDBResult.RecordTbl(X_IDX_ITEM_NAME,xIdx)
-            End If
-        Next
-
     Case SQL_DATA_NONE
-
-        apstrUriageSetteiItemNm = "設定無し"
-
     Case Else
         'SQL_NG
-        If xDBResult.IsSystemRetryPossible() Then
+        If apDBResult_OutputPattern.IsSystemRetryPossible() Then
             apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
         Else
             apintResultCode = G_CON_RESULT_CODE_NG
@@ -540,8 +323,7 @@ Function afGetOutputItem()
     End Select
 
     Set xParameterList = Nothing
-    
-    afGetOutputItem = True
+    afGetOutputPattern = True
     
 End Function
 
@@ -577,35 +359,6 @@ Dim xIdx_time
 <form id="frmUriageMailSettei" name="frmUriageMailSettei">
 
     <table style="padding: 0px;width:700px;">
-    <tr>
-        <td class="cell_header" width="200px">
-             対象店舗
-			<img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" style="vertical-align: middle;">
-			<img src="<% cwStr(G_CON_IMG_ICON_TMF_SETTING) %>" name="imgUriageMailSetteiLayer_Setting_Tenpo"  id="imgUriageMailSetteiLayer_Setting_Tenpo" 
-                style="vertical-align: middle;height:20px;" float="right" class="img_button">
-			<img src="<% cwStr(G_CON_IMG_ICON_TMF_SETTING_GRAY) %>" name="imgUriageMailSetteiLayer_Setting_Tenpo_Gray"  id="imgUriageMailSetteiLayer_Setting_Tenpo_Gray" 
-                style="vertical-align: middle;height:20px;" float="right" class="img_button">
-        </td>
-        <td class="cell_field"  colspan="3" width="480px">
-            <div id="idUriageMail_TenpoKubun">
-                <label for="lngUriageMail_TenpoKubun<% cwStr(P_CON_KBN_TENPO_ALL) %>">
-                    <input type="radio" name="lngUriageMail_TenpoKubun" id="lngUriageMail_TenpoKubun<% cwStr(P_CON_KBN_TENPO_ALL) %>" 
-                        value="<% cwStr(P_CON_KBN_TENPO_ALL) %>" 
-                        <% cwStr(cfCompareToChecked(aplngTenpoKubun, P_CON_KBN_TENPO_ALL)) %>
-                        />全ての店舗
-                </label>
-                <label for="lngUriageMail_TenpoKubun<% cwStr(P_CON_KBN_TENPO_SELECT) %>"> 
-                    <input type="radio" name="lngUriageMail_TenpoKubun" id="lngUriageMail_TenpoKubun<% cwStr(P_CON_KBN_TENPO_SELECT) %>" 
-                        value="<% cwStr(P_CON_KBN_TENPO_SELECT) %>" 
-                        <% cwStr(cfCompareToChecked(aplngTenpoKubun, P_CON_KBN_TENPO_SELECT)) %>
-                        />店舗指定
-                </label>
-                <label id="idSetteiTenpo" style="margin-left: 10px;">
-                    <% cwStr(apstrUriageSetteiTenpoNm) %>
-                </label>
-            </div>
-        </td>
-    </tr>
     <tr>
         <td class="cell_header">
             送信時刻
@@ -657,130 +410,21 @@ Dim xIdx_time
         </td>
     </tr>
     <tr>
-        <td class="cell_header cell_center" colspan="4">
-            出力設定
-        </td>
-    </tr>
-    <tr>
-        <td class="cell_header">
-            並び順
-        </td>
-        <td class="cell_field"  colspan="3">
-            <div id="idUriageMail_SortKubun">
-                <label for="lngUriageMail_SortKubun<% cwStr(P_CON_KBN_SORT_TENPO) %>">
-                    <input type="radio" name="lngUriageMail_SortKubun" id="lngUriageMail_SortKubun<% cwStr(P_CON_KBN_SORT_TENPO) %>" 
-                        value="<% cwStr(P_CON_KBN_SORT_TENPO) %>" 
-                        <% cwStr(cfCompareToChecked(aplngSortKubun, P_CON_KBN_SORT_TENPO)) %>
-                        />店舗CD順
-                </label>
-                <label for="lngUriageMail_SortKubun<% cwStr(P_CON_KBN_SORT_GYOTAI_TENPO) %>"> 
-                    <input type="radio" name="lngUriageMail_SortKubun" id="lngUriageMail_SortKubun<% cwStr(P_CON_KBN_SORT_GYOTAI_TENPO) %>" 
-                        value="<% cwStr(P_CON_KBN_SORT_GYOTAI_TENPO) %>" 
-                        <% cwStr(cfCompareToChecked(aplngSortKubun, P_CON_KBN_SORT_GYOTAI_TENPO)) %>
-                        />業態CD、店舗CD順
-                </label>
-                <label for="lngUriageMail_SortKubun<% cwStr(P_CON_KBN_SORT_CHIKU_TENPO) %>"> 
-                    <input type="radio" name="lngUriageMail_SortKubun" id="lngUriageMail_SortKubun<% cwStr(P_CON_KBN_SORT_CHIKU_TENPO) %>" 
-                        value="<% cwStr(P_CON_KBN_SORT_CHIKU_TENPO) %>" 
-                        <% cwStr(cfCompareToChecked(aplngSortKubun, P_CON_KBN_SORT_CHIKU_TENPO)) %>
-                        />地区CD、店舗CD順
-                </label>
-            </div>
-        </td>
-    </tr>
-    <tr id="trUriageMail_Sort_Tenpo">
-        <td class="cell_header" style="width:200px">
-            総合計出力
-        </td>
-        <td class="cell_field"  colspan="3">
-            <div id="idUriageMail_SogokeiKubun">
-                <label for="lngUriageMail_SogokeiKubun<% cwStr(P_CON_KBN_SOGOKEI_OFF) %>">
-                    <input type="radio" name="lngUriageMail_SogokeiKubun" id="lngUriageMail_SogokeiKubun<% cwStr(P_CON_KBN_SOGOKEI_OFF) %>" 
-                        value="<% cwStr(P_CON_KBN_SOGOKEI_OFF) %>" 
-                        <% cwStr(cfCompareToChecked(aplngSogokeiFlg, P_CON_KBN_SOGOKEI_OFF)) %>
-                        />しない
-                </label>
-                <label for="lngUriageMail_SogokeiKubun<% cwStr(P_CON_KBN_SOGOKEI_ON) %>"> 
-                    <input type="radio" name="lngUriageMail_SogokeiKubun" id="lngUriageMail_SogokeiKubun<% cwStr(P_CON_KBN_SOGOKEI_ON) %>" 
-                        value="<% cwStr(P_CON_KBN_SOGOKEI_ON) %>" 
-                        <% cwStr(cfCompareToChecked(aplngSogokeiFlg, P_CON_KBN_SOGOKEI_ON)) %>
-                        />する
-                </label>
-                <input type="hidden" id="lngUriageMail_ShokeiKubun" value="0" />
-            </div>
-        </td>
-    </tr>
-    <tr id="trUriageMail_Sort_GyotaiChiku" style="display:none;">
-        <td class="cell_header" style="width:200px">
-            <label id="lblUriageMail_Sort_GyotaiChiku">業態小計出力</label>
-        </td>
-        <td class="cell_field"  style="width:150px">
-            <div id="idUriageMail_ShokeiKubun">
-                <label for="lngUriageMail_ShokeiKubun_GC<% cwStr(P_CON_KBN_SHOKEI_OFF) %>">
-                    <input type="radio" name="lngUriageMail_ShokeiKubun" id="lngUriageMail_ShokeiKubun<% cwStr(P_CON_KBN_SHOKEI_OFF) %>" 
-                        value="<% cwStr(P_CON_KBN_SHOKEI_OFF) %>" 
-                        <% cwStr(cfCompareToChecked(aplngShokeiFlg, P_CON_KBN_SHOKEI_OFF)) %>
-                        />しない
-                </label>
-                <label for="lngUriageMail_ShokeiKubun_GC<% cwStr(P_CON_KBN_SHOKEI_ON) %>"> 
-                    <input type="radio" name="lngUriageMail_ShokeiKubun" id="lngUriageMail_ShokeiKubun<% cwStr(P_CON_KBN_SHOKEI_ON) %>" 
-                        value="<% cwStr(P_CON_KBN_SHOKEI_ON) %>" 
-                        <% cwStr(cfCompareToChecked(aplngShokeiFlg, P_CON_KBN_SHOKEI_ON)) %>
-                        />する
-                </label>
-            </div>
-        </td>
-        <td class="cell_header" style="width:150px">
-            総合計出力
-        </td>
-        <td class="cell_field"  style="width:150px">
-            <div id="idUriageMail_SogokeiKubun_GC">
-                <label for="lngUriageMail_SogokeiKubun_GC<% cwStr(P_CON_KBN_SOGOKEI_OFF) %>">
-                    <input type="radio" name="lngUriageMail_SogokeiKubun_GC" id="lngUriageMail_SogokeiKubun_GC<% cwStr(P_CON_KBN_SOGOKEI_OFF) %>" 
-                        value="<% cwStr(P_CON_KBN_SOGOKEI_OFF) %>" 
-                        <% cwStr(cfCompareToChecked(aplngSogokeiFlg, P_CON_KBN_SOGOKEI_OFF)) %>
-                        />しない
-                </label>
-                <label for="lngUriageMail_SogokeiKubun<% cwStr(P_CON_KBN_SOGOKEI_ON) %>"> 
-                    <input type="radio" name="lngUriageMail_SogokeiKubun_GC" id="lngUriageMail_SogokeiKubun_GC<% cwStr(P_CON_KBN_SOGOKEI_ON) %>" 
-                        value="<% cwStr(P_CON_KBN_SOGOKEI_ON) %>" 
-                        <% cwStr(cfCompareToChecked(aplngSogokeiFlg, P_CON_KBN_SOGOKEI_ON)) %>
-                        />する
-                </label>
-            </div>
-        </td>
-    </tr>
-    <tr>
         <td class="cell_header" width="200px">
-            出力項目
-			<img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" style="vertical-align: middle;">
-			<img src="<% cwStr(G_CON_IMG_ICON_TMF_SETTING) %>" name="imgUriageMailSetteiLayer_Setting_Item" 
-                style="vertical-align: middle;height:20px;" float="right" class="img_button">
+            出力パターン
+         	<img src="<% cwStr(G_CON_IMG_ICON_REQUIRED) %>" style="vertical-align: middle;">
+	    	<img src="<% cwStr(G_CON_IMG_ICON_TMF_SETTING) %>" name="imgUriageMailSetteiLayer_Pattern_Setting" 
+                 style="vertical-align: middle;height:20px;" float="right" class="img_button">
         </td>
         <td class="cell_field"  colspan="3">
-            <div id="idUriageMail_OutputItemName">
-                <% cwStr(apstrUriageSetteiItemNm) %>
-            </div>
-        </td>
-    </tr>
-    <tr>
-        <td class="cell_header" style="width:100px">
-            出力方法
-        </td>
-        <td class="cell_field"  colspan="3">
-            <div id="idUriageMail_OutputKubun">
-                <label for="lngUriageMail_OutputKubun<% cwStr(P_CON_KBN_OUTPUT_MAIL) %>">
-                    <input type="radio" name="lngUriageMail_OutputKubun" id="lngUriageMail_OutputKubun<% cwStr(P_CON_KBN_OUTPUT_MAIL) %>" 
-                        value="<% cwStr(P_CON_KBN_OUTPUT_MAIL) %>" 
-                        <% cwStr(cfCompareToChecked(aplngOutputKubun, P_CON_KBN_OUTPUT_MAIL)) %>
-                        />メール本文
-                </label>
-                <label for="lngUriageMail_OutputKubun<% cwStr(P_CON_KBN_OUTPUT_PDF) %>"> 
-                    <input type="radio" name="lngUriageMail_OutputKubun" id="lngUriageMail_OutputKubun<% cwStr(P_CON_KBN_OUTPUT_PDF) %>" 
-                        value="<% cwStr(P_CON_KBN_OUTPUT_PDF) %>" 
-                        <% cwStr(cfCompareToChecked(aplngOutputKubun, P_CON_KBN_OUTPUT_PDF)) %>
-                        />PDF添付
-                </label>
+            <div id="Div1">
+                <select id="selUriageMail_OutputPattern" name="selUriageMail_OutputPattern">
+
+                <% For xIdx = 0 To apDBResult_OutputPattern.RecordCnt -1 %>
+                    <option value="<% cwStr(apDBResult_OutputPattern.RecordTbl(0,xIdx)) %>" <% cwStr(cfCompareToSelected(apstrOutputPattern, apDBResult_OutputPattern.RecordTbl(0,xIdx))) %>><% cwStr(apDBResult_OutputPattern.RecordTbl(1,xIdx)) %></option>
+                <% Next %>
+
+			</select>
             </div>
         </td>
     </tr>
@@ -801,14 +445,6 @@ Dim xIdx_time
    <% End If %>
     </div>
 
-	<select id="hidlngUriageMail_SetteiTenpo" name="hidlngUriageMail_SetteiTenpo" size="10" multiple style="display:none;">
-    <% For xIdx = 0 To UBound(apDBResult_TenpoData.RecordTbl, 2) %>
-        <option id="hidlngUriageMail_SetteiTenpo_<% cwStr(apDBResult_TenpoData.RecordTbl(0, xIdx)) %>" value="<% cwStr(apDBResult_TenpoData.RecordTbl(0, xIdx)) %>" <% cwStr(cfCompareToSelected(apDBResult_TenpoData.RecordTbl(2, xIdx), 1)) %>><% cwStr(apDBResult_TenpoData.RecordTbl(1, xIdx)) %></option>
-    <% Next %>
-	</select>
-
-    <input type="hidden" id="strUriageSetteiItemId" value="<% cwStr(aplngUriageSetteiItemId) %>" />
-    <input type="hidden" id="strUriageSetteiTenpoCd" value="<% cwStr(apstrUriageSetteiTenpoCD) %>" />
 
     </form>
 </div>

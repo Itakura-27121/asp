@@ -1669,7 +1669,7 @@ Dim xSeikyuOutputUnit '請求書出力単位
 			    Exit Function
 		    End If
 		
-		    If Not(afInsertBlankLine(0,-1,0,xGyosuu)) Then
+		    If Not(afInsertBlankLine(0,-1,"",0,xGyosuu)) Then
 			    Call asDisplayMsg(1015)
 			    Exit Function
 		    End If
@@ -2827,7 +2827,7 @@ Dim xSeikyuOutputUnit '請求書出力単位
 							Exit Function
 						End If
 					ElseIf xFlgNewLine Then
-						Call afInsertBlankLine(xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xGyosuu)
+						Call afInsertBlankLine(xBakKigyoCd,xBakTenpoCd,"",xBakShiireCd,xGyosuu)
 					End If
 
 					'行位置確認
@@ -3154,7 +3154,7 @@ Dim xSeikyuOutputUnit '請求書出力単位
 						Exit Function
 					End If
 				ElseIf xFlgNewLine Then
-					Call afInsertBlankLine(xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xGyosuu)
+					Call afInsertBlankLine(xBakKigyoCd,xBakTenpoCd,"",xBakShiireCd,xGyosuu)
 				End If
 
 				'行位置確認
@@ -3462,7 +3462,7 @@ Dim xSeikyuOutputUnit '請求書出力単位
 			'Exit Function
 		Case SQL_SUCCESS
 			If xGyosuu Mod agIntMaxGyosuu <> 1 Then
-				Call afInsertBlankLine(xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xGyosuu)
+				Call afInsertBlankLine(xBakKigyoCd,xBakTenpoCd,"",xBakShiireCd,xGyosuu)
 			End If
 			For xMeisaiIdx = 0 To UBound(xMeisaiData,2)
 				xGyoNo = xMeisaiData(0, xMeisaiIdx)				'行番号
@@ -3535,7 +3535,7 @@ Dim xSeikyuOutputUnit '請求書出力単位
 				exit function
 			end If
 		else		
-			If Not(afInsertBlankLine(xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xGyosuu)) Then
+			If Not(afInsertBlankLine(xBakKigyoCd,xBakTenpoCd,xBakTenpoNm,xBakShiireCd,xGyosuu)) Then
 				Call asDisplayMsg(1071)
 				exit function
 			end If
@@ -4500,7 +4500,7 @@ function afInsertBlankData(xBakKigyoCd,xBakTenpoCd,xBakShiireCd,ByRef xGyosuu)
     '該当の企業,店舗,仕入先のデータが存在する場合に限り、空行挿入を実行する
     If afExistsWorkDataByKigyoTenpoShiiresaki(xBakKigyoCd,xBakTenpoCd,xBakShiireCd) Then
 	    Do While xGyosuu Mod agIntMaxGyosuu <> 1
-		    if Not(afInsertBlankLine(xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xGyosuu)) then
+		    if Not(afInsertBlankLine(xBakKigyoCd,xBakTenpoCd,"",xBakShiireCd,xGyosuu)) then
 			    exit function
 		    end if
 		    'xGyosuu = xGyosuu + 1 はafInsertBlankLineで処理
@@ -4511,13 +4511,14 @@ function afInsertBlankData(xBakKigyoCd,xBakTenpoCd,xBakShiireCd,ByRef xGyosuu)
 	
 end function
 
-function afInsertBlankLine(xBakKigyoCd,xBakTenpoCd,xBakShiireCd,ByRef xGyosuu)
+function afInsertBlankLine(xBakKigyoCd,xBakTenpoCd,xBakTenpoNm,xBakShiireCd,ByRef xGyosuu)
 '************************************************************************
 '*  関数名      : function afInsertBlankLine()
 '*  版数        : 001
 '*  機能概要    : 空行を一行挿入する
 '*  引数        : xBakTenpoCd : 呼び出し元から引き継いだパラメタ
 '*              : xBakShiireCd : 呼び出し元から引き継いだパラメタ
+'*              : xBakTenpoNm : 呼び出し元から引き継いだパラメタ
 '*              : ByRef xGyosuu : 呼び出し元から引き継いだパラメタ(IN/OUT)
 '*  戻り値      : True:成功、False:エラー発生
 '*  備考        :
@@ -4531,7 +4532,7 @@ Dim xRecCont		'処理レコード数
 On Error Resume Next
     
     '空行挿入を実行する
-    If Not afInsertBlankLineMain(xBakKigyoCd,xBakTenpoCd,xBakShiireCd,xGyosuu) Then
+    If Not afInsertBlankLineMain(xBakKigyoCd,xBakTenpoCd,xBakTenpoNm,xBakShiireCd,xGyosuu) Then
         Exit Function
     End If
 	
@@ -4551,12 +4552,14 @@ On Error Resume Next
 	
 end function
 
-Function afInsertBlankLineMain(xBakKigyoCd,xBakTenpoCd,xBakShiireCd,ByRef xGyosuu)
+Function afInsertBlankLineMain(xBakKigyoCd,xBakTenpoCd,xBakTenpoNm,xBakShiireCd,ByRef xGyosuu)
 '************************************************************************
 '*  関数名      : function afInsertBlankLineMain()
 '*  版数        : 001
 '*  機能概要    : 空行を一行挿入する
-'*  引数        : xBakTenpoCd : 呼び出し元から引き継いだパラメタ
+'*  引数        : xBakKigyoCd : 呼び出し元から引き継いだパラメタ
+'*              : xBakTenpoCd : 呼び出し元から引き継いだパラメタ
+'*              : xBakTenpoNm : 呼び出し元から引き継いだパラメタ
 '*              : xBakShiireCd : 呼び出し元から引き継いだパラメタ
 '*  戻り値      : True:成功、False:エラー発生
 '*  備考        :
@@ -4569,7 +4572,7 @@ Dim xRecCont		'処理レコード数
 
 	' SQL文
 	xSql = apCommonSql	'INSERT INTO SVO_FC請求書発行2023 VALUES 後のSESSIONID～今回請求額合計
-	xSql = xSql & "," & xBakTenpoCd & ",''," & xBakShiireCd & ",''"
+	xSql = xSql & "," & xBakTenpoCd & ",'" & xBakTenpoNm & "'," & xBakShiireCd & ",''"
 	xSql = xSql & ",-1"		'伝票番号
 	xSql = xSql & ",''"		'日付
 	xSql = xSql & ",-1,''"	'行番号,項目

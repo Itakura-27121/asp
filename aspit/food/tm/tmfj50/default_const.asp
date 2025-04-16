@@ -8,6 +8,7 @@ Response.Charset = "Shift_JIS"
 '*  更新履歴    : Rev 15.5.21 新規作成 by 末永
 '*              : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
 '*              : Rev 17.4.17  掲示板メール修正対応 by 力久
+'*              : Rev 25.2.5  V2A9-1011 売上報告メールの機能追加（s-1302） by 川上
 '************************************************************************
 
 '【ポータルシステムID】
@@ -131,29 +132,6 @@ Const P_CON_KBN_SHOKUZAI_MEISAI_DISPLAY_ON	= 1 '食材明細表示あり
 '【受注明細表示区分】
 Const P_CON_KBN_JUCHU_MEISAI_DISPLAY_OFF	= 0 '受注明細表示なし
 Const P_CON_KBN_JUCHU_MEISAI_DISPLAY_ON		= 1 '受注明細表示あり
-
-
-'【店舗区分】
-Const P_CON_KBN_TENPO_ALL		    = 1 '全ての店舗
-Const P_CON_KBN_TENPO_SELECT	    = 2	'店舗指定
-
-'【並び順】
-Const P_CON_KBN_SORT_TENPO		    = 1 '店舗CD順
-Const P_CON_KBN_SORT_GYOTAI_TENPO	= 2 '業態CD、店舗CD順
-Const P_CON_KBN_SORT_CHIKU_TENPO	= 3 '地区CD、店舗CD順
-
-'【総合計出力】
-Const P_CON_KBN_SOGOKEI_OFF		    = 0 'しない
-Const P_CON_KBN_SOGOKEI_ON		    = 1 'する
-
-'【小計出力】
-Const P_CON_KBN_SHOKEI_OFF		    = 0 'しない
-Const P_CON_KBN_SHOKEI_ON		    = 1 'する
-
-
-'【出力方法】
-Const P_CON_KBN_OUTPUT_MAIL		    = 1 'メール本文
-Const P_CON_KBN_OUTPUT_PDF		    = 2 'PDF添付
 
 '【選択区分】
 Const P_CON_KBN_SELECT_ALL		    = 1 '全て

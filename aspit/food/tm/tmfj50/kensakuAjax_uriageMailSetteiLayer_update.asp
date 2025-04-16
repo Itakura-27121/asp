@@ -15,9 +15,10 @@ Response.Clear()
 '*  備考        : 
 '*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
 '*              : Rev 17.4.17  掲示板メール修正対応 by 力久
+'*              : Rev 25.2.5  V2A9-1011 売上報告メールの機能追加（s-1302） by 川上
 '************************************************************************
 Dim aplngUriageMailUpdateKbn  '0:登録, 1:更新, 2:削除
-Dim aplngUriageMailTenpoKbn  '1:全ての店舗, 2:店舗指定
+Dim apblnExist_OutputPattern  '出力パターン存在チェック
 
     '--------------------------------------------------------
     ' セッションチェック
@@ -32,7 +33,6 @@ Dim aplngUriageMailTenpoKbn  '1:全ての店舗, 2:店舗指定
     Set apRequestDataMap = New RequestDataMap
     agstrLogName                = apRequestDataMap.GetStr("strLogName")
     aplngUriageMailUpdateKbn    = apRequestDataMap.GetLng("lngUpdateKubun", 0)
-    aplngUriageMailTenpoKbn    = apRequestDataMap.GetLng("lngUriageMail_TenpoKubun", P_CON_KBN_TENPO_ALL)
 
     apintResultCode             = G_CON_RESULT_CODE_NG
 
@@ -69,7 +69,14 @@ Sub asAjaxMain()
 '*  備考        : 
 '*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
 '************************************************************************
+
+    apblnExist_OutputPattern = True
     
+    '『M_売上報告ﾒｰﾙﾊﾟﾀｰﾝ』の存在チェック
+    If Not afIsExist_OutputPattern() Then
+        Exit Sub
+    End If
+
     'トランザクション主処理
     objConn.BeginTrans
     If afMainTransLogic() Then
@@ -104,23 +111,10 @@ Function afMainTransLogic()
             Exit Function
         End If
 
-        '店舗指定の場合のみ
-        If (aplngUriageMailTenpoKbn = P_CON_KBN_TENPO_SELECT) Then
-            '②-2『M_売上報告ﾒｰﾙ設定_対象店舗』の登録
-            If Not afInsertTable_UriageMailSettei_Tenpo() Then
-                 Exit Function
-            End If 
-        End If
-
         '③『M_売上報告ﾒｰﾙ設定_送信時刻』の登録
         If Not afInsertTable_UriageMailSettei_Time() Then
             Exit Function
         End If
-
-        '④『M_売上報告ﾒｰﾙ設定_出力項目』の登録
-        If Not afInsertTable_UriageMailSettei_Item() Then
-            Exit Function
-        End If 
 
 
     '--------------------------------------------------------
@@ -133,20 +127,6 @@ Function afMainTransLogic()
             Exit Function
         End If
 
-        '②-1『M_売上報告ﾒｰﾙ設定_対象店舗』の削除
-        If Not afDeleteTable_UriageMailSettei_Tenpo() Then
-             Exit Function
-        End If 
-
-        '店舗指定の場合のみ
-        If (aplngUriageMailTenpoKbn = P_CON_KBN_TENPO_SELECT) Then
-            '②-2『M_売上報告ﾒｰﾙ設定_対象店舗』の登録
-            If Not afInsertTable_UriageMailSettei_Tenpo() Then
-                 Exit Function
-            End If 
-        End If
-
-
         '③-1『M_売上報告ﾒｰﾙ設定_送信時刻』の削除
         If Not afDeleteTable_UriageMaiSetteil_Time() Then
             Exit Function
@@ -156,17 +136,6 @@ Function afMainTransLogic()
         If Not afInsertTable_UriageMailSettei_Time() Then
             Exit Function
         End If
-
-
-        '④-1『M_売上報告ﾒｰﾙ設定_出力項目』の削除
-        If Not afDeleteTable_UriageMailSettei_Item() Then
-            Exit Function
-        End If 
-
-        '④-2『M_売上報告ﾒｰﾙ設定_出力項目』の登録
-        If Not afInsertTable_UriageMailSettei_Item() Then
-            Exit Function
-        End If 
 
 
     '--------------------------------------------------------
@@ -179,20 +148,10 @@ Function afMainTransLogic()
             Exit Function
         End If
 
-        '②『M_売上報告ﾒｰﾙ設定_対象店舗』の削除
-        If Not afDeleteTable_UriageMailSettei_Tenpo() Then
-             Exit Function
-        End If 
-
         '③『M_売上報告ﾒｰﾙ設定_送信時刻』の削除
         If Not afDeleteTable_UriageMaiSetteil_Time() Then
             Exit Function
         End If  
-
-        '④『M_売上報告ﾒｰﾙ設定_出力項目』の削除
-        If Not afDeleteTable_UriageMailSettei_Item() Then
-            Exit Function
-        End If 
 
         '⑤『M_履歴_送信ﾒｰﾙ管理』の登録
         If Not afInsertTable_UriageMailSettei_History() Then
@@ -258,6 +217,55 @@ Function afDeleteTable_UriageMailSettei()
     
 End Function
 
+Function afIsExist_OutputPattern()
+'************************************************************************
+'*  関数名      : Function afIsExist_OutputPattern
+'*  機能概要    : 『M_売上報告ﾒｰﾙﾊﾟﾀｰﾝ』の存在チェック
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴    : Rev 25.2.5  V2A9-1011 売上報告メールの機能追加（s-1302） 新規作成　by 川上
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+   
+    afIsExist_OutputPattern = False
+    
+    Set xParameterList = New ParameterList
+
+    'SQL文 
+    xSql = ""
+    xSql = xSql & "SELECT * FROM [M_売上報告ﾒｰﾙﾊﾟﾀｰﾝ] "
+    xSql = xSql & " WHERE [パターンCD] = ?"
+    Call xParameterList.AddInteger(apRequestDataMap.GetInt("selUriageMail_OutputPattern",0)) 
+
+    'SELECT実行
+    Set xDBResult = cfSelectArrayData(xSql, xParameterList, "afIsExist_OutputPattern(kensakuAjax_uriageMailSetteiLayer_update.asp)")
+    Select Case xDBResult.Code
+    Case SQL_SUCCESS
+        'OK
+    Case SQL_DATA_NONE
+        apblnExist_OutputPattern = False
+        Set xParameterList = Nothing
+        Exit Function
+    Case Else
+        'SQL_NG
+        If xDBResult.IsSystemRetryPossible() Then
+            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            apintResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    
+    Set xParameterList = Nothing
+
+    afIsExist_OutputPattern = True
+    
+End Function
+
 Function afInsertTable_UriageMailSettei()
 '************************************************************************
 '*  関数名      : Function afInsertTable_UriageMailSettei
@@ -279,37 +287,17 @@ Function afInsertTable_UriageMailSettei()
     xSql = ""
     xSql = xSql & "INSERT INTO [M_売上報告ﾒｰﾙ設定] ( "
     xSql = xSql & "    [企業CD] "
-    xSql = xSql & "  , [店舗選択区分] "
-    xSql = xSql & "  , [明細順区分] "
-    xSql = xSql & "  , [小計出力ﾌﾗｸﾞ] "
-    xSql = xSql & "  , [総合計出力ﾌﾗｸﾞ] "
-    xSql = xSql & "  , [出力方法区分] "
     xSql = xSql & "  , [基準時刻] "
+    xSql = xSql & "  , [パターンCD] "
     xSql = xSql & "  , [ﾕｰｻﾞID] "
     xSql = xSql & "  , [更新日付] "
     xSql = xSql & ") VALUES ( "
     xSql = xSql & "   ?  "  '企業CD, numeric(8, 0)
-    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)        
-    xSql = xSql & " , ? "   '店舗選択区分, numeric(1, 0)
-    Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_TenpoKubun", P_CON_KBN_TENPO_ALL), 1, 0)      
-    xSql = xSql & " , ? "   '明細順区分, numeric(1, 0)
-    Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_SortKubun", P_CON_KBN_SORT_TENPO), 1, 0)      
-    xSql = xSql & " , ? "   '小計出力ﾌﾗｸﾞ, numeric(1, 0)
-    xSql = xSql & " , ? "   '総合計出力ﾌﾗｸﾞ, numeric(1, 0)
-
-    If (apRequestDataMap.GetLng("lngUriageMail_SortKubun", P_CON_KBN_SORT_TENPO) = P_CON_KBN_SORT_TENPO) Then
-        '店舗CD順
-        Call xParameterList.AddNumeric(P_CON_KBN_SHOKEI_OFF, 1, 0)   
-        Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_SogokeiKubun", 0), 1, 0)      
-    Else
-        '店舗CD順以外
-        Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_ShokeiKubun", 0), 1, 0)   
-        Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_SogokeiKubun_GC", 0), 1, 0)      
-    End If   
-    xSql = xSql & " , ? "   '出力方法区分, numeric(1, 0)
-    Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_OutputKubun", P_CON_KBN_OUTPUT_MAIL), 1, 0)      
+    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)   
     xSql = xSql & " , ? "   '基準時刻, varchar(5)
-    Call xParameterList.AddVarchar(apRequestDataMap.GetStr("selUriageMail_SendingTime"), 5)            
+    Call xParameterList.AddVarchar(apRequestDataMap.GetStr("selUriageMail_SendingTime"), 5)       
+    xSql = xSql & " , ? "   'パターンCD, int
+    Call xParameterList.AddInteger(apRequestDataMap.GetInt("selUriageMail_OutputPattern",0))         
     xSql = xSql & " , ? "   'ﾕｰｻﾞID, varchar(8)
     Call xParameterList.AddVarchar(apstrLogonUserId, 8)     
     xSql = xSql & " , ? "   '更新日付, varchar(19)
@@ -355,26 +343,11 @@ Function afUpdateTable_UriageMailSettei()
 
     'SQL文 
     xSql = ""
-    xSql = xSql & "UPDATE [M_売上報告ﾒｰﾙ設定] SET"
-    xSql = xSql & " [店舗選択区分] = ? "
-    Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_TenpoKubun", P_CON_KBN_TENPO_ALL), 1, 0)      
-    xSql = xSql & ",[明細順区分] = ?"
-    Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_SortKubun", P_CON_KBN_SORT_TENPO), 1, 0)      
-    xSql = xSql & ",[小計出力ﾌﾗｸﾞ] = ? "
-    xSql = xSql & ",[総合計出力ﾌﾗｸﾞ] = ?"
-    If (apRequestDataMap.GetLng("lngUriageMail_SortKubun", P_CON_KBN_SORT_TENPO) = P_CON_KBN_SORT_TENPO) Then
-        '店舗CD順
-        Call xParameterList.AddNumeric(P_CON_KBN_SHOKEI_OFF, 1, 0)   
-        Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_SogokeiKubun", 0), 1, 0)      
-    Else
-        '店舗CD順以外
-        Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_ShokeiKubun", 0), 1, 0)      
-        Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_SogokeiKubun_GC", 0), 1, 0)      
-    End If   
-    xSql = xSql & ",[出力方法区分] = ? "
-    Call xParameterList.AddNumeric(apRequestDataMap.GetLng("lngUriageMail_OutputKubun", P_CON_KBN_OUTPUT_MAIL), 1, 0)      
-    xSql = xSql & ",[基準時刻] = ?"
-    Call xParameterList.AddVarchar(apRequestDataMap.GetStr("selUriageMail_SendingTime"), 5)            
+    xSql = xSql & "UPDATE [M_売上報告ﾒｰﾙ設定] SET"        
+    xSql = xSql & "[基準時刻] = ?"
+    Call xParameterList.AddVarchar(apRequestDataMap.GetStr("selUriageMail_SendingTime"), 5)     
+    xSql = xSql & ",[パターンCD] = ?"
+    Call xParameterList.AddInteger(apRequestDataMap.GetInt("selUriageMail_OutputPattern",0))            
     xSql = xSql & ",[ﾕｰｻﾞID] = ?"
     Call xParameterList.AddVarchar(apstrLogonUserId, 8)     
     xSql = xSql & ",[更新日付] = ?"
@@ -405,118 +378,6 @@ Function afUpdateTable_UriageMailSettei()
     
 End Function
 
-
-Function afDeleteTable_UriageMailSettei_Tenpo()
-'************************************************************************
-'*  関数名      : Function afDeleteTable_UriageMailSettei_Tenpo
-'*  機能概要    : M_売上報告ﾒｰﾙ設定_対象店舗テーブルの削除
-'*  引数        : 無し
-'*  戻り値      : True:正常時、False:異常時
-'*  備考        :
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'************************************************************************
-    Dim xSql
-    Dim xParameterList
-    Dim xDBResult
-   
-    afDeleteTable_UriageMailSettei_Tenpo = False
-    
-    Set xParameterList = New ParameterList
-
-    'SQL文 
-    xSql = ""
-    xSql = xSql & "DELETE FROM [M_売上報告ﾒｰﾙ設定_対象店舗] "
-    xSql = xSql & " WHERE [企業CD] = ?"
-    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)        '企業CD, numeric(8, 0)
-
-    'DELETE実行
-    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afDeleteTable_UriageMailSettei_Tenpo(kensakuAjax_uriageMailSetteiLayer_update.asp)")
-    Select Case xDBResult.Code
-    Case SQL_SUCCESS
-
-    Case Else
-        'SQL_NG
-        If xDBResult.IsSystemRetryPossible() Then
-            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-        Else
-            apintResultCode = G_CON_RESULT_CODE_NG
-        End If
-        Set xParameterList = Nothing
-        Exit Function
-    End Select
-    
-    Set xParameterList = Nothing
-
-    afDeleteTable_UriageMailSettei_Tenpo = True
-    
-End Function
-
-Function afInsertTable_UriageMailSettei_Tenpo()
-'************************************************************************
-'*  関数名      : Function afInsertTable_UriageMailSettei_Tenpo
-'*  機能概要    : M_売上報告ﾒｰﾙ設定_対象店舗テーブルの登録
-'*  引数        : 無し
-'*  戻り値      : True:正常時、False:異常時
-'*  備考        :
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'************************************************************************
-    Dim xSql
-    Dim xParameterList
-    Dim xDBResult
-    Dim xIdx
- 	Dim xArray
-
-    afInsertTable_UriageMailSettei_Tenpo = False
-
-    xArray = Split(apRequestDataMap.GetStr("strUriageSetteiTenpoCd"),",")
-
-    Set xParameterList = New ParameterList
-
-    For xIdx = 0 To UBound(xArray)
-
-        xParameterList.Clear()
-
-        'SQL文 
-        xSql = ""
-        xSql = xSql & "INSERT INTO [M_売上報告ﾒｰﾙ設定_対象店舗] ( "
-        xSql = xSql & "    [企業CD] "
-        xSql = xSql & "  , [店舗CD] "
-        xSql = xSql & "  , [ﾕｰｻﾞID] "
-        xSql = xSql & "  , [更新日付] "
-        xSql = xSql & ") VALUES ( "
-        xSql = xSql & "   ?  "  '企業CD, numeric(8, 0)
-        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)        
-        xSql = xSql & " , ? "   '店舗CD, numeric(4, 0)
-        Call xParameterList.AddNumeric(Trim(xArray(xIdx)), 4, 0)        
-        xSql = xSql & " , ? "   'ﾕｰｻﾞID, varchar(8)
-        Call xParameterList.AddVarchar(apstrLogonUserId, 8)     
-        xSql = xSql & " , ? "   '更新日付, varchar(19)
-        Call xParameterList.AddVarchar(cfSetDatetime(), 19)            
-        xSql = xSql & " ) "
-
-        'INSERT実行
-        Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertTable_UriageMailSettei_Tenpo(kensakuAjax_uriageMailSetteiLayer_update.asp)")
-        Select Case xDBResult.Code
-        Case SQL_SUCCESS
-
-        Case Else
-            'SQL_NG
-            If xDBResult.IsSystemRetryPossible() Then
-                apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-            Else
-                apintResultCode = G_CON_RESULT_CODE_NG
-            End If
-            Set xParameterList = Nothing
-            Exit Function
-        End Select
-
-    Next
-    
-    Set xParameterList = Nothing
-
-    afInsertTable_UriageMailSettei_Tenpo = True
-    
-End Function
 
 Function afDeleteTable_UriageMaiSetteil_Time()
 '************************************************************************
@@ -626,117 +487,6 @@ Function afInsertTable_UriageMailSettei_Time()
     Set xParameterList = Nothing
 
     afInsertTable_UriageMailSettei_Time = True
-    
-End Function
-Function afDeleteTable_UriageMailSettei_Item()
-'************************************************************************
-'*  関数名      : Function afDeleteTable_UriageMailSettei_Item
-'*  機能概要    : M_売上報告ﾒｰﾙ設定_出力項目テーブルの削除
-'*  引数        : 無し
-'*  戻り値      : True:正常時、False:異常時
-'*  備考        :
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'************************************************************************
-    Dim xSql
-    Dim xParameterList
-    Dim xDBResult
-   
-    afDeleteTable_UriageMailSettei_Item = False
-    
-    Set xParameterList = New ParameterList
-
-    'SQL文 
-    xSql = ""
-    xSql = xSql & "DELETE FROM [M_売上報告ﾒｰﾙ設定_出力項目] "
-    xSql = xSql & " WHERE [企業CD] = ?"
-    Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)        '企業CD, numeric(8, 0)
-
-    'DELETE実行
-    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afDeleteTable_UriageMailSettei_Item(kensakuAjax_uriageMailSetteiLayer_update.asp)")
-    Select Case xDBResult.Code
-    Case SQL_SUCCESS
-
-    Case Else
-        'SQL_NG
-        If xDBResult.IsSystemRetryPossible() Then
-            apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-        Else
-            apintResultCode = G_CON_RESULT_CODE_NG
-        End If
-        Set xParameterList = Nothing
-        Exit Function
-    End Select
-    
-    Set xParameterList = Nothing
-
-    afDeleteTable_UriageMailSettei_Item = True
-    
-End Function
-
-Function afInsertTable_UriageMailSettei_Item()
-'************************************************************************
-'*  関数名      : Function afInsertTable_UriageMailSettei_Item
-'*  機能概要    : M_売上報告ﾒｰﾙ設定_出力項目テーブルの登録
-'*  引数        : 無し
-'*  戻り値      : True:正常時、False:異常時
-'*  備考        :
-'*  更新履歴    : Rev 17.2.8  No.15_031 売上速報機能（メール送信） by 佐藤
-'************************************************************************
-    Dim xSql
-    Dim xParameterList
-    Dim xDBResult
-    Dim xIdx
-	Dim xArray
-
-
-    afInsertTable_UriageMailSettei_Item = False
-
-    xArray = Split(apRequestDataMap.GetStr("strUriageSetteiItemId"),",")
-    
-    Set xParameterList = New ParameterList
-
-    For xIdx = 0 To UBound(xArray)
-
-        xParameterList.Clear()
-
-        'SQL文 
-        xSql = ""
-        xSql = xSql & "INSERT INTO [M_売上報告ﾒｰﾙ設定_出力項目] ( "
-        xSql = xSql & "    [企業CD] "
-        xSql = xSql & "  , [項目ID] "
-        xSql = xSql & "  , [ﾕｰｻﾞID] "
-        xSql = xSql & "  , [更新日付] "
-        xSql = xSql & ") VALUES ( "
-        xSql = xSql & "   ?  "  '企業CD, numeric(8, 0)
-        Call xParameterList.AddNumeric(aplngLogonShiiresakiCd, 8, 0)        
-        xSql = xSql & " , ? "   '項目ID, varchar(3)
-        Call xParameterList.AddNumeric(Trim(xArray(xIdx)), 3, 0)        
-        xSql = xSql & " , ? "   'ﾕｰｻﾞID, varchar(8)
-        Call xParameterList.AddVarchar(apstrLogonUserId, 8)     
-        xSql = xSql & " , ? "   '更新日付, varchar(19)
-        Call xParameterList.AddVarchar(cfSetDatetime(), 19)            
-        xSql = xSql & " ) "
-
-        'INSERT実行
-        Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertTable_UriageMailSettei_Item(kensakuAjax_uriageMailSetteiLayer_update.asp)")
-        Select Case xDBResult.Code
-        Case SQL_SUCCESS
-
-        Case Else
-            'SQL_NG
-            If xDBResult.IsSystemRetryPossible() Then
-                apintResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-            Else
-                apintResultCode = G_CON_RESULT_CODE_NG
-            End If
-            Set xParameterList = Nothing
-            Exit Function
-        End Select
-    Next
-    
-    Set xParameterList = Nothing
-
-    afInsertTable_UriageMailSettei_Item = True
     
 End Function
 
@@ -888,33 +638,39 @@ Sub asCreateJSON_Update()
 '*              : Rev 18.10.18 文言の改善・売上ポータルから利用できるよう修正等 by 末永
 '************************************************************************
     Dim xMessage
-    Select Case apintResultCode
-    Case G_CON_RESULT_CODE_SUCCESSFUL
-        Select Case aplngUriageMailUpdateKbn
-        Case P_CON_KBN_MASTER_INSERT
-            '"登録が終了しました。"
-            xMessage = "売上報告メール送信設定の登録が完了しました。"
-            xMessage = xMessage & "<BR>売上報告メールを受信するには、引き続き下記の設定を行ってください。"
-            xMessage = xMessage & "<BR>①「検索実行」ボタンを押す"
-            xMessage = xMessage & "<BR>②送信対象のメールアドレス欄で「売上報告メール」を選択し、「追加する」を押す"
-        Case P_CON_KBN_MASTER_UPDATE
-            '"更新が終了しました。"
-            xMessage = MSG_INF003
-        Case P_CON_KBN_MASTER_DELETE
-            '"削除が終了しました。"
-            xMessage = MSG_INF002
-        End Select
 
-    Case G_CON_RESULT_CODE_DUPLICATE
-        '"コード「{1}」は登録済みです。"
-        xMessage = Replace(Replace(MSG_ERR042, "{0}", ""), "{1}", apRequestDataMap.GetLng("lngPrototypeCode_Insert", 0))
-    Case G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
-        '"処理がタイムアウトになりました。<br>時間をおいて再度実行してください。"
-        xMessage = MSG_ERR001
-    Case Else
-        '"サーバーエラーです。"
-        xMessage = MSG_ERR057
-    End Select
+    If apblnExist_OutputPattern Then
+        Select Case apintResultCode
+        Case G_CON_RESULT_CODE_SUCCESSFUL
+            Select Case aplngUriageMailUpdateKbn
+            Case P_CON_KBN_MASTER_INSERT
+                    '"登録が終了しました。"
+                    xMessage = "売上報告メール送信設定の登録が完了しました。"
+                    xMessage = xMessage & "<BR>売上報告メールを受信するには、引き続き下記の設定を行ってください。"
+                    xMessage = xMessage & "<BR>①「検索実行」ボタンを押す"
+                    xMessage = xMessage & "<BR>②送信対象のメールアドレス欄で「売上報告メール」を選択し、「追加する」を押す"
+            Case P_CON_KBN_MASTER_UPDATE
+                '"更新が終了しました。"
+                xMessage = MSG_INF003
+            Case P_CON_KBN_MASTER_DELETE
+                '"削除が終了しました。"
+                xMessage = MSG_INF002
+            End Select
+
+        Case G_CON_RESULT_CODE_DUPLICATE
+            '"コード「{1}」は登録済みです。"
+            xMessage = Replace(Replace(MSG_ERR042, "{0}", ""), "{1}", apRequestDataMap.GetLng("lngPrototypeCode_Insert", 0))
+        Case G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+            '"処理がタイムアウトになりました。<br>時間をおいて再度実行してください。"
+            xMessage = MSG_ERR001
+        Case Else
+            '"サーバーエラーです。"
+            xMessage = MSG_ERR057
+        End Select
+    Else
+        '"パターンコード「{1}」は、他のユーザによりデータが削除されています"
+        xMessage = Replace(Replace(MSG_ERR043, "{0}", "パターン"), "{1}", apRequestDataMap.GetInt("selUriageMail_OutputPattern",0))
+    End If
     
     Response.Clear()
     Response.ContentType = "text/html"

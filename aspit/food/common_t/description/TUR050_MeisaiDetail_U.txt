@@ -10,18 +10,30 @@
     	帳票の出力内容です。<br>
         &nbsp;・店舗合計<br>
         &nbsp;&nbsp;&nbsp;・・・店舗の合計金額を一覧で表示したい場合に選択してください。<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[改ページ単位]が部門単位の場合は選択できません。<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[小計表示]は選択できません。<br><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[改ページ単位]が部門・営業所単位の場合は選択できません。<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[小計表示]で店舗・部門・伝票小計は選択できません。<br><br>
         &nbsp;・部門合計<br>
         &nbsp;&nbsp;&nbsp;・・・部門の合計金額を一覧で表示したい場合に選択してください。<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[小計表示]で店舗小計表示を選択すると、店舗ごとの小計を表示します。<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[小計表示]で店舗・営業所小計表示を選択すると、店舗・営業所ごとの小計を表示します。<br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[小計表示]で部門・伝票小計は選択できません。<br><br>
-        &nbsp;・伝票合計<br>
+        &nbsp;・営業所合計<br>
+        &nbsp;&nbsp;&nbsp;・・・営業所の合計金額を一覧で表示したい場合に選択してください。<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[小計表示]は選択できません。<br><br>
+        &nbsp;・伝票合計(店舗部門順)<br>
         &nbsp;&nbsp;&nbsp;・・・伝票の合計金額を一覧で表示したい場合に選択してください。<br>    
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[小計表示]で店舗・部門小計表示を選択すると、店舗・部門ごとの小計を表示します。<br>
-        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[小計表示]で伝票小計は選択できません。<br><br>
-        &nbsp;・伝票明細<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[小計表示]で営業所・伝票小計は選択できません。<br><br>
+        &nbsp;・伝票合計(仕入先営業所順)<br>
+        &nbsp;&nbsp;&nbsp;・・・伝票の合計金額を一覧で表示したい場合に選択してください。<br>    
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[小計表示]で営業所小計表示を選択すると、営業所ごとの小計を表示します。<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[小計表示]で店舗・部門・伝票小計は選択できません。<br><br>
+        &nbsp;・伝票明細(店舗部門順)<br>
         &nbsp;&nbsp;&nbsp;・・・伝票の明細を一覧で表示します。<br>    
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[小計表示]で各小計表示を選択すると、店舗・部門・伝票ごとの小計を表示します。<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[小計表示]で営業所小計は選択できません。<br><br>
+        &nbsp;・伝票明細(仕入先営業所順)<br>
+        &nbsp;&nbsp;&nbsp;・・・伝票の明細を一覧で表示します。<br>    
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[小計表示]で各小計表示を選択すると、営業所・伝票ごとの小計を表示します。<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[小計表示]で店舗・部門小計は選択できません。<br>
     </div>
 </div>

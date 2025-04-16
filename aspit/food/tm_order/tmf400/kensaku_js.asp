@@ -17,6 +17,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '*              : Rev 24.3.15 V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285） by 伊藤
 '*              : Rev 24.6.13 V2A9-1000 調整伝票における科目CD、部門CD指定の件（s-1308） by 山下
+'*              : Rev 24.12.13 V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by メーダーヴィ
 '************************************************************************
 
 
@@ -1113,6 +1114,7 @@ function asInitialize_Setting_ShokuzaiCodeAndName() {
 '*  戻り値      : true:チェックOK、false:チェックNG
 '*  備考        : 無し
 '*  更新履歴    : Rev 15.7.13   新規作成 by 藤本
+'*             : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
 '************************************************************************
 %>
 function asjChangeTab(xKey) {            
@@ -1126,16 +1128,22 @@ function asjChangeTab(xKey) {
             $("#tbl_Shiiresaki").toggle(true);
             $("#cell_Shiiresaki").removeClass("cell_tab_off");
             $("#cell_Shiiresaki").addClass("cell_tab_on");
+            $(".sample-container").addClass("hidden-SettingKengenText");
+            $(".sample-container").removeClass("visible-SettingKengenText");
             break;
         case <% cwStr(P_CON_TAB_TORIHIKI) %>:
             $("#tbl_Torihiki").toggle(true);
             $("#cell_Torihiki").removeClass("cell_tab_off");
             $("#cell_Torihiki").addClass("cell_tab_on");
+            $(".sample-container").removeClass("hidden-SettingKengenText");
+            $(".sample-container").addClass("visible-SettingKengenText");
             break;
         case <% cwStr(P_CON_TAB_CENTER_FEE) %>:
             $("#tbl_CenterFee").toggle(true);
             $("#cell_CenterFee").removeClass("cell_tab_off");
             $("#cell_CenterFee").addClass("cell_tab_on");
+            $(".sample-container").addClass("hidden-SettingKengenText");
+            $(".sample-container").removeClass("visible-SettingKengenText");
             break;
         default:
     }
@@ -1167,6 +1175,7 @@ function asChangeselTaxKeisanHouhouKirikaeGatsudo(){
 '*  更新履歴　　: Rev 19.3.27 No.18_041 No.18_015 軽減税率対応(s-57) by 藤本
 '*              : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '*              : Rev 24.6.13 V2A9-1000 調整伝票における科目CD、部門CD指定の件（s-1308） by 山下
+'*              : Rev 24.12.13 V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by メーダーヴィ
 '************************************************************************
 %>
 function asShohizeiKeisanKubunChange(){
@@ -1207,6 +1216,9 @@ function asShohizeiKeisanKubunChange(){
             case <% cwstr(P_CON_SHOHIZEI_KEISAN_KUBUN_BUMON) %>:
                 $("#strSeikyuSystemSyutsuryokuKubun").prop("selectedIndex", 2);
                 break;
+            case <% cwstr(P_CON_SHOHIZEI_KEISAN_KUBUN_EIGYOUSYO) %>:
+                $("#strSeikyuSystemSyutsuryokuKubun").prop("selectedIndex", 3);
+                break;
         }
     }else{
         <% '表示されている場合、選択値はそのまま %>
@@ -1224,6 +1236,7 @@ function asShohizeiKeisanKubunChange(){
 '*  戻り値      : 無し
 '*  備考        : 無し
 '*  更新履歴    : Rev 24.6.13 V2A9-1000 調整伝票における科目CD、部門CD指定の件（s-1308） by 山下
+'*              : Rev 24.12.13 V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by メーダーヴィ
 '************************************************************************
 %>
 function asSelChoseiDenpyoOutputDisabled(){
@@ -1252,6 +1265,12 @@ function asSelChoseiDenpyoOutputDisabled(){
             $("#selChoseiDenpyoOutputKamoku").prop("disabled",false);
             break;
         case <% cwstr(P_CON_SHOHIZEI_KEISAN_KUBUN_BUMON) %>:
+            <% '科目の活性、店舗・部門の非活性 %>
+            $("#selChoseiDenpyoOutputTenpo").prop("disabled",true);
+            $("#selChoseiDenpyoOutputBumon").prop("disabled",true);
+            $("#selChoseiDenpyoOutputKamoku").prop("disabled",false);
+            break;
+        case <% cwstr(P_CON_SHOHIZEI_KEISAN_KUBUN_EIGYOUSYO) %>:
             <% '科目の活性、店舗・部門の非活性 %>
             $("#selChoseiDenpyoOutputTenpo").prop("disabled",true);
             $("#selChoseiDenpyoOutputBumon").prop("disabled",true);

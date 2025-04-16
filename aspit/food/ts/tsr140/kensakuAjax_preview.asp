@@ -20,6 +20,7 @@ Response.Clear()
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
+'*              : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
 '************************************************************************
     
     '--------------------------------------------------------
@@ -47,8 +48,10 @@ Response.Clear()
     apstrTenpoName                   = apRequestDataMap.GetStr("selTenpoName")
     aplngShiiresaki                  = apRequestDataMap.GetStr("lngShiiresaki")
     apstrShiiresakiName              = apRequestDataMap.GetStr("selShiiresakiName")
-    apMeishoShubetu                  = apRequestDataMap.GetStr("MeishoShubetu")
+    apMeishoShubetu                  = apRequestDataMap.GetLng("MeishoShubetu",P_CON_SEISIKI_MEISHO)
     apDenpyoHakkou                   = apRequestDataMap.GetStr("DenpyoHakkou")
+    apstrShiireKingakuFrom           = apRequestDataMap.GetStr("strShiireKingakuFrom")
+    apstrShiireKingakuTo             = apRequestDataMap.GetStr("strShiireKingakuTo")
     apstrPdfName(0)                  = ""
     apstrPdfName(1)                  = ""
     apstrPdfName(2)                  = ""
@@ -61,6 +64,7 @@ Response.Clear()
     apstrSelectTableKubunList        = apRequestDataMap.GetStr("strSelectTableKubunList")
     apstrNotSelectTableKubunList     = apRequestDataMap.GetStr("strNotSelectTableKubunList")
     apstrReducedTaxStartDate         = apRequestDataMap.GetStr("strReducedTaxStartDate")
+    apstrIsDensiChoboNouhin          = apRequestDataMap.GetStr("strIsDensiChoboNouhin")
     aplngOutputMethod                = apRequestDataMap.GetLng("OutputMethod", P_CON_OUTPUT_METHOD_TANPYO)
     aplngOutputCondition_Subjects    = apRequestDataMap.GetLng("OutputCondition_" & P_CON_OUTPUT_CONDITION_SUBJECTS, False)
     aplngOutputCondition_Total       = apRequestDataMap.GetLng("OutputCondition_" & P_CON_OUTPUT_CONDITION_TOTAL, False)
@@ -129,7 +133,9 @@ Sub asAjaxMain()
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 20.4.16  No.90 【外食企業側】納品明細書の4伝票出力（s-1036） by 廣瀬
 '*              : Rev 23.4.12  V2A9-453 納品明細書の保持期間の延長対応（s-1207） by 吉田
+'*              : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
 '************************************************************************
+
     Dim xSql(2)
     Dim xDBResult
     Dim xWhichRpt
@@ -176,10 +182,20 @@ Sub asAjaxMain()
         ' 検索結果を全てワークテーブルに登録
         '--------------------------------------------------------
         If aplngOutputMethod = P_CON_OUTPUT_METHOD_TANPYO Then
+            ' S_電子帳簿データ_納品明細書_企業から伝票データ取得
+            If Not afInsertWork_MeisaiSearch_DeshiChobo() Then
+                Exit Sub
+            End If
+            ' S_仕入伝票から伝票データ取得
             If Not afInsertWork_MeisaiSearch() Then
                 Exit Sub
             End If
         Else
+            ' S_電子帳簿データ_納品明細書_企業から伝票データ取得
+            If Not afInsertWork4Denpyo_MeisaiSearch_DeshiChobo() Then
+                Exit Sub
+            End If
+            ' S_仕入伝票から伝票データ取得
             If Not afInsertWork4Denpyo_MeisaiSearch() Then
                 Exit Sub
             End If
@@ -261,7 +277,7 @@ Sub asAjaxMain()
             Exit Sub
         End Select
     Next
-    
+
     For xTargetTable = apPdfOutputLoopFrom To apPdfOutputLoopTo
         Dim xSvfAddName
         Select Case xTargetTable
@@ -285,6 +301,26 @@ Sub asAjaxMain()
         xWhichRpt = CLng(Request.QueryString("cboReport"))
         Call csWriteDebugLog("asAjaxMain(kensakuAjax_preview.asp)", "apstrPdfName=" & apstrPdfName(xTargetTable - 1) & ",xWhichRpt=" & xWhichRpt)
         Set xobjSvfAccessor = Nothing
+    
+        '電子帳簿保存
+        If apstrIsDensiChoboNouhin Then
+            ' 納品明細書の電子帳簿保存を利用する企業の場合
+            Dim xSubQuery
+            xTable = afGetShoriTargetTableName(xTargetTable)
+            '--------------------------------------------------------
+            ' PS_電子帳簿データ_納品明細書_企業 呼び出し
+            ' ・伝票実績データを電子帳簿データに保存
+            '--------------------------------------------------------
+            If xTargetTable = P_CON_SHORI_TARGET_TABLE_AFTER_REDUCE Or xTargetTable = P_CON_SHORI_TARGET_TABLE_4DENPYO Then
+                ' サブクエリを作成
+                xSubQuery = afGetSubQuery_ForPrc(xTable)
+                ' ストアドプロシージャ実行
+                If Not afExecProcedure(xSubQuery) Then
+                    Exit Sub
+                End If
+            End If
+        End If
+
     Next
     
     If apstrPdfName(0) = "" And apstrPdfName(1) = "" And apstrPdfName(2) = "" Then
@@ -292,8 +328,10 @@ Sub asAjaxMain()
         aplngResultCode = G_CON_RESULT_CODE_REPORT_SERVER_ERROR
         Call csInsErrRepLog(err.Description,err.number)
         Call csInsErrLog(1,err.Description)
+        Exit Sub
     Else
         '正常終了
+        '仕入伝票更新
         If Not afUpdateDenpyoHakkoKubun_Preview() Then
             Exit Sub
         End If
@@ -398,6 +436,106 @@ Function afGetSQL_ForPDF_4Denpyo()
 
 End Function
 
+Function afGetSubQuery_ForPrc(ByVal vTableName)
+'************************************************************************
+'*  関数名      : Function afGetSubQuery_ForPrc()
+'*  機能概要    : サブクエリ構築
+'*  引数        : vTableName : 取得対象テーブル名
+'*  戻り値      : サブクエリ
+'*  備考        : 
+'*  更新履歴    : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
+'************************************************************************
+    Dim xSql
+
+    xSql = ""
+    xSql = xSql & " SELECT DISTINCT"
+    xSql = xSql & "  企業CD"
+    xSql = xSql & " ,伝票番号 AS 企業伝票番号"
+    xSql = xSql & " ,作成日時"
+    xSql = xSql & " FROM " & vTableName & " WITH(NOLOCK)"
+    xSql = xSql & " WHERE SESSIONID = '" & Session.SessionID & "'"
+    xSql = xSql & " AND 作成日時 = '" & apstrWorkCreateDate & "'"
+    xSql = xSql & " AND サーバー名 = '" & apstrServerName & "'"
+    If apstrSourceId <> "" Then
+        xSql = xSql & " AND 選択ﾌﾗｸﾞ = 1"
+    End If
+
+    afGetSubQuery_ForPrc = xSql
+    
+End Function
+
+Function afExecProcedure(ByVal vSubQuery)
+'************************************************************************
+'*  関数名      : Function afExecProcedure()
+'*  機能概要    : PS_電子帳簿データ_納品明細書_企業を呼び出し
+'*  引数        : vSubQuery : 取得伝票サブクエリ
+'*  戻り値      : True:成功、False:失敗
+'*  備考        : 
+'*  更新履歴    : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
+'************************************************************************
+Dim apobjCommand
+Dim xErrorCd
+Dim apstrMessage
+Dim xSysDate
+Dim xStrMessage
+
+    afExecProcedure = False
+
+    xSysDate = cfSetdatetime()
+
+    'ｵﾌﾞｼﾞｪｸﾄ生成
+    Set apobjCommand = Server.CreateObject ("ADODB.Command")
+    
+    'S_電子帳簿データHF_納品明細書_企業・S_電子帳簿データMF_納品明細書_企業登録処理
+    With apobjCommand
+        'ｺﾈｸﾄ
+        Set .ActiveConnection = objConn
+        'TimeOut時間の設定
+        .CommandTimeout = SQL_TIMEOUT
+        'ｺﾏﾝﾄﾞﾀｲﾌﾟをｽﾄｱﾄﾞに設定
+        .CommandType = 4
+        'ｽﾄｱﾄﾞ名設定    
+        .CommandText = "PS_電子帳簿データ_納品明細書_企業"
+        'ﾊﾟﾗﾒｰﾀ設定
+        .Parameters.Append .CreateParameter("R_value",3,4)                                '戻り値
+        .Parameters.Append .CreateParameter("createDateTime",200,1,19,xSysDate)           '作成日時
+        .Parameters.Append .CreateParameter("userID",200,1,8,apstrLogonUserId)            'ﾕｰｻﾞID
+        .Parameters.Append .CreateParameter("subQuery",200,1,400,vSubQuery)               'サブクエリ
+    
+    xStrMessage = " '" &xSysDate & "'  '" & apstrLogonUserId & "'  '" & vSubQuery & "'"
+    call csOutputLogTxt("PS_電子帳簿データ_納品明細書_企業",xStrMessage, "Debug","TSR140")
+        '実行
+        .Execute
+        
+        'ｴﾗｰｺｰﾄﾞｾｯﾄ
+        If .Parameters("R_Value").Value = "" Then
+            xErrorCd = 99
+        Else
+            xErrorCd = .Parameters("R_Value").Value
+        End If
+        If xErrorCd <> 0 Then
+            If xErrorCd = 2 Then
+                '更新チェックエラー
+                aplngResultCode = P_CON_RESULT_CODE_PROCEDURE_UPDATE_ERROR
+                call csOutputLogTxt("更新チェックエラー",xStrMessage, "ERROR","TSR140")
+            Else 
+                aplngResultCode = P_CON_RESULT_CODE_PROCEDURE_ERROR
+                call csOutputLogTxt("プロシージャ実行エラー",xStrMessage, "ERROR","TSR140")
+            End If
+            Set apobjCommand = Nothing
+            afExecProcedure = False
+            Exit Function
+        End If
+        
+    End With
+    
+    Set apobjCommand = Nothing
+    
+    afExecProcedure = True
+    
+End Function
+
+
 Function afUpdateDenpyoHakkoKubun_Preview()
 '************************************************************************
 '*  関数名      : Function afUpdateDenpyoHakkoKubun_Preview()
@@ -407,6 +545,7 @@ Function afUpdateDenpyoHakkoKubun_Preview()
 '*  備考        : 
 '*  更新履歴    : Rev 16.8.25 新規作成 by 吉村み
 '*              : Rev 19.7.18  No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
+'*              : Rev 24.10.31 V2A9-868 納品明細書の改正電子帳簿保存法対応（s-1257） by 山下
 '************************************************************************
     Dim xSql
     Dim xDBResult
@@ -437,7 +576,6 @@ Function afUpdateDenpyoHakkoKubun_Preview()
         Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
         Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)
 
-
         'UPDATE実行
         Set xDBResult = cfExecuteSql(xSql, xParameterList, "afUpdateDenpyoHakkoKubun_Preview(kensakuAjax_preview.asp)")
         Select Case xDBResult.Code
@@ -455,6 +593,46 @@ Function afUpdateDenpyoHakkoKubun_Preview()
             Exit Function
         End Select
         Set xParameterList = Nothing
+
+
+        If apstrIsDensiChoboNouhin Then
+            '電子帳簿データ更新
+            Set xParameterList = New ParameterList
+    
+            xSql = ""
+            xSql = xSql & " UPDATE [S_電子帳簿データHF_納品明細書_企業] "
+            xSql = xSql & " SET [伝票発行区分] = 1 "
+            xSql = xSql & " FROM [" & xTable & "] AS SVS_納品明細書 WITH(NOLOCK) "
+            xSql = xSql & " WHERE [SVS_納品明細書].[SESSIONID] = ? "
+            xSql = xSql & " AND [SVS_納品明細書].[作成日時] = ? "
+            xSql = xSql & " AND [SVS_納品明細書].[サーバー名] = ? "
+            xSql = xSql & " AND [S_電子帳簿データHF_納品明細書_企業].[企業CD] = [SVS_納品明細書].[企業CD] "
+            xSql = xSql & " AND [S_電子帳簿データHF_納品明細書_企業].[企業伝票番号] = [SVS_納品明細書].[伝票番号] "
+            If apstrSourceId <> "" Then
+                xSql = xSql & " AND [選択ﾌﾗｸﾞ] = 1 "
+            End If
+            Call xParameterList.AddVarchar(Session.SessionID, 20)       'SESSIONID, varchar(20)
+            Call xParameterList.AddVarchar(apstrWorkCreateDate, 19)     '作成日時, varchar(19)
+            Call xParameterList.AddVarchar(apstrServerName, 20)         'サーバー名, varchar(20)If
+
+            'UPDATE実行
+            Set xDBResult = cfExecuteSql(xSql, xParameterList, "afUpdateDenpyoHakkoKubun_Preview(kensakuAjax_preview.asp)")
+            Select Case xDBResult.Code
+            Case SQL_SUCCESS
+                afUpdateDenpyoHakkoKubun_Preview = True
+            Case Else
+                'SQL_NG
+                afUpdateDenpyoHakkoKubun_Preview = False
+                If xDBResult.IsSystemRetryPossible() Then
+                    aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+                Else
+                    aplngResultCode = G_CON_RESULT_CODE_NG
+                End If
+                Set xParameterList = Nothing
+                Exit Function
+            End Select
+            Set xParameterList = Nothing
+        End If
     Next
 End Function
 
@@ -478,6 +656,12 @@ Sub asCreateJSON_Preview()
     Case G_CON_RESULT_CODE_REPORT_SERVER_ERROR
         '"エラー: ReportServer() の実行に失敗しました。 レポートを作成できません。<br>詳細は、サーバーのアプリケーションイベントログを確認してください。"
         xMessage = MSG_ERR055
+    Case P_CON_RESULT_CODE_PROCEDURE_ERROR
+        '"エラー: 現在アクセスが集中しているか、処理に時間がかかっている可能性があります。<br>大変申し訳ありませんが、 しばらく時間をあけてから再度実行してください。<br>※検索条件がある場合は項目を絞り込んでから再度実行してください。"
+        xMessage = MSG_ERR001
+    Case P_CON_RESULT_CODE_PROCEDURE_UPDATE_ERROR
+        '"エラー: 他ユーザからの更新があったため出力できませんでした。<br>再度検索実行をお試しください。"
+        xMessage = "他ユーザからの更新があったため出力できませんでした。<br>再度検索実行をお試しください。"
     Case G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
         '"処理がタイムアウトになりました。<br>時間をおいて再度実行してください。"
         xMessage = MSG_ERR001

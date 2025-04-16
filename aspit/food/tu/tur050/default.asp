@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 24.11.15 default.asp -->
+<!-- Rev 25.2.3 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -24,6 +24,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 24.6.13  V2A9-1000 調整伝票における科目CD、部門CD指定の件（s-1308） by 山下
 '*              : Rev 24.9.19 V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1332） by 白水
 '*              : Rev 24.11.15 V2A9-1056 売掛照合と買掛照合のPHP化対応（s-1333） by 高柳
+'*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tur050/include_default.asp"-->

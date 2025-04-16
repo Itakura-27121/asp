@@ -4,6 +4,7 @@
 '*  機能概要    : アクションログ関連関数
 '*  備考        :
 '*  更新履歴    : Rev 13.12.23 新規作成 by 田坂
+'*              : Rev 24.03.06 V2A9-1207 部門違い発注データの再発生 (help-13428) by 廣瀬
 '************************************************************************
 
 '************************************************************************
@@ -32,6 +33,7 @@ End Sub
 '*  機能概要    : アクションログ出力(検索開始)
 '*  引数        : vSearchKubun     ：検索区分
 '*              : vHyojiKensu      ：表示件数
+'*              : vBumonCd         ：部門CD
 '*              : vHatchuBunruiCD  ：発注分類CD
 '*              : vShiiresakiCD    ：仕入先CD
 '*              : vHaisoPatternCD  ：配送パターンCD
@@ -44,9 +46,11 @@ End Sub
 '*              : vSyokuzaiMeisho  ：食材名称
 '*  備考        : 
 '*  更新履歴    : Rev 13.12.23 新規作成 by 田坂
+'*              : Rev 24.03.06 V2A9-1207 部門違い発注データの再発生 (help-13428) by 廣瀬
 '************************************************************************
 Sub asPutUserActionLog_Search_Start(ByVal vSearchKubun _
                                    ,ByVal vHyojiKensu _
+                                   ,ByVal vBumonCd _
                                    ,ByVal vHatchuBunruiCD _
                                    ,ByVal vShiiresakiCD _
                                    ,ByVal vHaisoPatternCD _
@@ -64,6 +68,7 @@ Sub asPutUserActionLog_Search_Start(ByVal vSearchKubun _
         Call asPutUserActionLog("□発注入力済検索処理開始")
     End Select
     Call asPutUserActionLog("  [表示件数]      ：" & vHyojiKensu)
+    Call asPutUserActionLog("  [部門CD]        ：" & vBumonCd)
     Call asPutUserActionLog("  [発注分類]      ：" & vHatchuBunruiCD)
     Call asPutUserActionLog("  [仕入先CD]      ：" & vShiiresakiCD)
     Call asPutUserActionLog("  [配送パターンCD]：" & vHaisoPatternCD)
