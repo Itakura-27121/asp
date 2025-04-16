@@ -13,6 +13,7 @@ Sub asCreateJavascriptHtml_Kensaku()
 '*              : Rev 14.8.27  店舗別食材取扱終了設定の画面遷移追加 by 吉村
 '*              : Rev 16.2.22  No.15_015 食材ステータス管理 画面遷移制御追加 by 末永
 '*              : Rev 23.4.12  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
+'*              : Rev 25.4.11  V2A9-1105 スマートフォン・タブレット端末のAndroid14対応（s-1366 by メーダーヴィ
 '************************************************************************
 
 	'--------------------------------------------------
@@ -537,11 +538,21 @@ function asChangeJoken(vFlg) {
                 $("#idSearch_Glass").attr( "disabled", "disabled" ); 
                 $("#idSearch_Label").attr( "disabled", "disabled" ); 
                 $("#idTenpoSelector").val("0");
+                <% If apstrComType = CON_SIIRE Then %>
+                    $("#idTenpoSearch_Shiiresaki").removeClass('TenpoSearchAreaOpener_Shiiresaki');
+                <% Else %>
+                     $("#idTenpoSearch").removeClass('TenpoSearchAreaOpener');
+                <% End If %>                
             }else{
                 $("#idTenpoSelector").removeAttr( "disabled" ); 
                 $("#idSearch_Glass").removeAttr( "disabled" ); 
                 $("#idSearch_Label").removeAttr( "disabled" );  
-                $("#idTenpoSelector").val("0");           	
+                $("#idTenpoSelector").val("0");  
+                <% If apstrComType = CON_SIIRE Then %>
+                    $("#idTenpoSearch_Shiiresaki").addClass('TenpoSearchAreaOpener_Shiiresaki');
+                <% Else %>
+                     $("#idTenpoSearch").addClass('TenpoSearchAreaOpener');
+                <% End If %> 
             }
             break;
    } 
