@@ -19,6 +19,7 @@
 '*              : 2010/04/22 Rev 10.4.22 SVF化、FCE･FCR･SVR対応  by Tanaka
 '*              : 2011/04/26 Rev 11.4.26 金額赤字表示機能追加 by 神田
 '*              : Rev 21.12.10 No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No6 by 吉村
+'*              : Rev 25.04.16 help-13655 損益計算書（店舗別）が出力されない by 高柳
 '************************************************************************
 
 Response.Buffer = TRUE 
@@ -386,6 +387,7 @@ function afSetZaikoSQL()
 '*  戻り値　　: 
 '*  備考　　　:
 '*  更新履歴　: 2000/12/26 Ver 001 版数を001とする  by 宮城
+'*            : Rev 25.04.16 help-13655 損益計算書（店舗別）が出力されない by 高柳
 '************************************************************************
 Dim apstrField
 Dim apstrFieldSec
@@ -461,6 +463,7 @@ Dim apstrZaikoYM
 '	agstrZaikoSQL = agstrZaikoSQL & " and G_在庫履歴F.企業CD = " & agintKigyoCd 
 	'通常
 	IF right(session("ProcId"),1) = "0" THEN
+		agstrZaikoSQL = agstrZaikoSQL & "   AND G_在庫履歴F.企業CD = " & agintKigyoCd 
 		agstrZaikoSQL = agstrZaikoSQL & "   AND G_在庫履歴F.店舗CD IN "
 		agstrZaikoSQL = agstrZaikoSQL & "       (" & agstrTenpoData & ")"		
 	ELSE
@@ -498,6 +501,7 @@ Dim apstrZaikoYM
 '	agstrZaikoRuiSQL = agstrZaikoRuiSQL & " and G_在庫履歴F.企業CD = " & agintKigyoCd 
 	'通常
 	IF right(session("ProcId"),1) = "0" THEN
+		agstrZaikoRuiSQL = agstrZaikoRuiSQL & "   AND G_在庫履歴F.企業CD = " & agintKigyoCd
 		agstrZaikoRuiSQL = agstrZaikoRuiSQL & "   AND G_在庫履歴F.店舗CD IN "
 		agstrZaikoRuiSQL = agstrZaikoRuiSQL & "       (" & agstrTenpoData & ")"		
 	ELSE
@@ -536,6 +540,7 @@ Dim apstrZaikoYM
 '		apstrSQLThr = apstrSQLThr & " and G_在庫履歴F.企業CD = " & agintKigyoCd 
 	'通常
 	IF right(session("ProcId"),1) = "0" THEN
+		apstrSQLThr = apstrSQLThr & "   AND G_在庫履歴F.企業CD = " & agintKigyoCd
 		apstrSQLThr = apstrSQLThr & "   AND G_在庫履歴F.店舗CD IN "
 		apstrSQLThr = apstrSQLThr & "       (" & agstrTenpoData & ")"		
 	ELSE
@@ -594,6 +599,7 @@ Dim apstrZaikoYM
 '			apstrSQLSec = apstrSQLSec & " and G_在庫F.企業CD = " & agintKigyoCd 
 			'通常
 			IF right(session("ProcId"),1) = "0" THEN
+				apstrSQLSec = apstrSQLSec & "   AND G_在庫F.企業CD = " & agintKigyoCd 
 				apstrSQLSec = apstrSQLSec & "   AND G_在庫F.店舗CD IN "
 				apstrSQLSec = apstrSQLSec & "       (" & agstrTenpoData & ")"		
 			ELSE
