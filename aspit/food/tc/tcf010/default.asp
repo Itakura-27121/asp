@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 23.2.28 default.asp -->
+<!-- Rev 25.4.16 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -13,6 +13,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 21.12.7  No.247 ASPIT発注買掛・勤怠・シフト機能のマルチブラウザ対応（優先度：高）（s-1114）・No21 by 吉村
 '*              : Rev 22.1.17  No.268 生産計画発注リスト出力条件の追加 by 鈴木
 '*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
+'*              : Rev 25.4.16  V2A9-1105 スマートフォン・タブレット端末のAndroid14対応（s-1366）by 川﨑
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tcf010/include_default.asp"-->
