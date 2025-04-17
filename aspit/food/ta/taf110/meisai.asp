@@ -2882,9 +2882,9 @@ If apintTicketMstFlg = 0 Then%>
 		<td nowrap class="cell_header cell_center" width="130px">金額</td>
     <%
     Else 'SmartPhone%>
-        <td nowrap class="cell_header cell_left" width="39%">チケット名称</td>
-		<td nowrap class="cell_header cell_center" width="28%">回数</td>
-		<td nowrap class="cell_header cell_center" width="38%">金額</td>
+        <td nowrap class="cell_header cell_left" >チケット名称</td>
+		<td nowrap class="cell_header cell_center" width="25%">回数</td>
+		<td nowrap class="cell_header cell_center" width="35%">金額</td>
     <%End If%>
 	</tr>
 <%
