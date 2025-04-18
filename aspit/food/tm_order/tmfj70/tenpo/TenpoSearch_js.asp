@@ -6,6 +6,7 @@
 '*  機能概要        : 店舗検索レイヤー共通Javascript処理
 '*  備考            : common_t\selectbox_param\tenpo配下から利用
 '*  更新履歴        : Rev 15.1.6 新規作成 by 藤本
+'*                  : Rev 25.4.11  V2A9-1105 スマートフォン・タブレット端末のAndroid14対応（s-1366 by メーダーヴィ
 '************************************************************************
 
 Sub asIncludeTenpoSearchHeader_Param(ByVal vblnIsSecond, ByVal vblnDebugMode)
@@ -18,7 +19,7 @@ Sub asIncludeTenpoSearchHeader_Param(ByVal vblnIsSecond, ByVal vblnDebugMode)
 '*  更新履歴    : Rev 15.1.6 新規作成 by 藤本
 '************************************************************************
 '■定数（Ajaxタイムアウト(msec)）
-Const X_CON_AJAX_TIMEOUT = 10000
+Const X_CON_AJAX_TIMEOUT = 60000
 
 '■変数（HTMLのID）
 Dim xSecond
