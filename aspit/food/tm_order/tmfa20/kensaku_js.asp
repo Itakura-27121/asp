@@ -538,6 +538,7 @@ function asChangeJoken(vFlg) {
                 $("#idSearch_Glass").attr( "disabled", "disabled" ); 
                 $("#idSearch_Label").attr( "disabled", "disabled" ); 
                 $("#idTenpoSelector").val("0");
+                document.getElementById('idSearch_Glass').style.visibility = 'hidden';
                 <% If apstrComType = CON_SIIRE Then %>
                     $("#idTenpoSearch_Shiiresaki").removeClass('TenpoSearchAreaOpener_Shiiresaki');
                 <% Else %>
@@ -548,6 +549,7 @@ function asChangeJoken(vFlg) {
                 $("#idSearch_Glass").removeAttr( "disabled" ); 
                 $("#idSearch_Label").removeAttr( "disabled" );  
                 $("#idTenpoSelector").val("0");  
+                document.getElementById('idSearch_Glass').style.visibility = 'visible';
                 <% If apstrComType = CON_SIIRE Then %>
                     $("#idTenpoSearch_Shiiresaki").addClass('TenpoSearchAreaOpener_Shiiresaki');
                 <% Else %>
