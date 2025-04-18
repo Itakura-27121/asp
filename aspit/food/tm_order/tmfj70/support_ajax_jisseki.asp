@@ -29,6 +29,7 @@ Response.Charset = "Shift_JIS"
 '*  備考        : tmfi50をもとに新規作成 (tmfj70が標準。tmfi50はアメイズ専用)
 '*  更新履歴    : Rev 15.1.6 新規作成  by 藤本
 '*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
+'*              : Rev 25.4.11  V2A9-1105 スマートフォン・タブレット端末のAndroid14対応（s-1366 by メーダーヴィ
 '************************************************************************
 	'■変数宣言
 	Dim apintResultCode				'結果コード
@@ -2174,7 +2175,7 @@ Sub asCreateHtml_MeisaiSearch()
         ※入力内容を確認し、『更新』ボタンを押下してください。
     </div>
     <br /> 
-	<div class="divKensakuJyoken" style="width:900px;margin : 5px;">
+	<div class="divKensakuJyoken" style="width:950px;margin : 5px;">
 		<table>
 		<tr>
 			<td width="150px">設定店舗名</td>
