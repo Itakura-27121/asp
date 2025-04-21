@@ -807,7 +807,7 @@ Dim xintShokuchiToriatukaiKubun
                 <div class="sample-container">
                 <%If CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI Then %>
                     <div class="sample-SettingKengenKubun"></div>
-                    仕入先に設定権限がある項目です
+                    <span>仕入先に設定権限がある項目です</span>
                 <%End If%>
                 </div>
                 <div>
@@ -945,13 +945,13 @@ Dim xintShokuchiToriatukaiKubun
     <table width="100%" id="tbl_Torihiki" class="tbl_radius tbl_shadow tbl_border tbl_Tab nodisp" style="width: 100%; table-layout: fixed;">
         <tr>
             <td class="cell_header" style="width: 25%;">
-                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_SetteiKengenKubun')">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TMFD90_SetteiKengenKubun')">
                     特定項目設定権限区分
                 </span>
             </td>
             <td class="cell_field" nowrap style="width: 75%;">
-                <%If apstrComType = 1 Or (apstrComType = 3 And CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) then%>
-                <% '管理者ログオンまたは企業ログオンかつ、特定項目設定権限区分が1の場合、ラジオボタン表示%>
+                <%If apstrComType = 1 Or CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO then%>
+                <% '管理者ログオンまたは特定項目設定権限区分が1(企業)の場合、ラジオボタン表示%>
                 <label for="intSetteiKengenKubunKigyo<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>">
                     <input type="radio" name="intSetteiKengenKubun"
                         id="intSetteiKengenKubunKigyo<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>"
@@ -971,6 +971,7 @@ Dim xintShokuchiToriatukaiKubun
                     <% Else %>仕入先
                     <% End If %>
                 <%end if %>
+                <input id="intSetteiKengenKubun_BeforeChange" type="hidden" name="intSetteiKengenKubun_BeforeChange" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>" />
             </td>
         </tr>
         <tr>
@@ -1983,6 +1984,8 @@ Dim xintShokuchiToriatukaiKubun
                             </span>
                         </td>
                         <td class="cell_field" colspan="3" nowrap>
+                            <%If CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO Then%>
+                            <%' 特定項目設定権限区分が企業の場合、ラジオボタンを表示 '%>
                             <label for="lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOTHING) %>">
                                 <input type="radio" name="lngTekikakuSeikyushoJigyoshaNumberOutputKubun"
                                     id="lngTekikakuSeikyushoJigyoshaNumberOutputKubun<% cwStr(G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOTHING) %>"
@@ -2011,6 +2014,16 @@ Dim xintShokuchiToriatukaiKubun
                                     <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN,0), G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOHIN_MEISAISHO)) %>
                                     />納品明細書に出力
                             </label>
+                            <%Else%>
+                            <%' 特定項目設定権限区分が仕入先の場合、ラベル表示 '%>
+                            <input id="lngTekikakuSeikyushoJigyoshaNumberOutputKubun" type="hidden" name="lngTekikakuSeikyushoJigyoshaNumberOutputKubun" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN, 0)) %>" />
+                                <%Select Case CDbl(aparrRecordTbl_Setting(P_CON_COL_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN, 0)) %>
+                                <%Case G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOTHING %><div>出力しない</div>
+                                <%Case G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SEIKYUSHO %><div>請求書に出力</div>
+                                <%Case G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_SHIHARAI_TUCHISHO %><div>支払通知書に出力</div>
+                                <%Case G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOHIN_MEISAISHO %><div>納品明細書に出力</div>
+                                <%End Select %>
+                            <%End If%>
                         </td>
                     </tr>
                     <tr>

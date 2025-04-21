@@ -192,6 +192,7 @@ Dim apintNewDenpyoInsertKubun               'V‹K“`•[“o˜^§Œä‹æ•ª
 Dim apintZandakaKanri                       'c‚ŠÇ—
 Dim apintKamokuHininKubun                   '‰È–Úˆá‚¢“`•[“o˜^”Û”F‹æ•ª
 Dim aplngKenpinControlKubun                 'ŒŸ•i§Œä‹æ•ª
+Dim apintSetteiKengenKubun_BeforeChange     '“Á’è€–Úİ’èŒ ŒÀ‹æ•ªi•ÏXŠm”F—pj
 
 Dim apstrTekikakuSeikyuStartDate            '“KŠi¿‹‘ŠJn“ú
 
