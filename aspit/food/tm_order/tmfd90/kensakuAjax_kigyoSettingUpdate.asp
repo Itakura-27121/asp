@@ -19,6 +19,7 @@ Response.Clear()
 '*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '*              : Rev 24.12.13 V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by メーダーヴィ
 '*              : Rev 25.2.19 V2A9-1126 請求書システムのFC対応(営業所出力パターン追加)（s-1376） by 戸田
+'*              : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
 '************************************************************************
 
     '--------------------------------------------------------
@@ -40,6 +41,7 @@ Response.Clear()
     apblnEigyoshoInfoTempUpdateFlg      = apRequestDataMap.GetBool("lngEigyoshoInfoTempUpdateFlg")
     apblnEigyoshoTempUpdateFlg          = apRequestDataMap.GetBool("lngEigyoshoTempUpdateFlg")
     apblnJishaKanriCodeTempUpdateFlg    = apRequestDataMap.GetBool("lngJishaKanriCodeTempUpdateFlg")
+    apstrKigyoName_Mail                 = apRequestDataMap.GetStr("strKigyoName_Mail")
 
     ' 取引設定情報タブPOST値
     aplngKigyoJidoSyukkaKbn                 = apRequestDataMap.GetLng("idJidoSyukkaKbn", P_CON_KIGYO_SETTING_DATA_VALUE_JIDO_SYUKKA_NON)
@@ -63,6 +65,8 @@ Response.Clear()
     apstrSeikyuSystemSyutsuryokuKubun       = apRequestDataMap.GetStr("strSeikyuSystemSyutsuryokuKubun")
     apintShohizeiHasuShoriKubun             = apRequestDataMap.GetInt("selShohizeiHasuShoriKubun",P_CON_HASU_SHORIKUBUN_KIRISUTE)
     apintJishaKanriCodeUseKubun             = apRequestDataMap.GetInt("idJishaKanriCodeUseKbn",P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)
+    aplngInvoiceRegistrationNumberOutputKubun = apRequestDataMap.GetLng("lngTekikakuSeikyushoJigyoshaNumberOutputKubun",G_CON_INVOICE_REGISTRATION_NUMBER_OUTPUT_KUBUN_NOTHING)
+    apintSetteiKengenKubun_BeforeChange     = apRequestDataMap.GetInt("intSetteiKengenKubun_BeforeChange",P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO)
 
     ' 請求先情報タブPOST値
     aplngKigyoSakiNameDisplayKbn            = apRequestDataMap.GetLng("idSakiNameDisplayKbn", P_CON_KIGYO_SETTING_DATA_VALUE_KBN_OFF)
@@ -233,6 +237,7 @@ Function afMainTransLogic()
 '*  備考        : 
 '*  更新履歴    : Rev 17.3.23 No.16_074 取引設定マスタの改修  新規作成 by 益田
 '*              : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'*              : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
 '************************************************************************
 
     afMainTransLogic = False
@@ -347,6 +352,15 @@ Function afMainTransLogic()
        If Not afUpdateToSeikyuDB_SeikyuHakkkoKobetsuSettei() Then
            Exit Function
        End If
+
+    '-------------------------------------------------------------
+    ' L_ﾒｰﾙF 登録 （特定項目設定権限区分が変更された場合のみ）
+    '-------------------------------------------------------------
+    If apintSetteiKengenKubun_BeforeChange <> apintSetteiKengenKubun Then
+        If Not afInsertTable_Mail() Then
+            Exit Function
+        End If
+    End If
 
     aplngResultCode = G_CON_RESULT_CODE_SUCCESSFUL
     
@@ -485,6 +499,7 @@ Function afUpdateTable_KigyoShiiresaki()
 '*  戻り値      : True:正常時、False:異常時
 '*  備考        :
 '*  更新履歴    : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
+'*             : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -506,10 +521,14 @@ Function afUpdateTable_KigyoShiiresaki()
     Call xParameterList.AddNumeric(apintShohizeiKeisanKubun, 1, 0)          '消費税計算区分   , numeric(1, 0)
     xSql = xSql & ",[消費税端数処理区分] = ?  "
     Call xParameterList.AddNumeric(apintShohizeiHasuShoriKubun, 1, 0)       '消費税端数端数処理区分 , numeric(1, 0)
+    If apintSetteiKengenKubun = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI Then
+        xSql = xSql & ",[適格請求書発行事業者登録番号出力区分] = ?  "
+        Call xParameterList.AddNumeric(aplngInvoiceRegistrationNumberOutputKubun, 1, 0)       '適格請求書発行事業者登録番号出力区分 , numeric(1, 0)
+    End If
     xSql = xSql & ",[請求システム出力区分] = ? "
     Call xParameterList.AddVarchar(apstrSeikyuSystemSyutsuryokuKubun, 1)    '請求システム出力区分 , varchar(1)
-    xSql = xSql & ",[請求出力計算設定権限区分] = ? "
-    Call xParameterList.AddNumeric(apintSetteiKengenKubun, 1, 0)            '請求出力計算設定権限区分 , numeric(1,0)
+    xSql = xSql & ",[特定項目設定権限区分] = ? "
+    Call xParameterList.AddNumeric(apintSetteiKengenKubun, 1, 0)            '特定項目設定権限区分 , numeric(1,0)
     xSql = xSql & ",[ﾕｰｻﾞID] = ?  "
     Call xParameterList.AddVarchar(apstrLogonUserId,8)                      'ﾕｰｻﾞID           , varchar(8)
     xSql = xSql & ",[更新日付] = ? "
@@ -1644,6 +1663,108 @@ Function afDeleteJishaKanriCode()
 
     afDeleteJishaKanriCode = True
 
+End Function
+
+Function afInsertTable_Mail()
+'************************************************************************
+'*  関数名      : Function afInsertTable_Mail
+'*  機能概要    : L_ﾒｰﾙFの登録
+'*  引数        : 無し
+'*  戻り値      : True:正常時、False:異常時
+'*  備考        :
+'*  更新履歴　　: Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xDBResult
+    Dim xIdx
+    Dim xMessageTbl(2)
+    Dim xResultData
+    Dim xResultCode
+
+    Set xParameterList = New ParameterList
+    xParameterList.Clear()
+
+    afInsertTable_Mail = False	
+
+    'SQL文
+    xSql = ""
+    xSql = xSql & " SELECT [ﾒｰﾙｱﾄﾞﾚｽ]"
+    xSql = xSql & " FROM [M_お客様更新情報送信先]"
+    
+    xResultCode = cfSelectFirstData_CPT(xSql, xParameterList, xResultData, "afGetKigyoShiiresakiInfoList(kensakuAjax_registLayer.asp)", agstrLogName, agblnDebugMode)
+    Select Case xResultCode
+    Case SQL_SUCCESS
+        If xResultData = "" Then 
+            Exit Function
+        End If
+    Case SQL_DATA_NONE
+        Exit Function
+    Case Else
+        'SQL_NG
+        aplngResultCode = cfIIf(cfSystemRetryPossible(xResultCode), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Exit Function
+    End Select
+	
+    'メッセージ内容
+	xMessageTbl(0) = "【ASPIT】お客様情報更新のお知らせ"
+	xMessageTbl(1) = "以下企業仕入先間で特定項目設定権限区分が変更されました。"
+    If apintSetteiKengenKubun_BeforeChange < apintSetteiKengenKubun Then
+        '企業 → 仕入先へ変更した場合
+        xMessageTbl(2) = "設定権限：企業  " & apstrKigyoName_mail & "（" & aplngSelectedKigyoCode & "） → 仕入先  " & Session("wk_ComName") & "（" & aplngLogonShiiresakiCd & "）"
+    Else
+        '仕入先 → 企業へ変更した場合
+        xMessageTbl(2) = "設定権限：仕入先  " & Session("wk_ComName") & "（" & aplngLogonShiiresakiCd & "） → 企業  " & apstrKigyoName_mail & "（" & aplngSelectedKigyoCode & "）"
+    End If
+	
+
+    Set xParameterList = New ParameterList
+    xParameterList.Clear()
+
+    '--------------------------------------------------------
+    ' L_ﾒｰﾙFのINSERT
+    '--------------------------------------------------------
+    xSql = ""
+	For xIdx = 0 To 2
+		xSql = xSql & " INSERT INTO [L_ﾒｰﾙF] ("
+		xSql = xSql & " [ﾒｰﾙｱﾄﾞﾚｽ]"
+		xSql = xSql & ",[ProgramID]"
+		xSql = xSql & ",[ﾌｧｲﾙ名]"
+		xSql = xSql & ",[行番号]"
+		xSql = xSql & ",[企業名]"
+		xSql = xSql & ",[ﾒｯｾｰｼﾞ]"
+		xSql = xSql & ") VALUES ("
+		xSql = xSql & " ?"
+		Call xParameterList.AddVarchar(xResultData,50)	'ﾒｰﾙｱﾄﾞﾚｽ…Varchar(50)
+		xSql = xSql & ",'tmfd90'"
+		xSql = xSql & ",''"
+		xSql = xSql & ",?"
+		If xIdx = 2 Then
+			Call xParameterList.AddNumeric(99999,5,0)		'行番号
+		Else
+			Call xParameterList.AddNumeric(xIdx,5,0)	'行番号
+		End If
+		xSql = xSql & ",?"
+		Call xParameterList.AddVarchar(Session("wk_ComName"),50)	'ログオン企業名…Varchar(50)
+		xSql = xSql & ",?"
+		Call xParameterList.AddVarchar(xMessageTbl(xIdx),2500)	'ﾒｯｾｰｼﾞ…Varchar(2500)
+		xSql = xSql & ")"
+    Next
+    'INSERT実行
+    Set xDBResult = cfExecuteSql(xSql, xParameterList, "afInsertTable_Mail(kensakuAjax_kigyoSettingUpdate.asp)")
+    If xDBResult.Code <> SQL_SUCCESS Then
+        Call csInsLog_Param(1,xSql,xParameterList,0)
+        aplngResultCode = cfIIf(xDBResult.IsSystemRetryPossible(), G_CON_RESULT_CODE_NG_RETRY_POSSIBLE, G_CON_RESULT_CODE_NG)
+        Set xParameterList = Nothing
+        Exit Function
+    End If
+    
+    Call csInsLog_Param(1,xSql,xParameterList,xDBResult.RecordCnt)
+
+    Set xParameterList = Nothing
+	
+	afInsertTable_Mail = True
+    
 End Function
 
 Sub asCreateJSON()

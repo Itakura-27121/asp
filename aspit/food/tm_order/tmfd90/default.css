@@ -4,6 +4,7 @@
 '*  備考　　　　: 
 '*              : Rev 24.02.21  V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285）by メーダーヴィ
 '*              : Rev 24.5.15   V2A9-470 仕入先自社管理コードの項目追加（s-1198）by 村山
+'*              : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
 '************************************************************************/
 
 
@@ -143,8 +144,38 @@ table.tbl_TabHead {
 #divKigyoSettingLayer_main table.tbl_Tab .cell_header {
     width: 30%;
 }
+
+#divKigyoSettingLayer_main table.tbl_Tab .cell_header2 {
+    width: 30%;
+}
+
 #frmKigyoSetting td.indent_left {
     padding-left: 20px;
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+}
+
+.sample-container {
+    display: flex;
+    align-items: center;
+    padding-top: 5px;
+}
+
+.sample-SettingKengenKubun {
+    background-color: #990000;
+    width: 50px;
+    height: 30px;
+}
+
+.hidden-SettingKengenText {
+    visibility: hidden;
+}
+
+.visible-SettingKengenText {
+    visibility: visible;
 }
 
 /*

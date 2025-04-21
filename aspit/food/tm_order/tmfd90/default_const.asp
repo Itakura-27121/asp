@@ -15,6 +15,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 24.5.31 V2A9-869 請求書システムのFC対応（s-1268） by 山下
 '*              : Rev 24.12.13 V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by メーダーヴィ
 '*              : Rev 25.2.19 V2A9-1126 請求書システムのFC対応(営業所出力パターン追加)（s-1376） by 戸田
+'*              : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
 '************************************************************************
 
 '【画面別固有情報のSpecificInfoオブジェクト】
@@ -272,7 +273,7 @@ Const P_CON_KIGYO_SETTING_DATA_INDEX_TAX_CALC_KBN = 21                      ' 消
 Const P_CON_KIGYO_SETTING_DATA_INDEX_TAX_KBN = 22                           ' 消費税区分
 Const P_CON_KIGYO_SETTING_DATA_INDEX_TAX_HASU_DIGIT = 23                    ' 消費税端数桁数
 Const P_CON_KIGYO_SETTING_DATA_INDEX_TAX_HASU_EXEC_KBN = 24                 ' 消費税端数処理区分
-Const P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN = 75                 ' 請求出力計算設定権限区分
+Const P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN = 75                 ' 特定項目設定権限区分
 Const P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYU_SYSTEM_SYUTSURYOKU_KBN = 76     ' 請求システム出力区分
 Const P_CON_KIGYO_SETTING_DATA_INDEX_JISHA_KANRI_CODE_USE_KUBUN = 77        ' 自社管理コード使用区分
 ' 請求先情報タブ
@@ -331,6 +332,7 @@ Const P_CON_KIGYO_SETTING_DATA_INDEX_TAX_KEISANHOUHOU_KUBUN = 72                
 Const P_CON_KIGYO_SETTING_DATA_INDEX_SEIKYUSYO_HAKKOU_ZIGYOSYA_NO_OUTPUT_KUBUN = 73 '適格請求書発行事業者登録番号出力区分
 '店舗毎単価使用区分
 Const P_CON_KIGYO_SETTING_DATA_INDEX_TENPOGOTO_TANKA_USE_KUBUN = 74 '店舗毎単価使用区分
+Const P_CON_COL_INVOICE_REGISTRATION_NUMBER                    = 78         '適格請求書発行事業者登録番号
 
 ' DBテーブル項目用定数
 ' 取引設定情報タブ
@@ -344,7 +346,7 @@ Const P_CON_KIGYO_SETTING_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_BASE_CONFORM = -1 '基
 Const P_CON_KIGYO_SETTING_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_KEIGEN = 0        '軽減税率
 Const P_CON_KIGYO_SETTING_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_HYOZYUN = 1       '標準税率
 
-'請求出力計算設定権限区分
+'特定項目設定権限区分
 Const P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO = 1       '企業
 Const P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI = 2  '仕入先
 

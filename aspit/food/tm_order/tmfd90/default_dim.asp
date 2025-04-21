@@ -13,6 +13,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 24.3.6 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '*              : Rev 24.5.15 V2A9-470 仕入先自社管理コードの項目追加（s-1198） by 村山
 '*              : Rev 24.5.31 V2A9-869 請求書システムのFC対応（s-1268） by 山下
+'*              : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
 '************************************************************************
 
 '【デバッグモードフラグ】※food/common/const.aspで定義
@@ -128,6 +129,9 @@ Dim apintShohizeiKeisanKubun
 Dim apstrSeikyuSystemSyutsuryokuKubun
 Dim apintShohizeiHasuShoriKubun
 Dim apintJishaKanriCodeUseKubun
+Dim aplngInvoiceRegistrationNumberOutputKubun
+Dim apintSetteiKengenKubun_BeforeChange
+Dim apstrKigyoName_mail
 
 ' 請求先情報タブPOST値
 Dim aplngKigyoSakiNameDisplayKbn
