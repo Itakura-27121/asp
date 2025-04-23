@@ -9,7 +9,7 @@ Response.Charset = "Shift_JIS"
 '************************************************************************
 '■定数宣言
 Const P_CON_LOG_NAME = "tbf010"
-Const P_CON_CSS_PATH = "../tbf010/tbf010.css?201201170943"
+Const P_CON_CSS_PATH = "../tbf010/tbf010.css?202504231543"
 
 '■変数宣言
 Dim apblnShowActionBtn		'検索実行ボタン・新規登録ボタン表示可否
