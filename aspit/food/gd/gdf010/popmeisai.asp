@@ -934,29 +934,29 @@ function afInputCheck()
 		if (afChkNum(frmPopKakunin.txtNShoKoteiKin,'商品数課金単価',99999)==false){return false};	//商品数課金単価チェック
 		frmPopKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmPopKakunin.txtNShoKoteiKin.value)  
 		if (afChkNum(frmPopKakunin.txtGShoJishaRiyoryo,'現自社管理食材数利用料',99999)==false){return false};	//現自社管理食材数利用料チェック
-		frmPopKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmPopKakunin.txtGShoJishaRiyoryo.value)
+		frmPopKakunin.hidGShoJishaRiyoryo.value=cfChgStrToNum(frmPopKakunin.txtGShoJishaRiyoryo.value)
 		if (afChkNum(frmPopKakunin.txtNShoJishaRiyoryo,'新自社管理食材数利用料',99999)==false){return false};	//新自社管理食材数利用料チェック
-		frmPopKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmPopKakunin.txtNShoJishaRiyoryo.value)
+		frmPopKakunin.hidNShoJishaRiyoryo.value=cfChgStrToNum(frmPopKakunin.txtNShoJishaRiyoryo.value)
 		if (afChkNum(frmPopKakunin.txtGShoJishaKakinTanka,'現自社管理食材数課金単価',99999)==false){return false};	//現自社管理食材数課金単価チェック
-		frmPopKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmPopKakunin.txtGShoJishaKakinTanka.value)
+		frmPopKakunin.hidGShoJishaKakinTanka.value=cfChgStrToNum(frmPopKakunin.txtGShoJishaKakinTanka.value)
 		if (afChkNum(frmPopKakunin.txtNShoJishaKakinTanka,'新自社管理食材数課金単価',99999)==false){return false};	//新自社管理食材数課金単価チェック
-		frmPopKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmPopKakunin.txtNShoJishaKakinTanka.value)
+		frmPopKakunin.hidNShoJishaKakinTanka.value=cfChgStrToNum(frmPopKakunin.txtNShoJishaKakinTanka.value)
 		if (afChkNum(frmPopKakunin.txtGShoJishaJogenKingaku,'現自社管理食材数上限金額',99999)==false){return false};	//現自社管理食材数上限金額チェック
-		frmPopKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmPopKakunin.txtGShoJishaJogenKingaku.value)
+		frmPopKakunin.hidGShoJishaJogenKingaku.value=cfChgStrToNum(frmPopKakunin.txtGShoJishaJogenKingaku.value)
 		if (afChkNum(frmPopKakunin.txtNShoJishaJogenKingaku,'新自社管理食材数上限金額',99999)==false){return false};	//新自社管理食材数上限金額チェック
-		frmPopKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmPopKakunin.txtNShoJishaJogenKingaku.value)
+		frmPopKakunin.hidNShoJishaJogenKingaku.value=cfChgStrToNum(frmPopKakunin.txtNShoJishaJogenKingaku.value)
 		if (afChkNum(frmPopKakunin.txtGShoKanrenRiyoryo,'現関連付け商品数利用料',99999)==false){return false};	//現関連付け商品数利用料チェック
-		frmPopKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmPopKakunin.txtGShoKanrenRiyoryo.value)
+		frmPopKakunin.hidGShoKanrenRiyoryo.value=cfChgStrToNum(frmPopKakunin.txtGShoKanrenRiyoryo.value)
 		if (afChkNum(frmPopKakunin.txtNShoKanrenRiyoryo,'新関連付け商品数利用料',99999)==false){return false};	//新関連付け商品数利用料チェック
-		frmPopKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmPopKakunin.txtNShoKanrenRiyoryo.value)
+		frmPopKakunin.hidNShoKanrenRiyoryo.value=cfChgStrToNum(frmPopKakunin.txtNShoKanrenRiyoryo.value)
 		if (afChkNum(frmPopKakunin.txtGShoKanrenKakinTanka,'現関連付け商品数課金単価',99999)==false){return false};	//現関連付け商品数課金単価チェック
-		frmPopKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmPopKakunin.txtGShoKanrenKakinTanka.value)
+		frmPopKakunin.hidGShoKanrenKakinTanka.value=cfChgStrToNum(frmPopKakunin.txtGShoKanrenKakinTanka.value)
 		if (afChkNum(frmPopKakunin.txtNShoKanrenKakinTanka,'新関連付け商品数課金単価',99999)==false){return false};	//新関連付け商品数課金単価チェック
-		frmPopKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmPopKakunin.txtNShoKanrenKakinTanka.value)
+		frmPopKakunin.hidNShoKanrenKakinTanka.value=cfChgStrToNum(frmPopKakunin.txtNShoKanrenKakinTanka.value)
 		if (afChkNum(frmPopKakunin.txtGShoKanrenJogenKingaku,'現関連付け商品数上限金額',99999)==false){return false};	//現関連付け商品数上限金額チェック
-		frmPopKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmPopKakunin.txtGShoKanrenJogenKingaku.value)
+		frmPopKakunin.hidGShoKanrenJogenKingaku.value=cfChgStrToNum(frmPopKakunin.txtGShoKanrenJogenKingaku.value)
 		if (afChkNum(frmPopKakunin.txtNShoKanrenJogenKingaku,'新関連付け商品数上限金額',99999)==false){return false};	//新関連付け商品数上限金額チェック
-		frmPopKakunin.hidNShoKoteiKin.value=cfChgStrToNum(frmPopKakunin.txtNShoKanrenJogenKingaku.value)
+		frmPopKakunin.hidNShoKanrenJogenKingaku.value=cfChgStrToNum(frmPopKakunin.txtNShoKanrenJogenKingaku.value)
 		//自社管理食材数上限金額・関連付け商品数上限金額桁数チェック
 		if (!afChkJishaKanrenJogen(frmPopKakunin.txtGShoJishaJogenKingaku.value, frmPopKakunin.txtGShoJishaJogenKingaku)){
 			return false;
@@ -3989,12 +3989,14 @@ Dim apintAspitInfoFlg
 			xStr = xStr & "	新商品数課金単価,"
 			xStr = xStr & "	現商品固定金額,"
 			xStr = xStr & "	新商品固定金額,"
+			xStr = xStr & "	現新料金体系ﾌﾗｸﾞ,"
 			xStr = xStr & "	現自社管理食材数利用料,"
 			xStr = xStr & "	現自社管理食材数課金単価,"
 			xStr = xStr & "	現自社管理食材数上限金額,"
 			xStr = xStr & "	現関連付け商品数利用料,"
 			xStr = xStr & "	現関連付け商品数課金単価,"
 			xStr = xStr & "	現関連付け商品数上限金額,"
+			xStr = xStr & "	新新料金体系ﾌﾗｸﾞ,"
 			xStr = xStr & "	新自社管理食材数利用料,"
 			xStr = xStr & "	新自社管理食材数課金単価,"
 			xStr = xStr & "	新自社管理食材数上限金額,"
@@ -4098,12 +4100,22 @@ Dim apintAspitInfoFlg
 			xStr = xStr & cfSetZero(Request("hidNShosuTanka")) & ","
 			xStr = xStr & cfSetZero(Request("hidGShoKoteiKin")) & ","
 			xStr = xStr & cfSetZero(Request("hidNShoKoteiKin")) & ","
+			If Request("chkGShoNewRyokin") = "" Then
+			    xStr = xStr & "0,"
+			Else
+			    xStr = xStr & Request("chkGShoNewRyokin") & ","
+			End If
 			xStr = xStr & cfSetZero(Request("hidGShoJishaRiyoryo")) & ","
 			xStr = xStr & cfSetZero(Request("hidGShoJishaKakinTanka")) & ","
 			xStr = xStr & cfSetZero(Request("hidGShoJishaJogenKingaku")) & ","
 			xStr = xStr & cfSetZero(Request("hidGShoKanrenRiyoryo")) & ","
 			xStr = xStr & cfSetZero(Request("hidGShoKanrenKakinTanka")) & ","
 			xStr = xStr & cfSetZero(Request("hidGShoKanrenJogenKingaku")) & ","
+			If Request("chkNShoNewRyokin") = "" Then
+			    xStr = xStr & "0,"
+			Else
+			    xStr = xStr & Request("chkNShoNewRyokin") & ","
+			End If
 			xStr = xStr & cfSetZero(Request("hidNShoJishaRiyoryo")) & ","
 			xStr = xStr & cfSetZero(Request("hidNShoJishaKakinTanka")) & ","
 			xStr = xStr & cfSetZero(Request("hidNShoJishaJogenKingaku")) & ","
