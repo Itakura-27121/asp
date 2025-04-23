@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 23.4.12 -->
+<!-- Rev 25.4.11 -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -18,6 +18,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 18.10.18 No.18_049 タイムアウト・内部エラー改善(s-894) by 松尾み
 '*              : Rev 19.11.7  No.19_035  ios12,android9対応(s-978) by 川浪
 '*              : Rev 23.4.12  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
+'*              : Rev 25.4.11  V2A9-1105 スマートフォン・タブレット端末のAndroid14対応（s-1366 by メーダーヴィ
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../../../food/common_t/include_core.asp"-->

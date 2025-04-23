@@ -10,6 +10,7 @@ Sub asCreateHtml_Kensaku()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 13.10.15 新規作成 by 原田
+'*              : Rev 25.4.11  V2A9-1105 スマートフォン・タブレット端末のAndroid14対応（s-1366 by メーダーヴィ
 '************************************************************************
 	Dim xIdx
 	Dim apstrYear
@@ -222,9 +223,9 @@ Sub asCreateHtml_Kensaku()
         </td>
 
 	    <% If apstrComType = CON_SIIRE Then %>
-            <td class="cell_header_search TenpoSearchAreaOpener_Shiiresaki" nowrap>
+            <td id="idTenpoSearch_Shiiresaki" class="cell_header_search" nowrap>
         <% Else %>
-            <td class="cell_header_search TenpoSearchAreaOpener" nowrap>
+            <td id="idTenpoSearch" class="cell_header_search" nowrap>
 	    <% End If %>
 	    
 			<label id="idSearch_Label">店舗</label>
