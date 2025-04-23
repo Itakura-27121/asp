@@ -1379,7 +1379,7 @@ function afChkJishaKanrenJogen(xJogenKingaku, elem){
 //自社管理食材数・関連付け商品数項目の整合性チェック
 function afChkJishaKanren(xRiyoryo, xKakinTanka, xJogenKingaku, elem){
     if (cfChgStrToNum(xRiyoryo) > 0 && (cfChgStrToNum(xKakinTanka) > 0 || cfChgStrToNum(xJogenKingaku) > 0)){
-        alert('利用料と課金単価・上限金額は併用できません。');
+        alert('固定金額と課金単価・上限金額は併用できません。');
         elem.focus();
         return false;
     }
@@ -3834,7 +3834,7 @@ function asWebSeikyuMailDisable() {
 		        <input type="checkbox" name="chkGShoNewRyokin" value="1" <%If agblnGShoNewRyokin Then Response.Write("checked")%> onchange='afDisabledJishaKanren(this.checked, 0);'>
 		    </td>
 		</tr>
-		<tr><td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">システム利用料</font></td>
+		<tr><td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">食の安心情報基本料金</font></td>
 		<td colspan="" width="" nowrap bgcolor="<%= GD_TABLE_FIELD %>">
 		    <input name="txtGShoKoteiKin" <%=apstrSelected(1,5) %> value="<%= FormatNumber(aglngGShoKoteiKin,0) %>" onfocus="this.select();" onchange="afCanmaFormat('txtGShoKoteiKin','固定金額','11');" style="text-align:right;HEIGHT:22px;WIDTH:120px" maxlength="11"></td></tr>
 		    <input type="hidden" name="hidGShoKoteiKin" value="0">
@@ -3865,9 +3865,9 @@ function asWebSeikyuMailDisable() {
 			
 			</td>
 			<tr>
-			    <td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">自社管理食材数利用料</font></td>
+			    <td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">自社管理食材数固定金額</font></td>
 			    <td colspan="" width="" nowrap bgcolor="<%= GD_TABLE_FIELD %>">
-			        <input name="txtGShoJishaRiyoryo" value="<%= FormatNumber(aglngGShoJishaRiyoryo,0) %>" onfocus="this.select();" onchange="afCanmaFormat('txtGShoJishaRiyoryo','自社管理食材数利用料','11');" style="text-align:right;HEIGHT:22px;WIDTH:120px" maxlength="11">
+			        <input name="txtGShoJishaRiyoryo" value="<%= FormatNumber(aglngGShoJishaRiyoryo,0) %>" onfocus="this.select();" onchange="afCanmaFormat('txtGShoJishaRiyoryo','自社管理食材数固定金額','11');" style="text-align:right;HEIGHT:22px;WIDTH:120px" maxlength="11">
 			        <input type="hidden" name="hidGShoJishaRiyoryo" value="0">
 			    </td>
 			</tr>
@@ -3886,9 +3886,9 @@ function asWebSeikyuMailDisable() {
 			    </td>
 			</tr>
 			<tr>
-			    <td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">関連付け商品数利用料</font></td>
+			    <td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">関連付け商品数固定金額</font></td>
 			    <td colspan="" width="" nowrap bgcolor="<%= GD_TABLE_FIELD %>">
-			        <input name="txtGShoKanrenRiyoryo" value="<%= FormatNumber(aglngGShoKanrenRiyoryo,0) %>" onfocus="this.select();" onchange="afCanmaFormat('txtGShoKanrenRiyoryo','関連付け商品数利用料','11');" style="text-align:right;HEIGHT:22px;WIDTH:120px" maxlength="11">
+			        <input name="txtGShoKanrenRiyoryo" value="<%= FormatNumber(aglngGShoKanrenRiyoryo,0) %>" onfocus="this.select();" onchange="afCanmaFormat('txtGShoKanrenRiyoryo','関連付け商品数固定金額','11');" style="text-align:right;HEIGHT:22px;WIDTH:120px" maxlength="11">
 			        <input type="hidden" name="hidGShoKanrenRiyoryo" value="0">
 			    </td>
 			</tr>
@@ -3919,7 +3919,7 @@ function asWebSeikyuMailDisable() {
 		        <input type="checkbox" name="chkNShoNewRyokin" value="1" <%If agblnNShoNewRyokin Then Response.Write("checked")%> onchange='afDisabledJishaKanren(this.checked, 1);'>
 		    </td>
 		</tr>
-		<tr><td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">システム利用料</font></td>
+		<tr><td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">食の安心情報基本料金</font></td>
 		<td colspan="" width="" nowrap bgcolor="<%= GD_TABLE_FIELD %>">
 		    <input name="txtNShoKoteiKin" <%=apstrSelected(1,5) %> value="<%= FormatNumber(aglngNShoKoteiKin,0) %>" onfocus="this.select();" onchange="afCanmaFormat('txtNShoKoteiKin','固定金額','11');" style="text-align:right;HEIGHT:22px;WIDTH:120px" maxlength="11"></td></tr>
 		    <input type="hidden" name="hidNShoKoteiKin" value="0">
@@ -3947,9 +3947,9 @@ function asWebSeikyuMailDisable() {
 			<input type="hidden" name="hidKin15" value="0">
 			</td>
 			<tr>
-			    <td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">自社管理食材数利用料</font></td>
+			    <td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">自社管理食材数固定金額</font></td>
 			    <td colspan="" width="" nowrap bgcolor="<%= GD_TABLE_FIELD %>">
-			        <input name="txtNShoJishaRiyoryo" value="<%= FormatNumber(aglngNShoJishaRiyoryo,0) %>" onfocus="this.select();" onchange="afCanmaFormat('txtNShoJishaRiyoryo','自社管理食材数利用料','11');" style="text-align:right;HEIGHT:22px;WIDTH:120px" maxlength="11">
+			        <input name="txtNShoJishaRiyoryo" value="<%= FormatNumber(aglngNShoJishaRiyoryo,0) %>" onfocus="this.select();" onchange="afCanmaFormat('txtNShoJishaRiyoryo','自社管理食材数固定金額','11');" style="text-align:right;HEIGHT:22px;WIDTH:120px" maxlength="11">
 			        <input type="hidden" name="hidNShoJishaRiyoryo" value="0">
 			    </td>
 			</tr>
@@ -3968,9 +3968,9 @@ function asWebSeikyuMailDisable() {
 			    </td>
 			</tr>
 			<tr>
-			    <td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">関連付け商品数利用料</font></td>
+			    <td colspan="" width="48%" bgcolor="<%= GD_TABLE_TITLE %>"><font color="white">関連付け商品数固定金額</font></td>
 			    <td colspan="" width="" nowrap bgcolor="<%= GD_TABLE_FIELD %>">
-			        <input name="txtNShoKanrenRiyoryo" value="<%= FormatNumber(aglngNShoKanrenRiyoryo,0) %>" onfocus="this.select();" onchange="afCanmaFormat('txtNShoKanrenRiyoryo','関連付け商品数利用料','11');" style="text-align:right;HEIGHT:22px;WIDTH:120px" maxlength="11">
+			        <input name="txtNShoKanrenRiyoryo" value="<%= FormatNumber(aglngNShoKanrenRiyoryo,0) %>" onfocus="this.select();" onchange="afCanmaFormat('txtNShoKanrenRiyoryo','関連付け商品数固定金額','11');" style="text-align:right;HEIGHT:22px;WIDTH:120px" maxlength="11">
 			        <input type="hidden" name="hidNShoKanrenRiyoryo" value="0">
 			    </td>
 			</tr>
