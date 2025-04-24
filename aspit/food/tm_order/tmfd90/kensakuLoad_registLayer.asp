@@ -965,7 +965,7 @@ Sub asCreateHtml_KigyoSettingSearch()
     <table width="100%" id="tbl_Torihiki" class="tbl_radius tbl_shadow tbl_border tbl_Tab">
         <tr>
             <td class="cell_header">
-                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_SetteiKengenKubun')">
+                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TMFD90_SetteiKengenKubun')">
                     “Á’è€–Úİ’èŒ ŒÀ‹æ•ª
                 </span>
             </td>
