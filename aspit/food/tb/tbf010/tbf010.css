@@ -4,7 +4,7 @@
 '*	備考			:
 '*	更新履歴		: Rev 11.12.16 No.303 新勤怠管理 by 吉村
 '*                  : Rev 15.9.08  №15_035 店舗ごとに部署作成・時間表記対応 by 佐藤
-'*              : Rev 25.4.11  V2A9-1105 スマートフォン・タブレット端末のAndroid14対応（s-1366） by メーダーヴィ
+'*                  : Rev 25.4.11  V2A9-1105 スマートフォン・タブレット端末のAndroid14対応（s-1366） by メーダーヴィ
 '************************************************************************/
 div.divTitleBox3 {
 	width: 645px;
@@ -24,7 +24,7 @@ div#divOuenDetailArea {
 	width:890px;
 	height:300px;
 	top:40px;
-	left:40px;
+	left:10px;
 }
 div#divOuenInput {
 	margin: 5px 10px;
