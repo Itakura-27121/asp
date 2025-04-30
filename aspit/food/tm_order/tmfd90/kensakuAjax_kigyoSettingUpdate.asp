@@ -521,10 +521,8 @@ Function afUpdateTable_KigyoShiiresaki()
     Call xParameterList.AddNumeric(apintShohizeiKeisanKubun, 1, 0)          '消費税計算区分   , numeric(1, 0)
     xSql = xSql & ",[消費税端数処理区分] = ?  "
     Call xParameterList.AddNumeric(apintShohizeiHasuShoriKubun, 1, 0)       '消費税端数端数処理区分 , numeric(1, 0)
-    If apintSetteiKengenKubun = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI Then
-        xSql = xSql & ",[適格請求書発行事業者登録番号出力区分] = ?  "
-        Call xParameterList.AddNumeric(aplngInvoiceRegistrationNumberOutputKubun, 1, 0)       '適格請求書発行事業者登録番号出力区分 , numeric(1, 0)
-    End If
+    xSql = xSql & ",[適格請求書発行事業者登録番号出力区分] = ?  "
+    Call xParameterList.AddNumeric(aplngInvoiceRegistrationNumberOutputKubun, 1, 0)       '適格請求書発行事業者登録番号出力区分 , numeric(1, 0)
     xSql = xSql & ",[請求システム出力区分] = ? "
     Call xParameterList.AddVarchar(apstrSeikyuSystemSyutsuryokuKubun, 1)    '請求システム出力区分 , varchar(1)
     xSql = xSql & ",[特定項目設定権限区分] = ? "
