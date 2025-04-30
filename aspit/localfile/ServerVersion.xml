@@ -396,7 +396,7 @@
     </program>
   </package>  
   <package id="101" name="勤怠.Net2018(x86,x64)">
-    <version>23.6.7</version>
+    <version>25.3.21</version>
     <program localfile="AZV100.exe">
       <serverfile>AZV100_19_3_8.TXT</serverfile>
       <version>19.3.8</version>
@@ -410,8 +410,8 @@
       <version>19.3.9</version>
     </program>
     <program localfile="ABV060.exe">
-      <serverfile>ABV060_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>ABV060_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="ABV060.exe.config">
       <serverfile>ABV060_CONFIG_22_8_26.TXT</serverfile>
@@ -462,24 +462,24 @@
       <version>19.3.4</version>
     </program>
     <program localfile="BaseClassesLocal.Net4.dll">
-      <serverfile>BaseClassesLocal.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>BaseClassesLocal.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="CommonLibrarys.Net4.dll">
-      <serverfile>CommonLibrarys.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>CommonLibrarys.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="DataStoreXml.Net4.dll">
-      <serverfile>DataStoreXml.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>DataStoreXml.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="Exceptions.Net4.dll">
-      <serverfile>Exceptions.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>Exceptions.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="Log.Net4.dll">
-      <serverfile>Log.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>Log.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="Newtonsoft.Json.dll">
       <serverfile>Newtonsoft.Json_22_8_26.TXT</serverfile>
@@ -495,7 +495,7 @@
     </program>
   </package>
   <package id="102" name="FS87/勤怠.Net2018(x86,x64)">
-    <version>23.6.7</version>
+    <version>25.3.21</version>
     <program localfile="AZV100.exe">
       <serverfile>AZV100_19_3_8.TXT</serverfile>
       <version>19.3.8</version>
@@ -509,8 +509,8 @@
       <version>19.3.9</version>
     </program>
     <program localfile="ABV060.exe">
-      <serverfile>ABV060_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>ABV060_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="ABV060.exe.config">
       <serverfile>ABV060_CONFIG_22_8_26.TXT</serverfile>
@@ -553,24 +553,24 @@
       <version>19.3.4</version>
     </program>
     <program localfile="BaseClassesLocal.Net4.dll">
-      <serverfile>BaseClassesLocal.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>BaseClassesLocal.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="CommonLibrarys.Net4.dll">
-      <serverfile>CommonLibrarys.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>CommonLibrarys.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="DataStoreXml.Net4.dll">
-      <serverfile>DataStoreXml.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>DataStoreXml.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="Exceptions.Net4.dll">
-      <serverfile>Exceptions.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>Exceptions.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="Log.Net4.dll">
-      <serverfile>Log.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>Log.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="Newtonsoft.Json.dll">
       <serverfile>Newtonsoft.Json_22_8_26.TXT</serverfile>
@@ -586,7 +586,7 @@
     </program>
   </package>
   <package id="103" name="FS97/勤怠.Net2018(x86,x64)">
-    <version>23.6.7</version>
+    <version>25.3.21</version>
     <program localfile="AZV100.exe">
       <serverfile>AZV100_19_3_8.TXT</serverfile>
       <version>19.3.8</version>
@@ -600,8 +600,8 @@
       <version>19.3.9</version>
     </program>
     <program localfile="ABV060.exe">
-      <serverfile>ABV060_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>ABV060_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="ABV060.exe.config">
       <serverfile>ABV060_CONFIG_22_8_26.TXT</serverfile>
@@ -648,24 +648,24 @@
       <version>14.3.19</version>
     </program>
     <program localfile="BaseClassesLocal.Net4.dll">
-      <serverfile>BaseClassesLocal.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>BaseClassesLocal.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="CommonLibrarys.Net4.dll">
-      <serverfile>CommonLibrarys.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>CommonLibrarys.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="DataStoreXml.Net4.dll">
-      <serverfile>DataStoreXml.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>DataStoreXml.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="Exceptions.Net4.dll">
-      <serverfile>Exceptions.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>Exceptions.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="Log.Net4.dll">
-      <serverfile>Log.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>Log.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="Newtonsoft.Json.dll">
       <serverfile>Newtonsoft.Json_22_8_26.TXT</serverfile>
@@ -681,7 +681,7 @@
     </program>
   </package>
   <package id="104" name="CV40/勤怠.Net2018(x86,x64)">
-    <version>23.6.7</version>
+    <version>25.3.21</version>
     <program localfile="AZV100.exe">
       <serverfile>AZV100_19_3_8.TXT</serverfile>
       <version>19.3.8</version>
@@ -695,8 +695,8 @@
       <version>19.3.9</version>
     </program>
     <program localfile="ABV060.exe">
-      <serverfile>ABV060_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>ABV060_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="ABV060.exe.config">
       <serverfile>ABV060_CONFIG_22_8_26.TXT</serverfile>
@@ -739,24 +739,24 @@
       <version>19.3.4</version>
     </program>
     <program localfile="BaseClassesLocal.Net4.dll">
-      <serverfile>BaseClassesLocal.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>BaseClassesLocal.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="CommonLibrarys.Net4.dll">
-      <serverfile>CommonLibrarys.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>CommonLibrarys.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="DataStoreXml.Net4.dll">
-      <serverfile>DataStoreXml.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>DataStoreXml.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="Exceptions.Net4.dll">
-      <serverfile>Exceptions.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>Exceptions.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="Log.Net4.dll">
-      <serverfile>Log.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>Log.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="Newtonsoft.Json.dll">
       <serverfile>Newtonsoft.Json_22_8_26.TXT</serverfile>
@@ -772,7 +772,7 @@
     </program>
   </package>
   <package id="105" name="券売機/勤怠.Net2018(x86,x64)">
-    <version>23.6.7</version>
+    <version>25.3.21</version>
     <program localfile="AZV100.exe">
       <serverfile>AZV100_19_3_8.TXT</serverfile>
       <version>19.3.8</version>
@@ -786,8 +786,8 @@
       <version>19.3.9</version>
     </program>
     <program localfile="ABV060.exe">
-      <serverfile>ABV060_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>ABV060_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="ABV060.exe.config">
       <serverfile>ABV060_CONFIG_22_8_26.TXT</serverfile>
@@ -830,24 +830,24 @@
       <version>19.3.4</version>
     </program>
     <program localfile="BaseClassesLocal.Net4.dll">
-      <serverfile>BaseClassesLocal.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>BaseClassesLocal.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="CommonLibrarys.Net4.dll">
-      <serverfile>CommonLibrarys.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>CommonLibrarys.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="DataStoreXml.Net4.dll">
-      <serverfile>DataStoreXml.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>DataStoreXml.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="Exceptions.Net4.dll">
-      <serverfile>Exceptions.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>Exceptions.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="Log.Net4.dll">
-      <serverfile>Log.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>Log.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="Newtonsoft.Json.dll">
       <serverfile>Newtonsoft.Json_22_8_26.TXT</serverfile>
@@ -863,7 +863,7 @@
     </program>
   </package>
   <package id="107" name="BT4000/勤怠.Net2018(x86,x64)">
-    <version>23.6.7</version>
+    <version>25.3.21</version>
     <program localfile="AZV100.exe">
       <serverfile>AZV100_19_3_8.TXT</serverfile>
       <version>19.3.8</version>
@@ -877,8 +877,8 @@
       <version>19.3.9</version>
     </program>
     <program localfile="ABV060.exe">
-      <serverfile>ABV060_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>ABV060_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="ABV060.exe.config">
       <serverfile>ABV060_CONFIG_22_8_26.TXT</serverfile>
@@ -929,24 +929,24 @@
       <version>13.5.8</version>
     </program>
     <program localfile="BaseClassesLocal.Net4.dll">
-      <serverfile>BaseClassesLocal.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>BaseClassesLocal.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="CommonLibrarys.Net4.dll">
-      <serverfile>CommonLibrarys.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>CommonLibrarys.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="DataStoreXml.Net4.dll">
-      <serverfile>DataStoreXml.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>DataStoreXml.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="Exceptions.Net4.dll">
-      <serverfile>Exceptions.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>Exceptions.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="Log.Net4.dll">
-      <serverfile>Log.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>Log.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="Newtonsoft.Json.dll">
       <serverfile>Newtonsoft.Json_22_8_26.TXT</serverfile>
@@ -962,7 +962,7 @@
     </program>
   </package>
   <package id="108" name="FS1955/勤怠.Net2018(x86,x64)">
-    <version>23.6.7</version>
+    <version>25.3.21</version>
     <program localfile="AZV100.exe">
       <serverfile>AZV100_19_3_8.TXT</serverfile>
       <version>19.3.8</version>
@@ -976,8 +976,8 @@
       <version>19.3.9</version>
     </program>
     <program localfile="ABV060.exe">
-      <serverfile>ABV060_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>ABV060_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="ABV060.exe.config">
       <serverfile>ABV060_CONFIG_22_8_26.TXT</serverfile>
@@ -1024,24 +1024,24 @@
       <version>12.7.20</version>
     </program>
     <program localfile="BaseClassesLocal.Net4.dll">
-      <serverfile>BaseClassesLocal.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>BaseClassesLocal.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="CommonLibrarys.Net4.dll">
-      <serverfile>CommonLibrarys.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>CommonLibrarys.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="DataStoreXml.Net4.dll">
-      <serverfile>DataStoreXml.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>DataStoreXml.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="Exceptions.Net4.dll">
-      <serverfile>Exceptions.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>Exceptions.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="Log.Net4.dll">
-      <serverfile>Log.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>Log.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="Newtonsoft.Json.dll">
       <serverfile>Newtonsoft.Json_22_8_26.TXT</serverfile>
@@ -1057,7 +1057,7 @@
     </program>
   </package>
   <package id="109" name="ﾌｧｲﾙ送信・勤怠.Net2018(x86,x64)">
-    <version>23.6.7</version>
+    <version>25.3.21</version>
     <program localfile="AZV100.exe">
       <serverfile>AZV100_19_3_8.TXT</serverfile>
       <version>19.3.8</version>
@@ -1071,8 +1071,8 @@
       <version>19.3.9</version>
     </program>
     <program localfile="ABV060.exe">
-      <serverfile>ABV060_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>ABV060_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="ABV060.exe.config">
       <serverfile>ABV060_CONFIG_22_8_26.TXT</serverfile>
@@ -1119,24 +1119,24 @@
       <version>19.3.4</version>
     </program>
     <program localfile="BaseClassesLocal.Net4.dll">
-      <serverfile>BaseClassesLocal.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>BaseClassesLocal.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="CommonLibrarys.Net4.dll">
-      <serverfile>CommonLibrarys.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>CommonLibrarys.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="DataStoreXml.Net4.dll">
-      <serverfile>DataStoreXml.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>DataStoreXml.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="Exceptions.Net4.dll">
-      <serverfile>Exceptions.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>Exceptions.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="Log.Net4.dll">
-      <serverfile>Log.Net4_23_6_7.TXT</serverfile>
-      <version>23.6.7</version>
+      <serverfile>Log.Net4_25_3_21.TXT</serverfile>
+      <version>25.3.21</version>
     </program>
     <program localfile="Newtonsoft.Json.dll">
       <serverfile>Newtonsoft.Json_22_8_26.TXT</serverfile>
