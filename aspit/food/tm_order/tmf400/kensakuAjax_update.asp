@@ -1716,8 +1716,7 @@ Function afInsertTable_Mail()
 		Else
 			Call xParameterList.AddNumeric(xIdx,5,0)	'行番号
 		End If
-		xSql = xSql & ",?"
-		Call xParameterList.AddVarchar(Session("wk_ComName"),50)	'ログオン企業名…Varchar(50)
+        xSql = xSql & ",''"
 		xSql = xSql & ",?"
 		Call xParameterList.AddVarchar(xMessageTbl(xIdx),2500)	'ﾒｯｾｰｼﾞ…Varchar(2500)
 		xSql = xSql & ")"
