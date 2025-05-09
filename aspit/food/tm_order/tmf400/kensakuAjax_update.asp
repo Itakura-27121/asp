@@ -1716,7 +1716,7 @@ Function afInsertTable_Mail()
 		Else
 			Call xParameterList.AddNumeric(xIdx,5,0)	'çsî‘çÜ
 		End If
-        xSql = xSql & ",''"
+		xSql = xSql & ",''"
 		xSql = xSql & ",?"
 		Call xParameterList.AddVarchar(xMessageTbl(xIdx),2500)	'“Øæ∞ºﬁÅcVarchar(2500)
 		xSql = xSql & ")"
