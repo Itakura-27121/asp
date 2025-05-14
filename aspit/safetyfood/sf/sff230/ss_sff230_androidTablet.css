@@ -1,3 +1,8 @@
+/**
+ * ファイル名  : ss_sff230_androidTablet.css
+ *
+ * @version （更新履歴）:Rev 25.04.15 V2A9-1105 スマートフォン・タブレット端末のAndroid14対応 by 川﨑
+ */
 body {
 	background: url(null) fixed;
 }
@@ -88,12 +93,12 @@ div.MiddleSegmentBlock {
 div.ShohinMeisaiBlock_Odd {
 	background-color:white;
 	padding:1 5 1 5;
-	word-break:break-all;
+	word-break:keep-all;
 }
 div.ShohinMeisaiBlock_Even {
 	background-color:#ffdab9;
 	padding:1 5 1 5;
-	word-break:break-all;
+	word-break:keep-all;
 }
 div.MitumoriMeisaiHeader {
 	padding:1 5 1 5;
@@ -118,7 +123,7 @@ div.MitumoriMeisaiBlock_Even {
 div.MitumoriMeisaiBlockSub_Odd {
 	background-color:#fff1df;
 	padding:1 5 1 5;
-	word-break:break-all;
+	word-break:keep-all;
 }
 div.MitumoriMeisaiBlockSub_Even {
 	background-color:#ffffff;
