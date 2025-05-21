@@ -128,14 +128,14 @@ function afSet_FromTo()
 	{
 		if (frmKensaku.TaishoFrom_Month.options[apIdx].value == apFrom_Month){
 		    frmKensaku.TaishoFrom_Month.options[apIdx].selected = true;
-			break;
+		    break;
 		}	 
 	}
 	for (apIdx=0; apIdx<=(frmKensaku.TaishoFrom_Day.length-1) ; apIdx++)
 	{
 		if (frmKensaku.TaishoFrom_Day.options[apIdx].value == apFrom_Day){
 		    frmKensaku.TaishoFrom_Day.options[apIdx].selected = true;
-			break;
+		    break;
 		}	 
 	}
 
@@ -158,21 +158,21 @@ function afSet_FromTo()
 	{
 		if (frmKensaku.TaishoTo_Year.options[apIdx].value == apstrTo_Year){
 		    frmKensaku.TaishoTo_Year.options[apIdx].selected = true;
-			break;
+		    break;
 		}	 
 	}
 	for (apIdx=0; apIdx<=(frmKensaku.TaishoTo_Month.length-1) ; apIdx++)
 	{
 		if (frmKensaku.TaishoTo_Month.options[apIdx].value == apstrTo_Month){
 		    frmKensaku.TaishoTo_Month.options[apIdx].selected = true;
-			break;
+		    break;
 		}	 
 	}
 	for (apIdx=0; apIdx<=(frmKensaku.TaishoTo_Day.length-1) ; apIdx++)
 	{
 		if (frmKensaku.TaishoTo_Day.options[apIdx].value == apstrTo_Day){
 		    frmKensaku.TaishoTo_Day.options[apIdx].selected = true;
-			break;
+		    break;
 		}	 
 	}
 
