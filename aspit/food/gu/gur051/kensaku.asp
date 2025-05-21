@@ -121,7 +121,7 @@ function afSet_FromTo()
 	{
 		if (frmKensaku.TaishoFrom_Year.options[apIdx].value == apFrom_Year){
 		    frmKensaku.TaishoFrom_Year.options[apIdx].selected = true;
-			break;
+		    break;
 		}	 
 	}
 	for (apIdx=0; apIdx<=(frmKensaku.TaishoFrom_Month.length-1) ; apIdx++)
