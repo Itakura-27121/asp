@@ -19,7 +19,7 @@
 '*				: Rev 25.5.21 V2A9-1236 売上管理　カレンダーのコメント入力が後日消えてしまう (help-13854) by 廣瀬
 '************************************************************************
 %>
-<!-- Rev 15.8.28 meisai_Ajax_CommentRegist.asp -->
+<!-- Rev 25.5.21 meisai_Ajax_CommentRegist.asp -->
 <%
 	
 	Const LNG_LOG_KIGYO_CODE = 36321525 '調査ログ出力対象企業CD
