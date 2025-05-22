@@ -13,6 +13,7 @@
 '*              : Rev 17.1.4 画面タイトル変更など  by 土井
 '*              : Rev 21.10.29 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応・No3-4 by 吉村
 '*              : Rev 24.1.24 V2A9-861トーホー様買掛システム（2次フェーズ）（s-1263） by 村山
+'*              : Rev 25.5.21 V2A9-1234 売掛伝票一覧の対象日表示期間の不具合改修の件（s-1406） by メーダーヴィ
 '************************************************************************
 %>
 <%
@@ -93,7 +94,7 @@ function afSet_FromTo()
 	for (apIdx=0; apIdx<=(frmKensaku.selKigyo.length-1) ; apIdx++)
 	{
 		if (frmKensaku.selKigyo.options[apIdx].selected == true){
-			apstrShimeDay = frmKensaku.elements["hidShimebi" + apIdx].value;
+		    apstrShimeDay = frmKensaku.elements["hidShimebi" + apIdx].value;
 			xFlgNoSelected = false;
 			break;
 		}	 
@@ -108,7 +109,10 @@ function afSet_FromTo()
 	var apFrom_Month = Number(apstrShimeDay.substr(5,2));
 	var apFrom_Day = Number(apstrShimeDay.substr(8,2));
 	if(apstrShimeDay.substr(8,2)=="99"){
-		apFrom_Month=++apFrom_Month;
+	    apFrom_Month=++apFrom_Month;
+		if (apFrom_Month=="13"){
+		    apFrom_Month=1;
+		    apFrom_Year=++apFrom_Year;}
 		apFrom_Day=1;}
 	else{
 		apFrom_Day=++apFrom_Day;}
@@ -116,22 +120,22 @@ function afSet_FromTo()
 	for (apIdx=0; apIdx<=(frmKensaku.TaishoFrom_Year.length-1) ; apIdx++)
 	{
 		if (frmKensaku.TaishoFrom_Year.options[apIdx].value == apFrom_Year){
-			frmKensaku.TaishoFrom_Year.options[apIdx].selected = true;
-			break;
+		    frmKensaku.TaishoFrom_Year.options[apIdx].selected = true;
+		    break;
 		}	 
 	}
 	for (apIdx=0; apIdx<=(frmKensaku.TaishoFrom_Month.length-1) ; apIdx++)
 	{
 		if (frmKensaku.TaishoFrom_Month.options[apIdx].value == apFrom_Month){
-			frmKensaku.TaishoFrom_Month.options[apIdx].selected = true;
-			break;
+		    frmKensaku.TaishoFrom_Month.options[apIdx].selected = true;
+		    break;
 		}	 
 	}
 	for (apIdx=0; apIdx<=(frmKensaku.TaishoFrom_Day.length-1) ; apIdx++)
 	{
 		if (frmKensaku.TaishoFrom_Day.options[apIdx].value == apFrom_Day){
-			frmKensaku.TaishoFrom_Day.options[apIdx].selected = true;
-			break;
+		    frmKensaku.TaishoFrom_Day.options[apIdx].selected = true;
+		    break;
 		}	 
 	}
 
@@ -142,33 +146,33 @@ function afSet_FromTo()
 		apstrTo.setMonth(Number(apFrom_Month));
 		apstrTo.setDate(Number(apFrom_Day-1));
 	if (apstrTo<apstrSys && frmKensaku.selKigyo.selectedIndex!=0){
-		var apstrTo_Year = apstrTo.getYear();
+		var apstrTo_Year = apstrTo.getFullYear();
 		var apstrTo_Month = apstrTo.getMonth()+1;
 		var apstrTo_Day = apstrTo.getDate();}
 	else{
-		var apstrTo_Year = apstrSys.getYear();
+		var apstrTo_Year = apstrSys.getFullYear();
 		var apstrTo_Month = apstrSys.getMonth()+1;
 		var apstrTo_Day = apstrSys.getDate();}
 
 	for (apIdx=0; apIdx<=(frmKensaku.TaishoTo_Year.length-1) ; apIdx++)
 	{
 		if (frmKensaku.TaishoTo_Year.options[apIdx].value == apstrTo_Year){
-			frmKensaku.TaishoTo_Year.options[apIdx].selected = true;
-			break;
+		    frmKensaku.TaishoTo_Year.options[apIdx].selected = true;
+		    break;
 		}	 
 	}
 	for (apIdx=0; apIdx<=(frmKensaku.TaishoTo_Month.length-1) ; apIdx++)
 	{
 		if (frmKensaku.TaishoTo_Month.options[apIdx].value == apstrTo_Month){
-			frmKensaku.TaishoTo_Month.options[apIdx].selected = true;
-			break;
+		    frmKensaku.TaishoTo_Month.options[apIdx].selected = true;
+		    break;
 		}	 
 	}
 	for (apIdx=0; apIdx<=(frmKensaku.TaishoTo_Day.length-1) ; apIdx++)
 	{
 		if (frmKensaku.TaishoTo_Day.options[apIdx].value == apstrTo_Day){
-			frmKensaku.TaishoTo_Day.options[apIdx].selected = true;
-			break;
+		    frmKensaku.TaishoTo_Day.options[apIdx].selected = true;
+		    break;
 		}	 
 	}
 
