@@ -22,7 +22,7 @@
 <!-- Rev 15.8.28 meisai_Ajax_CommentRegist.asp -->
 <%
 	
-	Const STR_LOG_KIGYO_CODE = "36321525" '調査ログ出力対象企業CD
+	Const LNG_LOG_KIGYO_CODE = 36321525 '調査ログ出力対象企業CD
 
 	Dim objBASP
 	
@@ -195,9 +195,9 @@ On Error Resume Next
 	'SQL実行
 	objConn.EXECUTE xSql, xRecCnt
 
-	'調査ログ 
-	If apstrLogonKigyoCd = STR_LOG_KIGYO_CODE Then
-				Call csOutputLogTxt("調査用ログ", "(meisai_Ajax_CommentRegist.asp):【SQL】" & xSql, "Debug","tff000")
+	'調査ログ
+	If aplngLogonKigyoCd = LNG_LOG_KIGYO_CODE Then
+		Call csOutputLogTxt("調査用ログ", "(meisai_Ajax_CommentRegist.asp):【SQL】" & xSql, "Debug","tff000")
 	End IF
 
 	If err <> 0 Then
