@@ -17,8 +17,11 @@
 '*  備考		:
 '*  更新履歴	: Rev 11.5.6 新規作成 by 鈴木
 '*				: Rev 15.8.28 コメント入力改修 by 末永
+'*				: Rev 25.5.21 V2A9-1236 売上管理　カレンダーのコメント入力が後日消えてしまう (help-13854) by 廣瀬
 '************************************************************************
 	
+	Const STR_LOG_KIGYO_CODE = "36321525" '調査ログ出力対象企業CD
+
 	Dim objBASP
 	Dim xIdx
 	Dim xSql
@@ -119,6 +122,12 @@
 			xSql = xSql & "       ) WK_選択店舗"
 			'SQL実行
 			objconn.execute xSql
+
+			'調査ログ 
+			If apstrLogonKigyoCd = STR_LOG_KIGYO_CODE Then
+				Call csOutputLogTxt("調査用ログ", "(meisai_Ajax_CommentRegist.asp):【SQL】" & xSql, "Debug","taf000")
+			End IF
+
 			If err <> 0 Then
 				Call csOutputLogTxt(err.number, "(meisai_Ajax_CommentRegist.asp):" & err.Description & "【SQL】" & xSql, "Error","taf000")
 				Call cfCloseDatabase
@@ -146,6 +155,12 @@
 			xSql = xSql & " WHERE A_日別ｺﾒﾝﾄF.売上日 = '" & apstrTargetDate & "'"
 			'SQL実行
 			objconn.execute xSql
+
+			'調査ログ 
+			If apstrLogonKigyoCd = STR_LOG_KIGYO_CODE Then
+				Call csOutputLogTxt("調査用ログ", "(meisai_Ajax_CommentRegist.asp):【SQL】" & xSql, "Debug","taf000")
+			End IF
+
 			If err <> 0 Then
 				Call csOutputLogTxt(err.number, "(meisai_Ajax_CommentRegist.asp):" & err.Description & "【SQL】" & xSql, "Error","taf000")
 				Call cfCloseDatabase

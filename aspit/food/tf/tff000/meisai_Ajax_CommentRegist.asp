@@ -16,11 +16,14 @@
 '*  備考		:
 '*  更新履歴	: Rev 12.10.16 新規作成  by 井上
 '*				: Rev 15.8.28 コメント入力改修 by 末永
+'*				: Rev 25.5.21 V2A9-1236 売上管理　カレンダーのコメント入力が後日消えてしまう (help-13854) by 廣瀬
 '************************************************************************
 %>
 <!-- Rev 15.8.28 meisai_Ajax_CommentRegist.asp -->
 <%
 	
+	Const STR_LOG_KIGYO_CODE = "36321525" '調査ログ出力対象企業CD
+
 	Dim objBASP
 	
 	'引継値格納変数
@@ -107,6 +110,7 @@ Function afDataRegist()
 '*  戻り値		: True:成功 False:失敗
 '*  備考		: 
 '*  更新履歴	: Rev 12.10.16 新規作成  by 井上
+'*				: Rev 25.5.21 V2A9-1236 売上管理　カレンダーのコメント入力が後日消えてしまう (help-13854) by 廣瀬
 '************************************************************************
 Dim xSql
 Dim xRecCnt
@@ -190,6 +194,12 @@ On Error Resume Next
 
 	'SQL実行
 	objConn.EXECUTE xSql, xRecCnt
+
+	'調査ログ 
+	If apstrLogonKigyoCd = STR_LOG_KIGYO_CODE Then
+				Call csOutputLogTxt("調査用ログ", "(meisai_Ajax_CommentRegist.asp):【SQL】" & xSql, "Debug","tff000")
+	End IF
+
 	If err <> 0 Then
 		Call csOutputLogTxt(err.number, "(meisai_Ajax_CommentRegist.asp):" & err.Description & "【SQL】" & xSql, "Error",apstrPortal_SessionID)
 		Exit Function
