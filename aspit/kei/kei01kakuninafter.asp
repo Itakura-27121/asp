@@ -27,7 +27,6 @@ Dim WshNetwork		'ネットワークドライブオブジェクト
 Dim agstrDriveName
 'CONST LOAD_DRIVE = "O:"
 'CONST LOAD_NETWORKPATH = "\\fs1\ftpdata"
-'CONST LOAD_USER = "f-aspit\administrator"
 'CONST LOAD_PASSWORD = "aspitadmin"
 CONST LOAD_DRIVE = "O:"
 CONST LOAD_NETWORKPATH = "\\aspitq2\ftpdata"
