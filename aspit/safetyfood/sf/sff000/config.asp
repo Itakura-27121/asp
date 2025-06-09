@@ -6,6 +6,7 @@ Response.Charset = "Shift_JIS"
 '*	機能概要		: 環境設定画面
 '*	備考			: 
 '*	更新履歴		: Rev 11.6.17  新規作成 by 吉村
+'*	        		: Rev 25.6.9  V2A9-1090 食の安心情報サービス通知機能追加（s-1329）by 伊藤
 '************************************************************************
 
 
@@ -230,8 +231,9 @@ Sub asMake_ConfigHtml()
 '*	引数			: なし
 '*	備考			:
 '*	更新履歴		: Rev 11.6.17  新規作成 by 吉村
+'*	        		: Rev 25.6.9  V2A9-1090 食の安心情報サービス通知機能追加（s-1329）by 伊藤
 '************************************************************************
-Const CON_SSO_SF_URL = "https://www.f-aspit.com/aspit/safetyfood/sso.asp"
+Const CON_SSO_SF_URL = "https://www.example.com"
 Const CON_HEAD_WIDTH = "130px"
 Const CON_BODY_WIDTH = "640px"
 Dim xSsoUseKbn
