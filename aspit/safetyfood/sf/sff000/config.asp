@@ -231,7 +231,7 @@ Sub asMake_ConfigHtml()
 '*	備考			:
 '*	更新履歴		: Rev 11.6.17  新規作成 by 吉村
 '************************************************************************
-Const CON_SSO_SF_URL = "https://www.f-aspit.com/aspit/safetyfood/sso.asp"
+Const CON_SSO_SF_URL = "https://www.example.com"
 Const CON_HEAD_WIDTH = "130px"
 Const CON_BODY_WIDTH = "640px"
 Dim xSsoUseKbn
