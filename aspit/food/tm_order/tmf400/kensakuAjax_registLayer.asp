@@ -1024,7 +1024,7 @@ Dim xintShokuchiToriatukaiKubun
             </td>
         </tr>
         <tr>
-            <%If CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI Then %>
+            <%If CInt(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI Then %>
             <td class="cell_header2">
             <%Else %>
             <td class="cell_header">
@@ -1033,14 +1033,14 @@ Dim xintShokuchiToriatukaiKubun
             </td>
             <td class="cell_field" nowrap>
                 <% '特定項目設定権限区分が 企業の場合、セレクト表示 %>
-                <% Select Case CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>
+                <% Select Case CInt(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>
                 <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
                     <select id="selShimebiList" name="selShimebiList" style="HEIGHT: 22px; WIDTH: 80px">
                         <% Call asMakeDateList(CDbl(aparrRecordTbl_Setting(P_CON_COL_SHIMEBI,0))) %>
                     </select>
                 <% '特定項目設定権限区分が 仕入先の場合、ラベル表示 %>
                 <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
-                    <% If CDbl(aparrRecordTbl_Setting(P_CON_COL_SHIMEBI,0)) = 99 Then %>月末
+                    <% If CInt(aparrRecordTbl_Setting(P_CON_COL_SHIMEBI,0)) = 99 Then %>月末
                     <% Else cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIMEBI,0)) %>
                     <% End If %>
                 <% End Select %>
@@ -1068,7 +1068,7 @@ Dim xintShokuchiToriatukaiKubun
             </td>
         </tr>
         <tr>
-            <%If CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI Then %>
+            <%If CInt(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI Then %>
             <td class="cell_header2">
             <%Else %>
             <td class="cell_header">
@@ -1077,23 +1077,23 @@ Dim xintShokuchiToriatukaiKubun
             </td>
             <td class="cell_field" nowrap>
                 <% '特定項目設定権限区分が 企業の場合、セレクト表示 %>
-                <% Select Case CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>
+                <% Select Case CInt(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>
                 <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
                     <select id="selShiharaiSite" name="selShiharaiSite" style="HEIGHT: 22px; WIDTH: 80px">
                         <% Call asMakeShiharaiSiteList(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_SITE,0)) %>
                     </select>
                 <% '特定項目設定権限区分が 仕入先の場合、ラベル表示 %>
                 <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
-                    <% If CDbl(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_SITE,0)) = P_CON_SHIHARAI_SITE_TOUGETSU Then %>当月
-                    <% ElseIf CDbl(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_SITE,0)) = P_CON_SHIHARAI_SITE_ONE_MONTH Then %>翌月
-                    <% ElseIf CDbl(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_SITE,0)) = P_CON_SHIHARAI_SITE_TWO_MONTHS Then %>翌々月
-                    <% ElseIf CDbl(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_SITE,0)) = P_CON_SHIHARAI_SITE_THREE_MONTHS Then %>3ヶ月後
+                    <% If CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_SITE,0)) = P_CON_SHIHARAI_SITE_TOUGETSU Then %>当月
+                    <% ElseIf CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_SITE,0)) = P_CON_SHIHARAI_SITE_ONE_MONTH Then %>翌月
+                    <% ElseIf CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_SITE,0)) = P_CON_SHIHARAI_SITE_TWO_MONTHS Then %>翌々月
+                    <% ElseIf CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_SITE,0)) = P_CON_SHIHARAI_SITE_THREE_MONTHS Then %>3ヶ月後
                     <% End If %>
                 <% End Select %>
             </td>
         </tr>
         <tr>
-            <%If CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI Then %>
+            <%If CInt(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI Then %>
             <td class="cell_header2">
             <%Else %>
             <td class="cell_header">
@@ -1102,7 +1102,7 @@ Dim xintShokuchiToriatukaiKubun
             </td>
             <td class="cell_field" nowrap>
                 <% '特定項目設定権限区分が 企業の場合、セレクト・ラジオ表示 %>
-                <% Select Case CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>
+                <% Select Case CInt(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>
                 <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
                     <select id="selShiharaibiList" name="selShiharaibiList" style="HEIGHT: 22px; WIDTH: 80px">
                         <% Call asMakeDateList(CDbl(aparrRecordTbl_Setting(P_CON_COL_SHIHARAIBI,0))) %>
@@ -1130,18 +1130,18 @@ Dim xintShokuchiToriatukaiKubun
                     </label>
                 <% '特定項目設定権限区分が 仕入先の場合、ラベル表示 %>
                 <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
-                    <% If CDbl(aparrRecordTbl_Setting(P_CON_COL_SHIHARAIBI,0)) = 99 Then %>月末
+                    <% If CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAIBI,0)) = 99 Then %>月末
                     <% Else cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIHARAIBI,0)) %>
                     <% End If %>
-                    <% If CDbl(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_KUBUN,0)) = P_CON_SHIHARAI_KUBUN_BEFORE Then %>（土日祝祭日前）
-                    <% ElseIf CDbl(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_KUBUN,0)) = P_CON_SHIHARAI_KUBUN_AFTER Then %>（土日祝祭日明け）
-                    <% ElseIf CDbl(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_KUBUN,0)) = P_CON_SHIHARAI_KUBUN_UNRELATED Then %>（土日祝祭日考慮しない）
+                    <% If CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_KUBUN,0)) = P_CON_SHIHARAI_KUBUN_BEFORE Then %>（土日祝祭日前）
+                    <% ElseIf CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_KUBUN,0)) = P_CON_SHIHARAI_KUBUN_AFTER Then %>（土日祝祭日明け）
+                    <% ElseIf CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_KUBUN,0)) = P_CON_SHIHARAI_KUBUN_UNRELATED Then %>（土日祝祭日考慮しない）
                     <% End If %>
                 <% End Select %>
             </td>
         </tr>
         <tr>
-            <%If CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI Then %>
+            <%If CInt(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI Then %>
             <td class="cell_header2">
             <%Else %>
             <td class="cell_header">
@@ -1150,7 +1150,7 @@ Dim xintShokuchiToriatukaiKubun
             </td>
             <td class="cell_field" nowrap>
                 <% '特定項目設定権限区分が 企業の場合、セレクト表示 %>
-                <% Select Case CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>
+                <% Select Case CInt(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>
                 <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
                     <select id="selShiharaiHouhou" style="HEIGHT: 22px; WIDTH: 80px">
                         <option value="<% cwStr(P_CON_SHIHARAI_HOUHOU_FURIKOMI) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0), P_CON_SHIHARAI_HOUHOU_FURIKOMI)) %>>振込</option>
@@ -1161,11 +1161,11 @@ Dim xintShokuchiToriatukaiKubun
                     </select>
                 <% '特定項目設定権限区分が 仕入先の場合、ラベル表示 %>
                 <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
-                    <% If CDbl(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0)) = P_CON_SHIHARAI_HOUHOU_FURIKOMI Then %>振込
-                    <% ElseIf CDbl(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0)) = P_CON_SHIHARAI_HOUHOU_GENKIN Then %>現金
-                    <% ElseIf CDbl(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0)) = P_CON_SHIHARAI_HOUHOU_KOGITTE Then %>小切手
-                    <% ElseIf CDbl(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0)) = P_CON_SHIHARAI_HOUHOU_TEGATA Then %>手形
-                    <% ElseIf CDbl(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0)) = P_CON_SHIHARAI_HOUHOU_SOUSAI Then %>相殺
+                    <% If CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0)) = P_CON_SHIHARAI_HOUHOU_FURIKOMI Then %>振込
+                    <% ElseIf CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0)) = P_CON_SHIHARAI_HOUHOU_GENKIN Then %>現金
+                    <% ElseIf CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0)) = P_CON_SHIHARAI_HOUHOU_KOGITTE Then %>小切手
+                    <% ElseIf CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0)) = P_CON_SHIHARAI_HOUHOU_TEGATA Then %>手形
+                    <% ElseIf CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0)) = P_CON_SHIHARAI_HOUHOU_SOUSAI Then %>相殺
                     <% End If %>
                 <% End Select %>
             </td>
