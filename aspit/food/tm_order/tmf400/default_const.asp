@@ -25,6 +25,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 24.12.13 V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by メーダーヴィ
 '*              : Rev 25.2.19 V2A9-1126 請求書システムのFC対応(営業所出力パターン追加)（s-1376） by 戸田
 '*              : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
+'*              : Rev 25.6.18 V2A9-1118 請求書システムへのマスタ同期対応(支払情報)（s-1368） by 伊藤
 '************************************************************************
 
 '【ポータルシステムID】
@@ -292,6 +293,12 @@ Const P_CON_YOKIN_NOSELECT = 9      '選択無し
 '残高管理
 Const P_CON_ZANDAKAKANRI_ON  = 1    'する
 Const P_CON_ZANDAKAKANRI_OFF = 0    'しない
+
+'支払ｻｲﾄ
+Const P_CON_SHIHARAI_SITE_TOUGETSU = 0        '当月
+Const P_CON_SHIHARAI_SITE_ONE_MONTH  = 1      '翌月
+Const P_CON_SHIHARAI_SITE_TWO_MONTHS = 2      '翌々月
+Const P_CON_SHIHARAI_SITE_THREE_MONTHS = 3    '3ヶ月後
 
 '支払区分
 Const P_CON_SHIHARAI_KUBUN_BEFORE = 1       '土日祝祭日前
