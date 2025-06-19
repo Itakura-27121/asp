@@ -33,6 +33,7 @@ Response.Clear()
 '*              : Rev 24.12.13 V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by メーダーヴィ
 '*              : Rev 25.2.19 V2A9-1126 請求書システムのFC対応(営業所出力パターン追加)（s-1376） by 戸田
 '*              : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
+'*              : Rev 25.6.18 V2A9-1118 請求書システムへのマスタ同期対応(支払情報)（s-1368） by 伊藤
 '************************************************************************
     
     '--------------------------------------------------------
@@ -1483,6 +1484,7 @@ Function afUpdateToSeikyuDB_SeikyuHakkkoKobetsuSettei()
 '*  更新履歴    : Rev 24.2.26 V2A9-949 請求書システムへのマスタ同期（s-1286） by 鶴丸
 '*              : Rev 24.12.13 V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by メーダーヴィ
 '*              : Rev 25.2.19 V2A9-1126 請求書システムのFC対応(営業所出力パターン追加)（s-1376） by 戸田
+'*              : Rev 25.6.18 V2A9-1118 請求書システムへのマスタ同期対応(支払情報)（s-1368） by 伊藤
 '************************************************************************
 Dim xSql
 Dim xMessage
@@ -1529,6 +1531,30 @@ On Error Resume Next
         end if
     Case Else
         xSql = xSql & ",[消費税計算単位] = 2 "
+    End Select
+    xSql = xSql & ",[請求締日] = " & apintShimebi
+    Select Case apintShiharaiSite
+        Case P_CON_SHIHARAI_SITE_TOUGETSU
+            xSql = xSql & ",[入金サイト区分] = 1 "
+        Case P_CON_SHIHARAI_SITE_ONE_MONTH
+            xSql = xSql & ",[入金サイト区分] = 2 "
+        Case P_CON_SHIHARAI_SITE_TWO_MONTHS
+            xSql = xSql & ",[入金サイト区分] = 3 "
+        Case P_CON_SHIHARAI_SITE_THREE_MONTHS
+            xSql = xSql & ",[入金サイト区分] = 4 "
+    End Select
+    xSql = xSql & ",[入金サイト日付] = " & apintShiharaibi
+    Select Case apintShiharaiHouhou
+        Case P_CON_SHIHARAI_HOUHOU_FURIKOMI
+            xSql = xSql & ",[入金方法] = 0 "
+        Case P_CON_SHIHARAI_HOUHOU_GENKIN
+            xSql = xSql & ",[入金方法] = 3 "
+        Case P_CON_SHIHARAI_HOUHOU_KOGITTE
+            xSql = xSql & ",[入金方法] = 5 "
+        Case P_CON_SHIHARAI_HOUHOU_TEGATA
+            xSql = xSql & ",[入金方法] = 6 "
+        Case P_CON_SHIHARAI_HOUHOU_SOUSAI
+            xSql = xSql & ",[入金方法] = 7 "
     End Select
     xSql = xSql & ",[請求書出力ﾊﾟﾀｰﾝ] ='" & apstrSeikyuSystemSyutsuryokuKubun &"'"
     xSql = xSql & ",[更新ﾕｰｻﾞID] ='" & apstrLogonUserId &"'"
