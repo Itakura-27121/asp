@@ -2512,12 +2512,12 @@ End Sub
 
 Function afGetShiharaiSiteName(ByVal vShiaraiSiteValue)
 '************************************************************************
-'*  関数名		: Function afGetShiharaiSiteName()
-'*  機能概要	: 支払サイトの文字列取得
-'*  引数		: vShiaraiSiteValue：
-'*  戻り値		: 取得文字列
-'*  備考		: 
-'*  更新履歴	: Rev 25.6.18 V2A9-1118 請求書システムへのマスタ同期対応(支払情報)（s-1368） by 伊藤
+'*  関数名      : Function afGetShiharaiSiteName()
+'*  機能概要    : 支払サイトの文字列取得
+'*  引数        : vShiaraiSiteValue：
+'*  戻り値	    : 取得文字列
+'*  備考        : 
+'*  更新履歴    : Rev 25.6.18 V2A9-1118 請求書システムへのマスタ同期対応(支払情報)（s-1368） by 伊藤
 '************************************************************************
     Select Case CInt(vShiaraiSiteValue)
     Case P_CON_SHIHARAI_SITE_TOUGETSU
@@ -2535,12 +2535,12 @@ End Function
 
 Function afGetShiharaiKubunName(ByVal vShiaraiKubunValue)
 '************************************************************************
-'*  関数名		: Function afGetShiharaiKubunName()
-'*  機能概要	: 支払サイト区分の文字列取得
-'*  引数		: vShiaraiSiteValue：
-'*  戻り値		: 取得文字列
-'*  備考		: 
-'*  更新履歴	: Rev 25.6.18 V2A9-1118 請求書システムへのマスタ同期対応(支払情報)（s-1368） by 伊藤
+'*  関数名      : Function afGetShiharaiKubunName()
+'*  機能概要    : 支払サイト区分の文字列取得
+'*  引数        : vShiaraiSiteValue：
+'*  戻り値      : 取得文字列
+'*  備考        : 
+'*  更新履歴    : Rev 25.6.18 V2A9-1118 請求書システムへのマスタ同期対応(支払情報)（s-1368） by 伊藤
 '************************************************************************
     Select Case CInt(vShiaraiKubunValue)
     Case P_CON_SHIHARAI_KUBUN_BEFORE
@@ -2556,12 +2556,12 @@ End Function
 
 Function afGetShiharaiHouhouName(ByVal vShiaraiHouhouValue)
 '************************************************************************
-'*  関数名		: Function afGetShiharaiHouhouName()
-'*  機能概要	: 支払方法の文字列取得
-'*  引数		: vShiaraiSiteValue：
-'*  戻り値		: 取得文字列
-'*  備考		: 
-'*  更新履歴	: Rev 25.6.18 V2A9-1118 請求書システムへのマスタ同期対応(支払情報)（s-1368） by 伊藤
+'*  関数名      : Function afGetShiharaiHouhouName()
+'*  機能概要    : 支払方法の文字列取得
+'*  引数        : vShiaraiSiteValue：
+'*  戻り値      : 取得文字列
+'*  備考        : 
+'*  更新履歴    : Rev 25.6.18 V2A9-1118 請求書システムへのマスタ同期対応(支払情報)（s-1368） by 伊藤
 '************************************************************************
     Select Case CInt(vShiaraiHouhouValue)
     Case P_CON_SHIHARAI_HOUHOU_FURIKOMI
