@@ -1035,9 +1035,9 @@ Dim xintShokuchiToriatukaiKubun
                 <% '特定項目設定権限区分が 企業の場合、セレクト表示 %>
                 <% Select Case CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>
                 <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
-			        <select id="selShimebiList" name="selShimebiList" style="HEIGHT: 22px; WIDTH: 80px">
+                    <select id="selShimebiList" name="selShimebiList" style="HEIGHT: 22px; WIDTH: 80px">
                         <% Call asMakeDateList(CDbl(aparrRecordTbl_Setting(P_CON_COL_SHIMEBI,0))) %>
-			        </select>
+                    </select>
                 <% '特定項目設定権限区分が 仕入先の場合、ラベル表示 %>
                 <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
                     <% If CDbl(aparrRecordTbl_Setting(P_CON_COL_SHIMEBI,0)) = 99 Then %>月末
