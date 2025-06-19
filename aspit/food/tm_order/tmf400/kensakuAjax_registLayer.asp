@@ -1084,11 +1084,7 @@ Dim xintShokuchiToriatukaiKubun
                     </select>
                 <% '特定項目設定権限区分が 仕入先の場合、ラベル表示 %>
                 <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
-                    <% If CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_SITE,0)) = P_CON_SHIHARAI_SITE_TOUGETSU Then %>当月
-                    <% ElseIf CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_SITE,0)) = P_CON_SHIHARAI_SITE_ONE_MONTH Then %>翌月
-                    <% ElseIf CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_SITE,0)) = P_CON_SHIHARAI_SITE_TWO_MONTHS Then %>翌々月
-                    <% ElseIf CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_SITE,0)) = P_CON_SHIHARAI_SITE_THREE_MONTHS Then %>3ヶ月後
-                    <% End If %>
+                    <% Call getShiharaiSiteName(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_SITE,0))%>
                 <% End Select %>
             </td>
         </tr>
@@ -1133,10 +1129,7 @@ Dim xintShokuchiToriatukaiKubun
                     <% If CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAIBI,0)) = 99 Then %>月末
                     <% Else cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIHARAIBI,0)) %>
                     <% End If %>
-                    <% If CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_KUBUN,0)) = P_CON_SHIHARAI_KUBUN_BEFORE Then %>（土日祝祭日前）
-                    <% ElseIf CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_KUBUN,0)) = P_CON_SHIHARAI_KUBUN_AFTER Then %>（土日祝祭日明け）
-                    <% ElseIf CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_KUBUN,0)) = P_CON_SHIHARAI_KUBUN_UNRELATED Then %>（土日祝祭日考慮しない）
-                    <% End If %>
+                    <% Call getShiharaiKubunName(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_KUBUN,0))%>
                 <% End Select %>
             </td>
         </tr>
@@ -1161,12 +1154,7 @@ Dim xintShokuchiToriatukaiKubun
                     </select>
                 <% '特定項目設定権限区分が 仕入先の場合、ラベル表示 %>
                 <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
-                    <% If CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0)) = P_CON_SHIHARAI_HOUHOU_FURIKOMI Then %>振込
-                    <% ElseIf CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0)) = P_CON_SHIHARAI_HOUHOU_GENKIN Then %>現金
-                    <% ElseIf CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0)) = P_CON_SHIHARAI_HOUHOU_KOGITTE Then %>小切手
-                    <% ElseIf CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0)) = P_CON_SHIHARAI_HOUHOU_TEGATA Then %>手形
-                    <% ElseIf CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0)) = P_CON_SHIHARAI_HOUHOU_SOUSAI Then %>相殺
-                    <% End If %>
+                    <% Call getShiharaiHouhouName(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0))%>
                 <% End Select %>
             </td>
         </tr>
@@ -2520,5 +2508,74 @@ Sub asShowTaxSanteiKubun(vTaxSanteiKubun)
             Response.Write "簡易課税"
         Case Else 
     End Select 
+End Sub
+
+Sub getShiharaiSiteName(ByVal vShiaraiSiteValue)
+'************************************************************************
+'*  関数名		: Sub getShiharaiSiteName()
+'*  機能概要	: 支払サイトの文字列取得
+'*  引数		: vShiaraiSiteValue：
+'*  戻り値		: 取得文字列
+'*  備考		: 
+'*  更新履歴	: Rev 25.6.18 V2A9-1118 請求書システムへのマスタ同期対応(支払情報)（s-1368） by 伊藤
+'************************************************************************
+    Select Case CInt(vShiaraiSiteValue)
+        Case P_CON_SHIHARAI_SITE_TOUGETSU
+            Response.Write "当月"
+        Case P_CON_SHIHARAI_SITE_ONE_MONTH
+            Response.Write "翌月"
+        Case P_CON_SHIHARAI_SITE_TWO_MONTHS
+            Response.Write "翌々月"
+        Case P_CON_SHIHARAI_SITE_THREE_MONTHS
+            Response.Write "3ヶ月後"
+        Case Else
+            Response.Write ""
+    End Select
+End Sub
+
+Sub getShiharaiKubunName(ByVal vShiaraiKubunValue)
+'************************************************************************
+'*  関数名		: Sub getShiharaiKubunName()
+'*  機能概要	: 支払区分の文字列取得
+'*  引数		: vShiaraiSiteValue：
+'*  戻り値		: 取得文字列
+'*  備考		: 
+'*  更新履歴	: Rev 25.6.18 V2A9-1118 請求書システムへのマスタ同期対応(支払情報)（s-1368） by 伊藤
+'************************************************************************
+    Select Case CInt(vShiaraiKubunValue)
+        Case P_CON_SHIHARAI_KUBUN_BEFORE
+            Response.Write "（土日祝祭日前）"
+        Case P_CON_SHIHARAI_KUBUN_AFTER
+            Response.Write "（土日祝祭日明け）"
+        Case P_CON_SHIHARAI_KUBUN_UNRELATED
+            Response.Write "（土日祝祭日考慮しない）"
+        Case Else
+            Response.Write ""
+    End Select
+End Sub
+
+Sub getShiharaiHouhouName(ByVal vShiaraiHouhouValue)
+'************************************************************************
+'*  関数名		: Sub getShiharaiHouhouName()
+'*  機能概要	: 支払方法の文字列取得
+'*  引数		: vShiaraiSiteValue：
+'*  戻り値		: 取得文字列
+'*  備考		: 
+'*  更新履歴	: Rev 25.6.18 V2A9-1118 請求書システムへのマスタ同期対応(支払情報)（s-1368） by 伊藤
+'************************************************************************
+    Select Case CInt(vShiaraiHouhouValue)
+        Case P_CON_SHIHARAI_HOUHOU_FURIKOMI
+            Response.Write "振込"
+        Case P_CON_SHIHARAI_HOUHOU_GENKIN
+            Response.Write "現金"
+        Case P_CON_SHIHARAI_HOUHOU_KOGITTE
+            Response.Write "小切手"
+        Case P_CON_SHIHARAI_HOUHOU_TEGATA
+            Response.Write "手形"
+        Case P_CON_SHIHARAI_HOUHOU_SOUSAI
+            Response.Write "相殺"
+        Case Else
+            Response.Write ""
+    End Select
 End Sub
 %>
