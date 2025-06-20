@@ -1043,6 +1043,7 @@ Dim xintShokuchiToriatukaiKubun
                     <% If CInt(aparrRecordTbl_Setting(P_CON_COL_SHIMEBI,0)) = 99 Then %>月末
                     <% Else cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIMEBI,0)) %>
                     <% End If %>
+                    <input id="selShimebiList" type="hidden" name="selShimebiList" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIMEBI,0)) %>" />
                 <% End Select %>
             </td>
         </tr>
@@ -1085,6 +1086,7 @@ Dim xintShokuchiToriatukaiKubun
                 <% '特定項目設定権限区分が 仕入先の場合、ラベル表示 %>
                 <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
                     <%= afGetShiharaiSiteName(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_SITE,0))%>
+                    <input id="selShiharaiSite" type="hidden" name="selShiharaiSite" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_SITE,0)) %>" />
                 <% End Select %>
             </td>
         </tr>
@@ -1130,6 +1132,8 @@ Dim xintShokuchiToriatukaiKubun
                     <% Else cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIHARAIBI,0)) %>
                     <% End If %>
                     <%= afGetShiharaiKubunName(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_KUBUN,0))%>
+                    <input id="selShiharaibiList" type="hidden" name="selShiharaibiList" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIHARAIBI,0)) %>" />
+                    <input id="intShiharaiKubun" type="hidden" name="intShiharaiKubun" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_KUBUN,0)) %>" />
                 <% End Select %>
             </td>
         </tr>
@@ -1155,6 +1159,7 @@ Dim xintShokuchiToriatukaiKubun
                 <% '特定項目設定権限区分が 仕入先の場合、ラベル表示 %>
                 <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
                     <%= afGetShiharaiHouhouName(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0))%>
+                    <input id="selShiharaiHouhou" type="hidden" name="selShiharaiHouhou" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0)) %>" />
                 <% End Select %>
             </td>
         </tr>
