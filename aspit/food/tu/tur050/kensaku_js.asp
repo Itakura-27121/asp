@@ -17,6 +17,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 24.9.19 V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1332） by 白水
 '*              : Rev 24.11.15 V2A9-1056 売掛照合と買掛照合のPHP化対応（s-1333） by 高柳
 '*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
+'*              : Rev 25.6.19  V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303）-テストリリース後対応 by 山下
 '************************************************************************
 
 
@@ -36,6 +37,7 @@ Sub asCreateJavascriptHtml_Kensaku()
 '*              : Rev 24.9.19 V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1332） by 白水
 '*              : Rev 24.11.15 V2A9-1056 売掛照合と買掛照合のPHP化対応（s-1333） by 高柳
 '*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
+'*              : Rev 25.6.19  V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303）-テストリリース後対応 by 山下
 '************************************************************************
     
     '-----------------------------------------------------------------------------------
@@ -233,7 +235,7 @@ $(function(){
     };
 
     <%'消費税計算区分 '%>
-    $(document).on("click", "#idTaxRateCalculateKubun input[name=lngTaxRateCalculateKubun]", asChangeTaxRateCalculateKubun);
+    $(document).on("click", "input[name=lngTaxRateCalculateKubun]", asChangeTaxRateCalculateKubun);
 
     <%'対象日・指定方法 '%>
     $(document).on("click", "#idTaishoDateMethod input[name=lngTaishoDateMethod]", asChangeTaishoDateMethod);
@@ -504,11 +506,12 @@ function asChangeDisable() {
 '*  備考        : 無し
 '*  更新履歴    : Rev 19.8.2   No.18_015 軽減税率対応(s-57) - ③受発注：出力機能 by 力久
 '*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
+'*              : Rev 25.6.19  V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303）-テストリリース後対応 by 山下
 '************************************************************************
 %>
 function asChangeTaxRateCalculateKubun() {
 
-    var xKubun = $("#idTaxRateCalculateKubun input[name=lngTaxRateCalculateKubun]:checked").val();
+    var xKubun = $("input[name=lngTaxRateCalculateKubun]:checked").val();
     switch (xKubun) {
         case "<% cwStr(P_CON_TAX_RATE_CALCULATE_KUBUN_ALL) %>":
             //----------全て----------

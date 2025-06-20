@@ -18,6 +18,7 @@ Sub asCreateHtml_Kensaku()
 '*              : Rev 23.2.28  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
 '*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
+'*              : Rev 25.6.19  V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303）-テストリリース後対応 by 山下
 '************************************************************************
     Dim xIdx
     Dim xEigyoshoCd
@@ -180,12 +181,12 @@ Sub asCreateHtml_Kensaku()
         </td>
     </tr>
     <tr>
-        <td class="cell_header" style="width:135px;">
+        <td class="cell_header" rowspan="2" style="width:135px;">
                 消費税計算区分
             </span>
         </td>
-        <td class="cell_field" colspan="3">
-            <div id="idTaxRateCalculateKubun">
+        <td class="cell_field row_01" colspan="3">
+            <div id="idTaxRateCalculateKubun_01">
                 <label for="lngTaxRateCalculateKubun_<% cwStr(P_CON_TAX_RATE_CALCULATE_KUBUN_ALL) %>" id="lblGokeiSum_<% cwStr(P_CON_TAX_RATE_CALCULATE_KUBUN_ALL) %>">
                     <input type="radio" name="lngTaxRateCalculateKubun" id="lngTaxRateCalculateKubun_<% cwStr(P_CON_TAX_RATE_CALCULATE_KUBUN_ALL) %>" 
                         value="<% cwStr(P_CON_TAX_RATE_CALCULATE_KUBUN_ALL) %>" 
@@ -216,6 +217,12 @@ Sub asCreateHtml_Kensaku()
                         <% cwStr(cfCompareToChecked(aplngTaxRateCalculateKubun, P_CON_TAX_RATE_CALCULATE_KUBUN_EIGYOUSYO)) %>
                         />営業所請求単位
                 </label>
+            </div>
+        </td>
+    </tr>
+    <tr>
+        <td class="cell_field row_02" colspan="3">
+            <div id="idTaxRateCalculateKubun_02">
                 <label for="lngTaxRateCalculateKubun_<% cwStr(P_CON_TAX_RATE_CALCULATE_KUBUN_DENPYO) %>" id="lblGokeiSum_<% cwStr(P_CON_TAX_RATE_CALCULATE_KUBUN_DENPYO) %>">
                     <input type="radio" name="lngTaxRateCalculateKubun" id="lngTaxRateCalculateKubun_<% cwStr(P_CON_TAX_RATE_CALCULATE_KUBUN_DENPYO) %>" 
                         value="<% cwStr(P_CON_TAX_RATE_CALCULATE_KUBUN_DENPYO) %>" 
