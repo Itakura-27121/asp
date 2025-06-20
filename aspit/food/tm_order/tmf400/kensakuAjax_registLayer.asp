@@ -1041,7 +1041,7 @@ Dim xintShokuchiToriatukaiKubun
                 <% '特定項目設定権限区分が 仕入先の場合、ラベル表示 %>
                 <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
                     <% If CInt(aparrRecordTbl_Setting(P_CON_COL_SHIMEBI,0)) = 99 Then %>月末
-                    <% Else cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIMEBI,0)) %>
+                    <% Else cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIMEBI,0) & "日") %>
                     <% End If %>
                     <input id="selShimebiList" type="hidden" name="selShimebiList" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIMEBI,0)) %>" />
                 <% End Select %>
@@ -1129,7 +1129,7 @@ Dim xintShokuchiToriatukaiKubun
                 <% '特定項目設定権限区分が 仕入先の場合、ラベル表示 %>
                 <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
                     <% If CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAIBI,0)) = 99 Then %>月末
-                    <% Else cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIHARAIBI,0)) %>
+                    <% Else cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIHARAIBI,0) & "日") %>
                     <% End If %>
                     <%= afGetShiharaiKubunName(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_KUBUN,0))%>
                     <input id="selShiharaibiList" type="hidden" name="selShiharaibiList" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIHARAIBI,0)) %>" />
