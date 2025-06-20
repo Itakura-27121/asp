@@ -16,6 +16,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 24.12.13 V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by メーダーヴィ
 '*              : Rev 25.2.19 V2A9-1126 請求書システムのFC対応(営業所出力パターン追加)（s-1376） by 戸田
 '*              : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
+'*              : Rev 25.6.18 V2A9-1118 請求書システムへのマスタ同期対応(支払情報)（s-1368） by 伊藤
 '************************************************************************
 
 '【画面別固有情報のSpecificInfoオブジェクト】
@@ -349,6 +350,19 @@ Const P_CON_KIGYO_SETTING_DATA_VALUE_DAIHYO_TAX_RATE_KUBUN_HYOZYUN = 1       '標
 '特定項目設定権限区分
 Const P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO = 1       '企業
 Const P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI = 2  '仕入先
+
+'支払ｻｲﾄ
+Const P_CON_SHIHARAI_SITE_TOUGETSU = 0        '当月
+Const P_CON_SHIHARAI_SITE_ONE_MONTH  = 1      '翌月
+Const P_CON_SHIHARAI_SITE_TWO_MONTHS = 2      '翌々月
+Const P_CON_SHIHARAI_SITE_THREE_MONTHS = 3    '3ヶ月後
+
+'支払方法
+Const P_CON_SHIHARAI_HOUHOU_FURIKOMI = 0    '振込
+Const P_CON_SHIHARAI_HOUHOU_GENKIN   = 1    '現金
+Const P_CON_SHIHARAI_HOUHOU_KOGITTE  = 2    '小切手
+Const P_CON_SHIHARAI_HOUHOU_TEGATA   = 3    '手形
+Const P_CON_SHIHARAI_HOUHOU_SOUSAI   = 4    '相殺
 
 '消費税区分
 Const P_CON_SHOHIZEI_KUBUN_SOTOZEI = 0          '外税
