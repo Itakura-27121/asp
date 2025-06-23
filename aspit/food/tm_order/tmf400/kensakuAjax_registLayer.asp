@@ -1024,30 +1024,6 @@ Dim xintShokuchiToriatukaiKubun
             </td>
         </tr>
         <tr>
-            <%If CInt(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI Then %>
-            <td class="cell_header2">
-            <%Else %>
-            <td class="cell_header">
-            <%End If%>
-                締日
-            </td>
-            <td class="cell_field" nowrap>
-                <% '特定項目設定権限区分が 企業の場合、セレクト表示 %>
-                <% Select Case CInt(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>
-                <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
-                    <select id="selShimebiList" name="selShimebiList" style="HEIGHT: 22px; WIDTH: 80px">
-                        <% Call asMakeDateList(CDbl(aparrRecordTbl_Setting(P_CON_COL_SHIMEBI,0))) %>
-                    </select>
-                <% '特定項目設定権限区分が 仕入先の場合、ラベル表示 %>
-                <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
-                    <% If CInt(aparrRecordTbl_Setting(P_CON_COL_SHIMEBI,0)) = 99 Then %>月末
-                    <% Else cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIMEBI,0) & "日") %>
-                    <% End If %>
-                    <input id="selShimebiList" type="hidden" name="selShimebiList" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIMEBI,0)) %>" />
-                <% End Select %>
-            </td>
-        </tr>
-        <tr>
             <td class="cell_header">
                 残高管理
             </td>
@@ -1066,101 +1042,6 @@ Dim xintShokuchiToriatukaiKubun
                         <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_ZANDAKAKANRI_KUBUN,0), P_CON_ZANDAKAKANRI_OFF)) %>
                         />しない
                 </label>
-            </td>
-        </tr>
-        <tr>
-            <%If CInt(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI Then %>
-            <td class="cell_header2">
-            <%Else %>
-            <td class="cell_header">
-            <%End If%>
-                支払サイト
-            </td>
-            <td class="cell_field" nowrap>
-                <% '特定項目設定権限区分が 企業の場合、セレクト表示 %>
-                <% Select Case CInt(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>
-                <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
-                    <select id="selShiharaiSite" name="selShiharaiSite" style="HEIGHT: 22px; WIDTH: 80px">
-                        <% Call asMakeShiharaiSiteList(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_SITE,0)) %>
-                    </select>
-                <% '特定項目設定権限区分が 仕入先の場合、ラベル表示 %>
-                <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
-                    <%= afGetShiharaiSiteName(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_SITE,0))%>
-                    <input id="selShiharaiSite" type="hidden" name="selShiharaiSite" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_SITE,0)) %>" />
-                <% End Select %>
-            </td>
-        </tr>
-        <tr>
-            <%If CInt(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI Then %>
-            <td class="cell_header2">
-            <%Else %>
-            <td class="cell_header">
-            <%End If%>
-                支払日
-            </td>
-            <td class="cell_field" nowrap>
-                <% '特定項目設定権限区分が 企業の場合、セレクト・ラジオ表示 %>
-                <% Select Case CInt(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>
-                <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
-                    <select id="selShiharaibiList" name="selShiharaibiList" style="HEIGHT: 22px; WIDTH: 80px">
-                        <% Call asMakeDateList(CDbl(aparrRecordTbl_Setting(P_CON_COL_SHIHARAIBI,0))) %>
-                    </select>
-                    <label for="intShiharaiKubun_<% cwStr(P_CON_SHIHARAI_KUBUN_BEFORE) %>">
-                        <input type="radio" name="intShiharaiKubun"
-                            id="intShiharaiKubun_<% cwStr(P_CON_SHIHARAI_KUBUN_BEFORE) %>"
-                            value="<% cwStr(P_CON_SHIHARAI_KUBUN_BEFORE) %>"
-                            <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_KUBUN,0), P_CON_SHIHARAI_KUBUN_BEFORE)) %>
-                            />土日祝祭日前
-                    </label>
-                    <label for="intShiharaiKubun_<% cwStr(P_CON_SHIHARAI_KUBUN_AFTER) %>">
-                        <input type="radio" name="intShiharaiKubun"
-                            id="intShiharaiKubun_<% cwStr(P_CON_SHIHARAI_KUBUN_AFTER) %>"
-                            value="<% cwStr(P_CON_SHIHARAI_KUBUN_AFTER) %>"
-                            <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_KUBUN,0), P_CON_SHIHARAI_KUBUN_AFTER)) %>
-                            />土日祝祭日明け
-                    </label>
-                    <label for="intShiharaiKubun_<% cwStr(P_CON_SHIHARAI_KUBUN_UNRELATED) %>">
-                        <input type="radio" name="intShiharaiKubun"
-                            id="intShiharaiKubun_<% cwStr(P_CON_SHIHARAI_KUBUN_UNRELATED) %>"
-                            value="<% cwStr(P_CON_SHIHARAI_KUBUN_UNRELATED) %>"
-                            <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_KUBUN,0), P_CON_SHIHARAI_KUBUN_UNRELATED)) %>
-                            />土日祝祭日考慮しない
-                    </label>
-                <% '特定項目設定権限区分が 仕入先の場合、ラベル表示 %>
-                <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
-                    <% If CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAIBI,0)) = 99 Then %>月末
-                    <% Else cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIHARAIBI,0) & "日") %>
-                    <% End If %>
-                    <%= afGetShiharaiKubunName(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_KUBUN,0))%>
-                    <input id="selShiharaibiList" type="hidden" name="selShiharaibiList" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIHARAIBI,0)) %>" />
-                    <input id="intShiharaiKubun" type="hidden" name="intShiharaiKubun" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_KUBUN,0)) %>" />
-                <% End Select %>
-            </td>
-        </tr>
-        <tr>
-            <%If CInt(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI Then %>
-            <td class="cell_header2">
-            <%Else %>
-            <td class="cell_header">
-            <%End If%>
-                支払方法
-            </td>
-            <td class="cell_field" nowrap>
-                <% '特定項目設定権限区分が 企業の場合、セレクト表示 %>
-                <% Select Case CInt(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>
-                <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
-                    <select id="selShiharaiHouhou" style="HEIGHT: 22px; WIDTH: 80px">
-                        <option value="<% cwStr(P_CON_SHIHARAI_HOUHOU_FURIKOMI) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0), P_CON_SHIHARAI_HOUHOU_FURIKOMI)) %>>振込</option>
-                        <option value="<% cwStr(P_CON_SHIHARAI_HOUHOU_GENKIN) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0), P_CON_SHIHARAI_HOUHOU_GENKIN)) %>>現金</option>
-                        <option value="<% cwStr(P_CON_SHIHARAI_HOUHOU_KOGITTE) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0), P_CON_SHIHARAI_HOUHOU_KOGITTE)) %>>小切手</option>
-                        <option value="<% cwStr(P_CON_SHIHARAI_HOUHOU_TEGATA) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0), P_CON_SHIHARAI_HOUHOU_TEGATA)) %>>手形</option>
-                        <option value="<% cwStr(P_CON_SHIHARAI_HOUHOU_SOUSAI) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0), P_CON_SHIHARAI_HOUHOU_SOUSAI)) %>>相殺</option>
-                    </select>
-                <% '特定項目設定権限区分が 仕入先の場合、ラベル表示 %>
-                <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
-                    <%= afGetShiharaiHouhouName(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0))%>
-                    <input id="selShiharaiHouhou" type="hidden" name="selShiharaiHouhou" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0)) %>" />
-                <% End Select %>
             </td>
         </tr>
         <tr>
@@ -1384,6 +1265,109 @@ Dim xintShokuchiToriatukaiKubun
                              <% ElseIf CDbl(aparrRecordTbl_Setting(P_CON_COL_SHOHIZEI_HASUSHORI_KUBUN,0)) = P_CON_HASU_SHORIKUBUN_SHISHAGONYU Then %>四捨五入
                              <% Else %>切り上げ
                              <% End If %>
+                            <% End Select %>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="<%=cfIIf(CInt(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI, "cell_header2", "cell_header") %>">
+                            締日
+                        </td>
+                        <td class="cell_field" nowrap>
+                            <% '特定項目設定権限区分が 企業の場合、セレクト表示 %>
+                            <% Select Case CInt(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
+                                <select id="selShimebiList" name="selShimebiList" style="HEIGHT: 22px; WIDTH: 80px">
+                                    <% Call asMakeDateList(CDbl(aparrRecordTbl_Setting(P_CON_COL_SHIMEBI,0))) %>
+                                </select>
+                            <% '特定項目設定権限区分が 仕入先の場合、ラベル表示 %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
+                                <% If CInt(aparrRecordTbl_Setting(P_CON_COL_SHIMEBI,0)) = 99 Then %>月末
+                                <% Else cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIMEBI,0) & "日") %>
+                                <% End If %>
+                                <input id="selShimebiList" type="hidden" name="selShimebiList" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIMEBI,0)) %>" />
+                            <% End Select %>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="<%=cfIIf(CInt(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI, "cell_header2", "cell_header") %>">
+                            支払サイト
+                        </td>
+                        <td class="cell_field" nowrap>
+                            <% '特定項目設定権限区分が 企業の場合、セレクト表示 %>
+                            <% Select Case CInt(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
+                                <select id="selShiharaiSite" name="selShiharaiSite" style="HEIGHT: 22px; WIDTH: 80px">
+                                    <% Call asMakeShiharaiSiteList(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_SITE,0)) %>
+                                </select>
+                            <% '特定項目設定権限区分が 仕入先の場合、ラベル表示 %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
+                                <%= afGetShiharaiSiteName(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_SITE,0))%>
+                                <input id="selShiharaiSite" type="hidden" name="selShiharaiSite" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_SITE,0)) %>" />
+                            <% End Select %>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="<%=cfIIf(CInt(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI, "cell_header2", "cell_header") %>">
+                            支払日
+                        </td>
+                        <td class="cell_field" nowrap>
+                            <% '特定項目設定権限区分が 企業の場合、セレクト・ラジオ表示 %>
+                            <% Select Case CInt(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
+                                <select id="selShiharaibiList" name="selShiharaibiList" style="HEIGHT: 22px; WIDTH: 80px">
+                                    <% Call asMakeDateList(CDbl(aparrRecordTbl_Setting(P_CON_COL_SHIHARAIBI,0))) %>
+                                </select>
+                                <label for="intShiharaiKubun_<% cwStr(P_CON_SHIHARAI_KUBUN_BEFORE) %>">
+                                    <input type="radio" name="intShiharaiKubun"
+                                        id="intShiharaiKubun_<% cwStr(P_CON_SHIHARAI_KUBUN_BEFORE) %>"
+                                        value="<% cwStr(P_CON_SHIHARAI_KUBUN_BEFORE) %>"
+                                        <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_KUBUN,0), P_CON_SHIHARAI_KUBUN_BEFORE)) %>
+                                        />土日祝祭日前
+                                </label>
+                                <label for="intShiharaiKubun_<% cwStr(P_CON_SHIHARAI_KUBUN_AFTER) %>">
+                                    <input type="radio" name="intShiharaiKubun"
+                                        id="intShiharaiKubun_<% cwStr(P_CON_SHIHARAI_KUBUN_AFTER) %>"
+                                        value="<% cwStr(P_CON_SHIHARAI_KUBUN_AFTER) %>"
+                                        <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_KUBUN,0), P_CON_SHIHARAI_KUBUN_AFTER)) %>
+                                        />土日祝祭日明け
+                                </label>
+                                <label for="intShiharaiKubun_<% cwStr(P_CON_SHIHARAI_KUBUN_UNRELATED) %>">
+                                    <input type="radio" name="intShiharaiKubun"
+                                        id="intShiharaiKubun_<% cwStr(P_CON_SHIHARAI_KUBUN_UNRELATED) %>"
+                                        value="<% cwStr(P_CON_SHIHARAI_KUBUN_UNRELATED) %>"
+                                        <% cwStr(cfCompareToChecked(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_KUBUN,0), P_CON_SHIHARAI_KUBUN_UNRELATED)) %>
+                                        />土日祝祭日考慮しない
+                                </label>
+                            <% '特定項目設定権限区分が 仕入先の場合、ラベル表示 %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
+                                <% If CInt(aparrRecordTbl_Setting(P_CON_COL_SHIHARAIBI,0)) = 99 Then %>月末
+                                <% Else cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIHARAIBI,0) & "日") %>
+                                <% End If %>
+                                <%= afGetShiharaiKubunName(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_KUBUN,0))%>
+                                <input id="selShiharaibiList" type="hidden" name="selShiharaibiList" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIHARAIBI,0)) %>" />
+                                <input id="intShiharaiKubun" type="hidden" name="intShiharaiKubun" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_KUBUN,0)) %>" />
+                            <% End Select %>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="<%=cfIIf(CInt(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI, "cell_header2", "cell_header") %>">
+                            支払方法
+                        </td>
+                        <td class="cell_field" nowrap>
+                            <% '特定項目設定権限区分が 企業の場合、セレクト表示 %>
+                            <% Select Case CInt(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN, 0)) %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
+                                <select id="selShiharaiHouhou" style="HEIGHT: 22px; WIDTH: 80px">
+                                    <option value="<% cwStr(P_CON_SHIHARAI_HOUHOU_FURIKOMI) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0), P_CON_SHIHARAI_HOUHOU_FURIKOMI)) %>>振込</option>
+                                    <option value="<% cwStr(P_CON_SHIHARAI_HOUHOU_GENKIN) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0), P_CON_SHIHARAI_HOUHOU_GENKIN)) %>>現金</option>
+                                    <option value="<% cwStr(P_CON_SHIHARAI_HOUHOU_KOGITTE) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0), P_CON_SHIHARAI_HOUHOU_KOGITTE)) %>>小切手</option>
+                                    <option value="<% cwStr(P_CON_SHIHARAI_HOUHOU_TEGATA) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0), P_CON_SHIHARAI_HOUHOU_TEGATA)) %>>手形</option>
+                                    <option value="<% cwStr(P_CON_SHIHARAI_HOUHOU_SOUSAI) %>" <% cwStr(cfCompareToSelected(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0), P_CON_SHIHARAI_HOUHOU_SOUSAI)) %>>相殺</option>
+                                </select>
+                            <% '特定項目設定権限区分が 仕入先の場合、ラベル表示 %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
+                                <%= afGetShiharaiHouhouName(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0))%>
+                                <input id="selShiharaiHouhou" type="hidden" name="selShiharaiHouhou" value="<% cwStr(aparrRecordTbl_Setting(P_CON_COL_SHIHARAI_HOUHOU,0)) %>" />
                             <% End Select %>
                         </td>
                     </tr>
