@@ -1328,32 +1328,6 @@ Sub asCreateHtml_KigyoSettingSearch()
         </tr>
 
         <tr>
-            <td class="<%=cfIIf(CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO, "cell_header2", "cell_header") %>">
-                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_Shimebi')">
-                    締日
-                </span>
-            </td>
-            <td class="cell_field" nowrap>
-                <% '特定項目設定権限区分が 企業の場合、ラベル表示 %>
-                <% Select Case CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN, 0)) %>
-                <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
-                    <% 
-                        IF apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SHIMEBI,0) = "99" THEN
-                            cwStr("月末")
-                        ELSE
-                            cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SHIMEBI,0)&"日")
-                        END IF
-                    %>
-                    <input id="selShimebiList" type="hidden" name="selShimebiList" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SHIMEBI,0)) %>" />
-                <% '特定項目設定権限区分が 仕入先の場合、セレクト表示 %>
-                <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
-                    <select id="selShimebiList" name="selShimebiList" style="HEIGHT: 22px; WIDTH: 80px">
-                        <%= afMakeDateList(CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SHIMEBI,0))) %>
-                    </select>
-                <% End Select %>
-            </td>
-        </tr>
-        <tr>
             <td class="cell_header">
                 <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_ZandakaKanriKbn')">
                     残高管理区分
@@ -1361,95 +1335,6 @@ Sub asCreateHtml_KigyoSettingSearch()
             </td>
             <td class="cell_field" nowrap>
                     <% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_ZANDAKA_KANRI_KBN,0)) %>
-            </td>
-        </tr>
-        <tr>
-            <td class="<%=cfIIf(CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO, "cell_header2", "cell_header") %>">
-                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_PaymentSite')">
-                    支払サイト
-                </span>
-            </td>
-            <td class="cell_field" nowrap>
-                <% '特定項目設定権限区分が 企業の場合、ラベル表示 %>
-                <% Select Case CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN, 0)) %>
-                <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
-                    <%= afGetShiharaiSiteName(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_SITE,0))%>
-                    <input id="selShiharaiSite" type="hidden" name="selShiharaiSite" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_SITE,0)) %>" />
-                <% '特定項目設定権限区分が 仕入先の場合、セレクト表示 %>
-                <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
-                    <select id="selShiharaiSite" name="selShiharaiSite" style="HEIGHT: 22px; WIDTH: 80px">
-                        <%= afMakeShiharaiSiteList(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_SITE,0)) %>
-                    </select>
-                <% End Select %>
-            </td>
-        </tr>
-        <tr>
-            <td class="<%=cfIIf(CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO, "cell_header2", "cell_header") %>">
-                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_PaymentDay')">
-                    支払日
-                </span>
-            </td>
-            <td class="cell_field" nowrap>
-                <% '特定項目設定権限区分が 企業の場合、ラベル表示 %>
-                <% Select Case CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN, 0)) %>
-                <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
-                    <% 
-                        IF apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_DAY,0) = "99" THEN
-                            cwStr("月末")
-                        ELSE
-                            cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_DAY,0)&"日")
-                        END IF
-                    %>
-                    <%= afGetShiharaiKubunName(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_KBN,0))%>
-                    <input id="selShiharaibiList" type="hidden" name="selShiharaibiList" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_DAY,0)) %>" />
-                    <input id="intShiharaiKubun" type="hidden" name="intShiharaiKubun" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_KBN,0)) %>" />
-                <% '特定項目設定権限区分が 仕入先の場合、セレクト・ラジオ表示 %>
-                <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
-                    <select id="selShiharaibiList" name="selShiharaibiList" style="HEIGHT: 22px; WIDTH: 80px">
-                        <%= afMakeDateList(CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_DAY,0))) %>
-                    </select>
-                    <label for="intShiharaiKubun_<% cwStr(P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_BEFORE) %>">
-                        <input type="radio" name="intShiharaiKubun"
-                            id="intShiharaiKubun_<% cwStr(P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_BEFORE) %>"
-                            value="<% cwStr(P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_BEFORE) %>"
-                            <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_KBN,0), P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_BEFORE)) %>
-                            />土日祝祭日前
-                    </label>
-                    <label for="intShiharaiKubun_<% cwStr(P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_AFTER) %>">
-                        <input type="radio" name="intShiharaiKubun"
-                            id="intShiharaiKubun_<% cwStr(P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_AFTER) %>"
-                            value="<% cwStr(P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_AFTER) %>"
-                            <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_KBN,0), P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_AFTER)) %>
-                            />土日祝祭日明け
-                    </label>
-                    <label for="intShiharaiKubun_<% cwStr(P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_UNRELATED) %>">
-                        <input type="radio" name="intShiharaiKubun"
-                            id="intShiharaiKubun_<% cwStr(P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_UNRELATED) %>"
-                            value="<% cwStr(P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_UNRELATED) %>"
-                            <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_KBN,0), P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_UNRELATED)) %>
-                            />土日祝祭日考慮しない
-                    </label>
-                <% End Select %>
-            </td>
-        </tr>
-        <tr>
-            <td class="<%=cfIIf(CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO, "cell_header2", "cell_header") %>">
-                <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_PayentMethod')">
-                    支払方法
-                </span>
-            </td>
-            <td class="cell_field" nowrap>
-                <% '特定項目設定権限区分が 企業の場合、ラベル表示 %>
-                <% Select Case CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN, 0)) %>
-                <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
-                    <%= afGetShiharaiHouhouName(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_METHOD,0))%>
-                    <input id="selShiharaiHouhou" type="hidden" name="selShiharaiHouhou" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_METHOD,0)) %>" />
-                <% '特定項目設定権限区分が 仕入先の場合、セレクト表示 %>
-                <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
-                    <select id="selShiharaiHouhou" style="HEIGHT: 22px; WIDTH: 80px">
-                        <%= afMakeShiharaiHouhouList(CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_METHOD,0)))%>
-                    </select>
-                <% End Select %>
             </td>
         </tr>
         <tr>
@@ -1648,6 +1533,121 @@ Sub asCreateHtml_KigyoSettingSearch()
                              <% ElseIf CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_TAX_HASU_EXEC_KBN,0)) = P_CON_HASU_SHORIKUBUN_SHISHAGONYU Then %>四捨五入
                              <% Else %>切り上げ
                              <% End If %>
+                            <% End Select %>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="<%=cfIIf(CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO, "cell_header2", "cell_header") %>">
+                            <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_Shimebi')">
+                                締日
+                            </span>
+                        </td>
+                        <td class="cell_field" nowrap>
+                            <% '特定項目設定権限区分が 企業の場合、ラベル表示 %>
+                            <% Select Case CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN, 0)) %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
+                                <% 
+                                    IF apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SHIMEBI,0) = "99" THEN
+                                        cwStr("月末")
+                                    ELSE
+                                        cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SHIMEBI,0)&"日")
+                                    END IF
+                                %>
+                                <input id="selShimebiList" type="hidden" name="selShimebiList" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SHIMEBI,0)) %>" />
+                            <% '特定項目設定権限区分が 仕入先の場合、セレクト表示 %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
+                                <select id="selShimebiList" name="selShimebiList" style="HEIGHT: 22px; WIDTH: 80px">
+                                    <%= afMakeDateList(CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SHIMEBI,0))) %>
+                                </select>
+                            <% End Select %>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="<%=cfIIf(CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO, "cell_header2", "cell_header") %>">
+                            <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_PaymentSite')">
+                                支払サイト
+                            </span>
+                        </td>
+                        <td class="cell_field" nowrap>
+                            <% '特定項目設定権限区分が 企業の場合、ラベル表示 %>
+                            <% Select Case CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN, 0)) %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
+                                <%= afGetShiharaiSiteName(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_SITE,0))%>
+                                <input id="selShiharaiSite" type="hidden" name="selShiharaiSite" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_SITE,0)) %>" />
+                            <% '特定項目設定権限区分が 仕入先の場合、セレクト表示 %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
+                                <select id="selShiharaiSite" name="selShiharaiSite" style="HEIGHT: 22px; WIDTH: 80px">
+                                    <%= afMakeShiharaiSiteList(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_SITE,0)) %>
+                                </select>
+                            <% End Select %>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="<%=cfIIf(CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO, "cell_header2", "cell_header") %>">
+                            <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_PaymentDay')">
+                                支払日
+                            </span>
+                        </td>
+                        <td class="cell_field" nowrap>
+                            <% '特定項目設定権限区分が 企業の場合、ラベル表示 %>
+                            <% Select Case CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN, 0)) %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
+                                <% 
+                                    IF apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_DAY,0) = "99" THEN
+                                        cwStr("月末")
+                                    ELSE
+                                        cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_DAY,0)&"日")
+                                    END IF
+                                %>
+                                <%= afGetShiharaiKubunName(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_KBN,0))%>
+                                <input id="selShiharaibiList" type="hidden" name="selShiharaibiList" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_DAY,0)) %>" />
+                                <input id="intShiharaiKubun" type="hidden" name="intShiharaiKubun" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_KBN,0)) %>" />
+                            <% '特定項目設定権限区分が 仕入先の場合、セレクト・ラジオ表示 %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
+                                <select id="selShiharaibiList" name="selShiharaibiList" style="HEIGHT: 22px; WIDTH: 80px">
+                                    <%= afMakeDateList(CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_DAY,0))) %>
+                                </select>
+                                <label for="intShiharaiKubun_<% cwStr(P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_BEFORE) %>">
+                                    <input type="radio" name="intShiharaiKubun"
+                                        id="intShiharaiKubun_<% cwStr(P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_BEFORE) %>"
+                                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_BEFORE) %>"
+                                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_KBN,0), P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_BEFORE)) %>
+                                        />土日祝祭日前
+                                </label>
+                                <label for="intShiharaiKubun_<% cwStr(P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_AFTER) %>">
+                                    <input type="radio" name="intShiharaiKubun"
+                                        id="intShiharaiKubun_<% cwStr(P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_AFTER) %>"
+                                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_AFTER) %>"
+                                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_KBN,0), P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_AFTER)) %>
+                                        />土日祝祭日明け
+                                </label>
+                                <label for="intShiharaiKubun_<% cwStr(P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_UNRELATED) %>">
+                                    <input type="radio" name="intShiharaiKubun"
+                                        id="intShiharaiKubun_<% cwStr(P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_UNRELATED) %>"
+                                        value="<% cwStr(P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_UNRELATED) %>"
+                                        <% cwStr(cfCompareToChecked(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_KBN,0), P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_UNRELATED)) %>
+                                        />土日祝祭日考慮しない
+                                </label>
+                            <% End Select %>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="<%=cfIIf(CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO, "cell_header2", "cell_header") %>">
+                            <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_PayentMethod')">
+                                支払方法
+                            </span>
+                        </td>
+                        <td class="cell_field" nowrap>
+                            <% '特定項目設定権限区分が 企業の場合、ラベル表示 %>
+                            <% Select Case CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN, 0)) %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO %>
+                                <%= afGetShiharaiHouhouName(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_METHOD,0))%>
+                                <input id="selShiharaiHouhou" type="hidden" name="selShiharaiHouhou" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_METHOD,0)) %>" />
+                            <% '特定項目設定権限区分が 仕入先の場合、セレクト表示 %>
+                            <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
+                                <select id="selShiharaiHouhou" style="HEIGHT: 22px; WIDTH: 80px">
+                                    <%= afMakeShiharaiHouhouList(CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_METHOD,0)))%>
+                                </select>
                             <% End Select %>
                         </td>
                     </tr>
