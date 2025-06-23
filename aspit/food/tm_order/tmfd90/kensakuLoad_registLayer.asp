@@ -1418,7 +1418,7 @@ Sub asCreateHtml_KigyoSettingSearch()
                 <% '特定項目設定権限区分が 仕入先の場合、セレクト・ラジオ表示 %>
                 <% Case P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_SHIIRESAKI %>
                     <select id="selShiharaibiList" name="selShiharaibiList" style="HEIGHT: 22px; WIDTH: 80px">
-                        <%= afMakeDateList(CDbl(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_DAY,0))) %>
+                        <%= afMakeDateList(CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_PAYMENT_DAY,0))) %>
                     </select>
                     <label for="intShiharaiKubun_<% cwStr(P_CON_KIGYO_SETTING_DATA_PAYMENT_KBN_BEFORE) %>">
                         <input type="radio" name="intShiharaiKubun"
@@ -2675,11 +2675,12 @@ End Sub
 
 Function afMakeDateList(vintDefault)
 '************************************************************************
-'*	関数名			: Function afMakeDateList
-'*	機能概要		: 日付指定のリスト作成処理。1～27＆99の<option>を出力する。
-'*	引数			: vstrDefault：デフォルト選択値
-'*	備考			:
-'*	更新履歴		: Rev 25.6.18 V2A9-1118 請求書システムへのマスタ同期対応(支払情報)（s-1368） by 伊藤
+'*  関数名      : Function afMakeDateList
+'*  機能概要    : 日付指定のリスト作成処理。1～27＆99の<option>を出力する。
+'*  引数        : vstrDefault：デフォルト選択値
+'*  戻り値      : optionタグ
+'*  備考        : 
+'*  更新履歴    : Rev 25.6.18 V2A9-1118 請求書システムへのマスタ同期対応(支払情報)（s-1368） by 伊藤
 '************************************************************************
 Dim xIdx
 Dim xOption
@@ -2693,11 +2694,12 @@ End Function
 
 Function afMakeShiharaiSiteList(vintDefault)
 '************************************************************************
-'*	関数名			: Function afMakeShiharaiSiteList
-'*	機能概要		: 支払いサイトリスト指定のリスト作成処理。(当月～3ヶ月後まで)
-'*	引数			: vstrDefault：デフォルト選択値
-'*	備考			:
-'*	更新履歴		: Rev 25.6.18 V2A9-1118 請求書システムへのマスタ同期対応(支払情報)（s-1368） by 伊藤
+'*  関数名      : Function afMakeShiharaiSiteList
+'*  機能概要    : 支払いサイトリスト指定のリスト作成処理。(当月～3ヶ月後まで)
+'*  引数        : vstrDefault：デフォルト選択値
+'*  戻り値      : optionタグ
+'*  備考        : 
+'*  更新履歴    : Rev 25.6.18 V2A9-1118 請求書システムへのマスタ同期対応(支払情報)（s-1368） by 伊藤
 '************************************************************************
 Dim xIdx
 Dim xOption
@@ -2720,11 +2722,12 @@ End Function
 
 Function afMakeShiharaiHouhouList(vintDefault)
 '************************************************************************
-'*	関数名			: Function afMakeShiharaiHouhouList
-'*	機能概要		: 支払方法指定のリスト作成処理。
-'*	引数			: vstrDefault：デフォルト選択値
-'*	備考			:
-'*	更新履歴		: Rev 25.6.18 V2A9-1118 請求書システムへのマスタ同期対応(支払情報)（s-1368） by 伊藤
+'*  関数名      : Function afMakeShiharaiHouhouList
+'*  機能概要    : 支払方法指定のリスト作成処理。
+'*  引数        : vstrDefault：デフォルト選択値
+'*  戻り値      : optionタグ
+'*  備考        : 
+'*  更新履歴    : Rev 25.6.18 V2A9-1118 請求書システムへのマスタ同期対応(支払情報)（s-1368） by 伊藤
 '************************************************************************
 Dim xIdx
 Dim xOption
@@ -2751,10 +2754,10 @@ End Function
 
 Function afGetShiharaiSiteName(ByVal vShiaraiSiteValue)
 '************************************************************************
-'*  関数名      : Function afGetShiharaiSiteName()
+'*  関数名      : Function afGetShiharaiSiteName
 '*  機能概要    : 支払サイトの文字列取得
 '*  引数        : vShiaraiSiteValue：M_企業仕入先.支払ｻｲﾄ
-'*  戻り値	    : 取得文字列
+'*  戻り値      : 取得文字列
 '*  備考        : 
 '*  更新履歴    : Rev 25.6.18 V2A9-1118 請求書システムへのマスタ同期対応(支払情報)（s-1368） by 伊藤
 '************************************************************************
@@ -2774,7 +2777,7 @@ End Function
 
 Function afGetShiharaiKubunName(ByVal vShiaraiKubunValue)
 '************************************************************************
-'*  関数名      : Function afGetShiharaiKubunName()
+'*  関数名      : Function afGetShiharaiKubunName
 '*  機能概要    : 支払サイト区分の文字列取得
 '*  引数        : vShiaraiSiteValue：M_企業仕入先.支払区分
 '*  戻り値      : 取得文字列
@@ -2795,7 +2798,7 @@ End Function
 
 Function afGetShiharaiHouhouName(ByVal vShiaraiHouhouValue)
 '************************************************************************
-'*  関数名      : Function afGetShiharaiHouhouName()
+'*  関数名      : Function afGetShiharaiHouhouName
 '*  機能概要    : 支払方法の文字列取得
 '*  引数        : vShiaraiSiteValue：M_企業仕入先.支払方法
 '*  戻り値      : 取得文字列
