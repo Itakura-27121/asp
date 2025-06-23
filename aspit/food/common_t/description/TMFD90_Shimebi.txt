@@ -10,6 +10,7 @@
 	</div>
 
 	<div class="divDescriptionFrame" style="margin-top: 10px;">
+		「特定項目設定権限区分」が「企業」の場合は<br />
 		外食企業側で設定されている買掛の締日です。<br />
 		　※設定変更が必要な場合は、外食企業本部へご連絡ください。
 	</div>
