@@ -1328,11 +1328,7 @@ Sub asCreateHtml_KigyoSettingSearch()
         </tr>
 
         <tr>
-            <%If CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO Then %>
-            <td class="cell_header2">
-            <% Else %>
-            <td class="cell_header">
-            <% End If %>
+            <td class="<%=cfIIf(CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO, "cell_header2", "cell_header") %>">
                 <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_Shimebi')">
                     í˜ì˙
                 </span>
@@ -1368,11 +1364,7 @@ Sub asCreateHtml_KigyoSettingSearch()
             </td>
         </tr>
         <tr>
-            <%If CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO Then %>
-            <td class="cell_header2">
-            <% Else %>
-            <td class="cell_header">
-            <% End If %>
+            <td class="<%=cfIIf(CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO, "cell_header2", "cell_header") %>">
                 <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_PaymentSite')">
                     éxï•ÉTÉCÉg
                 </span>
@@ -1392,11 +1384,7 @@ Sub asCreateHtml_KigyoSettingSearch()
             </td>
         </tr>
         <tr>
-            <%If CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO Then %>
-            <td class="cell_header2">
-            <% Else %>
-            <td class="cell_header">
-            <% End If %>
+            <td class="<%=cfIIf(CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO, "cell_header2", "cell_header") %>">
                 <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_PaymentDay')">
                     éxï•ì˙
                 </span>
@@ -1445,11 +1433,7 @@ Sub asCreateHtml_KigyoSettingSearch()
             </td>
         </tr>
         <tr>
-            <%If CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO Then %>
-            <td class="cell_header2">
-            <% Else %>
-            <td class="cell_header">
-            <% End If %>
+            <td class="<%=cfIIf(CInt(apMeisaiDBResult.RecordTbl(P_CON_KIGYO_SETTING_DATA_INDEX_SETTEI_KENGEN_KBN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO, "cell_header2", "cell_header") %>">
                 <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMFD90_PayentMethod')">
                     éxï•ï˚ñ@
                 </span>
@@ -2686,10 +2670,10 @@ Dim xIdx
 Dim xOption
 
     xOption = ""
-	For xIdx = 1 To 27
-		xOption = xOption & "<option value=""" & xIdx & """ " & cfCompareToSelected(xIdx, vintDefault) & ">" & xIdx & "</option>"
-	Next
-	afMakeDateList = xOption & "<option value=""99"" " & cfCompareToSelected(99, vintDefault) & ">åéññ</option>"
+    For xIdx = 1 To 27
+        xOption = xOption & "<option value=""" & xIdx & """ " & cfCompareToSelected(xIdx, vintDefault) & ">" & xIdx & "</option>"
+    Next
+    afMakeDateList = xOption & "<option value=""99"" " & cfCompareToSelected(99, vintDefault) & ">åéññ</option>"
 End Function
 
 Function afMakeShiharaiSiteList(vintDefault)
@@ -2705,18 +2689,18 @@ Dim xIdx
 Dim xOption
 
     xOption = ""
-	For xIdx = 0 To 3
+    For xIdx = 0 To 3
         Select Case xIdx
         Case P_CON_SHIHARAI_SITE_TOUGETSU
-		    xOption = xOption & "<option value=""" & xIdx & """ " & cfCompareToSelected(xIdx, vintDefault) & ">ìñåé</option>"
+            xOption = xOption & "<option value=""" & xIdx & """ " & cfCompareToSelected(xIdx, vintDefault) & ">ìñåé</option>"
         Case P_CON_SHIHARAI_SITE_ONE_MONTH
-		    xOption = xOption & "<option value=""" & xIdx & """ " & cfCompareToSelected(xIdx, vintDefault) & ">óÇåé</option>"
+            xOption = xOption & "<option value=""" & xIdx & """ " & cfCompareToSelected(xIdx, vintDefault) & ">óÇåé</option>"
         Case P_CON_SHIHARAI_SITE_TWO_MONTHS
-		    xOption = xOption & "<option value=""" & xIdx & """ " & cfCompareToSelected(xIdx, vintDefault) & ">óÇÅXåé</option>"
+            xOption = xOption & "<option value=""" & xIdx & """ " & cfCompareToSelected(xIdx, vintDefault) & ">óÇÅXåé</option>"
         Case Else
-		    xOption = xOption & "<option value=""" & xIdx & """ " & cfCompareToSelected(xIdx, vintDefault) & ">" & xIdx & "Éñåéå„</option>"
+            xOption = xOption & "<option value=""" & xIdx & """ " & cfCompareToSelected(xIdx, vintDefault) & ">" & xIdx & "Éñåéå„</option>"
         End Select
-	Next
+    Next
     afMakeShiharaiSiteList = xOption
 End Function
 
@@ -2733,22 +2717,11 @@ Dim xIdx
 Dim xOption
 
     xOption = ""
-	For xIdx = 0 To 4
-        Select Case xIdx
-        Case P_CON_SHIHARAI_HOUHOU_FURIKOMI
-		    xOption = xOption & "<option value=""" & xIdx & """ " & cfCompareToSelected(xIdx, vintDefault) & ">êUçû</option>"
-        Case P_CON_SHIHARAI_HOUHOU_GENKIN
-		    xOption = xOption & "<option value=""" & xIdx & """ " & cfCompareToSelected(xIdx, vintDefault) & ">åªã‡</option>"
-        Case P_CON_SHIHARAI_HOUHOU_KOGITTE
-		    xOption = xOption & "<option value=""" & xIdx & """ " & cfCompareToSelected(xIdx, vintDefault) & ">è¨êÿéË</option>"
-        Case P_CON_SHIHARAI_HOUHOU_TEGATA
-		    xOption = xOption & "<option value=""" & xIdx & """ " & cfCompareToSelected(xIdx, vintDefault) & ">éËå`</option>"
-        Case P_CON_SHIHARAI_HOUHOU_SOUSAI
-		    xOption = xOption & "<option value=""" & xIdx & """ " & cfCompareToSelected(xIdx, vintDefault) & ">ëäéE</option>"
-        Case Else
-		    xOption = xOption & ""
-        End Select
-	Next
+    xOption = xOption & "<option value=""" & P_CON_SHIHARAI_HOUHOU_FURIKOMI & """ " & cfCompareToSelected(P_CON_SHIHARAI_HOUHOU_FURIKOMI, vintDefault) & ">êUçû</option>"
+    xOption = xOption & "<option value=""" & P_CON_SHIHARAI_HOUHOU_GENKIN   & """ " & cfCompareToSelected(P_CON_SHIHARAI_HOUHOU_GENKIN,   vintDefault) & ">åªã‡</option>"
+    xOption = xOption & "<option value=""" & P_CON_SHIHARAI_HOUHOU_KOGITTE  & """ " & cfCompareToSelected(P_CON_SHIHARAI_HOUHOU_KOGITTE,  vintDefault) & ">è¨êÿéË</option>"
+    xOption = xOption & "<option value=""" & P_CON_SHIHARAI_HOUHOU_TEGATA   & """ " & cfCompareToSelected(P_CON_SHIHARAI_HOUHOU_TEGATA,   vintDefault) & ">éËå`</option>"
+    xOption = xOption & "<option value=""" & P_CON_SHIHARAI_HOUHOU_SOUSAI   & """ " & cfCompareToSelected(P_CON_SHIHARAI_HOUHOU_SOUSAI,   vintDefault) & ">ëäéE</option>"
     afMakeShiharaiHouhouList = xOption
 End Function
 
