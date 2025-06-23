@@ -11,6 +11,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 20.2.28  No.73 iOS12,iOS13,iPadOS,Android9対応のための改修（s-1031）help-4424修正分を元に戻す by 川村
 '*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
+'*              : Rev 25.6.19  V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303）-テストリリース後対応 by 山下
 '************************************************************************
 
 '【ポータルシステムID】
@@ -24,7 +25,7 @@ Dim apstrProgramJs                          'プログラム固有JS'
 Const P_CON_MOBILE_HEADER_WIDTH = "800px"   'PC以外でのヘッダ部の幅(100%にすると不具合が出るため)'
     apstrSystemCss = TU_CSS '画面に合わせて'
 
-    apstrProgramCss = "../tur050/default.css?Rev=24.1.4"
+    apstrProgramCss = "../tur050/default.css?Rev=25.6.19"
     apstrProgramJs  = "../tur050/default.js?201909110b"
 
 
