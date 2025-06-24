@@ -12,6 +12,7 @@
 '*               : Rev 22.2.21  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
 '*               : Rev 23.2.1   V2A9-398 棚卸関連機能の改修（s-1172）※先行着手分 by 吉村
 '*               : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
+'*               : Rev 25.6.23 V2A9-1042 棚卸金額参照テーブルの標準化（s-1323） by 中間
 '************************************************************************
 %>
 
@@ -57,6 +58,7 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
 '*  更新履歴  : Rev ??.??.?? ？？？
 '*            : Rev 23.2.1   V2A9-398 棚卸関連機能の改修（s-1172）※先行着手分 by 吉村
 '*            : Rev 23.8.18 V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
+'*            : Rev 25.6.23 V2A9-1042 棚卸金額参照テーブルの標準化（s-1323） by 中間
 '************************************************************************
     Dim xParameterList
     Dim xSql
@@ -90,7 +92,6 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
     Dim xblnCalcFlg_Jisseki     '実績ﾃﾞｰﾀ参照ﾌﾗｸﾞ
     Dim xblnCalcFlg_MaeRiron    '指定期間前理論残計算ﾌﾗｸﾞ
     Dim xblnCalcFlg_AtoRiron    '指定期間終了時理論残計算ﾌﾗｸﾞ
-    Dim xblnCalcFlg_TanaMoney   '棚卸金額計算ﾌﾗｸﾞ
     
     cfCalcRironZanRange = False
     
@@ -175,7 +176,6 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
     xblnCalcFlg_Jisseki   = (vTargetDateFrom <> xTargetMonthStartDate) Or (vTargetDateTo <> xTargetMonthEndDate)
     xblnCalcFlg_MaeRiron  = (vTargetDateFrom <> xTargetMonthStartDate)
     xblnCalcFlg_AtoRiron  = (xintGatsdoKbn <> 1) Or (vTargetDateFrom <> xTargetMonthStartDate) Or (vTargetDateTo <> xTargetMonthEndDate)
-    xblnCalcFlg_TanaMoney = (xintGatsdoKbn <> 1)
     
     
     '-----------------------------------------------------
@@ -337,12 +337,7 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
         End If
     End If
     '棚卸数・金額
-    xSql = xSql & ", TMP_指定期間終了日棚卸.[棚卸数] AS 棚卸数"
-    If xblnCalcFlg_TanaMoney Then
-        xSql = xSql & ", NULL AS 棚卸金額"
-    Else
-        xSql = xSql & ", TMP_指定期間終了日棚卸.[棚卸金額] AS 棚卸金額"
-    End If
+    xSql = xSql & ", TMP_指定期間終了日棚卸.[棚卸金額] AS 棚卸金額"
     '指定期間終了時理論在庫数・金額
     If xblnCalcFlg_AtoRiron Then
         xSql = xSql & ", 0 AS 指定期間終了時理論在庫数"
@@ -1354,17 +1349,13 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
     
     
     '-----------------------------------------------------
-    ' 理論在庫、棚卸金額更新
+    ' 理論在庫更新
     '-----------------------------------------------------
-    If xblnCalcFlg_MaeRiron Or xblnCalcFlg_AtoRiron Or xblnCalcFlg_TanaMoney Then
+    If xblnCalcFlg_MaeRiron Or xblnCalcFlg_AtoRiron Then
         xParameterList.Clear
         xStrSet = " SET "
         xSql = ""
         xSql = xSql & "UPDATE [WTG_在庫照会_実績]"
-        If xblnCalcFlg_TanaMoney Then
-            xSql = xSql & "   SET 棚卸金額 = ROUND(棚卸数 * 単価, 0)"
-            xStrSet = ","
-        End If
         If xblnCalcFlg_MaeRiron Then
             xSql = xSql & xStrSet & " 指定期間前理論在庫数   = 指定期間前理論在庫数   + IsNull(指定期間開始日直近棚卸数, 指定月度前月末棚卸数)"
             xSql = xSql & "     , 指定期間前理論在庫金額 = 指定期間前理論在庫金額 + IsNull(指定期間開始日直近棚卸数 * 単価, 指定月度前月末棚卸金額)"
@@ -1450,15 +1441,10 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
         xSql = xSql & ",0 AS [売上出庫金額_出力用]"
         xSql = xSql & ",0 AS [生産出庫金額_出力用]"
         xSql = xSql & ",0 AS [廃棄出庫金額_出力用]"
-        If xblnCalcFlg_TanaMoney Then
-            '別途税抜金額を求める
-            xSql = xSql & ",NULL AS [棚卸金額_出力用]"
-        Else
-            xSql = xSql & ",CASE WHEN (CASE WHEN TMP_指定期間終了日棚卸.[年月日] >= [新消費税区分開始日] THEN [新消費税区分] ELSE [消費税区分] END) = 1"
-            xSql = xSql & " THEN ROUND(dbo.fn_金額計算_小数端数処理((TMP_指定期間終了日棚卸.[棚卸単価] * 100) / (100 + (CASE WHEN [消費税率区分] = 1 THEN (CASE WHEN TMP_指定期間終了日棚卸.[年月日] >= [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] THEN [M_ｺﾝﾄﾛｰﾙ].[新消費税率] ELSE [M_ｺﾝﾄﾛｰﾙ].[旧消費税率] END) ELSE (CASE WHEN TMP_指定期間終了日棚卸.[年月日] >= [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] THEN [M_ｺﾝﾄﾛｰﾙ].[新軽減税率] ELSE [M_ｺﾝﾄﾛｰﾙ].[旧軽減税率] END) END)), 3, [消費税端数処理区分]) * TMP_指定期間終了日棚卸.[棚卸数], 0)"
-            xSql = xSql & " ELSE [WTG_在庫照会_実績].[棚卸金額]"
-            xSql = xSql & " END AS 棚卸金額_出力用"
-        End If
+        xSql = xSql & ",CASE WHEN (CASE WHEN TMP_指定期間終了日棚卸.[年月日] >= [新消費税区分開始日] THEN [新消費税区分] ELSE [消費税区分] END) = 1"
+        xSql = xSql & " THEN ROUND(dbo.fn_金額計算_小数端数処理((TMP_指定期間終了日棚卸.[棚卸単価] * 100) / (100 + (CASE WHEN [消費税率区分] = 1 THEN (CASE WHEN TMP_指定期間終了日棚卸.[年月日] >= [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] THEN [M_ｺﾝﾄﾛｰﾙ].[新消費税率] ELSE [M_ｺﾝﾄﾛｰﾙ].[旧消費税率] END) ELSE (CASE WHEN TMP_指定期間終了日棚卸.[年月日] >= [M_ｺﾝﾄﾛｰﾙ].[新消費税開始日] THEN [M_ｺﾝﾄﾛｰﾙ].[新軽減税率] ELSE [M_ｺﾝﾄﾛｰﾙ].[旧軽減税率] END) END)), 3, [消費税端数処理区分]) * TMP_指定期間終了日棚卸.[棚卸数], 0)"
+        xSql = xSql & " ELSE [WTG_在庫照会_実績].[棚卸金額]"
+        xSql = xSql & " END AS 棚卸金額_出力用"
         If xblnCalcFlg_AtoRiron Then
             '別途税抜金額を求める
             xSql = xSql & ",0 AS [指定期間終了時理論在庫金額_出力用]"
@@ -1483,15 +1469,13 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
         xSql = xSql & " FROM [WTG_在庫照会_実績] WITH(NOLOCK)"
         xSql = xSql & " LEFT JOIN [M_ｺﾝﾄﾛｰﾙ] WITH(NOLOCK)"
         xSql = xSql & " ON [M_ｺﾝﾄﾛｰﾙ].[ID] = 1"
-        If Not(xblnCalcFlg_TanaMoney) Then
-            xSql = xSql & " LEFT JOIN G_棚卸F AS TMP_指定期間終了日棚卸 WITH(NOLOCK)"
-            xSql = xSql & " ON TMP_指定期間終了日棚卸.[企業CD] = [WTG_在庫照会_実績].[企業CD]"
-            xSql = xSql & " AND TMP_指定期間終了日棚卸.[店舗CD] = [WTG_在庫照会_実績].[店舗CD]"
-            xSql = xSql & " AND TMP_指定期間終了日棚卸.[部門CD] = [WTG_在庫照会_実績].[部門CD]"
-            xSql = xSql & " AND TMP_指定期間終了日棚卸.[企業食材CD] = [WTG_在庫照会_実績].[企業食材CD]"
-            xSql = xSql & " AND TMP_指定期間終了日棚卸.[年月日] = ?"
-            Call xParameterList.AddVarchar(vTargetDateTo, 10)   '指定期間To, varchar(10)
-        End If
+        xSql = xSql & " LEFT JOIN G_棚卸F AS TMP_指定期間終了日棚卸 WITH(NOLOCK)"
+        xSql = xSql & " ON TMP_指定期間終了日棚卸.[企業CD] = [WTG_在庫照会_実績].[企業CD]"
+        xSql = xSql & " AND TMP_指定期間終了日棚卸.[店舗CD] = [WTG_在庫照会_実績].[店舗CD]"
+        xSql = xSql & " AND TMP_指定期間終了日棚卸.[部門CD] = [WTG_在庫照会_実績].[部門CD]"
+        xSql = xSql & " AND TMP_指定期間終了日棚卸.[企業食材CD] = [WTG_在庫照会_実績].[企業食材CD]"
+        xSql = xSql & " AND TMP_指定期間終了日棚卸.[年月日] = ?"
+        Call xParameterList.AddVarchar(vTargetDateTo, 10)   '指定期間To, varchar(10)
         xSql = xSql & " WHERE [WTG_在庫照会_実績].[作成日時] = ?"
         xSql = xSql & " AND [WTG_在庫照会_実績].[SESSIONID] = ?"
         xSql = xSql & " AND [WTG_在庫照会_実績].[サーバー名] = ?"
@@ -2139,15 +2123,12 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
             Exit Function
         End If
         
-        '●理論在庫、棚卸金額更新
-        If xblnCalcFlg_MaeRiron Or xblnCalcFlg_AtoRiron Or xblnCalcFlg_TanaMoney Then
+        '●理論在庫更新
+        If xblnCalcFlg_MaeRiron Or xblnCalcFlg_AtoRiron Then
             xParameterList.Clear
             xSql = ""
             xSql = xSql & "UPDATE [WTG_在庫照会_実績]"
             xSql = xSql & " SET [消費税率区分] = [WTG_在庫照会_実績].[消費税率区分]" 'ダミー更新
-            If xblnCalcFlg_TanaMoney Then
-                xSql = xSql & ",[棚卸金額_出力用] = ROUND(棚卸数 * [単価_出力用], 0)"
-            End If
             If xblnCalcFlg_MaeRiron Then
                 xSql = xSql & ",[指定期間前理論在庫金額_出力用] = [指定期間前理論在庫金額_出力用] + IsNull(指定期間開始日直近棚卸数 * [単価_出力用], [指定月度前月末棚卸金額_出力用])"
             End If
