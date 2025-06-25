@@ -337,6 +337,7 @@ Function cfCalcRironZanRange(ByVal vSessionId, ByVal vCreateDate, ByVal vServerN
         End If
     End If
     '棚卸数・金額
+    xSql = xSql & ", TMP_指定期間終了日棚卸.[棚卸数] AS 棚卸数"
     xSql = xSql & ", TMP_指定期間終了日棚卸.[棚卸金額] AS 棚卸金額"
     '指定期間終了時理論在庫数・金額
     If xblnCalcFlg_AtoRiron Then
