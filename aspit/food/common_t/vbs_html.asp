@@ -53,6 +53,7 @@
 '*              : Rev 24.7.25  V2A9-856 iOS17・Android13対応（s-1248） by 堺
 '*              : Rev 24.9.13  V2A9-1053 チャットボット、Fullstarの画面埋込共通化の改修（s-1332） by 吉村
 '*              : Rev 25.4.2   V2A9-1095 チャットボット、Fullstarのユーザー名連携の改修 （s-1358） by 吉村
+'*              : Rev 25.7.1   V2A9-1095 チャットボット、Fullstarのユーザー名連携の改修 （s-1358） by 吉村
 '************************************************************************
 
 'jQueryのバージョン指定用定数(vbs_const.aspから移動)
@@ -387,7 +388,7 @@ $(function(){
     let FULLSTAR_ID = "<% = fullstarId %>";
     let FULLSTAR_USER_UUID = "<% = SESSION("ComCD") %>_<% = SESSION("LogonId") %>";
     let FULLSTAR_COMPANY_NAME = "<% = SESSION("ComCD") %>_<% = SESSION("ComName") %>";
-    let FULLSTAR_USER_NAME = "<% = SESSION("UserName") %>";
+    let FULLSTAR_USER_NAME = "<% = SESSION("LogonId") %>";
     let FULLSTAR_USER_EMAIL = "dummy@example.com";
     let FULLSTAR_PLAN_NAME = "plan";
     let FULLSTAR_TAG = "<% = SESSION("ComType") %>_<% = userTypeName %>";
