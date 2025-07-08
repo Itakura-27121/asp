@@ -579,7 +579,7 @@ Dim xAllSearch      '店舗ｺｰﾄﾞ・店舗名称に検索条件が入っているか
         xSql = xSql & " ,O_FC請求書2023.店舗CD"
         xSql = xSql & " ,M_店舗.店舗名称"
     End If
-    ' TODO　ここに印影画像ﾌｧｲﾙﾊﾟｽを記入する
+
     xSql = xSql & " ,'" & afGetsealImpressionPath & "' AS 印影画像ﾌｧｲﾙﾊﾟｽ"
 
 	xSql = xSql & " FROM O_FC請求書2023"
@@ -829,7 +829,7 @@ function afGetsealImpressionPath
 '************************************************************************
 '*  関数名      : function afGetsealImpressionPath()
 '*  版数        : 001
-'*  機能概要    : 再発行リストのワークデータ取得
+'*  機能概要    : ログイン企業の印影画像のパスを取得
 '*  引数        : 無し
 '*  戻り値      : True:ﾌｧｲﾙﾊﾟｽ、False:空文字
 '*  備考        :
