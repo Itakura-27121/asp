@@ -580,7 +580,7 @@ Dim xAllSearch      '店舗ｺｰﾄﾞ・店舗名称に検索条件が入っているか
         xSql = xSql & " ,M_店舗.店舗名称"
     End If
 
-    xSql = xSql & " ,'" & afGetsealImpressionPath & "' AS 印影画像ﾌｧｲﾙﾊﾟｽ"
+    xSql = xSql & " ,'" & afGetSealImpressionPath & "' AS 印影画像ﾌｧｲﾙﾊﾟｽ"
 
 	xSql = xSql & " FROM O_FC請求書2023"
 	xSql = xSql & " LEFT JOIN (SELECT 企業CD,企業名称 FROM M_企業) W_企業"
@@ -825,24 +825,23 @@ function afGetRequestLng(xRequestKey)
 	end if
 end function
 
-function afGetsealImpressionPath
+function afGetSealImpressionPath
 '************************************************************************
-'*  関数名      : function afGetsealImpressionPath()
-'*  版数        : 001
-'*  機能概要    : ログイン企業の印影画像のパスを取得
+'*  関数名      : function afGetSealImpressionPath()
+'*  機能概要    : 作業ユーザ企業の印影画像のパスを取得
 '*  引数        : 無し
-'*  戻り値      : True:ﾌｧｲﾙﾊﾟｽ、False:空文字
+'*  戻り値      : ファイルパス（※ファイル無し時は空文字）
 '*  備考        :
-'*  更新履歴    : 2025/07/07 Ver 25.7.7 V2A9-1188 FC請求書への印影登録（s-1403） by 戸田
+'*  更新履歴    : Rev 25.7.7 V2A9-1188 FC請求書への印影登録（s-1403） by 戸田
 '************************************************************************
 Dim fso
 Dim sealPath
     Set fso = Server.CreateObject("Scripting.FileSystemObject")
     sealPath = Server.MapPath(G_CON_ALIAS_FILE_BACKUP) & "\TMFD50\" & Session("wk_ComCD") & "\sealImpression.png"
     If fso.FileExists(sealPath) Then
-    afGetsealImpressionPath = sealPath
+        afGetsealImpressionPath = sealPath
     Else
-    afGetsealImpressionPath = ""
+        afGetsealImpressionPath = ""
     End If
     Set fso = Nothing
 end function
