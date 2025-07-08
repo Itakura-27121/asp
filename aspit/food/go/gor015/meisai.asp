@@ -839,9 +839,9 @@ Dim sealPath
     Set fso = Server.CreateObject("Scripting.FileSystemObject")
     sealPath = Server.MapPath(G_CON_ALIAS_FILE_BACKUP) & "\TMFD50\" & Session("wk_ComCD") & "\sealImpression.png"
     If fso.FileExists(sealPath) Then
-        afGetsealImpressionPath = sealPath
+        afGetSealImpressionPath = sealPath
     Else
-        afGetsealImpressionPath = ""
+        afGetSealImpressionPath = ""
     End If
     Set fso = Nothing
 end function
