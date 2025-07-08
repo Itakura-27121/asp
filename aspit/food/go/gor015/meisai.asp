@@ -8,6 +8,7 @@
 '*  ”õl        :
 '*  XV—š—ð    : 2023/06/27 Ver 23.6.27 V2A9-72 FC¿‹‚Ì“KŠi¿‹‘‘Î‰žis-1017j by ˆ¢•”
 '*              : 2024/02/05 Ver 24.2.5 V2A9-862 FC¿‹‚Ì“KŠi¿‹‘‘Î‰ži‚QŽŸjis-1264j by ˆ¢•”
+'*              : Rev 25.7.7 V2A9-1188 FC¿‹‘‚Ö‚Ìˆó‰e“o˜^is-1403jby ŒË“c
 '************************************************************************
 %>
 <%
@@ -77,7 +78,7 @@ Sub asMain
 		call asDisplayMsg(200)
 		exit sub
 	end if
-	
+
 	agintPhase = Request("hidPhase")
 	select case agintPhase
 	case "1", "2"
@@ -547,6 +548,8 @@ Dim xAllSearch      '“X•Üº°ÄÞE“X•Ü–¼Ì‚ÉŒŸõðŒ‚ª“ü‚Á‚Ä‚¢‚é‚©
         xSql = xSql & " ,“X•Ü–¼Ì"
     End If
 
+    xSql = xSql & " ,ˆó‰e‰æ‘œÌ§²ÙÊß½"
+
     xSql = xSql & " ) "
 	xSql = xSql & "SELECT '" & Session.SessionID & "' AS SESSIONID"
 	xSql = xSql & ", '" & agstrSysDateTime & "' AS ì¬“úŽž"
@@ -576,6 +579,8 @@ Dim xAllSearch      '“X•Üº°ÄÞE“X•Ü–¼Ì‚ÉŒŸõðŒ‚ª“ü‚Á‚Ä‚¢‚é‚©
         xSql = xSql & " ,O_FC¿‹‘2023.“X•ÜCD"
         xSql = xSql & " ,M_“X•Ü.“X•Ü–¼Ì"
     End If
+
+    xSql = xSql & " ,'" & afGetSealImpressionPath & "' AS ˆó‰e‰æ‘œÌ§²ÙÊß½"
 
 	xSql = xSql & " FROM O_FC¿‹‘2023"
 	xSql = xSql & " LEFT JOIN (SELECT Šé‹ÆCD,Šé‹Æ–¼Ì FROM M_Šé‹Æ) W_Šé‹Æ"
@@ -820,6 +825,26 @@ function afGetRequestLng(xRequestKey)
 	end if
 end function
 
+function afGetSealImpressionPath
+'************************************************************************
+'*  ŠÖ”–¼      : function afGetSealImpressionPath()
+'*  ‹@”\ŠT—v    : ì‹Æƒ†[ƒUŠé‹Æ‚Ìˆó‰e‰æ‘œ‚ÌƒpƒX‚ðŽæ“¾
+'*  ˆø”        : –³‚µ
+'*  –ß‚è’l      : ƒtƒ@ƒCƒ‹ƒpƒXi¦ƒtƒ@ƒCƒ‹–³‚µŽž‚Í‹ó•¶Žšj
+'*  ”õl        :
+'*  XV—š—ð    : Rev 25.7.7 V2A9-1188 FC¿‹‘‚Ö‚Ìˆó‰e“o˜^is-1403j by ŒË“c
+'************************************************************************
+Dim fso
+Dim sealPath
+    Set fso = Server.CreateObject("Scripting.FileSystemObject")
+    sealPath = Server.MapPath(G_CON_ALIAS_FILE_BACKUP) & "\TMFD50\" & Session("wk_ComCD") & "\sealImpression.png"
+    If fso.FileExists(sealPath) Then
+        afGetSealImpressionPath = sealPath
+    Else
+        afGetSealImpressionPath = ""
+    End If
+    Set fso = Nothing
+end function
 
 Sub asDisplayMsg(apintMsgCd)
 '************************************************************************
