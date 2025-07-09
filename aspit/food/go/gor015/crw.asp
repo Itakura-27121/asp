@@ -18,6 +18,7 @@
 '*  更新履歴        : 2023/06/27 Ver 23.6.27 V2A9-72 FC請求の適格請求書対応（s-1017） by 阿部
 '*                  : Rev 23.11.10 【保守対応】V2A9-974 【FC請求】課金対象仕入先で紐づいていない仕入先が請求書に表示される(help-10498) by tamura
 '*                  : 2024/02/05 Ver 24.2.5 V2A9-862 FC請求の適格請求書対応（２次）（s-1264） by 阿部
+'*                  : Rev 25.7.7 V2A9-1188 FC請求書への印影登録（s-1403） by 戸田
 '************************************************************************
 %>
 <html>
@@ -3912,6 +3913,7 @@ Sub asGetCommonInsertSql(xSeikyuNo,xZeeIdx,xKingakuIdx,xZerIdx)
 '*  版数        : 001
 '*  機能概要    : 共通SQL取得
 '*              : 2023/06/27 Ver 23.6.27 V2A9-72 FC請求の適格請求書対応（s-1017） by 阿部
+'*              : Rev 25.7.7 V2A9-1188 FC請求書への印影登録（s-1403） by 戸田
 '************************************************************************
 
     apCommonSql = "INSERT INTO SVO_FC請求書発行2023 "
@@ -3921,7 +3923,7 @@ Sub asGetCommonInsertSql(xSeikyuNo,xZeeIdx,xKingakuIdx,xZerIdx)
 	apCommonSql = apCommonSql & ",振込口座,請求先郵便番号,請求先住所１,請求先住所２,請求先電話番号,請求先FAX番号"
 	apCommonSql = apCommonSql & ",請求先名称,請求締日,請求先企業CD,前回請求額,入金額,振込手数料,調整額,差引繰越金額,今回請求額"
     apCommonSql = apCommonSql & ",今回請求消費税額,今回請求額合計,支払期日,請求消費税計算方法,適格請求書発行事業者登録番号"
-    apCommonSql = apCommonSql & ",ｲﾝﾎﾞｲｽ利用可否ﾒｯｾｰｼﾞ区分,店舗CD,店舗名称,仕入先CD,仕入先名称,伝票番号"
+    apCommonSql = apCommonSql & ",ｲﾝﾎﾞｲｽ利用可否ﾒｯｾｰｼﾞ区分,印影画像ﾌｧｲﾙﾊﾟｽ,店舗CD,店舗名称,仕入先CD,仕入先名称,伝票番号"
 	apCommonSql = apCommonSql & ",日付,行番号,項目,数量,単価単位,単価,税抜金額,税込金額,消費税,伝票枚数,表示順,種別"
 	apCommonSql = apCommonSql & ",改頁Key,企業CD,企業食材CD,業者食材CD"
     If apStartReducedTaxRateFlg Then
@@ -4021,6 +4023,8 @@ Sub asGetCommonInsertSql(xSeikyuNo,xZeeIdx,xKingakuIdx,xZerIdx)
                 apCommonSql = apCommonSql & ",0" 'ｲﾝﾎﾞｲｽ利用可否ﾒｯｾｰｼﾞ区分 0:出力しない   
             End If
     End Select
+
+    apCommonSql = apCommonSql & " ,'" & afGetSealImpressionPath & "' AS 印影画像ﾌｧｲﾙﾊﾟｽ"
 
 End Sub
 
@@ -4972,6 +4976,27 @@ Dim xTbl()
 	afGetMControlData = True
 	
 End Function
+
+function afGetSealImpressionPath
+'************************************************************************
+'*  関数名      : function afGetSealImpressionPath()
+'*  機能概要    : 作業ユーザ企業の印影画像のパスを取得
+'*  引数        : 無し
+'*  戻り値      : ファイルパス（※ファイル無し時は空文字）
+'*  備考        :
+'*  更新履歴    : Rev 25.7.7 V2A9-1188 FC請求書への印影登録（s-1403） by 戸田
+'************************************************************************
+Dim fso
+Dim sealPath
+    Set fso = Server.CreateObject("Scripting.FileSystemObject")
+    sealPath = Server.MapPath(G_CON_ALIAS_FILE_BACKUP) & "\TMFD50\" & Session("wk_ComCD") & "\sealImpression.png"
+    If fso.FileExists(sealPath) Then
+        afGetSealImpressionPath = sealPath
+    Else
+        afGetSealImpressionPath = ""
+    End If
+    Set fso = Nothing
+end function
 
 Sub asDisplayMsg(apintMsgCd)
 '************************************************************************
