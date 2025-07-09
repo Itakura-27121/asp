@@ -1242,6 +1242,7 @@ Function afCreateWkSeikyuNo(apSeikyuNo)
 '*  更新履歴    : 2023/06/27 Ver 23.6.27 V2A9-72 FC請求の適格請求書対応（s-1017） by 阿部
 '*              : Rev 23.11.10 【保守対応】V2A9-974 【FC請求】課金対象仕入先で紐づいていない仕入先が請求書に表示される(help-10498) by tamura
 '*              : 2024/02/05 Ver 24.2.5 V2A9-862 FC請求の適格請求書対応（２次）（s-1264） by 阿部
+'*              : Rev 25.7.7 V2A9-1188 FC請求書への印影登録（s-1403） by 戸田
 '************************************************************************
 Dim apFCZerCd	'請求元企業CD
 Dim apFCZeeCd	'FCｵｰﾅｰ企業CD
@@ -2326,7 +2327,7 @@ Dim xSeikyuOutputUnit '請求書出力単位
                         If apStartReducedTaxRateFlg Then
                             xSql = xSql & ",返品元年月 ,仕入日, 消費税率 , 伝票補足 "
                         End If
-                        xSql = xSql & ",適格請求書発行事業者登録番号,請求消費税計算方法,ｲﾝﾎﾞｲｽ利用可否ﾒｯｾｰｼﾞ区分 "
+                        xSql = xSql & ",適格請求書発行事業者登録番号,請求消費税計算方法,ｲﾝﾎﾞｲｽ利用可否ﾒｯｾｰｼﾞ区分,印影画像ﾌｧｲﾙﾊﾟｽ "
                         xSql = xSql & ") "
 						xSql = xSql & " SELECT '" & CStr(Session.SessionID) & "','" & agstrSystemDate & "'," & apSeikyuNo
 						xSql = xSql & ",'" & agZerData(ZER_YUUBIN,xZerIdx) & "'"
@@ -2492,6 +2493,8 @@ Dim xSeikyuOutputUnit '請求書出力単位
                                     xSql = xSql & ",0" 'ｲﾝﾎﾞｲｽ利用可否ﾒｯｾｰｼﾞ区分 0:出力しない   
                                 End If
                         End Select
+
+                        xSql = xSql & " ,'" & afGetSealImpressionPath & "'" 
 
 						xSql = xSql & " FROM "
 						xSql = xSql & "(SELECT HF.企業CD, "
@@ -4024,7 +4027,7 @@ Sub asGetCommonInsertSql(xSeikyuNo,xZeeIdx,xKingakuIdx,xZerIdx)
             End If
     End Select
 
-    apCommonSql = apCommonSql & " ,'" & afGetSealImpressionPath & "' AS 印影画像ﾌｧｲﾙﾊﾟｽ"
+    apCommonSql = apCommonSql & " ,'" & afGetSealImpressionPath & "'"
 
 End Sub
 
