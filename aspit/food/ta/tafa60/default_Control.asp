@@ -184,13 +184,18 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName)
 '*  更新履歴		: Rev 16.8.18  計算式のSELECT文をUNION句に追加 by 藤本
 '*                  : Rev 21.6.25  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '*	             	: Rev 24.3.8   V2A9-964 売上日報データにTEC専用項目を追加する件（s-1276） 新規作成 by 白水
+'*                  : Rev 25.7.10  V2A9-1219 売上データダウンロード 値引区分16～91追加（s-1413）by 藤原
 '************************************************************************
 Dim xParameterList
 Dim xResultCode
 	
 	afGetColumnMotoList = False
 	
-	
+	If vViewName = "VA_日報ﾃﾞｰﾀ" Then
+        If afGetNebikikubun16ikouhyoujiFlg(Session("WK_ComCd")) = 1 Then
+            vViewName = "VA_日報ﾃﾞｰﾀ_値引明細2拡張"
+        End If
+    End If
 	
     'SQL文
     xStr = "SELECT"
@@ -237,7 +242,7 @@ Dim xResultCode
     xStr = xStr & " AND sys.columns.name <> 'ｻｰﾊﾞｰ名'"
     xStr = xStr & " AND sys.columns.name <> 'ﾕｰｻﾞID'"
     xStr = xStr & " AND sys.columns.name <> '更新日付'"
-    If vViewName = "VA_日報ﾃﾞｰﾀ" Then
+    If vViewName = "VA_日報ﾃﾞｰﾀ" or "VA_日報ﾃﾞｰﾀ_値引明細2拡張" Then
         If afGetHihyojiFlg(Session("WK_ComCd")) = 0 Then
             xStr = xStr & "   AND sys.columns.name  NOT IN (SELECT 項目名 FROM MNT_売上基本_支払明細2非表示項目 WITH (NOLOCK) "
             xStr = xStr & "                                   WHERE ﾃｰﾌﾞﾙ名='VA_日報ﾃﾞｰﾀ') "
@@ -384,6 +389,39 @@ Function afGetHihyojiFlg(ByVal xKigyoCD)
 	    afGetHihyojiFlg = rValue
 	End Select
 
+End Function
+
+Function afGetNebikikubun16ikouhyoujiFlg(ByVal xKigyoCD)
+'************************************************************************
+'*	関数名			: Function afGetNebikikubun16ikouhyoujiFlg
+'*	機能概要		: 値引区分16以降表示ﾌﾗｸﾞ取得処理
+'*	引数			: ByRef KigyoCD：対象企業CD
+'*	戻り値			: MAX(値引区分16以降表示ﾌﾗｸﾞ) 
+'*	備考			:
+'*	更新履歴		: Rev 25.7.10  新規作成 by 藤原
+'************************************************************************
+Dim xSql
+Dim rValue
+
+    'SQL
+    xSql = "SELECT"
+    xSql = xSql & "[値引区分16以降表示ﾌﾗｸﾞ]"
+    xSql = xSql & " FROM [M_売上基本] WITH (NOLOCK) "
+	xSql = xSql & " WHERE [企業CD] = " & xKigyoCD
+
+    Select Case cfGetSearchData(xSql, rValue, False)
+    Case SQL_NG
+        apstrMessage = MSG_ERR001
+        apstrDetail = 
+        Call asErrorLogTxt(apstrDetail)
+        Exit Function
+    Case SQL_DATA_NONE
+		afGetNebikikubun16ikouhyoujiFlg = 0
+    Case Else
+        'SQL_SUCCESS
+        afGetNebikikubun16ikouhyoujiFlg = rValue
+    End Select
+     
 End Function
 
 Function afMakeWorkPatternDetailList()
