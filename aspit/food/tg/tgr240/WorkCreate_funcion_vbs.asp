@@ -2600,7 +2600,13 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
     xSql = xSql & ",TEMP_‘å•ª—Ş.[‘å•ª—ŞCD]"
     If vblnTheoreticalValueFlg Then
         '-- À’I–¢“ü—ÍHŞ‚ğ—˜_’l‚ÅWŒv
-        xSql = xSql & ",IsNull(TEMP_İŒÉ—š—ğ.[“–Œ––’I‰µ‹àŠz], 0) AS ’I‰µ‹àŠz"
+        If vstrTanaoroshiDate <= vstrLastShimeDate Then
+        'y’I‰µw’è“úz<=yÅIİŒÉ’÷“úz
+            xSql = xSql & ",IsNull(TEMP_İŒÉ—š—ğ.[“–Œ––’I‰µ‹àŠz], 0) AS ’I‰µ‹àŠz"
+        Else
+        'y’I‰µw’è“úz>yÅIİŒÉ’÷“úz
+            xSql = xSql & ",IsNull(TEMP_İŒÉ.[“–Œ––’I‰µ‹àŠz], 0) AS ’I‰µ‹àŠz"
+        end if
     Else
         '--- À’I–¢“ü—ÍHŞ‚Í0‚ÅWŒv
         xSql = xSql & ",ISNULL("
