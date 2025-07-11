@@ -189,15 +189,15 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName)
 '************************************************************************
 Dim xParameterList
 Dim xResultCode
-	
-	afGetColumnMotoList = False
-	
-	If vViewName = "VA_日報ﾃﾞｰﾀ" Then
-        If afGetNebikikubun16ikouhyoujiFlg(Session("WK_ComCd")) = 1 Then
+
+    afGetColumnMotoList = False
+
+    If vViewName = "VA_日報ﾃﾞｰﾀ" Then
+        If afGetNebikikubun16ikouhyoujiFlg(Session("WK_ComCd")) Then
             vViewName = "VA_日報ﾃﾞｰﾀ_値引明細2拡張"
         End If
     End If
-	
+
     'SQL文
     xStr = "SELECT"
     xStr = xStr & " TMP.固定値区分"
@@ -213,16 +213,16 @@ Dim xResultCode
     xStr = xStr & ",1 AS 項目型"
     xStr = xStr & ",0 AS column_id"
     xStr = xStr & ",1 AS ﾌｫｰﾏｯﾄ対象"
-	xStr = xStr & ",1 AS ソート用"
+    xStr = xStr & ",1 AS ソート用"
     xStr = xStr & " ) AS TMP"
-	xStr = xStr & " UNION"
-	xStr = xStr & " SELECT"
-	xStr = xStr & " 5 AS 固定値区分"
-	xStr = xStr & ",'計算式' AS 項目名"
-	xStr = xStr & ",0 AS 項目型"
-	xStr = xStr & ",0 AS column_id"
-	xStr = xStr & ",0 AS ﾌｫｰﾏｯﾄ対象"
-	xStr = xStr & ",2 AS ソート用"
+    xStr = xStr & " UNION"
+    xStr = xStr & " SELECT"
+    xStr = xStr & " 5 AS 固定値区分"
+    xStr = xStr & ",'計算式' AS 項目名"
+    xStr = xStr & ",0 AS 項目型"
+    xStr = xStr & ",0 AS column_id"
+    xStr = xStr & ",0 AS ﾌｫｰﾏｯﾄ対象"
+    xStr = xStr & ",2 AS ソート用"
     xStr = xStr & " UNION"
     xStr = xStr & " SELECT"
     xStr = xStr & " 0 AS 固定値区分"
@@ -230,7 +230,7 @@ Dim xResultCode
     xStr = xStr & ",(CASE sys.columns.system_type_id WHEN 56 THEN 0 WHEN 60 THEN 0 WHEN 108 THEN 0 ELSE 1 END) AS 項目型" '型情報詳細はsys.types参照
     xStr = xStr & ",sys.columns.column_id"
     xStr = xStr & ",M_DL項目設定.項目型 AS ﾌｫｰﾏｯﾄ対象"
-	xStr = xStr & ",3 AS ソート用"
+    xStr = xStr & ",3 AS ソート用"
     xStr = xStr & " FROM sys.columns"
     xStr = xStr & " LEFT JOIN sys.objects"
     xStr = xStr & " ON sys.objects.object_id = sys.columns.object_id"
@@ -273,8 +273,8 @@ Dim xResultCode
         Exit Function
     End Select
 
-	afGetColumnMotoList = True
-	
+    afGetColumnMotoList = True
+
 End Function
 
 Function afGetTorikomiKanriKobetuSetteiCheck(ByVal vKigyoCD,ByVal vTenpoCD)
@@ -396,19 +396,19 @@ Function afGetNebikikubun16ikouhyoujiFlg(ByVal xKigyoCD)
 '************************************************************************
 '*	関数名			: Function afGetNebikikubun16ikouhyoujiFlg
 '*	機能概要		: 値引区分16以降表示ﾌﾗｸﾞ取得処理
-'*	引数			: ByRef KigyoCD：対象企業CD
-'*	戻り値			: MAX(値引区分16以降表示ﾌﾗｸﾞ) 
+'*	引数			: ByRef xKigyoCD：対象企業CD
+'*	戻り値			: True:値引区分16以降を表示する、False:値引区分16以降を表示しない
 '*	備考			:
-'*	更新履歴		: Rev 25.7.10  新規作成 by 藤原
+'*	更新履歴		: Rev 25.7.10  V2A9-1219 売上データダウンロード 値引区分16～91追加（s-1413）by 藤原
 '************************************************************************
 Dim xSql
 Dim rValue
 
     'SQL
     xSql = "SELECT"
-    xSql = xSql & "ISNULL([値引区分16以降表示ﾌﾗｸﾞ],0)"
+    xSql = xSql & " [値引区分16以降表示ﾌﾗｸﾞ]"
     xSql = xSql & " FROM [M_売上基本] WITH (NOLOCK) "
-	xSql = xSql & " WHERE [企業CD] = " & xKigyoCD
+    xSql = xSql & " WHERE [企業CD] = " & xKigyoCD
 
     Select Case cfGetSearchData(xSql, rValue, False)
     Case SQL_NG
@@ -417,7 +417,7 @@ Dim rValue
         Call asErrorLogTxt(apstrDetail)
         Exit Function
     Case SQL_DATA_NONE
-		afGetNebikikubun16ikouhyoujiFlg = 0
+        afGetNebikikubun16ikouhyoujiFlg = False
     Case Else
         'SQL_SUCCESS
         afGetNebikikubun16ikouhyoujiFlg = rValue
