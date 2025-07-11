@@ -4990,14 +4990,31 @@ function afGetSealImpressionPath
 '*  XV—š—ð    : Rev 25.7.7 V2A9-1188 FC¿‹‘‚Ö‚Ìˆó‰e“o˜^is-1403j by ŒË“c
 '************************************************************************
 Dim fso
+Dim kigyoFolder
+Dim folder
+Dim newestDate
 Dim sealPath
+    
     Set fso = Server.CreateObject("Scripting.FileSystemObject")
-    sealPath = Server.MapPath(G_CON_ALIAS_FILE_BACKUP) & "\TMFD50\" & Session("wk_ComCD") & "\sealImpression.png"
-    If fso.FileExists(sealPath) Then
-        afGetSealImpressionPath = sealPath
-    Else
-        afGetSealImpressionPath = ""
-    End If
+    kigyoFolder = Server.MapPath(G_CON_ALIAS_FILE_BACKUP) & "\TMFD50\" & Session("wk_ComCD")
+    If fso.FolderExists(kigyoFolder) Then
+        Set folder = fso.GetFolder(kigyoFolder)
+        newestDate = #1/1/1900#
+
+        For Each file In folder.Files
+            If LCase(fso.GetExtensionName(file.Name)) = "png" Then
+                If file.DateLastModified > newestDate Then
+                    Set sealPath = file
+                    newestDate = file.DateLastModified
+                End If
+            End If
+        Next
+
+        If Not sealPath Is Nothing Then
+            afGetSealImpressionPath = sealPath
+        Else
+            afGetSealImpressionPath = ""
+        End If
     Set fso = Nothing
 end function
 
