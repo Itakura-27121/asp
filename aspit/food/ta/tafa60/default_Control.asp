@@ -16,6 +16,7 @@ Response.Charset = "Shift_JIS"
 '*                  : Rev 22.3.3   No.213 ポケットフーズ様専用画面ブラウザ対応（s-1090）by tamura
 '*	             	: Rev 22.11.24  V2A9-372 クレジット会社別、金券別の売上データダウンロード機能追加（s-1163） by 中間
 '*	             	: Rev 24.3.8   V2A9-964 売上日報データにTEC専用項目を追加する件（s-1276） 新規作成 by 白水
+'*                  : Rev 25.7.10  V2A9-1219 売上データダウンロード 値引区分16～91追加（s-1413）by 藤原
 '************************************************************************
 
 
@@ -242,7 +243,7 @@ Dim xResultCode
     xStr = xStr & " AND sys.columns.name <> 'ｻｰﾊﾞｰ名'"
     xStr = xStr & " AND sys.columns.name <> 'ﾕｰｻﾞID'"
     xStr = xStr & " AND sys.columns.name <> '更新日付'"
-    If vViewName = "VA_日報ﾃﾞｰﾀ" or "VA_日報ﾃﾞｰﾀ_値引明細2拡張" Then
+    If vViewName = "VA_日報ﾃﾞｰﾀ" or vViewName = "VA_日報ﾃﾞｰﾀ_値引明細2拡張" Then
         If afGetHihyojiFlg(Session("WK_ComCd")) = 0 Then
             xStr = xStr & "   AND sys.columns.name  NOT IN (SELECT 項目名 FROM MNT_売上基本_支払明細2非表示項目 WITH (NOLOCK) "
             xStr = xStr & "                                   WHERE ﾃｰﾌﾞﾙ名='VA_日報ﾃﾞｰﾀ') "
@@ -405,14 +406,14 @@ Dim rValue
 
     'SQL
     xSql = "SELECT"
-    xSql = xSql & "[値引区分16以降表示ﾌﾗｸﾞ]"
+    xSql = xSql & "ISNULL([値引区分16以降表示ﾌﾗｸﾞ],0)"
     xSql = xSql & " FROM [M_売上基本] WITH (NOLOCK) "
 	xSql = xSql & " WHERE [企業CD] = " & xKigyoCD
 
     Select Case cfGetSearchData(xSql, rValue, False)
     Case SQL_NG
         apstrMessage = MSG_ERR001
-        apstrDetail = 
+        apstrDetail = "afGetNebikikubun16ikouhyoujiFlg(pattern_Control.asp):" & err.Description & "【SQL】" & xSql
         Call asErrorLogTxt(apstrDetail)
         Exit Function
     Case SQL_DATA_NONE
