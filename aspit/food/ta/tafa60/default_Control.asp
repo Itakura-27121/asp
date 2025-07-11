@@ -413,7 +413,7 @@ Dim rValue
     Select Case cfGetSearchData(xSql, rValue, False)
     Case SQL_NG
         apstrMessage = MSG_ERR001
-        apstrDetail = "afGetNebikikubun16ikouhyoujiFlg(pattern_Control.asp):" & err.Description & "ÅySQLÅz" & xSql
+        apstrDetail = "afGetNebikikubun16ikouhyoujiFlg(default_Control.asp):" & err.Description & "ÅySQLÅz" & xSql
         Call asErrorLogTxt(apstrDetail)
         Exit Function
     Case SQL_DATA_NONE
