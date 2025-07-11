@@ -4990,15 +4990,15 @@ function afGetSealImpressionPath
 '*  更新履歴    : Rev 25.7.7 V2A9-1188 FC請求書への印影登録（s-1403） by 戸田
 '************************************************************************
 Dim fso
-Dim kigyoFolder
+Dim kigyoFolderPath
 Dim folder
 Dim newestDate
 Dim sealPath
     
     Set fso = Server.CreateObject("Scripting.FileSystemObject")
-    kigyoFolder = Server.MapPath(G_CON_ALIAS_FILE_BACKUP) & "\TMFD50\" & Session("wk_ComCD")
-    If fso.FolderExists(kigyoFolder) Then
-        Set folder = fso.GetFolder(kigyoFolder)
+    kigyoFolderPath = Server.MapPath(G_CON_ALIAS_FILE_BACKUP) & "\TMFD50\" & Session("wk_ComCD")
+    If fso.FolderExists(kigyoFolderPath) Then
+        Set folder = fso.GetFolder(kigyoFolderPath)
         newestDate = #1/1/1900#
 
         For Each file In folder.Files
