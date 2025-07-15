@@ -5001,7 +5001,7 @@ Dim file
     If fso.FolderExists(kigyoFolderPath) Then
         Set folder = fso.GetFolder(kigyoFolderPath)
         newestDate = #1/1/1900#
-
+        Set sealPath = Nothing 
         For Each file In folder.Files
             If LCase(fso.GetExtensionName(file.Name)) = "png" Then
                 If file.DateLastModified > newestDate Then
