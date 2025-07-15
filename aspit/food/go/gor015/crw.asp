@@ -4994,6 +4994,7 @@ Dim kigyoFolderPath
 Dim folder
 Dim newestDate
 Dim sealPath
+Dim file
     
     Set fso = Server.CreateObject("Scripting.FileSystemObject")
     kigyoFolderPath = Server.MapPath(G_CON_ALIAS_FILE_BACKUP) & "\TMFD50\" & Session("wk_ComCD")
