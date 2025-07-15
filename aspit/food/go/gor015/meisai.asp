@@ -473,8 +473,6 @@ Dim xAllSearch      '“X•Üº°ÄŞE“X•Ü–¼Ì‚ÉŒŸõğŒ‚ª“ü‚Á‚Ä‚¢‚é‚©
 	
 	afCreateWkData = false
 	
-	on error resume next
-	
 	' Request•Ï”æ“¾
 	apstrYYYYMMFrom = Request("hidYYYYMMFrom")
 	if apstrYYYYMMFrom = "" then
@@ -658,7 +656,9 @@ Dim xAllSearch      '“X•Üº°ÄŞE“X•Ü–¼Ì‚ÉŒŸõğŒ‚ª“ü‚Á‚Ä‚¢‚é‚©
 		    xSql = xSql & " AND M_“X•Ü.“X•Ü–¼Ì LIKE '%" & apstrTenpoNm & "%'"
 	    End If
     End If
-	
+
+	on error resume next
+
 	objConn.EXECUTE xSql,xRecCont
 	if err<>0 then
 		asHTMLComment(xSql)
