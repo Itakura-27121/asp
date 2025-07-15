@@ -8,6 +8,7 @@
 '*  ”õl        :
 '*  XV—š—ð    : 2023/06/27 Ver 23.6.27 V2A9-72 FC¿‹‚Ì“KŠi¿‹‘‘Î‰žis-1017j by ˆ¢•”
 '*              : 2024/02/05 Ver 24.2.5 V2A9-862 FC¿‹‚Ì“KŠi¿‹‘‘Î‰ži‚QŽŸjis-1264j by ˆ¢•”
+'*              : Rev 25.7.7 V2A9-1188 FC¿‹‘‚Ö‚Ìˆó‰e“o˜^is-1403j by ŒË“c
 '************************************************************************
 %>
 <%
@@ -451,6 +452,7 @@ function afCreateWkData
 '*  ”õl        :
 '*  XV—š—ð    : 2023/06/27 Ver 23.6.27 V2A9-72 FC¿‹‚Ì“KŠi¿‹‘‘Î‰žis-1017j by ˆ¢•”
 '*              : 2024/02/05 Ver 24.2.5 V2A9-862 FC¿‹‚Ì“KŠi¿‹‘‘Î‰ži‚QŽŸjis-1264j by ˆ¢•”
+'*              : Rev 25.7.7 V2A9-1188 FC¿‹‘‚Ö‚Ìˆó‰e“o˜^is-1403j by ŒË“c
 '************************************************************************
 'Request•Ï”
 Dim apstrYYYYMMFrom		'¿‹”NŒŽFrom
@@ -472,8 +474,6 @@ Dim xRecCont		'ˆ—ƒŒƒR[ƒh”
 Dim xAllSearch      '“X•Üº°ÄÞE“X•Ü–¼Ì‚ÉŒŸõðŒ‚ª“ü‚Á‚Ä‚¢‚é‚©
 	
 	afCreateWkData = false
-	
-	on error resume next
 	
 	' Request•Ï”Žæ“¾
 	apstrYYYYMMFrom = Request("hidYYYYMMFrom")
@@ -658,7 +658,9 @@ Dim xAllSearch      '“X•Üº°ÄÞE“X•Ü–¼Ì‚ÉŒŸõðŒ‚ª“ü‚Á‚Ä‚¢‚é‚©
 		    xSql = xSql & " AND M_“X•Ü.“X•Ü–¼Ì LIKE '%" & apstrTenpoNm & "%'"
 	    End If
     End If
-	
+
+	on error resume next
+
 	objConn.EXECUTE xSql,xRecCont
 	if err<>0 then
 		asHTMLComment(xSql)

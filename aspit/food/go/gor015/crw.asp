@@ -5015,6 +5015,7 @@ Dim sealPath
         Else
             afGetSealImpressionPath = ""
         End If
+    End If
     Set fso = Nothing
 end function
 
