@@ -2584,7 +2584,7 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
     Call csGetGetudoDate(Left(cfFormatDateYMD(DateAdd("m", 1, vstrLastShimeDate)), 7), apTempKessanDay, apTempGatsudoFlg, xTemp, xstrZaikoShimeYM_next_end)
 
     If Not (vstrTanaoroshiDate <= vstrLastShimeDate) Then
-    ' 枹掲偺応崌偺扞壍嬥妟寁嶼sql峔抸(僷儔儊乕僞捛壛傪娷傓偨傔丄掲嵪偺働乕僗偱偼峔抸偟側偄)
+    ' 枹掲偺応崌偺扞壍嬥妟寁嶼僋僄儕峔抸(僷儔儊乕僞捛壛傪娷傓偨傔丄掲嵪偺働乕僗偱偼峔抸偟側偄)
         '扞壍悢偺SQL偺嶌惉
         xSql_Tanaoroshi_ThisMonth = ""
         If vblnTheoreticalValueFlg Then
@@ -2595,12 +2595,12 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
             xSql_Tanaoroshi_NextMonth = "ROUND([G_扞壍F].[扞壍悢], 3)"
         End If
 
-        '扞壍嬥妟偺SQL偺嶌惉
+        '扞壍嬥妟偺SQL偺嶌惉(扨壙亊悢検)
         xSql_Tanaoroshi_kingaku = ""
         Select Case vintTankaCalcKubun
         Case P_CON_TANKA_CALC_LAST_SHIIRE
         '--*扨壙寁嶼嬫暘偑亂嵟廔巇擖扨壙亃偺応崌
-            xSql_Tanaoroshi_kingaku = xSql_Tanaoroshi_kingaku & ",ROUND("
+            xSql_Tanaoroshi_kingaku = xSql_Tanaoroshi_kingaku & "ROUND("
             '仠亂扞壍巜掕寧搙亃=亂嵼屔F.擭寧亃佀亂嵼屔F.摉寧枛嵟廔巇擖扨壙亃亊亂扞壍F.扞壍悢亃
             xSql_Tanaoroshi_kingaku = xSql_Tanaoroshi_kingaku & " (CASE WHEN ? = TEMP_嵼屔.擭寧 THEN TEMP_嵼屔.[摉寧枛嵟廔巇擖扨壙] * " & xSql_Tanaoroshi_ThisMonth
             Call rParameterList.AddVarchar(vstrTanaoroshiGatsudo, 7)
@@ -2612,7 +2612,7 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
         Case P_CON_TANKA_CALC_ALL_AVERAGE
         '--*扨壙寁嶼嬫暘偑亂寧暿憤暯嬒扨壙亃偺応崌
             '==*嵼屔扨壙寁嶼儚乕僋 傪棙梡偡傞
-            xSql_Tanaoroshi_kingaku = xSql_Tanaoroshi_kingaku & ",ROUND("
+            xSql_Tanaoroshi_kingaku = xSql_Tanaoroshi_kingaku & "ROUND("
             '仠亂扞壍巜掕寧搙亃=亂嵼屔F.擭寧亃
             xSql_Tanaoroshi_kingaku = xSql_Tanaoroshi_kingaku & " (CASE WHEN ? = TEMP_嵼屔.擭寧 THEN"
             Call rParameterList.AddVarchar(vstrTanaoroshiGatsudo, 7)
@@ -2626,7 +2626,7 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
         '--*扨壙寁嶼嬫暘偑亂儅僗僞扨壙亃偺応崌
             
             '仠亂掲慜亃
-            xSql_Tanaoroshi_kingaku = xSql_Tanaoroshi_kingaku & ",ROUND("
+            xSql_Tanaoroshi_kingaku = xSql_Tanaoroshi_kingaku & "ROUND("
             xSql_Tanaoroshi_kingaku = xSql_Tanaoroshi_kingaku & "         ISNULL("
             xSql_Tanaoroshi_kingaku = xSql_Tanaoroshi_kingaku & "             CASE WHEN WK_怘嵽儅僗僞扨壙.[敿惢昳嬫暘] = 1"
             '仧敿惢昳偺応崌仧
@@ -2752,7 +2752,7 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
         Case P_CON_TANKA_CALC_FIRST_IO
         '--*扨壙寁嶼嬫暘偑亂愭擖愭弌朄亃偺応崌
             '==*嵼屔扨壙寁嶼儚乕僋 傪棙梡偡傞
-            xSql_Tanaoroshi_kingaku = xSql_Tanaoroshi_kingaku & ",ROUND("
+            xSql_Tanaoroshi_kingaku = xSql_Tanaoroshi_kingaku & "ROUND("
             '仠亂扞壍巜掕寧搙亃=亂嵼屔F.擭寧亃
             xSql_Tanaoroshi_kingaku = xSql_Tanaoroshi_kingaku & " (CASE WHEN ? = TEMP_嵼屔.擭寧 "
             Call rParameterList.AddVarchar(vstrTanaoroshiGatsudo, 7)
@@ -2794,8 +2794,20 @@ Function afCreate_TanaoroshiInfoSubQuery(ByVal vlngKigyoCd, ByVal vstrTanaoroshi
         End If
         Call csMonitorLog("WorkCreate_funcion_vbs.asp", "afCreate_TanaoroshiInfoSubQuery3")
     Else
-        xSql = xSql & xSql_Tanaoroshi_kingaku   '帠慜偵峔抸偟偨扞壍嬥妟寁嶼僋僄儕
-        xSql = xSql & " AS 扞壍嬥妟"
+        '--- 幚扞擖椡怘嵽偼G_扞壍F嶲徠丄枹擖椡怘嵽偼扨壙亊悢検偱廤寁
+        xSql = xSql & ",ISNULL("
+        xSql = xSql & " CASE WHEN [M_嵼屔狠嫩百].[惻崬怘嵽扨壙嬥妟昞帵嬫暘] = 2 "
+        xSql = xSql & "     AND ( CASE WHEN [G_扞壍F].[擭寧擔] >= 揦曑巊梡怘嵽.[怴徚旓惻嬫暘奐巒擔] THEN ISNULL(揦曑巊梡怘嵽.[怴徚旓惻嬫暘], 0) ELSE ISNULL(揦曑巊梡怘嵽.[徚旓惻嬫暘], 0) END ) = 1 "
+        xSql = xSql & "     THEN ROUND( "
+        xSql = xSql & "         CASE WHEN 揦曑巊梡怘嵽.[徚旓惻棪嬫暘] = 1 "
+        xSql = xSql & "         THEN dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_扞壍F].[扞壍扨壙] * 100) / (100 + (CASE WHEN [G_扞壍F].[擭寧擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴徚旓惻棪] ELSE [M_狠嫩百].[媽徚旓惻棪] END)), 3, [M_婇嬈巇擖愭].[徚旓惻抂悢張棟嬫暘]) "
+        xSql = xSql & "         ELSE dbo.fn_嬥妟寁嶼_彫悢抂悢張棟(([G_扞壍F].[扞壍扨壙] * 100) / (100 + (CASE WHEN [G_扞壍F].[擭寧擔] >= [M_狠嫩百].[怴徚旓惻奐巒擔] THEN [M_狠嫩百].[怴寉尭惻棪] ELSE [M_狠嫩百].[媽寉尭惻棪] END)), 3, [M_婇嬈巇擖愭].[徚旓惻抂悢張棟嬫暘]) "
+        xSql = xSql & "         END * [G_扞壍F].[扞壍悢], 0) "
+        xSql = xSql & " ELSE [G_扞壍F].[扞壍嬥妟] "
+        xSql = xSql & " END, "
+        xSql = xSql & xSql_Tanaoroshi_kingaku   '帠慜偵峔抸偟偨扨壙亊悢検僋僄儕
+        xSql = xSql & ") AS 扞壍嬥妟"
+        ShokuzaiQueryJoinFlg = True
         Call csMonitorLog("WorkCreate_funcion_vbs.asp", xMonitorLogMessage)
     End If
     If vblnTheoreticalValueFlg Then
