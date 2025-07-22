@@ -201,7 +201,7 @@ Dim xResultCode
     If vViewName = "VA_日報ﾃﾞｰﾀ" Then
         If afGetNebikikubun16ikouhyoujiFlg(Session("WK_ComCd")) Then
             '値引区分表示ﾌﾗｸﾞ=0の時に作成したパターンを値引区分表示ﾌﾗｸﾞ=1の状態で複写/編集する場合、Viewの切り替え
-            '値引区分表示ﾌﾗｸﾞ=1から値引区分表示ﾌﾗｸﾞ=0への切り替えは不可能
+            '[VA_日報ﾃﾞｰﾀ_値引明細2拡張]を使用しているパターンが存在するとき、内部設定[値引区分表示ﾌﾗｸﾞ]を１から０に切り替えてはならない
             vViewName = "VA_日報ﾃﾞｰﾀ_値引明細2拡張"
         End If
     End If
