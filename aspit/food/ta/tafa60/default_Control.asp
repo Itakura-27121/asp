@@ -142,7 +142,7 @@ Dim xResultCode
 	xStr = xStr & ",[ﾍｯﾀﾞ出力有無]"
 	xStr = xStr & ",[DLﾌｧｲﾙ名]"
     If Request("hidPatternCd") = 1 and afGetNebikikubun16ikouhyoujiFlg(Session("WK_ComCd")) Then
-    'VA_日報ﾃﾞｰﾀ(パターンCd:1)かつ値引区分表示ﾌﾗｸﾞONの場合、Viewの切り替え
+        'VA_日報ﾃﾞｰﾀ(パターンCd:1)かつ値引区分表示ﾌﾗｸﾞONの場合、Viewの切り替え
         xStr = xStr & ",'VA_日報ﾃﾞｰﾀ_値引明細2拡張' AS [対象Viewﾃｰﾌﾞﾙ名]"
     Else
         xStr = xStr & ",[対象Viewﾃｰﾌﾞﾙ名]"
@@ -200,6 +200,8 @@ Dim xResultCode
 
     If vViewName = "VA_日報ﾃﾞｰﾀ" Then
         If afGetNebikikubun16ikouhyoujiFlg(Session("WK_ComCd")) Then
+            '値引区分表示ﾌﾗｸﾞ=0の時に作成したパターンを値引区分表示ﾌﾗｸﾞ=1の状態で複写/編集する場合、Viewの切り替え
+            '値引区分表示ﾌﾗｸﾞ=1から値引区分表示ﾌﾗｸﾞ=0への切り替えは不可能
             vViewName = "VA_日報ﾃﾞｰﾀ_値引明細2拡張"
         End If
     End If
@@ -2045,7 +2047,7 @@ Dim xResultCode
     Call xParameterList.AddVarchar(Request("txtDLFileName"), 30)
 
     If Request("hidViewName") = "VA_日報ﾃﾞｰﾀ" and afGetNebikikubun16ikouhyoujiFlg(Session("WK_ComCd")) Then
-    'VA_日報ﾃﾞｰﾀかつ値引区分表示ﾌﾗｸﾞONの場合、Viewの切り替え
+        'VA_日報ﾃﾞｰﾀかつ値引区分表示ﾌﾗｸﾞONの場合、Viewの切り替え
         xStr = xStr & ",[対象Viewﾃｰﾌﾞﾙ名] = ? "
         Call xParameterList.AddVarchar("VA_日報ﾃﾞｰﾀ_値引明細2拡張", 50)
     End If
