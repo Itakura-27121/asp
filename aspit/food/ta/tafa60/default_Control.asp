@@ -131,22 +131,21 @@ Function afGetPatternInfoData(ByRef rListTbl(), ByRef rListCnt, ByRef rViewName)
 '************************************************************************
 Dim xParameterList
 Dim xResultCode
-Dim xPatternCd
     	
 	afGetPatternInfoData = False
 
 	Set xParameterList = New ParameterList
-    xPatternCd = Request("hidPatternCd")
 	
 	xStr = "SELECT"
 	xStr = xStr & " [ﾊﾟﾀｰﾝ名称]"
 	xStr = xStr & ",[出力形式]"
 	xStr = xStr & ",[ﾍｯﾀﾞ出力有無]"
 	xStr = xStr & ",[DLﾌｧｲﾙ名]"
-    If xPatternCd = 1 and afGetNebikikubun16ikouhyoujiFlg(Session("WK_ComCd")) Then
+    If Request("hidPatternCd") = 1 and afGetNebikikubun16ikouhyoujiFlg(Session("WK_ComCd")) Then
+    'VA_日報ﾃﾞｰﾀ(パターンCd:1)かつ値引区分表示ﾌﾗｸﾞONの場合、Viewの切り替え
         xStr = xStr & ",'VA_日報ﾃﾞｰﾀ_値引明細2拡張' AS [対象Viewﾃｰﾌﾞﾙ名]"
     Else
-	    xStr = xStr & ",[対象Viewﾃｰﾌﾞﾙ名]"
+        xStr = xStr & ",[対象Viewﾃｰﾌﾞﾙ名]"
     End If
 	xStr = xStr & ",[区分]"
 	xStr = xStr & ",[DL対象]"
@@ -199,7 +198,7 @@ Dim xResultCode
 
     afGetColumnMotoList = False
 
-        If vViewName = "VA_日報ﾃﾞｰﾀ" Then
+    If vViewName = "VA_日報ﾃﾞｰﾀ" Then
         If afGetNebikikubun16ikouhyoujiFlg(Session("WK_ComCd")) Then
             vViewName = "VA_日報ﾃﾞｰﾀ_値引明細2拡張"
         End If
@@ -2024,12 +2023,10 @@ Function afUpdatePatternData()
 Dim xRecCnt
 Dim xParameterList
 Dim xResultCode
-Dim xViewName
 	
 	afUpdatePatternData = False
 	
 	Set xParameterList = New ParameterList
-    xViewName = Request("hidViewName")
 
     xStr = "UPDATE [M_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ] SET"
     xStr = xStr & " [ﾊﾟﾀｰﾝ名称] = ? "
@@ -2047,7 +2044,8 @@ Dim xViewName
     xStr = xStr & ",[DLﾌｧｲﾙ名] = ? "
     Call xParameterList.AddVarchar(Request("txtDLFileName"), 30)
 
-    If xViewName = "VA_日報ﾃﾞｰﾀ" and afGetNebikikubun16ikouhyoujiFlg(Session("WK_ComCd")) Then
+    If Request("hidViewName") = "VA_日報ﾃﾞｰﾀ" and afGetNebikikubun16ikouhyoujiFlg(Session("WK_ComCd")) Then
+    'VA_日報ﾃﾞｰﾀかつ値引区分表示ﾌﾗｸﾞONの場合、Viewの切り替え
         xStr = xStr & ",[対象Viewﾃｰﾌﾞﾙ名] = ? "
         Call xParameterList.AddVarchar("VA_日報ﾃﾞｰﾀ_値引明細2拡張", 50)
     End If
