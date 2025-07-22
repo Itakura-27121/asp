@@ -127,20 +127,27 @@ Function afGetPatternInfoData(ByRef rListTbl(), ByRef rListCnt, ByRef rViewName)
 '*	戻り値			: True:正常時、False:異常時
 '*	備考			:
 '*	更新履歴		: Rev 13.7.22  新規作成 by 佐藤
+'*                  : Rev 25.7.18  V2A9-1219 売上データダウンロード 値引区分16～91追加（s-1413）by 藤原
 '************************************************************************
 Dim xParameterList
 Dim xResultCode
+Dim xPatternCd
     	
 	afGetPatternInfoData = False
 
 	Set xParameterList = New ParameterList
+    xPatternCd = Request("hidPatternCd")
 	
 	xStr = "SELECT"
 	xStr = xStr & " [ﾊﾟﾀｰﾝ名称]"
 	xStr = xStr & ",[出力形式]"
 	xStr = xStr & ",[ﾍｯﾀﾞ出力有無]"
 	xStr = xStr & ",[DLﾌｧｲﾙ名]"
-	xStr = xStr & ",[対象Viewﾃｰﾌﾞﾙ名]"
+    If xPatternCd = 1 and afGetNebikikubun16ikouhyoujiFlg(Session("WK_ComCd")) Then
+        xStr = xStr & ",'VA_日報ﾃﾞｰﾀ_値引明細2拡張' AS [対象Viewﾃｰﾌﾞﾙ名]"
+    Else
+	    xStr = xStr & ",[対象Viewﾃｰﾌﾞﾙ名]"
+    End If
 	xStr = xStr & ",[区分]"
 	xStr = xStr & ",[DL対象]"
 	xStr = xStr & ",[店舗日付件数制御]"
@@ -192,7 +199,7 @@ Dim xResultCode
 
     afGetColumnMotoList = False
 
-    If vViewName = "VA_日報ﾃﾞｰﾀ" Then
+        If vViewName = "VA_日報ﾃﾞｰﾀ" Then
         If afGetNebikikubun16ikouhyoujiFlg(Session("WK_ComCd")) Then
             vViewName = "VA_日報ﾃﾞｰﾀ_値引明細2拡張"
         End If
@@ -2012,14 +2019,17 @@ Function afUpdatePatternData()
 '*	備考			:
 '*	更新履歴		: Rev 13.7.22  新規作成 by 佐藤
 '*          		: Rev 16.8.18  No.16_021 売上データダウンロードの汎用項目追加（#218）by 藤本
+'*                  : Rev 25.7.10  V2A9-1219 売上データダウンロード 値引区分16～91追加（s-1413）by 藤原
 '************************************************************************
 Dim xRecCnt
 Dim xParameterList
 Dim xResultCode
+Dim xViewName
 	
 	afUpdatePatternData = False
 	
 	Set xParameterList = New ParameterList
+    xViewName = Request("hidViewName")
 
     xStr = "UPDATE [M_売上ﾃﾞｰﾀDLﾊﾟﾀｰﾝ] SET"
     xStr = xStr & " [ﾊﾟﾀｰﾝ名称] = ? "
@@ -2036,6 +2046,11 @@ Dim xResultCode
     
     xStr = xStr & ",[DLﾌｧｲﾙ名] = ? "
     Call xParameterList.AddVarchar(Request("txtDLFileName"), 30)
+
+    If xViewName = "VA_日報ﾃﾞｰﾀ" and afGetNebikikubun16ikouhyoujiFlg(Session("WK_ComCd")) Then
+        xStr = xStr & ",[対象Viewﾃｰﾌﾞﾙ名] = ? "
+        Call xParameterList.AddVarchar("VA_日報ﾃﾞｰﾀ_値引明細2拡張", 50)
+    End If
     
     xStr = xStr & ",[ﾕｰｻﾞID] = ? "
     Call xParameterList.AddVarchar(apstrLogonUserId, 8)
