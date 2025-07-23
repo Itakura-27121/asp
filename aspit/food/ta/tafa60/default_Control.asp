@@ -405,7 +405,7 @@ Function afGetNebikikubun16ikouhyoujiFlg(ByVal xKigyoCD)
 '************************************************************************
 '*	関数名			: Function afGetNebikikubun16ikouhyoujiFlg
 '*	機能概要		: 値引区分16以降表示ﾌﾗｸﾞ取得処理
-'*	引数			: ByRef xKigyoCD：対象企業CD
+'*	引数			: ByVal xKigyoCD：対象企業CD
 '*	戻り値			: True:値引区分16以降を表示する、False:値引区分16以降を表示しない
 '*	備考			:
 '*	更新履歴		: Rev 25.7.10  V2A9-1219 売上データダウンロード 値引区分16～91追加（s-1413）by 藤原
