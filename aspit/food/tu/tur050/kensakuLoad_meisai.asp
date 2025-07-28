@@ -20,6 +20,7 @@ Response.Clear()
 '*              : Rev 21.10.26 No.234 ASPIT受注売掛機能のマルチブラウザ検証対応 by 吉村
 '*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
+'*              : Rev 25.6.19  V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303）-テストリリース後対応 by 山下
 '************************************************************************
 Dim xWorkCreateDate
 Dim apStraddleTbl() '[軽減税率開始日]または、[消費税計算方法切替月度]を跨いでいる企業・仕入先
@@ -456,6 +457,7 @@ Function afInsertWork_MeisaiSearch_Insert(ByVal vDBResult_KigyoData)
 '*              : Rev 20.2.12 No.86 「請求書」「買掛承認」の画面仕様変更の件（s-1044） by 田中(瑞)
 '*              : Rev 24.1.4   V2A9-861 トーホー様買掛システム（2次フェーズ）（s-1263） by 吉村
 '*              : Rev 25.2.3   V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303） by 吉田
+'*              : Rev 25.6.19  V2A9-1010 仕入先営業所毎の消費税計算対応（s-1303）-テストリリース後対応 by 山下
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -688,8 +690,8 @@ Function afInsertWork_MeisaiSearch_Insert(ByVal vDBResult_KigyoData)
             xSql = xSql & X_CON_SYUTSURYOKU_KUBUN_OUTPUT_TARGET                         '出力区分_対象    
         End If
         xSql = xSql & "     WHEN " & P_CON_TAX_RATE_CALCULATE_KUBUN_TENPO & " THEN "    '消費税計算区分_店舗請求単位  
-        If (aplngGokeiSum = P_CON_GOKEI_SUM_BUMON) Then
-            xSql = xSql & X_CON_SYUTSURYOKU_KUBUN_OUTPUT_UNAVAILABLE                    '出力区分_出力不可   
+        If (aplngGokeiSum = P_CON_GOKEI_SUM_BUMON) Or (aplngGokeiSum = P_CON_GOKEI_SUM_EIGYOUSYO) Then      '合計金額欄_部門単位,合計金額欄_営業所単位
+            xSql = xSql & X_CON_SYUTSURYOKU_KUBUN_OUTPUT_UNAVAILABLE                    '出力区分_出力不可    
         Else
             xSql = xSql & X_CON_SYUTSURYOKU_KUBUN_OUTPUT_TARGET                         '出力区分_対象   
         End If
