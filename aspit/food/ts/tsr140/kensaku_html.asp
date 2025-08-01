@@ -346,13 +346,13 @@ Sub asCreateHtml_Kensaku()
             <td class="cell_field" colspan="3">
                     
                 <div id="idShiireKingakuFrom" class="left wrapTxtCodeFrom idShiireKingaku">
-                    <input type="text" id="strShiireKingakuFrom" class="txtAlphabet txtNum8" maxlength="8" autocomplete="off"
+                    <input type="text" id="strShiireKingakuFrom" class="txtAlphabet txtNum8" maxlength="8" 
                      value="<% cwStr(apstrShiireKingakuFrom) %>" />
                     <label class="unit">â~</label>
                 </div>
                 <div id="idShiireKingakuTo" class="left wrapTxtCodeTo idShiireKingaku">
                     <label class="unit"> Å` </label>
-                    <input type="text" id="strShiireKingakuTo" class="txtAlphabet txtNum8" maxlength="8" autocomplete="off"
+                    <input type="text" id="strShiireKingakuTo" class="txtAlphabet txtNum8" maxlength="8" 
                     value="<% cwStr(apstrShiireKingakuTo) %>" />
                     <label class="unit">â~</label>
                 </div>
