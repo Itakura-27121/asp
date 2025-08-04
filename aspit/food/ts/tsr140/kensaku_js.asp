@@ -414,6 +414,9 @@ function afValidateInput(){
         let $xKingakuTo = $("#strShiireKingakuTo");
         
         if ($xKingakuFrom.val() != "") {
+            <%'カンマを除去(From) '%>
+            $xKingakuFrom.val($xKingakuFrom.val().replace(/,/g, ""));
+            
             <%'全角から半角へ変更(From) '%>
             cfConvertToHankaku_jQueryObj($xKingakuFrom);
             <%'数値チェック(From) %>
@@ -422,6 +425,9 @@ function afValidateInput(){
             }
         }
         if ($xKingakuTo.val() != "") {
+            <%'カンマを除去(To) '%>
+            $xKingakuTo.val($xKingakuTo.val().replace(/,/g, ""));
+            
             <%'全角から半角へ変更(To) '%>
             cfConvertToHankaku_jQueryObj($xKingakuTo);
             <%'数値チェック(To) %>
