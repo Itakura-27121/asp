@@ -19,7 +19,12 @@
 '*  更新履歴	: Rev 11.5.6   新規作成 by 鈴木
 '*  			: Rev 12.3.27  年月日のプルダウン化 by 吉村
 '*              : Rev 21.1.18  No.223 売上モジュールにおける仕入価格表示の改修（s-1097） by 鈴木
+'*              : Rev 25.9.2   V2A9-1257 売上ポータルエラー (help-14140) by 堺
 '************************************************************************
+	'調査ログ出力対象企業CD (help-14140)
+	Const STR_LOG_KIGYO_CODE_H14140_1 = "21517803"
+	Const STR_LOG_KIGYO_CODE_H14140_2 = "26510783"
+	
 	Dim xIdx
 	Dim xSql
 	Dim xTempCnt
@@ -106,6 +111,11 @@
 	If apstrDay <> "99" Then
 		apstrDay = Right(apstrUriageDate, 2)
 	End If
+	
+	'調査ログ 
+	If apstrLogonKigyoCd = STR_LOG_KIGYO_CODE_H14140_1 Or apstrLogonKigyoCd = STR_LOG_KIGYO_CODE_H14140_2 Then
+		Call csOutputLogTxt(err.number,"調査用ログ:(meisai_Ajax_Nippou.asp):Session('PROCID')=" & Session("PROCID"), "Debug","taf000")
+	End IF
 	
 	'--------------------------------------------------------
 	' 『M_環境設定_売上_日報設定』からデータ取得

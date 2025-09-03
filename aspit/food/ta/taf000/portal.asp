@@ -37,7 +37,12 @@
 '*  備考		: 
 '*  更新履歴	: Rev 11.5.6 新規作成 by 鈴木
 '*				: Rev 14.10.15 includeの見直し　by 江崎
+'*              : Rev 25.9.2   V2A9-1257 売上ポータルエラー (help-14140) by 堺
 '************************************************************************
+	'調査ログ出力対象企業CD (help-14140)
+	Const STR_LOG_KIGYO_CODE_H14140_1 = "21517803"
+	Const STR_LOG_KIGYO_CODE_H14140_2 = "26510783"
+
 	Dim apintPortal_ErrorCd			'エラーコード
 	Dim apintPortal_DispMode		'表示モード(0:データ表示 1:設定画面表示 2:設定登録)
 	Dim apintPortal_FcMode			'FC処理モード(0:通常 1:ｼﾞｰ 2:ｻﾞｰ 3:SVR)
@@ -80,8 +85,13 @@ Sub asExecuteInitialProcess()
 '*  引数　　　: 無し
 '*  備考　　　:
 '*  更新履歴　: Rev 11.5.6 新規作成 by 鈴木
+'*            : Rev 25.9.2 V2A9-1257 売上ポータルエラー (help-14140) by 堺
 '************************************************************************
-	
+	'調査ログ 
+	If Trim(CStr(Session("wk_ComCd"))) = STR_LOG_KIGYO_CODE_H14140_1 Or Trim(CStr(Session("wk_ComCd"))) = STR_LOG_KIGYO_CODE_H14140_2 Then
+		Call csOutputLogTxt(err.number,"調査用ログ:(portal.asp):Session('PROCID')=" & Session("PROCID"), "Debug","taf000")
+	End IF
+
 	'初期化処理実行
 	apintPortal_ErrorCd = 0
 	apintPortal_FcMode  = CInt(Right(Session("PROCID"),1))

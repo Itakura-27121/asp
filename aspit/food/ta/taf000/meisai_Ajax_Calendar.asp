@@ -26,7 +26,12 @@
 '*				: Rev 15.8.28 コメント入力改修 by 末永
 '*				: Rev 18.8.6 No.18_035  売上カレンダーと売上比較分析の対象曜日に祝日項目の追加(s-831) by 松尾み
 '*              : Rev 19.5.29 タイムアウト対応(help-4064) by 末永
+'*              : Rev 25.9.2  V2A9-1257 売上ポータルエラー (help-14140) by 堺
 '************************************************************************
+	'調査ログ出力対象企業CD (help-14140)
+	Const STR_LOG_KIGYO_CODE_H14140_1 = "21517803"
+	Const STR_LOG_KIGYO_CODE_H14140_2 = "26510783"
+
 	Dim xIdx
 	Dim xIdx2
 	Dim xSql
@@ -557,6 +562,11 @@ Call asGetHtml_DayBlock(1, 0, "", apGatsudoAvg(0, 0), apGatsudoAvg(1, 0), apGats
 Dim xPortalIframeHeight
 '年月部
 xPortalIframeHeight = 30
+
+'調査ログ 
+If apstrLogonKigyoCd = STR_LOG_KIGYO_CODE_H14140_1 Or apstrLogonKigyoCd = STR_LOG_KIGYO_CODE_H14140_2 Then
+	Call csOutputLogTxt(err.number,"調査用ログ:(meisai_Ajax_Calendar.asp):Session('PROCID')=" & Session("PROCID"), "Debug","taf000")
+End IF
 
 'ﾕｰｻﾞによる対応
 select case CInt(Right(Session("PROCID"),1))
