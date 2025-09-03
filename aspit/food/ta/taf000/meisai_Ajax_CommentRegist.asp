@@ -18,7 +18,7 @@
 '*  更新履歴	: Rev 11.5.6 新規作成 by 鈴木
 '*				: Rev 15.8.28 コメント入力改修 by 末永
 '*				: Rev 25.5.21 V2A9-1236 売上管理　カレンダーのコメント入力が後日消えてしまう (help-13854) by 廣瀬
-'*              : Rev 25.9.2  売上ポータルエラー (help-14140) by 堺
+'*              : Rev 25.9.2  V2A9-1257 売上ポータルエラー (help-14140) by 堺
 '************************************************************************
 	
 	Const STR_LOG_KIGYO_CODE = "36321525" '調査ログ出力対象企業CD
@@ -129,7 +129,7 @@
 
 			'調査ログ 
 			If apstrLogonKigyoCd = STR_LOG_KIGYO_CODE Or apstrLogonKigyoCd = STR_LOG_KIGYO_CODE_H14140_1 Or apstrLogonKigyoCd = STR_LOG_KIGYO_CODE_H14140_2 Then
-				Call csOutputLogTxt("調査用ログ", "(meisai_Ajax_CommentRegist.asp):【SQL】" & xSql, "Debug","taf000")
+				Call csOutputLogTxt(err.number, "調査用ログ:(meisai_Ajax_CommentRegist.asp):【SQL】" & xSql, "Debug","taf000")
 			End IF
 
 			If err <> 0 Then
@@ -162,7 +162,7 @@
 
 			'調査ログ 
 			If apstrLogonKigyoCd = STR_LOG_KIGYO_CODE Or apstrLogonKigyoCd = STR_LOG_KIGYO_CODE_H14140_1 Or apstrLogonKigyoCd = STR_LOG_KIGYO_CODE_H14140_2 Then
-				Call csOutputLogTxt("調査用ログ", "(meisai_Ajax_CommentRegist.asp):【SQL】" & xSql, "Debug","taf000")
+				Call csOutputLogTxt(err.number, "調査用ログ:(meisai_Ajax_CommentRegist.asp):【SQL】" & xSql, "Debug","taf000")
 			End IF
 
 			If err <> 0 Then
