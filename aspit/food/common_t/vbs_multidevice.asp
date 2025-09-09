@@ -55,36 +55,6 @@ Dim xUrl
 	ElseIf cfEqDeviceType(G_CON_DEVICE_ANDROID) Then
 		'Android
 		Response.Redirect xUrl
-		'→docs.google.comを利用するページへ移動
-%>
-<html>
-<head>
-<meta HTTP-EQUIV="Content-Type" Content="text/html; charset=x-sjis">
-<meta NAME="GENERATOR" Content="Microsoft Visual Studio 6.0">
-<title><% = vTitle %></title>
-<script language="JavaScript">
-<!--
-function initLogic() {
-    var a=document.getElementById("pdf");
-    var g='http://docs.google.com/';
-    var r=new RegExp('^'+g);
-    var h=a.href;
-    if(h.match(/.*(pdf|ppt)$/)&&h.match(r)==null){
-        frmPdf.hidUrl.value=g+"gview?url="+h;
-        frmPdf.submit();
-    }
-}
-</script>
-</head>
-<body onload="initLogic()">
-<div style="display:none"><a id="pdf" href="<% = xUrl %>"><% = xUrl %></a></div>
-<form name="frmPdf" action="../../../food/common_t/vbs_pdfForAndroid.asp">
-	<input type="hidden" name="hidUrl" />
-</form>
-</body>
-</html>
-<%
-
 	Else
 		'PC
 %>
