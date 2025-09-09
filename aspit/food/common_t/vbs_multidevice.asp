@@ -1,4 +1,4 @@
-<!-- Rev 15.10.8 vbs_multidevice -->
+<!-- Rev 25.9.8 vbs_multidevice -->
 <%
 '************************************************************************
 '*	モジュール名	: マルチデバイス対応用モジュール
@@ -39,6 +39,7 @@ Sub csShowPdf(ByVal vFileName, ByVal vTitle, ByVal vType, ByVal vSize)
 '*	更新履歴		: Rev 11.6.27  新規作成 by 吉村
 '*  				: Rev 13.1.24  No.12_043 虎コーポレーション "A3"に対応 by 吉村
 '*  				: Rev 15.10.8  No.15_058 iOS9対応 2ページ目が欠落するため閉じるボタン廃止 by 吉村
+'*                  : Rev 25.9.8  V2A9-1105 スマートフォン・タブレット端末のAndroid14対応（s-1366） by川﨑
 '************************************************************************
 Dim xHeaderPath
 Dim xHeaderHeight
@@ -53,7 +54,7 @@ Dim xUrl
 		'2ページ目が欠落するため廃止・Call csMakePdf_iPad(xHeaderPath, xHeaderHeight, vFileName, vType, vSize, vTitle)
 	ElseIf cfEqDeviceType(G_CON_DEVICE_ANDROID) Then
 		'Android
-		''Response.Redirect xUrl
+		Response.Redirect xUrl
 		'→docs.google.comを利用するページへ移動
 %>
 <html>
