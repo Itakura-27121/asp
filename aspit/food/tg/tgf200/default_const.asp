@@ -12,6 +12,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 22.2.18  No.240 棚卸入力における半製品の評価単価自動更新（s-1100） by 鈴木
 '*              : Rev 23.8.07  V2A9-482 棚卸関連機能の改修（s-1172）※２次着手分 by 山下
 '*              : Rev 23.8.18  V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
+'*              : Rev 25.9.5  V2A9-1105 スマートフォン・タブレット端末のAndroid14対応（s-1366） by川﨑
 '************************************************************************
 
 '【ポータルシステムID】
@@ -30,7 +31,7 @@ Const P_CON_MOBILE_HEADER_WIDTH = "800px"   'PC以外でのヘッダ部の幅(100%にすると
     End If
     If cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then
         'スマートフォンの場合
-        apstrProgramCss = "../tgf200/default.css_smartp.css?20150204c"
+        apstrProgramCss = "../tgf200/default.css_smartp.css?20250905c"
     End If
     If cfEqDeviceType(G_CON_DEVICE_TABLET) Then
         'タブレットの場合

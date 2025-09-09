@@ -375,3 +375,11 @@ span.isError {
 input.txtAlphabet {
     text-align: left;
 }
+/* 検索レイヤの中央寄せスタイル */
+.PopupWrapperSecond {
+    position: fixed;
+    left: 0;
+    right: 0;
+    margin: 0 auto; 
+}
+

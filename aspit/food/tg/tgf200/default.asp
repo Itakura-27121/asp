@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 23.08.18 default.asp -->
+<!-- Rev 25.09.05 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -59,6 +59,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 23.4.06  V2A9-419 iOS16・Android12対応（s-1161）ランクAB_No.6 by 川上
 '*              : Rev 23.8.07  V2A9-482 棚卸関連機能の改修（s-1172）※２次着手分 by 山下
 '*              : Rev 23.8.18  V2A9-281 在庫単価計算方法に年別総平均法を追加（s-1110） by 川村
+'*              : Rev 25.9.5  V2A9-1105 スマートフォン・タブレット端末のAndroid14対応（s-1366） by川﨑
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tgf200/include_default.asp"-->
