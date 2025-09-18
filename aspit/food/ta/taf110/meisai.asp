@@ -2878,9 +2878,9 @@ If apintTicketMstFlg = 0 Then%>
 
     <%If Not cfEqDeviceType(G_CON_DEVICE_SMARTPHONE) Then
         'PC・ﾀﾌﾞﾚｯﾄ時%>
-        <td nowrap class="cell_header cell_left" width="120px">チケット名称</td>
-		<td nowrap class="cell_header cell_center" width="120px">回数</td>
-		<td nowrap class="cell_header cell_center" width="120px">金額</td>
+        <td nowrap class="cell_header cell_left" width="140px">チケット名称</td>
+		<td nowrap class="cell_header cell_center" width="110px">回数</td>
+		<td nowrap class="cell_header cell_center" width="110px">金額</td>
     <%
     Else 'SmartPhone%>
         <td nowrap class="cell_header cell_left" >チケット名称</td>
