@@ -944,12 +944,12 @@ Dim xintShokuchiToriatukaiKubun
     <%'--------- 取引情報タブ ---------- '%>
     <table width="100%" id="tbl_Torihiki" class="tbl_radius tbl_shadow tbl_border tbl_Tab nodisp" style="width: 100%; table-layout: fixed;">
         <tr>
-            <td class="cell_header" style="width: 25%;">
+            <td class="cell_header" style="width: 22.5%;">
                 <span class="spanDescriptionLink" onclick="cfShowDescriptionSecond(this, 'TMF400_TMFD90_SetteiKengenKubun')">
                     特定項目設定権限区分
                 </span>
             </td>
-            <td class="cell_field" nowrap style="width: 75%;">
+            <td class="cell_field" nowrap style="width: 77.5%;">
                 <%If apstrComType = 1 Or CDbl(aparrRecordTbl_Setting(P_CON_COL_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN,0)) = P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO then%>
                 <% '管理者ログオンまたは特定項目設定権限区分が1(企業)の場合、ラジオボタン表示%>
                 <label for="intSetteiKengenKubunKigyo<% cwStr(P_CON_SEIKYU_SYUTSURYOKU_KEISAN_KENGEN_KUBUN_KIGYO) %>">
