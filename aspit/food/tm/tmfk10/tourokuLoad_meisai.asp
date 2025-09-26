@@ -26,6 +26,7 @@ Response.Clear()
 '*              : Rev 21.11.2  No.215 スマレジとの売上連携対応（s-1091） by 西野
 '*              : Rev 21.12.23 No.197 Okage株式会社との新規連携（s-1084）by 西野
 '*              : Rev 22.6.14　V2A9-344 ASPIT管理画面のマルチブラウザ対応（s-1153） by 大隈
+'*              : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
 
     Dim apstrMkdirPath      'mkdir を行った対象パス（実際に作ったときのみ設定）
@@ -549,6 +550,7 @@ Sub asGetGamenInformations()
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
 '*              : Rev 17.3.15  16_083 TECPOS客層別売上集信対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 25.9.17  V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
 
     '--------------------------------------------------------
@@ -659,11 +661,18 @@ Sub asGetGamenInformations()
         If Not afGetTorikomiInfoDetail() Then
             Exit Sub
         End If
+        
+        'POS企業CD重複チェック（表示時点のPOS企業CD）
+        aplngValidatePosKigyoCd = 0
+        Select Case aplngPosType
+            Case P_CON_POSTYPE_AIRREG
+                aplngValidatePosKigyoCd = afValidatePosKigyoCd(apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_POSKIGYOCD, 0))
+        End Select
 
         '端末番号重複チェック（表示時点の端末番号）
         aplngValidateTanmatsuNo = 0
         Select Case aplngPosType
-            Case P_CON_POSTYPE_CXD, P_CON_POSTYPE_SHARP, P_CON_POSTYPE_FOODADDRESS, P_CON_POSTYPE_DEJIJAPAN
+            Case P_CON_POSTYPE_CXD, P_CON_POSTYPE_SHARP, P_CON_POSTYPE_FOODADDRESS, P_CON_POSTYPE_DEJIJAPAN, P_CON_POSTYPE_AIRREG
                 aplngValidateTanmatsuNo = afValidateTanmatsuNoJounalize(apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_POSKIGYOCD, 0), apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_TANMATSU_NO, 0))
         End Select
     End If
@@ -3468,7 +3477,7 @@ Function afInsertWorkKanri_FromWork()
         xSql = xSql & " , NULL " '端末番号
     Else
         xSql = xSql & " , ? " '端末番号
-        Call xParameterList.AddVarchar(apstrSetKanri(P_CON_IDX_WORKKANRI_TANMATSU_NO                   ), 13)
+        Call xParameterList.AddVarchar(apstrSetKanri(P_CON_IDX_WORKKANRI_TANMATSU_NO                   ), 32)
     End If
     xSql = xSql & " , ? " 'POS企業CD
     Call xParameterList.AddVarchar(apstrSetKanri(P_CON_IDX_WORKKANRI_POSKIGYOCD                    ), 20)
@@ -10681,6 +10690,7 @@ Sub asCreateHtml_Detail()
 '*              : Rev 17.11.21 No.17_067 TEC_POS サーバ優先時の仕様変更(s-721) by 吉村み
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
     Dim xlngCommon      'POS共通の設定数
     Dim xlngUnique      '導入企業固有の設定数
@@ -10778,6 +10788,10 @@ Sub asCreateHtml_Detail()
                          xstrLabelTitleKigyo ="スマレジ契約ID"
                          xstrPosKigyoCdLength = "20"
                          xstrPosKigyoCdClass  = "txtAlphabet"
+                    Case P_CON_POSTYPE_AIRREG
+                         xstrLabelTitleKigyo ="AirレジAPIキー"
+                         xstrPosKigyoCdLength = "13"
+                         xstrPosKigyoCdClass  = "txtAlphabet"
                     Case Else
                          xstrPosKigyoCdLength = "8"
                          xstrPosKigyoCdClass  = "txtNum8"
@@ -10789,6 +10803,7 @@ Sub asCreateHtml_Detail()
                     </td>
                     <td class="cell_field" style="text-align:left;">
                         <input type="text" id="idPosKigyoCd" maxlength="<% cwStr(xstrPosKigyoCdLength) %>" class="<% cwStr(xstrPosKigyoCdClass) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_POSKIGYOCD, 0)) %>"/>
+                        <input type="hidden" id="idhidPosKigyoCdCannotUse" value="<% cwStr(aplngValidatePosKigyoCd) %>" />
                     </td>
                 </tr>
             <%
@@ -10811,6 +10826,10 @@ Sub asCreateHtml_Detail()
                         xstrLabelTitle      = "スマレジ店舗ID"
                          xstrTextMaxLength = "9"
                          xstrClassName_Text  = "txtNum9"
+                    Case P_CON_POSTYPE_AIRREG
+                        xstrLabelTitle      = "AirレジAPIトークン"
+                         xstrTextMaxLength = "32"
+                         xstrClassName_Text  = "txtAlphabet txtAirToken"
                     Case Else
                         xstrLabelTitle      = "POS店舗コード"
                         xstrTextMaxLength   = "4"

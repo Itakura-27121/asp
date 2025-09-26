@@ -10,6 +10,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 21.11.2  No.215 スマレジとの売上連携対応（s-1091） by 西野
 '*              : Rev 22.7.8  V2A9-395 売上データ取込設定複写時に機種名の設定がない場合チェックを省く(help-7979) by 川上
 '*              : Rev 24.1.10 V2A9-999 スマレジ　エラー事象対応について(help-10772) by 横尾
+'*              : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
 
 
@@ -1041,6 +1042,7 @@ function afValidateCopyAtOneTimeLayer_Search(){
 '*  備考        : 無し
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
 '*              : Rev 18.7.6 No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
+'*              : Rev 25.9.17  V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
 %>
 function afValidateCopyAtOneTimeLayer_Commit(){
@@ -1070,12 +1072,13 @@ function afValidateCopyAtOneTimeLayer_Commit(){
     }
 
     <% '端末番号についてのValidation' %>
-    <% '数値チェック（シャープ、FAは除外）' %>
+    <% '数値チェック（シャープ、FA、Airレジは除外）' %>
     for (xIdx = 0; xIdx < $("#idListRowCount").val() ; xIdx++) {
         if ( $("#idCheckCopyTo_" + xIdx).prop("checked") ){
             switch ($("#idPosTypeCopyFrom").val() - 0) {
                 case <% cwStr(P_CON_POSTYPE_SHARP) %>:
                 case <% cwStr(P_CON_POSTYPE_FOODADDRESS) %>:
+                case <% cwStr(P_CON_POSTYPE_AIRREG) %>:
                     break;
                 default:
                     if ($("#idTextTanmatsuNo_" + xIdx)[0]) {
@@ -1095,10 +1098,12 @@ function afValidateCopyAtOneTimeLayer_Commit(){
         case <% cwStr(P_CON_POSTYPE_CXD) %>:
         case <% cwStr(P_CON_POSTYPE_DEJIJAPAN) %>:
         case <% cwStr(P_CON_POSTYPE_SUMAREG) %>:
-            <% 'シャープ、FA、CXD、デジジャパン、スマレジ時のみ実施' %>
-            
+        case <% cwStr(P_CON_POSTYPE_AIRREG) %>:
+            <% 'シャープ、FA、CXD、デジジャパン、スマレジ、Airレジ時のみ実施' %>
+
             <% '端末番号／POS店舗コードの名称確定' %>
             var xstrNameTanmatsuOrPosTenpo = "";
+            var xstrNamePosKigyo = "";
             switch ($("#idPosTypeCopyFrom").val() - 0) {
                 case <% cwStr(P_CON_POSTYPE_SHARP) %>:
                 case <% cwStr(P_CON_POSTYPE_FOODADDRESS) %>:
@@ -1107,6 +1112,10 @@ function afValidateCopyAtOneTimeLayer_Commit(){
                 case <% cwStr(P_CON_POSTYPE_SUMAREG) %>:
                     xstrNameTanmatsuOrPosTenpo = "スマレジ店舗ID";
                     break;
+                case <% cwStr(P_CON_POSTYPE_AIRREG) %>:
+                    xstrNameTanmatsuOrPosTenpo = "AirレジAPIトークン";
+                    xstrNamePosKigyo = "AirレジAPIキー";
+                    break;
                 default:
                     xstrNameTanmatsuOrPosTenpo = "POS店舗コード";
                     break;
@@ -1114,9 +1123,14 @@ function afValidateCopyAtOneTimeLayer_Commit(){
 
             if ($("#idPosTypeCopyFrom").val() - 0 != <% cwStr(P_CON_POSTYPE_DEJIJAPAN) %>){
                 for (xIdx = 0; xIdx < $("#idListRowCount").val() ; xIdx++) {
-                    <% '複写対象に対する端末番号指定有無' %>
+                    <% '複写対象に対するPOS企業CD/端末番号指定有無' %>
                     if ( $("#idCheckCopyTo_" + xIdx).prop("checked") ) {
-                        if ( $("#idTextTanmatsuNo_" + xIdx).val() + "" == ""){
+                        if ( $("#idTextPosKigyoCd_" + xIdx).val() + "" == ""){
+                            alert("複写する店舗の" + xstrNamePosKigyo + "を入力してください");
+                            $("#idTextPosKigyoCd_" + xIdx).focus();
+                            return false;
+
+                        }else if ( $("#idTextTanmatsuNo_" + xIdx).val() + "" == ""){
                             alert("複写する店舗の" + xstrNameTanmatsuOrPosTenpo + "を入力してください");
                             $("#idTextTanmatsuNo_" + xIdx).focus();
                             return false;
@@ -1133,7 +1147,12 @@ function afValidateCopyAtOneTimeLayer_Commit(){
             for (xIdx = 0; xIdx < $("#idListRowCount").val() ; xIdx++) {
                 if ($("#idCheckCopyTo_" + xIdx).prop("checked")){
                     for (xIdxSub = xIdx + 1; xIdxSub < $("#idListRowCount").val() ; xIdxSub++) {
-                        if ($("#idCheckCopyTo_" + xIdxSub).prop("checked") && $("#idTextTanmatsuNo_" + xIdx).val() == $("#idTextTanmatsuNo_" + xIdxSub).val() && $("#idTextTanmatsuNo_" + xIdx).val() != ""){
+                        if ($("#idCheckCopyTo_" + xIdxSub).prop("checked") && $("#idTextPosKigyoCd_" + xIdx).val() == $("#idTextPosKigyoCd_" + xIdxSub).val() && $("#idTextPosKigyoCd_" + xIdx).val() != ""){
+                            alert("入力した" + xstrNamePosKigyo + "が重複しています");
+                            $("#idTextPosKigyoCd_" + xIdxSub).focus();
+                            return false;
+
+                        } else if ($("#idCheckCopyTo_" + xIdxSub).prop("checked") && $("#idTextTanmatsuNo_" + xIdx).val() == $("#idTextTanmatsuNo_" + xIdxSub).val() && $("#idTextTanmatsuNo_" + xIdx).val() != ""){
                             alert("入力した" + xstrNameTanmatsuOrPosTenpo + "が重複しています");
                             $("#idTextTanmatsuNo_" + xIdxSub).focus();
                             return false;
@@ -1144,7 +1163,12 @@ function afValidateCopyAtOneTimeLayer_Commit(){
 
             <% 'コピー対象と登録済み番号の重複チェック' %>
             for (xIdx = 0; xIdx < $("#idListRowCount").val() ; xIdx++) {
-                if ($("#idCheckCopyTo_" + xIdx).prop("checked") && $("#idCheckCopyTo_" + xIdx).prop("checked") && $("#idhidTanmatsuNoCannotUse_" + xIdx).val() - 0 == 1){
+                if ($("#idCheckCopyTo_" + xIdx).prop("checked") && $("#idCheckCopyTo_" + xIdx).prop("checked") && $("#idhidPosKigyoCdCannotUse_" + xIdx).val() - 0 == 1){
+                    alert("入力した" + xstrNamePosKigyo + "はすでに使用されています");
+                    $("#idCheckCopyTo_" + xIdx).focus();
+                    return false;
+
+                } else if ($("#idCheckCopyTo_" + xIdx).prop("checked") && $("#idCheckCopyTo_" + xIdx).prop("checked") && $("#idhidTanmatsuNoCannotUse_" + xIdx).val() - 0 == 1){
                     alert("入力した" + xstrNameTanmatsuOrPosTenpo + "はすでに使用されています");
                     $("#idTextTanmatsuNo_" + xIdx).focus();
                     return false;
@@ -1616,6 +1640,65 @@ function afRefreshSelectBoxPosName_error(responseText, textStatus, jqXHR) {
     asShowMessage_Copy("<% Response.Write MSG_ERR057 %>");
 }
 function afRefreshSelectBoxPosName_complete(responseText, textStatus, jqXHR) {
+}
+
+<%'
+'************************************************************************
+'*  JS関数名    : asSetPosKigyoCdDuplicate
+'*  機能概要    : POS企業CD（AirレジAPIキー）の重複チェック（対DB）（複写レイヤ用）
+'*  引数        : vMessage : 指定メッセージ
+'*  備考        : 
+'*  更新履歴    : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
+'************************************************************************
+%>
+function asSetPosKigyoCdDuplicate(vIdx){
+    <%' パラメータ取得 '%>
+    asConsoleLog("パラメータ取得");
+    var xDataMap;
+    if ($("#idTextPosKigyoCd_" + vIdx).val() + "" == ""){
+        <% '未入力時は処理しない' %>
+        return false;
+    }
+    afAjaxWaitShow();
+
+    xDataMap = {
+        strLogName              : $("#strLogName").val() 
+        , idKigyoCd             : $("#idHiddenKigyoCd_" + vIdx).val()
+        , idTenpoCd             : $("#idHiddenTenpoCd_" + vIdx).val()
+        , idPosType             : $("#idPosTypeCopyFrom").val()
+        , idPosKigyoCdTarget    : $("#idTextPosKigyoCd_" + vIdx).val()
+    }
+    asConsoleLog("パラメータ取得完了");
+    asConsoleLog("Ajax実行");
+    csAspitAjaxJSON({
+        name       : "asSetPosKigyoCdDuplicate"
+        ,url        : "../tmfk10/checkPosKigyoCdDuplicate_ajax.asp"
+        ,data       : xDataMap
+        ,procid     : PROCID
+        ,success    : function(json, textStatus, jqXHR) { // 正常系処理
+            <% 'hiddenに値をもたせておく（エラーチェック時に使用する）' %>
+            if (json.lngResultCode == <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>) {
+                <% '重複なし' %>
+                $("#idhidPosKigyoCdCannotUse_" + vIdx).val(0);
+            }
+            else if (json.lngResultCode == <% cwStr(P_CON_RESULT_COPY_CODE_DUPE) %>) {
+                <% '重複あり' %>
+                $("#idhidPosKigyoCdCannotUse_" + vIdx).val(1);
+            }
+        }
+        ,error      : function(jqXHR, textStatus, errorThrown) { // Ajaxエラー時処理
+            <%' ajaxエラー '%>
+            asShowMessage_Copy("<% Response.Write MSG_ERR057 %>");
+            <%If agblnDebugMode Then%>
+            <%'エラー内容を明細部に表示 '%>
+            $("#divMeisai_Insert").html(jqXHR.responseText);
+            <%End If%>
+            }
+        ,complete   : function(jqXHR, textStatus) { // 共通後処理
+            afAjaxWaitHide();
+        }
+    });
+    
 }
 
 

@@ -16,6 +16,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 21.7.7   No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '*              : Rev 21.11.2  No.215 スマレジとの売上連携対応（s-1091） by 西野
 '*              : Rev 21.12.23 No.197 Okage株式会社との新規連携（s-1084）by 西野
+'*              : Rev 25.9.17  V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
 
 '【ポータルシステムID】
@@ -28,7 +29,7 @@ Dim apstrProgramCss                         'プログラム固有CSS'
 Dim apstrProgramJs                          'プログラム固有JS'
 Const P_CON_MOBILE_HEADER_WIDTH = "800px"   'PC以外でのヘッダ部の幅(100%にすると不具合が出るため)'
     apstrSystemCss = TM_CSS '画面に合わせて'
-    apstrProgramCss = "../tmfk10/default.css?20141211a"
+    apstrProgramCss = "../tmfk10/default.css?20250917a"
     apstrProgramJs  = "../tmfk10/default.js?20180706a"
 
 
@@ -201,6 +202,7 @@ Const P_CON_POSTYPE_NOTLINK     = 98    '連携なし（ローカル集信）
 Const P_CON_POSTYPE_MANUAL      = 99    '手動連携（手入力）
 Const P_CON_POSTYPE_SUMAREG     = 20    'スマレジ
 Const P_CON_POSTYPE_OKAGE       = 21    'OKAGE 
+Const P_CON_POSTYPE_AIRREG      = 23    'Airレジ 
 
 '判定に必要なメーカーCD
 Const P_CON_MAKERCODE_TEC       = 2     'TEC（ST700系）のメーカーTEC
