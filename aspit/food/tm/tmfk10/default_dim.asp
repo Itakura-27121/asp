@@ -13,6 +13,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
 '*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '*              : Rev 21.11.2  No.215 スマレジとの売上連携対応（s-1091） by 西野
+'*              : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
 
 '【デバッグモードフラグ】※food/common/const.aspで定義
@@ -182,7 +183,8 @@ Dim aplngCSVDownloadResultCode  'CSVダウンロードの終了値
 
     Dim aplngZentenNextButton
     Dim aplngZentenCommitButton
-
+    
+    Dim aplngValidatePosKigyoCd     'PosKigyoCdの重複チェック（0：正常、<>0：重複エラー）
     Dim aplngValidateTanmatsuNo     '端末番号の重複チェック（0：正常、<>0：重複エラー）
 
     Dim aplngUpdateButtonFlag       '更新ボタン使用ONOFF（0：OFF、1：ON）

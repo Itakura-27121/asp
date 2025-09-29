@@ -22,6 +22,7 @@ Response.Clear()
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
 '*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '*              : Rev 21.11.2  No.215 スマレジとの売上連携対応（s-1091） by 西野
+'*              : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
     
     '基本パラメタ
@@ -326,6 +327,7 @@ Function afCreateSql_CopyList(byRef vParameterList, byVal vbolExists)
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
 '*              : Rev 17.6.26  No.16_077 売上取込エラー改善（POSCUBE) by 吉村み
 '*              : Rev 18.7.6 No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
+'*              : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
 
     afCreateSql_CopyList = ""
@@ -343,6 +345,7 @@ Function afCreateSql_CopyList(byRef vParameterList, byVal vbolExists)
     xSql = xSql & "      ,ISNULL(CONVERT(VARCHAR, TBL_管理JOIN.[端末番号]), '') AS 端末番号 "
     xSql = xSql & "      ,ISNULL(TBL_管理JOIN.[POS種別], -1) AS POS種別 "
     xSql = xSql & "      ,ISNULL(TBL_付加JOIN.[経路CD], 0) AS 経路CD "
+    xSql = xSql & "      ,ISNULL(CONVERT(VARCHAR, TBL_管理JOIN.[POS企業CD]), '') AS POS企業CD "
     xSql = xSql & "  FROM [M_店舗] WITH(NOLOCK) "
     xSql = xSql & "  INNER JOIN [M_企業] WITH(NOLOCK) "
     xSql = xSql & "  ON  M_店舗.企業CD = M_企業.企業CD "
@@ -2099,6 +2102,7 @@ Sub asCreateHtml_TableCopyToCondition()
 '*  備考            : 
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
 '*  更新履歴    : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
+'*              : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
     
     Dim xlngSetKigyoCd
@@ -2129,7 +2133,7 @@ Sub asCreateHtml_TableCopyToCondition()
 
 %>
 <div class="clearfix">
-    <div class="divKensakuJyoken center" style="margin : 5px;">
+    <div class="divKensakuJyoken center" style="margin : 5px; width: fit-content;">
         <table class="tbl_radius tbl_shadow tbl_border" style="width:800px">
             <tr>
                 <td class="cell_header cell_center" colspan="2">
@@ -2233,12 +2237,20 @@ Sub asCreateHtml_TableCopyToList()
 '*  引数        : 無し
 '*  備考            : 
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
+'*              : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
     Dim xIdx
+    Dim xWidth
+
+    xWidth = 823
+    If (aplngPosType = P_CON_POSTYPE_AIRREG ) Then
+        xWidth = 1000
+    End If
+
 %>
 <div class="clearfix">
     <div class="left" style="margin : 5px;">
-        <table style="width:823px">
+        <table style="width:<%= xWidth %>px">
             <tr>
                 <td class="cell_left" style="width:100px">
                     <img src="<% cwStr(G_CON_IMG_BTN_SUB_SELECT_ALL) %>"        id="imgBtnAllSelect" name="imgBtnAllSelect" class="img_button" >
@@ -2256,7 +2268,7 @@ Sub asCreateHtml_TableCopyToList()
                 </td>
             </tr>
         </table>
-        <table class="tbl_radius tbl_shadow tbl_border" style="width:823px">
+        <table class="tbl_radius tbl_shadow tbl_border" style="width:<%= xWidth %>px">
             <% 'テーブルヘッダ部' 
             Call asCreateHtml_TableCopyToList_Header()
             %>
@@ -2284,6 +2296,7 @@ Sub asCreateHtml_TableCopyToList_Header()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
+'*              : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
     Dim xlngColspan
     Dim xstrLabelTitle
@@ -2303,6 +2316,9 @@ Sub asCreateHtml_TableCopyToList_Header()
             xstrLabelTitle      = "端末番号指定"
         Case P_CON_POSTYPE_SUMAREG
             xstrLabelTitle      = "スマレジ店舗ID指定"
+        Case P_CON_POSTYPE_AIRREG
+            xstrLabelTitle      = "AirレジAPIトークンID指定"
+            xlngColspan = xlngColspan + 1
         Case Else
             xstrLabelTitle      = "POS店舗コード指定"
         End Select
@@ -2327,6 +2343,11 @@ Sub asCreateHtml_TableCopyToList_Header()
         <td class="cell_header cell_center">
             店舗名
         </td>
+        <% If (aplngPosType = P_CON_POSTYPE_AIRREG) Then %>
+        <td class="cell_header cell_center">
+            AirレジAPIキー指定
+        </td>
+        <% End If %>
         <% If (cLng(apTargetInformation.RecordTbl(P_CON_TARGET_IDX_POSTENPOUSE, 0)) = 1) Then %>
         <td class="cell_header cell_center">
             <% cwStr(xstrLabelTitle) %>
@@ -2351,6 +2372,7 @@ Sub asCreateHtml_TableCopyToList_Data(byVal vIdx)
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
+'*              : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
     Const IDX_COPY_TO_KIGYOCD         = 0
     Const IDX_COPY_TO_KIGYONAME       = 1
@@ -2361,14 +2383,18 @@ Sub asCreateHtml_TableCopyToList_Data(byVal vIdx)
     Const IDX_COPY_TO_TANMATSU_NO     = 6
     Const IDX_COPY_TO_POSTYPE         = 7
     Const IDX_COPY_TO_KEIROCD         = 8
+    Const IDX_COPY_TO_POSKIGYOCD      = 9
     
     Dim xIdx
     Dim xstrSetteiJyokyo
     Dim xstrTanmatsuNo
     Dim xlngTanmatsuNoCannotUse
+    Dim xstrPosKigyoCd
+    Dim xlngPosKigyoCdCannotUse
 
     Dim xstrTextMaxLength
     Dim xstrClassName_Text
+    Dim xColWidth
 
     If cLng(apobjListResult.RecordTbl(IDX_COPY_TO_EXISTS, vIdx)) = 0 Then
         '管理側、付加側いずれにも設定が無い場合は「未設定」扱い
@@ -2376,6 +2402,19 @@ Sub asCreateHtml_TableCopyToList_Data(byVal vIdx)
     Else
         xstrSetteiJyokyo = "設定済み"
     End If
+
+    xColWidth = 130
+    If (aplngPosType = P_CON_POSTYPE_AIRREG ) Then
+        xColWidth = 250
+        xstrPosKigyoCd = apobjListResult.RecordTbl(IDX_COPY_TO_POSKIGYOCD, vIdx)
+        If xstrPosKigyoCd = "" Then
+            xlngPosKigyoCdCannotUse = 1
+        Else
+            '最初からあるものは、自分のPOS企業CDなので初期値分は使用可能
+            xlngPosKigyoCdCannotUse = 0
+        End If
+    End If
+
     If (cLng(apTargetInformation.RecordTbl(P_CON_TARGET_IDX_POSTENPOUSE, 0)) = 1) Then
         xstrTanmatsuNo = apobjListResult.RecordTbl(IDX_COPY_TO_TANMATSU_NO, vIdx)
         If xstrTanmatsuNo = "" Then
@@ -2404,6 +2443,10 @@ Sub asCreateHtml_TableCopyToList_Data(byVal vIdx)
             'M_売上ﾃﾞｰﾀ取込管理を使用する場合
             xstrTextMaxLength   = "9"
             xstrClassName_Text  = "txtNum9"
+        Case P_CON_POSTYPE_AIRREG 
+            'M_売上ﾃﾞｰﾀ取込管理を使用する場合
+            xstrTextMaxLength   = "32"
+            xstrClassName_Text  = "txtAlphabet txtAirToken"
         Case Else
             'M_売上ﾃﾞｰﾀ取込管理を使用する場合
             xstrTextMaxLength   = "4"
@@ -2426,8 +2469,14 @@ Sub asCreateHtml_TableCopyToList_Data(byVal vIdx)
         <td class="cell_field cell_left" style="width:auto">
             <label><% cwStr(apobjListResult.RecordTbl(IDX_COPY_TO_TENPONAME, vIdx)) %></label>
         </td>
+        <% If (aplngPosType = P_CON_POSTYPE_AIRREG) Then %>
+        <td class="cell_field cell_center" style="width:130px">
+            <input type="text" class="<% cwStr(xstrClassName_Text) %>" maxlength="13" id ="idTextPosKigyoCd_<% cwStr(vIdx) %>" value="<% cwStr(xstrPosKigyoCd) %>" onblur="asSetPosKigyoCdDuplicate(<% cwStr(vIdx) %>)" style="width:130px"/>
+            <input type="hidden" id ="idhidPosKigyoCdCannotUse_<% cwStr(vIdx) %>" value="<% cwStr(xlngPosKigyoCdCannotUse) %>"/>
+        </td>
+        <% End If %>
         <% If (cLng(apTargetInformation.RecordTbl(P_CON_TARGET_IDX_POSTENPOUSE, 0)) = 1) Then %>
-        <td class="cell_field cell_center" style="width:135px">
+        <td class="cell_field cell_center" style="width:<%= xColWidth %>px">
             <input type="text" class="<% cwStr(xstrClassName_Text) %>" maxlength="<% cwStr(xstrTextMaxLength) %>" id ="idTextTanmatsuNo_<% cwStr(vIdx) %>" value="<% cwStr(xstrTanmatsuNo) %>" onblur="asSetTanmatsuNoDuplicate(<% cwStr(vIdx) %>)"/>
             <input type="hidden" id ="idhidTanmatsuNoCannotUse_<% cwStr(vIdx) %>" value="<% cwStr(xlngTanmatsuNoCannotUse) %>"/>
         </td>

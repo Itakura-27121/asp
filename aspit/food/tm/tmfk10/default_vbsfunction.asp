@@ -15,6 +15,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
 '*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '*              : Rev 21.11.2  No.215 スマレジとの売上連携対応（s-1091） by 西野
+'*              : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
 
 Function afGetMessage(ByVal vErrorCode)
@@ -3548,12 +3549,13 @@ Function afValidateTanmatsuNoJounalize(byVal vlngPosKigyoCd, byVal vstrTanmatsuN
 '*  引数        : byVal vstrTanmatsuNo チェック対象端末番号
 '*  備考        : 
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
+'*              : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
     afValidateTanmatsuNoJounalize = 1
     Select Case aplngPosType
         Case P_CON_POSTYPE_CXD
             afValidateTanmatsuNoJounalize = afValidateTanmatsuNo_CXDHenkan(vlngPosKigyoCd, vstrTanmatsuNo)
-        Case P_CON_POSTYPE_DEJIJAPAN
+        Case P_CON_POSTYPE_DEJIJAPAN, P_CON_POSTYPE_AIRREG
             afValidateTanmatsuNoJounalize = afValidateTanmatsuNo_DejiJapan(vstrTanmatsuNo)
         Case Else
             afValidateTanmatsuNoJounalize = afValidateTanmatsuNo_TanmatsuHenkan(vstrTanmatsuNo)
@@ -3641,6 +3643,7 @@ Function afValidateTanmatsuNo_DejiJapan(byVal vstrTanmatsuNo)
 '*  引数        : byVal vstrTanmatsuNo チェック対象端末番号
 '*  備考        : 
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
+'*              : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -3671,7 +3674,7 @@ Function afValidateTanmatsuNo_DejiJapan(byVal vstrTanmatsuNo)
     xSql = xSql & "   AND 端末番号 = ?"
     Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)      '企業CD       , numeric(8, 0)
     Call xParameterList.AddNumeric(aplngPosType, 2, 0)      'POS種別      , numeric(2, 0)
-    Call xParameterList.AddVarchar(vstrTanmatsuNo, 13)      'POS店舗CD（端末番号）, varchar(13, 0)
+    Call xParameterList.AddVarchar(vstrTanmatsuNo, 32)      'POS店舗CD（端末番号）, varchar(13, 0)
 
     xSql = xSql & "   AND NOT( "
     xSql = xSql & "             企業CD  = ? "
@@ -3713,6 +3716,7 @@ Function afValidateTanmatsuNo_TanmatsuHenkan(byVal vstrTanmatsuNo)
 '*  引数        : byVal vstrTanmatsuNo チェック対象端末番号
 '*  備考        : 
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
+'*              : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -3734,7 +3738,7 @@ Function afValidateTanmatsuNo_TanmatsuHenkan(byVal vstrTanmatsuNo)
     xSql = xSql & "   AND 端末番号 = ?"
     xSql = xSql & "   AND NOT(ASPIT企業CD = ? AND ASPIT店舗CD = ?)"
     Call xParameterList.AddNumeric(aplngPosType, 2, 0)      'POS種別         , numeric(2, 0)
-    Call xParameterList.AddVarchar(vstrTanmatsuNo, 13)      '端末番号        , varchar(13)
+    Call xParameterList.AddVarchar(vstrTanmatsuNo, 32)      '端末番号        , varchar(32)
     Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)      '企業CD          , numeric(8, 0)
     Call xParameterList.AddNumeric(aplngTenpoCd, 4, 0)      '店舗CD          , numeric(4, 0)
     
@@ -3760,6 +3764,71 @@ Function afValidateTanmatsuNo_TanmatsuHenkan(byVal vstrTanmatsuNo)
     Set xParameterList = Nothing
     
 End Function
+
+Function afValidatePosKigyoCd(byVal vstrPosKigyoCd)
+'************************************************************************
+'*  関数名      : Sub afValidatePosKigyoCd()
+'*  機能概要    : POS企業CD(AirレジAPIトークン)のValidation（重複チェック／Airレジ）
+'*  引数        : byVal vstrPosKigyoCd チェック対象POS企業CD
+'*  備考        : 
+'*  更新履歴    : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
+'************************************************************************
+    Dim xSql
+    Dim xParameterList
+    Dim xBuffer
+
+    afValidatePosKigyoCd = 1
+    
+    Set xParameterList = New ParameterList
+    'SQL文(表示用リスト取得)
+    xSql = ""
+    xSql = xSql & " SELECT TOP 1 "
+    xSql = xSql & "   企業CD"
+    xSql = xSql & "   , 店舗CD"
+    xSql = xSql & "   , POS企業CD"
+    xSql = xSql & "   , POS種別"
+    xSql = xSql & " FROM"
+    xSql = xSql & "   M_売上ﾃﾞｰﾀ取込管理 WITH(NOLOCK) "
+    xSql = xSql & " WHERE"
+    xSql = xSql & "       企業CD   = ?"
+    xSql = xSql & "   AND POS種別  = ?"
+    xSql = xSql & "   AND POS企業CD = ?"
+    Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)      '企業CD       , numeric(8, 0)
+    Call xParameterList.AddNumeric(aplngPosType, 2, 0)      'POS種別      , numeric(2, 0)
+    Call xParameterList.AddVarchar(vstrPosKigyoCd, 32)      'POS企業CD    , varchar(32, 0)
+
+    xSql = xSql & "   AND NOT( "
+    xSql = xSql & "             企業CD  = ? "
+    xSql = xSql & "         AND POS種別 = ? "
+    xSql = xSql & "         AND 店舗CD  = ? "
+    xSql = xSql & "   )"
+    Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)      '企業CD          , numeric(8, 0)
+    Call xParameterList.AddNumeric(aplngPosType, 2, 0)      'POS種別         , numeric(2, 0)
+    Call xParameterList.AddNumeric(aplngTenpoCd, 4, 0)      '店舗CD          , numeric(4, 0)
+    
+    Set xBuffer = cfSelectArrayData(xSql, xParameterList, "afValidatePosKigyoCd(default_vbsfunction.asp)")
+    
+    Select Case xBuffer.Code
+    Case SQL_SUCCESS
+        'HIT0件で無い場合はエラー（重複データあり）
+        afValidatePosKigyoCd = 1
+    Case SQL_DATA_NONE
+        'HIT0件で「重複なし」＝正常
+        afValidatePosKigyoCd = 0
+    Case Else
+        'SQL_NG
+        If xBuffer.IsSystemRetryPossible() Then
+            aplngResultCode = G_CON_RESULT_CODE_NG_RETRY_POSSIBLE
+        Else
+            aplngResultCode = G_CON_RESULT_CODE_NG
+        End If
+        Set xParameterList = Nothing
+        Exit Function
+    End Select
+    Set xParameterList = Nothing
+    
+End Function
+
 
 
 Function afGetWorkKanri()

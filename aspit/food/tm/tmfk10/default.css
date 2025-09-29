@@ -118,3 +118,6 @@ textarea.txtCode {
 input.txtName {
     width: 450px;
 }
+input.txtAirToken {
+    width: 250px;
+}
