@@ -327,7 +327,6 @@ Function afCreateSql_CopyList(byRef vParameterList, byVal vbolExists)
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
 '*              : Rev 17.6.26  No.16_077 売上取込エラー改善（POSCUBE) by 吉村み
 '*              : Rev 18.7.6 No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
-'*              : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
 
     afCreateSql_CopyList = ""
@@ -2102,7 +2101,6 @@ Sub asCreateHtml_TableCopyToCondition()
 '*  備考            : 
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
 '*  更新履歴    : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
-'*              : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
     
     Dim xlngSetKigyoCd
@@ -2237,7 +2235,6 @@ Sub asCreateHtml_TableCopyToList()
 '*  引数        : 無し
 '*  備考            : 
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
-'*              : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
     Dim xIdx
     Dim xWidth
@@ -2296,7 +2293,6 @@ Sub asCreateHtml_TableCopyToList_Header()
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
-'*              : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
     Dim xlngColspan
     Dim xstrLabelTitle
@@ -2304,12 +2300,6 @@ Sub asCreateHtml_TableCopyToList_Header()
     '端末番号/POS店舗CDを使用する場合は１つ増やす
     If (cLng(apTargetInformation.RecordTbl(P_CON_TARGET_IDX_POSTENPOUSE, 0)) = 1) Then
         xlngColspan = 6
-        'ラベルについては「シャープ、FA（端末番号企業店舗変換を使用）が「端末番号」、他は「POS店舗コード」
-        If aplngPosType = P_CON_POSTYPE_SHARP Or aplngPosType = P_CON_POSTYPE_FOODADDRESS Then
-            xstrLabelTitle      = "端末番号指定"
-        Else
-            xstrLabelTitle      = "POS店舗コード指定"
-        End If
 
         Select Case  aplngPosType
         Case P_CON_POSTYPE_SHARP,P_CON_POSTYPE_FOODADDRESS
@@ -2372,7 +2362,6 @@ Sub asCreateHtml_TableCopyToList_Data(byVal vIdx)
 '*  引数        : 無し
 '*  備考        : 
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
-'*              : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
     Const IDX_COPY_TO_KIGYOCD         = 0
     Const IDX_COPY_TO_KIGYONAME       = 1

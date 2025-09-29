@@ -3549,7 +3549,6 @@ Function afValidateTanmatsuNoJounalize(byVal vlngPosKigyoCd, byVal vstrTanmatsuN
 '*  引数        : byVal vstrTanmatsuNo チェック対象端末番号
 '*  備考        : 
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
-'*              : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
     afValidateTanmatsuNoJounalize = 1
     Select Case aplngPosType
@@ -3643,7 +3642,6 @@ Function afValidateTanmatsuNo_DejiJapan(byVal vstrTanmatsuNo)
 '*  引数        : byVal vstrTanmatsuNo チェック対象端末番号
 '*  備考        : 
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
-'*              : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -3716,7 +3714,6 @@ Function afValidateTanmatsuNo_TanmatsuHenkan(byVal vstrTanmatsuNo)
 '*  引数        : byVal vstrTanmatsuNo チェック対象端末番号
 '*  備考        : 
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
-'*              : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -3738,7 +3735,7 @@ Function afValidateTanmatsuNo_TanmatsuHenkan(byVal vstrTanmatsuNo)
     xSql = xSql & "   AND 端末番号 = ?"
     xSql = xSql & "   AND NOT(ASPIT企業CD = ? AND ASPIT店舗CD = ?)"
     Call xParameterList.AddNumeric(aplngPosType, 2, 0)      'POS種別         , numeric(2, 0)
-    Call xParameterList.AddVarchar(vstrTanmatsuNo, 32)      '端末番号        , varchar(32)
+    Call xParameterList.AddVarchar(vstrTanmatsuNo, 13)      '端末番号        , varchar(13)
     Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)      '企業CD          , numeric(8, 0)
     Call xParameterList.AddNumeric(aplngTenpoCd, 4, 0)      '店舗CD          , numeric(4, 0)
     
@@ -3771,7 +3768,6 @@ Function afValidatePosKigyoCd(byVal vstrPosKigyoCd)
 '*  機能概要    : POS企業CD(AirレジAPIトークン)のValidation（重複チェック／Airレジ）
 '*  引数        : byVal vstrPosKigyoCd チェック対象POS企業CD
 '*  備考        : 
-'*  更新履歴    : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
     Dim xSql
     Dim xParameterList

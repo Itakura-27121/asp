@@ -695,7 +695,6 @@ function asMeisaiSearch_touroku_Delete() {
 '*              : Rev 17.11.21 No.17_067 TEC_POS サーバ優先時の仕様変更(s-721) by 吉村み
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
-'*              : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
 %>
 function asMeisaiSearch_touroku() {
@@ -1050,7 +1049,6 @@ function asChangeDeleteButtonShowHide(){
 '*  引数        : vMessage : 指定メッセージ
 '*  備考        : 
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
-'*              : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
 %>
 function asSetTanmatsuNoDuplicate(){
@@ -1138,7 +1136,6 @@ function asSetTanmatsuNoDuplicate(){
 '*  機能概要    : POS企業CDの重複チェック（対DB）（登録処理画面６（詳細）用）
 '*  引数        : vMessage : 指定メッセージ
 '*  備考        : 
-'*  更新履歴    : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
 %>
 function asSetPosKigyoCdDuplicate(){
@@ -1528,7 +1525,6 @@ function afValidateInput_Route() {
 '*  備考        : 無し
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
 '*              : Rev 17.11.21 No.17_067 TEC_POS サーバ優先時の仕様変更(s-721) by 吉村み
-'*              : Rev 25.9.17  V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
 %>
 function afValidateInput_Detail() {
