@@ -884,7 +884,7 @@ Function afGetCaluculateItemNameList(ByRef rListTbl(), ByRef rListCnt, ByVal vVi
 	xSql = xSql & " AND sys.columns.name IN ("
 	xSql = xSql & "     SELECT MNT_DLﾊﾟﾀｰﾝ計算項目.View項目名"
 	xSql = xSql & "     FROM MNT_DLﾊﾟﾀｰﾝ計算項目"
-    If vViewName = "" or vViewName = "VA_日報ﾃﾞｰﾀ_値引明細2拡張"Then
+    If vViewName = "VA_日報ﾃﾞｰﾀ" or vViewName = "VA_日報ﾃﾞｰﾀ_値引明細2拡張" Then
         If afGetHihyojiFlg(Session("WK_ComCd")) = 0 Then
             xSql = xSql & "   WHERE MNT_DLﾊﾟﾀｰﾝ計算項目.View項目名  NOT IN (SELECT 項目名 FROM MNT_売上基本_支払明細2非表示項目 WITH (NOLOCK) "
             xSql = xSql & "                                                 WHERE ﾃｰﾌﾞﾙ名='VA_日報ﾃﾞｰﾀ') )"
