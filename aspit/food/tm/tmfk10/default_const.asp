@@ -29,7 +29,7 @@ Dim apstrProgramCss                         'プログラム固有CSS'
 Dim apstrProgramJs                          'プログラム固有JS'
 Const P_CON_MOBILE_HEADER_WIDTH = "800px"   'PC以外でのヘッダ部の幅(100%にすると不具合が出るため)'
     apstrSystemCss = TM_CSS '画面に合わせて'
-    apstrProgramCss = "../tmfk10/default.css?20250917a"
+    apstrProgramCss = "../tmfk10/default.css?20250917"
     apstrProgramJs  = "../tmfk10/default.js?20180706a"
 
 

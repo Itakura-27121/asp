@@ -1042,7 +1042,6 @@ function afValidateCopyAtOneTimeLayer_Search(){
 '*  備考        : 無し
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
 '*              : Rev 18.7.6 No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
-'*              : Rev 25.9.17  V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
 %>
 function afValidateCopyAtOneTimeLayer_Commit(){
@@ -1648,7 +1647,6 @@ function afRefreshSelectBoxPosName_complete(responseText, textStatus, jqXHR) {
 '*  機能概要    : POS企業CD（AirレジAPIキー）の重複チェック（対DB）（複写レイヤ用）
 '*  引数        : vMessage : 指定メッセージ
 '*  備考        : 
-'*  更新履歴    : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
 %>
 function asSetPosKigyoCdDuplicate(vIdx){
