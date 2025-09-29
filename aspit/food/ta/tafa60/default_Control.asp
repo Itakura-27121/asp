@@ -259,8 +259,13 @@ Dim xResultCode
         End If
         'TECPOS利用フラグが0:利用しない時
         If apTecPosUseFlg = 0 Then
-            'TEC専用項目(350（店内飲食合計内税抜）～372（テイクアウトのみ取引客数)を非表示にする
-            xStr =xStr & " AND " & P_CON_SQL_PARTS_HIDE_TEC_COLUMNS
+            If vViewName = "VA_日報ﾃﾞｰﾀ" Then
+                'vViewName=VA_日報ﾃﾞｰﾀの時、TEC専用項目(350（店内飲食合計内税抜）～372（テイクアウトのみ取引客数)を非表示にする
+                xStr =xStr & " AND " & P_CON_SQL_PARTS_HIDE_TEC_COLUMNS
+            ELSE
+                'vViewName=VA_日報ﾃﾞｰﾀ_値引明細2拡張の時、TEC専用項目(502（店内飲食合計内税抜）～524（テイクアウトのみ取引客数)を非表示にする
+                xStr =xStr & " AND sys.columns.column_id NOT BETWEEN 502 AND 524"
+            End If
         End If
     End If
     xStr = xStr & " ORDER BY ソート用, column_id"
@@ -857,6 +862,7 @@ Function afGetCaluculateItemNameList(ByRef rListTbl(), ByRef rListCnt, ByVal vVi
 '*  更新履歴		: Rev 16.8.18  新規作成 by 藤本
 '*                  : Rev 21.6.25  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '*	             	: Rev 24.3.8   V2A9-964 売上日報データにTEC専用項目を追加する件（s-1276） 新規作成 by 白水
+'*                  : Rev 25.9.29  V2A9-1219 売上データダウンロード 値引区分16～91追加（s-1413）by 藤原
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
@@ -878,7 +884,7 @@ Function afGetCaluculateItemNameList(ByRef rListTbl(), ByRef rListCnt, ByVal vVi
 	xSql = xSql & " AND sys.columns.name IN ("
 	xSql = xSql & "     SELECT MNT_DLﾊﾟﾀｰﾝ計算項目.View項目名"
 	xSql = xSql & "     FROM MNT_DLﾊﾟﾀｰﾝ計算項目"
-    If vViewName = "VA_日報ﾃﾞｰﾀ" Then
+    If vViewName = "VA_日報ﾃﾞｰﾀ" or vViewName = "VA_日報ﾃﾞｰﾀ_値引明細2拡張" Then
         If afGetHihyojiFlg(Session("WK_ComCd")) = 0 Then
             xSql = xSql & "   WHERE MNT_DLﾊﾟﾀｰﾝ計算項目.View項目名  NOT IN (SELECT 項目名 FROM MNT_売上基本_支払明細2非表示項目 WITH (NOLOCK) "
             xSql = xSql & "                                                 WHERE ﾃｰﾌﾞﾙ名='VA_日報ﾃﾞｰﾀ') )"
@@ -887,8 +893,13 @@ Function afGetCaluculateItemNameList(ByRef rListTbl(), ByRef rListCnt, ByVal vVi
         End If
         'TECPOS利用フラグが0:利用しない時
         If apTecPosUseFlg = 0 Then
-            'TEC専用項目(350（店内飲食合計内税抜）～372（テイクアウトのみ取引客数)を非表示にする
-            xSql =xSql & " AND " & P_CON_SQL_PARTS_HIDE_TEC_COLUMNS
+            If vViewName = "VA_日報ﾃﾞｰﾀ" Then
+                'vViewName=VA_日報ﾃﾞｰﾀの時、TEC専用項目(350（店内飲食合計内税抜）～372（テイクアウトのみ取引客数)を非表示にする
+                xSql =xSql & " AND " & P_CON_SQL_PARTS_HIDE_TEC_COLUMNS
+            ELSE
+                'vViewName=VA_日報ﾃﾞｰﾀ_値引明細2拡張の時、TEC専用項目(502（店内飲食合計内税抜）～524（テイクアウトのみ取引客数)を非表示にする
+                xSql =xSql & " AND sys.columns.column_id NOT BETWEEN 502 AND 524"
+            End If
         End If
     ELSE
         xSql = xSql & " ) "
