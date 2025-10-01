@@ -192,6 +192,7 @@ Function afGetColumnMotoList(ByRef rListTbl(), ByRef rListCnt, ByVal vViewName)
 '*                  : Rev 21.6.25  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '*	             	: Rev 24.3.8   V2A9-964 売上日報データにTEC専用項目を追加する件（s-1276） 新規作成 by 白水
 '*                  : Rev 25.7.10  V2A9-1219 売上データダウンロード 値引区分16～91追加（s-1413）by 藤原
+'*                  : Rev 25.10.1  V2A9-1219 売上データダウンロード 値引区分16～91追加（s-1413）help-14543対応 by 藤原
 '************************************************************************
 Dim xParameterList
 Dim xResultCode
@@ -862,7 +863,7 @@ Function afGetCaluculateItemNameList(ByRef rListTbl(), ByRef rListCnt, ByVal vVi
 '*  更新履歴		: Rev 16.8.18  新規作成 by 藤本
 '*                  : Rev 21.6.25  No.208 NEC集信売上区分取込処理拡張の件（s-1087） by 倉元
 '*	             	: Rev 24.3.8   V2A9-964 売上日報データにTEC専用項目を追加する件（s-1276） 新規作成 by 白水
-'*                  : Rev 25.9.29  V2A9-1219 売上データダウンロード 値引区分16～91追加（s-1413）by 藤原
+'*                  : Rev 25.10.1  V2A9-1219 売上データダウンロード 値引区分16～91追加（s-1413）help-14543対応 by 藤原
 '************************************************************************
 	Dim xSql
 	Dim xParameterList
