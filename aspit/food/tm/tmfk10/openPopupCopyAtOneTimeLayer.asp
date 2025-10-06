@@ -2029,13 +2029,19 @@ Sub asCreateHtml_TableBase()
 '*  備考            : 
 '*  更新履歴    : Rev 15.10.21 新規作成 by 八太
 '************************************************************************
-    
+    Dim xWidth
+
+    xWidth = 823
+    If (aplngPosType = P_CON_POSTYPE_AIRREG ) Then
+        xWidth = 1000
+    End If
+
 %>
 <div class="clearfix">
 
 
     <div class="center" style="margin : 5px;">
-        <table class="tbl_radius tbl_shadow tbl_border" style="width:823px">
+        <table class="tbl_radius tbl_shadow tbl_border" style="width:<%= xWidth %>px">
             <tr>
                 <td class="cell_header cell_center" colspan="4">
                     複写元情報
@@ -2106,6 +2112,7 @@ Sub asCreateHtml_TableCopyToCondition()
     Dim xlngSetKigyoCd
     Dim xlngKigyoLabelFlag
     Dim xstrComment
+    Dim xWidth
 
     If aplngSearchKigyoCd = 0 Then
         xlngSetKigyoCd = aplngKigyoCd
@@ -2129,10 +2136,15 @@ Sub asCreateHtml_TableCopyToCondition()
         xstrComment = "※複写元と異なる企業を選択した場合、売上区分と値引区分と税種類は複写しません"
     End If
 
+    xWidth = 800
+    If (aplngPosType = P_CON_POSTYPE_AIRREG ) Then
+        xWidth = 975
+    End If
+
 %>
 <div class="clearfix">
-    <div class="divKensakuJyoken center" style="margin : 5px; width: fit-content;">
-        <table class="tbl_radius tbl_shadow tbl_border" style="width:800px">
+    <div class="divKensakuJyoken center" style="margin : 5px;">
+        <table class="tbl_radius tbl_shadow tbl_border" style="width:<%= xWidth %>px">
             <tr>
                 <td class="cell_header cell_center" colspan="2">
                     複写先絞り込み検索
@@ -2213,7 +2225,7 @@ Sub asCreateHtml_TableCopyToCondition()
             </tr>
         </table>
         <br />
-        <table style="width:800px">
+        <table style="width:<%= xWidth %>px">
             <tr>
                 <td class="cell_right">
                     <img src="<% cwStr(G_CON_IMG_BTN_SUB_SEARCH) %>" id="imgBtnCopySearch" name="imgBtnCopySearch" class="img_button" >
@@ -2277,7 +2289,7 @@ Sub asCreateHtml_TableCopyToList()
             %>
         </table>
         <br />
-        <div style="width:823px;text-align:right">
+        <div style="width:<%= xWidth %>px;text-align:right">
             <img src="<% cwStr(G_CON_IMG_BTN_COPY_EXEC) %>" id="imgBtnCommit_bottom" name="imgBtnCommit" class="img_button" >
         </div>
     </div>
