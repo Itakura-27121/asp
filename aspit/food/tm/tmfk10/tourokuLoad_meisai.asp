@@ -10621,6 +10621,7 @@ Sub asCreateHtml_Master()
     Dim xarrMasterCheck(7) 
     Dim xIdxWriteRow
     Dim xIdxMaster
+    Dim xstrChecked
     
     If aplngDataCount <> 0 Then
         xarrMasterCheck(0) = apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_MENUMASTER_RCV, 0)
@@ -10655,7 +10656,11 @@ Sub asCreateHtml_Master()
                 <tr>
                     <td class="cell_field">
                         <% If cLng(apMaster.RecordTbl(xIdxMaster, 0)) = 1 Then %>
-                            <input type="checkbox" id="idCheckMaster_<% cwStr(xIdxWriteRow) %>" <% cwStr(cfCompareToChecked(cStr(xarrMasterCheck(xIdxMaster)), "1")) %> />
+                            <% If aplngPosType = P_CON_POSTYPE_AIRREG And (xIdxMaster = 3 Or xIdxMaster = 4) Then %>
+                                <input type="checkbox" id="idCheckMaster_<% cwStr(xIdxWriteRow) %>" />
+                            <% Else %>
+                                <input type="checkbox" id="idCheckMaster_<% cwStr(xIdxWriteRow) %>" <% cwStr(cfCompareToChecked(cStr(xarrMasterCheck(xIdxMaster)), "1")) %> />
+                            <% End If %>
                         <% Else %>
                             <input type="checkbox" id="idCheckMaster_<% cwStr(xIdxWriteRow) %>" disabled="disabled" checked />
                         <% End If %>
