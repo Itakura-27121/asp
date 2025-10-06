@@ -10656,7 +10656,7 @@ Sub asCreateHtml_Master()
                 <tr>
                     <td class="cell_field">
                         <% If cLng(apMaster.RecordTbl(xIdxMaster, 0)) = 1 Then %>
-                            <% If aplngPosType = P_CON_POSTYPE_AIRREG And (xIdxMaster = 3 Or xIdxMaster = 4) Then %>
+                            <% If aplngPosType = P_CON_POSTYPE_AIRREG And aplngNewOrUpdMode = P_CON_DISPLAY_MODE_NEW And (xIdxMaster = 3 Or xIdxMaster = 4) Then %>
                                 <input type="checkbox" id="idCheckMaster_<% cwStr(xIdxWriteRow) %>" />
                             <% Else %>
                                 <input type="checkbox" id="idCheckMaster_<% cwStr(xIdxWriteRow) %>" <% cwStr(cfCompareToChecked(cStr(xarrMasterCheck(xIdxMaster)), "1")) %> />
