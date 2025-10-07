@@ -1230,8 +1230,8 @@ Function afUpdateWorkKanri_CopyWith()
     xSql = xSql & "UPDATE WM_売上ﾃﾞｰﾀ取込管理 SET "
     '端末番号はコピー不可（かぶってはいけないもの）
 
-    'POS企業CDは、企業が同一の場合のみコピー
-    If (aplngKigyoCdCopyWith = aplngKigyoCd) Then
+    'POS企業CDは、企業が同一の場合のみコピー(Airレジは対象外)
+    If (aplngKigyoCdCopyWith = aplngKigyoCd And aplngPosTypeCopyWith <> P_CON_POSTYPE_AIRREG) Then
         xSql = xSql & "      POS企業CD                = TBL_COPY.POS企業CD       ,   "
     End If
 
