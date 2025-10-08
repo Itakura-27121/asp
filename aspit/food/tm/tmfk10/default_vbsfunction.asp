@@ -3762,10 +3762,10 @@ Function afValidateTanmatsuNo_TanmatsuHenkan(byVal vstrTanmatsuNo)
     
 End Function
 
-Function afValidatePosKigyoCd(byVal vstrPosKigyoCd)
+Function afValidatePosKigyoCdTanmatsuNo(byVal vstrPosKigyoCd, byVal vstrTanmatsuNo)
 '************************************************************************
-'*  関数名      : Sub afValidatePosKigyoCd()
-'*  機能概要    : POS企業CD(AirレジAPIトークン)のValidation（重複チェック／Airレジ）
+'*  関数名      : Sub afValidatePosKigyoCdTanmatsuNo()
+'*  機能概要    : POS企業CD、端末番号のValidation（重複チェック／Airレジ）
 '*  引数        : byVal vstrPosKigyoCd チェック対象POS企業CD
 '*  備考        : 
 '************************************************************************
@@ -3773,7 +3773,7 @@ Function afValidatePosKigyoCd(byVal vstrPosKigyoCd)
     Dim xParameterList
     Dim xBuffer
 
-    afValidatePosKigyoCd = 1
+    afValidatePosKigyoCdTanmatsuNo = 1
     
     Set xParameterList = New ParameterList
     'SQL文(表示用リスト取得)
@@ -3781,17 +3781,18 @@ Function afValidatePosKigyoCd(byVal vstrPosKigyoCd)
     xSql = xSql & " SELECT TOP 1 "
     xSql = xSql & "   企業CD"
     xSql = xSql & "   , 店舗CD"
-    xSql = xSql & "   , POS企業CD"
     xSql = xSql & "   , POS種別"
+    xSql = xSql & "   , 端末番号"
+    xSql = xSql & "   , POS企業CD"
     xSql = xSql & " FROM"
     xSql = xSql & "   M_売上ﾃﾞｰﾀ取込管理 WITH(NOLOCK) "
     xSql = xSql & " WHERE"
-    xSql = xSql & "       企業CD   = ?"
-    xSql = xSql & "   AND POS種別  = ?"
+    xSql = xSql & "       POS種別  = ?"
+    xSql = xSql & "   AND 端末番号 = ?"
     xSql = xSql & "   AND POS企業CD = ?"
-    Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)      '企業CD       , numeric(8, 0)
     Call xParameterList.AddNumeric(aplngPosType, 2, 0)      'POS種別      , numeric(2, 0)
-    Call xParameterList.AddVarchar(vstrPosKigyoCd, 32)      'POS企業CD    , varchar(32, 0)
+    Call xParameterList.AddVarchar(vstrTanmatsuNo, 32)      '端末番号     , varchar(32, 0)
+    Call xParameterList.AddVarchar(vstrPosKigyoCd, 13)      'POS企業CD    , varchar(13, 0)
 
     xSql = xSql & "   AND NOT( "
     xSql = xSql & "             企業CD  = ? "
@@ -3801,16 +3802,16 @@ Function afValidatePosKigyoCd(byVal vstrPosKigyoCd)
     Call xParameterList.AddNumeric(aplngKigyoCd, 8, 0)      '企業CD          , numeric(8, 0)
     Call xParameterList.AddNumeric(aplngPosType, 2, 0)      'POS種別         , numeric(2, 0)
     Call xParameterList.AddNumeric(aplngTenpoCd, 4, 0)      '店舗CD          , numeric(4, 0)
-    
-    Set xBuffer = cfSelectArrayData(xSql, xParameterList, "afValidatePosKigyoCd(default_vbsfunction.asp)")
+
+    Set xBuffer = cfSelectArrayData(xSql, xParameterList, "afValidatePosKigyoCdTanmatsuNo(default_vbsfunction.asp)")
     
     Select Case xBuffer.Code
     Case SQL_SUCCESS
         'HIT0件で無い場合はエラー（重複データあり）
-        afValidatePosKigyoCd = 1
+        afValidatePosKigyoCdTanmatsuNo = 1
     Case SQL_DATA_NONE
         'HIT0件で「重複なし」＝正常
-        afValidatePosKigyoCd = 0
+        afValidatePosKigyoCdTanmatsuNo = 0
     Case Else
         'SQL_NG
         If xBuffer.IsSystemRetryPossible() Then

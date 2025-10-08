@@ -875,10 +875,13 @@ function asMeisaiSearch_touroku_success(responseText, textStatus, jqXHR) {
                     apTourokuParameter.addFormDefById("idPosKigyoCd");
                     apTourokuParameter.addFormDefById("idPosTanmatsuNo");
 
-                    <%'端末番号入力チェックの紐付'%>
-                    $("#idPosKigyoCd, #idPosTanmatsuNo").change(asSetTanmatsuNoDuplicate);
-                    <%'POS企業番号入力チェックの紐付'%>
-                    $("#idPosKigyoCd, #idPosTanmatsuNo").change(asSetPosKigyoCdDuplicate);
+                    if ($("#idTargetPosType").val() - 0 == <% cwStr(P_CON_POSTYPE_AIRREG) %>) {
+                        <%'POS企業番号入力チェックの紐付'%>
+                        $("#idPosKigyoCd, #idPosTanmatsuNo").change(asSetPosKigyoCdTanmatsuNoDuplicate);
+                    } else {
+                        <%'端末番号入力チェックの紐付'%>
+                        $("#idPosKigyoCd, #idPosTanmatsuNo").change(asSetTanmatsuNoDuplicate);
+                    }
 
                         //「詳細項目ﾌﾗｸﾞ」の表示制御を行う
                     asOnChangeServerPriority($(".clsServerPriority :checked").val()-0);
@@ -1062,7 +1065,6 @@ function asSetTanmatsuNoDuplicate(){
         case <% cwStr(P_CON_POSTYPE_SHARP) %>:
         case <% cwStr(P_CON_POSTYPE_FOODADDRESS) %>:
         case <% cwStr(P_CON_POSTYPE_DEJIJAPAN) %>:
-        case <% cwStr(P_CON_POSTYPE_AIRREG) %>:
             break;
         default:
             <% '処理不要' %>
@@ -1132,13 +1134,13 @@ function asSetTanmatsuNoDuplicate(){
 
 <%'
 '************************************************************************
-'*  JS関数名    : asSetPosKigyoCdDuplicate
-'*  機能概要    : POS企業CDの重複チェック（対DB）（登録処理画面６（詳細）用）
+'*  JS関数名    : asSetPosKigyoCdTanmatsuNoDuplicate
+'*  機能概要    : POS企業CD/端末番号の重複チェック（対DB）（登録処理画面６（詳細）用）
 '*  引数        : vMessage : 指定メッセージ
 '*  備考        : 
 '************************************************************************
 %>
-function asSetPosKigyoCdDuplicate(){
+function asSetPosKigyoCdTanmatsuNoDuplicate(){
     <%
     'POS種別による実施有無判定'
     %>
@@ -1176,23 +1178,24 @@ function asSetPosKigyoCdDuplicate(){
         , idTenpoCd             : $("#idTenpoCd").val()
         , idPosType             : $("#idPosType").val()
         , idPosKigyoCdTarget    : $("#idPosKigyoCd").val()
+        , idTanmatsuNoTarget    : $("#idPosTanmatsuNo").val()
     }
     asConsoleLog("パラメータ取得完了");
     asConsoleLog("Ajax実行");
     csAspitAjaxJSON({
-        name       : "asSetPosKigyoCdDuplicate"
-        ,url        : "../tmfk10/checkPosKigyoCdDuplicate_ajax.asp"
+        name       : "asSetPosKigyoCdTanmatsuNoDuplicate"
+        ,url        : "../tmfk10/checkPosKigyoCdTanmatsuNoDuplicate_ajax.asp"
         ,data       : xDataMap
         ,procid     : PROCID
         ,success    : function(json, textStatus, jqXHR) { // 正常系処理
             <% 'hiddenに値をもたせておく（エラーチェック時に使用する）' %>
             if (json.lngResultCode == <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>) {
                 <% '重複なし' %>
-                $("#idhidPosKigyoCdCannotUse").val(0);
+                $("#idhidTanmatsuNoCannotUse").val(0);
             }
             else if (json.lngResultCode == <% cwStr(P_CON_RESULT_COPY_CODE_DUPE) %>) {
                 <% '重複あり' %>
-                $("#idhidPosKigyoCdCannotUse").val(1);
+                $("#idhidTanmatsuNoCannotUse").val(1);
             }
         }
         ,error      : function(jqXHR, textStatus, errorThrown) { // Ajaxエラー時処理
@@ -1548,28 +1551,6 @@ function afValidateInput_Detail() {
         }
     }
 
-    <% 'AirレジAPIキー' %>
-    if ($("#idPosKigyoCd:input[type='text']")[0]) {
-
-        if ($("#idTargetPosType").val() - 0 == <% cwStr(P_CON_POSTYPE_AIRREG) %>) {
-
-            if ( cfValidateIsBlank_jQueryObj($("#idPosKigyoCd"), $("#idlblPosKigyoCd").text()) == false ){
-                return false ;
-            }
-            <%'マイナスチェック'%>
-            if ( cfValidateMinus_jQueryObj($("#idPosKigyoCd")) == false ){ 
-                return false;
-            }
-
-            <%'重複チェック'%>
-            if ($("#idhidPosKigyoCdCannotUse").val() - 0 == 1){
-                alert("AirレジAPIキーが重複しています");
-                $("#idPosKigyoCd").focus();
-                return false ;
-            }
-        }
-    }
-
     <% 'POS店舗CD／端末番号/スマレジ店舗ID/AirレジAPIトークン' %>
     if ($("#idPosTanmatsuNo:input[type='text']")[0]) {
         <%'数値チェック…CXD（M_ｼｽﾃﾑ連携企業変換）のみ数値制限あり'%>
@@ -1618,8 +1599,8 @@ function afValidateInput_Detail() {
                     $("#idPosTanmatsuNo").focus();
                     break;
                 case <% cwStr(P_CON_POSTYPE_AIRREG) %>:
-                    alert("AirレジAPIトークンが重複しています");
-                    $("#idPosTanmatsuNo").focus();
+                    alert("AirレジAPIキー・APIトークンが重複しています");
+                    $("#idPosKigyoCd").focus();
                     break;
             }
             return false ;

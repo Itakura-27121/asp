@@ -1103,6 +1103,7 @@ function afValidateCopyAtOneTimeLayer_Commit(){
             <% '端末番号／POS店舗コードの名称確定' %>
             var xstrNameTanmatsuOrPosTenpo = "";
             var xstrNamePosKigyo = "";
+            var xstrNamePosKigyoAndTanmatsu = "";
             switch ($("#idPosTypeCopyFrom").val() - 0) {
                 case <% cwStr(P_CON_POSTYPE_SHARP) %>:
                 case <% cwStr(P_CON_POSTYPE_FOODADDRESS) %>:
@@ -1114,6 +1115,7 @@ function afValidateCopyAtOneTimeLayer_Commit(){
                 case <% cwStr(P_CON_POSTYPE_AIRREG) %>:
                     xstrNameTanmatsuOrPosTenpo = "AirレジAPIトークン";
                     xstrNamePosKigyo = "AirレジAPIキー";
+                    xstrNamePosKigyoAndTanmatsu = "AirレジAPIキー・APIトークン";
                     break;
                 default:
                     xstrNameTanmatsuOrPosTenpo = "POS店舗コード";
@@ -1145,31 +1147,40 @@ function afValidateCopyAtOneTimeLayer_Commit(){
             <% 'コピー対象間の重複チェック（画面入力同士の重複チェック）' %>
             for (xIdx = 0; xIdx < $("#idListRowCount").val() ; xIdx++) {
                 if ($("#idCheckCopyTo_" + xIdx).prop("checked")){
-                    for (xIdxSub = xIdx + 1; xIdxSub < $("#idListRowCount").val() ; xIdxSub++) {
-                        if ($("#idCheckCopyTo_" + xIdxSub).prop("checked") && $("#idTextPosKigyoCd_" + xIdx).val() == $("#idTextPosKigyoCd_" + xIdxSub).val() && $("#idTextPosKigyoCd_" + xIdx).val() != ""){
-                            alert("入力した" + xstrNamePosKigyo + "が重複しています");
-                            $("#idTextPosKigyoCd_" + xIdxSub).focus();
-                            return false;
+                    if ($("#idPosTypeCopyFrom").val() - 0 == <% cwStr(P_CON_POSTYPE_AIRREG) %>) {
+                        for (xIdxSub = xIdx + 1; xIdxSub < $("#idListRowCount").val() ; xIdxSub++) {
+                            if ($("#idCheckCopyTo_" + xIdxSub).prop("checked") 
+                                && $("#idTextPosKigyoCd_" + xIdx).val() == $("#idTextPosKigyoCd_" + xIdxSub).val() && $("#idTextPosKigyoCd_" + xIdx).val() != ""
+                                && $("#idTextTanmatsuNo_" + xIdx).val() == $("#idTextTanmatsuNo_" + xIdxSub).val() && $("#idTextTanmatsuNo_" + xIdx).val() != ""){
+                                alert("入力したAirレジ" + xstrNamePosKigyoAndTanmatsu +"が重複しています");
+                                $("#idTextPosKigyoCd_" + xIdxSub).focus();
+                                return false;
+                            }
+                        }
 
-                        } else if ($("#idCheckCopyTo_" + xIdxSub).prop("checked") && $("#idTextTanmatsuNo_" + xIdx).val() == $("#idTextTanmatsuNo_" + xIdxSub).val() && $("#idTextTanmatsuNo_" + xIdx).val() != ""){
-                            alert("入力した" + xstrNameTanmatsuOrPosTenpo + "が重複しています");
-                            $("#idTextTanmatsuNo_" + xIdxSub).focus();
-                            return false;
+                    } else {
+                        for (xIdxSub = xIdx + 1; xIdxSub < $("#idListRowCount").val() ; xIdxSub++) {
+                            if ($("#idCheckCopyTo_" + xIdxSub).prop("checked") && $("#idTextTanmatsuNo_" + xIdx).val() == $("#idTextTanmatsuNo_" + xIdxSub).val() && $("#idTextTanmatsuNo_" + xIdx).val() != ""){
+                                alert("入力した" + xstrNameTanmatsuOrPosTenpo + "が重複しています");
+                                $("#idTextTanmatsuNo_" + xIdxSub).focus();
+                                return false;
+                            }
                         }
                     }
+
                 }
             }
 
             <% 'コピー対象と登録済み番号の重複チェック' %>
             for (xIdx = 0; xIdx < $("#idListRowCount").val() ; xIdx++) {
-                if ($("#idCheckCopyTo_" + xIdx).prop("checked") && $("#idCheckCopyTo_" + xIdx).prop("checked") && $("#idhidPosKigyoCdCannotUse_" + xIdx).val() - 0 == 1){
-                    alert("入力した" + xstrNamePosKigyo + "はすでに使用されています");
-                    $("#idCheckCopyTo_" + xIdx).focus();
-                    return false;
-
-                } else if ($("#idCheckCopyTo_" + xIdx).prop("checked") && $("#idCheckCopyTo_" + xIdx).prop("checked") && $("#idhidTanmatsuNoCannotUse_" + xIdx).val() - 0 == 1){
-                    alert("入力した" + xstrNameTanmatsuOrPosTenpo + "はすでに使用されています");
-                    $("#idTextTanmatsuNo_" + xIdx).focus();
+                if ($("#idCheckCopyTo_" + xIdx).prop("checked") && $("#idCheckCopyTo_" + xIdx).prop("checked") && $("#idhidTanmatsuNoCannotUse_" + xIdx).val() - 0 == 1){
+                    if ($("#idPosTypeCopyFrom").val() - 0 == <% cwStr(P_CON_POSTYPE_AIRREG) %>) {
+                        alert("入力した" + xstrNamePosKigyoAndTanmatsu + "はすでに使用されています");
+                        $("#idTextPosKigyoCd_" + xIdx).focus();
+                    } else {
+                        alert("入力した" + xstrNameTanmatsuOrPosTenpo + "はすでに使用されています");
+                        $("#idTextTanmatsuNo_" + xIdx).focus();
+                    }
                     return false;
                 }
             }
@@ -1643,17 +1654,17 @@ function afRefreshSelectBoxPosName_complete(responseText, textStatus, jqXHR) {
 
 <%'
 '************************************************************************
-'*  JS関数名    : asSetPosKigyoCdDuplicate
-'*  機能概要    : POS企業CD（AirレジAPIキー）の重複チェック（対DB）（複写レイヤ用）
+'*  JS関数名    : asSetPosKigyoCdTanmatsuNoDuplicate
+'*  機能概要    : POS企業CDと端末番号の組み合わせ（Airレジ用）の重複チェック（対DB）（複写レイヤ用）
 '*  引数        : vMessage : 指定メッセージ
 '*  備考        : 
 '************************************************************************
 %>
-function asSetPosKigyoCdDuplicate(vIdx){
+function asSetPosKigyoCdTanmatsuNoDuplicate(vIdx){
     <%' パラメータ取得 '%>
     asConsoleLog("パラメータ取得");
     var xDataMap;
-    if ($("#idTextPosKigyoCd_" + vIdx).val() + "" == ""){
+    if ($("#idTextPosKigyoCd_" + vIdx).val() + "" == "" || $("#idTextTanmatsuNo_" + vIdx).val() + "" == ""){
         <% '未入力時は処理しない' %>
         return false;
     }
@@ -1665,23 +1676,24 @@ function asSetPosKigyoCdDuplicate(vIdx){
         , idTenpoCd             : $("#idHiddenTenpoCd_" + vIdx).val()
         , idPosType             : $("#idPosTypeCopyFrom").val()
         , idPosKigyoCdTarget    : $("#idTextPosKigyoCd_" + vIdx).val()
+        , idTanmatsuNoTarget    : $("#idTextTanmatsuNo_" + vIdx).val()
     }
     asConsoleLog("パラメータ取得完了");
     asConsoleLog("Ajax実行");
     csAspitAjaxJSON({
-        name       : "asSetPosKigyoCdDuplicate"
-        ,url        : "../tmfk10/checkPosKigyoCdDuplicate_ajax.asp"
+        name       : "asSetPosKigyoCdTanmatsuNoDuplicate"
+        ,url        : "../tmfk10/checkPosKigyoCdTanmatsuNoDuplicate_ajax.asp"
         ,data       : xDataMap
         ,procid     : PROCID
         ,success    : function(json, textStatus, jqXHR) { // 正常系処理
             <% 'hiddenに値をもたせておく（エラーチェック時に使用する）' %>
             if (json.lngResultCode == <% cwStr(G_CON_RESULT_CODE_SUCCESSFUL) %>) {
                 <% '重複なし' %>
-                $("#idhidPosKigyoCdCannotUse_" + vIdx).val(0);
+                $("#idhidTanmatsuNoCannotUse_" + vIdx).val(0);
             }
             else if (json.lngResultCode == <% cwStr(P_CON_RESULT_COPY_CODE_DUPE) %>) {
                 <% '重複あり' %>
-                $("#idhidPosKigyoCdCannotUse_" + vIdx).val(1);
+                $("#idhidTanmatsuNoCannotUse_" + vIdx).val(1);
             }
         }
         ,error      : function(jqXHR, textStatus, errorThrown) { // Ajaxエラー時処理

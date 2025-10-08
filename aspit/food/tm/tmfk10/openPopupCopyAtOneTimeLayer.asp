@@ -1046,7 +1046,7 @@ Function afInsertMasterKanri_Copy(byVal vIdx)
             xSql = xSql & "  , NULL AS 端末番号 "
         Else
             xSql = xSql & "  , ? AS 端末番号 "
-            Call xParameterList.AddVarchar(aparrCommitTanmatsuNo(vIdx), 13)     '端末番号, varchar(13)
+            Call xParameterList.AddVarchar(aparrCommitTanmatsuNo(vIdx), 32)     '端末番号, varchar(32)
         End If
     Else
         xSql = xSql & "  , 端末番号 "
@@ -2033,7 +2033,7 @@ Sub asCreateHtml_TableBase()
 
     xWidth = 823
     If (aplngPosType = P_CON_POSTYPE_AIRREG ) Then
-        xWidth = 1000
+        xWidth = 1200
     End If
 
 %>
@@ -2138,7 +2138,7 @@ Sub asCreateHtml_TableCopyToCondition()
 
     xWidth = 800
     If (aplngPosType = P_CON_POSTYPE_AIRREG ) Then
-        xWidth = 975
+        xWidth = 1175
     End If
 
 %>
@@ -2253,7 +2253,7 @@ Sub asCreateHtml_TableCopyToList()
 
     xWidth = 823
     If (aplngPosType = P_CON_POSTYPE_AIRREG ) Then
-        xWidth = 1000
+        xWidth = 1200
     End If
 
 %>
@@ -2408,26 +2408,28 @@ Sub asCreateHtml_TableCopyToList_Data(byVal vIdx)
     If (aplngPosType = P_CON_POSTYPE_AIRREG ) Then
         xColWidth = 250
         xstrPosKigyoCd = apobjListResult.RecordTbl(IDX_COPY_TO_POSKIGYOCD, vIdx)
-        If xstrPosKigyoCd = "" Then
-            xlngPosKigyoCdCannotUse = 1
-        Else
-            '最初からあるものは、自分のPOS企業CDなので初期値分は使用可能
-            xlngPosKigyoCdCannotUse = 0
-        End If
-    End If
-
-    If (cLng(apTargetInformation.RecordTbl(P_CON_TARGET_IDX_POSTENPOUSE, 0)) = 1) Then
         xstrTanmatsuNo = apobjListResult.RecordTbl(IDX_COPY_TO_TANMATSU_NO, vIdx)
-        If xstrTanmatsuNo = "" Then
-            If aplngPosType = P_CON_POSTYPE_DEJIJAPAN Then
-                'デジジャパンは、端末番号無し（NULL）なら重複無し
-                xlngTanmatsuNoCannotUse = 0
-            Else
-                xlngTanmatsuNoCannotUse = 1
-            End If
+        If xstrPosKigyoCd = "" Or xstrTanmatsuNo = "" Then
+            xlngTanmatsuNoCannotUse = 1
         Else
-            '端末番号が最初からあるものは、自分の端末番号なので初期値分は使用可能
+            '最初からあるものは、自分のPOS企業CDと端末番号なので初期値分は使用可能
             xlngTanmatsuNoCannotUse = 0
+        End If
+
+    Else
+        If (cLng(apTargetInformation.RecordTbl(P_CON_TARGET_IDX_POSTENPOUSE, 0)) = 1) Then
+            xstrTanmatsuNo = apobjListResult.RecordTbl(IDX_COPY_TO_TANMATSU_NO, vIdx)
+            If xstrTanmatsuNo = "" Then
+                If aplngPosType = P_CON_POSTYPE_DEJIJAPAN Then
+                    'デジジャパンは、端末番号無し（NULL）なら重複無し
+                    xlngTanmatsuNoCannotUse = 0
+                Else
+                    xlngTanmatsuNoCannotUse = 1
+                End If
+            Else
+                '端末番号が最初からあるものは、自分の端末番号なので初期値分は使用可能
+                xlngTanmatsuNoCannotUse = 0
+            End If
         End If
     End If
 
@@ -2472,13 +2474,12 @@ Sub asCreateHtml_TableCopyToList_Data(byVal vIdx)
         </td>
         <% If (aplngPosType = P_CON_POSTYPE_AIRREG) Then %>
         <td class="cell_field cell_center" style="width:130px">
-            <input type="text" class="<% cwStr(xstrClassName_Text) %>" maxlength="13" id ="idTextPosKigyoCd_<% cwStr(vIdx) %>" value="<% cwStr(xstrPosKigyoCd) %>" onblur="asSetPosKigyoCdDuplicate(<% cwStr(vIdx) %>)" style="width:130px"/>
-            <input type="hidden" id ="idhidPosKigyoCdCannotUse_<% cwStr(vIdx) %>" value="<% cwStr(xlngPosKigyoCdCannotUse) %>"/>
+            <input type="text" class="<% cwStr(xstrClassName_Text) %>" maxlength="13" id ="idTextPosKigyoCd_<% cwStr(vIdx) %>" value="<% cwStr(xstrPosKigyoCd) %>" onblur="asSetPosKigyoCdTanmatsuNoDuplicate(<% cwStr(vIdx) %>)" style="width:130px"/>
         </td>
         <% End If %>
         <% If (cLng(apTargetInformation.RecordTbl(P_CON_TARGET_IDX_POSTENPOUSE, 0)) = 1) Then %>
         <td class="cell_field cell_center" style="width:<%= xColWidth %>px">
-            <input type="text" class="<% cwStr(xstrClassName_Text) %>" maxlength="<% cwStr(xstrTextMaxLength) %>" id ="idTextTanmatsuNo_<% cwStr(vIdx) %>" value="<% cwStr(xstrTanmatsuNo) %>" onblur="asSetTanmatsuNoDuplicate(<% cwStr(vIdx) %>)"/>
+            <input type="text" class="<% cwStr(xstrClassName_Text) %>" maxlength="<% cwStr(xstrTextMaxLength) %>" id ="idTextTanmatsuNo_<% cwStr(vIdx) %>" value="<% cwStr(xstrTanmatsuNo) %>" onblur="asSetPosKigyoCdTanmatsuNoDuplicate(<% cwStr(vIdx) %>)"/>
             <input type="hidden" id ="idhidTanmatsuNoCannotUse_<% cwStr(vIdx) %>" value="<% cwStr(xlngTanmatsuNoCannotUse) %>"/>
         </td>
         <% End If %>
