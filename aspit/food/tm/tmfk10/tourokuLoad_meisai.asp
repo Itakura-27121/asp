@@ -1230,8 +1230,8 @@ Function afUpdateWorkKanri_CopyWith()
     xSql = xSql & "UPDATE WM_売上ﾃﾞｰﾀ取込管理 SET "
     '端末番号はコピー不可（かぶってはいけないもの）
 
-    'POS企業CDは、企業が同一の場合のみコピー
-    If (aplngKigyoCdCopyWith = aplngKigyoCd) Then
+    'POS企業CDは、企業が同一の場合のみコピー(Airレジは対象外)
+    If (aplngKigyoCdCopyWith = aplngKigyoCd And aplngPosTypeCopyWith <> P_CON_POSTYPE_AIRREG) Then
         xSql = xSql & "      POS企業CD                = TBL_COPY.POS企業CD       ,   "
     End If
 
@@ -10621,6 +10621,7 @@ Sub asCreateHtml_Master()
     Dim xarrMasterCheck(7) 
     Dim xIdxWriteRow
     Dim xIdxMaster
+    Dim xstrChecked
     
     If aplngDataCount <> 0 Then
         xarrMasterCheck(0) = apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_MENUMASTER_RCV, 0)
@@ -10655,7 +10656,11 @@ Sub asCreateHtml_Master()
                 <tr>
                     <td class="cell_field">
                         <% If cLng(apMaster.RecordTbl(xIdxMaster, 0)) = 1 Then %>
-                            <input type="checkbox" id="idCheckMaster_<% cwStr(xIdxWriteRow) %>" <% cwStr(cfCompareToChecked(cStr(xarrMasterCheck(xIdxMaster)), "1")) %> />
+                            <% If aplngPosType = P_CON_POSTYPE_AIRREG And aplngNewOrUpdMode = P_CON_DISPLAY_MODE_NEW And (xIdxMaster = 3 Or xIdxMaster = 4) Then %>
+                                <input type="checkbox" id="idCheckMaster_<% cwStr(xIdxWriteRow) %>" />
+                            <% Else %>
+                                <input type="checkbox" id="idCheckMaster_<% cwStr(xIdxWriteRow) %>" <% cwStr(cfCompareToChecked(cStr(xarrMasterCheck(xIdxMaster)), "1")) %> />
+                            <% End If %>
                         <% Else %>
                             <input type="checkbox" id="idCheckMaster_<% cwStr(xIdxWriteRow) %>" disabled="disabled" checked />
                         <% End If %>
