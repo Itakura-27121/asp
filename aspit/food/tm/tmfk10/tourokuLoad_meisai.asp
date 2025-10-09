@@ -660,19 +660,14 @@ Sub asGetGamenInformations()
         If Not afGetTorikomiInfoDetail() Then
             Exit Sub
         End If
-        
-        'POS企業CD重複チェック（表示時点のPOS企業CD）
-        aplngValidatePosKigyoCd = 0
-        Select Case aplngPosType
-            Case P_CON_POSTYPE_AIRREG
-                aplngValidatePosKigyoCd = afValidatePosKigyoCd(apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_POSKIGYOCD, 0))
-        End Select
 
         '端末番号重複チェック（表示時点の端末番号）
         aplngValidateTanmatsuNo = 0
         Select Case aplngPosType
-            Case P_CON_POSTYPE_CXD, P_CON_POSTYPE_SHARP, P_CON_POSTYPE_FOODADDRESS, P_CON_POSTYPE_DEJIJAPAN, P_CON_POSTYPE_AIRREG
+            Case P_CON_POSTYPE_CXD, P_CON_POSTYPE_SHARP, P_CON_POSTYPE_FOODADDRESS, P_CON_POSTYPE_DEJIJAPAN
                 aplngValidateTanmatsuNo = afValidateTanmatsuNoJounalize(apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_POSKIGYOCD, 0), apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_TANMATSU_NO, 0))
+            Case P_CON_POSTYPE_AIRREG
+                aplngValidateTanmatsuNo = afValidatePosKigyoCdTanmatsuNo(apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_POSKIGYOCD, 0), apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_TANMATSU_NO, 0))
         End Select
     End If
 
@@ -10806,7 +10801,6 @@ Sub asCreateHtml_Detail()
                     </td>
                     <td class="cell_field" style="text-align:left;">
                         <input type="text" id="idPosKigyoCd" maxlength="<% cwStr(xstrPosKigyoCdLength) %>" class="<% cwStr(xstrPosKigyoCdClass) %>" value="<% cwStr(apMeisaiDBResult.RecordTbl(P_CON_IDX_KANRI_POSKIGYOCD, 0)) %>"/>
-                        <input type="hidden" id="idhidPosKigyoCdCannotUse" value="<% cwStr(aplngValidatePosKigyoCd) %>" />
                     </td>
                 </tr>
             <%

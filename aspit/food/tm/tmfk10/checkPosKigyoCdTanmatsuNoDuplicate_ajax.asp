@@ -10,8 +10,8 @@ Response.Charset = "Shift_JIS"
 <%
 Response.Clear()
 '************************************************************************
-'*  ファイル名  : checkPosKigyoCdDuplicate_ajax.asp
-'*  機能概要    : POS企業CDの重複チェック処理
+'*  ファイル名  : checkPosKigyoCdTanmatsuNoDuplicate_ajax.asp
+'*  機能概要    : POS企業CDと端末番号の組み合わせの重複チェック処理
 '*  備考        : 
 '*  更新履歴    : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
@@ -29,6 +29,7 @@ Response.Clear()
     Set apRequestDataMap = New RequestDataMap
     agstrLogName                = apRequestDataMap.GetStr("strLogName")
     aplngPosKigyoCd             = apRequestDataMap.GetStrNullToDefault("idPosKigyoCdTarget", "")
+    apstrTanmatsuNo             = apRequestDataMap.GetStrNullToDefault("idTanmatsuNoTarget", "")
     aplngKigyoCd                = apRequestDataMap.GetLng("idKigyoCd", 0)
     aplngTenpoCd                = apRequestDataMap.GetLng("idTenpoCd", 0)
     aplngPosType                = apRequestDataMap.GetLng("idPosType", 0)
@@ -41,7 +42,7 @@ Response.Clear()
     'DB接続
     If cfConnectDatabase Then
         Dim xlngValidateResult
-        xlngValidateResult = afValidatePosKigyoCd(aplngPosKigyoCd)
+        xlngValidateResult = afValidatePosKigyoCdTanmatsuNo(aplngPosKigyoCd, apstrTanmatsuNo)
         'メイン処理呼び出し
         If xlngValidateResult = 0 Then
             '未使用POS企業CD（使用OK、ステータスは正常のまま）
@@ -62,13 +63,13 @@ Response.Clear()
     '--------------------------------------------------------
     ' 返却データ作成
     '--------------------------------------------------------
-    Call asCreateJSON_PosKigyoCd()
+    Call asCreateJSON_PosKigyoCdTanmatsuNo()
     Set apRequestDataMap = Nothing
     
 
-Sub asCreateJSON_PosKigyoCd()
+Sub asCreateJSON_PosKigyoCdTanmatsuNo()
 '************************************************************************
-'*  関数名      : Sub asCreateJSON_PosKigyoCd()
+'*  関数名      : Sub asCreateJSON_PosKigyoCdTanmatsuNo()
 '*  機能概要    : 結果JSON返却処理
 '*  引数        : 無し
 '*  備考        : 
@@ -81,7 +82,7 @@ Sub asCreateJSON_PosKigyoCd()
         xMessage = MSG_INF001
     Case P_CON_RESULT_COPY_CODE_DUPE
         '"重複エラー"
-        xMessage = "指定したPOS企業CDは使用中です"
+        xMessage = "指定したPOS企業CDと端末番号の組み合わせは使用中です"
     Case Else
         '"サーバーエラーです。"
         xMessage = MSG_ERR057

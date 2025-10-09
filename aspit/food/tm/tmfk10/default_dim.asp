@@ -184,7 +184,6 @@ Dim aplngCSVDownloadResultCode  'CSVダウンロードの終了値
     Dim aplngZentenNextButton
     Dim aplngZentenCommitButton
     
-    Dim aplngValidatePosKigyoCd     'PosKigyoCdの重複チェック（0：正常、<>0：重複エラー）
     Dim aplngValidateTanmatsuNo     '端末番号の重複チェック（0：正常、<>0：重複エラー）
 
     Dim aplngUpdateButtonFlag       '更新ボタン使用ONOFF（0：OFF、1：ON）
