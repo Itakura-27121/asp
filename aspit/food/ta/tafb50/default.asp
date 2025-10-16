@@ -1,6 +1,6 @@
 <%@ Language=VBScript %>
 <% Option Explicit %>
-<!-- Rev 23.4.11 default.asp -->
+<!-- Rev 25.9.17 default.asp -->
 <%
 Response.Charset = "Shift_JIS"
 '************************************************************************
@@ -13,6 +13,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 21.11.18 No.215 スマレジとの売上連携対応（s-1091） by 鈴木
 '*              : Rev 22.6.22  V2A9-392【保守対応】取消レシート照会で検索実行時エラーとなる不具合（help-7690） by 大隈
 '*              : Rev 23.4.11  V2A9-419 iOS16・Android12対応（s-1161） by メーダーヴィ
+'*              : Rev 25.9.17  V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
 %>
 <!--#INCLUDE FILE="../tafb50/include_default.asp"-->

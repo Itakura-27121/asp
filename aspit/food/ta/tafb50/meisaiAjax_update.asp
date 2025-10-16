@@ -15,6 +15,7 @@ Response.Clear()
 '*  備考        : 
 '*  更新履歴    : Rev 16.2.4 新規作成 by 力久
 '*              : Rev 21.11.18 No.215 スマレジとの売上連携対応（s-1091） by 鈴木
+'*              : Rev 25.9.17  V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
 '************************************************************************
     
     Dim aglngKigyoCD
@@ -146,7 +147,7 @@ Function afUpdateTable()
     Call xParameterList.AddNumeric(aglngKigyoCD, 8, 0) '企業CD
     Call xParameterList.AddNumeric(aglngTenpoCD, 4, 0) '店舗CD
     Call xParameterList.AddVarchar(agstrUriagebi, 19) '売上日
-    Call xParameterList.AddVarchar(agstrReceiptNo, 20) 'レシートNo
+    Call xParameterList.AddVarchar(agstrReceiptNo, 21) 'レシートNo
     Call xParameterList.AddVarchar(agstrKaikeiDate, 19) '会計日時
     Call xParameterList.AddVarchar(agstrRegisterNo, 13) 'レジNo
 
