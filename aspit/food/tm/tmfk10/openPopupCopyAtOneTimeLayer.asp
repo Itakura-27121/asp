@@ -47,6 +47,7 @@ Response.Clear()
     Dim aparrCommitPosName
     Dim aparrCommitConfigExists
     Dim aparrCommitTanmatsuNo
+    Dim aparrCommitPosKigyoCd
     Dim aparrCommitPosType
     Dim aparrCommitKeiroCd
 
@@ -170,6 +171,7 @@ Sub asGetCommitValues()
     ReDim aparrCommitPosName(aplngListRowCount)
     ReDim aparrCommitConfigExists(aplngListRowCount)
     ReDim aparrCommitTanmatsuNo(aplngListRowCount)
+    ReDim aparrCommitPosKigyoCd(aplngListRowCount)
     ReDim aparrCommitPosType(aplngListRowCount)
     ReDim aparrCommitKeiroCd(aplngListRowCount)
 
@@ -180,6 +182,7 @@ Sub asGetCommitValues()
         aparrCommitPosName(xIdx)      = apRequestDataMap.GetStrNullToDefault("idSelectPosRechoice_" & cStr(xIdx), "")
         aparrCommitConfigExists(xIdx) = apRequestDataMap.GetLng("idHiddenExists_" & cStr(xIdx)     , 0)
         aparrCommitTanmatsuNo(xIdx)   = apRequestDataMap.GetStrNullToDefault("idTextTanmatsuNo_" & cStr(xIdx), "")
+        aparrCommitPosKigyoCd(xIdx)   = apRequestDataMap.GetStrNullToDefault("idTextPosKigyoCd_" & cStr(xIdx), "")
         aparrCommitPosType(xIdx)      = apRequestDataMap.GetLng("idHiddenPosType_" & cStr(xIdx)    , -1)
         aparrCommitKeiroCd(xIdx)      = apRequestDataMap.GetLng("idHiddenKeiroCd_" & cStr(xIdx)    , 0)
         Call csOutputLogDebug("asGetCommitValues(openPopupCopyAtOneTimeLayer.asp)", "aparrCommitTargetOnOff(xIdx) =" & aparrCommitTargetOnOff(xIdx), agblnDebugMode)
@@ -188,6 +191,7 @@ Sub asGetCommitValues()
         Call csOutputLogDebug("asGetCommitValues(openPopupCopyAtOneTimeLayer.asp)", "aparrCommitPosName(xIdx)     =" & aparrCommitPosName(xIdx), agblnDebugMode)
         Call csOutputLogDebug("asGetCommitValues(openPopupCopyAtOneTimeLayer.asp)", "aparrCommitConfigExists(xIdx)=" & aparrCommitConfigExists(xIdx), agblnDebugMode)
         Call csOutputLogDebug("asGetCommitValues(openPopupCopyAtOneTimeLayer.asp)", "aparrCommitTanmatsuNo(xIdx)  =" & aparrCommitTanmatsuNo(xIdx), agblnDebugMode)
+        Call csOutputLogDebug("asGetCommitValues(openPopupCopyAtOneTimeLayer.asp)", "aparrCommitPosKigyoCd(xIdx)  =" & aparrCommitPosKigyoCd(xIdx), agblnDebugMode)
         Call csOutputLogDebug("asGetCommitValues(openPopupCopyAtOneTimeLayer.asp)", "aparrCommitPosType(xIdx)     =" & aparrCommitPosType(xIdx), agblnDebugMode)
         Call csOutputLogDebug("asGetCommitValues(openPopupCopyAtOneTimeLayer.asp)", "aparrCommitKeiroCd(xIdx)     =" & aparrCommitKeiroCd(xIdx), agblnDebugMode)
     Next
@@ -1051,7 +1055,12 @@ Function afInsertMasterKanri_Copy(byVal vIdx)
     Else
         xSql = xSql & "  , í[ññî‘çÜ "
     End If
-    xSql = xSql & "  , POSäÈã∆CD "
+    If (aplngPosType = P_CON_POSTYPE_AIRREG) Then
+        xSql = xSql & "  , ? AS POSäÈã∆CD "
+        Call xParameterList.AddVarchar(aparrCommitPosKigyoCd(vIdx), 13)     'POSäÈã∆CD, varchar(13)
+    Else
+        xSql = xSql & "  , POSäÈã∆CD "
+    End If
     xSql = xSql & "  , ílà¯ãÊï™œΩ¿éÊçûÃ◊∏ﬁ "
     xSql = xSql & "  , îÑè„ãÊï™œΩ¿éÊçûÃ◊∏ﬁ "
     xSql = xSql & "  , “∆≠∞œΩ¿éÊçûÃ◊∏ﬁ "
