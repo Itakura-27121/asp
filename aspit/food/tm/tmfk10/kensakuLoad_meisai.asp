@@ -248,6 +248,7 @@ Function afInsertWorkData()
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
 '*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
+'*              : Rev 25.11.6  V2A9-1245 総売上金額算出方法の仕様改修について（s-1421） by 森口
 '************************************************************************
     Dim xSql
     Dim xSqlInsert
@@ -334,6 +335,7 @@ Function afInsertWorkData()
     xSqlInsert = xSqlInsert & "  , 売上日判断基準日時 "
     xSqlInsert = xSqlInsert & "  , ﾏｽﾀ_売上ﾁｹｯﾄ "
     xSqlInsert = xSqlInsert & "  , ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ "
+    xSqlInsert = xSqlInsert & "  , 日報単品値割引ﾌﾗｸﾞ "
     xSqlInsert = xSqlInsert & ") "
 
     'INSERT-SELECTのSELECT～FROM作成
@@ -411,6 +413,7 @@ Function afInsertWorkData()
     xSql = xSql & "  , 売上日判断基準日時 "
     xSql = xSql & "  , ﾏｽﾀ_売上ﾁｹｯﾄ "
     xSql = xSql & "  , ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ "
+    xSql = xSql & "  , 日報単品値割引ﾌﾗｸﾞ "
 
     xSql = xSql & " FROM ( "
 
@@ -549,6 +552,7 @@ Function afCreateSqlSelectConfiguredData(byRef rParameterList)
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
 '*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
+'*              : Rev 25.11.6  V2A9-1245 総売上金額算出方法の仕様改修について（s-1421） by 森口
 '************************************************************************
 
     afCreateSqlSelectConfiguredData = ""
@@ -670,6 +674,7 @@ Function afCreateSqlSelectConfiguredData(byRef rParameterList)
     xSqlSelect = xSqlSelect & "  , " & afCreateCaseDetail(xstrTorikomiAliasUnique_Detail, xstrTorikomiAliasCommon_Detail, "売上日判断基準日時", "売上日判断基準日時") & " AS 売上日判断基準日時 "
     xSqlSelect = xSqlSelect & "  , " & afCreateCase(xstrTorikomiAliasUnique, xstrTorikomiAliasCommon, "売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ", "売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ") & " AS ﾏｽﾀ_売上ﾁｹｯﾄ " 'TO-DO
     xSqlSelect = xSqlSelect & "  , " & afCreateCase(xstrTorikomiAliasUnique, xstrTorikomiAliasCommon, "ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ", "ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ") & " AS ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ" 'TO-DO
+    xSqlSelect = xSqlSelect & "  , " & afCreateCaseDetail(xstrTorikomiAliasUnique_Detail, xstrTorikomiAliasCommon_Detail, "日報単品値割引ﾌﾗｸﾞ", "日報単品値割引ﾌﾗｸﾞ") & " AS 日報単品値割引ﾌﾗｸﾞ "
     
     '【SQL文作成（FROM）】
     xSqlFrom = ""
@@ -757,6 +762,7 @@ Function afCreateSqlSelectConfiguredData_Zenten(byRef rParameterList)
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
 '*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
+'*              : Rev 25.11.6  V2A9-1245 総売上金額算出方法の仕様改修について（s-1421） by 森口
 '************************************************************************
     afCreateSqlSelectConfiguredData_Zenten = ""
 
@@ -863,7 +869,7 @@ Function afCreateSqlSelectConfiguredData_Zenten(byRef rParameterList)
     xSqlSelect = xSqlSelect & "  , NULL AS 売上日判断基準日時 " 
     xSqlSelect = xSqlSelect & "  , NULL AS ﾏｽﾀ_売上ﾁｹｯﾄ " 'TO-DO
     xSqlSelect = xSqlSelect & "  , NULL AS ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ "  'TO-DO
-
+    xSqlSelect = xSqlSelect & "  , NULL AS 日報単品値割引ﾌﾗｸﾞ " 
 
     '【SQL文作成（FROM）】
     xSqlFrom = ""
@@ -936,6 +942,7 @@ Function afCreateSqlSelectNotSet(byRef rParameterList)
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
 '*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
+'*              : Rev 25.11.6  V2A9-1245 総売上金額算出方法の仕様改修について（s-1421） by 森口
 '************************************************************************
     afCreateSqlSelectNotSet= ""
 
@@ -1031,6 +1038,7 @@ Function afCreateSqlSelectNotSet(byRef rParameterList)
     xSqlSelect = xSqlSelect & "  , 0 AS 売上日判断基準日時 " 
     xSqlSelect = xSqlSelect & "  , 0 AS ﾏｽﾀ_売上ﾁｹｯﾄ " 'TO-DO
     xSqlSelect = xSqlSelect & "  , 0 AS ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ " 'TO-DO
+    xSqlSelect = xSqlSelect & "  , 0 AS 日報単品値割引ﾌﾗｸﾞ "
 
 
     '【SQL文作成（FROM）】
