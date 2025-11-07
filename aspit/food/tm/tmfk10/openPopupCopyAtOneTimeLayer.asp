@@ -23,6 +23,7 @@ Response.Clear()
 '*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '*              : Rev 21.11.2  No.215 スマレジとの売上連携対応（s-1091） by 西野
 '*              : Rev 25.9.17 V2A9-1221 Airレジデータ（Airレジフォーマット対応）連携の件（s-1412） by 堺
+'*              : Rev 25.11.6  V2A9-1245 総売上金額算出方法の仕様改修について（s-1421） by 森口
 '************************************************************************
     
     '基本パラメタ
@@ -942,6 +943,7 @@ Function afInsertMasterKanri_Copy(byVal vIdx)
 '*              : Rev 18.7.6   No.18_031 CXD値引連携、No.18_034 売上データDL②対応 by 八太
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
 '*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
+'*              : Rev 25.11.6  V2A9-1245 総売上金額算出方法の仕様改修について（s-1421） by 森口
 '************************************************************************
     Dim xSql
     Dim xParameterList
@@ -1038,6 +1040,7 @@ Function afInsertMasterKanri_Copy(byVal vIdx)
     xSql = xSql & "  , 売上日判断基準日時 "
     xSql = xSql & "  , 売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ " 
     xSql = xSql & "  , ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ " 
+    xSql = xSql & "  , 日報単品値割引ﾌﾗｸﾞ "
     xSql = xSql & ") "
     xSql = xSql & "SELECT "
     xSql = xSql & "    ? AS 企業CD "
@@ -1125,6 +1128,7 @@ Function afInsertMasterKanri_Copy(byVal vIdx)
     xSql = xSql & "  , 売上日判断基準日時 "
     xSql = xSql & "  , 売上ﾁｹｯﾄﾏｽﾀ取込ﾌﾗｸﾞ "
     xSql = xSql & "  , ﾒﾆｭｰｸﾞﾙｰﾌﾟﾏｽﾀ取込ﾌﾗｸﾞ "
+    xSql = xSql & "  , 日報単品値割引ﾌﾗｸﾞ "
     xSql = xSql & "FROM M_売上ﾃﾞｰﾀ取込管理 WITH(NOLOCK) "
     xSql = xSql & "WHERE "
     xSql = xSql & "      企業CD = ? "
