@@ -780,6 +780,7 @@ Const P_CON_GAMEN_NO_MAX = 9
     Const P_CON_IDX_DETAIL_TEC_URIAGE_TAX_CALC_HASU_KUBUN = 40  'TEC売上税抜計算端数処理区分
     Const P_CON_IDX_DETAIL_POSCUBE_REDUCED_TAX_RATE_FLAG  = 41  'poscube軽減税率対応ﾌﾗｸﾞ
     Const P_CON_IDX_DETAIL_URIAGE_BASE_DATETIME           = 42  '売上日判断基準日時
+    Const P_CON_IDX_DETAIL_TANPIN_DISCOUNT_FLAG           = 43  '日報単品値割引ﾌﾗｸﾞ
 
     '詳細設定のIDX(配列用)【修正POINT：詳細項目追加】
     '※上記の詳細設定のIDXは「P_CON_IDX_DETAIL_POSTYPE」と「P_CON_IDX_DETAIL_KIGYOCD」の分が配列のインデックスとずれているため
