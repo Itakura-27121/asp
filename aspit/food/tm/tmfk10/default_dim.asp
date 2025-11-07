@@ -13,6 +13,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 19.8.22  No.18_015 軽減税率対応(s-57) - ⑥売上管理 by 吉村み
 '*              : Rev 20.10.13 No.182 POSCUBE日報とASPIT日報の差異解消の改修（s-1077） by 松尾
 '*              : Rev 21.11.2  No.215 スマレジとの売上連携対応（s-1091） by 西野
+'*              : Rev 25.11.6  V2A9-1245 総売上金額算出方法の仕様改修について（s-1421） by 森口
 '************************************************************************
 
 '【デバッグモードフラグ】※food/common/const.aspで定義
@@ -88,7 +89,7 @@ Dim aplngCSVDownloadResultCode  'CSVダウンロードの終了値
     Dim apWorkNebikiKubun           '値引区分ワーク
     Dim apWorkNebikiRenkei          '値引区分連携ワーク
     Dim apWorkTaxType               'WM_売上ﾃﾞｰﾀ取込_税種類設定
-    Dim apstrSetKanri(69)           'WM_売上ﾃﾞｰﾀ取込管理の「更新（DEL-INS）」用配列【修正POINT：実績項目追加】【修正POINT：詳細項目追加】
+    Dim apstrSetKanri(70)           'WM_売上ﾃﾞｰﾀ取込管理の「更新（DEL-INS）」用配列【修正POINT：実績項目追加】【修正POINT：詳細項目追加】
     Dim apstrSetFuka(20)            'WM_売上ﾃﾞｰﾀ取込管理_付加情報の「更新（DEL-INS）」用配列
     Dim apstrSetUriageKubun()       'WM_売上区分の更新用配列
     Dim apstrSetUriageRenkei()      'WM_売上区分連携の更新用配列
