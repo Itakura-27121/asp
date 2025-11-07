@@ -1294,15 +1294,15 @@ Const P_CON_GAMEN_NO_MAX = 9
     Const P_CON_IDX_WORKKENSAKU_MENUGROUPMASTER_RCV                  = 54  'ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ
     Const P_CON_IDX_WORKKENSAKU_POSCUBE_REDUCED_TAX_RATE_FLAG        = 55  'poscube軽減税率対応ﾌﾗｸﾞ
     Const P_CON_IDX_WORKKENSAKU_URIAGE_BASE_DATETIME                 = 56  '売上日判断基準日時
-    Const P_CON_IDX_WORKKENSAKU_LASTRCV_MAKERCD                      = 57  '最終集信ﾒｰｶｰCD
-    Const P_CON_IDX_WORKKENSAKU_LASTRCV_MAKERNAME                    = 58  '最終集信ﾒｰｶｰ名称
-    Const P_CON_IDX_WORKKENSAKU_LASTRCV_POSTYPE                      = 59  '最終集信POS種別
-    Const P_CON_IDX_WORKKENSAKU_LASTRCV_FORMATNAME                   = 60  '最終集信ﾌｫｰﾏｯﾄ名称
-    Const P_CON_IDX_WORKKENSAKU_LASTRCV_TIME                         = 61  '最終集信日時
-    Const P_CON_IDX_WORKKENSAKU_SHUSHIN_END_DAY                      = 62  '集信終了日
-    Const P_CON_IDX_WORKKENSAKU_ROWNUMBER                            = 63  '行番号
-    Const P_CON_IDX_WORKKENSAKU_RIREKI_TAIOU_FLAG                    = 64  '集信履歴対応フラグ
-    Const P_CON_IDX_TANPIN_DISCOUNT_FLAG                             = 65  '日報単品値割引ﾌﾗｸﾞ
+    Const P_CON_IDX_TANPIN_DISCOUNT_FLAG                             = 57  '日報単品値割引ﾌﾗｸﾞ
+    Const P_CON_IDX_WORKKENSAKU_LASTRCV_MAKERCD                      = 58  '最終集信ﾒｰｶｰCD
+    Const P_CON_IDX_WORKKENSAKU_LASTRCV_MAKERNAME                    = 59  '最終集信ﾒｰｶｰ名称
+    Const P_CON_IDX_WORKKENSAKU_LASTRCV_POSTYPE                      = 60  '最終集信POS種別
+    Const P_CON_IDX_WORKKENSAKU_LASTRCV_FORMATNAME                   = 61  '最終集信ﾌｫｰﾏｯﾄ名称
+    Const P_CON_IDX_WORKKENSAKU_LASTRCV_TIME                         = 62  '最終集信日時
+    Const P_CON_IDX_WORKKENSAKU_SHUSHIN_END_DAY                      = 63  '集信終了日
+    Const P_CON_IDX_WORKKENSAKU_ROWNUMBER                            = 64  '行番号
+    Const P_CON_IDX_WORKKENSAKU_RIREKI_TAIOU_FLAG                    = 65  '集信履歴対応フラグ
 
     '検索WORKテーブルタイトル（配列定義のためConstではなくDim使用）【修正POINT：実績項目追加】【修正POINT：詳細項目追加】
     Dim aparrCsvTitle(64)
@@ -1363,14 +1363,14 @@ Const P_CON_GAMEN_NO_MAX = 9
     aparrCsvTitle(54) = "ﾏｽﾀ_ﾒﾆｭｰｸﾞﾙｰﾌﾟ"
     aparrCsvTitle(55) = "poscube軽減税率対応ﾌﾗｸﾞ"
     aparrCsvTitle(56) = "売上日判断基準日時"
-    aparrCsvTitle(57) = "最終集信ﾒｰｶｰCD"
-    aparrCsvTitle(58) = "最終集信ﾒｰｶｰ名称"
-    aparrCsvTitle(59) = "最終集信ﾌｫｰﾏｯﾄ番号"  '※POS種別
-    aparrCsvTitle(60) = "最終集信ﾌｫｰﾏｯﾄ名称"
-    aparrCsvTitle(61) = "最終集信日時"
-    aparrCsvTitle(62) = "集信終了日"
-    aparrCsvTitle(63) = "行番号"
-    aparrCsvTitle(64) = "日報単品値割引ﾌﾗｸﾞ"
+    aparrCsvTitle(57) = "日報単品値割引ﾌﾗｸﾞ"
+    aparrCsvTitle(58) = "最終集信ﾒｰｶｰCD"
+    aparrCsvTitle(59) = "最終集信ﾒｰｶｰ名称"
+    aparrCsvTitle(60) = "最終集信ﾌｫｰﾏｯﾄ番号"  '※POS種別
+    aparrCsvTitle(61) = "最終集信ﾌｫｰﾏｯﾄ名称"
+    aparrCsvTitle(62) = "最終集信日時"
+    aparrCsvTitle(63) = "集信終了日"
+    aparrCsvTitle(64) = "行番号"
 
     'CSVダウンロード時のファイル名
     Const P_CON_CSV_FILENAME = "uriage_config.csv"
