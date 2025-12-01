@@ -17,6 +17,7 @@ Response.Charset = "Shift_JIS"
 '*              : Rev 25.2.19 V2A9-1126 請求書システムのFC対応(営業所出力パターン追加)（s-1376） by 戸田
 '*              : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
 '*              : Rev 25.6.23 V2A9-1118 請求書システムへのマスタ同期対応(支払情報)（s-1368） by 伊藤
+'*              : Rev 25.12.1   V2A9-1126 請求書システムのFC対応(営業所出力パターン追加)（s-1376） by 高柳
 '************************************************************************
 
 '【画面別固有情報のSpecificInfoオブジェクト】
@@ -26,7 +27,7 @@ Dim apSpec
     apSpec.lngSystemPortalId = SYS_PORTAL_ID_SHIIRE                 'ポータルシステムID
     apSpec.strTitleBrowser   = "取引設定マスタ"                     'ブラウザのタイトルバーに表示されるタイトル
     apSpec.strSystemCss      = TM_CSS '画面に合わせて'              '機能別スタイルCSS'
-    apSpec.strProgramCss     = "../tmfd90/default.css?20141211a"   'プログラム固有CSS'
+    apSpec.strProgramCss     = "../tmfd90/default.css?20251201"    'プログラム固有CSS'
     apSpec.strProgramJs      = "../tmfd90/default.js?20141211a"    'プログラム固有JS'
 
 
