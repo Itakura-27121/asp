@@ -5,6 +5,7 @@
 '*              : Rev 24.02.21  V2A9-935 適格請求書発行事業者情報 登録仕様の変更（s-1285）by メーダーヴィ
 '*              : Rev 24.5.15   V2A9-470 仕入先自社管理コードの項目追加（s-1198）by 村山
 '*              : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
+'*              : Rev 25.12.1   V2A9-1126 請求書システムのFC対応(営業所出力パターン追加)（s-1376） by 高柳
 '************************************************************************/
 
 
@@ -57,7 +58,7 @@ div.divMeisaiMain {
 }
 #divKigyoSettingLayer_main {
     background-color:white;
-    width:720px;
+    width:880px;
     height:auto;
     padding: 20px 20px 20px 20px;
     text-align:left;
