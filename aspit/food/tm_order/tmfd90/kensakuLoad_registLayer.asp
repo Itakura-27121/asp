@@ -39,6 +39,7 @@ Response.Clear()
 '*              : Rev 25.2.19 V2A9-1126 請求書システムのFC対応(営業所出力パターン追加)（s-1376） by 戸田
 '*              : Rev 25.4.9 V2A9-937 事業者登録番号出力先 設定仕様の変更（s-1281） by 伊藤
 '*              : Rev 25.6.23 V2A9-1118 請求書システムへのマスタ同期対応(支払情報)（s-1368） by 伊藤
+'*              : Rev 25.12.1 V2A9-1126 請求書システムのFC対応(営業所出力パターン追加)（s-1376） by 高柳
 '************************************************************************
     Dim apBlnUseNewJyuhacchuFlg
     '--------------------------------------------------------
@@ -945,7 +946,7 @@ Sub asCreateHtml_KigyoSettingSearch()
 			<td class="cell_tab cell_tab_off cell_center cell_tab" id="cell_Seikyumoto" nowrap>請求元情報</td>
 		</tr>
 		</table>
-		<table width="720px" style="clear:both;">
+		<table width="880px" style="clear:both;">
 		<tr>
 			<td style="height: 1px; background-color: #ff3333; font-size: 1pt;">&nbsp</td>
 		</tr>
